@@ -1,0 +1,650 @@
+fiche,spot,pays,region,archipel,ile
+1.01,Dinner Key Marina,US,Floride,,
+1.01,Dinner Key Mooring Facility,US,Floride,,
+1.01,Coconut Grove,US,Floride,,
+1.02,Miamarina at Bayside,US,Floride,,
+1.02,Island Gardens Deep Harbour,US,Floride,,Watson Island
+1.03,Crandon Marina,US,Floride,,Key Biscayne
+1.04,No Name Harbor,US,Floride,,Key Biscayne
+1.05,Virginia Key,US,Floride,,Virginia Key
+1.05,Marine Stadium Basin,US,Floride,,Virginia Key
+1.05,Marine Stadium Marina,US,Floride,,Virginia Key
+1.05,Black Point Marina,US,Floride,,
+1.05,Elliott Key Harbor,US,Floride,,Elliott Key
+1.05,Boca Chita Harbor,US,Floride,,Boca Chita Key
+1.06,North Bimini,BS,,Bimini,North Bimini
+1.06,Alice Town,BS,,Bimini,North Bimini
+1.06,Bimini Big Game Club Marina,BS,,Bimini,North Bimini
+1.07,South Bimini,BS,,Bimini,South Bimini
+1.07,Bimini Cove Marina,BS,,Bimini,South Bimini
+1.07,North Cat Cay,BS,,Bimini,North Cat Cay
+1.07,Gun Cay,BS,,Bimini,Gun Cay
+1.07,Honeymoon Harbour,BS,,Bimini,Gun Cay
+1.08,West End,BS,,,Grand Bahama
+1.08,Old Bahama Bay Marina,BS,,,Grand Bahama
+1.09,Freeport Harbour,BS,,,Grand Bahama
+1.09,Port Lucaya Marina,BS,,,Grand Bahama
+1.10,Great Harbour Cay Marina,BS,,Berry Islands,Great Harbour Cay
+1.10,Bullock’s Harbour,BS,,Berry Islands,Great Harbour Cay
+1.11,Chub Cay Marina,BS,,Berry Islands,Chub Cay
+1.11,Frazer’s Hog Cay,BS,,Berry Islands,Frazer’s Hog Cay
+1.11,Hoffman’s Cay,BS,,Berry Islands,Hoffman’s Cay
+1.11,Little Harbour Cay,BS,,Berry Islands,Little Harbour Cay
+1.12,Marsh Harbour,BS,,Abacos,Great Abaco
+1.12,Boat Harbour Marina,BS,,Abacos,Great Abaco
+1.13,Treasure Cay Marina,BS,,Abacos,Great Abaco
+1.13,Little Harbour,BS,,Abacos,Great Abaco
+1.13,Cherokee Sound,BS,,Abacos,Great Abaco
+1.14,Green Turtle Cay,BS,,Abacos,Green Turtle Cay
+1.14,White Sound,BS,,Abacos,Green Turtle Cay
+1.14,Green Turtle Club Marina,BS,,Abacos,Green Turtle Cay
+1.14,Black Sound,BS,,Abacos,Green Turtle Cay
+1.14,New Plymouth,BS,,Abacos,Green Turtle Cay
+1.15,Hope Town Harbour,BS,,Abacos,Elbow Cay
+1.15,Elbow Cay,BS,,Abacos,Elbow Cay
+1.16,Man-O-War Cay,BS,,Abacos,Man-O-War Cay
+1.16,Great Guana Cay,BS,,Abacos,Great Guana Cay
+1.16,Scotland Cay,BS,,Abacos,Scotland Cay
+1.17,Spanish Cay Marina,BS,,Abacos,Spanish Cay
+1.17,Fox Town,BS,,Abacos,Little Abaco Island
+1.17,Walker’s Cay Marina,BS,,Abacos,Walker’s Cay
+1.17,Grand Cay,BS,,Abacos,Grand Cay
+1.17,Little Abaco Island,BS,,Abacos,Little Abaco Island
+1.18,Nassau Harbour,BS,,,New Providence
+1.18,Paradise Island,BS,,,Paradise Island
+1.18,West Bay,BS,,,New Providence
+1.19,Morgan’s Bluff,BS,,Andros,North Andros
+1.19,Fresh Creek,BS,,Andros,North Andros
+1.20,Central Andros,BS,,Andros,North Andros
+1.20,Mangrove Cay,BS,,Andros,Mangrove Cay
+1.20,South Andros,BS,,Andros,South Andros
+1.21,Spanish Wells Harbour,BS,,Eleuthera,St George’s Cay
+1.21,Russell Island,BS,,Eleuthera,Russell Island
+1.21,St George’s Cay,BS,,Eleuthera,St George’s Cay
+1.22,Harbour Island,BS,,Eleuthera,Harbour Island
+1.22,Dunmore Town,BS,,Eleuthera,Harbour Island
+1.22,Valentines Marina,BS,,Eleuthera,Harbour Island
+1.22,Romora Bay Marina,BS,,Eleuthera,Harbour Island
+1.23,Governor’s Harbour,BS,,Eleuthera,Eleuthera
+1.23,Hatchet Bay,BS,,Eleuthera,Eleuthera
+1.23,Rock Sound,BS,,Eleuthera,Eleuthera
+1.24,Cape Eleuthera Marina,BS,,Eleuthera,Eleuthera
+1.24,Powell Pointe,BS,,Eleuthera,Eleuthera
+1.25,Highborne Cay Marina,BS,,Exumas,Highborne Cay
+1.25,Allan’s Cay,BS,,Exumas,Allan’s Cay
+1.25,Leaf Cay,BS,,Exumas,Leaf Cay
+1.25,Norman’s Cay,BS,,Exumas,Norman’s Cay
+1.25,Norman’s Cay Marina,BS,,Exumas,Norman’s Cay
+1.26,Shroud Cay,BS,,Exumas,Shroud Cay
+1.26,Hawksbill Cay,BS,,Exumas,Hawksbill Cay
+1.26,Warderick Wells Cay,BS,,Exumas,Warderick Wells Cay
+1.26,"North Mooring Field, Warderick Wells",BS,,Exumas,Warderick Wells Cay
+1.26,Emerald Rock,BS,,Exumas,Warderick Wells Cay
+1.26,"Pirate’s Lair, Warderick Wells",BS,,Exumas,Warderick Wells Cay
+1.26,Cambridge Cay,BS,,Exumas,Cambridge Cay
+1.26,O’Brien’s Cay,BS,,Exumas,O’Brien’s Cay
+1.27,Staniel Cay Yacht Club,BS,,Exumas,Staniel Cay
+1.27,Big Major Cay,BS,,Exumas,Big Major Cay
+1.27,Thunderball Grotto,BS,,Exumas,Staniel Cay
+1.28,Black Point,BS,,Exumas,Great Guana Cay
+1.28,Great Guana Cay,BS,,Exumas,Great Guana Cay
+1.28,Little Farmer’s Cay,BS,,Exumas,Little Farmer’s Cay
+1.28,Cave Cay,BS,,Exumas,Cave Cay
+1.29,George Town,BS,,Exumas,Great Exuma
+1.29,Elizabeth Harbour,BS,,Exumas,Great Exuma
+1.29,Stocking Island,BS,,Exumas,Stocking Island
+1.30,Little Exuma,BS,,Exumas,Little Exuma
+1.30,Moriah Harbour Cay,BS,,Exumas,Moriah Harbour Cay
+1.30,Red Shanks Cay,BS,,Exumas,
+1.30,Stocking Island est (bouées),BS,,Exumas,Stocking Island
+1.31,Salt Pond,BS,,,Long Island
+1.31,Thompson Bay,BS,,,Long Island
+1.31,Clarence Town Harbour,BS,,,Long Island
+1.32,New Bight,BS,,,Cat Island
+1.32,Fernández Bay,BS,,,Cat Island
+1.32,Arthur’s Town,BS,,,Cat Island
+1.33,Conception Island,BS,,,Conception Island
+1.33,Booby Cay,BS,,,Booby Cay
+1.34,San Salvador Island,BS,,,San Salvador Island
+1.34,Cockburn Town,BS,,,San Salvador Island
+1.34,Rum Cay,BS,,,Rum Cay
+1.34,Port Nelson,BS,,,Rum Cay
+1.35,Crooked Island,BS,,Crooked-Acklins,Crooked Island
+1.35,Acklins Island,BS,,Crooked-Acklins,Acklins Island
+1.35,Long Cay,BS,,Crooked-Acklins,Long Cay
+1.35,Samana Cay,BS,,Crooked-Acklins,Samana Cay
+1.35,Pittstown,BS,,Crooked-Acklins,Crooked Island
+1.35,Landrail Point,BS,,Crooked-Acklins,Crooked Island
+1.35,French Wells,BS,,Crooked-Acklins,Crooked Island
+1.35,Albert Town,BS,,Crooked-Acklins,Long Cay
+1.36,Abraham’s Bay,BS,,,Mayaguana
+1.36,Mayaguana,BS,,,Mayaguana
+1.37,Matthew Town,BS,,Inagua,Great Inagua
+1.37,Great Inagua,BS,,Inagua,Great Inagua
+1.37,Little Inagua,BS,,Inagua,Little Inagua
+1.38,Water Cay,BS,,Ragged Islands,Water Cay
+1.38,Flamingo Cay,BS,,Ragged Islands,Flamingo Cay
+1.38,Hog Cay,BS,,Ragged Islands,Hog Cay
+1.38,Duncan Town,BS,,Ragged Islands,Ragged Island
+1.38,Ragged Island,BS,,Ragged Islands,Ragged Island
+1.38,Jumentos Cays,BS,,Jumentos Cays,
+1.39,Blue Haven Marina,TC,,Caïcos,Providenciales
+1.39,Leeward Passage,TC,,Caïcos,Providenciales
+1.40,South Bank Marina,TC,,Caïcos,Providenciales
+1.40,South Side Marina,TC,,Caïcos,Providenciales
+1.40,Sapodilla Bay,TC,,Caïcos,Providenciales
+1.41,Grace Bay,TC,,Caïcos,Providenciales
+1.41,Long Bay,TC,,Caïcos,Providenciales
+1.41,Turtle Cove Marina,TC,,Caïcos,Providenciales
+1.42,North Caicos,TC,,Caïcos,North Caicos
+1.42,Bellefield Landing,TC,,Caïcos,North Caicos
+1.42,Parrot Cay,TC,,Caïcos,Parrot Cay
+1.42,Pine Cay,TC,,Caïcos,Pine Cay
+1.42,Little Water Cay,TC,,Caïcos,Little Water Cay
+1.43,Middle Caicos,TC,,Caïcos,Middle Caicos
+1.43,East Caicos,TC,,Caïcos,East Caicos
+1.43,Joe Grant Cay,TC,,Caïcos,Joe Grant Cay
+1.44,West Caicos,TC,,Caïcos,West Caicos
+1.44,French Cay,TC,,Caïcos,French Cay
+1.44,Big Sand Cay,TC,,Turks,Big Sand Cay
+1.45,South Caicos,TC,,Caïcos,South Caicos
+1.45,Cockburn Harbour,TC,,Caïcos,South Caicos
+1.45,Long Cay,TC,,Caïcos,Long Cay
+1.46,"South Dock, Grand Turk",TC,,Turks,Grand Turk
+1.46,Cockburn Town,TC,,Turks,Grand Turk
+1.47,Salt Cay,TC,,Turks,Salt Cay
+1.47,Deane’s Dock,TC,,Turks,Salt Cay
+1.47,Balfour Town,TC,,Turks,Salt Cay
+1.47,Gibbs Cay,TC,,Turks,Gibbs Cay
+2.01,Marina Hemingway,CU,,,Cuba
+2.02,Marina Gaviota Varadero,CU,,,Cuba
+2.02,Marina Dársena Varadero,CU,,,Cuba
+2.03,Marina Los Morros,CU,,,Cuba
+2.03,Cabo San Antonio,CU,,,Cuba
+2.03,María La Gorda,CU,,,Cuba
+2.04,Archipiélago de los Colorados,CU,,Los Colorados,
+2.04,Archipiélago Sabana-Camagüey,CU,,Sabana-Camagüey,
+2.04,Cayo Coco,CU,,Sabana-Camagüey,Cayo Coco
+2.04,Cayo Guillermo,CU,,Sabana-Camagüey,Cayo Guillermo
+2.04,Cayo Santa María,CU,,Sabana-Camagüey,Cayo Santa María
+2.05,Marina Puerto de Vita,CU,,,Cuba
+2.05,Guardalavaca,CU,,,Cuba
+2.05,Baracoa,CU,,,Cuba
+2.06,Isla de la Juventud,CU,,Canarreos,Isla de la Juventud
+2.06,Siguanea,CU,,Canarreos,Isla de la Juventud
+2.06,Marina El Colony,CU,,Canarreos,Isla de la Juventud
+2.06,Archipiélago de los Canarreos,CU,,Canarreos,
+2.06,Marina Cayo Largo,CU,,Canarreos,Cayo Largo
+2.06,Cayo Largo del Sur,CU,,Canarreos,Cayo Largo
+2.06,Cayo Rosario,CU,,Canarreos,Cayo Rosario
+2.06,Cayo Rico,CU,,Canarreos,Cayo Rico
+2.07,Marina Cienfuegos,CU,,,Cuba
+2.07,Bahía de Cienfuegos,CU,,,Cuba
+2.07,Puerto de Casilda,CU,,,Cuba
+2.07,Trinidad,CU,,,Cuba
+2.08,Jardines de la Reina,CU,,Jardines de la Reina,
+2.08,Golfo de Guacanayabo,CU,,,Cuba
+2.09,Marea del Portillo,CU,,,Cuba
+2.09,Marina Santiago de Cuba,CU,,,Cuba
+2.09,Bahía de Santiago de Cuba,CU,,,Cuba
+2.09,Bahía de Guantánamo,CU,,,Cuba
+2.10,George Town Harbour,KY,,,Grand Cayman
+2.10,Spotts Port Terminal,KY,,,Grand Cayman
+2.11,North Sound,KY,,,Grand Cayman
+2.11,Camana Bay,KY,,,Grand Cayman
+2.11,Cayman Islands Yacht Club,KY,,,Grand Cayman
+2.11,Stingray City,KY,,,Grand Cayman
+2.12,Cayman Brac,KY,,,Cayman Brac
+2.12,Cayman Brac Port of Entry,KY,,,Cayman Brac
+2.12,West End Point,KY,,,Cayman Brac
+2.13,South Hole Sound,KY,,,Little Cayman
+2.13,Bloody Bay,KY,,,Little Cayman
+2.13,Little Cayman,KY,,,Little Cayman
+2.14,Errol Flynn Marina,JM,,,Jamaïque
+2.14,West Harbour,JM,,,Jamaïque
+2.14,Port Antonio,JM,,,Jamaïque
+2.15,Kingston Harbour,JM,,,Jamaïque
+2.15,Port Royal,JM,,,Jamaïque
+2.15,Royal Jamaica Yacht Club,JM,,,Jamaïque
+2.15,Lime Cay,JM,,,Lime Cay
+2.15,Pedro Cays,JM,,Pedro Cays,
+2.16,Montego Bay Yacht Club,JM,,,Jamaïque
+2.16,Montego Bay,JM,,,Jamaïque
+2.16,Bogue Lagoon,JM,,,Jamaïque
+2.17,Lucea Harbour,JM,,,Jamaïque
+2.17,Negril,JM,,,Jamaïque
+2.17,Bloody Bay,JM,,,Jamaïque
+2.18,Ocho Rios,JM,,,Jamaïque
+2.18,Oracabessa,JM,,,Jamaïque
+2.18,Bowden Harbour,JM,,,Jamaïque
+2.18,Port Morant,JM,,,Jamaïque
+2.19,Île de la Gonâve,HT,,,Île de la Gonâve
+2.19,Golfe de la Gonâve,HT,,,
+2.20,Île à Vache,HT,,,Île à Vache
+2.20,Grande Cayemite,HT,,,Grande Cayemite
+2.20,Petite Cayemite,HT,,,Petite Cayemite
+2.20,Île de la Tortue,HT,,,Île de la Tortue
+2.21,La Navasse,UM,,,La Navasse
+2.22,Puerto de Manzanillo,DO,,,Hispaniola
+2.22,Monte Cristi,DO,,,Hispaniola
+2.22,Cayos Siete Hermanos,DO,,Cayos Siete Hermanos,
+2.23,Luperón mouillage,DO,,,Hispaniola
+2.23,Luperón champ de bouées,DO,,,Hispaniola
+2.24,Ocean World Marina,DO,,,Hispaniola
+2.24,Cofresí,DO,,,Hispaniola
+2.25,Santa Bárbara de Samaná,DO,,,Hispaniola
+2.25,Marina Puerto Bahía,DO,,,Hispaniola
+2.25,Cayo Levantado,DO,,,Cayo Levantado
+2.25,Los Haitises,DO,,,Hispaniola
+2.26,Marina Cap Cana,DO,,,Hispaniola
+2.26,Punta Cana,DO,,,Hispaniola
+2.27,Marina Casa de Campo,DO,,,Hispaniola
+2.27,Puerto de La Romana,DO,,,Hispaniola
+2.27,Isla Catalina,DO,,,Isla Catalina
+2.27,Isla Saona,DO,,,Isla Saona
+2.27,Bayahíbe,DO,,,Hispaniola
+2.28,Boca Chica,DO,,,Hispaniola
+2.28,Marina Zar Par,DO,,,Hispaniola
+2.28,Puerto de Santo Domingo,DO,,,Hispaniola
+2.29,Las Salinas,DO,,,Hispaniola
+2.29,Bahía de las Calderas,DO,,,Hispaniola
+2.29,Bahía de Ocoa,DO,,,Hispaniola
+2.29,Barahona,DO,,,Hispaniola
+2.29,Isla Beata,DO,,,Isla Beata
+2.29,Isla Alto Velo,DO,,,Isla Alto Velo
+2.30,Puerto de San Juan,PR,,,Porto Rico
+2.30,Cataño,PR,,,Porto Rico
+2.30,Bayamón,PR,,,Porto Rico
+2.31,Fajardo,PR,,,Porto Rico
+2.31,Ceiba,PR,,,Porto Rico
+2.31,Safe Harbor Puerto del Rey,PR,,,Porto Rico
+2.31,Marina Puerto Chico,PR,,,Porto Rico
+2.31,SunBay Marina,PR,,,Porto Rico
+2.32,Cayo Icacos,PR,,La Cordillera,Cayo Icacos
+2.32,Isla Palominos,PR,,La Cordillera,Isla Palominos
+2.32,Cayo Lobos,PR,,La Cordillera,Cayo Lobos
+2.32,Cayo Diablo,PR,,La Cordillera,Cayo Diablo
+2.33,Ensenada Honda (Culebra),PR,,,Culebra
+2.33,Dewey,PR,,,Culebra
+2.33,Dakity,PR,,,Culebra
+2.33,Bahía Tamarindo,PR,,,Culebra
+2.33,Flamenco,PR,,,Culebra
+2.34,Isla Culebrita,PR,,,Isla Culebrita
+2.34,Cayo Luis Peña,PR,,,Cayo Luis Peña
+2.34,Cayo Norte,PR,,,Cayo Norte
+2.35,Esperanza,PR,,,Vieques
+2.35,Ensenada Sun Bay,PR,,,Vieques
+2.35,Puerto Real (Vieques),PR,,,Vieques
+2.35,Green Beach,PR,,,Vieques
+2.36,The Yacht Club Marina at Palmas del Mar,PR,,,Porto Rico
+2.36,Bahía de Patillas,PR,,,Porto Rico
+2.36,Salinas,PR,,,Porto Rico
+2.36,Bahía de Jobos,PR,,,Porto Rico
+2.36,Puerto de Ponce,PR,,,Porto Rico
+2.36,Isla Caja de Muertos,PR,,,Isla Caja de Muertos
+2.37,Bahía de Guánica,PR,,,Porto Rico
+2.37,La Parguera,PR,,,Porto Rico
+2.37,Bahía de Boquerón,PR,,,Porto Rico
+2.37,Puerto Real (Cabo Rojo),PR,,,Porto Rico
+2.37,Puerto de Mayagüez,PR,,,Porto Rico
+2.37,Rincón,PR,,,Porto Rico
+2.38,Isla de Mona,PR,,,Isla de Mona
+2.38,Isla Monito,PR,,,Isla Monito
+2.38,Isla Desecheo,PR,,,Isla Desecheo
+2.39,Charlotte Amalie Harbor,VI,,,St Thomas
+2.39,Crown Bay Marina,VI,,,St Thomas
+2.39,Yacht Haven Grande (St Thomas),VI,,,St Thomas
+2.40,Red Hook,VI,,,St Thomas
+2.40,American Yacht Harbor,VI,,,St Thomas
+2.40,Benner Bay,VI,,,St Thomas
+2.41,Water Island,VI,,,Water Island
+2.41,Honeymoon Beach (Water Island),VI,,,Water Island
+2.41,Hassel Island,VI,,,Hassel Island
+2.41,Buck Island (St Thomas),VI,,,Buck Island (St Thomas)
+2.42,Cruz Bay,VI,,,St John
+2.42,Lind Point,VI,,,St John
+2.42,Caneel Bay,VI,,,St John
+2.42,Hawksnest Bay,VI,,,St John
+2.43,Trunk Bay,VI,,,St John
+2.43,Cinnamon Bay,VI,,,St John
+2.43,Maho Bay,VI,,,St John
+2.43,Francis Bay,VI,,,St John
+2.43,Leinster Bay,VI,,,St John
+2.44,Coral Bay,VI,,,St John
+2.44,Hurricane Hole,VI,,,St John
+2.44,Great Lameshur Bay,VI,,,St John
+2.45,Christiansted Harbor,VI,,,St Croix
+2.45,Green Cay Marina,VI,,,St Croix
+2.45,Frederiksted,VI,,,St Croix
+2.45,Buck Island Reef (St Croix),VI,,,Buck Island (St Croix)
+2.46,Road Harbour,VG,,,Tortola
+2.46,Wickham’s Cay,VG,,,Tortola
+2.46,Nanny Cay Marina,VG,,,Tortola
+2.47,Soper’s Hole,VG,,,Tortola
+2.47,Frenchman’s Cay,VG,,,Frenchman’s Cay
+2.47,Cane Garden Bay,VG,,,Tortola
+2.47,Brewers Bay,VG,,,Tortola
+2.47,Trellis Bay,VG,,,Beef Island
+2.48,Great Harbour (Jost Van Dyke),VG,,,Jost Van Dyke
+2.48,White Bay (Jost Van Dyke),VG,,,Jost Van Dyke
+2.48,Little Harbour (Jost Van Dyke),VG,,,Jost Van Dyke
+2.48,Little Jost Van Dyke,VG,,,Little Jost Van Dyke
+2.48,Sandy Cay,VG,,,Sandy Cay
+2.48,Sandy Spit,VG,,,Sandy Spit
+2.49,Spanish Town,VG,,,Virgin Gorda
+2.49,Virgin Gorda Yacht Harbour,VG,,,Virgin Gorda
+2.49,The Baths,VG,,,Virgin Gorda
+2.49,Savannah Bay,VG,,,Virgin Gorda
+2.50,North Sound (Virgin Gorda),VG,,,Virgin Gorda
+2.50,Leverick Bay,VG,,,Virgin Gorda
+2.50,Bitter End Yacht Club,VG,,,Virgin Gorda
+2.50,Saba Rock,VG,,,Saba Rock
+2.50,Eustatia Island,VG,,,Eustatia Island
+2.50,Prickly Pear Island,VG,,,Prickly Pear Island
+2.50,Mosquito Island,VG,,,Mosquito Island
+2.50,Necker Island,VG,,,Necker Island
+2.50,Oil Nut Bay,VG,,,Virgin Gorda
+2.51,Setting Point,VG,,,Anegada
+2.51,Pomato Point,VG,,,Anegada
+2.51,Anegada,VG,,,Anegada
+2.52,The Bight (Norman Island),VG,,,Norman Island
+2.52,Benures Bay,VG,,,Norman Island
+2.52,The Caves (Norman Island),VG,,,Norman Island
+2.52,The Indians,VG,,,The Indians
+2.52,Pelican Island,VG,,,Pelican Island
+2.53,Deadman’s Bay,VG,,,Peter Island
+2.53,Great Harbour (Peter Island),VG,,,Peter Island
+2.53,Little Harbour (Peter Island),VG,,,Peter Island
+2.53,Salt Island,VG,,,Salt Island
+2.53,RMS Rhone,VG,,,Salt Island
+2.54,Manchioneel Bay,VG,,,Cooper Island
+2.54,Cooper Island,VG,,,Cooper Island
+2.54,Ginger Island,VG,,,Ginger Island
+2.54,Beef Island,VG,,,Beef Island
+2.54,Guana Island,VG,,,Guana Island
+2.54,Great Camanoe,VG,,,Great Camanoe
+2.54,Scrub Island Marina,VG,,,Scrub Island
+2.54,Marina Cay,VG,,,Marina Cay
+2.54,The Dogs,VG,,,The Dogs
+2.54,Fallen Jerusalem Island,VG,,,Fallen Jerusalem Island
+3.01,Road Bay,AI,,,Anguilla
+3.01,Sandy Ground,AI,,,Anguilla
+3.02,Crocus Bay,AI,,,Anguilla
+3.02,Little Bay,AI,,,Anguilla
+3.03,Sandy Island,AI,,,Sandy Island
+3.03,Prickly Pear Cays,AI,,,Prickly Pear Cays
+3.03,Dog Island,AI,,,Dog Island
+3.03,Seal Island,AI,,,Seal Island
+3.04,Shoal Bay East,AI,,,Anguilla
+3.04,Rendezvous Bay,AI,,,Anguilla
+3.04,Meads Bay,AI,,,Anguilla
+3.04,Blowing Point,AI,,,Anguilla
+3.04,Sombrero Island,AI,,,Sombrero Island
+3.05,Baie de Marigot,MF,,,Saint-Martin
+3.05,Marina Fort Louis,MF,,,Saint-Martin
+3.05,Marina Royale,MF,,,Saint-Martin
+3.06,Baie de Grand-Case,MF,,,Saint-Martin
+3.06,Port de l’Anse Marcel,MF,,,Saint-Martin
+3.07,Île Tintamarre,MF,,,Île Tintamarre
+3.07,Îlet Pinel,MF,,,Îlet Pinel
+3.07,Petite Clef,MF,,,Petite Clef
+3.07,Rocher Créole,MF,,,Rocher Créole
+3.07,Baie Orientale,MF,,,Saint-Martin
+3.08,Baie Rouge,MF,,,Saint-Martin
+3.08,Baie Longue,MF,,,Saint-Martin
+3.08,Terres Basses,MF,,,Saint-Martin
+3.09,Simpson Bay,SX,,,Sint Maarten
+3.09,Simpson Bay Bridge,SX,,,Sint Maarten
+3.10,Simpson Bay Lagoon,SX,,,Sint Maarten
+3.10,Cole Bay,SX,,,Sint Maarten
+3.10,Lagoon Marina (Island Water World),SX,,,Sint Maarten
+3.10,Simpson Bay Marina,SX,,,Sint Maarten
+3.10,Port de Plaisance,SX,,,Sint Maarten
+3.11,Philipsburg,SX,,,Sint Maarten
+3.11,Great Bay,SX,,,Sint Maarten
+3.11,Little Bay,SX,,,Sint Maarten
+3.11,Maho Beach,SX,,,Sint Maarten
+3.12,Port de Gustavia,BL,,,Saint-Barthélemy
+3.12,Rade de Gustavia,BL,,,Saint-Barthélemy
+3.13,Anse du Colombier,BL,,,Saint-Barthélemy
+3.13,Pointe à Colombier,BL,,,Saint-Barthélemy
+3.13,Île Petit Jean,BL,,,Île Petit Jean
+3.14,Baie de Saint-Jean,BL,,,Saint-Barthélemy
+3.14,Anse de Corossol,BL,,,Saint-Barthélemy
+3.14,Anse des Cayes,BL,,,Saint-Barthélemy
+3.14,Anse des Flamands,BL,,,Saint-Barthélemy
+3.15,Île Fourchue,BL,,,Île Fourchue
+3.15,Île Frégate,BL,,,Île Frégate
+3.15,Île Toc Vers,BL,,,Île Toc Vers
+3.15,Île Bonhomme,BL,,,Île Bonhomme
+3.15,Gros Îlets,BL,,,Gros Îlets
+3.16,Fort Bay Harbour,BQ,,,Saba
+3.17,Ladder Bay,BQ,,,Saba
+3.17,Wells Bay,BQ,,,Saba
+3.17,Green Island,BQ,,,Green Island
+3.17,Diamond Rock,BQ,,,Diamond Rock
+3.18,Oranje Bay,BQ,,,Saint-Eustache
+3.18,Gallows Bay,BQ,,,Saint-Eustache
+3.18,Oranjestad,BQ,,,Saint-Eustache
+3.19,Tumble Down Dick Bay,BQ,,,Saint-Eustache
+3.19,White Wall,BQ,,,Saint-Eustache
+3.20,Basseterre Road,KN,,,Saint-Kitts
+3.20,Port Zante Marina,KN,,,Saint-Kitts
+3.21,South Friars Bay,KN,,,Saint-Kitts
+3.21,Frigate Bay,KN,,,Saint-Kitts
+3.21,White House Bay,KN,,,Saint-Kitts
+3.21,Shitten Bay,KN,,,Saint-Kitts
+3.22,Christophe Harbour Marina,KN,,,Saint-Kitts
+3.22,Banana Bay,KN,,,Saint-Kitts
+3.22,Cockleshell Bay,KN,,,Saint-Kitts
+3.23,Charlestown Harbour,KN,,,Nevis
+3.23,Pinney’s Beach,KN,,,Nevis
+3.23,Oualie Bay,KN,,,Nevis
+3.24,English Harbour,AG,,,Antigua
+3.24,Nelson’s Dockyard,AG,,,Antigua
+3.24,Antigua Slipway,AG,,,Antigua
+3.24,Freeman Bay,AG,,,Antigua
+3.25,Falmouth Harbour,AG,,,Antigua
+3.25,Antigua Yacht Club Marina,AG,,,Antigua
+3.25,Falmouth Harbour Marina,AG,,,Antigua
+3.26,Jolly Harbour Marina,AG,,,Antigua
+3.26,Five Islands Harbour,AG,,,Antigua
+3.26,Deep Bay,AG,,,Antigua
+3.26,Hermitage Bay,AG,,,Antigua
+3.27,Saint John’s Harbour,AG,,,Antigua
+3.27,Heritage Quay,AG,,,Antigua
+3.27,Dickenson Bay,AG,,,Antigua
+3.27,Runaway Bay,AG,,,Antigua
+3.28,Carlisle Bay,AG,,,Antigua
+3.28,Curtain Bluff,AG,,,Antigua
+3.28,Morris Bay,AG,,,Antigua
+3.28,Cades Reef,AG,,,Antigua
+3.29,North Sound,AG,,,Antigua
+3.29,Jumby Bay,AG,,,Long Island
+3.29,Long Island,AG,,,Long Island
+3.29,Great Bird Island,AG,,,Great Bird Island
+3.29,Green Island,AG,,,Green Island
+3.29,Nonsuch Bay,AG,,,Antigua
+3.30,Low Bay,AG,,,Barbuda
+3.30,Cocoa Point,AG,,,Barbuda
+3.30,Pink Sand Beach,AG,,,Barbuda
+3.30,Codrington,AG,,,Barbuda
+3.31,Palmetto Point,AG,,,Barbuda
+3.31,Gravenor Bay,AG,,,Barbuda
+3.31,Spanish Point,AG,,,Barbuda
+3.31,Two Foot Bay,AG,,,Barbuda
+3.32,Redonda,AG,,,Redonda
+3.33,"Little Bay, port",MS,,,Montserrat
+3.34,Rendezvous Bay,MS,,,Montserrat
+3.34,Carr’s Bay,MS,,,Montserrat
+3.35,Plymouth,MS,,,Montserrat
+3.36,Portsmouth,DM,,,Dominique
+3.36,Prince Rupert Bay,DM,,,Dominique
+3.36,Cabrits,DM,,,Dominique
+3.37,Toucari Bay,DM,,,Dominique
+3.37,Douglas Bay,DM,,,Dominique
+3.38,Mero,DM,,,Dominique
+3.38,Salisbury,DM,,,Dominique
+3.38,Canefield,DM,,,Dominique
+3.39,Roseau,DM,,,Dominique
+3.39,Newtown,DM,,,Dominique
+3.40,Champagne Beach,DM,,,Dominique
+3.40,Soufrière Bay,DM,,,Dominique
+3.40,Scotts Head,DM,,,Dominique
+3.41,Calibishie,DM,,,Dominique
+3.41,Castle Bruce,DM,,,Dominique
+3.41,Rosalie,DM,,,Dominique
+4.01,Rodney Bay,LC,,,Sainte-Lucie
+4.01,IGY Rodney Bay Marina,LC,,,Sainte-Lucie
+4.01,Gros Islet,LC,,,Sainte-Lucie
+4.01,Pigeon Island,LC,,,Pigeon Island
+4.02,Castries Harbour,LC,,,Sainte-Lucie
+4.02,Vigie,LC,,,Sainte-Lucie
+4.02,Choc Bay,LC,,,Sainte-Lucie
+4.03,Marigot Bay,LC,,,Sainte-Lucie
+4.03,Marigot Bay Yacht Haven,LC,,,Sainte-Lucie
+4.04,Anse La Raye,LC,,,Sainte-Lucie
+4.04,Canaries,LC,,,Sainte-Lucie
+4.05,Anse Cochon,LC,,,Sainte-Lucie
+4.06,Soufrière Bay,LC,,,Sainte-Lucie
+4.06,Anse Chastanet,LC,,,Sainte-Lucie
+4.06,Anse Mamin,LC,,,Sainte-Lucie
+4.06,Rachette Point,LC,,,Sainte-Lucie
+4.06,Malgretoute,LC,,,Sainte-Lucie
+4.06,"Beauséjour, secteur SMMA",LC,,,Sainte-Lucie
+4.06,Hummingbird Beach,LC,,,Sainte-Lucie
+4.07,Anse des Pitons (Jalousie),LC,,,Sainte-Lucie
+4.07,Laborie Bay,LC,,,Sainte-Lucie
+4.07,Vieux Fort,LC,,,Sainte-Lucie
+4.07,Maria Islands,LC,,,Maria Islands
+4.08,Bridgetown Deep Water Harbour,BB,,,Barbade
+4.08,Careenage,BB,,,Barbade
+4.09,Carlisle Bay,BB,,,Barbade
+4.09,Pebbles Beach,BB,,,Barbade
+4.10,Port St Charles Marina,BB,,,Barbade
+4.10,Speightstown,BB,,,Barbade
+4.11,Port Ferdinand Marina,BB,,,Barbade
+4.11,Holetown,BB,,,Barbade
+4.11,Folkestone Marine Park,BB,,,Barbade
+4.11,Paynes Bay,BB,,,Barbade
+4.12,Chateaubelair,VC,,,Saint-Vincent
+4.12,Richmond Bay,VC,,,Saint-Vincent
+4.13,Cumberland Bay,VC,,,Saint-Vincent
+4.13,Petit Bordel,VC,,,Saint-Vincent
+4.13,Troumaka,VC,,,Saint-Vincent
+4.14,Wallilabou Bay,VC,,,Saint-Vincent
+4.14,Barrouallie,VC,,,Saint-Vincent
+4.15,Keartons Bay,VC,,,Saint-Vincent
+4.15,Buccament Bay,VC,,,Saint-Vincent
+4.15,Questelles,VC,,,Saint-Vincent
+4.16,Campden Park,VC,,,Saint-Vincent
+4.16,Ottley Hall Marina,VC,,,Saint-Vincent
+4.16,Kingstown Harbour,VC,,,Saint-Vincent
+4.17,Georgetown,VC,,,Saint-Vincent
+4.17,Owia,VC,,,Saint-Vincent
+4.18,Sauteurs Bay,GD,,,Grenade
+4.18,Levera Beach,GD,,,Grenade
+4.18,Grenville Harbour,GD,,,Grenade
+4.19,Gouyave Bay,GD,,,Grenade
+4.19,Victoria,GD,,,Grenade
+4.19,Halifax Harbour,GD,,,Grenade
+4.20,Molinère Bay,GD,,,Grenade
+4.20,Dragon Bay,GD,,,Grenade
+4.20,Beauséjour Bay,GD,,,Grenade
+4.20,Grand Mal Bay,GD,,,Grenade
+4.21,Grand Anse Bay,GD,,,Grenade
+4.21,Morne Rouge Bay,GD,,,Grenade
+4.21,True Blue Bay,GD,,,Grenade
+4.22,Mount Hartman Bay,GD,,,Grenade
+4.22,Secret Harbour Marina,GD,,,Grenade
+4.22,Hog Island,GD,,,Hog Island
+4.23,Woburn Bay,GD,,,Grenade
+4.23,Clarkes Court Boatyard and Marina,GD,,,Grenade
+4.23,Whisper Cove Marina,GD,,,Grenade
+4.24,Le Phare Bleu Marina,GD,,,Grenade
+4.24,Petite Calivigny Bay,GD,,,Grenade
+4.24,Calivigny Island,GD,,,Calivigny Island
+4.24,Port Egmont,GD,,,Grenade
+4.25,Saint David’s Harbour,GD,,,Grenade
+4.25,Grenada Marine,GD,,,Grenade
+4.25,La Sagesse Bay,GD,,,Grenade
+4.26,Chaguaramas Bay,TT,,,Trinidad
+4.26,CrewsInn Marina,TT,,,Trinidad
+4.26,Peake Yacht Services,TT,,,Trinidad
+4.26,Power Boats Trinidad,TT,,,Trinidad
+4.26,Coral Cove Marina,TT,,,Trinidad
+4.27,Scotland Bay,TT,,,Trinidad
+4.27,Monos Island,TT,,,Monos Island
+4.27,Huevos Island,TT,,,Huevos Island
+4.27,Chacachacare,TT,,,Chacachacare
+4.27,Gaspar Grande,TT,,,Gaspar Grande
+4.28,Port of Spain Harbour,TT,,,Trinidad
+4.28,Carenage,TT,,,Trinidad
+4.28,Maracas Bay,TT,,,Trinidad
+4.28,Las Cuevas Bay,TT,,,Trinidad
+4.28,Soldado Rock,TT,,,Soldado Rock
+4.29,Charlotteville,TT,,,Tobago
+4.29,Man O’ War Bay (Tobago),TT,,,Tobago
+4.29,Pirate’s Bay,TT,,,Tobago
+4.30,Castara Bay,TT,,,Tobago
+4.30,Englishman’s Bay,TT,,,Tobago
+4.30,Parlatuvier Bay,TT,,,Tobago
+4.30,Bloody Bay,TT,,,Tobago
+4.31,Scarborough Harbour,TT,,,Tobago
+4.31,Store Bay,TT,,,Tobago
+4.31,Pigeon Point,TT,,,Tobago
+4.31,Buccoo Bay,TT,,,Tobago
+4.31,Mount Irvine Bay,TT,,,Tobago
+4.32,Speyside,TT,,,Tobago
+4.32,Little Tobago,TT,,,Little Tobago
+4.32,Goat Island,TT,,,Goat Island
+4.32,St Giles Islands,TT,,,St Giles Islands
+4.33,Port de Barcadera,AW,,,Aruba
+4.33,Bucuti,AW,,,Aruba
+4.33,Varadero Marina and Boatyard,AW,,,Aruba
+4.34,Oranjestad Harbour,AW,,,Aruba
+4.34,Wind Creek Marina,AW,,,Aruba
+4.35,Palm Beach,AW,,,Aruba
+4.35,Eagle Beach,AW,,,Aruba
+4.35,Rodgers Beach,AW,,,Aruba
+4.35,San Nicolas,AW,,,Aruba
+4.36,"Kralendijk, bouées visiteurs",BQ,,,Bonaire
+4.36,Harbour Village Marina,BQ,,,Bonaire
+4.37,Klein Bonaire,BQ,,,Klein Bonaire
+4.37,No Name Beach,BQ,,,Klein Bonaire
+4.37,Lac Bay,BQ,,,Bonaire
+4.38,Spanish Water,CW,,,Curaçao
+4.38,Caracasbaai,CW,,,Curaçao
+4.38,Jan Thiel Bay,CW,,,Curaçao
+4.39,Willemstad,CW,,,Curaçao
+4.39,Schottegat,CW,,,Curaçao
+4.39,Curaçao Marine Zone,CW,,,Curaçao
+4.40,Piscadera Bay,CW,,,Curaçao
+4.40,Blue Bay,CW,,,Curaçao
+4.40,Santa Martha Bay,CW,,,Curaçao
+4.40,Westpunt,CW,,,Curaçao
+4.41,Fuik Bay,CW,,,Curaçao
+4.41,Klein Curaçao,CW,,,Klein Curaçao
+4.42,Margarita,VE,Nueva Esparta,,Isla Margarita
+4.42,Coche,VE,Nueva Esparta,,Coche
+4.42,Cubagua,VE,Nueva Esparta,,Cubagua
+4.43,Los Testigos,VE,,Los Testigos,
+4.43,Los Frailes,VE,,Los Frailes,
+4.43,Isla La Sola,VE,,,Isla La Sola
+4.43,Isla de Patos,VE,,,Isla de Patos
+4.44,Isla La Blanquilla,VE,,,Isla La Blanquilla
+4.44,Los Hermanos,VE,,Los Hermanos,
+4.44,Isla La Tortuga,VE,,,Isla La Tortuga
+4.44,Islas Los Tortuguillos,VE,,Los Tortuguillos,
+4.44,La Orchila,VE,,,La Orchila
+4.45,Archipiélago Los Roques,VE,,Los Roques,
+4.45,Gran Roque,VE,,Los Roques,Gran Roque
+4.45,Francisquí,VE,,Los Roques,Francisquí
+4.45,Crasquí,VE,,Los Roques,Crasquí
+4.45,Cayo de Agua,VE,,Los Roques,Cayo de Agua
+4.46,Aves de Barlovento,VE,,Las Aves,Aves de Barlovento
+4.46,Aves de Sotavento,VE,,Las Aves,Aves de Sotavento
+4.46,Isla de Aves,VE,,,Isla de Aves
+4.46,Los Monjes,VE,,Los Monjes,
+4.46,Islas Chimanas,VE,,Islas Chimanas,
+4.46,Islas Caracas,VE,,Islas Caracas,

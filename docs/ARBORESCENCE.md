@@ -1,0 +1,69 @@
+# Arborescence du site (proposition D003)
+
+## URL
+Un seul domaine, un sous-dossier par langue (code ISO 639-1 : `fr`, `en`, `es`, `it`, `de`, `nl`, `pt`… ; variante régionale seulement si le contenu diffère, ex. `pt-br`). Chaque langue a son propre chemin traduit.
+
+```
+/{lg}/                                       Home
+/{lg}/{bassin}/                              Hub bassin (Antilles, Méditerranée…)
+/{lg}/{pays}/                                Fiche pays
+/{lg}/{pays}/{zone}/                         Fiche île (ou commune, archipel, région)
+/{lg}/{pays}/{zone}/{type}/                  Hub « mouillages de Carriacou », « ports de Corse »…
+/{lg}/{pays}/{zone}/{spot}/                  Fiche spot
+```
+
+| | FR | EN | ES | IT |
+|---|---|---|---|---|
+| Pays | `/fr/grenade/` | `/en/grenada/` | `/es/granada/` | `/it/grenada/` |
+| Île | `/fr/grenade/carriacou/` | `/en/grenada/carriacou/` | `/es/granada/carriacou/` | `/it/grenada/carriacou/` |
+| Hub type | `…/carriacou/mouillages/` | `…/carriacou/anchorages/` | `…/carriacou/fondeaderos/` | `…/carriacou/ancoraggi/` |
+| Spot | `…/carriacou/tyrrel-bay/` | `…/carriacou/tyrrel-bay/` | `…/carriacou/tyrrel-bay/` | `…/carriacou/tyrrel-bay/` |
+| Commune | `/fr/france/cannes/port-pierre-canto/` | `/en/france/cannes/port-pierre-canto/` | `/es/francia/cannes/…` | `/it/francia/cannes/…` |
+
+Règles :
+- **Ce qui se traduit :** bassin, pays, zones qui ont un exonyme (Grenade/Grenada, Sainte-Lucie/Saint Lucia, Corse/Corsica), segment de type. **Ce qui ne se traduit pas :** le nom propre du spot (on cherche « Tyrrel Bay », pas sa traduction) ; il reste identique dans toutes les langues sauf exonyme établi.
+- **Slugs :** minuscules ASCII, tirets, sans accents ni mots vides. Les langues à alphabet non latin (ru, el, zh, ja, ar…) utilisent la translittération latine : liens partageables et stables.
+- **Pas de mot-clé de type dans le slug du spot :** le mot « mouillage » vit dans le titre, le H1 et le hub de type ; un spot reclassé ne change pas d'URL.
+- **Profondeur fixe :** `{zone}` = zone la plus précise (île, commune ; à défaut archipel ou région). L'archipel n'entre pas dans le chemin : il est dans le fil d'Ariane et a sa propre fiche.
+- **Unicité :** chemin unique par langue ; collision → suffixe du niveau parent (`great-guana-cay-exumas` / `great-guana-cay-abacos`). Les slugs de bassin et de pays partagent le même niveau : contrôle d'unicité à la génération.
+- **Stabilité :** aucun identifiant numérique dans l'URL ; tout ancien chemin reste en base et répond en 301 vers le chemin canonique.
+- **Saint-Martin :** une fiche par pays (`/fr/saint-martin/…`, `/fr/sint-maarten/…`), liées entre elles.
+- **Racine `/` :** page `x-default` (choix de langue, contenu en anglais). Jamais de redirection automatique selon l'IP ou la langue du navigateur (Googlebot explore depuis les États-Unis) ; au plus un bandeau « Disponible en français ».
+- **Pages vides :** une île sans mouillage ni port (146 sur 229 aujourd'hui) n'est pas indexée ; elle figure sur la fiche de l'archipel ou du pays. Un hub de type n'existe qu'à partir de 3 spots.
+
+## Home
+- Recherche (lieu, île, port) + carte plein écran avec regroupement des points.
+- Entrée par bassin : Antilles (puis Méditerranée), puis pays.
+- Spots mis en avant, dernières mises à jour, date de mise à jour des données.
+- Avertissement de navigation visible. Emplacement pub chargé en différé.
+
+## Fiche île
+- Fil d'Ariane (pays › archipel › île), carte de l'île avec ses spots.
+- Spots groupés par type : mouillages, ports/marinas, plongée.
+- L'essentiel de l'île : port d'entrée et formalités, monnaie, VHF utiles, où faire eau/carburant/courses.
+- Îles voisines de l'archipel. Liens affiliés contextuels (location de bateau, hébergement, voiture), mention « lien affilié ».
+
+## Fiche spot
+- Nom, type, fil d'Ariane, mini-carte, coordonnées avec mention « repère, pas un point d'approche ».
+- Mouillage : fond, profondeur, abri par secteur de vent, bouées/tarif, règles (parc, interdictions).
+- Port/marina : contact VHF/téléphone, tirant d'eau, places visiteurs, tarif, eau, carburant, levage.
+- À terre : courses, restaurants, location, visites.
+- Avis et photos, spots à proximité (distance PostGIS), date de dernière mise à jour.
+- Avertissement de navigation. Aucune source affichée (page Crédits globale).
+
+## SEO multilingue
+- **Une langue n'est publiée que si elle est traduite :** libellés d'interface + description de la page. Pas de page en allemand avec un corps en français ; ces pages seraient vues comme du contenu dupliqué. Une langue absente n'apparaît ni dans le `hreflang` ni dans le sitemap.
+- **`hreflang`** sur chaque page vers toutes ses versions publiées + `x-default` (version anglaise), réciproque, dans le `<head>` et dans les sitemaps.
+- **`canonical`** vers soi-même dans sa langue (jamais vers la version française).
+- **`<html lang>`**, `title` (≤ 60 car.) et `meta description` (≤ 155 car.) traduits et uniques ; modèles par type, ex. « Mouillage de Tyrrel Bay, Carriacou — fond, abri, services ».
+- **Sitemaps :** index `/sitemap.xml` → un fichier par langue et par pays, avec `lastmod` = date de mise à jour réelle des données.
+- **Données structurées :** JSON-LD `BreadcrumbList` (traduit) + `Place` avec `geo`, `address.addressCountry`, `containedInPlace` (île › pays).
+- **Liens internes :** fil d'Ariane, spots à proximité, îles voisines, hubs de type ; sélecteur de langue qui pointe vers la même page traduite, pas vers la home.
+- **Technique :** pages statiques (Astro) régénérées seulement si la donnée change (hash), URL en minuscules avec slash final, paramètres de filtre en `noindex`, Core Web Vitals mobiles (Lighthouse ≥ 90).
+- **Nouveaux pays :** la hiérarchie `zone` absorbe la Méditerranée sans changer de schéma d'URL ; ajouter une langue = ajouter des traductions, pas du code.
+
+## Impact sur le schéma (à faire après validation)
+- `zone_translations` et `place_translations` (langue, nom, description, `title`, `meta_description`).
+- `type_translations` pour les segments de hub (`mouillages`, `anchorages`…).
+- Table `url_path` (entité, langue, chemin, `canonical` booléen) : la ligne canonique sert le routage, les anciennes répondent en 301. Unicité `(langue, chemin)`.
+- `zone_attributes` pour l'encadré « l'essentiel » de la fiche île.

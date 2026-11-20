@@ -1,0 +1,100 @@
+# Antilles à la voile : d’Anguilla à la Dominique
+
+**Volume 3 sur 4. Recherche arrêtée le 20 novembre 2026.** Anguilla, Saint-Martin/Sint Maarten, Saint-Barthélemy, Saba, Saint-Eustache, Saint-Kitts-et-Nevis, Antigua-et-Barbuda, Montserrat et Dominique. Les escales de Guadeloupe, des Saintes et des autres dépendances déjà traitées ne sont pas reprises.
+
+**Lecture des prix :** **EC$ = XCD**, dollar des Caraïbes orientales : **2,70 XCD = 1 USD**. Anguilla, Saint-Kitts-et-Nevis, Antigua-et-Barbuda, Montserrat et Dominique utilisent le XCD, mais certains opérateurs facturent en USD. Saint-Martin côté français et Saint-Barth sont en **EUR** ; côté néerlandais le florin caribéen **XCG vaut 1,79 pour 1 USD** ; Saba et Statia utilisent **USD**. Prix sans mention officielle = à confirmer, pas gratuit ; **NC** = non confirmé.
+
+## Anguilla et les cays du nord
+
+Faire les formalités d’abord à **Road Bay / Sandy Ground**. Demander quel permis de navigation s’applique au-delà de la rade et vérifier séparément le droit de prendre une bouée. Dans les parcs marins, les mouillages sont **de jour seulement, de 6 h à 19 h** ; les frais de navigation peuvent être calculés par tonnage enregistré et non par longueur. La marina **Port Nimara** n’est pas intégrée comme une escale en service en novembre 2026.
+
+| Île ou escale | Amarrage, fond et prix | Eau, carburant, réparations, commerce et sorties |
+|---|---|---|
+| **Road Bay / Sandy Ground** | Ancre dans le sable dans la rade, dégager le chenal et les installations ; mauvaise option si la houle entre par l’ouest. Frais de déclaration à distinguer du permis de déplacement. | Commerces par route, restos sur la plage, location/taxi sur demande ; pas de pompe à flot ni de levage confirmé, prendre l’eau et les pleins en amont. |
+| **Crocus Bay / Little Bay** | Crocus : mouillage ou halte sur sable selon zone et permis. Little Bay : bouée du parc si disponible, **pas de nuit** ni présomption de droit d’ancre. | Falaise et snorkeling par mer calme ; aucun service nautique à Little Bay, taxi depuis une plage accessible. |
+| **Sandy Island / Prickly Pear / Dog Island / Seal Island** | Bouées de parc à Sandy Island et Prickly Pear ; Dog Island et petits îlots : pas de droit de nuit, fonds mélangés et récifs. Accès seulement en fenêtre sûre avec permis et respect des restrictions de débarquement. | Restaurants en saison seulement selon îlot, pas de services nautiques, transport par excursion. |
+| **Shoal Bay East, Rendezvous Bay, Meads Bay et Blowing Point** | Shoal Bay East : bouées de jour et récif. Baies ouest/sud : ancre seulement en zone et météo adaptées, ne pas utiliser un chenal de ferry ou une zone balisée de baignade. | Restaurants, plages et véhicules à terre, pas de portique ou quai carburant confirmé. **Sombrero** au large : îlot isolé, aucun poste yacht ou service vérifié. |
+
+## Saint-Martin / Sint Maarten
+
+Deux juridictions, deux formalités. Côté néerlandais, la **SLAC** gère pont et droits de mouillage ; l’association yachting donne des frais de clearance de **5 / 10 / 20 USD** selon tonnage, hors pont et séjour. Côté français, la même association indique généralement **5 à 15 EUR** selon point de clearance. Vérifier le pont du jour, le sens, le gabarit et le canal avec le gestionnaire ; l’heure d’un blog ne prime pas sur l’annonce du pont.
+
+| Côté et escale | Amarrage, fond et prix | Services, sortie d’eau et sorties |
+|---|---|---|
+| **Marigot, Fort Louis / Marina Royale** | Ancre dans les zones permises de la rade, sable/vase par endroits ; quai à Fort Louis et dans le lagon selon marina et accès. Rade variable par houle du nord-ouest. Marina Royale dépend du passage français ; devis. | Commerces, taxis/voiture, avitaillement et fort de Marigot ; vérifier station à flot et services yard exacts. |
+| **Baie de Grand-Case / Anse Marcel** | Grand-Case : ancre sur sable si zone autorisée et mer maniable, hors réserves/herbiers. Anse Marcel : quai de marina à réserver et chenal resserré, profondeur et disponibilité NC ici. | Restaurants et courses selon lieu, taxi/location ; pas de portique ni station carburant déduits de la place. |
+| **Tintamarre / Pinel / Petite Clef / Rocher Créole / Baie Orientale** | Réserve : vérifier carte, autorisation, usage et gabarit exact. L’autorisation administrative d’une zone de **65 bouées** n’atteste pas que toutes soient en service ou ouvertes à la nuit. Ne pas ancrer sur récif, dans les herbiers ou dans les champs interdits. | Eau/carburant inexistants sur les bouées, petit resto seulement là où ouvert. Plages et récif en excursion ; pas de chantier. |
+| **Baie Rouge / Baie Longue / autres anses des Terres Basses** | Haltes de beau temps en dehors des zones réglementées ; fonds sable/roche et ressac. Pas de bouée de nuit, prix ou amarrage à terre vérifié. | Pas de service nautique, déplacements par route depuis une marina. |
+| **Simpson Bay : rade et pont néerlandais** | Ancre en rade seulement où admise, sable/herbiers selon repérage, droits d’ancre applicables. Au pont, confirmer horaires, jauge et tarif de sortie ; la rade n’est pas le lagon. | Restaurants, courses, voitures, carbu à organiser. Ponton annexe et accès à la pompe selon installation. |
+| **Simpson Bay Lagoon : Cole Bay, Lagoon Marina, Simpson Bay Marina, Port de Plaisance** | Marinas et ancre payante dans des secteurs autorisés, chenaux et fonds variables ; faire confirmer le bon côté de la frontière, le tirant d’eau et les frais. Pas de mouillage dans la zone d’ouverture des ponts. | Excellent nœud d’accastillage, voilerie, gréement, mécanique et locations. **Island Water World** annonce un élévateur pour bateaux **jusqu’à 29 pi**, pas un portique quillard universel ; réserver un chantier adapté pour les unités plus grandes. Eau/gazole/essence à demander au quai choisi. |
+| **Philipsburg / Great Bay, Little Bay et Maho** | Great Bay : port commercial et plaisance à distinguer ; quai attribué, ne pas gêner paquebots ni navettes. Little Bay : halte autorisée selon récif et ressac. Maho n’est pas un poste de repli. | Avitaillement, locations et commerces à Philipsburg ; ravitaillement nautique et levage à chercher dans le lagon. |
+
+## Saint-Barthélemy et îlots
+
+Prévenir la **capitainerie de Gustavia sur VHF 12** pour le poste, la clearance, le tarif et les règles de la rade. Le rappel portuaire affiché le **15 novembre 2026** interdit l’ancre dans les zones équipées de bouées sauf exception et signale le danger des fronts. Il mentionne **5 nœuds**, alors que la fiche de la capitainerie sur le site de tourisme affiche **3 nœuds** : respecter la signalisation et la limite la plus basse en attendant confirmation. Taxe portuaire, parc et quai sont distincts.
+
+| Escale | Amarrage, fond et prix | Services et déplacements |
+|---|---|---|
+| **Gustavia, intérieur / rade extérieure** | Quai sur affectation, bouées et secteurs d’ancre distincts. Fond changeant, trafic, houle de nord à ouest ; demander prix **EUR** selon LOA, saison, zone et prestations. | Eau et fuel sur accord via la capitainerie et les quais, accastillage courant à organiser, levage lourd NC. Courses, location de voiture, restaurants, fort et Shell Beach. |
+| **Colombier / Pointe à Colombier et île Petit Jean** | Bouées de réserve selon zonage ; ancre uniquement si le secteur officiel et le gestionnaire l’autorisent. Sable et herbiers de tortues, houle de secteur ouest ou nord à surveiller. | Aucun plein, course ni chantier ; plage et sentier. Petit Jean n’est pas un poste de nuit vérifié. |
+| **Saint-Jean / Corossol / Anse des Cayes et Flamands** | Rades exposées différemment ; récifs, baignade et contraintes de l’aéroport à Saint-Jean. Pas de bouée ou de nuit retenue sans contrôle des limites, permissions et météo. | Plages, commerces et location selon accès routier ; pas de plein ou portique en rade confirmé. |
+| **Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets** | À Fourchue, bouées/possibilités selon zonage et gabarit ; ancre non présumée. Les autres rochers de réserve n’offrent pas un poste par simple analogie. | Autonomie complète, randonnée à Fourchue si accès autorisé et débarquement sûr. |
+
+## Saba et Saint-Eustache
+
+| Île ou escale | Amarrage, fond et prix | Eau, carburant, levage, commerces et visite |
+|---|---|---|
+| **Saba : Fort Bay, secteur d’entrée** | Se signaler au port et au parc ; espace de quai limité. La bouée **Check-In** est de courte durée et ne vaut pas nuit. Les notices divergent : ancienne page **18 m** pour les jaunes, page récente **20 m et 50 t maximum**, jusqu’à **7 jours**. Faire confirmer gabarit et affectation avant arrivée, en particulier au-delà de 18 m. | Charges parc et port distinctes, en **USD**, dernier montant à vérifier avec le bureau. Fort Bay : accès en annexe météo-dépendant. Eau, gazole/essence et chantier NC ; taxi pour The Bottom/Windwardside. |
+| **Saba : Ladder Bay / Wells Bay, côte ouest ; Green Island et Diamond Rock** | Bouées jaunes attribuées, premier arrivé ; ne pas employer les bouées de plongée rouges/blanches. Ancre uniquement dans un secteur officiellement ouvert et sur sable, jamais par défaut sur relief rocheux. Les rochers ne sont pas des postes autonomes. | Aucun avitaillement. Randonnée **Mount Scenery** via la terre ; débarquer uniquement si permis et praticable, pas par défaut à Ladder Bay. |
+| **Saint-Eustache : Oranje Bay / Gallows Bay, Oranjestad** | Rade et zones Marine Park : ancre/amarre seulement où le parc et le port l’autorisent, activités commerciales à dégager. **10 USD/nuit, plafond 30 USD/semaine** publié par STENAPA ; vérifier nature et limite du poste. Houle d’ouest et tenue à contrôler. | Courses, taxi/voiture et visite du **Quill** et du fort à terre. Pas de plein yacht ni de chantier confirmé ; ne pas compter sur les installations industrielles. |
+| **Saint-Eustache : Tumble Down Dick Bay, White Wall et côtes du parc** | Zones exposées ou protégées ; plongée avec opérateur, pas de mouillage de nuit vérifié. Ne pas prendre une bouée de plongée pour une bouée de yacht. | Autonomie, aucune prestation nautique sur ces secteurs. |
+
+## Saint-Kitts-et-Nevis
+
+Confirmer le guichet, les heures et les éventuelles formalités entre les deux ports avant le mouvement. À Nevis, NASPA attribue les bouées de la côte ouest, réparties entre classes **≤35, 36–60 et 61–90 pi** avec limites de tonnage ; au-delà, ancrage en zone désignée. Tarifs actuels non affichés sur la page consultée, à demander en XCD ou USD.
+
+| Île ou escale | Amarrage, fond et prix | Services et visite |
+|---|---|---|
+| **Saint-Kitts : Basseterre / Port Zante** | Quai à la marina sur accord ; ne pas s’annoncer à un poste de paquebot par défaut. Rade et fonds selon secteur, tarif NC. | Courses, taxis et location ; eau/fuel sur confirmation du quai. Accastillage et levage à demander séparément ; ville et Brimstone Hill par la route. |
+| **Saint-Kitts : South Friars, Frigate, White House / Shitten Bay** | Haltes de beau temps sur sable identifié, congestion, bouées non garanties, houle et fond récifal en bordure. Pas de prix ou de poste de nuit garanti. | Plages, restos selon baie, voiture à Saint-Kitts ; pas de plein ou chantier présumés. |
+| **Saint-Kitts : Christophe Harbour / Banana Bay / Cockleshell** | Christophe Harbour : marina à quai, réserver selon gabarit et devise. Banana Bay/Cockleshell : ancre seulement hors zones baignade et si mer et courant du Narrows le permettent. | Eau, essence/gazole et devis avant d’approcher ; restaurants et transfert par route, pas de portique certifié ici. |
+| **Nevis : Charlestown / Pinney’s, Oualie Beach et côte ouest** | Bouées NASPA, appeler **VHF 16**, prendre la classe attribuée. Séparer bouées vertes/de baignade selon signalisation locale et bouées yacht ; houle et annexe à vérifier. Plus de 90 pi : zone d’ancre selon port. | Charlestown pour achats, taxis, véhicules, musées et sources chaudes ; eau et carburant à organiser à terre, pas de chantier lourd. Oualie et Pinney’s pour plage. |
+
+## Antigua-et-Barbuda, Redonda
+
+Vérifier le port d’entrée dans la liste de l’**ABYMA** : **English Harbour, Jolly Harbour, St John’s ou autre poste listé et ouvert** selon trajet et agent. À Barbuda ne pas approcher en se fiant à un tracé antérieur aux changements du cordon littoral. Autorisation d’ancre, accès en annexe et possibilité de passer la lagune sont des questions séparées.
+
+| Île ou escale | Amarrage, fond et prix | Approvisionnement, chantier, déplacements et visite |
+|---|---|---|
+| **Antigua : English Harbour / Nelson’s Dockyard / Freeman Bay** | Quai affecté (parfois arrière au quai avec amarre/ligne d’avant), ancre dans secteurs autorisés de la baie, sable/vase selon lieu. Tarifs de parc, quai et chantier distincts. | Eau, fuel au bon quai, pièces et réparations ; **Antigua Slipway**, demander rail, largeur et créneau. Courses, taxis et voitures ; Dockyard et Shirley Heights. |
+| **Antigua : Falmouth Harbour / Antigua Yacht Club / Falmouth Marina** | Marinas et ancre autorisée selon zones ; fonds variables de sable/vase/herbiers. Devis par quai, largeur et durée, ne pas présumer les prix d’English Harbour. | Accastillage, gréement, voilerie, eau et carburant à organiser ; achats et location de voiture dans le secteur. Chantier sur contrat distinct. |
+| **Antigua : Jolly Harbour, Five Islands, Deep Bay et Hermitage Bay** | Jolly : quai et bouées de court séjour, devis. Anses extérieures : sable ou fonds mixtes, éviter corail et passe ; Deep Bay sensible à la houle d’ouest. Conditions d’entrée à Jolly à vérifier. | **Jolly : eau, gazole, essence, propane, portiques annoncés jusqu’à 75 t, largeur catamaran jusqu’à 34 pi selon installation**. Courses, voiture, restauration et plages ; vérifier la disponibilité réelle. |
+| **Antigua : St John’s / Heritage Quay, Dickenson Bay et Runaway Bay** | St John’s : port actif, pas de quai croisière sans instruction. Dickenson/Runaway : ancre sous le vent si sable libre et réglementation compatible ; houle de nord à ouest pénalisante. | Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée. |
+| **Antigua : Carlisle Bay, Curtain Bluff, Morris Bay et Cades Reef** | Haltes de beau temps, sable discontinu entre récifs et herbiers ; bateau et annexe à garder hors zones de natation. Cades Reef : pas d’ancre sur corail ni de nuit supposée. | Restaurants selon accès, autonomie sinon ; snorkeling selon mer. Pas de chantier, eau ou carburant assuré. |
+| **Antigua : North Sound / Jumby Bay–Long Island / Great Bird, Green et Nonsuch Bay** | Bancs de récif et zones de conservation ; plats sableux discontinus. Les passages est/nord exigent lumière et lecture de l’eau ; pas de boucle raccourcie pour grand tirant d’eau. Bouées/accès de jour à vérifier. | Aux îlots, autonomie ; restaurants/transport sur arrangement, pas de portique ni plein. Birding, snorkeling et plages si débarquement permis. |
+| **Barbuda : Low Bay / Cocoa Point, Pink Sand Beach / Codrington** | Ancre sur le **sable** selon mer ; certaines sections sont roulières malgré la tenue. Ni le bord du cordon ni le chenal de lagune ne sont stables : organiser une navette locale plutôt que remonter la lagune en voilier. Aucun tarif national de nuit déduit d’un avis. | Pas de plein ni chantier vérifiés sur Low Bay ; courses limitées, taxi/voiture avec contact local. Sanctuaire des frégates en embarcation guidée autorisée. |
+| **Barbuda : Palmetto Point, Gravenor Bay / Spanish Point et Two Foot Bay** | Dunes, récif et fonds sable/corail variables ; aucune place de nuit garantie. Baie sud/est seulement si bonne lumière, carte et fenêtre adaptées, ne pas entrer vers une plage en pensant pouvoir tourner. | Pas de station nautique vérifiée. Deux Foot Bay, grottes et plages à visiter par la route ou avec guide. |
+| **Redonda et rochers isolés** | Falaises et réserve, aucun poste de nuit, débarquement ou service de plaisance confirmé. À traiter comme repère au large, pas comme repli. | Aucune prestation. |
+
+## Montserrat
+
+**Little Bay est l’unique port d’entrée officiel.** Préavis SailClear **24 h**, appeler **VHF 16** ; douanes en principe lundi–vendredi **8 h–16 h**, supplément hors horaires. En journée de semaine, le tourisme affiche **50 XCD (~19 USD)** d’arrivée pour <20 GRT ou **100 XCD (~37 USD)** pour >20 GRT, **10 XCD (~4 USD)** de clearance port et **13,50 XCD (~5 USD)** par passager manifesté. Ce ne sont pas des prix par nuit ; vérifier la tranche à 20 GRT exact et les heures supplémentaires.
+
+| Escale | Amarrage, fond et prix | Services et visite |
+|---|---|---|
+| **Little Bay** | Ancre hors récifs cartographiés, attention aux houles de nord et au quai des navettes. Pas de marina visiteurs en service confirmée ; le **17 novembre 2026**, la presse locale signalait toujours l’absence de postes de marina pour le rallye. | Annexe au quai autorisé ; restauration et commerces limités, voiture/taxi vers Brades. Demander eau et carburant à terre, pas de levage. |
+| **Rendezvous Bay / Carr’s Bay** | Après clearance, haltes selon houle et carte, hors récifs. Rendezvous est accessible en bateau ou par une randonnée soutenue, pas un port de clearance. | Pas de plein, atelier ou provisions garantis dans les anses. Plage et promenade selon débarquement. |
+| **Plymouth / sud et zones volcaniques** | **Pas d’escale** dans les secteurs exclus. L’observatoire indique **zone V fermée** et zones maritimes **E et W en transit sans arrêt, seulement entre lever et coucher du soleil** ; consulter la carte et l’état du jour. | Visites terrestres uniquement dans le cadre ouvert et autorisé. Ni carburant, ni abri à prévoir au sud sur la base d’un ancien guide. |
+
+## Dominique
+
+Confirmer aux douanes le port de clearance et les modalités SailClear. **Portsmouth et Roseau** sont les points logistiques principaux ; la marina en projet à Portsmouth ne compte pas comme une infrastructure ouverte. Les bouées de PAYS ne donnent pas accès aux réserves du sud, qui ont leurs propres règles.
+
+| Escale | Amarrage, fond et prix | Services, déplacements et visite |
+|---|---|---|
+| **Portsmouth / Prince Rupert Bay / Cabrits** | Bouées **PAYS** et éventuellement ancre là où elle est permise, fond de sable/vase selon emplacement, évitement à surveiller. PAYS joignable **VHF 16**, tarif de nuit à confirmer en XCD ou USD. | Douches/Wi-Fi annoncés par PAYS, ne pas les confondre avec un plein d’eau. Marché, voiture, Indian River et Fort Shirley ; eau/gazole/essence sur arrangement, aucun portique lourd confirmé. |
+| **Toucari, Douglas Bay et nord Caraïbe** | Haltes selon houle, sable et fonds mixtes ; vérifier limites marines et éviter les promontoires récifaux. Bouée de nuit ou quai non vérifiés. | Restaurants et plages selon village, pas de carburant ou chantier ; se ravitailler à Portsmouth. |
+| **Mero / Salisbury / Canefield** | Anses ouvertes côté Caraïbe, plages à dégager et fonds qui plongent ; pas de poste de nuit garanti. Canefield n’est pas une marina sous prétexte qu’il y a un aéroport. | Services à terre modestes : taxi et petites courses selon le bourg, pas de plein ni levage vérifiés. |
+| **Roseau / Newtown** | Bouées et secteurs décrits par Dominica Marine Center ; fond qui tombe vite, pas de nuit présumée dans la rade de fret. Pas de tarif actuel confirmé. | Courses, marchés, louer une voiture, eau et carburant via prestataire sur confirmation. Travaux légers à organiser ; Trafalgar Falls et jardins à terre. |
+| **Champagne / Soufrière / Scotts Head** | **Réserve du sud : pas d’ancre**, prendre un amarrage autorisé selon règlement ; plongée, baignade et tombants, attention aux mer/courant du cap. | Pas de plein, chantier ou accastillage à compter. Sources chaudes et snorkeling avec opérateur, achats à Roseau en amont. |
+| **Côte atlantique : Calibishie, Castle Bruce, Rosalie et petits îlots** | Plates-formes, récifs et houle atlantique ; aucune escale de nuit ou de levage vérifiée à retenir. Visites plutôt par la route. | Villages, randonnées et plages avec accès terrestre ; autonomie complète en mer. |
