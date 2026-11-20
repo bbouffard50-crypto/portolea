@@ -1,0 +1,30 @@
+<!-- @dsCard group="Lieux" height=180 -->
+<div class="n-scope" style="padding:16px">
+  <div style="max-width:420px"><div class="n-rose">
+    <svg id="rose" viewBox="0 0 132 132" role="img" aria-label="Abrité des vents de nord à sud-est, exposé du sud au nord-ouest" data-abrite="N NE E SE"></svg>
+    <div class="n-rose__legende">
+      <div><strong>Abrité des alizés</strong>Vents de N à SE</div>
+      <div><span class="n-rose__cle n-rose__cle--abrite"></span>Abrité&nbsp;&nbsp; <span class="n-rose__cle"></span>Exposé</div>
+      <div class="n-doux">Houle possible par vent de SO à NO.</div>
+    </div>
+  </div></div>
+</div>
+<script>
+(function () {
+  var svg = document.getElementById('rose');
+  var abri = svg.dataset.abrite.split(' ');
+  var noms = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], C = 66, R = 50, r = 18, ns = 'http://www.w3.org/2000/svg';
+  function pt(rayon, deg) { var a = (deg - 90) * Math.PI / 180; return (C + rayon * Math.cos(a)).toFixed(2) + ' ' + (C + rayon * Math.sin(a)).toFixed(2); }
+  noms.forEach(function (n, i) {
+    var a0 = i * 45 - 22.5, a1 = a0 + 45, p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', 'M' + pt(r, a0) + ' L' + pt(R, a0) + ' A' + R + ' ' + R + ' 0 0 1 ' + pt(R, a1) + ' L' + pt(r, a1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pt(r, a0) + 'Z');
+    p.setAttribute('class', 'n-rose__secteur' + (abri.indexOf(n) >= 0 ? ' n-rose__secteur--abrite' : ''));
+    svg.appendChild(p);
+  });
+  [['N', 0], ['E', 90], ['S', 180], ['O', 270]].forEach(function (c) {
+    var t = document.createElementNS(ns, 'text'), xy = pt(60, c[1]).split(' ');
+    t.setAttribute('x', xy[0]); t.setAttribute('y', xy[1]); t.setAttribute('class', 'n-rose__cardinal'); t.textContent = c[0];
+    svg.appendChild(t);
+  });
+})();
+</script>

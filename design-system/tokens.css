@@ -1,0 +1,119 @@
+/* Nootic — generated from tokens.json */
+:root, [data-theme="light"] {
+  --fond: #f5f8fa;
+  --surface: #ffffff;
+  --surface-creux: #e8eff3;
+  --trait: #cfdae0;
+  --trait-fort: #647c8a;
+  --encre: #0d2331;
+  --encre-douce: #486070;
+  --large: #0a5b7c;
+  --large-fonce: #07465f;
+  --sur-large: #ffffff;
+  --haut-fond: #d8eaf2;
+  --sable: #f1e7c9;
+  --lagon: #0a7872;
+  --reglement: #9e2168;
+  --reglement-fond: #f8e4ef;
+  --succes: var(--lagon);
+  --succes-fond: #dcf1ee;
+  --alerte: #7d5200;
+  --alerte-fond: #fbefcf;
+  --danger: #b0261c;
+  --danger-fond: #fbe3e0;
+  --sur-danger: #ffffff;
+  --note: #a86c00;
+  --focus: var(--encre);
+  --ombre-1: 0 1px 2px rgba(13, 35, 49, 0.10), 0 2px 8px rgba(13, 35, 49, 0.08);
+  --ombre-2: 0 -2px 6px rgba(13, 35, 49, 0.06), 0 -8px 28px rgba(13, 35, 49, 0.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+  --fond: #0a161d;
+  --surface: #11222c;
+  --surface-creux: #18303d;
+  --trait: #284252;
+  --trait-fort: #7d99a8;
+  --encre: #e9f1f5;
+  --encre-douce: #a5bac6;
+  --large: #62c3e3;
+  --large-fonce: #8fd6ee;
+  --sur-large: #06212d;
+  --haut-fond: #153a4b;
+  --sable: #3b3625;
+  --lagon: #56d0c4;
+  --reglement: #f193c4;
+  --reglement-fond: #3d1a2e;
+  --succes: var(--lagon);
+  --succes-fond: #10332f;
+  --alerte: #f0c35a;
+  --alerte-fond: #3a2f10;
+  --danger: #ff9d92;
+  --danger-fond: #401a16;
+  --sur-danger: #3a0f0b;
+  --note: #f0c35a;
+  --focus: var(--encre);
+  --ombre-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --ombre-2: 0 -2px 6px rgba(0, 0, 0, 0.5), 0 -8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+}
+[data-theme="dark"] {
+  --fond: #0a161d;
+  --surface: #11222c;
+  --surface-creux: #18303d;
+  --trait: #284252;
+  --trait-fort: #7d99a8;
+  --encre: #e9f1f5;
+  --encre-douce: #a5bac6;
+  --large: #62c3e3;
+  --large-fonce: #8fd6ee;
+  --sur-large: #06212d;
+  --haut-fond: #153a4b;
+  --sable: #3b3625;
+  --lagon: #56d0c4;
+  --reglement: #f193c4;
+  --reglement-fond: #3d1a2e;
+  --succes: var(--lagon);
+  --succes-fond: #10332f;
+  --alerte: #f0c35a;
+  --alerte-fond: #3a2f10;
+  --danger: #ff9d92;
+  --danger-fond: #401a16;
+  --sur-danger: #3a0f0b;
+  --note: #f0c35a;
+  --focus: var(--encre);
+  --ombre-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --ombre-2: 0 -2px 6px rgba(0, 0, 0, 0.5), 0 -8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+:root {
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-5: 24px;
+  --espace-6: 32px;
+  --espace-7: 48px;
+  --espace-8: 64px;
+  --rayon-s: 6px;
+  --rayon-m: 10px;
+  --rayon-l: 16px;
+  --rayon-pilule: 999px;
+  --cible-tactile: 48px;
+  --mesure: 65ch;
+  --largeur-page: 1120px;
+  --font-display: "Commissioner", "Source Sans 3", system-ui, sans-serif;
+  --font-texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.t-display { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 650; letter-spacing: -0.01em }
+.t-h1 { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 650; letter-spacing: -0.01em }
+.t-h2 { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 600 }
+.t-h3 { font-family: var(--font-display); font-size: 19px; line-height: 26px; font-weight: 600 }
+.t-lead { font-family: var(--font-texte); font-size: 18px; line-height: 28px; font-weight: 400 }
+.t-corps { font-family: var(--font-texte); font-size: 16px; line-height: 24px; font-weight: 400 }
+.t-petit { font-family: var(--font-texte); font-size: 14px; line-height: 20px; font-weight: 400 }
+.t-etiquette { font-family: var(--font-texte); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em }
+.t-donnee { font-family: var(--font-texte); font-size: 16px; line-height: 22px; font-weight: 600 }
+.t-hydro { font-family: var(--font-texte); font-size: 16px; line-height: 22px; font-weight: 400; font-style: italic }

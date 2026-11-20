@@ -1,0 +1,869 @@
+{
+  "bibliotheque": "lucide@0.469.0",
+  "familles": [
+    {
+      "cle": "mouillage",
+      "nom": "Mouillages",
+      "classe": "",
+      "forme": "Rond bleu",
+      "sens": "Là où le bateau passe la nuit sur son ancre ou sur une bouée.",
+      "types": [
+        {
+          "cle": "mouillage",
+          "nom": "Mouillage",
+          "icone": "anchor"
+        },
+        {
+          "cle": "bouees",
+          "nom": "Champ de bouées",
+          "icone": "circle-dot"
+        },
+        {
+          "cle": "halte-jour",
+          "nom": "Halte de jour",
+          "icone": "sun"
+        }
+      ]
+    },
+    {
+      "cle": "port",
+      "nom": "Ports",
+      "classe": "n-marqueur--port",
+      "forme": "Carré sombre",
+      "sens": "Là où le bateau est à quai, et ce qui se fait au quai.",
+      "types": [
+        {
+          "cle": "marina",
+          "nom": "Marina",
+          "icone": "sailboat"
+        },
+        {
+          "cle": "port",
+          "nom": "Port, quai",
+          "icone": "ship"
+        },
+        {
+          "cle": "carburant",
+          "nom": "Carburant à quai",
+          "icone": "fuel"
+        },
+        {
+          "cle": "chantier",
+          "nom": "Chantier, levage",
+          "icone": "hammer"
+        },
+        {
+          "cle": "formalites",
+          "nom": "Port d’entrée, formalités",
+          "icone": "stamp"
+        }
+      ]
+    },
+    {
+      "cle": "mer",
+      "nom": "Mer et plongée",
+      "classe": "n-marqueur--plongee",
+      "forme": "Losange vert d’eau",
+      "sens": "Ce qu’on vient voir ou faire dans l’eau.",
+      "types": [
+        {
+          "cle": "plongee",
+          "nom": "Site de plongée",
+          "icone": "waves"
+        },
+        {
+          "cle": "snorkeling",
+          "nom": "Snorkeling",
+          "icone": "fish"
+        },
+        {
+          "cle": "club-plongee",
+          "nom": "Club de plongée",
+          "icone": "flag"
+        },
+        {
+          "cle": "plage",
+          "nom": "Plage",
+          "icone": "tree-palm"
+        },
+        {
+          "cle": "faune",
+          "nom": "Tortues, faune marine",
+          "icone": "turtle"
+        },
+        {
+          "cle": "glisse",
+          "nom": "Kite, planche",
+          "icone": "wind"
+        }
+      ]
+    },
+    {
+      "cle": "service",
+      "nom": "Services à terre",
+      "classe": "n-marqueur--service",
+      "forme": "Disque blanc",
+      "sens": "Ce dont l’équipage a besoin une fois l’annexe au ponton.",
+      "types": [
+        {
+          "cle": "restaurant",
+          "nom": "Restaurant",
+          "icone": "utensils"
+        },
+        {
+          "cle": "bar",
+          "nom": "Bar",
+          "icone": "martini"
+        },
+        {
+          "cle": "cafe",
+          "nom": "Café",
+          "icone": "coffee"
+        },
+        {
+          "cle": "courses",
+          "nom": "Supermarché, épicerie",
+          "icone": "shopping-cart"
+        },
+        {
+          "cle": "marche",
+          "nom": "Marché",
+          "icone": "shopping-basket"
+        },
+        {
+          "cle": "boulangerie",
+          "nom": "Boulangerie",
+          "icone": "croissant"
+        },
+        {
+          "cle": "eau",
+          "nom": "Eau potable",
+          "icone": "droplets"
+        },
+        {
+          "cle": "gaz",
+          "nom": "Gaz",
+          "icone": "flame"
+        },
+        {
+          "cle": "glace",
+          "nom": "Glace",
+          "icone": "snowflake"
+        },
+        {
+          "cle": "laverie",
+          "nom": "Laverie",
+          "icone": "washing-machine"
+        },
+        {
+          "cle": "douches",
+          "nom": "Douches",
+          "icone": "shower-head"
+        },
+        {
+          "cle": "dechets",
+          "nom": "Déchets",
+          "icone": "trash-2"
+        },
+        {
+          "cle": "accastillage",
+          "nom": "Accastillage",
+          "icone": "ship-wheel"
+        },
+        {
+          "cle": "mecanique",
+          "nom": "Mécanique, électricité",
+          "icone": "wrench"
+        },
+        {
+          "cle": "voilerie",
+          "nom": "Voilerie, sellerie",
+          "icone": "scissors"
+        },
+        {
+          "cle": "banque",
+          "nom": "Distributeur, banque",
+          "icone": "banknote"
+        },
+        {
+          "cle": "sante",
+          "nom": "Médecin, pharmacie",
+          "icone": "cross"
+        },
+        {
+          "cle": "wifi",
+          "nom": "Wi-Fi",
+          "icone": "wifi"
+        },
+        {
+          "cle": "hebergement",
+          "nom": "Hébergement",
+          "icone": "bed"
+        },
+        {
+          "cle": "voiture",
+          "nom": "Location de voiture",
+          "icone": "car"
+        },
+        {
+          "cle": "taxi",
+          "nom": "Taxi",
+          "icone": "car-taxi-front"
+        },
+        {
+          "cle": "bus",
+          "nom": "Bus",
+          "icone": "bus"
+        },
+        {
+          "cle": "ferry",
+          "nom": "Navette, ferry",
+          "icone": "ship"
+        },
+        {
+          "cle": "aeroport",
+          "nom": "Aéroport",
+          "icone": "plane"
+        }
+      ]
+    },
+    {
+      "cle": "decouverte",
+      "nom": "Découverte",
+      "classe": "n-marqueur--decouverte",
+      "forme": "Disque sable",
+      "sens": "Ce qui vaut une sortie à terre ou une journée d’excursion.",
+      "types": [
+        {
+          "cle": "excursion",
+          "nom": "Excursion",
+          "icone": "ticket"
+        },
+        {
+          "cle": "randonnee",
+          "nom": "Randonnée",
+          "icone": "footprints"
+        },
+        {
+          "cle": "point-de-vue",
+          "nom": "Point de vue",
+          "icone": "binoculars"
+        },
+        {
+          "cle": "sommet",
+          "nom": "Sommet, volcan",
+          "icone": "mountain"
+        },
+        {
+          "cle": "nature",
+          "nom": "Forêt, jardin, cascade",
+          "icone": "trees"
+        },
+        {
+          "cle": "oiseaux",
+          "nom": "Observation des oiseaux",
+          "icone": "bird"
+        },
+        {
+          "cle": "fort",
+          "nom": "Fort, site historique",
+          "icone": "castle"
+        },
+        {
+          "cle": "musee",
+          "nom": "Musée",
+          "icone": "landmark"
+        },
+        {
+          "cle": "village",
+          "nom": "Village",
+          "icone": "church"
+        },
+        {
+          "cle": "distillerie",
+          "nom": "Distillerie, domaine",
+          "icone": "wine"
+        },
+        {
+          "cle": "photo",
+          "nom": "Lieu à photographier",
+          "icone": "camera"
+        }
+      ]
+    },
+    {
+      "cle": "regle",
+      "nom": "Règles et dangers",
+      "classe": "n-marqueur--regle",
+      "forme": "Disque cerclé de magenta",
+      "sens": "Ce qu’il faut savoir avant d’approcher, comme les mentions magenta d’une carte marine.",
+      "types": [
+        {
+          "cle": "parc",
+          "nom": "Parc marin, réserve",
+          "icone": "shield"
+        },
+        {
+          "cle": "interdit",
+          "nom": "Mouillage interdit",
+          "icone": "ban"
+        },
+        {
+          "cle": "reglemente",
+          "nom": "Zone réglementée",
+          "icone": "octagon-alert"
+        },
+        {
+          "cle": "danger",
+          "nom": "Danger : récif, épave",
+          "icone": "triangle-alert"
+        },
+        {
+          "cle": "surete",
+          "nom": "Sûreté signalée",
+          "icone": "siren"
+        }
+      ]
+    }
+  ],
+  "donnees": [
+    {
+      "cle": "profondeur",
+      "nom": "Profondeur",
+      "icone": "arrow-down-to-line"
+    },
+    {
+      "cle": "fond",
+      "nom": "Nature du fond",
+      "icone": "layers"
+    },
+    {
+      "cle": "tenue",
+      "nom": "Tenue",
+      "icone": "anchor"
+    },
+    {
+      "cle": "abri",
+      "nom": "Abri du vent",
+      "icone": "wind"
+    },
+    {
+      "cle": "houle",
+      "nom": "Houle",
+      "icone": "waves"
+    },
+    {
+      "cle": "tirant-eau",
+      "nom": "Tirant d’eau",
+      "icone": "ruler"
+    },
+    {
+      "cle": "tarif",
+      "nom": "Tarif",
+      "icone": "coins"
+    },
+    {
+      "cle": "vhf",
+      "nom": "Canal VHF",
+      "icone": "radio"
+    },
+    {
+      "cle": "telephone",
+      "nom": "Téléphone",
+      "icone": "phone"
+    },
+    {
+      "cle": "electricite",
+      "nom": "Électricité au quai",
+      "icone": "plug"
+    },
+    {
+      "cle": "note",
+      "nom": "Note des membres",
+      "icone": "star"
+    },
+    {
+      "cle": "passage",
+      "nom": "Date de passage",
+      "icone": "calendar"
+    },
+    {
+      "cle": "mise-a-jour",
+      "nom": "Dernière mise à jour",
+      "icone": "clock"
+    },
+    {
+      "cle": "position",
+      "nom": "Coordonnées",
+      "icone": "locate-fixed"
+    }
+  ],
+  "interface": [
+    {
+      "nom": "Navigation",
+      "sens": "Se déplacer dans le site.",
+      "icones": [
+        {
+          "nom": "Accueil",
+          "icone": "house"
+        },
+        {
+          "nom": "Carte",
+          "icone": "map"
+        },
+        {
+          "nom": "Recherche",
+          "icone": "search"
+        },
+        {
+          "nom": "Itinéraires",
+          "icone": "route"
+        },
+        {
+          "nom": "Compte",
+          "icone": "user"
+        },
+        {
+          "nom": "Menu",
+          "icone": "menu"
+        },
+        {
+          "nom": "Retour",
+          "icone": "arrow-left"
+        },
+        {
+          "nom": "Fermer",
+          "icone": "x"
+        },
+        {
+          "nom": "Ouvrir",
+          "icone": "chevron-right"
+        },
+        {
+          "nom": "Déplier",
+          "icone": "chevron-down"
+        },
+        {
+          "nom": "Plus d’options",
+          "icone": "ellipsis"
+        },
+        {
+          "nom": "Langue",
+          "icone": "globe"
+        },
+        {
+          "nom": "Lien externe",
+          "icone": "external-link"
+        },
+        {
+          "nom": "Aide",
+          "icone": "circle-help"
+        }
+      ]
+    },
+    {
+      "nom": "Compte et connexion",
+      "sens": "Espace membre.",
+      "icones": [
+        {
+          "nom": "Se connecter",
+          "icone": "log-in"
+        },
+        {
+          "nom": "Se déconnecter",
+          "icone": "log-out"
+        },
+        {
+          "nom": "Créer un compte",
+          "icone": "user-plus"
+        },
+        {
+          "nom": "Mon profil",
+          "icone": "circle-user"
+        },
+        {
+          "nom": "E-mail",
+          "icone": "mail"
+        },
+        {
+          "nom": "Mot de passe",
+          "icone": "key-round"
+        },
+        {
+          "nom": "Afficher le mot de passe",
+          "icone": "eye"
+        },
+        {
+          "nom": "Masquer le mot de passe",
+          "icone": "eye-off"
+        },
+        {
+          "nom": "Double authentification",
+          "icone": "shield-check"
+        },
+        {
+          "nom": "Réglages",
+          "icone": "settings"
+        },
+        {
+          "nom": "Notifications",
+          "icone": "bell"
+        },
+        {
+          "nom": "Mon bateau",
+          "icone": "sailboat"
+        },
+        {
+          "nom": "Thème jour",
+          "icone": "sun"
+        },
+        {
+          "nom": "Thème nuit",
+          "icone": "moon"
+        },
+        {
+          "nom": "Exporter mes données",
+          "icone": "download"
+        },
+        {
+          "nom": "Supprimer mon compte",
+          "icone": "trash-2"
+        }
+      ]
+    },
+    {
+      "nom": "Actions",
+      "sens": "Agir sur un lieu ou une liste.",
+      "icones": [
+        {
+          "nom": "Enregistrer un lieu",
+          "icone": "bookmark"
+        },
+        {
+          "nom": "Partager",
+          "icone": "share-2"
+        },
+        {
+          "nom": "Copier",
+          "icone": "copy"
+        },
+        {
+          "nom": "Y aller",
+          "icone": "navigation"
+        },
+        {
+          "nom": "Filtres",
+          "icone": "sliders-horizontal"
+        },
+        {
+          "nom": "Trier",
+          "icone": "arrow-up-down"
+        },
+        {
+          "nom": "Vue liste",
+          "icone": "list"
+        },
+        {
+          "nom": "Ajouter",
+          "icone": "plus"
+        },
+        {
+          "nom": "Modifier",
+          "icone": "pencil"
+        },
+        {
+          "nom": "Valider",
+          "icone": "check"
+        },
+        {
+          "nom": "Annuler",
+          "icone": "rotate-ccw"
+        },
+        {
+          "nom": "Actualiser",
+          "icone": "refresh-cw"
+        }
+      ]
+    },
+    {
+      "nom": "Contribuer",
+      "sens": "Ce que les membres apportent.",
+      "icones": [
+        {
+          "nom": "Suggérer un lieu",
+          "icone": "map-pin-plus"
+        },
+        {
+          "nom": "Donner un avis",
+          "icone": "pen-line"
+        },
+        {
+          "nom": "Commenter",
+          "icone": "message-circle"
+        },
+        {
+          "nom": "Ajouter une photo",
+          "icone": "camera"
+        },
+        {
+          "nom": "Photos",
+          "icone": "image"
+        },
+        {
+          "nom": "Note",
+          "icone": "star"
+        },
+        {
+          "nom": "Avis utile",
+          "icone": "thumbs-up"
+        },
+        {
+          "nom": "Signaler",
+          "icone": "flag"
+        },
+        {
+          "nom": "Envoyer",
+          "icone": "send"
+        },
+        {
+          "nom": "Mes contributions",
+          "icone": "history"
+        },
+        {
+          "nom": "Contributeur de confiance",
+          "icone": "badge-check"
+        }
+      ]
+    },
+    {
+      "nom": "Carte",
+      "sens": "Boutons posés sur la carte.",
+      "icones": [
+        {
+          "nom": "Me localiser",
+          "icone": "locate-fixed"
+        },
+        {
+          "nom": "Fonds de carte",
+          "icone": "layers"
+        },
+        {
+          "nom": "Vue satellite",
+          "icone": "satellite"
+        },
+        {
+          "nom": "Zoom avant",
+          "icone": "plus"
+        },
+        {
+          "nom": "Zoom arrière",
+          "icone": "minus"
+        },
+        {
+          "nom": "Nord",
+          "icone": "compass"
+        },
+        {
+          "nom": "Mesurer",
+          "icone": "ruler"
+        },
+        {
+          "nom": "Plein écran",
+          "icone": "maximize"
+        }
+      ]
+    },
+    {
+      "nom": "Itinéraires",
+      "sens": "Préparer une croisière ou garder un souvenir.",
+      "icones": [
+        {
+          "nom": "Itinéraire",
+          "icone": "route"
+        },
+        {
+          "nom": "Étape",
+          "icone": "map-pinned"
+        },
+        {
+          "nom": "Dates",
+          "icone": "calendar"
+        },
+        {
+          "nom": "Distance",
+          "icone": "milestone"
+        },
+        {
+          "nom": "Journal de bord",
+          "icone": "book-open"
+        },
+        {
+          "nom": "Importer une trace GPX",
+          "icone": "file-up"
+        },
+        {
+          "nom": "Exporter en GPX",
+          "icone": "file-down"
+        },
+        {
+          "nom": "Réordonner",
+          "icone": "grip-vertical"
+        },
+        {
+          "nom": "Privé",
+          "icone": "lock"
+        },
+        {
+          "nom": "Lien partagé",
+          "icone": "link"
+        },
+        {
+          "nom": "Public",
+          "icone": "globe"
+        }
+      ]
+    },
+    {
+      "nom": "Hors ligne et synchronisation",
+      "sens": "État du réseau et des données.",
+      "icones": [
+        {
+          "nom": "Hors ligne",
+          "icone": "wifi-off"
+        },
+        {
+          "nom": "Télécharger une zone",
+          "icone": "download"
+        },
+        {
+          "nom": "Sur l’appareil",
+          "icone": "smartphone"
+        },
+        {
+          "nom": "Envoi en attente",
+          "icone": "clock"
+        },
+        {
+          "nom": "Synchroniser",
+          "icone": "refresh-cw"
+        },
+        {
+          "nom": "Synchronisé",
+          "icone": "circle-check"
+        },
+        {
+          "nom": "Stockage",
+          "icone": "hard-drive"
+        }
+      ]
+    },
+    {
+      "nom": "États et messages",
+      "sens": "Toujours avec un mot.",
+      "icones": [
+        {
+          "nom": "Information",
+          "icone": "info"
+        },
+        {
+          "nom": "Réussi",
+          "icone": "circle-check"
+        },
+        {
+          "nom": "Attention",
+          "icone": "triangle-alert"
+        },
+        {
+          "nom": "Erreur",
+          "icone": "circle-alert"
+        },
+        {
+          "nom": "Règle du lieu",
+          "icone": "shield"
+        },
+        {
+          "nom": "Interdit",
+          "icone": "ban"
+        },
+        {
+          "nom": "Chargement",
+          "icone": "loader"
+        },
+        {
+          "nom": "Réservé aux membres",
+          "icone": "lock"
+        }
+      ]
+    },
+    {
+      "nom": "Administration",
+      "sens": "Outil d’admin et modération.",
+      "icones": [
+        {
+          "nom": "Tableau de bord",
+          "icone": "layout-dashboard"
+        },
+        {
+          "nom": "File de modération",
+          "icone": "inbox"
+        },
+        {
+          "nom": "Positions à vérifier",
+          "icone": "list-checks"
+        },
+        {
+          "nom": "Membres",
+          "icone": "users"
+        },
+        {
+          "nom": "Suspendre un membre",
+          "icone": "user-x"
+        },
+        {
+          "nom": "Rôles",
+          "icone": "shield"
+        },
+        {
+          "nom": "Historique",
+          "icone": "history"
+        },
+        {
+          "nom": "Restaurer une version",
+          "icone": "undo-2"
+        },
+        {
+          "nom": "Archiver",
+          "icone": "archive"
+        },
+        {
+          "nom": "Publié",
+          "icone": "eye"
+        },
+        {
+          "nom": "Brouillon",
+          "icone": "eye-off"
+        },
+        {
+          "nom": "Importer un CSV",
+          "icone": "upload"
+        },
+        {
+          "nom": "Accepter",
+          "icone": "check"
+        },
+        {
+          "nom": "Refuser",
+          "icone": "x"
+        },
+        {
+          "nom": "Traductions",
+          "icone": "languages"
+        },
+        {
+          "nom": "Signalements",
+          "icone": "message-square-warning"
+        }
+      ]
+    }
+  ]
+}

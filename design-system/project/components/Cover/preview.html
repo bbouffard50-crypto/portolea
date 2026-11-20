@@ -1,0 +1,31 @@
+<!-- @dsCard height=288 -->
+<div class="n-scope" style="position:relative;width:960px;height:288px;overflow:hidden">
+  <style>
+    .cv-large{fill:var(--large)} .cv-encre{fill:var(--encre)} .cv-haut-fond{fill:var(--haut-fond)}
+    .cv-sable{fill:var(--sable)} .cv-lagon{fill:var(--lagon)} .cv-reglement{fill:var(--reglement)}
+    .cv-l{rx:var(--rayon-l)} .cv-sonde{fill:none;stroke:var(--haut-fond);stroke-width:1.5}
+    .cv-nom{position:absolute;left:32px;bottom:62px;margin:0;font:650 112px/0.92 var(--font-display);letter-spacing:-0.02em;color:var(--encre)}
+    .cv-ligne{position:absolute;left:36px;bottom:32px;margin:0;font:400 14px/20px var(--font-texte);color:var(--encre-douce);max-width:440px}
+  </style>
+  <!-- blocs : large 224×320 (slab), encre 144×176, haut-fond 144×144, sable 80×64, lagon 80×48 (pilule), reglement disque 16
+       disposition : une haute dalle `large` et ses satellites, débordant en haut, en bas et à droite, tout à droite de x=480
+       motif : repère littéral — les isobathes d'une carte marine, quarts de cercle concentriques ; le README dit « la carte marine comme vocabulaire »
+       échelles : pas espace-4 (16) et espace-7 (48) pour les rayons 64/112/160/208, coins rayon-l, pilule = moitié du petit côté -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true" style="position:absolute;inset:0">
+    <defs><clipPath id="cv-dalle"><rect x="592" y="-16" width="224" height="320" rx="16"/></clipPath></defs>
+    <rect class="cv-large cv-l" x="592" y="-16" width="224" height="320"/>
+    <g clip-path="url(#cv-dalle)">
+      <circle class="cv-sonde" cx="816" cy="288" r="64"/>
+      <circle class="cv-sonde" cx="816" cy="288" r="112"/>
+      <circle class="cv-sonde" cx="816" cy="288" r="160"/>
+      <circle class="cv-sonde" cx="816" cy="288" r="208"/>
+    </g>
+    <rect class="cv-encre cv-l" x="832" y="-16" width="144" height="176"/>
+    <rect class="cv-haut-fond cv-l" x="832" y="176" width="144" height="144"/>
+    <rect class="cv-sable cv-l" x="496" y="176" width="80" height="64"/>
+    <rect class="cv-lagon" x="496" y="112" width="80" height="48" rx="24"/>
+    <circle class="cv-reglement" cx="536" cy="72" r="8"/>
+  </svg>
+  <p class="cv-nom">Nootic</p>
+  <p class="cv-ligne">Le guide nautique écrit par ceux qui naviguent.</p>
+</div>
