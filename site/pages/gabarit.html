@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{titre}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url_canonique}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nootic">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{titre}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url_canonique}}">
+<meta name="theme-color" content="{{couleur_jour}}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{couleur_nuit}}" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{polices}}">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{{json_ld}}</script>
+</head>
+<body>
+<!-- corps -->
+<div class="n-scope s-page" data-index="/assets/recherche.json"{{attribut_apercu}}>
+  <a class="s-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="s-entete">
+    <div class="s-contenu s-entete__rang">
+      <a class="s-marque" href="/fr/">Nootic</a>
+      <div class="s-entete__actions">
+        <a class="n-btn n-btn--discret" href="/en/" lang="en" hreflang="en" aria-label="English">{{icone:globe}}EN</a>
+        <a class="n-btn n-btn--discret" href="/fr/compte/connexion/">Se connecter</a>
+        <a class="n-btn n-btn--secondaire s-entete__inscription" href="/fr/compte/inscription/">Créer un compte</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+{{contenu}}
+  </main>
+
+  <footer class="s-pied">
+    <div class="s-contenu s-pied__grille">
+      <div class="s-pied__marque">
+        <a class="s-marque" href="/fr/">Nootic</a>
+        <p>Le guide nautique écrit par ceux qui naviguent.</p>
+      </div>
+      <nav aria-label="Explorer">
+        <h2 class="t-etiquette s-pied__titre">Explorer</h2>
+        <ul class="s-pied__liens">
+          <li><a href="/fr/antilles/">Toutes les destinations</a></li>
+          <li><a href="/fr/antilles/mouillages/">Mouillages des Antilles</a></li>
+          <li><a href="/fr/antilles/ports/">Ports et marinas des Antilles</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Informations">
+        <h2 class="t-etiquette s-pied__titre">Informations</h2>
+        <ul class="s-pied__liens">
+          <li><a href="/fr/avertissement/">Avertissement de navigation</a></li>
+          <li><a href="/fr/credits/">Crédits et sources</a></li>
+          <li><a href="/fr/conditions/">Conditions d’utilisation</a></li>
+          <li><a href="/fr/confidentialite/">Confidentialité</a></li>
+          <li><a href="/fr/mentions-legales/">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Langue">
+        <h2 class="t-etiquette s-pied__titre">Langue</h2>
+        <ul class="s-pied__liens">
+          <li><span aria-current="true">Français</span></li>
+          <li><a href="/en/" lang="en" hreflang="en">English</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="s-contenu">
+      <div class="s-pied__bas">
+        <p>Informations indicatives, non destinées à la navigation.</p>
+        <p>© 2026 Nootic. Fonds de carte © les contributeurs d’<a href="/fr/credits/">OpenStreetMap</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <p class="s-message" role="status" aria-live="polite" hidden></p>
+  {{symboles}}
+</div>
+<!-- /corps -->
+<script src="/assets/accueil.js" defer></script>
+</body>
+</html>

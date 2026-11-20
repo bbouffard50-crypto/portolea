@@ -176,12 +176,16 @@ def statut(cands):
     return "auto" if best["rang"] >= 2 and not rivaux else "a_verifier"
 
 
-def fetch(region, retries=6):
-    path = CACHE / f"overpass-{region}.json"
+def fetch(region):
+    b = ",".join(str(x) for x in REGIONS[region])
+    return overpass(OVERPASS_QUERY.format(b=b), CACHE / f"overpass-{region}.json", region)
+
+
+def overpass(query, path, region, retries=6):
+    """Exécute une requête Overpass ; la réponse est mise en cache dans `path`."""
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
-    b = ",".join(str(x) for x in REGIONS[region])
-    body = urllib.parse.urlencode({"data": OVERPASS_QUERY.format(b=b)}).encode()
+    body = urllib.parse.urlencode({"data": query}).encode()
     delay, last = 10, None
     for attempt in range(retries):
         url = ENDPOINTS[attempt % len(ENDPOINTS)]
@@ -191,7 +195,7 @@ def fetch(region, retries=6):
                 ["curl", "-sS", "--fail", "-m", "300", "-A", USER_AGENT, "--data-binary", "@-", url],
                 input=body, capture_output=True, check=True)
             data = json.loads(res.stdout.decode("utf-8"))
-            CACHE.mkdir(parents=True, exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             return data
         except Exception as e:  # serveur saturé, délai dépassé : on réessaie plus tard

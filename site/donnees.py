@@ -1,0 +1,261 @@
+"""Données du site : chemins d'URL (D003), comptages et index de recherche.
+
+Tout vient de etl/import_points_gps.load() : les pages n'affichent aucun chiffre saisi à la main.
+"""
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / "etl"))
+import import_points_gps as imp  # noqa: E402
+
+LANGUE = "fr"
+BASSIN = "antilles"
+DATE_DONNEES = "20 novembre 2026"  # date de vérification des guides
+DATE_DONNEES_ISO = "2026-11-20"
+SEUIL_HUB = 3  # un hub de type n'existe qu'à partir de 3 lieux (D003)
+# type en base -> (segment d'URL du hub, singulier, pluriel)
+TYPES = {
+    "mouillage": ("mouillages", "mouillage", "mouillages"),
+    "port_marina": ("ports", "port", "ports"),
+}
+
+# Destinations de l'accueil, du nord au sud : (région, présentation, zones). Clé de zone : le pays, ou une île
+# quand le pays ISO n'est qu'un regroupement administratif (Pays-Bas caribéens, États-Unis).
+# Les présentations s'appuient sur les guides du fondateur (data/raw/caraibes/guides).
+REGIONS = [
+    ("Floride, Bahamas et Turks-et-Caïcos",
+     "Depuis Miami, la traversée du Gulf Stream mène aux bancs peu profonds des Bahamas : Bimini, les Abacos, "
+     "les Exumas et leur parc marin. Les Turks-et-Caïcos ferment la route au sud-est.",
+     ["US/region:Floride", "BS", "TC"]),
+    ("Grandes Antilles",
+     "Les marinas et les ports d’entrée de Cuba, des Caïmans, de la Jamaïque, de la République dominicaine "
+     "et de Porto Rico. Nootic ne conseille pas d’escale en Haïti.",
+     ["CU", "KY", "JM", "HT", "DO", "PR"]),
+    ("Îles Vierges",
+     "Deux pays à quelques milles l’un de l’autre, chacun avec ses formalités. Baies abritées, champs de bouées "
+     "et sites protégés : le parc national de St John, The Baths, l’épave du RMS Rhone.",
+     ["VI", "VG"]),
+    ("Petites Antilles du nord",
+     "D’Anguilla à la Dominique : le lagon de Saint-Martin, Gustavia, English Harbour à Antigua, la Guadeloupe "
+     "et ses archipels. Saint-Martin réunit deux pays sur une même île.",
+     ["AI", "MF", "SX", "BL", "BQ/ile:Saba", "BQ/ile:Saint-Eustache", "KN", "AG", "MS", "GP", "DM"]),
+    ("Petites Antilles du sud",
+     "Sainte-Lucie, la Barbade et Trinité-et-Tobago entourent les Grenadines, de Bequia aux Tobago Cays et à "
+     "Carriacou. Les grands chantiers de la zone sont à Chaguaramas et dans le sud de la Grenade.",
+     ["LC", "BB", "VC", "GD", "TT"]),
+    ("Îles ABC et Venezuela",
+     "Aruba, Bonaire et Curaçao ont chacune leurs formalités ; à Bonaire, le parc marin interdit l’ancre. "
+     "Les îles vénézuéliennes figurent comme repères, sans escale conseillée.",
+     ["AW", "BQ/ile:Bonaire", "CW", "VE"]),
+]
+HORS_ACCUEIL = {"UM"}  # La Navasse : refuge fermé au public
+PAYS_COURT = {"VC": "Saint-Vincent"}  # pour départager deux zones de même nom sans allonger le lien
+
+# Lieux proposés sous le champ de recherche (clés d'import).
+EXEMPLES = [
+    "caraibes-gps/4.03/Marigot Bay",
+    "caraibes-gps/3.24/English Harbour",
+    "caraibes-gps/3.13/Anse du Colombier",
+    "caraibes-gps/3.36/Prince Rupert Bay",
+]
+
+REPERE_ILE = "Repère d’île / îlot"
+LIBELLE_SOUS_TYPE = {
+    "Marina": "Marina",
+    "Champ de bouées": "Champ de bouées",
+    REPERE_ILE: "Île",
+    "Repère de baie / plan d’eau": "Baie",
+}
+LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
+CATEGORIE = {"mouillage": "mouillage", "port_marina": "port", "reparation": "chantier", "poi": "repere"}
+NIVEAU = {"pays": "Pays", "region": "Région", "archipel": "Archipel", "ile": "Île"}
+
+
+def slug(texte):
+    """Segment d'URL : minuscules ASCII et tirets. Les noms propres gardent tous leurs mots."""
+    t = re.sub(r"[’'](?=s\b)", "", texte)  # possessif anglais : Nelson’s -> nelsons
+    t = re.sub(r"[’']", "-", t)  # élision : L’Esterre -> l-esterre
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def nom_zone(zone):
+    return imp.PAYS[zone["pays"]] if zone["niveau"] == "pays" else zone["nom"]
+
+
+def chemins_zones(zones):
+    """{clé de zone: chemin}. Le slug d'une zone est unique dans son pays.
+
+    Une île qui porte le nom de son pays partage la page du pays : /fr/dominique/, pas /fr/dominique/dominique/.
+    """
+    par_cle = {z["ext_key"]: z for z in zones}
+    homonymes = Counter((z["pays"], slug(z["nom"])) for z in zones if z["niveau"] != "pays")
+    chemins, pris = {}, set()
+    for z in zones:  # les parents précèdent leurs enfants
+        racine = f"/{LANGUE}/{slug(imp.PAYS[z['pays']])}/"
+        if z["niveau"] == "pays":
+            chemins[z["ext_key"]] = racine
+            continue
+        s = slug(z["nom"])
+        parent = par_cle[z["parent"]]
+        if parent["niveau"] == "pays" and racine.endswith(f"/{s}/"):
+            chemins[z["ext_key"]] = racine
+            continue
+        if homonymes[(z["pays"], s)] > 1 and parent["niveau"] != "pays":
+            # même nom ailleurs dans le pays : on précise par le parent, ou par le niveau si le parent porte ce nom
+            s = f"{s}-{z['niveau']}" if slug(parent["nom"]) == s else f"{s}-{slug(parent['nom'])}"
+        if (z["pays"], s) in pris:
+            raise ValueError(f"chemin de zone en double : {racine}{s}/")
+        pris.add((z["pays"], s))
+        chemins[z["ext_key"]] = f"{racine}{s}/"
+    return chemins
+
+
+def est_la_zone(lieu, zone):
+    """Le repère d'île qui désigne l'île elle-même : il n'a pas de page à lui."""
+    return lieu["sous_type"] == REPERE_ILE and slug(lieu["nom"]) == slug(zone["nom"])
+
+
+def chemins_lieux(lieux, chemins, par_cle):
+    """{clé de lieu: chemin}, sous le chemin de sa zone."""
+    res, vus, pris = {}, Counter(), set(chemins.values())
+    for lieu in lieux:
+        if est_la_zone(lieu, par_cle[lieu["zone_key"]]):
+            res[lieu["ext_key"]] = chemins[lieu["zone_key"]]
+            continue
+        base = chemins[lieu["zone_key"]] + slug(lieu["nom"])
+        vus[base] += 1
+        chemin = f"{base}/" if vus[base] == 1 else f"{base}-{vus[base]}/"
+        if chemin in pris:
+            raise ValueError(f"chemin en double : {chemin}")
+        pris.add(chemin)
+        res[lieu["ext_key"]] = chemin
+    return res
+
+
+def compter(par_cle, lieux):
+    """Nombre de lieux par zone, sous-zones comprises : au total et par type."""
+    total, par_type = Counter(), Counter()
+    for lieu in lieux:
+        cle = lieu["zone_key"]
+        while cle:
+            total[cle] += 1
+            par_type[(cle, lieu["type"])] += 1
+            cle = par_cle[cle]["parent"]
+    return total, par_type
+
+
+def charger():
+    zones, lieux = imp.load()
+    par_cle = {z["ext_key"]: z for z in zones}
+    chemins = chemins_zones(zones)
+    total, par_type = compter(par_cle, lieux)
+    return {
+        "zones": zones, "lieux": lieux, "par_cle": par_cle,
+        "chemins": chemins, "chemins_lieux": chemins_lieux(lieux, chemins, par_cle),
+        "total": total, "par_type": par_type,
+    }
+
+
+def totaux(d):
+    return {
+        "lieux": len(d["lieux"]),
+        "pays": sum(z["niveau"] == "pays" for z in d["zones"]),
+        "iles": sum(z["niveau"] == "ile" for z in d["zones"]),
+        "mouillages": sum(lieu["type"] == "mouillage" for lieu in d["lieux"]),
+        "ports": sum(lieu["type"] == "port_marina" for lieu in d["lieux"]),
+    }
+
+
+def nombre(n, type_):
+    """« 1 mouillage », « 6 mouillages », « 3 ports »."""
+    _, singulier, pluriel = TYPES[type_]
+    return f"{n} {singulier if n == 1 else pluriel}"
+
+
+def destinations(d):
+    """[(région, présentation, [{nom, url, n}])] pour l'annuaire de l'accueil."""
+    res = []
+    for region, texte, cles in REGIONS:
+        res.append((region, texte, [{"nom": nom_zone(d["par_cle"][c]), "url": d["chemins"][c], "n": d["total"][c]} for c in cles]))
+    return res
+
+
+def situation(d, zone):
+    """Où se trouve l'île, en un mot : son archipel, sinon son pays."""
+    parent = d["par_cle"][zone["parent"]]
+    return parent["nom"] if parent["niveau"] != "pays" else imp.PAYS[zone["pays"]]
+
+
+def hub(d, cle, type_):
+    """Lien vers le hub « type » d'une zone, ou None s'il a moins de SEUIL_HUB lieux."""
+    n = d["par_type"][(cle, type_)]
+    if n < SEUIL_HUB:
+        return None
+    return {"url": d["chemins"][cle] + TYPES[type_][0] + "/", "n": n, "texte": nombre(n, type_)}
+
+
+def iles_phares(d, combien=8):
+    """Les îles qui comptent le plus de mouillages, puis de ports."""
+    iles = [z for z in d["zones"] if z["niveau"] == "ile" and a_sa_page(d, z)]
+    cle = lambda z: (-d["par_type"][(z["ext_key"], "mouillage")], -d["par_type"][(z["ext_key"], "port_marina")],
+                     -d["total"][z["ext_key"]], z["nom"])
+    res = []
+    for z in sorted(iles, key=cle)[:combien]:
+        types = [{"type": t, "n": d["par_type"][(z["ext_key"], t)], "texte": nombre(d["par_type"][(z["ext_key"], t)], t),
+                  "hub": hub(d, z["ext_key"], t)} for t in TYPES if d["par_type"][(z["ext_key"], t)]]
+        res.append({"cle": z["ext_key"], "nom": z["nom"], "url": d["chemins"][z["ext_key"]],
+                    "situation": situation(d, z), "types": types})
+    return res
+
+
+def a_sa_page(d, zone):
+    """Vrai pour une zone affichable à l'accueil qui ne partage pas la page de son pays."""
+    return zone["pays"] not in HORS_ACCUEIL and d["chemins"][zone["ext_key"]] != d["chemins"][zone["pays"]]
+
+
+def autres_hubs(d, sauf):
+    """Hubs de type des îles, archipels et régions absents de `sauf`, les plus fournis d'abord."""
+    res = []
+    for z in d["zones"]:
+        if z["niveau"] == "pays" or z["ext_key"] in sauf or not a_sa_page(d, z):
+            continue
+        for type_ in TYPES:
+            h = hub(d, z["ext_key"], type_)
+            if h:
+                res.append({"cle": z["ext_key"], "nom": z["nom"], "pays": PAYS_COURT.get(z["pays"], imp.PAYS[z["pays"]]), **h})
+    homonymes = Counter(nom for nom, _ in {(h["nom"], h["cle"]) for h in res})
+    for h in res:  # deux archipels « Grenadines » : on précise le pays
+        h["libelle"] = f"{h['nom']}, {h['pays']}" if homonymes[h["nom"]] > 1 else h["nom"]
+    return sorted(res, key=lambda h: (-h["n"], h["libelle"]))
+
+
+def exemples(d):
+    par_cle = {lieu["ext_key"]: lieu for lieu in d["lieux"]}
+    return [{"nom": par_cle[c]["nom"], "url": d["chemins_lieux"][c]} for c in EXEMPLES]
+
+
+def index_recherche(d):
+    """Index du champ de recherche : zones puis lieux. Clés courtes, le fichier part sur le réseau."""
+    items = []
+    for z in d["zones"]:
+        cle = z["ext_key"]
+        if z["niveau"] != "pays" and d["chemins"][cle] == d["chemins"][z["pays"]]:
+            continue  # l'île principale partage la page du pays : une seule entrée
+        precision = NIVEAU[z["niveau"]] if z["niveau"] == "pays" else f"{NIVEAU[z['niveau']]} · {imp.PAYS[z['pays']]}"
+        items.append({"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone"})
+    for lieu in d["lieux"]:
+        zone = d["par_cle"][lieu["zone_key"]]
+        if est_la_zone(lieu, zone):
+            continue  # l'île elle-même : déjà présente comme zone
+        libelle = LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE_TYPE[lieu["type"]])
+        ou = nom_zone(zone) if zone["niveau"] == "pays" else f"{zone['nom']}, {imp.PAYS[zone['pays']]}"
+        item = {"n": lieu["nom"], "s": f"{libelle} · {ou}", "u": d["chemins_lieux"][lieu["ext_key"]], "t": CATEGORIE[lieu["type"]]}
+        if lieu["lat"] is not None:
+            item["la"], item["lo"] = round(lieu["lat"], 5), round(lieu["lon"], 5)
+        items.append(item)
+    return items

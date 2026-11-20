@@ -6,6 +6,7 @@ Un seul domaine, un sous-dossier par langue (code ISO 639-1 : `fr`, `en`, `es`, 
 ```
 /{lg}/                                       Home
 /{lg}/{bassin}/                              Hub bassin (Antilles, Méditerranée…)
+/{lg}/{bassin}/{type}/                       Hub « mouillages des Antilles »
 /{lg}/{pays}/                                Fiche pays
 /{lg}/{pays}/{zone}/                         Fiche île (ou commune, archipel, région)
 /{lg}/{pays}/{zone}/{type}/                  Hub « mouillages de Carriacou », « ports de Corse »…
@@ -22,25 +23,34 @@ Un seul domaine, un sous-dossier par langue (code ISO 639-1 : `fr`, `en`, `es`, 
 
 Règles :
 - **Ce qui se traduit :** bassin, pays, zones qui ont un exonyme (Grenade/Grenada, Sainte-Lucie/Saint Lucia, Corse/Corsica), segment de type. **Ce qui ne se traduit pas :** le nom propre du spot (on cherche « Tyrrel Bay », pas sa traduction) ; il reste identique dans toutes les langues sauf exonyme établi.
-- **Slugs :** minuscules ASCII, tirets, sans accents ni mots vides. Les langues à alphabet non latin (ru, el, zh, ja, ar…) utilisent la translittération latine : liens partageables et stables.
+- **Slugs :** minuscules ASCII, tirets, sans accents. Un nom propre garde tous ses mots (`anse-a-la-barque`) ; l’élision devient un tiret (`l-esterre-bay`), le possessif anglais disparaît (`nelsons-dockyard`). Les langues à alphabet non latin (ru, el, zh, ja, ar…) utilisent la translittération latine : liens partageables et stables.
 - **Pas de mot-clé de type dans le slug du spot :** le mot « mouillage » vit dans le titre, le H1 et le hub de type ; un spot reclassé ne change pas d'URL.
-- **Profondeur fixe :** `{zone}` = zone la plus précise (île, commune ; à défaut archipel ou région). L'archipel n'entre pas dans le chemin : il est dans le fil d'Ariane et a sa propre fiche.
+- **Profondeur :** `{zone}` = zone la plus précise (île, commune ; à défaut archipel ou région). L'archipel n'entre pas dans le chemin : il est dans le fil d'Ariane et a sa propre fiche.
+- **Île principale :** une île qui porte le nom de son pays partage la page du pays, et ses lieux sont directement dessous : `/fr/dominique/prince-rupert-bay/`, pas `/fr/dominique/dominique/…`. 14 pays sont dans ce cas. Le repère qui désigne une île n'a pas de page à lui : c'est la fiche de l'île.
 - **Unicité :** chemin unique par langue ; collision → suffixe du niveau parent (`great-guana-cay-exumas` / `great-guana-cay-abacos`). Les slugs de bassin et de pays partagent le même niveau : contrôle d'unicité à la génération.
 - **Stabilité :** aucun identifiant numérique dans l'URL ; tout ancien chemin reste en base et répond en 301 vers le chemin canonique.
 - **Saint-Martin :** une fiche par pays (`/fr/saint-martin/…`, `/fr/sint-maarten/…`), liées entre elles.
 - **Racine `/` :** page `x-default` (choix de langue, contenu en anglais). Jamais de redirection automatique selon l'IP ou la langue du navigateur (Googlebot explore depuis les États-Unis) ; au plus un bandeau « Disponible en français ».
 - **Pages vides :** une île sans mouillage ni port (146 sur 229 aujourd'hui) n'est pas indexée ; elle figure sur la fiche de l'archipel ou du pays. Un hub de type n'existe qu'à partir de 3 spots.
 
-## Home
-- Recherche (lieu, île, port) + carte plein écran avec regroupement des points.
-- Entrée par bassin : Antilles (puis Méditerranée), puis pays.
-- Spots mis en avant, dernières mises à jour, date de mise à jour des données.
-- Avertissement de navigation visible. Emplacement pub chargé en différé.
+## Home (construite : `site/`, D007)
+- En-tête : marque, langue, connexion. Ni menu ni barre basse tant que la carte, la recherche et les itinéraires n'ont pas leurs pages.
+- Ouverture : titre, recherche à suggestions et calcul d'itinéraire dans un même bloc, chiffres tirés des données, carte animée des Grenadines.
+- Annuaire : chaque région présentée en deux phrases, puis ses destinations avec leur nombre de lieux (un lien par pays) ; liens vers les hubs du bassin.
+- Par île : les 8 îles qui comptent le plus de mouillages, liens vers leurs hubs de type, puis les autres hubs.
+- « Préparer une croisière aux Antilles » : saison, zones à éviter, formalités par pays, redevances, monnaies. Réponses chiffrées et datées, tirées des guides.
+- Exemple de fiche, hors ligne, contribution, questions fréquentes, avertissement de navigation.
+- Données structurées Organization, WebSite et FAQPage (générées depuis les questions visibles) ; `robots.txt`, `sitemap.xml` et `llms.txt` produits à l'assemblage.
+- Pas d'emplacement publicitaire sur l'accueil : la publicité va sur les fiches.
+
+## Pages hors hiérarchie
+`/{lg}/carte/`, `/{lg}/recherche/`, `/{lg}/itineraires/` et `/{lg}/itineraires/nouveau/`, `/{lg}/compte/` (`connexion/`, `inscription/`), `/{lg}/avertissement/`, `/{lg}/credits/`, `/{lg}/conditions/`, `/{lg}/confidentialite/`, `/{lg}/mentions-legales/`.
 
 ## Fiche île
 - Fil d'Ariane (pays › archipel › île), carte de l'île avec ses spots.
 - Spots groupés par type : mouillages, ports/marinas, plongée.
 - L'essentiel de l'île : port d'entrée et formalités, monnaie, VHF utiles, où faire eau/carburant/courses.
+- Histoire, culture et activités : sites et forts, musées, fêtes, plongée, randonnées.
 - Îles voisines de l'archipel. Liens affiliés contextuels (location de bateau, hébergement, voiture), mention « lien affilié ».
 
 ## Fiche spot
@@ -48,6 +58,7 @@ Règles :
 - Mouillage : fond, profondeur, abri par secteur de vent, bouées/tarif, règles (parc, interdictions).
 - Port/marina : contact VHF/téléphone, tirant d'eau, places visiteurs, tarif, eau, carburant, levage.
 - À terre : courses, restaurants, location, visites.
+- À voir, à faire : histoire et culture (forts, sites classés, villages, distilleries), activités (plongée, snorkeling, randonnée, faune).
 - Avis et photos, spots à proximité (distance PostGIS), date de dernière mise à jour.
 - Avertissement de navigation. Aucune source affichée (page Crédits globale).
 
