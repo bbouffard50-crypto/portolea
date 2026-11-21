@@ -1,7 +1,8 @@
 """Photos libres des fiches : téléchargées une fois, réduites en WebP de 480 et 960 px de large.
 
 Usage : python3 etl/photos.py
-  Lit les photos déclarées dans site/contenu/lieux/*.json (« photos » en tête de fiche, « photo » d'un lieu à voir),
+  Lit les photos déclarées dans site/contenu/lieux/*.json (« photos » en tête de fiche, « photo » d'un lieu à voir)
+  et celles des fiches automatiques validées par le fondateur (site/contenu/photos-escales.json),
   télécharge l'original dans data/raw/photos/ (non versionné) et écrit site/contenu/photos/<id>-<largeur>.webp,
   avec site/contenu/photos/index.json (dimensions, pour réserver la place des images). Ne refait pas ce qui existe.
 Licences acceptées (D009) : CC0, domaine public, CC BY, CC BY-SA. Le crédit s'affiche sous chaque photo.
@@ -28,6 +29,10 @@ def photos_declarees():
         fiche = json.loads(f.read_text(encoding="utf-8"))
         yield from fiche.get("photos", [])
         yield from (x["photo"] for x in fiche.get("a_voir", []) if x.get("photo"))
+    validees = RACINE / "site/contenu/photos-escales.json"
+    if validees.exists():
+        for liste in json.loads(validees.read_text(encoding="utf-8")).values():
+            yield from liste
 
 
 def licence_acceptee(licence):

@@ -1,6 +1,7 @@
 """Fond de carte d'une zone, découpé dans la carte du monde OpenStreetMap que publie Protomaps.
 
-Usage : .venv/bin/python etl/fond_carte.py carriacou [AAAAMMJJ]
+Usage : .venv/bin/python etl/fond_carte.py carriacou [AAAAMMJJ]   une zone de ZONES
+        .venv/bin/python etl/fond_carte.py escales [AAAAMMJJ]     toutes les escales qu'aucune archive ne couvre
   Lit l'archive quotidienne de build.protomaps.com par requêtes partielles (HTTP Range) : seules les tuiles
   de l'emprise sont téléchargées, puis écrites dans site/assets/carte/<zone>.pmtiles, que le site héberge
   lui-même (CLAUDE.md §4). Les archives quotidiennes sont effacées au bout de quelques jours : prendre une date récente.
@@ -12,6 +13,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -21,10 +23,20 @@ from pmtiles.writer import Writer
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "site/assets/carte"
+REPARTITION = RACINE / "site/contenu/fonds.json"  # {lieu : archive} des escales découpées par groupe
 SOURCE = "https://build.protomaps.com/{date}.pmtiles"
 USER_AGENT = "nootic-etl/0.1"
 # Emprise (ouest, sud, est, nord) et zooms. Carriacou : de Large Island à Union Island, Petite Martinique et PSV inclus.
 ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 15)}}
+# Escales : les zooms 8 à 12 couvrent tout le groupe et ses abords, les zooms 13 à 15 seulement MARGE autour de chaque escale.
+MARGE = 0.06  # degrés, environ 3,5 milles
+ABORDS = 0.25  # degrés autour du groupe, pour dézoomer
+ZOOM_PROCHE = 13
+BUDGET = 1.5e6  # octets par archive de groupe : la fiche charge l'archive entière, sur téléphone aussi
+PLAFOND = 11e6  # octets par lancement (marge de 3 Mo comprise) : 8 Mo accordés pour les derniers groupes
+
+
+RECU = [0]  # octets téléchargés
 
 
 def lire(url, debut, longueur):
@@ -32,7 +44,14 @@ def lire(url, debut, longueur):
                          capture_output=True, check=True)
     if len(res.stdout) != longueur:
         raise RuntimeError(f"{url} : {len(res.stdout)} octets reçus au lieu de {longueur}")
+    RECU[0] += longueur
     return res.stdout
+
+
+@lru_cache(maxsize=None)
+def repertoire(url, debut, longueur):
+    """Un répertoire de l'archive, gardé d'une zone à l'autre."""
+    return deserialize_directory(lire(url, debut, longueur))
 
 
 def tuiles(emprise, z):
@@ -49,20 +68,66 @@ def tuiles(emprise, z):
     return [(x, y) for x in range(tx(ouest), tx(est) + 1) for y in range(ty(nord), ty(sud) + 1)]
 
 
-def decouper(zone, date):
-    url = SOURCE.format(date=date)
-    emprise, (zmin, zmax) = ZONES[zone]["emprise"], ZONES[zone]["zooms"]
-    entete = deserialize_header(lire(url, 0, 127))
+def emprise_archive(chemin):
+    e = deserialize_header(chemin.read_bytes()[:127])
+    return e["min_lon_e7"] / 1e7, e["min_lat_e7"] / 1e7, e["max_lon_e7"] / 1e7, e["max_lat_e7"] / 1e7
 
-    @lru_cache(maxsize=None)
-    def repertoire(debut, longueur):
-        return deserialize_directory(lire(url, debut, longueur))
+
+def groupes():
+    """Escales qu'aucune archive ne couvre encore, réunies par voisinage : {nom: (emprise, [(lon, lat)], [lieu])}."""
+    sys.path.insert(0, str(RACINE / "site"))
+    import donnees
+    d = donnees.charger()
+    repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
+    # Une archive de groupe ne couvre que ses escales ; une archive de zone (ZONES) couvre tout son intérieur.
+    couvertes = [emprise_archive(p) for p in SORTIE.glob("*.pmtiles") if p.stem not in set(repartition.values())]
+
+    def couverte(l):
+        return l["ext_key"] in repartition or any(
+            o + MARGE <= l["lon"] <= e - MARGE and s + MARGE <= l["lat"] <= n - MARGE for o, s, e, n in couvertes)
+
+    escales = [l for l in d["lieux"] if l["type"] in ("mouillage", "port_marina") and l["lat"] is not None and not couverte(l)]
+    parent = list(range(len(escales)))
+
+    def racine(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, a in enumerate(escales):
+        for j in range(i):
+            b = escales[j]
+            if abs(a["lat"] - b["lat"]) <= 2 * MARGE and abs(a["lon"] - b["lon"]) <= 2 * MARGE:
+                parent[racine(i)] = racine(j)
+    membres = {}
+    for i, l in enumerate(escales):
+        membres.setdefault(racine(i), []).append(l)
+    res = {}
+    for groupe in sorted(membres.values(), key=lambda g: min(l["ext_key"] for l in g)):
+        zones = Counter(d["par_cle"][l["zone_key"]]["nom"] for l in groupe)
+        base = nom = donnees.slug(zones.most_common(1)[0][0])
+        k = 2
+        while nom in res or (SORTIE / f"{nom}.pmtiles").exists():
+            nom, k = f"{base}-{k}", k + 1
+        lons, lats = [l["lon"] for l in groupe], [l["lat"] for l in groupe]
+        res[nom] = ((min(lons) - ABORDS, min(lats) - ABORDS, max(lons) + ABORDS, max(lats) + ABORDS),
+                    [(l["lon"], l["lat"]) for l in groupe], [l["ext_key"] for l in groupe])
+    return res
+
+
+def decouper(zone, date, emprise=None, zooms=(8, 15), centres=None):
+    url = SOURCE.format(date=date)
+    if emprise is None:
+        emprise, zooms = ZONES[zone]["emprise"], ZONES[zone]["zooms"]
+    zmin, zmax = zooms
+    entete = deserialize_header(lire(url, 0, 127))
 
     def trouver(tid):
         """(début, longueur) des données de la tuile dans l'archive, ou None si elle est vide."""
         debut, longueur = entete["root_offset"], entete["root_length"]
         for _ in range(4):
-            entree = find_tile(repertoire(debut, longueur), tid)
+            entree = find_tile(repertoire(url, debut, longueur), tid)
             if entree is None:
                 return None
             if entree.run_length > 0:
@@ -72,13 +137,21 @@ def decouper(zone, date):
 
     places = {}
     for z in range(zmin, zmax + 1):
-        for x, y in tuiles(emprise, z):
+        if centres and z >= ZOOM_PROCHE:
+            voulues = {t for lon, lat in centres for t in tuiles((lon - MARGE, lat - MARGE, lon + MARGE, lat + MARGE), z)}
+        else:
+            voulues = tuiles(emprise, z)
+        for x, y in sorted(voulues):
             tid = zxy_to_tileid(z, x, y)
             p = trouver(tid)
             if p:
                 places[tid] = p
+    if centres:  # zoom le plus fin qui tient dans le budget, 12 au moins : MapLibre agrandit les tuiles au-delà
+        while zmax > 12 and sum(l for _, l in set(places.values())) > BUDGET:
+            places = {tid: p for tid, p in places.items() if tid < zxy_to_tileid(zmax, 0, 0)}
+            zmax -= 1
     uniques = sorted(set(places.values()))
-    print(f"{zone} : {len(places)} tuiles, {len(uniques)} distinctes, {sum(l for _, l in uniques) / 1e6:.2f} Mo")
+    print(f"{zone} : zooms {zmin} à {zmax}, {len(places)} tuiles, {len(uniques)} distinctes, {sum(l for _, l in uniques) / 1e6:.2f} Mo")
     with ThreadPoolExecutor(8) as pool:
         donnees = dict(zip(uniques, pool.map(lambda p: lire(url, *p), uniques)))
 
@@ -99,8 +172,19 @@ def decouper(zone, date):
             "min_lon_e7": int(ouest * 1e7), "min_lat_e7": int(sud * 1e7), "max_lon_e7": int(est * 1e7), "max_lat_e7": int(nord * 1e7),
             "center_zoom": 12, "center_lon_e7": int((ouest + est) / 2 * 1e7), "center_lat_e7": int((sud + nord) / 2 * 1e7),
         }, metadata)
-    print(f"{cible.relative_to(RACINE)} : {cible.stat().st_size / 1e6:.2f} Mo")
+    print(f"{cible.relative_to(RACINE)} : {cible.stat().st_size / 1e6:.2f} Mo", flush=True)
 
 
 if __name__ == "__main__":
-    decouper(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "20261120")
+    date = sys.argv[2] if len(sys.argv) > 2 else "20261120"
+    if sys.argv[1] == "escales":
+        repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
+        for nom, (emprise, centres, lieux) in groupes().items():
+            decouper(nom, date, emprise, centres=centres)
+            repartition.update({cle: nom for cle in lieux})
+            REPARTITION.write_text(json.dumps(repartition, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            if RECU[0] > PLAFOND - 3e6:  # marge pour le groupe suivant
+                sys.exit(f"Arrêt : {RECU[0] / 1e6:.0f} Mo téléchargés, plafond atteint. Relancer termine les groupes restants.")
+        print(f"Téléchargé : {RECU[0] / 1e6:.1f} Mo")
+    else:
+        decouper(sys.argv[1], date)

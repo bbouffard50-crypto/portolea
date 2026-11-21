@@ -493,3 +493,52 @@ class Recherche(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FichesAuto(unittest.TestCase):
+    """Une fiche par escale placée : rédigée pour Tyrrel Bay, tirée des guides pour les autres (fiche_auto)."""
+    ESCALES = [x for x in D["lieux"] if x["type"] in ("mouillage", "port_marina") and x["lat"] is not None]
+
+    def page(self, lieu):
+        return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
+
+    def test_une_page_par_escale(self):
+        self.assertEqual(len(self.ESCALES), 216)
+        for lieu in self.ESCALES:
+            self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
+
+    def test_chaque_fiche_reprend_son_passage(self):
+        for lieu in self.ESCALES:
+            if lieu is not TYRREL:
+                self.assertIn('id="t-escale"', self.page(lieu), lieu["ext_key"])
+
+    def test_passage_aligne_sur_l_index(self):
+        dinner = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
+        self.assertIn("32,03", self.page(dinner))
+        self.assertIn("Passage « Dinner Key / Coconut Grove »", self.page(dinner))
+
+    def test_sections_sans_source_absentes(self):
+        dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))
+        for absente in ("t-mouillage", "t-services", "t-terre", "t-voir", "t-videos"):
+            self.assertNotIn(f'id="{absente}"', dinner)
+        for presente in ("t-escale", "t-proximite", "t-questions"):
+            self.assertIn(f'id="{presente}"', dinner)
+
+    def test_titres_et_descriptions_courts(self):
+        for lieu in self.ESCALES:
+            page = self.page(lieu)
+            titre = re.search(r"<title>([^<]*)</title>", page).group(1)
+            description = re.search(r'<meta name="description" content="([^"]*)"', page).group(1)
+            self.assertLessEqual(len(titre), 60 + 6, titre)  # entités HTML comprises
+            self.assertLessEqual(len(description.replace("&amp;", "&").replace("&#x27;", "'")), 160, description)
+
+    def test_apercus_limites(self):
+        apercus = {k for k in FICHIERS if k.startswith("apercu/") and not k.endswith("-artifact.html")}
+        attendus = {"apercu/accueil.html", "apercu/tyrrel-bay.html"} | {f"apercu/{n}.html" for n in build.ECHANTILLONS}
+        self.assertEqual(apercus, attendus)
+
+    def test_reperes_osm_plafonnes(self):
+        for lieu in self.ESCALES:
+            categories = re.findall(r'class="l-repere" data-c="(\w+)"', self.page(lieu))
+            for c in set(categories) - {"mouillages", "a_voir"}:
+                self.assertLessEqual(categories.count(c), page_lieu.MAX_PAR_CATEGORIE, (lieu["nom"], c))

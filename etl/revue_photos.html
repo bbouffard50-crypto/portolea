@@ -1,0 +1,44 @@
+<title>Photos des escales à valider</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  /* Planche contact : une ligne par escale, vignettes numérotées à écarter. Couleurs de Nootic. */
+  :root {
+    --fond: #f5f8f9; --surface: #ffffff; --encre: #0a161d; --encre-douce: #4a5c66; --trait: #d6e0e4; --large: #1d5c80;
+    --titre: "Commissioner", "Source Sans 3", system-ui, sans-serif; --texte: "Source Sans 3", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --fond: #0b161c; --surface: #11222c; --encre: #e6eef1; --encre-douce: #9fb2bc; --trait: #24394a; --large: #7cc0e6; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --fond: #0b161c; --surface: #11222c; --encre: #e6eef1; --encre-douce: #9fb2bc; --trait: #24394a; --large: #7cc0e6; color-scheme: dark }
+  body { background: var(--fond); color: var(--encre); font: 400 16px/1.5 var(--texte);
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+  main { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  h1, h2 { font-family: var(--titre); font-weight: 600; text-wrap: balance; margin: 0; }
+  h1 { font-size: 28px; line-height: 1.2; }
+  h2 { font-size: 18px; }
+  .consigne { max-width: 65ch; margin: 8px 0 0; color: var(--encre-douce); }
+  .consigne strong { color: var(--encre); }
+  section { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--trait); }
+  .lieu { margin: 0; font-size: 13px; color: var(--encre-douce); }
+  ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  li { width: 240px; max-width: 100%; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; background: var(--trait); }
+  figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; font-size: 14px; line-height: 1.35; }
+  figcaption b { grid-row: span 2; align-self: start; min-width: 2.4em; padding: 2px 6px; border-radius: 4px;
+    background: var(--large); color: var(--surface); font-variant-numeric: tabular-nums; text-align: center; }
+  figcaption span { overflow-wrap: anywhere; }
+  small { color: var(--encre-douce); font-size: 12px; overflow-wrap: anywhere; }
+  a { color: var(--large); }
+  a:focus-visible { outline: 2px solid var(--large); outline-offset: 2px; }
+</style>
+<main>
+  <header>
+    <h1>Photos des escales à valider</h1>
+    <p class="consigne">{{total}} photos libres trouvées sur Wikimedia Commons, prises à moins de 1,5 km de chaque escale.
+      Elles ne seront publiées qu'après votre accord. <strong>Répondez dans la conversation avec les numéros à écarter</strong>
+      (hors sujet, floues, sans rapport avec la mer) ; toutes les autres seront gardées.</p>
+  </header>
+  {{blocs}}
+</main>

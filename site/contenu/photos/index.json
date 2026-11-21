@@ -1,10 +1,2026 @@
 {
+ "anguilla-blowing-point-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "anguilla-blowing-point-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "anguilla-blowing-point-3": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-antigua-yacht-club-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-antigua-yacht-club-marina-2": {
+  "hauteur": 665,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-antigua-yacht-club-marina-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-falmouth-harbour-marina-1": {
+  "hauteur": 665,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-falmouth-harbour-marina-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-falmouth-harbour-marina-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-heritage-quay-1": {
+  "hauteur": 213,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-heritage-quay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-heritage-quay-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-jolly-harbour-marina-1": {
+  "hauteur": 721,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-jolly-harbour-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-jolly-harbour-marina-3": {
+  "hauteur": 665,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-nelsons-dockyard-1": {
+  "hauteur": 1259,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-nelsons-dockyard-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "antigua-et-barbuda-antigua-nelsons-dockyard-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "aruba-oranjestad-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "aruba-oranjestad-harbour-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "aruba-oranjestad-harbour-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "aruba-port-de-barcadera-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "aruba-port-de-barcadera-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "aruba-port-de-barcadera-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "aruba-wind-creek-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "aruba-wind-creek-marina-2": {
+  "hauteur": 255,
+  "largeur": 960
+ },
+ "aruba-wind-creek-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-chub-cay-chub-cay-marina-1": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "bahamas-chub-cay-chub-cay-marina-2": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "bahamas-chub-cay-chub-cay-marina-3": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-freeport-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-freeport-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-freeport-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-old-bahama-bay-marina-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-old-bahama-bay-marina-2": {
+  "hauteur": 1442,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-old-bahama-bay-marina-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-port-lucaya-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-port-lucaya-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-grand-bahama-port-lucaya-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-great-abaco-boat-harbour-marina-1": {
+  "hauteur": 629,
+  "largeur": 960
+ },
+ "bahamas-great-abaco-boat-harbour-marina-2": {
+  "hauteur": 627,
+  "largeur": 960
+ },
+ "bahamas-great-exuma-elizabeth-harbour-1": {
+  "hauteur": 631,
+  "largeur": 960
+ },
+ "bahamas-great-exuma-elizabeth-harbour-2": {
+  "hauteur": 633,
+  "largeur": 960
+ },
+ "bahamas-great-exuma-elizabeth-harbour-3": {
+  "hauteur": 633,
+  "largeur": 960
+ },
+ "bahamas-great-harbour-cay-great-harbour-cay-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-great-harbour-cay-great-harbour-cay-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-great-harbour-cay-great-harbour-cay-marina-3": {
+  "hauteur": 579,
+  "largeur": 960
+ },
+ "bahamas-harbour-island-romora-bay-marina-1": {
+  "hauteur": 722,
+  "largeur": 960
+ },
+ "bahamas-harbour-island-romora-bay-marina-2": {
+  "hauteur": 597,
+  "largeur": 960
+ },
+ "bahamas-harbour-island-romora-bay-marina-3": {
+  "hauteur": 621,
+  "largeur": 960
+ },
+ "bahamas-harbour-island-valentines-marina-1": {
+  "hauteur": 722,
+  "largeur": 960
+ },
+ "bahamas-harbour-island-valentines-marina-2": {
+  "hauteur": 597,
+  "largeur": 960
+ },
+ "bahamas-harbour-island-valentines-marina-3": {
+  "hauteur": 621,
+  "largeur": 960
+ },
+ "bahamas-long-island-clarence-town-harbour-1": {
+  "hauteur": 628,
+  "largeur": 960
+ },
+ "bahamas-long-island-clarence-town-harbour-2": {
+  "hauteur": 631,
+  "largeur": 960
+ },
+ "bahamas-long-island-clarence-town-harbour-3": {
+  "hauteur": 629,
+  "largeur": 960
+ },
+ "bahamas-new-providence-nassau-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-new-providence-nassau-harbour-2": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "bahamas-new-providence-nassau-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-north-bimini-bimini-big-game-club-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-north-bimini-bimini-big-game-club-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-north-bimini-bimini-big-game-club-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-south-bimini-bimini-cove-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-south-bimini-bimini-cove-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-south-bimini-bimini-cove-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "bahamas-st-georges-cay-spanish-wells-harbour-1": {
+  "hauteur": 627,
+  "largeur": 960
+ },
+ "bahamas-st-georges-cay-spanish-wells-harbour-2": {
+  "hauteur": 632,
+  "largeur": 960
+ },
+ "bahamas-st-georges-cay-spanish-wells-harbour-3": {
+  "hauteur": 1465,
+  "largeur": 960
+ },
+ "bahamas-warderick-wells-cay-north-mooring-field-warderick-wells-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "bahamas-warderick-wells-cay-north-mooring-field-warderick-wells-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "barbade-bridgetown-deep-water-harbour-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-bridgetown-deep-water-harbour-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-bridgetown-deep-water-harbour-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-port-ferdinand-marina-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-port-ferdinand-marina-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-port-ferdinand-marina-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "barbade-port-st-charles-marina-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-port-st-charles-marina-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "barbade-port-st-charles-marina-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "cuba-cayo-largo-marina-cayo-largo-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "cuba-cayo-largo-marina-cayo-largo-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "cuba-cayo-largo-marina-cayo-largo-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-marina-cienfuegos-1": {
+  "hauteur": 579,
+  "largeur": 960
+ },
+ "cuba-marina-cienfuegos-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "cuba-marina-gaviota-varadero-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "cuba-marina-gaviota-varadero-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "cuba-marina-gaviota-varadero-3": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "cuba-marina-hemingway-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-marina-hemingway-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-marina-hemingway-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-marina-los-morros-1": {
+  "hauteur": 1440,
+  "largeur": 960
+ },
+ "cuba-marina-los-morros-2": {
+  "hauteur": 1440,
+  "largeur": 960
+ },
+ "cuba-marina-los-morros-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "cuba-marina-puerto-de-vita-1": {
+  "hauteur": 576,
+  "largeur": 960
+ },
+ "cuba-marina-santiago-de-cuba-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-marina-santiago-de-cuba-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "cuba-marina-santiago-de-cuba-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "curacao-caracasbaai-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "curacao-caracasbaai-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "curacao-caracasbaai-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "curacao-schottegat-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "curacao-schottegat-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "curacao-schottegat-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "dominique-prince-rupert-bay-1": {
+  "hauteur": 504,
+  "largeur": 960
+ },
+ "dominique-prince-rupert-bay-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "dominique-prince-rupert-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-boca-chita-key-boca-chita-harbor-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "etats-unis-boca-chita-key-boca-chita-harbor-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "etats-unis-boca-chita-key-boca-chita-harbor-3": {
+  "hauteur": 137,
+  "largeur": 960
+ },
+ "etats-unis-elliott-key-elliott-key-harbor-1": {
+  "hauteur": 729,
+  "largeur": 960
+ },
+ "etats-unis-elliott-key-elliott-key-harbor-2": {
+  "hauteur": 690,
+  "largeur": 960
+ },
+ "etats-unis-elliott-key-elliott-key-harbor-3": {
+  "hauteur": 534,
+  "largeur": 960
+ },
+ "etats-unis-floride-black-point-marina-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "etats-unis-floride-black-point-marina-2": {
+  "hauteur": 590,
+  "largeur": 960
+ },
+ "etats-unis-floride-black-point-marina-3": {
+  "hauteur": 588,
+  "largeur": 960
+ },
+ "etats-unis-floride-dinner-key-marina-1": {
+  "hauteur": 1440,
+  "largeur": 960
+ },
+ "etats-unis-floride-dinner-key-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-floride-dinner-key-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-floride-dinner-key-mooring-facility-1": {
+  "hauteur": 1440,
+  "largeur": 960
+ },
+ "etats-unis-floride-dinner-key-mooring-facility-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-floride-dinner-key-mooring-facility-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-floride-miamarina-at-bayside-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-floride-miamarina-at-bayside-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-floride-miamarina-at-bayside-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-key-biscayne-crandon-marina-1": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "etats-unis-key-biscayne-crandon-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-key-biscayne-crandon-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-key-biscayne-no-name-harbor-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "etats-unis-key-biscayne-no-name-harbor-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-key-biscayne-no-name-harbor-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-virginia-key-marine-stadium-basin-1": {
+  "hauteur": 608,
+  "largeur": 960
+ },
+ "etats-unis-virginia-key-marine-stadium-basin-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-virginia-key-marine-stadium-basin-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "etats-unis-virginia-key-marine-stadium-marina-1": {
+  "hauteur": 608,
+  "largeur": 960
+ },
+ "etats-unis-virginia-key-marine-stadium-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "etats-unis-virginia-key-marine-stadium-marina-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "etats-unis-watson-island-island-gardens-deep-harbour-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "etats-unis-watson-island-island-gardens-deep-harbour-2": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "etats-unis-watson-island-island-gardens-deep-harbour-3": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "grenade-carriacou-hillsborough-bay-1": {
+  "hauteur": 617,
+  "largeur": 960
+ },
+ "grenade-carriacou-hillsborough-bay-2": {
+  "hauteur": 137,
+  "largeur": 960
+ },
+ "grenade-carriacou-hillsborough-bay-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "grenade-carriacou-l-esterre-bay-paradise-beach-lauriston-point-1": {
+  "hauteur": 635,
+  "largeur": 960
+ },
+ "grenade-carriacou-l-esterre-bay-paradise-beach-lauriston-point-2": {
+  "hauteur": 428,
+  "largeur": 960
+ },
+ "grenade-carriacou-l-esterre-bay-paradise-beach-lauriston-point-3": {
+  "hauteur": 628,
+  "largeur": 960
+ },
+ "grenade-clarkes-court-boatyard-and-marina-1": {
+  "hauteur": 832,
+  "largeur": 960
+ },
+ "grenade-clarkes-court-boatyard-and-marina-2": {
+  "hauteur": 646,
+  "largeur": 960
+ },
+ "grenade-clarkes-court-boatyard-and-marina-3": {
+  "hauteur": 761,
+  "largeur": 960
+ },
+ "grenade-le-phare-bleu-marina-1": {
+  "hauteur": 539,
+  "largeur": 960
+ },
+ "grenade-le-phare-bleu-marina-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "grenade-le-phare-bleu-marina-3": {
+  "hauteur": 646,
+  "largeur": 960
+ },
+ "grenade-port-louis-marina-st-georges-grenade-1": {
+  "hauteur": 607,
+  "largeur": 960
+ },
+ "grenade-port-louis-marina-st-georges-grenade-2": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "grenade-port-louis-marina-st-georges-grenade-3": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "grenade-prickly-bay-et-chantiers-du-sud-de-grenade-1": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "grenade-prickly-bay-et-chantiers-du-sud-de-grenade-2": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "grenade-prickly-bay-et-chantiers-du-sud-de-grenade-3": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "grenade-secret-harbour-marina-1": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "grenade-secret-harbour-marina-2": {
+  "hauteur": 718,
+  "largeur": 960
+ },
+ "grenade-secret-harbour-marina-3": {
+  "hauteur": 832,
+  "largeur": 960
+ },
+ "grenade-whisper-cove-marina-1": {
+  "hauteur": 539,
+  "largeur": 960
+ },
+ "grenade-whisper-cove-marina-2": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "grenade-whisper-cove-marina-3": {
+  "hauteur": 832,
+  "largeur": 960
+ },
+ "guadeloupe-baie-mahault-port-du-bourg-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-baie-mahault-port-du-bourg-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-baie-mahault-port-du-bourg-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-a-la-barque-bouillante-vieux-habitants-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-a-la-barque-bouillante-vieux-habitants-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-a-la-barque-bouillante-vieux-habitants-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-caraibe-pointe-noire-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-caraibe-pointe-noire-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-caraibe-pointe-noire-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-du-bourg-de-bouillante-source-chaude-du-cure-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-du-bourg-de-bouillante-source-chaude-du-cure-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-anse-du-bourg-de-bouillante-source-chaude-du-cure-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-basse-terre-port-de-commerce-et-front-de-mer-1": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-basse-terre-port-de-commerce-et-front-de-mer-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-basse-terre-port-de-commerce-et-front-de-mer-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-capesterre-belle-eau-port-local-sainte-marie-plage-des-roseaux-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-ferry-leroux-petite-anse-de-deshaies-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-grande-anse-de-deshaies-rifflet-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-grande-anse-de-deshaies-rifflet-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-grande-anse-de-deshaies-rifflet-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-grande-anse-de-trois-rivieres-1": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-grande-anse-de-trois-rivieres-2": {
+  "hauteur": 1320,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-grande-anse-de-trois-rivieres-3": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-petit-bourg-port-communal-et-port-a-sec-1": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-petit-bourg-port-communal-et-port-a-sec-2": {
+  "hauteur": 1274,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-petit-bourg-port-communal-et-port-a-sec-3": {
+  "hauteur": 1282,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-pointe-noire-bourg-port-local-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-pointe-noire-bourg-port-local-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-pointe-noire-bourg-port-local-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-riviere-sens-gourbeyre-marina-sud-ancrage-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-riviere-sens-gourbeyre-marina-sud-ancrage-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-riviere-sens-gourbeyre-marina-sud-ancrage-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-vieux-fort-anse-dupuy-pointe-du-vieux-fort-1": {
+  "hauteur": 711,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-vieux-fort-anse-dupuy-pointe-du-vieux-fort-2": {
+  "hauteur": 1296,
+  "largeur": 960
+ },
+ "guadeloupe-basse-terre-vieux-fort-anse-dupuy-pointe-du-vieux-fort-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-accul-plage-de-la-caravelle-1": {
+  "hauteur": 722,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-accul-plage-de-la-caravelle-2": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-accul-plage-de-la-caravelle-3": {
+  "hauteur": 503,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-bertrand-bourg-porte-d-enfer-grande-vigie-1": {
+  "hauteur": 503,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-bertrand-bourg-porte-d-enfer-grande-vigie-2": {
+  "hauteur": 723,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-champagne-anse-du-mancenillier-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-champagne-anse-du-mancenillier-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-anse-champagne-anse-du-mancenillier-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-grande-baie-le-gosier-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-grande-baie-le-gosier-2": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-grande-baie-le-gosier-3": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-la-datcha-anse-tabarin-le-gosier-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-la-datcha-anse-tabarin-le-gosier-2": {
+  "hauteur": 777,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-la-datcha-anse-tabarin-le-gosier-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-le-moule-port-de-peche-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-le-moule-port-de-peche-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-le-moule-port-de-peche-3": {
+  "hauteur": 1440,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-marina-bas-du-fort-le-gosier-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-marina-bas-du-fort-le-gosier-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-marina-bas-du-fort-le-gosier-3": {
+  "hauteur": 634,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-pointe-fouillole-lagon-bleu-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-pointe-fouillole-lagon-bleu-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-pointe-fouillole-lagon-bleu-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-felix-pointe-de-la-saline-petit-havre-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-francois-marina-de-la-grande-saline-1": {
+  "hauteur": 599,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-francois-marina-de-la-grande-saline-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-francois-marina-de-la-grande-saline-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-francois-port-de-peche-gare-maritime-1": {
+  "hauteur": 599,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-francois-port-de-peche-gare-maritime-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-saint-francois-port-de-peche-gare-maritime-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-sainte-anne-anse-du-bourg-port-de-peche-1": {
+  "hauteur": 682,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-sainte-anne-anse-du-bourg-port-de-peche-2": {
+  "hauteur": 722,
+  "largeur": 960
+ },
+ "guadeloupe-grande-terre-sainte-anne-anse-du-bourg-port-de-peche-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-la-desirade-anse-des-galets-pointe-des-colibris-1": {
+  "hauteur": 1442,
+  "largeur": 960
+ },
+ "guadeloupe-la-desirade-anse-des-galets-pointe-des-colibris-2": {
+  "hauteur": 1442,
+  "largeur": 960
+ },
+ "guadeloupe-la-desirade-anse-des-galets-pointe-des-colibris-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "guadeloupe-la-desirade-baie-mahault-pointe-double-est-de-la-desirade-1": {
+  "hauteur": 1430,
+  "largeur": 960
+ },
+ "guadeloupe-la-desirade-plage-du-souffleur-anse-petite-riviere-1": {
+  "hauteur": 1430,
+  "largeur": 960
+ },
+ "guadeloupe-la-desirade-plage-du-souffleur-anse-petite-riviere-2": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-anse-ballet-au-sud-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-anse-ballet-au-sud-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-anse-canot-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-anse-de-mays-moustique-au-nord-de-saint-louis-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-capesterre-de-marie-galante-port-local-la-feuillere-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-capesterre-de-marie-galante-port-local-la-feuillere-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-grand-bourg-bassin-plaisance-port-de-peche-et-de-navettes-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-grand-bourg-bassin-plaisance-port-de-peche-et-de-navettes-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-marie-galante-vieux-fort-anse-bambou-secteur-des-irois-1": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "guadeloupe-morne-a-l-eau-vieux-bourg-port-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-morne-a-l-eau-vieux-bourg-port-2": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "guadeloupe-morne-a-l-eau-vieux-bourg-port-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-petit-canal-port-local-1": {
+  "hauteur": 1451,
+  "largeur": 960
+ },
+ "guadeloupe-petit-canal-port-local-2": {
+  "hauteur": 1428,
+  "largeur": 960
+ },
+ "guadeloupe-petit-canal-port-local-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-port-louis-bassin-du-port-anse-de-la-guerite-anse-du-souffleur-1": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "guadeloupe-port-louis-bassin-du-port-anse-de-la-guerite-anse-du-souffleur-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-port-louis-bassin-du-port-anse-de-la-guerite-anse-du-souffleur-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "guadeloupe-sainte-rose-port-morne-rouge-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-sainte-rose-port-morne-rouge-2": {
+  "hauteur": 1975,
+  "largeur": 960
+ },
+ "guadeloupe-sainte-rose-port-morne-rouge-3": {
+  "hauteur": 1975,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-anse-fidelin-fideling-terre-de-bas-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-anse-fidelin-fideling-terre-de-bas-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-anse-fidelin-fideling-terre-de-bas-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-grande-anse-terre-de-bas-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-grande-anse-terre-de-bas-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-grande-anse-terre-de-bas-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-petite-anse-bord-de-mer-terre-de-bas-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-petite-anse-bord-de-mer-terre-de-bas-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-bas-petite-anse-bord-de-mer-terre-de-bas-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-anse-galet-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-anse-galet-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-anse-galet-3": {
+  "hauteur": 824,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-anse-marigot-1": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-anse-marigot-2": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-anse-marigot-3": {
+  "hauteur": 719,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-baie-de-pompierre-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-baie-de-pompierre-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-baie-de-pompierre-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-bourg-coquelet-anse-mire-1": {
+  "hauteur": 920,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-bourg-coquelet-anse-mire-2": {
+  "hauteur": 928,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-bourg-coquelet-anse-mire-3": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-ilet-a-cabrit-anse-sous-le-vent-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-ilet-a-cabrit-anse-sous-le-vent-2": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-ilet-a-cabrit-anse-sous-le-vent-3": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut-1": {
+  "hauteur": 121,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "guadeloupe-terre-de-haut-pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut-3": {
+  "hauteur": 225,
+  "largeur": 960
+ },
  "hillsborough-arrivee": {
   "hauteur": 640,
   "largeur": 960
  },
+ "iles-caimans-cayman-brac-cayman-brac-port-of-entry-1": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "iles-caimans-cayman-brac-cayman-brac-port-of-entry-2": {
+  "hauteur": 444,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-camana-bay-1": {
+  "hauteur": 1274,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-george-town-harbour-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-george-town-harbour-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-george-town-harbour-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-spotts-port-terminal-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-spotts-port-terminal-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "iles-caimans-grand-cayman-spotts-port-terminal-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-croix-green-cay-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-american-yacht-harbor-1": {
+  "hauteur": 710,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-american-yacht-harbor-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-american-yacht-harbor-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-crown-bay-marina-1": {
+  "hauteur": 679,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-crown-bay-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-crown-bay-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-yacht-haven-grande-st-thomas-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-yacht-haven-grande-st-thomas-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-americaines-st-thomas-yacht-haven-grande-st-thomas-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-jost-van-dyke-great-harbour-jost-van-dyke-1": {
+  "hauteur": 404,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-jost-van-dyke-great-harbour-jost-van-dyke-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-jost-van-dyke-great-harbour-jost-van-dyke-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-peter-island-deadmans-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-peter-island-deadmans-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-peter-island-deadmans-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-scrub-island-scrub-island-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-scrub-island-scrub-island-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-scrub-island-scrub-island-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-tortola-nanny-cay-marina-1": {
+  "hauteur": 559,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-tortola-nanny-cay-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-tortola-nanny-cay-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "jamaique-errol-flynn-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "jamaique-errol-flynn-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "jamaique-montego-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "jamaique-montego-bay-2": {
+  "hauteur": 586,
+  "largeur": 960
+ },
+ "jamaique-montego-bay-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "jamaique-montego-bay-yacht-club-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "jamaique-montego-bay-yacht-club-2": {
+  "hauteur": 586,
+  "largeur": 960
+ },
+ "jamaique-montego-bay-yacht-club-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "montserrat-little-bay-port-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "montserrat-little-bay-port-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "montserrat-little-bay-port-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-bonaire-harbour-village-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-bonaire-harbour-village-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-bonaire-harbour-village-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-bonaire-kralendijk-bouees-visiteurs-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-bonaire-kralendijk-bouees-visiteurs-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-bonaire-kralendijk-bouees-visiteurs-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-saba-fort-bay-harbour-1": {
+  "hauteur": 714,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-saba-fort-bay-harbour-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "pays-bas-caribeens-saba-fort-bay-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-cayo-icacos-cayo-icacos-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-cayo-icacos-cayo-icacos-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-cayo-icacos-cayo-icacos-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "porto-rico-isla-palominos-isla-palominos-1": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "porto-rico-marina-puerto-chico-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "porto-rico-marina-puerto-chico-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-marina-puerto-chico-3": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "porto-rico-safe-harbor-puerto-del-rey-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-safe-harbor-puerto-del-rey-2": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "porto-rico-safe-harbor-puerto-del-rey-3": {
+  "hauteur": 1280,
+  "largeur": 960
+ },
+ "porto-rico-salinas-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-salinas-2": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "porto-rico-salinas-3": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "porto-rico-sunbay-marina-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "porto-rico-sunbay-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "porto-rico-sunbay-marina-3": {
+  "hauteur": 637,
+  "largeur": 960
+ },
+ "porto-rico-the-yacht-club-marina-at-palmas-del-mar-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "porto-rico-vieques-green-beach-1": {
+  "hauteur": 1440,
+  "largeur": 960
+ },
+ "porto-rico-vieques-green-beach-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "porto-rico-vieques-green-beach-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-luperon-champ-de-bouees-1": {
+  "hauteur": 371,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-luperon-champ-de-bouees-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-luperon-champ-de-bouees-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-luperon-mouillage-1": {
+  "hauteur": 1959,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-luperon-mouillage-2": {
+  "hauteur": 371,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-luperon-mouillage-3": {
+  "hauteur": 1457,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-cap-cana-1": {
+  "hauteur": 960,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-casa-de-campo-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-casa-de-campo-2": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-casa-de-campo-3": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-puerto-bahia-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-puerto-bahia-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-puerto-bahia-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-zar-par-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-zar-par-2": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-marina-zar-par-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-ocean-world-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-ocean-world-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-ocean-world-marina-3": {
+  "hauteur": 1273,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-puerto-de-la-romana-1": {
+  "hauteur": 621,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-puerto-de-la-romana-2": {
+  "hauteur": 696,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-puerto-de-la-romana-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-puerto-de-santo-domingo-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-puerto-de-santo-domingo-2": {
+  "hauteur": 1279,
+  "largeur": 960
+ },
+ "republique-dominicaine-hispaniola-puerto-de-santo-domingo-3": {
+  "hauteur": 1255,
+  "largeur": 960
+ },
+ "saint-barthelemy-anse-de-corossol-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-barthelemy-anse-de-corossol-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-barthelemy-anse-de-corossol-3": {
+  "hauteur": 648,
+  "largeur": 960
+ },
+ "saint-barthelemy-anse-du-colombier-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-barthelemy-anse-du-colombier-2": {
+  "hauteur": 652,
+  "largeur": 960
+ },
+ "saint-barthelemy-anse-du-colombier-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-barthelemy-port-de-gustavia-1": {
+  "hauteur": 480,
+  "largeur": 960
+ },
+ "saint-barthelemy-port-de-gustavia-2": {
+  "hauteur": 566,
+  "largeur": 960
+ },
+ "saint-barthelemy-port-de-gustavia-3": {
+  "hauteur": 643,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-nevis-charlestown-harbour-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-nevis-charlestown-harbour-2": {
+  "hauteur": 661,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-nevis-charlestown-harbour-3": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-saint-kitts-christophe-harbour-marina-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-saint-kitts-christophe-harbour-marina-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-saint-kitts-christophe-harbour-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-saint-kitts-port-zante-marina-1": {
+  "hauteur": 1281,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-saint-kitts-port-zante-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-kitts-et-nevis-saint-kitts-port-zante-marina-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-martin-marina-fort-louis-1": {
+  "hauteur": 360,
+  "largeur": 960
+ },
+ "saint-martin-marina-fort-louis-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-martin-marina-fort-louis-3": {
+  "hauteur": 291,
+  "largeur": 960
+ },
+ "saint-martin-marina-royale-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-martin-marina-royale-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-martin-marina-royale-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-martin-port-de-l-anse-marcel-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-martin-port-de-l-anse-marcel-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-martin-port-de-l-anse-marcel-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-bequia-marina-occar-hamilton-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-bequia-marina-occar-hamilton-2": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-bequia-marina-occar-hamilton-3": {
+  "hauteur": 629,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-friendship-bay-sud-1": {
+  "hauteur": 657,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-friendship-bay-sud-2": {
+  "hauteur": 624,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-friendship-bay-sud-3": {
+  "hauteur": 665,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-lower-bay-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-lower-bay-2": {
+  "hauteur": 657,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-lower-bay-3": {
+  "hauteur": 624,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-point-bay-cote-nord-d-admiralty-bay-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-point-bay-cote-nord-d-admiralty-bay-2": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-point-bay-cote-nord-d-admiralty-bay-3": {
+  "hauteur": 629,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-2": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-3": {
+  "hauteur": 629,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-princess-margaret-bay-tony-gibbons-beach-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-princess-margaret-bay-tony-gibbons-beach-2": {
+  "hauteur": 601,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-princess-margaret-bay-tony-gibbons-beach-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-spring-bay-industry-baycrescent-beach-hope-bay-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-spring-bay-industry-baycrescent-beach-hope-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-bequia-spring-bay-industry-baycrescent-beach-hope-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-canouan-canouan-glossy-bay-sandy-lane-yacht-club-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-canouan-canouan-glossy-bay-sandy-lane-yacht-club-2": {
+  "hauteur": 982,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-chatham-bay-union-island-1": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-chatham-bay-union-island-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-chatham-bay-union-island-3": {
+  "hauteur": 639,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-clifton-anchorage-yacht-club-bougainvilla-et-lambis-dock-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-clifton-anchorage-yacht-club-bougainvilla-et-lambis-dock-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-clifton-anchorage-yacht-club-bougainvilla-et-lambis-dock-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-clifton-harbour-union-island-1": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-clifton-harbour-union-island-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-grenadines-clifton-harbour-union-island-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-carnash-bay-et-plage-dite-careenage-dans-certains-guides-1": {
+  "hauteur": 783,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-carnash-bay-et-plage-dite-careenage-dans-certains-guides-2": {
+  "hauteur": 466,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-carnash-bay-et-plage-dite-careenage-dans-certains-guides-3": {
+  "hauteur": 282,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-saline-bay-ouest-1": {
+  "hauteur": 783,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-saline-bay-ouest-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-saline-bay-ouest-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-twassante-bay-et-cote-au-vent-de-mayreau-1": {
+  "hauteur": 783,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-twassante-bay-et-cote-au-vent-de-mayreau-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mayreau-twassante-bay-et-cote-au-vent-de-mayreau-3": {
+  "hauteur": 466,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-1": {
+  "hauteur": 621,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-2": {
+  "hauteur": 606,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-3": {
+  "hauteur": 629,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mustique-mustique-endeavour-bay-macaroni-bay-et-cote-au-vent-1": {
+  "hauteur": 621,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mustique-mustique-endeavour-bay-macaroni-bay-et-cote-au-vent-2": {
+  "hauteur": 606,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-mustique-mustique-endeavour-bay-macaroni-bay-et-cote-au-vent-3": {
+  "hauteur": 640,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-saint-vincent-blue-lagoon-saint-vincent-1": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-saint-vincent-blue-lagoon-saint-vincent-2": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-saint-vincent-blue-lagoon-saint-vincent-3": {
+  "hauteur": 638,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-saint-vincent-wallilabou-bay-1": {
+  "hauteur": 320,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-saint-vincent-wallilabou-bay-2": {
+  "hauteur": 480,
+  "largeur": 960
+ },
+ "saint-vincent-et-les-grenadines-saint-vincent-wallilabou-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sainte-lucie-igy-rodney-bay-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sainte-lucie-igy-rodney-bay-marina-2": {
+  "hauteur": 626,
+  "largeur": 960
+ },
+ "sainte-lucie-igy-rodney-bay-marina-3": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "sainte-lucie-malgretoute-1": {
+  "hauteur": 539,
+  "largeur": 960
+ },
+ "sainte-lucie-malgretoute-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sainte-lucie-malgretoute-3": {
+  "hauteur": 641,
+  "largeur": 960
+ },
+ "sainte-lucie-marigot-bay-1": {
+  "hauteur": 198,
+  "largeur": 960
+ },
+ "sainte-lucie-marigot-bay-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sainte-lucie-marigot-bay-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sainte-lucie-marigot-bay-yacht-haven-1": {
+  "hauteur": 198,
+  "largeur": 960
+ },
+ "sainte-lucie-marigot-bay-yacht-haven-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sainte-lucie-marigot-bay-yacht-haven-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
  "sandy-island-ciel": {
   "hauteur": 540,
+  "largeur": 960
+ },
+ "sint-maarten-lagoon-marina-island-water-world-1": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "sint-maarten-lagoon-marina-island-water-world-2": {
+  "hauteur": 1626,
+  "largeur": 960
+ },
+ "sint-maarten-lagoon-marina-island-water-world-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sint-maarten-port-de-plaisance-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sint-maarten-port-de-plaisance-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "sint-maarten-port-de-plaisance-3": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "sint-maarten-simpson-bay-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "sint-maarten-simpson-bay-marina-2": {
+  "hauteur": 636,
+  "largeur": 960
+ },
+ "sint-maarten-simpson-bay-marina-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-tobago-scarborough-harbour-1": {
+  "hauteur": 569,
+  "largeur": 960
+ },
+ "trinite-et-tobago-tobago-scarborough-harbour-2": {
+  "hauteur": 527,
+  "largeur": 960
+ },
+ "trinite-et-tobago-tobago-scarborough-harbour-3": {
+  "hauteur": 540,
+  "largeur": 960
+ },
+ "trinite-et-tobago-tobago-store-bay-1": {
+  "hauteur": 650,
+  "largeur": 960
+ },
+ "trinite-et-tobago-tobago-store-bay-2": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-coral-cove-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-coral-cove-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-coral-cove-marina-3": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-crewsinn-marina-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-crewsinn-marina-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-crewsinn-marina-3": {
+  "hauteur": 717,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-port-of-spain-harbour-1": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-port-of-spain-harbour-2": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "trinite-et-tobago-trinidad-port-of-spain-harbour-3": {
+  "hauteur": 720,
+  "largeur": 960
+ },
+ "turks-et-caicos-south-caicos-cockburn-harbour-1": {
+  "hauteur": 1200,
+  "largeur": 960
+ },
+ "turks-et-caicos-south-caicos-cockburn-harbour-2": {
+  "hauteur": 659,
   "largeur": 960
  },
  "tyrrel-bay-couchant": {

@@ -8,7 +8,8 @@ Usage : python3 site/build.py
   dist/apercu/<page>-artifact.html         la même, sans doctype ni <head> ni <body>, pour la publier en artifact
   dist/assets/photos/, dist/assets/carte/  photos des fiches (etl/photos.py), fonds de carte et polices, copiés tels quels
 
-Pages : l'accueil (page_accueil.py) et une fiche par fichier de site/contenu/lieux/ (page_lieu.py).
+Pages : l'accueil (page_accueil.py), une fiche par fichier de site/contenu/lieux/ (page_lieu.py) et une fiche
+automatique pour chaque autre escale placée (fiche_auto.py). Aperçus : l'accueil, les fiches rédigées et ECHANTILLONS.
 Les fichiers de site/pages/ sont des modèles avec des champs {{…}} : ils ne s'affichent pas seuls.
 
 Les pages sont du HTML, du CSS et du JavaScript sans dépendance ; ce script ne fait que les assembler
@@ -25,6 +26,7 @@ RACINE = ICI.parent
 sys.path.insert(0, str(ICI))
 import carte_hero  # noqa: E402
 import donnees  # noqa: E402
+import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
 from composants import SITE_URL, e, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
@@ -36,6 +38,12 @@ POLICES = ("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700"
 SCRIPTS = ["site.js", "accueil.js", "lieu.js"]
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*")]
+
+
+# Fiches automatiques dont on produit aussi l'aperçu (fond de carte intégré) : une par grande zone.
+ECHANTILLONS = ["guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg",
+                "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal",
+                "sainte-lucie-marigot-bay"]
 
 
 def fiches():
@@ -86,6 +94,13 @@ def assembler():
     corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
     d = donnees.charger()
     pages_lieux = [page_lieu.construire(d, nom) for nom in fiches()]
+    redigees = {json.loads((ICI / "contenu/lieux" / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] for nom in fiches()}
+    photos = fiche_auto.photos_validees()
+    for lieu in fiche_auto.escales(d, redigees):
+        nom = fiche_auto.nom_fiche(d, lieu)
+        proches = [(v, page_lieu.distance(lieu, v)) for v in page_lieu.voisins(d, lieu)]
+        fiche = fiche_auto.construire(d, lieu, proches, photos.get(lieu["ext_key"], []))
+        pages_lieux.append(page_lieu.construire(d, nom, fiche, apercu=nom in ECHANTILLONS))
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
     pages = [page_accueil.construire(d, exemple)] + pages_lieux
 
@@ -96,7 +111,7 @@ def assembler():
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
 
     tete = [f'<link rel="stylesheet" href="{e(POLICES)}">', f"<style>\n{styles}</style>"]
-    apercus = {page["relatif"]: f"{page['nom']}.html" for page in pages}
+    apercus = {page["relatif"]: f"{page['nom']}.html" for page in pages if page.get("contenu_apercu", True) is not None}
 
     def vers_apercus(texte):
         return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{apercus.get(m.group(1), m.group(1))}"', texte)
@@ -110,6 +125,8 @@ def assembler():
             "scripts": "\n".join(f'<script src="/assets/{nom}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = remplir(gabarit, valeurs)
+        if page.get("contenu_apercu", True) is None:
+            continue
         # Aperçus : la page avec ses styles, ses données et ses scripts, sans dépendre d'aucun autre fichier.
         corps_apercu = [vers_apercus(remplir(corps, {**valeurs, "contenu": page["contenu_apercu"], "attribut_apercu": " data-apercu"}))]
         if page["index"]:

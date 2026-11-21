@@ -18,6 +18,7 @@ import base64
 import json
 import math
 import os
+import re
 import struct
 import sys
 from pathlib import Path
@@ -38,6 +39,7 @@ POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  
 PUB_ACTIVE = bool(os.environ.get("NOOTIC_PUB"))
 EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (300, 600)}
 RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins listés
+MAX_PAR_CATEGORIE = 25  # repères OpenStreetMap par catégorie sur la carte
 ORDRE_OFFRES = ["bateau", "hebergement", "activites", "voiture", "equipement"]
 LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
 MARQUEUR = {"mouillage": ("", "anchor"), "port_marina": (" n-marqueur--port", "sailboat"),
@@ -142,7 +144,7 @@ def carte(d, lieu, fiche, proches):
         lon += pas
     o.append("</g>")
     o.append(f'<path class="n-carte__terre" d="{carte_hero.trace_terre(contours)}"/>')
-    for nom in fiche["carte"]["noms"]:
+    for nom in fiche["carte"].get("noms", []):
         x, y = xy(nom["lat"], nom["lon"])
         classe = "c-nom-terre" if nom.get("terre") else "c-nom-eau"
         o.append(f'<text class="{classe}" x="{x:.1f}" y="{y:.1f}" text-anchor="middle">{e(nom["texte"])}</text>')
@@ -218,6 +220,9 @@ def points_carte(d, lieu, fiche, nom_fiche, proches):
         c = x.get("center", x)
         points.append({"c": r.get("categorie", categorie), "nom": r.get("nom") or tags.get("name") or defaut,
                        "icone": r.get("icone", icone), "texte": r.get("texte", ""), "lat": c["lat"], "lon": c["lon"]})
+    # En ville, OpenStreetMap compte des centaines de commerces : les plus proches suffisent.
+    points.sort(key=lambda p: milles((lieu["lat"], lieu["lon"]), (p["lat"], p["lon"])))
+    points = [p for i, p in enumerate(points) if sum(q["c"] == p["c"] for q in points[:i]) < MAX_PAR_CATEGORIE]
     points += [dict(p, c=p["categorie"]) for p in fiche["carte"].get("points", []) if not p.get("osm")]
     par_cle = {x["ext_key"]: x for x in d["lieux"]}
     for item in fiche["a_voir"]:
@@ -302,12 +307,58 @@ def bloc_fil(etapes):
     return f'<ol>{"".join(items)}</ol>'
 
 
+def section(cle, titre, corps, chapo=""):
+    """Une section de la fiche, absente quand elle n'a rien à dire."""
+    if not corps:
+        return ""
+    chapo = f'<p class="l-section__chapo">{chapo}</p>' if chapo else ""
+    return (f'<section class="l-section" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>'
+            f'{chapo}{corps}</section>')
+
+
+def md(texte):
+    """Texte des guides : gras et italique gardés, liens réduits à leur texte."""
+    texte = e(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texte))
+    texte = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", texte)
+    return re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", texte)
+
+
+def paragraphes(lignes):
+    """Lignes d'une section de guide : paragraphes, et listes pour les lignes à tiret."""
+    o, puces = [], []
+    for ligne in lignes + [""]:
+        if ligne.startswith(("- ", "* ")):
+            puces.append(f"<li>{md(ligne[2:])}</li>")
+            continue
+        if puces:
+            o.append(f'<ul class="l-puces">{"".join(puces)}</ul>')
+            puces = []
+        if ligne:
+            o.append(f"<p>{md(ligne)}</p>")
+    return "".join(o)
+
+
+def bloc_guide(fiche):
+    """Fiche automatique : le passage des guides qui décrit l'escale, et le texte de son secteur."""
+    p = fiche.get("guide")
+    if not p:
+        return "", ""
+    secteur = "".join(f'<div class="n-alerte">{icones.svg("info")}<div><div class="n-alerte__titre">{e(titre)}</div>'
+                      f'<div class="l-guide__texte">{paragraphes(lignes)}</div></div></div>' for titre, lignes in p["contexte"])
+    ligne = "" if fiche["nom"].lower() in p["titre"].lower() else f'<p class="l-guide__ligne">Passage « {e(p["titre"])} »</p>'
+    colonnes = "".join(f'<h3 class="t-h3">{e(titre)}</h3><p>{md(texte)}</p>' for titre, texte in p["colonnes"] if texte)
+    chapo = f"Tiré des guides Nootic, vérifiés le {date_fr(fiche['verifie_le'])}. Faites confirmer tarifs et services sur place."
+    return (section("escale", "L’escale", f'<div class="l-guide">{ligne}{colonnes}</div>', chapo),
+            section("regles", "Dans le secteur", secteur))
+
+
 def bloc_regles(fiche):
     o = [f'<div class="n-alerte n-alerte--reglement">{icones.svg("shield")}<div><div class="n-alerte__titre">{e(r["titre"])}</div>'
          f'{e(r["texte"])}</div></div>' for r in fiche["regles"]]
     puces = "".join(f"<li>{e(x)}</li>" for x in fiche["arriver"])
-    o.append(f'<div class="n-alerte">{icones.svg("navigation")}<div><div class="n-alerte__titre">Arriver</div>'
-             f'<ul class="l-puces">{puces}</ul></div></div>')
+    if puces:
+        o.append(f'<div class="n-alerte">{icones.svg("navigation")}<div><div class="n-alerte__titre">Arriver</div>'
+                 f'<ul class="l-puces">{puces}</ul></div></div>')
     return "".join(o)
 
 
@@ -502,8 +553,12 @@ def bloc_pub(nom, apercu):
 
 # ---------- Page ----------
 
-def construire(d, nom):
-    fiche = typo(json.loads((CONTENU / "lieux" / f"{nom}.json").read_text(encoding="utf-8")))
+def construire(d, nom, fiche=None, apercu=True):
+    """La page d'une fiche : rédigée (site/contenu/lieux/<nom>.json) ou automatique (`fiche`, de fiche_auto).
+
+    `apercu` : produire aussi la version autonome de la page, qui intègre fond de carte et photos.
+    """
+    fiche = typo(fiche or json.loads((CONTENU / "lieux" / f"{nom}.json").read_text(encoding="utf-8")))
     affiliation = typo(json.loads((CONTENU / "affiliation.json").read_text(encoding="utf-8")))
     modele = (ICI / "pages/lieu.html").read_text(encoding="utf-8")
     lieu = next(x for x in d["lieux"] if x["ext_key"] == fiche["lieu"])
@@ -519,7 +574,7 @@ def construire(d, nom):
     points = points_carte(d, lieu, fiche, nom, proches)
 
     icones.ensure_files(icones_du_modele(modele) | {"shield", "navigation", "triangle-alert", "chevron-down", "radio",
-                        "phone", "message-circle", "play", "chevron-right"}
+                        "phone", "message-circle", "play", "chevron-right", "info"}
                         | {ic for s in fiche["services"] for ic, *_ in s["faits"] + s["contacts"]}
                         | {ic for ic, _ in fiche["a_terre"]} | {x["icone"] for x in fiche["a_voir"]}
                         | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p}
@@ -548,7 +603,11 @@ def construire(d, nom):
         if photos:
             section_carte = ('<section class="l-section" id="carte" aria-labelledby="t-carte"><h2 class="t-h2" id="t-carte">'
                              'Sur la carte</h2><p class="l-section__chapo">Douane, chantiers, commerces et visites autour de '
-                             f'la baie. Choisissez un repère pour le détail.</p>{figure}</section>')
+                             f'l’escale. Choisissez un repère pour le détail.</p>{figure}</section>')
+        escale, secteur = bloc_guide(fiche)
+        a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
+        voisins_ = bloc_voisins(d, lieu, proches)
+        aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
         return remplir(modele, {
             "fil": bloc_fil(etapes), "etiquette": e(fiche["etiquette"]), "nom": e(fiche["nom"]),
             "zone": e(f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays),
@@ -556,10 +615,19 @@ def construire(d, nom):
             "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
             "videos": bloc_videos(fiche.get("videos", []), apercu),
-            "regles": bloc_regles(fiche), "abri": bloc_abri(fiche), "attributs": bloc_attributs(fiche),
-            "services": bloc_services(fiche), "a_terre": bloc_a_terre(fiche), "a_voir": bloc_a_voir(d, lieu, fiche, dims, apercu),
+            "s_guide": escale + secteur,
+            "s_regles": section("regles", "Avant d’entrer", bloc_regles(fiche)),
+            "s_mouillage": section("mouillage", "Le mouillage",
+                                   (bloc_abri(fiche) if fiche.get("abri") else "") + (bloc_attributs(fiche) if fiche["attributs"] else "")),
+            "s_services": section("services", "Services à flot",
+                                  fiche["services"] and f'<div class="l-operateurs">{bloc_services(fiche)}</div>'),
+            "s_terre": section("terre", "À terre", fiche["a_terre"] and f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>'),
+            "s_voir": section("voir", "À voir, à faire", a_voir and f'<ul class="l-voir">{a_voir}</ul>',
+                              "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau."),
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
-            "voisins": bloc_voisins(d, lieu, proches), "renvois": bloc_renvois(d, lieu), "faq": bloc_faq(fiche),
+            "s_proximite": section("proximite", "Mouillages et ports à proximité",
+                                   (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
+            "s_questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(fiche)}</div>'),
             "en_bref": bloc_en_bref(fiche),
             "pub_contenu_1": bloc_pub("contenu-1", apercu), "pub_contenu_2": bloc_pub("contenu-2", apercu),
             "pub_colonne": bloc_pub("colonne", apercu),
@@ -583,7 +651,7 @@ def construire(d, nom):
     return {
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": fiche["description"],
-        "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True),
+        "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True) if apercu else None,
         "symboles": "", "scripts": ["site.js", "lieu.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
     }

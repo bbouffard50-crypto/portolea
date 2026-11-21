@@ -8,3 +8,7 @@ dist/
 .DS_Store
 data/raw/photos/
 data/raw/videos/
+site/assets/carte/*.pmtiles
+!site/assets/carte/carriacou.pmtiles
+site/contenu/photos/*.webp
+data/review/photos-revue.html

@@ -1,0 +1,192 @@
+"""Fiches automatiques des escales, assemblées à partir des guides, des données et d'OpenStreetMap.
+
+Chaque escale placée (mouillage, port ou marina) qui n'a pas de fiche rédigée dans site/contenu/lieux/ reçoit une fiche
+tirée de son passage dans les guides : la ligne du tableau qui la décrit et le texte de sa section.
+  - Volumes 1 à 4 : la n-ième fiche d'un secteur de l'index GPS (points-gps.csv) est la n-ième ligne des tableaux de ce
+    secteur. Si les nombres ne concordent pas, l'escale n'a pas de passage plutôt qu'un passage faux.
+  - Guadeloupe et Grenadines : la ligne qui porte le nom de l'escale (clé du lieu).
+Rien n'est déduit du texte (fond, abri, tarifs) : une section sans source n'apparaît pas sur la fiche.
+"""
+import csv
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+import donnees
+from composants import degres_minutes
+
+ICI = Path(__file__).resolve().parent
+GUIDES = ICI.parent / "data/raw/caraibes/guides"
+INDEX_GPS = ICI.parent / "data/raw/caraibes/points-gps.csv"
+FONDS = ICI / "assets/carte"
+REPARTITION = ICI / "contenu/fonds.json"  # {lieu : archive}, écrit par etl/fond_carte.py
+PHOTOS_VALIDEES = ICI / "contenu/photos-escales.json"  # {lieu : [photo]}, photos libres validées par le fondateur
+VERIFIE_LE = "2026-11-20"  # vérification des guides (CLAUDE.md §12)
+TYPES = ("mouillage", "port_marina")
+ARTICLE = {"Marina": "une marina", "Champ de bouées": "un champ de bouées", "Mouillage": "un mouillage", "Port": "un port"}
+
+
+def lire_guide(chemin):
+    """Sections ## et ### d'un guide : titre, paragraphes et lignes de tableau dont la première cellule est en gras."""
+    sections, entetes = [], None
+    for ligne in chemin.read_text(encoding="utf-8").splitlines():
+        ligne = ligne.strip()
+        m = re.match(r"^(#{2,3}) (.+)", ligne)
+        if m:
+            sections.append({"niveau": len(m.group(1)), "titre": m.group(2).strip(), "texte": [], "lignes": []})
+            entetes = None
+            continue
+        if not sections:
+            continue
+        if ligne.startswith("|"):
+            cellules = [c.strip() for c in ligne.strip("|").split("|")]
+            if all(re.fullmatch(r":?-+:?", c) for c in cellules):
+                continue
+            if entetes is None:
+                entetes = cellules
+                continue
+            m = re.fullmatch(r"\*\*(.+?)\*\*.*", cellules[0])
+            if m:
+                sections[-1]["lignes"].append({"nom": m.group(1).strip(), "colonnes": list(zip(entetes[1:], cellules[1:]))})
+            continue
+        entetes = None
+        if ligne:
+            sections[-1]["texte"].append(ligne)
+    return sections
+
+
+def passage(ligne, section, h2):
+    contexte = [(section["titre"], section["texte"])]
+    if h2 is not section and h2["texte"]:
+        contexte.insert(0, (h2["titre"], h2["texte"]))
+    return {"titre": ligne["nom"], "colonnes": ligne["colonnes"], "contexte": [c for c in contexte if c[1]]}
+
+
+@lru_cache(maxsize=None)
+def passages():
+    """{clé du lieu : passage des guides}."""
+    res = {}
+    secteurs = {}
+    for chemin in sorted(GUIDES.glob("0[1-4]-*.md")):
+        h2 = None
+        for s in lire_guide(chemin):
+            if s["niveau"] == 2:
+                h2 = s
+                secteurs[s["titre"]] = {"propres": [], "sous": []}
+            if h2:
+                secteurs[h2["titre"]]["propres" if s is h2 else "sous"] += [(ligne, s, h2) for ligne in s["lignes"]]
+    fiches = {}
+    with INDEX_GPS.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            fiches.setdefault(r["secteur"], {}).setdefault(r["fiche"], []).append(r["spot"])
+    for secteur, par_fiche in fiches.items():
+        s = secteurs.get(secteur, {"propres": [], "sous": []})
+        lignes = s["propres"] + s["sous"]
+        if len(lignes) != len(par_fiche):
+            lignes = s["sous"]  # un tableau de budget en tête de secteur ne décrit pas d'escale
+        if len(lignes) != len(par_fiche):
+            continue
+        for (numero, spots), (ligne, section, h2) in zip(par_fiche.items(), lignes):
+            for spot in spots:
+                res[f"caraibes-gps/{numero}/{spot}"] = passage(ligne, section, h2)
+    for chemin in sorted(GUIDES.glob("g*.md")):
+        h2 = None
+        for s in lire_guide(chemin):
+            h2 = s if s["niveau"] == 2 or h2 is None else h2
+            for ligne in s["lignes"]:
+                res.setdefault(f"guides-gp-vc-gd/{chemin.name}/{ligne['nom']}", passage(ligne, s, h2))
+    return res
+
+
+@lru_cache(maxsize=None)
+def archives():
+    """({lieu : archive de son groupe}, {archive hors groupe : emprise}) ; une archive en cours d'écriture est ignorée."""
+    import page_lieu
+    repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
+    groupes = set(repartition.values())
+    autres = {c.stem: page_lieu.emprise_fond(c.stem) for c in sorted(FONDS.glob("*.pmtiles"))
+              if c.stem not in groupes and c.stat().st_size >= 127}
+    return {k: v for k, v in repartition.items() if (FONDS / f"{v}.pmtiles").exists()}, autres
+
+
+def fond(lieu):
+    """L'archive de fond de carte de l'escale : celle de son groupe, sinon une archive hors groupe qui l'entoure largement.
+
+    Une archive de groupe n'a de tuiles détaillées qu'autour des escales de ce groupe.
+    """
+    repartition, autres = archives()
+    if lieu["ext_key"] in repartition:
+        return repartition[lieu["ext_key"]]
+    for nom, (o, s, e, n) in autres.items():
+        if o + 0.05 <= lieu["lon"] <= e - 0.05 and s + 0.05 <= lieu["lat"] <= n - 0.05:
+            return nom
+    return None
+
+
+def nom_fiche(d, lieu):
+    """Nom de fichier de la fiche, tiré de son chemin : « grenade-carriacou-tyrrel-bay »."""
+    return "-".join(d["chemins_lieux"][lieu["ext_key"]].strip("/").split("/")[1:])
+
+
+def etiquette(lieu):
+    if lieu["sous_type"] in ("Marina", "leisure=marina"):
+        return "Marina"
+    if lieu["sous_type"] == "Champ de bouées":
+        return "Champ de bouées"
+    return "Mouillage" if lieu["type"] == "mouillage" else "Port"
+
+
+def couper(texte, longueur):
+    if len(texte) <= longueur:
+        return texte
+    return texte[:longueur - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
+def resume(nom, genre, ou, p):
+    """Ce qu'est l'escale et, quand la ligne du guide en réunit plusieurs, laquelle la décrit.
+
+    La première phrase du guide n'est pas reprise : dans une ligne qui couvre plusieurs baies, elle parle souvent d'une autre.
+    """
+    texte = f"{ARTICLE[genre][0].upper()}{ARTICLE[genre][1:]} de {ou}"
+    if p and nom.lower() not in p["titre"].lower():
+        texte += f", que nos guides traitent avec « {p['titre']} »"
+    return texte + "."
+
+
+def construire(d, lieu, voisins, photos):
+    nom = donnees.nom_court(lieu["nom"])
+    zone = d["par_cle"][lieu["zone_key"]]
+    pays = donnees.imp.PAYS[zone["pays"]]
+    ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
+    genre = etiquette(lieu)
+    p = passages().get(lieu["ext_key"])
+    texte_resume = resume(nom, genre, ou, p)
+    titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Nootic", f"{nom} : {genre.lower()} | Nootic",
+                             f"{nom} | Nootic") if len(t) <= 60 or t.endswith(f"{nom} | Nootic"))
+    faq = [{"q": f"Où se trouve {nom} ?",
+            "r": f"{nom} est {ARTICLE[genre]} de {ou}, par {degres_minutes(lieu['lat'], lieu['lon'])}. "
+                 "Ce repère situe l’escale ; ce n’est pas un point d’approche."}]
+    if voisins:
+        liste = ", ".join(f"{donnees.nom_court(v['nom'])} ({dist})" for v, dist in voisins)
+        faq.append({"q": f"Quelles escales sont proches de {nom} ?", "r": f"À moins de 10 milles : {liste}."})
+    bref = [["Type", genre], ["Où", ou], ["Position", "Vérifiée" if lieu["coord_status"] == "ok" else "Approximative"]]
+    if voisins:
+        bref.append(["Escale la plus proche", f"{donnees.nom_court(voisins[0][0]['nom'])}, {voisins[0][1]}"])
+    return {
+        "lieu": lieu["ext_key"], "nom": nom, "verifie_le": VERIFIE_LE, "etiquette": genre, "titre_page": titre,
+        "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Nootic, "
+                              "vérifiés en 2026.", 155), "resume": texte_resume, "photos": photos,
+        "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": [],
+        "en_bref": bref, "faq": faq, "guide": p, "carte": {"fond": fond(lieu), "points": [], "noms": []},
+    }
+
+
+def escales(d, redigees):
+    """Les escales placées qui n'ont pas de fiche rédigée, dans l'ordre de leurs chemins."""
+    return sorted((l for l in d["lieux"] if l["type"] in TYPES and l["lat"] is not None and l["ext_key"] not in redigees),
+                  key=lambda l: d["chemins_lieux"][l["ext_key"]])
+
+
+def photos_validees():
+    return json.loads(PHOTOS_VALIDEES.read_text(encoding="utf-8")) if PHOTOS_VALIDEES.exists() else {}
