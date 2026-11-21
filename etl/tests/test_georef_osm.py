@@ -24,6 +24,10 @@ class ParseGuide(unittest.TestCase):
         text = "## L’essentiel\n| **Courses** | x |\n### Mayreau\n| Escale | a |\n|---|---|\n| **Salt Whistle Bay, nord-ouest** | x |\n"
         self.assertEqual(g.parse_guide(text, "f.md"), [("f.md", "Mayreau", "Salt Whistle Bay, nord-ouest")])
 
+    def test_complement_apres_le_gras(self):
+        text = "### Mayreau\n| **Carriacou Marine**, sud-ouest de la baie | x |\n"
+        self.assertEqual(g.parse_guide(text, "f.md"), [("f.md", "Mayreau", "Carriacou Marine")])
+
 
 class Candidates(unittest.TestCase):
     def test_baie_preferee_au_bourg(self):

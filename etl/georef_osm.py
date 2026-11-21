@@ -72,7 +72,9 @@ OVERRIDES = {
 }
 ILE_PAR_PREFIXE = {"Mustique": "Mustique", "Canouan": "Canouan"}
 # La section Petite-Terre ne décrit que la préparation : une seule escale, ajoutée ici.
-EXTRA = [("guadeloupe-2-basse-terre-iles.md", "Îlets de Petite-Terre : une seule escale réservée, dans le lagon", "Îlets de Petite-Terre")]
+# Escales décrites en texte, sans ligne de tableau : Petite-Terre (préparation seulement) et Tyrrel Bay (la baie elle-même).
+EXTRA = [("guadeloupe-2-basse-terre-iles.md", "Îlets de Petite-Terre : une seule escale réservée, dans le lagon", "Îlets de Petite-Terre"),
+         ("grenadines-2-carriacou-ilots.md", "Tyrrel Bay : port d’entrée, mouillage et deux chantiers", "Tyrrel Bay")]
 
 # Rang par nature d'objet OSM : un port ou une baie vaut mieux qu'un bourg.
 def osm_rank(tags):
@@ -114,7 +116,7 @@ def parse_guide(text, guide):
         if m:
             section = m.group(1).strip()
             continue
-        m = re.match(r"^\| \*\*([^*]+)\*\* \|", line)
+        m = re.match(r"^\| \*\*([^*]+)\*\*[^|]*\|", line)  # « **Carriacou Marine**, sud-ouest de la baie »
         if m and section in SECTIONS and not section.startswith("Îlets de Petite-Terre"):
             out.append((guide, section, m.group(1).strip()))
     return out

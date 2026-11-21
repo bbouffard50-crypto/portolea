@@ -1,0 +1,15 @@
+{
+  "_note": "Offres affiliées par zone et par catégorie. Le lien public est /go/<id>/ : la redirection vers le partenaire et le comptage des clics se feront côté serveur (table affiliate_links, CLAUDE.md §9). « partenaire » reste vide tant qu'aucun programme n'est signé.",
+  "mention": "Liens affiliés : si vous réservez, Nootic touche une commission, sans surcoût pour vous. Ces liens ne changent rien au contenu de la fiche.",
+  "offres": [
+    {"id": "location-voilier-grenadines", "zones": ["VC/archipel:Grenadines", "GD/archipel:Grenadines"], "categorie": "bateau",
+     "icone": "sailboat", "titre": "Louer un voilier dans les Grenadines", "texte": "Voiliers et catamarans, avec ou sans skipper.",
+     "bouton": "Voir les bateaux", "partenaire": null},
+    {"id": "hebergement-carriacou", "zones": ["GD/archipel:Grenadines/ile:Carriacou"], "categorie": "hebergement",
+     "icone": "bed", "titre": "Dormir à Carriacou", "texte": "Hôtels et locations, pour un changement d’équipage ou une nuit à terre.",
+     "bouton": "Voir les hébergements", "partenaire": null},
+    {"id": "activites-carriacou", "zones": ["GD/archipel:Grenadines/ile:Carriacou"], "categorie": "activites",
+     "icone": "fish", "titre": "Plongée et excursions", "texte": "Sorties plongée et snorkeling, visites guidées de l’île.",
+     "bouton": "Voir les activités", "partenaire": null}
+  ]
+}

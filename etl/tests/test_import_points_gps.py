@@ -118,7 +118,7 @@ class Georef(unittest.TestCase):
 class VraisFichiers(unittest.TestCase):
     def test_csv_complet(self):
         zones, recs = m.load()
-        self.assertEqual(len(recs), 649 + 155)
+        self.assertEqual(len(recs), 649 + len(m.read_csv(m.CSV_GEOREF)))
         self.assertEqual(len({r["ext_key"] for r in recs}), len(recs))
         cles = {z["ext_key"] for z in zones}
         self.assertTrue(all(r["zone_key"] in cles for r in recs))

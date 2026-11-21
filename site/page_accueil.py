@@ -1,0 +1,86 @@
+"""Page d'accueil : recherche, carte animée, annuaire des destinations, îles, préparer une croisière."""
+import sys
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+import carte_hero  # noqa: E402
+import donnees  # noqa: E402
+from composants import (SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site,  # noqa: E402
+                        questions_reponses, remplir, rose)
+
+TITRE = "Guide nautique des Antilles : mouillages et ports | Nootic"
+DESCRIPTION = ("Où mouiller aux Antilles ? {n} mouillages, ports et repères de Miami au Venezuela : "
+               "fond, abri et règles de chaque lieu. Gratuit, consultable hors ligne.")
+PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}
+SYMBOLES = ["anchor", "sailboat", "hammer", "map-pin"]  # icônes que le script de la page dessine lui-même
+
+
+def bloc_regions(d):
+    o = []
+    for region, texte, destinations in donnees.destinations(d):
+        liens = "".join(
+            f'<li><a class="h-lien" href="{x["url"]}">{e(x["nom"])}<span class="h-lien__n">{x["n"]}'
+            f'<span class="s-masque"> {"lieu" if x["n"] == 1 else "lieux"}</span></span></a></li>' for x in destinations)
+        o.append(f'<section class="h-region"><h3 class="t-h3">{e(region)}</h3><p class="h-region__texte">{e(texte)}</p>'
+                 f'<ul class="h-liens">{liens}</ul></section>')
+    return "".join(o)
+
+
+def bloc_iles(iles):
+    o = []
+    for ile in iles:
+        types = ""
+        for t in ile["types"]:
+            texte = (f'<a href="{t["hub"]["url"]}" aria-label="{e(ile["nom"])} : {t["texte"]}">{t["texte"]}</a>'
+                     if t["hub"] else f'<span>{t["texte"]}</span>')
+            types += f'<li>{icones.svg(PICTO[t["type"]])}{texte}</li>'
+        o.append(f'<li class="h-ile"><h3 class="h-ile__nom"><a href="{ile["url"]}">{e(ile["nom"])}</a></h3>'
+                 f'<p class="h-ile__zone">{e(ile["situation"])}</p><ul class="h-ile__types">{types}</ul></li>')
+    return "".join(o)
+
+
+def bloc_hubs(hubs):
+    return "".join(f'<li><a href="{h["url"]}">{e(h["libelle"])} : {h["texte"]}</a></li>' for h in hubs)
+
+
+def bloc_exemples(exemples):
+    return ", ".join(f'<a href="{x["url"]}">{e(x["nom"])}</a>' for x in exemples)
+
+
+def symboles():
+    return ('<svg class="s-symboles" aria-hidden="true" focusable="false">'
+            + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES) + "</svg>")
+
+
+def construire(d, url_exemple):
+    """La page d'accueil. `url_exemple` : la fiche que montre l'encart « Exemple de fiche »."""
+    modele = (ICI / "pages/accueil.html").read_text(encoding="utf-8")
+    icones.ensure_files(icones_du_modele(modele) | set(SYMBOLES) | set(PICTO.values()) | carte_hero.icones_utilisees())
+    t = donnees.totaux(d)
+    iles = donnees.iles_phares(d)
+    contenu = remplir(modele, {
+        "n_lieux": t["lieux"], "n_pays": t["pays"], "n_iles": t["iles"], "date_donnees": donnees.DATE_DONNEES,
+        "n_mouillages": t["mouillages"], "n_ports": t["ports"],
+        "exemples": bloc_exemples(donnees.exemples(d)),
+        "carte_svg": carte_hero.svg(d["lieux"]), "carte_pastilles": carte_hero.pastilles(), "carte_fiches": carte_hero.fiches(),
+        "regions": bloc_regions(d), "iles": bloc_iles(iles), "hubs": bloc_hubs(donnees.autres_hubs(d, {i["cle"] for i in iles})),
+        "rose": rose({"NE", "E", "SE"}, "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."),
+        "url_exemple": url_exemple,
+    })
+    relatif = f"/{donnees.LANGUE}/"
+    url = f"{SITE_URL}{relatif}"
+    description = DESCRIPTION.format(n=t["lieux"])
+    graphe = noeuds_site() + [
+        {"@type": "FAQPage", "@id": url, "url": url, "name": TITRE, "description": description, "inLanguage": donnees.LANGUE,
+         "isPartOf": {"@id": f"{SITE_URL}/#site"}, "dateModified": donnees.DATE_DONNEES_ISO,
+         "about": {"@type": "Place", "name": "Antilles", "description": "De Miami au Venezuela"},
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}
+                        for q, r in questions_reponses(contenu)]},
+    ]
+    return {
+        "nom": "accueil", "chemin": f"{donnees.LANGUE}/index.html", "url": url, "relatif": relatif,
+        "titre": TITRE, "titre_apercu": "Accueil Nootic", "description": description, "json_ld": json_ld(graphe),
+        "contenu": contenu, "contenu_apercu": contenu, "symboles": symboles(), "scripts": ["site.js", "accueil.js"],
+        "index": True,
+    }

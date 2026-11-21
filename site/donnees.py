@@ -83,6 +83,11 @@ def slug(texte):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
+def nom_court(nom):
+    """« Grand Bay / Jew Bay, Carriacou » -> « Grand Bay » : le premier nom d'un libellé des guides, pour les listes."""
+    return re.split(r" / | : |, ", nom)[0]
+
+
 def nom_zone(zone):
     return imp.PAYS[zone["pays"]] if zone["niveau"] == "pays" else zone["nom"]
 

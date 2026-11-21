@@ -1,0 +1,113 @@
+{
+  "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Tyrrel Bay",
+  "nom": "Tyrrel Bay",
+  "verifie_le": "2026-11-20",
+  "etiquette": "Mouillage · Port d’entrée",
+  "titre_page": "Tyrrel Bay (Carriacou) : mouillage et clearance | Nootic",
+  "description": "Mouiller à Tyrrel Bay, Carriacou : sable et herbiers, bouées à 23 ou 30 US$, clearance pour la Grenade, carburant et deux chantiers. Vérifié en 2026.",
+  "resume": "Baie du sud-ouest de Carriacou et port d’entrée de la Grenade. On y mouille sur sable et herbiers, relativement à l’abri des alizés, à côté d’un quai carburant, de deux chantiers et des commerces de Harvey Vale.",
+  "regles": [
+    {
+      "titre": "Port d’entrée de la Grenade",
+      "texte": "Pré-enregistrez-vous sur SailClear, envoyez votre heure d’arrivée à tyrellbay@grenadaports.com, puis appelez « Tyrell Bay Port Authorities » sur le canal VHF 16. Seul le capitaine débarque avant l’accord des autorités. Le bureau publié se trouve chez Carriacou Marine, près du quai carburant : vérifiez-le à la radio, avec ses heures. Douanes : +1 473 443 6100. Immigration : +1 473 443 9379."
+    },
+    {
+      "titre": "Parc marin et mangrove",
+      "texte": "Au nord de la baie, le parc marin de Sandy Island Oyster Bed interdit l’ancre dans son emprise sans l’accord des rangers ; ne prenez jamais une bouée de plongée. La mangrove d’Oyster Bed n’accueille pas d’escale de plaisance. Si un cyclone menace, demandez la consigne aux autorités sans supposer qu’elle est ouverte."
+    }
+  ],
+  "arriver": [
+    "En venant de la Grenade, vérifiez l’alerte du volcan sous-marin Kick ’em Jenny : zone d’exclusion de 1,5 km au niveau jaune, 5 km au-delà.",
+    "Gardez libres le chenal et les manœuvres du ferry.",
+    "Arrivez de jour et faites crocher l’ancre sur une plaque de sable nette."
+  ],
+  "abri": {
+    "secteurs": ["NE", "E", "SE"],
+    "titre": "Relativement abritée des alizés",
+    "detail": "Vents de nord-est à sud-est",
+    "description": "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."
+  },
+  "attributs": [
+    {"label": "Fond", "valeur": "Sable et herbiers"},
+    {"label": "Tenue", "valeur": "Variable", "nuance": "visez une plaque de sable nette, ou prenez une bouée"},
+    {"label": "Profondeur", "valeur": "Non confirmée"},
+    {"label": "Bouées", "valeur": "23 ou 30 US$ la nuit", "nuance": "Carriacou Marine, jusqu’à 35 t, montant à confirmer"},
+    {"label": "Quai", "valeur": "60 US$ la nuit", "nuance": "Carriacou Marine ; 1 US$ par pied et par jour chez Tyrell Bay Marina"},
+    {"label": "VHF", "valeur": "Canal 16", "nuance": "« Tyrell Bay Port Authorities » ; Carriacou Marine sur 16 ou 68"}
+  ],
+  "services": [
+    {
+      "nom": "Carriacou Marine",
+      "ou": "Sud-ouest de la baie, avec le quai carburant",
+      "faits": [
+        ["fuel", "Essence et gazole SOL au quai"],
+        ["droplets", "Eau potable au quai : à confirmer"],
+        ["anchor", "Bouées jusqu’à 35 t : 23 ou 30 US$ ; quai : 60 US$ la nuit"],
+        ["hammer", "Portique de 40 t : 18 pi (5,49 m) de large et 70 pi (21,34 m) de long au plus, 7 à 8 pi de tirant d’eau selon la marée"],
+        ["coins", "Sortie et remise à l’eau : 7,70 US$ par pied, 34 pi au minimum, soit 308 US$ pour un 40 pieds avant suppléments"]
+      ],
+      "contacts": [["radio", "VHF 16 ou 68", null], ["phone", "+1 473 443 6292", "tel:+14734436292"], ["message-circle", "WhatsApp : +1 473 406 0314", null]]
+    },
+    {
+      "nom": "Tyrell Bay Marina & Boatyard",
+      "ou": "Chantier et quai dans la baie",
+      "faits": [
+        ["anchor", "Le long du quai : 1 US$ par pied et par jour, soit 40 US$ pour un 40 pieds"],
+        ["droplets", "Eau et électricité affichées : potabilité et prix à confirmer"],
+        ["hammer", "Portique de 150 t, 31 à 32 pi de large selon le site"],
+        ["coins", "Sortie et remise à l’eau jusqu’à 49 pi : 6,50 US$ par pied ou par tonne, au plus élevé, soit 260 US$ pour un 40 pieds, six jours à terre inclus, calage en sus"]
+      ],
+      "contacts": [["phone", "+1 473 443 8417", "tel:+14734438417"], ["phone", "Levage : +1 473 421 0726", "tel:+14734210726"]],
+      "note": "Le levage a repris le 3 novembre 2026 après un litige foncier. Faites confirmer par écrit l’accès au portique et vos dates de manœuvre."
+    }
+  ],
+  "a_terre": [
+    ["shopping-cart", "Courses à Harvey Vale"],
+    ["utensils", "Restaurants"],
+    ["washing-machine", "Laverie"],
+    ["wrench", "Pièces et réparations"],
+    ["bus", "Bus et taxis"],
+    ["car", "Location de voiture : Wayne’s Auto Rentals, à Hillsborough, livre sur demande (+1 473 443 6120)"]
+  ],
+  "a_voir": [
+    {"nom": "Sandy Island", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Sandy Island, Carriacou", "icone": "fish",
+     "texte": "Îlot du parc marin : plage et snorkeling quand le courant et la météo le permettent. Prenez une bouée yacht auprès des rangers."},
+    {"nom": "Paradise Beach", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/L’Esterre Bay / Paradise Beach / Lauriston Point", "icone": "tree-palm",
+     "texte": "La plage et les restaurants de L’Esterre Bay, en bus ou en taxi."},
+    {"nom": "Hillsborough", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Hillsborough Bay", "icone": "church",
+     "texte": "Le bourg principal : commerces, banque, marché et transports."},
+    {"nom": "Jack-a-Dan", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Jack-a-Dan / Jack Adan, au nord de Hillsborough", "icone": "waves",
+     "texte": "Le parc de sculptures sous-marines A World Adrift, à visiter avec un opérateur."},
+    {"nom": "Windward", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Windward / Watering Bay", "icone": "sailboat",
+     "texte": "Village de la côte au vent, connu pour la construction traditionnelle des voiliers, sujet du documentaire Vanishing Sail."}
+  ],
+  "en_bref": [
+    ["Fond", "Sable et herbiers"],
+    ["Abri", "Alizés, de nord-est à sud-est"],
+    ["Bouées", "23 ou 30 US$ la nuit"],
+    ["Carburant", "Essence et gazole au quai"],
+    ["Chantiers", "Portiques de 40 t et de 150 t"],
+    ["Clearance", "Port d’entrée de la Grenade"]
+  ],
+  "carte": {
+    "noms": [
+      {"texte": "CARRIACOU", "lat": 12.468, "lon": -61.448, "terre": true},
+      {"texte": "Hillsborough", "lat": 12.4865, "lon": -61.4545, "terre": true},
+      {"texte": "Sandy Island", "lat": 12.4905, "lon": -61.4780},
+      {"texte": "Tyrrel Bay", "lat": 12.4520, "lon": -61.5080},
+      {"texte": "Saline Island", "lat": 12.4294, "lon": -61.4562}
+    ]
+  },
+  "faq": [
+    {"q": "Combien coûte une nuit à Tyrrel Bay ?",
+     "r": "Nootic n’a pas relevé de tarif pour le mouillage sur ancre ; comptez en revanche le permis de croisière de la Grenade, de 50 à 150 XCD par mois selon la longueur. Carriacou Marine annonce ses bouées à 23 ou 30 US$ la nuit et son quai à 60 US$ ; Tyrell Bay Marina facture 1 US$ par pied et par jour le long du quai. Faites confirmer les montants."},
+    {"q": "Où faire la clearance à Carriacou ?",
+     "r": "À Tyrrel Bay, le port d’entrée à privilégier. Pré-enregistrez-vous sur SailClear, envoyez votre heure d’arrivée à tyrellbay@grenadaports.com, puis appelez « Tyrell Bay Port Authorities » sur le canal VHF 16. Hillsborough figure au répertoire portuaire, mais ne comptez pas dessus pour une entrée internationale sans confirmation. Petite Martinique n’est pas un port d’entrée."},
+    {"q": "Peut-on sortir son bateau de l’eau à Tyrrel Bay ?",
+     "r": "Oui, deux chantiers le font. Carriacou Marine a un portique de 40 t et 18 pi de large au plus ; Tyrell Bay Marina & Boatyard, un portique de 150 t et 31 à 32 pi. Un catamaran trop large pour le premier peut demander au second. Comptez environ 308 US$ et 260 US$ pour sortir et remettre à l’eau un 40 pieds, hors calage."},
+    {"q": "Où faire le plein à Tyrrel Bay ?",
+     "r": "Au quai de Carriacou Marine, qui vend de l’essence et du gazole SOL. L’eau potable au quai reste à confirmer ; Tyrell Bay Marina affiche eau et électricité."},
+    {"q": "Tyrrel Bay est-elle un bon abri ?",
+     "r": "La baie est relativement abritée sous les alizés, sur un fond de sable et d’herbiers à la tenue variable : faites crocher sur une plaque de sable nette ou prenez une bouée. Ne la tenez pas pour un abri cyclonique sans consigne des autorités."}
+  ]
+}

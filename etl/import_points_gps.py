@@ -124,7 +124,7 @@ def build_records(points_rows, provenance_rows, zone_rows):
 # Statut du rapprochement OSM -> statut de la coordonnée
 COORD_GEOREF = {"auto": "ok", "a_verifier": "approx", "sans_match": "nc"}
 # Mots entiers ; « port » suivi d'un tiret est un nom de lieu (Port-Louis), pas un port.
-MOTS_PORT = re.compile(r"\b(marina|port(?!-)|quai|quais|chantiers?|boatyard|harbour|dock)\b")
+MOTS_PORT = re.compile(r"\b(marina|marine|port(?!-)|quai|quais|chantiers?|boatyard|harbour|dock)\b")  # « Carriacou Marine »
 MOTS_MOUILLAGE = re.compile(r"\b(baie|bay|anse|lagon|sound)\b")
 
 

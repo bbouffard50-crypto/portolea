@@ -12,6 +12,7 @@ sys.path.insert(0, str(RACINE / "etl"))
 sys.path.insert(0, str(RACINE / "design-system"))
 import build_icones as icones  # noqa: E402
 import georef_osm  # noqa: E402
+from composants import milles  # noqa: E402
 
 CACHE = georef_osm.CACHE / "cotes-grenadines.json"
 REQUETE = '[out:json][timeout:120];way["natural"="coastline"](12.30,-61.66,13.13,-60.97);out geom;'
@@ -78,13 +79,6 @@ def xy(lat, lon):
     return (lon - LON_O) * KX, (LAT_N - lat) * K
 
 
-def milles(a, b):
-    """Distance orthodromique en milles marins entre deux points (lat, lon)."""
-    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
-    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
-    return 2 * 3440.065 * math.asin(math.sqrt(h))
-
-
 # ---------- Trait de côte ----------
 
 def anneaux(troncons):
@@ -132,22 +126,27 @@ def simplifier(points, tolerance):
     return [p for p, g in zip(points, garde) if g]
 
 
-def iles():
-    """Contours des îles du cadre, projetés et simplifiés : [[(x, y), ...]]."""
+def contours(projeter, largeur, hauteur, tolerance):
+    """Contours des îles dans un cadre : projetés par `projeter(lat, lon)`, simplifiés. [[(x, y), ...]]"""
     donnees = georef_osm.overpass(REQUETE, CACHE, "cotes-grenadines")
     res = []
     for contour in anneaux(donnees["elements"]):
-        pts = [xy(lat, lon) for lat, lon in contour]
+        pts = [projeter(lat, lon) for lat, lon in contour]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-        if max(xs) < 0 or min(xs) > LARGEUR or max(ys) < 0 or min(ys) > HAUTEUR:
+        if max(xs) < 0 or min(xs) > largeur or max(ys) < 0 or min(ys) > hauteur:
             continue  # hors cadre
         if max(max(xs) - min(xs), max(ys) - min(ys)) < 1.2:
             continue  # rocher plus petit qu'un point à l'écran
         milieu = len(pts) // 2  # un contour fermé se simplifie en deux moitiés
-        simple = simplifier(pts[:milieu + 1], TOLERANCE)[:-1] + simplifier(pts[milieu:], TOLERANCE)[:-1]
+        simple = simplifier(pts[:milieu + 1], tolerance)[:-1] + simplifier(pts[milieu:], tolerance)[:-1]
         if len(simple) >= 3:
             res.append(simple)
     return res
+
+
+def iles():
+    """Contours des îles du cadre de l'accueil."""
+    return contours(xy, LARGEUR, HAUTEUR, TOLERANCE)
 
 
 def trace_terre(contours):
@@ -284,10 +283,10 @@ def css_animation():
 
 # ---------- Rendu ----------
 
-def _pictogramme(nom, taille):
+def pictogramme(nom, taille):
     """Icône Lucide posée dans le SVG de la carte, centrée sur l'origine."""
     d = -taille / 2
-    return (f'<svg class="h-picto" x="{d:g}" y="{d:g}" width="{taille:g}" height="{taille:g}" viewBox="0 0 24 24">'
+    return (f'<svg class="c-picto" x="{d:g}" y="{d:g}" width="{taille:g}" height="{taille:g}" viewBox="0 0 24 24">'
             f'{icones.chemins(nom)}</svg>')
 
 
@@ -295,7 +294,7 @@ def svg(lieux=()):
     """Le fond de carte et l'itinéraire. `lieux` : enregistrements de la base à pointer sur la carte."""
     contours = iles()
     o = [f'<svg viewBox="0 0 {LARGEUR} {HAUTEUR}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">',
-         f'<rect class="n-carte__eau" width="{LARGEUR}" height="{HAUTEUR}"/>', '<g class="h-grille">']
+         f'<rect class="n-carte__eau" width="{LARGEUR}" height="{HAUTEUR}"/>', '<g class="c-grille">']
     for lat in PARALLELES:
         y = xy(lat, 0)[1]
         o.append(f'<line x1="0" y1="{y:.1f}" x2="{LARGEUR}" y2="{y:.1f}"/><text x="5" y="{y - 4:.1f}">{_dm(lat)} N</text>')
@@ -307,11 +306,11 @@ def svg(lieux=()):
     o.append("</g>")
     for (haut, bas), lat, lon in NOMS_EAU:
         x, y = xy(lat, lon)
-        o.append(f'<text class="h-nom-eau" x="{x:.1f}" y="{y:.1f}">{haut}<tspan x="{x:.1f}" dy="15">{bas}</tspan></text>')
+        o.append(f'<text class="c-nom-eau" x="{x:.1f}" y="{y:.1f}">{haut}<tspan x="{x:.1f}" dy="15">{bas}</tspan></text>')
     o.append(f'<path class="n-carte__terre" d="{trace_terre(contours)}"/>')
     for texte, lat, lon, ancrage in NOMS_TERRE:
         x, y = xy(lat, lon)
-        o.append(f'<text class="h-nom-terre" x="{x:.1f}" y="{y:.1f}" text-anchor="{ancrage}">{texte}</text>')
+        o.append(f'<text class="c-nom-terre" x="{x:.1f}" y="{y:.1f}" text-anchor="{ancrage}">{texte}</text>')
     escales = [xy(p[0], p[1]) for p in ROUTE if len(p) > 2]
     for lieu in lieux:  # ce que la base contient dans le cadre, hors abords immédiats d'une escale
         if lieu["coord_status"] != "ok" or lieu["type"] not in ("mouillage", "port_marina") or lieu["lat"] > LAT_MAX_POINTS:
@@ -320,11 +319,11 @@ def svg(lieux=()):
         if not (4 < x < LARGEUR - 4 and 4 < y < HAUTEUR - 4) or any(math.hypot(x - ex, y - ey) < 17 for ex, ey in escales):
             continue
         if lieu["type"] == "mouillage":
-            o.append(f'<circle class="h-point h-point--mouillage" cx="{x:.1f}" cy="{y:.1f}" r="3.2"/>')
+            o.append(f'<circle class="c-point c-point--mouillage" cx="{x:.1f}" cy="{y:.1f}" r="3.2"/>')
         else:
-            o.append(f'<rect class="h-point h-point--port" x="{x - 2.8:.1f}" y="{y - 2.8:.1f}" width="5.6" height="5.6" rx="1"/>')
+            o.append(f'<rect class="c-point c-point--port" x="{x - 2.8:.1f}" y="{y - 2.8:.1f}" width="5.6" height="5.6" rx="1"/>')
     ex, ey = LARGEUR - 12, HAUTEUR - 26  # échelle : 5 milles
-    o.append(f'<g class="h-echelle"><path d="M{ex - 5 * MILLE:.1f} {ey - 3}v3h{5 * MILLE:.1f}v-3"/>'
+    o.append(f'<g class="c-echelle"><path d="M{ex - 5 * MILLE:.1f} {ey - 3}v3h{5 * MILLE:.1f}v-3"/>'
              f'<text x="{ex - 2.5 * MILLE:.1f}" y="{ey - 5}" text-anchor="middle">5 M</text></g>')
     points = " ".join(f"{x:.1f},{y:.1f}" for x, y in (xy(p[0], p[1]) for p in ROUTE))
     o.append(f'<polyline class="h-route h-route--prevue" points="{points}"/>')
@@ -332,11 +331,11 @@ def svg(lieux=()):
     for i, p in enumerate(q for q in ROUTE if len(q) > 2):
         e = ESCALES[p[2]]
         x, y = xy(p[0], p[1])
-        forme = '<rect class="h-escale__fond" x="-12" y="-12" width="24" height="24" rx="5"/>' if e["famille"] == "port" \
-            else '<circle class="h-escale__fond" r="13"/>'
-        o.append(f'<g class="h-escale h-escale--{i} h-escale--{e["famille"]}" transform="translate({x:.1f} {y:.1f})">'
-                 f'<circle class="h-escale__anneau" r="17"/>{forme}{_pictogramme(e["icone"], 15)}</g>')
-    o.append(f'<g class="h-bateau"><circle class="h-bateau__disque" r="10.5"/>{_pictogramme("sailboat", 13)}</g>')
+        forme = '<rect class="c-marque__fond" x="-12" y="-12" width="24" height="24" rx="5"/>' if e["famille"] == "port" \
+            else '<circle class="c-marque__fond" r="13"/>'
+        o.append(f'<g class="h-escale h-escale--{i} c-marque c-marque--{e["famille"]}" transform="translate({x:.1f} {y:.1f})">'
+                 f'<circle class="h-escale__anneau" r="17"/>{forme}{pictogramme(e["icone"], 15)}</g>')
+    o.append(f'<g class="h-bateau"><circle class="h-bateau__disque" r="10.5"/>{pictogramme("sailboat", 13)}</g>')
     o.append("</svg>")
     return "".join(o)
 

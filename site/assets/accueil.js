@@ -1,28 +1,16 @@
-/* Nootic — accueil : onglets, recherche, itinéraire, animation de la carte. Sans dépendance. */
+/* Nootic — accueil : onglets, recherche, itinéraire, animation de la carte. Sans dépendance ; site.js d'abord. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
-  if (!page) return;
-  page.classList.add('js');
+  if (!page || !window.nootic) return;
 
   var SVG = 'http://www.w3.org/2000/svg';
   var RAYON_TERRE = 3440.065; // milles marins
   var VITESSE = 5;            // nœuds, pour estimer une durée
   var COULOIR = 5;            // milles de part et d'autre de la route directe
-  var apercu = page.hasAttribute('data-apercu');
-  var message = page.querySelector('.s-message');
-  var minuterie;
-
-  function dire(texte) {
-    message.textContent = texte;
-    message.hidden = false;
-    clearTimeout(minuterie);
-    minuterie = setTimeout(function () { message.hidden = true; }, 4500);
-  }
-  function aller(url) {
-    if (apercu) dire('Cette page reste à construire : ' + url);
-    else window.location.href = url;
-  }
+  var apercu = window.nootic.apercu;
+  var dire = window.nootic.dire;
+  var aller = window.nootic.aller;
   function creer(balise, classe, texte) {
     var el = document.createElement(balise);
     if (classe) el.className = classe;
@@ -36,14 +24,6 @@
     s.setAttribute('aria-hidden', 'true');
     s.appendChild(document.createElementNS(SVG, 'use')).setAttribute('href', '#i-' + nom);
     return s;
-  }
-
-  // Aperçu : les pages liées n'existent pas encore.
-  if (apercu) {
-    page.addEventListener('click', function (e) {
-      var lien = e.target.closest('a[href^="/"]');
-      if (lien) { e.preventDefault(); dire('Cette page reste à construire : ' + lien.getAttribute('href')); }
-    });
   }
 
   // ---------- Onglets ----------
