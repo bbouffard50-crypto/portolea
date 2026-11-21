@@ -4,11 +4,14 @@ Vérifie les chemins d'URL, la carte de l'accueil, les pages assemblées et la f
 (publicité et affiliation comprises). Tout tourne hors ligne :
 les icônes et le trait de côte sont dans le dépôt.
 """
+import base64
+import gzip
 import json
 import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
@@ -131,9 +134,12 @@ class Accueil(unittest.TestCase):
         self.assertEqual([u for u in externes if not u.startswith(autorisees)], [])
 
     def test_poids(self):
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 70),
-                                ("assets/site.css", 50), ("assets/accueil.js", 20), ("assets/site.js", 5)):
+        # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
+                                ("assets/site.css", 60), ("assets/accueil.js", 20), ("assets/site.js", 5),
+                                ("assets/lieu.js", 12)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
+        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
 
 
 class Carte(unittest.TestCase):
@@ -198,11 +204,16 @@ class Fiche(unittest.TestCase):
         connus |= {chemin + segment + "/" for chemin in D["chemins"].values() for segment, _, _ in donnees.TYPES.values()}
         connus |= {f"/go/{o['id']}/" for o in AFFILIATION["offres"]}
         liens = re.findall(r'<a [^>]*href="([^"]+)"', FICHE)
-        self.assertEqual([l for l in liens if not l.startswith(("#", "tel:")) and l not in connus], [])
+        self.assertEqual([l for l in liens if not l.startswith(("#", "tel:", "https://")) and l not in connus], [])
+        # Liens sortants : crédits des photos, licences et vidéos, rien d'autre.
+        sortants = ("https://www.flickr.com/photos/", "https://commons.wikimedia.org/wiki/File:",
+                    "https://creativecommons.org/licenses/", "https://www.youtube.com/")
+        self.assertEqual([l for l in liens if l.startswith("https://") and not l.startswith(sortants)], [])
 
     def test_ordre_des_sections(self):
         """Ce qui conditionne l'arrivée d'abord, les à-côtés ensuite."""
-        ordre = ["t-regles", "t-mouillage", "t-services", "t-terre", "t-voir", "t-affil", "t-proximite", "t-avis", "t-questions"]
+        ordre = ["t-carte", "t-regles", "t-mouillage", "t-services", "t-terre", "t-voir", "t-videos", "t-affil", "t-proximite",
+                 "t-avis", "t-questions"]
         positions = [FICHE.index(f'id="{x}"') for x in ordre]
         self.assertEqual(positions, sorted(positions))
 
@@ -232,6 +243,140 @@ class Fiche(unittest.TestCase):
         b = {"lat": 12.0, "lon": -61.1, "coord_status": "ok"}
         self.assertEqual(page_lieu.distance(a, b), "5,9\u00a0M")  # espaces insécables : le nombre reste avec son unité
         self.assertEqual(page_lieu.distance(a, {**b, "coord_status": "approx"}), "≈\u00a06\u00a0M")
+
+
+PHOTOS = CONTENU["photos"] + [x["photo"] for x in CONTENU["a_voir"] if x.get("photo")]
+
+
+class Photos(unittest.TestCase):
+    def test_galerie_en_tete(self):
+        galerie = re.search(r'<figure class="l-galerie">.*?</figure>', FICHE, re.S).group(0)
+        self.assertIn(galerie, re.search(r'<header class="l-tete">.*?</header>', FICHE, re.S).group(0))
+        images = re.findall(r"<img [^>]*>", galerie)
+        self.assertEqual(len(images), len(CONTENU["photos"]))
+        for i, img in enumerate(images):
+            self.assertRegex(img, r'alt="[^"]{20,}"')
+            self.assertRegex(img, r'width="\d+" height="\d+"')  # place réservée : la page ne bouge pas
+            self.assertIn('srcset="/assets/photos/', img)
+            self.assertIn('fetchpriority="high"' if i == 0 else 'loading="lazy"', img)
+
+    def test_chaque_photo_est_creditee_sous_licence_libre(self):
+        for p in PHOTOS:
+            self.assertRegex(p["licence"], r"^(CC0 1\.0|domaine public|CC BY(-SA)? \d\.\d)$")  # D009
+            self.assertIn(f'<a href="{p["page"]}">{composants.e(p["auteur"])}</a>', FICHE)
+            self.assertIn(f'<a href="{p["licence_url"]}" rel="license">{p["licence"]}</a>', FICHE)
+
+    def test_photos_preparees_et_copiees(self):
+        copies = build.binaires()
+        for p in PHOTOS:
+            for largeur in (480, 960):
+                self.assertIn(f'assets/photos/{p["id"]}-{largeur}.webp', copies)
+
+    def test_partage_et_donnees_structurees(self):
+        image = f'{build.SITE_URL}/assets/photos/{CONTENU["photos"][0]["id"]}-960.webp'
+        self.assertIn(f'<meta property="og:image" content="{image}">', FICHE)
+        self.assertEqual(graphe(FICHE)[3]["image"][0], image)
+
+    def test_a_voir_photo_sinon_carte(self):
+        voir = section(FICHE, "t-voir")
+        items = {re.search(r'<h3 class="l-voir__nom">(?:<a [^>]*>)?([^<]+)', li).group(1): li
+                 for li in re.findall(r"<li>.*?</li>", voir, re.S)}
+        self.assertIn("<img ", items["Sandy Island"])
+        self.assertIn("<img ", items["Hillsborough"])
+        self.assertIn('class="n-carte__terre"', items["Windward"])
+
+    def test_sans_photo_la_carte_prend_la_place(self):
+        with mock.patch.object(page_lieu, "index_photos", return_value={}):
+            page = page_lieu.construire(D, "tyrrel-bay")["contenu"]
+        tete = re.search(r'<header class="l-tete">.*?</header>', page, re.S).group(0)
+        self.assertIn('<figure class="l-carte"', tete)
+        self.assertNotIn("l-galerie", page)
+        self.assertNotIn('id="t-carte"', page)
+        self.assertNotIn("og:image", page)
+
+    def test_apercu_integre_les_photos(self):
+        self.assertIn('src="data:image/webp;base64,', FICHE_LOCAL)
+        self.assertNotIn("srcset=", FICHE_LOCAL)
+
+
+class Videos(unittest.TestCase):
+    def test_vignette_et_lien_vers_youtube(self):
+        videos = section(FICHE, "t-videos")
+        for v in CONTENU["videos"]:
+            self.assertIn(f'data-video="{v["id"]}"', videos)
+            self.assertIn(f'src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg"', videos)
+        self.assertEqual(videos.count('loading="lazy"'), len(CONTENU["videos"]))
+        self.assertIn('href="https://www.youtube.com/shorts/hgEGvYiluWk"', videos)
+        self.assertIn("16:54", videos)
+        self.assertIn("14 juillet 2026", videos)
+
+    def test_aucun_lecteur_avant_le_clic(self):
+        self.assertNotIn("<iframe", FICHE)
+        self.assertNotIn("youtube-nocookie", FICHE)
+        self.assertIn("https://www.youtube-nocookie.com/embed/", FICHIERS["assets/lieu.js"])
+
+    def test_titre_etranger_signale(self):
+        self.assertIn('<h3 class="l-video__titre" lang="en">Anchorage tour Tyrrel Bay in Carriacou!</h3>', FICHE)
+        self.assertIn('<h3 class="l-video__titre">0109 Carriacou visite de Tyrrel Bay</h3>', FICHE)
+
+
+def reperes(page):
+    return re.search(r'<template class="l-carte__reperes">(.*?)</template>', page, re.S).group(1)
+
+
+class CarteInteractive(unittest.TestCase):
+    def test_douane_commerces_et_visites(self):
+        gabarit = reperes(FICHE)
+        self.assertIn('data-c="formalites" data-zoom="11" data-lat="12.45266" data-lon="-61.48742">'
+                      '<button class="n-marqueur n-marqueur--petit n-marqueur--regle" type="button" '
+                      'aria-label="Douane et immigration">', gabarit)
+        categories = set(re.findall(r'data-c="([a-z_]+)"', gabarit))
+        self.assertEqual(categories, {"lieu", "formalites", "services", "commerces", "restaurants", "plongee", "a_voir",
+                                      "mouillages"})
+        self.assertIn('aria-label="Dive Carriacou"', gabarit)  # nom corrigé par la fiche
+        self.assertNotIn("Cariiacou", gabarit)
+
+    def test_filtres(self):
+        filtres = re.search(r'<div class="n-filtres l-carte__filtres".*?</div>', FICHE, re.S).group(0)
+        self.assertEqual(re.findall(r'data-filtre="([a-z_]+)"', filtres),
+                         ["formalites", "services", "commerces", "restaurants", "plongee", "a_voir", "mouillages"])
+        self.assertIn('aria-pressed="false" data-filtre="restaurants"', filtres)  # nombreux : à la demande
+
+    def test_cadre_dans_le_fond(self):
+        cadre = [float(v) for v in re.search(r'data-cadre="([^"]+)"', FICHE).group(1).split(",")]
+        limites = [float(v) for v in re.search(r'data-limites="([^"]+)"', FICHE).group(1).split(",")]
+        self.assertTrue(limites[0] < cadre[0] <= TYRREL["lon"] <= cadre[2] < limites[2])
+        self.assertTrue(limites[1] < cadre[1] <= TYRREL["lat"] <= cadre[3] < limites[3])
+
+    def test_fond_et_polices_servis_par_le_site(self):
+        self.assertIn('data-fond="/assets/carte/carriacou.pmtiles" data-polices="/assets/carte/polices/"', FICHE)
+        copies = build.binaires()
+        self.assertIn("assets/carte/carriacou.pmtiles", copies)
+        for police in page_lieu.POLICES_APERCU:
+            self.assertIn(f"assets/carte/polices/{police}/0-255.pbf", copies)
+
+    def test_carte_fixe_sans_javascript(self):
+        self.assertIn('<div class="l-carte__fixe" role="img" aria-label="Carte de Tyrrel Bay', FICHE)
+
+    def test_apercu_autonome(self):
+        self.assertIn('data-fond="#fond-carriacou" data-polices="#polices-carte"', FICHE_LOCAL)
+        archive = re.search(r'<script type="text/plain" id="fond-carriacou">([^<]+)</script>', FICHE_LOCAL).group(1)
+        self.assertTrue(base64.b64decode(archive).startswith(b"PMTiles"))
+        polices = json.loads(re.search(r'<script type="application/json" id="polices-carte">([^<]+)</script>', FICHE_LOCAL).group(1))
+        self.assertEqual(sorted(polices), sorted(f"{p}/0-255" for p in page_lieu.POLICES_APERCU))
+
+    def test_bibliotheques_figees_et_verifiees(self):
+        script = FICHIERS["assets/lieu.js"]
+        for version in ("maplibre-gl@5.24.0", "pmtiles@4.5.0", "@protomaps/basemaps@5.7.2"):
+            self.assertRegex(script, re.escape(version) + r"/dist/[\w.-]+', 'sha256-[A-Za-z0-9+/]{43}=")
+
+    def test_styles_de_carte_sans_feuille_exterieure(self):
+        # L'aperçu refuse les feuilles de style extérieures : sans ces règles, les repères quittent leur place au zoom.
+        self.assertNotIn(".css", FICHIERS["assets/lieu.js"])
+        css = re.sub(r"\s+", " ", FICHIERS["assets/site.css"])
+        self.assertIn(".maplibregl-canvas, .maplibregl-marker, .maplibregl-popup, .maplibregl-boxzoom { position: absolute; top: 0; left: 0; }", css)
+        for element in ("ctrl-top-right", "ctrl-zoom-in", "ctrl-attrib-button", "popup-tip", "cooperative-gesture-screen", "pseudo-fullscreen"):
+            self.assertIn(".maplibregl-" + element, css)
 
 
 class Monetisation(unittest.TestCase):

@@ -53,19 +53,21 @@ Règles :
 - Histoire, culture et activités : sites et forts, musées, fêtes, plongée, randonnées.
 - Îles voisines de l'archipel. Liens affiliés contextuels (location de bateau, hébergement, voiture), mention « lien affilié ».
 
-## Fiche spot (première fiche construite : Tyrrel Bay, `site/`, D008)
-- En-tête : fil d'Ariane, type, nom, île et date de vérification, badges (port d'entrée, position vérifiée ou approximative), résumé, actions (enregistrer, partager, donner un avis). Carte centrée sur le lieu (côte OSM, voisins dont la position est vérifiée), coordonnées à copier avec la mention « repère, pas un point d'approche ».
+## Fiche spot (première fiche construite : Tyrrel Bay, `site/`, D008 à D010)
+- En-tête : fil d'Ariane, galerie de photos libres (crédit sur chaque photo ; sur téléphone, en tête de page), type, nom, île et date de vérification, badges (port d'entrée, position vérifiée ou approximative), résumé, coordonnées à copier avec la mention « repère, pas un point d'approche », actions (enregistrer, partager, donner un avis). Sans photo, la carte prend la place de la galerie.
+- Sur la carte : carte interactive (fond OSM hébergé, repères par catégorie avec filtres, zoom, plein écran) ; la carte fixe reste affichée sans JavaScript.
 - Avant d'entrer : règles et formalités, parc marin, consignes d'arrivée.
 - Le mouillage : rose d'abri par secteur de vent, fond, tenue, profondeur, bouées et tarifs, quai, VHF.
 - Services à flot : un encadré par opérateur (carburant, eau, levage, tarifs, VHF, téléphone). Pour un port ou une marina : places visiteurs et tirant d'eau en plus.
 - À terre : courses, restaurants, laverie, transports, location.
-- À voir, à faire : histoire et culture (forts, villages, chantiers traditionnels), activités (plongée, snorkeling, randonnée), avec la distance.
+- À voir, à faire : histoire et culture (forts, villages, chantiers traditionnels), activités (plongée, snorkeling, randonnée), avec la distance, une photo ou à défaut un extrait de carte.
+- En vidéo : trois vidéos YouTube récentes au plus, vignette et lien ; le lecteur ne se charge qu'au clic.
 - Préparer votre escale : liens affiliés de la zone (location de bateau, hébergement, activités).
 - Mouillages et ports à proximité (6 au plus, à moins de 10 M), puis liens vers le hub de type et la fiche île.
 - Avis et photos des marins, questions fréquentes, lien « proposer une modification », avertissement de navigation.
 - Colonne sur ordinateur : « En bref », puis l'emplacement publicitaire 300 × 600.
 - Publicité : 300 × 250 après les services et après les voisins, 300 × 600 dans la colonne ; rien avant les règles et le mouillage.
-- Aucune source affichée (page Crédits globale).
+- Aucune source de données affichée (page Crédits globale) ; seules les photos portent leur crédit, que leur licence exige.
 
 ## SEO multilingue
 - **Une langue n'est publiée que si elle est traduite :** libellés d'interface + description de la page. Pas de page en allemand avec un corps en français ; ces pages seraient vues comme du contenu dupliqué. Une langue absente n'apparaît ni dans le `hreflang` ni dans le sitemap.

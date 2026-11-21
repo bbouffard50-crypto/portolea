@@ -6,3 +6,5 @@ __pycache__/
 .venv/
 dist/
 .DS_Store
+data/raw/photos/
+data/raw/videos/

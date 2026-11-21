@@ -7,10 +7,18 @@ mis en cache pour les Grenadines (carte_hero.REQUETE) : une fiche hors de cette 
 Publicité : trois emplacements au plus, jamais avant les règles et le mouillage, toujours marqués « Publicité »,
 avec leur place réservée. Le site public n'en affiche aucun tant qu'aucune régie n'est configurée (NOOTIC_PUB) ;
 l'aperçu les montre pour juger de la mise en page.
+
+Photos et vidéos (D009) : photos libres réduites par etl/photos.py, créditées sous l'image ; sans photo, la carte
+prend leur place. Vidéos YouTube : vignette et lien, le lecteur ne se charge qu'au clic (lieu.js).
+Carte interactive (D010) : fond OpenStreetMap découpé par etl/fond_carte.py, repères de la fiche et d'OpenStreetMap
+(etl/points_osm.py) ; la carte fixe reste affichée tant que la carte interactive n'est pas prête, ou sans JavaScript.
+L'aperçu intègre photos, fond de carte et polices pour s'ouvrir sans serveur.
 """
+import base64
 import json
 import math
 import os
+import struct
 import sys
 from pathlib import Path
 
@@ -22,6 +30,11 @@ from composants import (SITE_URL, date_fr, degres_minutes, e, icones, icones_du_
                         milles, noeuds_site, questions_reponses, remplir, rose, typo)
 
 CONTENU = ICI / "contenu"
+PHOTOS = CONTENU / "photos"
+FONDS = ICI / "assets/carte"
+POINTS_OSM = ICI.parent / "data/raw/osm"
+VIGNETTES = ICI.parent / "data/raw/videos"  # vignettes YouTube en cache local, non versionné : l'artifact refuse les images extérieures
+POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  # 0-255 seulement : l'aperçu reste léger
 PUB_ACTIVE = bool(os.environ.get("NOOTIC_PUB"))
 EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (300, 600)}
 RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins listés
@@ -30,6 +43,28 @@ LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "
 MARQUEUR = {"mouillage": ("", "anchor"), "port_marina": (" n-marqueur--port", "sailboat"),
             "reparation": (" n-marqueur--port", "hammer"), "poi": (" n-marqueur--repere", None)}
 LARGEUR, HAUTEUR, DEMI_HAUTEUR = 400, 300, 2.7  # carte : unités SVG ; demi-hauteur en milles
+# Repères de la carte interactive : filtre, icône du filtre, classe du marqueur, zoom d'apparition, affichés d'emblée.
+CATEGORIES = {
+    "formalites": ("Formalités", "stamp", " n-marqueur--regle", 11, True),
+    "services": ("Services à flot", "wrench", " n-marqueur--service", 11, True),
+    "commerces": ("Commerces", "shopping-cart", " n-marqueur--service", 13, True),
+    "restaurants": ("Restaurants", "utensils", " n-marqueur--service", 14, False),
+    "plongee": ("Plongée", "fish", " n-marqueur--plongee", 12, True),
+    "a_voir": ("À voir", "binoculars", " n-marqueur--decouverte", 10, True),
+    "mouillages": ("Mouillages", "anchor", "", 9, True),
+}
+# Objets OpenStreetMap repris sur la carte : (clé, valeurs, catégorie, icône, nom quand l'objet n'en a pas).
+OSM = [
+    ("amenity", {"restaurant", "fast_food", "bar", "pub"}, "restaurants", "utensils", "Restaurant"),
+    ("amenity", {"cafe"}, "restaurants", "coffee", "Café"),
+    ("shop", {"supermarket", "convenience", "general", "greengrocer"}, "commerces", "shopping-cart", "Épicerie"),
+    ("shop", {"bakery"}, "commerces", "croissant", "Boulangerie"),
+    ("amenity", {"atm", "bank"}, "commerces", "banknote", "Distributeur"),
+    ("amenity", {"fuel"}, "services", "fuel", "Carburant"),
+    ("amenity", {"ferry_terminal"}, "services", "ship", "Gare maritime"),
+    ("amenity", {"dive_centre"}, "plongee", "fish", "Club de plongée"),
+    ("tourism", {"viewpoint"}, "a_voir", "binoculars", "Point de vue"),
+]
 
 
 def ancetres(d, cle):
@@ -139,6 +174,125 @@ def _dm(degres):
     return f"{minutes // 60}°{minutes % 60:02d}′"
 
 
+def mini_carte(lat, lon, picto):
+    """Extrait de carte centré sur un lieu à voir qui n'a pas de photo."""
+    largeur, hauteur, demi = 160, 120, 1.2 / 60
+    k = hauteur / (2 * demi)
+    kx = k * math.cos(math.radians(lat))
+    nord, ouest = lat + demi, lon - largeur / kx / 2
+
+    def xy(la, lo):
+        return (lo - ouest) * kx, (nord - la) * k
+
+    terre = carte_hero.trace_terre(carte_hero.contours(xy, largeur, hauteur, 0.6))
+    return (f'<svg viewBox="0 0 {largeur} {hauteur}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+            f'<rect class="n-carte__eau" width="{largeur}" height="{hauteur}"/><path class="n-carte__terre" d="{terre}"/>'
+            f'<g class="c-marque" transform="translate({largeur // 2} {hauteur // 2})"><circle class="c-marque__fond" r="11"/>'
+            f'{carte_hero.pictogramme(picto, 13)}</g></svg>')
+
+
+# ---------- Carte interactive ----------
+
+def emprise_fond(nom):
+    """(ouest, sud, est, nord) d'un fond de carte, lus dans l'en-tête de son archive PMTiles."""
+    with open(FONDS / f"{nom}.pmtiles", "rb") as f:
+        return tuple(v / 1e7 for v in struct.unpack_from("<iiii", f.read(127), 102))
+
+
+def points_carte(d, lieu, fiche, nom_fiche, proches):
+    """Repères de la carte : ceux de la fiche, d'OpenStreetMap, les lieux à voir et les mouillages voisins.
+
+    Un point de la fiche qui cite un objet OpenStreetMap (« osm ») en prend la position ; sans catégorie, il ne fait
+    que renommer l'objet.
+    """
+    chemin = POINTS_OSM / f"points-{nom_fiche}.json"
+    osm = json.loads(chemin.read_text(encoding="utf-8"))["elements"] if chemin.exists() else []
+    retouches = {p["osm"]: p for p in fiche["carte"].get("points", []) if p.get("osm")}
+    points = []
+    for x in osm:
+        tags, r = x.get("tags", {}), retouches.get(f'{x["type"][0]}{x["id"]}', {})
+        regle = next((g for g in OSM if tags.get(g[0]) in g[1]), None)
+        if not (regle or r.get("categorie")):
+            continue
+        _, _, categorie, icone, defaut = regle or (None,) * 5
+        c = x.get("center", x)
+        points.append({"c": r.get("categorie", categorie), "nom": r.get("nom") or tags.get("name") or defaut,
+                       "icone": r.get("icone", icone), "texte": r.get("texte", ""), "lat": c["lat"], "lon": c["lon"]})
+    points += [dict(p, c=p["categorie"]) for p in fiche["carte"].get("points", []) if not p.get("osm")]
+    par_cle = {x["ext_key"]: x for x in d["lieux"]}
+    for item in fiche["a_voir"]:
+        cible = par_cle.get(item.get("lieu"))
+        if cible and cible["lat"] is not None:
+            points.append({"c": "a_voir", "nom": item["nom"], "icone": item["icone"], "texte": item["texte"],
+                           "lat": cible["lat"], "lon": cible["lon"], "approx": cible["coord_status"] == "approx",
+                           "lien": d["chemins_lieux"][cible["ext_key"]]})
+    for autre in proches:
+        classe, picto = MARQUEUR[autre["type"]]
+        points.append({"c": "mouillages", "nom": donnees.nom_court(autre["nom"]), "icone": picto, "classe": classe,
+                       "texte": f'{LIBELLE_TYPE[autre["type"]]} à {distance(lieu, autre)}', "lat": autre["lat"],
+                       "lon": autre["lon"], "approx": autre["coord_status"] == "approx",
+                       "lien": d["chemins_lieux"][autre["ext_key"]]})
+    return points
+
+
+def bloc_repere(p):
+    libelle, _, classe, zoom, _ = CATEGORIES[p["c"]]
+    classe = p.get("classe", classe) + (" n-marqueur--approx" if p.get("approx") else "")
+    texte = f'<p>{e(p["texte"])}</p>' if p.get("texte") else ""
+    note = '<p class="l-repere__note">Position approximative</p>' if p.get("approx") else ""
+    lien = f'<a href="{p["lien"]}">Voir la fiche</a>' if p.get("lien") else ""
+    return (f'<div class="l-repere" data-c="{p["c"]}" data-zoom="{zoom}" data-lat="{p["lat"]:.5f}" data-lon="{p["lon"]:.5f}">'
+            f'<button class="n-marqueur n-marqueur--petit{classe}" type="button" aria-label="{e(p["nom"])}">'
+            f'{icones.svg(p["icone"])}</button><div class="l-repere__bulle"><p class="l-repere__type">{libelle}</p>'
+            f'<p class="l-repere__nom">{e(p["nom"])}</p>{texte}{note}{lien}</div></div>')
+
+
+def bloc_filtres(points):
+    o = []
+    for c, (libelle, icone, _, _, actif) in CATEGORIES.items():
+        n = sum(p["c"] == c for p in points)
+        if n:
+            o.append(f'<button class="n-filtre" type="button" aria-pressed="{str(actif).lower()}" data-filtre="{c}">'
+                     f'{icones.svg(icone)}{libelle}<span class="l-filtre__n">{n}</span></button>')
+    return f'<div class="n-filtres l-carte__filtres" role="group" aria-label="Repères affichés sur la carte">{"".join(o)}</div>'
+
+
+def b64(chemin):
+    return base64.b64encode(chemin.read_bytes()).decode()
+
+
+def bloc_carte(fiche, lieu, points, vue, pointes, apercu):
+    """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche."""
+    voisins = typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""
+    fixe = f'<div class="l-carte__fixe" role="img" aria-label="Carte de {e(fiche["nom"])} et de ses environs.{e(voisins)}">{vue}</div>'
+    legende = ('<figcaption class="l-carte__legende">Repères indicatifs, pas des points d’approche. '
+               'Fond de carte © <a href="/fr/credits/">OpenStreetMap</a>.</figcaption>')
+    nom_fond = fiche["carte"].get("fond")
+    if not nom_fond:
+        return f'<figure class="l-carte"><div class="l-carte__vue">{fixe}</div>{legende}</figure>'
+    classe, picto = MARQUEUR[lieu["type"]]
+    centre = (f'<div class="l-repere" data-c="lieu" data-lat="{lieu["lat"]:.5f}" data-lon="{lieu["lon"]:.5f}">'
+              f'<button class="n-marqueur n-marqueur--actif{classe}" type="button" aria-label="{e(fiche["nom"])}">'
+              f'{icones.svg(picto)}</button><div class="l-repere__bulle"><p class="l-repere__type">{LIBELLE_TYPE[lieu["type"]]}</p>'
+              f'<p class="l-repere__nom">{e(fiche["nom"])}</p><p>{degres_minutes(lieu["lat"], lieu["lon"])}</p></div></div>')
+    # Vue de départ : le lieu et les services proches (moins de 0,8 mille), qu'un repère isolé n'éloigne pas.
+    coeur = [p for p in points if p["c"] in ("formalites", "services", "commerces")
+             and milles((lieu["lat"], lieu["lon"]), (p["lat"], p["lon"])) <= 0.8] + [lieu]
+    cadre = (min(p["lon"] for p in coeur), min(p["lat"] for p in coeur), max(p["lon"] for p in coeur), max(p["lat"] for p in coeur))
+    if apercu:  # tout dans la page : elle s'ouvre sans serveur
+        polices = {f"{p}/0-255": b64(FONDS / "polices" / p / "0-255.pbf") for p in POLICES_APERCU}
+        donnees_fond = (f'<script type="text/plain" id="fond-{nom_fond}">{b64(FONDS / f"{nom_fond}.pmtiles")}</script>'
+                        f'<script type="application/json" id="polices-carte">{json.dumps(polices)}</script>')
+        sources = f' data-fond="#fond-{nom_fond}" data-polices="#polices-carte"'
+    else:
+        donnees_fond = ""
+        sources = f' data-fond="/assets/carte/{nom_fond}.pmtiles" data-polices="/assets/carte/polices/"'
+    nombres = lambda t: ",".join(f"{v:.5f}" for v in t)  # noqa: E731
+    return (f'<figure class="l-carte"{sources} data-cadre="{nombres(cadre)}" data-limites="{nombres(emprise_fond(nom_fond))}">'
+            f'{bloc_filtres(points)}<div class="l-carte__vue">{fixe}</div>{legende}'
+            f'<template class="l-carte__reperes">{centre}{"".join(bloc_repere(p) for p in points)}</template>{donnees_fond}</figure>')
+
+
 # ---------- Blocs ----------
 
 def bloc_fil(etapes):
@@ -191,15 +345,94 @@ def bloc_a_terre(fiche):
     return "".join(f"<li>{icones.svg(ic)}<span>{e(t)}</span></li>" for ic, t in fiche["a_terre"])
 
 
-def bloc_a_voir(d, lieu, fiche):
+def bloc_a_voir(d, lieu, fiche, dims, apercu):
+    """Chaque lieu à voir avec sa photo ; sans photo, un extrait de carte, et à défaut de position, son icône."""
     par_cle = {x["ext_key"]: x for x in d["lieux"]}
     o = []
     for item in fiche["a_voir"]:
         cible = par_cle.get(item.get("lieu"))
+        place = cible and cible["lat"] is not None
         nom = f'<a href="{d["chemins_lieux"][cible["ext_key"]]}">{e(item["nom"])}</a>' if cible else e(item["nom"])
-        loin = f'<span class="l-voir__distance">{distance(lieu, cible)}</span>' if cible and cible["lat"] is not None else ""
-        o.append(f'<li>{icones.svg(item["icone"])}<div><h3 class="l-voir__nom">{nom}{loin}</h3><p>{e(item["texte"])}</p></div></li>')
+        loin = f'<span class="l-voir__distance">{distance(lieu, cible)}</span>' if place else ""
+        photo, note = item.get("photo"), ""
+        if photo and photo["id"] in dims:
+            media = image(photo, dims[photo["id"]], apercu, "112px", taille_apercu=480)
+            note = f'<p class="l-voir__note">{credit(photo)}</p>'
+        elif place:
+            media = mini_carte(cible["lat"], cible["lon"], item["icone"])
+            if cible["coord_status"] == "approx":
+                note = '<p class="l-voir__note">Position approximative</p>'
+        else:
+            media = icones.svg(item["icone"])
+        o.append(f'<li><div class="l-voir__media">{media}</div><div><h3 class="l-voir__nom">{nom}{loin}</h3>'
+                 f'<p>{e(item["texte"])}</p>{note}</div></li>')
     return "".join(o)
+
+
+# ---------- Photos et vidéos ----------
+
+def index_photos():
+    """Dimensions des photos préparées par etl/photos.py, par identifiant."""
+    chemin = PHOTOS / "index.json"
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+
+
+def image(photo, dims, apercu, tailles, prioritaire=False, taille_apercu=960):
+    """La balise <img> : deux largeurs sur le site ; dans l'aperçu, une seule, intégrée à la page."""
+    if apercu:
+        fichier = PHOTOS / f'{photo["id"]}-{taille_apercu}.webp'
+        src = f'src="data:image/webp;base64,{b64(fichier)}"'
+    else:
+        base = f'/assets/photos/{photo["id"]}'
+        src = f'src="{base}-960.webp" srcset="{base}-480.webp 480w, {base}-960.webp 960w" sizes="{tailles}"'
+    charge = 'fetchpriority="high"' if prioritaire else 'loading="lazy"'
+    return (f'<img {src} width="{dims["largeur"]}" height="{dims["hauteur"]}" alt="{e(photo["alt"])}" '
+            f'{charge} decoding="async">')
+
+
+def credit(photo):
+    """Crédit exigé par la licence : auteur et licence, chacun avec son lien."""
+    return (f'Photo <a href="{e(photo["page"])}">{e(photo["auteur"])}</a>, '
+            f'<a href="{e(photo["licence_url"])}" rel="license">{e(photo["licence"])}</a>')
+
+
+def bloc_galerie(nom, photos, dims, apercu):
+    items = "".join(f'<li class="l-photo">{image(p, dims[p["id"]], apercu, "(min-width: 900px) 460px, 100vw", i == 0)}'
+                    f'<p class="l-photo__credit">{credit(p)}</p></li>' for i, p in enumerate(photos))
+    nav = ""
+    if len(photos) > 1:
+        nav = (f'<div class="l-galerie__nav"><button class="l-galerie__prec" type="button" aria-label="Photo précédente" disabled>'
+               f'{icones.svg("chevron-right")}</button><span class="l-galerie__compte">1 / {len(photos)}</span>'
+               f'<button class="l-galerie__suiv" type="button" aria-label="Photo suivante">{icones.svg("chevron-right")}</button></div>')
+    return (f'<figure class="l-galerie"><ul class="l-galerie__defile" tabindex="0" aria-label="Photos de {e(nom)}">{items}</ul>'
+            f'{nav}</figure>')
+
+
+def bloc_videos(videos, apercu):
+    if not videos:
+        return ""
+    o = []
+    for v in videos:
+        court = v["format"] == "short"
+        vignette = f'https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg'
+        cache = VIGNETTES / f'{v["id"]}.jpg'
+        if apercu and cache.exists():
+            vignette = f"data:image/jpeg;base64,{b64(cache)}"
+        url = f'https://www.youtube.com/shorts/{v["id"]}' if court else f'https://www.youtube.com/watch?v={v["id"]}'
+        langue = f' lang="{v["langue"]}"' if v["langue"] != donnees.LANGUE else ""
+        sujet = f'<p class="l-video__sujet">{e(v["sujet"])}</p>' if v.get("sujet") else ""
+        o.append(f'<li class="l-video{" l-video--court" if court else ""}"><a class="l-video__lien" href="{url}" '
+                 f'data-video="{v["id"]}" data-titre="{e(v["titre"])}" target="_blank" rel="noopener" '
+                 f'aria-label="Lire la vidéo « {e(v["titre"])} »">'
+                 f'<img src="{vignette}" width="480" height="360" alt="" loading="lazy" '
+                 f'decoding="async"><span class="l-video__lecture">{icones.svg("play")}</span>'
+                 f'<span class="l-video__duree">{v["duree"] // 60}:{v["duree"] % 60:02d}</span></a>'
+                 f'<h3 class="l-video__titre"{langue}>{e(v["titre"])}</h3>'
+                 f'<p class="l-video__source">{e(v["chaine"])} · {date_fr(v["date"])}</p>{sujet}</li>')
+    return (f'<section class="l-section" aria-labelledby="t-videos"><h2 class="t-h2" id="t-videos">En vidéo</h2>'
+            f'<p class="l-section__chapo">Des vidéos récentes publiées sur YouTube, choisies pour préparer l’escale.</p>'
+            f'<ul class="l-videos">{"".join(o)}</ul><p class="l-videos__note">La vidéo se lit avec le lecteur de YouTube, '
+            f'qui peut enregistrer votre visite.</p></section>')
 
 
 def bloc_affiliation(choisies, ile, mention):
@@ -281,11 +514,16 @@ def construire(d, nom):
     proches = voisins(d, lieu)
     vue, pointes = carte(d, lieu, fiche, proches)
     choisies = offres(d, lieu, affiliation)
+    dims = index_photos()
+    photos = [p for p in fiche.get("photos", []) if p["id"] in dims]  # une photo pas encore préparée attend etl/photos.py
+    points = points_carte(d, lieu, fiche, nom, proches)
 
     icones.ensure_files(icones_du_modele(modele) | {"shield", "navigation", "triangle-alert", "chevron-down", "radio",
-                        "phone", "message-circle"} | {ic for s in fiche["services"] for ic, *_ in s["faits"] + s["contacts"]}
+                        "phone", "message-circle", "play", "chevron-right"}
+                        | {ic for s in fiche["services"] for ic, *_ in s["faits"] + s["contacts"]}
                         | {ic for ic, _ in fiche["a_terre"]} | {x["icone"] for x in fiche["a_voir"]}
-                        | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p})
+                        | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p}
+                        | {p["icone"] for p in points} | {c[1] for c in CATEGORIES.values()})
 
     etapes, vus = [("Nootic", f"/{donnees.LANGUE}/")], set()
     for z in ancetres(d, lieu["zone_key"]):
@@ -304,14 +542,22 @@ def construire(d, nom):
     icones.ensure_files({"stamp", "circle-check"})
 
     def rendre(apercu):
+        # Avec des photos, elles ouvrent la fiche et la carte a sa section ; sans photo, la carte prend leur place.
+        figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu)
+        section_carte = ""
+        if photos:
+            section_carte = ('<section class="l-section" id="carte" aria-labelledby="t-carte"><h2 class="t-h2" id="t-carte">'
+                             'Sur la carte</h2><p class="l-section__chapo">Douane, chantiers, commerces et visites autour de '
+                             f'la baie. Choisissez un repère pour le détail.</p>{figure}</section>')
         return remplir(modele, {
             "fil": bloc_fil(etapes), "etiquette": e(fiche["etiquette"]), "nom": e(fiche["nom"]),
             "zone": e(f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays),
             "verifie_le": date_fr(fiche["verifie_le"]), "badges": badges, "resume": e(fiche["resume"]),
-            "carte": vue, "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
-            "voisins_carte": e(typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""),
+            "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
+            "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
+            "videos": bloc_videos(fiche.get("videos", []), apercu),
             "regles": bloc_regles(fiche), "abri": bloc_abri(fiche), "attributs": bloc_attributs(fiche),
-            "services": bloc_services(fiche), "a_terre": bloc_a_terre(fiche), "a_voir": bloc_a_voir(d, lieu, fiche),
+            "services": bloc_services(fiche), "a_terre": bloc_a_terre(fiche), "a_voir": bloc_a_voir(d, lieu, fiche, dims, apercu),
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
             "voisins": bloc_voisins(d, lieu, proches), "renvois": bloc_renvois(d, lieu), "faq": bloc_faq(fiche),
             "en_bref": bloc_en_bref(fiche),
@@ -327,7 +573,8 @@ def construire(d, nom):
             for i, (n, u) in enumerate(etapes, 1)]},
         {"@type": "Place", "@id": f"{url}#lieu", "name": fiche["nom"], "url": url, "description": fiche["resume"],
          "geo": {"@type": "GeoCoordinates", "latitude": round(lieu["lat"], 5), "longitude": round(lieu["lon"], 5)},
-         "containedInPlace": {"@type": "Place", "name": zone["nom"], "containedInPlace": {"@type": "Country", "name": pays}}},
+         "containedInPlace": {"@type": "Place", "name": zone["nom"], "containedInPlace": {"@type": "Country", "name": pays}},
+         **({"image": [f'{SITE_URL}/assets/photos/{p["id"]}-960.webp' for p in photos]} if photos else {})},
         {"@type": "FAQPage", "@id": url, "url": url, "name": fiche["titre_page"], "description": fiche["description"],
          "inLanguage": donnees.LANGUE, "isPartOf": {"@id": f"{SITE_URL}/#site"}, "dateModified": fiche["verifie_le"],
          "about": {"@id": f"{url}#lieu"},
@@ -337,5 +584,6 @@ def construire(d, nom):
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": fiche["description"],
         "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True),
-        "symboles": "", "scripts": ["site.js"], "index": False,
+        "symboles": "", "scripts": ["site.js", "lieu.js"], "index": False,
+        "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
     }

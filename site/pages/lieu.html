@@ -7,24 +7,21 @@
       <p class="l-tete__zone">{{zone}} · Vérifié le {{verifie_le}}</p>
       <div class="n-rang">{{badges}}</div>
       <p class="t-lead l-tete__resume">{{resume}}</p>
+      <p class="l-coord"><span class="t-donnee">{{coordonnees}}</span><button class="n-btn n-btn--discret" type="button" data-copier="{{coordonnees}}">{{icone:copy}}Copier</button><span class="l-coord__note">Repère WGS 84, pas un point d’approche</span></p>
       <div class="n-rang">
         <a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{{icone:bookmark}}Enregistrer</a>
         <button class="n-btn n-btn--secondaire" type="button" data-partager>{{icone:share-2}}Partager</button>
         <a class="n-btn n-btn--discret" href="#avis">{{icone:pen-line}}Donner un avis</a>
       </div>
     </div>
-    <figure class="l-carte">
-      <div class="l-carte__vue" role="img" aria-label="Carte de {{nom}} et de ses environs.{{voisins_carte}}">{{carte}}</div>
-      <figcaption class="l-carte__legende">
-        <span class="l-coord"><span class="t-donnee">{{coordonnees}}</span><button class="n-btn n-btn--discret" type="button" data-copier="{{coordonnees}}">{{icone:copy}}Copier</button></span>
-        <span>Repère, pas un point d’approche · WGS 84. Fond de carte © <a href="/fr/credits/">OpenStreetMap</a>.</span>
-      </figcaption>
-    </figure>
+    {{visuel}}
   </header>
 </div>
 
 <div class="s-contenu l-corps">
   <div class="l-principal">
+    {{section_carte}}
+
     <section class="l-section" aria-labelledby="t-regles">
       <h2 class="t-h2" id="t-regles">Avant d’entrer</h2>
       {{regles}}
@@ -53,6 +50,8 @@
       <p class="l-section__chapo">Histoire, culture et activités autour de la baie. Distances à vol d’oiseau.</p>
       <ul class="l-voir">{{a_voir}}</ul>
     </section>
+
+    {{videos}}
 
     {{affiliation}}
 

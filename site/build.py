@@ -6,6 +6,7 @@ Usage : python3 site/build.py
   dist/apercu/<page>.html                  chaque page en un seul fichier, à ouvrir directement (double-clic) ;
                                            les liens vers une autre page assemblée mènent à son aperçu
   dist/apercu/<page>-artifact.html         la même, sans doctype ni <head> ni <body>, pour la publier en artifact
+  dist/assets/photos/, dist/assets/carte/  photos des fiches (etl/photos.py), fonds de carte et polices, copiés tels quels
 
 Pages : l'accueil (page_accueil.py) et une fiche par fichier de site/contenu/lieux/ (page_lieu.py).
 Les fichiers de site/pages/ sont des modèles avec des champs {{…}} : ils ne s'affichent pas seuls.
@@ -32,7 +33,9 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 POLICES = ("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700"
            "&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap")
-SCRIPTS = ["site.js", "accueil.js"]
+SCRIPTS = ["site.js", "accueil.js", "lieu.js"]
+# Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
+COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*")]
 
 
 def fiches():
@@ -103,6 +106,7 @@ def assembler():
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": e(POLICES), "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
+            "meta_image": page.get("meta_image", ""),
             "scripts": "\n".join(f'<script src="/assets/{nom}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = remplir(gabarit, valeurs)
@@ -127,6 +131,12 @@ def assembler():
     return fichiers
 
 
+def binaires():
+    """{chemin dans dist/ : fichier source} des photos, fonds de carte et polices."""
+    return {f"{dest}/{p.relative_to(src).as_posix()}": p
+            for src, dest, motif in COPIES for p in sorted(src.rglob(motif)) if p.is_file()}
+
+
 def ecrire(fichiers):
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -134,6 +144,9 @@ def ecrire(fichiers):
         cible = DIST / chemin
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(texte, encoding="utf-8")
+    for chemin, source in binaires().items():
+        (DIST / chemin).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, DIST / chemin)
 
 
 if __name__ == "__main__":
@@ -141,3 +154,5 @@ if __name__ == "__main__":
     ecrire(fichiers)
     for chemin, texte in fichiers.items():
         print(f"{len(texte.encode('utf-8')) / 1024:7.1f} ko  dist/{chemin}")
+    copies = binaires()
+    print(f"{sum(p.stat().st_size for p in copies.values()) / 1024:7.1f} ko  {len(copies)} fichiers copiés (photos, carte)")

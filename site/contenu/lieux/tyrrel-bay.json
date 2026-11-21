@@ -6,6 +6,20 @@
   "titre_page": "Tyrrel Bay (Carriacou) : mouillage et clearance | Nootic",
   "description": "Mouiller à Tyrrel Bay, Carriacou : sable et herbiers, bouées à 23 ou 30 US$, clearance pour la Grenade, carburant et deux chantiers. Vérifié en 2026.",
   "resume": "Baie du sud-ouest de Carriacou et port d’entrée de la Grenade. On y mouille sur sable et herbiers, relativement à l’abri des alizés, à côté d’un quai carburant, de deux chantiers et des commerces de Harvey Vale.",
+  "photos": [
+    {"id": "tyrrel-bay-lever", "alt": "Tyrrel Bay au lever du jour : voiliers au mouillage au pied des collines de Carriacou",
+     "auteur": "Jason Pratt", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "page": "https://www.flickr.com/photos/84108876@N00/4161839129", "fichier": "https://live.staticflickr.com/2730/4161839129_e464507cd1_b.jpg"},
+    {"id": "tyrrel-bay-voilier", "alt": "Un vieux voilier en bois au mouillage devant les maisons de Harvey Vale",
+     "auteur": "lisa bat", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "page": "https://www.flickr.com/photos/61856099@N00/24311374403", "fichier": "https://live.staticflickr.com/1561/24311374403_4c979d40de_b.jpg"},
+    {"id": "tyrrel-bay-couchant", "alt": "Deux voiliers à deux mâts au mouillage au coucher du soleil",
+     "auteur": "lisa bat", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "page": "https://www.flickr.com/photos/61856099@N00/24570610899", "fichier": "https://live.staticflickr.com/1499/24570610899_20268edb11_b.jpg"},
+    {"id": "tyrrel-bay-pointe", "alt": "Pointe boisée plongeant dans une eau turquoise",
+     "auteur": "_dChris", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+     "page": "https://www.flickr.com/photos/23392528@N02/15852141927", "fichier": "https://live.staticflickr.com/8603/15852141927_9d065e23c3_b.jpg"}
+  ],
   "regles": [
     {
       "titre": "Port d’entrée de la Grenade",
@@ -71,15 +85,31 @@
   ],
   "a_voir": [
     {"nom": "Sandy Island", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Sandy Island, Carriacou", "icone": "fish",
-     "texte": "Îlot du parc marin : plage et snorkeling quand le courant et la météo le permettent. Prenez une bouée yacht auprès des rangers."},
+     "texte": "Îlot du parc marin : plage et snorkeling quand le courant et la météo le permettent. Prenez une bouée yacht auprès des rangers.",
+     "photo": {"id": "sandy-island-ciel", "alt": "Sandy Island vue du ciel : langue de sable, récif et voiliers sur bouées",
+               "auteur": "Stefan Schäfer, Lich", "licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+               "page": "https://commons.wikimedia.org/wiki/File:SandyIsland2018.jpg",
+               "fichier": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/SandyIsland2018.jpg/1280px-SandyIsland2018.jpg"}},
     {"nom": "Paradise Beach", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/L’Esterre Bay / Paradise Beach / Lauriston Point", "icone": "tree-palm",
      "texte": "La plage et les restaurants de L’Esterre Bay, en bus ou en taxi."},
     {"nom": "Hillsborough", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Hillsborough Bay", "icone": "church",
-     "texte": "Le bourg principal : commerces, banque, marché et transports."},
+     "texte": "Le bourg principal : commerces, banque, marché et transports.",
+     "photo": {"id": "hillsborough-arrivee", "alt": "Arrivée à Hillsborough : barques au mouillage dans la baie",
+               "auteur": "fishwasher", "licence": "CC BY 2.0", "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+               "page": "https://www.flickr.com/photos/47717671@N05/39806381970", "fichier": "https://live.staticflickr.com/893/39806381970_10d61c5d4d_b.jpg"}},
     {"nom": "Jack-a-Dan", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Jack-a-Dan / Jack Adan, au nord de Hillsborough", "icone": "waves",
      "texte": "Le parc de sculptures sous-marines A World Adrift, à visiter avec un opérateur."},
     {"nom": "Windward", "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Windward / Watering Bay", "icone": "sailboat",
      "texte": "Village de la côte au vent, connu pour la construction traditionnelle des voiliers, sujet du documentaire Vanishing Sail."}
+  ],
+  "videos": [
+    {"id": "hgEGvYiluWk", "format": "short", "titre": "Anchorage tour Tyrrel Bay in Carriacou!", "langue": "en",
+     "chaine": "Yosha's World", "date": "2026-07-14", "duree": 27},
+    {"id": "DaLkq2cVuas", "format": "short", "titre": "Carriacou - Tyrell Bay", "langue": "en",
+     "chaine": "Full Moon Sailing", "date": "2026-05-09", "duree": 26},
+    {"id": "sWdVMXrKYpU", "format": "video", "titre": "0109 Carriacou visite de Tyrrel Bay", "langue": "fr",
+     "chaine": "Voyages", "date": "2023-10-21", "duree": 1014,
+     "sujet": "Le village à pied : marina, chantier, accastillage, bricolage et supermarchés."}
   ],
   "en_bref": [
     ["Fond", "Sable et herbiers"],
@@ -90,6 +120,18 @@
     ["Clearance", "Port d’entrée de la Grenade"]
   ],
   "carte": {
+    "fond": "carriacou",
+    "points": [
+      {"osm": "n7028564785", "nom": "Douane et immigration", "categorie": "formalites", "icone": "stamp",
+       "texte": "Bureau publié chez Carriacou Marine : vérifiez-le à la radio, avec ses heures."},
+      {"osm": "n302976555", "nom": "Carriacou Marine", "categorie": "services", "icone": "fuel",
+       "texte": "Quai carburant, bouées et portique de 40 t."},
+      {"osm": "n5557752642", "nom": "Tyrell Bay Marina & Boatyard", "categorie": "services", "icone": "hammer",
+       "texte": "Chantier, quai et portique de 150 t."},
+      {"osm": "n13456924401", "nom": "Budget Marine", "categorie": "services", "icone": "wrench", "texte": "Accastillage."},
+      {"osm": "n7197542686", "nom": "Dive Carriacou"},
+      {"osm": "n10123859683", "nom": "Paradise Beach Club"}
+    ],
     "noms": [
       {"texte": "CARRIACOU", "lat": 12.468, "lon": -61.448, "terre": true},
       {"texte": "Hillsborough", "lat": 12.4865, "lon": -61.4545, "terre": true},
