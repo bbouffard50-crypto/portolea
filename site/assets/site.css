@@ -217,6 +217,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-carte__filtres { visibility: hidden; }
 .js .l-carte__filtres { visibility: visible; }
 .l-filtre__n { font-weight: 400; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.l-pictos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.l-picto { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--espace-2); padding: var(--espace-2) var(--espace-3); border-left: 3px solid var(--trait-fort); background: var(--surface-creux); }
+.n-scope .l-picto svg.lucide { grid-row: span 2; width: 20px; height: 20px; color: var(--encre-douce); }
+.l-picto__nom { font-size: 13px; line-height: 18px; color: var(--encre-douce); }
+.l-picto__valeur { grid-column: 2; font-weight: 600; font-size: 15px; line-height: 20px; }
+.l-picto--bon { border-left-color: var(--succes); }
+.l-picto--moyen { border-left-color: var(--alerte); }
+.l-picto--mauvais { border-left-color: var(--danger); }
+.l-picto--inconnu .l-picto__valeur { font-weight: 400; color: var(--encre-douce); }
 .l-carte:fullscreen, .l-carte.maplibregl-pseudo-fullscreen { padding: var(--espace-3); background: var(--fond); }
 .l-carte:fullscreen .l-carte__vue, .l-carte.maplibregl-pseudo-fullscreen .l-carte__vue { flex: 1; aspect-ratio: auto; }
 .l-repere__bulle { display: flex; flex-direction: column; gap: 2px; font: 400 14px/20px var(--font-texte); color: var(--encre); }

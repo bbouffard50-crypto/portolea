@@ -13,6 +13,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+import attributs_mouillage
 import donnees
 from composants import degres_minutes
 
@@ -175,7 +176,8 @@ def construire(d, lieu, voisins, photos, videos=()):
     ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
     genre = etiquette(lieu)
     p = passages().get(lieu["ext_key"])
-    texte_resume = lieu.get("description") or resume(nom, genre, ou, p)  # description rédigée dans l'admin (D015)
+    texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
+                    or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
     titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Nootic", f"{nom} : {genre.lower()} | Nootic",
                              f"{nom} | Nootic") if len(t) <= 60 or t.endswith(f"{nom} | Nootic"))
     faq = [{"q": f"Où se trouve {nom} ?",

@@ -25,8 +25,10 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
+import attributs_mouillage  # noqa: E402
 import carte_hero  # noqa: E402
 import donnees  # noqa: E402
+import fiche_auto  # noqa: E402
 from composants import (SITE_URL, date_fr, degres_minutes, e, icones, icones_du_modele, json_ld,  # noqa: E402
                         milles, noeuds_site, questions_reponses, remplir, rose, typo)
 
@@ -238,6 +240,15 @@ def points_carte(d, lieu, fiche, nom_fiche, proches):
                        "lon": autre["lon"], "approx": autre["coord_status"] == "approx",
                        "lien": d["chemins_lieux"][autre["ext_key"]]})
     return points
+
+
+def bloc_pictos(attributs):
+    """Le mouillage en bref : une icône par critère, sa valeur, et un liseré vert, orange ou rouge selon qu'il est
+    favorable ou non (gris : non renseigné). La valeur écrite porte le sens : la couleur ne fait que le souligner."""
+    o = [f'<li class="l-picto l-picto--{niveau}">{icones.svg(icone)}<span class="l-picto__nom">{libelle}</span>'
+         f'<span class="l-picto__valeur">{e(valeur)}</span></li>'
+         for _, icone, libelle, valeur, niveau in attributs_mouillage.pictos(attributs)]
+    return f'<ul class="l-pictos" aria-label="Le mouillage en bref">{"".join(o)}</ul>'
 
 
 def bloc_repere(p):
@@ -583,6 +594,8 @@ def construire(d, nom, fiche=None, apercu=True):
     dims = index_photos()
     photos = [p for p in fiche.get("photos", []) if p["id"] in dims]  # une photo pas encore préparée attend etl/photos.py
     points = points_carte(d, lieu, fiche, nom, proches)
+    attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"])) \
+        if lieu["type"] == "mouillage" else None
 
     icones.ensure_files(icones_du_modele(modele) | {"shield", "navigation", "triangle-alert", "chevron-down", "radio",
                         "phone", "message-circle", "play", "chevron-right", "info"}
@@ -606,6 +619,10 @@ def construire(d, nom, fiche=None, apercu=True):
     else:
         badges += f'<span class="n-badge n-badge--alerte">{icones.svg("triangle-alert")}Position approximative</span>'
     icones.ensure_files({"stamp", "circle-check"})
+    if attributs is not None:
+        icones.ensure_files({p[1] for p in attributs_mouillage.pictos(attributs)} | {p[1] for p in attributs_mouillage.pastilles(attributs)})
+        badges += "".join(f'<span class="n-badge n-badge--{classe}">{icones.svg(icone)}{texte}</span>'
+                          for classe, icone, texte in attributs_mouillage.pastilles(attributs))
 
     def rendre(apercu):
         # Avec des photos, elles ouvrent la fiche et la carte a sa section ; sans photo, la carte prend leur place.
@@ -623,6 +640,7 @@ def construire(d, nom, fiche=None, apercu=True):
             "fil": bloc_fil(etapes), "etiquette": e(fiche["etiquette"]), "nom": e(fiche["nom"]),
             "zone": e(f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays),
             "verifie_le": date_fr(fiche["verifie_le"]), "badges": badges, "resume": e(fiche["resume"]),
+            "bandeau": bloc_pictos(attributs) if attributs is not None else "",
             "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
             "videos": bloc_videos(fiche.get("videos", []), apercu),
