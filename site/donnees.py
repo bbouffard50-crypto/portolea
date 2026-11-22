@@ -58,7 +58,7 @@ PAYS_COURT = {"VC": "Saint-Vincent"}  # pour départager deux zones de même nom
 # Lieux proposés sous le champ de recherche (clés d'import).
 EXEMPLES = [
     "caraibes-gps/4.03/Marigot Bay",
-    "caraibes-gps/3.24/English Harbour",
+    "caraibes-gps/3.24/Nelson’s Dockyard",
     "caraibes-gps/3.13/Anse du Colombier",
     "caraibes-gps/3.36/Prince Rupert Bay",
 ]
@@ -244,8 +244,9 @@ def exemples(d):
     return [{"nom": par_cle[c]["nom"], "url": d["chemins_lieux"][c]} for c in EXEMPLES]
 
 
-def index_recherche(d):
-    """Index du champ de recherche : zones puis lieux. Clés courtes, le fichier part sur le réseau."""
+def index_recherche(d, publiees=()):
+    """Index du champ de recherche : zones puis lieux. Clés courtes, le fichier part sur le réseau.
+    « f » marque les lieux dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu »."""
     items = []
     for z in d["zones"]:
         cle = z["ext_key"]
@@ -260,6 +261,8 @@ def index_recherche(d):
         libelle = LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE_TYPE[lieu["type"]])
         ou = nom_zone(zone) if zone["niveau"] == "pays" else f"{zone['nom']}, {imp.PAYS[zone['pays']]}"
         item = {"n": lieu["nom"], "s": f"{libelle} · {ou}", "u": d["chemins_lieux"][lieu["ext_key"]], "t": CATEGORIE[lieu["type"]]}
+        if item["u"] in publiees:
+            item["f"] = 1
         if lieu["lat"] is not None:
             item["la"], item["lo"] = round(lieu["lat"], 5), round(lieu["lon"], 5)
         items.append(item)

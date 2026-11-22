@@ -434,6 +434,33 @@ class Robots(unittest.TestCase):
             canonique = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
             self.assertIn(f"<loc>{canonique}</loc>", FICHIERS["sitemap.xml"])
 
+    def test_pages_de_destination(self):
+        """Chaque pays, île, archipel et hub a sa page, et aucun lien de fil d'Ariane ne mène à une page absente."""
+        for z in D["zones"]:
+            if z["pays"] in donnees.HORS_ACCUEIL:
+                continue
+            self.assertIn(D["chemins"][z["ext_key"]].strip("/") + "/index.html", FICHIERS)
+            for type_ in ("mouillage", "port_marina"):
+                h = donnees.hub(D, z["ext_key"], type_)
+                if h:
+                    self.assertIn(h["url"].strip("/") + "/index.html", FICHIERS)
+        for chemin in ("fr/antilles/index.html", "fr/antilles/mouillages/index.html", "fr/antilles/ports/index.html"):
+            self.assertIn(chemin, FICHIERS)
+        for chemin, texte in FICHIERS.items():
+            fil = re.search(r'<nav class="l-fil".*?</nav>', texte, re.S) if chemin.endswith(".html") else None
+            for url in re.findall(r'href="(/fr/[^"]*)"', fil.group(0)) if fil else []:
+                self.assertIn(url.strip("/") + "/index.html", FICHIERS, f"{chemin} → {url}")
+        guadeloupe = FICHIERS["fr/guadeloupe/index.html"]
+        self.assertIn("avec leur fiche", guadeloupe)
+        self.assertIn('href="/fr/guadeloupe/basse-terre/deshaies-baie-et-quai-du-bourg/"', guadeloupe)
+
+    def test_fichiers_de_l_hebergeur(self):
+        self.assertEqual(FICHIERS["_redirects"], "/ /fr/ 302\n")
+        self.assertIn("X-Robots-Tag: noindex", FICHIERS["_headers"])  # domaine pas encore choisi
+        self.assertIn("Cette page n’existe pas encore", FICHIERS["404.html"])
+        self.assertNotIn("404", FICHIERS["sitemap.xml"])
+        self.assertFalse(any(c.startswith("apercu/404") for c in FICHIERS))
+
     def test_resume_pour_ia(self):
         texte = FICHIERS["llms.txt"]
         self.assertTrue(texte.startswith("# Nootic\n\n> "))
@@ -489,6 +516,13 @@ class Recherche(unittest.TestCase):
         zones = [i["u"] for i in index if i["t"] == "zone"]
         self.assertEqual(len(zones), len(set(zones)))
         self.assertTrue(any("la" in i for i in index))
+
+    def test_recherche_ne_propose_que_des_fiches_existantes(self):
+        index = json.loads(FICHIERS["assets/recherche.json"])
+        fiches = [i["u"] for i in index if i.get("f")]
+        self.assertGreaterEqual(len(fiches), 216)
+        for url in fiches + [x["url"] for x in donnees.exemples(D)]:
+            self.assertIn(url.strip("/") + "/index.html", FICHIERS)
 
 
 if __name__ == "__main__":

@@ -193,11 +193,23 @@
   var q = document.getElementById('q');
   var formulaire = page.querySelector('.h-recherche');
   if (q && formulaire) {
-    suggestions(q, { surChoix: function (x) { aller(x.u); } });
+    var aUneFiche = function (x) { return x.f === 1; };
+    // L'aperçu ne contient que l'accueil : il dit que la fiche existe plutôt que « page à construire ».
+    var ouvrir = function (x) {
+      if (apercu) window.nootic.dire('Fiche « ' + x.n + ' » trouvée : elle s’ouvre sur le site complet, cet aperçu ne contient que l’accueil.');
+      else aller(x.u);
+    };
+    suggestions(q, { filtre: aUneFiche, surChoix: ouvrir });
+    // Pas encore de page de résultats : « Chercher » ouvre la fiche la mieux classée.
     formulaire.addEventListener('submit', function (e) {
+      e.preventDefault();
       var texte = q.value.trim();
-      if (!texte) { e.preventDefault(); q.focus(); return; }
-      if (apercu) { e.preventDefault(); aller(formulaire.getAttribute('action') + '?q=' + encodeURIComponent(texte)); }
+      if (!texte) { q.focus(); return; }
+      charger().then(function () {
+        var premier = chercher(texte, aUneFiche)[0];
+        if (premier) ouvrir(premier);
+        else window.nootic.dire('Aucune fiche pour « ' + texte + ' » : essayez un autre nom.');
+      });
     });
   }
 

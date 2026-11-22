@@ -156,6 +156,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   color: var(--encre); font-size: 15px; line-height: 22px; text-decoration: none;
 }
 .h-lien:hover { border-color: var(--large); background: var(--haut-fond); }
+.h-liens + .h-regions { margin-top: var(--espace-5); }
+.h-lien--sans { border-style: dashed; color: var(--encre-douce); }
+.h-lien--sans:hover { border-color: var(--trait); background: var(--surface); }
 .h-lien__n { font-size: 13px; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
 
 .h-iles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-3); }

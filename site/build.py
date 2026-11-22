@@ -29,7 +29,8 @@ import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
-from composants import SITE_URL, e, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
+import page_zone  # noqa: E402
+from composants import SITE_URL, e, json_ld, noeuds_site, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 
 DIST = RACINE / "dist"
@@ -81,6 +82,28 @@ def resume_pour_ia(d, t, pages_lieux):
     return "\n".join(o)
 
 
+def page_introuvable():
+    """Page servie par l'hébergeur pour toute adresse sans fichier (pages légales et compte pas encore construits)."""
+    contenu = "\n".join([
+        '<div class="s-contenu">', '<section class="s-section">', '<header class="s-section__tete">',
+        '<p class="t-etiquette">Erreur 404</p>', '<h1 class="t-h1">Cette page n’existe pas encore</h1>',
+        '<p class="t-lead s-section__chapo">Cette page est en préparation. Cherchez une escale depuis l’accueil, '
+        f'ou parcourez <a href="/{donnees.LANGUE}/{donnees.BASSIN}/">toutes les destinations</a>.</p>', '</header>',
+        f'<p><a class="n-btn n-btn--primaire" href="/{donnees.LANGUE}/">Chercher une escale</a></p>', '</section>', '</div>'])
+    return {"nom": "404", "chemin": "404.html", "url": f"{SITE_URL}/404", "titre": "Page introuvable | Nootic",
+            "description": "Cette page n’existe pas encore sur Nootic.", "json_ld": json_ld(noeuds_site()),
+            "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"], "index": False}
+
+
+def hebergeur():
+    """Fichiers lus par Cloudflare Pages : la racine mène à l'accueil ; tant que le domaine n'est pas choisi,
+    le site en ligne reste hors des moteurs de recherche (ses adresses canoniques pointent vers nootic.example)."""
+    fichiers = {"_redirects": f"/ /{donnees.LANGUE}/ 302\n"}
+    if SITE_URL.endswith(".example"):
+        fichiers["_headers"] = "/*\n  X-Robots-Tag: noindex\n"
+    return fichiers
+
+
 def feuille():
     """Une seule feuille de styles : tokens, composants, site, puis l'animation générée de la carte."""
     composants = (RACINE / "design-system/project/components/bundle.css").read_text(encoding="utf-8")
@@ -102,11 +125,12 @@ def assembler():
         fiche = fiche_auto.construire(d, lieu, proches, photos.get(lieu["ext_key"], []))
         pages_lieux.append(page_lieu.construire(d, nom, fiche, apercu=nom in ECHANTILLONS))
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
-    pages = [page_accueil.construire(d, exemple)] + pages_lieux
+    pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux})
+    pages = [page_accueil.construire(d, exemple)] + pages_lieux + pages_zones
 
     styles = feuille()
     scripts = {nom: (ICI / "assets" / nom).read_text(encoding="utf-8") for nom in SCRIPTS}
-    index = json.dumps(donnees.index_recherche(d), ensure_ascii=False, separators=(",", ":"))
+    index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux}), ensure_ascii=False, separators=(",", ":"))
     fichiers = {"assets/site.css": styles, "assets/recherche.json": index}
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
 
@@ -116,7 +140,7 @@ def assembler():
     def vers_apercus(texte):
         return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{apercus.get(m.group(1), m.group(1))}"', texte)
 
-    for page in pages:
+    for page in pages + [page_introuvable()]:
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": e(POLICES), "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
@@ -142,6 +166,7 @@ def assembler():
             '<meta name="claude:viewport-fit-sides" content="cover">', f"<title>{e(page['titre_apercu'])}</title>",
             *tete, *corps_apercu])
 
+    fichiers.update(hebergeur())
     fichiers["robots.txt"] = robots()
     fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)

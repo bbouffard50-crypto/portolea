@@ -55,6 +55,7 @@ Règles :
 
 ## Fiche spot (première fiche construite : Tyrrel Bay, `site/`, D008 à D010)
 - Fiches automatiques (D011) : les 215 autres escales placées, tirées des guides ; mêmes blocs, sauf ceux qui n'ont pas de source, plus « L'escale » (passage du guide) et « Dans le secteur ».
+- Pages de destination (`site/page_zone.py`) : pays, région, archipel, île, leurs hubs mouillages et ports, annuaire `/fr/antilles/`.
 - En-tête : fil d'Ariane, galerie de photos libres (crédit sur chaque photo ; sur téléphone, en tête de page), type, nom, île et date de vérification, badges (port d'entrée, position vérifiée ou approximative), résumé, coordonnées à copier avec la mention « repère, pas un point d'approche », actions (enregistrer, partager, donner un avis). Sans photo, la carte prend la place de la galerie.
 - Sur la carte : carte interactive (fond OSM hébergé, repères par catégorie avec filtres, zoom, plein écran) ; la carte fixe reste affichée sans JavaScript.
 - Avant d'entrer : règles et formalités, parc marin, consignes d'arrivée.
