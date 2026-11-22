@@ -14,6 +14,8 @@ fiche,spot,pays,region,archipel,ile
 1.05,Boca Chita Harbor,US,Floride,,Boca Chita Key
 1.05.1,Miami Beach Marina,US,Floride,,Miami Beach
 1.05.2,Key West Bight,US,Floride,Florida Keys,Key West
+1.05.3,Boot Key Harbor,US,Floride,Florida Keys,Marathon
+1.05.4,Bahia Honda Key,US,Floride,Florida Keys,Bahia Honda Key
 1.06,North Bimini,BS,,Bimini,North Bimini
 1.06,Alice Town,BS,,Bimini,North Bimini
 1.06,Bimini Big Game Club Marina,BS,,Bimini,North Bimini
@@ -220,6 +222,7 @@ fiche,spot,pays,region,archipel,ile
 2.18,Oracabessa,JM,,,Jamaïque
 2.18,Bowden Harbour,JM,,,Jamaïque
 2.18,Port Morant,JM,,,Jamaïque
+2.18.1,Black River Bay,JM,,,Jamaïque
 2.19,Île de la Gonâve,HT,,,Île de la Gonâve
 2.19,Golfe de la Gonâve,HT,,,
 2.20,Île à Vache,HT,,,Île à Vache
@@ -420,6 +423,8 @@ fiche,spot,pays,region,archipel,ile
 3.15,Île Toc Vers,BL,,,Île Toc Vers
 3.15,Île Bonhomme,BL,,,Île Bonhomme
 3.15,Gros Îlets,BL,,,Gros Îlets
+3.15.1,Anse du Gouverneur,BL,,,Saint-Barthélemy
+3.15.2,Anse de Public,BL,,,Saint-Barthélemy
 3.16,Fort Bay Harbour,BQ,,,Saba
 3.17,Ladder Bay,BQ,,,Saba
 3.17,Wells Bay,BQ,,,Saba
@@ -651,3 +656,4 @@ fiche,spot,pays,region,archipel,ile
 4.46,Islas Chimanas,VE,,Islas Chimanas,
 4.46,Islas Caracas,VE,,Islas Caracas,
 4.46.1,Marina Américo Vespucio,VE,Anzoátegui,,
+4.46.2,Mochima,VE,Sucre,,

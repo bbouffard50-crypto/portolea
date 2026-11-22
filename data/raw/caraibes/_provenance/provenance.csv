@@ -14,6 +14,8 @@ fiche,spot,source,url_source
 1.05,Boca Chita Harbor,MarinaSpots,https://marinaspots.com/en/united-states-of-america-the/florida/boca-chita-key-harbor-20840
 1.05.1,Miami Beach Marina,OpenStreetMap (ODbL),https://www.openstreetmap.org/way/76684742
 1.05.2,Key West Bight,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/369136195
+1.05.3,Boot Key Harbor,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/369134594
+1.05.4,Bahia Honda Key,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/358691162
 1.06,North Bimini,GeoNames,https://www.geonames.org/3571796/
 1.06,Alice Town,GeoNames,https://www.geonames.org/3572924/
 1.06,Bimini Big Game Club Marina,Bimini Big Game Club,https://biggameclubbimini.com/marina/coordinates/
@@ -220,6 +222,7 @@ fiche,spot,source,url_source
 2.18,Oracabessa,GeoNames,https://www.geonames.org/3489199/
 2.18,Bowden Harbour,MarinaMap,https://www.marinamap.com/locations/2670.html
 2.18,Port Morant,GeoNames,https://www.geonames.org/3489442/
+2.18.1,Black River Bay,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/6983906174
 2.19,Île de la Gonâve,GeoNames,https://www.geonames.org/3724692/
 2.19,Golfe de la Gonâve,GeoNames,https://www.geonames.org/3724693/
 2.20,Île à Vache,GeoNames,https://www.geonames.org/3716145/
@@ -420,6 +423,8 @@ fiche,spot,source,url_source
 3.15,Île Toc Vers,GeoNames,https://www.geonames.org/3578338/
 3.15,Île Bonhomme,GeoNames,https://www.geonames.org/3579520/
 3.15,Gros Îlets,GeoNames,https://www.geonames.org/3578947/
+3.15.1,Anse du Gouverneur,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/4901726545
+3.15.2,Anse de Public,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/5225089344
 3.16,Fort Bay Harbour,Gouvernement de Saba,https://www.sabagov.nl/units-directorates/fort-bay-harbor
 3.17,Ladder Bay,GeoNames,https://www.geonames.org/3513552/
 3.17,Wells Bay,GeoNames,https://www.geonames.org/3513100/
@@ -651,3 +656,4 @@ fiche,spot,source,url_source
 4.46,Islas Chimanas,GeoNames,https://www.geonames.org/3645773/
 4.46,Islas Caracas,GeoNames,https://www.geonames.org/3646736/
 4.46.1,Marina Américo Vespucio,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/8420221825
+4.46.2,Mochima,OpenStreetMap (ODbL),https://www.openstreetmap.org/relation/13048979
