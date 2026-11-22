@@ -28,6 +28,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 import attributs_mouillage  # noqa: E402
 import carte_hero  # noqa: E402
+import contacts as contacts_guide  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import services_port  # noqa: E402
@@ -451,7 +452,7 @@ def section(cle, titre, corps, chapo=""):
     if not corps:
         return ""
     chapo = f'<p class="l-section__chapo">{chapo}</p>' if chapo else ""
-    return (f'<section class="l-section" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>'
+    return (f'<section class="l-section" id="{cle}" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>'
             f'{chapo}{corps}</section>')
 
 
@@ -477,17 +478,30 @@ def paragraphes(lignes):
     return "".join(o)
 
 
+# Colonnes des guides qui parlent d'eau, de carburant ou de technique : elles vont dans « Services », le reste « À terre ».
+TECHNIQUE = re.compile(r"^services|eau|carburant|technique|chantier|accastillage|mise à sec|approvisionnement", re.I)
+
+
 def bloc_guide(fiche):
-    """Fiche automatique : le passage des guides qui décrit l'escale, et le texte de son secteur."""
+    """Fiche automatique : le passage des guides réparti par thème (D018) et le texte de son secteur.
+
+    La première colonne (amarrage, fond, prix) va au mouillage, les autres aux services ou à terre selon leur titre.
+    """
     p = fiche.get("guide")
     if not p:
-        return "", ""
+        return {"secteur": "", "mouillage": "", "services": "", "terre": ""}
     secteur = "".join(f'<div class="n-alerte">{icones.svg("info")}<div><div class="n-alerte__titre">{e(titre)}</div>'
                       f'<div class="l-guide__texte">{paragraphes(lignes)}</div></div></div>' for titre, lignes in p["contexte"])
     ligne = "" if fiche["nom"].lower() in p["titre"].lower() else f'<p class="l-guide__ligne">Passage « {e(p["titre"])} »</p>'
-    colonnes = "".join(f'<h3 class="t-h3">{e(titre)}</h3><p>{md(texte)}</p>' for titre, texte in p["colonnes"] if texte)
-    return (section("escale", "L’escale", f'<div class="l-guide">{ligne}{colonnes}</div>'),
-            section("regles", "Dans le secteur", secteur))
+    themes = {"mouillage": [], "services": [], "terre": []}
+    for i, (titre, texte) in enumerate(p["colonnes"]):
+        if texte:
+            themes["mouillage" if i == 0 else "services" if TECHNIQUE.search(titre) else "terre"].append((titre, texte))
+    res = {"secteur": secteur}
+    for cle, colonnes in themes.items():
+        corps = "".join((f'<h3 class="t-h3">{e(t)}</h3>' if len(colonnes) > 1 else "") + f"<p>{md(x)}</p>" for t, x in colonnes)
+        res[cle] = corps and f'<div class="l-guide">{ligne if cle == "mouillage" else ""}{corps}</div>'
+    return res
 
 
 def bloc_regles(fiche):
@@ -629,7 +643,7 @@ def bloc_videos(videos, apercu):
                  f'<span class="l-video__duree">{v["duree"] // 60}:{v["duree"] % 60:02d}</span></a>'
                  f'<h3 class="l-video__titre"{langue}>{e(v["titre"])}</h3>'
                  f'<p class="l-video__source">{e(v["chaine"])} · {date_fr(v["date"])}</p>{sujet}</li>')
-    return (f'<section class="l-section" aria-labelledby="t-videos"><h2 class="t-h2" id="t-videos">En vidéo</h2>'
+    return (f'<section class="l-section" id="videos" aria-labelledby="t-videos"><h2 class="t-h2" id="t-videos">En vidéo</h2>'
             f'<p class="l-section__chapo">Des vidéos récentes publiées sur YouTube, choisies pour préparer l’escale.</p>'
             f'<ul class="l-videos">{"".join(o)}</ul><p class="l-videos__note">La vidéo se lit avec le lecteur de YouTube, '
             f'qui peut enregistrer votre visite.</p></section>')
@@ -683,9 +697,27 @@ def bloc_faq(fiche):
     return "".join(o)
 
 
-def bloc_en_bref(fiche):
-    lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
-    return (f'<section class="l-bref" aria-labelledby="t-bref"><h2 class="t-etiquette" id="t-bref">En bref</h2>'
+def bloc_contacts(liste):
+    """Lignes « En bref » : VHF et téléphones des guides, appel en un geste."""
+    o = []
+    for genre, nom, valeur, lien in liste:
+        nom = f'<span class="l-bref__nom">{e(nom)}</span>' if nom else ""
+        if genre == "vhf":
+            o.append(f"<div><dt>VHF</dt><dd>Canal {e(valeur)}{nom}</dd></div>")
+        else:
+            o.append(f'<div><dt>Téléphone</dt><dd><a href="{lien}">{e(valeur)}</a>{nom}</dd></div>')
+    return "".join(o)
+
+
+def bloc_sommaire(parties):
+    """Raccourcis vers les sections présentes, dans l'ordre de la fiche."""
+    liens = "".join(f'<a class="n-filtre" href="#{cle}">{titre}</a>' for cle, titre, corps in parties if corps)
+    return f'<nav class="s-contenu l-sommaire" aria-label="Sur cette fiche"><div class="n-filtres">{liens}</div></nav>'
+
+
+def bloc_en_bref(fiche, contacts=()):
+    lignes = bloc_contacts(contacts) + "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
+    return (f'<section class="l-bref" id="bref" aria-labelledby="t-bref"><h2 class="t-etiquette" id="t-bref">En bref</h2>'
             f'<dl>{lignes}</dl><a class="n-btn n-btn--primaire n-btn--large" href="#avis">Donner un avis</a></section>')
 
 
@@ -785,10 +817,31 @@ def construire(d, nom, fiche=None, apercu=True):
             section_carte = ('<section class="l-section" id="carte" aria-labelledby="t-carte"><h2 class="t-h2" id="t-carte">'
                              'Sur la carte</h2><p class="l-section__chapo">Douane, chantiers, commerces et visites autour de '
                              f'l’escale. Choisissez un repère pour le détail.</p>{figure}</section>')
-        escale, secteur = bloc_guide(fiche)
+        guide = bloc_guide(fiche)
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
         voisins_ = bloc_voisins(d, lieu, proches)
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
+        # Dans l'ordre où un équipage se pose les questions (D018) : y aller, entrer, s'amarrer, se ravitailler, débarquer.
+        nom_mouillage = "Le mouillage" if lieu["type"] == "mouillage" else "Amarrage"
+        s = {
+            "meteo": bloc_meteo(relatif, apercu),
+            "acces": section("acces", "Accès et formalités", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
+            "mouillage": section("mouillage", nom_mouillage, (bloc_abri(fiche) if fiche.get("abri") else "")
+                                 + (bloc_attributs(fiche) if fiche["attributs"] else "") + guide["mouillage"]),
+            "services": section("services", "Services", (bloc_services_port(services) if services else "")
+                                + (f'<div class="l-operateurs">{bloc_services(fiche)}</div>' if fiche["services"] else "")
+                                + guide["services"]),
+            "terre": section("terre", "À terre", (f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>' if fiche["a_terre"] else "")
+                             + guide["terre"]),
+            "voir": section("voir", "Histoire, à voir, à faire",
+                            bloc_activites(fiche.get("activites")) + (a_voir and f'<ul class="l-voir">{a_voir}</ul>'),
+                            "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau." if a_voir else ""),
+            "videos": bloc_videos(fiche.get("videos", []), apercu),
+        }
+        sommaire = [("bref", "En bref", True), ("meteo", "Météo", s["meteo"]), ("acces", "Accès", s["acces"]),
+                    ("carte", "Carte", section_carte), ("mouillage", "Mouillage" if lieu["type"] == "mouillage" else "Amarrage", s["mouillage"]),
+                    ("services", "Services", s["services"]), ("terre", "À terre", s["terre"]), ("voir", "À voir", s["voir"]),
+                    ("videos", "Vidéos", s["videos"]), ("proximite", "Autour", True), ("avis", "Avis", True)]
         return remplir(modele, {
             "fil": bloc_fil(etapes), "etiquette": e(fiche["etiquette"]), "nom": e(fiche["nom"]),
             "zone": e(f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays),
@@ -796,25 +849,12 @@ def construire(d, nom, fiche=None, apercu=True):
             "bandeau": bloc_pictos(attributs) if attributs is not None else "",
             "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
-            "videos": bloc_videos(fiche.get("videos", []), apercu),
-            "s_guide": escale + secteur,
-            "s_essentiel": section("essentiel", "Services du port",
-                                   services and bloc_services_port(services) + bloc_documents(documents)),
-            "s_regles": section("regles", "Avant d’entrer", bloc_regles(fiche)),
-            "s_mouillage": section("mouillage", "Le mouillage",
-                                   (bloc_abri(fiche) if fiche.get("abri") else "") + (bloc_attributs(fiche) if fiche["attributs"] else "")),
-            "s_meteo": bloc_meteo(relatif, apercu),
-            "s_services": section("services", "Services à flot",
-                                  fiche["services"] and f'<div class="l-operateurs">{bloc_services(fiche)}</div>'),
-            "s_terre": section("terre", "À terre", fiche["a_terre"] and f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>'),
-            "s_voir": section("voir", "À voir, à faire",
-                              bloc_activites(fiche.get("activites")) + (a_voir and f'<ul class="l-voir">{a_voir}</ul>'),
-                              "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau." if a_voir else ""),
+            "sommaire": bloc_sommaire(sommaire), **{f"s_{k}": v for k, v in s.items()},
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
             "s_proximite": section("proximite", "Mouillages et ports à proximité",
                                    (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
             "s_questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(fiche)}</div>'),
-            "en_bref": bloc_en_bref(fiche),
+            "en_bref": bloc_en_bref(fiche, contacts_guide.contacts(fiche.get("guide"))),
             "pub_contenu_1": bloc_pub("contenu-1", apercu), "pub_contenu_2": bloc_pub("contenu-2", apercu),
             "pub_colonne": bloc_pub("colonne", apercu),
         })

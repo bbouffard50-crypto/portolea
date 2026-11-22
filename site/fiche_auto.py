@@ -186,7 +186,7 @@ def construire(d, lieu, voisins, photos, videos=()):
     if voisins:
         liste = ", ".join(f"{donnees.nom_court(v['nom'])} ({dist})" for v, dist in voisins)
         faq.append({"q": f"Quelles escales sont proches de {nom} ?", "r": f"À moins de 10 milles : {liste}."})
-    bref = [["Type", genre], ["Où", ou], ["Position", "Vérifiée" if lieu["coord_status"] == "ok" else "Approximative"]]
+    bref = [["Position", "Vérifiée" if lieu["coord_status"] == "ok" else "Approximative"]]  # type et zone : déjà en tête
     if voisins:
         bref.append(["Escale la plus proche", f"{donnees.nom_court(voisins[0][0]['nom'])}, {voisins[0][1]}"])
     return {

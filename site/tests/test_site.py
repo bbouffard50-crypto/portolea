@@ -184,9 +184,9 @@ class Fiche(unittest.TestCase):
         self.assertEqual([l for l in liens if l.startswith("https://") and not l.startswith(sortants)], [])
 
     def test_ordre_des_sections(self):
-        """Ce qui conditionne l'arrivée d'abord, les à-côtés ensuite."""
-        ordre = ["t-carte", "t-regles", "t-mouillage", "t-services", "t-terre", "t-voir", "t-videos", "t-affil", "t-proximite",
-                 "t-avis", "t-questions"]
+        """Dans l'ordre des questions d'un équipage (D018) : contacts, météo, accès, amarrage, services, à terre, à-côtés."""
+        ordre = ["t-bref", "t-meteo", "t-acces", "t-carte", "t-mouillage", "t-services", "t-terre", "t-voir", "t-videos",
+                 "t-affil", "t-proximite", "t-avis", "t-questions"]
         positions = [FICHE.index(f'id="{x}"') for x in ordre]
         self.assertEqual(positions, sorted(positions))
 
@@ -375,7 +375,7 @@ class Monetisation(unittest.TestCase):
         self.assertIn(composants.typo(AFFILIATION["mention"]), FICHE)
 
     def test_affiliation_hors_des_consignes(self):
-        for ident in ("t-regles", "t-mouillage", "t-services"):
+        for ident in ("t-acces", "t-mouillage", "t-services"):
             self.assertNotIn("/go/", section(FICHE, ident))
         self.assertGreater(FICHE.index('class="s-affil"'), FICHE.index('id="t-voir"'))
 
@@ -528,7 +528,7 @@ class FichesAuto(unittest.TestCase):
     def test_chaque_fiche_reprend_son_passage(self):
         for lieu in self.ESCALES:
             if lieu is not TYRREL:
-                self.assertIn('id="t-escale"', self.page(lieu), lieu["ext_key"])
+                self.assertIn('id="t-mouillage"', self.page(lieu), lieu["ext_key"])  # la colonne amarrage du guide
 
     def test_passage_aligne_sur_l_index(self):
         dinner = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
@@ -537,9 +537,9 @@ class FichesAuto(unittest.TestCase):
 
     def test_sections_sans_source_absentes(self):
         dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))
-        for absente in ("t-mouillage", "t-services", "t-terre", "t-voir"):  # vidéos : validées (videos-escales.json)
-            self.assertNotIn(f'id="{absente}"', dinner)
-        for presente in ("t-escale", "t-proximite", "t-questions"):
+        self.assertNotIn('id="t-voir"', dinner)  # vidéos : validées (videos-escales.json)
+        self.assertNotIn('href="#voir"', dinner)  # le sommaire ne mène qu'aux sections présentes
+        for presente in ("t-mouillage", "t-services", "t-proximite", "t-questions"):
             self.assertIn(f'id="{presente}"', dinner)
 
     def test_titres_et_descriptions_courts(self):
@@ -625,10 +625,10 @@ class PlanEtServices(unittest.TestCase):
         ports = [x for x in FichesAuto.ESCALES if x["type"] == "port_marina"]
         for lieu in ports:
             page = FichesAuto.page(None, lieu)
-            self.assertIn('id="t-essentiel"', page, lieu["nom"])
+            self.assertIn('class="l-essentiel"', page, lieu["nom"])
             self.assertNotIn("Faites confirmer tarifs et services sur place", page)
         mouillage = FichesAuto.page(None, next(x for x in FichesAuto.ESCALES if x["type"] == "mouillage"))
-        self.assertNotIn('id="t-essentiel"', mouillage)
+        self.assertNotIn('class="l-essentiel"', mouillage)
 
 
 class CorrectionsAdmin(unittest.TestCase):
