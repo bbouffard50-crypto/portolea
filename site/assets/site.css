@@ -370,6 +370,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-contacts li { min-height: 32px; align-items: center; }
 .l-contacts a { font-weight: 600; }
 .l-voir { display: flex; flex-direction: column; gap: var(--espace-4); }
+.l-meteo__jours { border-top: 1px solid var(--trait); }
+.l-meteo__jour { border-bottom: 1px solid var(--trait); }
+.l-meteo__jour summary { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 12px 32px 12px 0; cursor: pointer; list-style: none; }
+.l-meteo__jour summary::-webkit-details-marker { display: none; }
+.l-meteo__jour summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border: solid var(--encre-douce); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.l-meteo__jour[open] summary::after { margin-top: -2px; transform: rotate(-135deg); }
+.l-meteo__date { font-weight: 600; }
+.l-meteo__bref { font-size: 14px; line-height: 20px; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.l-meteo__defile { overflow-x: auto; padding-bottom: var(--espace-3); }
+.l-meteo__table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.l-meteo__table th, .l-meteo__table td { padding: 6px var(--espace-2) 6px 0; text-align: left; }
+.l-meteo__table thead th { font: 600 12px/16px var(--font-texte); letter-spacing: 0.06em; text-transform: uppercase; color: var(--encre-douce); }
+.l-meteo__table tbody th { font-weight: 600; }
+.l-meteo__table tbody tr + tr { border-top: 1px solid var(--trait); }
+.l-meteo__fleche { display: inline-block; width: 1em; margin-right: 4px; text-align: center; color: var(--large); }
 .l-guide { display: flex; flex-direction: column; gap: var(--espace-2); }
 .l-guide__ligne { color: var(--encre-douce); }
 .l-voir > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--espace-3); align-items: start; }

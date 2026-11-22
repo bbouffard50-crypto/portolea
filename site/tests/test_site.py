@@ -653,3 +653,19 @@ class CorrectionsAdmin(unittest.TestCase):
             d = donnees.charger()
         self.assertNotIn(TYRREL["ext_key"], d["chemins_lieux"])
         self.assertEqual(len(d["lieux"]), len(D["lieux"]) - 1)
+
+
+class Meteo(unittest.TestCase):
+    def test_fiche_lit_la_prevision_cachee_sans_elle(self):
+        self.assertIn('data-meteo="/meteo/grenade/carriacou/tyrrel-bay.json" hidden', FICHE)
+        self.assertNotIn("data-meteo-donnees>", FICHE)
+
+    def test_apercu_integre_la_prevision(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as dossier:
+            with mock.patch.object(page_lieu, "METEO", Path(dossier)):
+                self.assertEqual(page_lieu.bloc_meteo(URL_FICHE, True), "")  # pas de prévision : pas de section
+                (Path(dossier) / "grenade/carriacou").mkdir(parents=True)
+                (Path(dossier) / "grenade/carriacou/tyrrel-bay.json").write_text('{"pas":[]}', encoding="utf-8")
+                self.assertIn('<script type="application/json" data-meteo-donnees>{"pas":[]}</script>',
+                              page_lieu.bloc_meteo(URL_FICHE, True))

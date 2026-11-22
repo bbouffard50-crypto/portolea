@@ -41,6 +41,8 @@ POINTS_OSM = ICI.parent / "data/raw/osm"
 VIGNETTES = ICI.parent / "data/raw/videos"  # vignettes YouTube en cache local, non versionné : l'artifact refuse les images extérieures
 POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  # 0-255 seulement : l'aperçu reste léger
 PUB_ACTIVE = bool(os.environ.get("NOOTIC_PUB"))
+METEO = ICI.parent / "data/meteo"  # prévisions écrites par etl/meteo.py
+METEO_URL = os.environ.get("NOOTIC_METEO", "/meteo").rstrip("/")  # où le site publié les lit
 EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (300, 600)}
 RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins listés
 MAX_PAR_CATEGORIE = 25  # repères OpenStreetMap par catégorie sur la carte
@@ -687,6 +689,27 @@ def bloc_en_bref(fiche):
             f'<dl>{lignes}</dl><a class="n-btn n-btn--primaire n-btn--large" href="#avis">Donner un avis</a></section>')
 
 
+def bloc_meteo(relatif, apercu):
+    """Météo marine (etl/meteo.py) : lieu.js lit la prévision et remplit la section, cachée sans elle.
+    L'aperçu, qui s'ouvre sans serveur, l'intègre telle qu'elle était à la construction."""
+    fichier = relatif.strip("/").split("/", 1)[1] + ".json"
+    if apercu:
+        if not (METEO / fichier).exists():
+            return ""
+        source = f'<script type="application/json" data-meteo-donnees>{(METEO / fichier).read_text(encoding="utf-8")}</script>'
+    else:
+        source = ""
+    return (f'<section class="l-section l-meteo" id="meteo" aria-labelledby="t-meteo" data-meteo="{e(METEO_URL)}/{e(fichier)}" hidden>'
+            '<h2 class="t-h2" id="t-meteo">Météo marine</h2><p class="l-section__chapo" data-meteo-chapo></p>'
+            '<div data-meteo-retard></div><dl class="n-attributs l-meteo__maintenant" data-meteo-maintenant></dl>'
+            '<div class="l-meteo__jours" data-meteo-jours></div>'
+            f'<div class="n-alerte n-alerte--attention">{icones.svg("triangle-alert")}<div>'
+            '<div class="n-alerte__titre">Prévision indicative, au large</div>Modèles mondiaux de la NOAA, calculés par mailles '
+            'd’environ 50&nbsp;km&nbsp;: le vent et la mer au mouillage peuvent être très différents, surtout sous le vent '
+            'des îles. Ce n’est pas un bulletin officiel&nbsp;: consultez les bulletins météo marine avant de partir.</div></div>'
+            f'{source}</section>')
+
+
 def bloc_pub(nom, apercu):
     """Emplacement publicitaire : place réservée, mention visible, rien sur le site public sans régie."""
     if not (apercu or PUB_ACTIVE):
@@ -780,6 +803,7 @@ def construire(d, nom, fiche=None, apercu=True):
             "s_regles": section("regles", "Avant d’entrer", bloc_regles(fiche)),
             "s_mouillage": section("mouillage", "Le mouillage",
                                    (bloc_abri(fiche) if fiche.get("abri") else "") + (bloc_attributs(fiche) if fiche["attributs"] else "")),
+            "s_meteo": bloc_meteo(relatif, apercu),
             "s_services": section("services", "Services à flot",
                                   fiche["services"] and f'<div class="l-operateurs">{bloc_services(fiche)}</div>'),
             "s_terre": section("terre", "À terre", fiche["a_terre"] and f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>'),
@@ -814,6 +838,6 @@ def construire(d, nom, fiche=None, apercu=True):
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": fiche["description"],
         "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True) if apercu else None,
-        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js"], "index": False,
+        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
     }

@@ -1,0 +1,127 @@
+/* Nootic — fiche lieu : météo marine (etl/meteo.py), affichée à l'heure de l'escale.
+   La section reste cachée sans prévision, ou si la prévision a plus de 72 h. */
+(function () {
+  'use strict';
+  var page = document.querySelector('.s-page');
+  if (!page) return;
+  var meteo = page.querySelector('[data-meteo]');
+  if (meteo) {
+    var integree = meteo.querySelector('[data-meteo-donnees]');
+    if (integree) afficherMeteo(meteo, JSON.parse(integree.textContent));
+    else if (window.fetch) {
+      fetch(meteo.getAttribute('data-meteo')).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (p) { if (p) afficherMeteo(meteo, p); }).catch(function () {});
+    }
+  }
+
+
+  function afficherMeteo(section, p) {
+    var maintenant = Date.now();
+    var produite = new Date(p.produite).getTime();
+    var age = (maintenant - produite) / 3600000;
+    if (!(age < 72)) return; // trop ancienne pour servir : la section reste cachée
+    var pas = p.pas.map(function (l) { return { t: new Date(l[0] + ':00:00Z'), kt: l[1], dir: l[2], houle: l[3], periode: l[4], hdir: l[5], mer: l[6], air: l[7] }; })
+      .filter(function (x) { return x.t.getTime() >= maintenant - 90 * 60000; });
+    if (!pas.length) return;
+    var fuseau = p.fuseau;
+    var heure = new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, hour: 'numeric' });
+    var jour = new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, weekday: 'long', day: 'numeric', month: 'long' });
+    var cle = new Intl.DateTimeFormat('en-CA', { timeZone: fuseau, year: 'numeric', month: '2-digit', day: '2-digit' });
+
+    section.querySelector('[data-meteo-chapo]').textContent = 'Au large, à ' + p.distance_km + ' km de l’escale. Prévision du '
+      + jour.format(produite).replace(/^\S+ /, '') + ' à ' + heure.format(produite) + ', heure locale.';
+    if (age > 18) {
+      section.querySelector('[data-meteo-retard]').appendChild(el('p', 'n-badge n-badge--alerte', 'Mise à jour en retard : vérifiez une prévision plus récente.'));
+    }
+
+    var premier = pas[0];
+    var resume = section.querySelector('[data-meteo-maintenant]');
+    resume.parentNode.insertBefore(el('h3', 't-h3', 'Vers ' + heure.format(premier.t)), resume);
+    [['Vent', ventTexte(premier)], ['Houle', houleTexte(premier)], ['Mer', metres(premier.mer)],
+      ['Air', degres(premier.air)], ['Eau', degres(p.eau)]].forEach(function (c) {
+      var bloc = el('div');
+      bloc.appendChild(el('dt', '', c[0]));
+      bloc.appendChild(el('dd', '', c[1]));
+      resume.appendChild(bloc);
+    });
+
+    var jours = [], parJour = {};
+    pas.forEach(function (x) {
+      var k = cle.format(x.t);
+      if (!parJour[k]) { parJour[k] = []; jours.push(k); }
+      parJour[k].push(x);
+    });
+    var conteneur = section.querySelector('[data-meteo-jours]');
+    jours.forEach(function (k, i) {
+      var liste = parJour[k];
+      var details = el('details', 'l-meteo__jour');
+      if (i === 0) details.open = true;
+      var titre = el('summary');
+      var nom = jour.format(liste[0].t);
+      titre.appendChild(el('span', 'l-meteo__date', nom.charAt(0).toUpperCase() + nom.slice(1)));
+      titre.appendChild(el('span', 'l-meteo__bref', bref(liste)));
+      details.appendChild(titre);
+      var table = el('table', 'l-meteo__table');
+      var tete = el('tr');
+      ['Heure', 'Vent', 'Houle', 'Mer', 'Air'].forEach(function (t) { var th = el('th', '', t); th.scope = 'col'; tete.appendChild(th); });
+      table.appendChild(el('thead')).appendChild(tete);
+      var corps = table.appendChild(el('tbody'));
+      liste.forEach(function (x) {
+        var ligne = el('tr');
+        var h = el('th', '', heure.format(x.t));
+        h.scope = 'row';
+        ligne.appendChild(h);
+        var v = el('td');
+        v.appendChild(fleche(x.dir));
+        v.appendChild(document.createTextNode(ventTexte(x)));
+        ligne.appendChild(v);
+        var o = el('td');
+        if (x.houle != null) o.appendChild(fleche(x.hdir));
+        o.appendChild(document.createTextNode(houleTexte(x)));
+        ligne.appendChild(o);
+        ligne.appendChild(el('td', '', metres(x.mer)));
+        ligne.appendChild(el('td', '', degres(x.air)));
+        corps.appendChild(ligne);
+      });
+      var defile = el('div', 'l-meteo__defile');
+      defile.appendChild(table);
+      details.appendChild(defile);
+      conteneur.appendChild(details);
+    });
+    section.hidden = false;
+  }
+
+  function el(tag, classe, texte) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texte != null) n.textContent = texte;
+    return n;
+  }
+
+  function nombre(x, n) { return x.toLocaleString('fr-FR', { minimumFractionDigits: n, maximumFractionDigits: n }); }
+  function metres(x) { return x == null ? '—' : nombre(x, 1) + ' m'; }
+  function degres(x) { return x == null ? '—' : nombre(x, Math.round(x) === x ? 0 : 1) + ' °C'; }
+  function cardinal(d) { return ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'][Math.round(d / 22.5) % 16]; }
+  function ventTexte(x) { return x.kt + ' nds ' + cardinal(x.dir); }
+  function houleTexte(x) { return x.houle == null ? '—' : metres(x.houle) + ' · ' + x.periode + ' s ' + cardinal(x.hdir); }
+
+  // Flèche dans le sens où vont le vent ou la houle (la direction donnée est celle d'où ils viennent).
+  function fleche(d) {
+    var f = el('span', 'l-meteo__fleche', '↓');
+    f.setAttribute('aria-hidden', 'true');
+    f.style.transform = 'rotate(' + d + 'deg)';
+    return f;
+  }
+
+  function bref(liste) {
+    var vents = liste.map(function (x) { return x.kt; });
+    var houles = liste.map(function (x) { return x.houle; }).filter(function (x) { return x != null; });
+    var min = Math.min.apply(null, vents), max = Math.max.apply(null, vents);
+    var texte = 'Vent ' + (min === max ? min : min + ' à ' + max) + ' nds';
+    if (houles.length) {
+      var hmin = Math.min.apply(null, houles), hmax = Math.max.apply(null, houles);
+      texte += ' · houle ' + (hmin === hmax ? metres(hmin) : nombre(hmin, 1) + ' à ' + metres(hmax));
+    }
+    return texte;
+  }
+})();

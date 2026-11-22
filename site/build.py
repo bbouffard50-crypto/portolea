@@ -35,9 +35,10 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 POLICES = ("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700"
            "&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap")
-SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js"]
+SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js", "meteo.js"]
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
-COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*")]
+COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
+          (RACINE / "data/meteo", "meteo", "*.json")]  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
 
 
 # Fiches automatiques dont on produit aussi l'aperçu (fond de carte intégré) : une par grande zone.
