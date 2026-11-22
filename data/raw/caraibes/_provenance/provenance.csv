@@ -12,6 +12,8 @@ fiche,spot,source,url_source
 1.05,Black Point Marina,GeoNames,https://www.geonames.org/6352826/
 1.05,Elliott Key Harbor,GeoNames,https://www.geonames.org/4154375/
 1.05,Boca Chita Harbor,MarinaSpots,https://marinaspots.com/en/united-states-of-america-the/florida/boca-chita-key-harbor-20840
+1.05.1,Miami Beach Marina,OpenStreetMap (ODbL),https://www.openstreetmap.org/way/76684742
+1.05.2,Key West Bight,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/369136195
 1.06,North Bimini,GeoNames,https://www.geonames.org/3571796/
 1.06,Alice Town,GeoNames,https://www.geonames.org/3572924/
 1.06,Bimini Big Game Club Marina,Bimini Big Game Club,https://biggameclubbimini.com/marina/coordinates/
@@ -648,3 +650,4 @@ fiche,spot,source,url_source
 4.46,Los Monjes,GeoNames,https://www.geonames.org/3633911/
 4.46,Islas Chimanas,GeoNames,https://www.geonames.org/3645773/
 4.46,Islas Caracas,GeoNames,https://www.geonames.org/3646736/
+4.46.1,Marina Américo Vespucio,OpenStreetMap (ODbL),https://www.openstreetmap.org/node/8420221825

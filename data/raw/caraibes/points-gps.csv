@@ -12,6 +12,8 @@ volume,fiche,secteur,spot,latitude_wgs84,longitude_wgs84,type,note,avertissement
 1,1.05,Miami et la baie de Biscayne,Black Point Marina,25.53889,-80.32833,Marina,,"Repère seulement, pas un point d’approche."
 1,1.05,Miami et la baie de Biscayne,Elliott Key Harbor,25.45317,-80.19644,Port / quai,,"Repère seulement, pas un point d’approche."
 1,1.05,Miami et la baie de Biscayne,Boca Chita Harbor,25.52433,-80.17500,Port / quai,"Petit bassin du parc, pas le centre de l’îlot","Repère seulement, pas un point d’approche."
+1,1.05.1,Miami et la baie de Biscayne,Miami Beach Marina,25.77088,-80.14058,Marina,,"Repère seulement, pas un point d’approche."
+1,1.05.2,Florida Keys : Key West,Key West Bight,24.56335,-81.80110,Marina,Repère de la baie ; Stock Island Marina Village non cartographiée dans OSM,"Repère seulement, pas un point d’approche."
 1,1.06,Bahamas : clearance et budget national,North Bimini,25.75058,-79.25280,Repère d’île / îlot,,"Repère seulement, pas un point d’approche."
 1,1.06,Bahamas : clearance et budget national,Alice Town,25.72800,-79.29721,Repère géographique,,"Repère seulement, pas un point d’approche."
 1,1.06,Bahamas : clearance et budget national,Bimini Big Game Club Marina,25.72233,-79.29083,Marina,Point publié par le club,"Repère seulement, pas un point d’approche."
@@ -648,3 +650,4 @@ volume,fiche,secteur,spot,latitude_wgs84,longitude_wgs84,type,note,avertissement
 4,4.46,"Îles vénézuéliennes : repères, pas un itinéraire de mouillages",Los Monjes,12.41667,-70.91667,Repère d’île / îlot,Archipiélago de Los Monjes,"Repère seulement, pas un point d’approche."
 4,4.46,"Îles vénézuéliennes : repères, pas un itinéraire de mouillages",Islas Chimanas,10.28452,-64.62228,Repère d’île / îlot,,"Repère seulement, pas un point d’approche."
 4,4.46,"Îles vénézuéliennes : repères, pas un itinéraire de mouillages",Islas Caracas,10.37337,-64.44648,Repère d’île / îlot,,"Repère seulement, pas un point d’approche."
+4,4.46.1,Côte du Venezuela : Puerto La Cruz,Marina Américo Vespucio,10.20066,-64.66546,Marina,Repère de la marina ; Bahía Redonda non cartographiée dans OSM,"Repère seulement, pas un point d’approche."
