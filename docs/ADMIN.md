@@ -1,5 +1,23 @@
 # Outil d’administration (D004, validé)
 
+## Version locale (D015, en service)
+Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l'admin s'ouvre sur http://localhost:8003.
+- **Tableaux** (vue d'ouverture) : Îles et zones, Ports et marinas, Mouillages ; colonnes nom, point GPS (pas pour les îles),
+  photos, vidéos, description, activités, en bref, publication. Les cellules se modifient sur place (ligne surlignée), puis
+  « Enregistrer n lignes » ; une ligne fausse bloque l'envoi et le message la nomme. Description vide : le texte tiré des guides
+  s'affiche en gris et reste sur la fiche. Photos et vidéos, « en bref » (pictos du mouillage, D016, ou services du port)
+  s'ouvrent dans une fenêtre et s'enregistrent aussitôt.
+- Photos envoyées depuis le Mac (JPEG, PNG, WebP, HEIC) : redressées, copiées sans métadonnées (position GPS de l'appareil
+  comprise), réduites en WebP, en tête de galerie, créditées « Photo <auteur> ». Originaux (`data/raw/photos/`) et WebP hors Git,
+  comme les photos libres : garder ses originaux. Vidéos : lien YouTube, trois au plus, publiques et intégrables (clé de `.env`).
+- **Carte** : onglet **Lieux** : chercher et filtrer (pays, type, position, publication), cliquer un lieu dans la liste ou sur la carte, modifier, « Enregistrer ». Repère magenta à glisser ; un lieu sans position se place d'un clic sur la carte.
+- Onglet **Îles et zones** : nom, rattachement, texte de présentation (une ligne vide sépare deux paragraphes).
+- **Ajouter un point** puis clic sur la carte : île la plus proche proposée, créé en brouillon.
+- **Mettre à jour le site** relance `site/build.py` (une dizaine de secondes) ; le site se consulte avec `Ouvrir Nootic.command`.
+Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités), `data/review/services-ports.csv` (services),
+`data/review/attributs-mouillages.csv` (en bref, D016), `site/contenu/photos-escales.json` et `videos-escales.json` (médias, îles comprises).
+La fiche rédigée de Tyrrel Bay garde ses textes et photos dans `site/contenu/lieux/tyrrel-bay.json`. Changer un lieu d'île change l'adresse de sa fiche : relancer ensuite `etl/plan_port.py` et `etl/points_osm.py escales` pour retrouver son plan et ses repères OSM. Le texte d'une île qui partage la page de son pays (Dominique…) se saisit sur le pays.
+
 ## Choix
 Une petite application web d'admin, séparée du site public, construite avec les mêmes briques gratuites :
 Astro + MapLibre (carte), Supabase (base PostGIS + comptes), hébergée sur Cloudflare Pages à l'adresse `admin.<domaine>`.

@@ -175,7 +175,7 @@ def construire(d, lieu, voisins, photos, videos=()):
     ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
     genre = etiquette(lieu)
     p = passages().get(lieu["ext_key"])
-    texte_resume = resume(nom, genre, ou, p)
+    texte_resume = lieu.get("description") or resume(nom, genre, ou, p)  # description rédigée dans l'admin (D015)
     titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Nootic", f"{nom} : {genre.lower()} | Nootic",
                              f"{nom} | Nootic") if len(t) <= 60 or t.endswith(f"{nom} | Nootic"))
     faq = [{"q": f"Où se trouve {nom} ?",
@@ -192,6 +192,7 @@ def construire(d, lieu, voisins, photos, videos=()):
         "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Nootic, "
                               "vérifiés en 2026.", 155), "resume": texte_resume, "photos": photos,
         "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
+        "activites": lieu.get("activites") or [],
         "en_bref": bref, "faq": faq, "guide": p, "carte": {"fond": fond(lieu), "points": [], "noms": []},
     }
 

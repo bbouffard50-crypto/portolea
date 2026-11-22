@@ -181,11 +181,14 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def load():
+def load(corr=None):
+    """Zones et lieux des sources, corrigés par l'admin (etl/corrections.py) ; `corr` remplace le fichier de corrections."""
+    import corrections  # import tardif : corrections.py s'appuie sur ce module
+
     z1, r1 = build_records(read_csv(CSV_POINTS), read_csv(CSV_PROVENANCE), read_csv(CSV_ZONES))
     z2, r2 = build_georef_records(read_csv(CSV_GEOREF) + (read_csv(CSV_GEOREF_MQ) if CSV_GEOREF_MQ.exists() else []))
     zones = {z["ext_key"]: z for z in z1 + z2}  # dict : ordre d'insertion conservé, parents d'abord
-    return list(zones.values()), r1 + r2
+    return corrections.appliquer(list(zones.values()), r1 + r2, corrections.lire() if corr is None else corr)
 
 
 INSERT_ZONE = """

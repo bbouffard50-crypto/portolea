@@ -396,6 +396,15 @@ def bloc_a_terre(fiche):
     return "".join(f"<li>{icones.svg(ic)}<span>{e(t)}</span></li>" for ic, t in fiche["a_terre"])
 
 
+def bloc_activites(cles):
+    """Les activités cochées dans l'admin (D015), en pictos ; servi aussi par les pages d'île."""
+    choisies = [donnees.ACTIVITES[k] for k in cles or [] if k in donnees.ACTIVITES]
+    if not choisies:
+        return ""
+    icones.ensure_files({ic for _, ic in choisies})
+    return '<ul class="l-liste">' + "".join(f"<li>{icones.svg(ic)}<span>{e(t)}</span></li>" for t, ic in choisies) + "</ul>"
+
+
 def bloc_a_voir(d, lieu, fiche, dims, apercu):
     """Chaque lieu à voir avec sa photo ; sans photo, un extrait de carte, et à défaut de position, son icône."""
     par_cle = {x["ext_key"]: x for x in d["lieux"]}
@@ -443,6 +452,8 @@ def image(photo, dims, apercu, tailles, prioritaire=False, taille_apercu=960):
 
 def credit(photo):
     """Crédit exigé par la licence : auteur et licence, chacun avec son lien."""
+    if photo["licence"] == "Nootic":  # photo du fondateur envoyée depuis l'admin : pas de licence libre à citer
+        return f'Photo {e(photo["auteur"])}'
     return (f'Photo <a href="{e(photo["page"])}">{e(photo["auteur"])}</a>, '
             f'<a href="{e(photo["licence_url"])}" rel="license">{e(photo["licence"])}</a>')
 
@@ -622,8 +633,9 @@ def construire(d, nom, fiche=None, apercu=True):
             "s_services": section("services", "Services à flot",
                                   fiche["services"] and f'<div class="l-operateurs">{bloc_services(fiche)}</div>'),
             "s_terre": section("terre", "À terre", fiche["a_terre"] and f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>'),
-            "s_voir": section("voir", "À voir, à faire", a_voir and f'<ul class="l-voir">{a_voir}</ul>',
-                              "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau."),
+            "s_voir": section("voir", "À voir, à faire",
+                              bloc_activites(fiche.get("activites")) + (a_voir and f'<ul class="l-voir">{a_voir}</ul>'),
+                              "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau." if a_voir else ""),
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
             "s_proximite": section("proximite", "Mouillages et ports à proximité",
                                    (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),

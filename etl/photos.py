@@ -5,7 +5,8 @@ Usage : python3 etl/photos.py
   et celles des fiches automatiques validées par le fondateur (site/contenu/photos-escales.json),
   télécharge l'original dans data/raw/photos/ (non versionné) et écrit site/contenu/photos/<id>-<largeur>.webp,
   avec site/contenu/photos/index.json (dimensions, pour réserver la place des images). Ne refait pas ce qui existe.
-Licences acceptées (D009) : CC0, domaine public, CC BY, CC BY-SA. Le crédit s'affiche sous chaque photo.
+Licences acceptées (D009) : CC0, domaine public, CC BY, CC BY-SA, et « Nootic » pour les photos du fondateur envoyées
+depuis l'admin (admin/medias.py, original déjà dans data/raw/photos/). Le crédit s'affiche sous chaque photo.
 Il faut Pillow (pip install Pillow).
 """
 import json
@@ -36,7 +37,7 @@ def photos_declarees():
 
 
 def licence_acceptee(licence):
-    return bool(LICENCES.fullmatch(licence))
+    return bool(LICENCES.fullmatch(licence)) or licence == "Nootic"
 
 
 def preparer(photo, index):

@@ -11,6 +11,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "etl"))
 import import_points_gps as imp  # noqa: E402
+from corrections import ACTIVITES  # noqa: E402,F401 : catalogue des activités cochées dans l'admin
 
 LANGUE = "fr"
 BASSIN = "antilles"
@@ -88,6 +89,11 @@ def nom_court(nom):
     return re.split(r" / | : |, ", nom)[0]
 
 
+def nom_url(x):
+    """Le nom qui fait l'adresse : celui des sources, même si l'admin a renommé le lieu ou la zone (etl/corrections.py)."""
+    return x.get("nom_url", x["nom"])
+
+
 def nom_zone(zone):
     return imp.PAYS[zone["pays"]] if zone["niveau"] == "pays" else zone["nom"]
 
@@ -98,21 +104,21 @@ def chemins_zones(zones):
     Une île qui porte le nom de son pays partage la page du pays : /fr/dominique/, pas /fr/dominique/dominique/.
     """
     par_cle = {z["ext_key"]: z for z in zones}
-    homonymes = Counter((z["pays"], slug(z["nom"])) for z in zones if z["niveau"] != "pays")
+    homonymes = Counter((z["pays"], slug(nom_url(z))) for z in zones if z["niveau"] != "pays")
     chemins, pris = {}, set()
     for z in zones:  # les parents précèdent leurs enfants
         racine = f"/{LANGUE}/{slug(imp.PAYS[z['pays']])}/"
         if z["niveau"] == "pays":
             chemins[z["ext_key"]] = racine
             continue
-        s = slug(z["nom"])
+        s = slug(nom_url(z))
         parent = par_cle[z["parent"]]
         if parent["niveau"] == "pays" and racine.endswith(f"/{s}/"):
             chemins[z["ext_key"]] = racine
             continue
         if homonymes[(z["pays"], s)] > 1 and parent["niveau"] != "pays":
             # même nom ailleurs dans le pays : on précise par le parent, ou par le niveau si le parent porte ce nom
-            s = f"{s}-{z['niveau']}" if slug(parent["nom"]) == s else f"{s}-{slug(parent['nom'])}"
+            s = f"{s}-{z['niveau']}" if slug(nom_url(parent)) == s else f"{s}-{slug(nom_url(parent))}"
         if (z["pays"], s) in pris:
             raise ValueError(f"chemin de zone en double : {racine}{s}/")
         pris.add((z["pays"], s))
@@ -122,7 +128,7 @@ def chemins_zones(zones):
 
 def est_la_zone(lieu, zone):
     """Le repère d'île qui désigne l'île elle-même : il n'a pas de page à lui."""
-    return lieu["sous_type"] == REPERE_ILE and slug(lieu["nom"]) == slug(zone["nom"])
+    return lieu["sous_type"] == REPERE_ILE and slug(nom_url(lieu)) == slug(nom_url(zone))
 
 
 def chemins_lieux(lieux, chemins, par_cle):
@@ -132,7 +138,7 @@ def chemins_lieux(lieux, chemins, par_cle):
         if est_la_zone(lieu, par_cle[lieu["zone_key"]]):
             res[lieu["ext_key"]] = chemins[lieu["zone_key"]]
             continue
-        base = chemins[lieu["zone_key"]] + slug(lieu["nom"])
+        base = chemins[lieu["zone_key"]] + slug(nom_url(lieu))
         vus[base] += 1
         chemin = f"{base}/" if vus[base] == 1 else f"{base}-{vus[base]}/"
         if chemin in pris:
@@ -156,6 +162,7 @@ def compter(par_cle, lieux):
 
 def charger():
     zones, lieux = imp.load()
+    lieux = [x for x in lieux if x["statut_publication"] == "publie"]  # brouillons et archives restent dans l'admin
     par_cle = {z["ext_key"]: z for z in zones}
     chemins = chemins_zones(zones)
     total, par_type = compter(par_cle, lieux)

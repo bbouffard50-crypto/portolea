@@ -1,0 +1,330 @@
+"""Back office local de Nootic (D004, version locale D015) : tableaux et carte des lieux et des îles.
+
+Usage : python3 admin/serveur.py   (ou double-clic sur « Administrer Nootic.command »)
+  Sert l'admin sur http://localhost:8003 et ouvre le navigateur. Les modifications vont dans data/admin/corrections.json
+  (lieux, îles et zones : nom, position, description, activités…), data/review/services-ports.csv (services des ports),
+  data/review/attributs-mouillages.csv (le mouillage en bref, D016) et site/contenu/photos|videos-escales.json (admin/medias.py) ;
+  « Mettre à jour le site » relance site/build.py, que site/serveur.py sert ensuite sur http://localhost:8000.
+  N'écoute que sur cette machine et refuse les requêtes venues d'une autre page (en-têtes Host et Origin).
+"""
+import http.server
+import json
+import re
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parent
+sys.path[:0] = [str(RACINE / "etl"), str(RACINE / "site")]
+import attributs_mouillage  # noqa: E402
+import attributs_mouillages  # noqa: E402
+import corrections  # noqa: E402
+import donnees  # noqa: E402
+import fiche_auto  # noqa: E402
+import medias  # noqa: E402
+import page_lieu  # noqa: E402
+import services_port  # noqa: E402
+import services_ports  # noqa: E402
+
+imp = donnees.imp
+PORT = 8003
+SITE = "http://localhost:8000"  # site/serveur.py
+STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
+             "/tableaux.js": (ICI / "tableaux.js", "text/javascript"),
+             "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
+VALEURS_SERVICE = ("", "oui", "non", "?")
+TARIFS = ("", "gratuit", "payant")
+VERROU = threading.Lock()  # une écriture ou une construction à la fois
+
+
+def sources():
+    """Zones et lieux tels que les sources les donnent, sans les corrections."""
+    zones, lieux = imp.load({"lieux": {}, "zones": {}})
+    return {z["ext_key"]: z for z in zones}, {x["ext_key"]: x for x in lieux}
+
+
+def etat():
+    """Tout ce que la page affiche : lieux (publiés ou non), zones, types et services."""
+    zones, lieux = imp.load()
+    d = donnees.charger()  # lieux publiés : leurs adresses
+    corr = corrections.lire()
+    return {
+        "lieux": [{"k": x["ext_key"], "nom": x["nom"], "type": x["type"], "sous_type": x["sous_type"] or "", "zone": x["zone_key"],
+                   "lat": x["lat"], "lon": x["lon"], "coord": x["coord_status"], "note": x["note"] or "",
+                   "pub": x["statut_publication"], "url": d["chemins_lieux"].get(x["ext_key"]),
+                   "description": x.get("description") or "", "activites": x.get("activites") or [],
+                   "modifie_le": corr["lieux"].get(x["ext_key"], {}).get("modifie_le")} for x in lieux],
+        "zones": [{"k": z["ext_key"], "nom": donnees.nom_zone(z), "niveau": z["niveau"], "pays": z["pays"], "parent": z["parent"],
+                   "texte": z.get("texte") or "", "activites": z.get("activites") or [], "url": d["chemins"][z["ext_key"]],
+                   "modifie_le": corr["zones"].get(z["ext_key"], {}).get("modifie_le")} for z in zones],
+        "types": [[libelle, type_] for libelle, type_ in imp.TYPES.items()],
+        "libelles": donnees.LIBELLE_TYPE,
+        "services": [[cle, libelle, tarif] for cle, libelle, _, tarif in services_port.SERVICES],
+        "activites": [[cle, libelle, icone] for cle, (libelle, icone) in corrections.ACTIVITES.items()],
+        "site": SITE,
+    }
+
+
+def description_auto(d, lieu):
+    """Le texte de tête de la fiche quand le fondateur n'en écrit pas : celui de fiche_auto.construire()."""
+    nom = fiche_auto.nom_affiche(d, lieu)
+    zone = d["par_cle"][lieu["zone_key"]]
+    pays = imp.PAYS[zone["pays"]]
+    ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
+    p = fiche_auto.passages().get(lieu["ext_key"])
+    return attributs_mouillage.intro(p, nom) or fiche_auto.resume(nom, fiche_auto.etiquette(lieu), ou, p)
+
+
+def en_bref(d, lieu):
+    """Le bref d'un coup d'œil : pictos du mouillage (D016) ou services du port (D013)."""
+    p = fiche_auto.passages().get(lieu["ext_key"])
+    if lieu["type"] == "mouillage":
+        a = attributs_mouillage.attributs(lieu["ext_key"], p)
+        pictos = attributs_mouillage.pictos(a)
+        manque = sum(niveau == "inconnu" for *_, niveau in pictos)
+        return ([f"{libelle} : {valeur}" for _, _, libelle, valeur, niveau in pictos if niveau != "inconnu"]
+                + [texte for _, _, texte in attributs_mouillage.pastilles(a)] + ([f"{manque} à renseigner"] if manque else []))
+    nom_fiche = fiche_auto.nom_fiche(d, lieu) if lieu["ext_key"] in d["chemins_lieux"] else ""
+    return [f"{libelle} : {'à confirmer' if valeur == '?' else valeur}{f' · {tarif}' if tarif else ''}"
+            for _, libelle, _, valeur, tarif in services_port.services(lieu["ext_key"], p, nom_fiche) if valeur]
+
+
+def medias_de(cle, photos, videos):
+    return {"photos": [{"id": p["id"], "auteur": p["auteur"], "licence": p["licence"]} for p in photos.get(cle, [])],
+            "videos": [{"id": v["id"], "titre": v["titre"], "chaine": v["chaine"]} for v in videos.get(cle, [])]}
+
+
+def tableau():
+    """Ce que les tableaux montrent en plus de etat() : médias, texte automatique, bref, fiche de mouillage relue."""
+    zones, lieux = imp.load()
+    d = donnees.charger()
+    photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
+    relues = {cle for cle, v in attributs_mouillage.corrections().items() if v.get("relu") == "oui"}
+    bref_editable = {cle for cle, *_ in attributs_mouillages.mouillages()}
+    res = {"lieux": {}, "zones": {z["ext_key"]: medias_de(z["ext_key"], photos, videos) for z in zones}}
+    for x in lieux:
+        if x["type"] in fiche_auto.TYPES:
+            res["lieux"][x["ext_key"]] = {**medias_de(x["ext_key"], photos, videos), "description_auto": description_auto(d, x),
+                                          "bref": en_bref(d, x), "relu": x["ext_key"] in relues,
+                                          "bref_editable": x["ext_key"] in bref_editable or x["type"] == "port_marina"}
+    return res
+
+
+def services(cle):
+    """Valeurs automatiques (site officiel, guide, OSM) et choix du fondateur pour un port."""
+    d = donnees.charger()
+    lieu = next((x for x in d["lieux"] if x["ext_key"] == cle), None)
+    nom_fiche = fiche_auto.nom_fiche(d, lieu) if lieu else ""
+    auto = services_port.automatique(fiche_auto.passages().get(cle), nom_fiche, services_port.officiels().get(cle))
+    return {"auto": auto, "fondateur": services_port.corrections().get(cle, {})}
+
+
+def verifier_services(entree):
+    res = {}
+    for cle, _, _, avec_tarif in services_port.SERVICES:
+        valeur = entree.get(cle, "")
+        tarif = entree.get(f"{cle}_tarif", "") if avec_tarif else ""
+        if valeur not in VALEURS_SERVICE or tarif not in TARIFS:
+            raise ValueError("Valeur de service inconnue.")
+        res.update({k: v for k, v in ((cle, valeur), (f"{cle}_tarif", tarif)) if v})
+    return res
+
+
+def preparer_lieu(entree, zones, lieux_src, corr, courants):
+    """(clé, valeurs contrôlées, source) ; un champ absent du formulaire (la carte n'a ni description ni activités)
+    garde sa valeur actuelle."""
+    cle = entree.get("k")
+    if not cle:
+        cle, source = corrections.nouvelle_cle(), None
+    elif cle in lieux_src:
+        source = lieux_src[cle]
+    elif corr["lieux"].get(cle, {}).get("nouveau"):
+        source = None
+    else:
+        raise ValueError("Lieu inconnu.")
+    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites")}, **entree}
+    return cle, corrections.verifier_lieu(entree, source, zones), source
+
+
+def preparer_zone(entree, zones, courantes):
+    cle = entree.get("k")
+    if cle not in zones:
+        raise ValueError("Zone inconnue.")
+    entree = {"activites": courantes[cle].get("activites"), **entree}
+    return cle, corrections.verifier_zone(entree, zones[cle], zones), zones[cle]
+
+
+def enregistrer_services(cle, entree):
+    choix = verifier_services(entree)
+    actuel = {k: v for k, v in services_port.corrections().get(cle, {}).items() if k not in ("lieu", "nom")}
+    if choix != actuel:
+        services_ports.run({cle: choix})
+
+
+def enregistrer_lieu(entree):
+    zones, lieux_src = sources()
+    corr = corrections.lire()
+    cle, valeurs, source = preparer_lieu(entree, zones, lieux_src, corr, {x["ext_key"]: x for x in imp.load()[1]})
+    corrections.poser(corr, "lieux", cle, valeurs, source)
+    corrections.ecrire(corr)
+    if valeurs["type"] == "port_marina" and "services" in entree:
+        enregistrer_services(cle, entree["services"])
+    return cle
+
+
+def enregistrer_zone(entree):
+    zones, _ = sources()  # niveau, pays et clés ne changent pas : les sources suffisent
+    corr = corrections.lire()
+    cle, valeurs, source = preparer_zone(entree, zones, {z["ext_key"]: z for z in imp.load()[0]})
+    corrections.poser(corr, "zones", cle, valeurs, source)
+    corrections.ecrire(corr)
+    return cle
+
+
+def enregistrer_lignes(entree):
+    """Les lignes modifiées des tableaux, d'un coup : si une seule est fausse, rien n'est écrit."""
+    zones, lieux_src = sources()
+    z_courantes, l_courants = imp.load()
+    l_courants, z_courantes = {x["ext_key"]: x for x in l_courants}, {z["ext_key"]: z for z in z_courantes}
+    corr = corrections.lire()
+    a_poser, erreurs = [], []
+    for rubrique, lignes in (("lieux", entree.get("lieux", [])), ("zones", entree.get("zones", []))):
+        for ligne in lignes:
+            try:
+                a_poser.append((rubrique, *(preparer_lieu(ligne, zones, lieux_src, corr, l_courants) if rubrique == "lieux"
+                                            else preparer_zone(ligne, zones, z_courantes))))
+            except ValueError as err:
+                erreurs.append(f"{ligne.get('nom') or ligne.get('k')} : {err}")
+    if erreurs:
+        raise ValueError(" ".join(erreurs))
+    for rubrique, cle, valeurs, source in a_poser:
+        corrections.poser(corr, rubrique, cle, valeurs, source)
+    corrections.ecrire(corr)
+    return {"n": len(a_poser), "etat": etat(), "tableau": tableau()}
+
+
+def bref(cle):
+    """Le formulaire du mouillage en bref (etl/attributs_mouillages.py, D016), tel quel."""
+    for lieu, nom, zone, chemin, passage in attributs_mouillages.mouillages():
+        if lieu == cle:
+            return {"html": attributs_mouillages.carte(lieu, nom, zone, chemin, passage, attributs_mouillage.corrections())}
+    raise ValueError("Ce mouillage n'a pas encore de fiche : le bref se remplit une fois le lieu publié et placé.")
+
+
+def cle_connue(cle):
+    zones, lieux = imp.load()
+    cible = next((x for x in lieux + zones if x["ext_key"] == cle), None)
+    if not cible:
+        raise ValueError("Lieu ou zone inconnu.")
+    return cible
+
+
+def media(entree):
+    cible = cle_connue(entree.get("k"))
+    cle, action = cible["ext_key"], entree.get("action")
+    if action == "ajouter_photo":
+        medias.ajouter_photo(cle, cible["nom"], entree.get("contenu"), entree.get("auteur"), entree.get("alt"))
+    elif action in ("retirer_photo", "premiere_photo"):
+        medias.ranger_photo(cle, entree.get("id"), action.split("_")[0])
+    elif action == "ajouter_video":
+        medias.ajouter_video(cle, entree.get("lien"))
+    elif action == "retirer_video":
+        medias.retirer_video(cle, entree.get("id"))
+    else:
+        raise ValueError("Action inconnue.")
+    return medias_de(cle, fiche_auto.photos_validees(), fiche_auto.videos_validees())
+
+
+def construire():
+    debut = time.time()
+    r = subprocess.run([sys.executable, str(RACINE / "site/build.py")], cwd=RACINE, capture_output=True, text=True, timeout=900)
+    return {"ok": r.returncode == 0, "duree": round(time.time() - debut), "sortie": (r.stdout + r.stderr)[-3000:]}
+
+
+class Admin(http.server.BaseHTTPRequestHandler):
+    def repondre(self, code, corps, type_="application/json"):
+        if type_ == "application/json":
+            corps = json.dumps(corps, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", f"{type_}; charset=utf-8")
+        self.send_header("Content-Length", str(len(corps)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Robots-Tag", "noindex")
+        self.end_headers()
+        self.wfile.write(corps)
+
+    def hote_connu(self):
+        """Un autre nom d'hôte qui pointerait vers cette machine (rebinding DNS) n'obtient rien."""
+        return self.headers.get("Host") in (f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}")
+
+    def do_GET(self):
+        if not self.hote_connu():
+            return self.repondre(403, {"erreur": "Refusé"})
+        url = urlsplit(self.path)
+        if url.path in STATIQUES:
+            chemin, type_ = STATIQUES[url.path]
+            return self.repondre(200, chemin.read_bytes(), type_)
+        if url.path == "/api/etat":
+            return self.repondre(200, etat())
+        if url.path == "/api/services":
+            return self.repondre(200, services(parse_qs(url.query).get("lieu", [""])[0]))
+        if url.path == "/api/tableau":
+            return self.repondre(200, tableau())
+        if url.path == "/api/bref":
+            try:
+                return self.repondre(200, bref(parse_qs(url.query).get("lieu", [""])[0]))
+            except ValueError as err:
+                return self.repondre(400, {"erreur": str(err)})
+        vignette = re.fullmatch(r"/vignette/([a-z0-9-]+)\.webp", url.path)  # photo préparée, en 480 px
+        if vignette and (page_lieu.PHOTOS / f"{vignette.group(1)}-480.webp").exists():
+            return self.repondre(200, (page_lieu.PHOTOS / f"{vignette.group(1)}-480.webp").read_bytes(), "image/webp")
+        self.repondre(404, {"erreur": "Introuvable"})
+
+    def do_POST(self):
+        # Une page d'un autre site peut viser localhost : elle n'envoie pas notre Origin, et son JSON exige une
+        # requête préalable (CORS) à laquelle ce serveur ne répond pas.
+        origine_ok = self.headers.get("Origin") == f"http://{self.headers.get('Host')}"
+        if not (self.hote_connu() and origine_ok and self.headers.get("Content-Type", "").startswith("application/json")):
+            return self.repondre(403, {"erreur": "Refusé"})
+        actions = {"/api/lieu": enregistrer_lieu, "/api/zone": enregistrer_zone, "/api/construire": lambda _: construire(),
+                   "/api/lignes": enregistrer_lignes, "/api/media": media,
+                   "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
+                   "/api/bref": lambda e: {"relus": attributs_mouillages.enregistrer({e.get("k"): e.get("valeurs") or {}})}}
+        action = actions.get(urlsplit(self.path).path)
+        if not action:
+            return self.repondre(404, {"erreur": "Introuvable"})
+        try:
+            entree = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+            with VERROU:
+                res = action(entree)
+        except ValueError as err:  # json.JSONDecodeError compris
+            return self.repondre(400, {"erreur": str(err)})
+        except Exception as err:  # noqa: BLE001 : la page affiche le message plutôt qu'une connexion coupée
+            return self.repondre(500, {"erreur": f"Erreur inattendue : {err!r}"})
+        self.repondre(200, res if isinstance(res, dict) else {"k": res, "etat": etat()})
+
+    def log_message(self, *args):
+        pass  # le terminal reste lisible
+
+
+def lancer():
+    try:
+        serveur = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Admin)
+    except OSError:
+        raise SystemExit(f"Le port {PORT} est occupé : l'admin est sans doute déjà ouverte sur http://localhost:{PORT}/")
+    adresse = f"http://localhost:{PORT}/"
+    print(f"Admin Nootic ouverte sur {adresse}\nFermez cette fenêtre (ou Ctrl+C) pour l'arrêter.")
+    webbrowser.open(adresse)
+    try:
+        serveur.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    lancer()

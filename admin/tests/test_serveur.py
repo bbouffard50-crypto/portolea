@@ -1,0 +1,209 @@
+"""python3 -m unittest discover -s admin/tests
+
+Le serveur de l'admin sur un port libre, avec des fichiers de corrections et de médias temporaires : lecture, écriture, refus.
+"""
+import base64
+import http.client
+import io
+import json
+import shutil
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from unittest import mock
+from urllib.parse import quote
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import serveur  # noqa: E402
+
+corrections, donnees, services_port = serveur.corrections, serveur.donnees, serveur.services_port
+
+
+class Serveur(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dossier = tempfile.TemporaryDirectory()
+        tmp = Path(cls.dossier.name)
+        cls.services_csv = tmp / "services-ports.csv"
+        cls.patches = [mock.patch.object(corrections, "FICHIER", tmp / "corrections.json"),
+                       mock.patch.object(services_port, "CORRECTIONS", cls.services_csv),
+                       mock.patch.object(services_port.corrections, "__defaults__", (cls.services_csv,)),
+                       mock.patch.object(serveur.services_ports, "RACINE", tmp),  # son message cite le CSV sous RACINE
+                       mock.patch.object(serveur.fiche_auto, "PHOTOS_VALIDEES", tmp / "photos-escales.json"),
+                       mock.patch.object(serveur.fiche_auto, "VIDEOS_VALIDEES", tmp / "videos-escales.json"),
+                       mock.patch.object(serveur.medias.photos, "CACHE", tmp / "originaux"),
+                       mock.patch.object(serveur.medias.photos, "SORTIE", tmp / "photos"),
+                       mock.patch.object(serveur.page_lieu, "PHOTOS", tmp / "photos"),
+                       mock.patch.object(serveur.attributs_mouillage, "CORRECTIONS", tmp / "attributs.csv"),
+                       mock.patch.object(serveur.attributs_mouillage.corrections, "__defaults__", (tmp / "attributs.csv",))]
+        for nom in ("photos-escales.json", "videos-escales.json"):
+            shutil.copy(serveur.fiche_auto.ICI / "contenu" / nom, tmp / nom)
+        for p in cls.patches:
+            p.start()
+        cls.http = serveur.http.server.ThreadingHTTPServer(("127.0.0.1", 0), serveur.Admin)
+        cls.port = cls.http.server_port
+        threading.Thread(target=cls.http.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.http.shutdown()
+        for p in cls.patches:
+            p.stop()
+        cls.dossier.cleanup()
+
+    def requete(self, methode, chemin, corps=None, **entetes):
+        hote = f"localhost:{self.port}"
+        entetes = {"Host": hote, "Origin": f"http://{hote}", "Content-Type": "application/json", **entetes}
+        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
+        c.request(methode, chemin, body=None if corps is None else json.dumps(corps), headers=entetes)
+        r = c.getresponse()
+        return r.status, json.loads(r.read() or b"{}") if r.getheader("Content-Type", "").startswith("application/json") else None
+
+    def lieu(self, etat, cle):
+        return next(x for x in etat["lieux"] if x["k"] == cle)
+
+    def formulaire(self, x, **kw):
+        return {"k": x["k"], "nom": x["nom"], "sous_type": x["sous_type"], "zone_key": x["zone"], "lat": x["lat"], "lon": x["lon"],
+                "coord_status": x["coord"], "note": x["note"], "statut_publication": x["pub"], **kw}
+
+    def test_etat(self):
+        code, etat = self.requete("GET", "/api/etat")
+        self.assertEqual(code, 200)
+        self.assertEqual(len(etat["lieux"]), len(serveur.imp.load()[1]))
+        self.assertTrue(all(x["url"] for x in etat["lieux"] if x["pub"] == "publie"))
+
+    def test_refus(self):
+        self.assertEqual(self.requete("GET", "/api/etat", Host="nootic.example")[0], 403)  # rebinding DNS
+        self.assertEqual(self.requete("POST", "/api/construire", {}, Origin="https://autre.example")[0], 403)
+        self.assertEqual(self.requete("POST", "/api/construire", {}, **{"Content-Type": "text/plain"})[0], 403)
+
+    def test_renommer_un_lieu_garde_son_adresse(self):
+        _, etat = self.requete("GET", "/api/etat")
+        x = next(x for x in etat["lieux"] if x["type"] == "mouillage" and x["pub"] == "publie")
+        code, r = self.requete("POST", "/api/lieu", self.formulaire(x, nom=f"{x['nom']} (corrigé)"))
+        self.assertEqual(code, 200)
+        apres = self.lieu(r["etat"], x["k"])
+        self.assertEqual((apres["nom"], apres["url"]), (f"{x['nom']} (corrigé)", x["url"]))
+        self.assertEqual(set(corrections.lire()["lieux"][x["k"]]), {"nom", "modifie_le"})
+        self.requete("POST", "/api/lieu", self.formulaire(x))  # retour à la source : plus de correction
+        self.assertNotIn(x["k"], corrections.lire()["lieux"])
+
+    def test_erreur_lisible(self):
+        _, etat = self.requete("GET", "/api/etat")
+        code, r = self.requete("POST", "/api/lieu", self.formulaire(etat["lieux"][0], lat="45", coord_status="ok"))
+        self.assertEqual(code, 400)
+        self.assertIn("hors de la zone couverte", r["erreur"])
+
+    def test_nouveau_point_en_brouillon_hors_du_site(self):
+        _, etat = self.requete("GET", "/api/etat")
+        modele = etat["lieux"][0]
+        code, r = self.requete("POST", "/api/lieu", self.formulaire(modele, k=None, nom="Anse d’essai", statut_publication="brouillon"))
+        self.assertEqual(code, 200)
+        self.assertTrue(r["k"].startswith("nootic/"))
+        self.assertIsNone(self.lieu(r["etat"], r["k"])["url"])
+        self.assertNotIn(r["k"], {x["ext_key"] for x in donnees.charger()["lieux"]})
+
+    def test_texte_d_une_ile(self):
+        _, etat = self.requete("GET", "/api/etat")
+        z = next(z for z in etat["zones"] if z["niveau"] == "ile")
+        code, r = self.requete("POST", "/api/zone", {"k": z["k"], "nom": z["nom"], "parent": z["parent"], "texte": "Une île."})
+        self.assertEqual(code, 200)
+        self.assertEqual(next(y for y in r["etat"]["zones"] if y["k"] == z["k"])["texte"], "Une île.")
+        self.assertEqual(corrections.lire()["zones"][z["k"]]["texte"], "Une île.")
+
+    def test_services_d_un_port(self):
+        _, etat = self.requete("GET", "/api/etat")
+        port = next(x for x in etat["lieux"] if x["type"] == "port_marina" and x["pub"] == "publie" and x["lat"])
+        code, s = self.requete("GET", f"/api/services?lieu={quote(port['k'])}")
+        self.assertEqual((code, set(s["auto"])), (200, {cle for cle, *_ in services_port.SERVICES}))
+        code, _ = self.requete("POST", "/api/lieu", self.formulaire(port, services={"eau": "oui", "eau_tarif": "payant", "gazole": "non"}))
+        self.assertEqual(code, 200)
+        self.assertEqual({k: v for k, v in services_port.corrections()[port["k"]].items() if k not in ("lieu", "nom")},
+                         {"eau": "oui", "eau_tarif": "payant", "gazole": "non"})
+        code, r = self.requete("POST", "/api/lieu", self.formulaire(port, services={"eau": "peut-être"}))
+        self.assertEqual(code, 400)
+
+
+    # ---- Tableaux ----
+
+    def poster_media(self, **corps):
+        return self.requete("POST", "/api/media", corps)
+
+    def test_tableau(self):
+        _, etat = self.requete("GET", "/api/etat")
+        code, t = self.requete("GET", "/api/tableau")
+        self.assertEqual(code, 200)
+        self.assertEqual(set(t["lieux"]), {x["k"] for x in etat["lieux"] if x["type"] in ("mouillage", "port_marina")})
+        self.assertEqual(set(t["zones"]), {z["k"] for z in etat["zones"]})
+        self.assertTrue(all(v["description_auto"] for v in t["lieux"].values()))
+        self.assertTrue(any(v["photos"] for v in t["lieux"].values()) and any(v["bref"] for v in t["lieux"].values()))
+
+    def test_lignes_tout_ou_rien(self):
+        _, etat = self.requete("GET", "/api/etat")
+        m1, m2 = [x for x in etat["lieux"] if x["type"] == "mouillage" and x["pub"] == "publie"][:2]
+        z = next(z for z in etat["zones"] if z["niveau"] == "ile")
+        bonne = self.formulaire(m1, description="Baie calme.", activites=["plage"])
+        zone = {"k": z["k"], "nom": z["nom"], "parent": z["parent"], "texte": "", "activites": ["plongee"]}
+        code, r = self.requete("POST", "/api/lignes", {"lieux": [bonne, self.formulaire(m2, lat="99")], "zones": [zone]})
+        self.assertEqual(code, 400)
+        self.assertIn(m2["nom"], r["erreur"])
+        self.assertNotIn(m1["k"], corrections.lire()["lieux"])  # rien d'écrit
+        code, r = self.requete("POST", "/api/lignes", {"lieux": [bonne], "zones": [zone]})
+        self.assertEqual((code, r["n"]), (200, 2))
+        self.assertEqual((self.lieu(r["etat"], m1["k"])["description"], self.lieu(r["etat"], m1["k"])["activites"]), ("Baie calme.", ["plage"]))
+        self.assertEqual(corrections.lire()["zones"][z["k"]]["activites"], ["plongee"])
+        self.requete("POST", "/api/lieu", self.formulaire(m1, nom=f"{m1['nom']} (corrigé)"))  # la carte n'envoie ni texte ni activités
+        self.assertEqual(corrections.lire()["lieux"][m1["k"]]["description"], "Baie calme.")
+        self.requete("POST", "/api/lignes", {"lieux": [self.formulaire(m1, description="", activites=[])],
+                                             "zones": [{**zone, "activites": []}]})
+        self.assertNotIn(m1["k"], corrections.lire()["lieux"])
+        self.assertNotIn(z["k"], corrections.lire()["zones"])
+
+    def test_photos_du_fondateur(self):
+        z = next(z for z in self.requete("GET", "/api/etat")[1]["zones"] if z["niveau"] == "ile")
+        image = io.BytesIO()
+        Image.new("RGB", (1200, 800), "#0a5b7c").save(image, "PNG")
+        contenu = "data:image/png;base64," + base64.b64encode(image.getvalue()).decode()
+        self.assertEqual(self.poster_media(k=z["k"], action="ajouter_photo", contenu=contenu, auteur="")[0], 400)
+        _, r = self.poster_media(k=z["k"], action="ajouter_photo", contenu=contenu, auteur="Benoit")
+        _, r = self.poster_media(k=z["k"], action="ajouter_photo", contenu=contenu, auteur="Benoit")
+        premiere, seconde = [p["id"] for p in r["photos"]][:2]
+        self.assertEqual(r["photos"][0]["licence"], "Nootic")
+        self.assertEqual(self.requete("GET", f"/vignette/{premiere}.webp")[0], 200)
+        _, r = self.poster_media(k=z["k"], action="premiere_photo", id=seconde)
+        self.assertEqual([p["id"] for p in r["photos"]][:2], [seconde, premiere])
+        _, r = self.poster_media(k=z["k"], action="retirer_photo", id=seconde)
+        self.assertNotIn(seconde, [p["id"] for p in r["photos"]])
+
+    def test_video_par_lien(self):
+        z = next(z for z in self.requete("GET", "/api/etat")[1]["zones"] if z["niveau"] == "ile")
+        reponse = {"items": [{"status": {"privacyStatus": "public", "embeddable": True}, "contentDetails": {"duration": "PT2M5S"},
+                              "snippet": {"title": "Carriacou", "channelTitle": "Voile", "publishedAt": "2026-01-02T10:00:00Z"}}]}
+        with mock.patch.object(serveur.medias.videos, "cle", return_value="cle"), \
+                mock.patch.object(serveur.medias.videos, "appel", return_value=reponse):
+            code, r = self.poster_media(k=z["k"], action="ajouter_video", lien="https://youtu.be/abcdefghijk?t=3")
+            self.assertEqual((code, r["videos"][-1]["id"]), (200, "abcdefghijk"))
+            self.assertEqual(self.poster_media(k=z["k"], action="ajouter_video", lien="https://youtu.be/abcdefghijk")[0], 400)  # doublon
+            reponse["items"][0]["status"]["embeddable"] = False
+            self.assertEqual(self.poster_media(k=z["k"], action="ajouter_video", lien="https://www.youtube.com/watch?v=bcdefghijkl")[0], 400)
+        _, r = self.poster_media(k=z["k"], action="retirer_video", id="abcdefghijk")
+        self.assertNotIn("abcdefghijk", [v["id"] for v in r["videos"]])
+
+    def test_bref_d_un_mouillage(self):
+        cle = serveur.attributs_mouillages.mouillages()[0][0]
+        code, r = self.requete("GET", f"/api/bref?lieu={quote(cle)}")
+        self.assertEqual(code, 200)
+        self.assertIn('data-c="nuit"', r["html"])
+        code, _ = self.requete("POST", "/api/bref", {"k": cle, "valeurs": {"nuit": "oui", "relu": "oui"}})
+        self.assertEqual(code, 200)
+        self.assertEqual({k: v for k, v in serveur.attributs_mouillage.corrections()[cle].items() if k in ("nuit", "relu")},
+                         {"nuit": "oui", "relu": "oui"})
+        self.assertTrue(self.requete("GET", "/api/tableau")[1]["lieux"][cle]["relu"])
+
+
+if __name__ == "__main__":
+    unittest.main()

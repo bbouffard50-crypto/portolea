@@ -574,3 +574,27 @@ class FichesAuto(unittest.TestCase):
             categories = re.findall(r'class="l-repere" data-c="(\w+)"', self.page(lieu))
             for c in set(categories) - {"mouillages", "a_voir"}:
                 self.assertLessEqual(categories.count(c), page_lieu.MAX_PAR_CATEGORIE, (lieu["nom"], c))
+
+
+class CorrectionsAdmin(unittest.TestCase):
+    """Corrections saisies dans l'admin locale (etl/corrections.py) : l'adresse tient, le texte de l'île s'affiche."""
+
+    def test_renommer_ne_change_pas_l_adresse(self):
+        import page_zone
+        carriacou = "GD/archipel:Grenadines/ile:Carriacou"
+        corr = {"lieux": {TYRREL["ext_key"]: {"nom": "Tyrrel Bay, la baie des chantiers"}},
+                "zones": {carriacou: {"nom": "Carriacou et Petite Martinique", "texte": "Île sœur de la Grenade.\n\nDeuxième."}}}
+        with mock.patch.object(donnees.imp, "load", lambda charger=donnees.imp.load: charger(corr)):
+            d = donnees.charger()
+        self.assertEqual(d["chemins_lieux"][TYRREL["ext_key"]], URL_FICHE)
+        self.assertEqual(d["chemins"][carriacou], D["chemins"][carriacou])
+        page = next(p for p in page_zone.construire(d, set()) if p["relatif"] == D["chemins"][carriacou])
+        self.assertIn("Carriacou et Petite Martinique", page["contenu"])
+        self.assertIn("<p>Île sœur de la Grenade.</p><p>Deuxième.</p>", page["contenu"])
+
+    def test_brouillons_et_archives_hors_du_site(self):
+        corr = {"lieux": {TYRREL["ext_key"]: {"statut_publication": "archive"}}, "zones": {}}
+        with mock.patch.object(donnees.imp, "load", lambda charger=donnees.imp.load: charger(corr)):
+            d = donnees.charger()
+        self.assertNotIn(TYRREL["ext_key"], d["chemins_lieux"])
+        self.assertEqual(len(d["lieux"]), len(D["lieux"]) - 1)

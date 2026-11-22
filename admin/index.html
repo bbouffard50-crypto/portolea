@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Nootic</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css"
+        integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"
+          integrity="sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs=" crossorigin="anonymous" defer></script>
+  <script src="/admin.js" defer></script>
+  <script src="/tableaux.js" defer></script>
+</head>
+<body>
+  <header class="a-tete">
+    <h1>Nootic <span>administration</span></h1>
+    <p id="compte" class="a-compte"></p>
+    <div class="a-vue" role="group" aria-label="Affichage">
+      <button type="button" id="voir-tableaux" aria-pressed="true">Tableaux</button>
+      <button type="button" id="voir-carte" aria-pressed="false">Carte</button>
+    </div>
+    <button type="button" id="ajouter" class="a-bouton">Ajouter un point</button>
+    <button type="button" id="construire" class="a-bouton a-bouton--principal">Mettre à jour le site</button>
+    <div id="etat-site" class="a-etat" aria-live="polite"></div>
+  </header>
+  <main id="vue-tableaux" class="a-tableaux">
+    <div class="a-tableaux__barre">
+      <div class="a-onglets" role="tablist" id="t-onglets">
+        <button type="button" role="tab" data-table="iles" aria-selected="false">Îles et zones</button>
+        <button type="button" role="tab" data-table="port_marina" aria-selected="false">Ports et marinas</button>
+        <button type="button" role="tab" data-table="mouillage" aria-selected="true">Mouillages</button>
+      </div>
+      <input type="search" id="t-q" placeholder="Chercher" aria-label="Chercher dans le tableau">
+      <select id="t-pays" aria-label="Pays"><option value="">Tous les pays</option></select>
+      <select id="t-niveau" aria-label="Niveau" hidden>
+        <option value="ile">Îles seulement</option>
+        <option value="">Pays, régions, archipels et îles</option>
+      </select>
+      <button type="button" id="t-enregistrer" class="a-bouton a-bouton--principal" disabled>Enregistrer les modifications</button>
+      <p id="t-etat" class="a-message" aria-live="polite"></p>
+    </div>
+    <div class="a-table-defile">
+      <table class="a-table">
+        <thead id="t-tete"></thead>
+        <tbody id="t-corps"></tbody>
+      </table>
+    </div>
+  </main>
+  <main id="vue-carte" class="a-corps" hidden>
+    <aside class="a-panneau">
+      <div id="vues">
+        <div class="a-onglets" role="tablist">
+          <button type="button" role="tab" id="onglet-lieux" aria-controls="vue-lieux" aria-selected="true">Lieux</button>
+          <button type="button" role="tab" id="onglet-zones" aria-controls="vue-zones" aria-selected="false">Îles et zones</button>
+        </div>
+        <section id="vue-lieux" role="tabpanel" aria-labelledby="onglet-lieux">
+          <div class="a-filtres">
+            <input type="search" id="q" placeholder="Chercher un lieu" aria-label="Chercher un lieu">
+            <select id="f-pays" aria-label="Pays"><option value="">Tous les pays</option></select>
+            <select id="f-type" aria-label="Type"><option value="">Tous les types</option></select>
+            <select id="f-coord" aria-label="Position">
+              <option value="">Toutes les positions</option>
+              <option value="ok">Position vérifiée</option>
+              <option value="approx">Position à vérifier</option>
+              <option value="nc">Sans position</option>
+            </select>
+            <select id="f-pub" aria-label="Publication">
+              <option value="">Toutes les publications</option>
+              <option value="publie">Publiés</option>
+              <option value="brouillon">Brouillons</option>
+              <option value="archive">Archivés</option>
+            </select>
+          </div>
+          <p id="n-lieux" class="a-aide"></p>
+          <ul id="liste-lieux" class="a-liste"></ul>
+        </section>
+        <section id="vue-zones" role="tabpanel" aria-labelledby="onglet-zones" hidden>
+          <div class="a-filtres">
+            <input type="search" id="q-zones" placeholder="Chercher une île, un archipel…" aria-label="Chercher une zone">
+          </div>
+          <ul id="liste-zones" class="a-liste"></ul>
+        </section>
+      </div>
+
+      <form id="form-lieu" class="a-form" hidden novalidate>
+        <button type="button" class="a-retour" data-retour>← Retour à la liste</button>
+        <h2 id="l-titre"></h2>
+        <p id="l-cle" class="a-aide"></p>
+        <label>Nom <input id="l-nom" maxlength="150" autocomplete="off"></label>
+        <p class="a-aide">Renommer ne change pas l’adresse de la fiche.</p>
+        <label>Type <select id="l-type"></select></label>
+        <label>Île ou zone <select id="l-zone"></select></label>
+        <fieldset>
+          <legend>Position</legend>
+          <div class="a-ligne">
+            <label>Latitude <input id="l-lat" inputmode="decimal" autocomplete="off"></label>
+            <label>Longitude <input id="l-lon" inputmode="decimal" autocomplete="off"></label>
+          </div>
+          <label>Statut
+            <select id="l-coord">
+              <option value="ok">Vérifiée</option>
+              <option value="approx">À vérifier (approximative)</option>
+              <option value="nc">Sans position</option>
+            </select>
+          </label>
+          <p id="l-aide-position" class="a-aide"></p>
+        </fieldset>
+        <fieldset id="l-services" hidden>
+          <legend>Services du port</legend>
+          <div id="l-services-lignes" class="a-services"></div>
+          <p class="a-aide">« Auto » reprend le site officiel du port, le guide ou OpenStreetMap.</p>
+        </fieldset>
+        <label>Publication
+          <select id="l-pub">
+            <option value="publie">Publié</option>
+            <option value="brouillon">Brouillon (absent du site)</option>
+            <option value="archive">Archivé (absent du site)</option>
+          </select>
+        </label>
+        <label>Note interne <textarea id="l-note" rows="3" maxlength="1000"></textarea></label>
+        <p class="a-aide">Jamais affichée sur le site.</p>
+        <div class="a-actions">
+          <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
+          <button type="button" class="a-bouton" data-retour>Annuler</button>
+          <a id="l-voir" target="_blank" rel="noopener">Voir la fiche ↗</a>
+        </div>
+        <p id="l-message" class="a-message" aria-live="polite"></p>
+      </form>
+
+      <form id="form-zone" class="a-form" hidden novalidate>
+        <button type="button" class="a-retour" data-retour>← Retour à la liste</button>
+        <h2 id="z-titre"></h2>
+        <p id="z-info" class="a-aide"></p>
+        <label>Nom <input id="z-nom" maxlength="150" autocomplete="off"></label>
+        <label>Rattachée à <select id="z-parent"></select></label>
+        <label>Texte de présentation <textarea id="z-texte" rows="8" maxlength="1500"></textarea></label>
+        <p class="a-aide">Affiché en tête de la page de la zone. Une ligne vide sépare deux paragraphes.</p>
+        <div class="a-actions">
+          <button type="submit" class="a-bouton a-bouton--principal">Enregistrer</button>
+          <button type="button" class="a-bouton" data-retour>Annuler</button>
+          <a id="z-voir" target="_blank" rel="noopener">Voir la page ↗</a>
+        </div>
+        <p id="z-message" class="a-message" aria-live="polite"></p>
+      </form>
+    </aside>
+    <div id="carte" class="a-carte" role="region" aria-label="Carte des lieux"></div>
+  </main>
+  <dialog id="d-medias" class="a-dialogue" aria-labelledby="dm-titre">
+    <div class="a-dialogue__tete"><h2 id="dm-titre"></h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+    <section>
+      <h3>Photos</h3>
+      <p class="a-aide">La première ouvre la fiche. Les photos libres viennent de Wikimedia Commons ; les vôtres s’affichent avec votre nom.</p>
+      <ul id="dm-photos" class="a-dm-liste"></ul>
+      <div class="a-dm-ajout">
+        <label>Vos photos <input type="file" id="dm-fichiers" accept="image/*,.heic" multiple></label>
+        <label>Auteur (crédit sous la photo) <input id="dm-auteur" autocomplete="name"></label>
+        <button type="button" id="dm-envoyer" class="a-bouton a-bouton--principal">Ajouter les photos</button>
+      </div>
+    </section>
+    <section>
+      <h3>Vidéos YouTube</h3>
+      <p class="a-aide">Trois au plus. La vidéo doit être publique et intégrable.</p>
+      <ul id="dm-videos" class="a-dm-liste"></ul>
+      <div class="a-dm-ajout">
+        <label>Lien YouTube <input id="dm-lien" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+        <button type="button" id="dm-video" class="a-bouton a-bouton--principal">Ajouter la vidéo</button>
+      </div>
+    </section>
+    <p id="dm-message" class="a-message" aria-live="polite"></p>
+  </dialog>
+  <dialog id="d-bref" class="a-dialogue" aria-labelledby="db-titre">
+    <div class="a-dialogue__tete"><h2 id="db-titre"></h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+    <div id="db-corps" class="a-bref"></div>
+    <div class="a-actions"><button type="button" id="db-enregistrer" class="a-bouton a-bouton--principal">Enregistrer</button></div>
+    <p id="db-message" class="a-message" aria-live="polite"></p>
+  </dialog>
+  <p id="bandeau-ajout" class="a-bandeau" hidden>Cliquez sur la carte à l’emplacement du nouveau point. Échap pour annuler.</p>
+</body>
+</html>

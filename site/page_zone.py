@@ -3,6 +3,8 @@ et l'annuaire du bassin (/fr/antilles/). Chaque page liste les escales de la zon
 from collections import defaultdict
 
 import donnees
+import fiche_auto
+import page_lieu
 from composants import SITE_URL, e, json_ld, noeuds_site
 from page_accueil import bloc_regions
 from page_lieu import ancetres, bloc_fil
@@ -39,10 +41,23 @@ def groupes(d, lieux, cle_de_groupe, nom_de_groupe, url_de_groupe, publiees):
     return f'<div class="h-regions">{"".join(o)}</div>'
 
 
-def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description):
+def presentation(zone, nom, medias):
+    """Ce que l'admin a saisi pour la zone (D015) : (texte et activités, galerie, vidéos).
+    Le texte : paragraphes séparés par une ligne vide. `medias` : (photos validées, vidéos validées, dimensions)."""
+    photos_, videos_, dims = medias
+    paragraphes = "".join(f"<p>{e(x.strip())}</p>" for x in (zone.get("texte") or "").split("\n\n") if x.strip())
+    photos = [p for p in photos_.get(zone["ext_key"], []) if p["id"] in dims]
+    galerie = page_lieu.bloc_galerie(nom, photos, dims, False) if photos else ""
+    return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos_.get(zone["ext_key"], []), False)
+
+
+def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description, tete=("", "", "")):
+    """`tete` : (texte et activités, galerie, vidéos) de presentation(), pour les pages de zone."""
+    texte, galerie, videos = tete
     contenu = (f'<div class="s-contenu"><nav class="l-fil" aria-label="Fil d’Ariane">{bloc_fil(etapes)}</nav>'
                f'<section class="s-section"><header class="s-section__tete"><p class="t-etiquette">{e(etiquette)}</p>'
-               f'<h1 class="t-h1">{e(titre)}</h1><p class="t-lead s-section__chapo">{chapo}</p></header>{corps}</section></div>')
+               f'<h1 class="t-h1">{e(titre)}</h1><p class="t-lead s-section__chapo">{chapo}</p>{texte}</header>'
+               f'{galerie}{corps}{videos}</section></div>')
     url = f"{SITE_URL}{relatif}"
     graphe = noeuds_site() + [
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -52,7 +67,8 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
     ]
     return {"nom": relatif.strip("/").replace("/", "-"), "chemin": relatif.strip("/") + "/index.html", "url": url,
             "relatif": relatif, "titre": titre_page, "description": description, "json_ld": json_ld(graphe),
-            "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"], "index": False}
+            "contenu": contenu, "contenu_apercu": None, "symboles": "",
+            "scripts": ["site.js", "lieu.js"] if galerie or videos else ["site.js"], "index": False}  # galerie et lecteur
 
 
 def compte(lieux, publiees, d):
@@ -72,6 +88,7 @@ def construire(d, publiees):
         for z in ancetres(d, lieu["zone_key"]):
             dans[z["ext_key"]].append(lieu)
     pages, faites = [], set()
+    medias = (fiche_auto.photos_validees(), fiche_auto.videos_validees(), page_lieu.index_photos())
 
     for z in d["zones"]:  # les parents précèdent leurs enfants
         cle, relatif = z["ext_key"], d["chemins"][z["ext_key"]]
@@ -108,7 +125,8 @@ def construire(d, publiees):
         ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else "Antilles"
         pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, e(compte(lieux, publiees, d)), corps, relatif,
                           f"{nom} ({ou}) : mouillages et ports | Nootic",
-                          f"Les mouillages, ports et marinas de {nom} : abri, services et formalités, fiche par fiche."[:155]))
+                          f"Les mouillages, ports et marinas de {nom} : abri, services et formalités, fiche par fiche."[:155],
+                          presentation(z, nom, medias)))
 
         for type_ in ESCALES:
             h = donnees.hub(d, cle, type_)
