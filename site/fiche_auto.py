@@ -22,6 +22,7 @@ INDEX_GPS = ICI.parent / "data/raw/caraibes/points-gps.csv"
 FONDS = ICI / "assets/carte"
 REPARTITION = ICI / "contenu/fonds.json"  # {lieu : archive}, écrit par etl/fond_carte.py
 PHOTOS_VALIDEES = ICI / "contenu/photos-escales.json"  # {lieu : [photo]}, photos libres validées par le fondateur
+VIDEOS_VALIDEES = ICI / "contenu/videos-escales.json"  # {lieu : [vidéo]}, vidéos YouTube validées par le fondateur
 VERIFIE_LE = "2026-11-20"  # vérification des guides (CLAUDE.md §12)
 TYPES = ("mouillage", "port_marina")
 ARTICLE = {"Marina": "une marina", "Champ de bouées": "un champ de bouées", "Mouillage": "un mouillage", "Port": "un port"}
@@ -167,7 +168,7 @@ def nom_affiche(d, lieu):
     return precis if precis != court else lieu["nom"]  # « Baie-Mahault / port du bourg » : le « / » sépare déjà les deux
 
 
-def construire(d, lieu, voisins, photos):
+def construire(d, lieu, voisins, photos, videos=()):
     nom = nom_affiche(d, lieu)
     zone = d["par_cle"][lieu["zone_key"]]
     pays = donnees.imp.PAYS[zone["pays"]]
@@ -190,7 +191,7 @@ def construire(d, lieu, voisins, photos):
         "lieu": lieu["ext_key"], "nom": nom, "verifie_le": VERIFIE_LE, "etiquette": genre, "titre_page": titre,
         "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Nootic, "
                               "vérifiés en 2026.", 155), "resume": texte_resume, "photos": photos,
-        "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": [],
+        "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
         "en_bref": bref, "faq": faq, "guide": p, "carte": {"fond": fond(lieu), "points": [], "noms": []},
     }
 
@@ -203,3 +204,7 @@ def escales(d, redigees):
 
 def photos_validees():
     return json.loads(PHOTOS_VALIDEES.read_text(encoding="utf-8")) if PHOTOS_VALIDEES.exists() else {}
+
+
+def videos_validees():
+    return json.loads(VIDEOS_VALIDEES.read_text(encoding="utf-8")) if VIDEOS_VALIDEES.exists() else {}

@@ -537,7 +537,7 @@ class FichesAuto(unittest.TestCase):
 
     def test_sections_sans_source_absentes(self):
         dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))
-        for absente in ("t-mouillage", "t-services", "t-terre", "t-voir", "t-videos"):
+        for absente in ("t-mouillage", "t-services", "t-terre", "t-voir"):  # vidéos : validées (videos-escales.json)
             self.assertNotIn(f'id="{absente}"', dinner)
         for presente in ("t-escale", "t-proximite", "t-questions"):
             self.assertIn(f'id="{presente}"', dinner)
@@ -554,6 +554,20 @@ class FichesAuto(unittest.TestCase):
         apercus = {k for k in FICHIERS if k.startswith("apercu/") and not k.endswith("-artifact.html")}
         attendus = {"apercu/accueil.html", "apercu/tyrrel-bay.html"} | {f"apercu/{n}.html" for n in build.ECHANTILLONS}
         self.assertEqual(apercus, attendus)
+
+    def test_videos_validees_affichees(self):
+        """Une vidéo de site/contenu/videos-escales.json apparaît sur la fiche automatique, lecteur au clic."""
+        import fiche_auto
+        lieu = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
+        video = {"id": "abcdefghijk", "format": "video", "titre": "Dinner Key Marina tour", "langue": "en",
+                 "chaine": "Une chaîne", "date": "2025-03-01", "duree": 253}
+        fiche = fiche_auto.construire(D, lieu, [], [], [video])
+        contenu = page_lieu.construire(D, fiche_auto.nom_fiche(D, lieu), fiche, apercu=False)["contenu"]
+        self.assertIn('id="t-videos"', contenu)
+        self.assertIn('data-video="abcdefghijk"', contenu)
+        self.assertIn("Une chaîne · ", contenu)
+        self.assertIn("4:13", contenu)
+        self.assertNotIn("<iframe", contenu)
 
     def test_reperes_osm_plafonnes(self):
         for lieu in self.ESCALES:

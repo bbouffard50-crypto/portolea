@@ -116,11 +116,11 @@ def assembler():
     d = donnees.charger()
     pages_lieux = [page_lieu.construire(d, nom) for nom in fiches()]
     redigees = {json.loads((ICI / "contenu/lieux" / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] for nom in fiches()}
-    photos = fiche_auto.photos_validees()
+    photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
     for lieu in fiche_auto.escales(d, redigees):
         nom = fiche_auto.nom_fiche(d, lieu)
         proches = [(v, page_lieu.distance(lieu, v)) for v in page_lieu.voisins(d, lieu)]
-        fiche = fiche_auto.construire(d, lieu, proches, photos.get(lieu["ext_key"], []))
+        fiche = fiche_auto.construire(d, lieu, proches, photos.get(lieu["ext_key"], []), videos.get(lieu["ext_key"], []))
         pages_lieux.append(page_lieu.construire(d, nom, fiche, apercu=nom in ECHANTILLONS))
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
     pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux})
