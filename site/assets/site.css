@@ -217,6 +217,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-carte__filtres { visibility: hidden; }
 .js .l-carte__filtres { visibility: visible; }
 .l-filtre__n { font-weight: 400; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.l-plan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2) var(--espace-4); margin-top: var(--espace-3); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-carte:not(.l-carte--active) [data-plan] { display: none; }
+.l-plan__legende { display: flex; flex-wrap: wrap; gap: var(--espace-1) var(--espace-4); }
+.l-plan__legende li { display: flex; align-items: center; gap: var(--espace-2); }
+.l-plan__cle { flex: none; width: 18px; height: 4px; border-radius: 2px; background: var(--encre); }
+.l-plan__cle--digue { height: 6px; background: var(--encre-douce); }
+.l-plan__cle--chenal { background: repeating-linear-gradient(90deg, #c2185b 0 5px, transparent 5px 8px); }
+.l-plan__cle--point { width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--encre); }
+.l-plan__note { flex-basis: 100%; }
+.l-documents { margin-top: var(--espace-5); display: flex; flex-direction: column; gap: var(--espace-2); }
+.l-essentiel { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--espace-2); }
+.l-essentiel__item { display: flex; flex-direction: column; align-items: center; gap: var(--espace-1); padding: var(--espace-3) var(--espace-2); border-radius: var(--rayon-m); background: var(--surface-creux); text-align: center; }
+.n-scope .l-essentiel svg.lucide { width: 28px; height: 28px; color: var(--encre-douce); }
+.l-essentiel__nom { font-weight: 600; }
+.l-essentiel__etat { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-essentiel__item--oui { background: var(--succes-fond); }
+.n-scope .l-essentiel__item--oui svg.lucide, .l-essentiel__item--oui .l-essentiel__etat { color: var(--succes); }
+.l-essentiel__item--non .l-essentiel__nom { text-decoration: line-through; color: var(--encre-douce); }
 .l-pictos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
 .l-picto { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--espace-2); padding: var(--espace-2) var(--espace-3); border-left: 3px solid var(--trait-fort); background: var(--surface-creux); }
 .n-scope .l-picto svg.lucide { grid-row: span 2; width: 20px; height: 20px; color: var(--encre-douce); }

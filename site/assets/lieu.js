@@ -116,6 +116,49 @@
     };
     carte.on('zoom', appliquer);
     appliquer();
+
+    // Plan du port (OpenStreetMap / OpenSeaMap) : ouvrages, chenal et balisage, redessinés à chaque changement de style.
+    var source = figure.querySelector('.l-carte__plan');
+    var plan = source && JSON.parse(source.textContent);
+    if (plan) {
+      var epaisseur = function (a, b) { return ['interpolate', ['linear'], ['zoom'], 13, a, 17, b]; };
+      var genre = function (v) { return ['==', ['get', 'k'], v]; };
+      var ligne = ['==', ['geometry-type'], 'LineString'];
+      carte.on('style.load', function () {
+        var c = function (nom) { return getComputedStyle(figure).getPropertyValue('--' + nom).trim(); };
+        carte.addSource('plan', { type: 'geojson', data: plan });
+        carte.addLayer({ id: 'plan-bassins', type: 'fill', source: 'plan', minzoom: 12, filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': c('surface-creux'), 'fill-outline-color': c('encre-douce') } });
+        carte.addLayer({ id: 'plan-digues', type: 'line', source: 'plan', minzoom: 12, filter: ['all', genre('digue'), ligne],
+          paint: { 'line-color': c('encre-douce'), 'line-width': epaisseur(2, 7) } });
+        carte.addLayer({ id: 'plan-pontons', type: 'line', source: 'plan', minzoom: 12,
+          filter: ['all', ['in', ['get', 'k'], ['literal', ['ponton', 'quai']]], ligne], paint: { 'line-color': c('encre'), 'line-width': epaisseur(1, 4) } });
+        carte.addLayer({ id: 'plan-chenal', type: 'line', source: 'plan', filter: genre('chenal'),
+          paint: { 'line-color': '#c2185b', 'line-width': 1.5, 'line-dasharray': [4, 3] } });
+        carte.addLayer({ id: 'plan-marques', type: 'circle', source: 'plan', minzoom: 11, filter: genre('marque'),
+          paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 16, 7],
+            'circle-stroke-color': c('encre'), 'circle-stroke-width': 1.5 } });
+      });
+      carte.on('click', 'plan-marques', function (e) {
+        var p = e.features[0].properties;
+        var bulle = document.createElement('div');
+        bulle.className = 'l-repere__bulle';
+        [['l-repere__type', p.t], ['l-repere__nom', p.n]].forEach(function (x) {
+          if (!x[1]) return;
+          var el = bulle.appendChild(document.createElement('p'));
+          el.className = x[0];
+          el.textContent = x[1];
+        });
+        new maplibregl.Popup({ offset: 10, maxWidth: '240px' }).setLngLat(e.features[0].geometry.coordinates).setDOMContent(bulle).addTo(carte);
+      });
+      carte.on('mouseenter', 'plan-marques', function () { carte.getCanvas().style.cursor = 'pointer'; });
+      carte.on('mouseleave', 'plan-marques', function () { carte.getCanvas().style.cursor = ''; });
+      var bouton = figure.querySelector('[data-plan]');
+      if (bouton) bouton.addEventListener('click', function () {
+        var b = bouton.getAttribute('data-plan').split(',').map(Number);
+        carte.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 32, maxZoom: 17.5, duration: doux ? 600 : 0 });
+      });
+    }
     carte.once('load', function () {
       figure.classList.add('l-carte--active');
       figure.querySelector('.l-carte__fixe').setAttribute('aria-hidden', 'true');

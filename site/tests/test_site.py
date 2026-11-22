@@ -576,6 +576,61 @@ class FichesAuto(unittest.TestCase):
                 self.assertLessEqual(categories.count(c), page_lieu.MAX_PAR_CATEGORIE, (lieu["nom"], c))
 
 
+class PlanEtServices(unittest.TestCase):
+    """Fiches de port : services en un coup d'œil (services_port) et plan OpenStreetMap / OpenSeaMap (page_lieu.plan_port)."""
+
+    @staticmethod
+    def passage(texte):
+        return {"colonnes": [("Services", texte)]}
+
+    def test_guide_oui_non_a_confirmer(self):
+        import services_port as s
+        r = s.selon_guide(self.passage("Eau potable et sanitaires au ponton. Gasoil au quai ; pour essence SP, faire confirmer."))
+        self.assertEqual((r["eau"][0], r["toilettes"][0], r["douches"][0], r["gazole"][0], r["essence"][0]),
+                         ("oui", "oui", "oui", "oui", "?"))
+        self.assertEqual(s.selon_guide(self.passage("Pas d’eau ni de carburant sur place."))["eau"][0], "non")
+        self.assertEqual(s.selon_guide(self.passage("Douches gratuites pour les clients."))["douches"], ("oui", "gratuit"))
+        self.assertEqual(s.selon_guide(self.passage("Eau à 0,10 US$/gal."))["eau"], ("oui", "payant"))
+
+    def test_eau_du_paysage_ignoree(self):
+        import services_port as s
+        self.assertNotIn("eau", s.selon_guide(self.passage("Plan d’eau abrité, eau turquoise et mise à l’eau possible.")))
+
+    def test_osm_et_tarifs(self):
+        import services_port as s
+        r = s.selon_osm([{"tags": {"amenity": "shower", "fee": "yes"}}, {"tags": {"amenity": "toilets", "fee": "no"}},
+                         {"tags": {"amenity": "fuel", "fuel:diesel": "yes"}}])
+        self.assertEqual(r, {"douches": ("oui", "payant"), "toilettes": ("oui", "gratuit"), "gazole": ("oui", "")})
+
+    def test_fondateur_prime(self):
+        import services_port as s
+        liste = s.services("x", self.passage("Eau potable au quai."), "inexistant", {"x": {"eau": "non", "douches": "oui",
+                                                                                           "douches_tarif": "gratuit"}})
+        par_cle = {c: (v, t) for c, _, _, v, t in liste}
+        self.assertEqual(par_cle["eau"], ("non", ""))
+        self.assertEqual(par_cle["douches"], ("oui", "gratuit"))
+
+    def test_plan_iala_b(self):
+        plan = page_lieu.plan_port([
+            {"type": "node", "id": 1, "lat": 14.1, "lon": -61.1, "tags": {"seamark:type": "buoy_lateral",
+                                                                         "seamark:buoy_lateral:category": "starboard"}},
+            {"type": "way", "id": 2, "tags": {"man_made": "pier"}, "geometry": [{"lat": 14.1, "lon": -61.1}, {"lat": 14.2, "lon": -61.1}]}])
+        marque, ponton = plan["features"]
+        self.assertEqual((marque["properties"]["c"], marque["properties"]["t"]),
+                         (page_lieu.COULEURS["red"], page_lieu.LATERALES["red"]))
+        self.assertEqual((ponton["properties"]["k"], ponton["geometry"]["type"]), ("ponton", "LineString"))
+        self.assertIn("Pontons", page_lieu.bloc_plan(plan, {"lat": 14.1, "lon": -61.1}))
+
+    def test_fiches_de_port(self):
+        ports = [x for x in FichesAuto.ESCALES if x["type"] == "port_marina"]
+        for lieu in ports:
+            page = FichesAuto.page(None, lieu)
+            self.assertIn('id="t-essentiel"', page, lieu["nom"])
+            self.assertNotIn("Faites confirmer tarifs et services sur place", page)
+        mouillage = FichesAuto.page(None, next(x for x in FichesAuto.ESCALES if x["type"] == "mouillage"))
+        self.assertNotIn('id="t-essentiel"', mouillage)
+
+
 class CorrectionsAdmin(unittest.TestCase):
     """Corrections saisies dans l'admin locale (etl/corrections.py) : l'adresse tient, le texte de l'île s'affiche."""
 

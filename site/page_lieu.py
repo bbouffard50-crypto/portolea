@@ -15,6 +15,7 @@ Carte interactive (D010) : fond OpenStreetMap découpé par etl/fond_carte.py, r
 L'aperçu intègre photos, fond de carte et polices pour s'ouvrir sans serveur.
 """
 import base64
+import csv
 import json
 import math
 import os
@@ -29,6 +30,7 @@ import attributs_mouillage  # noqa: E402
 import carte_hero  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
+import services_port  # noqa: E402
 from composants import (SITE_URL, date_fr, degres_minutes, e, icones, icones_du_modele, json_ld,  # noqa: E402
                         milles, noeuds_site, questions_reponses, remplir, rose, typo)
 
@@ -69,6 +71,27 @@ OSM = [
     ("amenity", {"dive_centre"}, "plongee", "fish", "Club de plongée"),
     ("tourism", {"viewpoint"}, "a_voir", "binoculars", "Point de vue"),
 ]
+# Plan du port : repères tirés de data/raw/osm/plan-<fiche>.json (le carburant y est déjà, par OSM ci-dessus).
+OSM_PLAN = [
+    ("amenity", {"harbourmaster"}, "formalites", "ship-wheel", "Capitainerie"),
+    ("amenity", {"shower"}, "services", "shower-head", "Douches"),
+    ("amenity", {"toilets"}, "services", "toilet", "Toilettes"),
+    ("amenity", {"drinking_water", "water_point"}, "services", "droplets", "Eau potable"),
+]
+DOCUMENTS = ICI.parent / "data/review/documents-ports.csv"
+GENRES_DOCUMENTS = {"plan": ("Plan du port", "map"), "balisage": ("Chenal et balisage", "navigation"),
+                    "mouillage": ("Zones de mouillage", "anchor"), "carte": ("Carte marine", "compass"),
+                    "avis": ("Avis aux navigateurs", "bell")}
+OUVRAGES = {"pier": "ponton", "quay": "quai", "breakwater": "digue", "groyne": "digue"}
+LEGENDE = {"ponton": "Pontons", "quai": "Quais et bassins", "digue": "Digues", "chenal": "Chenal, alignement"}
+MARQUES = {"buoy_lateral": "Marque latérale", "beacon_lateral": "Marque latérale", "buoy_cardinal": "Marque cardinale",
+           "beacon_cardinal": "Marque cardinale", "buoy_isolated_danger": "Danger isolé", "beacon_isolated_danger": "Danger isolé",
+           "buoy_safe_water": "Eaux saines", "beacon_safe_water": "Eaux saines", "buoy_special_purpose": "Marque spéciale",
+           "beacon_special_purpose": "Marque spéciale", "light_minor": "Feu", "light_major": "Feu", "light": "Feu",
+           "mooring": "Bouée d’amarrage"}
+LATERALES = {"red": "Marque rouge : tribord en entrant (IALA B)", "green": "Marque verte : bâbord en entrant (IALA B)"}
+COULEURS = {"red": "#d52b1e", "green": "#1a9850", "yellow": "#f2c200", "black": "#1b1b1b", "white": "#ffffff",
+            "orange": "#f08c00", "blue": "#1f5fbf"}
 
 
 def ancetres(d, cle):
@@ -211,15 +234,19 @@ def points_carte(d, lieu, fiche, nom_fiche, proches):
     """
     chemin = POINTS_OSM / f"points-{nom_fiche}.json"
     osm = json.loads(chemin.read_text(encoding="utf-8"))["elements"] if chemin.exists() else []
+    plan = [(x, OSM_PLAN) for x in objets_plan(nom_fiche)]
     retouches = {p["osm"]: p for p in fiche["carte"].get("points", []) if p.get("osm")}
     points = []
-    for x in osm:
+    for x, regles in [(x, OSM) for x in osm] + plan:
         tags, r = x.get("tags", {}), retouches.get(f'{x["type"][0]}{x["id"]}', {})
-        regle = next((g for g in OSM if tags.get(g[0]) in g[1]), None)
+        regle = next((g for g in regles if tags.get(g[0]) in g[1]), None)
         if not (regle or r.get("categorie")):
             continue
         _, _, categorie, icone, defaut = regle or (None,) * 5
         c = x.get("center", x)
+        if "lat" not in c:  # plan : géométrie complète, sans centre
+            b = x["bounds"]
+            c = {"lat": (b["minlat"] + b["maxlat"]) / 2, "lon": (b["minlon"] + b["maxlon"]) / 2}
         points.append({"c": r.get("categorie", categorie), "nom": r.get("nom") or tags.get("name") or defaut,
                        "icone": r.get("icone", icone), "texte": r.get("texte", ""), "lat": c["lat"], "lon": c["lon"]})
     # En ville, OpenStreetMap compte des centaines de commerces : les plus proches suffisent.
@@ -240,6 +267,103 @@ def points_carte(d, lieu, fiche, nom_fiche, proches):
                        "lon": autre["lon"], "approx": autre["coord_status"] == "approx",
                        "lien": d["chemins_lieux"][autre["ext_key"]]})
     return points
+
+
+def objets_plan(nom_fiche):
+    chemin = POINTS_OSM / f"plan-{nom_fiche}.json"
+    return json.loads(chemin.read_text(encoding="utf-8"))["elements"] if chemin.exists() else []
+
+
+def _couleur(tags, genre):
+    """Couleur d'une marque : sa première couleur OpenSeaMap, sinon celle de son côté en région IALA B (Amériques)."""
+    couleur = tags.get(f"seamark:{genre}:colour", tags.get("seamark:light:colour", "")).split(";")[0]
+    if couleur not in COULEURS:
+        couleur = {"port": "green", "starboard": "red"}.get(tags.get(f"seamark:{genre}:category", ""), "")
+    return couleur
+
+
+def plan_port(objets):
+    """GeoJSON du plan : ouvrages (pontons, quais, digues), chenal, et marques du balisage."""
+    entites = []
+    for x in objets:
+        t = x.get("tags", {})
+        genre = t.get("seamark:type", "")
+        if x["type"] == "way" and (t.get("man_made") in OUVRAGES or t.get("waterway") == "dock"
+                                   or genre in ("navigation_line", "recommended_track", "fairway")):
+            k = "chenal" if genre in ("navigation_line", "recommended_track", "fairway") else OUVRAGES.get(t.get("man_made"), "quai")
+            coords = [[round(p["lon"], 5), round(p["lat"], 5)] for p in x["geometry"]]
+            ferme = len(coords) > 3 and coords[0] == coords[-1] and (t.get("area") == "yes" or k == "quai" and "waterway" not in t)
+            geometrie = {"type": "Polygon", "coordinates": [coords]} if ferme else {"type": "LineString", "coordinates": coords}
+            entites.append({"type": "Feature", "properties": {"k": k}, "geometry": geometrie})
+        elif x["type"] == "node" and genre in MARQUES:
+            couleur = _couleur(t, genre) if genre != "mooring" else "white"
+            libelle = MARQUES[genre]
+            if genre.endswith("lateral") and couleur in ("red", "green"):
+                libelle = LATERALES[couleur]
+            entites.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(x["lon"], 5), round(x["lat"], 5)]},
+                            "properties": {"k": "marque", "c": COULEURS.get(couleur, COULEURS["white"]), "t": libelle,
+                                           "n": t.get("seamark:name") or t.get("name", "")}})
+    return {"type": "FeatureCollection", "features": entites}
+
+
+def bloc_plan(plan, lieu):
+    """Bouton « Plan du port » (cadré sur les ouvrages à moins de 500 m), légende des éléments présents et, sans balisage connu, le renvoi aux cartes officielles."""
+    k = {f["properties"]["k"] for f in plan["features"]}
+    marques = sorted({(f["properties"]["t"], f["properties"]["c"]) for f in plan["features"] if f["properties"]["k"] == "marque"})
+    cles = [(LEGENDE[c], f"trait l-plan__cle--{c}", None) for c in ("ponton", "quai", "digue", "chenal") if c in k]
+    cles += [(t, "point", c) for t, c in marques]
+    legende = "".join(f'<li><span class="l-plan__cle l-plan__cle--{forme}"' + (f' style="--c: {c}"' if c else "")
+                      + f'></span>{e(t)}</li>' for t, forme, c in cles)
+    if not k:
+        note = "OpenStreetMap ne dessine pas encore ce port."
+    elif "marque" not in k:
+        note = "Aucun balisage répertorié dans OpenSeaMap autour du port."
+    else:
+        note = "Balisage d’après OpenSeaMap, peut-être incomplet ou déplacé."
+    proches = [c for f in plan["features"] if f["properties"]["k"] != "marque"
+               for c in (f["geometry"]["coordinates"][0] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"])
+               if milles((lieu["lat"], lieu["lon"]), (c[1], c[0])) <= 0.27]
+    cadre = ",".join(f"{v:.5f}" for v in (min(c[0] for c in proches), min(c[1] for c in proches),
+                                          max(c[0] for c in proches), max(c[1] for c in proches))) if proches else ""
+    bouton = (f'<button class="n-btn n-btn--secondaire" type="button" data-plan="{cadre}">{icones.svg("map")}Plan du port</button>'
+              if cadre else "")
+    return (f'<div class="l-plan">{bouton}<ul class="l-plan__legende">{legende}</ul><p class="l-plan__note">{note} '
+            f'Suivez la carte marine officielle pour entrer.</p></div>')
+
+
+def documents_ports():
+    """{lieu : [document]} : liens vers les plans, balisages et cartes publiés par les exploitants et les autorités.
+
+    Lien seulement (D014) : rien n'est copié, intégré ni hébergé ; le marin consulte la source à jour.
+    """
+    with DOCUMENTS.open(encoding="utf-8") as f:
+        res = {}
+        for r in csv.DictReader(f):
+            res.setdefault(r["lieu"], []).append(r)
+    return res
+
+
+def bloc_documents(docs):
+    if not docs:
+        return ""
+    docs = sorted(docs, key=lambda d: list(GENRES_DOCUMENTS).index(d["genre"]))
+    o = "".join(f'<li>{icones.svg(GENRES_DOCUMENTS[d["genre"]][1])}<span><a href="{e(d["url"])}" rel="noopener nofollow" '
+                f'target="_blank">{e(d["titre"])}</a> · {e(d["editeur"])}</span></li>' for d in docs)
+    return (f'<div class="l-documents"><h3 class="t-h3">Documents officiels</h3><ul class="l-liste">{o}</ul>'
+            '<p class="l-plan__note">Publiés par l’exploitant ou l’autorité, sur leur site. Vérifiez leur date.</p></div>')
+
+
+def bloc_services_port(liste):
+    """Le bandeau de services : une icône, oui / non / à confirmer, et le tarif quand il est connu."""
+    o = []
+    for _, libelle, icone, valeur, tarif in liste:
+        etat = {"oui": "Oui", "non": "Non"}.get(valeur, "À confirmer")
+        if tarif:
+            etat += f" · {tarif}"
+        classe = {"oui": "oui", "non": "non"}.get(valeur, "inconnu")
+        o.append(f'<li class="l-essentiel__item l-essentiel__item--{classe}">{icones.svg(icone)}'
+                 f'<span class="l-essentiel__nom">{libelle}</span><span class="l-essentiel__etat">{etat}</span></li>')
+    return f'<ul class="l-essentiel" aria-label="Services du port">{"".join(o)}</ul>'
 
 
 def bloc_pictos(attributs):
@@ -277,8 +401,8 @@ def b64(chemin):
     return base64.b64encode(chemin.read_bytes()).decode()
 
 
-def bloc_carte(fiche, lieu, points, vue, pointes, apercu):
-    """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche."""
+def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None):
+    """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche ; pour un port, son plan."""
     voisins = typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""
     fixe = f'<div class="l-carte__fixe" role="img" aria-label="Carte de {e(fiche["nom"])} et de ses environs.{e(voisins)}">{vue}</div>'
     legende = ('<figcaption class="l-carte__legende">Repères indicatifs, pas des points d’approche. '
@@ -304,9 +428,11 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu):
         donnees_fond = ""
         sources = f' data-fond="/assets/carte/{nom_fond}.pmtiles" data-polices="/assets/carte/polices/"'
     nombres = lambda t: ",".join(f"{v:.5f}" for v in t)  # noqa: E731
+    geojson = plan and plan["features"] and json.dumps(plan, separators=(",", ":")).replace("</", "<\\/")
     return (f'<figure class="l-carte"{sources} data-cadre="{nombres(cadre)}" data-limites="{nombres(emprise_fond(nom_fond))}">'
-            f'{bloc_filtres(points)}<div class="l-carte__vue">{fixe}</div>{legende}'
-            f'<template class="l-carte__reperes">{centre}{"".join(bloc_repere(p) for p in points)}</template>{donnees_fond}</figure>')
+            f'{bloc_filtres(points)}<div class="l-carte__vue">{fixe}</div>{legende}{bloc_plan(plan, lieu) if plan else ""}'
+            f'<template class="l-carte__reperes">{centre}{"".join(bloc_repere(p) for p in points)}</template>{donnees_fond}'
+            + (f'<script type="application/json" class="l-carte__plan">{geojson}</script>' if geojson else "") + '</figure>')
 
 
 # ---------- Blocs ----------
@@ -358,8 +484,7 @@ def bloc_guide(fiche):
                       f'<div class="l-guide__texte">{paragraphes(lignes)}</div></div></div>' for titre, lignes in p["contexte"])
     ligne = "" if fiche["nom"].lower() in p["titre"].lower() else f'<p class="l-guide__ligne">Passage « {e(p["titre"])} »</p>'
     colonnes = "".join(f'<h3 class="t-h3">{e(titre)}</h3><p>{md(texte)}</p>' for titre, texte in p["colonnes"] if texte)
-    chapo = f"Tiré des guides Nootic, vérifiés le {date_fr(fiche['verifie_le'])}. Faites confirmer tarifs et services sur place."
-    return (section("escale", "L’escale", f'<div class="l-guide">{ligne}{colonnes}</div>', chapo),
+    return (section("escale", "L’escale", f'<div class="l-guide">{ligne}{colonnes}</div>'),
             section("regles", "Dans le secteur", secteur))
 
 
@@ -594,6 +719,10 @@ def construire(d, nom, fiche=None, apercu=True):
     dims = index_photos()
     photos = [p for p in fiche.get("photos", []) if p["id"] in dims]  # une photo pas encore préparée attend etl/photos.py
     points = points_carte(d, lieu, fiche, nom, proches)
+    port = lieu["type"] == "port_marina"
+    plan = plan_port(objets_plan(nom)) if port else None
+    services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []
+    documents = documents_ports().get(lieu["ext_key"], []) if port else []
     attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"])) \
         if lieu["type"] == "mouillage" else None
 
@@ -602,7 +731,8 @@ def construire(d, nom, fiche=None, apercu=True):
                         | {ic for s in fiche["services"] for ic, *_ in s["faits"] + s["contacts"]}
                         | {ic for ic, _ in fiche["a_terre"]} | {x["icone"] for x in fiche["a_voir"]}
                         | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p}
-                        | {p["icone"] for p in points} | {c[1] for c in CATEGORIES.values()})
+                        | {p["icone"] for p in points} | {c[1] for c in CATEGORIES.values()}
+                        | {s[2] for s in services} | ({"map"} if port else set()) | {GENRES_DOCUMENTS[d["genre"]][1] for d in documents})
 
     etapes, vus = [("Nootic", f"/{donnees.LANGUE}/")], set()
     for z in ancetres(d, lieu["zone_key"]):
@@ -626,7 +756,7 @@ def construire(d, nom, fiche=None, apercu=True):
 
     def rendre(apercu):
         # Avec des photos, elles ouvrent la fiche et la carte a sa section ; sans photo, la carte prend leur place.
-        figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu)
+        figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan)
         section_carte = ""
         if photos:
             section_carte = ('<section class="l-section" id="carte" aria-labelledby="t-carte"><h2 class="t-h2" id="t-carte">'
@@ -645,6 +775,8 @@ def construire(d, nom, fiche=None, apercu=True):
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
             "videos": bloc_videos(fiche.get("videos", []), apercu),
             "s_guide": escale + secteur,
+            "s_essentiel": section("essentiel", "Services du port",
+                                   services and bloc_services_port(services) + bloc_documents(documents)),
             "s_regles": section("regles", "Avant d’entrer", bloc_regles(fiche)),
             "s_mouillage": section("mouillage", "Le mouillage",
                                    (bloc_abri(fiche) if fiche.get("abri") else "") + (bloc_attributs(fiche) if fiche["attributs"] else "")),
