@@ -26,6 +26,13 @@ class Contacts(unittest.TestCase):
         p = passage("Tirant d’eau **4 m**, **VHF 16**, **+1 869 466 5021**.", "Rappel : **VHF 16**.")
         self.assertEqual([(g, n) for g, n, *_ in contacts.contacts(p)], [("vhf", ""), ("tel", "")])
 
+    def test_horaires_regroupes_par_guichet(self):
+        p = passage("Bureau : **lun–sam 8 h–13 h**, puis 14 h–17 h en haute saison ; dim. et fériés 8 h–13 h. "
+                    "Station au ponton 3, 8 h–17 h 15 tous les jours.")
+        self.assertEqual([(n, v) for g, n, v, _ in contacts.contacts(p) if g == "horaire"],
+                         [("Bureau", "lun–sam 8 h–13 h · 14 h–17 h en haute saison · dim. et fériés 8 h–13 h"),
+                          ("Station", "8 h–17 h 15 tous les jours")])
+
     def test_sans_passage(self):
         self.assertEqual(contacts.contacts(None), [])
 

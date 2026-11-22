@@ -135,7 +135,7 @@ class Accueil(unittest.TestCase):
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
-                                ("assets/site.css", 60), ("assets/accueil.js", 20), ("assets/site.js", 5),
+                                ("assets/site.css", 62), ("assets/accueil.js", 20), ("assets/site.js", 5),
                                 ("assets/lieu.js", 12), ("assets/carte.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)

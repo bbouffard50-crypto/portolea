@@ -36,9 +36,9 @@
 
     var premier = pas[0];
     var resume = section.querySelector('[data-meteo-maintenant]');
-    resume.parentNode.insertBefore(el('h3', 't-h3', 'Vers ' + heure.format(premier.t)), resume);
+    section.querySelector('[data-meteo-heure]').textContent = '· vers ' + heure.format(premier.t);
     [['Vent', ventTexte(premier)], ['Houle', houleTexte(premier)], ['Mer', metres(premier.mer)],
-      ['Air', degres(premier.air)], ['Eau', degres(p.eau)]].forEach(function (c) {
+      ['Eau', degres(p.eau)]].forEach(function (c) {
       var bloc = el('div');
       bloc.appendChild(el('dt', '', c[0]));
       bloc.appendChild(el('dd', '', c[1]));
@@ -55,7 +55,6 @@
     jours.forEach(function (k, i) {
       var liste = parJour[k];
       var details = el('details', 'l-meteo__jour');
-      if (i === 0) details.open = true;
       var titre = el('summary');
       var nom = jour.format(liste[0].t);
       titre.appendChild(el('span', 'l-meteo__date', nom.charAt(0).toUpperCase() + nom.slice(1)));

@@ -704,12 +704,14 @@ def bloc_faq(fiche):
 
 
 def bloc_contacts(liste):
-    """Lignes « En bref » : VHF et téléphones des guides, appel en un geste."""
+    """Lignes « En bref » : VHF, téléphones (appel en un geste) et horaires des guides."""
     o = []
     for genre, nom, valeur, lien in liste:
         nom = f'<span class="l-bref__nom">{e(nom)}</span>' if nom else ""
         if genre == "vhf":
             o.append(f"<div><dt>VHF</dt><dd>Canal {e(valeur)}{nom}</dd></div>")
+        elif genre == "horaire":
+            o.append(f"<div><dt>Horaires</dt><dd>{e(valeur[0].upper() + valeur[1:])}{nom}</dd></div>")
         else:
             o.append(f'<div><dt>Téléphone</dt><dd><a href="{lien}">{e(valeur)}</a>{nom}</dd></div>')
     return "".join(o)
@@ -739,14 +741,18 @@ def bloc_meteo(relatif, apercu):
         source = f'<script type="application/json" data-meteo-donnees>{(METEO / fichier).read_text(encoding="utf-8")}</script>'
     else:
         source = ""
-    return (f'<section class="l-section l-meteo" id="meteo" aria-labelledby="t-meteo" data-meteo="{e(METEO_URL)}/{e(fichier)}" hidden>'
-            '<h2 class="t-h2" id="t-meteo">Météo marine</h2><p class="l-section__chapo" data-meteo-chapo></p>'
-            '<div data-meteo-retard></div><dl class="n-attributs l-meteo__maintenant" data-meteo-maintenant></dl>'
-            '<div class="l-meteo__jours" data-meteo-jours></div>'
+    # Un cartouche sous « En bref » : les conditions du moment, les sept jours repliés (D018).
+    return (f'<section class="l-meteo" id="meteo" aria-labelledby="t-meteo" data-meteo="{e(METEO_URL)}/{e(fichier)}" hidden>'
+            '<h2 class="t-etiquette" id="t-meteo">Météo marine <span data-meteo-heure></span></h2>'
+            '<div data-meteo-retard></div><dl class="l-meteo__maintenant" data-meteo-maintenant></dl>'
+            '<p class="l-meteo__note">Au large, indicative&nbsp;: pas un bulletin officiel.</p>'
+            '<details class="l-meteo__plus"><summary>Prévision sur 7 jours</summary>'
+            '<p class="l-section__chapo" data-meteo-chapo></p><div class="l-meteo__jours" data-meteo-jours></div>'
             f'<div class="n-alerte n-alerte--attention">{icones.svg("triangle-alert")}<div>'
             '<div class="n-alerte__titre">Prévision indicative, au large</div>Modèles mondiaux de la NOAA, calculés par mailles '
             'd’environ 50&nbsp;km&nbsp;: le vent et la mer au mouillage peuvent être très différents, surtout sous le vent '
             'des îles. Ce n’est pas un bulletin officiel&nbsp;: consultez les bulletins météo marine avant de partir.</div></div>'
+            '</details>'
             f'{source}</section>')
 
 
