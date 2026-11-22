@@ -456,10 +456,16 @@ def section(cle, titre, corps, chapo=""):
             f'{chapo}{corps}</section>')
 
 
+def telephones(html):
+    """Les numéros internationaux d'un texte deviennent des liens d'appel."""
+    return contacts_guide.TEL.sub(lambda m: f'<a href="tel:+{re.sub(r"[^0-9]", "", m.group(0))}">{m.group(0)}</a>', html)
+
+
 def md(texte):
     """Texte des guides : gras et italique gardés, liens réduits à leur texte."""
     texte = e(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", texte))
     texte = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", texte)
+    texte = telephones(texte)
     return re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", texte)
 
 
@@ -715,10 +721,12 @@ def bloc_sommaire(parties):
     return f'<nav class="s-contenu l-sommaire" aria-label="Sur cette fiche"><div class="n-filtres">{liens}</div></nav>'
 
 
-def bloc_en_bref(fiche, contacts=()):
-    lignes = bloc_contacts(contacts) + "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
+def bloc_en_bref(fiche, contacts=(), services=""):
+    """Qui appeler, puis ce que le port offre (eau, carburant…), puis le reste."""
+    appels = f"<dl>{bloc_contacts(contacts)}</dl>" if contacts else ""
+    lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
     return (f'<section class="l-bref" id="bref" aria-labelledby="t-bref"><h2 class="t-etiquette" id="t-bref">En bref</h2>'
-            f'<dl>{lignes}</dl><a class="n-btn n-btn--primaire n-btn--large" href="#avis">Donner un avis</a></section>')
+            f'{appels}{services}<dl>{lignes}</dl><a class="n-btn n-btn--primaire n-btn--large" href="#avis">Donner un avis</a></section>')
 
 
 def bloc_meteo(relatif, apercu):
@@ -828,8 +836,7 @@ def construire(d, nom, fiche=None, apercu=True):
             "acces": section("acces", "Accès et formalités", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
             "mouillage": section("mouillage", nom_mouillage, (bloc_abri(fiche) if fiche.get("abri") else "")
                                  + (bloc_attributs(fiche) if fiche["attributs"] else "") + guide["mouillage"]),
-            "services": section("services", "Services", (bloc_services_port(services) if services else "")
-                                + (f'<div class="l-operateurs">{bloc_services(fiche)}</div>' if fiche["services"] else "")
+            "services": section("services", "Services", (f'<div class="l-operateurs">{bloc_services(fiche)}</div>' if fiche["services"] else "")
                                 + guide["services"]),
             "terre": section("terre", "À terre", (f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>' if fiche["a_terre"] else "")
                              + guide["terre"]),
@@ -845,7 +852,7 @@ def construire(d, nom, fiche=None, apercu=True):
         return remplir(modele, {
             "fil": bloc_fil(etapes), "etiquette": e(fiche["etiquette"]), "nom": e(fiche["nom"]),
             "zone": e(f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays),
-            "verifie_le": date_fr(fiche["verifie_le"]), "badges": badges, "resume": e(fiche["resume"]),
+            "verifie_le": date_fr(fiche["verifie_le"]), "badges": badges, "resume": telephones(e(fiche["resume"])),
             "bandeau": bloc_pictos(attributs) if attributs is not None else "",
             "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
@@ -854,7 +861,8 @@ def construire(d, nom, fiche=None, apercu=True):
             "s_proximite": section("proximite", "Mouillages et ports à proximité",
                                    (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
             "s_questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(fiche)}</div>'),
-            "en_bref": bloc_en_bref(fiche, contacts_guide.contacts(fiche.get("guide"))),
+            "en_bref": bloc_en_bref(fiche, contacts_guide.contacts(fiche.get("guide")),
+                                    bloc_services_port(services) if services else ""),
             "pub_contenu_1": bloc_pub("contenu-1", apercu), "pub_contenu_2": bloc_pub("contenu-2", apercu),
             "pub_colonne": bloc_pub("colonne", apercu),
         })

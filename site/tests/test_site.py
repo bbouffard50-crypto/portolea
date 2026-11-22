@@ -625,10 +625,12 @@ class PlanEtServices(unittest.TestCase):
         ports = [x for x in FichesAuto.ESCALES if x["type"] == "port_marina"]
         for lieu in ports:
             page = FichesAuto.page(None, lieu)
-            self.assertIn('class="l-essentiel"', page, lieu["nom"])
+            self.assertIn('class="l-essentiel"', section(page, "t-bref"), lieu["nom"])
             self.assertNotIn("Faites confirmer tarifs et services sur place", page)
         mouillage = FichesAuto.page(None, next(x for x in FichesAuto.ESCALES if x["type"] == "mouillage"))
         self.assertNotIn('class="l-essentiel"', mouillage)
+        marin = FichesAuto.page(None, next(x for x in ports if x["nom"] == "Le Marin, port de plaisance"))
+        self.assertIn('<a href="tel:+596596748383">+596 596 74 83 83</a>', section(marin, "t-mouillage"))  # dans le texte du guide
 
 
 class CorrectionsAdmin(unittest.TestCase):
