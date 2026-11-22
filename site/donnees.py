@@ -44,9 +44,9 @@ REGIONS = [
      "et ses archipels. Saint-Martin réunit deux pays sur une même île.",
      ["AI", "MF", "SX", "BL", "BQ/ile:Saba", "BQ/ile:Saint-Eustache", "KN", "AG", "MS", "GP", "DM"]),
     ("Petites Antilles du sud",
-     "Sainte-Lucie, la Barbade et Trinité-et-Tobago entourent les Grenadines, de Bequia aux Tobago Cays et à "
+     "La Martinique et ses marinas du Marin et de la Pointe du Bout ouvrent le sud. Sainte-Lucie, la Barbade et Trinité-et-Tobago entourent les Grenadines, de Bequia aux Tobago Cays et à "
      "Carriacou. Les grands chantiers de la zone sont à Chaguaramas et dans le sud de la Grenade.",
-     ["LC", "BB", "VC", "GD", "TT"]),
+     ["MQ", "LC", "BB", "VC", "GD", "TT"]),
     ("Îles ABC et Venezuela",
      "Aruba, Bonaire et Curaçao ont chacune leurs formalités ; à Bonaire, le parc marin interdit l’ancre. "
      "Les îles vénézuéliennes figurent comme repères, sans escale conseillée.",

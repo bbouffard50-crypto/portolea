@@ -24,7 +24,6 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 sys.path.insert(0, str(ICI))
-import carte_hero  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
@@ -36,7 +35,7 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 POLICES = ("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700"
            "&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap")
-SCRIPTS = ["site.js", "accueil.js", "lieu.js"]
+SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js"]
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*")]
 
@@ -105,11 +104,10 @@ def hebergeur():
 
 
 def feuille():
-    """Une seule feuille de styles : tokens, composants, site, puis l'animation générée de la carte."""
+    """Une seule feuille de styles : tokens, composants, site."""
     composants = (RACINE / "design-system/project/components/bundle.css").read_text(encoding="utf-8")
     composants = re.sub(r'^@import url\("[^"]+"\);\n', "", composants)  # les polices passent par une balise <link>
-    return "\n".join([tokens.build_css(), composants, (ICI / "assets/site.css").read_text(encoding="utf-8"),
-                      carte_hero.css_animation()])
+    return "\n".join([tokens.build_css(), composants, (ICI / "assets/site.css").read_text(encoding="utf-8")])
 
 
 def assembler():

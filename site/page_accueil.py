@@ -1,11 +1,12 @@
-"""Page d'accueil : recherche, carte animée, annuaire des destinations, îles, préparer une croisière."""
+"""Page d'accueil : carte des escales en plein écran, recherche, annuaire des destinations, îles, préparer une croisière."""
+import json
 import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
-import carte_hero  # noqa: E402
 import donnees  # noqa: E402
+from page_lieu import FONDS, POLICES_APERCU, b64  # noqa: E402
 from composants import (SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site,  # noqa: E402
                         questions_reponses, remplir, rose)
 
@@ -14,6 +15,7 @@ DESCRIPTION = ("Où mouiller aux Antilles ? {n} mouillages, ports et repères de
                "fond, abri et règles de chaque lieu. Gratuit, consultable hors ligne.")
 PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}
 SYMBOLES = ["anchor", "sailboat", "hammer", "map-pin"]  # icônes que le script de la page dessine lui-même
+FOND = "antilles"  # fond de carte de l'accueil, de Miami au Venezuela (etl/fond_carte.py antilles)
 
 
 def bloc_regions(d):
@@ -53,21 +55,34 @@ def symboles():
             + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES) + "</svg>")
 
 
+def plan(apercu):
+    """Attributs et données de la carte plein écran : fichiers du site, ou tout dans la page pour l'aperçu."""
+    if not apercu:
+        return f'data-fond="/assets/carte/{FOND}.pmtiles" data-polices="/assets/carte/polices/"', ""
+    polices = {f"{p}/0-255": b64(FONDS / "polices" / p / "0-255.pbf") for p in POLICES_APERCU}
+    return ('data-fond="#fond-accueil" data-polices="#polices-accueil"',
+            f'<script type="text/plain" id="fond-accueil">{b64(FONDS / f"{FOND}.pmtiles")}</script>'
+            f'<script type="application/json" id="polices-accueil">{json.dumps(polices)}</script>')
+
+
 def construire(d, url_exemple):
     """La page d'accueil. `url_exemple` : la fiche que montre l'encart « Exemple de fiche »."""
     modele = (ICI / "pages/accueil.html").read_text(encoding="utf-8")
-    icones.ensure_files(icones_du_modele(modele) | set(SYMBOLES) | set(PICTO.values()) | carte_hero.icones_utilisees())
+    icones.ensure_files(icones_du_modele(modele) | set(SYMBOLES) | set(PICTO.values()))
     t = donnees.totaux(d)
     iles = donnees.iles_phares(d)
-    contenu = remplir(modele, {
+    valeurs = {
         "n_lieux": t["lieux"], "n_pays": t["pays"], "n_iles": t["iles"], "date_donnees": donnees.DATE_DONNEES,
         "n_mouillages": t["mouillages"], "n_ports": t["ports"],
         "exemples": bloc_exemples(donnees.exemples(d)),
-        "carte_svg": carte_hero.svg(d["lieux"]), "carte_pastilles": carte_hero.pastilles(), "carte_fiches": carte_hero.fiches(),
         "regions": bloc_regions(d), "iles": bloc_iles(iles), "hubs": bloc_hubs(donnees.autres_hubs(d, {i["cle"] for i in iles})),
         "rose": rose({"NE", "E", "SE"}, "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."),
         "url_exemple": url_exemple,
-    })
+    }
+    sources, donnees_plan = plan(False)
+    contenu = remplir(modele, {**valeurs, "plan_sources": sources, "plan_donnees": donnees_plan})
+    sources, donnees_plan = plan(True)
+    contenu_apercu = remplir(modele, {**valeurs, "plan_sources": sources, "plan_donnees": donnees_plan})
     relatif = f"/{donnees.LANGUE}/"
     url = f"{SITE_URL}{relatif}"
     description = DESCRIPTION.format(n=t["lieux"])
@@ -81,6 +96,6 @@ def construire(d, url_exemple):
     return {
         "nom": "accueil", "chemin": f"{donnees.LANGUE}/index.html", "url": url, "relatif": relatif,
         "titre": TITRE, "titre_apercu": "Accueil Nootic", "description": description, "json_ld": json_ld(graphe),
-        "contenu": contenu, "contenu_apercu": contenu, "symboles": symboles(), "scripts": ["site.js", "accueil.js"],
+        "contenu": contenu, "contenu_apercu": contenu_apercu, "symboles": symboles(), "scripts": ["site.js", "carte.js", "accueil.js"],
         "index": True,
     }

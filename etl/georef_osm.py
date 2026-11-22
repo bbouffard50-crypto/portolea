@@ -1,7 +1,8 @@
-"""Géoréférence les escales des guides Guadeloupe et Grenadines avec OpenStreetMap.
+"""Géoréférence les escales des guides Guadeloupe, Grenadines et Martinique avec OpenStreetMap.
 
 Usage :
-  python3 etl/georef_osm.py            # télécharge (ou relit le cache) puis écrit le CSV de candidats
+  python3 etl/georef_osm.py              # Guadeloupe et Grenadines → georef-guadeloupe-grenadines.csv
+  python3 etl/georef_osm.py martinique   # Martinique → georef-martinique.csv (le premier CSV, relu à la main, reste intact)
 
 1. Extrait les escales (1re colonne en gras des tableaux) des guides.
 2. Télécharge via Overpass les objets OSM nommés utiles (ports, marinas, mouillages,
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GUIDES = ROOT / "data/raw/caraibes/guides"
 CACHE = ROOT / "data/raw/osm"
 OUT = ROOT / "data/raw/caraibes/georef-guadeloupe-grenadines.csv"
+OUT_MQ = ROOT / "data/raw/caraibes/georef-martinique.csv"
 USER_AGENT = "nootic-etl/0.1"
 ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
@@ -34,6 +36,7 @@ ENDPOINTS = [
 REGIONS = {
     "guadeloupe": (15.80, -61.85, 16.55, -60.95),
     "grenadines": (11.95, -61.85, 13.40, -61.05),
+    "martinique": (14.38, -61.26, 14.90, -60.80),
 }
 
 GP_SAINTES = (15.83, -61.68, 15.91, -61.55)
@@ -60,6 +63,45 @@ SECTIONS = {
     "Petite Martinique : juridiction grenadienne": ("grenadines", "GD", "Grenadines", "Petite Martinique", (12.51, -61.40, 12.55, -61.36)),
     "Îlots grenadiens et passage au nord de la Grenade": ("grenadines", "GD", "Grenadines", "", (12.15, -61.70, 12.55, -61.35)),
     "Bases de repli sur Saint-Vincent et la Grenade": ("grenadines", "", "", "", (11.98, -61.81, 13.40, -61.10)),
+}
+# Martinique : une seule île ; chaque section du guide devient une région du site (niveau « region »).
+MQ_ILE = (14.38, -61.26, 14.90, -60.80)
+SECTIONS.update({
+    "Ports de plaisance, avitaillement et chantiers": ("martinique", "MQ", "", "", MQ_ILE),
+    "Nord et côte Caraïbe": ("martinique", "MQ", "", "", (14.58, -61.26, 14.90, -61.05)),
+    "Baie de Fort-de-France et Trois-Îlets": ("martinique", "MQ", "", "", (14.50, -61.12, 14.66, -60.98)),
+    "Anses-d’Arlet et côte du Diamant": ("martinique", "MQ", "", "", (14.42, -61.12, 14.53, -60.98)),
+    "Côte sud : Sainte-Luce, Le Marin et Sainte-Anne": ("martinique", "MQ", "", "", (14.38, -61.00, 14.52, -60.80)),
+    "Côte Atlantique : du sud au nord": ("martinique", "MQ", "", "", (14.38, -61.05, 14.90, -60.80)),
+})
+REGION_MQ = {
+    "Nord et côte Caraïbe": "Nord Caraïbe", "Baie de Fort-de-France et Trois-Îlets": "Baie de Fort-de-France",
+    "Anses-d’Arlet et côte du Diamant": "Anses-d’Arlet et Diamant",
+    "Côte sud : Sainte-Luce, Le Marin et Sainte-Anne": "Côte sud", "Côte Atlantique : du sud au nord": "Côte Atlantique",
+}
+# Les ports sont groupés dans une section à part : leur commune les range dans une région.
+REGION_PORT_MQ = {"Le Marin": "Côte sud", "Rivière-Pilote": "Côte sud", "Fort-de-France": "Baie de Fort-de-France",
+                  "Trois-Îlets": "Baie de Fort-de-France", "Le Lamentin": "Baie de Fort-de-France",
+                  "Le Robert": "Côte Atlantique", "Le François": "Côte Atlantique"}
+# Escale -> (objet OSM, statut) quand le rapprochement par nom tombe à côté : marinas et ports nommés autrement
+# dans OSM, ou centre d'une commune au lieu de son port. Choisis parmi les objets OSM du secteur le 22/11/2026, à relire.
+CORRECTIONS_MQ = {
+    "Fort-de-France, Étang Z’Abricots": ("w931028819", "auto"),
+    "Fort-de-France, centre de carénage des Tourelles / station CAP DCML": ("n5280631330", "auto"),
+    "Trois-Îlets, marina de la Pointe du Bout": ("w929619776", "auto"),
+    "Le Robert, marina Jennifer Évasion / Four à Chaux": ("w177892754", "auto"),
+    "Le François, marina de Pointe Bateau": ("n4751071216", "auto"),
+    "Grand’Rivière": ("w480605280", "auto"),
+    "Case-Pilote": ("n6237956608", "auto"),
+    "Bourg des Trois-Îlets": ("n534448406", "a_verifier"),
+    "Anse du Bourg des Anses-d’Arlet": ("n3463638510", "auto"),
+    "Petite Anse d’Arlet": ("n3463638514", "auto"),
+    "Grande Anse des Salines": ("n3972086827", "auto"),
+    "Petite Grenade / cul-de-sac de Petite Grenade": ("n3465989357", "auto"),
+    "Îlets Oscar et Thierry / Baignoire de Joséphine": ("w42652945", "auto"),
+    "Le Vauclin, port de pêche / Pointe Faula": ("w482498283", "auto"),
+    "Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse": ("w483617672", "auto"),
+    "Sainte-Anne, Pointe Marin / Les Boucaniers / bourg": ("n2838216291", "a_verifier"),
 }
 VC_STV = ("grenadines", "VC", "", "Saint-Vincent", (13.10, -61.30, 13.40, -61.10))
 GD_GRENADE = ("grenadines", "GD", "", "Grenade", (11.98, -61.81, 12.25, -61.59))
@@ -97,7 +139,7 @@ out center tags;"""
 # Grandes îles : leur nom dans un libellé situe l'escale, son centroïde ne la place pas.
 GRANDES_ILES = {"Basse-Terre", "Grande-Terre", "Marie-Galante", "La Désirade", "Terre-de-Haut", "Terre-de-Bas",
                 "Bequia", "Mustique", "Canouan", "Mayreau", "Union Island", "Carriacou", "Petite Martinique",
-                "Saint-Vincent", "Grenade", "Guadeloupe"}
+                "Saint-Vincent", "Grenade", "Guadeloupe", "Martinique"}
 
 GENERIQUES = {"anse", "baie", "bay", "port", "plage", "beach", "bourg", "village", "marina", "ilet", "island", "pointe", "grande anse", "petite anse"}
 
@@ -130,6 +172,26 @@ def zone_for(section, escale):
     if prefixe in ILE_PAR_PREFIXE:
         ile = ILE_PAR_PREFIXE[prefixe]
     return region, pays, archipel, ile, bbox
+
+
+# Lieux du guide Martinique où il ne faut pas s'arrêter : repères, pas escales.
+REPERES_MQ = {"Rocher du Diamant", "Îlet Loup-Garou", "Baie du Trésor, Caravelle"}
+
+
+def type_mq(section, escale, osm_nature):
+    """Type d'une escale de Martinique d'après la section du guide : son titre dit si c'est un port ou un mouillage."""
+    if escale in REPERES_MQ:
+        return "poi"
+    if section == "Ports de plaisance, avitaillement et chantiers" or osm_nature.startswith("harbour="):
+        return "port_marina"
+    return "mouillage"
+
+
+def region_for(section, escale):
+    """Région du site pour une escale de Martinique, vide ailleurs."""
+    if section in REGION_MQ:
+        return REGION_MQ[section]
+    return next((r for commune, r in REGION_PORT_MQ.items() if escale.startswith(commune)), "")
 
 
 def in_bbox(lat, lon, bbox):
@@ -208,26 +270,33 @@ def overpass(query, path, region, retries=6):
     raise RuntimeError(f"Overpass indisponible pour {region}: {last}")
 
 
-def run():
+def run(martinique=False):
     escales = []
-    for f in sorted(GUIDES.glob("guadeloupe-*.md")) + sorted(GUIDES.glob("grenadines-*.md")):
+    motifs = ["martinique-*.md"] if martinique else ["guadeloupe-*.md", "grenadines-*.md"]
+    for f in [f for m in motifs for f in sorted(GUIDES.glob(m))]:
         escales += parse_guide(f.read_text(encoding="utf-8"), f.name)
-    escales += EXTRA
-    osm = {r: fetch(r)["elements"] for r in REGIONS}
+    escales += [] if martinique else EXTRA
+    osm = {r: fetch(r)["elements"] for r in ({"martinique"} if martinique else set(REGIONS) - {"martinique"})}
     rows = []
     for guide, section, escale in escales:
         region, pays, archipel, ile, bbox = zone_for(section, escale)
         cands = candidates(escale, osm[region], bbox, GRANDES_ILES | {ile})
         best = cands[0] if cands else {}
+        corrige = CORRECTIONS_MQ.get(escale) if martinique else None
+        if corrige:
+            el = next(e for e in osm[region] if f"{e['type'][0]}{e['id']}" == corrige[0])
+            lat, lon = element_point(el)
+            best = {"nom": el["tags"]["name"], "nature": nature(el["tags"]), "osm_id": corrige[0], "lat": lat, "lon": lon}
         rows.append({
             "guide": guide, "section": section, "escale": escale,
-            "pays": pays, "archipel": archipel, "ile": ile,
-            "statut": statut(cands),
+            "pays": pays, **({"region": region_for(section, escale)} if martinique else {}), "archipel": archipel, "ile": ile,
+            "statut": corrige[1] if corrige else statut(cands),
+            **({"type": type_mq(section, escale, best.get("nature", ""))} if martinique else {}),
             "osm_nom": best.get("nom", ""), "osm_nature": best.get("nature", ""),
             "osm_id": best.get("osm_id", ""), "lat": best.get("lat", ""), "lon": best.get("lon", ""),
             "autres_candidats": " | ".join(f"{c['nom']} ({c['nature']}, {c['osm_id']})" for c in cands[1:4]),
         })
-    with open(OUT, "w", encoding="utf-8", newline="") as fh:
+    with open(OUT_MQ if martinique else OUT, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -235,6 +304,7 @@ def run():
 
 
 if __name__ == "__main__":
-    rows = run()
+    mq = sys.argv[1:] == ["martinique"]
+    rows = run(mq)
     from collections import Counter
-    print(len(rows), "escales", dict(Counter(r["statut"] for r in rows)), "→", OUT.relative_to(ROOT))
+    print(len(rows), "escales", dict(Counter(r["statut"] for r in rows)), "→", (OUT_MQ if mq else OUT).relative_to(ROOT))

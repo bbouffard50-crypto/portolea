@@ -35,7 +35,7 @@ Règles :
 
 ## Home (construite : `site/`, D007)
 - En-tête : marque, langue, connexion. Ni menu ni barre basse tant que la carte, la recherche et les itinéraires n'ont pas leurs pages.
-- Ouverture : titre, recherche à suggestions et calcul d'itinéraire dans un même bloc, chiffres tirés des données, carte animée des Grenadines.
+- Ouverture : titre, recherche à suggestions et calcul d'itinéraire dans un même bloc, chiffres tirés des données, posés sur la carte plein écran des 216 escales (fond `antilles.pmtiles`, zooms 0 à 7) ; un clic sur un point ouvre sa bulle puis sa fiche.
 - Annuaire : chaque région présentée en deux phrases, puis ses destinations avec leur nombre de lieux (un lien par pays) ; liens vers les hubs du bassin.
 - Par île : les 8 îles qui comptent le plus de mouillages, liens vers leurs hubs de type, puis les autres hubs.
 - « Préparer une croisière aux Antilles » : saison, zones à éviter, formalités par pays, redevances, monnaies. Réponses chiffrées et datées, tirées des guides.

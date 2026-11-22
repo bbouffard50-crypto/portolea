@@ -52,7 +52,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-pied__bas { display: grid; gap: var(--espace-1); margin-top: var(--espace-5); padding-top: var(--espace-4); border-top: 1px solid var(--trait); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 
 /* ---------- Accueil : ouverture ---------- */
-.h-hero { padding-block: var(--espace-5) var(--espace-7); }
+.h-hero { position: relative; padding-bottom: var(--espace-6); }
 .h-hero__grille { display: grid; gap: var(--espace-6); }
 .h-hero__texte { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; }
 .h-titre { display: flex; flex-direction: column; gap: var(--espace-2); }
@@ -101,11 +101,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .h-chiffres dt { font-size: 14px; line-height: 18px; color: var(--encre-douce); }
 .h-date { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 
-/* Carte animée */
-.h-carte { position: relative; display: flex; flex-direction: column; gap: var(--espace-2); width: 100%; max-width: 480px; margin: 0; min-width: 0; }
-.h-carte__cadre { overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
-.h-carte__vue { position: relative; aspect-ratio: 5 / 6; max-width: 100%; background: var(--haut-fond); }
-.h-carte__vue > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Carte des escales en plein écran : la recherche flotte dessus (en dessous sur téléphone) */
+.h-plan { position: relative; height: 56svh; min-height: 320px; background: var(--haut-fond); }
+.h-plan__vue { position: absolute; inset: 0; }
+.h-hero__grille { position: relative; z-index: 3; pointer-events: none; }
+.h-hero__texte { margin-top: calc(-1 * var(--espace-6)); padding: var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); pointer-events: auto; }
+
+/* Dessin des cartes fixes des fiches */
 .c-grille line { stroke: var(--large); stroke-width: 1; opacity: 0.16; }
 .c-grille text, .c-echelle text { font: 500 9px var(--font-texte); font-variant-numeric: tabular-nums; fill: var(--encre-douce); }
 .c-echelle path { fill: none; stroke: var(--encre-douce); stroke-width: 1; }
@@ -114,35 +116,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c-point { stroke: var(--surface); stroke-width: 1; }
 .c-point--mouillage { fill: var(--large); }
 .c-point--port { fill: var(--encre); }
-.h-route { fill: none; stroke: var(--large); stroke-linejoin: round; }
-.h-route--prevue { stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.6; }
-.h-route--faite { stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .c-picto { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .c-marque__fond { fill: var(--large); stroke: var(--surface); stroke-width: 2; }
 .c-marque--port .c-marque__fond { fill: var(--encre); }
 .c-marque--regle .c-marque__fond { fill: var(--surface); stroke: var(--reglement); }
 .c-marque--regle .c-picto { stroke: var(--reglement); }
-.h-escale__anneau { fill: none; stroke: var(--large); stroke-width: 2; opacity: 0; }
-.h-bateau__disque { fill: var(--surface); stroke: var(--large); stroke-width: 2; }
-.h-bateau .c-picto { stroke: var(--large); }
-.h-etapes { position: absolute; inset: 12px 64px auto 12px; display: grid; justify-items: start; }
-.n-scope .h-etape {
-  grid-area: 1 / 1; padding: 8px 12px; border-radius: var(--rayon-pilule); background: var(--surface); box-shadow: var(--ombre-1);
-  font-size: 14px; line-height: 20px; opacity: 0;
-}
-.h-etape b { font-weight: 600; margin-right: 4px; }
-.h-fiches { position: relative; display: grid; margin-top: -12px; padding: var(--espace-2) var(--espace-4) var(--espace-3); border-radius: var(--rayon-l) var(--rayon-l) 0 0; background: var(--surface); box-shadow: var(--ombre-2); }
-.h-fiches::before { content: ""; width: 36px; height: 4px; margin: 0 auto var(--espace-2); border-radius: var(--rayon-pilule); background: var(--trait-fort); }
-.h-fiche { grid-area: 2 / 1; grid-template-columns: auto minmax(0, 1fr); opacity: 0; }
-.h-fiche .n-lieu__nom, .h-fiche .n-lieu__zone { display: block; }
-.h-carte__bouton { position: absolute; top: 8px; right: 8px; z-index: 2; }
-.h-carte__bouton span { display: none; }
-.h-carte__bouton[data-etat="lecture"] .h-carte__pause,
-.h-carte__bouton[data-etat="pause"] .h-carte__lecture,
-.h-carte__bouton[data-etat="fin"] .h-carte__rejouer { display: grid; }
-.h-carte__legende { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
-.h-carte.est-en-pause *, .h-carte.hors-champ * { animation-play-state: paused !important; }
-.h-carte.sans-animation * { animation: none !important; }
 
 /* ---------- Accueil : annuaire ---------- */
 .h-regions { display: grid; gap: var(--espace-5); }
@@ -442,11 +420,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .s-entete__inscription { display: inline-flex; margin-left: var(--espace-2); }
   .s-section { padding-block: var(--espace-8); }
   .s-section--serree { padding-top: 0; }
-  .h-hero { padding-block: var(--espace-7) var(--espace-8); }
-  .h-hero__grille { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--espace-8); }
-  .h-hero__texte { gap: var(--espace-5); max-width: 600px; }
-  .h-titre__accroche { font-size: 56px; line-height: 60px; }
-  .h-carte { width: clamp(300px, calc((100svh - 300px) * 0.8333), 440px); }
+  .h-hero { display: grid; min-height: min(calc(100svh - 64px), 900px); padding: 0; }
+  .h-plan { position: absolute; inset: 0; height: auto; }
+  .h-hero__grille { align-content: start; padding-block: var(--espace-6); }
+  .h-hero__texte { gap: var(--espace-5); max-width: 500px; margin-top: 0; }
+  .h-titre__accroche { font-size: 48px; line-height: 52px; }
   .h-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .h-iles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espace-4); }
   .h-apercu__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--espace-8); align-items: start; }

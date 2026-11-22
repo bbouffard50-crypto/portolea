@@ -1,4 +1,7 @@
 <section class="h-hero" aria-labelledby="titre">
+  <div class="h-plan" {{plan_sources}} role="region" aria-label="Carte des escales des Antilles : choisissez un point pour ouvrir sa fiche">
+    <div class="h-plan__vue"></div>{{plan_donnees}}
+  </div>
   <div class="s-contenu h-hero__grille">
     <div class="h-hero__texte">
       <h1 class="h-titre" id="titre">
@@ -45,14 +48,6 @@
       <p class="h-date">Données du {{date_donnees}}</p>
     </div>
 
-    <figure class="h-carte">
-      <div class="h-carte__cadre" role="img" aria-label="Carte des Grenadines. Un itinéraire relie Bequia à Carriacou en trois étapes. À chaque escale, la carte affiche le résumé de sa fiche.">
-        <div class="h-carte__vue">{{carte_svg}}<div class="h-etapes" aria-hidden="true">{{carte_pastilles}}</div></div>
-        <div class="h-fiches" aria-hidden="true">{{carte_fiches}}</div>
-      </div>
-      <button class="n-btn n-btn--icone n-btn--flottant h-carte__bouton" type="button" id="animation" hidden><span class="h-carte__pause">{{icone:pause}}</span><span class="h-carte__lecture">{{icone:play}}</span><span class="h-carte__rejouer">{{icone:rotate-ccw}}</span></button>
-      <figcaption class="h-carte__legende">Les Grenadines, de Bequia à Carriacou. Tracé d’illustration, pas une route de navigation. Fond de carte © <a href="/fr/credits/">OpenStreetMap</a>.</figcaption>
-    </figure>
   </div>
 </section>
 

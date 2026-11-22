@@ -652,6 +652,6 @@ def construire(d, nom, fiche=None, apercu=True):
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": fiche["description"],
         "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True) if apercu else None,
-        "symboles": "", "scripts": ["site.js", "lieu.js"], "index": False,
+        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
     }

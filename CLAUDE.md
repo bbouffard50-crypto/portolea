@@ -61,4 +61,5 @@ Zone pilote : **Antilles / Caraïbes** (de Miami au Venezuela, Guadeloupe et Gre
 ## 12. Données disponibles
 - `data/raw/caraibes/points-gps.csv` : 649 points (WGS 84) de Miami au Venezuela — hors Guadeloupe et Grenadines (pas encore géoréférencées).
 - `data/raw/caraibes/guides/*.md` : guides détaillés par zone (fonds, abri, tarifs, services, réglementation), vérifiés au 20/11/2026.
+- `data/raw/caraibes/guides/martinique-1-ports-mouillages.md` : guide Martinique (sans coordonnées ; placées via OSM dans `georef-martinique.csv`).
 - `data/raw/caraibes/_provenance/provenance.csv` : source de chaque coordonnée (usage interne + page Crédits uniquement).

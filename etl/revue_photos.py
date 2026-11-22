@@ -1,10 +1,10 @@
 """Validation des photos candidates des fiches automatiques (D009 : rien n'est publié sans l'accord du fondateur).
 
 Usage : python3 etl/revue_photos.py page             écrit data/review/photos-revue.html (vignettes intégrées, numérotées)
-        python3 etl/revue_photos.py valider 3 17 42  garde toutes les candidates sauf ces numéros, et les écrit dans
+        python3 etl/revue_photos.py valider 3 17 42  garde toutes les candidates sauf ces numéros, et les ajoute à
                                                      site/contenu/photos-escales.json ; lancer ensuite etl/photos.py
-Les numéros suivent l'ordre des fiches puis des photos de data/review/photos-candidats.json : ils ne changent pas
-tant que ce fichier ne change pas.
+Seules les escales qui n'ont pas encore de photos validées sont proposées : une validation passée n'est jamais
+rejouée. Les numéros suivent l'ordre des fiches puis des photos : ils ne changent pas tant que ces fichiers ne changent pas.
 """
 import base64
 import html
@@ -25,8 +25,11 @@ VALIDEES = RACINE / "site/contenu/photos-escales.json"
 def numerotees():
     """[(numéro, clé du lieu, escale, photo)] dans l'ordre des fiches."""
     tout = json.loads(CANDIDATS.read_text(encoding="utf-8"))
+    deja = json.loads(VALIDEES.read_text(encoding="utf-8")) if VALIDEES.exists() else {}
     res = []
     for cle, escale in sorted(tout.items(), key=lambda x: x[1]["fiche"]):
+        if cle in deja:
+            continue
         for photo in escale["photos"]:
             res.append((len(res) + 1, cle, escale, photo))
     return res
@@ -61,7 +64,7 @@ def page():
 
 
 def valider(ecartees):
-    res = {}
+    res = json.loads(VALIDEES.read_text(encoding="utf-8")) if VALIDEES.exists() else {}
     for numero, cle, escale, photo in numerotees():
         if numero in ecartees:
             continue

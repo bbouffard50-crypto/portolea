@@ -1,4 +1,4 @@
-/* Nootic — accueil : onglets, recherche, itinéraire, animation de la carte. Sans dépendance ; site.js d'abord. */
+/* Nootic — accueil : onglets, recherche, itinéraire, carte des escales. site.js et carte.js d'abord. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
@@ -189,16 +189,17 @@
     };
   }
 
+  // L'aperçu ne contient que l'accueil : il dit que la fiche existe plutôt que « page à construire ».
+  function ouvrir(x) {
+    if (apercu) dire('Fiche « ' + x.n + ' » trouvée : elle s’ouvre sur le site complet, cet aperçu ne contient que l’accueil.');
+    else aller(x.u);
+  }
+
   // ---------- Chercher un lieu ----------
   var q = document.getElementById('q');
   var formulaire = page.querySelector('.h-recherche');
   if (q && formulaire) {
     var aUneFiche = function (x) { return x.f === 1; };
-    // L'aperçu ne contient que l'accueil : il dit que la fiche existe plutôt que « page à construire ».
-    var ouvrir = function (x) {
-      if (apercu) window.nootic.dire('Fiche « ' + x.n + ' » trouvée : elle s’ouvre sur le site complet, cet aperçu ne contient que l’accueil.');
-      else aller(x.u);
-    };
     suggestions(q, { filtre: aUneFiche, surChoix: ouvrir });
     // Pas encore de page de résultats : « Chercher » ouvre la fiche la mieux classée.
     formulaire.addEventListener('submit', function (e) {
@@ -274,36 +275,65 @@
     });
   }
 
-  // ---------- Animation de la carte : pause, reprise, rejouer ----------
-  var carte = page.querySelector('.h-carte');
-  var bouton = carte && carte.querySelector('.h-carte__bouton');
-  var bateau = carte && carte.querySelector('.h-bateau');
-  var LIBELLES = { lecture: 'Mettre l’animation en pause', pause: 'Reprendre l’animation', fin: 'Rejouer l’animation' };
-  if (bouton && bateau && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    var etat = 'lecture';
-    var montrer = function () {
-      bouton.setAttribute('data-etat', etat);
-      bouton.setAttribute('aria-label', LIBELLES[etat]);
-      carte.classList.toggle('est-en-pause', etat === 'pause');
-    };
-    bouton.hidden = false;
-    montrer();
-    bateau.addEventListener('animationend', function () { etat = 'fin'; montrer(); });
-    bouton.addEventListener('click', function () {
-      if (etat === 'fin') {
-        carte.classList.add('sans-animation');
-        void carte.offsetWidth; // relance les animations depuis le début
-        carte.classList.remove('sans-animation');
-        etat = 'lecture';
-      } else {
-        etat = etat === 'lecture' ? 'pause' : 'lecture';
-      }
-      montrer();
+  // ---------- Carte des escales, en plein écran sous la recherche (carte.js) ----------
+  var plan = page.querySelector('.h-plan[data-fond]');
+  var outils = window.nootic.carte;
+  function nomCourt(nom) { return nom.split(/ \/ | : |, /)[0]; }
+  function bulle(x) {
+    var boite = creer('div', 'l-repere__bulle');
+    boite.appendChild(creer('p', 'l-repere__type', x.s));
+    boite.appendChild(creer('p', 'l-repere__nom', x.n));
+    var lien = creer('a', 'n-btn n-btn--secondaire', 'Ouvrir la fiche');
+    lien.href = x.u;
+    lien.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ouvrir(x); });
+    boite.appendChild(lien);
+    return boite;
+  }
+  function ouvrirPlan(archive) {
+    outils.protocoles(archive, outils.polices(plan.getAttribute('data-polices')));
+    var escales = index.filter(function (x) { return x.f === 1 && place(x); });
+    var points = { type: 'FeatureCollection', features: escales.map(function (x, i) {
+      return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [x.lo, x.la] }, properties: { n: nomCourt(x.n), t: x.t } };
+    }) };
+    var lo = escales.map(function (x) { return x.lo; }), la = escales.map(function (x) { return x.la; });
+    // Sur grand écran, la recherche couvre la gauche de la carte : les escales se cadrent à sa droite.
+    var large = window.matchMedia('(min-width: 900px)').matches;
+    var carte;
+    try {
+      carte = new maplibregl.Map({
+        container: plan.querySelector('.h-plan__vue'), style: outils.style(plan), locale: outils.TEXTES, attributionControl: { compact: true },
+        bounds: [[Math.min.apply(null, lo), Math.min.apply(null, la)], [Math.max.apply(null, lo), Math.max.apply(null, la)]],
+        fitBoundsOptions: { padding: large ? { top: 48, bottom: 48, left: 560, right: 72 } : { top: 24, bottom: 56, left: 24, right: 56 } },
+        maxBounds: [[-92, 4], [-52, 32]], minZoom: 3, maxZoom: 10,
+        cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false
+      });
+    } catch (erreur) { return; }  // pas de WebGL : le fond uni reste
+    carte.touchZoomRotate.disableRotation();
+    carte.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    carte.on('style.load', function () {
+      var calcule = getComputedStyle(plan);
+      var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
+      carte.addSource('escales', { type: 'geojson', data: points });
+      carte.addLayer({ id: 'escales', type: 'circle', source: 'escales', paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 3.5, 8, 7],
+        'circle-color': ['match', ['get', 't'], 'port', c('encre'), c('large')],
+        'circle-stroke-color': c('surface'), 'circle-stroke-width': 1.5 } });
+      carte.addLayer({ id: 'noms', type: 'symbol', source: 'escales', minzoom: 7, layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
+        'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true },
+        paint: { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
     });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (vues) {
-        carte.classList.toggle('hors-champ', !vues[0].isIntersecting);
-      }, { threshold: 0.4 }).observe(carte); // l'histoire commence quand la carte est assez visible
-    }
+    carte.on('click', 'escales', function (e) {
+      var x = escales[e.features[0].id];
+      new maplibregl.Popup({ offset: 12, maxWidth: '260px' }).setLngLat([x.lo, x.la]).setDOMContent(bulle(x)).addTo(carte);
+    });
+    carte.on('mouseenter', 'escales', function () { carte.getCanvas().style.cursor = 'pointer'; });
+    carte.on('mouseleave', 'escales', function () { carte.getCanvas().style.cursor = ''; });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { carte.setStyle(outils.style(plan)); });
+  }
+  if (plan && outils) {
+    Promise.all([outils.bibliotheques(), outils.fond(plan.getAttribute('data-fond')), charger()])
+      .then(function (r) { ouvrirPlan(r[1]); })
+      .catch(function () {});  // réseau ou bibliothèque indisponible : le fond uni reste
   }
 })();

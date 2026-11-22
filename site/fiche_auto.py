@@ -90,7 +90,7 @@ def passages():
         for (numero, spots), (ligne, section, h2) in zip(par_fiche.items(), lignes):
             for spot in spots:
                 res[f"caraibes-gps/{numero}/{spot}"] = passage(ligne, section, h2)
-    for chemin in sorted(GUIDES.glob("g*.md")):
+    for chemin in sorted(GUIDES.glob("[gm]*.md")):  # Guadeloupe, Grenadines, Martinique
         h2 = None
         for s in lire_guide(chemin):
             h2 = s if s["niveau"] == 2 or h2 is None else h2
@@ -106,7 +106,7 @@ def archives():
     repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
     groupes = set(repartition.values())
     autres = {c.stem: page_lieu.emprise_fond(c.stem) for c in sorted(FONDS.glob("*.pmtiles"))
-              if c.stem not in groupes and c.stat().st_size >= 127}
+              if c.stem not in groupes and c.stem != "antilles" and c.stat().st_size >= 127}  # antilles : fond de l'accueil, trop peu détaillé
     return {k: v for k, v in repartition.items() if (FONDS / f"{v}.pmtiles").exists()}, autres
 
 
@@ -154,8 +154,21 @@ def resume(nom, genre, ou, p):
     return texte + "."
 
 
+def nom_affiche(d, lieu):
+    """Le nom court de l'escale, ou son libellé jusqu'au premier « / » quand une autre escale du pays porte le même
+    nom court : « Fort-de-France, Étang Z’Abricots » plutôt que trois fiches « Fort-de-France »."""
+    court = donnees.nom_court(lieu["nom"])
+    pays = d["par_cle"][lieu["zone_key"]]["pays"]
+    homonymes = [x for x in d["lieux"] if x["type"] in TYPES and x["lat"] is not None
+                 and d["par_cle"][x["zone_key"]]["pays"] == pays and donnees.nom_court(x["nom"]) == court]
+    if len(homonymes) < 2:
+        return court
+    precis = lieu["nom"].split(" / ")[0]
+    return precis if precis != court else lieu["nom"]  # « Baie-Mahault / port du bourg » : le « / » sépare déjà les deux
+
+
 def construire(d, lieu, voisins, photos):
-    nom = donnees.nom_court(lieu["nom"])
+    nom = nom_affiche(d, lieu)
     zone = d["par_cle"][lieu["zone_key"]]
     pays = donnees.imp.PAYS[zone["pays"]]
     ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'

@@ -25,6 +25,7 @@ CSV_POINTS = RAW / "points-gps.csv"
 CSV_PROVENANCE = RAW / "_provenance/provenance.csv"
 CSV_ZONES = RAW / "zones-points.csv"
 CSV_GEOREF = RAW / "georef-guadeloupe-grenadines.csv"
+CSV_GEOREF_MQ = RAW / "georef-martinique.csv"  # etl/georef_osm.py martinique
 DATASET = "caraibes-gps"
 DATASET_GUIDES = "guides-gp-vc-gd"
 
@@ -48,7 +49,7 @@ PAYS = {
     "BL": "Saint-Barthélemy", "BQ": "Pays-Bas caribéens", "BS": "Bahamas", "CU": "Cuba",
     "CW": "Curaçao", "DM": "Dominique", "DO": "République dominicaine", "GD": "Grenade", "GP": "Guadeloupe",
     "HT": "Haïti", "JM": "Jamaïque", "KN": "Saint-Kitts-et-Nevis", "KY": "Îles Caïmans",
-    "LC": "Sainte-Lucie", "MF": "Saint-Martin", "MS": "Montserrat", "PR": "Porto Rico",
+    "LC": "Sainte-Lucie", "MF": "Saint-Martin", "MQ": "Martinique", "MS": "Montserrat", "PR": "Porto Rico",
     "SX": "Sint Maarten", "TC": "Turks-et-Caïcos", "TT": "Trinité-et-Tobago",
     "UM": "Îles mineures éloignées des États-Unis", "US": "États-Unis",
     "VC": "Saint-Vincent-et-les-Grenadines", "VE": "Venezuela",
@@ -162,7 +163,7 @@ def build_georef_records(rows):
         records.append({
             "ext_key": ext_key,
             "zone_key": chain[-1]["ext_key"],
-            "type": georef_type(row["escale"], row["osm_nature"]),
+            "type": row.get("type") or georef_type(row["escale"], row["osm_nature"]),  # Martinique : type tiré du guide
             "sous_type": row["osm_nature"] or None,
             "nom": row["escale"],
             "lat": lat,
@@ -182,7 +183,7 @@ def read_csv(path):
 
 def load():
     z1, r1 = build_records(read_csv(CSV_POINTS), read_csv(CSV_PROVENANCE), read_csv(CSV_ZONES))
-    z2, r2 = build_georef_records(read_csv(CSV_GEOREF))
+    z2, r2 = build_georef_records(read_csv(CSV_GEOREF) + (read_csv(CSV_GEOREF_MQ) if CSV_GEOREF_MQ.exists() else []))
     zones = {z["ext_key"]: z for z in z1 + z2}  # dict : ordre d'insertion conservé, parents d'abord
     return list(zones.values()), r1 + r2
 

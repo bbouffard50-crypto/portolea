@@ -16,7 +16,6 @@ from unittest import mock
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 import build  # noqa: E402
-import carte_hero  # noqa: E402
 import composants  # noqa: E402
 import donnees  # noqa: E402
 import page_accueil  # noqa: E402
@@ -137,35 +136,9 @@ class Accueil(unittest.TestCase):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
                                 ("assets/site.css", 60), ("assets/accueil.js", 20), ("assets/site.js", 5),
-                                ("assets/lieu.js", 12)):
+                                ("assets/lieu.js", 12), ("assets/carte.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
-
-
-class Carte(unittest.TestCase):
-    def test_itineraire_reste_en_mer(self):
-        self.assertEqual(carte_hero.obstacles(carte_hero.iles()), [])
-
-    def test_un_troncon_a_terre_est_detecte(self):
-        a_travers_bequia = [(13.008, -61.245), (13.008, -61.200)]
-        self.assertTrue(carte_hero.obstacles(carte_hero.iles(), a_travers_bequia))
-
-    def test_itineraire_dans_le_cadre(self):
-        for point in carte_hero.ROUTE:
-            x, y = carte_hero.xy(point[0], point[1])
-            self.assertTrue(0 < x < carte_hero.LARGEUR and 0 < y < carte_hero.HAUTEUR)
-
-    def test_chronologie_croissante(self):
-        passages, arrivees, departs = carte_hero.chronologie()
-        instants = [p[0] for p in passages]
-        self.assertEqual(instants, sorted(instants))
-        self.assertEqual(passages[-1][3], 1.0)
-        self.assertEqual(len(arrivees), len(carte_hero.ESCALES))
-        self.assertEqual(len(departs), len(carte_hero.etapes()))
-
-    def test_une_fiche_par_escale(self):
-        self.assertEqual(PAGE.count('class="h-fiche '), len(carte_hero.ESCALES))
-        self.assertEqual(PAGE.count('class="h-etape '), len(carte_hero.etapes()) + 2)  # départ, étapes, bilan
 
 
 def graphe(page):
@@ -366,13 +339,21 @@ class CarteInteractive(unittest.TestCase):
         self.assertEqual(sorted(polices), sorted(f"{p}/0-255" for p in page_lieu.POLICES_APERCU))
 
     def test_bibliotheques_figees_et_verifiees(self):
-        script = FICHIERS["assets/lieu.js"]
+        script = FICHIERS["assets/carte.js"]  # partagé par la fiche et l'accueil
         for version in ("maplibre-gl@5.24.0", "pmtiles@4.5.0", "@protomaps/basemaps@5.7.2"):
             self.assertRegex(script, re.escape(version) + r"/dist/[\w.-]+', 'sha256-[A-Za-z0-9+/]{43}=")
 
+    def test_carte_de_l_accueil(self):
+        self.assertIn('data-fond="/assets/carte/antilles.pmtiles"', PAGE)
+        self.assertIn('<script src="/assets/carte.js" defer></script>', PAGE)
+        apercu = FICHIERS["apercu/accueil.html"]
+        archive = re.search(r'<script type="text/plain" id="fond-accueil">([^<]+)</script>', apercu).group(1)
+        self.assertTrue(base64.b64decode(archive).startswith(b"PMTiles"))
+
     def test_styles_de_carte_sans_feuille_exterieure(self):
         # L'aperçu refuse les feuilles de style extérieures : sans ces règles, les repères quittent leur place au zoom.
-        self.assertNotIn(".css", FICHIERS["assets/lieu.js"])
+        for nom in ("lieu.js", "carte.js", "accueil.js"):
+            self.assertNotIn(".css", FICHIERS[f"assets/{nom}"])
         css = re.sub(r"\s+", " ", FICHIERS["assets/site.css"])
         self.assertIn(".maplibregl-canvas, .maplibregl-marker, .maplibregl-popup, .maplibregl-boxzoom { position: absolute; top: 0; left: 0; }", css)
         for element in ("ctrl-top-right", "ctrl-zoom-in", "ctrl-attrib-button", "popup-tip", "cooperative-gesture-screen", "pseudo-fullscreen"):
@@ -453,6 +434,9 @@ class Robots(unittest.TestCase):
         guadeloupe = FICHIERS["fr/guadeloupe/index.html"]
         self.assertIn("avec leur fiche", guadeloupe)
         self.assertIn('href="/fr/guadeloupe/basse-terre/deshaies-baie-et-quai-du-bourg/"', guadeloupe)
+        martinique = FICHIERS["fr/martinique/index.html"]
+        self.assertIn("Côte sud", martinique)
+        self.assertIn("avec leur fiche", martinique)
 
     def test_fichiers_de_l_hebergeur(self):
         self.assertEqual(FICHIERS["_redirects"], "/ /fr/ 302\n")
@@ -537,7 +521,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 216)
+        self.assertEqual(len(self.ESCALES), 271)  # dont 55 en Martinique
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

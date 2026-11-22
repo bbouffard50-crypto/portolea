@@ -27,7 +27,9 @@ REPARTITION = RACINE / "site/contenu/fonds.json"  # {lieu : archive} des escales
 SOURCE = "https://build.protomaps.com/{date}.pmtiles"
 USER_AGENT = "nootic-etl/0.1"
 # Emprise (ouest, sud, est, nord) et zooms. Carriacou : de Large Island à Union Island, Petite Martinique et PSV inclus.
-ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 15)}}
+ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 15)},
+         # Carte de l'accueil, de Miami au Venezuela : zoom 7 au plus (2,6 Mo ; le zoom 8 en ajoute 3,2).
+         "antilles": {"emprise": (-86.0, 9.0, -58.5, 28.0), "zooms": (0, 7)}}
 # Escales : les zooms 8 à 12 couvrent tout le groupe et ses abords, les zooms 13 à 15 seulement MARGE autour de chaque escale.
 MARGE = 0.06  # degrés, environ 3,5 milles
 ABORDS = 0.25  # degrés autour du groupe, pour dézoomer
@@ -80,7 +82,9 @@ def groupes():
     d = donnees.charger()
     repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
     # Une archive de groupe ne couvre que ses escales ; une archive de zone (ZONES) couvre tout son intérieur.
-    couvertes = [emprise_archive(p) for p in SORTIE.glob("*.pmtiles") if p.stem not in set(repartition.values())]
+    # Le fond de l'accueil (antilles, zoom 7 au plus) couvre tout sans détail : il ne compte pas.
+    couvertes = [emprise_archive(p) for p in SORTIE.glob("*.pmtiles") if p.stem not in set(repartition.values())
+                 and ZONES.get(p.stem, {}).get("zooms", (0, 15))[1] >= ZOOM_PROCHE]
 
     def couverte(l):
         return l["ext_key"] in repartition or any(
