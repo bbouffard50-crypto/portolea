@@ -1,0 +1,71 @@
+{
+ "_note": "St Croix : guide 02 (St Croix : Christiansted, Green Cay, Frederiksted, Buck Island Reef) et connaissances générales pour l’histoire. À revérifier : dates des événements, statut du permis de Buck Island.",
+ "nom_article": "St Croix",
+ "accroche": "La plus grande des Îles Vierges américaines, à une soixantaine de kilomètres au sud de St Thomas : deux ports danois, Christiansted et Frederiksted, et le monument national de Buck Island Reef.",
+ "description": [
+  "St Croix est la plus grande des Îles Vierges américaines. Elle se tient à l’écart, au sud de St Thomas et de St John, et ne ressemble pas à ses voisines : plus plate et plus sèche, avec des champs, d’anciens moulins à canne en pierre et des collines boisées au nord-ouest.",
+  "Deux villes, deux ambiances. Christiansted, au nord, est un port historique de la colonie danoise : ses passes dans le récif demandent de l’attention, et l’ancre comme le quai dépendent du DPNR. Green Cay se trouve dans ce secteur. Frederiksted, à l’ouest, est exposé à la houle d’ouest. Un fort danois garde chaque ville.",
+  "Au nord de l’île, Buck Island Reef est un monument national. L’ancre n’y est possible que dans la zone ouest désignée, et il ne faut pas en conclure que la nuit y est autorisée. Aucun service sur place. À terre, les courses se font en ville, avec une voiture ; eau, carburant et pièces passent par les installations de l’île, à confirmer avant d’arriver."
+ ],
+ "histoire": [
+  [
+   "1493",
+   "Christophe Colomb aborde à Salt River Bay, sur la côte nord, et nomme l’île Santa Cruz."
+  ],
+  [
+   "1733",
+   "Le Danemark achète l’île à la France. Les Danois y fondent Christiansted et le fort Christiansvaern ; l’île se couvre de plantations de canne à sucre."
+  ],
+  [
+   "1772",
+   "Le jeune Alexander Hamilton, qui a grandi à Christiansted, quitte l’île pour l’Amérique du Nord."
+  ],
+  [
+   "1848",
+   "Le 3 juillet, devant le fort Frederik de Frederiksted, le gouverneur proclame la liberté des esclaves, après une révolte menée sur l’île."
+  ],
+  [
+   "1878",
+   "Le 1er octobre, des ouvriers agricoles se révoltent contre leurs conditions de travail : plantations et une partie de Frederiksted brûlent (la « Fireburn »)."
+  ],
+  [
+   "1961",
+   "Buck Island Reef est classé monument national."
+  ]
+ ],
+ "arriver": [
+  [
+   "Christiansted",
+   "Ancre selon le DPNR ou quai, avec des passes dans le récif. Green Cay Marina se trouve dans ce secteur."
+  ],
+  [
+   "Frederiksted",
+   "Exposé à la houle d’ouest : vérifiez la mer avant de vous y arrêter."
+  ],
+  [
+   "Buck Island Reef",
+   "Ancre uniquement dans la zone ouest désignée. Selon la page actuelle du parc, aucun permis n’est exigé pour le moment, mais n’en concluez pas que la nuit est autorisée. Aucun service."
+  ],
+  [
+   "Services",
+   "Eau, carburant et pièces par les installations de St Croix, sur confirmation. Courses et voiture en ville."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Emancipation Day",
+   "texte": "Jour férié le 3 juillet, en mémoire de la fin de l’esclavage en 1848 ; cérémonies à Frederiksted."
+  },
+  {
+   "mois": [
+    12,
+    1
+   ],
+   "nom": "Crucian Christmas Festival",
+   "texte": "Des semaines de musique et de défilés, jusqu’à la parade des Rois mages le 6 janvier."
+  }
+ ]
+}

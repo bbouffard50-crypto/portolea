@@ -1,0 +1,150 @@
+{
+ "_note": "République dominicaine. Guide 02 (section République dominicaine et satellites, vérifié 20/11/2026) pour « arriver ». Histoire de mémoire (1496, 1697, 1844, 1916-1924, 1930-1961, 1990). Événements à revérifier : Altagracia (21/01), Carnaval (février), Festival del Merengue (fin juillet), Semaine sainte.",
+ "nom_article": "la République dominicaine",
+ "accroche": "Les deux tiers est d’Hispaniola : Luperón en abri de vase, marinas à Puerto Plata, Samaná et La Romana, despacho obligatoire entre ports habilités, et des baleines à Samaná en hiver.",
+ "langues": "Espagnol",
+ "monnaie": "Peso dominicain (DOP)",
+ "pratique": [
+  [
+   "Conduite",
+   "À droite"
+  ],
+  [
+   "Électricité",
+   "110 V, 60 Hz ; 220 V aux pontons des marinas"
+  ]
+ ],
+ "description": [
+  "La République dominicaine occupe les deux tiers est de l’île d’Hispaniola. Le pays est montagneux au centre : le Pico Duarte est le plus haut sommet des Antilles. Au nord, la côte fait face à l’Atlantique ; elle se prolonge à l’est par la péninsule de Samaná, puis par les plages de l’est, avant de border la mer des Caraïbes tout le long du sud.",
+  "Pour un équipage, le pays est mieux équipé que ses voisins de l’ouest. Sur la côte nord, Luperón est un bassin intérieur à fond de vase, réputé abri naturel, et Ocean World, près de Puerto Plata, est une marina d’entrée. La baie de Samaná, abritée par sa péninsule, accueille la marina de Puerto Bahía. Plus à l’est et au sud, Cap Cana, Casa de Campo à La Romana, Boca Chica avec Zar Par et Santo Domingo se succèdent. Chaque changement de port habilité passe par un despacho délivré par l’Armada.",
+  "Le sud-ouest et les îles lointaines sont d’une autre nature. Las Salinas, la baie d’Ocoa, Barahona, Beata et Alto Velo sont des sites isolés, sans poste de nuit ni dédouanement confirmé, que l’on ne confond pas avec un port habilité. À l’est, Catalina et Saona se visitent comme des haltes de parc, là où c’est indiqué.",
+  "À terre, la zone coloniale de Santo Domingo, les excursions de Samaná (baleines en saison, mangroves et parc de Los Haitises), El Morro près de Monte Cristi, Altos de Chavón à La Romana et les plages de l’est sont les visites les plus demandées."
+ ],
+ "histoire": [
+  [
+   "Avant 1492",
+   "Les Taïnos peuplent l’île, qu’ils nomment Ayiti ou Quisqueya."
+  ],
+  [
+   "1492",
+   "Christophe Colomb atteint l’île en décembre, lors de son premier voyage, et la baptise La Española."
+  ],
+  [
+   "1496",
+   "Bartolomé Colomb fonde Santo Domingo, la plus ancienne ville européenne durable des Amériques."
+  ],
+  [
+   "1844",
+   "Le 27 février, les Dominicains proclament leur indépendance et mettent fin à l’occupation haïtienne."
+  ],
+  [
+   "1916–1924",
+   "Les États-Unis occupent le pays."
+  ],
+  [
+   "1930–1961",
+   "Rafael Trujillo dirige le pays en dictateur, jusqu’à son assassinat le 30 mai 1961."
+  ],
+  [
+   "1990",
+   "La zone coloniale de Santo Domingo est inscrite au patrimoine mondial de l’Unesco."
+  ]
+ ],
+ "arriver": [
+  [
+   "Despacho",
+   "Il faut un despacho pour changer de port habilité ou quitter le pays. Passez par l’Armada, même pour une étape intermédiaire que vous voulez faire figurer au trajet. L’office de tourisme indique un despacho intérieur sans frais officiels. Noonsite cite 3 000 DOP par bateau et 500 DOP par personne pour deux postes de clearance, soit environ 48 et 8 USD à 62 DOP pour 1 USD, hors autres frais : montants à confirmer, avec reçus."
+  ],
+  [
+   "Marinas d’entrée",
+   "Ocean World (Puerto Plata), Puerto Bahía (Samaná) et Casa de Campo (La Romana), de 100 à 350 places environ, tirant d’eau jusqu’à 4 m : appel de la Comandancia de Puerto (Armada) et de la marina sur le canal VHF 16, tous les jours de 8 h à 18 h. Inspection par l’Armada, douane, immigration et brigade antidrogue. Manzanillo est un port habilité sur instruction ; Monte Cristi ne remplace pas le guichet d’immigration."
+  ],
+  [
+   "Luperón",
+   "Ancre dans la vase ou bouée dans le secteur dédié ; VHF 68 pour l’information locale. Le chenal d’entrée, étroit et sinueux entre récifs et mangrove, se prend de jour. Bassin intérieur de 3 à 6 m, fond de vase. Un échouement dans la vase a été signalé le 25 juillet 2026, et une bouée à 90 EUR par mois relevée en septembre 2026 (prix privé, à confirmer). Ne suivez pas un bateau local sans contrôler votre sonde et votre route."
+  ],
+  [
+   "Samaná et parcs",
+   "Vaste baie, fonds de 4 à 12 m, abritée des vents du nord et de l’est par la péninsule. À Cayo Levantado et dans Los Haitises, demandez les conditions du parc, de l’accès et de la nuit, et ne gênez pas les navettes. Catalina, Bayahíbe et Saona : halte autorisée seulement là où c’est indiqué, sur le sable hors du corail, jamais de nuit sur une bouée de plongeurs."
+  ],
+  [
+   "Carburant et chantiers",
+   "Gasoil et essence à Ocean World, Puerto Bahía et Casa de Campo ; travelift de 80 t à Ocean World et de 120 t à Casa de Campo. À Cap Cana et à Zar Par, demandez dimensions, créneau et services avant d’arriver ; pas de portique garanti à Luperón."
+  ]
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre.",
+   "risque": true
+  },
+  {
+   "mois": [
+    1,
+    2,
+    3
+   ],
+   "nom": "Baleines à bosse",
+   "texte": "Excursions pour les voir dans la baie de Samaná, surtout de janvier à mars."
+  }
+ ],
+ "evenements": [
+  {
+   "mois": [
+    1
+   ],
+   "nom": "Fête de la Vierge de l’Altagracia",
+   "texte": "Le 21 janvier, grand pèlerinage à Higüey, dans l’est du pays, en l’honneur de la patronne de la République dominicaine."
+  },
+  {
+   "mois": [
+    2
+   ],
+   "nom": "Carnaval",
+   "texte": "Défilés de masques dans tout le pays en février. Le 27 février est la fête nationale de l’indépendance."
+  },
+  {
+   "mois": [
+    3,
+    4
+   ],
+   "nom": "Semaine sainte",
+   "texte": "Les Dominicains partent en vacances : plages, marinas et routes très fréquentées, certains commerces ferment."
+  },
+  {
+   "mois": [
+    7,
+    8
+   ],
+   "nom": "Festival del Merengue",
+   "texte": "Concerts de merengue sur le Malecón de Santo Domingo, fin juillet et début août."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "chiffres": [
+  [
+   "Part d’Hispaniola",
+   "environ les deux tiers de l’île, à l’est"
+  ],
+  [
+   "Despacho",
+   "obligatoire à chaque changement de port habilité"
+  ],
+  [
+   "Marinas citées",
+   "Ocean World (≈ 100 places), Puerto Bahía (≈ 100), Casa de Campo (≈ 350)"
+  ],
+  [
+   "Parcs et réserves cités",
+   "Los Haitises, Catalina et Saona, Beata, Alto Velo"
+  ]
+ ]
+}

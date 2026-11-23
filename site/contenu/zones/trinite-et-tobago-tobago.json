@@ -1,0 +1,52 @@
+{
+ "_note": "Tobago. Sources : guide 04 (Charlotteville, Scarborough, Store Bay, côtes nord et est), histoire générale. À revérifier : dates du Tobago Heritage Festival, réserve forestière de 1776.",
+ "nom_article": "Tobago",
+ "accroche": "Une île verte et plus calme que Trinidad : récifs de Buccoo, forêt protégée depuis 1776, deux ports d’entrée et un permis pour passer d’une baie à l’autre.",
+ "arriver": [
+  [
+   "Ports d’entrée",
+   "Charlotteville au nord, Scarborough au sud. À Scarborough, l’autorité du port répond sur le canal 16 du lundi au vendredi, de 8 h à 16 h ; l’immigration et la douane sont à l’aéroport de Crown Point et au terminal de Scarborough. Pour les baies hors du port de clearance, demandez l’autorisation et le permis de bay hopping : n’entrez pas dans une baie que le permis ne couvre pas."
+  ],
+  [
+   "Mouillages",
+   "Charlotteville (Man O’War Bay) : sable et vase, entre 7,6 et 15,2 m annoncés selon l’emplacement ; laissez libre la pêche à la senne. Store Bay : 5 à 8 m annoncés, houle de nord en hiver, et elle ne remplace pas le port de clearance sans instruction des autorités. Côte nord (Castara, Englishman’s Bay, Parlatuvier, Bloody Bay) : exposée à la houle océanique selon l’anse, aucune bouée de nuit vérifiée, débarquement dans le ressac."
+  ],
+  [
+   "Récifs et côte est",
+   "Autour de Buccoo, on ne prend que les bouées du parc et selon ses règles. À Speyside, Little Tobago et Goat Island, courants, récifs et accès d’excursion : pas de bouée de nuit vérifiée, ne coupez pas entre les récifs par mer ouverte."
+  ],
+  [
+   "Services",
+   "Pas de quai carburant : essence et gazole en jerricans aux stations de Crown Point ou de Scarborough. Pas de branchement d’eau ; sur demande, de l’eau au quai commercial de Scarborough. Aucun chantier : le chantier est à Chaguaramas. Sécurisez l’annexe au quai désigné."
+  ]
+ ],
+ "description": [
+  "Tobago est une petite île allongée, couverte d’une crête boisée, la Main Ridge, qui descend vers des plages et des récifs. Elle est bien plus calme que Trinidad et vit surtout du tourisme. Elle est située au sud de la zone habituelle des cyclones, mais l’ouragan Flora l’a frappée en 1963.",
+  "Au sud-ouest, Scarborough, la capitale, est un port de clearance. Tout près, Store Bay offre un mouillage face aux récifs de Buccoo et au Nylon Pool, un bassin de sable blanc en eau peu profonde. Au nord, Charlotteville est l’autre port d’entrée, avec Man O’War Bay ; la côte nord, de Castara à Bloody Bay, alterne anses et falaises, exposées à la houle. À Speyside, au nord-est, les îlots de Little Tobago et de Goat Island abritent des oiseaux marins et se visitent avec un opérateur local.",
+  "Pour passer d’une baie à l’autre, il faut une autorisation et un permis de bay hopping. Il n’y a ni quai carburant ni chantier sur l’île : le plein se fait en jerricans, et les travaux se font à Chaguaramas. À terre, on marche dans la forêt de la Main Ridge, l’une des plus anciennes réserves forestières protégées au monde, créée en 1776."
+ ],
+ "histoire": [
+  [
+   "XVIIe siècle",
+   "Britanniques, Néerlandais, Français et Courlandais (Lettons actuels) se disputent Tobago, qui change souvent de mains."
+  ],
+  [
+   "1776",
+   "Création de la réserve forestière de la Main Ridge, l’une des plus anciennes forêts protégées du monde."
+  ],
+  [
+   "1963",
+   "L’ouragan Flora ravage Tobago le 30 septembre."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    7,
+    8
+   ],
+   "nom": "Tobago Heritage Festival",
+   "texte": "Danses, contes et cuisine traditionnels dans les villages de Tobago, de la mi-juillet au début d’août."
+  }
+ ]
+}

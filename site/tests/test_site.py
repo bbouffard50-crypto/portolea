@@ -88,6 +88,22 @@ class Accueil(unittest.TestCase):
             self.assertIn(f"<dd>{t[cle]}</dd>", PAGE)
         self.assertIn(f"{t['lieux']} mouillages, ports et repères", PAGE)
 
+    def test_barre_de_recherche_sobre_sous_le_h1(self):
+        # À la Google Maps : un seul champ, une loupe, un bouton itinéraire ; le H1 reste dans la barre, le reste sous la carte.
+        hero = re.search(r'<section class="h-hero".*?</section>', PAGE, re.S).group(0)
+        self.assertEqual(len(re.findall(r'<input ', hero)), 3)  # recherche, départ, arrivée
+        self.assertEqual(hero.count('type="search"'), 1)
+        self.assertIn('<button class="h-outil__btn" type="submit" aria-label="Chercher">', hero)
+        self.assertIn('id="btn-route" aria-expanded="false" aria-controls="panneau-route"', hero)
+        self.assertIn('<div class="h-panneau" id="panneau-route" hidden>', hero)
+        self.assertRegex(hero, r'<h1 class="h-titre" id="titre">Guide nautique des Antilles&nbsp;: <span[^>]*>où mouiller ce soir&nbsp;\?</span></h1>')
+        self.assertNotIn("h-onglet", PAGE)
+        intro = re.search(r'<section class="h-intro".*?</section>', PAGE, re.S).group(0)
+        for classe in ("h-chapo", "h-chiffres", "h-exemples", "h-date"):
+            self.assertIn(f'class="{classe}"', intro.replace('class="t-lead h-chapo"', 'class="h-chapo"'))
+        for nom in ("bookmark", "x", "coins", "anchor", "sailboat"):  # dessinés par accueil.js dans la mini-fiche
+            self.assertIn(f'<symbol id="i-{nom}"', PAGE)
+
     def test_hubs_a_partir_de_trois_lieux(self):
         iles = donnees.iles_phares(D)
         for h in donnees.autres_hubs(D, set()) + [t["hub"] for i in iles for t in i["types"] if t["hub"]]:
@@ -135,8 +151,8 @@ class Accueil(unittest.TestCase):
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
-                                ("assets/site.css", 62), ("assets/accueil.js", 20), ("assets/site.js", 5),
-                                ("assets/lieu.js", 12), ("assets/carte.js", 6)):
+                                ("assets/site.css", 68), ("assets/accueil.js", 26), ("assets/site.js", 5),
+                                ("assets/lieu.js", 12), ("assets/carte.js", 6), ("assets/zone.js", 5)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
 
@@ -501,6 +517,31 @@ class Recherche(unittest.TestCase):
         self.assertEqual(len(zones), len(set(zones)))
         self.assertTrue(any("la" in i for i in index))
 
+    def test_mini_fiche_des_zones(self):
+        # La carte de l'accueil montre, au survol d'une zone : drapeau, pavillon, mouillages, ports, monnaie, langues.
+        index = json.loads(FICHIERS["assets/recherche.json"])
+        zones = {i["u"]: i for i in index if i["t"] == "zone" and "ce" in i}
+        self.assertGreaterEqual(len(zones), 100)
+        drapeaux = {f.stem for f in (Path(build.__file__).parent / "assets/drapeaux").glob("*.png")}
+        for z in zones.values():
+            self.assertNotIn("la", z)  # une zone n'est jamais une étape d'itinéraire
+            self.assertEqual(len(z["ce"]), 2)
+            self.assertIn(z["nv"], ("pays", "region", "archipel", "ile"))
+            self.assertIn(z["p"], drapeaux)
+            self.assertGreater(z["m"] + z["po"], 0)
+            self.assertTrue(z["mo"] and len(z["mo"]) <= 45, z["mo"])
+            self.assertTrue(set(z["lg"]) <= {"EN", "FR", "ES", "NL"} and set(z["lg"]) <= drapeaux, z)
+        dominique = zones["/fr/dominique/"]
+        self.assertEqual((dominique["p"], dominique.get("cp"), dominique["lg"], dominique["mo"], dominique["nv"]),
+                         ("DM", None, ["EN"], "Dollar EC (XCD)", "ile"))  # l'île partage la page du pays
+        self.assertEqual(zones["/fr/anguilla/"]["cp"], "GB")  # territoire britannique : Red Ensign
+        self.assertEqual(zones["/fr/pays-bas-caribeens/bonaire/"]["p"], "NL")  # pas de drapeau propre
+        self.assertEqual(zones["/fr/bahamas/"]["nv"], "pays")
+        self.assertNotIn("cp", zones["/fr/bahamas/"])  # pays indépendant : son drapeau est le pavillon
+        self.assertEqual(zones["/fr/saint-barthelemy/"]["cp"], "FR")
+        self.assertEqual(zones["/fr/guadeloupe/"]["lg"], ["FR"])  # Wikidata ne donne aucune langue : le texte rédigé
+        self.assertEqual(zones["/fr/porto-rico/"]["lg"], ["EN", "ES"])
+
     def test_recherche_ne_propose_que_des_fiches_existantes(self):
         index = json.loads(FICHIERS["assets/recherche.json"])
         fiches = [i["u"] for i in index if i.get("f")]
@@ -521,7 +562,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 281)  # dont 56 en Martinique
+        self.assertEqual(len(self.ESCALES), 284)  # dont 56 en Martinique
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -671,3 +712,67 @@ class Meteo(unittest.TestCase):
                 (Path(dossier) / "grenade/carriacou/tyrrel-bay.json").write_text('{"pas":[]}', encoding="utf-8")
                 self.assertIn('<script type="application/json" data-meteo-donnees>{"pas":[]}</script>',
                               page_lieu.bloc_meteo(URL_FICHE, True))
+
+
+class PagesDePays(unittest.TestCase):
+    """Pages de pays et d'îles (D019) : drapeau et faits sous le titre, escales, arrivée, saison, découverte, identité."""
+
+    @classmethod
+    def setUpClass(cls):
+        import page_zone
+        cls.pz = page_zone
+        pages = {p["relatif"]: p for p in page_zone.construire(D, set(D["chemins_lieux"].values()))}
+        cls.dominique, cls.grenade, cls.floride = pages["/fr/dominique/"], pages[D["chemins"]["GD"]], pages[D["chemins"]["US"]]
+        cls.guadeloupe = pages[D["chemins"]["GP"]]
+
+    def test_dominique_dans_l_ordre_d_un_equipage(self):
+        c = self.dominique["contenu"]
+        self.assertIn('<img class="z-drapeau" src="/assets/drapeaux/DM.png"', c)
+        self.assertIn("<dt>Pavillon de courtoisie</dt>", c)
+        ordre = [c.index(f'id="{x}"') for x in ("escales", "arriver", "saison", "decouvrir", "histoire", "identite")]
+        self.assertEqual(ordre, sorted(ordre))
+        self.assertLess(c.index('class="z-puces"'), c.index('class="l-sommaire"'))
+        self.assertIn("<dt>Capitale</dt><dd>Roseau</dd>", c)
+        self.assertEqual(self.dominique["scripts"][-2:], ["carte.js", "zone.js"])
+        points = json.loads(re.search(r"<script type=\"application/json\" data-points>(.*?)</script>", c).group(1))
+        self.assertIn("Prince Rupert Bay", {p["n"] for p in points})
+        self.assertTrue(all(p["u"].startswith("/fr/dominique/") for p in points))
+
+    def test_territoire_pavillon_de_l_etat(self):
+        self.assertIn('<img class="z-drapeau" src="/assets/drapeaux/FR.png"', self.guadeloupe["contenu"])
+        self.assertIn("Drapeau français", self.guadeloupe["contenu"])
+
+    def test_pays_sans_texte_redige(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as vide, mock.patch.object(self.pz, "CONTENU", Path(vide)):
+            pages = self.pz.construire(D, set(D["chemins_lieux"].values()))
+        c = next(p for p in pages if p["relatif"] == D["chemins"]["GD"])["contenu"]
+        self.assertIn("Petite Martinique n’est pas un port d’entrée", c)  # formalités de l'accueil
+        self.assertIn('id="identite"', c)
+        self.assertNotIn('id="histoire"', c)
+        self.assertNotIn('id="saison"', c)
+
+    def test_ile_reprend_le_pays_sans_doublon(self):
+        bequia = next(p for p in self.pz.construire(D, set()) if p["relatif"] == "/fr/saint-vincent-et-les-grenadines/bequia/")["contenu"]
+        self.assertEqual(bequia.count(">Régate de Pâques à Bequia</th>"), 1)
+        self.assertIn(">Saison cyclonique</th>", bequia)  # saison du pays
+        self.assertIn("<dt>Langues</dt>", bequia)
+
+    def test_floride_sans_les_chiffres_des_etats_unis(self):
+        self.assertNotIn("<dt>Habitants</dt>", self.floride["contenu"])
+        self.assertNotIn("hawaïen", self.floride["contenu"].lower())
+
+    def test_textes_rediges_au_bon_format(self):
+        pays = {D["chemins"][z["ext_key"]] for z in D["zones"] if z["niveau"] == "pays"}
+        chemins = {r.strip("/").split("/", 1)[1].replace("/", "-"): r for r in set(D["chemins"].values()) if r.count("/") > 2}
+        for f in sorted(self.pz.CONTENU.glob("*.json")):
+            self.assertIn(f.stem, chemins, f"{f.name} : aucune page à ce chemin")
+            self.assertEqual(self.pz.valider(json.loads(f.read_text(encoding="utf-8")), chemins[f.stem] in pays), [], f.name)
+
+    def test_saison(self):
+        html = self.pz.bloc_saison({"saisons": [{"mois": [6, 7, 8, 9, 10, 11], "nom": "Cyclones", "texte": "Risque.", "risque": True}],
+                                    "evenements": [{"mois": [11, 12, 1], "nom": "Baleines", "texte": "Saison."}]})
+        self.assertEqual(html.count('class=z-on'), 9)
+        self.assertIn("<tr class=z-risque><th scope=\"row\">Cyclones</th>", html)
+        self.assertIn('<span class="z-quand">nov.–janv.</span>', html)
+        self.assertEqual(self.pz.quand([7]), "juillet")

@@ -1,4 +1,4 @@
-/* Nootic — accueil : onglets, recherche, itinéraire, carte des escales. site.js et carte.js d'abord. */
+/* Nootic — accueil : recherche, itinéraire, carte des escales et mini-fiche des zones. site.js et carte.js d'abord. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
@@ -26,26 +26,17 @@
     return s;
   }
 
-  // ---------- Onglets ----------
-  var onglets = [].slice.call(page.querySelectorAll('.h-onglet'));
-  function choisir(onglet, focus) {
-    onglets.forEach(function (o) {
-      var actif = o === onglet;
-      o.setAttribute('aria-selected', String(actif));
-      o.tabIndex = actif ? 0 : -1;
-      document.getElementById(o.getAttribute('aria-controls')).hidden = !actif;
+  // ---------- Itinéraire : le bouton de la barre ouvre et ferme le panneau ----------
+  var btnRoute = document.getElementById('btn-route');
+  var panneauRoute = document.getElementById('panneau-route');
+  if (btnRoute && panneauRoute) {
+    btnRoute.addEventListener('click', function () {
+      var ouvert = panneauRoute.hidden;
+      panneauRoute.hidden = !ouvert;
+      btnRoute.setAttribute('aria-expanded', String(ouvert));
+      if (ouvert) document.getElementById('depart').focus();
     });
-    if (focus) onglet.focus();
   }
-  onglets.forEach(function (o, i) {
-    o.addEventListener('click', function () { choisir(o); });
-    o.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      choisir(onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length], true);
-    });
-  });
-  if (onglets.length) choisir(onglets[0]);
 
   // ---------- Index de recherche (chargé à la première saisie) ----------
   var index = null;
@@ -278,6 +269,8 @@
   // ---------- Carte des escales, en plein écran sous la recherche (carte.js) ----------
   var plan = page.querySelector('.h-plan[data-fond]');
   var outils = window.nootic.carte;
+  var COUCHES_ZONES = ['zones-pays', 'zones-iles'];
+  var LANGUES = { EN: 'Anglais', FR: 'Français', ES: 'Espagnol', NL: 'Néerlandais' };
   function nomCourt(nom) { return nom.split(/ \/ | : |, /)[0]; }
   function bulle(x) {
     var boite = creer('div', 'l-repere__bulle');
@@ -289,21 +282,117 @@
     boite.appendChild(lien);
     return boite;
   }
+
+  // Le compte n'existe pas encore (D005) : la page ne porte jamais data-utilisateur, le bouton invite donc à se connecter.
+  function connecte() { return page.hasAttribute('data-utilisateur'); }
+  function enregistres() {
+    try { return JSON.parse(localStorage.getItem('nootic.enregistres')) || []; } catch (e) { return []; }
+  }
+  function drapeau(code, alt, hauteur) {
+    if (apercu) return creer('span', 'h-fiche__ou', alt);  // l'aperçu est un fichier seul : pas d'images du site
+    var img = creer('img', 'z-drapeau');
+    img.src = '/assets/drapeaux/' + code + '.png';
+    img.alt = alt;
+    img.height = hauteur;
+    return img;
+  }
+  // La mini-fiche d'une zone : drapeau et pavillon, nom, mouillages et ports, monnaie, langues, « Enregistrer ».
+  function ficheZone(z) {
+    var boite = creer('div', 'h-fiche');
+    var pays = z.s.indexOf(' · ') > 0 ? z.s.split(' · ')[1] : z.n;
+    boite.setAttribute('role', 'group');
+    boite.setAttribute('aria-label', z.n);
+    var fermer = creer('button', 'h-fiche__fermer');
+    fermer.type = 'button';
+    fermer.setAttribute('aria-label', 'Fermer');
+    fermer.appendChild(icone('x'));
+    boite.appendChild(fermer);
+    var tete = creer('div', 'h-fiche__tete');
+    var drapeaux = creer('span', 'h-fiche__drapeaux');
+    drapeaux.appendChild(drapeau(z.p, 'Drapeau : ' + pays, 20));
+    if (z.cp) drapeaux.appendChild(drapeau(z.cp, 'Pavillon de courtoisie', 12));
+    tete.appendChild(drapeaux);
+    var titre = creer('div');
+    var nom = creer('p', 'h-fiche__nom');
+    var lien = creer('a', null, z.n);
+    lien.href = z.u;
+    nom.appendChild(lien);
+    titre.appendChild(nom);
+    titre.appendChild(creer('p', 'h-fiche__ou', z.s));
+    tete.appendChild(titre);
+    boite.appendChild(tete);
+    var faits = creer('ul', 'h-fiche__faits');
+    [['anchor', z.m && pluriel(z.m, 'mouillage', 'mouillages')], ['sailboat', z.po && pluriel(z.po, 'port', 'ports')], ['coins', z.mo]].forEach(function (f) {
+      if (!f[1]) return;
+      var li = creer('li');
+      li.appendChild(icone(f[0]));
+      li.appendChild(creer('span', null, f[1]));
+      faits.appendChild(li);
+    });
+    if (z.lg && z.lg.length) {
+      var li = creer('li');
+      var langues = creer('span', 'h-fiche__langues');
+      langues.setAttribute('aria-label', 'Langues : ' + z.lg.map(function (c) { return LANGUES[c]; }).join(', '));
+      z.lg.forEach(function (c) { langues.appendChild(drapeau(c, LANGUES[c], 12)); });
+      li.appendChild(langues);
+      faits.appendChild(li);
+    }
+    boite.appendChild(faits);
+    var actions = creer('div', 'h-fiche__actions');
+    var garder = creer('button', 'n-btn n-btn--secondaire h-fiche__enregistrer');
+    garder.type = 'button';
+    garder.setAttribute('aria-pressed', String(connecte() && enregistres().indexOf(z.u) >= 0));
+    garder.appendChild(icone('bookmark'));
+    garder.appendChild(creer('span', null, garder.getAttribute('aria-pressed') === 'true' ? 'Enregistrée' : 'Enregistrer'));
+    actions.appendChild(garder);
+    var voir = creer('a', 'n-btn n-btn--discret', 'Voir la page');
+    voir.href = z.u;
+    actions.appendChild(voir);
+    boite.appendChild(actions);
+    var invite = creer('p', 'h-fiche__invite');
+    invite.hidden = true;
+    invite.appendChild(document.createTextNode('Pour garder cette destination, '));
+    var connexion = creer('a', null, 'connectez-vous');
+    connexion.href = '/fr/compte/connexion/';
+    invite.appendChild(connexion);
+    invite.appendChild(document.createTextNode(' ou '));
+    var inscription = creer('a', null, 'créez un compte');
+    inscription.href = '/fr/compte/inscription/';
+    invite.appendChild(inscription);
+    invite.appendChild(document.createTextNode('.'));
+    boite.appendChild(invite);
+    garder.addEventListener('click', function () {
+      if (!connecte()) { invite.hidden = false; connexion.focus(); return; }
+      // Compte connecté : l'enregistrement local attend l'API du compte (D005).
+      var liste = enregistres().filter(function (u) { return u !== z.u; });
+      var actif = garder.getAttribute('aria-pressed') !== 'true';
+      if (actif) liste.push(z.u);
+      try { localStorage.setItem('nootic.enregistres', JSON.stringify(liste)); } catch (e) { /* stockage refusé */ }
+      garder.setAttribute('aria-pressed', String(actif));
+      garder.lastChild.textContent = actif ? 'Enregistrée' : 'Enregistrer';
+    });
+    return boite;
+  }
+
   function ouvrirPlan(archive) {
     outils.protocoles(archive, outils.polices(plan.getAttribute('data-polices')));
     var escales = index.filter(function (x) { return x.f === 1 && place(x); });
+    var zones = index.filter(function (x) { return x.t === 'zone' && x.ce; });
     var points = { type: 'FeatureCollection', features: escales.map(function (x, i) {
       return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [x.lo, x.la] }, properties: { n: nomCourt(x.n), t: x.t } };
     }) };
+    var pointsZones = { type: 'FeatureCollection', features: zones.map(function (z, i) {
+      return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [z.ce[1], z.ce[0]] }, properties: { n: z.n, nv: z.nv } };
+    }) };
     var lo = escales.map(function (x) { return x.lo; }), la = escales.map(function (x) { return x.la; });
-    // Sur grand écran, la recherche couvre la gauche de la carte : les escales se cadrent à sa droite.
+    // Sur grand écran, la barre de recherche couvre le haut de la carte : les escales se cadrent dessous.
     var large = window.matchMedia('(min-width: 900px)').matches;
     var carte;
     try {
       carte = new maplibregl.Map({
         container: plan.querySelector('.h-plan__vue'), style: outils.style(plan), locale: outils.TEXTES, attributionControl: { compact: true },
         bounds: [[Math.min.apply(null, lo), Math.min.apply(null, la)], [Math.max.apply(null, lo), Math.max.apply(null, la)]],
-        fitBoundsOptions: { padding: large ? { top: 48, bottom: 48, left: 560, right: 72 } : { top: 24, bottom: 56, left: 24, right: 56 } },
+        fitBoundsOptions: { padding: large ? { top: 150, bottom: 48, left: 48, right: 72 } : { top: 24, bottom: 56, left: 24, right: 56 } },
         maxBounds: [[-92, 4], [-52, 32]], minZoom: 3, maxZoom: 10,
         cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false
       });
@@ -313,23 +402,92 @@
     carte.on('style.load', function () {
       var calcule = getComputedStyle(plan);
       var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
+      var halo = { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 };
       carte.addSource('escales', { type: 'geojson', data: points });
+      carte.addSource('zones', { type: 'geojson', data: pointsZones });
       carte.addLayer({ id: 'escales', type: 'circle', source: 'escales', paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 3.5, 8, 7],
         'circle-color': ['match', ['get', 't'], 'port', c('encre'), c('large')],
         'circle-stroke-color': c('surface'), 'circle-stroke-width': 1.5 } });
       carte.addLayer({ id: 'noms', type: 'symbol', source: 'escales', minzoom: 7, layout: {
         'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
-        'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true },
-        paint: { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
+        'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true }, paint: halo });
+      // Noms des zones, posés en dernier : ils l'emportent sur les étiquettes du fond. Pays de loin, îles de près.
+      // Le fond ne nomme plus les pays que Nootic nomme déjà (le continent garde les siens).
+      var nomsPays = ['literal', zones.filter(function (z) { return z.nv === 'pays'; }).map(function (z) { return z.n; })];
+      if (carte.getLayer('places_country')) {
+        carte.setFilter('places_country', ['all', ['==', ['get', 'kind'], 'country'],
+          ['!', ['any', ['in', ['get', 'name'], nomsPays], ['in', ['coalesce', ['get', 'name:fr'], ''], nomsPays]]]]);
+      }
+      carte.addLayer({ id: 'zones-pays', type: 'symbol', source: 'zones', filter: ['==', ['get', 'nv'], 'pays'], maxzoom: 6.5, layout: {
+        'text-field': ['upcase', ['get', 'n']], 'text-font': ['Noto Sans Medium'], 'text-letter-spacing': 0.12, 'text-padding': 6,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10.5, 6, 13] },
+        paint: { 'text-color': c('encre-douce'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
+      carte.addLayer({ id: 'zones-iles', type: 'symbol', source: 'zones', filter: ['!=', ['get', 'nv'], 'pays'], minzoom: 5.5, layout: {
+        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-padding': 4,
+        'text-size': ['interpolate', ['linear'], ['zoom'], 5.5, 12, 9, 15] }, paint: halo });
     });
     carte.on('click', 'escales', function (e) {
+      if (zoneSous(e.point)) return;  // le nom d'une zone recouvre le point : c'est la zone qu'on a touchée
       var x = escales[e.features[0].id];
       new maplibregl.Popup({ offset: 12, maxWidth: '260px' }).setLngLat([x.lo, x.la]).setDOMContent(bulle(x)).addTo(carte);
     });
     carte.on('mouseenter', 'escales', function () { carte.getCanvas().style.cursor = 'pointer'; });
     carte.on('mouseleave', 'escales', function () { carte.getCanvas().style.cursor = ''; });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { carte.setStyle(outils.style(plan)); });
+
+    // Mini-fiche au survol du nom d'une zone ; au toucher, elle reste jusqu'à « Fermer » ou un toucher ailleurs.
+    var fiche = null, zoneFiche = null, epinglee = false, survol = false, minuterie = null;
+    function cacher() {
+      clearTimeout(minuterie);
+      if (fiche) plan.removeChild(fiche);
+      fiche = null; zoneFiche = null; epinglee = false;
+    }
+    function bientotCacher() {
+      clearTimeout(minuterie);
+      if (!epinglee) minuterie = setTimeout(cacher, 250);
+    }
+    function montrer(z, point, epingler) {
+      clearTimeout(minuterie);
+      if (zoneFiche !== z) {
+        cacher();
+        fiche = ficheZone(z);
+        zoneFiche = z;
+        fiche.addEventListener('mouseenter', function () { clearTimeout(minuterie); });
+        fiche.addEventListener('mouseleave', bientotCacher);
+        fiche.querySelector('.h-fiche__fermer').addEventListener('click', cacher);
+        plan.appendChild(fiche);
+        // Près du pointeur, dans la carte ; de l'autre côté quand elle déborderait.
+        var x = point.x + 14, y = point.y + 14;
+        if (x + fiche.offsetWidth > plan.clientWidth - 8) x = Math.max(8, point.x - fiche.offsetWidth - 14);
+        if (y + fiche.offsetHeight > plan.clientHeight - 8) y = Math.max(8, point.y - fiche.offsetHeight - 14);
+        fiche.style.left = x + 'px';
+        fiche.style.top = y + 'px';
+      }
+      epinglee = epinglee || epingler;
+    }
+    function zoneSous(point) {
+      var f = carte.queryRenderedFeatures(point, { layers: COUCHES_ZONES })[0];
+      return f ? zones[f.id] : null;
+    }
+    carte.on('mousemove', function (e) {
+      var z = zoneSous(e.point);
+      if (z) {
+        survol = true;
+        carte.getCanvas().style.cursor = 'pointer';
+        if (!epinglee) montrer(z, e.point, false);
+      } else if (survol) {
+        survol = false;
+        if (!carte.queryRenderedFeatures(e.point, { layers: ['escales'] }).length) carte.getCanvas().style.cursor = '';
+        bientotCacher();
+      }
+    });
+    carte.on('click', function (e) {
+      var z = zoneSous(e.point);
+      if (z) montrer(z, e.point, true);
+      else if (fiche) cacher();
+    });
+    carte.on('movestart', function () { if (!epinglee) cacher(); });
   }
   if (plan && outils) {
     Promise.all([outils.bibliotheques(), outils.fond(plan.getAttribute('data-fond')), charger()])

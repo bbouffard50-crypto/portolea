@@ -1,0 +1,162 @@
+{
+ "_note": "Cuba. Guide 02 (section Cuba, vérifié 20/11/2026) pour « arriver » ; histoire et événements de mémoire, à revérifier (dates des événements, distance Key West–La Havane).",
+ "nom_article": "Cuba",
+ "accroche": "La plus grande île des Antilles, bordée d’archipels de cayos : peu de marinas d’entrée, appel des Guardafronteras à 12 milles, carburant et services à confirmer avant chaque étape.",
+ "langues": "Espagnol",
+ "monnaie": "Peso cubain (CUP) ; USD ou EUR en espèces pour le carburant",
+ "pratique": [
+  [
+   "Conduite",
+   "À droite"
+  ],
+  [
+   "Électricité",
+   "110 V et 220 V, 60 Hz"
+  ]
+ ],
+ "description": [
+  "Cuba est la plus grande île des Antilles. Longue et étroite, elle ferme l’entrée du golfe du Mexique : le détroit de Floride la borde au nord, la mer des Caraïbes au sud. La Havane est la capitale, et la Sierra Maestra, à l’est, porte le point culminant du pays. Autour de la grande île s’étendent des archipels de cayos, bas, sableux, couverts de mangrove et bordés de récifs : Sabana-Camagüey au nord, Colorados au nord-ouest, Canarreos et l’Isla de la Juventud au sud-ouest, Jardines de la Reina au sud.",
+  "Pour un équipage, Cuba demande de la préparation. On entre par un port d’entrée désigné, comme la Marina Hemingway, à l’ouest de La Havane, ou la Marina Gaviota, à Varadero. D’autres marinas existent sur les côtes sud et est, à Cienfuegos, à Casilda près de Trinidad, à Cayo Largo ou à Santiago de Cuba, mais leur ouverture et leurs stocks sont à confirmer. Dans les archipels, on ne retient que les zones expressément approuvées, et chaque déplacement se règle avec la Guarda Frontera.",
+  "En novembre 2026, les autorités françaises déconseillent les déplacements non essentiels à Cuba, et l’approvisionnement en carburant comme d’autres services peut être perturbé. Reportez l’escale si elle n’est pas essentielle. Sinon, demandez au port d’entrée une confirmation récente de son ouverture et de ses stocks : un ancien récit de croisière ne suffit pas.",
+  "À terre, les visites les plus connues sont la Vieille Havane, la ville coloniale de Trinidad, Cienfuegos au bord de sa baie et Santiago de Cuba, à l’est. Si le bateau est lié aux États-Unis, ou si un équipier compte rentrer aux États-Unis avec l’ESTA, vérifiez séparément les règles américaines avant de partir."
+ ],
+ "histoire": [
+  [
+   "Avant 1492",
+   "Des peuples amérindiens, dont les Taïnos, vivent sur l’île."
+  ],
+  [
+   "1492",
+   "Christophe Colomb aborde la côte nord-est en octobre, lors de son premier voyage."
+  ],
+  [
+   "1511",
+   "Diego Velázquez commence la conquête espagnole et fonde Baracoa, à l’extrémité est de l’île."
+  ],
+  [
+   "1519",
+   "La Havane s’installe sur son site actuel. Son port devient le point de rassemblement des convois espagnols qui rentrent d’Amérique."
+  ],
+  [
+   "1762",
+   "Les Britanniques prennent La Havane et l’occupent une dizaine de mois, avant de la rendre à l’Espagne contre la Floride."
+  ],
+  [
+   "Après 1791",
+   "Des colons français qui fuient la révolte de Saint-Domingue s’installent à l’est de l’île et y plantent du café."
+  ],
+  [
+   "1886",
+   "Fin de l’esclavage dans l’île."
+  ],
+  [
+   "1898–1902",
+   "Guerre hispano-américaine et fin de la domination espagnole ; la république de Cuba est proclamée le 20 mai 1902."
+  ],
+  [
+   "1959",
+   "Les révolutionnaires de Fidel Castro prennent le pouvoir le 1er janvier."
+  ],
+  [
+   "1982",
+   "La Vieille Havane et ses fortifications entrent au patrimoine mondial de l’Unesco."
+  ]
+ ],
+ "arriver": [
+  [
+   "Avant d’appareiller",
+   "Les autorités françaises déconseillent les déplacements non essentiels. Le carburant et d’autres services peuvent manquer : obtenez du port d’entrée une confirmation récente de son ouverture et de ses stocks. Un bateau lié aux États-Unis doit vérifier séparément les règles américaines."
+  ],
+  [
+   "Ports d’entrée",
+   "Marina Hemingway, à l’ouest de La Havane, et Marina Gaviota, à Varadero : appelez les Guardafronteras et la capitainerie sur le canal VHF 16 (et 72 à Hemingway) à 12 milles de la côte. Permanence 24 h sur 24 pour les arrivées internationales ; inspection complète à bord (immigration, douane, santé, vétérinaire) au quai de quarantaine. N’entrez pas dans le port commercial de La Havane pour la clearance."
+  ],
+  [
+   "Débarquer et circuler",
+   "Ne débarquez qu’après la clearance. Les étapes côtières et les mises à terre se règlent avec la Guarda Frontera, sur un itinéraire validé. Guantánamo n’est pas une escale de plaisance."
+  ],
+  [
+   "Carburant, eau, chantier",
+   "Hemingway et Gaviota : eau et électricité aux pontons, gasoil et essence à l’entrée (en USD ou EUR espèces, ou par carte non émise par une banque américaine), stocks à confirmer. Travelift et ateliers de base. À Los Morros, la douane et le carburant peuvent être fermés."
+  ],
+  [
+   "Cayos et réserves",
+   "Récifs, barrages de sable et herbiers : retenez seulement les zones expressément approuvées. Aux Jardines de la Reina, un voilier s’est vu refuser la visite en 2019 et aucune permission privée actuelle n’est établie : ne prévoyez ni nuit ni avitaillement dans ces cayos."
+  ]
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. De nombreuses trajectoires d’ouragans traversent l’île : prévoyez un plan de repli avant de partir.",
+   "risque": true
+  },
+  {
+   "mois": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "nom": "Fronts froids",
+   "texte": "Des fronts venus du nord apportent du vent et de la houle sur la côte nord. La passe de la Marina Hemingway est exposée aux mers du nord."
+  }
+ ],
+ "evenements": [
+  {
+   "mois": [
+    1
+   ],
+   "nom": "Festival Jazz Plaza",
+   "texte": "Festival de jazz à La Havane, chaque année en janvier."
+  },
+  {
+   "mois": [
+    5,
+    6
+   ],
+   "nom": "Tournoi de pêche Hemingway",
+   "texte": "Concours de pêche au gros créé en 1950 par Ernest Hemingway, organisé à la Marina Hemingway, en général en mai ou juin."
+  },
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Carnaval de Santiago de Cuba",
+   "texte": "Défilés et orchestres de rue, fin juillet, autour du 26 juillet, jour férié."
+  },
+  {
+   "mois": [
+    12
+   ],
+   "nom": "Festival du nouveau cinéma latino-américain",
+   "texte": "Festival de cinéma de La Havane, en début de mois."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "chiffres": [
+  [
+   "Key West – La Havane",
+   "environ 150 km à vol d’oiseau"
+  ],
+  [
+   "Marina Hemingway",
+   "environ 400 places, tirant d’eau jusqu’à 3,50 m"
+  ],
+  [
+   "Marina Gaviota (Varadero)",
+   "plus de 1 000 places, tirant d’eau jusqu’à 3,50 m"
+  ],
+  [
+   "Archipels de cayos",
+   "Sabana-Camagüey, Colorados, Canarreos, Jardines de la Reina"
+  ]
+ ]
+}

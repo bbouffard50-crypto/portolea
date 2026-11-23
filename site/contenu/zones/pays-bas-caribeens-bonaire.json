@@ -1,0 +1,70 @@
+{
+ "_note": "Bonaire. Sources : guide 04 (Bonaire et Klein Bonaire, contrat de bouées de novembre 2026), histoire générale. À revérifier : Karnaval, Dia di Boneiru (6 septembre), date de la régate, tarifs de bouées.",
+ "nom_article": "Bonaire",
+ "accroche": "Un parc marin tout autour de l’île : ancre interdite, bouées et marinas devant Kralendijk, côte ouest abritée des alizés, plongée depuis la plage.",
+ "arriver": [
+  [
+   "Entrée à Kralendijk",
+   "L’immigration et la douane sont sur le front de mer de Kralendijk, près du quai nord. Appelez Bonaire Port Control sur le canal 16. La taxe nature STINAPA se règle en ligne avant de plonger ou de prendre une bouée."
+  ],
+  [
+   "Ancre interdite",
+   "Tout le parc national marin est interdit à l’ancre : marina ou bouée obligatoires. Vitesse limitée à 10 km/h (environ 5,4 nœuds) et 50 m de distance avec les plongeurs et les nageurs. Le rejet des eaux noires est interdit dans tout le parc."
+  ],
+  [
+   "Bouées et marinas",
+   "Harbour Village (canal 17, environ 60 places, tirant d’eau jusqu’à 3,50 m) et Plaza Resort (canal 18, environ 30 places, chenal de 2,30 m). Les bouées visiteurs, en nombre limité, sont attribuées au premier arrivé. Le contrat de novembre 2026 indique 35 USD la nuit pour 59 pieds (18 m) au plus, taxe nature en sus : à confirmer avec le dockmaster (canal 12). Bouée à libérer par vent de force 5 (17 nœuds ou plus) ou si le vent s’inverse : prévoyez une place à quai, pas un mouillage de secours."
+  ],
+  [
+   "Services et chantier",
+   "Carburant (gazole et essence), eau et pompage des eaux noires à Harbour Village. Budget Marine, mécanique légère et gréement, mais pas de portique lourd pour les grands voiliers. Klein Bonaire n’a ni plein, ni levage, ni commerce, et ses bouées de jour ne sont pas des bouées de séjour."
+  ]
+ ],
+ "description": [
+  "Bonaire est une île basse et sèche, en forme de croissant, ouverte à l’est sur les alizés. Sa côte ouest, sous le vent, est calme et bordée d’un récif qui tombe vite vers le large ; la côte est, battue par la mer, se découvre par la route.",
+  "Le parc national marin, géré par STINAPA, entoure toute l’île et Klein Bonaire. L’ancre y est interdite : on s’amarre à une bouée ou en marina devant Kralendijk, où se trouvent aussi l’immigration et la douane. La vitesse est limitée à 10 km/h et on garde 50 m de distance avec les plongeurs. Klein Bonaire, inhabité et sans aucune infrastructure, se visite pour ses plages sauvages et le snorkeling.",
+  "Les sites de plongée sont marqués par des pierres jaunes au bord de la route côtière, et l’on plonge souvent depuis la rive. Au sud, des salines roses et des obélisques colorés rappellent l’époque où le sel s’embarquait ici ; les flamants fréquentent les lagunes. Sur la côte est, la baie de Lac, bordée de mangrove, est un spot de planche à voile."
+ ],
+ "histoire": [
+  [
+   "Avant 1499",
+   "Les Caquetio, un peuple arawak venu du continent, vivent sur l’île ; des inscriptions rupestres subsistent, notamment à Onima."
+  ],
+  [
+   "1636",
+   "Les Néerlandais, déjà établis à Curaçao, prennent Bonaire aux Espagnols."
+  ],
+  [
+   "XIXe siècle",
+   "Au sud, des esclaves récoltent le sel, embarqué au pied d’obélisques colorés. De petites cases de pierre, encore visibles, servaient de logement."
+  ],
+  [
+   "1979",
+   "Création du parc national marin, l’un des plus anciens de la Caraïbe."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    1,
+    2
+   ],
+   "nom": "Karnaval de Bonaire",
+   "texte": "Défilés et soirées à Kralendijk en janvier et février, jusqu’au grand défilé final avant le carême."
+  },
+  {
+   "mois": [
+    9
+   ],
+   "nom": "Dia di Boneiru",
+   "texte": "Le 6 septembre, fête de Bonaire : drapeau, hymne et animations dans toute l’île."
+  },
+  {
+   "mois": [
+    10
+   ],
+   "nom": "Régate de Bonaire",
+   "texte": "Régates de voiliers au large de Kralendijk, traditionnellement en octobre."
+  }
+ ]
+}

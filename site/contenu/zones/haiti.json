@@ -1,0 +1,129 @@
+{
+ "_note": "Haïti. Guide 02 (section Haïti et La Navasse, vérifié 20/11/2026) : aucune escale proposée, mise en garde reprise. Histoire de mémoire, à revérifier : Navidad 1492, Vertières 18/11/1803, Citadelle (Unesco 1982), séisme 12/01/2010, Matthew 4/10/2016. Carnaval : aucune date sûre.",
+ "nom_article": "Haïti",
+ "accroche": "Le tiers occidental d’Hispaniola, montagneux et entouré d’îles : une page de repérage seulement. La France déconseille formellement tout le territoire, et ce guide ne propose aucune escale.",
+ "langues": "Français, créole haïtien",
+ "monnaie": "Gourde (HTG)",
+ "pratique": [
+  [
+   "Conduite",
+   "À droite"
+  ],
+  [
+   "Électricité",
+   "110 V, 60 Hz"
+  ]
+ ],
+ "description": [
+  "Haïti occupe le tiers occidental de l’île d’Hispaniola, que la république partage avec la République dominicaine. Le pays est très montagneux : le pic la Selle, son point culminant, dépasse 2 600 mètres au sud-est de Port-au-Prince. La capitale, Port-au-Prince, est au fond du golfe de la Gonâve. Les deux langues officielles sont le français et le créole haïtien. Haïti est la première république noire indépendante : elle est née en 1804 d’une révolte d’esclaves victorieuse.",
+  "La côte dessine un grand golfe ouvert à l’ouest, le golfe de la Gonâve, où se trouve l’île du même nom. Au nord-ouest, la pointe du Môle-Saint-Nicolas regarde Cuba de l’autre côté du passage au Vent. Au large, l’île de la Tortue au nord, l’Île à Vache et les Cayemites au sud sont des noms connus de l’histoire maritime des Antilles.",
+  "Ce guide ne propose aucune escale en Haïti. La France déconseille formellement l’ensemble du territoire. Les lieux cités sur cette page servent à se repérer, pas à choisir un mouillage, un débarquement ou une route d’approche, et les anciens récits d’ancre ou de mise à terre ne valent pas un feu vert actuel, même loin de la capitale. Aucune disponibilité d’eau, de carburant, de chantier, de voiture ou de commerce n’est retenue pour construire un plan de navigation.",
+  "Si votre route passe par le passage au Vent, entre Cuba et Haïti, prévoyez eau, carburant et vivres ailleurs. Avant tout projet, consultez les conseils aux voyageurs du ministère français des Affaires étrangères et renseignez-vous sur la situation du moment, qui peut changer vite."
+ ],
+ "histoire": [
+  [
+   "Avant 1492",
+   "Les Taïnos peuplent l’île, qu’ils appellent Ayiti, « terre de hautes montagnes »."
+  ],
+  [
+   "1492",
+   "La Santa María s’échoue la nuit de Noël sur la côte nord ; avec ses bois, Colomb fait bâtir le fort de la Navidad, l’un des premiers établissements européens des Amériques."
+  ],
+  [
+   "Après 1697",
+   "La France obtient l’ouest de l’île, qui devient Saint-Domingue : en un siècle, une riche colonie de sucre et de café, bâtie sur le travail d’esclaves."
+  ],
+  [
+   "1791–1803",
+   "Les esclaves de Saint-Domingue se révoltent à partir d’août 1791, sous la conduite notamment de Toussaint Louverture, puis de Jean-Jacques Dessalines."
+  ],
+  [
+   "1804",
+   "Le 1er janvier, Dessalines proclame l’indépendance : Haïti est le premier État noir indépendant."
+  ],
+  [
+   "XIXe siècle",
+   "Dans le nord, Henri Christophe, roi de 1811 à 1820, fait bâtir la Citadelle Laferrière, inscrite avec le palais de Sans-Souci à l’Unesco en 1982."
+  ],
+  [
+   "2010",
+   "Le séisme du 12 janvier dévaste Port-au-Prince et sa région."
+  ],
+  [
+   "2016",
+   "Le 4 octobre, l’ouragan Matthew, de catégorie 4, frappe le sud-ouest du pays."
+  ]
+ ],
+ "arriver": [
+  [
+   "Pas d’escale conseillée",
+   "N’incluez pas Haïti comme escale volontaire dans un plan de navigation. La France déconseille formellement l’ensemble du territoire. Aucune disponibilité d’eau, de carburant, de chantier, de voiture ou de commerce n’est retenue ici."
+  ],
+  [
+   "Golfe et île de la Gonâve",
+   "Aucune escale de plaisance opérationnelle, aucun tarif, fond ou port d’entrée confirmé. À exclure de vos plans de ravitaillement."
+  ],
+  [
+   "Île à Vache, Cayemites, Tortue",
+   "Les anciens récits d’ancre et de débarquement ne valent pas feu vert actuel, même hors de la capitale. Pas d’escale de loisir conseillée."
+  ],
+  [
+   "La Navasse",
+   "Île disputée ; le refuge géré par l’US Fish & Wildlife Service est fermé au public. Falaises, pas de plage d’accès ni de service aux visiteurs."
+  ]
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. Le sud-ouest du pays a été frappé par l’ouragan Matthew en octobre 2016.",
+   "risque": true
+  }
+ ],
+ "evenements": [
+  {
+   "mois": [
+    1
+   ],
+   "nom": "Fête de l’indépendance",
+   "texte": "Le 1er janvier, anniversaire de l’indépendance de 1804, puis le 2 janvier le Jour des Ancêtres. Jours fériés dans tout le pays."
+  },
+  {
+   "mois": [
+    2,
+    3
+   ],
+   "nom": "Carnaval",
+   "texte": "Défilés et chars les dimanche, lundi et mardi gras, surtout à Port-au-Prince et à Jacmel. Il peut être annulé ou déplacé selon la situation."
+  },
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Bataille de Vertières",
+   "texte": "Le 18 novembre, anniversaire de la victoire de 1803 près du Cap, dernière grande bataille avant l’indépendance."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "chiffres": [
+  [
+   "Part d’Hispaniola",
+   "environ un tiers de l’île, à l’ouest"
+  ],
+  [
+   "Îles au large",
+   "Gonâve, Tortue, Île à Vache, Cayemites"
+  ],
+  [
+   "La Navasse",
+   "île disputée, refuge fermé au public"
+  ]
+ ]
+}

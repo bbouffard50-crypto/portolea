@@ -1,0 +1,52 @@
+{
+ "_note": "Page de Bequia. Escales : guide Grenadines 1, vérifié le 20/11/2026 ; histoire et régate : connaissances générales. À revérifier : année du premier Easter Regatta (1968).",
+ "nom_article": "Bequia",
+ "accroche": "Première escale des Grenadines : Admiralty Bay et Port Elizabeth, port d’entrée, une soixantaine de bouées privées, courses, ateliers et carburant par barge.",
+ "arriver": [
+  [
+   "Port Elizabeth",
+   "Douane et immigration du lundi au vendredi de 8 h à 16 h, horaires réduits le week-end. Autorité portuaire sur VHF 16 ; bouées et « boat boys » sur VHF 68. Ancre hors du chenal du ferry, ou bouée privée attribuée : le prix varie selon l’exploitant."
+  ],
+  [
+   "Carburant et eau",
+   "Pas de quai pour les yachts : le quai est réservé aux ferries. Le carburant et l’eau arrivent par barge ou bateau-citerne (Daffodil Marine, VHF 67), ou en jerricans au quai. Pas de pompage des eaux noires. Aucun levage de quillard n’est confirmé sur l’île."
+  ],
+  [
+   "Bequia Marina",
+   "À Occar, côté Hamilton : poste à quai sur accord, VHF 14 ou 16. L’eau est publiée à 1 XCD le gallon impérial (à confirmer). Le diesel est annoncé « bientôt » sur le site de la marina : ne comptez pas dessus."
+  ],
+  [
+   "Autres baies",
+   "À Princess Margaret Bay, le guide local demande de rester à 200 yards (environ 183 m) de la plage. À Friendship Bay, les relevés donnent 4 à 8 m sur sable blanc, avec houle de sud et sud-est : reconnaissez le fond avant de mouiller. Spring Bay, Industry Bay et Hope Bay, côté vent, ne sont pas un repli de nuit documenté."
+  ]
+ ],
+ "description": [
+  "Bequia est la plus grande des Grenadines de Saint-Vincent, et la plus pratique pour s’approvisionner. Tout se passe à Admiralty Bay, devant Port Elizabeth : une soixantaine de bouées privées, un quai réservé aux ferries et pas de quai pour les yachts. On mouille sur du sable, avec des zones vaseuses et des herbiers, ou on prend une bouée. La baie est ouverte à la houle de l’ouest.",
+  "Port Elizabeth est un port d’entrée, avec douane et immigration près du terminal des ferries. À terre, on trouve des courses, des laveries, des distributeurs, des voileries, des mécaniciens, des soudeurs d’inox et des réparateurs d’annexes. Un sentier, la Belmont Walkway, longe la baie et mène vers Princess Margaret Bay ; on y voit aussi des maquettes de bateaux.",
+  "Autour de l’île, Lower Bay, Princess Margaret Bay et Friendship Bay offrent plages et restaurants, mais pas de service technique. Friendship Bay, au sud, est abritée du nord-est à l’est et exposée à la houle de sud et de sud-est. La côte au vent, de Spring Bay à Hope Bay, se visite par la route."
+ ],
+ "histoire": [
+  [
+   "1796–1797",
+   "Juste au sud de Bequia, l’îlot de Baliceaux sert de camp à des milliers de Garifuna avant leur déportation vers Roatán, au Honduras."
+  ],
+  [
+   "Tradition maritime",
+   "Bequia est connue pour ses constructeurs de bateaux ; les maquettes de voiliers de Port Elizabeth en gardent la trace."
+  ],
+  [
+   "1968",
+   "Première régate de Pâques de Bequia, devenue la fête de la voile de l’île."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3,
+    4
+   ],
+   "nom": "Régate de Pâques à Bequia",
+   "texte": "Courses de voiliers traditionnels et de yachts à Admiralty Bay, pendant le week-end de Pâques."
+  }
+ ]
+}

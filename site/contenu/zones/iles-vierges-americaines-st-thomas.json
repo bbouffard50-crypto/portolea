@@ -1,0 +1,67 @@
+{
+ "_note": "St Thomas : guide 02 (St Thomas : Charlotte Amalie, Red Hook, Water Island) et connaissances générales pour l’histoire. À revérifier : dates des événements.",
+ "nom_article": "St Thomas",
+ "accroche": "L’île de la capitale et des marinas : Charlotte Amalie, Crown Bay et Red Hook concentrent carburant, accastillage et chantiers. Un port d’entrée américain, mais aussi beaucoup de ferries et de paquebots.",
+ "description": [
+  "St Thomas est l’île de Charlotte Amalie, capitale du territoire, bâtie autour d’un port naturel profond sur la côte sud. L’île est montagneuse : son sommet, Crown Mountain, culmine à 473 m. Le port est aujourd’hui partagé entre paquebots, ferries et plaisance.",
+  "Pour un équipage, c’est le principal point d’appui du territoire. Crown Bay Marina, à l’ouest du centre, compte environ 100 places et une station de gasoil et d’essence ; les chantiers et l’accastillage de Subbase sont tout près. Yacht Haven Grande, dans le port, offre 48 places pour méga-yachts. À l’est, American Yacht Harbor se trouve à Red Hook, point de départ des ferries. Les chantiers de Benner Bay, sur la côte sud-est, se contactent d’avance pour le gabarit et les charges.",
+  "Autour de l’île, Water Island offre une rade de beau temps sur sable, là où le DPNR l’autorise. Pour Hassel Island et Buck Island (celle de St Thomas, à ne pas confondre avec celle de St Croix), vérifiez l’accès, la réserve et les fonds. À terre, Charlotte Amalie garde son centre danois et son téléphérique ; au nord, la plage de Magens Bay se rejoint par la route."
+ ],
+ "histoire": [
+  [
+   "1672",
+   "Les premiers colons danois s’installent à St Thomas et construisent le fort Christian, encore debout à Charlotte Amalie."
+  ],
+  [
+   "1691",
+   "Le village de Taphus, né autour du port, prend le nom de Charlotte Amalie, en l’honneur de la reine du Danemark."
+  ],
+  [
+   "1764",
+   "Le port est ouvert aux navires de toutes nations : Charlotte Amalie devient un port franc."
+  ],
+  [
+   "XIXe siècle",
+   "Le port devient un grand dépôt de charbon pour les navires à vapeur qui desservent les Antilles."
+  ],
+  [
+   "2017",
+   "L’ouragan Irma, de catégorie 5, ravage l’île le 6 septembre."
+  ]
+ ],
+ "arriver": [
+  [
+   "Charlotte Amalie",
+   "Quais et zones d’ancre selon le DPNR et le contrôle du port : évitez les chenaux des ferries et des paquebots. Un bureau des douanes se trouve à Charlotte Amalie."
+  ],
+  [
+   "Crown Bay et Yacht Haven Grande",
+   "Crown Bay : environ 100 places, VHF 16 et 11. Yacht Haven Grande : 48 places pour méga-yachts, VHF 16 et 10. Tirant d’eau jusqu’à 5 m annoncé. Eau et électricité (110 V et 220 V, 60 Hz) à tous les pontons ; eaux noires pompées à quai."
+  ],
+  [
+   "Carburant et dépannage",
+   "Gasoil et essence à Crown Bay Marina. Budget Marine et Subbase Drydock à Subbase, mécaniciens, gréeurs et voileries. Courses chez Pueblo ou Gourmet Gallery."
+  ],
+  [
+   "Red Hook et côte sud-est",
+   "American Yacht Harbor propose gasoil et essence. Pour le reste de l’est, prestataires techniques et approvisionnement sont à confirmer. Vérifiez accès, prix et autorisation du DPNR avant de mouiller."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3
+   ],
+   "nom": "St Thomas International Regatta",
+   "texte": "Régate de croiseurs et de voiliers de course, fin mars, organisée par le St Thomas Yacht Club."
+  },
+  {
+   "mois": [
+    4,
+    5
+   ],
+   "nom": "Carnaval de St Thomas",
+   "texte": "De la fin avril au début mai : concours de calypso, village du carnaval et défilés à Charlotte Amalie."
+  }
+ ]
+}

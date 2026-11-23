@@ -1,0 +1,51 @@
+{
+ "_note": "Page de Great Exuma (/fr/bahamas/great-exuma/). « Arriver » tiré du guide 01 (George Town, Elizabeth Harbour, Emerald Bay). À revérifier : dates de la National Family Island Regatta et de la Cruising Regatta ; loyalistes et coton.",
+ "nom_article": "Great Exuma",
+ "accroche": "L’île principale des Exumas : George Town, l’immense plan d’eau d’Elizabeth Harbour derrière Stocking Island, un avitaillement important et, en avril, des courses de sloops traditionnels.",
+ "arriver": [
+  [
+   "Port d’entrée",
+   "George Town est un port d’entrée : la clearance s’y fait après la déclaration en ligne Click2Clear."
+  ],
+  [
+   "Elizabeth Harbour",
+   "Plusieurs zones d’ancre sur sable, avec des herbiers à épargner ; choisissez le côté selon le front et la houle. Fonds annoncés de 2 à 6 m. Laissez libres le chenal et les approches entre George Town et Stocking Island. L’entrée se fait par le nord ou le sud, par des chenaux balisés et des bancs : surveillez le tirant d’eau. Bouées ou marinas selon l’opérateur, pas de tarif général."
+  ],
+  [
+   "Emerald Bay Marina",
+   "Au sud de Great Exuma, à 20 minutes de George Town : 150 places, tirant d’eau jusqu’à 3,50 m (annoncé), VHF 16 ou 11, tous les jours de 8 h à 17 h. Gazole et essence, eau, électricité, eaux noires pompées, dépannage léger."
+  ],
+  [
+   "Avitaillement",
+   "À George Town : Exuma Markets, banques, laveries, pièces et location de voiture. Ailleurs, eau et carburant au quai ou en bidons selon l’opérateur. Pas de chantier à Stocking Island."
+  ]
+ ],
+ "description": [
+  "Great Exuma est la plus grande île des Exumas, à l’extrémité sud de la chaîne. Un pont la relie à Little Exuma. George Town, sa principale localité, s’ouvre sur Elizabeth Harbour, un vaste plan d’eau que Stocking Island, longue et étroite, ferme du côté de l’océan.",
+  "Chaque hiver, de nombreux bateaux en croisière s’y retrouvent, certains pour des semaines. On mouille sur sable, dans plusieurs zones, en épargnant les herbiers. Le plan d’eau est vaste : il y a du clapot par vent d’est ou de nord-est, et il faut choisir son abri quand le vent passe à l’ouest ou au nord-ouest. Au sud de l’île, Emerald Bay Marina offre 150 places.",
+  "George Town a un avitaillement important : supermarché, banques, laveries, pièces et location de voiture. Sur Stocking Island, une plage, des sentiers et un bar de plage, le Chat ’N’ Chill. En avril, la ville accueille la National Family Island Regatta, où courent des sloops bahamiens traditionnels."
+ ],
+ "histoire": [
+  [
+   "Après 1783",
+   "Des loyalistes américains créent des plantations de coton à Great Exuma, travaillées par des personnes réduites en esclavage. Elles déclinent au XIXe siècle."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    2,
+    3
+   ],
+   "nom": "Cruising Regatta",
+   "texte": "Rassemblement annuel de plaisanciers à George Town, dans Elizabeth Harbour : régates, jeux et soirées, entre février et mars."
+  },
+  {
+   "mois": [
+    4
+   ],
+   "nom": "National Family Island Regatta",
+   "texte": "Courses de sloops bahamiens traditionnels dans Elizabeth Harbour, à George Town, en général à la fin d’avril."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "_note": "Page de Long Island (/fr/bahamas/long-island/). « Arriver » tiré du guide 01 (Thompson Bay, Clarence Town, Dean’s Blue Hole). À revérifier : date de la Long Island Regatta, profondeur de Dean’s Blue Hole, loyalistes et coton, Fernandina.",
+ "nom_article": "Long Island",
+ "accroche": "Une île étroite d’environ 130 km, peu peuplée : Thompson Bay et Clarence Town comme escales, deux églises du même architecte et Dean’s Blue Hole, l’un des trous bleus les plus profonds connus.",
+ "arriver": [
+  [
+   "Thompson Bay",
+   "Ancre sur sable, selon la tenue et l’exposition. Le choix du côté de l’île dépend de la houle."
+  ],
+  [
+   "Clarence Town",
+   "Quai possible selon l’ouverture et la météo. Confirmez le carburant à flot et l’eau potable avant de compter dessus."
+  ],
+  [
+   "À terre",
+   "Location de voiture citée à Salt Pond ; épiceries et plein à organiser. Dean’s Blue Hole se visite à terre : ne passez pas au-dessus du récif en voilier."
+  ]
+ ],
+ "description": [
+  "Long Island est une île très allongée, d’environ 130 kilomètres du nord au sud et large de quelques kilomètres, au sud-est de Great Exuma. Elle est peu peuplée, avec de petits villages. Elle fait partie des Bahamas extérieures : on y compte sur son autonomie et sur la météo.",
+  "Il y a deux escales. À Thompson Bay, près de Salt Pond, on mouille sur sable, selon la tenue et l’exposition. À Clarence Town, un quai est possible selon l’ouverture et la météo. Le choix dépend de la houle et du côté de l’île. Carburant, eau potable et courses sont à organiser sur place : confirmez-les avant d’arriver.",
+  "À terre, la voiture devient vite utile. À Clarence Town, deux églises dominent la baie, l’une anglicane et l’autre catholique, dessinées par le même architecte, le père Jerome. Plus loin, Dean’s Blue Hole est un trou bleu de plus de 200 mètres de profondeur, où se tiennent des compétitions d’apnée. On le visite à terre : on ne passe pas au-dessus du récif en voilier."
+ ],
+ "histoire": [
+  [
+   "Octobre 1492",
+   "Christophe Colomb aborde une île qu’il nomme Fernandina, le plus souvent identifiée à Long Island."
+  ],
+  [
+   "Après 1783",
+   "Des loyalistes américains y créent des plantations de coton, qui déclinent par la suite."
+  ],
+  [
+   "XXe siècle",
+   "Le père Jerome (John Hawes), architecte anglais devenu prêtre, construit à Clarence Town les églises St Paul, anglicane, et St Peter, catholique."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    5,
+    6
+   ],
+   "nom": "Long Island Regatta",
+   "texte": "Régate de sloops bahamiens traditionnels à Thompson Bay, près de Salt Pond, fin mai ou début juin selon les années."
+  }
+ ]
+}

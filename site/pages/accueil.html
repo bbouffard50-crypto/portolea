@@ -1,53 +1,49 @@
 <section class="h-hero" aria-labelledby="titre">
-  <div class="h-plan" {{plan_sources}} role="region" aria-label="Carte des escales des Antilles : choisissez un point pour ouvrir sa fiche">
+  <div class="h-plan" {{plan_sources}} role="region" aria-label="Carte des escales des Antilles : choisissez un point pour ouvrir sa fiche, une île ou un pays pour le découvrir">
     <div class="h-plan__vue"></div>{{plan_donnees}}
   </div>
   <div class="s-contenu h-hero__grille">
-    <div class="h-hero__texte">
-      <h1 class="h-titre" id="titre">
-        <span class="t-etiquette h-titre__sur">Guide nautique des Antilles</span>
-        <span class="h-titre__accroche">Où mouiller ce soir&nbsp;?</span>
-      </h1>
-      <p class="t-lead h-chapo">Les mouillages, ports et marinas des Antilles, de Miami au Venezuela. Pour chaque lieu : le fond, l’abri, les règles et les services à terre. Gratuit, consultable sans réseau.</p>
-
+    <div class="h-barre">
+      <h1 class="h-titre" id="titre">Guide nautique des Antilles&nbsp;: <span class="h-titre__accroche">où mouiller ce soir&nbsp;?</span></h1>
       <div class="h-outil">
-        <div class="h-onglets" role="tablist" aria-label="Chercher un lieu ou préparer un itinéraire">
-          <button class="h-onglet" type="button" role="tab" id="onglet-lieu" aria-controls="panneau-lieu" aria-selected="true">{{icone:search}}Chercher un lieu</button>
-          <button class="h-onglet" type="button" role="tab" id="onglet-route" aria-controls="panneau-route" aria-selected="false">{{icone:route}}Préparer un itinéraire</button>
-        </div>
-        <div class="h-panneau" role="tabpanel" id="panneau-lieu" aria-labelledby="onglet-lieu">
-          <form class="h-recherche" action="/fr/recherche/" method="get" role="search">
-            <div class="h-combo">
-              <div class="n-recherche">{{icone:search}}<input class="n-champ__saisie" type="search" id="q" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Un lieu, une île, un port" aria-label="Chercher un lieu, une île ou un port"></div>
-            </div>
-            <button class="n-btn n-btn--primaire" type="submit">Chercher</button>
-          </form>
-          <p class="h-exemples">Par exemple : {{exemples}}</p>
-        </div>
-        <div class="h-panneau" role="tabpanel" id="panneau-route" aria-labelledby="onglet-route">
-          <form class="h-route" action="/fr/itineraires/nouveau/" method="get">
-            <div class="n-champ h-combo">
-              <label class="n-champ__label" for="depart">Départ</label>
-              <input class="n-champ__saisie" id="depart" name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Marigot Bay">
-            </div>
-            <div class="n-champ h-combo">
-              <label class="n-champ__label" for="arrivee">Arrivée</label>
-              <input class="n-champ__saisie" id="arrivee" name="arrivee" autocomplete="off" spellcheck="false" placeholder="Ex. Clifton Harbour">
-            </div>
-            <button class="n-btn n-btn--primaire" type="submit">Calculer la distance</button>
-          </form>
-          <div class="h-route__resultat" id="route-resultat" aria-live="polite"></div>
-        </div>
+        <form class="h-recherche" action="/fr/recherche/" method="get" role="search">
+          <div class="h-combo">
+            <input class="h-recherche__saisie" type="search" id="q" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Un lieu, une île, un port" aria-label="Chercher un lieu, une île ou un port">
+          </div>
+          <button class="h-outil__btn" type="submit" aria-label="Chercher">{{icone:search}}</button>
+        </form>
+        <span class="h-outil__sep" aria-hidden="true"></span>
+        <button class="h-outil__btn h-outil__btn--route" type="button" id="btn-route" aria-expanded="false" aria-controls="panneau-route" aria-label="Préparer un itinéraire" title="Préparer un itinéraire">{{icone:route}}</button>
       </div>
-
-      <dl class="h-chiffres">
-        <div><dt>lieux répertoriés</dt><dd>{{n_lieux}}</dd></div>
-        <div><dt>pays et territoires</dt><dd>{{n_pays}}</dd></div>
-        <div><dt>îles</dt><dd>{{n_iles}}</dd></div>
-      </dl>
-      <p class="h-date">Données du {{date_donnees}}</p>
+      <div class="h-panneau" id="panneau-route" hidden>
+        <noscript><style>#panneau-route[hidden] { display: flex; }</style></noscript>
+        <form class="h-route" action="/fr/itineraires/nouveau/" method="get" aria-label="Préparer un itinéraire">
+          <div class="n-champ h-combo">
+            <label class="n-champ__label" for="depart">Départ</label>
+            <input class="n-champ__saisie" id="depart" name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Marigot Bay">
+          </div>
+          <div class="n-champ h-combo">
+            <label class="n-champ__label" for="arrivee">Arrivée</label>
+            <input class="n-champ__saisie" id="arrivee" name="arrivee" autocomplete="off" spellcheck="false" placeholder="Ex. Clifton Harbour">
+          </div>
+          <button class="n-btn n-btn--primaire" type="submit">Calculer la distance</button>
+        </form>
+        <div class="h-route__resultat" id="route-resultat" aria-live="polite"></div>
+      </div>
     </div>
+  </div>
+</section>
 
+<section class="h-intro" aria-label="Nootic en bref">
+  <div class="s-contenu h-intro__grille">
+    <p class="t-lead h-chapo">Les mouillages, ports et marinas des Antilles, de Miami au Venezuela. Pour chaque lieu : le fond, l’abri, les règles et les services à terre. Gratuit, consultable sans réseau.</p>
+    <dl class="h-chiffres">
+      <div><dt>lieux répertoriés</dt><dd>{{n_lieux}}</dd></div>
+      <div><dt>pays et territoires</dt><dd>{{n_pays}}</dd></div>
+      <div><dt>îles</dt><dd>{{n_iles}}</dd></div>
+    </dl>
+    <p class="h-exemples">Par exemple : {{exemples}}</p>
+    <p class="h-date">Données du {{date_donnees}}</p>
   </div>
 </section>
 

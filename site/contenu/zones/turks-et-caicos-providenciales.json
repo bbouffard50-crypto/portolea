@@ -1,0 +1,58 @@
+{
+ "_note": "Guide 01 (Providenciales). Histoire : Sapodilla Hill (musée des TCI), Club Med 1984 (la plupart des sources ; une source donne 1976), années 1990. Événements : ceux de Provo, à revérifier.",
+ "nom_article": "Providenciales",
+ "accroche": "Marinas et mouillages des deux côtés de l’île : Turtle Cove derrière le récif au nord, Sapodilla et South Side au sud, Blue Haven pour entrer.",
+ "arriver": [
+  [
+   "Port d’entrée",
+   "Immigration et douane à South Dock et à l’aéroport. Blue Haven Marina et Sapodilla Bay sont des ports d’entrée listés. À Sapodilla, une bonne tenue ne donne pas le droit d’y rester : c’est la liste de Border Force qui compte."
+  ],
+  [
+   "Côte nord",
+   "Turtle Cove Marina, derrière le récif : environ 100 places, tirant d’eau jusqu’à 2,50 m, VHF 16, tous les jours de 8 h à 17 h. Suivre les bouées de Sellar’s Cut, déconseillé par forte houle de nord. À Blue Haven, quai sur devis ; ancre non autorisée dans Leeward Passage. À Grace Bay, parc Princess Alexandra : fonds sensibles, bouée selon zone et gabarit."
+  ],
+  [
+   "Côte sud",
+   "South Side Marina : environ 40 places, tirant d’eau limité à 1,80–2 m, VHF 16, tous les jours de 8 h à 17 h. South Bank : quai sur accord. Sapodilla Bay : ancre sur sable hors chenal, bonne tenue signalée dans environ 3 m. Fonds de 2,5 à 6 m, récifs et hauts-fonds à l’approche ; abri des vents d’est et nord-est, exposé au clapot et à la houle de sud ou sud-ouest."
+  ],
+  [
+   "Carburant et chantier",
+   "Gasoil et sans-plomb à South Side Marina et à Turtle Cove (eau et électricité à quai, 110 V / 220 V, 60 Hz). South Bank : chantier jusqu’à 75 t annoncé, diesel et essence sans éthanol ; précisez largeur et dispositif de levage, demandez un devis."
+  ]
+ ],
+ "description": [
+  "Providenciales, que tout le monde appelle Provo, est l’île la plus peuplée du pays et le centre du tourisme. On y trouve l’aéroport international, les supermarchés, les banques, les pharmacies et les loueurs de voitures. Pour un équipage, c’est l’endroit pour faire la clearance, avitailler et réparer.",
+  "Sur la côte nord, la baie de Grace Bay est bordée par le récif et le parc Princess Alexandra. Turtle Cove Marina est abritée derrière ce récif, et Blue Haven Marina est un port d’entrée à quai. Long Bay, côté banc, a souvent très peu d’eau.",
+  "Sur la côte sud, South Bank et South Side Marina offrent des quais sur accord. Sapodilla Bay est un port d’entrée listé : on y mouille sur sable, sans commerce à pied. À terre, on vient pour la plage, quelques cabanes, les activités nautiques, Chalk Sound tout proche et les inscriptions gravées dans la roche de Sapodilla Hill."
+ ],
+ "histoire": [
+  [
+   "XVIIIe–XIXe siècles",
+   "Des marins naufragés gravent leurs noms, des dates et des navires dans la roche de Sapodilla Hill, en attendant les secours."
+  ],
+  [
+   "1984",
+   "Un village du Club Med ouvre à Grace Bay : c’est le début du tourisme à Provo."
+  ],
+  [
+   "Années 1990",
+   "Les premiers grands hôtels de luxe de Grace Bay ouvrent, et l’île devient le centre économique du pays."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Conch Festival",
+   "texte": "Concours de recettes de lambi (conque) et musique à Blue Hills, à Providenciales, le dernier samedi de novembre."
+  },
+  {
+   "mois": [
+    12
+   ],
+   "nom": "Maskanoo",
+   "texte": "Défilé de rue costumé, avec musique et feux d’artifice, à Providenciales le 26 décembre."
+  }
+ ]
+}

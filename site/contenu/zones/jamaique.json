@@ -1,0 +1,154 @@
+{
+ "_note": "Jamaïque. Guide 02 (section Jamaïque, vérifié 20/11/2026) pour « arriver ». Histoire et événements de mémoire, à revérifier : Reggae Month (février), Carnaval (avril), Sumfest (juillet), Marlin Tournament de Port Antonio (octobre), Gilbert 1988.",
+ "nom_article": "la Jamaïque",
+ "accroche": "Une grande île de montagnes au vent des alizés : trois ports d’entrée de plaisance et, après l’ouragan Melissa de fin octobre 2025, des quais, pompes et profondeurs à confirmer avant d’appeler l’ouest.",
+ "langues": "Anglais, créole jamaïcain",
+ "monnaie": "Dollar jamaïcain (JMD) ; devis en JMD ou en USD selon l’opérateur",
+ "pratique": [
+  [
+   "Conduite",
+   "À gauche"
+  ],
+  [
+   "Électricité",
+   "110 V et 220 V, 50 Hz"
+  ]
+ ],
+ "description": [
+  "La Jamaïque est la troisième plus grande île des Antilles, après Cuba et Hispaniola. Son relief est marqué : les Blue Mountains, à l’est, dominent Kingston et la côte sud, tandis que les alizés du nord-est arrosent une côte nord plus verte. Reggae, café de montagne, cascades et plages font l’image du pays, mais pour un équipage, l’île se juge d’abord à ses ports d’entrée.",
+  "Ils sont peu nombreux. La Coast Guard recommande de privilégier Port Antonio, au nord-est, le Montego Bay Yacht Club, au nord-ouest, ou le Royal Jamaica Yacht Club, à Kingston ; Port Royal peut servir d’alternative sur instruction. À Port Antonio et à Montego Bay, l’immigration, la douane et la santé se déplacent à la marina sur appel VHF.",
+  "Ailleurs, la côte offre surtout des rades et des anses ouvertes à la houle : Negril, Lucea et Bloody Bay à l’ouest, Ocho Rios et Oracabessa au nord, Black River au sud-ouest, Bowden et Port Morant à l’est. On y mouille seulement dans les zones autorisées, hors des chenaux, et les services sont rares ou à confirmer. Au large de la côte sud, les Pedro Cays sont des récifs éloignés, sans poste pour yachts.",
+  "À terre, Port Antonio a ses marchés, ses restaurants et le rafting sur le Rio Grande ; Montego Bay, ses plages et un gros ravitaillement ; Ocho Rios, les cascades de Dunn’s River ; Kingston, ses musées. Après l’ouragan Melissa, à la fin d’octobre 2025, la reprise du tourisme dans plusieurs villes ne prouve pas que le quai visiteur, la pompe ou la profondeur d’une marina soient rétablis : appelez avant de viser l’ouest."
+ ],
+ "histoire": [
+  [
+   "Avant 1494",
+   "Les Taïnos peuplent l’île, qu’ils appellent Xaymaca."
+  ],
+  [
+   "1503–1504",
+   "Colomb, dont les navires sont hors d’usage, reste bloqué un an sur la côte nord."
+  ],
+  [
+   "1655",
+   "Les Anglais prennent l’île aux Espagnols ; le traité de Madrid, en 1670, leur en confirme la possession."
+  ],
+  [
+   "1692",
+   "Le 7 juin, un séisme engloutit une partie de Port Royal, repaire de corsaires et grand port de commerce."
+  ],
+  [
+   "1739–1740",
+   "Des traités de paix sont signés avec les Marrons, communautés d’anciens esclaves réfugiées dans l’intérieur de l’île."
+  ],
+  [
+   "1838",
+   "Fin de l’« apprentissage » qui a suivi l’abolition de l’esclavage de 1834."
+  ],
+  [
+   "1865",
+   "Révolte de Morant Bay, dans l’est de l’île, durement réprimée."
+  ],
+  [
+   "1962",
+   "Indépendance le 6 août, au sein du Commonwealth."
+  ],
+  [
+   "2025",
+   "L’ouragan Melissa frappe l’île à la fin d’octobre."
+  ]
+ ],
+ "arriver": [
+  [
+   "Ports d’entrée",
+   "La Coast Guard recommande Port Antonio, le Montego Bay Yacht Club ou le Royal Jamaica Yacht Club (Kingston) ; Port Royal peut servir d’alternative sur instruction. À Port Antonio et à Montego Bay, immigration, douane et santé viennent à la marina sur appel VHF (canaux 16 et 68). Demandez où attendre sous pavillon Q et où mouiller hors du chenal."
+  ],
+  [
+   "Après Melissa",
+   "Après l’ouragan de fin octobre 2025, la reprise du tourisme ne prouve pas que le quai visiteur, la pompe ou la profondeur d’une marina donnée soient rétablis. Appelez avant de viser l’ouest."
+  ],
+  [
+   "Marinas",
+   "Errol Flynn Marina (Port Antonio) : environ 32 places, tirant d’eau jusqu’à 4 m, joignable tous les jours de 8 h à 17 h ; portique de 100 t, largeur annoncée de 7,3 m, à valider. Montego Bay Yacht Club : 40 places, eau, électricité, gasoil et essence, ateliers de base. Prix au devis en JMD ou en USD."
+  ],
+  [
+   "Mouillages",
+   "Montego Bay : ancre sur sable dans le seul secteur autorisé, houle et récifs en bordure ; Bogue Lagoon est une mangrove aux petits fonds, pas un bassin pour quillard. À Port Royal, l’entrée est à surveiller : hauts-fonds, épaves ou récifs, trafic commercial de Kingston. Ancre hors des chenaux et des zones interdites."
+  ],
+  [
+   "Sécurité à terre",
+   "Vigilance à Kingston et à Black River. Pour les formalités et le ravitaillement, privilégiez les marinas et les mouillages établis."
+  ]
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. L’île a été frappée par l’ouragan Gilbert en 1988 et par Melissa fin octobre 2025.",
+   "risque": true
+  }
+ ],
+ "evenements": [
+  {
+   "mois": [
+    2
+   ],
+   "nom": "Reggae Month",
+   "texte": "Février est le mois du reggae, autour de l’anniversaire de Bob Marley le 6 février : concerts et expositions, surtout à Kingston."
+  },
+  {
+   "mois": [
+    4
+   ],
+   "nom": "Carnaval de Kingston",
+   "texte": "Défilés costumés et soirées, après Pâques."
+  },
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Reggae Sumfest",
+   "texte": "Grand festival de reggae et de dancehall à Montego Bay, en juillet."
+  },
+  {
+   "mois": [
+    8
+   ],
+   "nom": "Émancipation et Indépendance",
+   "texte": "Le 1er août (émancipation) et le 6 août (indépendance, en 1962) sont fériés ; festivals et défilés dans toute l’île."
+  },
+  {
+   "mois": [
+    10
+   ],
+   "nom": "Marlin Tournament de Port Antonio",
+   "texte": "Tournoi de pêche au gros à Port Antonio, en octobre."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "chiffres": [
+  [
+   "Ports d’entrée",
+   "Port Antonio, Montego Bay, Kingston"
+  ],
+  [
+   "VHF des ports d’entrée",
+   "canaux 16 et 68 (Port Antonio, Montego Bay)"
+  ],
+  [
+   "Errol Flynn Marina",
+   "environ 32 places, tirant d’eau jusqu’à 4 m"
+  ],
+  [
+   "Montego Bay Yacht Club",
+   "40 places"
+  ]
+ ]
+}

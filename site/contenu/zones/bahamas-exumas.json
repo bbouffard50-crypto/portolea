@@ -1,0 +1,63 @@
+{
+ "_note": "Page des Exumas (/fr/bahamas/exumas/). « Arriver » tiré du guide 01 (parc, Warderick Wells, Staniel Cay, George Town). À revérifier : dates de la National Family Island Regatta et de la Cruising Regatta, création du parc en 1958, plantations de coton, Lehder.",
+ "nom_article": "les Exumas",
+ "accroche": "Plus de 350 cayes entre le banc des Bahamas et l’Exuma Sound : eaux claires, parc marin sans pêche, bouées à Warderick Wells, cochons de Big Major Cay et grand plan d’eau à George Town.",
+ "arriver": [
+  [
+   "Parc des Exumas",
+   "Dans le parc, bouée dans des champs aménagés ; l’ancre n’est payante que là où elle est autorisée. Une bouée coûte environ 40 BSD par jour pour un bateau de 40 à 49 pieds (à confirmer). La pêche est interdite et il ne faut rien prélever."
+  ],
+  [
+   "Navigation à vue",
+   "La navigation se fait à vue, avec le soleil haut : têtes de corail et hauts-fonds. Dans le parc, les fonds annoncés vont de 2,5 à 6 m sur sable blanc. Les passes entre les cayes ont du courant."
+  ],
+  [
+   "Ports d’entrée et marinas",
+   "Staniel Cay et George Town sont des ports d’entrée. Highborne Cay et Norman’s Cay ont une marina, selon les postes libres. Ailleurs, l’ancre se pose sur du sable, hors des herbiers, des récifs et des chenaux."
+  ],
+  [
+   "Eau, carburant, chantiers",
+   "Dans le parc, ni courses, ni eau, ni carburant, ni levage. Eau et carburant se prennent aux marinas ou à George Town. Aucun grand chantier aux Exumas, pas de levage."
+  ]
+ ],
+ "description": [
+  "Les Exumas forment une chaîne de plus de 350 cayes et îlots, étirée sur plus de 150 kilomètres du nord-ouest au sud-est. À l’ouest s’étend le banc de sable des Bahamas, aux fonds de quelques mètres ; à l’est, l’Exuma Sound, une mer très profonde. La plupart des cayes sont désertes, et les passes qui les séparent ont du courant.",
+  "Au nord, Highborne Cay et Norman’s Cay ont chacune une marina, et les cayes d’Allan’s et de Leaf sont connues pour leurs iguanes. Au centre, le parc terrestre et maritime des Exumas, créé en 1958, protège une trentaine de kilomètres de cayes : on s’y amarre sur des bouées, surtout à Warderick Wells, siège du parc, et la pêche y est interdite. À Staniel Cay, la grotte de Thunderball a servi de décor à un film de James Bond, et à Big Major Cay des cochons nagent vers les annexes.",
+  "Au sud, George Town, sur Great Exuma, est le grand rendez-vous des plaisanciers : en hiver, de nombreux bateaux en croisière s’abritent dans Elizabeth Harbour, derrière Stocking Island. Derrière les cayes, on est protégé des alizés d’est, mais les coups de vent de nord-ouest ou d’ouest de l’hiver, les Northwesters, rendent certains mouillages inconfortables."
+ ],
+ "histoire": [
+  [
+   "Après 1783",
+   "Des loyalistes américains s’installent aux Exumas et y créent des plantations de coton, travaillées par des personnes réduites en esclavage. Elles déclinent au XIXe siècle."
+  ],
+  [
+   "1958",
+   "Création du parc terrestre et maritime des Exumas, aujourd’hui géré par le Bahamas National Trust. La pêche y est interdite."
+  ],
+  [
+   "1965",
+   "Des scènes du film « Opération Tonnerre » (Thunderball) sont tournées dans la grotte de Staniel Cay."
+  ],
+  [
+   "Fin des années 1970",
+   "Le trafiquant colombien Carlos Lehder utilise Norman’s Cay comme relais pour la cocaïne, jusqu’au début des années 1980."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    2,
+    3
+   ],
+   "nom": "Cruising Regatta",
+   "texte": "Rassemblement annuel de plaisanciers à George Town, dans Elizabeth Harbour : régates, jeux et soirées, entre février et mars."
+  },
+  {
+   "mois": [
+    4
+   ],
+   "nom": "National Family Island Regatta",
+   "texte": "Courses de sloops bahamiens traditionnels dans Elizabeth Harbour, à George Town, en général à la fin d’avril."
+  }
+ ]
+}

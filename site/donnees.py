@@ -251,16 +251,17 @@ def exemples(d):
     return [{"nom": par_cle[c]["nom"], "url": d["chemins_lieux"][c]} for c in EXEMPLES]
 
 
-def index_recherche(d, publiees=()):
+def index_recherche(d, publiees=(), zones_carte=None):
     """Index du champ de recherche : zones puis lieux. Clés courtes, le fichier part sur le réseau.
-    « f » marque les lieux dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu »."""
+    « f » marque les lieux dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu ».
+    `zones_carte` : {clé de zone: champs de la mini-fiche de la carte de l'accueil} (page_zone.zones_carte)."""
     items = []
     for z in d["zones"]:
         cle = z["ext_key"]
         if z["niveau"] != "pays" and d["chemins"][cle] == d["chemins"][z["pays"]]:
             continue  # l'île principale partage la page du pays : une seule entrée
         precision = NIVEAU[z["niveau"]] if z["niveau"] == "pays" else f"{NIVEAU[z['niveau']]} · {imp.PAYS[z['pays']]}"
-        items.append({"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone"})
+        items.append({"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone", **(zones_carte or {}).get(cle, {})})
     for lieu in d["lieux"]:
         zone = d["par_cle"][lieu["zone_key"]]
         if est_la_zone(lieu, zone):

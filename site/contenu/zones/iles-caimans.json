@@ -1,0 +1,124 @@
+{
+ "_note": "Îles Caïmans. Guide 02 (section Îles Caïmans) pour « arriver ». Histoire et événements de mémoire, à revérifier : Batabano (début mai), Pirates Week (novembre), Cayman Cookout (janvier), traité de Madrid 1670, constitution de 2009.",
+ "nom_article": "les îles Caïmans",
+ "accroche": "Trois îles basses en pleine mer des Caraïbes : bouées orange réservées aux visiteurs, tombants de plongée, houle d’ouest à George Town, entrée à Grand Cayman ou à Cayman Brac.",
+ "langues": "Anglais",
+ "monnaie": "Dollar des Caïmans (KYD), environ 1,20 USD ; demandez la devise du devis",
+ "pratique": [
+  [
+   "Conduite",
+   "À gauche"
+  ],
+  [
+   "Électricité",
+   "120 V, 60 Hz (prises américaines)"
+  ]
+ ],
+ "description": [
+  "Les îles Caïmans, territoire britannique d’outre-mer, sont trois îles basses : Grand Cayman, Cayman Brac et Little Cayman. Elles émergent d’une crête sous-marine, au sud de Cuba et au nord-ouest de la Jamaïque, bordée au sud par la fosse des Caïmans, l’une des plus profondes de la mer des Caraïbes. La terre est plate, calcaire, couverte de forêt sèche et de mangrove ; seul Cayman Brac se dresse en falaise.",
+  "Grand Cayman concentre la population, les commerces, les réparateurs et la plupart des services. George Town, la capitale, est avec Cayman Brac l’un des deux ports d’entrée. Ici, on s’amarre surtout sur des bouées : le Department of Environment (DoE) répertorie de grandes bouées orange réservées aux visiteurs, et la nuit n’est pas autorisée sur les autres sans accord préalable. À Grand Cayman, la plage de Seven Mile Beach borde la côte ouest, au nord de George Town.",
+  "Le corail et les tombants font des Caïmans une destination de plongée. À Grand Cayman, les raies de Stingray City attirent les excursions dans North Sound. À Little Cayman, Bloody Bay est surtout un site de plongée, et non un mouillage pour la nuit. À Cayman Brac, le Bluff, plateau calcaire de 43 m, offre grottes et randonnées.",
+  "Little Cayman, la plus petite des trois, a un approvisionnement réduit : emportez eau et carburant. Dans l’archipel, la pêche et la plongée se pratiquent dans des zones marines à respecter, et on ne mouille jamais dans le corail. Les règles de bouées et les services changent d’une île à l’autre : lisez les pages de Grand Cayman et de Cayman Brac avant de choisir votre première escale."
+ ],
+ "histoire": [
+  [
+   "Avant 1503",
+   "Les îles sont inhabitées lorsque les premiers Européens les voient."
+  ],
+  [
+   "1503",
+   "Le 10 mai, lors de son quatrième voyage, Colomb aperçoit Little Cayman et Cayman Brac et les nomme Las Tortugas, à cause du nombre de tortues."
+  ],
+  [
+   "XVIIe siècle",
+   "Les navires y font provision de tortues vertes, au point de presque les faire disparaître des îles."
+  ],
+  [
+   "1670",
+   "Par le traité de Madrid, l’Espagne reconnaît à l’Angleterre la possession de la Jamaïque et des îles Caïmans."
+  ],
+  [
+   "1962",
+   "À l’indépendance de la Jamaïque, les îles Caïmans restent un territoire britannique distinct."
+  ],
+  [
+   "2009",
+   "Une nouvelle constitution entre en vigueur, avec une charte des droits."
+  ]
+ ],
+ "arriver": [
+  [
+   "Ports d’entrée",
+   "Entrée maritime à George Town (Grand Cayman) ou à Cayman Brac. Demandez aux autorités (CBC) l’heure d’arrivée et le quai avant d’entrer."
+  ],
+  [
+   "Bouées orange",
+   "Les grandes bouées orange de 24 pouces sont les bouées visiteurs répertoriées par le DoE. Elles reçoivent 100 pieds au plus, et on ne s’y amarre pas quand le vent atteint 25 nœuds. La nuit n’est pas autorisée sur les autres bouées sans accord préalable. Aucun prix de nuit n’est publié dans nos sources : demandez-le."
+  ],
+  [
+   "Little Cayman",
+   "Les cartes du DoE recensent des bouées à South Hole Sound et à Bloody Bay, mais cela ne donne ni droit de nuit ni clearance. Ne mouillez pas dans le corail."
+  ],
+  [
+   "Services",
+   "Commerces, location et réparateurs sont surtout à Grand Cayman. À Cayman Brac et à Little Cayman, emportez eau et carburant : pas de plein à flot ni de chantier vérifiés."
+  ]
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. Les îles sont très basses : prévoyez un plan de repli.",
+   "risque": true
+  }
+ ],
+ "evenements": [
+  {
+   "mois": [
+    1
+   ],
+   "nom": "Cayman Cookout",
+   "texte": "Festival de gastronomie à Grand Cayman, en janvier."
+  },
+  {
+   "mois": [
+    5
+   ],
+   "nom": "Batabano",
+   "texte": "Carnaval de Grand Cayman, début mai : défilé de costumes et de fanfares."
+  },
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Pirates Week",
+   "texte": "Semaine de fêtes à Grand Cayman, en novembre : défilés, feux d’artifice et débarquement théâtral de « pirates » dans le port de George Town."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.",
+ "chiffres": [
+  [
+   "Îles habitées",
+   "3 : Grand Cayman, Cayman Brac, Little Cayman"
+  ],
+  [
+   "Bouées visiteurs orange (DoE)",
+   "8 à George Town, 5 à Spotts, 1 à Cayman Brac"
+  ],
+  [
+   "Point culminant",
+   "Le Bluff, à Cayman Brac, ≈ 43 m"
+  ],
+  [
+   "Statut",
+   "Territoire britannique d’outre-mer"
+  ]
+ ]
+}

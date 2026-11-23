@@ -1,0 +1,55 @@
+{
+ "_note": "Page de l’archipel d’Eleuthera (/fr/bahamas/eleuthera/) : l’île et ses deux satellites du nord. « Arriver » tiré du guide 01 (Bahamas). Texte original Nootic. À revérifier : date de la fête de l’ananas, colonisation de 1648, origine du nom de Dunmore Town.",
+ "nom_article": "l’archipel d’Eleuthera",
+ "accroche": "Une île longue et étroite entre l’Atlantique et des eaux calmes, avec deux satellites au nord : Spanish Wells, village de pêcheurs, et Harbour Island, ses golf-carts et sa plage de sable rose.",
+ "arriver": [
+  [
+   "Port d’entrée",
+   "Spanish Wells figure parmi les points d’entrée publiés pour la clearance. À Harbour Island et à Cape Eleuthera, demandez un poste à la marina avant d’arriver : accès, tarifs et services varient."
+  ],
+  [
+   "Amarrage",
+   "À Spanish Wells, quai visiteur ou mouillage dans des secteurs attribués ; le courant est fort dans certains passages. À Harbour Island, Valentines et Romora Bay sont des marinas. À Cape Eleuthera, un poste à quai se prend sur accord et les approches sont peu profondes."
+  ],
+  [
+   "Devil’s Backbone",
+   "Zone de récifs et de hauts-fonds au nord d’Eleuthera : carte récente, et pilote local si nécessaire. N’y planifiez pas d’ancre de nuit par défaut."
+  ],
+  [
+   "Eau, carburant, chantiers",
+   "Eau, carburant et prix dépendent de la marina : renseignez-vous. Pas de portique pour quillard confirmé à Spanish Wells ; à Harbour Island, les chantiers spécialisés sont à organiser ailleurs ; à Cape Eleuthera, ne comptez ni sur un atelier ni sur un levage."
+  ]
+ ],
+ "description": [
+  "Eleuthera s’étire sur plus de 150 kilomètres du nord au sud, pour une largeur qui dépasse rarement quelques kilomètres. D’un côté, la côte atlantique reçoit la houle du large ; de l’autre, la côte ouest donne sur des eaux plus calmes. Deux petites îles prolongent le nord : St George’s Cay, où se trouve le village de Spanish Wells, et Harbour Island, face à la pointe nord-est.",
+  "Pour un équipage, les escales se concentrent au nord. Spanish Wells est un point d’entrée, avec un quai visiteur et des mouillages attribués. À Harbour Island, les marinas de Valentines et de Romora Bay font face à Dunmore Town. Au nord, le Devil’s Backbone est une zone de récifs et de hauts-fonds. Au sud de l’île, Cape Eleuthera a une marina aux approches peu profondes.",
+  "À terre, Spanish Wells et Harbour Island se parcourent à pied ou en golf-cart, et un ferry permet de passer de Spanish Wells à Eleuthera. Dunmore Town, la petite ville de Harbour Island, aligne des maisons de bois colorées, et la plage de sable rose borde la côte atlantique de l’île. Le reste d’Eleuthera se découvre en voiture ou en taxi, de village en village, entre plages et grottes."
+ ],
+ "histoire": [
+  [
+   "1648",
+   "Des dissidents religieux anglais, venus des Bermudes sous la conduite de William Sayle, fondent à Eleuthera l’une des premières colonies anglaises des Bahamas. Le nom de l’île vient du grec et signifie « liberté »."
+  ],
+  [
+   "Après 1783",
+   "Des loyalistes, restés fidèles à la Couronne britannique après l’indépendance américaine, rejoignent les villages du nord, dont Spanish Wells et Harbour Island."
+  ],
+  [
+   "Fin XVIIIe siècle",
+   "Dunmore Town, sur Harbour Island, doit son nom à lord Dunmore, gouverneur des Bahamas."
+  ],
+  [
+   "XIXe siècle",
+   "L’ananas devient la culture d’exportation d’Eleuthera, ce que rappelle encore la fête de l’ananas de Gregory Town."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    6
+   ],
+   "nom": "Fête de l’ananas",
+   "texte": "Fête de village autour de l’ananas, à Gregory Town, sur Eleuthera : musique et stands. En général début juin, selon les années."
+  }
+ ]
+}

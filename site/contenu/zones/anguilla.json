@@ -1,0 +1,133 @@
+{
+ "_note": "Anguilla : guide 03 (section Anguilla et les cays du nord), Wikidata, connaissances générales pour l’histoire. À revérifier : dates des événements (Moonsplash, fête d’Anguilla, festival d’été), rattachement administratif de 1825, électricité 110 V.",
+ "nom_article": "Anguilla",
+ "accroche": "Une île plate de corail et de sable blanc, au nord de Saint-Martin : formalités à Sandy Ground, rade sans marina de croisière, parcs marins de jour seulement et cays au nord.",
+ "langues": "Anglais",
+ "monnaie": "Dollar EC (XCD) ; USD souvent accepté",
+ "pratique": [
+  [
+   "Conduite",
+   "À gauche"
+  ],
+  [
+   "Électricité",
+   "110 V, 60 Hz"
+  ]
+ ],
+ "description": [
+  "Anguilla est une île plate de calcaire corallien, longue d’environ 26 km, au nord de Saint-Martin, dont un chenal de quelques milles la sépare. Son nom évoque l’anguille, pour sa forme étirée. Son point culminant, Crocus Hill, ne dépasse pas 65 m : on la voit tard. On y vient pour ses plages de sable blanc, sa table et sa musique.",
+  "Pour un voilier de croisière, tout passe par Road Bay, à Sandy Ground, sur la côte nord-ouest. C’est le port d’entrée : immigration et douane à côté du quai principal, autorité portuaire sur VHF 16 en semaine. On mouille sur sable, par des fonds annoncés de 4 à 8 m, en dégageant le chenal, le quai commercial et les zones de baignade. La rade est une mauvaise option quand la houle entre par l’ouest. Il n’y a pas de marina pour voiliers de croisière : Blowing Point, au sud-ouest, est le port des ferries, notamment vers Saint-Martin, et des méga-yachts.",
+  "Au nord, les cays sont l’autre attrait. Sandy Island et Prickly Pear Cays ont des bouées de parc ; Dog Island et Seal Island n’offrent aucun droit de nuit, avec des fonds mélangés et des récifs. Dans les parcs marins, les mouillages sont de jour seulement, de 6 h à 19 h. Shoal Bay East a des bouées de jour et un récif. Sombrero, tout au large, est un îlot isolé, sans poste ni service.",
+  "À terre, Sandy Ground a ses bars de plage, ses restaurants et une boulangerie ; les supermarchés sont à The Valley, à 10 minutes en taxi. Il n’y a ni eau ni électricité à Road Bay, et le carburant se prend en jerricans. Les courses de voiliers traditionnels en bois sont le sport national de l’île."
+ ],
+ "histoire": [
+  [
+   "Avant 1650",
+   "Des Amérindiens vivent sur l’île bien avant l’arrivée des Européens."
+  ],
+  [
+   "1650",
+   "Des colons anglais venus de Saint-Kitts s’installent à Anguilla."
+  ],
+  [
+   "1825",
+   "Londres rattache administrativement Anguilla à Saint-Kitts."
+  ],
+  [
+   "1967",
+   "Saint-Kitts, Nevis et Anguilla forment un État associé en février. Le 30 mai, les Anguillais chassent la police venue de Saint-Kitts et refusent cette union."
+  ],
+  [
+   "1969",
+   "En mars, des parachutistes et des policiers britanniques débarquent pour rétablir l’autorité de Londres."
+  ],
+  [
+   "1980",
+   "Le 19 décembre, Anguilla devient officiellement un territoire britannique distinct de Saint-Kitts-et-Nevis."
+  ],
+  [
+   "2017",
+   "L’ouragan Irma, de catégorie 5, frappe l’île le 6 septembre."
+  ]
+ ],
+ "arriver": [
+  [
+   "Port d’entrée",
+   "Road Bay (Sandy Ground) : faites vos formalités ici d’abord. Immigration et douane à côté du quai principal ; autorité portuaire sur VHF 16, du lundi au vendredi de 8 h 30 à 16 h, permanence réduite le week-end. Les frais de déclaration sont distincts du permis de déplacement."
+  ],
+  [
+   "Permis et parcs marins",
+   "Demandez quel permis de navigation s’applique au-delà de la rade, et vérifiez séparément le droit de prendre une bouée. Dans les parcs marins, mouillages de jour seulement, de 6 h à 19 h ; les frais peuvent se calculer au tonnage enregistré plutôt qu’à la longueur."
+  ],
+  [
+   "Eau, carburant, réparations",
+   "Pas d’eau ni d’électricité à Road Bay. Douches et WC dans les bars de plage, pas de pompage des eaux noires. Pas de pompe sur l’eau : carburant en jerricans à la station du village. Aucun chantier ni shipchandler."
+  ],
+  [
+   "Blowing Point et Sombrero",
+   "Blowing Point : ferries et méga-yachts, pas de marina pour voiliers de croisière. Sombrero : îlot isolé, aucun poste yacht ni service vérifié. La marina Port Nimara n’est pas comptée comme une escale en service en novembre 2026."
+  ]
+ ],
+ "chiffres": [
+  [
+   "Longueur de l’île",
+   "environ 26 km"
+  ],
+  [
+   "Point culminant",
+   "Crocus Hill, 65 m"
+  ],
+  [
+   "Mouillages des parcs marins",
+   "de jour seulement, de 6 h à 19 h"
+  ],
+  [
+   "Cays du nord",
+   "Sandy Island, Prickly Pear Cays, Dog Island, Seal Island"
+  ],
+  [
+   "Indicatif téléphonique",
+   "+1 264"
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3
+   ],
+   "nom": "Moonsplash",
+   "texte": "Festival de musique sur la plage de Rendezvous Bay, autour de la pleine lune de mars."
+  },
+  {
+   "mois": [
+    5
+   ],
+   "nom": "Fête d’Anguilla",
+   "texte": "Jour férié le 30 mai, en souvenir de la révolte de 1967."
+  },
+  {
+   "mois": [
+    7,
+    8
+   ],
+   "nom": "Festival d’été",
+   "texte": "Le carnaval de l’île : concours, soirées et défilés de la fin juillet au début août, avec un jour férié le premier lundi d’août."
+  }
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. Irma a frappé l’île le 6 septembre 2017.",
+   "risque": true
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale."
+}

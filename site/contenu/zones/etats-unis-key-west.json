@@ -1,0 +1,77 @@
+{
+ "_note": "Guide 01 (Key West Bight / Stock Island) ; histoire : Cayo Hueso, Porter et piraterie, épaves (web), Hemingway années 1930, Conch Republic 1982. À relire par le fondateur.",
+ "nom_article": "Key West",
+ "accroche": "Le bout de la route des Keys : un centre historique à pied de la marina et la dernière escale américaine avant Cuba.",
+ "arriver": [
+  [
+   "Port d’entrée",
+   "Douane et immigration à Key West, ou déclaration CBP ROAM. Les marinas répondent sur la VHF 16 / 9, tous les jours de 8 h à 17 h."
+  ],
+  [
+   "Quais et bouées",
+   "Key West Bight Marina (Conch Harbor) : environ 150 places, au centre historique. Stock Island Marina Village : environ 220 places, à l’est. Tirant d’eau jusqu’à 3,50 m. Bouées municipales à Garrison Bight."
+  ],
+  [
+   "Carburant et chantier",
+   "Gasoil et sans-plomb aux deux marinas. Chantier à Stock Island, avec portique jusqu’à 75 t, mécaniciens et voileries ; West Marine en ville."
+  ],
+  [
+   "Zone protégée",
+   "Aucun rejet dans les Keys : pompage fixe et mobile dans les marinas."
+  ]
+ ],
+ "description": [
+  "Key West est la dernière escale américaine avant Cuba ou la traversée du détroit de Floride. C’est une petite ville de ruelles et de maisons de bois au bout de la route des Keys, où l’on se déplace à pied : centre historique, restaurants, bars, loueurs de vélos. Les courses se font à pied aussi (Publix, Fausto’s).",
+  "Deux marinas se partagent l’accueil. Key West Bight Marina, ou Conch Harbor, est au cœur du centre historique et compte environ 150 places. Stock Island Marina Village, à l’est sur Stock Island, en compte environ 220. Toutes deux vendent gasoil et sans-plomb, avec eau et électricité à tous les pontons, douches, WC climatisés et laveries.",
+  "Pour les travaux, Stock Island concentre le chantier, les mécaniciens et les voileries. En ville, le coucher de soleil de Mallory Square et la maison d’Hemingway font partie des visites habituelles."
+ ],
+ "histoire": [
+  [
+   "Avant 1820",
+   "Les Espagnols nomment l’île Cayo Hueso, « l’île aux os » ; Key West en est la déformation anglaise."
+  ],
+  [
+   "Années 1820",
+   "Après le passage de la Floride aux États-Unis, la marine américaine s’installe à Key West pour lutter contre la piraterie."
+  ],
+  [
+   "XIXe siècle",
+   "Le sauvetage des épaves jetées sur les récifs fait vivre l’île."
+  ],
+  [
+   "1912",
+   "Le chemin de fer de Flagler relie Key West au continent."
+  ],
+  [
+   "Années 1930",
+   "L’écrivain Ernest Hemingway s’installe à Key West ; sa maison se visite."
+  ],
+  [
+   "1982",
+   "Pour protester contre un contrôle routier fédéral à l’entrée des Keys, la ville proclame symboliquement sa sécession : la « République de la Conque » naît le 23 avril."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    4
+   ],
+   "nom": "Conch Republic",
+   "texte": "Plus d’une semaine de fêtes, autour du 23 avril, pour la « sécession » symbolique de 1982 : défilés et fêtes dans les rues."
+  },
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Hemingway Days",
+   "texte": "Vers la fin juillet, autour de l’anniversaire de l’écrivain : concours de sosies, lectures, fêtes."
+  },
+  {
+   "mois": [
+    10
+   ],
+   "nom": "Fantasy Fest",
+   "texte": "Une dizaine de jours d’octobre : défilés costumés et fêtes de rue. Les quais et les mouillages sont très demandés."
+  }
+ ]
+}

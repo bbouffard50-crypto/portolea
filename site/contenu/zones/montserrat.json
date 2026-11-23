@@ -1,0 +1,133 @@
+{
+ "_note": "Page de Montserrat (/fr/montserrat/). Texte original Nootic ; arriver et zones d’exclusion du guide 03 (état au 20 novembre 2026, à reconsulter auprès de l’observatoire) ; histoire et fêtes de mémoire générale. À revérifier : dates du festival de fin d’année, jour férié d’émancipation, Alliouagana.",
+ "nom_article": "Montserrat",
+ "accroche": "Un volcan actif, un seul port d’entrée, Little Bay, pas de marina, et un sud fermé à l’escale que l’on ne longe qu’en transit, entre lever et coucher du soleil.",
+ "langues": "Anglais",
+ "monnaie": "Dollar EC (XCD) ; USD souvent accepté",
+ "pratique": [
+  [
+   "Conduite",
+   "À gauche"
+  ]
+ ],
+ "arriver": [
+  [
+   "Douane et immigration",
+   "Dans le bâtiment portuaire de Little Bay, en principe du lundi au vendredi de 8 h à 16 h, avec un supplément hors horaires. L’autorité portuaire répond sur le VHF 16 ou 22."
+  ],
+  [
+   "Frais d’arrivée",
+   "Annoncés en journée de semaine : 50 XCD (environ 19 USD) sous 20 GRT, 100 XCD (environ 37 USD) au-dessus, plus 10 XCD de clearance du port et 13,50 XCD par passager déclaré. Ce ne sont pas des prix par nuit. À confirmer, ainsi que le supplément hors horaires."
+  ],
+  [
+   "Amarrage",
+   "Pas de marina. Ancre dans la baie de Little Bay, sur du sable volcanique noir (6 à 12 m annoncés), avec du roulis par houle de nord-ouest. Ne vous amarrez ni au quai des ferries ni à celui des navettes."
+  ],
+  [
+   "Zone du volcan",
+   "Pas d’escale dans les secteurs exclus. D’après l’observatoire, la zone V est fermée ; dans les zones maritimes E et W, on ne fait que transiter, sans s’arrêter, entre le lever et le coucher du soleil. Consultez la carte et l’état du jour, et ne vous fiez pas à un ancien guide : Plymouth n’est plus une escale."
+  ],
+  [
+   "Avitaillement",
+   "Pas d’eau. Carburant en jerricans, à la station située à 1 km. Pas de levage ni de chantier. Petites épiceries et restaurants à Little Bay et à Brades, à 15 minutes à pied."
+  ]
+ ],
+ "description": [
+  "Montserrat est une petite île britannique, surnommée l’« île d’Émeraude » pour ses collines vertes et son héritage irlandais. Depuis 1995, le volcan Soufrière Hills a changé sa vie : la capitale, Plymouth, au sud, a été évacuée puis en grande partie ensevelie, et la moitié sud de l’île est devenue une zone d’exclusion. L’observatoire du volcan publie l’état du jour, qu’il faut lire avant de s’approcher.",
+  "Pour un équipage, tout passe par Little Bay, sur la côte nord-ouest : c’est l’unique port d’entrée officiel. On déclare son arrivée par SailClear, au moins 24 heures à l’avance, et on appelle l’autorité portuaire. Il n’y a pas de marina. On mouille dans la baie, sur du sable volcanique noir, en laissant libres le quai des ferries et celui des navettes ; la houle de nord-ouest y fait rouler les bateaux.",
+  "Au sud, les zones maritimes E et W ne se traversent qu’en transit, de jour. Rendezvous Bay et Carr’s Bay peuvent servir de haltes après la clearance, selon la houle et la carte ; Rendezvous est accessible en bateau ou par une randonnée soutenue, mais ce n’est pas un port de clearance. À terre, on visite l’île avec un guide ; la zone d’exclusion ne se visite que dans le cadre ouvert et autorisé.",
+  "Les services sont rares : pas d’eau, carburant en jerricans à un kilomètre du quai, ni levage ni chantier. Il faut arriver autonome. Les petites épiceries et les restaurants se trouvent à Little Bay et à Brades, à 15 minutes à pied."
+ ],
+ "histoire": [
+  [
+   "Avant 1493",
+   "Les Kalinago appellent l’île Alliouagana."
+  ],
+  [
+   "1493",
+   "Christophe Colomb la nomme Santa María de Montserrat, d’après le monastère de Montserrat, près de Barcelone."
+  ],
+  [
+   "1632",
+   "Des colons anglais, en grande partie irlandais, venus de Saint-Kitts, s’installent sur l’île."
+  ],
+  [
+   "1768",
+   "Un soulèvement d’esclaves, prévu pour le jour de la Saint-Patrick, est déjoué."
+  ],
+  [
+   "1834",
+   "Fin de l’esclavage dans les colonies britanniques."
+  ],
+  [
+   "1989",
+   "L’ouragan Hugo ravage Montserrat en septembre."
+  ],
+  [
+   "1995",
+   "Le 18 juillet, le volcan Soufrière Hills entre en éruption. Une partie de la population quitte l’île."
+  ],
+  [
+   "1997",
+   "Le 25 juin, des coulées de cendres et de gaz brûlants font 19 morts. Plymouth est évacuée puis en grande partie ensevelie ; le sud devient zone d’exclusion."
+  ]
+ ],
+ "chiffres": [
+  [
+   "Port d’entrée",
+   "Un seul : Little Bay"
+  ],
+  [
+   "Marinas",
+   "Aucune"
+  ],
+  [
+   "Volcan",
+   "Soufrière Hills, actif depuis 1995"
+  ],
+  [
+   "Zone maritime d’exclusion",
+   "Transit sans arrêt, du lever au coucher du soleil"
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3
+   ],
+   "nom": "Saint-Patrick",
+   "texte": "Jour férié le 17 mars, au cœur d’une semaine de fêtes, en souvenir des colons irlandais."
+  },
+  {
+   "mois": [
+    8
+   ],
+   "nom": "Fête de l’émancipation",
+   "texte": "Jour férié au début d’août, en mémoire de la fin de l’esclavage."
+  },
+  {
+   "mois": [
+    12,
+    1
+   ],
+   "nom": "Festival de fin d’année",
+   "texte": "Défilés, calypso et fanfares entre Noël et le Nouvel An."
+  }
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. L’ouragan Hugo a ravagé l’île en 1989.",
+   "risque": true
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale."
+}

@@ -1,6 +1,14 @@
 """Pages de destination : pays, régions, archipels et îles, leurs hubs « mouillages » et « ports » (D003),
-et l'annuaire du bassin (/fr/antilles/). Chaque page liste les escales de la zone, liées à leur fiche quand elle existe."""
-from collections import defaultdict
+et l'annuaire du bassin (/fr/antilles/). Chaque page liste les escales de la zone, liées à leur fiche quand elle existe.
+
+Pages de pays, régions, archipels et îles (D019) : drapeau et faits pratiques sous le titre, puis mouillages et ports
+(carte zone.js et liste du nord au sud), arriver par la mer, quand venir, découvrir, histoire, carte d'identité.
+Faits : Wikidata (etl/wikidata_zones.py, etl/drapeaux.py) ; formalités : celles de l'accueil ; le reste est rédigé dans
+site/contenu/zones/<chemin>.json quand il existe."""
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
 
 import donnees
 import fiche_auto
@@ -13,6 +21,246 @@ ESCALES = ("mouillage", "port_marina")
 LIBELLE = {"mouillage": "Mouillage", "port_marina": "Port"}
 imp = donnees.imp
 BASSIN = ("Antilles", f"/{donnees.LANGUE}/{donnees.BASSIN}/")
+ICI = Path(__file__).resolve().parent
+CONTENU = ICI / "contenu/zones"
+FAITS = donnees.RACINE / "data/raw/wikidata/pays.json"
+DRAPEAUX = donnees.RACINE / "data/raw/wikidata/drapeaux.json"
+LISTE_OUVERTE = 12  # au-delà, la liste des escales est repliée sous la carte
+SANS_FAITS = {"US"}  # la page parle de la Floride : les chiffres des États-Unis n'y diraient rien
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+
+
+def milliers(n):
+    return f"{n:,}".replace(",", "\u202f")
+
+
+def lire(chemin):
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+
+
+CLES_PAYS = {"langues", "monnaie", "pratique", "chiffres"}  # valent pour tout le pays : jamais dans le texte d'une île
+CLES = {"_note", "nom_article", "accroche", "description", "histoire", "arriver", "saisons", "evenements", "evenements_note"} | CLES_PAYS
+
+
+def valider(c, pays):
+    """Erreurs de format d'un texte rédigé (site/contenu/zones/*.json) ; `pays` : page de pays, sinon d'île ou d'archipel."""
+    err = [f"clé inconnue : {k}" for k in c if k not in CLES]
+    err += [f"clé réservée aux pays : {k}" for k in c if k in CLES_PAYS and not pays]
+    for k in ("nom_article", "accroche", "evenements_note", "langues", "monnaie", "_note"):
+        if k in c and not (isinstance(c[k], str) and c[k].strip()):
+            err.append(f"{k} : texte attendu")
+    if len(c.get("accroche", "")) > 220:
+        err.append("accroche : 220 caractères au plus")
+    if not all(isinstance(x, str) and x.strip() for x in c.get("description", [])):
+        err.append("description : liste de paragraphes")
+    for k in ("histoire", "arriver", "pratique", "chiffres"):
+        if not all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and y.strip() for y in x) for x in c.get(k, [])):
+            err.append(f"{k} : liste de paires [titre, texte]")
+    for k in ("saisons", "evenements"):
+        for x in c.get(k, []):
+            if not (isinstance(x, dict) and set(x) <= {"mois", "nom", "texte", "risque"} and x.get("nom") and x.get("texte")
+                    and x.get("mois") and all(isinstance(m, int) and 1 <= m <= 12 for m in x["mois"])):
+                err.append(f"{k} : {x}")
+    if "navily" in json.dumps(c, ensure_ascii=False).lower():
+        err.append("mention d'un guide concurrent")
+    return err
+
+
+def contenu_zone(relatif):
+    """Texte rédigé d'une zone : site/contenu/zones/<chemin sans la langue, tirets>.json, ou {}."""
+    return lire(CONTENU / (relatif.strip("/").split("/", 1)[1].replace("/", "-") + ".json"))
+
+
+def formalites():
+    """{chemin de pays : formalités} tirées de l'accueil (« Quelles formalités… ») : une seule source pour les deux pages."""
+    bloc = re.search(r'<dl class="h-pays">(.*?)</dl>', (ICI / "pages/accueil.html").read_text(encoding="utf-8"), re.S).group(1)
+    return {href: dd for dt, dd in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", bloc, re.S) for href in re.findall(r'href="([^"]+)"', dt)}
+
+
+def drapeau(code, hauteur, alt=""):
+    """Vignette d'un drapeau (etl/drapeaux.py), à la hauteur voulue ; largeur tirée de l'en-tête PNG."""
+    f = ICI / "assets/drapeaux" / f"{code}.png"
+    if not code or not f.exists():
+        return ""
+    entete = f.read_bytes()[16:24]
+    largeur = round(int.from_bytes(entete[:4], "big") * hauteur / int.from_bytes(entete[4:], "big"))
+    return f'<img class="z-drapeau" src="/assets/drapeaux/{code}.png" alt="{e(alt)}" width="{largeur}" height="{hauteur}">'
+
+
+def quand(mois):
+    """[2, 3] → « févr.–mars » ; [7] → « juillet »."""
+    return MOIS[mois[0] - 1] if len(mois) == 1 else f"{MOIS_COURTS[mois[0] - 1]}–{MOIS_COURTS[mois[-1] - 1]}"
+
+
+def majuscule(texte):
+    return texte[:1].upper() + texte[1:]
+
+
+def langues(f, c):
+    return c.get("langues") or majuscule(", ".join(f.get("langues", [])))
+
+
+def monnaie(f, c):
+    return c.get("monnaie") or majuscule(", ".join(f.get("monnaies", [])))
+
+
+def codes_langues(f, c):
+    """Codes des drapeaux de langue (etl/drapeaux.LANGUES) : le texte rédigé d'abord (sa première clause, celle des langues
+    officielles), sinon Wikidata. Créoles et papiamento n'ont pas de drapeau et sont laissés au texte."""
+    DRAPEAU = {"anglais": "EN", "français": "FR", "espagnol": "ES", "néerlandais": "NL"}
+    texte = (c.get("langues") or "").split(";")[0].lower() or " ".join(f.get("langues", []))
+    return [code for mot, code in DRAPEAU.items() if mot in texte]
+
+
+def zones_carte(d):
+    """{clé de zone: champs de la mini-fiche affichée au survol d'une zone sur la carte de l'accueil (accueil.js)} :
+    ce : centre (lat, lon) de ses escales ; nv : niveau d'affichage (pays tant que d'autres zones du pays ont leur page,
+    sinon ile) ; p : pays ; cp : pavillon de courtoisie s'il diffère ; m, po : mouillages et ports ; mo : monnaie ; lg : langues."""
+    faits, dr = lire(FAITS), lire(DRAPEAUX)
+    positions = defaultdict(list)
+    for lieu in d["lieux"]:
+        if lieu["type"] in ESCALES and lieu.get("lat") is not None:
+            for a in ancetres(d, lieu["zone_key"]):
+                positions[a["ext_key"]].append((lieu["lat"], lieu["lon"]))
+    chemins_pays = defaultdict(set)  # pages d'un pays : une seule quand l'île principale partage celle du pays
+    for z in d["zones"]:
+        chemins_pays[z["pays"]].add(d["chemins"][z["ext_key"]])
+    res = {}
+    for z in d["zones"]:
+        cle, relatif = z["ext_key"], d["chemins"][z["ext_key"]]
+        if z["pays"] in donnees.HORS_ACCUEIL or not positions[cle]:
+            continue
+        c = contenu_zone(relatif) if z["niveau"] == "pays" else contenu_zone(d["chemins"][z["pays"]])
+        f = faits.get(z["pays"], {}) if z["pays"] not in SANS_FAITS else {}
+        lat = sum(x[0] for x in positions[cle]) / len(positions[cle])
+        lon = sum(x[1] for x in positions[cle]) / len(positions[cle])
+        nv = z["niveau"] if z["niveau"] != "pays" or len(chemins_pays[z["pays"]]) > 1 else "ile"
+        code = dr.get(z["pays"], {}).get("courtoisie")
+        x = {"ce": [round(lat, 4), round(lon, 4)], "nv": nv, "p": z["pays"],
+             "m": d["par_type"][(cle, "mouillage")], "po": d["par_type"][(cle, "port_marina")],
+             "mo": re.split(r"[;,]", monnaie(f, c))[0].strip(), "lg": codes_langues(f, c)}
+        if not (ICI / "assets/drapeaux" / f"{z['pays']}.png").exists():
+            x["p"] = code  # Pays-Bas caribéens : pas de drapeau propre, celui de l'État souverain
+        elif code and code != z["pays"]:
+            x["cp"] = code
+        res[cle] = x
+    return res
+
+
+def courtoisie(z, dr, court=False):
+    """(code du pavillon de courtoisie, son nom) ; le pays lui-même quand il est indépendant."""
+    code = dr.get(z["pays"], {}).get("courtoisie")
+    nom = (donnees.PAYS_COURT.get(code, imp.PAYS[code]) if court else imp.PAYS[code]) if code == z["pays"] else dr[z["pays"]].get("nom_courtoisie")
+    return (code, nom) if code else (None, None)
+
+
+def bloc_puces(z, f, c, dr):
+    """Sous le titre, ce qu'on vérifie avant d'appareiller : pavillon, monnaie, langue, indicatif."""
+    code, nom = courtoisie(z, dr, court=True)
+    puces = [("Pavillon de courtoisie", drapeau(code, 16) + e(nom) if code else ""), ("Monnaie", e(monnaie(f, c))),
+             ("Langues", e(langues(f, c))), ("Indicatif", e(f.get("indicatif") or ""))]
+    puces += [(k, e(v)) for k, v in c.get("pratique", [])]
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in puces if v)
+    return f'<dl class="z-puces">{dl}</dl>' if dl else ""
+
+
+def bloc_carte(d, nom, lieux, publiees):
+    """Carte interactive des escales (zone.js), sur le fond de carte commun à ses escales, sinon celui de l'accueil."""
+    places = [x for x in lieux if x.get("lat") is not None]
+    if not places:
+        return ""
+    fonds = Counter(fiche_auto.fond(x) for x in places)
+    fond = next(iter(fonds)) if len(fonds) == 1 and None not in fonds else "antilles"
+    points = [{"n": x["nom"], "t": "port" if x["type"] == "port_marina" else "mouillage",
+               "s": donnees.LIBELLE_SOUS_TYPE.get(x["sous_type"], LIBELLE[x["type"]]),
+               "u": d["chemins_lieux"][x["ext_key"]] if d["chemins_lieux"][x["ext_key"]] in publiees else "",
+               "la": round(x["lat"], 5), "lo": round(x["lon"], 5)} for x in places]
+    donnees_ = json.dumps(points, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f'<figure class="l-carte z-carte" data-zone-fond="/assets/carte/{fond}.pmtiles" data-zone-polices="/assets/carte/polices/">'
+            f'<div class="l-carte__vue" role="region" aria-label="Carte des mouillages et ports de {e(nom)}"></div>'
+            '<figcaption class="z-legende l-corriger"><span class="z-pastille"></span>Mouillage'
+            '<span class="z-pastille z-pastille--port"></span>Port ou marina<span>· touchez un point pour ouvrir sa fiche</span></figcaption>'
+            f'<script type="application/json" data-points>{donnees_}</script></figure>')
+
+
+def partie(cle, titre, corps):
+    return (cle, titre, f'<section class="z-partie" id="{cle}" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>{corps}</section>'
+            if corps else "")
+
+
+def bloc_arriver(z, c, dr, formalite):
+    """Formalités, règles d'amarrage du texte rédigé, pavillon à hisser (monnaie, langues… sont sous le titre)."""
+    cartes = [("Formalités", formalite)] if formalite else []
+    cartes += [(e(t), e(x)) for t, x in c.get("arriver", [])]
+    code, nom = courtoisie(z, dr)
+    if code:
+        cartes.append(("Pavillon de courtoisie", f'<strong class="z-pavillon">{drapeau(code, 24)}{e(nom)}</strong>'
+                       'Sous la barre de flèche tribord, avec le pavillon Q jaune jusqu’à la fin de la clearance.'))
+    o = "".join(f'<div><h3 class="t-h3">{t}</h3><p>{x}</p></div>' for t, x in cartes)
+    return f'<div class="z-infos">{o}</div>' if o else ""
+
+
+def bloc_saison(c):
+    """L'année d'un coup d'œil (bandes sur douze mois), puis le détail de chaque saison et événement."""
+    lignes = [dict(x, risque=x.get("risque", False)) for x in c.get("saisons", [])]
+    lignes += sorted(c.get("evenements", []), key=lambda x: x["mois"][0])
+    if not lignes:
+        return ""
+    tete = "".join(f'<th scope="col" title="{m}">{m[0].upper()}</th>' for m in MOIS)
+    rangs = "".join(f'<tr{" class=z-risque" if x.get("risque") else ""}><th scope="row">{e(x["nom"])}</th>'
+                    + "".join(f'<td{" class=z-on" if m in x["mois"] else ""}></td>' for m in range(1, 13)) + "</tr>" for x in lignes)
+    detail = "".join(f'<li><span class="z-quand">{quand(x["mois"])}</span><div><strong>{e(x["nom"])}</strong> {e(x["texte"])}</div></li>' for x in lignes)
+    note = f'<p class="l-corriger">{e(c["evenements_note"])}</p>' if c.get("evenements_note") else ""
+    return (f'<table class="z-an" aria-hidden="true"><thead><tr><td></td>{tete}</tr></thead><tbody>{rangs}</tbody></table>'
+            f'<ul class="z-detail">{detail}</ul>{note}')
+
+
+def bloc_identite(f, c):
+    """Carte d'identité du pays : faits Wikidata et chiffres du texte rédigé."""
+    lignes = [("Capitale", f.get("capitale"))]
+    if f.get("population"):
+        annee = f" ({f['population_annee']})" if f.get("population_annee") else ""
+        lignes.append(("Habitants", f"{milliers(f['population'])}{annee}"))
+    if f.get("superficie_km2"):
+        lignes.append(("Superficie", f"{milliers(f['superficie_km2'])} km²"))
+        if f.get("population"):
+            lignes.append(("Densité", f"{milliers(round(f['population'] / f['superficie_km2']))} habitants au km²"))
+    if f.get("sommet"):
+        lignes.append(("Point culminant", f"{majuscule(f['sommet']['nom'])}, {milliers(f['sommet']['altitude_m'])} m"))
+    lignes += [tuple(x) for x in c.get("chiffres", [])]
+    dl = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in lignes if v)
+    return f'<div class="l-bref"><dl class="z-dl">{dl}</dl></div>' if dl else ""
+
+
+def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources):
+    """Les parties d'une page de destination, dans l'ordre d'un équipage qui prépare son escale :
+    où s'arrêter, comment arriver, quand venir, puis l'île elle-même. Renvoie (drapeau, puces, chapô, parties)."""
+    faits, dr, formalite = sources
+    c = contenu_zone(relatif)
+    # Une île reprend de son pays ce qui vaut partout (langues, monnaie, pratique) et ajoute à ses saisons et
+    # événements ceux du pays : jours fériés et saison cyclonique la concernent aussi.
+    cp = contenu_zone(d["chemins"][z["pays"]]) if d["chemins"][z["pays"]] != relatif else {}
+    c = {**c, **{k: c.get(k) or cp.get(k) for k in ("langues", "monnaie", "pratique", "evenements_note") if c.get(k) or cp.get(k)},
+         **{k: list({x["nom"]: x for x in cp.get(k, []) + c.get(k, [])}.values()) for k in ("saisons", "evenements")}}  # l'île l'emporte à nom égal
+    f = faits.get(z["pays"], {}) if z["pays"] not in SANS_FAITS else {}
+    chapo = compte(lieux, publiees, d)
+    carte = bloc_carte(d, nom, lieux, publiees)
+    if len(lieux) > LISTE_OUVERTE:  # la carte les montre déjà : la liste complète ne repousse pas la suite de la page
+        escales = f'<details class="z-liste"><summary class="n-btn n-btn--secondaire">Voir la liste des {len(lieux)} escales</summary>{escales}</details>'
+    escales = (f'<p class="l-corriger">{e(chapo)} Du nord au sud.</p>' if c.get("accroche") and lieux else "") + carte + escales
+    paragraphes = "".join(f"<p>{e(x)}</p>" for x in c.get("description", []))
+    histoire = "".join(f'<li><span class="z-frise__date">{e(a)}</span><p>{e(t)}</p></li>' for a, t in c.get("histoire", []))
+    pays = z["niveau"] == "pays" or d["chemins"][z["pays"]] == relatif
+    parties = [partie("escales", "Mouillages et ports", escales),
+               partie("arriver", "Arriver par la mer", bloc_arriver(z, c, dr, formalite.get(d["chemins"][z["pays"]]))),
+               partie("saison", "Quand venir", bloc_saison(c)),
+               partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", paragraphes),
+               partie("histoire", "Un peu d’histoire", histoire and f'<ol class="z-frise">{histoire}</ol>'),
+               partie("identite", "Carte d’identité", bloc_identite(f, c) if pays else "")]
+    code = z["pays"]
+    return (drapeau(code, 40, f"Drapeau : {imp.PAYS[code]}"), bloc_puces(z, f, c, dr), e(c.get("accroche") or chapo), parties,
+            bool(carte))
 
 
 def lien(lieu, url, publiees):
@@ -31,7 +279,7 @@ def groupes(d, lieux, cle_de_groupe, nom_de_groupe, url_de_groupe, publiees):
         par_groupe[cle_de_groupe(lieu)].append(lieu)
     o = []
     for cle, membres in par_groupe.items():
-        membres.sort(key=lambda x: (x["type"] != "mouillage", donnees.slug(x["nom"])))
+        membres.sort(key=lambda x: -(x["lat"] if x.get("lat") is not None else -90))  # du nord au sud, comme on longe la côte
         items = "".join(lien(x, d["chemins_lieux"][x["ext_key"]], publiees) for x in membres)
         titre = ""
         if len(par_groupe) > 1 or cle is not None:
@@ -51,12 +299,16 @@ def presentation(zone, nom, medias):
     return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos_.get(zone["ext_key"], []), False)
 
 
-def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description, tete=("", "", "")):
-    """`tete` : (texte et activités, galerie, vidéos) de presentation(), pour les pages de zone."""
+def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description, tete=("", "", ""), scripts=(), drapeau_="", puces=""):
+    """`tete` : (texte et activités, galerie, vidéos) de presentation(), pour les pages de zone ;
+    `drapeau_` et `puces` : le drapeau à côté du titre et les faits pratiques dessous (blocs_zone)."""
     texte, galerie, videos = tete
+    titre_ = f'<p class="t-etiquette">{e(etiquette)}</p><h1 class="t-h1">{e(titre)}</h1>'
+    if drapeau_:
+        titre_ = f'<div class="z-titre">{drapeau_}<div>{titre_}</div></div>'
     contenu = (f'<div class="s-contenu"><nav class="l-fil" aria-label="Fil d’Ariane">{bloc_fil(etapes)}</nav>'
-               f'<section class="s-section"><header class="s-section__tete"><p class="t-etiquette">{e(etiquette)}</p>'
-               f'<h1 class="t-h1">{e(titre)}</h1><p class="t-lead s-section__chapo">{chapo}</p>{texte}</header>'
+               f'<section class="s-section"><header class="s-section__tete">{titre_}'
+               f'<p class="t-lead s-section__chapo">{chapo}</p>{puces}{texte}</header>'
                f'{galerie}{corps}{videos}</section></div>')
     url = f"{SITE_URL}{relatif}"
     graphe = noeuds_site() + [
@@ -68,7 +320,7 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
     return {"nom": relatif.strip("/").replace("/", "-"), "chemin": relatif.strip("/") + "/index.html", "url": url,
             "relatif": relatif, "titre": titre_page, "description": description, "json_ld": json_ld(graphe),
             "contenu": contenu, "contenu_apercu": None, "symboles": "",
-            "scripts": ["site.js", "lieu.js"] if galerie or videos else ["site.js"], "index": False}  # galerie et lecteur
+            "scripts": (["site.js", "lieu.js"] if galerie or videos else ["site.js"]) + list(scripts), "index": False}  # galerie et lecteur
 
 
 def compte(lieux, publiees, d):
@@ -89,6 +341,7 @@ def construire(d, publiees):
             dans[z["ext_key"]].append(lieu)
     pages, faites = [], set()
     medias = (fiche_auto.photos_validees(), fiche_auto.videos_validees(), page_lieu.index_photos())
+    sources = (lire(FAITS), lire(DRAPEAUX), formalites())
 
     for z in d["zones"]:  # les parents précèdent leurs enfants
         cle, relatif = z["ext_key"], d["chemins"][z["ext_key"]]
@@ -123,10 +376,15 @@ def construire(d, publiees):
             corps += '<ul class="h-liens">' + "".join(
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
         ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else "Antilles"
-        pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, e(compte(lieux, publiees, d)), corps, relatif,
+        drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources)
+        corps = "".join(x[2] for x in parties)
+        if sum(bool(x[2]) for x in parties) > 2:
+            # déjà dans la colonne de la page : sans la marge propre au sommaire des fiches
+            corps = page_lieu.bloc_sommaire(parties).replace('class="s-contenu l-sommaire"', 'class="l-sommaire"') + corps
+        pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, chapo, corps, relatif,
                           f"{nom} ({ou}) : mouillages et ports | Nootic",
                           f"Les mouillages, ports et marinas de {nom} : abri, services et formalités, fiche par fiche."[:155],
-                          presentation(z, nom, medias)))
+                          presentation(z, nom, medias), ["carte.js", "zone.js"] if carte else [], drapeau_, puces))
 
         for type_ in ESCALES:
             h = donnees.hub(d, cle, type_)

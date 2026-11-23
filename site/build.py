@@ -35,9 +35,10 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 POLICES = ("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700"
            "&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap")
-SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js", "meteo.js"]
+SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js", "meteo.js", "zone.js"]
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
+          (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
           (RACINE / "data/meteo", "meteo", "*.json")]  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
 
 
@@ -129,7 +130,8 @@ def assembler():
 
     styles = feuille()
     scripts = {nom: (ICI / "assets" / nom).read_text(encoding="utf-8") for nom in SCRIPTS}
-    index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux}), ensure_ascii=False, separators=(",", ":"))
+    index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux}, page_zone.zones_carte(d)),
+                       ensure_ascii=False, separators=(",", ":"))
     fichiers = {"assets/site.css": styles, "assets/recherche.json": index}
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
 

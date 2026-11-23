@@ -1,0 +1,56 @@
+{
+ "_note": "Tortola : guide 02 (Tortola : Road Town, Nanny Cay, Soper’s Hole, Cane Garden, Brewers, Trellis) et connaissances générales pour l’histoire. À revérifier : événements, début de la location de voiliers à Tortola.",
+ "nom_article": "Tortola",
+ "accroche": "L’île principale de l’archipel : Road Town, la capitale, la plupart des marinas et des chantiers, et sur la côte nord des baies sensibles à la houle d’hiver.",
+ "description": [
+  "Tortola est la plus grande des Îles Vierges britanniques. Son nom signifie « tourterelle » en espagnol. L’île est une ligne de collines escarpées, dont le sommet, Sage Mountain, dépasse 500 m, et ses routes relient les baies. Road Town, la capitale, borde la côte sud, face au canal Sir Francis Drake.",
+  "C’est le centre de la plaisance de l’archipel. Village Cay, au cœur de Road Town, compte 100 places ; Nanny Cay, plus à l’ouest sur la côte sud, environ 180. À West End, Soper’s Hole a des quais et des bouées. Les marinas se réservent bien à l’avance en haute saison. Immigration et douane se trouvent à Road Town, au terminal des ferries, et à Soper’s Hole.",
+  "Sur la côte nord, Cane Garden Bay et Brewers Bay sont sensibles à la houle de nord. À l’est, Trellis, près de l’aéroport, a des bouées attribuées. À terre, on loue une voiture pour les jardins et les sentiers de l’île."
+ ],
+ "histoire": [
+  [
+   "1648",
+   "Des colons néerlandais s’installent sur Tortola."
+  ],
+  [
+   "XVIIIe siècle",
+   "Des plantations de canne à sucre, cultivées par des esclaves, couvrent une partie de l’île ; Cane Garden Bay en garde le nom."
+  ],
+  [
+   "Fin des années 1960",
+   "Les premiers loueurs de voiliers sans équipage s’installent à Tortola, et la plaisance devient une activité majeure."
+  ]
+ ],
+ "arriver": [
+  [
+   "Road Town",
+   "Immigration et douane au terminal des ferries ; conditions d’accès différentes d’une base à l’autre. Village Cay : 100 places, VHF 16 et 71. Marinas à quai sur devis, réservation indispensable en haute saison."
+  ],
+  [
+   "Nanny Cay",
+   "Côte sud : environ 180 places, tirant d’eau annoncé jusqu’à 3,50 m, VHF 16 et 68. Gasoil et essence au quai extérieur ; chantier avec portiques jusqu’à 70 t et stockage à sec, largeur et poids à communiquer."
+  ],
+  [
+   "Soper’s Hole et côte nord",
+   "Quais et bouées à Soper’s Hole, port d’entrée à West End. Cane Garden Bay et Brewers sont sensibles à la houle de nord. À Trellis, bouées attribuées, sans prix général. L’ancre n’est permise qu’hors des chenaux et des champs réglementés."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3,
+    4
+   ],
+   "nom": "BVI Spring Regatta",
+   "texte": "Régates de croiseurs et de voiliers de course, avec festival à terre ; fin mars et début avril, depuis Nanny Cay."
+  },
+  {
+   "mois": [
+    7,
+    8
+   ],
+   "nom": "Festival de l’émancipation",
+   "texte": "Défilés, concours et musique sur Tortola, de la fin juillet au début août, avec des jours fériés."
+  }
+ ]
+}

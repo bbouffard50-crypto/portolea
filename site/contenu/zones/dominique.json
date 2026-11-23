@@ -1,0 +1,185 @@
+{
+ "_note": "Page de la Dominique (/fr/dominique/). Texte original Nootic ; faits chiffrés de Wikidata (data/raw/wikidata/pays.json) et des guides. Dates d'événements à revérifier chaque année.",
+ "nom_article": "la Dominique",
+ "accroche": "L’île la plus sauvage des Petites Antilles : volcans, forêt et rivières, deux rades sans marina, des bouées tenues par les associations locales et une réserve marine au sud.",
+ "langues": "Anglais, créole ; français souvent compris",
+ "monnaie": "Dollar EC (XCD) ; USD souvent accepté",
+ "pratique": [
+  [
+   "Conduite",
+   "À gauche"
+  ],
+  [
+   "Électricité",
+   "230 V, 50 Hz"
+  ]
+ ],
+ "arriver": [
+  [
+   "Ports d’entrée",
+   "Portsmouth (terminal des ferries des Cabrits) et Roseau (port de Roseau) : douane et immigration, en semaine de 8 h à 16 h, samedi matin réduit à Portsmouth. Déclaration SailClear recommandée. À Roseau, attention à la pause de midi."
+  ],
+  [
+   "Amarrage",
+   "Aucune marina. À Portsmouth, bouées surveillées par l’association PAYS (VHF 16). À Roseau, bouées par l’Anchorage Hotel (VHF 16) ou Dominica Marine Center : les fonds tombent trop vite pour mouiller sereinement."
+  ],
+  [
+   "Réserve marine du sud",
+   "De Champagne à Scotts Head, ancre interdite : bouées autorisées seulement. Les bouées PAYS ne donnent pas accès à la réserve."
+  ],
+  [
+   "Avitaillement",
+   "Pas de quai carburant ni de chantier : gazole et essence en jerricans ou sur arrangement, eau au quai de Portsmouth ou par les associations."
+  ]
+ ],
+ "description": [
+  "La Dominique est l’île la plus montagneuse et la plus sauvage des Petites Antilles. Entre la Guadeloupe au nord et la Martinique au sud, elle dresse neuf volcans couverts de forêt tropicale, d’où descendent des dizaines de rivières, des chutes et des sources chaudes. Peu de plages de sable blanc, presque pas de grands hôtels : on y vient pour la nature, la randonnée et la plongée.",
+  "Pour un équipage, la côte sous le vent est la seule praticable. Les fonds tombent très vite : quelques dizaines de mètres après le rivage, la sonde dépasse souvent 100 mètres. Il n’y a aucune marina. On s’amarre sur des bouées tenues par des associations locales de services aux plaisanciers, surtout dans la baie de Prince Rupert à Portsmouth, au nord, et devant Roseau, la capitale, au sud. Ces deux villes sont aussi les ports d’entrée.",
+  "Au sud, la réserve marine de Soufrière et Scotts Head interdit l’ancre : on y plonge le long de tombants volcaniques, et des bulles de gaz remontent du fond à Champagne. Au large, des cachalots vivent toute l’année dans les eaux profondes de la côte ouest. À terre, le parc national du Morne Trois Pitons, le Boiling Lake, les gorges de Titou et la rivière Indienne, remontée en barque depuis Portsmouth, font partie des visites les plus demandées.",
+  "La côte atlantique, exposée aux alizés et à la houle, se découvre par la route. C’est là que vivent les Kalinago, descendants des premiers habitants de l’arc antillais, sur un territoire qui leur est réservé depuis 1903."
+ ],
+ "histoire": [
+  [
+   "Avant 1493",
+   "Les Kalinago (Caraïbes) peuplent l’île, qu’ils nomment Waitukubuli, « grand est son corps »."
+  ],
+  [
+   "1493",
+   "Christophe Colomb longe l’île un dimanche, le 3 novembre, lors de son deuxième voyage : elle en garde le nom."
+  ],
+  [
+   "XVIIe siècle",
+   "Les Kalinago repoussent les tentatives d’installation. En 1660, Français et Anglais leur laissent la Dominique et Saint-Vincent."
+  ],
+  [
+   "XVIIIe siècle",
+   "Des colons venus de la Martinique plantent du café. L’île passe aux Britanniques au traité de Paris en 1763, puis est occupée par la France de 1778 à 1783."
+  ],
+  [
+   "1805",
+   "Une escadre française attaque Roseau, qui brûle. Au nord, le fort Shirley des Cabrits garde la baie de Prince Rupert."
+  ],
+  [
+   "1838",
+   "Fin de l’esclavage dans les colonies britanniques, après quatre ans d’« apprentissage »."
+  ],
+  [
+   "1903",
+   "Création du territoire caraïbe, aujourd’hui territoire kalinago, sur la côte atlantique."
+  ],
+  [
+   "1978",
+   "Indépendance le 3 novembre : la Dominique devient une république membre du Commonwealth."
+  ],
+  [
+   "1997",
+   "Le parc national du Morne Trois Pitons est inscrit au patrimoine mondial de l’Unesco."
+  ],
+  [
+   "2017",
+   "L’ouragan Maria, de catégorie 5, ravage l’île le 18 septembre. La reconstruction se poursuit."
+  ]
+ ],
+ "chiffres": [
+  [
+   "Côtes",
+   "148 km"
+  ],
+  [
+   "Volcans",
+   "9, considérés comme potentiellement actifs"
+  ],
+  [
+   "Parc national (Unesco)",
+   "6 857 ha, Morne Trois Pitons"
+  ],
+  [
+   "Grande randonnée",
+   "185 km en 14 tronçons (Waitukubuli National Trail)"
+  ],
+  [
+   "Territoire kalinago",
+   "≈ 1 500 ha"
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    2,
+    3
+   ],
+   "nom": "Carnaval (Mas Domnik)",
+   "texte": "Défilés à Roseau les lundi et mardi gras, après plusieurs semaines de concours de calypso et de soirées."
+  },
+  {
+   "mois": [
+    5,
+    6
+   ],
+   "nom": "Jazz ’n Creole",
+   "texte": "Concert en plein air au fort Shirley, dans le parc national des Cabrits, à deux pas de la baie de Prince Rupert."
+  },
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Dive Fest",
+   "texte": "Une semaine de plongée, de sorties en mer et de découverte des cétacés, ouverte à tous les niveaux."
+  },
+  {
+   "mois": [
+    8
+   ],
+   "nom": "Fête de l’émancipation",
+   "texte": "Jour férié le premier lundi d’août, en mémoire de la fin de l’esclavage."
+  },
+  {
+   "mois": [
+    10
+   ],
+   "nom": "World Creole Music Festival",
+   "texte": "Trois nuits de musiques créoles (bouyon, zouk, kompa, cadence-lypso) à Roseau, fin octobre. Les mouillages de Roseau sont très demandés."
+  },
+  {
+   "mois": [
+    10
+   ],
+   "nom": "Jounen Kwéyòl",
+   "texte": "Journée du créole, le dernier vendredi d’octobre : costumes traditionnels, cuisine et langue créoles dans toute l’île."
+  },
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Fête de l’indépendance",
+   "texte": "Le 3 novembre, puis le lendemain journée du service à la communauté. Défilés et célébrations tout le mois précédent."
+  }
+ ],
+ "saisons": [
+  {
+   "mois": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "nom": "Saison cyclonique",
+   "texte": "De juin à novembre ; risque le plus fort d’août à octobre. Peu d’abris sûrs sur l’île.",
+   "risque": true
+  },
+  {
+   "mois": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "nom": "Cachalots",
+   "texte": "Présents toute l’année, plus faciles à observer de novembre à mars."
+  }
+ ],
+ "evenements_note": "Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale."
+}

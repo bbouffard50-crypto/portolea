@@ -1,0 +1,70 @@
+{
+ "_note": "Saba. Sources : guide 03 (Fort Bay, Ladder Bay, Wells Bay), histoire générale. À revérifier : fêtes de Saba, gabarit admis aux bouées jaunes, tarifs.",
+ "nom_article": "Saba",
+ "accroche": "Un volcan qui sort de la mer : falaises, presque pas de plage, un seul petit port à Fort Bay et des bouées jaunes sur la côte ouest. Une escale qui se prépare.",
+ "arriver": [
+  [
+   "Entrée à Fort Bay",
+   "Fort Bay est le point d’entrée : signalez-vous au port et au parc marin. L’espace de quai est limité. La bouée Check-In est de courte durée et ne vaut pas une nuit. Le débarquement en annexe dépend de la météo."
+  ],
+  [
+   "Bouées de la côte ouest",
+   "À Ladder Bay et Wells Bay, les bouées jaunes sont attribuées au premier arrivé. Les bouées de plongée rouges et blanches ne sont pas des mouillages. L’ancre n’est permise que dans un secteur officiellement ouvert et sur le sable, jamais sur la roche. Les rochers de Green Island et de Diamond Rock ne sont pas des escales."
+  ],
+  [
+   "Gabarit et frais",
+   "Les notices divergent : 18 m pour les bouées jaunes sur une ancienne page, 20 m et 50 t au plus, jusqu’à 7 jours, sur une page récente. Confirmez le gabarit et l’affectation avant d’arriver, surtout au-delà de 18 m. Les frais du parc et du port sont distincts, en USD : demandez le montant au bureau."
+  ],
+  [
+   "Services",
+   "Eau, gazole, essence et chantier ne sont pas confirmés. Aucun avitaillement sur la côte ouest. Pour The Bottom et Windwardside, on prend un taxi."
+  ]
+ ],
+ "description": [
+  "Saba est le sommet d’un volcan endormi. Le mont Scenery, point culminant du Royaume des Pays-Bas, domine une île minuscule bordée de falaises qui plongent dans la mer : presque pas de plage, pas de rade fermée. Sous l’eau, des pitons volcaniques font la réputation du parc marin, qui entoure toute l’île.",
+  "Pour un équipage, tout se passe au sud-ouest et sur la côte ouest. Le petit port de Fort Bay est le point d’entrée, avec une bouée Check-In pour se signaler. Sur la côte ouest, Ladder Bay et Wells Bay offrent des bouées jaunes attribuées au premier arrivé. Il n’y a pas d’avitaillement sur la côte ouest, et le débarquement en annexe dépend de la météo.",
+  "À terre, la route principale relie des villages blancs aux toits rouges, de The Bottom à Windwardside. Elle a été construite à la main de 1938 à 1958, alors que des ingénieurs la jugeaient impossible. Un sentier monte au Scenery, et l’aéroport a l’une des plus courtes pistes commerciales du monde."
+ ],
+ "histoire": [
+  [
+   "1640",
+   "Des colons venus de Saint-Eustache installent les premiers Néerlandais sur l’île."
+  ],
+  [
+   "Fin du XIXe siècle",
+   "Les femmes de Saba brodent la « Spanish work », une dentelle à fils tirés qui devient un artisanat de l’île."
+  ],
+  [
+   "Avant la route",
+   "Les marchandises débarquées à Ladder Bay montent à dos d’homme par un escalier taillé dans la falaise, d’où le nom de la baie."
+  ],
+  [
+   "1938–1958",
+   "Construction de la route qui relie Fort Bay, The Bottom et Windwardside, malgré l’avis d’ingénieurs qui la croyaient impossible."
+  ],
+  [
+   "Années 1980",
+   "Création du parc marin de Saba, qui entoure l’île."
+  ],
+  [
+   "2010",
+   "Saba devient une commune à statut particulier des Pays-Bas."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Saba Summer Festival",
+   "texte": "Concerts, défilés et soirées à Saba, en juillet."
+  },
+  {
+   "mois": [
+    12
+   ],
+   "nom": "Saba Day",
+   "texte": "Début décembre, la fête de l’île, avec défilés et musique."
+  }
+ ]
+}

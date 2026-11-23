@@ -1,0 +1,68 @@
+{
+ "_note": "Guide 01 (Keys) ; histoire : 1912, 1935-1938 (Overseas Highway, confirmé pour 1938), 1990 (sanctuaire), Irma 2017. Événements : ceux de Key West.",
+ "nom_article": "les Florida Keys",
+ "accroche": "Une chaîne d’îles basses le long d’un récif, reliée par une route de ponts : balisage à suivre, zone protégée, Key West au bout.",
+ "arriver": [
+  [
+   "Port d’entrée",
+   "Douane et immigration à Key West, ou déclaration CBP ROAM. C’est la dernière escale américaine avant Cuba ou le détroit de Floride."
+  ],
+  [
+   "Le long des Keys",
+   "Hawk Channel ou Intracoastal Waterway ; hauts-fonds et récifs hors chenaux, il faut suivre le balisage."
+  ],
+  [
+   "Zone protégée",
+   "Aucun rejet dans les Keys. Chaque marina offre un pompage des eaux noires."
+  ],
+  [
+   "Mouillages réglementés",
+   "À Boot Key Harbor, champ de bouées municipal et zones d’ancrage réglementées. À Bahia Honda, ancre seulement dans les zones autorisées, hors chenaux et réserves."
+  ]
+ ],
+ "description": [
+  "Les Florida Keys forment une chaîne d’îles basses qui s’étire vers le sud-ouest depuis la pointe de la Floride, avec la baie de Floride et le golfe du Mexique d’un côté, l’Atlantique de l’autre. Une seule route, l’Overseas Highway, les relie par des dizaines de ponts. Du côté de l’océan, un récif de corail court le long des îles ; entre les deux, le Hawk Channel offre un passage balisé.",
+  "Pour un équipage, trois escales comptent : Boot Key Harbor, à Marathon, Bahia Honda Key, et Key West. Partout, hors des chenaux, les hauts-fonds et les récifs sont nombreux. Les Keys sont une zone maritime protégée : aucun rejet n’est permis, et les marinas pompent les eaux noires. Les coups de vent d’hiver et les systèmes tropicaux sont à suivre de près."
+ ],
+ "histoire": [
+  [
+   "1912",
+   "Le chemin de fer de Henry Flagler atteint Key West par une succession de ponts."
+  ],
+  [
+   "1935",
+   "Un ouragan détruit la voie ferrée. Une partie de son tracé sert à l’Overseas Highway, ouverte en 1938."
+  ],
+  [
+   "1990",
+   "Création du sanctuaire marin national des Florida Keys."
+  ],
+  [
+   "2017",
+   "L’ouragan Irma frappe durement les Keys, le 10 septembre."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    4
+   ],
+   "nom": "Conch Republic",
+   "texte": "Key West fête, autour du 23 avril, sa « sécession » symbolique de 1982 : défilés et fêtes dans les rues."
+  },
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Hemingway Days",
+   "texte": "Key West, vers la fin juillet, autour de l’anniversaire de l’écrivain : concours de sosies, lectures, fêtes."
+  },
+  {
+   "mois": [
+    10
+   ],
+   "nom": "Fantasy Fest",
+   "texte": "Une dizaine de jours d’octobre à Key West : défilés costumés et fêtes de rue. L’escale est très demandée."
+  }
+ ]
+}

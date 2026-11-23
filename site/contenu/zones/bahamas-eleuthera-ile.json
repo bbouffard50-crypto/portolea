@@ -1,0 +1,47 @@
+{
+ "_note": "Page de l’île d’Eleuthera (/fr/bahamas/eleuthera-ile/). « Arriver » tiré du guide 01 (Governor’s Harbour, Hatchet Bay, Rock Sound, Cape Eleuthera). À revérifier : date de la fête de l’ananas, naufrage des colons de 1648, surf près de Gregory Town.",
+ "nom_article": "l’île d’Eleuthera",
+ "accroche": "Plus de 150 km de long pour quelques kilomètres de large : houle de l’Atlantique à l’est, eaux calmes à l’ouest. Peu de ports : des baies et des villages, Governor’s Harbour, Rock Sound, Cape Eleuthera.",
+ "arriver": [
+  [
+   "Governor’s Harbour, Hatchet Bay, Rock Sound",
+   "Governor’s Harbour : ancre selon la mer, ou quai public selon l’usage. Hatchet Bay : accès resserré, bassins et places à vérifier. Rock Sound : ancre sur sable ou vase selon le point, baie ouverte selon le secteur."
+  ],
+  [
+   "Cape Eleuthera",
+   "Marina où un poste à quai se prend sur accord. Les approches sont peu profondes. Météo et tarif sont à confirmer avant d’arriver."
+  ],
+  [
+   "Avitaillement",
+   "Villages et boutiques sur place, mais eau et carburant à quai ne sont pas garantis à chaque arrêt. Ne présumez ni atelier ni levage de quillard à Cape Eleuthera. Voiture ou taxi sur arrangement pour les courses."
+  ]
+ ],
+ "description": [
+  "Eleuthera est l’une des plus longues îles des Bahamas : plus de 150 kilomètres du nord au sud, mais quelques kilomètres de large seulement. À Glass Window, où passe un pont, elle est si étroite qu’on voit à la fois l’Atlantique, d’un bleu sombre, et les eaux claires de la côte ouest.",
+  "Les escales sont des baies et des villages plutôt que de vrais ports. À Governor’s Harbour, on mouille selon la mer ou l’on s’amarre à un quai public selon l’usage. Hatchet Bay a un accès resserré. Rock Sound est une baie ouverte selon le secteur. Au sud, Cape Eleuthera propose une marina, mais ses approches sont peu profondes.",
+  "À terre, la voiture ou le taxi relie les villages, les plages et les cavernes. À Rock Sound, Ocean Hole est un trou d’eau salée en pleine terre. Gregory Town est connu pour son ananas et, quand la houle d’hiver arrive, pour ses plages où l’on surfe."
+ ],
+ "histoire": [
+  [
+   "1648",
+   "Des dissidents religieux anglais, partis des Bermudes avec William Sayle, s’installent à Eleuthera, dont le nom vient du grec « liberté ». Leur navire s’échoue sur un récif et les colons s’abritent dans une grotte du nord de l’île."
+  ],
+  [
+   "Après 1783",
+   "Des loyalistes viennent grossir la population, comme dans plusieurs îles des Bahamas."
+  ],
+  [
+   "XIXe siècle",
+   "Eleuthera cultive l’ananas pour l’exporter. Gregory Town en garde la réputation et une fête annuelle."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    6
+   ],
+   "nom": "Fête de l’ananas",
+   "texte": "Fête de village autour de l’ananas, à Gregory Town : musique et stands. En général début juin, selon les années."
+  }
+ ]
+}

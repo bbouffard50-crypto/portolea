@@ -1,0 +1,682 @@
+{
+ "AG": {
+  "capitale": "Saint John's",
+  "fuseaux": [
+   "UTC−04:00",
+   "America/Antigua"
+  ],
+  "indicatif": "+1268",
+  "langues": [
+   "anglais",
+   "espagnol"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 101489,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 402,
+   "nom": "mont Obama"
+  },
+  "superficie_km2": 440,
+  "wikidata": "Q781"
+ },
+ "AI": {
+  "capitale": "The Valley",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+1264",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 16293,
+  "population_annee": 2025,
+  "sommet": null,
+  "superficie_km2": 98,
+  "wikidata": "Q25228"
+ },
+ "AW": {
+  "capitale": "Oranjestad",
+  "fuseaux": [
+   "heure de l'Atlantique",
+   "Amérique/Aruba",
+   "UTC−04:00"
+  ],
+  "indicatif": "+297",
+  "langues": [
+   "néerlandais",
+   "papiamento"
+  ],
+  "monnaies": [
+   "florin arubais (AWG)"
+  ],
+  "population": 106739,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 188,
+   "nom": "mont Jamanota"
+  },
+  "superficie_km2": 193,
+  "wikidata": "Q21203"
+ },
+ "BB": {
+  "capitale": "Bridgetown",
+  "fuseaux": [
+   "UTC−04:00",
+   "Amérique/Barbados"
+  ],
+  "indicatif": "+1246",
+  "langues": [
+   "anglais",
+   "créole barbadien"
+  ],
+  "monnaies": [
+   "dollar barbadien (BBD)"
+  ],
+  "population": 303431,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 340,
+   "nom": "mont Hillaby"
+  },
+  "superficie_km2": 439,
+  "wikidata": "Q244"
+ },
+ "BL": {
+  "capitale": "Gustavia",
+  "fuseaux": [
+   "heure de l'Atlantique"
+  ],
+  "indicatif": "+590",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 10124,
+  "population_annee": 2018,
+  "sommet": {
+   "altitude_m": 286,
+   "nom": "Morne de Vitet"
+  },
+  "superficie_km2": 25,
+  "wikidata": "Q25362"
+ },
+ "BQ": {
+  "capitale": null,
+  "fuseaux": [
+   "heure de l'Atlantique",
+   "Amérique/Curaçao"
+  ],
+  "indicatif": "+599",
+  "langues": [
+   "néerlandais",
+   "anglais",
+   "papiamento"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 29418,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 870,
+   "nom": "mont Scenery"
+  },
+  "superficie_km2": 322,
+  "wikidata": "Q27561"
+ },
+ "BS": {
+  "capitale": "Nassau",
+  "fuseaux": [
+   null,
+   "Amérique/Nassau"
+  ],
+  "indicatif": "+1242",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar bahaméen (BSD)"
+  ],
+  "population": 399440,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 63,
+   "nom": "mont Alvernia"
+  },
+  "superficie_km2": 13878,
+  "wikidata": "Q778"
+ },
+ "CU": {
+  "capitale": "La Havane",
+  "fuseaux": [
+   null,
+   "Amérique/Havana"
+  ],
+  "indicatif": "+53",
+  "langues": [
+   "espagnol"
+  ],
+  "monnaies": [
+   "peso cubain (CUP)"
+  ],
+  "population": 10985974,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 1974,
+   "nom": "Pico Turquino"
+  },
+  "superficie_km2": 109884,
+  "wikidata": "Q241"
+ },
+ "CW": {
+  "capitale": "Willemstad",
+  "fuseaux": [
+   "heure de l'Atlantique",
+   "Amérique/Curaçao"
+  ],
+  "indicatif": "+5999",
+  "langues": [
+   "néerlandais",
+   "papiamento",
+   "anglais"
+  ],
+  "monnaies": [
+   "Florin caribéen (XCG)"
+  ],
+  "population": 152849,
+  "population_annee": 2023,
+  "sommet": null,
+  "superficie_km2": 444,
+  "wikidata": "Q25279"
+ },
+ "DM": {
+  "capitale": "Roseau",
+  "fuseaux": [
+   "UTC−04:00",
+   "heure de l'Atlantique",
+   "America/Dominica"
+  ],
+  "indicatif": "+1767",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 74656,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 1447,
+   "nom": "Morne Diablotins"
+  },
+  "superficie_km2": 751,
+  "wikidata": "Q784"
+ },
+ "DO": {
+  "capitale": "Saint-Domingue",
+  "fuseaux": [
+   "UTC−04:00",
+   "Amérique/Santo Domingo"
+  ],
+  "indicatif": "+1809",
+  "langues": [
+   "espagnol"
+  ],
+  "monnaies": [
+   "peso dominicain (DOP)"
+  ],
+  "population": 10760028,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 3101,
+   "nom": "Pico Duarte"
+  },
+  "superficie_km2": 48671,
+  "wikidata": "Q786"
+ },
+ "GD": {
+  "capitale": "Saint-Georges",
+  "fuseaux": [
+   "UTC−04:00",
+   "America/Grenada"
+  ],
+  "indicatif": "+1473",
+  "langues": [
+   "anglais",
+   "créole grenadais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 114299,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 840,
+   "nom": "mont Sainte-Catherine"
+  },
+  "superficie_km2": 348,
+  "wikidata": "Q769"
+ },
+ "GP": {
+  "capitale": "Basse-Terre",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+590",
+  "langues": [],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 384160,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 1467,
+   "nom": "La Soufrière"
+  },
+  "superficie_km2": 1628,
+  "wikidata": "Q17012"
+ },
+ "HT": {
+  "capitale": "Port-au-Prince",
+  "fuseaux": [
+   null,
+   "Amérique/Port-au-Prince"
+  ],
+  "indicatif": "+509",
+  "langues": [
+   "français",
+   "créole haïtien"
+  ],
+  "monnaies": [
+   "gourde (HTG)"
+  ],
+  "population": 10981229,
+  "population_annee": 2017,
+  "sommet": {
+   "altitude_m": 2674,
+   "nom": "pic la Selle"
+  },
+  "superficie_km2": 27750,
+  "wikidata": "Q790"
+ },
+ "JM": {
+  "capitale": "Kingston",
+  "fuseaux": [
+   null,
+   "Amérique/Jamaïque"
+  ],
+  "indicatif": "+1876",
+  "langues": [
+   "anglais",
+   "créole jamaïcain"
+  ],
+  "monnaies": [
+   "Dollar jamaïcain (JMD)"
+  ],
+  "population": 2734093,
+  "population_annee": 2019,
+  "sommet": {
+   "altitude_m": 2256,
+   "nom": "pic Blue Mountain"
+  },
+  "superficie_km2": 10992,
+  "wikidata": "Q766"
+ },
+ "KN": {
+  "capitale": "Basseterre",
+  "fuseaux": [
+   "UTC−04:00",
+   "Amérique/St Kitts"
+  ],
+  "indicatif": "+1869",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 46922,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 1156,
+   "nom": "mont Liamuiga"
+  },
+  "superficie_km2": 272,
+  "wikidata": "Q763"
+ },
+ "KY": {
+  "capitale": "George Town",
+  "fuseaux": [
+   null,
+   "America/Cayman"
+  ],
+  "indicatif": "+1345",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "Dollar des îles Caïmans (KYD)"
+  ],
+  "population": 88833,
+  "population_annee": 2024,
+  "sommet": null,
+  "superficie_km2": 262,
+  "wikidata": "Q5785"
+ },
+ "LC": {
+  "capitale": "Castries",
+  "fuseaux": [
+   "UTC−04:00",
+   "America/St_Lucia"
+  ],
+  "indicatif": "+1758",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 167591,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 952,
+   "nom": "mont Gimie"
+  },
+  "superficie_km2": 617,
+  "wikidata": "Q760"
+ },
+ "MF": {
+  "capitale": "Marigot",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+590",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 32358,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 424,
+   "nom": "pic Paradis"
+  },
+  "superficie_km2": 56,
+  "wikidata": "Q126125"
+ },
+ "MQ": {
+  "capitale": "Fort-de-France",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+596",
+  "langues": [],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 360630,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 1397,
+   "nom": "montagne Pelée"
+  },
+  "superficie_km2": 1128,
+  "wikidata": "Q17054"
+ },
+ "MS": {
+  "capitale": "Plymouth",
+  "fuseaux": [],
+  "indicatif": "+1664",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 5440,
+  "population_annee": 2023,
+  "sommet": null,
+  "superficie_km2": 102,
+  "wikidata": "Q13353"
+ },
+ "PR": {
+  "capitale": "San Juan",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+1787",
+  "langues": [
+   "espagnol",
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 3285874,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 1338,
+   "nom": "Cerro de Punta"
+  },
+  "superficie_km2": 9104,
+  "wikidata": "Q1183"
+ },
+ "SX": {
+  "capitale": "Philipsburg",
+  "fuseaux": [
+   "heure de l'Atlantique",
+   "Amérique/St Kitts"
+  ],
+  "indicatif": "+1721",
+  "langues": [
+   "néerlandais",
+   "anglais"
+  ],
+  "monnaies": [
+   "Florin caribéen (XCG)"
+  ],
+  "population": 43847,
+  "population_annee": 2020,
+  "sommet": null,
+  "superficie_km2": 34,
+  "wikidata": "Q26273"
+ },
+ "TC": {
+  "capitale": "Cockburn Town",
+  "fuseaux": [
+   "UTC−04:00",
+   null,
+   "heure de l'Est"
+  ],
+  "indicatif": "+1649",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 44542,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 49,
+   "nom": "Blue Hills"
+  },
+  "superficie_km2": 417,
+  "wikidata": "Q18221"
+ },
+ "TT": {
+  "capitale": "Port-d'Espagne",
+  "fuseaux": [
+   "UTC−04:00",
+   "Amérique/Port of Spain"
+  ],
+  "indicatif": "+1868",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "Dollar de Trinité-et-Tobago (TTD)"
+  ],
+  "population": 1369125,
+  "population_annee": 2017,
+  "sommet": {
+   "altitude_m": 940,
+   "nom": "Cerro del Aripo"
+  },
+  "superficie_km2": 5128,
+  "wikidata": "Q754"
+ },
+ "UM": {
+  "capitale": null,
+  "fuseaux": [],
+  "indicatif": null,
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 190,
+  "population_annee": 2010,
+  "sommet": {
+   "altitude_m": 76,
+   "nom": "Dunning Hill"
+  },
+  "superficie_km2": 34,
+  "wikidata": "Q16645"
+ },
+ "US": {
+  "capitale": "Washington",
+  "fuseaux": [
+   "UTC−12:00",
+   "UTC−11:00",
+   "UTC−09:00",
+   "UTC−08:00",
+   "UTC−07:00",
+   "UTC−06:00",
+   null,
+   "UTC−04:00",
+   "UTC+10:00",
+   "UTC+12:00",
+   "Samoa Time Zone",
+   "heure de l'Atlantique",
+   "Heure du Centre",
+   "heure de l'Alaska",
+   "Heure des Rocheuses",
+   "Chamorro Time Zone"
+  ],
+  "indicatif": "+1",
+  "langues": [
+   "hawaïen",
+   "espagnol",
+   "samoan",
+   "chamorro",
+   "carolinien"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 340110988,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 6190,
+   "nom": "Denali"
+  },
+  "superficie_km2": 9833517,
+  "wikidata": "Q30"
+ },
+ "VC": {
+  "capitale": "Kingstown",
+  "fuseaux": [
+   "UTC−04:00",
+   "America/St_Vincent"
+  ],
+  "indicatif": "+1784",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des Caraïbes orientales (XCD)"
+  ],
+  "population": 109296,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 1220,
+   "nom": "la Soufrière"
+  },
+  "superficie_km2": 389,
+  "wikidata": "Q757"
+ },
+ "VE": {
+  "capitale": "Caracas",
+  "fuseaux": [
+   "UTC−04:00",
+   "Amérique/Caracas"
+  ],
+  "indicatif": "+58",
+  "langues": [
+   "espagnol",
+   "langue des signes vénézuélienne"
+  ],
+  "monnaies": [
+   "bolivar souverain (VES)"
+  ],
+  "population": 31250306,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 4978,
+   "nom": "Pico Bolívar"
+  },
+  "superficie_km2": 912050,
+  "wikidata": "Q717"
+ },
+ "VG": {
+  "capitale": "Road Town",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+1284",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 39369,
+  "population_annee": 2023,
+  "sommet": null,
+  "superficie_km2": 153,
+  "wikidata": "Q25305"
+ },
+ "VI": {
+  "capitale": "Charlotte-Amélie",
+  "fuseaux": [
+   "UTC−04:00"
+  ],
+  "indicatif": "+1340",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 104917,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 473,
+   "nom": "Crown Mountain"
+  },
+  "superficie_km2": 346,
+  "wikidata": "Q11703"
+ }
+}

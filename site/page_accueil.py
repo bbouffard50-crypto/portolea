@@ -1,4 +1,5 @@
-"""Page d'accueil : carte des escales en plein écran, recherche, annuaire des destinations, îles, préparer une croisière."""
+"""Page d'accueil : carte des escales en plein écran (mini-fiche des zones au survol, accueil.js), barre de recherche et
+itinéraire à la Google Maps sous le H1, chiffres, annuaire des destinations, îles, préparer une croisière."""
 import json
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ TITRE = "Guide nautique des Antilles : mouillages et ports | Nootic"
 DESCRIPTION = ("Où mouiller aux Antilles ? {n} mouillages, ports et repères de Miami au Venezuela : "
                "fond, abri et règles de chaque lieu. Gratuit, consultable hors ligne.")
 PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}
-SYMBOLES = ["anchor", "sailboat", "hammer", "map-pin"]  # icônes que le script de la page dessine lui-même
+SYMBOLES = ["anchor", "sailboat", "hammer", "map-pin", "bookmark", "x", "coins"]  # icônes que le script de la page dessine lui-même
 FOND = "antilles"  # fond de carte de l'accueil, de Miami au Venezuela (etl/fond_carte.py antilles)
 
 
