@@ -10,7 +10,8 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
 - Photos envoyées depuis le Mac (JPEG, PNG, WebP, HEIC) : redressées, copiées sans métadonnées (position GPS de l'appareil
   comprise), réduites en WebP, en tête de galerie, créditées « Photo <auteur> ». Originaux (`data/raw/photos/`) et WebP hors Git,
   comme les photos libres : garder ses originaux. Vidéos : lien YouTube, trois au plus, publiques et intégrables (clé de `.env`).
-- **Exporter** télécharge toutes les fiches en un fichier JSON (`nootic-fiches-<date>.json`) : lieux et zones avec nom,
+- **Exporter n fiches** télécharge la liste affichée, filtres compris (tableau ouvert, pays, recherche ; sur la carte, ses
+  filtres), par exemple `nootic-mouillages-martinique-<date>.json` ; « tout exporter » prend toutes les fiches. Le fichier JSON donne lieux et zones avec nom,
   position, publication, description, activités, services des ports, bref des mouillages, liens des vidéos, plus « info » en
   lecture seule (pays, adresse, crédits des photos, texte des guides) et « aide » (valeurs permises). **Importer** relit ce fichier
   modifié : aperçu des changements fiche par fiche, puis « Appliquer » ; un champ absent garde sa valeur, une fiche sans clé devient

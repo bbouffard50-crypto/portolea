@@ -20,7 +20,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-bouton { min-height: 44px; padding: 0 var(--espace-4); border: 1px solid var(--trait-fort); border-radius: var(--rayon-s, 6px);
   background: var(--surface); cursor: pointer; font-weight: 600; }
 .a-bouton:hover { background: var(--surface-creux); }
-a.a-bouton { display: inline-flex; align-items: center; color: var(--encre); text-decoration: none; }
 .a-bouton--principal { background: var(--large); border-color: var(--large); color: var(--sur-large); }
 .a-bouton--principal:hover { background: var(--large-fonce); }
 .a-bouton:disabled { opacity: .55; cursor: default; }

@@ -214,6 +214,8 @@ class Serveur(unittest.TestCase):
         self.assertEqual(importer(fichier)[1], {"changements": [], "erreurs": []})  # aller-retour sans changement
         lieux = {f["cle"]: f for f in fichier["lieux"]}
         m = lieux[serveur.attributs_mouillages.mouillages()[0][0]]
+        code, liste = self.requete("POST", "/api/export", {"cles": [m["cle"]]})  # la liste affichée seulement
+        self.assertEqual((code, [f["cle"] for f in liste["lieux"]], liste["zones"]), (200, [m["cle"]], []))
         port = next(f for f in fichier["lieux"] if "services" in f)
         ile = next(z for z in fichier["zones"] if z["info"]["niveau"] == "ile")
         nuit = "non" if m["bref"]["nuit"] == "oui" else "oui"

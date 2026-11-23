@@ -143,6 +143,18 @@ const ENTETES = {
   lieux: ['Nom', 'Point GPS', 'Photos', 'Vidéos', 'Description', 'Activités', 'En bref', 'Publication'],
 };
 
+function lignesTableau() { // les fiches du tableau ouvert, filtres compris, dans l'ordre affiché
+  const q = norm($('t-q').value), pays = $('t-pays').value;
+  if (table === 'iles') {
+    const niveau = $('t-niveau').value;
+    return E.zones.filter(z => (!niveau || z.niveau === niveau) && (!pays || z.pays === pays)
+      && (!q || norm(`${z.nom} ${cheminZone(z.k)}`).includes(q)))
+      .sort((a, b) => parNom(nomPays(a.k), nomPays(b.k)) || parNom(cheminZone(a.k), cheminZone(b.k)));
+  }
+  return E.lieux.filter(x => x.type === table && (!pays || zones[x.zone].pays === pays) && (!q || norm(`${x.nom} ${ou(x)}`).includes(q)))
+    .sort((a, b) => parNom(nomPays(a.zone), nomPays(b.zone)) || parNom(cheminZone(a.zone), cheminZone(b.zone)) || parNom(a.nom, b.nom));
+}
+
 function afficherTableau() {
   if (!E || !T) return;
   for (const b of $('t-onglets').children) {
@@ -151,21 +163,11 @@ function afficherTableau() {
     b.textContent = `${TABLES[b.dataset.table]} (${n})`;
   }
   $('t-niveau').hidden = table !== 'iles';
-  const q = norm($('t-q').value), pays = $('t-pays').value;
-  let lignes;
-  if (table === 'iles') {
-    const niveau = $('t-niveau').value;
-    lignes = E.zones.filter(z => (!niveau || z.niveau === niveau) && (!pays || z.pays === pays)
-      && (!q || norm(`${z.nom} ${cheminZone(z.k)}`).includes(q)))
-      .sort((a, b) => parNom(nomPays(a.k), nomPays(b.k)) || parNom(cheminZone(a.k), cheminZone(b.k))).map(ligneZone);
-  } else {
-    lignes = E.lieux.filter(x => x.type === table && (!pays || zones[x.zone].pays === pays) && (!q || norm(`${x.nom} ${ou(x)}`).includes(q)))
-      .sort((a, b) => parNom(nomPays(a.zone), nomPays(b.zone)) || parNom(cheminZone(a.zone), cheminZone(b.zone)) || parNom(a.nom, b.nom))
-      .map(ligneLieu);
-  }
+  const lignes = lignesTableau().map(table === 'iles' ? ligneZone : ligneLieu);
   $('t-tete').replaceChildren(el('tr', {}, ...ENTETES[table === 'iles' ? 'iles' : 'lieux'].map(t => el('th', { scope: 'col' }, t))));
   $('t-corps').replaceChildren(...lignes);
   compterBrouillons();
+  majExport();
 }
 
 async function enregistrerLignes() {
@@ -346,7 +348,56 @@ $('dm-photos').addEventListener('click', e => { const b = e.target.closest('[dat
 $('dm-envoyer').addEventListener('click', envoyerPhotos);
 $('dm-video').addEventListener('click', async () => { if (await agir({ action: 'ajouter_video', lien: $('dm-lien').value })) $('dm-lien').value = ''; });
 $('db-enregistrer').addEventListener('click', enregistrerBref);
-// ---- Import d'un fichier exporté (l'export est un simple lien vers /api/export) ----
+// ---- Export de la liste affichée (le lien « tout exporter » sert GET /api/export) ----
+
+function selection() { // ce que la vue ouverte affiche : { cles, nom du fichier }
+  const pays = !$('vue-tableaux').hidden ? $('t-pays').value : ongletActif === 'lieux' ? $('f-pays').value : '';
+  let fiches, quoi;
+  if (!$('vue-tableaux').hidden) {
+    fiches = lignesTableau();
+    quoi = { iles: 'iles', port_marina: 'ports', mouillage: 'mouillages' }[table];
+  } else if (ongletActif === 'lieux') {
+    fiches = filtres();
+    quoi = 'lieux';
+  } else {
+    const q = norm($('q-zones').value);
+    fiches = E.zones.filter(z => !q || norm(`${z.nom} ${cheminZone(z.k)}`).includes(q));
+    quoi = 'zones';
+  }
+  const nom = [quoi, pays && norm(zones[pays].nom).replace(/[^a-z0-9]+/g, '-'), new Date().toISOString().slice(0, 10)].filter(Boolean);
+  return { cles: fiches.map(x => x.k), nom: `nootic-${nom.join('-')}.json` };
+}
+
+function majExport() {
+  if (!E) return;
+  const n = selection().cles.length;
+  $('exporter').textContent = `Exporter ${n} fiche${n > 1 ? 's' : ''}`;
+  $('exporter').disabled = !n;
+}
+
+async function exporterListe() {
+  const { cles, nom } = selection(), bouton = $('exporter');
+  bouton.disabled = true;
+  try {
+    const contenu = JSON.stringify(await api('/api/export', { cles }), null, 1);
+    const url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
+    const lienFichier = el('a', { href: url, download: nom });
+    document.body.append(lienFichier);
+    lienFichier.click();
+    lienFichier.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (err) {
+    $('t-etat').className = 'a-message a-message--erreur';
+    $('t-etat').textContent = err.message;
+  }
+  bouton.disabled = false;
+}
+
+$('exporter').addEventListener('click', exporterListe);
+for (const id of ['q', 'f-pays', 'f-type', 'f-coord', 'f-pub', 'q-zones']) $(id).addEventListener('input', majExport);
+for (const id of ['onglet-lieux', 'onglet-zones', 'voir-tableaux', 'voir-carte']) $(id).addEventListener('click', majExport);
+
+// ---- Import d'un fichier exporté ----
 
 let importTexte = null;
 

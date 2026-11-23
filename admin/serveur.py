@@ -261,8 +261,9 @@ def formulaire_zone(z):
     return {"nom": z["nom"], "parent": z["parent"] or "", "texte": z.get("texte") or "", "activites": z.get("activites") or []}
 
 
-def exporter():
-    """Toutes les fiches, lieux et zones : ce que l'import sait modifier, plus « info » (lecture seule)."""
+def exporter(cles=None):
+    """Les fiches, lieux et zones (celles de `cles` : la liste affichée, sinon toutes) : ce que l'import sait modifier,
+    plus « info » (lecture seule)."""
     zones, lieux = imp.load()
     d = donnees.charger()
     photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
@@ -275,7 +276,7 @@ def exporter():
                 [f'{p["auteur"]} ({p["licence"]})' for p in photos.get(cle, [])])
 
     res_lieux = []
-    for x in lieux:
+    for x in (x for x in lieux if cles is None or x["ext_key"] in cles):
         cle, zone = x["ext_key"], par_cle[x["zone_key"]]
         liens, credits = medias_(cle)
         f = {"cle": cle, **formulaire(x), **liens}
@@ -288,7 +289,7 @@ def exporter():
                      "photos": credits, **({"texte_des_guides": description_auto(d, x)} if x["type"] in fiche_auto.TYPES else {})}
         res_lieux.append(f)
     res_zones = []
-    for z in zones:
+    for z in (z for z in zones if cles is None or z["ext_key"] in cles):
         liens, credits = medias_(z["ext_key"])
         res_zones.append({"cle": z["ext_key"], **formulaire_zone(z), **liens,
                           "info": {"niveau": z["niveau"], "pays": imp.PAYS[z["pays"]], "page": d["chemins"][z["ext_key"]], "photos": credits}})
@@ -487,6 +488,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
             return self.repondre(403, {"erreur": "Refusé"})
         actions = {"/api/lieu": enregistrer_lieu, "/api/zone": enregistrer_zone, "/api/construire": lambda _: construire(),
                    "/api/lignes": enregistrer_lignes, "/api/media": media, "/api/import": importer,
+                   "/api/export": lambda e: exporter(set(e["cles"])),  # la liste affichée ; GET /api/export : tout
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": lambda e: {"relus": attributs_mouillages.enregistrer({e.get("k"): e.get("valeurs") or {}})}}
         action = actions.get(urlsplit(self.path).path)
