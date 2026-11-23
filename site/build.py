@@ -15,6 +15,7 @@ Les fichiers de site/pages/ sont des modèles avec des champs {{…}} : ils ne s
 Les pages sont du HTML, du CSS et du JavaScript sans dépendance ; ce script ne fait que les assembler
 avec les données (comptages, liens, carte). Il sera remplacé par le générateur du site (Astro, CLAUDE.md §4).
 """
+import base64
 import hashlib
 import json
 import re
@@ -34,11 +35,12 @@ from composants import SITE_URL, e, json_ld, noeuds_site, remplir  # noqa: E402,
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 
 DIST = RACINE / "dist"
-POLICES = ("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700"
-           "&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap")
+# Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
+POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
 SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js", "meteo.js", "zone.js"]
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
+          (ICI / "assets/polices", "assets/polices", "*.woff2"),
           (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
           (RACINE / "data/meteo", "meteo", "*.json")]  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
 
@@ -109,8 +111,16 @@ def hebergeur():
 def feuille():
     """Une seule feuille de styles : tokens, composants, site."""
     composants = (RACINE / "design-system/project/components/bundle.css").read_text(encoding="utf-8")
-    composants = re.sub(r'^@import url\("[^"]+"\);\n', "", composants)  # les polices passent par une balise <link>
+    composants = re.sub(r'^@import url\("[^"]+"\);\n', "", composants)  # polices : @font-face de tokens.css
     return "\n".join([tokens.build_css(), composants, (ICI / "assets/site.css").read_text(encoding="utf-8")])
+
+
+def polices_integrees(styles):
+    """La feuille des aperçus porte les fichiers de police en données : ils s'ouvrent sans serveur."""
+    def donnees_police(m):
+        octets = (ICI / "assets/polices" / m.group(1)).read_bytes()
+        return f'url("data:font/woff2;base64,{base64.b64encode(octets).decode("ascii")}")'
+    return re.sub(r'url\("/assets/polices/([^"]+)"\)', donnees_police, styles)
 
 
 def assembler():
@@ -141,7 +151,7 @@ def assembler():
     gabarit = gabarit.replace('href="/assets/site.css"', f'href="/assets/site.css?v={version}"')
     gabarit = gabarit.replace('data-index="/assets/recherche.json"', f'data-index="/assets/recherche.json?v={version}"')
 
-    tete = [f'<link rel="stylesheet" href="{e(POLICES)}">', f"<style>\n{styles}</style>"]
+    tete = [f"<style>\n{polices_integrees(styles)}</style>"]
     apercus = {page["relatif"]: f"{page['nom']}.html" for page in pages if page.get("contenu_apercu", True) is not None}
 
     def vers_apercus(texte):
@@ -150,7 +160,7 @@ def assembler():
     for page in pages + [page_introuvable()]:
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
-            "polices": e(POLICES), "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
+            "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
             "meta_image": page.get("meta_image", ""),
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),

@@ -30,6 +30,29 @@ PAIRES = (
 )
 
 
+def polices():
+    return TOKENS["type"]["fonts"]
+
+
+def preloads():
+    """Chemins des fichiers de police que les pages préchargent (ceux visibles dès le haut de page)."""
+    return [polices()["path"] + f["file"] for f in polices()["files"] if f.get("preload")]
+
+
+def font_faces():
+    """Les polices du site (woff2 hébergés avec lui, OFL) puis leurs replis : une police du système redimensionnée
+    pour occuper la même place en attendant le fichier, afin que la page ne se recale pas quand il arrive."""
+    def bloc(props):
+        return "@font-face {\n" + "\n".join(f"  {p};" for p in props) + "\n}"
+    out = [bloc([f'font-family: "{f["family"]}"', f"font-style: {f['style']}", f"font-weight: {f['weight']}", "font-display: swap",
+                 f'src: url("{polices()["path"]}{f["file"]}") format("woff2")']) for f in polices()["files"]]
+    for r in polices()["fallbacks"]:
+        out.append(bloc([f'font-family: "{r["family"]}"', f"font-style: {r['style']}", f"font-weight: {r['weight']}",
+                         "src: " + ", ".join(f'local("{nom}")' for nom in r["local"]), f"size-adjust: {r['sizeAdjust']}",
+                         f"ascent-override: {r['ascentOverride']}", f"descent-override: {r['descentOverride']}", "line-gap-override: 0%"]))
+    return out
+
+
 def color(name, theme):
     tok = next(t for t in TOKENS["color"]["tokens"] if t["name"] == name)
     v = tok["value"]
@@ -69,6 +92,7 @@ def build_css():
     rows = [f"  --{t['name']}: {t['value']};" for fam in ("spacing", "radius", "taille") for t in TOKENS[fam]["tokens"]]
     rows += [f"  --font-{k}: {v};" for k, v in TOKENS["type"]["families"].items()]
     out.append(":root {\n" + "\n".join(rows) + "\n}")
+    out += font_faces()
     for g in TOKENS["type"]["groups"]:
         for s in g["styles"]:
             props = [f"font-family: var(--font-{s.get('family', g['family'])})", f"font-size: {s['fontSize']}",

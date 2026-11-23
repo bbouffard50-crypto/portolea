@@ -104,8 +104,69 @@
   --cible-tactile: 48px;
   --mesure: 65ch;
   --largeur-page: 1120px;
-  --font-display: "Commissioner", "Source Sans 3", system-ui, sans-serif;
-  --font-texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Commissioner", "Commissioner repli", system-ui, sans-serif;
+  --font-texte: "Source Sans 3", "Source Sans 3 repli", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/assets/polices/commissioner-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/polices/source-sans-3-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/assets/polices/source-sans-3-italique-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Commissioner repli";
+  font-style: normal;
+  font-weight: 500 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 93.70%;
+  ascent-override: 108.54%;
+  descent-override: 21.98%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Sans 3 repli";
+  font-style: normal;
+  font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 94.18%;
+  ascent-override: 108.73%;
+  descent-override: 42.47%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Sans 3 repli";
+  font-style: normal;
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 89.60%;
+  ascent-override: 114.28%;
+  descent-override: 44.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Source Sans 3 repli";
+  font-style: italic;
+  font-weight: 400 600;
+  src: local("Arial Italic"), local("Arial-ItalicMT");
+  size-adjust: 91.81%;
+  ascent-override: 111.54%;
+  descent-override: 43.57%;
+  line-gap-override: 0%;
 }
 .t-display { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 650; letter-spacing: -0.01em }
 .t-h1 { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 650; letter-spacing: -0.01em }

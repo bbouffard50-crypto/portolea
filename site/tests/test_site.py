@@ -150,10 +150,25 @@ class Accueil(unittest.TestCase):
         entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
         self.assertEqual(re.findall(r'href="([^"]+)"', entete), ["/fr/", "/en/", "/fr/compte/connexion/", "/fr/compte/inscription/"])
 
-    def test_aucune_ressource_externe_hors_polices(self):
+    def test_aucune_ressource_externe(self):
         externes = re.findall(r'(?:src|href)="(https?://[^"]+)"', PAGE)
-        autorisees = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", build.SITE_URL)
-        self.assertEqual([u for u in externes if not u.startswith(autorisees)], [])
+        self.assertEqual([u for u in externes if not u.startswith(build.SITE_URL)], [])
+
+    def test_polices_hebergees(self):
+        """Polices servies par le site et préchargées ; un repli métrique attend chacune ; les aperçus les intègrent (D023)."""
+        copies = build.binaires()
+        prechargees = re.findall(r'<link rel="preload" href="(/assets/polices/[^"]+)" as="font" type="font/woff2" crossorigin>', PAGE)
+        self.assertEqual(len(prechargees), 2)
+        declarees = re.findall(r'url\("(/assets/polices/[^"]+)"\)', FICHIERS["assets/site.css"])
+        self.assertEqual(len(declarees), 3)
+        for chemin in prechargees + declarees:
+            self.assertIn(chemin[1:], copies)
+        for famille in ("Commissioner", "Source Sans 3"):
+            self.assertIn(f'font-family: "{famille} repli"', FICHIERS["assets/site.css"])
+            self.assertIn(f'"{famille}", "{famille} repli"', FICHIERS["assets/site.css"])
+        self.assertIn("size-adjust: ", FICHIERS["assets/site.css"])
+        self.assertNotIn("/assets/polices/", LOCAL)
+        self.assertEqual(LOCAL.count("data:font/woff2;base64,"), 3)
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
