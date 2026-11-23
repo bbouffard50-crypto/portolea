@@ -368,6 +368,7 @@ class CarteInteractive(unittest.TestCase):
 
     def test_carte_de_l_accueil(self):
         self.assertIn('data-fond="/assets/carte/antilles.pmtiles"', PAGE)
+        self.assertIn("var VUE = [[-85.5, 9.3], [-58.1, 21.1]];", FICHIERS["assets/accueil.js"])  # vue d'ouverture du fondateur
         self.assertRegex(PAGE, r'<script src="/assets/carte\.js\?v=[0-9a-f]{8}" defer></script>')
         apercu = FICHIERS["apercu/accueil.html"]
         archive = re.search(r'<script type="text/plain" id="fond-accueil">([^<]+)</script>', apercu).group(1)

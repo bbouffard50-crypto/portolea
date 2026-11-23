@@ -272,6 +272,10 @@
   var outils = window.nootic.carte;
   var COUCHES_ZONES = ['zones-pays', 'zones-iles'];
   var ATTENTE_FICHE = 600;  // ms de survol avant la mini-fiche (le clic l'ouvre tout de suite)
+  // Vue d'ouverture choisie par le fondateur : de la Jamaïque à la Barbade, la mer des Caraïbes au centre, l'arc des
+  // Petites Antilles à droite. Sur écran étroit, on part de la Jamaïque pour que l'arc reste lisible.
+  var VUE = [[-85.5, 9.3], [-58.1, 21.1]];
+  var VUE_ETROITE = [[-79, 9.3], [-58.1, 21.1]];
   var LANGUES = { EN: 'Anglais', FR: 'Français', ES: 'Espagnol', NL: 'Néerlandais' };
 
   // Le compte n'existe pas encore (D005) : la page ne porte jamais data-utilisateur, le bouton invite donc à se connecter.
@@ -371,15 +375,12 @@
     var pointsZones = { type: 'FeatureCollection', features: zones.map(function (z, i) {
       return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [z.ce[1], z.ce[0]] }, properties: { n: z.n, nv: z.nv } };
     }) };
-    var lo = zones.map(function (z) { return z.ce[1]; }), la = zones.map(function (z) { return z.ce[0]; });
-    // Sur grand écran, la barre de recherche couvre le haut de la carte : les îles se cadrent dessous.
     var large = window.matchMedia('(min-width: 900px)').matches;
     var carte;
     try {
       carte = new maplibregl.Map({
         container: plan.querySelector('.h-plan__vue'), style: outils.style(plan), locale: outils.TEXTES, attributionControl: { compact: true },
-        bounds: [[Math.min.apply(null, lo), Math.min.apply(null, la)], [Math.max.apply(null, lo), Math.max.apply(null, la)]],
-        fitBoundsOptions: { padding: large ? { top: 150, bottom: 48, left: 48, right: 72 } : { top: 24, bottom: 56, left: 24, right: 56 } },
+        bounds: large ? VUE : VUE_ETROITE, fitBoundsOptions: { padding: large ? 0 : 8 },
         maxBounds: [[-92, 4], [-52, 32]], minZoom: 3, maxZoom: 10,
         cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false
       });
