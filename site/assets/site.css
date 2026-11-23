@@ -230,11 +230,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .n-scope .l-fil ol { display: flex; flex-wrap: wrap; gap: 2px 6px; margin: 0; padding: 0; list-style: none; }
 .l-fil li + li::before { content: "›"; margin-right: 6px; }
 .n-scope .l-fil a { color: var(--encre-douce); }
-.l-tete { display: grid; gap: var(--espace-5); padding-block: var(--espace-4) var(--espace-6); }
-.l-tete__texte { display: flex; flex-direction: column; gap: var(--espace-3); min-width: 0; }
-.l-tete__sur { color: var(--large); }
-.l-tete__zone { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
-.l-tete__resume { max-width: var(--mesure); }
+/* Carte « En bref » (D022) */
+.l-bref__sur { color: var(--large); }
+.l-bref__zone { margin-top: calc(-1 * var(--espace-2)); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-bref__resume { max-width: var(--mesure); font-size: 15px; line-height: 22px; }
+.l-bref .l-pictos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.l-bref .l-coord { padding-top: var(--espace-2); border-top: 1px solid var(--trait); }
 .l-carte { display: flex; flex-direction: column; gap: var(--espace-2); min-width: 0; margin: 0; }
 .l-carte__vue { position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--haut-fond); }
 .l-carte__fixe { position: absolute; inset: 0; transition: opacity 0.3s; }
@@ -271,7 +272,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-picto--bon { border-left-color: var(--succes); }
 .l-picto--moyen { border-left-color: var(--alerte); }
 .l-picto--mauvais { border-left-color: var(--danger); }
-.l-picto--inconnu .l-picto__valeur { font-weight: 400; color: var(--encre-douce); }
+.l-pictos__manque { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-pictos__tout { display: none; align-self: flex-start; }
+@media (max-width: 899px) { /* téléphone : quatre critères d'abord, les autres au bouton (lieu.js) ; .js posé en tête de fiche, avant le rendu */
+  .js .l-pictos--long:not(.l-pictos--ouvert) > li:nth-child(n+5) { display: none; }
+  .js .l-pictos--long:not(.l-pictos--ouvert) + .l-pictos__tout { display: inline-flex; }
+}
 .l-carte:fullscreen, .l-carte.maplibregl-pseudo-fullscreen { padding: var(--espace-3); background: var(--fond); }
 .l-carte:fullscreen .l-carte__vue, .l-carte.maplibregl-pseudo-fullscreen .l-carte__vue { flex: 1; aspect-ratio: auto; }
 .l-repere__bulle { display: flex; flex-direction: column; gap: 2px; font: 400 14px/20px var(--font-texte); color: var(--encre); }
@@ -350,11 +356,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .maplibregl-pseudo-fullscreen { position: fixed; inset: 0; z-index: 50; }
 .l-coord { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--espace-2); color: var(--encre); }
 .l-coord__note { flex-basis: 100%; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+@media (hover: hover) and (pointer: fine) { .l-coord__appli { display: none; } } /* lien geo: pour l'appli de carto du bord */
 
 /* Photos : défilement natif, une photo à la fois ; crédit de la licence sur chaque photo. */
 .l-galerie { position: relative; min-width: 0; margin: 0; }
-.l-tete > .l-galerie { order: -1; margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
-.l-tete > .l-galerie .l-galerie__defile { border-radius: 0; }
+.l-cote > .l-galerie { margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.l-cote > .l-galerie .l-galerie__defile { border-radius: 0; }
 .l-galerie__defile { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--rayon-l); background: var(--surface-creux); }
 .l-galerie__defile::-webkit-scrollbar { display: none; }
 .l-photo { position: relative; flex: 0 0 100%; aspect-ratio: 4 / 3; scroll-snap-align: start; }
@@ -383,8 +390,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-video__duree { position: absolute; right: 8px; bottom: 8px; padding: 1px 6px; border-radius: 4px; background: rgb(10 22 29 / 0.78); color: #fff; font: 600 12px/18px var(--font-texte); font-variant-numeric: tabular-nums; }
 .l-video__titre { display: -webkit-box; overflow: hidden; font: 600 15px/21px var(--font-texte); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .l-video__source, .l-video__sujet, .l-videos__note { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
-.l-corps { display: grid; gap: var(--espace-7); padding-bottom: var(--espace-7); }
-.l-principal { display: flex; flex-direction: column; gap: var(--espace-7); min-width: 0; }
+/* Téléphone (D022) : les deux colonnes se fondent dans la grille (display: contents) ; ordre : en bref, photos,
+   onglets, météo, sections, vidéos, fin de fiche, publicité. */
+.l-corps { display: grid; gap: var(--espace-7); padding-top: var(--espace-4); padding-bottom: var(--espace-7); }
+.l-cote, .l-principal { display: contents; }
+.l-corps > *, .l-cote > *, .l-principal > * { min-width: 0; }
+.l-cote > .l-bref { order: 1; }
+.l-cote > .l-galerie { order: 2; }
+.l-principal > .l-sommaire { order: 3; }
+.l-cote > .l-meteo { order: 4; }
+.l-principal > * { order: 5; }
+.l-cote > #videos { order: 6; }
+.l-principal > .l-fin { order: 7; }
+.l-cote > .s-pub { order: 8; }
+.l-fin { display: flex; flex-direction: column; gap: var(--espace-7); min-width: 0; }
 .l-section { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; }
 .l-section__chapo { color: var(--encre-douce); }
 .n-scope .l-puces { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-left: 1.1em; list-style: disc; }
@@ -399,7 +418,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-contacts a { font-weight: 600; }
 .l-voir { display: flex; flex-direction: column; gap: var(--espace-4); }
 .l-meteo__jours { border-top: 1px solid var(--trait); }
-.l-meteo { margin-top: calc(var(--espace-4) - var(--espace-7)); }
 .l-meteo__maintenant { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-2); }
 .l-meteo__maintenant dt { font: 600 12px/16px var(--font-texte); text-transform: uppercase; color: var(--encre-douce); }
 .l-meteo__maintenant dd { font-weight: 600; }
@@ -436,11 +454,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-voisins .n-lieu__nom, .l-voisins .n-lieu__zone { display: block; }
 .l-voisins .n-lieu__nom { font-size: 17px; line-height: 24px; }
 .l-renvois { font-size: 15px; line-height: 22px; }
-.l-vides { display: grid; gap: var(--espace-3); }
-.l-vide { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-3); padding: var(--espace-4); border: 1.5px dashed var(--trait-fort); border-radius: var(--rayon-l); }
-.n-scope .l-vide > svg.lucide { width: 24px; height: 24px; color: var(--encre-douce); }
+.l-avis { display: flex; gap: var(--espace-3); max-width: var(--mesure); color: var(--encre-douce); }
+.n-scope .l-avis > svg.lucide { flex: none; margin-top: 2px; }
+/* Texte du secteur, replié : ce qui vaut pour toutes les escales alentour */
+.l-secteur { border-radius: var(--rayon-m); background: var(--haut-fond); }
+.l-secteur summary { display: flex; gap: var(--espace-3); align-items: flex-start; padding: var(--espace-3) var(--espace-4); cursor: pointer; list-style: none; }
+.l-secteur summary::-webkit-details-marker { display: none; }
+.n-scope .l-secteur summary > svg.lucide { flex: none; margin-top: 2px; color: var(--large); }
+.n-scope .l-secteur summary > svg.lucide:last-child { margin-left: auto; color: var(--encre-douce); transition: transform 150ms ease; }
+.l-secteur[open] summary > svg.lucide:last-child { transform: rotate(180deg); }
+.l-secteur summary > span { flex: 1; min-width: 0; }
+.l-secteur__titre { display: block; font-weight: 600; }
+.l-secteur__sous { display: block; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-secteur__texte { display: flex; flex-direction: column; gap: var(--espace-2); padding: 0 var(--espace-4) var(--espace-4) calc(var(--espace-4) + 20px + var(--espace-3)); }
 .l-corriger { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
-.l-colonne { display: none; }
 .l-bref, .l-meteo { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
 .l-bref h2, .l-meteo h2 { color: var(--encre-douce); }
 .n-scope .l-bref dl { display: flex; flex-direction: column; }
@@ -453,6 +480,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-bref__nom { display: block; font-weight: 400; font-size: 14px; color: var(--encre-douce); }
 .l-sommaire { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--fond); border-bottom: 1px solid var(--trait); }
 .l-sommaire .n-filtre { text-decoration: none; }
+.l-sommaire .n-filtre[aria-current="true"] { background: var(--haut-fond); border-color: var(--large); font-weight: 600; }
+.l-sommaire__rappel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2); padding-top: var(--espace-2); font-size: 15px; line-height: 20px; }
 .l-section, .l-bref { scroll-margin-top: 64px; }
 
 /* ---------- Pages de pays et d'îles (D019) ---------- */
@@ -516,14 +545,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 @media (min-width: 600px) {
   .s-contenu { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
-  .l-tete > .l-galerie { margin-inline: 0; }
-  .l-tete > .l-galerie .l-galerie__defile { border-radius: var(--rayon-l); }
+  .l-cote > .l-galerie { margin-inline: 0; }
+  .l-cote > .l-galerie .l-galerie__defile { border-radius: var(--rayon-l); }
   .h-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-6); }
   .h-duo { grid-template-columns: 1fr 1fr; }
   .s-pied__grille { grid-template-columns: 1.5fr 1fr 1fr 0.8fr; }
   .h-pays > div { grid-template-columns: 220px minmax(0, 1fr); gap: var(--espace-4); }
   .h-points { grid-template-columns: 1fr 1fr; }
-  .l-vides { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 700px) {
   .l-section .l-carte__vue, .z-carte .l-carte__vue { aspect-ratio: 16 / 10; }
@@ -546,13 +574,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .h-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .h-iles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espace-4); }
   .h-apercu__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--espace-8); align-items: start; }
-  .l-tete { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: var(--espace-7); align-items: start; padding-top: var(--espace-5); }
-  .l-tete > .l-galerie { order: 0; }
-  .l-corps { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto auto 1fr; gap: var(--espace-5) var(--espace-8); align-items: start; }
-  .l-principal { grid-area: 1 / 1 / 4; }
-  .l-bref { grid-area: 1 / 2; }
-  .l-meteo { grid-area: 2 / 2; margin-top: 0; }
-  .l-colonne { grid-area: 3 / 2; }
+  /* Bureau (D022) : colonne principale aux deux tiers, colonne latérale collante au tiers ; plus haute que l'écran,
+     lieu.js la colle par son bas (--cote-haut). */
+  .l-corps { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: var(--espace-5) var(--espace-7); align-items: start; }
+  .l-principal { display: flex; flex-direction: column; gap: var(--espace-7); grid-area: 1 / 1; }
+  .l-cote { display: flex; flex-direction: column; gap: var(--espace-5); grid-area: 1 / 2; position: sticky; top: var(--cote-haut, calc(64px + var(--espace-4))); }
+  .l-cote > #videos { order: 3; }  /* photos, vidéos, météo : l'ordre de la maquette */
+  .l-cote > .l-galerie { flex: none; }
+  .l-principal .l-sommaire .n-filtres { flex-wrap: wrap; }
+  .n-scope .l-cote .t-h2 { font-size: 19px; line-height: 26px; }
   .l-sommaire { top: calc(64px + env(safe-area-inset-top, 0px)); }
   .l-section, .l-bref, .z-partie { scroll-margin-top: 128px; }
   /* Bureau : carte et arrivée à gauche, en-tête et identité à droite ; découvrir et histoire côte à côte ; calendrier dessous */
@@ -567,8 +597,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .z-cote .z-puces { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
   .n-scope .z-cote .z-dl { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .l-operateurs { grid-template-columns: 1fr 1fr; align-items: start; }
-  .l-colonne { display: flex; flex-direction: column; gap: var(--espace-5); align-self: stretch; }
-  .l-colonne .s-pub { position: sticky; top: calc(64px + var(--espace-5) + env(safe-area-inset-top, 0px)); }
   .h-guide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-7) var(--espace-8); max-width: none; align-items: start; }
   .h-q--large { grid-column: 1 / -1; }
   .n-scope .h-q--large .h-pays { grid-template-columns: 1fr 1fr; column-gap: var(--espace-7); }

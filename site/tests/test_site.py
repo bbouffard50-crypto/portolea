@@ -158,7 +158,7 @@ class Accueil(unittest.TestCase):
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
-                                ("assets/site.css", 68), ("assets/accueil.js", 26), ("assets/site.js", 5),
+                                ("assets/site.css", 72), ("assets/accueil.js", 26), ("assets/site.js", 5),
                                 ("assets/lieu.js", 12), ("assets/carte.js", 6), ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
@@ -199,19 +199,69 @@ class Fiche(unittest.TestCase):
         connus = PAGES_FIXES | set(D["chemins"].values()) | set(D["chemins_lieux"].values())
         connus |= {chemin + segment + "/" for chemin in D["chemins"].values() for segment, _, _ in donnees.TYPES.values()}
         connus |= {f"/go/{o['id']}/" for o in AFFILIATION["offres"]}
-        liens = re.findall(r'<a [^>]*href="([^"]+)"', FICHE)
-        self.assertEqual([l for l in liens if not l.startswith(("#", "tel:", "https://")) and l not in connus], [])
+        liens = [l.split("?")[0] for l in re.findall(r'<a [^>]*href="([^"]+)"', FICHE)]
+        self.assertEqual([l for l in liens if not l.startswith(("#", "tel:", "geo:", "https://")) and l not in connus], [])
         # Liens sortants : crédits des photos, licences et vidéos, rien d'autre.
         sortants = ("https://www.flickr.com/photos/", "https://commons.wikimedia.org/wiki/File:",
                     "https://creativecommons.org/licenses/", "https://www.youtube.com/")
         self.assertEqual([l for l in liens if l.startswith("https://") and not l.startswith(sortants)], [])
 
     def test_ordre_des_sections(self):
-        """Dans l'ordre des questions d'un équipage (D018) : contacts, météo, accès, amarrage, services, à terre, à-côtés."""
-        ordre = ["t-bref", "t-meteo", "t-acces", "t-carte", "t-mouillage", "t-services", "t-terre", "t-voir", "t-videos",
-                 "t-affil", "t-proximite", "t-avis", "t-questions"]
-        positions = [FICHE.index(f'id="{x}"') for x in ordre]
+        """Mouillage (D022, maquette du fondateur) : la colonne (en bref, photos, vidéos, météo), puis le mouillage, les
+        services, à terre, à voir, l'accès, la carte, l'avertissement, l'affiliation, les avis, les questions, les voisins."""
+        ordre = ["t-bref", "l-galerie", "t-videos", "t-meteo", "l-sommaire", "t-mouillage", "t-carte", "t-services", "t-terre",
+                 "t-voir", "t-acces", "Informations indicatives", "t-affil", "t-avis", "t-questions", "t-proximite"]
+        positions = [FICHE.index(x) for x in ordre]
         self.assertEqual(positions, sorted(positions))
+
+    def test_deux_colonnes(self):
+        """Le titre ouvre la carte « En bref » de la colonne latérale ; les onglets ouvrent la colonne principale (D022)."""
+        cote = re.search(r'<div class="l-cote">(.*?)<div class="l-principal">', FICHE, re.S).group(1)
+        bref = re.search(r'<section class="l-bref".*?</section>', cote, re.S).group(0)
+        self.assertIn('<h1 class="t-h1" id="t-bref">Tyrrel Bay</h1>', bref)
+        for attendu in ("Position vérifiée", 'class="l-pictos__manque"', "12°27,49′ N", "Enregistrer", "data-partager",
+                        f'href="/fr/itineraires/nouveau/?arrivee={URL_FICHE.replace("/", "%2F")}"'):
+            self.assertIn(attendu, bref)
+        self.assertNotIn("l-tete", FICHE)
+        self.assertEqual(FICHE.count("<h1"), 1)
+        principal = FICHE[FICHE.index('<div class="l-principal">'):]
+        self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <nav class="l-sommaire"'), principal[:120])
+        onglets = re.findall(r'<a class="n-filtre" href="#(\w+)"', principal)
+        self.assertEqual(onglets, ["bref", "meteo", "mouillage", "carte", "terre", "voir", "acces", "avis", "proximite"])
+        self.assertIn('href="#voir">Découvrir</a>', principal)
+        self.assertIn('<div class="l-fin"><section class="s-affil"', principal)  # après les vidéos sur téléphone
+        self.assertIn('<p class="l-sommaire__rappel" hidden><strong>Tyrrel Bay</strong><span class="n-badge', principal)
+        self.assertIn('href="geo:12.45817,-61.48728"', bref)
+
+    def test_pictos_connus_seulement(self):
+        """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
+        schoelcher = FICHIERS["fr/martinique/nord-caraibe/schlcher-case-navire-fond-lahaye/index.html"]
+        pictos = re.search(r'<ul class="l-pictos".*?</ul>', schoelcher, re.S).group(0)
+        self.assertEqual(pictos.count("<li"), 2)
+        self.assertNotIn("Non renseigné", pictos)
+        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: houle, fond et profondeur, bateaux, sécurité, ambiance, affluence. '
+                      '<a href="/fr/compte/connexion/">Compléter</a></p>', schoelcher)
+        self.assertNotIn("l-pictos--long", schoelcher)
+        self.assertNotIn('<ul class="l-pictos', FICHE)  # Tyrrel Bay : critères portés par la fiche rédigée, aucun picto connu
+        anse = FICHIERS["fr/martinique/baie-de-fort-de-france/anse-a-l-ane/index.html"]
+        pictos = re.search(r'<ul class="l-pictos.*?</ul>', anse, re.S).group(0)
+        self.assertGreater(pictos.count("<li"), 4)
+        self.assertIn('class="l-pictos l-pictos--long"', pictos)
+        self.assertIn(f'data-pictos>Les {pictos.count("<li")} critères</button>', anse)
+
+    def test_secteur_replie_et_avis(self):
+        schoelcher = FICHIERS["fr/martinique/nord-caraibe/schlcher-case-navire-fond-lahaye/index.html"]
+        secteur = re.search(r'<details class="l-secteur">.*?</details>', schoelcher, re.S).group(0)
+        self.assertIn('<span class="l-secteur__titre">Secteur Nord Caraïbe</span>', secteur)
+        self.assertIn("Mouillages et secteurs, du nord Caraïbe au sud", secteur)
+        self.assertIn('<p class="l-avis">', schoelcher)
+        self.assertNotIn("l-vide", schoelcher)
+
+    def test_meteo_croisee_avec_l_abri(self):
+        meteo = re.search(r'<section class="l-meteo"[^>]*>', FICHE).group(0)
+        self.assertIn(' data-abri="NE;E;SE"', meteo)  # secteurs abrités de la fiche rédigée
+        self.assertIn("data-meteo-abri", FICHE)
+        self.assertIn("'secteur abrité'", FICHIERS["assets/meteo.js"])
 
     def test_carte_centree_et_noms_dans_le_cadre(self):
         self.assertIn(f'translate({page_lieu.LARGEUR / 2:.1f} {page_lieu.HAUTEUR / 2:.1f})', FICHE)
@@ -245,9 +295,9 @@ PHOTOS = CONTENU["photos"] + [x["photo"] for x in CONTENU["a_voir"] if x.get("ph
 
 
 class Photos(unittest.TestCase):
-    def test_galerie_en_tete(self):
+    def test_galerie_dans_la_colonne(self):
         galerie = re.search(r'<figure class="l-galerie">.*?</figure>', FICHE, re.S).group(0)
-        self.assertIn(galerie, re.search(r'<header class="l-tete">.*?</header>', FICHE, re.S).group(0))
+        self.assertIn(galerie, re.search(r'<div class="l-cote">.*?<div class="l-principal">', FICHE, re.S).group(0))
         images = re.findall(r"<img [^>]*>", galerie)
         self.assertEqual(len(images), len(CONTENU["photos"]))
         for i, img in enumerate(images):
@@ -281,13 +331,11 @@ class Photos(unittest.TestCase):
         self.assertIn("<img ", items["Hillsborough"])
         self.assertIn('class="n-carte__terre"', items["Windward"])
 
-    def test_sans_photo_la_carte_prend_la_place(self):
+    def test_sans_photo_la_carte_reste_dans_sa_section(self):
         with mock.patch.object(page_lieu, "index_photos", return_value={}):
             page = page_lieu.construire(D, "tyrrel-bay")["contenu"]
-        tete = re.search(r'<header class="l-tete">.*?</header>', page, re.S).group(0)
-        self.assertIn('<figure class="l-carte"', tete)
         self.assertNotIn("l-galerie", page)
-        self.assertNotIn('id="t-carte"', page)
+        self.assertIn('<figure class="l-carte"', section(page, "t-carte"))
         self.assertNotIn("og:image", page)
 
     def test_apercu_integre_les_photos(self):
@@ -408,7 +456,9 @@ class Monetisation(unittest.TestCase):
         self.assertEqual(sorted(emplacements), sorted(page_lieu.EMPLACEMENTS))
         self.assertLessEqual(len(emplacements), 3)
         self.assertEqual(FICHE_LOCAL.count('<p class="s-pub__mention">Publicité</p>'), len(emplacements))
-        self.assertGreater(FICHE_LOCAL.index("data-pub="), FICHE_LOCAL.index('id="t-services"'))  # jamais avant règles et mouillage
+        principal = FICHE_LOCAL[FICHE_LOCAL.index('<div class="l-principal">'):]
+        self.assertGreater(principal.index("data-pub="), principal.index('id="t-services"'))  # jamais avant règles et mouillage
+        self.assertGreater(FICHE_LOCAL.index('data-pub="colonne"'), FICHE_LOCAL.index("data-meteo="))  # en bas de la colonne
 
     def test_publicite_seulement_avec_une_regie(self):
         self.assertEqual("data-pub" in FICHE, page_lieu.PUB_ACTIVE)
@@ -583,6 +633,16 @@ class FichesAuto(unittest.TestCase):
         dinner = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
         self.assertIn("32,03", self.page(dinner))
         self.assertIn("Passage « Dinner Key / Coconut Grove »", self.page(dinner))
+
+    def test_port_dans_l_ordre_des_questions(self):
+        """Port (D018) : accès, carte, amarrage, services, à terre, voisins, avis, questions, avertissement."""
+        dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))
+        ordre = ["t-bref", "l-sommaire", "t-acces", "t-carte", "t-mouillage", "t-services", "t-proximite", "t-avis", "t-questions",
+                 "Informations indicatives"]
+        positions = [dinner.index(x) for x in ordre]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('href="#mouillage">Amarrage</a>', dinner)
+        self.assertIn('aria-label="Services du port"', re.search(r'<section class="l-bref".*?</section>', dinner, re.S).group(0))
 
     def test_sections_sans_source_absentes(self):
         dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))

@@ -42,6 +42,50 @@
     lecteur.focus();
   });
 
+  // ---------- Onglets : la section en cours surlignée ; nom et pastilles rappelés quand « En bref » sort de l'écran ----------
+  var sommaire = page.querySelector('.l-sommaire');
+  var bref = page.querySelector('.l-bref');
+  if (sommaire && bref && 'IntersectionObserver' in window) {
+    var rappel = sommaire.querySelector('.l-sommaire__rappel');
+    if (rappel) new IntersectionObserver(function (x) { rappel.hidden = x[0].isIntersecting; }).observe(bref);
+    var onglets = sommaire.querySelectorAll('.n-filtre[href^="#"]');
+    var courant = function (id) {
+      chaque(onglets, function (a) {
+        var actif = a.getAttribute('href') === '#' + id;
+        if (actif) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        if (actif && (a.offsetLeft < a.parentNode.scrollLeft || a.offsetLeft + a.offsetWidth > a.parentNode.scrollLeft + a.parentNode.clientWidth)) {
+          a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: doux ? 'smooth' : 'auto' });
+        }
+      });
+    };
+    var guetteur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (x) { if (x.isIntersecting) courant(x.target.id); });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    chaque(onglets, function (a) {
+      var cible = document.getElementById(a.getAttribute('href').slice(1));
+      if (cible) guetteur.observe(cible);
+    });
+  }
+
+  // ---------- Pictos : sur téléphone, les quatre premiers, puis tous au bouton ----------
+  page.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pictos]');
+    if (!b) return;
+    b.previousElementSibling.classList.add('l-pictos--ouvert');
+    b.parentNode.removeChild(b);
+  });
+
+  // ---------- Colonne latérale (D022) : collée sous l'en-tête si elle tient dans l'écran, sinon par son bas ----------
+  var cote = page.querySelector('.l-cote');
+  if (cote && 'ResizeObserver' in window) {
+    var caler = function () {
+      var libre = window.innerHeight - cote.offsetHeight - 16;
+      cote.style.setProperty('--cote-haut', Math.min(64 + 16, libre) + 'px');
+    };
+    new ResizeObserver(caler).observe(cote);
+    window.addEventListener('resize', caler);
+  }
+
   // ---------- Carte ----------
   var figure = page.querySelector('.l-carte[data-fond]');
   var outils = window.nootic && window.nootic.carte;

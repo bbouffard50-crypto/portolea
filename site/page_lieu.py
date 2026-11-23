@@ -13,6 +13,9 @@ prend leur place. Vidéos YouTube : vignette et lien, le lecteur ne se charge qu
 Carte interactive (D010) : fond OpenStreetMap découpé par etl/fond_carte.py, repères de la fiche et d'OpenStreetMap
 (etl/points_osm.py) ; la carte fixe reste affichée tant que la carte interactive n'est pas prête, ou sans JavaScript.
 L'aperçu intègre photos, fond de carte et polices pour s'ouvrir sans serveur.
+Mise en page (D022, maquette du fondateur) : une colonne latérale collante (« En bref » avec le titre, les pictos et les
+actions, puis photos, vidéos, météo, publicité) et la colonne principale ouverte par les onglets du sommaire ; l'ordre des
+sections suit ORDRE selon le type du lieu. Sur téléphone, site.css remet le tout en une colonne (display: contents, order).
 """
 import base64
 import csv
@@ -23,6 +26,7 @@ import re
 import struct
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
@@ -48,6 +52,16 @@ EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (30
 RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins listés
 MAX_PAR_CATEGORIE = 25  # repères OpenStreetMap par catégorie sur la carte
 ORDRE_OFFRES = ["bateau", "hebergement", "activites", "voiture", "equipement"]
+# Sections de la colonne principale, dans l'ordre de lecture ; après « | », celles qui suivent les vidéos sur téléphone.
+# Mouillage : la maquette du fondateur (D022) ; port : l'ordre des questions d'un équipage (D018). La publicité reste
+# après les règles et le mouillage.
+ORDRE = {"mouillage": ("mouillage", "carte", "services", "terre", "voir", "acces", "pub1", "corrections", "|",
+                       "affiliation", "avis", "questions", "proximite", "pub2"),
+         "port": ("acces", "carte", "mouillage", "services", "pub1", "terre", "voir", "|",
+                  "affiliation", "proximite", "pub2", "avis", "questions", "corrections")}
+# Onglets : neuf au plus ; « Découvrir » réunit à voir et vidéos, les services d'un mouillage se lisent sous le mouillage.
+LIBELLES = {"bref": "En bref", "meteo": "Météo", "acces": "Accès", "carte": "Carte", "mouillage": "Mouillage",
+            "services": "Services", "terre": "À terre", "voir": "Découvrir", "videos": "Découvrir", "avis": "Avis", "proximite": "Autour"}
 LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
 MARQUEUR = {"mouillage": ("", "anchor"), "port_marina": (" n-marqueur--port", "sailboat"),
             "reparation": (" n-marqueur--port", "hammer"), "poi": (" n-marqueur--repere", None)}
@@ -372,10 +386,20 @@ def bloc_services_port(liste):
 def bloc_pictos(attributs):
     """Le mouillage en bref : une icône par critère, sa valeur, et un liseré vert, orange ou rouge selon qu'il est
     favorable ou non (gris : non renseigné). La valeur écrite porte le sens : la couleur ne fait que le souligner."""
+    tous = attributs_mouillage.pictos(attributs)
     o = [f'<li class="l-picto l-picto--{niveau}">{icones.svg(icone)}<span class="l-picto__nom">{libelle}</span>'
          f'<span class="l-picto__valeur">{e(valeur)}</span></li>'
-         for _, icone, libelle, valeur, niveau in attributs_mouillage.pictos(attributs)]
-    return f'<ul class="l-pictos" aria-label="Le mouillage en bref">{"".join(o)}</ul>'
+         for _, icone, libelle, valeur, niveau in tous if niveau != "inconnu"]
+    manque = [libelle[0].lower() + libelle[1:] for _, _, libelle, _, niveau in tous if niveau == "inconnu"]
+    liste = ""
+    if o:
+        liste = (f'<ul class="l-pictos{" l-pictos--long" if len(o) > 4 else ""}" aria-label="Le mouillage en bref">{"".join(o)}</ul>'
+                 + (f'<button class="n-btn n-btn--discret l-pictos__tout" type="button" data-pictos>Les {len(o)} critères</button>'
+                    if len(o) > 4 else ""))
+    if manque:
+        liste += (f'<p class="l-pictos__manque">Non renseigné&nbsp;: {e(", ".join(manque))}. '
+                  f'<a href="/fr/compte/connexion/">Compléter</a></p>')
+    return liste
 
 
 def bloc_repere(p):
@@ -488,16 +512,20 @@ def paragraphes(lignes):
 TECHNIQUE = re.compile(r"^services|eau|carburant|technique|chantier|accastillage|mise à sec|approvisionnement", re.I)
 
 
-def bloc_guide(fiche):
-    """Fiche automatique : le passage des guides réparti par thème (D018) et le texte de son secteur.
+def bloc_guide(fiche, zone):
+    """Fiche automatique : le passage des guides réparti par thème (D018) et, replié, le texte de son secteur.
 
     La première colonne (amarrage, fond, prix) va au mouillage, les autres aux services ou à terre selon leur titre.
     """
     p = fiche.get("guide")
     if not p:
         return {"secteur": "", "mouillage": "", "services": "", "terre": ""}
-    secteur = "".join(f'<div class="n-alerte">{icones.svg("info")}<div><div class="n-alerte__titre">{e(titre)}</div>'
-                      f'<div class="l-guide__texte">{paragraphes(lignes)}</div></div></div>' for titre, lignes in p["contexte"])
+    secteur = ""
+    if p["contexte"]:
+        secteur = (f'<details class="l-secteur"><summary>{icones.svg("info")}<span><span class="l-secteur__titre">Secteur {e(zone)}</span>'
+                   f'<span class="l-secteur__sous">Ce qui vaut pour tout le secteur · {e(" · ".join(t for t, _ in p["contexte"]))}</span></span>'
+                   f'{icones.svg("chevron-down")}</summary><div class="l-secteur__texte l-guide__texte">'
+                   + "".join(paragraphes(lignes) for _, lignes in p["contexte"]) + "</div></details>")
     ligne = "" if fiche["nom"].lower() in p["titre"].lower() else f'<p class="l-guide__ligne">Passage « {e(p["titre"])} »</p>'
     themes = {"mouillage": [], "services": [], "terre": []}
     for i, (titre, texte) in enumerate(p["colonnes"]):
@@ -617,7 +645,7 @@ def credit(photo):
 
 
 def bloc_galerie(nom, photos, dims, apercu):
-    items = "".join(f'<li class="l-photo">{image(p, dims[p["id"]], apercu, "(min-width: 900px) 460px, 100vw", i == 0)}'
+    items = "".join(f'<li class="l-photo">{image(p, dims[p["id"]], apercu, "(min-width: 900px) 400px, 100vw", i == 0)}'
                     f'<p class="l-photo__credit">{credit(p)}</p></li>' for i, p in enumerate(photos))
     nav = ""
     if len(photos) > 1:
@@ -717,23 +745,66 @@ def bloc_contacts(liste):
     return "".join(o)
 
 
-def bloc_sommaire(parties):
-    """Raccourcis vers les sections présentes, dans l'ordre de la fiche."""
+def bloc_sommaire(parties, rappel=""):
+    """Raccourcis vers les sections présentes, dans l'ordre de la fiche ; `rappel` (nom, pastilles) s'affiche quand
+    la carte « En bref » sort de l'écran (lieu.js)."""
     liens = "".join(f'<a class="n-filtre" href="#{cle}">{titre}</a>' for cle, titre, corps in parties if corps)
-    return f'<nav class="s-contenu l-sommaire" aria-label="Sur cette fiche"><div class="n-filtres">{liens}</div></nav>'
+    rappel = f'<p class="l-sommaire__rappel" hidden>{rappel}</p>' if rappel else ""
+    return f'<nav class="l-sommaire" aria-label="Sur cette fiche">{rappel}<div class="n-filtres">{liens}</div></nav>'
 
 
-def bloc_en_bref(fiche, contacts=(), services=""):
-    """Qui appeler, puis ce que le port offre (eau, carburant…), puis le reste."""
+def bloc_en_bref(fiche, lieu, zone, badges, bandeau, relatif, contacts=(), services=""):
+    """La carte « En bref » (D022) : titre, zone, pastilles, intro, le mouillage en pictos ou les services du port,
+    qui appeler, le reste, la position, puis enregistrer, partager, itinéraire."""
     appels = f"<dl>{bloc_contacts(contacts)}</dl>" if contacts else ""
     lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
-    return (f'<section class="l-bref" id="bref" aria-labelledby="t-bref"><h2 class="t-etiquette" id="t-bref">En bref</h2>'
-            f'{appels}{services}<dl>{lignes}</dl><a class="n-btn n-btn--primaire n-btn--large" href="#avis">Donner un avis</a></section>')
+    coordonnees = degres_minutes(lieu["lat"], lieu["lon"])
+    itineraire = f"/fr/itineraires/nouveau/?arrivee={quote(relatif, safe='')}"
+    return (f'<section class="l-bref" id="bref" aria-labelledby="t-bref">'
+            f'<p class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</p><h1 class="t-h1" id="t-bref">{e(fiche["nom"])}</h1>'
+            f'<p class="l-bref__zone">{e(zone)} · Vérifié le {date_fr(fiche["verifie_le"])}</p><div class="n-rang">{badges}</div>'
+            f'<p class="l-bref__resume">{telephones(e(fiche["resume"]))}</p>{bandeau}{services}{appels}'
+            + (f"<dl>{lignes}</dl>" if lignes else "")
+            + f'<p class="l-coord"><span class="t-donnee">{coordonnees}</span><button class="n-btn n-btn--discret" type="button" '
+            f'data-copier="{coordonnees}">{icones.svg("copy")}Copier</button>'
+            f'<a class="n-btn n-btn--discret l-coord__appli" href="geo:{lieu["lat"]:.5f},{lieu["lon"]:.5f}">{icones.svg("map-pinned")}Ouvrir dans l’appli</a>'
+            f'<span class="l-coord__note">Repère WGS 84, pas un point d’approche</span></p>'
+            f'<div class="n-rang l-bref__actions"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("bookmark")}Enregistrer</a>'
+            f'<button class="n-btn n-btn--secondaire" type="button" data-partager>{icones.svg("share-2")}Partager</button>'
+            f'<a class="n-btn n-btn--secondaire" href="{itineraire}">{icones.svg("route")}Itinéraire</a></div></section>')
 
 
-def bloc_meteo(relatif, apercu):
-    """Météo marine (etl/meteo.py) : lieu.js lit la prévision et remplit la section, cachée sans elle.
+def bloc_avis():
+    """Avis et photos des marins : une invitation tant que le compte n'existe pas (D005)."""
+    return (f'<section class="l-section" id="avis" aria-labelledby="t-avis"><h2 class="t-h2" id="t-avis">Avis et photos des marins</h2>'
+            f'<p class="l-avis">{icones.svg("message-circle")}<span>Aucun avis ni photo pour l’instant. Vous avez mouillé ici&nbsp;? '
+            f'Donnez la date de votre passage, le vent et la tenue de l’ancre&nbsp;; votre photo aidera les prochains équipages '
+            f'à reconnaître la baie.</span></p><div class="n-rang">'
+            f'<a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("pen-line")}Donner le premier avis</a>'
+            f'<a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("camera")}Ajouter une photo</a></div></section>')
+
+
+def bloc_corrections():
+    """Proposer une correction, et l'avertissement de navigation (CLAUDE.md §8)."""
+    return (f'<section class="l-section" aria-label="Corrections et avertissement"><p class="l-corriger">Une information a changé&nbsp;? '
+            f'<a href="/fr/compte/connexion/">Proposer une modification</a>&nbsp;· <a href="/fr/compte/connexion/">Signaler une erreur</a></p>'
+            f'<div class="n-alerte">{icones.svg("info")}<div><div class="n-alerte__titre">Informations indicatives</div>Les profondeurs, '
+            f'les tarifs et les services changent&nbsp;: faites-les confirmer sur place. Consultez les cartes marines et les bulletins '
+            f'officiels avant de naviguer. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div></section>')
+
+
+def colonne_principale(sections, ordre):
+    """Les sections présentes dans l'ordre du type ; celles d'après « | » groupées (.l-fin) pour passer après les vidéos sur téléphone."""
+    avant, apres = ordre[:ordre.index("|")], ordre[ordre.index("|") + 1:]
+    fin = "".join(sections[k] for k in apres if sections[k])
+    return "".join(sections[k] for k in avant if sections[k]) + (f'<div class="l-fin">{fin}</div>' if fin else "")
+
+
+def bloc_meteo(relatif, apercu, abri=(), houle_de=()):
+    """Météo marine (etl/meteo.py) : meteo.js lit la prévision et remplit la section, cachée sans elle, et croise
+    le vent prévu avec les secteurs abrités (`abri`) et la houle prévue avec les secteurs rouleurs (`houle_de`).
     L'aperçu, qui s'ouvre sans serveur, l'intègre telle qu'elle était à la construction."""
+    secteurs = (f' data-abri="{";".join(abri)}"' if abri else "") + (f' data-houle-de="{";".join(houle_de)}"' if houle_de else "")
     fichier = relatif.strip("/").split("/", 1)[1] + ".json"
     if apercu:
         if not (METEO / fichier).exists():
@@ -742,9 +813,9 @@ def bloc_meteo(relatif, apercu):
     else:
         source = ""
     # Un cartouche sous « En bref » : les conditions du moment, les sept jours repliés (D018).
-    return (f'<section class="l-meteo" id="meteo" aria-labelledby="t-meteo" data-meteo="{e(METEO_URL)}/{e(fichier)}" hidden>'
+    return (f'<section class="l-meteo" id="meteo" aria-labelledby="t-meteo"{secteurs} data-meteo="{e(METEO_URL)}/{e(fichier)}" hidden>'
             '<h2 class="t-etiquette" id="t-meteo">Météo marine <span data-meteo-heure></span></h2>'
-            '<div data-meteo-retard></div><dl class="l-meteo__maintenant" data-meteo-maintenant></dl>'
+            '<div data-meteo-retard></div><div class="n-rang" data-meteo-abri hidden></div><dl class="l-meteo__maintenant" data-meteo-maintenant></dl>'
             '<p class="l-meteo__note">Au large, indicative&nbsp;: pas un bulletin officiel.</p>'
             '<details class="l-meteo__plus"><summary>Prévision sur 7 jours</summary>'
             '<p class="l-section__chapo" data-meteo-chapo></p><div class="l-meteo__jours" data-meteo-jours></div>'
@@ -796,7 +867,8 @@ def construire(d, nom, fiche=None, apercu=True):
         if lieu["type"] == "mouillage" else None
 
     icones.ensure_files(icones_du_modele(modele) | {"shield", "navigation", "triangle-alert", "chevron-down", "radio",
-                        "phone", "message-circle", "play", "chevron-right", "info"}
+                        "phone", "message-circle", "play", "chevron-right", "info", "copy", "bookmark", "share-2", "route",
+                        "pen-line", "camera", "map-pinned"}
                         | {ic for s in fiche["services"] for ic, *_ in s["faits"] + s["contacts"]}
                         | {ic for ic, _ in fiche["a_terre"]} | {x["icone"] for x in fiche["a_voir"]}
                         | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p}
@@ -818,28 +890,24 @@ def construire(d, nom, fiche=None, apercu=True):
     else:
         badges += f'<span class="n-badge n-badge--alerte">{icones.svg("triangle-alert")}Position approximative</span>'
     icones.ensure_files({"stamp", "circle-check"})
+    zone_nom = f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays
     if attributs is not None:
         icones.ensure_files({p[1] for p in attributs_mouillage.pictos(attributs)} | {p[1] for p in attributs_mouillage.pastilles(attributs)})
         badges += "".join(f'<span class="n-badge n-badge--{classe}">{icones.svg(icone)}{texte}</span>'
                           for classe, icone, texte in attributs_mouillage.pastilles(attributs))
 
     def rendre(apercu):
-        # Avec des photos, elles ouvrent la fiche et la carte a sa section ; sans photo, la carte prend leur place.
         figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan)
-        section_carte = ""
-        if photos:
-            section_carte = ('<section class="l-section" id="carte" aria-labelledby="t-carte"><h2 class="t-h2" id="t-carte">'
-                             'Sur la carte</h2><p class="l-section__chapo">Douane, chantiers, commerces et visites autour de '
-                             f'l’escale. Choisissez un repère pour le détail.</p>{figure}</section>')
-        guide = bloc_guide(fiche)
+        guide = bloc_guide(fiche, zone["nom"])
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
         voisins_ = bloc_voisins(d, lieu, proches)
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
-        # Dans l'ordre où un équipage se pose les questions (D018) : y aller, entrer, s'amarrer, se ravitailler, débarquer.
-        nom_mouillage = "Le mouillage" if lieu["type"] == "mouillage" else "Amarrage"
+        genre = "mouillage" if lieu["type"] == "mouillage" else "port"
+        nom_mouillage = "Le mouillage" if genre == "mouillage" else "Amarrage"
         s = {
-            "meteo": bloc_meteo(relatif, apercu),
             "acces": section("acces", "Accès et formalités", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
+            "carte": section("carte", "Sur la carte", figure, "Douane, chantiers, commerces et visites autour de l’escale. "
+                             "Choisissez un repère pour le détail."),
             "mouillage": section("mouillage", nom_mouillage, (bloc_abri(fiche) if fiche.get("abri") else "")
                                  + (bloc_attributs(fiche) if fiche["attributs"] else "") + guide["mouillage"]),
             "services": section("services", "Services", (f'<div class="l-operateurs">{bloc_services(fiche)}</div>' if fiche["services"] else "")
@@ -849,28 +917,32 @@ def construire(d, nom, fiche=None, apercu=True):
             "voir": section("voir", "Histoire, à voir, à faire",
                             bloc_activites(fiche.get("activites")) + (a_voir and f'<ul class="l-voir">{a_voir}</ul>'),
                             "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau." if a_voir else ""),
-            "videos": bloc_videos(fiche.get("videos", []), apercu),
-        }
-        sommaire = [("bref", "En bref", True), ("meteo", "Météo", s["meteo"]), ("acces", "Accès", s["acces"]),
-                    ("carte", "Carte", section_carte), ("mouillage", "Mouillage" if lieu["type"] == "mouillage" else "Amarrage", s["mouillage"]),
-                    ("services", "Services", s["services"]), ("terre", "À terre", s["terre"]), ("voir", "À voir", s["voir"]),
-                    ("videos", "Vidéos", s["videos"]), ("proximite", "Autour", True), ("avis", "Avis", True)]
-        return remplir(modele, {
-            "fil": bloc_fil(etapes), "etiquette": e(fiche["etiquette"]), "nom": e(fiche["nom"]),
-            "zone": e(f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays),
-            "verifie_le": date_fr(fiche["verifie_le"]), "badges": badges, "resume": telephones(e(fiche["resume"])),
-            "bandeau": bloc_pictos(attributs) if attributs is not None else "",
-            "coordonnees": degres_minutes(lieu["lat"], lieu["lon"]),
-            "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else figure, "section_carte": section_carte,
-            "sommaire": bloc_sommaire(sommaire), **{f"s_{k}": v for k, v in s.items()},
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
-            "s_proximite": section("proximite", "Mouillages et ports à proximité",
-                                   (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
-            "s_questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(fiche)}</div>'),
-            "en_bref": bloc_en_bref(fiche, contacts_guide.contacts(fiche.get("guide")),
-                                    bloc_services_port(services) if services else ""),
-            "pub_contenu_1": bloc_pub("contenu-1", apercu), "pub_contenu_2": bloc_pub("contenu-2", apercu),
-            "pub_colonne": bloc_pub("colonne", apercu),
+            "proximite": section("proximite", "Mouillages et ports à proximité",
+                                 (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
+            "avis": bloc_avis(),
+            "questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(fiche)}</div>'),
+            "corrections": bloc_corrections(),
+            "pub1": bloc_pub("contenu-1", apercu), "pub2": bloc_pub("contenu-2", apercu),
+        }
+        videos = bloc_videos(fiche.get("videos", []), apercu)
+        meteo = bloc_meteo(relatif, apercu, fiche.get("abri", {}).get("secteurs", ()),
+                           attributs_mouillage._liste(attributs.get("houle_de", "")) if attributs else ())
+        # Onglets : la colonne (En bref, Météo), puis les sections dans l'ordre de lecture ; « Découvrir » mène aux
+        # vidéos quand il n'y a rien à voir.
+        ordre = ORDRE[genre]
+        cles = ["bref", "meteo"] + [k for k in ordre if k in LIBELLES and (genre != "mouillage" or k != "services")]
+        if not s["voir"] and videos:
+            cles[cles.index("voir")] = "videos"
+        presentes = {"bref": True, "meteo": meteo, "videos": videos, **s}
+        sommaire = [(k, "Amarrage" if k == "mouillage" and genre == "port" else LIBELLES[k], presentes[k]) for k in cles]
+        return remplir(modele, {
+            "fil": bloc_fil(etapes),
+            "en_bref": bloc_en_bref(fiche, lieu, zone_nom, badges, bloc_pictos(attributs) if attributs is not None else "", relatif,
+                                    contacts_guide.contacts(fiche.get("guide")), bloc_services_port(services) if services else ""),
+            "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos else "",
+            "s_videos": videos, "s_meteo": meteo, "pub_colonne": bloc_pub("colonne", apercu),
+            "sommaire": bloc_sommaire(sommaire, f'<strong>{e(fiche["nom"])}</strong>{badges}'), "sections": colonne_principale(s, ordre),
         })
 
     contenu = rendre(False)

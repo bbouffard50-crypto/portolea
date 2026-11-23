@@ -35,6 +35,18 @@
     }
 
     var premier = pas[0];
+    // Le vent prévu face aux secteurs abrités, la houle prévue face aux secteurs rouleurs (attributs des fiches).
+    var abri = section.getAttribute('data-abri'), houleDe = section.getAttribute('data-houle-de');
+    var croise = section.querySelector('[data-meteo-abri]');
+    if (abri) {
+      var v = secteur(premier.dir), ok = abri.split(';').indexOf(v) >= 0;
+      croise.appendChild(el('span', 'n-badge n-badge--' + (ok ? 'succes' : 'alerte'), 'Vent ' + v + ' · ' + (ok ? 'secteur abrité' : 'abri non confirmé de ce côté')));
+    }
+    if (houleDe && premier.houle != null) {
+      var h = secteur(premier.hdir), roule = houleDe.split(';').indexOf(h) >= 0;
+      croise.appendChild(el('span', 'n-badge n-badge--' + (roule ? 'alerte' : 'succes'), 'Houle ' + h + ' · ' + (roule ? 'le mouillage peut rouler' : 'hors des secteurs rouleurs connus')));
+    }
+    croise.hidden = !croise.childNodes.length;
     var resume = section.querySelector('[data-meteo-maintenant]');
     section.querySelector('[data-meteo-heure]').textContent = '· vers ' + heure.format(premier.t);
     [['Vent', ventTexte(premier)], ['Houle', houleTexte(premier)], ['Mer', metres(premier.mer)],
@@ -100,6 +112,7 @@
   function nombre(x, n) { return x.toLocaleString('fr-FR', { minimumFractionDigits: n, maximumFractionDigits: n }); }
   function metres(x) { return x == null ? '—' : nombre(x, 1) + ' m'; }
   function degres(x) { return x == null ? '—' : nombre(x, Math.round(x) === x ? 0 : 1) + ' °C'; }
+  function secteur(d) { return ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(d / 45) % 8]; }
   function cardinal(d) { return ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'][Math.round(d / 22.5) % 16]; }
   function ventTexte(x) { return x.kt + ' nds ' + cardinal(x.dir); }
   function houleTexte(x) { return x.houle == null ? '—' : metres(x.houle) + ' · ' + x.periode + ' s ' + cardinal(x.hdir); }

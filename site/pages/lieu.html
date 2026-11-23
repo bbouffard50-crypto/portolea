@@ -1,79 +1,24 @@
+<script>var p = document.currentScript && document.currentScript.closest('.s-page'); if (p) p.classList.add('js');</script>
 <div class="s-contenu">
   <nav class="l-fil" aria-label="Fil d’Ariane">{{fil}}</nav>
-  <header class="l-tete">
-    <div class="l-tete__texte">
-      <p class="t-etiquette l-tete__sur">{{etiquette}}</p>
-      <h1 class="t-h1">{{nom}}</h1>
-      <p class="l-tete__zone">{{zone}} · Vérifié le {{verifie_le}}</p>
-      <div class="n-rang">{{badges}}</div>
-      <p class="t-lead l-tete__resume">{{resume}}</p>
-      {{bandeau}}
-      <p class="l-coord"><span class="t-donnee">{{coordonnees}}</span><button class="n-btn n-btn--discret" type="button" data-copier="{{coordonnees}}">{{icone:copy}}Copier</button><span class="l-coord__note">Repère WGS 84, pas un point d’approche</span></p>
-      <div class="n-rang">
-        <a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{{icone:bookmark}}Enregistrer</a>
-        <button class="n-btn n-btn--secondaire" type="button" data-partager>{{icone:share-2}}Partager</button>
-        <a class="n-btn n-btn--discret" href="#avis">{{icone:pen-line}}Donner un avis</a>
-      </div>
-    </div>
-    {{visuel}}
-  </header>
 </div>
 
-{{sommaire}}
-
 <div class="s-contenu l-corps">
-  {{en_bref}}
+  <div class="l-cote">
+    {{en_bref}}
 
-  {{s_meteo}}
-
-  <div class="l-principal">
-    {{s_acces}}
-
-    {{section_carte}}
-
-    {{s_mouillage}}
-
-    {{s_services}}
-
-    {{pub_contenu_1}}
-
-    {{s_terre}}
-
-    {{s_voir}}
+    {{visuel}}
 
     {{s_videos}}
 
-    {{affiliation}}
+    {{s_meteo}}
 
-    {{s_proximite}}
-
-    {{pub_contenu_2}}
-
-    <section class="l-section" id="avis" aria-labelledby="t-avis">
-      <h2 class="t-h2" id="t-avis">Avis et photos des marins</h2>
-      <div class="l-vides">
-        <div class="l-vide">
-          {{icone:message-circle}}
-          <p><strong>Aucun avis pour l’instant.</strong> Vous avez mouillé ici&nbsp;? Donnez la date de votre passage, le vent et la tenue de l’ancre.</p>
-          <a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{{icone:pen-line}}Donner le premier avis</a>
-        </div>
-        <div class="l-vide">
-          {{icone:camera}}
-          <p><strong>Aucune photo.</strong> La vôtre aidera les prochains équipages à reconnaître la baie.</p>
-          <a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{{icone:camera}}Ajouter une photo</a>
-        </div>
-      </div>
-    </section>
-
-    {{s_questions}}
-
-    <section class="l-section" aria-label="Corrections et avertissement">
-      <p class="l-corriger">Une information a changé&nbsp;? <a href="/fr/compte/connexion/">Proposer une modification</a>&nbsp;· <a href="/fr/compte/connexion/">Signaler une erreur</a></p>
-      <div class="n-alerte">{{icone:info}}<div><div class="n-alerte__titre">Informations indicatives</div>Les profondeurs, les tarifs et les services changent&nbsp;: faites-les confirmer sur place. Consultez les cartes marines et les bulletins officiels avant de naviguer. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div>
-    </section>
+    {{pub_colonne}}
   </div>
 
-  <aside class="l-colonne" aria-label="Publicité">
-    {{pub_colonne}}
-  </aside>
+  <div class="l-principal">
+    {{sommaire}}
+
+    {{sections}}
+  </div>
 </div>
