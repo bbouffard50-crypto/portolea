@@ -1,7 +1,7 @@
 # Outil d’administration (D004, validé)
 
 ## Version locale (D015, en service)
-Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l'admin s'ouvre sur http://localhost:8003.
+Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l'admin s'ouvre sur http://localhost:8003 (si ce port est pris, le premier libre de 8005 à 8009 : la fenêtre du Terminal affiche l'adresse).
 - **Tableaux** (vue d'ouverture) : Îles et zones, Ports et marinas, Mouillages ; colonnes nom, point GPS (pas pour les îles),
   photos, vidéos, description, activités, en bref, publication. Les cellules se modifient sur place (ligne surlignée), puis
   « Enregistrer n lignes » ; une ligne fausse bloque l'envoi et le message la nomme. Description vide : le texte tiré des guides

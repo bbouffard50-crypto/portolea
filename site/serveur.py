@@ -10,6 +10,7 @@ import webbrowser
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
+PORTS = (8000, 8001, *range(8005, 8010))  # 8002 à 8004 : revue des vidéos, admin, relecture des mouillages
 
 
 class Pages(http.server.SimpleHTTPRequestHandler):
@@ -43,14 +44,14 @@ def lancer():
     if not (DIST / "fr/index.html").exists():
         raise SystemExit("Site pas encore construit : lancer d'abord python3 site/build.py")
     gestionnaire = functools.partial(Pages, directory=str(DIST))
-    for port in range(8000, 8010):
+    for port in PORTS:
         try:
             serveur = http.server.ThreadingHTTPServer(("127.0.0.1", port), gestionnaire)
             break
         except OSError:
             continue
     else:
-        raise SystemExit("Ports 8000 à 8009 occupés")
+        raise SystemExit("Ports 8000, 8001 et 8005 à 8009 occupés : fermez les fenêtres de Nootic déjà ouvertes")
     adresse = f"http://localhost:{port}/fr/"
     print(f"Nootic est ouvert sur {adresse}\nFermez cette fenêtre (ou Ctrl+C) pour l'arrêter.")
     webbrowser.open(adresse)

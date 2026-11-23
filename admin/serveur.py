@@ -1,7 +1,7 @@
 """Back office local de Nootic (D004, version locale D015) : tableaux et carte des lieux et des îles.
 
 Usage : python3 admin/serveur.py   (ou double-clic sur « Administrer Nootic.command »)
-  Sert l'admin sur http://localhost:8003 et ouvre le navigateur. Les modifications vont dans data/admin/corrections.json
+  Sert l'admin sur http://localhost:8003 (pris : le premier port libre de 8005 à 8009) et ouvre le navigateur. Les modifications vont dans data/admin/corrections.json
   (lieux, îles et zones : nom, position, description, activités…), data/review/services-ports.csv (services des ports),
   data/review/attributs-mouillages.csv (le mouillage en bref, D016) et site/contenu/photos|videos-escales.json (admin/medias.py) ;
   « Mettre à jour le site » relance site/build.py, que site/serveur.py sert ensuite sur http://localhost:8000.
@@ -14,6 +14,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 import webbrowser
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -32,7 +33,7 @@ import services_port  # noqa: E402
 import services_ports  # noqa: E402
 
 imp = donnees.imp
-PORT = 8003
+PORTS = (8003, *range(8005, 8010))  # 8004 : relecture des mouillages (etl/attributs_mouillages.py)
 SITE = "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"),
@@ -312,12 +313,29 @@ class Admin(http.server.BaseHTTPRequestHandler):
         pass  # le terminal reste lisible
 
 
-def lancer():
+def deja_ouverte(port):
+    """Vrai si c'est l'admin qui répond sur ce port, et non le site ou un autre outil."""
     try:
-        serveur = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Admin)
+        with urllib.request.urlopen(f"http://localhost:{port}/tableaux.js", timeout=5) as r:
+            return r.status == 200
     except OSError:
-        raise SystemExit(f"Le port {PORT} est occupé : l'admin est sans doute déjà ouverte sur http://localhost:{PORT}/")
-    adresse = f"http://localhost:{PORT}/"
+        return False
+
+
+def lancer():
+    for port in PORTS:
+        if deja_ouverte(port):
+            print(f"L'admin est déjà ouverte sur http://localhost:{port}/")
+            webbrowser.open(f"http://localhost:{port}/")
+            return
+        try:
+            serveur = http.server.ThreadingHTTPServer(("127.0.0.1", port), Admin)
+            break
+        except OSError:
+            continue
+    else:
+        raise SystemExit("Ports 8003 et 8005 à 8009 occupés : fermez les fenêtres de Nootic déjà ouvertes")
+    adresse = f"http://localhost:{port}/"
     print(f"Admin Nootic ouverte sur {adresse}\nFermez cette fenêtre (ou Ctrl+C) pour l'arrêter.")
     webbrowser.open(adresse)
     try:
