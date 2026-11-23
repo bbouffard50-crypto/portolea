@@ -10,6 +10,12 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
 - Photos envoyées depuis le Mac (JPEG, PNG, WebP, HEIC) : redressées, copiées sans métadonnées (position GPS de l'appareil
   comprise), réduites en WebP, en tête de galerie, créditées « Photo <auteur> ». Originaux (`data/raw/photos/`) et WebP hors Git,
   comme les photos libres : garder ses originaux. Vidéos : lien YouTube, trois au plus, publiques et intégrables (clé de `.env`).
+- **Exporter** télécharge toutes les fiches en un fichier JSON (`nootic-fiches-<date>.json`) : lieux et zones avec nom,
+  position, publication, description, activités, services des ports, bref des mouillages, liens des vidéos, plus « info » en
+  lecture seule (pays, adresse, crédits des photos, texte des guides) et « aide » (valeurs permises). **Importer** relit ce fichier
+  modifié : aperçu des changements fiche par fiche, puis « Appliquer » ; un champ absent garde sa valeur, une fiche sans clé devient
+  un nouveau point (brouillon par défaut), un nom déjà présent dans la même zone est refusé, une seule fiche fausse bloque tout.
+  Les photos ne passent pas par le fichier.
 - **Carte** : onglet **Lieux** : chercher et filtrer (pays, type, position, publication), cliquer un lieu dans la liste ou sur la carte, modifier, « Enregistrer ». Repère magenta à glisser ; un lieu sans position se place d'un clic sur la carte.
 - Onglet **Îles et zones** : nom, rattachement, texte de présentation (une ligne vide sépare deux paragraphes).
 - **Ajouter un point** puis clic sur la carte : île la plus proche proposée, créé en brouillon.

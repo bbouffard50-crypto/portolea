@@ -22,6 +22,8 @@
       <button type="button" id="voir-tableaux" aria-pressed="true">Tableaux</button>
       <button type="button" id="voir-carte" aria-pressed="false">Carte</button>
     </div>
+    <a id="exporter" class="a-bouton" href="/api/export" download>Exporter</a>
+    <button type="button" id="importer" class="a-bouton">Importer</button>
     <button type="button" id="ajouter" class="a-bouton">Ajouter un point</button>
     <button type="button" id="construire" class="a-bouton a-bouton--principal">Mettre à jour le site</button>
     <div id="etat-site" class="a-etat" aria-live="polite"></div>
@@ -176,6 +178,15 @@
     <div id="db-corps" class="a-bref"></div>
     <div class="a-actions"><button type="button" id="db-enregistrer" class="a-bouton a-bouton--principal">Enregistrer</button></div>
     <p id="db-message" class="a-message" aria-live="polite"></p>
+  </dialog>
+  <dialog id="d-import" class="a-dialogue" aria-labelledby="di-titre">
+    <div class="a-dialogue__tete"><h2 id="di-titre">Importer des fiches</h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
+    <p class="a-aide">Un fichier JSON tiré de « Exporter », modifié puis réimporté. Rien n’est écrit avant « Appliquer » ;
+      une seule fiche fausse bloque tout l’import. Le mode d’emploi des champs est dans le fichier, rubrique « aide ».</p>
+    <div class="a-dm-ajout"><label>Fichier <input type="file" id="di-fichier" accept=".json,application/json"></label></div>
+    <div id="di-apercu" class="a-di-apercu"></div>
+    <div class="a-actions"><button type="button" id="di-appliquer" class="a-bouton a-bouton--principal" disabled>Appliquer</button></div>
+    <p id="di-message" class="a-message" aria-live="polite"></p>
   </dialog>
   <p id="bandeau-ajout" class="a-bandeau" hidden>Cliquez sur la carte à l’emplacement du nouveau point. Échap pour annuler.</p>
 </body>

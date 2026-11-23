@@ -346,5 +346,69 @@ $('dm-photos').addEventListener('click', e => { const b = e.target.closest('[dat
 $('dm-envoyer').addEventListener('click', envoyerPhotos);
 $('dm-video').addEventListener('click', async () => { if (await agir({ action: 'ajouter_video', lien: $('dm-lien').value })) $('dm-lien').value = ''; });
 $('db-enregistrer').addEventListener('click', enregistrerBref);
+// ---- Import d'un fichier exporté (l'export est un simple lien vers /api/export) ----
+
+let importTexte = null;
+
+function afficherApercu(r) {
+  const n = r.changements.length, creations = r.changements.filter(c => c.action === 'creer').length;
+  const erreurs = r.erreurs.length ? [el('p', { class: 'a-message a-message--erreur' },
+    r.erreurs.length > 1 ? `${r.erreurs.length} fiches refusées : rien ne sera importé tant qu’elles restent fausses.`
+    : '1 fiche refusée : rien ne sera importé tant qu’elle reste fausse.'),
+  el('ul', {}, ...r.erreurs.map(t => el('li', {}, t)))] : [];
+  $('di-apercu').replaceChildren(...erreurs,
+    el('p', {}, n ? `${n - creations} fiche${n - creations > 1 ? 's' : ''} modifiée${n - creations > 1 ? 's' : ''}, ${creations} création${creations > 1 ? 's' : ''}.`
+      : 'Aucun changement par rapport aux fiches actuelles.'),
+    el('ul', {}, ...r.changements.map(c => el('li', {},
+      el('strong', {}, `${c.action === 'creer' ? 'Nouveau' : c.genre === 'zone' ? 'Zone' : 'Lieu'} · ${c.nom}`),
+      el('ul', {}, ...c.details.map(d => el('li', {}, d)))))));
+  $('di-appliquer').disabled = !n || r.erreurs.length > 0;
+  $('di-appliquer').textContent = n ? `Appliquer ${n} changement${n > 1 ? 's' : ''}` : 'Appliquer';
+}
+
+function messageImport(texte, genre = '') {
+  $('di-message').className = `a-message${genre ? ` a-message--${genre}` : ''}`;
+  $('di-message').textContent = texte;
+}
+
+$('importer').addEventListener('click', () => {
+  importTexte = null;
+  $('di-fichier').value = '';
+  $('di-apercu').replaceChildren();
+  $('di-appliquer').disabled = true;
+  messageImport('');
+  $('d-import').showModal();
+});
+$('di-fichier').addEventListener('change', async () => {
+  const f = $('di-fichier').files[0];
+  if (!f) return;
+  $('di-appliquer').disabled = true;
+  $('di-apercu').replaceChildren();
+  messageImport('Lecture et vérification (les vidéos ajoutées sont vérifiées auprès de YouTube)…');
+  try {
+    importTexte = await f.text();
+    afficherApercu(await api('/api/import', { contenu: importTexte, appliquer: false }));
+    messageImport('');
+  } catch (err) {
+    messageImport(err.message, 'erreur');
+  }
+});
+$('di-appliquer').addEventListener('click', async () => {
+  $('di-appliquer').disabled = true;
+  messageImport('Import en cours…');
+  try {
+    const r = await api('/api/import', { contenu: importTexte, appliquer: true });
+    T = r.tableau;
+    tFrais = true;
+    charger(r.etat);
+    rappeler();
+    messageImport(`${r.changements.length} changement${r.changements.length > 1 ? 's' : ''} appliqué${r.changements.length > 1 ? 's' : ''}. `
+      + '« Mettre à jour le site » les publiera.', 'ok');
+  } catch (err) {
+    messageImport(err.message, 'erreur');
+    $('di-appliquer').disabled = false;
+  }
+});
+
 for (const b of document.querySelectorAll('dialog [data-fermer]')) b.addEventListener('click', () => b.closest('dialog').close());
 window.addEventListener('beforeunload', e => { if (brouillons.size) e.preventDefault(); });

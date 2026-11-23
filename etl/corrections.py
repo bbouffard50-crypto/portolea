@@ -84,7 +84,7 @@ def _coord(valeur, axe):
     lo, hi = imp.BBOX[axe]
     if not lo <= v <= hi:
         raise ValueError(f"{'Latitude' if axe == 'lat' else 'Longitude'} {v} hors de la zone couverte ({lo} à {hi}).")
-    return round(v, 6)
+    return round(v, 7)  # précision des sources OSM : relire une position ne la modifie pas
 
 
 def _activites(valeur):

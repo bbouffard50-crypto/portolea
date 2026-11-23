@@ -241,6 +241,193 @@ def media(entree):
     return medias_de(cle, fiche_auto.photos_validees(), fiche_auto.videos_validees())
 
 
+# ---- Export et import des fiches (fichier JSON) ----
+
+FORMAT = "nootic-fiches"
+CHAMPS_FICHE = ("nom", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication", "description", "activites")
+LIBELLES_CHAMPS = {"nom": "Nom", "sous_type": "Type", "zone_key": "Île ou zone", "lat": "Latitude", "lon": "Longitude",
+                   "coord_status": "Position", "note": "Note", "statut_publication": "Publication", "description": "Description",
+                   "activites": "Activités", "parent": "Rattachement", "texte": "Texte"}
+
+
+def formulaire(x):
+    """Les champs modifiables d'un lieu, tels que le fichier d'export les donne."""
+    return {"nom": x["nom"], "sous_type": x["sous_type"] or "", "zone_key": x["zone_key"], "lat": x["lat"], "lon": x["lon"],
+            "coord_status": x["coord_status"], "note": x["note"] or "", "statut_publication": x["statut_publication"],
+            "description": x.get("description") or "", "activites": x.get("activites") or []}
+
+
+def formulaire_zone(z):
+    return {"nom": z["nom"], "parent": z["parent"] or "", "texte": z.get("texte") or "", "activites": z.get("activites") or []}
+
+
+def exporter():
+    """Toutes les fiches, lieux et zones : ce que l'import sait modifier, plus « info » (lecture seule)."""
+    zones, lieux = imp.load()
+    d = donnees.charger()
+    photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
+    services, attributs = services_port.corrections(), attributs_mouillage.corrections()
+    passages = {cle: p for cle, *_, p in attributs_mouillages.mouillages()}
+    par_cle = {z["ext_key"]: z for z in zones}
+
+    def medias_(cle):
+        return ({"videos": [f'https://www.youtube.com/watch?v={v["id"]}' for v in videos.get(cle, [])]},
+                [f'{p["auteur"]} ({p["licence"]})' for p in photos.get(cle, [])])
+
+    res_lieux = []
+    for x in lieux:
+        cle, zone = x["ext_key"], par_cle[x["zone_key"]]
+        liens, credits = medias_(cle)
+        f = {"cle": cle, **formulaire(x), **liens}
+        if x["type"] == "port_marina":
+            f["services"] = {c: services.get(cle, {}).get(c, "") for c in services_ports.CHAMPS}
+        if cle in passages:
+            a = attributs_mouillage.attributs(cle, passages[cle], attributs)
+            f["bref"] = {c: str(a.get(c, "")) for c in attributs_mouillages.CHAMPS}
+        f["info"] = {"type": donnees.LIBELLE_TYPE[x["type"]], "pays": imp.PAYS[zone["pays"]], "fiche": d["chemins_lieux"].get(cle),
+                     "photos": credits, **({"texte_des_guides": description_auto(d, x)} if x["type"] in fiche_auto.TYPES else {})}
+        res_lieux.append(f)
+    res_zones = []
+    for z in zones:
+        liens, credits = medias_(z["ext_key"])
+        res_zones.append({"cle": z["ext_key"], **formulaire_zone(z), **liens,
+                          "info": {"niveau": z["niveau"], "pays": imp.PAYS[z["pays"]], "page": d["chemins"][z["ext_key"]], "photos": credits}})
+    aide = {
+        "cle": "Identifiant de la fiche. Sans clé, un lieu devient un nouveau point (en brouillon si « statut_publication » manque).",
+        "champs": "Un champ absent garde sa valeur actuelle ; « info » est en lecture seule et ignorée à l'import.",
+        "sous_type": list(imp.TYPES), "coord_status": {"ok": "vérifiée", "approx": "à vérifier", "nc": "sans position (lat et lon à null)"},
+        "statut_publication": list(corrections.PUBLICATION), "activites": {k: v[0] for k, v in corrections.ACTIVITES.items()},
+        "description": "Vide : le texte tiré des guides (info.texte_des_guides) reste sur la fiche.",
+        "services": "Ports : oui, non, ? (à confirmer) ; tarifs : gratuit, payant ; vide = automatique.",
+        "bref": {c: list(v) if v else "texte libre" for c, _, v in attributs_mouillage.CHAMPS},
+        "videos": "Liens YouTube, trois au plus, publics et intégrables : la liste remplace celle de la fiche. Les photos s'envoient depuis l'admin.",
+    }
+    return {"format": FORMAT, "version": 1, "exporte_le": time.strftime("%Y-%m-%d %H:%M"), "aide": aide, "zones": res_zones, "lieux": res_lieux}
+
+
+def _montrer(v):
+    if isinstance(v, list):
+        v = ", ".join(map(str, v))
+    v = "—" if v in (None, "") else str(v)
+    return v if len(v) <= 60 else v[:57] + "…"
+
+
+def _ecarts(avant, apres):
+    egal = lambda a, b: a == b or (isinstance(a, float) and isinstance(b, float) and abs(a - b) < 1e-7)  # noqa: E731
+    return [f"{LIBELLES_CHAMPS[c]} : {_montrer(avant[c])} → {_montrer(apres[c])}" for c in apres if not egal(avant[c], apres[c])]
+
+
+def importer(entree):
+    """Aperçu des changements d'un fichier exporté puis modifié ; avec « appliquer », leur écriture. Une fiche fausse bloque tout."""
+    try:
+        fichier = json.loads(entree.get("contenu") or "")
+    except ValueError:
+        raise ValueError("Ce fichier n'est pas un JSON lisible.") from None
+    if not isinstance(fichier, dict) or fichier.get("format") != FORMAT:
+        raise ValueError("Ce fichier n'est pas un export de fiches Nootic (bouton « Exporter »).")
+    zones_src, lieux_src = sources()
+    zones_c, lieux_c = imp.load()
+    zones_c, lieux_c = {z["ext_key"]: z for z in zones_c}, {x["ext_key"]: x for x in lieux_c}
+    corr, services, attributs = corrections.lire(), services_port.corrections(), attributs_mouillage.corrections()
+    passages = {cle: p for cle, *_, p in attributs_mouillages.mouillages()}
+    videos = fiche_auto.videos_validees()
+    deja = {(x["zone_key"], donnees.slug(x["nom"])): x["ext_key"] for x in lieux_c.values()}
+    plan = {"services": {}, "bref": {}, "videos": {}}
+    changements, erreurs = [], []
+
+    def plan_videos(cle, liens):
+        if not isinstance(liens, list):
+            raise ValueError("« videos » : une liste de liens YouTube")
+        ids = list(dict.fromkeys(medias.id_video(lien) for lien in liens))
+        if len(ids) > medias.MAX_VIDEOS:
+            raise ValueError("trois vidéos au plus (D009)")
+        actuelles = {v["id"]: v for v in videos.get(cle, [])}
+        if ids == list(actuelles):
+            return []
+        plan["videos"][cle] = [actuelles.get(i) or medias.infos_video(i) for i in ids]  # une nouvelle vidéo est vérifiée ici
+        return [f"Vidéos : {len(actuelles)} → {len(ids)}"]
+
+    def lieu(f):
+        cle = f.get("cle") or None
+        if cle and cle not in lieux_c:
+            raise ValueError("clé inconnue")
+        x = lieux_c.get(cle)
+        base = formulaire(x) if x else {"sous_type": "Point de mouillage publié", "note": "", "statut_publication": "brouillon",
+                                        "description": "", "activites": [], "coord_status": "nc" if f.get("lat") in (None, "") else "ok"}
+        entree_ = {"k": cle, **base, **{c: f[c] for c in CHAMPS_FICHE if c in f}}
+        if not cle and deja.get((entree_.get("zone_key"), donnees.slug(entree_.get("nom") or ""))):
+            raise ValueError(f"ce lieu existe déjà ({deja[(entree_['zone_key'], donnees.slug(entree_['nom']))]}) : donner sa clé pour le modifier")
+        cle, valeurs, source = preparer_lieu(entree_, zones_src, lieux_src, corr, lieux_c)
+        details = _ecarts(formulaire(x), formulaire(valeurs)) if x else [f"Nouveau point : {imp.PAYS[zones_src[valeurs['zone_key']]['pays']]}, "
+                                                                          f"{valeurs['statut_publication']}"]
+        corrections.poser(corr, "lieux", cle, valeurs, source)
+        deja[(valeurs["zone_key"], donnees.slug(valeurs["nom"]))] = cle
+        if "services" in f:
+            if valeurs["type"] != "port_marina":
+                raise ValueError("« services » ne vaut que pour un port ou une marina")
+            choix = verifier_services(f["services"])
+            actuel = {k: v for k, v in services.get(cle, {}).items() if k not in ("lieu", "nom")}
+            if choix != actuel:
+                plan["services"][cle] = choix
+                details.append(f"Services : {_montrer([f'{k} {v}' for k, v in choix.items()])}")
+        if "bref" in f:
+            if cle not in passages:
+                raise ValueError("« bref » ne vaut que pour un mouillage qui a sa fiche")
+            inconnus = set(f["bref"]) - set(attributs_mouillages.CHAMPS)
+            if inconnus:
+                raise ValueError(f"champ de bref inconnu : {', '.join(sorted(inconnus))}")
+            a = attributs_mouillage.attributs(cle, passages[cle], attributs)
+            actuel = {c: str(a.get(c, "")) for c in attributs_mouillages.CHAMPS}
+            voulu = {**actuel, **{c: str(v) for c, v in f["bref"].items()}}
+            change = [c for c in actuel if (set(attributs_mouillage._liste(voulu[c])) != set(attributs_mouillage._liste(actuel[c]))
+                                            if c in attributs_mouillages.MULTIPLES else voulu[c] != actuel[c])]
+            if change:
+                auto = attributs_mouillage.automatique(passages[cle])
+                for c in change:
+                    attributs_mouillages.colonne_fondateur(c, voulu[c], auto.get(c, ""))  # lève sur une valeur refusée
+                plan["bref"][cle] = voulu  # comme le formulaire de D016 : toutes les valeurs affichées
+                details.append("Bref : " + ", ".join(f"{c} {_montrer(actuel[c])} → {_montrer(voulu[c])}" for c in change))
+        if "videos" in f:
+            details += plan_videos(cle, f["videos"])
+        return {"genre": "lieu", "action": "modifier" if x else "creer", "cle": cle, "nom": valeurs["nom"], "details": details}
+
+    def zone(f):
+        z = zones_c.get(f.get("cle"))
+        if not z:
+            raise ValueError("zone inconnue (l'import ne crée pas de zone)")
+        entree_ = {"k": z["ext_key"], **formulaire_zone(z), **{c: f[c] for c in ("nom", "parent", "texte", "activites") if c in f}}
+        cle, valeurs, source = preparer_zone(entree_, zones_src, zones_c)
+        details = _ecarts(formulaire_zone(z), formulaire_zone(valeurs))
+        corrections.poser(corr, "zones", cle, valeurs, source)
+        if "videos" in f:
+            details += plan_videos(cle, f["videos"])
+        return {"genre": "zone", "action": "modifier", "cle": cle, "nom": valeurs["nom"], "details": details}
+
+    for rubrique, traiter in (("zones", zone), ("lieux", lieu)):
+        for f in fichier.get(rubrique) or []:
+            try:
+                c = traiter(f)
+                if c["details"]:
+                    changements.append(c)
+            except (ValueError, KeyError, TypeError, AttributeError) as err:  # fichier modifié à la main : tout écart devient un message
+                erreurs.append(f"{f.get('nom') or f.get('cle') or '?'} : {err}" if isinstance(f, dict) else f"entrée illisible : {f!r}"[:120])
+    res = {"changements": changements, "erreurs": erreurs}
+    if not entree.get("appliquer"):
+        return res
+    if erreurs:
+        raise ValueError(f"{len(erreurs)} fiche(s) refusée(s) : rien n'est importé.")
+    corrections.ecrire(corr)
+    if plan["services"]:
+        services_ports.run(plan["services"])
+    if plan["bref"]:
+        attributs_mouillages.enregistrer(plan["bref"])
+    if plan["videos"]:
+        toutes = medias.lire(fiche_auto.VIDEOS_VALIDEES)
+        toutes.update(plan["videos"])
+        medias.ecrire(fiche_auto.VIDEOS_VALIDEES, toutes)
+    return {**res, "etat": etat(), "tableau": tableau()}
+
+
 def construire():
     debut = time.time()
     r = subprocess.run([sys.executable, str(RACINE / "site/build.py")], cwd=RACINE, capture_output=True, text=True, timeout=900)
@@ -248,11 +435,13 @@ def construire():
 
 
 class Admin(http.server.BaseHTTPRequestHandler):
-    def repondre(self, code, corps, type_="application/json"):
-        if type_ == "application/json":
+    def repondre(self, code, corps, type_="application/json", entetes=()):
+        if not isinstance(corps, bytes):
             corps = json.dumps(corps, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", f"{type_}; charset=utf-8")
+        for nom, valeur in entetes:
+            self.send_header(nom, valeur)
         self.send_header("Content-Length", str(len(corps)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Robots-Tag", "noindex")
@@ -274,6 +463,10 @@ class Admin(http.server.BaseHTTPRequestHandler):
             return self.repondre(200, etat())
         if url.path == "/api/services":
             return self.repondre(200, services(parse_qs(url.query).get("lieu", [""])[0]))
+        if url.path == "/api/export":
+            nom = f"nootic-fiches-{time.strftime('%Y-%m-%d')}.json"
+            return self.repondre(200, json.dumps(exporter(), ensure_ascii=False, indent=1).encode("utf-8"), "application/json",
+                                 [("Content-Disposition", f'attachment; filename="{nom}"')])
         if url.path == "/api/tableau":
             return self.repondre(200, tableau())
         if url.path == "/api/bref":
@@ -293,7 +486,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if not (self.hote_connu() and origine_ok and self.headers.get("Content-Type", "").startswith("application/json")):
             return self.repondre(403, {"erreur": "Refusé"})
         actions = {"/api/lieu": enregistrer_lieu, "/api/zone": enregistrer_zone, "/api/construire": lambda _: construire(),
-                   "/api/lignes": enregistrer_lignes, "/api/media": media,
+                   "/api/lignes": enregistrer_lignes, "/api/media": media, "/api/import": importer,
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": lambda e: {"relus": attributs_mouillages.enregistrer({e.get("k"): e.get("valeurs") or {}})}}
         action = actions.get(urlsplit(self.path).path)

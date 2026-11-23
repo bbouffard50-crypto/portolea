@@ -20,6 +20,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-bouton { min-height: 44px; padding: 0 var(--espace-4); border: 1px solid var(--trait-fort); border-radius: var(--rayon-s, 6px);
   background: var(--surface); cursor: pointer; font-weight: 600; }
 .a-bouton:hover { background: var(--surface-creux); }
+a.a-bouton { display: inline-flex; align-items: center; color: var(--encre); text-decoration: none; }
 .a-bouton--principal { background: var(--large); border-color: var(--large); color: var(--sur-large); }
 .a-bouton--principal:hover { background: var(--large-fonce); }
 .a-bouton:disabled { opacity: .55; cursor: default; }
@@ -170,3 +171,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .a-dm-liste img { width: 96px; height: 64px; }
 }
 .a-table select[data-c="parent"] { min-width: 180px; }
+
+/* ---- Import (tableaux.js) ---- */
+.a-di-apercu { max-height: 50vh; overflow: auto; margin: var(--espace-3) 0; }
+.a-di-apercu ul { margin: var(--espace-1) 0; padding-left: 20px; }
+.a-di-apercu > ul > li { margin-bottom: var(--espace-2); }
+.a-di-apercu li li { font-size: 14px; color: var(--encre-douce); }

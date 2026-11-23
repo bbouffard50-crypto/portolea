@@ -90,17 +90,27 @@ def ranger_photo(cle, pid, action):
     ecrire(fiche_auto.PHOTOS_VALIDEES, toutes)
 
 
-def ajouter_video(cle, lien):
-    m = ID_YOUTUBE.search((lien or "").strip())
+def id_video(lien):
+    m = ID_YOUTUBE.search(str(lien or "").strip())
     if not m:
-        raise ValueError("Lien YouTube non reconnu.")
-    vid = m.group(1) or m.group(2)
+        raise ValueError(f"lien YouTube non reconnu : {lien}")
+    return m.group(1) or m.group(2)
+
+
+def ajouter_video(cle, lien):
+    vid = id_video(lien)
     toutes = lire(fiche_auto.VIDEOS_VALIDEES)
     liste = toutes.setdefault(cle, [])
     if any(v["id"] == vid for v in liste):
         raise ValueError("Cette vidéo y est déjà.")
     if len(liste) >= MAX_VIDEOS:
         raise ValueError("Trois vidéos au plus (D009) : retirez-en une d'abord.")
+    liste.append(infos_video(vid))
+    ecrire(fiche_auto.VIDEOS_VALIDEES, toutes)
+
+
+def infos_video(vid):
+    """L'entrée de videos-escales.json d'une vidéo publique et intégrable (D009), d'après l'API YouTube."""
     try:
         rep = videos.appel("videos", {"part": "snippet,contentDetails,status", "id": vid, "key": videos.cle()})
     except videos.QuotaEpuise:
@@ -114,10 +124,9 @@ def ajouter_video(cle, lien):
         raise ValueError("Son auteur ne permet pas de l'intégrer à un site (D009).")
     duree = videos.secondes(v["contentDetails"]["duration"])
     s = v["snippet"]
-    liste.append({"id": vid, "format": "short" if duree <= 60 else "video", "titre": s["title"],
-                  "langue": (s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "en")[:2],
-                  "chaine": s["channelTitle"], "date": s["publishedAt"][:10], "duree": duree})
-    ecrire(fiche_auto.VIDEOS_VALIDEES, toutes)
+    return {"id": vid, "format": "short" if duree <= 60 else "video", "titre": s["title"],
+            "langue": (s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "en")[:2],
+            "chaine": s["channelTitle"], "date": s["publishedAt"][:10], "duree": duree}
 
 
 def retirer_video(cle, vid):

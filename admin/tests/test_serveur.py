@@ -205,5 +205,50 @@ class Serveur(unittest.TestCase):
         self.assertTrue(self.requete("GET", "/api/tableau")[1]["lieux"][cle]["relu"])
 
 
+    # ---- Export et import ----
+
+    def test_export_puis_import(self):
+        code, fichier = self.requete("GET", "/api/export")
+        self.assertEqual((code, fichier["format"]), (200, "nootic-fiches"))
+        importer = lambda f, appliquer=False: self.requete("POST", "/api/import", {"contenu": json.dumps(f), "appliquer": appliquer})  # noqa: E731
+        self.assertEqual(importer(fichier)[1], {"changements": [], "erreurs": []})  # aller-retour sans changement
+        lieux = {f["cle"]: f for f in fichier["lieux"]}
+        m = lieux[serveur.attributs_mouillages.mouillages()[0][0]]
+        port = next(f for f in fichier["lieux"] if "services" in f)
+        ile = next(z for z in fichier["zones"] if z["info"]["niveau"] == "ile")
+        nuit = "non" if m["bref"]["nuit"] == "oui" else "oui"
+        m.update(nom=f"{m['nom']} (import)", description="Baie calme.", activites=["plage"])
+        m["bref"]["nuit"] = nuit
+        port["services"]["eau"] = "oui"
+        ile.update(texte="Une île.", videos=["https://youtu.be/zyxwvutsrqp"])
+        nouveau = {"nom": "Anse d’import", "zone_key": m["zone_key"], "lat": 14.5, "lon": -61.0}
+        fichier["lieux"].append(nouveau)
+        reponse = {"items": [{"status": {"privacyStatus": "public", "embeddable": True}, "contentDetails": {"duration": "PT3M"},
+                              "snippet": {"title": "Île", "channelTitle": "Voile", "publishedAt": "2026-01-02T10:00:00Z"}}]}
+        with mock.patch.object(serveur.medias.videos, "cle", return_value="cle"), \
+                mock.patch.object(serveur.medias.videos, "appel", return_value=reponse):
+            code, apercu = importer(fichier)
+            self.assertEqual((code, apercu["erreurs"]), (200, []))
+            self.assertEqual({(c["cle"] or c["nom"]) if c["action"] == "modifier" else "nouveau" for c in apercu["changements"]},
+                             {m["cle"], port["cle"], ile["cle"], "nouveau"})
+            self.assertNotIn(m["cle"], corrections.lire()["lieux"])  # l'aperçu n'écrit rien
+            code, r = importer(fichier, appliquer=True)
+        self.assertEqual(code, 200)
+        self.assertEqual((corrections.lire()["lieux"][m["cle"]]["description"], corrections.lire()["zones"][ile["cle"]]["texte"]),
+                         ("Baie calme.", "Une île."))
+        self.assertEqual(services_port.corrections()[port["cle"]]["eau"], "oui")
+        self.assertEqual(serveur.attributs_mouillage.corrections()[m["cle"]]["nuit"], nuit)
+        self.assertEqual([v["id"] for v in serveur.fiche_auto.videos_validees()[ile["cle"]]], ["zyxwvutsrqp"])
+        cree = next(x for x in r["etat"]["lieux"] if x["nom"] == "Anse d’import")
+        self.assertEqual((cree["pub"], cree["coord"]), ("brouillon", "ok"))
+        code, apercu = importer(fichier)  # réimporté tel quel : le nouveau point existe déjà
+        self.assertEqual(len(apercu["erreurs"]), 1)
+        self.assertIn("existe déjà", apercu["erreurs"][0])
+        fichier["lieux"].pop()
+        m["lat"] = 99
+        self.assertEqual(importer(fichier, appliquer=True)[0], 400)  # une fiche fausse bloque tout
+        self.assertEqual(importer({"format": "autre"})[0], 400)
+
+
 if __name__ == "__main__":
     unittest.main()
