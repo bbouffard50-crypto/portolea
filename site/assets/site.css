@@ -464,8 +464,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-partie { display: flex; flex-direction: column; gap: var(--espace-4); padding-top: var(--espace-7); scroll-margin-top: 64px; }
 .z-partie p { max-width: 68ch; }
 .z-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.z-pastille { width: 12px; height: 12px; border-radius: 50%; background: var(--large); }
-.z-pastille--port { background: var(--encre); }
+.n-marqueur.z-pastille { width: 22px; height: 22px; box-shadow: none; }
+.n-scope .z-pastille svg.lucide { width: 14px; height: 14px; }
 .z-liste > summary { list-style: none; margin-bottom: 16px; }
 .z-infos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--espace-2); }
 .z-infos > div { display: flex; flex-direction: column; gap: var(--espace-1); padding: var(--espace-4); }
@@ -484,6 +484,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-an .z-risque td.z-on { background: var(--alerte); }
 .z-detail { display: flex; flex-direction: column; gap: var(--espace-3); }
 .z-detail li { display: grid; grid-template-columns: 6.5em 1fr; gap: var(--espace-3); }
+/* Mobile : une colonne, le calendrier avant la découverte, la carte d'identité en dernier (D021) */
+.z-page { display: flex; flex-direction: column; }
+.z-cote, .z-principal { display: contents; }
+.z-page #saison { order: 1; }
+.z-page #decouvrir, .z-page #histoire { order: 2; }
+.z-page #identite { order: 3; margin-top: var(--espace-7); padding-top: var(--espace-4); }
 
 /* ---------- Publicité : place réservée, mention visible ---------- */
 .s-pub { display: flex; flex-direction: column; align-items: center; gap: var(--espace-1); }
@@ -548,7 +554,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .l-meteo { grid-area: 2 / 2; margin-top: 0; }
   .l-colonne { grid-area: 3 / 2; }
   .l-sommaire { top: calc(64px + env(safe-area-inset-top, 0px)); }
-  .l-section, .l-bref { scroll-margin-top: 128px; }
+  .l-section, .l-bref, .z-partie { scroll-margin-top: 128px; }
+  /* Bureau : carte et arrivée à gauche, en-tête et identité à droite ; découvrir et histoire côte à côte ; calendrier dessous */
+  .s-section:has(> .z-page) { padding-top: var(--espace-4); }
+  .z-page { flex-flow: row wrap; align-items: flex-start; column-gap: var(--espace-7); }
+  .z-page > * { flex: 0 0 100%; min-width: 0; }
+  .z-page > .z-principal, .z-page > #decouvrir { flex: 1 1 calc(60% - var(--espace-7)); }
+  .z-page > .z-cote, .z-page > #histoire { flex: 1 1 calc(40% - var(--espace-7)); }
+  .z-cote { display: block; order: 1; padding-top: var(--espace-7); }
+  .z-principal { display: block; }
+  .z-page #saison { order: 3; }
+  .z-cote .z-puces { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
+  .n-scope .z-cote .z-dl { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
   .l-operateurs { grid-template-columns: 1fr 1fr; align-items: start; }
   .l-colonne { display: flex; flex-direction: column; gap: var(--espace-5); align-self: stretch; }
   .l-colonne .s-pub { position: sticky; top: calc(64px + var(--espace-5) + env(safe-area-inset-top, 0px)); }

@@ -13,7 +13,7 @@ from pathlib import Path
 import donnees
 import fiche_auto
 import page_lieu
-from composants import SITE_URL, e, json_ld, noeuds_site
+from composants import SITE_URL, e, icones, json_ld, noeuds_site
 from page_accueil import bloc_regions
 from page_lieu import ancetres, bloc_fil
 
@@ -178,15 +178,19 @@ def bloc_carte(d, nom, lieux, publiees):
                "u": d["chemins_lieux"][x["ext_key"]] if d["chemins_lieux"][x["ext_key"]] in publiees else "",
                "la": round(x["lat"], 5), "lo": round(x["lon"], 5)} for x in places]
     donnees_ = json.dumps(points, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # Les repères du design system (Marqueur) : rond et ancre pour un mouillage, carré et voilier pour un port.
+    pictos = {"mouillage": icones.chemins("anchor"), "port": icones.chemins("sailboat")}
     return (f'<figure class="l-carte z-carte" data-zone-fond="/assets/carte/{fond}.pmtiles" data-zone-polices="/assets/carte/polices/">'
             f'<div class="l-carte__vue" role="region" aria-label="Carte des mouillages et ports de {e(nom)}"></div>'
-            '<figcaption class="z-legende l-corriger"><span class="z-pastille"></span>Mouillage'
-            '<span class="z-pastille z-pastille--port"></span>Port ou marina<span>· touchez un point pour ouvrir sa fiche</span></figcaption>'
-            f'<script type="application/json" data-points>{donnees_}</script></figure>')
+            f'<figcaption class="z-legende l-corriger"><span class="n-marqueur z-pastille">{icones.svg("anchor")}</span>Mouillage'
+            f'<span class="n-marqueur n-marqueur--port z-pastille">{icones.svg("sailboat")}</span>Port ou marina'
+            '<span>· touchez un repère pour ouvrir sa fiche</span></figcaption>'
+            f'<script type="application/json" data-points>{donnees_}</script>'
+            f'<script type="application/json" data-icones>{json.dumps(pictos)}</script></figure>')
 
 
-def partie(cle, titre, corps):
-    return (cle, titre, f'<section class="z-partie" id="{cle}" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>{corps}</section>'
+def partie(cle, titre, corps, classe="z-partie"):
+    return (cle, titre, f'<section class="{classe}" id="{cle}" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>{corps}</section>'
             if corps else "")
 
 
@@ -231,7 +235,7 @@ def bloc_identite(f, c):
         lignes.append(("Point culminant", f"{majuscule(f['sommet']['nom'])}, {milliers(f['sommet']['altitude_m'])} m"))
     lignes += [tuple(x) for x in c.get("chiffres", [])]
     dl = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in lignes if v)
-    return f'<div class="l-bref"><dl class="z-dl">{dl}</dl></div>' if dl else ""
+    return f'<dl class="z-dl">{dl}</dl>' if dl else ""
 
 
 def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources):
@@ -258,7 +262,7 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources):
                partie("saison", "Quand venir", bloc_saison(c)),
                partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", paragraphes),
                partie("histoire", "Un peu d’histoire", histoire and f'<ol class="z-frise">{histoire}</ol>'),
-               partie("identite", "Carte d’identité", bloc_identite(f, c) if pays else "")]
+               partie("identite", "Carte d’identité", bloc_identite(f, c) if pays else "", "z-partie l-bref")]
     code = z["pays"]
     return (drapeau(code, 40, f"Drapeau : {imp.PAYS[code]}"), bloc_puces(z, f, c, dr), e(c.get("accroche") or chapo), parties,
             bool(carte))
@@ -300,17 +304,29 @@ def presentation(zone, nom, medias):
     return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos_.get(zone["ext_key"], []), False)
 
 
-def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description, tete=("", "", ""), scripts=(), drapeau_="", puces=""):
+def colonnes(tete, parties):
+    """Page de zone (D021) : le sommaire, puis la carte et l'arrivée à gauche, l'en-tête et la carte d'identité à droite ;
+    découvrir et l'histoire côte à côte, le calendrier sur toute la largeur. Sur mobile, une colonne dans l'ordre d'un
+    équipage : en-tête, sommaire, escales, arrivée, saison, découverte, histoire, identité (site.css)."""
+    p = {cle: corps for cle, _, corps in parties}
+    sommaire = ""
+    if sum(bool(x) for x in p.values()) > 2:  # déjà dans la colonne de la page : sans la marge propre au sommaire des fiches
+        sommaire = page_lieu.bloc_sommaire(parties).replace('class="s-contenu l-sommaire"', 'class="l-sommaire"')
+    return (f'<div class="z-page"><div class="z-cote">{tete}{p["identite"]}</div>{sommaire}'
+            f'<div class="z-principal">{p["escales"]}{p["arriver"]}</div>{p["decouvrir"]}{p["histoire"]}{p["saison"]}</div>')
+
+
+def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description, tete=("", "", ""), scripts=(), drapeau_="", puces="",
+         parties=()):
     """`tete` : (texte et activités, galerie, vidéos) de presentation(), pour les pages de zone ;
-    `drapeau_` et `puces` : le drapeau à côté du titre et les faits pratiques dessous (blocs_zone)."""
+    `drapeau_`, `puces` et `parties` : le drapeau à côté du titre, les faits pratiques dessous et le reste (blocs_zone)."""
     texte, galerie, videos = tete
     titre_ = f'<p class="t-etiquette">{e(etiquette)}</p><h1 class="t-h1">{e(titre)}</h1>'
     if drapeau_:
         titre_ = f'<div class="z-titre">{drapeau_}<div>{titre_}</div></div>'
+    entete = f'<header class="s-section__tete">{titre_}<p class="t-lead s-section__chapo">{chapo}</p>{puces}{texte}</header>{galerie}'
     contenu = (f'<div class="s-contenu"><nav class="l-fil" aria-label="Fil d’Ariane">{bloc_fil(etapes)}</nav>'
-               f'<section class="s-section"><header class="s-section__tete">{titre_}'
-               f'<p class="t-lead s-section__chapo">{chapo}</p>{puces}{texte}</header>'
-               f'{galerie}{corps}{videos}</section></div>')
+               f'<section class="s-section">{colonnes(entete, parties) if parties else entete + corps}{videos}</section></div>')
     url = f"{SITE_URL}{relatif}"
     graphe = noeuds_site() + [
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -378,14 +394,10 @@ def construire(d, publiees):
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
         ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else "Antilles"
         drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources)
-        corps = "".join(x[2] for x in parties)
-        if sum(bool(x[2]) for x in parties) > 2:
-            # déjà dans la colonne de la page : sans la marge propre au sommaire des fiches
-            corps = page_lieu.bloc_sommaire(parties).replace('class="s-contenu l-sommaire"', 'class="l-sommaire"') + corps
-        pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, chapo, corps, relatif,
+        pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, chapo, "", relatif,
                           f"{nom} ({ou}) : mouillages et ports | Nootic",
                           f"Les mouillages, ports et marinas de {nom} : abri, services et formalités, fiche par fiche."[:155],
-                          presentation(z, nom, medias), ["carte.js", "zone.js"] if carte else [], drapeau_, puces))
+                          presentation(z, nom, medias), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
 
         for type_ in ESCALES:
             h = donnees.hub(d, cle, type_)

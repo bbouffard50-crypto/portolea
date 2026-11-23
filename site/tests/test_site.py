@@ -159,7 +159,7 @@ class Accueil(unittest.TestCase):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
                                 ("assets/site.css", 68), ("assets/accueil.js", 26), ("assets/site.js", 5),
-                                ("assets/lieu.js", 12), ("assets/carte.js", 6), ("assets/zone.js", 5)):
+                                ("assets/lieu.js", 12), ("assets/carte.js", 6), ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
 
@@ -737,9 +737,12 @@ class PagesDePays(unittest.TestCase):
         c = self.dominique["contenu"]
         self.assertIn('<img class="z-drapeau" src="/assets/drapeaux/DM.png"', c)
         self.assertIn("<dt>Pavillon de courtoisie</dt>", c)
-        ordre = [c.index(f'id="{x}"') for x in ("escales", "arriver", "saison", "decouvrir", "histoire", "identite")]
+        # Colonne de côté (en-tête, identité), sommaire, colonne principale (escales, arrivée), puis le reste (D021)
+        ordre = [c.index(x) for x in ('class="z-cote"', "<h1", 'class="z-puces"', 'id="identite"', 'class="l-sommaire"',
+                                      'class="z-principal"', 'id="escales"', 'id="arriver"', 'id="decouvrir"', 'id="histoire"', 'id="saison"')]
         self.assertEqual(ordre, sorted(ordre))
-        self.assertLess(c.index('class="z-puces"'), c.index('class="l-sommaire"'))
+        sommaire = re.search(r'class="l-sommaire".*?</nav>', c).group(0)
+        self.assertEqual(re.findall(r'href="#(\w+)"', sommaire), ["escales", "arriver", "saison", "decouvrir", "histoire", "identite"])
         self.assertIn("<dt>Capitale</dt><dd>Roseau</dd>", c)
         self.assertEqual(self.dominique["scripts"][-2:], ["carte.js", "zone.js"])
         points = json.loads(re.search(r"<script type=\"application/json\" data-points>(.*?)</script>", c).group(1))

@@ -5,6 +5,7 @@
   var outils = window.nootic && window.nootic.carte;
   if (!figure || !outils) return;
   var escales = JSON.parse(figure.querySelector('[data-points]').textContent);
+  var pictos = JSON.parse(figure.querySelector('[data-icones]').textContent);
 
   function creer(balise, classe, texte) {
     var el = document.createElement(balise);
@@ -22,6 +23,17 @@
       boite.appendChild(lien);
     } else boite.appendChild(creer('p', 'l-repere__type', 'Fiche à venir'));
     return boite;
+  }
+
+  // Repère du design system dessiné en image : rond `large` et ancre, carré `encre` et voilier ; icône `surface`.
+  function repere(carte, type, fond, trait, pret) {
+    var forme = type === 'port' ? '<rect x="3" y="3" width="50" height="50" rx="10"' : '<circle cx="28" cy="28" r="25"';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56">' + forme + ' fill="' + fond + '" stroke="' + trait + '" stroke-width="4"/>' +
+      '<g transform="translate(13 13) scale(1.25)" fill="none" stroke="' + trait + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      pictos[type] + '</g></svg>';
+    var image = new Image(56, 56);
+    image.onload = function () { if (!carte.hasImage(type)) carte.addImage(type, image, { pixelRatio: 2 }); pret(); };
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
   function ouvrir(archive) {
@@ -45,15 +57,20 @@
     carte.on('style.load', function () {
       var calcule = getComputedStyle(figure);
       var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
-      carte.addSource('escales', { type: 'geojson', data: points });
-      carte.addLayer({ id: 'escales', type: 'circle', source: 'escales', paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 4, 12, 8],
-        'circle-color': ['match', ['get', 't'], 'port', c('encre'), c('large')],
-        'circle-stroke-color': c('surface'), 'circle-stroke-width': 1.5 } });
-      carte.addLayer({ id: 'noms', type: 'symbol', source: 'escales', minzoom: 9, layout: {
-        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
-        'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true },
-        paint: { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
+      var attente = 2;
+      function pret() {
+        if (--attente || carte.getSource('escales')) return;
+        carte.addSource('escales', { type: 'geojson', data: points });
+        // Vue large : les repères seuls ; à partir du zoom 10, leur nom dessous quand il a la place.
+        carte.addLayer({ id: 'escales', type: 'symbol', source: 'escales', layout: {
+          'icon-image': ['get', 't'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.6, 12, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 't'], 'port', 1, 0],
+          'text-field': ['step', ['zoom'], '', 10, ['get', 'n']], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
+          'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 9 },
+          paint: { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
+      }
+      repere(carte, 'mouillage', c('large'), c('surface'), pret);
+      repere(carte, 'port', c('encre'), c('surface'), pret);
     });
     carte.on('click', 'escales', function (e) {
       var x = escales[e.features[0].id];
