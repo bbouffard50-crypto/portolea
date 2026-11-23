@@ -1,4 +1,4 @@
-"""Page d'accueil : carte des escales en plein écran (mini-fiche des zones au survol, accueil.js), barre de recherche et
+"""Page d'accueil : carte des îles en plein écran (surbrillance et mini-fiche des zones au survol, accueil.js), barre de recherche et
 itinéraire à la Google Maps sous le H1, chiffres, annuaire des destinations, îles, préparer une croisière."""
 import json
 import sys

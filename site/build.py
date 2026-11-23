@@ -15,6 +15,7 @@ Les fichiers de site/pages/ sont des modèles avec des champs {{…}} : ils ne s
 Les pages sont du HTML, du CSS et du JavaScript sans dépendance ; ce script ne fait que les assembler
 avec les données (comptages, liens, carte). Il sera remplacé par le générateur du site (Astro, CLAUDE.md §4).
 """
+import hashlib
 import json
 import re
 import shutil
@@ -134,6 +135,11 @@ def assembler():
                        ensure_ascii=False, separators=(",", ":"))
     fichiers = {"assets/site.css": styles, "assets/recherche.json": index}
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
+    # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui
+    # garde l'ancienne feuille en cache ne l'applique plus au nouveau HTML.
+    version = hashlib.sha256("".join(fichiers[f] for f in sorted(fichiers)).encode("utf-8")).hexdigest()[:8]
+    gabarit = gabarit.replace('href="/assets/site.css"', f'href="/assets/site.css?v={version}"')
+    gabarit = gabarit.replace('data-index="/assets/recherche.json"', f'data-index="/assets/recherche.json?v={version}"')
 
     tete = [f'<link rel="stylesheet" href="{e(POLICES)}">', f"<style>\n{styles}</style>"]
     apercus = {page["relatif"]: f"{page['nom']}.html" for page in pages if page.get("contenu_apercu", True) is not None}
@@ -147,7 +153,7 @@ def assembler():
             "polices": e(POLICES), "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
             "meta_image": page.get("meta_image", ""),
-            "scripts": "\n".join(f'<script src="/assets/{nom}" defer></script>' for nom in page["scripts"]),
+            "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = remplir(gabarit, valeurs)
         if page.get("contenu_apercu", True) is None:

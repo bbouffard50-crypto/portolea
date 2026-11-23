@@ -88,6 +88,13 @@ class Accueil(unittest.TestCase):
             self.assertIn(f"<dd>{t[cle]}</dd>", PAGE)
         self.assertIn(f"{t['lieux']} mouillages, ports et repères", PAGE)
 
+    def test_fichiers_versionnes_contre_le_cache(self):
+        # Même version sur toutes les pages, tirée du contenu : une feuille en cache ne s'applique plus au nouveau HTML.
+        versions = set(re.findall(r'/assets/(?:site\.css|recherche\.json|[a-z]+\.js)\?v=([0-9a-f]{8})"', PAGE + FICHE))
+        self.assertEqual(len(versions), 1, versions)
+        self.assertIn('href="/assets/site.css?v=', PAGE)
+        self.assertIn('data-index="/assets/recherche.json?v=', PAGE)
+
     def test_barre_de_recherche_sobre_sous_le_h1(self):
         # À la Google Maps : un seul champ, une loupe, un bouton itinéraire ; le H1 reste dans la barre, le reste sous la carte.
         hero = re.search(r'<section class="h-hero".*?</section>', PAGE, re.S).group(0)
@@ -361,7 +368,7 @@ class CarteInteractive(unittest.TestCase):
 
     def test_carte_de_l_accueil(self):
         self.assertIn('data-fond="/assets/carte/antilles.pmtiles"', PAGE)
-        self.assertIn('<script src="/assets/carte.js" defer></script>', PAGE)
+        self.assertRegex(PAGE, r'<script src="/assets/carte\.js\?v=[0-9a-f]{8}" defer></script>')
         apercu = FICHIERS["apercu/accueil.html"]
         archive = re.search(r'<script type="text/plain" id="fond-accueil">([^<]+)</script>', apercu).group(1)
         self.assertTrue(base64.b64decode(archive).startswith(b"PMTiles"))
@@ -526,14 +533,14 @@ class Recherche(unittest.TestCase):
         for z in zones.values():
             self.assertNotIn("la", z)  # une zone n'est jamais une étape d'itinéraire
             self.assertEqual(len(z["ce"]), 2)
-            self.assertIn(z["nv"], ("pays", "region", "archipel", "ile"))
+            self.assertIn(z["nv"], ("pays", "seul", "region", "archipel", "ile"))
             self.assertIn(z["p"], drapeaux)
             self.assertGreater(z["m"] + z["po"], 0)
             self.assertTrue(z["mo"] and len(z["mo"]) <= 45, z["mo"])
             self.assertTrue(set(z["lg"]) <= {"EN", "FR", "ES", "NL"} and set(z["lg"]) <= drapeaux, z)
         dominique = zones["/fr/dominique/"]
         self.assertEqual((dominique["p"], dominique.get("cp"), dominique["lg"], dominique["mo"], dominique["nv"]),
-                         ("DM", None, ["EN"], "Dollar EC (XCD)", "ile"))  # l'île partage la page du pays
+                         ("DM", None, ["EN"], "Dollar EC (XCD)", "seul"))  # l'île partage la page du pays
         self.assertEqual(zones["/fr/anguilla/"]["cp"], "GB")  # territoire britannique : Red Ensign
         self.assertEqual(zones["/fr/pays-bas-caribeens/bonaire/"]["p"], "NL")  # pas de drapeau propre
         self.assertEqual(zones["/fr/bahamas/"]["nv"], "pays")

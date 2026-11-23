@@ -116,7 +116,7 @@ def codes_langues(f, c):
 def zones_carte(d):
     """{clé de zone: champs de la mini-fiche affichée au survol d'une zone sur la carte de l'accueil (accueil.js)} :
     ce : centre (lat, lon) de ses escales ; nv : niveau d'affichage (pays tant que d'autres zones du pays ont leur page,
-    sinon ile) ; p : pays ; cp : pavillon de courtoisie s'il diffère ; m, po : mouillages et ports ; mo : monnaie ; lg : langues."""
+    sinon seul) ; p : pays ; cp : pavillon de courtoisie s'il diffère ; m, po : mouillages et ports ; mo : monnaie ; lg : langues."""
     faits, dr = lire(FAITS), lire(DRAPEAUX)
     positions = defaultdict(list)
     for lieu in d["lieux"]:
@@ -135,7 +135,8 @@ def zones_carte(d):
         f = faits.get(z["pays"], {}) if z["pays"] not in SANS_FAITS else {}
         lat = sum(x[0] for x in positions[cle]) / len(positions[cle])
         lon = sum(x[1] for x in positions[cle]) / len(positions[cle])
-        nv = z["niveau"] if z["niveau"] != "pays" or len(chemins_pays[z["pays"]]) > 1 else "ile"
+        # seul : pays réduit à une page (Dominique, Barbade…), nommé de loin comme un pays et de près comme une île
+        nv = z["niveau"] if z["niveau"] != "pays" or len(chemins_pays[z["pays"]]) > 1 else "seul"
         code = dr.get(z["pays"], {}).get("courtoisie")
         x = {"ce": [round(lat, 4), round(lon, 4)], "nv": nv, "p": z["pays"],
              "m": d["par_type"][(cle, "mouillage")], "po": d["par_type"][(cle, "port_marina")],

@@ -1,4 +1,4 @@
-/* Nootic — accueil : recherche, itinéraire, carte des escales et mini-fiche des zones. site.js et carte.js d'abord. */
+/* Nootic — accueil : recherche, itinéraire, carte des îles et mini-fiche des zones. site.js et carte.js d'abord. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
@@ -266,22 +266,13 @@
     });
   }
 
-  // ---------- Carte des escales, en plein écran sous la recherche (carte.js) ----------
+  // ---------- Carte des îles, en plein écran sous la recherche (carte.js) ----------
+  // Elle ne montre que les zones (pays de loin, îles de près) : les escales sont sur les pages de zone.
   var plan = page.querySelector('.h-plan[data-fond]');
   var outils = window.nootic.carte;
   var COUCHES_ZONES = ['zones-pays', 'zones-iles'];
+  var ATTENTE_FICHE = 600;  // ms de survol avant la mini-fiche (le clic l'ouvre tout de suite)
   var LANGUES = { EN: 'Anglais', FR: 'Français', ES: 'Espagnol', NL: 'Néerlandais' };
-  function nomCourt(nom) { return nom.split(/ \/ | : |, /)[0]; }
-  function bulle(x) {
-    var boite = creer('div', 'l-repere__bulle');
-    boite.appendChild(creer('p', 'l-repere__type', x.s));
-    boite.appendChild(creer('p', 'l-repere__nom', x.n));
-    var lien = creer('a', 'n-btn n-btn--secondaire', 'Ouvrir la fiche');
-    lien.href = x.u;
-    lien.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ouvrir(x); });
-    boite.appendChild(lien);
-    return boite;
-  }
 
   // Le compte n'existe pas encore (D005) : la page ne porte jamais data-utilisateur, le bouton invite donc à se connecter.
   function connecte() { return page.hasAttribute('data-utilisateur'); }
@@ -376,16 +367,12 @@
 
   function ouvrirPlan(archive) {
     outils.protocoles(archive, outils.polices(plan.getAttribute('data-polices')));
-    var escales = index.filter(function (x) { return x.f === 1 && place(x); });
     var zones = index.filter(function (x) { return x.t === 'zone' && x.ce; });
-    var points = { type: 'FeatureCollection', features: escales.map(function (x, i) {
-      return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [x.lo, x.la] }, properties: { n: nomCourt(x.n), t: x.t } };
-    }) };
     var pointsZones = { type: 'FeatureCollection', features: zones.map(function (z, i) {
       return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [z.ce[1], z.ce[0]] }, properties: { n: z.n, nv: z.nv } };
     }) };
-    var lo = escales.map(function (x) { return x.lo; }), la = escales.map(function (x) { return x.la; });
-    // Sur grand écran, la barre de recherche couvre le haut de la carte : les escales se cadrent dessous.
+    var lo = zones.map(function (z) { return z.ce[1]; }), la = zones.map(function (z) { return z.ce[0]; });
+    // Sur grand écran, la barre de recherche couvre le haut de la carte : les îles se cadrent dessous.
     var large = window.matchMedia('(min-width: 900px)').matches;
     var carte;
     try {
@@ -399,45 +386,45 @@
     } catch (erreur) { return; }  // pas de WebGL : le fond uni reste
     carte.touchZoomRotate.disableRotation();
     carte.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    var survol = ['boolean', ['feature-state', 'survol'], false];
     carte.on('style.load', function () {
       var calcule = getComputedStyle(plan);
       var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
-      var halo = { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 };
-      carte.addSource('escales', { type: 'geojson', data: points });
+      var couleur = ['case', survol, c('large'), c('encre')];
       carte.addSource('zones', { type: 'geojson', data: pointsZones });
-      carte.addLayer({ id: 'escales', type: 'circle', source: 'escales', paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 3.5, 8, 7],
-        'circle-color': ['match', ['get', 't'], 'port', c('encre'), c('large')],
-        'circle-stroke-color': c('surface'), 'circle-stroke-width': 1.5 } });
-      carte.addLayer({ id: 'noms', type: 'symbol', source: 'escales', minzoom: 7, layout: {
-        'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
-        'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true }, paint: halo });
-      // Noms des zones, posés en dernier : ils l'emportent sur les étiquettes du fond. Pays de loin, îles de près.
       // Le fond ne nomme plus les pays que Nootic nomme déjà (le continent garde les siens).
-      var nomsPays = ['literal', zones.filter(function (z) { return z.nv === 'pays'; }).map(function (z) { return z.n; })];
+      var nomsPays = ['literal', zones.filter(function (z) { return z.nv === 'pays' || z.nv === 'seul'; }).map(function (z) { return z.n; })];
       if (carte.getLayer('places_country')) {
         carte.setFilter('places_country', ['all', ['==', ['get', 'kind'], 'country'],
           ['!', ['any', ['in', ['get', 'name'], nomsPays], ['in', ['coalesce', ['get', 'name:fr'], ''], nomsPays]]]]);
       }
-      carte.addLayer({ id: 'zones-pays', type: 'symbol', source: 'zones', filter: ['==', ['get', 'nv'], 'pays'], maxzoom: 6.5, layout: {
+      // Halo sous le nom survolé : la zone change de couleur pour dire qu'on peut l'ouvrir.
+      carte.addLayer({ id: 'zones-halo', type: 'circle', source: 'zones', paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 3, 14, 8, 36], 'circle-color': c('large'),
+        'circle-opacity': ['case', survol, 0.18, 0], 'circle-stroke-color': c('large'), 'circle-stroke-width': ['case', survol, 1.5, 0] } });
+      // Noms des zones, posés en dernier : ils l'emportent sur les étiquettes du fond. Pays de loin, îles de près.
+      // Les noms s'écartent de leur point plutôt que de disparaître quand ils se gênent (arc serré des Petites Antilles).
+      var place = { 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.4, 'text-justify': 'auto' };
+      carte.addLayer({ id: 'zones-pays', type: 'symbol', source: 'zones', filter: ['in', ['get', 'nv'], ['literal', ['pays', 'seul']]], maxzoom: 6.5, layout: Object.assign({
         'text-field': ['upcase', ['get', 'n']], 'text-font': ['Noto Sans Medium'], 'text-letter-spacing': 0.12, 'text-padding': 6,
-        'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10.5, 6, 13] },
-        paint: { 'text-color': c('encre-douce'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
-      carte.addLayer({ id: 'zones-iles', type: 'symbol', source: 'zones', filter: ['!=', ['get', 'nv'], 'pays'], minzoom: 5.5, layout: {
+        'text-size': ['interpolate', ['linear'], ['zoom'], 3, 11, 6, 14] }, place),
+        paint: { 'text-color': ['case', survol, c('large'), c('encre-douce')], 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
+      carte.addLayer({ id: 'zones-iles', type: 'symbol', source: 'zones', filter: ['!=', ['get', 'nv'], 'pays'], minzoom: 5.5, layout: Object.assign({
         'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-padding': 4,
-        'text-size': ['interpolate', ['linear'], ['zoom'], 5.5, 12, 9, 15] }, paint: halo });
+        'text-size': ['interpolate', ['linear'], ['zoom'], 5.5, 12, 9, 15] }, place),
+        paint: { 'text-color': couleur, 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
     });
-    carte.on('click', 'escales', function (e) {
-      if (zoneSous(e.point)) return;  // le nom d'une zone recouvre le point : c'est la zone qu'on a touchée
-      var x = escales[e.features[0].id];
-      new maplibregl.Popup({ offset: 12, maxWidth: '260px' }).setLngLat([x.lo, x.la]).setDOMContent(bulle(x)).addTo(carte);
-    });
-    carte.on('mouseenter', 'escales', function () { carte.getCanvas().style.cursor = 'pointer'; });
-    carte.on('mouseleave', 'escales', function () { carte.getCanvas().style.cursor = ''; });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { carte.setStyle(outils.style(plan)); });
 
-    // Mini-fiche au survol du nom d'une zone ; au toucher, elle reste jusqu'à « Fermer » ou un toucher ailleurs.
-    var fiche = null, zoneFiche = null, epinglee = false, survol = false, minuterie = null;
+    // Survol : la zone s'allume ; après ATTENTE_FICHE, ou au clic (toucher), sa mini-fiche s'ouvre.
+    var fiche = null, zoneFiche = null, epinglee = false, allumee = null, minuterie = null, attente = null;
+    function allumer(i) {
+      if (allumee === i) return;
+      if (allumee !== null) carte.setFeatureState({ source: 'zones', id: allumee }, { survol: false });
+      allumee = i;
+      if (i !== null) carte.setFeatureState({ source: 'zones', id: i }, { survol: true });
+      carte.getCanvas().style.cursor = i !== null ? 'pointer' : '';
+    }
     function cacher() {
       clearTimeout(minuterie);
       if (fiche) plan.removeChild(fiche);
@@ -466,28 +453,27 @@
       }
       epinglee = epinglee || epingler;
     }
-    function zoneSous(point) {
+    function sous(point) {
       var f = carte.queryRenderedFeatures(point, { layers: COUCHES_ZONES })[0];
-      return f ? zones[f.id] : null;
+      return f ? f.id : null;
     }
     carte.on('mousemove', function (e) {
-      var z = zoneSous(e.point);
-      if (z) {
-        survol = true;
-        carte.getCanvas().style.cursor = 'pointer';
-        if (!epinglee) montrer(z, e.point, false);
-      } else if (survol) {
-        survol = false;
-        if (!carte.queryRenderedFeatures(e.point, { layers: ['escales'] }).length) carte.getCanvas().style.cursor = '';
-        bientotCacher();
-      }
+      var i = sous(e.point);
+      if (i === allumee) return;
+      clearTimeout(attente);
+      allumer(i);
+      if (i !== null) {
+        if (!epinglee) attente = setTimeout(function () { montrer(zones[i], e.point, false); }, ATTENTE_FICHE);
+      } else bientotCacher();
     });
+    carte.on('mouseout', function () { clearTimeout(attente); allumer(null); bientotCacher(); });
     carte.on('click', function (e) {
-      var z = zoneSous(e.point);
-      if (z) montrer(z, e.point, true);
+      var i = sous(e.point);
+      clearTimeout(attente);
+      if (i !== null) { allumer(i); montrer(zones[i], e.point, true); }
       else if (fiche) cacher();
     });
-    carte.on('movestart', function () { if (!epinglee) cacher(); });
+    carte.on('movestart', function () { clearTimeout(attente); if (!epinglee) cacher(); });
   }
   if (plan && outils) {
     Promise.all([outils.bibliotheques(), outils.fond(plan.getAttribute('data-fond')), charger()])
