@@ -1,0 +1,553 @@
+{
+ "empreinte": "fcc48ce7bb47687a333a0c2821f8fb3b536d86e5",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Grande Anse d’Arlet",
+  "zone": "Martinique · Anses-d’Arlet et Diamant",
+  "position_wgs84": "14.5017, -61.0865",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "houle_de": "O (Houle venant de)",
+   "fond": "sable ; herbier ; vase (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "les bouées de la ZMO sont fermées jusqu’au 31 décembre 2026 (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "activites": "plongée ; randonnée (Activités)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_bar": "Sur place (Bar ou snack)"
+  },
+  "guide": [
+   "Grande Anse d’Arlet, incluant la rade extérieure",
+   "Amarrage, fond et vigilance : Sable et herbiers ; les bouées de la ZMO sont fermées jusqu’au 31 décembre 2026. Ne pas utiliser ces bouées ni se rabattre à l’ancre dans le périmètre interdit. La rade extérieure n’est pas une alternative automatiquement autorisée : vérifier les limites, la houle et l’évitage. Fonds de 4 à 10 m sur sable blanc, vase en périphérie. Très bien abritée des alizés d’est/sud-est ; sensible au ressac et à la houle d’ouest/nord-ouest en hiver.",
+   "À terre / voiture / activité : Épiceries, restaurants et laverie signalés ; loueur dans la commune. Sentier sous-marin et tortues ; accès par terre si pas d’escale légale. Débarquement en annexe sur la plage ou au ponton du bourg ; boulangerie, petites épiceries ; snorkeling/plongée. Pas de carburant ni d’eau sur l’eau."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées de la ZMO fermées jusqu'au 31/12/2026 ; environ 3 bouées visiteurs selon Navily (date inconnue)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/grande-anse-darlet/13092",
+    "justification": "Navily annonce environ 3 bouées visiteurs ; la page lue n'était pas accessible, donc le nombre peut être ancien. Fermeture ZMO reprise du guide."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/grande-anse-darlet/13092",
+    "justification": "Peu de bouées visiteurs signalées (environ 3) et mouillage à l'ancre interdit ; capacité limitée au petit nombre de places."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "15",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/grande-anse-darlet/13092",
+    "justification": "Longueur maximale de 15 m indiquée par Navily pour les bouées visiteurs ; donnée non datée, à confirmer sur place."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E ; SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "D'après le guide du dossier, la baie est bien abritée des alizés d'est et sud-est ; ces secteurs sont donc abrités."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Hiver : houle d'ouest/nord-ouest et ressac dans la baie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Repris du guide du dossier : la houle d'ouest/nord-ouest en hiver rend la baie sensible au ressac."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles françaises ; courants négligeables dans cette baie abritée, sans source trouvée."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu trouvé dans mes recherches ; un bateau devrait quitter la baie en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de douane sur place à Grande Anse d'Arlet ; les formalités se font dans un port d'entrée de Martinique."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Le Marin (Martinique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le Marin est un port d'entrée officiel de Martinique, le plus proche du secteur des Anses-d'Arlet."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Débarquement en annexe sur la plage ou au ponton du bourg, dans la baie ; trajet estimé court, non mesuré."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/grande-anse-d-arlet/",
+    "justification": "Récifs bordant les deux pointes et casiers de pêche signalés ; l'entrée se fait de jour avec prudence."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'incident grave trouvé ; la vigilance habituelle reste de mise pour les annexes, comme dans toute baie fréquentée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/2-4442/grande-anse-darlet",
+    "justification": "Un avis décrit la baie calme en semaine, plus animée le week-end à cause des bateaux charters."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/2-4442/grande-anse-darlet",
+    "justification": "Un avis indique que la baie est plus fréquentée que la voisine Petite Anse, surtout le week-end avec les charters."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends, charters en journée ; plus calme en semaine",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/2-4442/grande-anse-darlet",
+    "justification": "Affluence liée aux bateaux charters le week-end ; la semaine est plus calme selon un avis de plaisancier."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de sable blanc et eau peu profonde en périphérie de la baie ; eau généralement claire, sans source chiffrée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses saisonnières possibles en Martinique et ressac selon le vent ; nuisances ponctuelles plutôt que permanentes."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/grande-anse-d-arlet/",
+    "justification": "Page décrivant une baie très pittoresque, avec église en bord de plage et tortues sur l'herbier ; description de guide."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide du dossier précise qu'il n'y a ni carburant ni eau sur l'eau à Grande Anse d'Arlet."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide du dossier signale un loueur dans la commune, donc disponible sur place."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis et transport en commun accessibles depuis le bourg voisin ; disponibilité à confirmer sur place."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les urgences et l'hôpital se trouvent à Fort-de-France, bien au-delà de 3 km de la baie."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les voileries et services nautiques importants se trouvent au Marin ou à Fort-de-France, pas dans la commune."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de gréement connu dans la commune ; les gréeurs sont concentrés au Marin."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier avec travel-lift aux Anses-d'Arlet ; les chantiers se trouvent au Marin ou à Fort-de-France."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de grue de levage de bateau dans le secteur des Anses-d'Arlet, à ma connaissance."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage dans la commune, à ma connaissance ; les cales sont au Marin ou à Fort-de-France."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage dans la commune, à ma connaissance ; les aires se trouvent au Marin ou à Fort-de-France."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de liaison ferry aux Anses-d'Arlet ; les liaisons passent par Fort-de-France ou Le Marin."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Aimé-Césaire se trouve au Lamentin, à plusieurs dizaines de kilomètres de la baie."
+   }
+  ],
+  "remarque": "Recherches : 2 recherches web (FR et EN) puis 3 pages demandées ; 2 pages lues (RCI daté du 28/12/2025, Yachtway), 2 refusées en 403 (Navily FR, Waterway Guide), donc les infos Navily et Waterway viennent des extraits de recherche, non vérifiés sur la page. Points non renseignés faute de source : tirant d'eau max, prix (montant, devise, détail), sûreté détaillée, services de marché, glace, carburant, eau en bidons, poubelles, pharmacie. Attention : le RCI indique que l'ancrage est interdit par arrêté préfectoral et l'amarrage aux socles interdit par arrêté de la CAESM ; je n'ai pas lu le texte des arrêtés, à vérifier auprès de la Direction de la Mer avant toute valeur réglementaire. Les champs « abri_de », « saison », « maree » et les services « absent » reposent en partie sur le guide ou sur mes connaissances (source « connaissance »).",
+  "_tours": 8,
+  "_cout_usd": 0.03581452
+ }
+}

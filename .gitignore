@@ -17,3 +17,6 @@ data/meteo/
 
 # relevés AIS quotidiens (etl/frequentation_ais.py), régénérés
 data/frequentation/
+
+# groupes Facebook du fondateur (etl/completer_ia.py --facebook, D034)
+data/raw/facebook/

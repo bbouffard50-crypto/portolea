@@ -22,6 +22,7 @@ import referentiel  # noqa: E402
 ICI = Path(__file__).resolve().parent
 CORRECTIONS = ICI.parent / "data/review/attributs-mouillages.csv"
 WEB = ICI.parent / "data/review/attributs-web.csv"  # lieu, champ, valeur, source, url, date, relu
+IA = ICI.parent / "data/review/attributs-ia.csv"  # + confiance, justification : propositions de l'agent (etl/completer_ia.py, D033)
 
 # (clé, libellé du formulaire, valeurs permises ; None = texte libre)
 # Anciens champs (D016 à D028), encore écrits par les guides lus ici et par etl/completer_web.py ; convertis par referentiel.depuis_ancien.
@@ -335,15 +336,33 @@ def web(chemin=WEB):
     return res
 
 
-def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriques_web=None):
-    """{champ du référentiel : valeur} (D029) : guides, complétés (jamais contredits) par le web, puis fiche rédigée (`redige`,
-    anciens champs), puis fondateur ; « - » efface. « _web » nomme les champs qui ne tiennent qu'au web (affichés « à confirmer »),
-    « _fondateur » ceux que le fondateur a saisis."""
+def ia(chemin=IA):
+    """{lieu : {champ du référentiel : valeur}} des propositions de l'agent (etl/completer_ia.py, D033) ; « relu = non » est
+    écartée, une proposition de confiance « faible » attend « relu = oui »."""
+    if not chemin.exists():
+        return {}
+    res = {}
+    with chemin.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            relu = r.get("relu", "").strip()
+            if relu == "non" or (r.get("confiance", "").strip() == "faible" and relu != "oui"):
+                continue
+            if r["valeur"].strip() and r["champ"] in NOUVEAUX:
+                res.setdefault(r["lieu"], {})[r["champ"]] = r["valeur"].strip()
+    return res
+
+
+def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriques_web=None, faits_ia=None):
+    """{champ du référentiel : valeur} (D029) : guides, complétés (jamais contredits) par le web, puis par l'agent (`faits_ia`,
+    D033, après le web), puis fiche rédigée (`redige`, anciens champs), puis fondateur ; « - » efface. « _web » nomme les champs
+    qui ne tiennent qu'au web ou à l'agent (affichés « à confirmer »), « _fondateur » ceux que le fondateur a saisis."""
     res = automatique(passage)
     res["_web"], res["_fondateur"] = set(), set()
     du_web = referentiel.depuis_ancien((web() if faits_web is None else faits_web).get(lieu, {}))
     textes = [v for r in ("services", "terre") for v, _ in (web_rubriques() if rubriques_web is None else rubriques_web).get(lieu, {}).get(r, [])]
     for k, v in referentiel.services_du_web(textes).items():
+        du_web.setdefault(k, v)
+    for k, v in (ia() if faits_ia is None else faits_ia).get(lieu, {}).items():
         du_web.setdefault(k, v)
     for k, v in du_web.items():
         if k not in res and v != "-":  # le web complète les guides, il ne les contredit pas

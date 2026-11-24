@@ -1,0 +1,458 @@
+{
+ "empreinte": "a080f9885ff5d75a78cae994c9d26e3f3adffaeb",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse Dufour",
+  "zone": "Martinique · Anses-d’Arlet et Diamant",
+  "position_wgs84": "14.5260, -61.0902",
+  "connu": {
+   "amarrage": "ancre? (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "houle_de": "N ; O (Houle venant de)",
+   "fond": "sable ; herbier ; vase ; corail (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "plongée ; randonnée ; pêche ; nature (Activités)",
+   "tenue_experience": "bonne",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Anse Dufour",
+   "Amarrage, fond et vigilance : Ancre conditionnelle de jour sur sable clair nu, hors herbiers/corail et zone de baignade ; peu de place, houle de nord et pêche à la senne. Ne pas monopoliser l’appontement de pêche. Fonds de 4 à 10 m sur sable blanc, vase en périphérie ; bonne tenue générale, à vérifier sur les herbiers. Bien abritée des alizés d’est/sud-est ; ressac par houle d’ouest/nord-ouest en hiver.",
+   "À terre / voiture / activité : Snack et petite épicerie signalés ; balades et observation des tortues sans les approcher. Voiture à réserver dans la commune plutôt que sur la plage. Débarquement en annexe sur la plage ; snorkeling et plongée. Pas de carburant ni d’eau sur l’eau."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "abri_de",
+    "valeur": "E; SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Cohérent avec le guide : anse abritée des alizés d'est et sud-est ; la houle d'ouest/nord-ouest entre en hiver."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Hiver : houle d'O/NO et ressac",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Reprend le guide : ressac par houle d'ouest/nord-ouest en hiver, la côte ouest étant exposée."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide signale peu de place, avec un appontement de pêche et une petite zone de sable clair hors herbiers."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide indique une ancre de jour seulement, hors zone de baignade. Les arrêtés trouvés visent Bourg et Grand Anse, pas Dufour."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancre de jour seulement, hors zone de baignade et hors herbiers",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Résume la condition du guide ; aucun arrêté trouvé ne cite Anse Dufour, à confirmer auprès de la capitainerie."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marées de faible amplitude aux Antilles françaises ; courants négligeables dans une petite anse comme celle-ci."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Le Marin (Marina du Marin)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le Marin est le principal port d'entrée et de formalités de la côte sud de la Martinique."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage sur sable près de la plage, dans une petite anse : trajet en annexe probablement bref, à vérifier."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://snorkeling-report.com/fr/spot/snorkeling-anse-dufour-martinique/",
+    "justification": "La fiche indique une mise à l'eau directement depuis la plage de sable, sans poste d'accostage."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Site naturel public ; aucun droit de mouillage trouvé dans les sources. Gratuité à confirmer."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Devise métropolitaine usuelle en Martinique, utile seulement si un montant est confirmé."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Très fréquenté en journée ; plus calme tôt le matin",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://snorkeling-report.com/fr/spot/snorkeling-anse-dufour-martinique/",
+    "justification": "La fiche signale un site très fréquenté et conseille d'y aller tôt le matin pour observer les tortues."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petite anse à peu de place, avec une fréquentation surtout diurne ; le nombre de bateaux reste limité."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Snack, baignade et plongée animent la plage en journée ; le soir est plus calme, à confirmer."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Zones rocheuses encadrant la plage et fond variable : approche plus sûre de jour, selon la fiche du site."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident signalé dans les sources consultées ; vigilance habituelle recommandée pour l'annexe."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a ni carburant ni eau sur l'eau à Anse Dufour."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web et 3 pages lues (snorkeling-report, martinique.org, rci.fm). Pas de bouées, tirant ni longueur max trouvés : ces champs restent vides. L'arrêté d'interdiction d'ancrage cité par rci.fm vise les baies du Bourg et de Grand Anse, pas Anse Dufour (article non daté précisément). La fiche MarineLink qualifie l'anse de « marina », ce que les autres sources ne confirment pas ; je ne l'ai pas utilisée. Les champs faibles et « connaissance » demandent une vérification sur place ou auprès de la capitainerie. Services autres que l'eau au quai non renseignés faute de source fiable.",
+  "_tours": 8,
+  "_cout_usd": 0.05627317
+ }
+}

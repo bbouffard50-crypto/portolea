@@ -1,0 +1,428 @@
+"""Agent de complétion des fiches de mouillage (D033) : data/review/attributs-ia.csv.
+
+Usage : python3 etl/completer_ia.py                    Martinique (MQ), champs vides seulement
+        python3 etl/completer_ia.py GP VC GD           d'autres pays (codes ISO des zones) ; « tous » pour tous
+        python3 etl/completer_ia.py --lieu "Anse Noire"  un seul mouillage (bout de nom ou clé)
+        python3 etl/completer_ia.py --limite 5         s'arrêter après 5 mouillages interrogés
+        python3 etl/completer_ia.py --pauvres 5        seulement les fiches ayant moins de 5 propositions appuyées par une page
+                                                       (rattrapage : WebSearch et Haiku sur tout, puis Chrome sur les fiches pauvres)
+        python3 etl/completer_ia.py --sans-navigateur  recherche par WebSearch/WebFetch plutôt que par votre Chrome
+        python3 etl/completer_ia.py --facebook         cherche aussi dans les groupes Facebook listés (data/raw/facebook/groupes.txt)
+        python3 etl/completer_ia.py --sans-reseau      connaissances du modèle seules, sans recherche web
+        python3 etl/completer_ia.py --essai            affiche le dossier du premier mouillage sans rien appeler
+        python3 etl/completer_ia.py --relancer         ignore le cache
+        python3 etl/completer_ia.py --modele sonnet    modèle (défaut : haiku, aussi bon que sonnet sur l'essai, 3 fois moins de jetons)
+
+Pour chaque mouillage : un dossier (nom, zone, position, faits connus, passage des guides, champs vides avec leurs valeurs
+permises) est soumis à Claude Code en ligne de commande (`claude -p`, abonnement du fondateur, aucune clé API), qui cherche
+sur le web par le Chrome du fondateur (extension Claude in Chrome, `--chrome` : une vraie session de navigation, que les sites
+ne prennent pas pour un robot ; Chrome doit être ouvert) ou, avec --sans-navigateur, par WebSearch et WebFetch, puis dans ses
+connaissances, et répond par un JSON contraint. Les propositions sont vérifiées
+(champ attendu, valeur permise, texte court, nombre pour un prix ou un tirant d'eau) puis écrites dans le CSV avec confiance
+(haute / moyenne / faible), source (web + URL, ou connaissance), justification courte et date.
+La fiche les lit après les faits du web (attributs_mouillage.ia, attributs) : elles ne comblent que les trous, un fait du web
+(source ouverte) passe avant elles, elles s'affichent « à confirmer » tant que le fondateur ne les a pas relues, et une proposition
+« faible » attend la relecture (relu = oui pour la montrer, non pour l'écarter).
+Cache : data/raw/ia/<fiche>.json (empreinte du dossier → réponse) ; le script est idempotent (il remplace ses lignes par lieu
+et garde la colonne relu). Rien n'est publié sans relecture ; aucune phrase ni photo d'un site n'est conservée.
+--facebook (D034, décision du fondateur, qui porte le risque : accès automatisé contraire aux conditions de Facebook, compte
+suspendable) : l'agent cherche aussi le nom du mouillage dans les groupes dont le fondateur est membre, listés une URL par ligne
+dans data/raw/facebook/groupes.txt (hors Git), par le Chrome connecté ; valeurs de critères seulement, jamais un texte, un nom
+ni un pseudonyme ; collecte unique avant le lancement, comme les avis tiers (D028).
+"""
+import csv
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / "site"))
+import attributs_mouillage as am  # noqa: E402
+import donnees  # noqa: E402
+import fiche_auto  # noqa: E402
+import referentiel  # noqa: E402
+
+CACHE = RACINE / "data/raw/ia"
+SORTIE = am.IA
+COLONNES = ["lieu", "champ", "valeur", "confiance", "source", "url", "justification", "date", "relu"]
+CONFIANCES = ("haute", "moyenne", "faible")
+SOURCES = ("web", "facebook", "connaissance")
+GROUPES = RACINE / "data/raw/facebook/groupes.txt"  # une URL de groupe par ligne, # pour un commentaire (hors Git)
+EXCLUS = {"tenue_experience", "nuit"} | set(referentiel.CALCULES)  # constaté sur place, ou calculé depuis les faits
+NUMERIQUES = ("prix_montant", "tirant_max", "longueur_max")
+NOMBRE = re.compile(r"^\d+([.,]\d+)?$")
+LONGUEUR_TEXTE, LONGUEUR_JUSTIFICATION = 120, 160
+TOURS, TOURS_NAVIGATEUR, TOURS_FACEBOOK, PAUSE, DELAI = 20, 40, 12, 2.0, 900  # tours par appel (web, Chrome, + Facebook), pause, délai
+BUNDLE = Path.home() / "Library/Application Support/Claude/claude-code"  # le CLI livré avec l'application de bureau
+
+SYSTEME = """Tu es le documentaliste nautique de Nootic, guide collaboratif des mouillages des Antilles.
+On te donne le dossier d'un mouillage : ce que les guides en disent déjà (« connu », « guide ») et la liste des champs vides
+(« manquants »), chacun avec ses valeurs permises. Propose une valeur pour chaque champ vide que tu peux renseigner avec une
+bonne probabilité, d'après tes recherches sur le web (sites officiels, capitaineries et gestionnaires de bouées, arrêtés,
+OpenStreetMap, Wikipédia, forums et guides nautiques en ligne, avis de plaisanciers) et d'après tes connaissances.
+Règles :
+- Ne propose que des champs listés dans « manquants », avec exactement une valeur permise (plusieurs séparées par « ; » pour
+  un champ « multi ») ; pour un champ texte, 120 caractères au plus, des faits (chiffres, noms de lieux, règles).
+- Ne contredis jamais « connu » ni « guide » ; sers-t'en pour situer le lieu et lever les homonymes.
+- N'invente rien : un champ dont tu ne sais rien reste absent. confiance : « haute » (source fiable trouvée ou fait notoire),
+  « moyenne » (recoupement partiel ou souvenir précis), « faible » (déduction plausible).
+- source : « web » quand une page te l'a appris (son URL dans url), « facebook » pour un groupe Facebook (URL de la recherche dans
+  le groupe), « connaissance » sinon (url vide).
+- justification : une phrase courte (160 caractères au plus), en français, des faits en tes mots ; jamais une phrase copiée
+  d'un site, jamais un nom de personne ni de pseudonyme ; un prix sans date connue le dit.
+- Cherche en français et en anglais ; 6 recherches au plus, 4 pages lues au plus.
+Réponds uniquement par le JSON demandé."""
+RECHERCHE = """
+Avant de répondre, cherche sur le web : au moins deux recherches (le nom du mouillage avec son île, en français puis en anglais ;
+« anchorage », « mouillage », « bouées », « arrêté » selon les champs vides), et lis les pages utiles. Préfère une valeur appuyée
+par une page (source « web ») à un souvenir."""
+NAVIGATEUR = """
+Tu cherches avec le navigateur Chrome du fondateur (outils claude-in-chrome) : ouvre un onglet (tabs_create_mcp), va sur un
+moteur de recherche (navigate), lis les résultats et les pages avec get_page_text ou find, jamais de capture d'écran ni de
+clic inutile ; 3 recherches et 4 pages au plus ; ferme ton onglet à la fin (tabs_close_mcp). Si la lecture d'une page est
+refusée (site non autorisé dans l'extension), n'insiste pas : les extraits des résultats de recherche suffisent, ou essaie un
+autre site. Si une page demande de prouver que tu n'es pas un robot, passe à une autre page : tu ne résous pas ces contrôles."""
+FACEBOOK = """
+Le fondateur est membre de groupes Facebook de plaisanciers ; son Chrome y est connecté. Après tes recherches web, cherche le nom
+du mouillage dans ces groupes : pour chaque URL ci-dessous, ouvre <URL>/search/?q=<nom du mouillage> et lis les résultats avec
+get_page_text (une lecture par groupe, 3 groupes au plus, pas de défilement ni de clic sur un message ; les messages sont
+tronqués et la recherche de Facebook est approximative : si aucun extrait ne cite le mouillage, abandonne ce groupe). Ne retiens que des faits
+récurrents (fond, profondeur, bouées, prix, roulis, vols, affluence) ; source « facebook », url = l'adresse de la recherche dans
+le groupe, confiance « moyenne » au plus, « haute » seulement si deux groupes ou une page web le confirment. Jamais un nom, un
+pseudonyme, une date de message ni une phrase d'un membre dans la justification.
+Groupes :
+"""
+
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["propositions"], "properties": {
+    "propositions": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                                                "required": ["champ", "valeur", "confiance", "source", "justification"],
+                                                "properties": {"champ": {"type": "string"}, "valeur": {"type": "string"},
+                                                               "confiance": {"type": "string", "enum": list(CONFIANCES)},
+                                                               "source": {"type": "string", "enum": list(SOURCES)},
+                                                               "url": {"type": "string"}, "justification": {"type": "string"}}}},
+    "remarque": {"type": "string"}}}
+
+
+# ---- Champs et dossier ----
+
+def champs_cibles():
+    """[(champ, libellé, genre, [(valeur, libellé)])] que l'agent peut remplir : faits, critères à saisir, services « Autour »."""
+    o = [(c, libelle, genre, list(valeurs)) for c, libelle, genre, valeurs in referentiel.FAITS if c not in EXCLUS]
+    o += [(c, libelle, "choix", [(v, t) for v, t, _ in valeurs]) for c, libelle, _, calcule, valeurs in referentiel.CRITERES if not calcule]
+    o += [(f"svc_{s}", referentiel.LIBELLE_SERVICE[s], "choix", list(referentiel.PRESENCE)) for s in referentiel.SERVICES]
+    return o
+
+
+CIBLES = {c: (libelle, genre, valeurs) for c, libelle, genre, valeurs in champs_cibles()}
+
+
+def libelle(champ, valeur):
+    """La valeur d'un champ connu, lisible : « sable ; herbier (Nature du fond) »."""
+    if champ not in CIBLES:
+        return valeur
+    titre, _, valeurs = CIBLES[champ]
+    noms = dict(valeurs)
+    texte = " ; ".join(noms.get(v, v) for v in str(valeur).split(";") if v)
+    return f"{texte} ({titre})"
+
+
+def dossier(nom, zone, lieu, passage, a):
+    """Ce que l'agent reçoit : position, faits connus, passage des guides, champs vides avec leurs valeurs permises."""
+    connu = {k: libelle(k, v) for k, v in a.items() if not k.startswith("_") and v}
+    guide = []
+    if passage:
+        guide.append(passage.get("titre", ""))
+        guide += [f"{titre} : {am.nettoyer(texte)}" for titre, texte in passage.get("colonnes", []) if texte]
+    manquants, services = [], {}
+    for champ, (titre, genre, valeurs) in CIBLES.items():
+        if champ in a:
+            continue
+        if champ.startswith("svc_"):
+            services[champ] = titre
+            continue
+        m = {"champ": champ, "libelle": titre, "genre": genre}
+        if genre == "texte":
+            m["texte"] = f"libre, {LONGUEUR_TEXTE} caractères au plus" + (", un nombre" if champ in NUMERIQUES else "")
+        else:
+            m["valeurs"] = {v: t for v, t in valeurs}
+        manquants.append(m)
+    o = {"nom": nom, "zone": zone, "position_wgs84": f"{lieu['lat']:.4f}, {lieu['lon']:.4f}", "connu": connu, "guide": guide,
+         "manquants": manquants}
+    if services:  # un seul jeu de valeurs pour tous les services « Autour », le dossier reste court
+        o["services_manquants"] = {"consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+                                   "valeurs": dict(referentiel.PRESENCE), "champs": services}
+    return o
+
+
+def champs_vides(doss):
+    """Les champs que le dossier demande à l'agent."""
+    return {m["champ"] for m in doss["manquants"]} | set(doss.get("services_manquants", {}).get("champs", ()))
+
+
+def prompt(doss):
+    return "Dossier du mouillage :\n" + json.dumps(doss, ensure_ascii=False)
+
+
+# ---- Appel de l'agent ----
+
+def lire_groupes(chemin=GROUPES):
+    """Les URL de groupes Facebook du fondateur, une par ligne ; vide si le fichier manque."""
+    if not chemin.exists():
+        return []
+    return [l.split("#")[0].strip().rstrip("/") for l in chemin.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.lstrip().startswith("#") and "facebook.com/groups/" in l]
+
+
+def trouver_cli():
+    """`claude` du PATH, sinon le binaire livré avec l'application de bureau (version la plus récente)."""
+    cli = shutil.which("claude")
+    if cli:
+        return cli
+    candidats = sorted(BUNDLE.glob("*/*/claude.app/Contents/MacOS/claude"), key=lambda p: p.parts)
+    return str(candidats[-1]) if candidats else None
+
+
+def commande(cli, modele, reseau, navigateur=True, groupes=()):
+    """La ligne de commande : sortie JSON contrainte, sans réglages du projet ; si `reseau`, recherche par le Chrome du fondateur
+    (`navigateur`, extension Claude in Chrome : une vraie session de navigation, que les sites ne prennent pas pour un robot)
+    ou, sinon, par les outils WebSearch et WebFetch ; `groupes` : URL de groupes Facebook à consulter aussi (Chrome seulement)."""
+    facebook = navigateur and reseau and groupes
+    consigne = SYSTEME + ((RECHERCHE + NAVIGATEUR if navigateur else RECHERCHE) if reseau else "")
+    if facebook:
+        consigne += FACEBOOK + "\n".join(f"- {g}" for g in groupes)
+    tours = ((TOURS_NAVIGATEUR + (TOURS_FACEBOOK if facebook else 0)) if navigateur else TOURS) if reseau else 2
+    cmd = [cli, "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA), "--model", modele,
+           "--max-turns", str(tours), "--no-session-persistence",
+           "--setting-sources", "", "--append-system-prompt", consigne]  # ajoutée : remplacée, le modèle ignore les outils Chrome
+    if reseau and navigateur:
+        cmd += ["--chrome", "--tools", "", "--allowedTools", "mcp__claude-in-chrome"]
+    elif reseau:
+        cmd += ["--strict-mcp-config", "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch", "WebFetch"]
+    else:
+        cmd += ["--strict-mcp-config", "--tools", ""]
+    return cmd
+
+
+def lire_reponse(sortie):
+    """Le JSON structuré d'une réponse de `claude -p --output-format json` ; lève RuntimeError si l'appel a échoué."""
+    j = json.loads(sortie)
+    if j.get("is_error"):
+        raise RuntimeError(j.get("result") or "appel en erreur")
+    so = j.get("structured_output")
+    if so is None:
+        texte = j.get("result") or ""
+        m = re.search(r"\{.*\}", texte, re.S)
+        so = json.loads(m.group(0)) if m else {"propositions": []}
+    so["_tours"], so["_cout_usd"] = j.get("num_turns"), j.get("total_cost_usd")
+    return so
+
+
+def appeler(cli, doss, modele, reseau, cwd, navigateur=True, groupes=()):
+    env = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT")}
+    r = subprocess.run(commande(cli, modele, reseau, navigateur, groupes), input=prompt(doss), capture_output=True, text=True, env=env, cwd=cwd, timeout=DELAI)
+    if r.returncode != 0 and not r.stdout.strip():
+        raise RuntimeError((r.stderr or "").strip()[-400:] or f"code {r.returncode}")
+    return lire_reponse(r.stdout)
+
+
+# ---- Vérification et écriture ----
+
+def verifier(propositions, attendus):
+    """Les propositions recevables : champ attendu (parmi `attendus`), valeur permise (ou texte court, nombre pour un montant),
+    confiance et source connues ; justification tronquée. Renvoie [{champ, valeur, confiance, source, url, justification}]."""
+    attendus = set(attendus)
+    o, vus = [], set()
+    for p in propositions or []:
+        champ, valeur = str(p.get("champ", "")).strip(), str(p.get("valeur", "")).strip()
+        if champ not in attendus or champ in vus or not valeur or champ not in CIBLES:
+            continue
+        _, genre, valeurs = CIBLES[champ]
+        permises = {v for v, _ in valeurs}
+        if genre == "texte":
+            if len(valeur) > LONGUEUR_TEXTE or (champ in NUMERIQUES and not NOMBRE.match(valeur)):
+                continue
+        elif genre == "multi":
+            parts = [v.strip() for v in valeur.split(";") if v.strip()]
+            if not parts or any(v not in permises for v in parts):
+                continue
+            valeur = ";".join(dict.fromkeys(parts))
+        elif valeur not in permises:
+            continue
+        confiance, source = str(p.get("confiance", "")).strip(), str(p.get("source", "")).strip()
+        if confiance not in CONFIANCES or source not in SOURCES:
+            continue
+        url = str(p.get("url", "")).strip()
+        if source == "connaissance" or not url.startswith("http"):
+            url = ""
+        vus.add(champ)
+        o.append({"champ": champ, "valeur": valeur, "confiance": confiance, "source": source, "url": url,
+                  "justification": str(p.get("justification", "")).strip()[:LONGUEUR_JUSTIFICATION]})
+    return o
+
+
+def lire(chemin=SORTIE):
+    if not chemin.exists():
+        return []
+    with chemin.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def ecrire(lignes, chemin=SORTIE):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    with chemin.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLONNES, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(lignes)
+
+
+def appuyees(lignes):
+    """{lieu : nombre de propositions appuyées par une page (web ou facebook)} dans les lignes du CSV."""
+    o = Counter()
+    for r in lignes:
+        if r.get("source") in ("web", "facebook"):
+            o[r["lieu"]] += 1
+    return o
+
+
+def fusionner(anciennes, nouvelles, traites):
+    """Les anciennes lignes des lieux non traités, puis les nouvelles, qui héritent de relu quand lieu, champ et valeur sont inchangés."""
+    relus = {(r["lieu"], r["champ"], r["valeur"]): r.get("relu", "") for r in anciennes}
+    for r in nouvelles:
+        r["relu"] = relus.get((r["lieu"], r["champ"], r["valeur"]), "")
+    return [r for r in anciennes if r["lieu"] not in traites] + nouvelles
+
+
+def empreinte(doss, modele, reseau):
+    return hashlib.sha1(json.dumps([doss, modele, reseau], ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+# ---- Parcours ----
+
+def redigees():
+    res = {}
+    for chemin in sorted((RACINE / "site/contenu/lieux").glob("*.json")):
+        fiche = json.loads(chemin.read_text(encoding="utf-8"))
+        res[fiche["lieu"]] = fiche
+    return res
+
+
+def mouillages(d, pays, lieu=None):
+    """Les mouillages placés des pays demandés (« tous » = tous), ou ceux dont la clé ou le nom contient `lieu`."""
+    for l in fiche_auto.escales(d, set()):
+        if l["type"] != "mouillage":
+            continue
+        if lieu:
+            if lieu.lower() in l["ext_key"].lower() or lieu.lower() in l["nom"].lower():
+                yield l
+        elif "tous" in pays or d["par_cle"][l["zone_key"]]["pays"] in pays:
+            yield l
+
+
+def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer=False, modele="haiku", appel=None, navigateur=True,
+        facebook=False, pauvres=None):
+    d = donnees.charger()
+    deja = appuyees(lire()) if pauvres is not None else None
+    groupes = lire_groupes() if facebook else []
+    if facebook and not groupes:
+        sys.exit(f"--facebook : aucun groupe dans {GROUPES.relative_to(RACINE)} (une URL facebook.com/groups/… par ligne).")
+    fiches, fondateur, passages = redigees(), am.corrections(), fiche_auto.passages()
+    cli = trouver_cli() if appel is None else "test"
+    if not cli and not essai:
+        sys.exit("Claude Code introuvable : installer le CLI `claude` (ou l'application de bureau Claude) et s'y connecter.")
+    cwd = tempfile.mkdtemp(prefix="nootic-ia-")  # hors du projet : aucun CLAUDE.md ni réglage n'est chargé
+    aujourdhui = date.today().isoformat()
+    cibles = list(mouillages(d, set(pays), lieu))
+    nouvelles, traites, compte, confiances, sans, interroges = [], set(), Counter(), Counter(), [], 0
+    for i, l in enumerate(cibles, 1):
+        cle = l["ext_key"]
+        if deja is not None and deja.get(cle, 0) >= pauvres:
+            continue  # déjà assez de faits appuyés par une page
+        z = d["par_cle"][l["zone_key"]]
+        zone = donnees.imp.PAYS[z["pays"]] if z["niveau"] == "pays" else f'{donnees.imp.PAYS[z["pays"]]} · {z["nom"]}'
+        a = am.attributs(cle, passages.get(cle), fondateur, redige=(fiches.get(cle) or {}).get("criteres"),
+                         faits_ia={})  # sans ses propres propositions : il redit ce qu'il a déjà proposé, ou mieux
+        doss = dossier(fiche_auto.nom_affiche(d, l), zone, l, passages.get(cle), a)
+        slug = fiche_auto.nom_fiche(d, l)
+        if essai:
+            print(prompt(doss))
+            print(f"\n{len(champs_vides(doss))} champs vides, {len(doss['connu'])} connus — {slug}")
+            return []
+        if not champs_vides(doss):
+            continue
+        h = empreinte(doss, modele, reseau and (2 if navigateur else 1) + (10 if groupes else 0))
+        fichier = CACHE / f"{slug}.json"
+        reponse = None
+        if fichier.exists() and not relancer:
+            cache = json.loads(fichier.read_text(encoding="utf-8"))
+            if cache.get("empreinte") == h:
+                reponse = cache["reponse"]
+        if reponse is None:
+            if limite is not None and interroges >= limite:
+                break
+            interroges += 1
+            try:
+                reponse = appeler(cli, doss, modele, reseau, cwd, navigateur, groupes) if appel is None else appel(doss)
+            except Exception as e:  # noqa: BLE001 — on passe au mouillage suivant, l'erreur est dite
+                print(f"[{i}/{len(cibles)}] {slug} : échec ({str(e)[:200]})")
+                if "logged in" in str(e).lower():
+                    sys.exit(f"Claude Code n'est pas connecté : lancer une fois dans le Terminal\n  \"{cli}\" auth login\npuis relancer.")
+                continue
+            CACHE.mkdir(parents=True, exist_ok=True)
+            fichier.write_text(json.dumps({"empreinte": h, "date": aujourdhui, "modele": modele, "reseau": reseau, "navigateur": navigateur, "groupes": len(groupes),
+                                           "dossier": doss, "reponse": reponse}, ensure_ascii=False, indent=1), encoding="utf-8")
+            time.sleep(PAUSE if appel is None else 0)
+        vides = champs_vides(doss)
+        retenues = verifier(reponse.get("propositions"), vides)
+        traites.add(cle)
+        for r in retenues:
+            compte[r["champ"]] += 1
+            confiances[r["confiance"]] += 1
+            nouvelles.append({"lieu": cle, "date": aujourdhui, **r})
+        if not retenues:
+            sans.append(slug)
+        detail = ", ".join(f"{n} {c}" for c, n in Counter(r["confiance"] for r in retenues).most_common())
+        tours, du_web = reponse.get("_tours"), sum(1 for r in retenues if r["source"] in ("web", "facebook"))
+        print(f"[{i}/{len(cibles)}] {slug} : {len(retenues)} propositions sur {len(vides)} champs vides"
+              + (f" ({detail})" if detail else "") + (f", {du_web} appuyées par une page" if retenues else "")
+              + (f" · {tours} tours" if tours else ""))
+    if not essai:
+        ecrire(fusionner(lire(), nouvelles, traites))
+        print(f"\n{len(nouvelles)} propositions pour {len(traites)} mouillages ({interroges} interrogés) → {SORTIE.relative_to(RACINE)}")
+        print("  confiance : " + ", ".join(f"{c} {n}" for c, n in confiances.most_common()))
+        for champ, n in compte.most_common(15):
+            print(f"  {champ:18} {n}")
+        if sans:
+            print("Aucune proposition pour : " + ", ".join(sans))
+    return nouvelles
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)  # progression visible même dans un tube (tee, journal)
+    args = sys.argv[1:]
+
+    def option(nom, defaut=None):
+        if nom in args:
+            i = args.index(nom)
+            v = args[i + 1]
+            del args[i:i + 2]
+            return v
+        return defaut
+
+    lieu_ = option("--lieu")
+    limite_ = option("--limite")
+    pauvres_ = option("--pauvres")
+    modele_ = option("--modele", "haiku")
+    drapeaux = {a for a in args if a.startswith("--")}
+    pays_ = tuple(a for a in args if not a.startswith("--")) or ("MQ",)
+    run(pays_, lieu=lieu_, limite=int(limite_) if limite_ else None, reseau="--sans-reseau" not in drapeaux,
+        essai="--essai" in drapeaux, relancer="--relancer" in drapeaux, modele=modele_, navigateur="--sans-navigateur" not in drapeaux,
+        facebook="--facebook" in drapeaux, pauvres=int(pauvres_) if pauvres_ else None)

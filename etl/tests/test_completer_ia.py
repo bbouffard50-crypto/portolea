@@ -1,0 +1,203 @@
+"""python3 -m unittest discover -s etl/tests
+
+Agent de complétion des fiches de mouillage (D033) : dossier soumis, vérification des propositions, lecture de la réponse
+du CLI, écriture idempotente, et place des propositions parmi les sources de la fiche. Sans réseau ni CLI.
+"""
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path[:0] = [str(ICI.parent), str(ICI.parent.parent / "site")]
+import completer_ia as ci  # noqa: E402
+import attributs_mouillage as am  # noqa: E402
+
+LIEU = {"ext_key": "test/anse", "nom": "Anse Test", "lat": 14.5020, "lon": -61.0890, "type": "mouillage"}
+PASSAGE = {"titre": "Anse Test", "colonnes": [("Mouillage et prix", "Ancre sur **sable** par 4 à 8 m, gratuit."),
+                                              ("Services et visite", "Snack sur la plage.")]}
+CONNU = {"amarrage": "ancre", "fond": "sable", "profondeur": "4–8", "prix_montant": "0", "_web": set(), "_fondateur": set()}
+
+
+class Dossier(unittest.TestCase):
+    def test_champs_cibles_sans_les_calcules(self):
+        cles = set(ci.CIBLES)
+        self.assertIn("roulis", cles)
+        self.assertIn("svc_restaurant", cles)
+        self.assertIn("statut", cles)
+        for c in ("tenue", "abri_vent", "prix", "nuit", "tenue_experience"):
+            self.assertNotIn(c, cles)
+
+    def test_dossier_liste_les_champs_vides_avec_leurs_valeurs(self):
+        d = ci.dossier("Anse Test", "Martinique · Martinique", LIEU, PASSAGE, CONNU)
+        self.assertEqual(d["position_wgs84"], "14.5020, -61.0890")
+        self.assertEqual(d["connu"]["fond"], "sable (Nature du fond)")
+        self.assertIn("Mouillage et prix : Ancre sur sable par 4 à 8 m, gratuit.", d["guide"])
+        manquants = {m["champ"]: m for m in d["manquants"]}
+        self.assertNotIn("fond", manquants)
+        self.assertNotIn("svc_restaurant", manquants)  # les services ont leur bloc, aux valeurs communes
+        self.assertEqual(d["services_manquants"]["champs"]["svc_restaurant"], "Restaurant")
+        self.assertIn("svc_restaurant", ci.champs_vides(d))
+        self.assertIn("roulis", ci.champs_vides(d))
+        self.assertEqual(manquants["roulis"]["valeurs"]["calme"], "Plan d’eau calme")
+        self.assertEqual(manquants["abri_de"]["genre"], "multi")
+        self.assertIn("un nombre", manquants["tirant_max"]["texte"])
+        self.assertTrue(ci.prompt(d).startswith("Dossier du mouillage :\n{"))
+
+    def test_commande_chrome_web_ou_sans_reseau(self):
+        chrome = ci.commande("claude", "sonnet", True)
+        self.assertIn("--chrome", chrome)
+        self.assertIn("mcp__claude-in-chrome", chrome)
+        self.assertIn("--json-schema", chrome)
+        self.assertIn("tabs_close_mcp", chrome[chrome.index("--append-system-prompt") + 1])
+        web = ci.commande("claude", "sonnet", True, navigateur=False)
+        self.assertIn("WebSearch,WebFetch", web)
+        self.assertNotIn("--chrome", web)
+        groupes = ["https://www.facebook.com/groups/voiliers-antilles"]
+        fb = ci.commande("claude", "sonnet", True, groupes=groupes)
+        consigne = fb[fb.index("--append-system-prompt") + 1]
+        self.assertIn("- https://www.facebook.com/groups/voiliers-antilles", consigne)
+        self.assertIn("Jamais un nom", consigne)
+        self.assertEqual(int(fb[fb.index("--max-turns") + 1]), ci.TOURS_NAVIGATEUR + ci.TOURS_FACEBOOK)
+        self.assertNotIn("facebook.com", chrome[chrome.index("--append-system-prompt") + 1])
+        self.assertNotIn("facebook.com", web[web.index("--append-system-prompt") + 1])  # sans Chrome, pas de groupes
+        sans = ci.commande("claude", "sonnet", False)
+        self.assertNotIn("WebSearch,WebFetch", sans)
+        self.assertNotIn("--chrome", sans)
+        self.assertEqual(sans[sans.index("--tools") + 1], "")
+
+
+class Verification(unittest.TestCase):
+    MANQUANTS = ("roulis", "abri_de", "tirant_max", "statut_detail", "svc_restaurant", "activites")
+
+    def test_garde_les_valeurs_permises_et_rejette_le_reste(self):
+        retenues = ci.verifier([
+            {"champ": "roulis", "valeur": "leger", "confiance": "haute", "source": "web", "url": "https://ex.org/p", "justification": "Baie fermée."},
+            {"champ": "roulis", "valeur": "calme", "confiance": "haute", "source": "web", "justification": "doublon"},
+            {"champ": "abri_de", "valeur": "E; NE ;E", "confiance": "moyenne", "source": "connaissance", "url": "pas une url", "justification": "x"},
+            {"champ": "abri_de", "valeur": "E;Z", "confiance": "haute", "source": "web", "justification": ""},
+            {"champ": "tirant_max", "valeur": "2,5", "confiance": "faible", "source": "connaissance", "justification": "y" * 300},
+            {"champ": "statut_detail", "valeur": "x" * 121, "confiance": "haute", "source": "web", "justification": ""},
+            {"champ": "svc_restaurant", "valeur": "ouvert", "confiance": "haute", "source": "web", "justification": ""},
+            {"champ": "fond", "valeur": "sable", "confiance": "haute", "source": "web", "justification": "pas demandé"},
+            {"champ": "activites", "valeur": "plongee;randonnee", "confiance": "certaine", "source": "web", "justification": ""},
+        ], self.MANQUANTS)
+        self.assertEqual([(r["champ"], r["valeur"]) for r in retenues], [("roulis", "leger"), ("abri_de", "E;NE"), ("tirant_max", "2,5")])
+        self.assertEqual(retenues[0]["url"], "https://ex.org/p")
+        self.assertEqual(retenues[1]["url"], "")  # une connaissance n'a pas d'URL
+        self.assertEqual(len(retenues[2]["justification"]), ci.LONGUEUR_JUSTIFICATION)
+
+    def test_source_facebook_garde_son_url(self):
+        r = ci.verifier([{"champ": "roulis", "valeur": "souvent", "confiance": "moyenne", "source": "facebook",
+                          "url": "https://www.facebook.com/groups/x/search/?q=Anse", "justification": "Roulis souvent signalé."}], self.MANQUANTS)
+        self.assertEqual((r[0]["source"], r[0]["url"]), ("facebook", "https://www.facebook.com/groups/x/search/?q=Anse"))
+
+    def test_lire_groupes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "groupes.txt"
+            f.write_text("# mes groupes\nhttps://www.facebook.com/groups/voiliers-antilles/\n\nhttps://example.org/pas-un-groupe\n", encoding="utf-8")
+            self.assertEqual(ci.lire_groupes(f), ["https://www.facebook.com/groups/voiliers-antilles"])
+            self.assertEqual(ci.lire_groupes(Path(tmp) / "absent.txt"), [])
+
+    def test_un_montant_est_un_nombre(self):
+        self.assertEqual(ci.verifier([{"champ": "tirant_max", "valeur": "environ 2 m", "confiance": "haute", "source": "web", "justification": ""}],
+                                     self.MANQUANTS), [])
+
+
+class Reponse(unittest.TestCase):
+    def test_sortie_structuree(self):
+        so = ci.lire_reponse(json.dumps({"is_error": False, "num_turns": 7, "total_cost_usd": 0.0,
+                                         "structured_output": {"propositions": [{"champ": "roulis"}]}}))
+        self.assertEqual(so["propositions"][0]["champ"], "roulis")
+        self.assertEqual(so["_tours"], 7)
+
+    def test_repli_sur_le_texte(self):
+        so = ci.lire_reponse(json.dumps({"result": 'Voici : {"propositions": []} .'}))
+        self.assertEqual(so["propositions"], [])
+
+    def test_erreur_du_cli(self):
+        with self.assertRaises(RuntimeError):
+            ci.lire_reponse(json.dumps({"is_error": True, "result": "Not logged in · Please run /login"}))
+
+
+class Ecriture(unittest.TestCase):
+    def test_fusion_garde_les_autres_lieux_et_la_relecture(self):
+        anciennes = [{"lieu": "a", "champ": "roulis", "valeur": "leger", "relu": "oui"},
+                     {"lieu": "a", "champ": "eau", "valeur": "claire", "relu": ""},
+                     {"lieu": "b", "champ": "roulis", "valeur": "calme", "relu": "non"}]
+        nouvelles = [{"lieu": "a", "champ": "roulis", "valeur": "leger"}, {"lieu": "a", "champ": "eau", "valeur": "cristalline"}]
+        res = ci.fusionner(anciennes, nouvelles, {"a"})
+        self.assertEqual([(r["lieu"], r["champ"], r["valeur"], r["relu"]) for r in res],
+                         [("b", "roulis", "calme", "non"), ("a", "roulis", "leger", "oui"), ("a", "eau", "cristalline", "")])
+
+    def test_appuyees_compte_les_faits_du_web(self):
+        lignes = [{"lieu": "a", "source": "web"}, {"lieu": "a", "source": "facebook"}, {"lieu": "a", "source": "connaissance"},
+                  {"lieu": "b", "source": "connaissance"}]
+        self.assertEqual(ci.appuyees(lignes), {"a": 2})
+
+    def test_ecrire_puis_lire(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = Path(tmp) / "ia.csv"
+            ci.ecrire([{"lieu": "a", "champ": "roulis", "valeur": "leger", "confiance": "haute", "source": "web", "url": "https://x",
+                        "justification": "j", "date": "2026-11-24", "relu": ""}], chemin)
+            lignes = ci.lire(chemin)
+            self.assertEqual(lignes[0]["confiance"], "haute")
+            with chemin.open(encoding="utf-8") as f:
+                self.assertEqual(next(csv.reader(f)), ci.COLONNES)
+
+
+class Sources(unittest.TestCase):
+    """Dans la fiche, l'agent comble les trous ; le web (source ouverte) passe avant lui ; « faible » attend la relecture."""
+
+    def ecrire(self, chemin, colonnes, lignes):
+        with chemin.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, colonnes)
+            w.writeheader()
+            w.writerows(lignes)
+
+    def test_place_des_propositions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web, ia = Path(tmp) / "web.csv", Path(tmp) / "ia.csv"
+            self.ecrire(web, ["lieu", "champ", "valeur", "source", "url", "date", "relu"],
+                        [{"lieu": "a", "champ": "fond", "valeur": "sable", "source": "OSM", "url": "", "date": "", "relu": ""}])
+            self.ecrire(ia, ci.COLONNES, [
+                {"lieu": "a", "champ": "fond", "valeur": "vase", "confiance": "haute", "source": "connaissance", "relu": ""},
+                {"lieu": "a", "champ": "roulis", "valeur": "leger", "confiance": "moyenne", "source": "web", "relu": ""},
+                {"lieu": "a", "champ": "eau", "valeur": "claire", "confiance": "faible", "source": "connaissance", "relu": ""},
+                {"lieu": "a", "champ": "calme", "valeur": "calme", "confiance": "faible", "source": "connaissance", "relu": "oui"},
+                {"lieu": "a", "champ": "surete", "valeur": "aucun", "confiance": "haute", "source": "web", "relu": "non"},
+                {"lieu": "a", "champ": "trajet_annexe", "valeur": "court", "confiance": "haute", "source": "connaissance", "relu": ""},
+                {"lieu": "b", "champ": "svc_restaurant", "valeur": "sur_place", "confiance": "haute", "source": "web", "relu": ""}])
+            res = am.ia(ia)
+            self.assertEqual(res["a"], {"fond": "vase", "roulis": "leger", "calme": "calme", "trajet_annexe": "court"})
+            self.assertEqual(res["b"], {"svc_restaurant": "sur_place"})
+            a = am.attributs("a", None, fondateur={"a": {"roulis": "calme"}}, faits_web=am.web(web), rubriques_web={}, faits_ia=res)
+            self.assertEqual(a["roulis"], "calme")  # le fondateur l'emporte
+            self.assertEqual(a["fond"], "sable")
+            self.assertIn("fond", a["_web"])  # affiché « à confirmer »
+            self.assertEqual(a["trajet_annexe"], "court")  # un champ du référentiel passe tel quel
+            self.assertEqual(a["calme"], "calme")
+            self.assertIn("trajet_annexe", a["_web"])
+            self.assertNotIn("roulis", a["_web"])
+
+    def test_sans_fichier(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(am.ia(Path(tmp) / "absent.csv"), {})
+
+
+class Parcours(unittest.TestCase):
+    def test_run_en_essai_sans_appel(self):
+        import io
+        from contextlib import redirect_stdout
+        sortie = io.StringIO()
+        with redirect_stdout(sortie):
+            res = ci.run(("MQ",), essai=True)
+        self.assertEqual(res, [])
+        self.assertIn("champs vides", sortie.getvalue())
+        self.assertIn('"manquants"', sortie.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
