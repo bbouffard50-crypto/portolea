@@ -54,5 +54,21 @@ class Retenir(unittest.TestCase):
         self.assertEqual(len(v.retenir("Sainte-Anne", {"items": [item("a", "Anse à SAINTE ANNE", "2024-01-01")]})), 1)
 
 
+class Valider(unittest.TestCase):
+    def test_escale_toute_ecartee_n_est_plus_proposee(self):
+        import json
+        import tempfile
+        from unittest import mock
+        import revue_videos as r
+        with tempfile.TemporaryDirectory() as dossier:
+            candidats, validees = Path(dossier) / "c.json", Path(dossier) / "v.json"
+            candidats.write_text(json.dumps({"a": {"fiche": "a", "nom": "A", "videos": [{"id": "x"}]},
+                                             "b": {"fiche": "b", "nom": "B", "videos": [{"id": "y"}]}}))
+            with mock.patch.object(r, "CANDIDATS", candidats), mock.patch.object(r, "VALIDEES", validees):
+                r.valider({1})
+                self.assertEqual(json.loads(validees.read_text()), {"a": [], "b": [{"id": "y"}]})
+                self.assertEqual(r.numerotees(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

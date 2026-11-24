@@ -2,7 +2,7 @@
 
 Usage : python3 etl/revue_videos.py page             télécharge les vignettes (data/raw/videos/, non versionné) et écrit
                                                      data/review/videos-revue.html (vignettes intégrées, numérotées)
-        python3 etl/revue_videos.py serveur          sert la planche sur http://localhost:8002 : cases « Garder » à
+        python3 etl/revue_videos.py serveur          sert la planche sur http://localhost:8002 (ou suivant) : cases « Garder » à
                                                      décocher, le bouton « Valider » enregistre le choix
         python3 etl/revue_videos.py valider 3 17 42  garde toutes les candidates sauf ces numéros, et les ajoute à
                                                      site/contenu/videos-escales.json ; relancer ensuite site/build.py
@@ -116,8 +116,9 @@ def page(choix=False):
 def valider(ecartees):
     res = json.loads(VALIDEES.read_text(encoding="utf-8")) if VALIDEES.exists() else {}
     for numero, cle, _, video in numerotees():
+        res.setdefault(cle, [])  # escale vue, même si toutes ses vidéos sont écartées : elle n'est plus proposée
         if numero not in ecartees:
-            res.setdefault(cle, []).append(video)
+            res[cle].append(video)
     VALIDEES.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     bilan = f"{sum(len(v) for v in res.values())} vidéos validées pour {len(res)} escales"
     print(bilan)
@@ -142,8 +143,13 @@ class Planche(http.server.BaseHTTPRequestHandler):
 
 
 def serveur():
-    print(f"Planche des vidéos : http://localhost:{PORT}")
-    http.server.HTTPServer(("127.0.0.1", PORT), Planche).serve_forever()
+    for port in range(PORT, PORT + 10):  # premier port libre : d'autres serveurs locaux tournent souvent
+        try:
+            service = http.server.HTTPServer(("127.0.0.1", port), Planche)
+        except OSError:
+            continue
+        print(f"Planche des vidéos : http://localhost:{port}", flush=True)
+        service.serve_forever()
 
 
 if __name__ == "__main__":
