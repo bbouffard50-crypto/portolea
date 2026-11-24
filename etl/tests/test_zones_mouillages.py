@@ -88,6 +88,17 @@ class ImportGeoJSON(unittest.TestCase):
             with self.assertRaises(ValueError):
                 zm.importer({"features": [{"properties": {"cle": "x/inconnu"}, "geometry": {"type": "Polygon", "coordinates": [anneau]}}]}, chemin)
 
+    def test_raccordement_des_noms(self):
+        """Nom exact, segment d'un nom composé, préfixe « Mouillage » / « Ponton », table de correspondance ; inconnu ou ambigu : erreur."""
+        courants = {"a": {"nom": "Pointe du Bout, rade extérieure / Anse Mitan"}, "b": {"nom": "Anse à l’Âne"},
+                    "c": {"nom": "Sainte-Luce, bourg / Corps de Garde"}, "d": {"nom": "Anse Noire"}, "e": {"nom": "Grande Anse Noire"}, "x": {"nom": "Bourg des Trois-Îlets"}}
+        for nom, cle in (("Mouillage Anse Mitan", "a"), ("Mouilage anse a l'ane", "b"), ("Ponton Sainte Luce", "c"), ("Anse Noire", "d"),
+                         ("Mouillage les Trois-Îlets", "x")):
+            self.assertEqual(zm._trouver(nom, courants, {"mouillage les trois ilets": "x"}), cle)
+        for nom in ("Polygone sans titre", "Mouillage Anse"):
+            with self.assertRaises(ValueError):
+                zm._trouver(nom, courants)
+
     def test_kml_google_earth(self):
         """Deux polygones et un point nommés du nom du lieu (ou --lieu) : deux polygones de zone et un ponton."""
         _, lieux = imp.load()

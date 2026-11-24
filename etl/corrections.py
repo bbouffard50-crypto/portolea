@@ -179,8 +179,8 @@ def verifier_lieu(entree, source, zones):
         raise ValueError("Nature du repère inconnue : « mouillage » ou « repere ».")
     zone = _zone(entree.get("zone"))
     ponton = _ponton(entree.get("ponton"))
-    if zone and nature != "repere":
-        lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026)
+    if zone and nature != "repere" and type_ == "mouillage":
+        lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026) ; un port garde son quai
         coord = "ok"
     return {"nom": nom, "type": type_, "sous_type": sous_type, "zone_key": entree["zone_key"], "lat": lat, "lon": lon,
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),

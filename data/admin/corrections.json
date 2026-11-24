@@ -19,10 +19,62 @@
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.5259595,
+   "lon": -61.0902062,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -61.0908509,
+      14.5258479
+     ],
+     [
+      -61.0908218,
+      14.5256562
+     ],
+     [
+      -61.090626,
+      14.5255181
+     ],
+     [
+      -61.0901025,
+      14.5254101
+     ],
+     [
+      -61.089909,
+      14.5255186
+     ],
+     [
+      -61.0903817,
+      14.5258915
+     ]
+    ],
+    [
+     [
+      -61.0900329,
+      14.5267997
+     ],
+     [
+      -61.090008,
+      14.5265936
+     ],
+     [
+      -61.0895551,
+      14.5263723
+     ],
+     [
+      -61.0894777,
+      14.5264767
+     ],
+     [
+      -61.0896816,
+      14.5267496
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote": {
    "modifie_le": "2026-11-23",
@@ -44,21 +96,85 @@
    "zone_key": "MQ/region:Côte sud"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.5281712,
+   "lon": -61.0885897,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -61.0885769,
+      14.5290358
+     ],
+     [
+      -61.0894019,
+      14.5282889
+     ],
+     [
+      -61.0885645,
+      14.5274736
+     ],
+     [
+      -61.087792,
+      14.5276976
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.48766,
+   "lon": -61.0812378,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "ponton": [
+    -61.0808374,
+    14.4903734
+   ],
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -61.0813129,
+      14.4867169
+     ],
+     [
+      -61.0797727,
+      14.4875508
+     ],
+     [
+      -61.081048,
+      14.4891275
+     ],
+     [
+      -61.0828448,
+      14.486744
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Tag OSM d'origine : natural=coastline"
+   "note": "Tag OSM d'origine : natural=coastline",
+   "zone": [
+    [
+     [
+      -61.0796229,
+      14.5432419
+     ],
+     [
+      -61.0797021,
+      14.542988
+     ],
+     [
+      -61.0795439,
+      14.5429652
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron": {
    "modifie_le": "2026-11-23",
@@ -66,10 +182,62 @@
    "note": "Tag OSM d'origine : natural=bay"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.5427873,
+   "lon": -61.0674827,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -61.0688318,
+      14.5435424
+     ],
+     [
+      -61.0702725,
+      14.542317
+     ],
+     [
+      -61.0701531,
+      14.5416776
+     ],
+     [
+      -61.0688304,
+      14.5407372
+     ],
+     [
+      -61.0676874,
+      14.5411788
+     ],
+     [
+      -61.0674554,
+      14.5419548
+     ]
+    ],
+    [
+     [
+      -61.0656026,
+      14.5449817
+     ],
+     [
+      -61.0675881,
+      14.5443631
+     ],
+     [
+      -61.0674516,
+      14.5433173
+     ],
+     [
+      -61.0662862,
+      14.5419319
+     ],
+     [
+      -61.0649483,
+      14.5424826
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier": {
    "modifie_le": "2026-11-23",
@@ -97,7 +265,58 @@
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets": {
    "description": "Le long du littoral des Les Trois-Îlets, le mouillage forain est encadré par l'arrêté préfectoral relatif au plan de balisage de la commune (notamment l'arrêté n° R 02-2018-05-17-003). En dehors des zones de mouillage dédiées, le mouillage est interdit dans la bande littorale des 300 mètres ainsi que dans les zones de baignade balisées et les chenaux de navigation.",
    "modifie_le": "2026-11-24",
-   "note": "Position OSM à vérifier : Les Trois-Îlets | Tag OSM d'origine : place=village"
+   "note": "Position OSM à vérifier : Les Trois-Îlets | Tag OSM d'origine : place=village",
+   "zone": [
+    [
+     [
+      -61.04057,
+      14.5471495
+     ],
+     [
+      -61.0417016,
+      14.5442333
+     ],
+     [
+      -61.0400481,
+      14.5416804
+     ],
+     [
+      -61.0378776,
+      14.5420863
+     ],
+     [
+      -61.0376335,
+      14.5443121
+     ],
+     [
+      -61.0391867,
+      14.5469981
+     ]
+    ],
+    [
+     [
+      -61.0336918,
+      14.5428613
+     ],
+     [
+      -61.0345028,
+      14.5442316
+     ],
+     [
+      -61.035907,
+      14.5433325
+     ],
+     [
+      -61.0353846,
+      14.5418385
+     ]
+    ]
+   ],
+   "nature_repere": "repere",
+   "ponton": [
+    -61.0358518,
+    14.5405268
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier": {
    "modifie_le": "2026-11-23",
@@ -130,10 +349,96 @@
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.5016869,
+   "lon": -61.0864888,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "ponton": [
+    -61.0844197,
+    14.5009825
+   ],
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -61.0868167,
+      14.5063255
+     ],
+     [
+      -61.0889148,
+      14.5064028
+     ],
+     [
+      -61.0891397,
+      14.5052963
+     ],
+     [
+      -61.0886836,
+      14.5047283
+     ],
+     [
+      -61.0869387,
+      14.5053148
+     ],
+     [
+      -61.0865712,
+      14.5062636
+     ]
+    ],
+    [
+     [
+      -61.0856772,
+      14.5039745
+     ],
+     [
+      -61.0862915,
+      14.5033653
+     ],
+     [
+      -61.0861867,
+      14.5019627
+     ],
+     [
+      -61.0857546,
+      14.501637
+     ],
+     [
+      -61.0851815,
+      14.5017365
+     ],
+     [
+      -61.0846157,
+      14.5025182
+     ]
+    ],
+    [
+     [
+      -61.0845328,
+      14.5006972
+     ],
+     [
+      -61.0875401,
+      14.500803
+     ],
+     [
+      -61.0882088,
+      14.4992427
+     ],
+     [
+      -61.087623,
+      14.4988634
+     ],
+     [
+      -61.0862586,
+      14.498433
+     ],
+     [
+      -61.0844034,
+      14.4987615
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly": {
    "modifie_le": "2026-11-23",
@@ -141,9 +446,47 @@
    "note": "Position OSM à vérifier : Dostaly | Tag OSM d'origine : place=locality"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Position OSM à vérifier : La Cherry | Tag OSM d'origine : place=locality"
+   "note": "Position OSM à vérifier : La Cherry | Tag OSM d'origine : place=locality",
+   "zone": [
+    [
+     [
+      -61.0059948,
+      14.4760456
+     ],
+     [
+      -61.0067998,
+      14.4757924
+     ],
+     [
+      -61.0070762,
+      14.4734522
+     ],
+     [
+      -61.0062683,
+      14.4733408
+     ],
+     [
+      -61.0057832,
+      14.4759663
+     ]
+    ],
+    [
+     [
+      -61.0039871,
+      14.4789994
+     ],
+     [
+      -61.0042258,
+      14.4782435
+     ],
+     [
+      -61.0035365,
+      14.4783032
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy": {
    "modifie_le": "2026-11-23",
@@ -188,10 +531,70 @@
    "zone_key": "MQ/region:Côte sud"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.5542948,
+   "lon": -61.0559362,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -61.0586962,
+      14.5543998
+     ],
+     [
+      -61.0569448,
+      14.5506332
+     ],
+     [
+      -61.0551567,
+      14.5510638
+     ],
+     [
+      -61.0577489,
+      14.5547345
+     ]
+    ],
+    [
+     [
+      -61.0536445,
+      14.5539027
+     ],
+     [
+      -61.0543601,
+      14.5548501
+     ],
+     [
+      -61.0544895,
+      14.5558571
+     ],
+     [
+      -61.0542069,
+      14.55742
+     ],
+     [
+      -61.0543663,
+      14.5578964
+     ],
+     [
+      -61.0551082,
+      14.5579401
+     ],
+     [
+      -61.0559965,
+      14.5573022
+     ],
+     [
+      -61.0572336,
+      14.5548514
+     ],
+     [
+      -61.0547015,
+      14.5524631
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage": {
    "modifie_le": "2026-11-23",
@@ -222,14 +625,35 @@
    "note": "Position OSM à vérifier : Tartane | Tag OSM d'origine : place=hamlet"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Position OSM à vérifier : Trois-Rivières | Tag OSM d'origine : place=hamlet"
+   "note": "Position OSM à vérifier : Trois-Rivières | Tag OSM d'origine : place=hamlet",
+   "zone": [
+    [
+     [
+      -60.9655556,
+      14.472032
+     ],
+     [
+      -60.9653786,
+      14.4712538
+     ],
+     [
+      -60.9640835,
+      14.4712434
+     ],
+     [
+      -60.9640045,
+      14.4718853
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Cabrits / pointe des Salines": {
-   "modifie_le": "2026-11-23",
-   "nature_repere": "repere",
-   "note": "Tag OSM d'origine : natural=coastline"
+   "modifie_le": "2026-11-24",
+   "note": "Tag OSM d'origine : natural=coastline",
+   "statut_publication": "archive",
+   "nature_repere": "repere"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel": {
    "modifie_le": "2026-11-23",

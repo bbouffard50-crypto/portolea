@@ -1,27 +1,54 @@
-"""python3 etl/zones_mouillages.py trace.kml [--lieu "Nom du lieu"]   importe les zones de mouillage tracées (D026)
-   python3 etl/zones_mouillages.py zones.geojson [--lieu "Nom du lieu"]
+"""python3 etl/zones_mouillages.py trace.kml [--lieu "Nom"] [--noms noms.csv] [--ignorer-inconnus]   importe les zones tracées (D026)
+   python3 etl/zones_mouillages.py zones.geojson …
    python3 etl/zones_mouillages.py --export zones.geojson             écrit les zones connues, à retoucher dans geojson.io ou QGIS
 
 Un fichier KML exporté de Google Earth (Fichier › Exporter en fichier KML) ou un GeoJSON (geojson.io, QGIS). Chaque polygone est
 un polygone de la zone de mouillage du lieu, chaque point son ponton d'annexe. Le lieu d'un repère (Placemark KML, Feature GeoJSON)
-est son nom : la clé du lieu (propriété GeoJSON « cle » ou « lieu », sinon « name ») ou son nom exact, accents et casse ignorés ;
-avec --lieu, tout le fichier va à ce lieu, quels que soient les noms. Le résultat va dans data/admin/corrections.json comme une
-correction du fondateur, avec les mêmes contrôles que l'admin.
+vient de son nom (propriété GeoJSON « cle » ou « lieu », sinon « name ») : la table de correspondance (--noms, par défaut
+data/raw/caraibes/traces/noms.csv : nom, cle), sinon la clé du lieu, sinon son nom, accents, casse, tirets et préfixe
+« Mouillage » / « Ponton » ignorés, comparé au nom de la fiche ou à l'un de ses segments (« Pointe du Bout, rade extérieure / Anse
+Mitan » répond à « Anse Mitan »). Un nom inconnu ou ambigu arrête tout, sauf --ignorer-inconnus qui le signale et passe. Avec --lieu,
+tout le fichier va à ce lieu. Le résultat va dans data/admin/corrections.json comme une correction du fondateur, avec les mêmes
+contrôles que l'admin.
 """
+import csv
 import json
+import re
 import sys
 import unicodedata
+import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
 RACINE = Path(__file__).resolve().parent.parent
+NOMS = RACINE / "data" / "raw" / "caraibes" / "traces" / "noms.csv"  # nom donné dans Google Earth → clé du lieu
 sys.path.insert(0, str(RACINE / "etl"))
 import corrections  # noqa: E402
 import import_points_gps as imp  # noqa: E402
 
+PREFIXE = re.compile(r"^(mouill?age|ponton|zone)\s+")
+ARTICLE = re.compile(r"^(de la |de l'|des |du |de |d'|l'|les |le |la )")
+
 
 def _norm(texte):
-    return "".join(c for c in unicodedata.normalize("NFD", str(texte or "")) if unicodedata.category(c) != "Mn").casefold().strip()
+    t = "".join(c for c in unicodedata.normalize("NFD", str(texte or "")) if unicodedata.category(c) != "Mn").casefold()
+    return re.sub(r"\s+", " ", t.replace("’", "'").replace("-", " ")).strip()
+
+
+def _segments(nom):
+    """Les formes sous lesquelles un nom de fiche répond : entier, et chaque segment (« / », « , »), article en tête ôté."""
+    formes = {_norm(nom)}
+    for s in re.split(r"\s*[/,]\s*", nom):
+        formes.update({_norm(s), ARTICLE.sub("", _norm(s))})
+    return formes - {""}
+
+
+def lire_noms(chemin=NOMS):
+    """{nom normalisé : clé} de la table de correspondance, vide sans fichier."""
+    if not Path(chemin).exists():
+        return {}
+    with open(chemin, newline="", encoding="utf-8") as f:
+        return {_norm(r["nom"]): r["cle"] or "" for r in csv.DictReader(f)}  # cle vide : nom à attribuer, écarté
 
 
 def lire_kml(texte):
@@ -46,32 +73,50 @@ def lire_kml(texte):
 
 
 def lire(chemin):
-    """Le GeoJSON d'un fichier .kml ou .geojson/.json."""
+    """Le GeoJSON d'un fichier .kml, .kmz (zip contenant doc.kml) ou .geojson/.json."""
+    suffixe = Path(chemin).suffix.lower()
+    if suffixe == ".kmz":
+        with zipfile.ZipFile(chemin) as z:
+            nom = next(n for n in z.namelist() if n.lower().endswith(".kml"))
+            return lire_kml(z.read(nom).decode("utf-8"))
     texte = Path(chemin).read_text(encoding="utf-8")
-    return lire_kml(texte) if Path(chemin).suffix.lower() == ".kml" else json.loads(texte)
+    return lire_kml(texte) if suffixe == ".kml" else json.loads(texte)
 
 
-def _trouver(nom, courants):
+def _trouver(nom, courants, noms=None):
+    n = _norm(nom)
+    if noms and n in noms:
+        if not noms[n]:
+            raise ValueError(f"{nom!r} : à attribuer dans noms.csv")
+        if noms[n] not in courants:
+            raise ValueError(f"{nom!r} : clé inconnue dans noms.csv ({noms[n]})")
+        return noms[n]
     if nom in courants:
         return nom
-    cles = [k for k, x in courants.items() if _norm(x["nom"]) == _norm(nom)]
+    sans_prefixe = ARTICLE.sub("", PREFIXE.sub("", n))
+    cles = [k for k, x in courants.items() if _norm(x["nom"]) == n] or \
+        [k for k, x in courants.items() if sans_prefixe and sans_prefixe in _segments(x["nom"])]
     if len(cles) != 1:
-        raise ValueError(f"lieu inconnu : {nom!r}" if not cles else f"plusieurs lieux s'appellent {nom!r} : donner la clé")
+        raise ValueError(f"lieu inconnu : {nom!r}" if not cles else f"{nom!r} répond à plusieurs lieux ({', '.join(cles)}) : donner la clé")
     return cles[0]
 
 
-def importer(geojson, chemin=None, lieu=None):
+def importer(geojson, chemin=None, lieu=None, noms=None, ignorer_inconnus=False):
     """Pose sur chaque lieu ses polygones (zone) et son point (ponton) ; renvoie les clés modifiées. Une Feature fausse
-    arrête tout avant d'écrire. `lieu` (clé ou nom) reçoit tout le fichier."""
+    arrête tout avant d'écrire. `lieu` (clé ou nom) reçoit tout le fichier ; `noms` : {nom normalisé : clé}."""
     zones, lieux = imp.load()
     zones = {z["ext_key"]: z for z in zones}
     lieux_src = {x["ext_key"]: x for x in imp.load(corr={"lieux": {}, "zones": {}})[1]}
     corr = corrections.lire(chemin)
     courants = {x["ext_key"]: x for x in lieux}
-    par_lieu = {}
+    par_lieu, inconnus = {}, []
     for f in geojson.get("features", []):
         props = f.get("properties") or {}
-        cle = _trouver(lieu or props.get("cle") or props.get("lieu") or props.get("name"), courants)
+        try:
+            cle = _trouver(lieu or props.get("cle") or props.get("lieu") or props.get("name"), courants, noms)
+        except ValueError as err:
+            inconnus.append(str(err))
+            continue
         geom = f.get("geometry") or {}
         entree = par_lieu.setdefault(cle, {"zone": [], "ponton": None})
         if geom.get("type") == "Polygon":
@@ -82,6 +127,10 @@ def importer(geojson, chemin=None, lieu=None):
             entree["ponton"] = geom["coordinates"][:2]
         else:
             raise ValueError(f"{cle} : un polygone ou un point attendu, pas {geom.get('type')}")
+    if inconnus:
+        if not ignorer_inconnus:
+            raise ValueError(" ; ".join(dict.fromkeys(inconnus)))
+        print("Ignorés : " + " ; ".join(dict.fromkeys(inconnus)), file=sys.stderr)
     faites = []
     for cle, trace in par_lieu.items():
         x = courants[cle]
@@ -115,5 +164,6 @@ if __name__ == "__main__":
         print(f"{len(exporter()['features'])} zones et pontons → {args[1]}")
     else:
         lieu = args[args.index("--lieu") + 1] if "--lieu" in args else None
-        faites = importer(lire(args[0]), lieu=lieu)
+        noms = lire_noms(args[args.index("--noms") + 1] if "--noms" in args else NOMS)
+        faites = importer(lire(args[0]), lieu=lieu, noms=noms, ignorer_inconnus="--ignorer-inconnus" in args)
         print(f"{len(faites)} lieu(x) mis à jour : " + ", ".join(faites))

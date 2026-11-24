@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="document">
+	<ex:extension>base64;CooBCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAA</ex:extension>
+	<name>Projet de carte sans titre</name>
+	<gx:CascadingStyle kml:id="__managed_style_059B41DE4243419FC0C8_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_059B41DE4243419FC0C8_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_059B41DE4243419FC0C8">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_059B41DE4243419FC0C8_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_059B41DE4243419FC0C8_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0B77EB152743419FC086">
+		<name>Mouillage les trois-ilets</name>
+		<LookAt>
+			<longitude>-61.03698959239075</longitude>
+			<latitude>14.54223255895898</latitude>
+			<altitude>3.272841505110127</altitude>
+			<heading>100.4013360768077</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2130.743409738061</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.04057000888006,14.5471495300935,0 -61.0417016141335,14.54423334879093,0 -61.04004805723682,14.54168037268937,0 -61.03787759048237,14.54208632013148,0 -61.03763348032287,14.5443121034018,0 -61.03918674356083,14.54699807108558,0 -61.04057000888006,14.5471495300935,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="08882F39AC4341A052D8">
+		<name>Mouillage les trois-ilets</name>
+		<LookAt>
+			<longitude>-61.03698959239075</longitude>
+			<latitude>14.54223255895898</latitude>
+			<altitude>3.272841505110127</altitude>
+			<heading>100.4013360768077</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2130.743409738061</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.03369180177388,14.54286125883856,0 -61.03450279769385,14.54423157688188,0 -61.03590700844099,14.54333251917391,0 -61.03538460112736,14.54183851110699,0 -61.03369180177388,14.54286125883856,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="01653E7E75434209673B">
+		<name>Mouillage Pointe Etienne</name>
+		<LookAt>
+			<longitude>-61.04876361311776</longitude>
+			<latitude>14.55475354630661</latitude>
+			<altitude>-0.7584955563791718</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>4125.752864159877</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.04642101364055,14.55800281431794,0 -61.05040984059281,14.55286899692596,0 -61.05007083576739,14.55202292264168,0 -61.04912379127983,14.55211658167454,0 -61.04702214754623,14.55553584167454,0 -61.04642101364055,14.55800281431794,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0079D629A443420B3EDC">
+		<name>Mouillage Anse Mitan</name>
+		<LookAt>
+			<longitude>-61.0553555847051</longitude>
+			<latitude>14.55480069027216</latitude>
+			<altitude>0.4039604086362014</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1896.061501443037</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.05869615911676,14.5543997842005,0 -61.05694479535791,14.55063324158575,0 -61.05515671477272,14.55106382020116,0 -61.05774885251822,14.5547344992958,0 -61.05869615911676,14.5543997842005,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0D38565D6643420C1460">
+		<name>Mouillage Anse Mitan</name>
+		<LookAt>
+			<longitude>-61.05506615571302</longitude>
+			<latitude>14.55247859305124</latitude>
+			<altitude>-0.754565178611275</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>3524.375745923609</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.05364451241649,14.55390274973912,0 -61.05436006542426,14.55485006411508,0 -61.05448954353378,14.5558571035867,0 -61.05420691840715,14.55742003608103,0 -61.05436634261592,14.55789639946267,0 -61.05510819483064,14.55794007326853,0 -61.0559964634265,14.55730215502224,0 -61.05723361827093,14.55485136520259,0 -61.05470150850241,14.55246314876311,0 -61.05364451241649,14.55390274973912,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="01BB1BBB0B43420CB454">
+		<name>Mouillage Anse à l&apos;Âne</name>
+		<LookAt>
+			<longitude>-61.06784622887544</longitude>
+			<latitude>14.54268828397443</latitude>
+			<altitude>-0.1887833440961117</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1220.39971370672</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.06883175438635,14.54354235827239,0 -61.07027246361361,14.54231703558421,0 -61.07015309130214,14.54167759269171,0 -61.0688303758392,14.5407372297924,0 -61.06768736295344,14.54117879146945,0 -61.06745537898952,14.54195480364932,0 -61.06883175438635,14.54354235827239,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0D1357ABF243420D6704">
+		<name>Mouillage Anse à l&apos;Âne</name>
+		<LookAt>
+			<longitude>-61.06621899718044</longitude>
+			<latitude>14.54403753910514</latitude>
+			<altitude>-0.1884994086014158</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1059.419419222249</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.06560258334159,14.54498169165253,0 -61.06758809200696,14.5443631219176,0 -61.06745155187001,14.54331726057249,0 -61.06628622281502,14.54193190420336,0 -61.06494832120404,14.54248257161403,0 -61.06560258334159,14.54498169165253,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0FA4A3A986434212702C">
+		<name>Mouillage Ilets Ramiers</name>
+		<LookAt>
+			<longitude>-61.07930021282519</longitude>
+			<latitude>14.54313838115623</latitude>
+			<altitude>0.101463060497109</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>366.7520414148749</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.07962288011501,14.54324185836191,0 -61.07970212587454,14.54298802248936,0 -61.07954394868577,14.54296524065291,0 -61.07962288011501,14.54324185836191,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="03C658DE134342147073">
+		<name>Mouillage Anse Noire</name>
+		<LookAt>
+			<longitude>-61.08787392645955</longitude>
+			<latitude>14.52858656450592</latitude>
+			<altitude>16.82954788720228</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>772.8240457500215</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.08857692303435,14.52903583379021,0 -61.08940189522201,14.5282889419603,0 -61.08856447264563,14.52747358224028,0 -61.08779198426475,14.52769757677157,0 -61.08857692303435,14.52903583379021,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="08A5164B52434214F487">
+		<name>Mouilage Anse Dufour</name>
+		<LookAt>
+			<longitude>-61.08988036180177</longitude>
+			<latitude>14.52641492147188</latitude>
+			<altitude>11.76683067831326</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>681.2181999860331</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.09085092328569,14.52584793481777,0 -61.090821791324,14.52565617193081,0 -61.09062600203552,14.5255180545984,0 -61.09010254338755,14.52541011066886,0 -61.08990903783425,14.52551856628036,0 -61.09038166848909,14.52589147210628,0 -61.09085092328569,14.52584793481777,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="019F19CCF34342154324">
+		<name>Mouillage Anse Dufour</name>
+		<LookAt>
+			<longitude>-61.08988036180177</longitude>
+			<latitude>14.52641492147188</latitude>
+			<altitude>11.76683067831326</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>681.2181999860331</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.09003292989045,14.52679969137864,0 -61.09000798096044,14.52659358593977,0 -61.08955508790333,14.52637230685668,0 -61.08947770234614,14.52647669258775,0 -61.0896816033064,14.52674963548615,0 -61.09003292989045,14.52679969137864,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0EA9D38BD84342166724">
+		<name>Mouillage Grande Anse d&apos;Arlet</name>
+		<LookAt>
+			<longitude>-61.08735993336273</longitude>
+			<latitude>14.50587636170295</latitude>
+			<altitude>0.1227085783430604</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>981.8095986076514</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.08681672733908,14.50632550541886,0 -61.08891478773232,14.50640281747253,0 -61.08913970667929,14.50529631637635,0 -61.0886836108615,14.50472825191065,0 -61.08693873478423,14.50531484536669,0 -61.08657120304071,14.50626356500953,0 -61.08681672733908,14.50632550541886,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="062FAE1121434216F7BB">
+		<name>Mouillage Grande Anse d&apos;Arlet</name>
+		<LookAt>
+			<longitude>-61.08534331743748</longitude>
+			<latitude>14.50320559928785</latitude>
+			<altitude>-0.08280713717943033</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>711.5793254257733</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.08567722516077,14.50397453762912,0 -61.08629151270464,14.50336531391125,0 -61.08618669168521,14.50196273113692,0 -61.08575458789513,14.50163704405784,0 -61.08518149006068,14.50173647635346,0 -61.08461566831365,14.50251824549023,0 -61.08567722516077,14.50397453762912,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="019AA0A0E8434218067B">
+		<name>Ponton Grande Anse d&apos;Arlet</name>
+		<LookAt>
+			<longitude>-61.08516699810507</longitude>
+			<latitude>14.50066046542055</latitude>
+			<altitude>0.1014398475315392</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>514.8843899566419</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Point>
+			<coordinates>-61.08441965685366,14.50098250496026,1.911965503595303</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="045C6216334342189970">
+		<name>Mouillage Grande Anse d&apos;Arlet</name>
+		<LookAt>
+			<longitude>-61.08596656494878</longitude>
+			<latitude>14.50006624501583</latitude>
+			<altitude>-0.1887557237934567</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>802.1383317370783</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.08453277941328,14.50069719263925,0 -61.08754012822396,14.50080302243856,0 -61.08820883954603,14.49924272940686,0 -61.08762303219227,14.49886338513257,0 -61.08625864376735,14.49843303679068,0 -61.08440340635504,14.49876153931799,0 -61.08453277941328,14.50069719263925,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0F1B308C9E434219B220">
+		<name>Ponton des Anses d&apos;Arlet</name>
+		<LookAt>
+			<longitude>-61.08154989199669</longitude>
+			<latitude>14.49070182771764</latitude>
+			<altitude>1.529204206678991</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>444.1299933254777</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Point>
+			<coordinates>-61.08083738582249,14.49037342697376,2.589550576561697</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="02620B97E343421AFD53">
+		<name>Mouillage des Anses d&apos;Arlet</name>
+		<LookAt>
+			<longitude>-61.08106029188897</longitude>
+			<latitude>14.48858981623576</latitude>
+			<altitude>-0.1885299727873879</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>920.481114439317</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.0813128942762,14.48671690649785,0 -61.07977265583186,14.48755079252413,0 -61.08104796937877,14.48912746976925,0 -61.08284478909054,14.48674404211128,0 -61.0813128942762,14.48671690649785,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0D2D8BE28F4342465694">
+		<name>Mouillage Marigot du Diamant</name>
+		<LookAt>
+			<longitude>-61.00596855416251</longitude>
+			<latitude>14.47512155822183</latitude>
+			<altitude>1.033038220713987</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>728.4194274374022</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.00599484889402,14.47604563694606,0 -61.00679975799336,14.4757924171512,0 -61.00707620599663,14.47345222516136,0 -61.00626832833377,14.47334078787635,0 -61.00578324163915,14.47596625081685,0 -61.00599484889402,14.47604563694606,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0CCC3EBDB84342475DBF">
+		<name>Mouillage Marigot du Diamant</name>
+		<LookAt>
+			<longitude>-61.00355447773038</longitude>
+			<latitude>14.47876153338899</latitude>
+			<altitude>4.913819299917241</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>639.082900426729</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-61.003987126228,14.47899944852293,0 -61.00422578581328,14.47824349786667,0 -61.00353654905259,14.47830323992041,0 -61.003987126228,14.47899944852293,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0EE45362C4434248771C">
+		<name>Polygone sans titre</name>
+		<LookAt>
+			<longitude>-60.97839372984321</longitude>
+			<latitude>14.47266510409609</latitude>
+			<altitude>0.6793641927928351</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1191.232188278809</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-60.97836136907498,14.47260540318863,0 -60.97844743113183,14.47215560640871,0 -60.97784261793866,14.47226612436214,0 -60.97784856318509,14.47258126024177,0 -60.97836136907498,14.47260540318863,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0794A510B6434249139B">
+		<name>Mouillage Anse des trois-rivières</name>
+		<LookAt>
+			<longitude>-60.96442475405367</longitude>
+			<latitude>14.47189150968699</latitude>
+			<altitude>1.315238169583477</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>844.7849291382593</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-60.96555561457303,14.47203203465168,0 -60.96537856813851,14.47125381722286,0 -60.96408351381298,14.4712433654503,0 -60.96400447021876,14.47188527045492,0 -60.96555561457303,14.47203203465168,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0F94C8483D434249C410">
+		<name>Mouillage Anse Mabouvas</name>
+		<LookAt>
+			<longitude>-60.95695982184752</longitude>
+			<latitude>14.46667985319944</latitude>
+			<altitude>6.876982946340105</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>714.5828178164084</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-60.95828991891898,14.46747780200406,0 -60.95828405172549,14.46633955157864,0 -60.95696777299828,14.46636721788006,0 -60.95714058481737,14.46721805427709,0 -60.95828991891898,14.46747780200406,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="07979F835C43424AD3F0">
+		<name>Mouillage Sainte Luce</name>
+		<LookAt>
+			<longitude>-60.92187755608435</longitude>
+			<latitude>14.46745196620452</latitude>
+			<altitude>5.185515739065149</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>569.0522475131729</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_059B41DE4243419FC0C8</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-60.92245993699068,14.46648774360512,0 -60.92126877898005,14.46652004074597,0 -60.92132772945304,14.46713269538382,0 -60.92265314832022,14.46701981452032,0 -60.92245993699068,14.46648774360512,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>
