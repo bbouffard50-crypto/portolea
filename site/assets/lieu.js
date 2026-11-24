@@ -137,6 +137,8 @@
     carte.addControl(new maplibregl.ScaleControl({ unit: 'nautical' }), 'bottom-left');
     plein.on('fullscreenstart', function () { carte.cooperativeGestures.disable(); });
     plein.on('fullscreenend', function () { carte.cooperativeGestures.enable(); });
+    figure.nooticCarte = carte;  // frequentation.js (navires AIS, D030) y accroche sa couche
+    figure.dispatchEvent(new CustomEvent('nootic:carte', { detail: carte }));
 
     var reperes = [];
     chaque(figure.querySelector('.l-carte__reperes').content.querySelectorAll('.l-repere'), function (r) {

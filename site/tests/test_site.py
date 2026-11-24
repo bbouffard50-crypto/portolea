@@ -225,44 +225,61 @@ class Fiche(unittest.TestCase):
     def test_ordre_des_sections(self):
         """Mouillage (D022, maquette du fondateur) : la colonne (en bref, photos, vidéos, météo), puis le mouillage, les
         services, à terre, à voir, l'accès, la carte, l'avertissement, l'affiliation, les avis, les questions, les voisins."""
-        ordre = ["t-bref", "l-galerie", "t-videos", "t-meteo", "l-sommaire", "t-mouillage", "t-carte", "t-services", "t-terre",
+        ordre = ["t-bref", "l-galerie", "t-videos", "t-meteo", "t-titre", "t-mouillage", "t-carte", "t-services", "t-terre",
                  "t-voir", "t-acces", "Informations indicatives", "t-affil", "t-avis", "t-questions", "t-proximite"]
         positions = [FICHE.index(x) for x in ordre]
         self.assertEqual(positions, sorted(positions))
 
     def test_deux_colonnes(self):
-        """Le titre ouvre la carte « En bref » de la colonne latérale ; les onglets ouvrent la colonne principale (D022)."""
+        """Mouillage (D031, maquette du fondateur) : genre, nom et zone ouvrent la colonne principale, le texte suit sans intertitre
+        visible ; la colonne latérale s'ouvre sur Enregistrer, Partager, Itinéraire ; ni onglets ni « Position vérifiée » ;
+        la position passe sous « Sur la carte »."""
         cote = re.search(r'<div class="l-cote">(.*?)<div class="l-principal">', FICHE, re.S).group(1)
-        bref = re.search(r'<section class="l-bref".*?</section>', cote, re.S).group(0)
-        self.assertIn('<h1 class="t-h1" id="t-bref">Tyrrel Bay</h1>', bref)
-        for attendu in ("Position vérifiée", 'class="l-pictos__manque"', "12°27,49′ N", "Enregistrer", "data-partager",
+        bref = re.search(r'<section class="l-bref l-bref--mouillage".*?</section>', cote, re.S).group(0)
+        self.assertTrue(re.match(r'<section [^>]*><h2 class="u-masque" id="t-bref">En bref</h2><div class="n-rang l-bref__actions">', bref))
+        for attendu in ('class="l-pictos__manque"', "Enregistrer", "data-partager",
                         f'href="/fr/itineraires/nouveau/?arrivee={URL_FICHE.replace("/", "%2F")}"'):
             self.assertIn(attendu, bref)
-        self.assertNotIn("l-tete", FICHE)
+        self.assertNotIn("<h1", bref)
         self.assertEqual(FICHE.count("<h1"), 1)
+        for absent in ("Position vérifiée", "l-sommaire", 'class="n-filtre" href="#', "l-bref__resume"):
+            self.assertNotIn(absent, FICHE)
         principal = FICHE[FICHE.index('<div class="l-principal">'):]
-        self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <nav class="l-sommaire"'), principal[:120])
-        onglets = re.findall(r'<a class="n-filtre" href="#(\w+)"', principal)
-        self.assertEqual(onglets, ["bref", "meteo", "mouillage", "carte", "terre", "voir", "acces", "avis", "proximite"])
-        self.assertIn('href="#voir">Découvrir</a>', principal)
+        self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <header class="l-titre"><p class="t-etiquette l-bref__sur">'
+                                                      'Mouillage · Port d’entrée</p><h1 class="t-h1" id="t-titre">Tyrrel Bay</h1>'), principal[:200])
+        self.assertIn('<h2 class="t-h2 u-masque" id="t-mouillage">Le mouillage</h2>', principal)
         self.assertIn('<div class="l-fin"><section class="s-affil"', principal)  # après les vidéos sur téléphone
-        self.assertIn('<p class="l-sommaire__rappel" hidden><strong>Tyrrel Bay</strong><span class="n-badge', principal)
-        self.assertIn('href="geo:12.45817,-61.48728"', bref)
+        carte = section(FICHE, "t-carte")
+        self.assertIn("12°27,49′ N", carte)
+        self.assertIn('href="geo:12.45817,-61.48728"', carte)
+        port = FICHIERS["fr/saint-vincent-et-les-grenadines/bequia/port-elizabeth-admiralty-bay-mouillage-principal/index.html"]
+        self.assertIn('id="t-bref"', port)
+
+    def test_recherche_dans_l_en_tete(self):
+        """D031 : hors accueil, l'en-tête porte un champ pour chercher un autre lieu (recherche.js, partagée avec l'accueil)."""
+        self.assertIn("data-recherche-entete", FICHE)
+        self.assertIn('id="q-entete"', FICHE)
+        self.assertIn('<symbol id="i-anchor"', FICHE)
+        self.assertNotIn("data-recherche-entete", PAGE)
+        self.assertLess(FICHE.index("/assets/site.js?"), FICHE.index("/assets/recherche.js?"))
+        self.assertLess(PAGE.index("/assets/recherche.js?"), PAGE.index("/assets/accueil.js?"))
+        self.assertIn("window.nootic.recherche", FICHIERS["assets/recherche.js"])
+        self.assertIn("R.relier(formulaire, q)", FICHIERS["assets/accueil.js"])
 
     def test_nootik_score(self):
-        """Nootik score (D029) : note sur 10, libellé, confiance, cinq groupes en barres, seize critères en étoiles de mer
-        (valeur en clair), usages ; en tête de « En bref »."""
-        score = re.search(r'<div class="l-score".*?</details>(<p class="l-score__usages">.*?</p>)?</div>', FICHE, re.S).group(0)  # Tyrrel Bay
+        """Nootik score (D029, D031) : note globale sur 10, libellé, confiance, puis chaque critère connu avec sa valeur en clair et
+        ses étoiles de mer (pas de chiffre par critère), les inconnus en une ligne ; en tête de « En bref », après les boutons."""
+        score = re.search(r'<div class="l-score".*?</div>(?:<ul class="l-crits">.*?</ul></li></ul>)?(<p class="l-score__manque">.*?</p>)?'
+                          r'(<p class="l-score__usages">.*?</p>)?</div>', FICHE, re.S).group(0)  # Tyrrel Bay
         self.assertIn('<p class="l-score__titre">Nootik score</p>', score)
         self.assertRegex(score, r'<span class="l-score__note">\d,\d<small>/10</small></span><span class="l-score__libelle">')
         self.assertRegex(score, r"critères sur 1[56]</span>")
-        self.assertEqual(score.count('<li class="l-note'), 5)
-        for groupe in ("Sécurité", "Confort", "À terre", "Nature", "Prix"):
-            self.assertIn(f'<span class="l-note__nom">{groupe}</span>', score)
-        self.assertEqual(score.count('<li class="l-crit'), 16)
+        self.assertNotIn("l-note", score)
+        self.assertNotIn("l-crit__note", score)
         self.assertIn('<span class="l-crit__nom">Tenue</span><span class="l-crit__valeur">Excellente</span>'
                       '<span class="n-etoiles" role="img" aria-label="4,5 étoiles de mer sur 5"><span style="--n:90%"></span></span>', score)
-        self.assertIn('<li class="l-crit l-crit--inconnu"><span class="l-crit__nom">Paysage</span><span class="l-crit__valeur">Non renseigné</span>', score)
+        self.assertIn('<p class="l-crit__groupe">Sécurité</p>', score)
+        self.assertRegex(score, r'<p class="l-score__manque">Non renseigné&nbsp;: [^<]*paysage[^<]*\. <a href="/fr/compte/connexion/">Compléter</a></p>')
         self.assertLess(FICHE.index('class="l-score"'), FICHE.index('class="l-pictos'))
         schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
         self.assertIn("Note estimée · ", schoelcher)
@@ -680,7 +697,7 @@ class Apercu(unittest.TestCase):
         for page in (FICHE_LOCAL, FICHE_ARTIFACT):
             self.assertIn("<style>", page)
             self.assertFalse(re.search(r'(?:src|href)="/assets/', page))
-            self.assertNotIn("NOOTIC_INDEX", page)  # la fiche n'embarque pas l'index de recherche
+            self.assertNotIn("window.NOOTIC_INDEX = ", page)  # la fiche n'embarque pas l'index de recherche
             self.assertNotIn("{{", page)
 
 
@@ -902,6 +919,25 @@ class CorrectionsAdmin(unittest.TestCase):
             d = donnees.charger()
         self.assertNotIn(TYRREL["ext_key"], d["chemins_lieux"])
         self.assertEqual(len(d["lieux"]), len(D["lieux"]) - 1)
+
+
+class FrequentationAIS(unittest.TestCase):
+    def test_fiche_avec_zone_annonce_le_releve(self):
+        # Sainte-Anne a une zone tracée (D026) : sa carte sait où lire le relevé du jour, la ligne reste cachée sans lui.
+        page = FICHIERS["fr/martinique/cote-sud/sainte-anne-pointe-marin-les-boucaniers-bourg/index.html"]
+        self.assertIn(' data-ais="/frequentation/martinique/cote-sud/sainte-anne-pointe-marin-les-boucaniers-bourg.json"', page)
+        self.assertIn('<p class="l-carte__ais" hidden></p>', page)
+        self.assertIn("frequentation.js", page)
+        self.assertNotIn("data-ais", FICHE)  # Tyrrel Bay : un simple point, ni zone ni secteur, donc pas de relevé possible
+        for mot in ("estimation partielle", "sans émetteur AIS ne sont pas comptés", "relevé ancien", "voiliers", "12 à 18 m"):
+            self.assertIn(mot, FICHIERS["assets/frequentation.js"])
+
+    def test_sans_zone_pas_de_releve(self):
+        lieu = dict(TYRREL, zone=None, nature_repere="mouillage")
+        self.assertIsNone(page_lieu.geometrie.feature(lieu))
+        html = page_lieu.bloc_carte({"nom": "X", "carte": {"fond": "carriacou"}}, lieu, [], "", [], False, ais="x.json")
+        self.assertNotIn("data-ais", html)
+        self.assertNotIn("l-carte__ais", html)
 
 
 class Meteo(unittest.TestCase):

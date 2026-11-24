@@ -31,18 +31,27 @@ import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
-from composants import SITE_URL, e, json_ld, noeuds_site, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
+from composants import SITE_URL, e, icones, json_ld, noeuds_site, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 
 DIST = RACINE / "dist"
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
-SCRIPTS = ["site.js", "carte.js", "accueil.js", "lieu.js", "meteo.js", "zone.js"]
+SCRIPTS = ["site.js", "recherche.js", "carte.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js"]
+# Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
+RECHERCHE_ENTETE = (
+    '<form class="s-entete__recherche h-recherche" role="search" action="/fr/antilles/" data-recherche-entete>'
+    + icones.svg("search") + '<div class="h-combo"><input id="q-entete" class="h-recherche__saisie" type="search" name="q" '
+    'placeholder="Chercher un mouillage, un port, une île" aria-label="Chercher un mouillage, un port ou une île" autocomplete="off">'
+    '</div><svg class="s-symboles" aria-hidden="true" focusable="false">'
+    + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in ("anchor", "sailboat", "hammer", "map-pin"))
+    + "</svg></form>")
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
           (ICI / "assets/polices", "assets/polices", "*.woff2"),
           (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
-          (RACINE / "data/meteo", "meteo", "*.json")]  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
+          (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
+          (RACINE / "data/frequentation", "frequentation", "*.json")]  # relevés AIS de etl/frequentation_ais.py (NOOTIC_FREQUENTATION)
 
 
 # Fiches automatiques dont on produit aussi l'aperçu (fond de carte intégré) : une par grande zone.
@@ -157,12 +166,15 @@ def assembler():
     def vers_apercus(texte):
         return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{apercus.get(m.group(1), m.group(1))}"', texte)
 
+    accueil = pages[0]
     for page in pages + [page_introuvable()]:
+        # D031 : recherche.js partout (l'accueil s'en sert aussi), et un champ de recherche dans l'en-tête hors accueil
+        page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
-            "meta_image": page.get("meta_image", ""),
+            "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is accueil else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = remplir(gabarit, valeurs)

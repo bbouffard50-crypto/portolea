@@ -14,3 +14,6 @@ site/contenu/photos/*.webp
 data/review/photos-revue.html
 data/review/videos-revue.html
 data/meteo/
+
+# relevés AIS quotidiens (etl/frequentation_ais.py), régénérés
+data/frequentation/

@@ -27,6 +27,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-entete__actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .s-entete__actions .n-btn--discret { padding: 0 10px; }
 .s-entete__inscription { display: none; }
+/* D031 : chercher un autre lieu depuis toute page hors accueil */
+.s-entete .s-entete__recherche { flex: 1 1 auto; max-width: 440px; min-height: 40px; margin: 0 var(--espace-2); padding-left: 12px; border: 1px solid var(--trait); border-radius: var(--rayon-pilule); background: var(--surface-creux); color: var(--encre-douce); }
+.s-entete__recherche > svg.lucide { flex: none; width: 18px; height: 18px; }
+.n-scope .s-entete__recherche .h-recherche__saisie { min-height: 38px; padding-left: 8px; }
+.s-entete__recherche .h-liste { inset: calc(100% + 8px) 0 auto 0; }
+@media (max-width: 639px) {
+  .s-entete__rang { flex-wrap: wrap; }
+  .s-entete .s-entete__recherche { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 var(--espace-2); }
+}
 
 /* Message bref */
 .n-scope .s-message {
@@ -239,6 +248,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-bref__resume { max-width: var(--mesure); font-size: 15px; line-height: 22px; }
 .l-bref .l-pictos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .l-bref .l-coord { padding-top: var(--espace-2); border-top: 1px solid var(--trait); }
+.l-bref--mouillage .l-bref__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.n-scope .l-bref--mouillage .l-bref__actions .n-btn { min-width: 0; padding: 0 4px; gap: 3px; justify-content: center; font-size: 13px; white-space: nowrap; }
+.n-scope .l-bref--mouillage .l-bref__actions svg.lucide { flex: none; width: 16px; height: 16px; }
 .l-carte { display: flex; flex-direction: column; gap: var(--espace-2); min-width: 0; margin: 0; }
 .l-carte__vue { position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--haut-fond); }
 .l-carte__fixe { position: absolute; inset: 0; transition: opacity 0.3s; }
@@ -246,6 +258,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-carte__vue > .l-carte__mobile { position: absolute; inset: 0; font: inherit; }
 .l-carte--active .l-carte__fixe { opacity: 0; visibility: hidden; }
 .l-carte__legende { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-carte__ais { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-carte__ais::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 8px 1px 0; vertical-align: middle; border-radius: 50%; background: var(--encre); box-shadow: 0 0 0 2px var(--fond); }
+.l-carte__ais--vide::before { background: transparent; border: 2px dashed var(--encre-douce); }
+.l-carte__ais strong { color: var(--encre); }
 .l-carte__filtres { visibility: hidden; }
 .js .l-carte__filtres { visibility: visible; }
 .l-filtre__n { font-weight: 400; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
@@ -279,8 +295,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Nootik score (D029) : groupes en barres, détail des critères en étoiles de mer */
 .n-etoiles { display: inline-block; flex: none; width: 80px; height: 16px; background: var(--trait); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6c.9 0 1.5 2.7 2.2 4.7 2.1-.1 5.3-.8 5.6.1.3.9-2.5 2.5-4.1 3.9.8 2 2.3 4.9 1.5 5.5-.8.6-3.2-1.5-5.2-2.6-2 1.1-4.4 3.2-5.2 2.6-.8-.6.7-3.5 1.5-5.5C4.7 8.9 1.9 7.3 2.2 6.4c.3-.9 3.5-.2 5.6-.1.7-2 1.3-4.7 2.2-4.7z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6c.9 0 1.5 2.7 2.2 4.7 2.1-.1 5.3-.8 5.6.1.3.9-2.5 2.5-4.1 3.9.8 2 2.3 4.9 1.5 5.5-.8.6-3.2-1.5-5.2-2.6-2 1.1-4.4 3.2-5.2 2.6-.8-.6.7-3.5 1.5-5.5C4.7 8.9 1.9 7.3 2.2 6.4c.3-.9 3.5-.2 5.6-.1.7-2 1.3-4.7 2.2-4.7z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x; }
 .n-etoiles > span { display: block; height: 100%; width: var(--n); background: var(--lagon); }
-.l-crits summary { cursor: pointer; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
-.l-crits ul { margin: 0; padding: 0; list-style: none; }
+.l-crits, .l-crits ul { margin: 0; padding: 0; list-style: none; }
+.l-score__manque { margin: 0; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
 .l-crit__groupe { margin: var(--espace-2) 0 2px; font-size: 13px; font-weight: 600; color: var(--encre-douce); }
 .l-crit { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--espace-2); align-items: center; padding: 2px 0; font-size: 14px; line-height: 18px; }
 .l-crit__nom { grid-column: 1 / -1; font-size: 12px; color: var(--encre-douce); }
@@ -295,15 +311,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-score__tete--interdit .l-score__libelle { color: var(--danger); font-size: 22px; line-height: 28px; }
 .l-score__libelle { font-weight: 600; font-size: 16px; line-height: 20px; }
 .l-score__confiance { flex-basis: 100%; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
-.l-notes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.l-note { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 2.4em; align-items: center; column-gap: var(--espace-2); font-size: 14px; line-height: 20px; }
-.l-note__nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.l-note__barre { height: 6px; border-radius: 3px; background: var(--trait); overflow: hidden; }
-.l-note__barre > span { display: block; height: 100%; width: var(--n); border-radius: 3px; background: var(--succes); }
-.l-note--moyen .l-note__barre > span { background: var(--alerte); }
-.l-note--mauvais .l-note__barre > span { background: var(--danger); }
-.l-note__valeur { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.l-note--inconnu .l-note__nom, .l-note--inconnu .l-note__valeur { color: var(--encre-douce); }
 .l-score__usages { margin: 0; font-size: 14px; line-height: 20px; }
 .l-pictos__manque { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 /* Gabarit unique des mouillages (D024) : rubrique vide, fait web à confirmer, secteur rouleur de la rose */
@@ -439,6 +446,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-principal > .l-sommaire { order: 3; }
 .l-cote > .l-meteo { order: 4; }
 .l-principal > * { order: 5; }
+.l-principal > .l-titre { order: 0; }  /* D031 : le nom du mouillage en tête, sur téléphone aussi */
+.l-titre .t-h1 { margin: 0; }
+.l-principal > .l-titre + .l-section { margin-top: calc(-1 * var(--espace-4)); }
+.u-masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .l-cote > #videos { order: 6; }
 .l-principal > .l-fin { order: 7; }
 .l-cote > .s-pub { order: 8; }
