@@ -928,7 +928,8 @@ class FrequentationAIS(unittest.TestCase):
         self.assertIn(' data-ais="/frequentation/martinique/cote-sud/sainte-anne-pointe-marin-les-boucaniers-bourg.json"', page)
         self.assertIn('<p class="l-carte__ais" hidden></p>', page)
         self.assertIn("frequentation.js", page)
-        self.assertNotIn("data-ais", FICHE)  # Tyrrel Bay : un simple point, ni zone ni secteur, donc pas de relevé possible
+        self.assertIn(' data-ais="/frequentation/grenade/carriacou/tyrrel-bay.json"', FICHE)  # Tyrrel Bay : simple point, secteur de 250 m
+        self.assertIn(' data-ais="/frequentation/dominique/massacre.json"', FICHIERS["fr/dominique/massacre/index.html"])  # sans fond de carte : la ligne reste
         for mot in ("estimation partielle", "sans émetteur AIS ne sont pas comptés", "relevé ancien", "voiliers", "12 à 18 m"):
             self.assertIn(mot, FICHIERS["assets/frequentation.js"])
         # un picto par catégorie, fourni par la page et posé sur la carte en couche symbole (pas de simple point)
@@ -937,10 +938,8 @@ class FrequentationAIS(unittest.TestCase):
         self.assertTrue(all("<path" in v for v in pictos.values()))
         self.assertIn("'icon-image': ['concat', 'ais-', ['get', 'c']]", FICHIERS["assets/frequentation.js"])
 
-    def test_sans_zone_pas_de_releve(self):
-        lieu = dict(TYRREL, zone=None, nature_repere="mouillage")
-        self.assertIsNone(page_lieu.geometrie.feature(lieu))
-        html = page_lieu.bloc_carte({"nom": "X", "carte": {"fond": "carriacou"}}, lieu, [], "", [], False, ais="x.json")
+    def test_sans_releve_demande_rien(self):
+        html = page_lieu.bloc_carte({"nom": "X", "carte": {"fond": "carriacou"}}, TYRREL, [], "", [], False, ais=None)
         self.assertNotIn("data-ais", html)
         self.assertNotIn("l-carte__ais", html)
 

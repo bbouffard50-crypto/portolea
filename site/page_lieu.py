@@ -545,14 +545,21 @@ PICTOS_AIS = {"voilier": icones.chemins("sailboat"), "commerce": icones.chemins(
 def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, ais=None):
     """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche ; pour un port, son plan ;
     `regl` : zones réglementées et protégées des environs (reglementation) ; `ais` : fichier du relevé AIS quotidien
-    (frequentation.js, D032), proposé seulement si le lieu a une zone ou un secteur (D026)."""
+    (frequentation.js, D032), pour tout lieu géolocalisé : zone tracée, secteur, ou 250 m autour d'un simple point."""
     voisins = typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""
     fixe = f'<div class="l-carte__fixe" role="img" aria-label="Carte de {e(fiche["nom"])} et de ses environs.{e(voisins)}">{vue}</div>'
     legende = ('<figcaption class="l-carte__legende">Repères indicatifs, pas des points d’approche. '
                'Fond de carte © <a href="/fr/credits/">OpenStreetMap</a>.</figcaption>')
+    releve, ais_json = "", ""
+    if ais and lieu.get("lat") is not None:  # navires AIS du relevé du jour (zone, secteur, ou 250 m autour d'un simple point) ; l'aperçu l'intègre tel quel
+        releve = f' data-ais="{e(FREQUENTATION_URL)}/{e(ais)}"'
+        if apercu and (FREQUENTATION / ais).exists():
+            ais_json = f'<script type="application/json" class="l-carte__ais-donnees">{(FREQUENTATION / ais).read_text(encoding="utf-8")}</script>'
+        legende += '<p class="l-carte__ais" hidden></p>'
+        ais_json += f'<script type="application/json" class="l-carte__ais-icones">{json.dumps(PICTOS_AIS)}</script>'
     nom_fond = fiche["carte"].get("fond")
-    if not nom_fond:
-        return f'<figure class="l-carte"><div class="l-carte__vue">{fixe}</div>{legende}</figure>'
+    if not nom_fond:  # sans fond de carte : la carte reste fixe, la ligne AIS s'affiche quand même sous elle
+        return f'<figure class="l-carte"{releve}><div class="l-carte__vue">{fixe}</div>{legende}{ais_json}</figure>'
     classe, picto = MARQUEUR[lieu["type"]]
     centre = (f'<div class="l-repere" data-c="lieu" data-lat="{lieu["lat"]:.5f}" data-lon="{lieu["lon"]:.5f}">'
               f'<button class="n-marqueur n-marqueur--actif{classe}" type="button" aria-label="{e(fiche["nom"])}">'
@@ -574,13 +581,6 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, 
     if forme:  # D026 : la zone de mouillage tient dans la vue de départ
         o, su, es, no = geometrie.emprise(forme)
         coeur += [{"lat": su, "lon": o}, {"lat": no, "lon": es}]
-    releve, ais_json = "", ""
-    if forme and ais:  # navires AIS au mouillage, relevé du jour ; l'aperçu l'intègre tel qu'il était à la construction
-        releve = f' data-ais="{e(FREQUENTATION_URL)}/{e(ais)}"'
-        if apercu and (FREQUENTATION / ais).exists():
-            ais_json = f'<script type="application/json" class="l-carte__ais-donnees">{(FREQUENTATION / ais).read_text(encoding="utf-8")}</script>'
-        legende += '<p class="l-carte__ais" hidden></p>'
-        ais_json += f'<script type="application/json" class="l-carte__ais-icones">{json.dumps(PICTOS_AIS)}</script>'
     cadre = (min(p["lon"] for p in coeur), min(p["lat"] for p in coeur), max(p["lon"] for p in coeur), max(p["lat"] for p in coeur))
     if apercu:  # tout dans la page : elle s'ouvre sans serveur
         polices = {f"{p}/0-255": b64(FONDS / "polices" / p / "0-255.pbf") for p in POLICES_APERCU}

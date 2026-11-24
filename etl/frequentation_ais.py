@@ -1,7 +1,7 @@
 """Fréquentation des mouillages : les navires AIS présents dans chaque zone, un instantané par jour (D032).
 
 Usage : python3 etl/frequentation_ais.py positions.ndjson [--emprise OUEST,SUD,EST,NORD] [--source "récepteur Le Marin"]
-        python3 etl/frequentation_ais.py --aisstream 20        écoute aisstream.io 20 min sur la zone pilote (clé : AISSTREAM_CLE)
+        python3 etl/frequentation_ais.py --aisstream           écoute aisstream.io 30 min sur la zone pilote (clé : AISSTREAM_CLE)
 
 Entrée : un fichier de positions AIS, une par ligne (JSON), tel que le produit le collecteur du jour : messages bruts
 d'aisstream.io (PositionReport), lignes JSON d'AIS-catcher (récepteur local RTL-SDR), ou lignes déjà normalisées
@@ -37,6 +37,7 @@ SORTIE = RACINE / "data/frequentation"
 VITESSE_MAX = 1.0  # nœuds : au-delà, le navire fait route (à l'ancre, l'évitage et le bruit GPS donnent jusqu'à ~1 nd)
 DERIVE_MAX = 50  # m : sans vitesse reçue, des positions plus dispersées trahissent un navire en route
 PILOTE = (-82.0, 10.0, -59.0, 27.5)  # ouest, sud, est, nord : Floride au Venezuela (CLAUDE.md §11)
+PORTEE = 30_000  # m : une zone n'est tenue pour couverte que si un navire a été reçu à moins de 30 km (portée d'un récepteur)
 PRECISION = 4  # décimales gardées (≈ 10 m) : assez pour placer un point, pas pour suivre quelqu'un
 TAILLES = ((12, "petit"), (18, "moyen"), (None, "grand"))  # longueur hors tout, en mètres
 POSITIONS = (1, 2, 3, 18, 19)  # types de message AIS de position ; 5 et 24 : données statiques
@@ -196,20 +197,36 @@ def releve_zone(forme, navires, statiques):
     return sorted(points, key=lambda p: p[:2])
 
 
+def secteur(lieu):
+    """La zone tracée ou le secteur approximatif du site (geometrie.feature), sinon, pour un simple point, le même cercle de
+    250 m autour de ses coordonnées (décision du fondateur, 24/11/2026) : la fiche ne le dessine pas, mais la ligne le dit."""
+    forme = geometrie.feature(lieu)
+    if forme or lieu.get("lat") is None or lieu.get("lon") is None:
+        return forme
+    anneau = geometrie.cercle(lieu["lat"], lieu["lon"], geometrie.RAYON_APPROX)
+    return {"type": "Feature", "properties": {"genre": "approx"}, "geometry": {"type": "Polygon", "coordinates": [anneau + anneau[:1]]}}
+
+
 def relever(lieux, positions, emprise, source, statiques=None, fuseaux=FUSEAUX):
-    """{ext_key: relevé} pour chaque lieu (dict + "pays") dont la zone est dans l'emprise de collecte ; {} si rien n'a été reçu."""
+    """{ext_key: relevé} pour chaque lieu (dict + "pays") dont la zone est dans l'emprise de collecte et à portée d'un récepteur
+    (un navire reçu à moins de PORTEE) ; {} si rien n'a été reçu. Sans cette portée constatée, un flux muet sur une île sans
+    récepteur donnerait un faux « mouillage vide »."""
     if not positions:
         return {}
     statiques = statiques or {}
     navires = par_navire(positions)
+    recus = [(p["lon"], p["lat"]) for p in positions]
     heures = [p["t"] for p in positions if p["t"]]
     fin = max(heures) if heures else datetime.now(timezone.utc)
     fenetre = round((fin - min(heures)).total_seconds() / 60) if heures else None
     releves = {}
     for lieu in lieux:
-        forme = geometrie.feature(lieu)
+        forme = secteur(lieu)
         if not forme or not se_recouvrent(forme, emprise):
             continue
+        centre = (lieu["lon"], lieu["lat"])
+        if not any(metres(centre, r) <= PORTEE for r in recus):
+            continue  # dans l'emprise demandée, mais aucun récepteur ne porte jusque-là : pas de relevé plutôt qu'un faux zéro
         points = releve_zone(forme, navires, statiques)
         releves[lieu["ext_key"]] = {"releve": fin.strftime("%Y-%m-%dT%H:%MZ"), "fenetre_min": fenetre, "source": source,
                                     "fuseau": fuseaux.get(lieu.get("pays"), "UTC"), "zone": forme["properties"]["genre"],
@@ -235,7 +252,8 @@ def collecter_aisstream(cle, minutes, emprise, sortie):
     async def ecouter():
         n = 0
         with open(sortie, "w", encoding="utf-8") as f:
-            async with websockets.connect("wss://stream.aisstream.io/v0/stream") as ws:
+            # le serveur met parfois près de 30 s à accepter la connexion : bien plus que les 10 s par défaut
+            async with websockets.connect("wss://stream.aisstream.io/v0/stream", open_timeout=90) as ws:
                 await ws.send(json.dumps(abonnement))
                 fin = asyncio.get_event_loop().time() + minutes * 60
                 while asyncio.get_event_loop().time() < fin:
@@ -251,18 +269,27 @@ def collecter_aisstream(cle, minutes, emprise, sortie):
     return asyncio.run(ecouter())
 
 
+def cle_aisstream():
+    """La clé aisstream.io : variable AISSTREAM_CLE, sinon la ligne AISSTREAM_CLE=… de .env (hors Git), comme videos.py."""
+    if os.environ.get("AISSTREAM_CLE"):
+        return os.environ["AISSTREAM_CLE"]
+    env = RACINE / ".env"
+    for ligne in env.read_text(encoding="utf-8").splitlines() if env.exists() else []:
+        if ligne.startswith("AISSTREAM_CLE=") and ligne.split("=", 1)[1].strip():
+            return ligne.split("=", 1)[1].strip().strip('"')
+    sys.exit("Clé absente : ajoutez la ligne AISSTREAM_CLE=… au fichier .env (clé gratuite sur aisstream.io)")
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("positions", nargs="?", help="fichier NDJSON de positions AIS (aisstream.io, AIS-catcher ou normalisé)")
-    a.add_argument("--aisstream", type=int, metavar="MINUTES", help="collecter d'abord sur aisstream.io (clé dans AISSTREAM_CLE)")
+    a.add_argument("--aisstream", type=int, nargs="?", const=30, metavar="MINUTES", help="collecter d'abord sur aisstream.io, 30 min par défaut (clé dans AISSTREAM_CLE)")
     a.add_argument("--emprise", help="OUEST,SUD,EST,NORD couverts par le collecteur ; défaut : zone pilote (aisstream) ou étendue des positions")
     a.add_argument("--source", help="libellé du collecteur, gardé dans chaque relevé (défaut : aisstream.io ou nom du fichier)")
     args = a.parse_args()
     emprise = tuple(float(x) for x in args.emprise.split(",")) if args.emprise else None
     if args.aisstream:
-        cle = os.environ.get("AISSTREAM_CLE")
-        if not cle:
-            sys.exit("AISSTREAM_CLE manquante (clé gratuite sur aisstream.io)")
+        cle = cle_aisstream()
         SORTIE.mkdir(parents=True, exist_ok=True)
         brut = SORTIE / "_positions.ndjson"
         emprise = emprise or PILOTE

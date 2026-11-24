@@ -11,7 +11,7 @@ import frequentation_ais as fa  # noqa: E402
 CARRE = [[-60.894, 14.430], [-60.884, 14.430], [-60.884, 14.440], [-60.894, 14.440]]
 ZONE = {"ext_key": "k/zone", "nom": "Zone", "lat": 14.435, "lon": -60.889, "zone": [CARRE], "pays": "MQ"}
 REPERE = {"ext_key": "k/repere", "nom": "Repère", "lat": 14.60, "lon": -61.00, "nature_repere": "repere", "pays": "MQ"}
-SANS_FORME = {"ext_key": "k/point", "nom": "Point", "lat": 14.70, "lon": -61.10, "nature_repere": "mouillage", "pays": "MQ"}
+SIMPLE_POINT = {"ext_key": "k/point", "nom": "Point", "lat": 14.500, "lon": -60.950, "pays": "MQ"}  # ni zone ni repère : secteur de 250 m
 LOIN = {"ext_key": "k/loin", "nom": "Loin", "lat": 17.0, "lon": -61.8, "zone": [[[-61.81, 16.99], [-61.79, 16.99], [-61.79, 17.01], [-61.81, 17.01]]], "pays": "AG"}
 EMPRISE = (-61.5, 14.0, -60.5, 15.0)
 
@@ -100,14 +100,17 @@ class Releve(unittest.TestCase):
     STATIQUES = {1: {"type": 36, "longueur": 13}, 3: {"type": 70, "longueur": 140}}  # le 2 n'a pas émis ses données statiques
 
     def test_releves(self):
-        r = fa.relever([ZONE, REPERE, SANS_FORME, LOIN], self.POSITIONS, EMPRISE, "test", self.STATIQUES)
-        self.assertEqual(set(r), {"k/zone", "k/repere"})  # hors emprise et sans polygone : pas de relevé
+        r = fa.relever([ZONE, REPERE, SIMPLE_POINT, LOIN], self.POSITIONS, EMPRISE, "test", self.STATIQUES)
+        self.assertEqual(set(r), {"k/zone", "k/repere", "k/point"})  # hors emprise : pas de relevé
         z = r["k/zone"]
         self.assertEqual(z["navires"], 2)
         # un point par navire, le dernier reçu ; type et taille joints par MMSI, absents quand rien n'a été reçu
         self.assertEqual(z["positions"], [[-60.8891, 14.4351, "voilier", "moyen"], [-60.886, 14.437, None, None]])
         self.assertEqual((z["releve"], z["fenetre_min"], z["source"], z["fuseau"], z["zone"]), ("2026-11-24T14:00Z", 20, "test", "America/Martinique", "zone"))
         self.assertEqual((r["k/repere"]["navires"], r["k/repere"]["zone"], r["k/repere"]["positions"]), (0, "approx", []))
+        # un simple point reçoit le même secteur de 250 m : le navire 4, à l'ancre dessus, compte
+        self.assertEqual((r["k/point"]["navires"], r["k/point"]["zone"], r["k/point"]["positions"]), (1, "approx", [[-60.95, 14.5, None, None]]))
+        self.assertIsNone(fa.secteur({"ext_key": "k/nul", "nom": "Sans coordonnées", "lat": None, "lon": None}))
 
     def test_rien_de_personnel(self):
         texte = json.dumps(fa.relever([ZONE], self.POSITIONS, EMPRISE, "test", self.STATIQUES))
@@ -124,6 +127,14 @@ class Releve(unittest.TestCase):
         positions, statiques = fa.lire(f.name)
         self.assertEqual(len(positions), 1)
         self.assertEqual(statiques, {1: {"type": 36, "longueur": 13}, 2: {"type": 37, "longueur": 9}})
+
+    def test_zone_hors_portee(self):
+        # Antigua est dans l'emprise demandée, mais rien n'a été reçu à moins de 30 km : pas de relevé, surtout pas « 0 navire »
+        large = (-62.5, 14.0, -60.5, 17.5)
+        r = fa.relever([ZONE, LOIN], self.POSITIONS, large, "test")
+        self.assertEqual(set(r), {"k/zone"})
+        proche = self.POSITIONS + [fa.normaliser(pos(9, -61.9, 17.1, 8.0))]  # un navire en route à ~15 km d'Antigua : couverture constatée
+        self.assertEqual(fa.relever([LOIN], proche, large, "test")["k/loin"]["navires"], 0)
 
     def test_flux_muet(self):
         self.assertEqual(fa.relever([ZONE], [], EMPRISE, "test"), {})
