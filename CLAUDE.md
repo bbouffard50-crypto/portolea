@@ -34,7 +34,7 @@ Chaque donnée porte sa provenance et sa licence en interne (non affichée sur l
 ## 6. Sources de données — règles légales (non négociables)
 - Priorité aux sources ouvertes : OpenStreetMap/OpenSeaMap (ODbL, attribution + partage à l'identique), EMODnet Bathymetry (libre), données publiques (data.gouv.fr, DATAtourisme, services hydrographiques), Wikidata (CC0), Wikipédia (CC BY-SA, attribution), GeoNames (CC BY 4.0), météo marine via API (vérifier que la licence autorise l'usage commercial/publicitaire).
 - Connaissance terrain du fondateur (20 ans de navigation aux Antilles) : source propre, licence Nootic.
-- Ne pas aspirer le contenu de Navily ni d'autres guides concurrents (avis, photos, descriptions) : protégé par leurs CGU, le droit d'auteur et le droit des bases de données. S'en inspirer pour la structure et l'UX uniquement.
+- Avis des communautés concurrentes (Navily et autres) : collecte **unique, au lancement** (D028, décision du fondateur, qui accepte le risque CGU / droit d'auteur / droit des bases de données), pour en extraire des valeurs de critères du Nootik score. On ne conserve ni texte, ni photo, ni pseudo ; rien de ces sources ne s'affiche (notes par critère seulement). Après le lancement, plus aucune collecte : les notes évoluent avec les avis des membres. Descriptions et photos des concurrents restent exclues ; s'en inspirer pour la structure et l'UX uniquement.
 - Avant tout scraping d'un site : lire robots.txt et CGU, limiter le débit, identifier le bot, ne collecter que des faits (nom, coordonnées, équipements), jamais les textes/photos. En cas de doute → écarter la source.
 - Contenu rédactionnel : généré à partir de faits structurés + sources ouvertes, reformulé et enrichi, jamais copié ni paraphrasé de près. Contrôle anti-plagiat (similarité) avant publication. Relecture humaine par échantillon.
 - Photos : uniquement licences libres (avec attribution) ou envoyées par les utilisateurs avec cession de licence dans les CGU.
@@ -43,7 +43,7 @@ Chaque donnée porte sa provenance et sa licence en interne (non affichée sur l
 Avis, notes, photos, ajout/correction de lieux. Anti-spam (rate limit, captcha open source type Turnstile/hCaptcha ou équivalent), modération assistée (règles + petit modèle), signalement, RGPD (consentement, suppression, mentions légales), conformité DSA (notice & action). Pas de données personnelles inutiles.
 
 ## 8. Sécurité de navigation
-Avertissement visible : informations indicatives, non destinées à la navigation officielle ; profondeurs et météo sans garantie ; toujours consulter cartes officielles et bulletins officiels. Afficher date de dernière mise à jour des données. Les coordonnées sont des repères, pas des points d'approche.
+Avertissement visible : informations indicatives, non destinées à la navigation officielle ; profondeurs et météo sans garantie ; toujours consulter cartes officielles et bulletins officiels. Date de dernière mise à jour des données : en base et sur la page Crédits uniquement, jamais sur les fiches (décision du fondateur, 24/11/2026). Les coordonnées sont des repères, pas des points d'approche.
 
 ## 9. Monétisation
 - Publicité : emplacements propres, légers, non intrusifs, chargés en différé (performance/Core Web Vitals prioritaires).
@@ -63,3 +63,4 @@ Zone pilote : **Antilles / Caraïbes** (de Miami au Venezuela, Guadeloupe et Gre
 - `data/raw/caraibes/guides/*.md` : guides détaillés par zone (fonds, abri, tarifs, services, réglementation), vérifiés au 20/11/2026.
 - `data/raw/caraibes/guides/martinique-1-ports-mouillages.md` : guide Martinique (sans coordonnées ; placées via OSM dans `georef-martinique.csv`).
 - `data/raw/caraibes/_provenance/provenance.csv` : source de chaque coordonnée (usage interne + page Crédits uniquement).
+- `data/raw/avis/` (hors Git) : valeurs de critères extraites des avis collectés au lancement (D028, `docs/EVALUATION.md` §9), jamais les textes.

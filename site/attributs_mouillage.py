@@ -16,40 +16,23 @@ import csv
 import re
 from pathlib import Path
 
+import evaluation  # noqa: E402
+import referentiel  # noqa: E402
+
 ICI = Path(__file__).resolve().parent
 CORRECTIONS = ICI.parent / "data/review/attributs-mouillages.csv"
 WEB = ICI.parent / "data/review/attributs-web.csv"  # lieu, champ, valeur, source, url, date, relu
 
 # (clé, libellé du formulaire, valeurs permises ; None = texte libre)
-CHAMPS = [
-    ("amarrage", "Amarrage (ancre, bouee, quai, aussiere ; « ? » après un mode à confirmer)", None),
-    ("nuit", "Nuit", ("oui", "non", "?")),
-    ("houle", "Houle", ("abrite", "variable", "rouleur")),
-    ("houle_de", "Houle venant de (N, NE, E, SE, S, SO, O, NO)", None),
-    ("abri_de", "Secteurs abrités (N, NE, E, SE, S, SO, O, NO)", None),
-    ("fond", "Fond (sable, herbier, vase, corail, roche, gravier)", None),
-    ("profondeur", "Profondeur (m, ex. 3–8)", None),
-    ("tirant_max", "Tirant d'eau max (m)", None),
-    ("longueur_max", "Longueur max (m)", None),
-    ("multicoque", "Catamaran", ("oui", "non", "?")),
-    ("prix", "Prix", ("gratuit", "payant")),
-    ("prix_detail", "Détail du prix", None),
-    ("securite", "Sécurité", ("sur", "vigilance", "risque")),
-    ("securite_note", "Note sécurité", None),
-    ("ambiance", "Ambiance", ("calme", "anime", "bruyant")),
-    ("ambiance_note", "Note ambiance", None),
-    ("affluence", "Affluence", ("faible", "moyenne", "forte")),
-    ("affluence_periode", "Période de forte affluence", None),
-    ("annexe", "Ponton d'annexe", ("oui", "non", "?")),
-    ("reglemente", "Zone réglementée", ("oui", "non")),
-    ("reglemente_detail", "Restriction (texte)", None),
-    ("acces", "Accès", ("facile", "delicat", "?")),
-    ("plage", "Plage accessible en annexe", ("oui", "non", "?")),
-    ("activites", "Activités (plongee, snorkeling, plage, randonnee, glisse, peche, observation, visite)", None),
-]
+# Anciens champs (D016 à D028), encore écrits par les guides lus ici et par etl/completer_web.py ; convertis par referentiel.depuis_ancien.
+ANCIENS_CHAMPS = ("amarrage", "nuit", "houle", "houle_de", "abri_de", "fond", "profondeur", "tirant_max", "longueur_max", "maree",
+                  "prix", "prix_detail", "securite", "securite_note", "ambiance", "ambiance_note", "affluence", "affluence_periode",
+                  "annexe", "reglemente", "reglemente_detail", "acces", "plage", "activites", "statut", "tenue", "arrivee_nuit",
+                  "nuisances", "eau", "fonds_marins", "paysage")
+CHAMPS = referentiel.champs()  # D029 : faits, critères, nuit forcée, services « Autour »
 MODES = {"ancre": "Ancre", "bouee": "Bouée", "quai": "Quai", "aussiere": "Aussière à terre"}
 FONDS = {"sable": r"sable", "herbier": r"herbier", "vase": r"vas(e|eux)", "corail": r"corail|coraux|coralli",
-         "roche": r"roche|rocheu", "gravier": r"gravier|galet"}
+         "roche": r"roche|rocheu", "gravier": r"gravier", "galets": r"galets?", "dalle": r"dalles?|platier|plaque rocheuse"}
 DIRECTIONS = [("NO", r"nord[- ]ouest|\bNO\b|\bNW\b"), ("NE", r"nord[- ]est|\bNE\b"), ("SO", r"sud[- ]ouest|\bSO\b|\bSW\b"),
               ("SE", r"sud[- ]est|\bSE\b"), ("N", r"nord|\bN\b"), ("S", r"sud|\bS\b"), ("O", r"ouest|\bO\b|\bW\b"),
               ("E", r"\best\b|\bE\b|atlantique")]
@@ -109,6 +92,39 @@ ACTIVITES = {  # clés du catalogue de l'admin (etl/corrections.py) ; cherchées
     "visite": r"musée|distillerie|\bforts?\b|batterie|habitation|histori|visites?\b|cathédrale|église|ruines?|phare|carnaval",
     "excursion": r"excursions?|sorties? en mer|catamaran de (jour|croisière)|tour de l['’]île|journée en mer|navette (vers|pour) l",
 }
+# D028 : mots déclencheurs des sept critères du Nootik score (texte d'amarrage pour statut, tenue, arrivée ; tout le passage sinon)
+STATUT_INTERDIT = re.compile(r"mouillage (?:y est |est |strictement |totalement )?interdit|interdiction de mouiller|interdit de mouiller|"
+                             r"ancrage interdit|défense de mouiller|mouillage et pêche interdits", re.I)
+STATUT_PARTIEL = re.compile(r"\bhors\b|\bsauf\b|en dehors|partiel|une partie|certaines zones|dans (le|la|les) (périmètre|zone|partie|réserve)|"
+                            r"autoris|à moins de|à plus de|au[- ]delà|dans un rayon|côté|devant (le|la|les)", re.I)
+STATUT_BOUEES = re.compile(r"bou[ée]es? obligatoires?|ancre interdite|mouillage sur ancre interdit|\bZMEL\b|\bZMO\b|"
+                           r"(uniquement|seulement|exclusivement) sur bou[ée]e", re.I)
+PROJET = re.compile(r"projet|à venir|prévue?s?|futur|devrait|en 20\d\d", re.I)
+TENUE_BONNE = re.compile(r"(très |excellente |bonne )tenue|tient bien|tenue (sûre|excellente|parfaite)|bon crochage", re.I)
+TENUE_MEDIOCRE = re.compile(r"mauvaise tenue|tenue (médiocre|aléatoire|douteuse|incertaine|difficile|délicate|mauvaise)|dérap|ne tient pas|"
+                            r"ancre (chasse|crochète mal)", re.I)
+TENUE_MOYENNE = re.compile(r"tenue (moyenne|correcte|variable|inégale)", re.I)
+ARRIVEE_NON = re.compile(r"(arriv[ée]e?|approche|entrée|entrer|arriver|accès) (?:\w+ ){0,3}de nuit (?:est |reste )?(déconseill|impossible|à éviter|interdit|dangereu|"
+                         r"à proscrire)|(ne pas|jamais|éviter d['’]|pas d['’]) ?(arriver|entrer|approcher|arrivée|approche|entrée) (?:\w+ ){0,2}de nuit|"
+                         r"(approche|entrée|arrivée|arriver|entrer) (?:\w+ ){0,2}(uniquement|seulement|impérativement|obligatoirement) de jour|"
+                         r"à (faire|négocier|prendre) de jour", re.I)
+ARRIVEE_OUI = re.compile(r"(arrivée|approche|entrée|accès) de nuit (possible|facile|aisée|sans (problème|difficulté))|balisée? (de nuit|lumineu)|"
+                         r"feux d['’](entrée|alignement)|(possible|accessible|praticable) de nuit", re.I)
+NUISANCES_POLLUTION = re.compile(r"pollu|hydrocarbures?|eaux usées|déchets|ordures|décharge|nappe", re.I)
+NUISANCES_ODEURS = re.compile(r"odeurs?|station d['’]épuration|sargasses|nauséabond", re.I)
+EAU_CLAIRE = re.compile(r"eaux? (claires?|limpides?|cristallines?|turquoises?|transparentes?)|visibilité (de |d['’]environ |dépassant )?\d", re.I)
+EAU_TROUBLE = re.compile(r"eaux? (troubles?|sales?|turbides?|vertes?|peu claires?|chargées?|boueuses?)|visibilité (faible|réduite|médiocre|nulle|limitée)|"
+                         r"peu de visibilité", re.I)
+FONDS_REMARQUABLES = re.compile(r"(snorkeling|fonds|plongée|PMT|récifs?|coraux|corail) (?:\w+ ){0,2}(magnifiques?|superbes?|exceptionnels?|remarquables?|"
+                                r"sensationnels?|splendides?|extraordinaires?|réputés?)|(magnifiques?|superbes?|splendides?|beaux|très beaux|plus beaux) "
+                                r"(fonds|récifs?|coraux|jardins? de corail)|réserve cousteau|jardin de corail|récif (préservé|vivant)|tombant", re.I)
+FONDS_PAUVRES = re.compile(r"peu de poissons|fonds (pauvres?|morts?|sans intérêt|dégradés?|abîmés?)|rien à voir sous l['’]eau|corail (mort|blanchi)|"
+                           r"pas grand[- ]chose à voir", re.I)
+PAYSAGE_EXCEPTIONNEL = re.compile(r"magnifique|splendide|exceptionnel|spectaculaire|grandiose|carte postale|paradis|sublime|à couper le souffle|"
+                                  r"un des plus beaux|parmi les plus beaux|superbe (baie|anse|site|cadre|paysage|plage)", re.I)
+PAYSAGE_BEAU = re.compile(r"\bjolie?s?\b|\bbeaux?\b|\bbelles?\b|charmant|pittoresque|cadre agréable|\bsauvage|verdoyant|cocotiers", re.I)
+MAREE_NON = re.compile(r"pas de marée|sans marée|marées? (négligeable|faible|insignifiante)|marnage (faible|négligeable)|peu de marée", re.I)
+MAREE_OUI = re.compile(r"\bmar[ée]es?\b|marnage|courants? de marée|basse mer|pleine mer|à marée (basse|haute)", re.I)
 ORDRE = {"oui": 2, "non": 2, "?": 1, "": 0}
 
 
@@ -143,8 +159,8 @@ def _mode(phrase, cle):
     return "?" if DOUTE.search(phrase) else "oui"
 
 
-def automatique(passage):
-    """{champ : valeur} d'après le passage des guides ; un champ inconnu est absent."""
+def lecture_guides(passage):
+    """{ancien champ : valeur} d'après le passage des guides (D016 à D028) ; un champ inconnu est absent."""
     if not passage:
         return {}
     amarrage = colonne_amarrage(passage)
@@ -229,6 +245,69 @@ def automatique(passage):
     activites = [k for k, motif in ACTIVITES.items() if re.search(motif, tout, re.I)]
     if activites:
         res["activites"] = ";".join(activites)
+    res.update(criteres_score(texte, tout, res))
+    return res
+
+
+def criteres_score(texte, tout, res):
+    """D028 : statut, tenue, arrivée de nuit (texte d'amarrage) ; nuisances, eau, fonds marins, paysage (tout le passage)."""
+    o = {}
+    interdit = [p for p in phrases(texte) if STATUT_INTERDIT.search(p)]
+    if interdit and not any(STATUT_PARTIEL.search(p) for p in interdit):
+        o["statut"] = "interdit"
+    elif any(STATUT_BOUEES.search(p) and not PROJET.search(p) for p in phrases(texte)):  # un projet de ZMEL n'oblige à rien
+        o["statut"] = "bouees"
+    elif interdit or res.get("reglemente") == "oui":
+        o["statut"] = "restreint"
+    if TENUE_MEDIOCRE.search(texte):
+        o["tenue"] = "mediocre"
+    elif TENUE_BONNE.search(texte):
+        o["tenue"] = "bonne"
+    elif TENUE_MOYENNE.search(texte):
+        o["tenue"] = "moyenne"
+    if MAREE_NON.search(texte):
+        o["maree"] = "non"
+    elif MAREE_OUI.search(texte):
+        o["maree"] = "oui"
+    if ARRIVEE_NON.search(texte):
+        o["arrivee_nuit"] = "deconseillee"
+    elif ARRIVEE_OUI.search(texte):
+        o["arrivee_nuit"] = "possible"
+    if NUISANCES_POLLUTION.search(tout):
+        o["nuisances"] = "pollution"
+    elif NUISANCES_ODEURS.search(tout):
+        o["nuisances"] = "odeurs"
+    if EAU_TROUBLE.search(tout):
+        o["eau"] = "trouble"
+    elif EAU_CLAIRE.search(tout):
+        o["eau"] = "claire"
+    if FONDS_PAUVRES.search(tout):
+        o["fonds_marins"] = "pauvre"
+    elif FONDS_REMARQUABLES.search(tout):
+        o["fonds_marins"] = "remarquable"
+    elif any(a in _liste(res.get("activites", "")) for a in ("snorkeling", "plongee")):
+        o["fonds_marins"] = "correct"
+    sans_fonds = FONDS_REMARQUABLES.sub("", tout)
+    if PAYSAGE_EXCEPTIONNEL.search(sans_fonds):
+        o["paysage"] = "exceptionnel"
+    elif PAYSAGE_BEAU.search(sans_fonds):
+        o["paysage"] = "beau"
+    return o
+
+
+def automatique(passage):
+    """{champ du référentiel : valeur} d'après le passage des guides (D029) : anciens critères convertis, puis faits nouveaux
+    (vent irrégulier, abri cyclonique, roulis des sillages, capacité, services « Autour »)."""
+    if not passage:
+        return {}
+    res = referentiel.depuis_ancien(lecture_guides(passage))
+    amarrage = nettoyer(colonne_amarrage(passage))
+    tout = " ".join(nettoyer(t) for _, t in passage["colonnes"] if t)
+    nouveaux = referentiel.faits_du_texte(amarrage, tout)
+    if nouveaux.pop("_sillages", None) and "roulis" not in res:
+        res["roulis"] = "certaines"
+    for k, v in nouveaux.items():
+        res.setdefault(k, v)
     return res
 
 
@@ -241,6 +320,9 @@ def corrections(chemin=CORRECTIONS):
                 for r in csv.DictReader(f)}
 
 
+NOUVEAUX = {c for c, _, _ in CHAMPS}
+
+
 def web(chemin=WEB):
     """{lieu : {champ : valeur}} des faits relevés sur le web (etl/completer_web.py) ; une ligne « relu = non » est écartée."""
     if not chemin.exists():
@@ -248,27 +330,35 @@ def web(chemin=WEB):
     res = {}
     with chemin.open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r.get("relu", "").strip() != "non" and r["valeur"].strip() and r["champ"] in {c for c, _, _ in CHAMPS}:
+            if r.get("relu", "").strip() != "non" and r["valeur"].strip() and (r["champ"] in ANCIENS_CHAMPS or r["champ"] in NOUVEAUX):
                 res.setdefault(r["lieu"], {})[r["champ"]] = r["valeur"].strip()
     return res
 
 
-def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None):
-    """{champ : valeur} : guides, complétés (jamais contredits) par le web, puis fiche rédigée (`redige`), puis fondateur ;
-    « - » efface une valeur des sources précédentes. « _web » nomme les champs qui ne tiennent qu'au web : affichés « à confirmer »."""
+def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriques_web=None):
+    """{champ du référentiel : valeur} (D029) : guides, complétés (jamais contredits) par le web, puis fiche rédigée (`redige`,
+    anciens champs), puis fondateur ; « - » efface. « _web » nomme les champs qui ne tiennent qu'au web (affichés « à confirmer »),
+    « _fondateur » ceux que le fondateur a saisis."""
     res = automatique(passage)
-    res["_web"] = set()
-    for k, v in (web() if faits_web is None else faits_web).get(lieu, {}).items():
-        if k not in res:  # le web complète les guides, il ne les contredit pas
+    res["_web"], res["_fondateur"] = set(), set()
+    du_web = referentiel.depuis_ancien((web() if faits_web is None else faits_web).get(lieu, {}))
+    textes = [v for r in ("services", "terre") for v, _ in (web_rubriques() if rubriques_web is None else rubriques_web).get(lieu, {}).get(r, [])]
+    for k, v in referentiel.services_du_web(textes).items():
+        du_web.setdefault(k, v)
+    for k, v in du_web.items():
+        if k not in res and v != "-":  # le web complète les guides, il ne les contredit pas
             res[k] = v
             res["_web"].add(k)
-    for source in (redige or {}, (corrections() if fondateur is None else fondateur).get(lieu, {})):
+    fondateur = (corrections() if fondateur is None else fondateur).get(lieu, {})
+    for source, marque in ((referentiel.depuis_ancien(redige or {}), False), (fondateur, True)):
         for k, v in source.items():
             res["_web"].discard(k)
             if v == "-":
                 res.pop(k, None)
             else:
                 res[k] = v
+                if marque:
+                    res["_fondateur"].add(k)
     return res
 
 
@@ -295,7 +385,7 @@ def web_rubriques(chemin=WEB):
 def rose_secteurs(a):
     """(secteurs abrités, secteurs rouleurs) pour la rose d'abri : abri_de, et houle_de quand la houle y roule."""
     abrites = set(_liste(a.get("abri_de", "")))
-    exposes = set(_liste(a.get("houle_de", ""))) - abrites if a.get("houle") != "abrite" else set()
+    exposes = set(_liste(a.get("houle_de", ""))) - abrites if a.get("roulis") != "calme" else set()
     return abrites, exposes
 
 
@@ -304,7 +394,8 @@ def _liste(valeur):
 
 
 def pictos(a):
-    """[(clé, icône, libellé, valeur affichée, niveau)] ; niveau : bon, moyen, mauvais, info ou inconnu."""
+    """Les faits du mouillage en bref (D029) : [(clé, icône, libellé, valeur affichée, niveau)] ; niveau info ou inconnu.
+    Les critères notés (houle, sûreté, calme, affluence…) sont dans le Nootik score, en étoiles."""
     o = []
     modes = _liste(a.get("amarrage", ""))
     surs = [MODES[m] for m in modes if m in MODES]
@@ -316,13 +407,7 @@ def pictos(a):
     else:
         o.append(("amarrage", "anchor", "Type de mouillage", "Aucun poste confirmé", "inconnu"))
 
-    de = ", ".join(_liste(a.get("houle_de", "")))
-    houle = {"abrite": ("Abrité de la houle", "bon"),
-             "variable": (f"Rouleur par houle de {de}" if de else "Houle possible", "moyen"),
-             "rouleur": (f"Rouleur, exposé {'au ' + de if de else 'à la houle'}", "mauvais")}.get(a.get("houle"))
-    o.append(("houle", "waves", "Houle", *(houle or ("Non renseigné", "inconnu"))))
-
-    fond = ", ".join(_liste(a.get("fond", ""))).capitalize()
+    fond = ", ".join(referentiel.LIBELLE_FAIT.get(("fond", f), f) for f in _liste(a.get("fond", ""))).capitalize()
     prof = f'{a["profondeur"]} m' if a.get("profondeur") else ""
     valeur = " · ".join(x for x in (fond, prof) if x)
     o.append(("fond", "ruler", "Type de fond", valeur or "Non renseigné", "info" if valeur else "inconnu"))
@@ -332,31 +417,29 @@ def pictos(a):
         bateaux.append(f'Tirant d’eau ≤ {a["tirant_max"]} m')
     if a.get("longueur_max"):
         bateaux.append(f'≤ {a["longueur_max"]} m de long')
-    if a.get("multicoque") in ("oui", "non"):
-        bateaux.append("Catamaran possible" if a["multicoque"] == "oui" else "Pas de catamaran")
+    if a.get("maree") in ("oui", "non"):
+        bateaux.append("Marée à prendre en compte" if a["maree"] == "oui" else "Marée négligeable")
     o.append(("bateaux", "sailboat", "Bateaux", " · ".join(bateaux) or "Non renseigné", "info" if bateaux else "inconnu"))
 
-    detail = f' · {a["prix_detail"]}' if a.get("prix_detail") else ""
-    prix = {"gratuit": ("Gratuit" + detail, "bon"), "payant": ("Payant" + detail, "info")}.get(a.get("prix"))
-    o.append(("prix", "coins", "Prix", *(prix or ("Non renseigné", "inconnu"))))
+    capacite = referentiel.LIBELLE_FAIT.get(("capacite", a.get("capacite", "")), "")
+    o.append(("capacite", "users", "Capacité", capacite or "Non renseigné", "info" if capacite else "inconnu"))
 
-    for cle, icone, libelle, valeurs in (
-            ("securite", "shield-check", "Sécurité", {"sur": ("Aucun incident connu", "bon"), "vigilance": ("Vigilance", "moyen"),
-                                                       "risque": ("Incidents signalés", "mauvais")}),
-            ("ambiance", "volume-2", "Ambiance", {"calme": ("Calme", "bon"), "anime": ("Animé", "moyen"),
-                                                  "bruyant": ("Bruyant", "mauvais")}),
-            ("affluence", "users", "Affluence", {"faible": ("Peu de bateaux", "bon"), "moyenne": ("Fréquenté", "moyen"),
-                                                 "forte": ("Souvent plein", "mauvais")})):
-        valeur, niveau = valeurs.get(a.get(cle), ("Non renseigné", "inconnu"))
-        note = a.get(f"{cle}_note") or a.get(f"{cle}_periode")
-        o.append((cle, icone, libelle, f"{valeur} · {note}" if note and niveau != "inconnu" else valeur, niveau))
+    montant, devise = str(a.get("prix_montant", "")), referentiel.LIBELLE_FAIT.get(("prix_devise", a.get("prix_devise", "")), "")
+    if a.get("prix_detail"):
+        prix = a["prix_detail"]
+    elif montant in ("0", "0.0", "0,0"):
+        prix = "Gratuit"
+    elif montant:
+        prix = f"{montant} {devise or '€'} par nuit"
+    else:
+        prix = ""
+    o.append(("prix", "coins", "Prix", prix or "Non renseigné", "info" if prix else "inconnu"))
     return [a_confirmer(p, a) for p in o]
 
 
 # Champs du CSV dont chaque picto est fait.
-CHAMPS_PICTO = {"amarrage": ("amarrage",), "houle": ("houle", "houle_de"), "fond": ("fond", "profondeur"),
-                "bateaux": ("tirant_max", "longueur_max", "multicoque"), "prix": ("prix", "prix_detail"),
-                "securite": ("securite",), "ambiance": ("ambiance",), "affluence": ("affluence",)}
+CHAMPS_PICTO = {"amarrage": ("amarrage",), "fond": ("fond", "profondeur"), "bateaux": ("tirant_max", "longueur_max", "maree"),
+                "capacite": ("capacite",), "prix": ("prix_montant", "prix_devise", "prix_detail")}
 
 
 def a_confirmer(picto, a):
@@ -368,18 +451,28 @@ def a_confirmer(picto, a):
 
 
 def pastilles(a):
-    """[(classe n-badge, icône, texte)] : nuit, zone réglementée, débarquement en annexe."""
+    """[(classe n-badge, icône, texte)] avant la note (D029) : statut, nuit (synthèse), abri cyclonique, clearance."""
     o = []
-    if a.get("nuit") == "non":
-        o.append(("alerte", "sun", "Jour seulement"))
-    elif a.get("nuit") == "oui":
-        o.append(("succes", "moon", "Nuit possible"))
-    if a.get("reglemente") == "oui":
+    statut = a.get("statut")
+    if statut == "interdit":
+        o.append(("danger", "triangle-alert", "Mouillage interdit"))
+    elif statut == "bouees":
+        o.append(("reglement", "shield", "Bouées obligatoires"))
+    elif statut == "restreint":
         o.append(("reglement", "shield", "Zone réglementée"))
-    if a.get("annexe") == "oui":
-        o.append(("succes", "circle-check", "Ponton d’annexe"))
-    elif a.get("annexe") == "non":
-        o.append(("alerte", "triangle-alert", "Débarquement difficile"))
+    nuit = evaluation.nuit(a)
+    if nuit == "agreable":
+        o.append(("succes", "moon", "Nuit agréable"))
+    elif nuit == "calme":
+        o.append(("alerte", "moon", "Nuit par temps calme"))
+    elif nuit == "jour":
+        o.append(("alerte", "sun", "Mouillage de jour"))
+    if a.get("abri_cyclonique") == "oui":
+        o.append(("succes", "wind", "Trou à cyclone"))
+    elif a.get("abri_cyclonique") == "reglemente":
+        o.append(("reglement", "wind", "Abri cyclonique réglementé"))
+    if a.get("clearance") == "oui":
+        o.append(("reglement", "stamp", "Clearance sur place"))
     return o
 
 

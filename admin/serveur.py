@@ -7,11 +7,15 @@ Usage : python3 admin/serveur.py   (ou double-clic sur « Administrer Nootic.com
   « Mettre à jour le site » relance site/build.py, que site/serveur.py sert ensuite sur http://localhost:8000.
   N'écoute que sur cette machine et refuse les requêtes venues d'une autre page (en-têtes Host et Origin).
 """
+import base64
+import copy
 import http.server
 import json
+import math
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -31,12 +35,13 @@ import medias  # noqa: E402
 import page_lieu  # noqa: E402
 import services_port  # noqa: E402
 import services_ports  # noqa: E402
+import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
 PORTS = (8003, *range(8005, 8010))  # 8004 : relecture des mouillages (etl/attributs_mouillages.py)
 SITE = "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
-             "/tableaux.js": (ICI / "tableaux.js", "text/javascript"),
+             "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -60,7 +65,7 @@ def etat():
                    "pub": x["statut_publication"], "url": d["chemins_lieux"].get(x["ext_key"]),
                    "description": x.get("description") or "", "activites": x.get("activites") or [],
                    "nature": x.get("nature_repere") or "", "polygone": x.get("zone") or [],  # « zone » : l'île ou la zone
-                   "ponton": x.get("ponton"),
+                   "reperes": x.get("reperes") or [],
                    "modifie_le": corr["lieux"].get(x["ext_key"], {}).get("modifie_le")} for x in lieux],
         "zones": [{"k": z["ext_key"], "nom": donnees.nom_zone(z), "niveau": z["niveau"], "pays": z["pays"], "parent": z["parent"],
                    "texte": z.get("texte") or "", "activites": z.get("activites") or [], "url": d["chemins"][z["ext_key"]],
@@ -70,6 +75,7 @@ def etat():
         "services": [[cle, libelle, tarif] for cle, libelle, _, tarif in services_port.SERVICES],
         "activites": [[cle, libelle, icone] for cle, (libelle, icone) in corrections.ACTIVITES.items()],
         "site": SITE,
+        "a_rattacher": corr["a_rattacher"],
     }
 
 
@@ -80,6 +86,9 @@ def description_auto(d, lieu):
     pays = imp.PAYS[zone["pays"]]
     ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
     p = fiche_auto.passages().get(lieu["ext_key"])
+    if lieu["type"] == "mouillage" and p:  # D029 : sans description, la fiche affiche à gauche le passage entier
+        p = fiche_auto.reecrit(p, fiche_auto.descriptions().get(lieu["ext_key"]))
+        return attributs_mouillage.nettoyer(attributs_mouillage.colonne_amarrage(p))
     return attributs_mouillage.intro(p, nom) or fiche_auto.resume(nom, fiche_auto.etiquette(lieu), ou, p)
 
 
@@ -140,7 +149,7 @@ def verifier_services(entree):
 
 def preparer_lieu(entree, zones, lieux_src, corr, courants):
     """(clé, valeurs contrôlées, source) ; un champ absent du formulaire (la carte n'a ni description ni activités,
-    les tableaux n'ont ni zone ni ponton) garde sa valeur actuelle."""
+    les tableaux n'ont ni zone ni repères) garde sa valeur actuelle."""
     cle = entree.get("k")
     if not cle:
         cle, source = corrections.nouvelle_cle(), None
@@ -150,7 +159,7 @@ def preparer_lieu(entree, zones, lieux_src, corr, courants):
         source = None
     else:
         raise ValueError("Lieu inconnu.")
-    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites", "zone", "ponton")}, **entree}
+    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites", "zone", "reperes")}, **entree}
     return cle, corrections.verifier_lieu(entree, source, zones), source
 
 
@@ -247,11 +256,11 @@ def media(entree):
 
 FORMAT = "nootic-fiches"
 CHAMPS_FICHE = ("nom", "sous_type", "zone_key", "lat", "lon", "coord_status", "nature_repere", "zone", "note", "statut_publication",
-                "description", "activites", "ponton")
+                "description", "activites", "reperes")
 LIBELLES_CHAMPS = {"nom": "Nom", "sous_type": "Type", "zone_key": "Île ou zone", "lat": "Latitude", "lon": "Longitude",
                    "coord_status": "Position", "note": "Note", "statut_publication": "Publication", "description": "Description",
                    "activites": "Activités", "parent": "Rattachement", "texte": "Texte", "nature_repere": "Nature du repère", "zone": "Zone",
-                   "ponton": "Ponton"}
+                   "reperes": "Repères"}
 
 
 def formulaire(x):
@@ -259,7 +268,7 @@ def formulaire(x):
     return {"nom": x["nom"], "sous_type": x["sous_type"] or "", "zone_key": x["zone_key"], "lat": x["lat"], "lon": x["lon"],
             "coord_status": x["coord_status"], "note": x["note"] or "", "statut_publication": x["statut_publication"],
             "description": x.get("description") or "", "activites": x.get("activites") or [],
-            "nature_repere": x.get("nature_repere") or "", "zone": x.get("zone") or [], "ponton": x.get("ponton")}
+            "nature_repere": x.get("nature_repere") or "", "zone": x.get("zone") or [], "reperes": x.get("reperes") or []}
 
 
 def formulaire_zone(z):
@@ -361,8 +370,15 @@ def exporter(cles=None):
         "services": "Ports : oui, non, ? (à confirmer) ; tarifs : gratuit, payant ; vide = automatique.",
         "bref": {c: list(v) if v else "texte libre" for c, _, v in attributs_mouillage.CHAMPS},
         "videos": "Liens YouTube, trois au plus, publics et intégrables : la liste remplace celle de la fiche. Les photos s'envoient depuis l'admin.",
+        "reperes": {"forme": "Liste de {nom, genre, lon, lat}, autant que voulu ; la liste remplace celle de la fiche.",
+                    "genre": {g: v[0] for g, v in corrections.GENRES_REPERE.items()}, "sans genre": "lu dans le nom (« Ponton… », « Épave… »)"},
+        "a_rattacher": "Tracés importés de Google Earth sans lieu (sans nom, nom inconnu ou ambigu), en lecture seule : "
+                       "à rattacher, à transformer en mouillage ou à écarter dans l'admin (carte, onglet « À rattacher »).",
     }
-    return {"format": FORMAT, "version": 1, "exporte_le": time.strftime("%Y-%m-%d %H:%M"), "aide": aide, "zones": res_zones, "lieux": res_lieux}
+    res = {"format": FORMAT, "version": 1, "exporte_le": time.strftime("%Y-%m-%d %H:%M"), "aide": aide, "zones": res_zones, "lieux": res_lieux}
+    if cles is None:
+        res["a_rattacher"] = corrections.lire()["a_rattacher"]
+    return res
 
 
 def _montrer(v):
@@ -374,12 +390,15 @@ def _montrer(v):
 
 def _ecarts(avant, apres):
     egal = lambda a, b: a == b or (isinstance(a, float) and isinstance(b, float) and abs(a - b) < 1e-7)  # noqa: E731
-    montrer = lambda c, v: f"{len(v)} polygone(s), {sum(len(a) for a in v)} sommets" if c == "zone" else _montrer(v)  # noqa: E731
+    montrer = lambda c, v: (f"{len(v)} polygone(s), {sum(len(a) for a in v)} sommets" if c == "zone"  # noqa: E731
+                            else _montrer([r["nom"] for r in v]) if c == "reperes" else _montrer(v))
     return [f"{LIBELLES_CHAMPS[c]} : {montrer(c, avant[c])} → {montrer(c, apres[c])}" for c in apres if not egal(avant[c], apres[c])]
 
 
 def importer(entree):
     """Aperçu des changements d'un fichier exporté puis modifié ; avec « appliquer », leur écriture. Une fiche fausse bloque tout."""
+    if entree.get("kml"):
+        return importer_kml(entree)
     try:
         fichier = json.loads(entree.get("contenu") or "")
     except ValueError:
@@ -489,6 +508,96 @@ def importer(entree):
     return {**res, "etat": etat(), "tableau": tableau()}
 
 
+# ---- Tracés de Google Earth (D026) : import d'un KML ou KMZ, tracés à rattacher ----
+
+def importer_kml(entree):
+    """Un .kml ou .kmz exporté de Google Earth : aperçu (zones et repères par lieu, tracés à rattacher), puis, avec
+    « appliquer », écriture par etl/zones_mouillages.py (mêmes règles que la ligne de commande)."""
+    nom = Path(entree.get("fichier") or "trace.kml").name
+    suffixe = Path(nom).suffix.lower()
+    if suffixe not in (".kml", ".kmz"):
+        raise ValueError("Un fichier .kml ou .kmz exporté de Google Earth (Fichier › Exporter en fichier KML).")
+    with tempfile.TemporaryDirectory() as dossier:
+        chemin = Path(dossier) / f"trace{suffixe}"
+        chemin.write_bytes(base64.b64decode(entree["kml"].split(",", 1)[-1]))
+        try:
+            geojson = zones_mouillages.lire(chemin)
+        except Exception as err:  # noqa: BLE001 : XML abîmé, KMZ sans KML… : le message suffit
+            raise ValueError(f"Fichier Google Earth illisible : {err!r}") from None
+    zones_src, lieux_src = sources()
+    courants = {x["ext_key"]: x for x in imp.load()[1]}
+    corr = corrections.lire()
+    par_lieu, a_rattacher = zones_mouillages.planifier(geojson, corr, courants, zones_mouillages.lire_noms(), fichier=nom)
+    changements = []
+    for cle, trace in par_lieu.items():
+        x, details = courants[cle], []
+        if trace["zone"] and corrections._zone(trace["zone"]) != (x.get("zone") or []):
+            details.append(f"Zone : {len(x.get('zone') or [])} → {len(trace['zone'])} polygone(s)")
+        if trace["reperes"] and corrections._reperes(trace["reperes"]) != (x.get("reperes") or []):
+            details.append(f"Repères : {_montrer([r['nom'] for r in x.get('reperes') or []])} → {_montrer([r['nom'] for r in trace['reperes']])}")
+        if details:
+            changements.append({"genre": "lieu", "action": "modifier", "cle": cle, "nom": x["nom"], "details": details})
+    erreurs = []
+    try:  # mêmes contrôles qu'à l'écriture, sur une copie
+        zones_mouillages.appliquer(par_lieu, a_rattacher, copy.deepcopy(corr), courants, lieux_src, zones_src)
+    except ValueError as err:
+        erreurs.append(str(err))
+    res = {"changements": changements, "erreurs": erreurs,
+           "a_rattacher": [{"nom": t["nom"] or "sans nom", "raison": t["raison"], "genre": t["geometrie"]["type"]} for t in a_rattacher]}
+    if not entree.get("appliquer"):
+        return res
+    if erreurs:
+        raise ValueError(erreurs[0])
+    zones_mouillages.appliquer(par_lieu, a_rattacher, corr, courants, lieux_src, zones_src)
+    corrections.ecrire(corr)
+    return {**res, "etat": etat(), "tableau": tableau()}
+
+
+def trace(entree):
+    """Un tracé à rattacher : « rattacher » à un lieu (polygone de sa zone, ou repère), « creer » un mouillage en brouillon
+    autour de lui, ou « ignorer » ; un tracé rattaché le reste quand le même fichier est réimporté."""
+    corr = corrections.lire()
+    t = next((t for t in corr["a_rattacher"] if t["id"] == entree.get("id")), None)
+    if not t:
+        raise ValueError("Tracé inconnu : déjà traité ?")
+    geom, action, cle = t["geometrie"], entree.get("action"), None
+    if action == "ignorer":
+        corr["traces_ignorees"].append(t["id"])
+    elif action in ("rattacher", "creer"):
+        zones_src, lieux_src = sources()
+        courants = {x["ext_key"]: x for x in imp.load()[1]}
+        if action == "rattacher":
+            x = courants.get(entree.get("cle"))
+            if not x:
+                raise ValueError("Lieu inconnu.")
+            nouvelle = {"k": x["ext_key"], **{k: x.get(k) for k in corrections.CHAMPS_LIEU}}
+        else:
+            nom = " ".join((entree.get("nom") or "").split())
+            if not nom:
+                raise ValueError("Donnez un nom au nouveau mouillage.")
+            lat, lon = corrections.centroide([geom["coordinates"]]) if geom["type"] == "Polygon" else geom["coordinates"][::-1]
+            c = math.cos(math.radians(lat))
+            proche = min((x for x in courants.values() if x["lat"] is not None),
+                         key=lambda x: (x["lat"] - lat) ** 2 + ((x["lon"] - lon) * c) ** 2)
+            nouvelle = {"k": None, "nom": nom, "sous_type": "Point de mouillage publié", "zone_key": proche["zone_key"], "lat": lat,
+                        "lon": lon, "coord_status": "ok", "statut_publication": "brouillon", "nature_repere": "mouillage",
+                        "note": f"Tracé Google Earth ({t['fichier']})"}
+        if geom["type"] == "Polygon":
+            nouvelle["zone"] = (nouvelle.get("zone") or []) + [geom["coordinates"]]
+        else:
+            sans_nom = zones_mouillages.SANS_NOM.search(zones_mouillages._norm(t["nom"]))
+            nouvelle["reperes"] = (nouvelle.get("reperes") or []) + [{"nom": "" if sans_nom else t["nom"], "genre": corrections.genre_repere(t["nom"]),
+                                                                     "lon": geom["coordinates"][0], "lat": geom["coordinates"][1]}]
+        cle, valeurs, source = preparer_lieu(nouvelle, zones_src, lieux_src, corr, courants)
+        corrections.poser(corr, "lieux", cle, valeurs, source)
+        corr["rattachements"][t["id"]] = cle
+    else:
+        raise ValueError("Action inconnue.")
+    corr["a_rattacher"] = [u for u in corr["a_rattacher"] if u["id"] != t["id"]]
+    corrections.ecrire(corr)
+    return {"k": cle, "etat": etat(), "tableau": tableau()}
+
+
 def construire():
     debut = time.time()
     r = subprocess.run([sys.executable, str(RACINE / "site/build.py")], cwd=RACINE, capture_output=True, text=True, timeout=900)
@@ -547,7 +656,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if not (self.hote_connu() and origine_ok and self.headers.get("Content-Type", "").startswith("application/json")):
             return self.repondre(403, {"erreur": "Refusé"})
         actions = {"/api/lieu": enregistrer_lieu, "/api/zone": enregistrer_zone, "/api/construire": lambda _: construire(),
-                   "/api/lignes": enregistrer_lignes, "/api/media": media, "/api/import": importer,
+                   "/api/lignes": enregistrer_lignes, "/api/media": media, "/api/import": importer, "/api/trace": trace,
                    "/api/export": lambda e: exporter(set(e["cles"])),  # la liste affichée ; GET /api/export : tout
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": lambda e: {"relus": attributs_mouillages.enregistrer({e.get("k"): e.get("valeurs") or {}})}}

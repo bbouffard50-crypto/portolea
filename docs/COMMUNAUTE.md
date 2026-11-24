@@ -11,7 +11,7 @@
 |---|---|---|
 | **Suggérer un lieu** (mouillage, port, spot de plongée, point utile) | clic sur la carte → formulaire court | après validation d'un modérateur |
 | **Suggérer une modification** (position, fond, abri, services, tarif, fermeture) | bouton « Proposer une modification » sur la fiche | après validation ; la fiche n'est jamais modifiée directement |
-| **Donner un avis** (note 1–5, texte, date de visite, conditions de vent) | fiche spot | immédiate, filtre automatique ; premières contributions d'un compte relues avant publication |
+| **Donner un avis** (note 1–5, texte, date de visite, conditions de vent, six curseurs à trois positions : tenue, houle, calme, affluence, débarquement, fonds marins, qui alimentent le Nootik score, D028) | fiche spot | immédiate, filtre automatique ; premières contributions d'un compte relues avant publication |
 | **Commenter** (question, info du jour, réponse à un avis) | fiche spot | comme les avis |
 | **Ajouter une photo** | fiche spot, avis, itinéraire | après validation |
 | **Signaler** un contenu (faux, dangereux, illégal) | tout contenu | traité dans l'admin (obligation DSA) |

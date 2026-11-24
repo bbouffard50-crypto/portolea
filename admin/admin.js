@@ -375,7 +375,7 @@ function fermer() {
 
 function onglet(nom) {
   ongletActif = nom;
-  for (const n of ['lieux', 'zones']) {
+  for (const n of ['lieux', 'zones', 'traces']) {
     $(`onglet-${n}`).setAttribute('aria-selected', String(n === nom));
     $(`vue-${n}`).hidden = n !== nom;
   }

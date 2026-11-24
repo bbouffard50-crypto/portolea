@@ -21,103 +21,130 @@ def passage(texte, contexte=()):
 
 class Guides(unittest.TestCase):
     def test_modes_et_negations(self):
-        a = am.automatique(passage("Ancre sur sable si autorisée ; pas de bouée visiteurs. Ancrage éventuel au sud."))
+        a = am.lecture_guides(passage("Ancre sur sable si autorisée ; pas de bouée visiteurs. Ancrage éventuel au sud."))
         self.assertEqual(a["amarrage"], "ancre")
-        a = am.automatique(passage("Bouées de la ZMO fermées jusqu’au 31 décembre ; pas d’ancre dans le périmètre."))
+        a = am.lecture_guides(passage("Bouées de la ZMO fermées jusqu’au 31 décembre ; pas d’ancre dans le périmètre."))
         self.assertNotIn("amarrage", a)
-        a = am.automatique(passage("Ancre uniquement hors périmètre des épaves et autres zones interdites."))
+        a = am.lecture_guides(passage("Ancre uniquement hors périmètre des épaves et autres zones interdites."))
         self.assertEqual(a["amarrage"], "ancre")  # « interdites » porte sur les zones, pas sur l'ancre
 
     def test_quai_cite_n_est_pas_un_poste(self):
         for texte in ("Pontons d’annexe signalés.", "Quai principal utilisé par les navettes.", "D’après Ti’Ponton, sable.",
                       "Laisser libre le quai de ferry."):
-            self.assertNotIn("quai", am.automatique(passage(texte)).get("amarrage", ""), texte)
-        self.assertIn("quai", am.automatique(passage("Bouées sous contrat ou quai sur réservation."))["amarrage"])
+            self.assertNotIn("quai", am.lecture_guides(passage(texte)).get("amarrage", ""), texte)
+        self.assertIn("quai", am.lecture_guides(passage("Bouées sous contrat ou quai sur réservation."))["amarrage"])
 
     def test_doute(self):
-        a = am.automatique(passage("Les bouées aperçues peuvent être privées."))
+        a = am.lecture_guides(passage("Les bouées aperçues peuvent être privées."))
         self.assertEqual(a["amarrage"], "bouee?")
 
     def test_houle_nuit_fond_profondeur(self):
-        a = am.automatique(passage("Ancre de beau temps sur sable, 3 à 6 m rapportés. Houle de nord ; pas de nuit."))
+        a = am.lecture_guides(passage("Ancre de beau temps sur sable, 3 à 6 m rapportés. Houle de nord ; pas de nuit."))
         self.assertEqual((a["houle"], a["houle_de"], a["nuit"]), ("variable", "N", "non"))
         self.assertEqual((a["fond"], a["profondeur"]), ("sable", "3–6"))
-        self.assertEqual(am.automatique(passage("Baie ouverte, ressac."))["houle"], "rouleur")
-        self.assertNotIn("profondeur", am.automatique(passage("Navires de 10–15 m sur bouée.")))
+        self.assertEqual(am.lecture_guides(passage("Baie ouverte, ressac."))["houle"], "rouleur")
+        self.assertNotIn("profondeur", am.lecture_guides(passage("Navires de 10–15 m sur bouée.")))
 
     def test_prix(self):
-        self.assertEqual(am.automatique(passage("Bouées payantes, 30 EC$ par nuit."))["prix"], "payant")
+        self.assertEqual(am.lecture_guides(passage("Bouées payantes, 30 EC$ par nuit."))["prix"], "payant")
         martinique = [("Mouillages", ["Pour un mouillage sur ancre autorisé, aucune redevance spécifique n’a été repérée."])]
-        self.assertEqual(am.automatique(passage("Ancre sur sable.", martinique))["prix"], "gratuit")
-        self.assertNotIn("prix", am.automatique(passage("Ancre sur sable.")))
+        self.assertEqual(am.lecture_guides(passage("Ancre sur sable.", martinique))["prix"], "gratuit")
+        self.assertNotIn("prix", am.lecture_guides(passage("Ancre sur sable.")))
 
     def test_sous_reserve_n_est_pas_une_reserve(self):
-        self.assertNotIn("reglemente", am.automatique(passage("Ancre sous réserve par bonnes conditions.")))
-        self.assertEqual(am.automatique(passage("Mouillage interdit dans la réserve."))["reglemente"], "oui")
+        self.assertNotIn("reglemente", am.lecture_guides(passage("Ancre sous réserve par bonnes conditions.")))
+        self.assertEqual(am.lecture_guides(passage("Mouillage interdit dans la réserve."))["reglemente"], "oui")
 
 
 class Fondateur(unittest.TestCase):
     def test_le_fondateur_prime_et_efface(self):
-        p = passage("Ancre sur sable ; houle de nord.")
-        a = am.attributs("x", p, {"x": {"houle": "-", "securite": "vigilance", "securite_note": "vols d’annexe"}})
-        self.assertNotIn("houle", a)
-        self.assertEqual(a["securite"], "vigilance")
+        p = passage("Ancre sur sable ; mouillage rouleur, houle de nord.")
+        self.assertEqual(am.attributs("x", p, {})["roulis"], "souvent")
+        a = am.attributs("x", p, {"x": {"roulis": "-", "surete": "vigilance", "surete_note": "vols d’annexe"}})
+        self.assertNotIn("roulis", a)
+        self.assertEqual(a["surete"], "vigilance")
+        self.assertEqual(a["_fondateur"], {"surete", "surete_note"})
 
     def test_formulaire_n_ecrit_que_les_ecarts(self):
         self.assertEqual(attributs_mouillages.colonne_fondateur("amarrage", "bouee;ancre", "ancre;bouee"), "")
-        self.assertEqual(attributs_mouillages.colonne_fondateur("houle", "", "variable"), "-")
-        self.assertEqual(attributs_mouillages.colonne_fondateur("securite", "sur", ""), "sur")
-        with self.assertRaises(ValueError):
-            attributs_mouillages.colonne_fondateur("securite", "<script>", "")
+        self.assertEqual(attributs_mouillages.colonne_fondateur("roulis", "", "certaines"), "-")
+        self.assertEqual(attributs_mouillages.colonne_fondateur("surete", "aucun", ""), "aucun")
+        self.assertEqual(attributs_mouillages.colonne_fondateur("fond", "sable_vaseux;dalle", ""), "sable_vaseux;dalle")
+        self.assertEqual(attributs_mouillages.colonne_fondateur("svc_gazole", "proximite", ""), "proximite")
+        for champ, valeur in (("surete", "<script>"), ("fond", "lave"), ("abri_de", "NNE"), ("svc_gazole", "oui")):
+            with self.assertRaises(ValueError):
+                attributs_mouillages.colonne_fondateur(champ, valeur, "")
 
     def test_corrections_ignore_les_colonnes_auto(self):
         with tempfile.TemporaryDirectory() as d:
             chemin = Path(d) / "a.csv"
             with chemin.open("w", encoding="utf-8", newline="") as f:
-                w = csv.DictWriter(f, ["lieu", "nom", "houle_auto", "houle", "relu"])
+                w = csv.DictWriter(f, ["lieu", "nom", "roulis_auto", "roulis", "relu"])
                 w.writeheader()
-                w.writerow({"lieu": "x", "nom": "X", "houle_auto": "variable", "houle": "abrite", "relu": "oui"})
-            self.assertEqual(am.corrections(chemin), {"x": {"houle": "abrite", "relu": "oui"}})
+                w.writerow({"lieu": "x", "nom": "X", "roulis_auto": "certaines", "roulis": "calme", "relu": "oui"})
+            self.assertEqual(am.corrections(chemin), {"x": {"roulis": "calme", "relu": "oui"}})
 
 
 class Affichage(unittest.TestCase):
-    def test_huit_pictos_et_inconnus(self):
-        o = am.pictos({"amarrage": "ancre;bouee?", "houle": "rouleur", "houle_de": "N;NO"})
-        self.assertEqual([x[0] for x in o], ["amarrage", "houle", "fond", "bateaux", "prix", "securite", "ambiance", "affluence"])
-        self.assertEqual(o[0][3:], ("Ancre", "info"))
-        self.assertEqual(o[1][3:], ("Rouleur, exposé au N, NO", "mauvais"))
-        self.assertTrue(all(x[4] == "inconnu" for x in o[2:]))
+    def test_pictos_des_faits(self):
+        """D029 : les pictos ne portent que des faits ; les critères notés sont dans le Nootik score."""
+        o = am.pictos({"amarrage": "ancre;bouee?", "fond": "sable;herbier", "profondeur": "3–8", "capacite": "petite",
+                       "prix_montant": "40", "prix_devise": "XCD"})
+        self.assertEqual([x[0] for x in o], ["amarrage", "fond", "bateaux", "capacite", "prix"])
+        self.assertEqual([x[3] for x in o], ["Ancre", "Sable, herbier · 3–8 m", "Non renseigné", "1 à 3 bateaux", "40 EC$ par nuit"])
+        self.assertEqual(o[2][4], "inconnu")
+        self.assertEqual(am.pictos({"prix_montant": "0"})[4][3], "Gratuit")
 
     def test_sources_du_web_et_de_la_fiche_redigee(self):
-        """D024 : guides < web (« à confirmer ») < fiche rédigée < fondateur."""
+        """D024 : guides < web (« à confirmer ») < fiche rédigée (anciens champs, convertis) < fondateur."""
         web = {"x": {"fond": "sable", "profondeur": "5–8", "prix": "gratuit"}}
-        a = am.attributs("x", passage("Ancre."), fondateur={}, faits_web=web)
-        self.assertEqual(a["_web"], {"fond", "profondeur", "prix"})
-        self.assertEqual(am.pictos(a)[2][3:], ("Sable · 5–8 m, à confirmer", "moyen"))
-        a = am.attributs("x", passage("Ancre."), fondateur={"x": {"prix": "-"}}, redige={"fond": "vase"}, faits_web=web)
-        self.assertEqual((a["fond"], a.get("prix"), a["_web"]), ("vase", None, {"profondeur"}))
-        self.assertEqual(am.pictos(a)[2][3:], ("Vase · 5–8 m, à confirmer", "moyen"))
-        self.assertEqual(am.rose_secteurs({"abri_de": "NE;E", "houle": "variable", "houle_de": "N;E"}), ({"NE", "E"}, {"N"}))
-        self.assertEqual(am.rose_secteurs({"houle": "abrite", "houle_de": "N"}), (set(), set()))
+        a = am.attributs("x", passage("Ancre."), fondateur={}, faits_web=web, rubriques_web={})
+        self.assertEqual(a["_web"], {"fond", "profondeur", "prix_montant"})
+        self.assertEqual(am.pictos(a)[1][3:], ("Sable · 5–8 m, à confirmer", "moyen"))
+        a = am.attributs("x", passage("Ancre."), fondateur={"x": {"prix_montant": "-"}}, redige={"fond": "vase", "houle": "abrite"},
+                         faits_web=web, rubriques_web={})
+        self.assertEqual((a["fond"], a["roulis"], a.get("prix_montant"), a["_web"]), ("vase", "calme", None, {"profondeur"}))
+        rubriques = {"x": {"services": [("Station-service à terre, pas de pompe à flot connue (1)", "osm")],
+                           "terre": [("Boulangerie (2) : Chez Paul", "osm")]}}
+        a = am.attributs("x", passage("Ancre."), fondateur={}, faits_web={}, rubriques_web=rubriques)
+        self.assertEqual((a["svc_gazole"], a["svc_boulangerie"]), ("sur_place", "sur_place"))
+        self.assertIn("svc_gazole", a["_web"])
+        self.assertEqual(am.rose_secteurs({"abri_de": "NE;E", "roulis": "certaines", "houle_de": "N;E"}), ({"NE", "E"}, {"N"}))
+        self.assertEqual(am.rose_secteurs({"roulis": "calme", "houle_de": "N"}), (set(), set()))
         self.assertEqual(am.tri({"S", "N", "O"}), ["N", "S", "O"])
 
-    def test_acces_plage_activites_et_restriction(self):
-        """D025 : accès, plage et activités tirés du passage ; la phrase de la restriction accompagne « Zone réglementée »."""
+    def test_guides_vers_le_referentiel(self):
+        """D029 : les anciens critères lus dans les guides deviennent des champs du référentiel ; faits nouveaux par mots déclencheurs."""
         a = am.automatique(passage("Ancre sur sable. Passe entre les récifs, approche de jour. Mouillage interdit dans la réserve ; "
-                                   "plage de sable où débarquer en annexe. Snorkeling et sentier vers le fort."))
-        self.assertEqual((a["acces"], a["plage"], a["activites"]), ("delicat", "oui", "snorkeling;randonnee;visite"))
-        self.assertEqual(a["reglemente_detail"], "Mouillage interdit dans la réserve")
-        a = am.automatique(passage("Accès facile, baie ouverte. Plage privée, débarquement difficile par ressac. Sorties en mer au départ du bourg."))
-        self.assertEqual((a["acces"], a["plage"], a["activites"]), ("facile", "non", "excursion"))
-        a = am.automatique(passage("Ancre. Plage selon la houle, à confirmer."))
-        self.assertEqual(a["plage"], "?")
-        self.assertNotIn("acces", a)
-        self.assertEqual(am.pictos({"amarrage": "ancre", "fond": "sable"})[0][2:4], ("Type de mouillage", "Ancre"))
-        self.assertEqual(am.pictos({"fond": "sable"})[2][2:4], ("Type de fond", "Sable"))
+                                   "plage de sable où débarquer en annexe. Snorkeling et sentier vers le fort. Rafales en soirée.",
+                                   ))
+        self.assertEqual((a["approche"], a["plage"], a["activites"], a["vent_irregulier"]), ("delicate", "petite", "randonnee;visite", "oui"))
+        self.assertEqual((a["statut"], a["statut_detail"]), ("restreint", "Mouillage interdit dans la réserve"))
+        a = am.automatique(passage("Accès facile. Plage privée, débarquement difficile sur les rochers. Sillages des navettes."))
+        self.assertEqual((a["approche"], a["plage"], a["debarquement"], a["roulis"]), ("jour", "sans_objet", "difficile", "certaines"))
+        a = am.automatique(passage("Ancre, gratuit. Trou à cyclone soumis à arrêté. Place pour deux bateaux maximum.",))
+        self.assertEqual((a["prix_montant"], a["abri_cyclonique"], a["capacite"]), ("0", "reglemente", "petite"))
+        a = am.automatique({"titre": "T", "colonnes": [("Amarrage", "Ancre."), ("Services", "Gazole au ponton ; pas de laverie. Boulangerie.")],
+                            "contexte": []})
+        self.assertEqual((a["svc_gazole"], a["svc_laverie"], a["svc_boulangerie"]), ("sur_place", "absent", "sur_place"))
+
+    def test_conversion_des_anciens_champs(self):
+        import referentiel
+        a = referentiel.depuis_ancien({"houle": "rouleur", "securite": "risque", "ambiance": "anime", "affluence": "forte",
+                                       "annexe": "oui", "acces": "facile", "arrivee_nuit": "possible", "reglemente": "oui",
+                                       "reglemente_detail": "Réserve", "tenue": "mediocre", "nuit": "non", "prix": "payant",
+                                       "prix_detail": "bouée 30 EC$", "activites": "snorkeling;observation", "houle_de": "N"})
+        self.assertEqual(a, {"roulis": "souvent", "surete": "vols", "calme": "anime_jour", "affluence": "plein", "debarquement": "ponton",
+                             "approche": "nuit", "statut": "restreint", "statut_detail": "Réserve", "tenue_experience": "derapages",
+                             "nuit": "jour", "prix_detail": "bouée 30 EC$", "prix_montant": "30", "prix_devise": "XCD",
+                             "activites": "observation", "houle_de": "N"})
+        self.assertEqual(referentiel.depuis_ancien({"houle": "-", "acces": "?"}), {"roulis": "-"})
 
     def test_pastilles(self):
-        self.assertEqual([p[2] for p in am.pastilles({"nuit": "non", "reglemente": "oui", "annexe": "oui"})],
-                         ["Jour seulement", "Zone réglementée", "Ponton d’annexe"])
+        self.assertEqual([p[2] for p in am.pastilles({"statut": "restreint", "nuit": "jour", "abri_cyclonique": "oui", "clearance": "oui"})],
+                         ["Zone réglementée", "Mouillage de jour", "Trou à cyclone", "Clearance sur place"])
+        self.assertEqual([p[2] for p in am.pastilles({"statut": "interdit", "roulis": "calme", "fond": "sable", "abri_de": "NE;E;SE"})],
+                         ["Mouillage interdit", "Nuit agréable"])
 
     def test_intro(self):
         p = passage("Crocus : ancre sur sable selon permis. Little Bay : bouée du parc, pas de nuit ([parc](https://x.org)).")

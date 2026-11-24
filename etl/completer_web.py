@@ -277,7 +277,7 @@ def run(pays=("MQ",), reseau=True):
         cle, lat, lon = lieu["ext_key"], lieu["lat"], lieu["lon"]
         slug = fiche_auto.nom_fiche(d, lieu)
         print(f"[{i}/{len(cibles)}] {slug}")
-        auto = am.automatique(fiche_auto.passages().get(cle))
+        auto = am.lecture_guides(fiche_auto.passages().get(cle))  # anciens champs : ceux qu'écrit cette collecte
         faits = [(c, v, *SRC_OSM) for c, v in faits_osm(lieu, lat, lon, overpass(slug, lat, lon, reseau), auto)]
         faits += [(c, v, *SRC_WD) for c, v in faits_wikidata(wikidata(slug, lat, lon, reseau))]
         faits += [(c, v, *SRC_EMODNET) for c, v in fait_emodnet(emodnet(slug, lat, lon, reseau), auto)]

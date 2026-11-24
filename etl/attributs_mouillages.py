@@ -22,38 +22,21 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
 import attributs_mouillage as am  # noqa: E402
+import evaluation  # noqa: E402
+import referentiel  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 
 PORT = 8004
 SITE = "http://localhost:8000"  # site/serveur.py
 CHAMPS = [c for c, _, _ in am.CHAMPS] + ["relu"]
-AUTO = ("amarrage", "nuit", "houle", "houle_de", "fond", "profondeur", "tirant_max", "longueur_max", "prix", "ambiance",
-        "affluence", "annexe", "reglemente", "reglemente_detail", "acces", "plage", "activites")  # champs que les guides peuvent remplir
+SANS_AUTO = ("bouees", "saison", "clearance_detail", "surete_note", "calme_note", "nuit", "relu")  # le fondateur seul les remplit
+AUTO = tuple(c for c in CHAMPS if c not in SANS_AUTO)  # champs que les guides (ou le calcul) peuvent proposer
 COLONNES = ["lieu", "nom", "zone"] + [c for champ in CHAMPS for c in ([f"{champ}_auto", champ] if champ in AUTO else [champ])]
 PERMIS = {c: v for c, _, v in am.CHAMPS} | {"relu": ("oui",)}
-MULTIPLES = ("amarrage", "fond", "houle_de", "abri_de", "activites")
+MULTIPLES = referentiel.MULTIPLES
 NR = ("", "Non renseigné")
-OPTIONS = {
-    "nuit": [NR, ("oui", "Nuit possible"), ("non", "Jour seulement"), ("?", "À confirmer")],
-    "houle": [NR, ("abrite", "Abrité"), ("variable", "Rouleur selon la houle"), ("rouleur", "Rouleur, exposé")],
-    "multicoque": [NR, ("oui", "Possible"), ("non", "Déconseillé"), ("?", "À confirmer")],
-    "prix": [NR, ("gratuit", "Gratuit"), ("payant", "Payant")],
-    "securite": [NR, ("sur", "Aucun incident connu"), ("vigilance", "Vigilance (vols d’annexe…)"), ("risque", "Incidents répétés")],
-    "ambiance": [NR, ("calme", "Calme"), ("anime", "Animé (navettes, bars)"), ("bruyant", "Bruyant (musique la nuit)")],
-    "affluence": [NR, ("faible", "Peu de bateaux"), ("moyenne", "Fréquenté"), ("forte", "Souvent plein")],
-    "annexe": [NR, ("oui", "Ponton d’annexe"), ("non", "Débarquement difficile"), ("?", "À confirmer")],
-    "reglemente": [NR, ("oui", "Oui"), ("non", "Non")],
-    "acces": [NR, ("facile", "Approche facile"), ("delicat", "Approche à préparer (passe, récifs, de jour)"), ("?", "À confirmer")],
-    "plage": [NR, ("oui", "Plage accessible en annexe"), ("non", "Pas de plage accessible"), ("?", "À confirmer")],
-}
-TEXTES = {"profondeur": "Profondeur (m)", "tirant_max": "Tirant d’eau max (m)", "longueur_max": "Longueur max (m)",
-          "prix_detail": "Détail du prix", "securite_note": "Note sécurité", "ambiance_note": "Note ambiance",
-          "affluence_periode": "Période chargée", "reglemente_detail": "Restriction (texte court)"}
-LIBELLES = {"nuit": "Nuit", "houle": "Houle", "multicoque": "Catamaran", "prix": "Prix", "securite": "Sécurité",
-            "ambiance": "Ambiance", "affluence": "Affluence", "annexe": "Annexe", "reglemente": "Zone réglementée",
-            "acces": "Accès", "plage": "Plage"}
-DIRECTIONS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
+DIRECTIONS = list(referentiel.SECTEURS)
 
 
 def mouillages():
@@ -87,6 +70,20 @@ def ecrire(fondateur):
     return len(lignes)
 
 
+def migrer():
+    """Une fois (D029) : convertit les colonnes du fondateur aux anciens champs vers le référentiel, puis réécrit le CSV."""
+    with am.CORRECTIONS.open(encoding="utf-8") as f:
+        lignes = list(csv.DictReader(f))
+    fondateur = {}
+    for r in lignes:
+        ancien = {k: v.strip() for k, v in r.items() if v and v.strip() and not k.endswith("_auto") and k not in ("lieu", "nom", "zone")}
+        nouveau = {k: v for k, v in ancien.items() if k.startswith("svc_") or k in PERMIS and k not in am.ANCIENS_CHAMPS}
+        nouveau.update(referentiel.depuis_ancien(ancien))
+        if nouveau:
+            fondateur[r["lieu"]] = nouveau
+    return ecrire(fondateur)
+
+
 def run():
     n = ecrire(am.corrections())
     print(f"{n} mouillages dans {am.CORRECTIONS.relative_to(RACINE)}")
@@ -105,10 +102,6 @@ def colonne_fondateur(champ, valeur, auto):
     permis = PERMIS.get(champ)
     if champ == "amarrage":
         permis = [m + s for m in am.MODES for s in ("", "?")]
-    elif champ == "fond":
-        permis = list(am.FONDS)
-    elif champ in ("houle_de", "abri_de"):
-        permis = DIRECTIONS
     if permis and not all(x in permis for x in (am._liste(valeur) if champ in MULTIPLES else [valeur])):
         raise ValueError(f"valeur refusée pour {champ} : {valeur}")
     return valeur
@@ -117,7 +110,9 @@ def colonne_fondateur(champ, valeur, auto):
 def description(cle, passage, valeurs):
     """La description réécrite d'un mouillage, telle que le fondateur la laisse dans le formulaire (D025)."""
     lignes = fiche_auto.lire_descriptions()
-    mouillage, terre = valeurs["desc_mouillage"].strip(), valeurs.get("desc_terre", "").strip()
+    ancienne = lignes.get(cle, {})
+    mouillage = valeurs.get("desc_mouillage", ancienne.get("mouillage", "")).strip()  # D029 : plus saisi ici, gardé tel quel
+    terre = valeurs.get("desc_terre", "").strip()
     if not mouillage and not terre:
         lignes.pop(cle, None)
     else:
@@ -139,26 +134,94 @@ def enregistrer(entree):
             raise ValueError(f"mouillage inconnu : {cle}")
         auto = am.automatique(connus[cle])
         fondateur[cle] = {c: v for c in CHAMPS if c in valeurs and (v := colonne_fondateur(c, valeurs[c], auto.get(c, "")))}
-        if "desc_mouillage" in valeurs:
+        if "desc_mouillage" in valeurs or "desc_terre" in valeurs:
             description(cle, connus[cle], valeurs)
     ecrire(fondateur)
     return sum(1 for v in fondateur.values() if v.get("relu") == "oui")
 
 
-def _choix(champ, valeur):
-    options = "".join(f'<option value="{v}"{" selected" if v == valeur else ""}>{html.escape(t)}</option>' for v, t in OPTIONS[champ])
-    return f'<label>{LIBELLES[champ]}<select data-c="{champ}">{options}</select></label>'
+def _option(valeur, texte, actuelle):
+    return f'<option value="{html.escape(valeur)}"{" selected" if valeur == actuelle else ""}>{html.escape(texte)}</option>'
 
 
-def _texte(champ, valeur):
-    return f'<label>{TEXTES[champ]}<input data-c="{champ}" value="{html.escape(valeur)}"></label>'
+def _choix(champ, libelle, options, valeur, vide="Non renseigné"):
+    o = _option("", vide, valeur) + "".join(_option(v, t, valeur) for v, t in options)
+    return f'<label>{html.escape(libelle)}<select data-c="{champ}">{o}</select></label>'
 
 
-def _cases(champ, valeurs, choix):
+def _texte(champ, libelle, valeur):
+    return f'<label>{html.escape(libelle)}<input data-c="{champ}" value="{html.escape(valeur)}"></label>'
+
+
+def _cases(champ, libelle, options, valeurs):
     cases = "".join(f'<label class="case"><input type="checkbox" data-m="{champ}" value="{v}"{" checked" if v in valeurs else ""}>'
-                    f"{v}</label>" for v in choix)
-    legende = {"fond": "Fond", "houle_de": "Houle venant de", "abri_de": "Secteurs abrités (rose d’abri)", "activites": "Activités"}[champ]
-    return f'<fieldset><legend>{legende}</legend>{cases}</fieldset>'
+                    f"{html.escape(t)}</label>" for v, t in options)
+    return f"<fieldset><legend>{html.escape(libelle)}</legend>{cases}</fieldset>"
+
+
+def _etoiles(note):
+    return "" if note is None else " " + "★" * round(note / 2) + "☆" * (5 - round(note / 2))
+
+
+# Le formulaire, bloc par bloc (docs/REFERENTIEL-MOUILLAGE.md) ; « amarrage » a ses propres listes (oui, à confirmer).
+BLOCS = [
+    ("Amarrage et fond", ("bouees", "capacite", "fond", "profondeur", "tenue_experience")),
+    ("Bateau et exposition", ("tirant_max", "longueur_max", "maree", "abri_de", "houle_de", "vent_irregulier", "saison", "abri_cyclonique")),
+    ("Règles et douane", ("statut", "statut_detail", "clearance", "clearance_detail")),
+    ("Débarquement et prix", ("trajet_annexe", "debarque_mouille", "prix_montant", "prix_devise", "prix_detail")),
+    ("Activités", ("activites",)),
+]
+FAITS = {c: (libelle, genre, valeurs) for c, libelle, genre, valeurs in referentiel.FAITS}
+
+
+def _fait(champ, a):
+    libelle, genre, valeurs = FAITS[champ]
+    if genre == "multi":
+        return _cases(champ, libelle, valeurs, am._liste(a.get(champ, "")))
+    if genre == "choix":
+        return _choix(champ, libelle, valeurs, a.get(champ, ""))
+    return _texte(champ, libelle, a.get(champ, ""))
+
+
+def formulaire_referentiel(a):
+    """Les champs du référentiel (D029) : faits par blocs, dix critères à saisir, six critères calculés (forçables),
+    nuit, services « Autour ». Chaque critère montre ses valeurs avec leurs étoiles de mer ; un calculé, sa valeur du moment."""
+    s = evaluation.evaluer(a)
+    o = []
+    for titre, champs in BLOCS:
+        multi = "".join(_fait(c, a) for c in champs if FAITS[c][1] == "multi")
+        simples = "".join(_fait(c, a) for c in champs if FAITS[c][1] != "multi")
+        o.append(f'<fieldset class="bloc"><legend>{titre}</legend><div class="grille">{simples}</div>{multi}</fieldset>')
+    saisis = "".join(_choix(c, libelle, [(v, f"{t}{_etoiles(n)}" if n is not None else t) for v, t, n in valeurs], a.get(c, ""))
+                     for c, libelle, _, calcule, valeurs in referentiel.CRITERES if not calcule)
+    notes = {x["cle"]: x for x in s["criteres"]}
+    calcules = ""
+    for c, libelle, _, calcule, valeurs in referentiel.CRITERES:
+        if not calcule:
+            continue
+        x = notes[c]
+        actuel = (f"{x['valeur_libelle']} ({str(x['note']).replace('.', ',')}/10)" if x["note"] is not None else x["valeur_libelle"]) \
+            if x["valeur"] else "pas assez de données"
+        vide = f"Calcul : {actuel}"
+        calcules += _choix(c, libelle, [(v, f"Forcer : {t}{_etoiles(n)}") for v, t, n in valeurs],
+                           a.get(c, ""), vide)
+    nuit = dict(referentiel.NUIT).get(s["nuit"], "pas assez de données")
+    calcules += _choix("nuit", "Nuit", [(v, f"Forcer : {t}") for v, t in referentiel.NUIT],
+                       a.get("nuit", ""), f"Calcul : {nuit}")
+    o.append(f'<fieldset class="bloc"><legend>Critères à saisir (étoiles de mer)</legend><div class="grille">{saisis}</div>'
+             f'<div class="grille">{_texte("surete_note", "Sûreté : précision", a.get("surete_note", ""))}'
+             f'{_texte("calme_note", "Calme : précision", a.get("calme_note", ""))}'
+             f'{_texte("affluence_periode", "Période chargée", a.get("affluence_periode", ""))}</div></fieldset>')
+    o.append(f'<fieldset class="bloc"><legend>Critères calculés à partir des faits : ne forcer que si le calcul se trompe</legend>'
+             f'<div class="grille">{calcules}</div></fieldset>')
+    autour = "".join(f'<div class="categorie"><strong>{html.escape(cat)}</strong><div class="grille">'
+                     + "".join(_choix(f"svc_{k}", libelle, referentiel.PRESENCE, a.get(f"svc_{k}", ""), "—") for k, libelle in liste)
+                     + "</div></div>" for cat, liste in referentiel.AUTOUR)
+    o.append(f'<details class="bloc"><summary>Autour : services à terre (sur place, à proximité, absent)</summary>{autour}</details>')
+    note = "Pas encore de note" if s["note"] is None else f'{str(s["note"]).replace(".", ",")}/10 {s["libelle"]}'
+    o.append(f'<p class="score">Nootik score : <strong>{note}</strong> · confiance {s["confiance"]}'
+             + (f' · plafonné : {s["plafond"]}' if s["plafond"] else "") + "</p>")
+    return "".join(o)
 
 
 def carte(cle, nom, zone, chemin, passage, fondateur):
@@ -180,22 +243,11 @@ def carte(cle, nom, zone, chemin, passage, fondateur):
             f'<header><h3><a href="{SITE}{chemin}" target="_blank">{html.escape(nom)}</a></h3>'
             f'<label class="case relu"><input type="checkbox" data-c="relu"{" checked" if relu else ""}>Relu</label></header>'
             f"<details><summary>Texte du guide</summary>{guide}</details>"
-            f'<fieldset class="desc"><legend>Description réécrite (D025) : vide = texte du guide</legend>'
-            f'<label>Le mouillage<textarea data-c="desc_mouillage" rows="4">{html.escape(desc.get("mouillage", ""))}</textarea></label>'
+            f'<fieldset class="desc"><legend>Texte « À terre » (la description du mouillage s’écrit dans le champ « Description » de l’admin, D029)</legend>'
             f'<label>À terre<textarea data-c="desc_terre" rows="2">{html.escape(desc.get("terre", ""))}</textarea></label>'
             f'<label>Relue<select data-c="desc_relu">{relue}</select></label></fieldset>'
-            f'<fieldset><legend>Amarrage</legend>{amarrage}</fieldset>'
-            f'<div class="grille">{_choix("nuit", a.get("nuit", ""))}{_choix("houle", a.get("houle", ""))}'
-            f'{_choix("prix", a.get("prix", ""))}{_texte("prix_detail", a.get("prix_detail", ""))}'
-            f'{_texte("profondeur", a.get("profondeur", ""))}{_texte("tirant_max", a.get("tirant_max", ""))}'
-            f'{_texte("longueur_max", a.get("longueur_max", ""))}{_choix("multicoque", a.get("multicoque", ""))}'
-            f'{_choix("securite", a.get("securite", ""))}{_texte("securite_note", a.get("securite_note", ""))}'
-            f'{_choix("ambiance", a.get("ambiance", ""))}{_texte("ambiance_note", a.get("ambiance_note", ""))}'
-            f'{_choix("affluence", a.get("affluence", ""))}{_texte("affluence_periode", a.get("affluence_periode", ""))}'
-            f'{_choix("annexe", a.get("annexe", ""))}{_choix("reglemente", a.get("reglemente", ""))}'
-            f'{_texte("reglemente_detail", a.get("reglemente_detail", ""))}{_choix("acces", a.get("acces", ""))}{_choix("plage", a.get("plage", ""))}</div>'
-            f'{_cases("houle_de", am._liste(a.get("houle_de", "")), DIRECTIONS)}{_cases("abri_de", am._liste(a.get("abri_de", "")), DIRECTIONS)}'
-            f'{_cases("fond", am._liste(a.get("fond", "")), list(am.FONDS))}{_cases("activites", am._liste(a.get("activites", "")), list(am.ACTIVITES))}'
+            f'<fieldset><legend>Type de mouillage</legend>{amarrage}</fieldset>'
+            f"{formulaire_referentiel(a)}"
             "</article>")
 
 
@@ -212,6 +264,8 @@ STYLE = """
   header { display: flex; justify-content: space-between; align-items: center; gap: 12px }
   a { color: var(--accent) }
   details p { margin: 6px 0; font-size: 14px }
+  .bloc { display: block; margin: 12px 0 } .bloc > legend, .bloc > summary { font-weight: 600; color: inherit; font-size: 14px }
+  .categorie { margin: 6px 0 } .score { margin: 8px 0 }
   .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 12px; margin: 8px 0 }
   label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--doux) }
   label.case { flex-direction: row; align-items: center; gap: 4px; color: inherit; font-size: 14px }
@@ -247,7 +301,7 @@ function valeurs(c) {
   const modes = [...c.querySelectorAll('[data-mode]')];
   v.amarrage = [...modes.filter(m => m.value === 'oui').map(m => m.dataset.mode),
                 ...modes.filter(m => m.value === '?').map(m => m.dataset.mode + '?')].join(';');
-  for (const m of ['fond', 'houle_de', 'abri_de', 'activites']) v[m] = [...c.querySelectorAll(`[data-m=${m}]:checked`)].map(x => x.value).join(';');
+  for (const m of new Set([...c.querySelectorAll('[data-m]')].map(x => x.dataset.m))) v[m] = [...c.querySelectorAll(`[data-m=${m}]:checked`)].map(x => x.value).join(';');
   return v;
 }
 async function envoyer(url, corps) {
@@ -284,8 +338,8 @@ def page():
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, '
             f'initial-scale=1"><title>Relire les mouillages</title><style>{STYLE}</style></head><body>'
             f"<h1>Relire les mouillages</h1><p class=consigne>{len(liste)} mouillages, {relus} relus. Chaque fiche montre ce que "
-            "le site affiche, pré-rempli d’après les guides. Corrigez, complétez ce que vous savez (sécurité, ambiance, affluence, "
-            "bateaux), cochez « Relu », puis « Enregistrer ». Laisser « Non renseigné » plutôt que deviner.</p>"
+            "le site affiche, pré-rempli d’après les guides. Corrigez, complétez ce que vous savez (dix critères à saisir, "
+            "faits, services autour), cochez « Relu », puis « Enregistrer ». Laisser « Non renseigné » plutôt que deviner.</p>"
             '<div class="filtres"><input id="q" placeholder="Chercher un mouillage ou une île"><select id="f">'
             '<option value="">Tous</option><option value="a">À relire</option><option value="r">Relus</option></select></div>'
             f'{"".join(o)}<div class="barre"><button id="enregistrer" type="button">Enregistrer</button>'
@@ -353,4 +407,7 @@ def serveur():
 
 
 if __name__ == "__main__":
-    serveur() if sys.argv[1:] == ["serveur"] else run()
+    if sys.argv[1:] == ["migrer"]:
+        print(f"{migrer()} mouillages convertis au référentiel (D029)")
+    else:
+        serveur() if sys.argv[1:] == ["serveur"] else run()

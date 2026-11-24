@@ -276,6 +276,35 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-picto--bon { border-left-color: var(--succes); }
 .l-picto--moyen { border-left-color: var(--alerte); }
 .l-picto--mauvais { border-left-color: var(--danger); }
+/* Nootik score (D029) : groupes en barres, détail des critères en étoiles de mer */
+.n-etoiles { display: inline-block; flex: none; width: 80px; height: 16px; background: var(--trait); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6c.9 0 1.5 2.7 2.2 4.7 2.1-.1 5.3-.8 5.6.1.3.9-2.5 2.5-4.1 3.9.8 2 2.3 4.9 1.5 5.5-.8.6-3.2-1.5-5.2-2.6-2 1.1-4.4 3.2-5.2 2.6-.8-.6.7-3.5 1.5-5.5C4.7 8.9 1.9 7.3 2.2 6.4c.3-.9 3.5-.2 5.6-.1.7-2 1.3-4.7 2.2-4.7z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6c.9 0 1.5 2.7 2.2 4.7 2.1-.1 5.3-.8 5.6.1.3.9-2.5 2.5-4.1 3.9.8 2 2.3 4.9 1.5 5.5-.8.6-3.2-1.5-5.2-2.6-2 1.1-4.4 3.2-5.2 2.6-.8-.6.7-3.5 1.5-5.5C4.7 8.9 1.9 7.3 2.2 6.4c.3-.9 3.5-.2 5.6-.1.7-2 1.3-4.7 2.2-4.7z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x; }
+.n-etoiles > span { display: block; height: 100%; width: var(--n); background: var(--lagon); }
+.l-crits summary { cursor: pointer; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-crits ul { margin: 0; padding: 0; list-style: none; }
+.l-crit__groupe { margin: var(--espace-2) 0 2px; font-size: 13px; font-weight: 600; color: var(--encre-douce); }
+.l-crit { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--espace-2); align-items: center; padding: 2px 0; font-size: 14px; line-height: 18px; }
+.l-crit__nom { grid-column: 1 / -1; font-size: 12px; color: var(--encre-douce); }
+.l-crit__valeur { font-weight: 600; }
+.l-crit__vide, .l-crit--inconnu .l-crit__valeur { color: var(--encre-douce); font-weight: 400; }
+.l-autour { margin: 0 0 var(--espace-3); padding-left: 1.2em; }
+.l-score { display: grid; gap: var(--espace-2); padding: var(--espace-3); border-radius: var(--rayon-m); background: var(--surface-creux); }
+.l-score__titre { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--encre-douce); }
+.l-score__tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espace-2); }
+.l-score__note { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 36px; }
+.l-score__note small { font-size: 15px; font-weight: 400; color: var(--encre-douce); }
+.l-score__tete--interdit .l-score__libelle { color: var(--danger); font-size: 22px; line-height: 28px; }
+.l-score__libelle { font-weight: 600; font-size: 16px; line-height: 20px; }
+.l-score__confiance { flex-basis: 100%; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
+.l-notes { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.l-note { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 2.4em; align-items: center; column-gap: var(--espace-2); font-size: 14px; line-height: 20px; }
+.l-note__nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.l-note__barre { height: 6px; border-radius: 3px; background: var(--trait); overflow: hidden; }
+.l-note__barre > span { display: block; height: 100%; width: var(--n); border-radius: 3px; background: var(--succes); }
+.l-note--moyen .l-note__barre > span { background: var(--alerte); }
+.l-note--mauvais .l-note__barre > span { background: var(--danger); }
+.l-note__valeur { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.l-note--inconnu .l-note__nom, .l-note--inconnu .l-note__valeur { color: var(--encre-douce); }
+.l-score__usages { margin: 0; font-size: 14px; line-height: 20px; }
 .l-pictos__manque { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 /* Gabarit unique des mouillages (D024) : rubrique vide, fait web à confirmer, secteur rouleur de la rose */
 .l-vide, .l-source { font-size: 14px; line-height: 20px; color: var(--encre-douce); }

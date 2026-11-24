@@ -6,8 +6,11 @@ Point de départ : le brief du fondateur (matrice de critères, préférences de
 à fixer le vocabulaire des critères, jamais comme donnée (CLAUDE.md §6).
 
 ## 1. Principes
-1. **Pas de note unique affichée** (D016 confirmée) : un 78/100 cache un mouillage interdit ou une tenue douteuse. On affiche des
-   **scores par usage** (« Nuit sûre 4/5, Famille 2/5… »), des badges, et une raison en clair pour chaque score bas.
+1. **Un Nootik score global et un score par critère** (décision du fondateur, 24/11, qui remplace la règle D016 « pas de note
+   globale ») : la fiche affiche une note sur 10 avec son libellé, puis le détail par critère en barres, comme La Fourchette ou
+   TripAdvisor. Les défauts rédhibitoires restent visibles au-dessus du score (badges Interdit, Jour seulement, Débarquement
+   difficile…) et un mouillage interdit affiche « Interdit » à la place de la note. Les scores par usage (§4) servent le générateur
+   d'itinéraire, pas l'affichage principal.
 2. **Critères éliminatoires avant pondération** : interdit → exclu de tout classement ; sécurité « risque » → exclu de Nuit et Famille ;
    nuit = non → exclu de Nuit ; accès délicat ou approche de nuit déconseillée → exclu pour un équipage débutant ; tirant d'eau
    insuffisant → exclu pour ce bateau.
@@ -77,7 +80,8 @@ de critères renseignés, le score s'affiche « indicatif ».
 | Sport et randonnée | interdit | activites 40, paysage 20, acces 10, services nautiques 10, commerces 20 |
 | Avitaillement et services | — | services nautiques 35, commerces 35, annexe 15, prix 15 |
 | Sauvage | interdit | affluence 30, ambiance 25, paysage 25, nuisances 20 |
-| Général (défaut des listes) | interdit | sécurité 35, confort 20, terre 20, expérience 15, coût 10 (moyenne de chaque bloc) |
+| Général (défaut des listes) | interdit | abri 15, tenue 12, accès 8 (sécurité 35) ; calme 20 ; terre 20, services 5 ; fonds 10, paysage 5 ; prix 5 |
+| Escale technique et avitaillement | interdit | services 40, terre 25, abri 20, accès 15 |
 
 Ports : mêmes mécanismes avec les usages Escale technique (services, levage), Escale de nuit (abri, sécurité, accès de nuit),
 Base de départ (transports, avitaillement, réservation) et Petit budget.
@@ -98,7 +102,7 @@ Un formulaire court, sans compte, mémorisé dans le navigateur, puis dans le pr
 |---|---|---|
 | Niveau | debutant / confirme / expert | debutant : exclut acces = delicat, houle = rouleur, arrivee_nuit = deconseillee ; confirme : exclut rouleur la nuit |
 | Équipage | famille jeunes enfants / famille / adultes / équipage marin | choisit l'usage par défaut (Famille, Général, Sauvage…) |
-| Bateau | tirant d'eau (m), longueur (m), monocoque / catamaran | filtres durs sur tirant_max, profondeur, longueur_max, multicoque |
+| Bateau | tirant d'eau (m), longueur (m) | filtres durs sur tirant_max, profondeur, longueur_max ; `maree` (mouillage assujetti à la marée, à la place de « catamaran », 24/11) avertit, sans exclure |
 | Activités | sportive / mixte / culturelle / snorkeling / gastronomie | pondère les usages Sport, Général, Visite, Snorkeling, Avitaillement |
 | Priorités | tranquillité / budget / confort de nuit | tranquillité +15 sur affluence et ambiance ; budget : exclut payant élevé ; nuit : usage Nuit sûre obligatoire |
 
@@ -112,7 +116,7 @@ fonds marins. Chaque réponse alimente le critère correspondant (source A, pond
 Le texte libre n'est analysé qu'en repli, par mots déclencheurs (rouleur, dérapé, herbier, casiers, interdit, sono, bondé,
 boulangerie, visibilité…) puis petit modèle pour les cas ambigus, en lot, sortie JSON contrainte au barème ci-dessus.
 
-## 8. Mise en œuvre proposée (dans l'ordre)
+## 8. Mise en œuvre (étapes 1 à 3 faites le 24/11 : champs, `site/evaluation.py`, bloc sur la fiche ; usages Sport et Avitaillement attendent les listes de services et d'activités)
 1. Schéma : sept champs mouillage (`statut`, `tenue`, `arrivee_nuit`, `nuisances`, `eau`, `fonds_marins`, `paysage`) dans `CHAMPS`,
    extraction par mots-clés des guides (`statut` remplace `reglemente` ; « interdit » détecté), CSV et formulaire 8004 ; tests.
 2. `site/evaluation.py` : barème, filtres et poids en tables ; scores par usage, indice de confiance, raisons ; tests sur trois cas
@@ -122,28 +126,72 @@ boulangerie, visibilité…) puis petit modèle pour les cas ambigus, en lot, so
 5. Ports : champs manquants (§3) dans `services-ports.csv`, puis usages de port.
 6. Phase communauté : curseurs dans le formulaire d'avis ; phase 2 : préférences d'équipage liées à « Itinéraire ».
 
-## 9. Score initial sans avis de membres
-Objectif du fondateur : afficher un score dès l'ouverture, avant tout avis Nootic, sans afficher d'avis.
-Les avis des communautés concurrentes (Navily, Noforeignland, Navionics, Active Captain, Google Maps, forums) sont exclus comme
-source, même agrégés et jamais affichés : CGU qui interdisent la collecte, droit d'auteur sur les textes, et surtout **droit sui generis
-des bases de données** (extraction et réutilisation d'une partie substantielle, même transformée en score) ; la provenance interne
-devrait de plus enregistrer une source illicite (§6 de CLAUDE.md). Ce que le web permet légalement :
-- **Faits des guides et du fondateur** (sources G, F) : déjà 14 critères sur 133 mouillages ; les 20 ans de navigation du fondateur
-  valent une première vague d'avis, à saisir par les mêmes six curseurs que les membres (§7), poids fort.
-- **Signaux calculés** (source C), en code, pour chaque critère sans donnée humaine :
-  houle → orientation et ouverture de la baie sur l'océan (trait de côte OSM, fetch par secteur), houle moyenne par secteur
-  (NOAA WaveWatch III, déjà interrogé par `etl/meteo.py`) ; abri du vent → relief autour du mouillage (Copernicus DEM GLO-30, libre) ;
-  ambiance → distance aux routes, bars, terminaux de ferry, aéroports, zones industrielles (OSM) ; affluence → bouées cartographiées,
-  bases de charter, hôtels et population à 2 km (OSM, Wikidata) ; fonds marins → récifs et herbiers (Allen Coral Atlas, CC BY 4.0 ;
-  OSM `natural=reef`), aires marines protégées (D027) ; eau → turbidité et chlorophylle (Copernicus Marine, libre) ; nuisances →
-  stations d'épuration, ports de commerce, émissaires (OSM) ; tenue → nature du fond (OSM `seabed_surface`, guides).
-- **Textes libres** (Wikivoyage CC BY-SA, blogs de navigateurs) : faits seulement, jamais l'avis ni le texte ; robots.txt et CGU lus
-  avant ; en cas de doute, source écartée.
-Un score issu de C seul s'affiche « estimé », avec son indice de confiance ; la fiche dit « d'après la configuration de la baie et
-les cartes », jamais « d'après des avis ».
+## 9. Score initial : collecte unique au lancement (décision du fondateur)
+Le site n'a pas encore de membres : le fondateur veut un score dès l'ouverture, tiré de toutes les données disponibles, avis des
+autres communautés compris, et n'afficher que des notes par critère, jamais les avis. **La collecte a lieu une seule fois, avant le
+lancement** ; ensuite aucun rafraîchissement : les notes évoluent par les avis des membres (§10) et les signaux calculés.
+Risque signalé et accepté par le fondateur le 24/11 (CLAUDE.md §6 amendé) : CGU des sites concernés (Navily, Noforeignland,
+Navionics, Active Captain, Google Maps, forums), droit d'auteur sur les textes, droit sui generis des bases de données ; ce qui
+peut rattacher une collecte à Nootic : un compte utilisé pour lire les avis, l'adresse IP, le rythme des requêtes, et après coup
+la ressemblance statistique des notes (les éditeurs de bases y glissent parfois des entrées pièges). Règles de collecte :
+- On stocke, par avis, seulement les **valeurs de critères extraites** (clé → niveau), l'identifiant de source, la date de visite
+  et la note d'origine ; jamais le texte, le pseudo ni la photo. Les textes ne transitent qu'en mémoire pendant l'extraction.
+- Extraction par mots déclencheurs d'abord (rouleur, dérapé, herbier, casiers, interdit, sono, bondé, boulangerie, visibilité…),
+  petit modèle en lot pour les cas ambigus, sortie JSON contrainte au barème ; aucune phrase recopiée sur le site.
+- Débit faible, robots.txt respecté, une seule passe ; valeurs extraites dans `data/raw/avis/` (hors Git), pages sources non conservées.
+- Provenance interne par critère : `source = avis_tiers:<site>`, nombre d'avis, date ; la fiche publique dit seulement
+  « Nootik score, d'après n sources ».
+Familles de sources de la collecte unique, du moins exposé au plus exposé (le fondateur demande de chercher partout, pas
+seulement chez Navily : la diversité réduit l'argument « partie substantielle d'une base », pas les CGU propres à chaque site) :
 
-## 10. Pondération par les avis Nootic (second temps)
-Score affiché = moyenne bayésienne : `(n0 × score_initial + Σ notes des avis) / (n0 + n)`, avec n0 = 5 (poids de la base initiale :
-cinq avis la contrebalancent), avis plus vieux que 24 mois à demi-poids, avis d'un « contributeur de confiance » à poids 1,5, note
+| Famille | Exemples | Accès | Valeur pour les Antilles | Risque |
+|---|---|---|---|---|
+| Données ouvertes à texte | OpenSeaMap (notes de port, ODbL), Wikivoyage (CC BY-SA), notes OSM | libre, API | faible : peu de mouillages décrits | aucun |
+| Blogs de navigateurs | WordPress, Blogger, SailBlogs, Over-Blog, Canalblog, sites perso de tours du monde | pages publiques ; découverte par Common Crawl (corpus ouvert, index par URL) ou moteur de recherche | forte : récits datés, fond, tenue, houle, ambiance, en FR et EN | faible : textes protégés, faits libres ; pas de base de données |
+| Vidéos | YouTube (descriptions, commentaires) via l'API déjà configurée | API, quota | moyenne : « rouleur », « bouées », « resto » dans les commentaires | faible (CGU de l'API : ne pas republier) |
+| Forums | Hisse et Oh (FR), Cruisers Forum, Sailing Anarchy, forums Voile & Moteur, Reddit r/sailing | pages publiques, CGU variables | moyenne : discussions par mouillage, souvent anciennes | moyen : CGU, base de données du forum |
+| Communautés d'avis | Navily, Noforeignland, Navionics, Active Captain, Noonsite (commentaires), Google Maps (marinas) | compte souvent requis | forte : avis structurés, récents, nombreux | élevé : CGU, droit des bases de données |
+| Guides pilotes commerciaux | Doyle, Imray, Guides du plaisancier | papier/PDF | forte | exclu : droit d'auteur pur, pas d'avis |
+
+Chaque fait extrait garde sa famille et son URL ; le poids d'un avis tiers (§11) est le même quelle que soit la famille, mais
+le plafond de 3 par critère se remplit d'abord avec les familles les moins exposées. Couverture attendue : beaucoup de mentions
+pour une vingtaine de mouillages connus (Anses-d'Arlet, Saint-Pierre, Tobago Cays, Bequia…), rien pour la majorité des 133 :
+les signaux calculés et le fondateur restent la base du score.
+Chaîne de collecte, en code : liste des 864 noms et alias → découverte des pages (Common Crawl, recherche) → fenêtre de phrases
+autour de chaque nom → mots déclencheurs → valeurs de critères, date de la page, URL ; petit modèle en lot pour les phrases ambiguës ;
+dédoublonnage par URL et par empreinte de phrase.
+
+Sources complémentaires, sans risque : faits des guides et du fondateur (ses 20 ans valent une première vague d'avis par les
+six curseurs du §7, poids fort) ; signaux calculés sur données ouvertes, en code : houle → ouverture de la baie (trait de côte OSM,
+fetch par secteur) et moyennes NOAA WaveWatch III (`etl/meteo.py`) ; abri du vent → relief (Copernicus DEM GLO-30) ; ambiance →
+distance aux routes, bars, ferries, aéroports (OSM) ; affluence → bouées, bases de charter, hôtels à 2 km (OSM, Wikidata) ;
+fonds marins → Allen Coral Atlas (CC BY 4.0), `natural=reef`, aires protégées (D027) ; eau → turbidité Copernicus Marine ;
+nuisances → stations d'épuration, ports de commerce (OSM) ; tenue → nature du fond. Wikivoyage (CC BY-SA) et blogs : faits seulement.
+
+## 10. Pondération par les avis Nootic (après le lancement)
+Le score initial (§9, §11) est figé au lancement. Score affiché = moyenne bayésienne : `(n0 × score_initial + Σ notes des avis) / (n0 + n)`,
+avec n0 = 5 (poids de la base initiale : cinq avis la contrebalancent, puis elle s'efface), avis plus vieux que 24 mois à demi-poids, avis d'un « contributeur de confiance » à poids 1,5, note
 d'un curseur rattachée à son critère (un avis « très rouleur » ne baisse que Houle, donc Nuit sûre et Famille, pas Snorkeling).
 Les filtres éliminatoires ne se négocient pas par les avis : un mouillage interdit reste hors classement quelle que soit sa note.
+
+## 11. Affichage du Nootik score sur la fiche
+- **Bloc score** (colonne « En bref ») : note sur 10 à une décimale, libellé (Excellent ≥ 9, Très bon 8–8,9, Bon 7–7,9, Correct 5–6,9,
+  Mitigé < 5 : jamais « déconseillé » en général, un lieu plein et animé comme Le Marin reste la bonne escale technique), « d'après n sources »,
+  indice de confiance (élevée ≥ 6 critères connus, moyenne ≥ 4, estimée sinon) ; « Interdit » remplace la note quand `statut = interdit`.
+- **Détail par critère** en barres 0–10, neuf critères (`site/evaluation.py`, table `CRITERES`) : Abri (houle + secteurs de la rose + sécurité),
+  Tenue (champ, sinon déduite du fond selon le barème du fondateur : sable 10, vase 7 (compacte 9, molle 5 : les guides ne précisent pas),
+  gravier 4, galets 3, herbier 2, corail ou roche 1, dalle 0 ; fonds mêlés : moyenne ; lecture : 8–10 favorable, 6–7 correct, 4–5 incertain,
+  2–3 déconseillé, 0–1 dangereux ; la tenue du fond reste distincte de la sécurité globale, qui ajoute Abri et Accès dans l'usage Nuit sûre), Calme (ambiance +
+  nuisances + affluence), Accès (approche + arrivée de nuit + statut), Débarquement et terre (annexe + plage + nombre de commerces et lieux
+  connus), Services nautiques (nombre de services connus : 0, 1–2, 3 et plus), Fonds marins (snorkeling + clarté), Paysage, Prix.
+  Un critère sans donnée : barre vide et « — » ; moins de deux critères connus : pas de note.
+- **Notes du fondateur** : dans l'admin (colonne « En bref » → Modifier, ou localhost:8004), une note de 0 à 5 par critère
+  (`note_<critère>` dans `attributs-mouillages.csv`) remplace le calcul de ce critère (le fondateur prime, comme pour tout attribut) ;
+  la moyenne bayésienne des avis (§10) s'appliquera ensuite par-dessus.
+- **Répartition des avis** (cinq bandes Excellent → Mauvais avec effectifs) : seulement quand il existe des avis Nootic ; les avis
+  tiers n'y figurent pas, pour ne pas donner un chiffre dont on ne peut montrer l'origine.
+- Note globale = moyenne des huit critères pondérée par l'usage Général (§4) ; note d'un critère = combinaison des sources
+  (fondateur 3, avis Nootic 1 chacun, avis tiers 0,5 chacun plafonnés à 3 au total, signaux calculés 1, guides 1), puis
+  pondération bayésienne du §10 quand les avis Nootic arrivent.
+- Le générateur d'itinéraire (phase 2, « Itinéraire ») consomme les scores par usage et les filtres durs du §6, plus distances,
+  angle du vent par bord et heures de jour : hors de ce document.

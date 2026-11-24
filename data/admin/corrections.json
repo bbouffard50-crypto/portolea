@@ -151,9 +151,13 @@
    "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "ponton": [
-    -61.0808374,
-    14.4903734
+   "reperes": [
+    {
+     "genre": "ponton",
+     "lat": 14.4903734,
+     "lon": -61.0808374,
+     "nom": "Ponton d’annexe"
+    }
    ],
    "sous_type": "Point de mouillage publié",
    "zone": [
@@ -394,13 +398,17 @@
    "note": "Position OSM à vérifier : Bellefontaine | Tag OSM d'origine : place=village"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets": {
-   "description": "Le long du littoral des Les Trois-Îlets, le mouillage forain est encadré par l'arrêté préfectoral relatif au plan de balisage de la commune (notamment l'arrêté n° R 02-2018-05-17-003). En dehors des zones de mouillage dédiées, le mouillage est interdit dans la bande littorale des 300 mètres ainsi que dans les zones de baignade balisées et les chenaux de navigation.",
+   "description": "On mouille à l'ancre dans la rade, devant le bourg ; le fond et sa tenue sont à contrôler, et il faut laisser libre le passage de la navette. Le mouillage forain est encadré par l'arrêté préfectoral du plan de balisage de la commune (arrêté n° R 02-2018-05-17-003) : en dehors des zones de mouillage dédiées, il est interdit dans la bande littorale des 300 mètres, dans les zones de baignade balisées et dans les chenaux de navigation. Le ponton du bourg n'est pas une place pour la nuit.",
    "modifie_le": "2026-11-24",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : Les Trois-Îlets | Tag OSM d'origine : place=village",
-   "ponton": [
-    -61.0358518,
-    14.5405268
+   "reperes": [
+    {
+     "genre": "ponton",
+     "lat": 14.5405268,
+     "lon": -61.0358518,
+     "nom": "Ponton d’annexe"
+    }
    ],
    "zone": [
     [
@@ -462,104 +470,12 @@
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur": {
+   "description": "Premier hub nautique des Petites Antilles et abri quasi fermé, incontournable pour le carénage, l'avitaillement et les formalités avant une transat ou les Grenadines.\n\nApproche : chenal bien balisé, de jour comme de nuit, mais cayes et hauts-fonds nombreux : restez strictement entre les marques. Trafic dense, surtout le samedi lors des rotations de charters.\n\nMouillage et tenue : abri total contre la houle, mais clapot d'annexes constant et rafales descendant des mornes. Fonds de vase molle de 4 à 12 mètres, avec du sable par endroits et des herbiers à l'intérieur de la baie : enfouissez bien l'ancre en marche arrière pour passer la couche liquide en surface. Là où l'ancre est interdite, prenez une bouée attribuée ou une place à quai. Zone très encombrée devant la marina ; plus calme, et eau plus claire, côté Sainte-Anne (sud-ouest). La Duprey est un site de pêche, sans quai visiteur. Les trois trous à cyclone sont soumis à restrictions : pas d'aussière à la mangrove sans autorisation.\n\nServices : marina (830 places, 100 bouées), chantiers, shipchandlers complets, carburants, clearance à la capitainerie et supermarchés avec pontons d'annexe dédiés.\n\nVigilance : eau trouble (baignade à éviter), rejet d'eaux noires strictement interdit, cadenassez systématiquement l'annexe et le hors-bord la nuit.",
    "lat": 14.4607496,
    "lon": -60.8738528,
    "modifie_le": "2026-11-24",
-   "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié",
-   "zone": [
-    [
-     [
-      -60.8773927,
-      14.4672114
-     ],
-     [
-      -60.882351,
-      14.4596445
-     ],
-     [
-      -60.8780463,
-      14.4581916
-     ],
-     [
-      -60.8805524,
-      14.451223
-     ],
-     [
-      -60.8763803,
-      14.4507509
-     ],
-     [
-      -60.8739019,
-      14.4550439
-     ],
-     [
-      -60.8733224,
-      14.4582415
-     ],
-     [
-      -60.8732208,
-      14.4596947
-     ],
-     [
-      -60.8713071,
-      14.4596271
-     ],
-     [
-      -60.8706149,
-      14.4573521
-     ],
-     [
-      -60.8680551,
-      14.4573755
-     ],
-     [
-      -60.8670896,
-      14.4601263
-     ],
-     [
-      -60.8639204,
-      14.4619953
-     ],
-     [
-      -60.8654775,
-      14.4642787
-     ],
-     [
-      -60.8662354,
-      14.4667271
-     ],
-     [
-      -60.8674902,
-      14.467509
-     ],
-     [
-      -60.8699843,
-      14.4663307
-     ],
-     [
-      -60.8727118,
-      14.4645906
-     ],
-     [
-      -60.8753859,
-      14.4626294
-     ],
-     [
-      -60.8723626,
-      14.4669599
-     ],
-     [
-      -60.8735072,
-      14.4682421
-     ],
-     [
-      -60.8752464,
-      14.4682844
-     ]
-    ]
-   ]
+   "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis": {
    "modifie_le": "2026-11-23",
@@ -579,9 +495,13 @@
    "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "ponton": [
-    -61.0844197,
-    14.5009825
+   "reperes": [
+    {
+     "genre": "ponton",
+     "lat": 14.5009825,
+     "lon": -61.0844197,
+     "nom": "Ponton d’annexe"
+    }
    ],
    "sous_type": "Point de mouillage publié",
    "zone": [
@@ -723,6 +643,10 @@
    "modifie_le": "2026-11-23",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : Le Carbet | Tag OSM d'origine : place=village"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, Carenantilles / centre de carénage": {
+   "modifie_le": "2026-11-24",
+   "statut_publication": "archive"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance": {
    "coord_status": "ok",
@@ -1062,7 +986,6 @@
    "nom": "Sainte-Luce, devant le bourg",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1099,7 +1022,6 @@
    "nom": "Baie de Saint-Pée",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1136,7 +1058,6 @@
    "nom": "Pointe Rose",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1173,7 +1094,6 @@
    "nom": "Îlet Lavigne",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1210,7 +1130,6 @@
    "nom": "Baie des Raisiniers",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1251,7 +1170,6 @@
    "nom": "Anse Mabouyas",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1288,7 +1206,6 @@
    "nom": "Cul-de-sac de Paquemar",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1325,7 +1242,6 @@
    "nom": "Caye Pariade",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",
@@ -1362,7 +1278,6 @@
    "nom": "Pointe Étienne",
    "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
    "nouveau": true,
-   "ponton": null,
    "sous_type": "Point de mouillage publié",
    "statut_publication": "publie",
    "type": "mouillage",

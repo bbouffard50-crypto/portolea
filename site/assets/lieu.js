@@ -153,7 +153,7 @@
     appliquer = function () {
       var z = carte.getZoom();
       reperes.forEach(function (r) {
-        var visible = r.c === 'lieu' || r.c === 'ponton' || (actifs[r.c] && z >= r.zoom);
+        var visible = r.c === 'lieu' || r.c === 'ponton' || r.c === 'fondateur' || (actifs[r.c] && z >= r.zoom);
         r.el.hidden = !visible;
         if (!visible && r.bulle.isOpen()) r.bulle.remove();
       });

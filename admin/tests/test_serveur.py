@@ -198,10 +198,10 @@ class Serveur(unittest.TestCase):
         code, r = self.requete("GET", f"/api/bref?lieu={quote(cle)}")
         self.assertEqual(code, 200)
         self.assertIn('data-c="nuit"', r["html"])
-        code, _ = self.requete("POST", "/api/bref", {"k": cle, "valeurs": {"nuit": "oui", "relu": "oui"}})
+        code, _ = self.requete("POST", "/api/bref", {"k": cle, "valeurs": {"nuit": "agreable", "relu": "oui"}})
         self.assertEqual(code, 200)
         self.assertEqual({k: v for k, v in serveur.attributs_mouillage.corrections()[cle].items() if k in ("nuit", "relu")},
-                         {"nuit": "oui", "relu": "oui"})
+                         {"nuit": "agreable", "relu": "oui"})
         self.assertTrue(self.requete("GET", "/api/tableau")[1]["lieux"][cle]["relu"])
 
 
@@ -223,7 +223,7 @@ class Serveur(unittest.TestCase):
         self.assertEqual((code, [f["cle"] for f in liste["lieux"]], liste["zones"]), (200, [m["cle"]], []))
         port = next(f for f in fichier["lieux"] if "services" in f)
         ile = next(z for z in fichier["zones"] if z["info"]["niveau"] == "ile")
-        nuit = "non" if m["bref"]["nuit"] == "oui" else "oui"
+        nuit = "agreable" if m["bref"]["nuit"] == "jour" else "jour"  # D029 : nuit forcée (agreable, calme, jour)
         m.update(nom=f"{m['nom']} (import)", description="Baie calme.", activites=["plage"])
         m["bref"]["nuit"] = nuit
         port["services"]["eau"] = "oui"
@@ -255,6 +255,44 @@ class Serveur(unittest.TestCase):
         m["lat"] = 99
         self.assertEqual(importer(fichier, appliquer=True)[0], 400)  # une fiche fausse bloque tout
         self.assertEqual(importer({"format": "autre"})[0], 400)
+
+
+    # ---- Tracés de Google Earth ----
+
+    def test_kml_et_traces_a_rattacher(self):
+        _, etat = self.requete("GET", "/api/etat")
+        noms = [x["nom"].casefold() for x in etat["lieux"]]
+        x = next(x for x in etat["lieux"] if x["type"] == "mouillage" and x["lat"] and not x["polygone"] and x["zone"].startswith("MQ")
+                 and noms.count(x["nom"].casefold()) == 1 and "/" not in x["nom"] and "," not in x["nom"])
+        la, lo = x["lat"], x["lon"]
+        carre = lambda dx: " ".join(f"{lo + dx + a},{la + b},0" for a, b in ((0, 0), (0.002, 0), (0.002, 0.002), (0, 0.002), (0, 0)))  # noqa: E731
+        pm = lambda nom, corps: f"<Placemark><name>{nom}</name>{corps}</Placemark>"  # noqa: E731
+        poly = lambda dx: f"<Polygon><outerBoundaryIs><LinearRing><coordinates>{carre(dx)}</coordinates></LinearRing></outerBoundaryIs></Polygon>"  # noqa: E731
+        kml = ('<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'
+               + pm(f"Mouillage {x['nom']}", poly(0)) + pm(f"Ponton {x['nom']}", f"<Point><coordinates>{lo},{la + 0.001},0</coordinates></Point>")
+               + "".join(pm("Polygone sans titre", poly(dx)) for dx in (0.01, 0.02, 0.03)) + "</Document></kml>")
+        corps = {"kml": base64.b64encode(kml.encode()).decode(), "fichier": "trace.kml"}
+        code, apercu = self.requete("POST", "/api/import", corps)
+        self.assertEqual((code, [c["cle"] for c in apercu["changements"]], len(apercu["a_rattacher"])), (200, [x["k"]], 3))
+        self.assertNotIn(x["k"], corrections.lire()["lieux"])  # l'aperçu n'écrit rien
+        code, r = self.requete("POST", "/api/import", {**corps, "appliquer": True})
+        apres = self.lieu(r["etat"], x["k"])
+        self.assertEqual((code, len(apres["polygone"]), [p["genre"] for p in apres["reperes"]]), (200, 1, ["ponton"]))
+        t1, t2, t3 = r["etat"]["a_rattacher"]
+        _, r = self.requete("POST", "/api/trace", {"action": "rattacher", "id": t1["id"], "cle": x["k"]})
+        self.assertEqual(len(self.lieu(r["etat"], x["k"])["polygone"]), 2)
+        code, r = self.requete("POST", "/api/trace", {"action": "creer", "id": t2["id"], "nom": ""})
+        self.assertEqual(code, 400)  # un nouveau mouillage a besoin d'un nom
+        _, r = self.requete("POST", "/api/trace", {"action": "creer", "id": t2["id"], "nom": "Anse du tracé"})
+        cree = self.lieu(r["etat"], r["k"])
+        self.assertEqual((cree["nom"], cree["pub"], len(cree["polygone"]), cree["zone"]), ("Anse du tracé", "brouillon", 1, x["zone"]))
+        _, r = self.requete("POST", "/api/trace", {"action": "ignorer", "id": t3["id"]})
+        self.assertEqual(r["etat"]["a_rattacher"], [])
+        _, apercu = self.requete("POST", "/api/import", corps)  # le même fichier réimporté : rien de neuf
+        self.assertEqual((apercu["changements"], apercu["a_rattacher"]), ([], []))
+        code, export = self.requete("GET", "/api/export")
+        self.assertEqual(next(f for f in export["lieux"] if f["cle"] == x["k"])["reperes"][0]["genre"], "ponton")
+        self.assertEqual(export["a_rattacher"], [])
 
 
 if __name__ == "__main__":

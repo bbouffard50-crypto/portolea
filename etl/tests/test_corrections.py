@@ -136,7 +136,7 @@ class Poser(unittest.TestCase):
     def test_fichier(self):
         with tempfile.TemporaryDirectory() as dossier:
             chemin = Path(dossier) / "admin/corrections.json"
-            self.assertEqual(c.lire(chemin), vide())
+            self.assertEqual(c.lire(chemin), {**vide(), "a_rattacher": [], "rattachements": {}, "traces_ignorees": []})
             c.ecrire({"lieux": {CLE: {"nom": "Tyrrel Bay ’"}}, "zones": {}}, chemin)
             self.assertEqual(c.lire(chemin)["lieux"][CLE]["nom"], "Tyrrel Bay ’")
 

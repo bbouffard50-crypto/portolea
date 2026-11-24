@@ -7,6 +7,8 @@ Description et activités n'existent que par l'admin : une description vide lais
 """
 import hashlib
 import json
+import re
+import unicodedata
 import uuid
 from datetime import date
 from pathlib import Path
@@ -15,17 +17,28 @@ import import_points_gps as imp
 
 FICHIER = Path(__file__).resolve().parent.parent / "data/admin/corrections.json"
 CHAMPS_LIEU = ("nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
-               "description", "activites", "nature_repere", "zone", "ponton")
+               "description", "activites", "nature_repere", "zone", "reperes")
 # D026 : le point d'un lieu est soit dans le mouillage, soit un repère à proximité (bourg, quai, pointe, îlet) ; la zone de
 # mouillage, facultative, est un polygone [[lon, lat], …] tracé par le fondateur.
 NATURES = ("mouillage", "repere")
 MIN_SOMMETS = 3
+# Repères posés par le fondateur (Google Earth, admin) : autant que voulu par lieu, chacun nommé ; genre -> (libellé, icône),
+# lu dans le nom quand il n'est pas donné (« Ponton des Anses d'Arlet » -> ponton).
+GENRES_REPERE = {
+    "ponton": ("Ponton d’annexe", "footprints"), "bouee": ("Bouée", "circle-dot"), "epave": ("Épave", "ship"),
+    "plongee": ("Plongée", "waves"), "snorkeling": ("Snorkeling", "turtle"), "plage": ("Plage", "tree-palm"),
+    "carburant": ("Carburant", "fuel"), "repere": ("Repère", "map-pin"),
+}
+MOTS_GENRE = [("ponton", r"ponton|dinghy|debarcad|wharf"), ("bouee", r"bouee|corps.mort|mooring|coffre"), ("epave", r"epave|wreck"),
+              ("plongee", r"plongee|\bdive|diving"), ("snorkeling", r"snorkel|palme"), ("plage", r"plage|beach"),
+              ("carburant", r"carburant|fuel|gazole|gasoil|essence|station")]
 CHAMPS_ZONE = ("nom", "parent", "texte", "activites")
 # Activités cochées dans l'admin : clé -> (libellé, icône Lucide de design-system/icons), dans l'ordre d'affichage.
 ACTIVITES = {
     "plongee": ("Plongée", "waves"), "snorkeling": ("Snorkeling", "turtle"), "plage": ("Plage", "tree-palm"),
     "randonnee": ("Randonnée", "footprints"), "glisse": ("Kitesurf, planche", "wind"), "peche": ("Pêche", "fish"),
-    "observation": ("Observation de la faune", "binoculars"), "visite": ("Visite, histoire", "landmark"),
+    "observation": ("Nature : oiseaux, tortues, mangrove", "binoculars"), "visite": ("Culture et patrimoine", "landmark"),
+    "gastronomie": ("Marchés et gastronomie", "utensils"),
     "restaurant": ("Restaurant", "utensils"), "avitaillement": ("Avitaillement", "shopping-basket"),
     "excursion": ("Excursions, sorties en mer", "ship"),
 }
@@ -36,9 +49,13 @@ MAX_NOM, MAX_NOTE, MAX_TEXTE = 150, 1000, 1500
 
 
 def lire(chemin=None):
+    """Lieux et zones corrigés, plus les tracés importés (Google Earth) qui attendent leur lieu : « a_rattacher » (liste),
+    « rattachements » (empreinte -> clé, pour qu'un tracé rattaché le reste quand le fichier est réimporté) et
+    « traces_ignorees » (empreintes écartées par le fondateur)."""
     chemin = chemin or FICHIER
     corr = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
-    return {"lieux": corr.get("lieux", {}), "zones": corr.get("zones", {})}
+    return {"lieux": corr.get("lieux", {}), "zones": corr.get("zones", {}), "a_rattacher": corr.get("a_rattacher", []),
+            "rattachements": corr.get("rattachements", {}), "traces_ignorees": corr.get("traces_ignorees", [])}
 
 
 def ecrire(corr, chemin=None):
@@ -124,6 +141,33 @@ def _ponton(valeur):
     return [_coord(valeur[0], "lon"), _coord(valeur[1], "lat")]
 
 
+def genre_repere(nom):
+    t = "".join(c for c in unicodedata.normalize("NFD", nom or "") if unicodedata.category(c) != "Mn").lower()
+    return next((g for g, motif in MOTS_GENRE if re.search(motif, t)), "repere")
+
+
+def _reperes(valeur):
+    """[{nom, genre, lon, lat}] : les repères du fondateur, ou None."""
+    if not valeur:
+        return None
+    if not isinstance(valeur, list) or any(not isinstance(r, dict) for r in valeur):
+        raise ValueError("Repères : une liste de {nom, genre, lon, lat}.")
+    res = []
+    for r in valeur:
+        genre = r.get("genre") or genre_repere(r.get("nom"))
+        if genre not in GENRES_REPERE:
+            raise ValueError(f"Genre de repère inconnu : {genre}.")
+        lon, lat = _ponton([r.get("lon"), r.get("lat")])
+        res.append({"nom": _texte(r.get("nom"), MAX_NOM, "Nom du repère") or GENRES_REPERE[genre][0], "genre": genre, "lon": lon, "lat": lat})
+    return res
+
+
+def empreinte_trace(genre, coordonnees):
+    """Identifiant stable d'un tracé (polygone ou point) : le même dessin réimporté garde son identifiant."""
+    forme = _anneau(coordonnees) if genre == "Polygon" else _ponton(coordonnees)
+    return _empreinte(genre, json.dumps(forme))[:12]
+
+
 def _centroide_anneau(anneau):
     """(aire signée, lat, lon) du centre d'un polygone [[lon, lat], …] (formule du lacet) ; aire nulle s'il est dégénéré."""
     aire = cx = cy = 0.0
@@ -178,7 +222,10 @@ def verifier_lieu(entree, source, zones):
     if nature not in (None, *NATURES):
         raise ValueError("Nature du repère inconnue : « mouillage » ou « repere ».")
     zone = _zone(entree.get("zone"))
-    ponton = _ponton(entree.get("ponton"))
+    reperes = _reperes(entree.get("reperes"))
+    if reperes is None and entree.get("ponton"):  # ancien champ (un seul point) : un fichier exporté avant le 24/11
+        lon, lat = _ponton(entree["ponton"])
+        reperes = [{"nom": GENRES_REPERE["ponton"][0], "genre": "ponton", "lon": lon, "lat": lat}]
     if zone and nature != "repere" and type_ == "mouillage":
         lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026) ; un port garde son quai
         coord = "ok"
@@ -186,7 +233,7 @@ def verifier_lieu(entree, source, zones):
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),
             "statut_publication": entree["statut_publication"],
             "description": _texte(entree.get("description"), MAX_TEXTE, "Description"), "activites": _activites(entree.get("activites")),
-            "nature_repere": nature, "zone": zone, "ponton": ponton}
+            "nature_repere": nature, "zone": zone, "reperes": reperes}
 
 
 def verifier_zone(entree, zone, zones):

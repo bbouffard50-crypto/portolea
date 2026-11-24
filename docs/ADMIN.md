@@ -17,6 +17,13 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
   modifié : aperçu des changements fiche par fiche, puis « Appliquer » ; un champ absent garde sa valeur, une fiche sans clé devient
   un nouveau point (brouillon par défaut), un nom déjà présent dans la même zone est refusé, une seule fiche fausse bloque tout.
   Les photos ne passent pas par le fichier.
+- **Google Earth** : « Importer » accepte aussi le .kml / .kmz exporté de Google Earth (Fichier › Exporter en fichier KML).
+  Chaque polygone nommé comme un lieu va à sa zone de mouillage (plusieurs polygones possibles), chaque point nommé à ses
+  **repères**, autant que voulu, le genre lu dans le nom (Ponton…, Bouée…, Épave…, Plongée…, Plage…, Carburant…, sinon Repère).
+  Un tracé sans nom (« Polygone sans titre »), d'un lieu inconnu ou ambigu n'est plus perdu : il attend dans l'onglet
+  **À rattacher** de la carte (en orange ; bouton « n tracés Google Earth à rattacher » dans les tableaux), où on le rattache
+  à un lieu proche, en fait un nouveau mouillage (brouillon) ou l'écarte. Réimporter le même fichier ne ramène ni les tracés
+  rattachés (ils retournent à leur lieu) ni les tracés écartés. Les repères s'affichent tous sur la fiche, et l'export les donne.
 - **Carte** : onglet **Lieux** : chercher et filtrer (pays, type, position, publication), cliquer un lieu dans la liste ou sur la carte, modifier, « Enregistrer ». Repère magenta à glisser ; un lieu sans position se place d'un clic sur la carte.
 - Onglet **Îles et zones** : nom, rattachement, texte de présentation (une ligne vide sépare deux paragraphes).
 - **Ajouter un point** puis clic sur la carte : île la plus proche proposée, créé en brouillon.

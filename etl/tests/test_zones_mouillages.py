@@ -42,12 +42,17 @@ class ModeleD026(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.verifier_lieu(entree(nature_repere="bourg"), None, self.ZONES)
 
-    def test_ponton(self):
-        self.assertEqual(c.verifier_lieu(entree(ponton=[-61.0359, 14.5405]), None, self.ZONES)["ponton"], [-61.0359, 14.5405])
-        self.assertIsNone(c.verifier_lieu(entree(), None, self.ZONES)["ponton"])
-        for mauvais in ([-61.0], [[-61.0, 14.5]], [-61.0, 99]):
+    def test_reperes(self):
+        """Autant de repères que voulu, chacun nommé ; le genre se lit dans le nom ; l'ancien « ponton » en donne un."""
+        r = c.verifier_lieu(entree(reperes=[{"nom": "Ponton du bourg", "lon": -61.0359, "lat": 14.5405},
+                                            {"nom": "Épave du Nahoon", "lon": -61.03, "lat": 14.54}]), None, self.ZONES)["reperes"]
+        self.assertEqual([(x["genre"], x["lon"]) for x in r], [("ponton", -61.0359), ("epave", -61.03)])
+        self.assertIsNone(c.verifier_lieu(entree(), None, self.ZONES)["reperes"])
+        self.assertEqual(c.verifier_lieu(entree(ponton=[-61.0359, 14.5405]), None, self.ZONES)["reperes"],
+                         [{"nom": "Ponton d’annexe", "genre": "ponton", "lon": -61.0359, "lat": 14.5405}])
+        for mauvais in ([{"nom": "x", "lon": -61.0}], [{"nom": "x", "lon": -61.0, "lat": 99}], [{"genre": "golf", "lon": -61.0, "lat": 14.5}], "Ponton"):
             with self.assertRaises(ValueError):
-                c.verifier_lieu(entree(ponton=mauvais), None, self.ZONES)
+                c.verifier_lieu(entree(reperes=mauvais), None, self.ZONES)
 
     def test_centroide(self):
         self.assertEqual(c.centroide([CARRE]), (14.505, -60.995))
@@ -82,11 +87,15 @@ class ImportGeoJSON(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             chemin = Path(tmp) / "corrections.json"
             chemin.write_text(c.FICHIER.read_text(encoding="utf-8") if c.FICHIER.exists() else "{}", encoding="utf-8")
-            self.assertEqual(zm.importer(geojson, chemin), [lieu["ext_key"]])
+            self.assertEqual(zm.importer(geojson, chemin), ([lieu["ext_key"]], []))
             corr = c.lire(chemin)
             self.assertEqual(corr["lieux"][lieu["ext_key"]]["zone"], [[[round(v, 7) for v in p] for p in anneau[:-1]]])
-            with self.assertRaises(ValueError):
-                zm.importer({"features": [{"properties": {"cle": "x/inconnu"}, "geometry": {"type": "Polygon", "coordinates": [anneau]}}]}, chemin)
+            autre = [[lo + 0.01, la], [lo + 0.012, la], [lo + 0.012, la + 0.002]]
+            _, a_rattacher = zm.importer({"features": [{"properties": {"cle": "x/inconnu"}, "geometry": {"type": "Polygon", "coordinates": [autre]}}]}, chemin)
+            self.assertEqual(len(a_rattacher), 1)  # un lieu inconnu n'arrête plus rien : le tracé attend dans l'admin
+            self.assertEqual(c.lire(chemin)["a_rattacher"][0]["id"], a_rattacher[0]["id"])
+            self.assertEqual(zm.importer({"features": [{"properties": {"cle": "x/inconnu"}, "geometry": {"type": "Polygon", "coordinates": [autre]}}]},
+                                         chemin)[1], [])  # réimporté : déjà en attente, pas en double
 
     def test_raccordement_des_noms(self):
         """Nom exact, segment d'un nom composé, préfixe « Mouillage » / « Ponton », table de correspondance ; inconnu ou ambigu : erreur."""
@@ -100,7 +109,7 @@ class ImportGeoJSON(unittest.TestCase):
                 zm._trouver(nom, courants)
 
     def test_kml_google_earth(self):
-        """Deux polygones et un point nommés du nom du lieu (ou --lieu) : deux polygones de zone et un ponton."""
+        """Deux polygones et un point : sans nom, ils attendent d'être rattachés ; avec --lieu, deux polygones de zone et un repère."""
         _, lieux = imp.load()
         lieu = next(x for x in lieux if x["type"] == "mouillage" and x["lat"] is not None and x.get("nature_repere") == "repere")
         la, lo = lieu["lat"], lieu["lon"]
@@ -116,14 +125,15 @@ class ImportGeoJSON(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             chemin = Path(tmp) / "corrections.json"
             chemin.write_text(c.FICHIER.read_text(encoding="utf-8") if c.FICHIER.exists() else "{}", encoding="utf-8")
-            with self.assertRaises(ValueError):  # « Polygone sans titre » n'est pas un lieu
-                zm.importer(geojson, chemin)
-            self.assertEqual(zm.importer(geojson, chemin, lieu=lieu["nom"].upper()), [lieu["ext_key"]])  # nom, casse ignorée
+            faites, a_rattacher = zm.importer(geojson, chemin)  # « Polygone sans titre », « Ponton » : aucun lieu à ce nom
+            self.assertEqual((faites, [t["raison"] for t in a_rattacher][:2]), ([], ["sans nom", "sans nom"]))
+            self.assertEqual(zm.importer(geojson, chemin, lieu=lieu["nom"].upper())[0], [lieu["ext_key"]])  # nom, casse ignorée
             v = c.lire(chemin)["lieux"][lieu["ext_key"]]
-            self.assertEqual((len(v["zone"]), len(v["zone"][1]), v["ponton"]), (2, 4, [lo, round(la + 0.001, 7)]))
+            self.assertEqual((len(v["zone"]), len(v["zone"][1]), v["reperes"]),
+                             (2, 4, [{"nom": "Ponton", "genre": "ponton", "lon": lo, "lat": round(la + 0.001, 7)}]))
             _, apres = imp.load(c.lire(chemin))
             apres = next(x for x in apres if x["ext_key"] == lieu["ext_key"])
-            self.assertEqual((apres["lat"], apres["lon"], apres["ponton"]), (la, lo, v["ponton"]))  # un repère garde son point
+            self.assertEqual((apres["lat"], apres["lon"], apres["reperes"]), (la, lo, v["reperes"]))  # un repère garde son point
 
 
 if __name__ == "__main__":

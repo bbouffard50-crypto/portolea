@@ -298,7 +298,7 @@ function valeursBref(c) { // même lecture que le formulaire de etl/attributs_mo
   const modes = [...c.querySelectorAll('[data-mode]')];
   v.amarrage = [...modes.filter(m => m.value === 'oui').map(m => m.dataset.mode),
     ...modes.filter(m => m.value === '?').map(m => `${m.dataset.mode}?`)].join(';');
-  for (const m of ['fond', 'houle_de']) v[m] = [...c.querySelectorAll(`[data-m=${m}]:checked`)].map(x => x.value).join(';');
+  for (const m of new Set([...c.querySelectorAll('[data-m]')].map(x => x.dataset.m))) v[m] = [...c.querySelectorAll(`[data-m=${m}]:checked`)].map(x => x.value).join(';');
   return v;
 }
 
@@ -399,7 +399,7 @@ for (const id of ['onglet-lieux', 'onglet-zones', 'voir-tableaux', 'voir-carte']
 
 // ---- Import d'un fichier exporté ----
 
-let importTexte = null;
+let importCorps = null; // { contenu } pour un JSON exporté, { kml, fichier } pour un fichier de Google Earth
 
 function afficherApercu(r) {
   const n = r.changements.length, creations = r.changements.filter(c => c.action === 'creer').length;
@@ -413,8 +413,15 @@ function afficherApercu(r) {
     el('ul', {}, ...r.changements.map(c => el('li', {},
       el('strong', {}, `${c.action === 'creer' ? 'Nouveau' : c.genre === 'zone' ? 'Zone' : 'Lieu'} · ${c.nom}`),
       el('ul', {}, ...c.details.map(d => el('li', {}, d)))))));
-  $('di-appliquer').disabled = !n || r.erreurs.length > 0;
-  $('di-appliquer').textContent = n ? `Appliquer ${n} changement${n > 1 ? 's' : ''}` : 'Appliquer';
+  const sans = r.a_rattacher || [];
+  if (sans.length) {
+    $('di-apercu').append(el('p', {}, `${sans.length} tracé${sans.length > 1 ? 's' : ''} sans lieu : ${sans.length > 1 ? 'ils iront' : 'il ira'} `
+      + 'dans « À rattacher » (carte), pour les rattacher, en faire des mouillages ou les écarter.'),
+    el('ul', {}, ...sans.map(t => el('li', {}, `${t.genre === 'Polygon' ? 'Zone' : 'Repère'} « ${t.nom} » : ${t.raison}`))));
+  }
+  const total = n + sans.length;
+  $('di-appliquer').disabled = !total || r.erreurs.length > 0;
+  $('di-appliquer').textContent = total ? `Appliquer ${total} changement${total > 1 ? 's' : ''}` : 'Appliquer';
 }
 
 function messageImport(texte, genre = '') {
@@ -423,7 +430,7 @@ function messageImport(texte, genre = '') {
 }
 
 $('importer').addEventListener('click', () => {
-  importTexte = null;
+  importCorps = null;
   $('di-fichier').value = '';
   $('di-apercu').replaceChildren();
   $('di-appliquer').disabled = true;
@@ -437,8 +444,8 @@ $('di-fichier').addEventListener('change', async () => {
   $('di-apercu').replaceChildren();
   messageImport('Lecture et vérification (les vidéos ajoutées sont vérifiées auprès de YouTube)…');
   try {
-    importTexte = await f.text();
-    afficherApercu(await api('/api/import', { contenu: importTexte, appliquer: false }));
+    importCorps = /\.km[lz]$/i.test(f.name) ? { kml: await lireFichier(f), fichier: f.name } : { contenu: await f.text() };
+    afficherApercu(await api('/api/import', { ...importCorps, appliquer: false }));
     messageImport('');
   } catch (err) {
     messageImport(err.message, 'erreur');
@@ -448,13 +455,14 @@ $('di-appliquer').addEventListener('click', async () => {
   $('di-appliquer').disabled = true;
   messageImport('Import en cours…');
   try {
-    const r = await api('/api/import', { contenu: importTexte, appliquer: true });
+    const r = await api('/api/import', { ...importCorps, appliquer: true });
     T = r.tableau;
     tFrais = true;
     charger(r.etat);
     rappeler();
-    messageImport(`${r.changements.length} changement${r.changements.length > 1 ? 's' : ''} appliqué${r.changements.length > 1 ? 's' : ''}. `
-      + '« Mettre à jour le site » les publiera.', 'ok');
+    const sans = (r.a_rattacher || []).length;
+    messageImport(`${r.changements.length} changement${r.changements.length > 1 ? 's' : ''} appliqué${r.changements.length > 1 ? 's' : ''}`
+      + (sans ? `, ${sans} tracé${sans > 1 ? 's' : ''} à rattacher (carte, onglet « À rattacher »)` : '') + '. « Mettre à jour le site » les publiera.', 'ok');
   } catch (err) {
     messageImport(err.message, 'erreur');
     $('di-appliquer').disabled = false;

@@ -19,9 +19,10 @@ import fiche_auto  # noqa: E402
 import page_lieu  # noqa: E402
 
 SORTIE = RACINE / "data/review/completude-mouillages.csv"
-CRITERES = ("amarrage", "nuit", "houle", "fond", "profondeur", "prix", "securite", "ambiance", "affluence", "annexe", "reglemente",
-            "acces", "plage", "activites")
-BATEAUX = ("tirant_max", "longueur_max", "multicoque")
+# D029 : faits utiles et dix critères à saisir ; les six critères calculés se mesurent par leurs faits (fond, secteurs, prix, autour)
+CRITERES = ("amarrage", "fond", "profondeur", "statut", "abri_de", "prix_montant", "roulis", "approche", "surete", "calme",
+            "affluence", "eau", "nuisances", "plage", "fonds_marins", "paysage", "activites")
+BATEAUX = ("tirant_max", "longueur_max", "maree")
 RUBRIQUES = list(CRITERES) + ["bateaux", "abri_secteurs", "services", "terre", "voir", "photos", "videos"]
 COLONNES = ["lieu", "nom", "zone", "redigee", "relu"] + RUBRIQUES
 

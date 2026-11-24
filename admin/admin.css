@@ -176,3 +176,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-di-apercu ul { margin: var(--espace-1) 0; padding-left: 20px; }
 .a-di-apercu > ul > li { margin-bottom: var(--espace-2); }
 .a-di-apercu li li { font-size: 14px; color: var(--encre-douce); }
+
+/* ---- Tracés à rattacher (traces.js) ---- */
+.a-traces > li { display: grid; gap: var(--espace-2); padding: var(--espace-3) 0; border-bottom: 1px solid var(--trait); }
+.a-trace__ligne { display: grid; grid-template-columns: 1fr auto; gap: var(--espace-2); }
+.a-trace__ligne select, .a-trace__ligne input { min-height: 44px; padding: 0 var(--espace-2); border: 1px solid var(--trait-fort);
+  border-radius: var(--rayon-s, 6px); background: var(--surface); min-width: 0; }
+.a-traces .a-lien { justify-self: start; }

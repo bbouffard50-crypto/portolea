@@ -13,6 +13,7 @@
           integrity="sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs=" crossorigin="anonymous" defer></script>
   <script src="/admin.js" defer></script>
   <script src="/tableaux.js" defer></script>
+  <script src="/traces.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -42,6 +43,7 @@
         <option value="ile">Îles seulement</option>
         <option value="">Pays, régions, archipels et îles</option>
       </select>
+      <button type="button" id="t-traces" class="a-bouton a-bouton--rappel" hidden></button>
       <button type="button" id="t-enregistrer" class="a-bouton a-bouton--principal" disabled>Enregistrer les modifications</button>
       <p id="t-etat" class="a-message" aria-live="polite"></p>
     </div>
@@ -58,6 +60,7 @@
         <div class="a-onglets" role="tablist">
           <button type="button" role="tab" id="onglet-lieux" aria-controls="vue-lieux" aria-selected="true">Lieux</button>
           <button type="button" role="tab" id="onglet-zones" aria-controls="vue-zones" aria-selected="false">Îles et zones</button>
+          <button type="button" role="tab" id="onglet-traces" aria-controls="vue-traces" aria-selected="false" hidden>À rattacher</button>
         </div>
         <section id="vue-lieux" role="tabpanel" aria-labelledby="onglet-lieux">
           <div class="a-filtres">
@@ -79,6 +82,11 @@
           </div>
           <p id="n-lieux" class="a-aide"></p>
           <ul id="liste-lieux" class="a-liste"></ul>
+        </section>
+        <section id="vue-traces" role="tabpanel" aria-labelledby="onglet-traces" hidden>
+          <p class="a-aide">Tracés de Google Earth sans lieu (sans nom, nom inconnu ou ambigu), en orange sur la carte. Rattachez-les
+            à un lieu proche, faites-en un nouveau mouillage (en brouillon) ou écartez-les ; réimporter le même fichier ne les ramène pas.</p>
+          <ul id="liste-traces" class="a-liste a-traces"></ul>
         </section>
         <section id="vue-zones" role="tabpanel" aria-labelledby="onglet-zones" hidden>
           <div class="a-filtres">
@@ -194,9 +202,10 @@
   </dialog>
   <dialog id="d-import" class="a-dialogue" aria-labelledby="di-titre">
     <div class="a-dialogue__tete"><h2 id="di-titre">Importer des fiches</h2><button type="button" class="a-bouton" data-fermer>Fermer</button></div>
-    <p class="a-aide">Un fichier JSON tiré de « Exporter », modifié puis réimporté. Rien n’est écrit avant « Appliquer » ;
+    <p class="a-aide">Un fichier JSON tiré de « Exporter », modifié puis réimporté, ou un .kml / .kmz de Google Earth (zones de
+      mouillage et repères ; le nom de chaque tracé est celui de son lieu, les autres vont dans « À rattacher »). Rien n’est écrit avant « Appliquer » ;
       une seule fiche fausse bloque tout l’import. Le mode d’emploi des champs est dans le fichier, rubrique « aide ».</p>
-    <div class="a-dm-ajout"><label>Fichier <input type="file" id="di-fichier" accept=".json,application/json"></label></div>
+    <div class="a-dm-ajout"><label>Fichier <input type="file" id="di-fichier" accept=".json,.kml,.kmz,application/json"></label></div>
     <div id="di-apercu" class="a-di-apercu"></div>
     <div class="a-actions"><button type="button" id="di-appliquer" class="a-bouton a-bouton--principal" disabled>Appliquer</button></div>
     <p id="di-message" class="a-message" aria-live="polite"></p>
