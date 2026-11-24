@@ -38,8 +38,9 @@ d'un membre qui lie son propre MMSI à son compte. `zone` vaut `approx` pour un 
 - « **7 navires AIS détectés** dans la zone de mouillage le 24 novembre à 10:02 (heure locale) : 5 voiliers, 1 bateau à
   moteur, 1 de type inconnu — estimation partielle : les bateaux sans émetteur AIS ne sont pas comptés. » Au-delà de 36 h :
   « relevé ancien » ; au-delà de 7 jours : rien.
-- Sur la carte : un point par navire, couleur par catégorie, taille par classe de longueur ; au clic, « Voilier, 12 à 18 m »
-  et rien d'autre.
+- Sur la carte : un picto par navire selon sa catégorie (voilier, bateau à moteur, cargo, pêche, passagers, point
+  d'interrogation cerclé de pointillés pour l'inconnu), grossi par classe de longueur, plus petit que les repères du design
+  system ; la ligne sous la carte reprend les mêmes pictos et sert de légende. Au clic, « Voilier, 12 à 18 m » et rien d'autre.
 - « **Aucun navire AIS détecté** … » n'est affiché que si la zone était dans l'emprise du collecteur ; une zone hors flux n'a
   pas de fichier et la fiche ne montre rien (pas de faux « mouillage vide »).
 - Les points sont anonymes (pas de nom) et ne sont pas des points d'approche.

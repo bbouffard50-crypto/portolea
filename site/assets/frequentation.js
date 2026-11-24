@@ -1,13 +1,15 @@
 /* Nootic — fiche lieu : navires AIS au mouillage, relevé quotidien (etl/frequentation_ais.py, D032).
    Un instantané, partiel par nature : seuls les navires équipés d'un émetteur AIS et reçus par le réseau comptent.
-   La ligne sous la carte le dit avec la date, l'heure et le détail par catégorie ; les points se posent sur la carte
-   interactive, colorés par catégorie, grossis par taille, anonymes (au clic : catégorie et classe de taille, rien d'autre).
+   La ligne sous la carte le dit avec la date, l'heure et le détail par catégorie ; sur la carte interactive, un picto par
+   navire (voilier, moteur, cargo, pêche, passagers, inconnu : les mêmes que dans la ligne), grossi par taille, anonyme
+   (au clic : catégorie et classe de taille, rien d'autre). Les pictos viennent de la page (`.l-carte__ais-icones`).
    Sans relevé (zone hors flux, fichier absent) ou relevé de plus de 7 jours : rien ne s'affiche. */
 (function () {
   'use strict';
   var figure = document.querySelector('.l-carte[data-ais]');
   if (!figure) return;
   var ligne = figure.querySelector('.l-carte__ais');
+  var ICONES = JSON.parse(figure.querySelector('.l-carte__ais-icones').textContent);  // catégorie → tracés SVG (24 × 24)
   var integre = figure.querySelector('.l-carte__ais-donnees');
   if (integre) afficher(JSON.parse(integre.textContent));
   else if (window.fetch) {
@@ -21,11 +23,27 @@
     ['commerce', 'navire de commerce ou de service', 'navires de commerce ou de service'], [null, 'de type inconnu', 'de type inconnu']];
   var TAILLES = { petit: 'moins de 12 m', moyen: '12 à 18 m', grand: 'plus de 18 m' };
 
+  function picto(cle) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'lucide');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = ICONES[cle];
+    return svg;
+  }
+
+  // « 5 voiliers, 1 bateau à moteur, 1 de type inconnu », chaque catégorie précédée de son picto : la ligne sert de légende.
   function detail(positions) {
     var comptes = {};
     positions.forEach(function (p) { var k = p[2] || 'inconnu'; comptes[k] = (comptes[k] || 0) + 1; });
-    return CATEGORIES.filter(function (c) { return comptes[c[0] || 'inconnu']; })
-      .map(function (c) { var n = comptes[c[0] || 'inconnu']; return n + ' ' + (n > 1 ? c[2] : c[1]); }).join(', ');
+    var morceaux = document.createDocumentFragment();
+    CATEGORIES.filter(function (c) { return comptes[c[0] || 'inconnu']; }).forEach(function (c, i) {
+      var k = c[0] || 'inconnu', n = comptes[k];
+      if (i) morceaux.appendChild(document.createTextNode(', '));
+      morceaux.appendChild(picto(k));
+      morceaux.appendChild(document.createTextNode(n + ' ' + (n > 1 ? c[2] : c[1])));
+    });
+    return morceaux;
   }
 
   function afficher(r) {
@@ -44,8 +62,9 @@
       fort.textContent = r.navires + (r.navires > 1 ? ' navires AIS détectés' : ' navire AIS détecté');
     }
     ligne.appendChild(document.createTextNode((r.zone === 'approx' ? ' dans le secteur approximatif' : ' dans la zone de mouillage') + quand
-      + (r.navires ? ' : ' + detail(r.positions) : '')
-      + ' — estimation partielle : les bateaux sans émetteur AIS ne sont pas comptés' + (age > 36 ? ' ; relevé ancien.' : '.')));
+      + (r.navires ? ' : ' : '')));
+    if (r.navires) ligne.appendChild(detail(r.positions));
+    ligne.appendChild(document.createTextNode(' — estimation partielle : les bateaux sans émetteur AIS ne sont pas comptés' + (age > 36 ? ' ; relevé ancien.' : '.')));
     ligne.hidden = false;
 
     if (!r.positions.length) return;
@@ -53,15 +72,38 @@
       return { type: 'Feature', properties: { c: p[2] || 'inconnu', t: p[3] || '' }, geometry: { type: 'Point', coordinates: [p[0], p[1]] } };
     }) };
     var poser = function (carte) {
+      var c = function (nom) { return getComputedStyle(figure).getPropertyValue('--' + nom).trim(); };
+      // Un picto par catégorie, dessiné en image aux couleurs du thème : disque `fond` cerclé d'`encre` (pointillé pour
+      // l'inconnu), tracé `encre` ; plus petit que les repères du design system, pour ne pas se confondre avec eux.
+      var image = function (cle, pret) {
+        var inconnu = cle === 'inconnu';
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="17" fill="' + c('fond')
+          + '" stroke="' + c(inconnu ? 'encre-douce' : 'encre') + '" stroke-width="2"' + (inconnu ? ' stroke-dasharray="3 3"' : '') + '/>'
+          + '<g transform="translate(8 8)" fill="none" stroke="' + c('encre') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+          + ICONES[cle] + '</g></svg>';
+        var img = new Image(40, 40);
+        img.onload = function () {
+          if (carte.hasImage('ais-' + cle)) carte.removeImage('ais-' + cle);
+          carte.addImage('ais-' + cle, img, { pixelRatio: 2 });
+          pret();
+        };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      };
       var couche = function () {
         if (carte.getSource('ais')) return;
-        var c = function (nom) { return getComputedStyle(figure).getPropertyValue('--' + nom).trim(); };
-        var rayon = function (petit, grand) { return ['match', ['get', 't'], 'petit', petit, 'grand', grand, (petit + grand) / 2]; };
         carte.addSource('ais', { type: 'geojson', data: points });
-        carte.addLayer({ id: 'ais-navires', type: 'circle', source: 'ais',
-          paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, rayon(2.5, 4), 16, rayon(4, 8)],
-                   'circle-color': ['match', ['get', 'c'], 'voilier', c('encre'), 'moteur', c('large'), 'inconnu', c('encre-douce'), c('alerte')],
-                   'circle-stroke-color': c('fond'), 'circle-stroke-width': 1.5 } });
+        var cles = Object.keys(ICONES), attente = cles.length;
+        var taille = ['match', ['get', 't'], 'petit', 0.85, 'grand', 1.2, 1];  // classe de longueur → facteur d'échelle
+        cles.forEach(function (cle) { image(cle, function () {
+          if (--attente || !carte.getSource('ais')) return;  // la dernière image posée ajoute la couche, sauf si le style a changé entre-temps
+          carte.addLayer({ id: 'ais-navires', type: 'symbol', source: 'ais', layout: {
+            'icon-image': ['concat', 'ais-', ['get', 'c']],
+            'icon-size': ['interpolate', ['linear'], ['zoom'], 12, ['*', 0.9, taille], 16, ['*', 1.3, taille]],
+            'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+          ecouter();
+        }); });
+      };
+      var ecouter = function () {
         carte.on('mouseenter', 'ais-navires', function () { carte.getCanvas().style.cursor = 'pointer'; });
         carte.on('mouseleave', 'ais-navires', function () { carte.getCanvas().style.cursor = ''; });
         carte.on('click', 'ais-navires', function (e) {
@@ -75,7 +117,7 @@
           var nom = el.appendChild(document.createElement('p'));
           nom.className = 'l-repere__nom';
           nom.textContent = (cat ? cat[1].charAt(0).toUpperCase() + cat[1].slice(1) : 'Navire') + (TAILLES[p.t] ? ', ' + TAILLES[p.t] : '');
-          new maplibregl.Popup({ offset: 10, maxWidth: '240px' }).setLngLat(e.features[0].geometry.coordinates).setDOMContent(el).addTo(carte);
+          new maplibregl.Popup({ offset: 14, maxWidth: '240px' }).setLngLat(e.features[0].geometry.coordinates).setDOMContent(el).addTo(carte);
         });
       };
       carte.on('style.load', couche); // le style change avec le thème : la couche se repose à chaque fois

@@ -535,6 +535,13 @@ def b64(chemin):
     return base64.b64encode(chemin.read_bytes()).decode()
 
 
+# Pictos des navires AIS, un par catégorie (frequentation.js) : icônes Lucide du design system, sauf le bateau à moteur,
+# dessiné dans le même trait ; l'inconnu garde le point d'interrogation seul, son disque est tracé par la carte.
+PICTOS_AIS = {"voilier": icones.chemins("sailboat"), "commerce": icones.chemins("ship"), "passagers": icones.chemins("users"),
+              "peche": icones.chemins("fish"), "inconnu": re.sub(r"<circle[^>]*/>", "", icones.chemins("circle-help")),
+              "moteur": '<path d="M22 16H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M6 16v-5h8l4 5"/><path d="M9 13.5h3"/>'}
+
+
 def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, ais=None):
     """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche ; pour un port, son plan ;
     `regl` : zones réglementées et protégées des environs (reglementation) ; `ais` : fichier du relevé AIS quotidien
@@ -573,6 +580,7 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, 
         if apercu and (FREQUENTATION / ais).exists():
             ais_json = f'<script type="application/json" class="l-carte__ais-donnees">{(FREQUENTATION / ais).read_text(encoding="utf-8")}</script>'
         legende += '<p class="l-carte__ais" hidden></p>'
+        ais_json += f'<script type="application/json" class="l-carte__ais-icones">{json.dumps(PICTOS_AIS)}</script>'
     cadre = (min(p["lon"] for p in coeur), min(p["lat"] for p in coeur), max(p["lon"] for p in coeur), max(p["lat"] for p in coeur))
     if apercu:  # tout dans la page : elle s'ouvre sans serveur
         polices = {f"{p}/0-255": b64(FONDS / "polices" / p / "0-255.pbf") for p in POLICES_APERCU}

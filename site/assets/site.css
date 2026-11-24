@@ -259,8 +259,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-carte--active .l-carte__fixe { opacity: 0; visibility: hidden; }
 .l-carte__legende { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 .l-carte__ais { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
-.l-carte__ais::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 8px 1px 0; vertical-align: middle; border-radius: 50%; background: var(--encre); box-shadow: 0 0 0 2px var(--fond); }
-.l-carte__ais--vide::before { background: transparent; border: 2px dashed var(--encre-douce); }
+.l-carte__ais svg { width: 16px; height: 16px; margin: 0 2px 0 1px; vertical-align: -3px; }
+.l-carte__ais--vide::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 8px 1px 0; vertical-align: middle; border-radius: 50%; border: 2px dashed var(--encre-douce); }
 .l-carte__ais strong { color: var(--encre); }
 .l-carte__filtres { visibility: hidden; }
 .js .l-carte__filtres { visibility: visible; }
