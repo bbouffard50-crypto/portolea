@@ -210,6 +210,11 @@ class Serveur(unittest.TestCase):
     def test_export_puis_import(self):
         code, fichier = self.requete("GET", "/api/export")
         self.assertEqual((code, fichier["format"]), (200, "nootic-fiches"))
+        pages = [f["fiche"] for f in fichier["lieux"] if "fiche" in f]  # le contenu des pages publiées, en lecture seule
+        self.assertTrue(pages and all(f["resume"] and f["adresse"].startswith(serveur.SITE) for f in pages))
+        self.assertTrue(any(p["image"].endswith("-960.webp") for f in pages for p in f["photos"]))
+        self.assertTrue(any(f.get("le_mouillage") for f in pages) and any(f.get("services_du_port") for f in pages))
+        self.assertTrue(any(z["fiche"]["escales"] for z in fichier["zones"]))
         importer = lambda f, appliquer=False: self.requete("POST", "/api/import", {"contenu": json.dumps(f), "appliquer": appliquer})  # noqa: E731
         self.assertEqual(importer(fichier)[1], {"changements": [], "erreurs": []})  # aller-retour sans changement
         lieux = {f["cle"]: f for f in fichier["lieux"]}

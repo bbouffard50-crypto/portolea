@@ -266,15 +266,56 @@ def formulaire_zone(z):
     return {"nom": z["nom"], "parent": z["parent"] or "", "texte": z.get("texte") or "", "activites": z.get("activites") or []}
 
 
+def contenu_fiche(d, lieu, redigees, photos, videos, faits_web, documents):
+    """Ce que la page publiée du lieu montre, sans mise en page (lecture seule), avec les fonctions de site/page_lieu.construire."""
+    cle = lieu["ext_key"]
+    proches = page_lieu.voisins(d, lieu)
+    fiche = redigees.get(cle) or fiche_auto.construire(d, lieu, [(v, page_lieu.distance(lieu, v)) for v in proches],
+                                                       photos.get(cle, []), videos.get(cle, []))
+    zone = d["par_cle"][lieu["zone_key"]]
+    ou = imp.PAYS[zone["pays"]] if zone["niveau"] == "pays" else f'{zone["nom"]}, {imp.PAYS[zone["pays"]]}'
+    guide = fiche.get("guide")
+    res = {"adresse": SITE + d["chemins_lieux"][cle], "titre": fiche["nom"], "resume": fiche["resume"], "en_bref": fiche["en_bref"]}
+    if guide:
+        res["guide"] = {"passage": guide["titre"], "colonnes": guide["colonnes"], "contexte": guide["contexte"]}
+    res.update({r: fiche[r] for r in ("regles", "arriver", "attributs", "services", "a_terre", "a_voir") if fiche.get(r)})  # fiche rédigée
+    res["faq"] = fiche["faq"]
+    if lieu["type"] == "mouillage":
+        a = attributs_mouillage.attributs(cle, fiche.get("guide_source") or guide or fiche_auto.passages().get(cle), redige=fiche.get("criteres"))
+        abrites, exposes = page_lieu.abri_secteurs(fiche, a)
+        rubriques = page_lieu.rubriques_mouillage(a, abrites, exposes)
+        res.update({"le_mouillage": rubriques, "abrite_de": abrites, "houle_de": exposes,
+                    "faits_du_web": {r: [v for v, _ in liste] for r, liste in faits_web.get(cle, {}).items()},
+                    "faq": page_lieu.faq_mouillage(fiche, lieu, abrites, exposes, proches, ou, rubriques)})
+    if lieu["type"] == "port_marina":
+        res["services_du_port"] = [[libelle, valeur, tarif] for _, libelle, _, valeur, tarif
+                                   in services_port.services(cle, guide, fiche_auto.nom_fiche(d, lieu))]
+        res["documents"] = documents.get(cle, [])
+    res["reglementation"] = [{"type": f["properties"]["t"], "nom": f["properties"]["n"]} for f in page_lieu.reglementation(lieu)["features"]]
+    res["voisins"] = [{"nom": v["nom"], "distance": page_lieu.distance(lieu, v), "adresse": SITE + d["chemins_lieux"][v["ext_key"]]}
+                      for v in proches if v["ext_key"] in d["chemins_lieux"]]
+    res["photos"] = [{**p, "image": f'{SITE}/assets/photos/{p["id"]}-960.webp'} for p in fiche.get("photos", [])]
+    res["videos"] = fiche.get("videos", [])
+    return res
+
+
 def exporter(cles=None):
     """Les fiches, lieux et zones (celles de `cles` : la liste affichée, sinon toutes) : ce que l'import sait modifier,
-    plus « info » (lecture seule)."""
+    plus « info » et « fiche » (lecture seule : le contenu de la page publiée)."""
     zones, lieux = imp.load()
     d = donnees.charger()
     photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
     services, attributs = services_port.corrections(), attributs_mouillage.corrections()
     passages = {cle: p for cle, *_, p in attributs_mouillages.mouillages()}
     par_cle = {z["ext_key"]: z for z in zones}
+    redigees = {f["lieu"]: f for f in (json.loads(p.read_text(encoding="utf-8")) for p in sorted((page_lieu.CONTENU / "lieux").glob("*.json")))}
+    faits_web, documents = attributs_mouillage.web_rubriques(), page_lieu.documents_ports()
+    escales = {}  # zone -> escales qui ont leur page, sous-zones comprises
+    for x in lieux:
+        if x["type"] in fiche_auto.TYPES and x["ext_key"] in d["chemins_lieux"]:
+            for z in page_lieu.ancetres(d, x["zone_key"]):
+                escales.setdefault(z["ext_key"], []).append({"nom": x["nom"], "type": donnees.LIBELLE_TYPE[x["type"]],
+                                                             "adresse": SITE + d["chemins_lieux"][x["ext_key"]]})
 
     def medias_(cle):
         return ({"videos": [f'https://www.youtube.com/watch?v={v["id"]}' for v in videos.get(cle, [])]},
@@ -292,15 +333,24 @@ def exporter(cles=None):
             f["bref"] = {c: str(a.get(c, "")) for c in attributs_mouillages.CHAMPS}
         f["info"] = {"type": donnees.LIBELLE_TYPE[x["type"]], "pays": imp.PAYS[zone["pays"]], "fiche": d["chemins_lieux"].get(cle),
                      "photos": credits, **({"texte_des_guides": description_auto(d, x)} if x["type"] in fiche_auto.TYPES else {})}
+        if x["type"] in fiche_auto.TYPES and x["lat"] is not None and cle in d["chemins_lieux"]:
+            f["fiche"] = contenu_fiche(d, x, redigees, photos, videos, faits_web, documents)
         res_lieux.append(f)
     res_zones = []
     for z in (z for z in zones if cles is None or z["ext_key"] in cles):
-        liens, credits = medias_(z["ext_key"])
-        res_zones.append({"cle": z["ext_key"], **formulaire_zone(z), **liens,
-                          "info": {"niveau": z["niveau"], "pays": imp.PAYS[z["pays"]], "page": d["chemins"][z["ext_key"]], "photos": credits}})
+        cle = z["ext_key"]
+        liens, credits = medias_(cle)
+        res_zones.append({"cle": cle, **formulaire_zone(z), **liens,
+                          "info": {"niveau": z["niveau"], "pays": imp.PAYS[z["pays"]], "page": d["chemins"][cle], "photos": credits},
+                          "fiche": {"adresse": SITE + d["chemins"][cle], "escales": escales.get(cle, []),
+                                    "photos": [{**p, "image": f'{SITE}/assets/photos/{p["id"]}-960.webp'} for p in photos.get(cle, [])],
+                                    "videos": videos.get(cle, [])}})
     aide = {
         "cle": "Identifiant de la fiche. Sans clé, un lieu devient un nouveau point (en brouillon si « statut_publication » manque).",
-        "champs": "Un champ absent garde sa valeur actuelle ; « info » est en lecture seule et ignorée à l'import.",
+        "champs": "Un champ absent garde sa valeur actuelle ; « info » et « fiche » sont en lecture seule et ignorées à l'import.",
+        "fiche": "Le contenu de la page publiée : résumé, en bref, passage du guide, rubriques du mouillage, faits du web, services "
+                 "et documents du port, réglementation, voisins, questions, photos (avec lien de l'image) et vidéos. Les lieux "
+                 "sans page (repères, brouillons, sans position) n'en ont pas ; pour une zone : sa page, ses escales et ses médias.",
         "sous_type": list(imp.TYPES), "coord_status": {"ok": "vérifiée", "approx": "à vérifier", "nc": "sans position (lat et lon à null)"},
         "nature_repere": {"mouillage": "le point est dans le mouillage", "repere": "bourg, quai, pointe ou îlet à proximité ; "
                           "le secteur de mouillage reste à tracer", "": "non précisée"},

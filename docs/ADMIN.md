@@ -13,7 +13,7 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
 - **Exporter n fiches** télécharge la liste affichée, filtres compris (tableau ouvert, pays, recherche ; sur la carte, ses
   filtres), par exemple `nootic-mouillages-martinique-<date>.json` ; « tout exporter » prend toutes les fiches. Le fichier JSON donne lieux et zones avec nom,
   position, publication, description, activités, services des ports, bref des mouillages, liens des vidéos, plus « info » en
-  lecture seule (pays, adresse, crédits des photos, texte des guides) et « aide » (valeurs permises). **Importer** relit ce fichier
+  lecture seule (pays, adresse, crédits des photos, texte des guides), « fiche » (le contenu de la page publiée : résumé, en bref, passage du guide, rubriques du mouillage, faits du web, services et documents du port, réglementation, voisins, questions, photos avec le lien de l'image, vidéos ; pour une zone, sa page, ses escales et ses médias) et « aide » (valeurs permises). **Importer** relit ce fichier
   modifié : aperçu des changements fiche par fiche, puis « Appliquer » ; un champ absent garde sa valeur, une fiche sans clé devient
   un nouveau point (brouillon par défaut), un nom déjà présent dans la même zone est refusé, une seule fiche fausse bloque tout.
   Les photos ne passent pas par le fichier.
