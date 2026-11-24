@@ -83,10 +83,32 @@
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.4122189,
+   "lon": -60.8872508,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -60.8882851,
+      14.4131117
+     ],
+     [
+      -60.8878569,
+      14.4111843
+     ],
+     [
+      -60.8862174,
+      14.4114224
+     ],
+     [
+      -60.8865798,
+      14.4131533
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel": {
    "modifie_le": "2026-11-23",
@@ -177,9 +199,29 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Tag OSM d'origine : natural=bay"
+   "note": "Tag OSM d'origine : natural=bay",
+   "zone": [
+    [
+     [
+      -61.2229432,
+      14.8420146
+     ],
+     [
+      -61.2232316,
+      14.8399967
+     ],
+     [
+      -61.2214671,
+      14.8403763
+     ],
+     [
+      -61.2207237,
+      14.8417813
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne": {
    "lat": 14.5427873,
@@ -240,9 +282,55 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
    "note": "Tag OSM d'origine : natural=bay | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "zone": [
+    [
+     [
+      -60.843942,
+      14.423695
+     ],
+     [
+      -60.8457516,
+      14.4226112
+     ],
+     [
+      -60.8457736,
+      14.420784
+     ],
+     [
+      -60.8436929,
+      14.4216735
+     ],
+     [
+      -60.8420705,
+      14.4226576
+     ]
+    ],
+    [
+     [
+      -60.8334338,
+      14.4180519
+     ],
+     [
+      -60.8339152,
+      14.4178599
+     ],
+     [
+      -60.8347491,
+      14.4177945
+     ],
+     [
+      -60.8353482,
+      14.4169946
+     ],
+     [
+      -60.8344123,
+      14.416489
+     ]
+    ]
+   ],
    "zone_key": "MQ/region:Côte sud"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets": {
@@ -253,9 +341,52 @@
    "zone_key": "MQ/region:Côte sud"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Tag OSM d'origine : natural=bay"
+   "note": "Tag OSM d'origine : natural=bay",
+   "zone": [
+    [
+     [
+      -60.9062945,
+      14.7358942
+     ],
+     [
+      -60.9075247,
+      14.7338016
+     ],
+     [
+      -60.9012217,
+      14.7326533
+     ],
+     [
+      -60.9016521,
+      14.7356148
+     ]
+    ]
+   ]
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Trésor, Caravelle": {
+   "modifie_le": "2026-11-24",
+   "zone": [
+    [
+     [
+      -60.8853912,
+      14.7634284
+     ],
+     [
+      -60.8832061,
+      14.7631313
+     ],
+     [
+      -60.8832874,
+      14.7665332
+     ],
+     [
+      -60.884575,
+      14.7668766
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine": {
    "modifie_le": "2026-11-23",
@@ -265,7 +396,12 @@
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets": {
    "description": "Le long du littoral des Les Trois-Îlets, le mouillage forain est encadré par l'arrêté préfectoral relatif au plan de balisage de la commune (notamment l'arrêté n° R 02-2018-05-17-003). En dehors des zones de mouillage dédiées, le mouillage est interdit dans la bande littorale des 300 mètres ainsi que dans les zones de baignade balisées et les chenaux de navigation.",
    "modifie_le": "2026-11-24",
+   "nature_repere": "repere",
    "note": "Position OSM à vérifier : Les Trois-Îlets | Tag OSM d'origine : place=village",
+   "ponton": [
+    -61.0358518,
+    14.5405268
+   ],
    "zone": [
     [
      [
@@ -311,11 +447,6 @@
       14.5418385
      ]
     ]
-   ],
-   "nature_repere": "repere",
-   "ponton": [
-    -61.0358518,
-    14.5405268
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier": {
@@ -331,10 +462,104 @@
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.4607496,
+   "lon": -60.8738528,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -60.8773927,
+      14.4672114
+     ],
+     [
+      -60.882351,
+      14.4596445
+     ],
+     [
+      -60.8780463,
+      14.4581916
+     ],
+     [
+      -60.8805524,
+      14.451223
+     ],
+     [
+      -60.8763803,
+      14.4507509
+     ],
+     [
+      -60.8739019,
+      14.4550439
+     ],
+     [
+      -60.8733224,
+      14.4582415
+     ],
+     [
+      -60.8732208,
+      14.4596947
+     ],
+     [
+      -60.8713071,
+      14.4596271
+     ],
+     [
+      -60.8706149,
+      14.4573521
+     ],
+     [
+      -60.8680551,
+      14.4573755
+     ],
+     [
+      -60.8670896,
+      14.4601263
+     ],
+     [
+      -60.8639204,
+      14.4619953
+     ],
+     [
+      -60.8654775,
+      14.4642787
+     ],
+     [
+      -60.8662354,
+      14.4667271
+     ],
+     [
+      -60.8674902,
+      14.467509
+     ],
+     [
+      -60.8699843,
+      14.4663307
+     ],
+     [
+      -60.8727118,
+      14.4645906
+     ],
+     [
+      -60.8753859,
+      14.4626294
+     ],
+     [
+      -60.8723626,
+      14.4669599
+     ],
+     [
+      -60.8735072,
+      14.4682421
+     ],
+     [
+      -60.8752464,
+      14.4682844
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis": {
    "modifie_le": "2026-11-23",
@@ -513,10 +738,72 @@
    "sous_type": "Point de mouillage publié"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg": {
-   "modifie_le": "2026-11-23",
+   "coord_status": "ok",
+   "lat": 14.6894092,
+   "lon": -60.9143472,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Position OSM à vérifier : Le Robert | Tag OSM d'origine : place=town",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -60.9152622,
+      14.6909124
+     ],
+     [
+      -60.9162389,
+      14.6879243
+     ],
+     [
+      -60.912932,
+      14.688154
+     ],
+     [
+      -60.9128473,
+      14.6909383
+     ]
+    ]
+   ]
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux": {
+   "modifie_le": "2026-11-24",
+   "zone": [
+    [
+     [
+      -60.9286384,
+      14.6568275
+     ],
+     [
+      -60.9286503,
+      14.6540666
+     ],
+     [
+      -60.9263365,
+      14.6537361
+     ],
+     [
+      -60.9264372,
+      14.6548892
+     ],
+     [
+      -60.9283448,
+      14.6548521
+     ],
+     [
+      -60.9282445,
+      14.6554791
+     ],
+     [
+      -60.9262905,
+      14.6560481
+     ],
+     [
+      -60.9260706,
+      14.6566732
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet": {
    "modifie_le": "2026-11-23",
@@ -524,10 +811,32 @@
    "note": "Tag OSM d'origine : natural=bay"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade": {
-   "modifie_le": "2026-11-23",
+   "lat": 14.5663786,
+   "lon": -60.8337923,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Tag OSM d'origine : natural=bay | Zone recalée (anciennement MQ/region:Côte Atlantique)",
    "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -60.8330995,
+      14.5671236
+     ],
+     [
+      -60.8348036,
+      14.5661917
+     ],
+     [
+      -60.8345516,
+      14.5656293
+     ],
+     [
+      -60.8327599,
+      14.5665529
+     ]
+    ]
+   ],
    "zone_key": "MQ/region:Côte sud"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan": {
@@ -602,10 +911,37 @@
    "note": "Position OSM à vérifier : Saint-Pierre | Tag OSM d'origine : place=village"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg": {
-   "modifie_le": "2026-11-23",
+   "coord_status": "ok",
+   "lat": 14.4354071,
+   "lon": -60.889283,
+   "modifie_le": "2026-11-24",
    "nature_repere": "mouillage",
    "note": "Position OSM à vérifier : Pointe Marin | Tag OSM d'origine : natural=cape",
-   "sous_type": "Point de mouillage publié"
+   "sous_type": "Point de mouillage publié",
+   "zone": [
+    [
+     [
+      -60.8855757,
+      14.4443327
+     ],
+     [
+      -60.8937185,
+      14.4414017
+     ],
+     [
+      -60.8937471,
+      14.4254711
+     ],
+     [
+      -60.8898812,
+      14.4254867
+     ],
+     [
+      -60.882724,
+      14.438275
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe": {
    "modifie_le": "2026-11-23",
@@ -620,9 +956,29 @@
    "zone_key": "MQ/region:Baie de Fort-de-France"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Position OSM à vérifier : Tartane | Tag OSM d'origine : place=hamlet"
+   "note": "Position OSM à vérifier : Tartane | Tag OSM d'origine : place=hamlet",
+   "zone": [
+    [
+     [
+      -60.921525,
+      14.7598451
+     ],
+     [
+      -60.9210571,
+      14.7587325
+     ],
+     [
+      -60.9191523,
+      14.7595587
+     ],
+     [
+      -60.9196547,
+      14.7603658
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce": {
    "modifie_le": "2026-11-24",
@@ -651,9 +1007,9 @@
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Cabrits / pointe des Salines": {
    "modifie_le": "2026-11-24",
+   "nature_repere": "repere",
    "note": "Tag OSM d'origine : natural=coastline",
-   "statut_publication": "archive",
-   "nature_repere": "repere"
+   "statut_publication": "archive"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel": {
    "modifie_le": "2026-11-23",
@@ -666,14 +1022,375 @@
    "note": "Tag OSM d'origine : natural=coastline"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose": {
-   "modifie_le": "2026-11-23",
+   "modifie_le": "2026-11-24",
    "nature_repere": "repere",
-   "note": "Tag OSM d'origine : natural=coastline"
+   "note": "Tag OSM d'origine : natural=coastline",
+   "zone": [
+    [
+     [
+      -60.9019419,
+      14.6636866
+     ],
+     [
+      -60.9017856,
+      14.6625754
+     ],
+     [
+      -60.9010555,
+      14.6626081
+     ],
+     [
+      -60.9012168,
+      14.6638111
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine": {
    "modifie_le": "2026-11-23",
    "nature_repere": "repere",
    "note": "Tag OSM d'origine : natural=coastline"
+  },
+  "nootic/33c9ac7b": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.4667957,
+   "lon": -60.921912,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Sainte-Luce, devant le bourg",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.9224599,
+      14.4664877
+     ],
+     [
+      -60.9212688,
+      14.46652
+     ],
+     [
+      -60.9213277,
+      14.4671327
+     ],
+     [
+      -60.9226531,
+      14.4670198
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "nootic/33e6ebeb": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.6604666,
+   "lon": -60.8929293,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Baie de Saint-Pée",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.8942832,
+      14.6614339
+     ],
+     [
+      -60.8941325,
+      14.6595518
+     ],
+     [
+      -60.8912467,
+      14.6600186
+     ],
+     [
+      -60.8912834,
+      14.6608389
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte Atlantique"
+  },
+  "nootic/3d9f36ad": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.6549741,
+   "lon": -60.889054,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Pointe Rose",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.8890732,
+      14.6556794
+     ],
+     [
+      -60.8897936,
+      14.6547498
+     ],
+     [
+      -60.8889687,
+      14.6543956
+     ],
+     [
+      -60.8883378,
+      14.6549643
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte Atlantique"
+  },
+  "nootic/6086d347": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.6320536,
+   "lon": -60.8891242,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Îlet Lavigne",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.8893635,
+      14.6326701
+     ],
+     [
+      -60.8896056,
+      14.6313591
+     ],
+     [
+      -60.8887107,
+      14.6318576
+     ],
+     [
+      -60.8885477,
+      14.6323095
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte Atlantique"
+  },
+  "nootic/7b45f201": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.7433468,
+   "lon": -60.9552426,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Baie des Raisiniers",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.9563805,
+      14.744461
+     ],
+     [
+      -60.9563567,
+      14.7425618
+     ],
+     [
+      -60.9551103,
+      14.7422705
+     ],
+     [
+      -60.9537936,
+      14.7424309
+     ],
+     [
+      -60.9545385,
+      14.744399
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte Atlantique"
+  },
+  "nootic/9eb1bc59": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.4668408,
+   "lon": -60.9577017,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Anse Mabouyas",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.9582899,
+      14.4674778
+     ],
+     [
+      -60.9582841,
+      14.4663396
+     ],
+     [
+      -60.9569678,
+      14.4663672
+     ],
+     [
+      -60.9571406,
+      14.4672181
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "nootic/b71fdbd9": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.5119121,
+   "lon": -60.8348712,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Cul-de-sac de Paquemar",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.8365376,
+      14.5126313
+     ],
+     [
+      -60.8349535,
+      14.5103199
+     ],
+     [
+      -60.8333428,
+      14.5110813
+     ],
+     [
+      -60.834546,
+      14.5134755
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte Atlantique"
+  },
+  "nootic/b7f3ef26": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.5415421,
+   "lon": -60.8056359,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Caye Pariade",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -60.8064152,
+      14.5429558
+     ],
+     [
+      -60.8062347,
+      14.5401328
+     ],
+     [
+      -60.8047021,
+      14.5404083
+     ],
+     [
+      -60.8051559,
+      14.5428736
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Côte Atlantique"
+  },
+  "nootic/f85ea8eb": {
+   "activites": null,
+   "coord_status": "ok",
+   "description": null,
+   "lat": 14.5544121,
+   "lon": -61.0484657,
+   "modifie_le": "2026-11-24",
+   "nature_repere": "mouillage",
+   "nom": "Pointe Étienne",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "nouveau": true,
+   "ponton": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -61.046421,
+      14.5580028
+     ],
+     [
+      -61.0504098,
+      14.552869
+     ],
+     [
+      -61.0500708,
+      14.5520229
+     ],
+     [
+      -61.0491238,
+      14.5521166
+     ],
+     [
+      -61.0470221,
+      14.5555358
+     ]
+    ]
+   ],
+   "zone_key": "MQ/region:Baie de Fort-de-France"
   }
  },
  "zones": {}

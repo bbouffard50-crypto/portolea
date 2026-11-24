@@ -711,7 +711,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 284)  # dont 56 en Martinique
+        self.assertEqual(len(self.ESCALES), 292)  # dont 65 en Martinique (9 fiches créées le 24/11 depuis les tracés Google Earth du fondateur)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -866,7 +866,9 @@ class CorrectionsAdmin(unittest.TestCase):
         self.assertIn("<p>Île sœur de la Grenade.</p><p>Deuxième.</p>", page["contenu"])
 
     def test_brouillons_et_archives_hors_du_site(self):
-        corr = {"lieux": {TYRREL["ext_key"]: {"statut_publication": "archive"}}, "zones": {}}
+        import corrections  # les corrections réelles (fiches créées par le fondateur comprises), plus Tyrrel Bay archivée
+        corr = corrections.lire()
+        corr["lieux"][TYRREL["ext_key"]] = {**corr["lieux"].get(TYRREL["ext_key"], {}), "statut_publication": "archive"}
         with mock.patch.object(donnees.imp, "load", lambda charger=donnees.imp.load: charger(corr)):
             d = donnees.charger()
         self.assertNotIn(TYRREL["ext_key"], d["chemins_lieux"])
