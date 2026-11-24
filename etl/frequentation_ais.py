@@ -1,4 +1,4 @@
-"""Fréquentation des mouillages : les navires AIS présents dans chaque zone, un instantané par jour (D030).
+"""Fréquentation des mouillages : les navires AIS présents dans chaque zone, un instantané par jour (D032).
 
 Usage : python3 etl/frequentation_ais.py positions.ndjson [--emprise OUEST,SUD,EST,NORD] [--source "récepteur Le Marin"]
         python3 etl/frequentation_ais.py --aisstream 20        écoute aisstream.io 20 min sur la zone pilote (clé : AISSTREAM_CLE)

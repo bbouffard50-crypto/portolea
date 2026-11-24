@@ -56,7 +56,7 @@ POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  
 PUB_ACTIVE = bool(os.environ.get("NOOTIC_PUB"))
 METEO = ICI.parent / "data/meteo"  # prévisions écrites par etl/meteo.py
 METEO_URL = os.environ.get("NOOTIC_METEO", "/meteo").rstrip("/")  # où le site publié les lit
-FREQUENTATION = ICI.parent / "data/frequentation"  # relevés AIS quotidiens de etl/frequentation_ais.py (D030)
+FREQUENTATION = ICI.parent / "data/frequentation"  # relevés AIS quotidiens de etl/frequentation_ais.py (D032)
 FREQUENTATION_URL = os.environ.get("NOOTIC_FREQUENTATION", "/frequentation").rstrip("/")
 EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (300, 600)}
 RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins listés
@@ -538,7 +538,7 @@ def b64(chemin):
 def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, ais=None):
     """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche ; pour un port, son plan ;
     `regl` : zones réglementées et protégées des environs (reglementation) ; `ais` : fichier du relevé AIS quotidien
-    (frequentation.js, D030), proposé seulement si le lieu a une zone ou un secteur (D026)."""
+    (frequentation.js, D032), proposé seulement si le lieu a une zone ou un secteur (D026)."""
     voisins = typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""
     fixe = f'<div class="l-carte__fixe" role="img" aria-label="Carte de {e(fiche["nom"])} et de ses environs.{e(voisins)}">{vue}</div>'
     legende = ('<figcaption class="l-carte__legende">Repères indicatifs, pas des points d’approche. '

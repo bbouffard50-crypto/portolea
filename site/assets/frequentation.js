@@ -1,4 +1,4 @@
-/* Nootic — fiche lieu : navires AIS au mouillage, relevé quotidien (etl/frequentation_ais.py, D030).
+/* Nootic — fiche lieu : navires AIS au mouillage, relevé quotidien (etl/frequentation_ais.py, D032).
    Un instantané, partiel par nature : seuls les navires équipés d'un émetteur AIS et reçus par le réseau comptent.
    La ligne sous la carte le dit avec la date, l'heure et le détail par catégorie ; les points se posent sur la carte
    interactive, colorés par catégorie, grossis par taille, anonymes (au clic : catégorie et classe de taille, rien d'autre).
