@@ -59,6 +59,8 @@ def etat():
                    "lat": x["lat"], "lon": x["lon"], "coord": x["coord_status"], "note": x["note"] or "",
                    "pub": x["statut_publication"], "url": d["chemins_lieux"].get(x["ext_key"]),
                    "description": x.get("description") or "", "activites": x.get("activites") or [],
+                   "nature": x.get("nature_repere") or "", "polygone": x.get("zone") or [],  # « zone » : l'île ou la zone
+                   "ponton": x.get("ponton"),
                    "modifie_le": corr["lieux"].get(x["ext_key"], {}).get("modifie_le")} for x in lieux],
         "zones": [{"k": z["ext_key"], "nom": donnees.nom_zone(z), "niveau": z["niveau"], "pays": z["pays"], "parent": z["parent"],
                    "texte": z.get("texte") or "", "activites": z.get("activites") or [], "url": d["chemins"][z["ext_key"]],
@@ -137,8 +139,8 @@ def verifier_services(entree):
 
 
 def preparer_lieu(entree, zones, lieux_src, corr, courants):
-    """(clé, valeurs contrôlées, source) ; un champ absent du formulaire (la carte n'a ni description ni activités)
-    garde sa valeur actuelle."""
+    """(clé, valeurs contrôlées, source) ; un champ absent du formulaire (la carte n'a ni description ni activités,
+    les tableaux n'ont ni zone ni ponton) garde sa valeur actuelle."""
     cle = entree.get("k")
     if not cle:
         cle, source = corrections.nouvelle_cle(), None
@@ -148,7 +150,7 @@ def preparer_lieu(entree, zones, lieux_src, corr, courants):
         source = None
     else:
         raise ValueError("Lieu inconnu.")
-    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites")}, **entree}
+    entree = {**{k: courants.get(cle, {}).get(k) for k in ("description", "activites", "zone", "ponton")}, **entree}
     return cle, corrections.verifier_lieu(entree, source, zones), source
 
 
@@ -244,17 +246,20 @@ def media(entree):
 # ---- Export et import des fiches (fichier JSON) ----
 
 FORMAT = "nootic-fiches"
-CHAMPS_FICHE = ("nom", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication", "description", "activites")
+CHAMPS_FICHE = ("nom", "sous_type", "zone_key", "lat", "lon", "coord_status", "nature_repere", "zone", "note", "statut_publication",
+                "description", "activites", "ponton")
 LIBELLES_CHAMPS = {"nom": "Nom", "sous_type": "Type", "zone_key": "Île ou zone", "lat": "Latitude", "lon": "Longitude",
                    "coord_status": "Position", "note": "Note", "statut_publication": "Publication", "description": "Description",
-                   "activites": "Activités", "parent": "Rattachement", "texte": "Texte"}
+                   "activites": "Activités", "parent": "Rattachement", "texte": "Texte", "nature_repere": "Nature du repère", "zone": "Zone",
+                   "ponton": "Ponton"}
 
 
 def formulaire(x):
     """Les champs modifiables d'un lieu, tels que le fichier d'export les donne."""
     return {"nom": x["nom"], "sous_type": x["sous_type"] or "", "zone_key": x["zone_key"], "lat": x["lat"], "lon": x["lon"],
             "coord_status": x["coord_status"], "note": x["note"] or "", "statut_publication": x["statut_publication"],
-            "description": x.get("description") or "", "activites": x.get("activites") or []}
+            "description": x.get("description") or "", "activites": x.get("activites") or [],
+            "nature_repere": x.get("nature_repere") or "", "zone": x.get("zone") or [], "ponton": x.get("ponton")}
 
 
 def formulaire_zone(z):
@@ -297,6 +302,10 @@ def exporter(cles=None):
         "cle": "Identifiant de la fiche. Sans clé, un lieu devient un nouveau point (en brouillon si « statut_publication » manque).",
         "champs": "Un champ absent garde sa valeur actuelle ; « info » est en lecture seule et ignorée à l'import.",
         "sous_type": list(imp.TYPES), "coord_status": {"ok": "vérifiée", "approx": "à vérifier", "nc": "sans position (lat et lon à null)"},
+        "nature_repere": {"mouillage": "le point est dans le mouillage", "repere": "bourg, quai, pointe ou îlet à proximité ; "
+                          "le secteur de mouillage reste à tracer", "": "non précisée"},
+        "zone": "Polygone de la zone de mouillage : liste de sommets [longitude, latitude], trois au moins, vide sinon (D026). "
+                "Avec une zone, le point d'un mouillage (nature « mouillage » ou vide) devient son centre.",
         "statut_publication": list(corrections.PUBLICATION), "activites": {k: v[0] for k, v in corrections.ACTIVITES.items()},
         "description": "Vide : le texte tiré des guides (info.texte_des_guides) reste sur la fiche.",
         "services": "Ports : oui, non, ? (à confirmer) ; tarifs : gratuit, payant ; vide = automatique.",
@@ -315,7 +324,8 @@ def _montrer(v):
 
 def _ecarts(avant, apres):
     egal = lambda a, b: a == b or (isinstance(a, float) and isinstance(b, float) and abs(a - b) < 1e-7)  # noqa: E731
-    return [f"{LIBELLES_CHAMPS[c]} : {_montrer(avant[c])} → {_montrer(apres[c])}" for c in apres if not egal(avant[c], apres[c])]
+    montrer = lambda c, v: f"{len(v)} polygone(s), {sum(len(a) for a in v)} sommets" if c == "zone" else _montrer(v)  # noqa: E731
+    return [f"{LIBELLES_CHAMPS[c]} : {montrer(c, avant[c])} → {montrer(c, apres[c])}" for c in apres if not egal(avant[c], apres[c])]
 
 
 def importer(entree):

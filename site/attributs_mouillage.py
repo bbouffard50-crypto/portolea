@@ -1,10 +1,13 @@
 """Ce qu'un marin veut savoir d'un mouillage, en un coup d'œil (D016) : amarrage, houle, fond, bateaux, prix, sécurité,
 ambiance, affluence, et trois pastilles (nuit, zone réglementée, débarquement en annexe).
 
-Deux sources, de la plus sûre à la moins sûre :
+Quatre sources, de la plus sûre à la moins sûre (D024) :
   1. data/review/attributs-mouillages.csv, colonnes sans suffixe : la connaissance du fondateur (formulaire de
-     etl/attributs_mouillages.py, qui pré-remplit les colonnes « _auto ») ;
-  2. le passage des guides qui décrit l'escale, lu phrase par phrase : un mot-clé compte sauf s'il est nié (« pas de
+     etl/attributs_mouillages.py, qui pré-remplit les colonnes « _auto ») ; « - » efface une valeur des sources suivantes ;
+  2. la fiche rédigée (site/contenu/lieux/<nom>.json, bloc « criteres », mêmes clés que le CSV) ;
+  3. data/review/attributs-web.csv : faits relevés sur des sources ouvertes par etl/completer_web.py, chacun avec sa source,
+     son URL et sa date ; la fiche les affiche « à confirmer » tant que le fondateur ne les a pas relus ;
+  4. le passage des guides qui décrit l'escale, lu phrase par phrase : un mot-clé compte sauf s'il est nié (« pas de
      bouée ») ; un doute (« éventuelle », « à confirmer ») donne « ? ».
 Sécurité, ambiance et affluence ne viennent que du fondateur (puis des avis) : les guides n'en parlent presque pas.
 La provenance reste interne (CLAUDE.md §5) : la fiche n'affiche que la valeur.
@@ -15,6 +18,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 CORRECTIONS = ICI.parent / "data/review/attributs-mouillages.csv"
+WEB = ICI.parent / "data/review/attributs-web.csv"  # lieu, champ, valeur, source, url, date, relu
 
 # (clé, libellé du formulaire, valeurs permises ; None = texte libre)
 CHAMPS = [
@@ -22,6 +26,7 @@ CHAMPS = [
     ("nuit", "Nuit", ("oui", "non", "?")),
     ("houle", "Houle", ("abrite", "variable", "rouleur")),
     ("houle_de", "Houle venant de (N, NE, E, SE, S, SO, O, NO)", None),
+    ("abri_de", "Secteurs abrités (N, NE, E, SE, S, SO, O, NO)", None),
     ("fond", "Fond (sable, herbier, vase, corail, roche, gravier)", None),
     ("profondeur", "Profondeur (m, ex. 3–8)", None),
     ("tirant_max", "Tirant d'eau max (m)", None),
@@ -37,6 +42,10 @@ CHAMPS = [
     ("affluence_periode", "Période de forte affluence", None),
     ("annexe", "Ponton d'annexe", ("oui", "non", "?")),
     ("reglemente", "Zone réglementée", ("oui", "non")),
+    ("reglemente_detail", "Restriction (texte)", None),
+    ("acces", "Accès", ("facile", "delicat", "?")),
+    ("plage", "Plage accessible en annexe", ("oui", "non", "?")),
+    ("activites", "Activités (plongee, snorkeling, plage, randonnee, glisse, peche, observation, visite)", None),
 ]
 MODES = {"ancre": "Ancre", "bouee": "Bouée", "quai": "Quai", "aussiere": "Aussière à terre"}
 FONDS = {"sable": r"sable", "herbier": r"herbier", "vase": r"vas(e|eux)", "corail": r"corail|coraux|coralli",
@@ -82,6 +91,24 @@ BRUYANT = re.compile(r"discoth|boîte de nuit|musique|sound system|party|fête",
 REGLEMENTE = re.compile(r"interdi|(?<!sous )(?<!même )réserve|\bparc\b|périmètre|protégée?\b|ZMO|ZMEL|arrêté|plan de balisage", re.I)
 ANNEXE_OUI = re.compile(r"ponton (d['’]|pour (l['’])?)annexes?|dinghy dock|ponton (public|du bourg|municipal)|débarcadère", re.I)
 ANNEXE_NON = re.compile(r"débarquement (\w+ ){0,2}(difficile|délicat|impossible)|pas de débarquement|par ressac", re.I)
+ACCES_DELICAT = re.compile(r"passe\b|récifs?|hauts?[- ]fonds?|cayes?\b|approche (délicate|difficile|serrée|à faire de jour)|"
+                           r"(entrée|accès|approche) de jour|de jour (seulement|uniquement)|non balis|balisage (absent|incertain|à vérifier)|"
+                           r"dangereu|roches? affleurant|barre\b", re.I)
+ACCES_FACILE = re.compile(r"(approche|accès|entrée) (facile|aisée?|dégagée?|sans difficulté|franche)|baie ouverte et saine|sans danger|"
+                          r"bien balisée?|sans obstacle", re.I)
+PLAGE_NON = re.compile(r"pas de plage|sans plage|plage (\w+ ){0,2}(privée|interdite|fermée|inaccessible)|"
+                       r"débarquement (\w+ ){0,2}(difficile|délicat|impossible|interdit)|pas de débarquement", re.I)
+PLAGE_OUI = re.compile(r"plages?\b|débarquement (\w+ ){0,2}(facile|aisé|possible)|débarquer (sur|à) la plage", re.I)
+ACTIVITES = {  # clés du catalogue de l'admin (etl/corrections.py) ; cherchées dans tout le passage
+    "plongee": r"plongée|plongeurs?|dive\b|diving|club de plongée|épaves?",
+    "snorkeling": r"snorkel|\bPMT\b|palmes[- ]masque|tortues?",
+    "randonnee": r"randonn|sentiers?|balades?|trace\b|marche (à|jusqu)",
+    "glisse": r"kite|planche à voile|windsurf|surf\b|paddle|kayak",
+    "peche": r"pêche (à|au|sportive|en mer)|sortie pêche",
+    "observation": r"observation|oiseaux|baleines?|dauphins?|iguanes?|mangrove",
+    "visite": r"musée|distillerie|\bforts?\b|batterie|habitation|histori|visites?\b|cathédrale|église|ruines?|phare|carnaval",
+    "excursion": r"excursions?|sorties? en mer|catamaran de (jour|croisière)|tour de l['’]île|journée en mer|navette (vers|pour) l",
+}
 ORDRE = {"oui": 2, "non": 2, "?": 1, "": 0}
 
 
@@ -184,10 +211,24 @@ def automatique(passage):
         res["ambiance"] = "calme"
     if REGLEMENTE.search(texte):
         res["reglemente"] = "oui"
+        res["reglemente_detail"] = next(p for p in phrases(amarrage) if REGLEMENTE.search(p)).rstrip(" ;.")
     if ANNEXE_NON.search(texte):
         res["annexe"] = "non"
     elif ANNEXE_OUI.search(texte):
         res["annexe"] = "oui"
+    if ACCES_DELICAT.search(texte):
+        res["acces"] = "delicat"
+    elif ACCES_FACILE.search(texte):
+        res["acces"] = "facile"
+    tout = " ".join(nettoyer(t) for _, t in passage["colonnes"] if t)
+    if PLAGE_NON.search(tout):
+        res["plage"] = "non"
+    elif PLAGE_OUI.search(tout):
+        doute = any(DOUTE.search(p) for p in phrases(tout) if PLAGE_OUI.search(p))
+        res["plage"] = "?" if doute or res.get("annexe") == "non" else "oui"
+    activites = [k for k, motif in ACTIVITES.items() if re.search(motif, tout, re.I)]
+    if activites:
+        res["activites"] = ";".join(activites)
     return res
 
 
@@ -200,15 +241,62 @@ def corrections(chemin=CORRECTIONS):
                 for r in csv.DictReader(f)}
 
 
-def attributs(lieu, passage, fondateur=None):
-    """{champ : valeur}, la connaissance du fondateur primant sur les guides ; « - » efface une valeur automatique."""
-    res = automatique(passage)
-    for k, v in (corrections() if fondateur is None else fondateur).get(lieu, {}).items():
-        if v == "-":
-            res.pop(k, None)
-        else:
-            res[k] = v
+def web(chemin=WEB):
+    """{lieu : {champ : valeur}} des faits relevés sur le web (etl/completer_web.py) ; une ligne « relu = non » est écartée."""
+    if not chemin.exists():
+        return {}
+    res = {}
+    with chemin.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("relu", "").strip() != "non" and r["valeur"].strip() and r["champ"] in {c for c, _, _ in CHAMPS}:
+                res.setdefault(r["lieu"], {})[r["champ"]] = r["valeur"].strip()
     return res
+
+
+def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None):
+    """{champ : valeur} : guides, complétés (jamais contredits) par le web, puis fiche rédigée (`redige`), puis fondateur ;
+    « - » efface une valeur des sources précédentes. « _web » nomme les champs qui ne tiennent qu'au web : affichés « à confirmer »."""
+    res = automatique(passage)
+    res["_web"] = set()
+    for k, v in (web() if faits_web is None else faits_web).get(lieu, {}).items():
+        if k not in res:  # le web complète les guides, il ne les contredit pas
+            res[k] = v
+            res["_web"].add(k)
+    for source in (redige or {}, (corrections() if fondateur is None else fondateur).get(lieu, {})):
+        for k, v in source.items():
+            res["_web"].discard(k)
+            if v == "-":
+                res.pop(k, None)
+            else:
+                res[k] = v
+    return res
+
+
+ROSE = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
+RUBRIQUES_WEB = ("services", "terre", "voir")  # lignes d'attributs-web.csv qui ne sont pas des critères mais des listes
+
+
+def tri(secteurs):
+    return [s for s in ROSE if s in secteurs]
+
+
+def web_rubriques(chemin=WEB):
+    """{lieu : {rubrique : [(valeur, source)]}} des faits web qui remplissent Services, À terre et À voir (D024)."""
+    if not chemin.exists():
+        return {}
+    res = {}
+    with chemin.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["champ"] in RUBRIQUES_WEB and r.get("relu", "").strip() != "non" and r["valeur"].strip():
+                res.setdefault(r["lieu"], {}).setdefault(r["champ"], []).append((r["valeur"].strip(), r.get("source", "").strip()))
+    return res
+
+
+def rose_secteurs(a):
+    """(secteurs abrités, secteurs rouleurs) pour la rose d'abri : abri_de, et houle_de quand la houle y roule."""
+    abrites = set(_liste(a.get("abri_de", "")))
+    exposes = set(_liste(a.get("houle_de", ""))) - abrites if a.get("houle") != "abrite" else set()
+    return abrites, exposes
 
 
 def _liste(valeur):
@@ -222,11 +310,11 @@ def pictos(a):
     surs = [MODES[m] for m in modes if m in MODES]
     doutes = [MODES[m[:-1]] for m in modes if m.endswith("?") and m[:-1] in MODES]
     if surs:
-        o.append(("amarrage", "anchor", "Amarrage", " · ".join(surs), "info"))
+        o.append(("amarrage", "anchor", "Type de mouillage", " · ".join(surs), "info"))
     elif doutes:
-        o.append(("amarrage", "anchor", "Amarrage", f"{' · '.join(doutes)}, à confirmer", "moyen"))
+        o.append(("amarrage", "anchor", "Type de mouillage", f"{' · '.join(doutes)}, à confirmer", "moyen"))
     else:
-        o.append(("amarrage", "anchor", "Amarrage", "Aucun poste confirmé", "inconnu"))
+        o.append(("amarrage", "anchor", "Type de mouillage", "Aucun poste confirmé", "inconnu"))
 
     de = ", ".join(_liste(a.get("houle_de", "")))
     houle = {"abrite": ("Abrité de la houle", "bon"),
@@ -237,7 +325,7 @@ def pictos(a):
     fond = ", ".join(_liste(a.get("fond", ""))).capitalize()
     prof = f'{a["profondeur"]} m' if a.get("profondeur") else ""
     valeur = " · ".join(x for x in (fond, prof) if x)
-    o.append(("fond", "ruler", "Fond et profondeur", valeur or "Non renseigné", "info" if valeur else "inconnu"))
+    o.append(("fond", "ruler", "Type de fond", valeur or "Non renseigné", "info" if valeur else "inconnu"))
 
     bateaux = []
     if a.get("tirant_max"):
@@ -262,7 +350,21 @@ def pictos(a):
         valeur, niveau = valeurs.get(a.get(cle), ("Non renseigné", "inconnu"))
         note = a.get(f"{cle}_note") or a.get(f"{cle}_periode")
         o.append((cle, icone, libelle, f"{valeur} · {note}" if note and niveau != "inconnu" else valeur, niveau))
-    return o
+    return [a_confirmer(p, a) for p in o]
+
+
+# Champs du CSV dont chaque picto est fait.
+CHAMPS_PICTO = {"amarrage": ("amarrage",), "houle": ("houle", "houle_de"), "fond": ("fond", "profondeur"),
+                "bateaux": ("tirant_max", "longueur_max", "multicoque"), "prix": ("prix", "prix_detail"),
+                "securite": ("securite",), "ambiance": ("ambiance",), "affluence": ("affluence",)}
+
+
+def a_confirmer(picto, a):
+    """Un picto dont une valeur ne tient qu'au web (D024) le dit, en orange : le fondateur ne l'a pas relue."""
+    cle, icone, libelle, valeur, niveau = picto
+    if niveau == "inconnu" or not any(c in a.get("_web", ()) for c in CHAMPS_PICTO[cle]) or valeur.endswith("à confirmer"):
+        return picto
+    return (cle, icone, libelle, f"{valeur}, à confirmer", "moyen" if niveau in ("bon", "info") else niveau)
 
 
 def pastilles(a):

@@ -153,13 +153,27 @@
     appliquer = function () {
       var z = carte.getZoom();
       reperes.forEach(function (r) {
-        var visible = r.c === 'lieu' || (actifs[r.c] && z >= r.zoom);
+        var visible = r.c === 'lieu' || r.c === 'ponton' || (actifs[r.c] && z >= r.zoom);
         r.el.hidden = !visible;
         if (!visible && r.bulle.isOpen()) r.bulle.remove();
       });
     };
     carte.on('zoom', appliquer);
     appliquer();
+
+    // Zone de mouillage tracée par le fondateur, ou secteur approximatif autour d'un simple repère (D026).
+    var zone = figure.querySelector('.l-carte__zone');
+    var forme = zone && JSON.parse(zone.textContent);
+    if (forme) {
+      carte.on('style.load', function () {
+        var c = function (nom) { return getComputedStyle(figure).getPropertyValue('--' + nom).trim(); };
+        var approx = forme.properties.genre === 'approx';
+        carte.addSource('zone', { type: 'geojson', data: forme });
+        if (!approx) carte.addLayer({ id: 'zone-aplat', type: 'fill', source: 'zone', paint: { 'fill-color': c('large'), 'fill-opacity': 0.18 } });
+        carte.addLayer({ id: 'zone-trait', type: 'line', source: 'zone',
+          paint: approx ? { 'line-color': c('large'), 'line-width': 1.5, 'line-dasharray': [4, 3] } : { 'line-color': c('large'), 'line-width': 2 } });
+      });
+    }
 
     // Plan du port (OpenStreetMap / OpenSeaMap) : ouvrages, chenal et balisage, redessinés à chaque changement de style.
     var source = figure.querySelector('.l-carte__plan');

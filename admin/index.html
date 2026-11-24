@@ -110,6 +110,18 @@
             </select>
           </label>
           <p id="l-aide-position" class="a-aide"></p>
+          <label>Ce point est
+            <select id="l-nature">
+              <option value="">Non précisé</option>
+              <option value="mouillage">Dans le mouillage</option>
+              <option value="repere">Un repère à proximité (bourg, quai, pointe, îlet)</option>
+            </select>
+          </label>
+          <div class="a-ligne">
+            <button type="button" id="l-polygone-dessiner" class="a-bouton" aria-pressed="false">Tracer la zone de mouillage</button>
+            <button type="button" id="l-polygone-effacer" class="a-bouton">Effacer la zone</button>
+          </div>
+          <p id="l-aide-polygone" class="a-aide"></p>
         </fieldset>
         <fieldset id="l-services" hidden>
           <legend>Services du port</legend>

@@ -1,11 +1,255 @@
 {
  "lieux": {
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "sous_type": "Point de mouillage publié",
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=coastline"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=bay"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=bay | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "sous_type": "Point de mouillage publié",
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=bay"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Bellefontaine | Tag OSM d'origine : place=village"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets": {
+   "description": "Le long du littoral des Les Trois-Îlets, le mouillage forain est encadré par l'arrêté préfectoral relatif au plan de balisage de la commune (notamment l'arrêté n° R 02-2018-05-17-003). En dehors des zones de mouillage dédiées, le mouillage est interdit dans la bande littorale des 300 mètres ainsi que dans les zones de baignade balisées et les chenaux de navigation.",
+   "modifie_le": "2026-11-24",
+   "note": "Position OSM à vérifier : Les Trois-Îlets | Tag OSM d'origine : place=village"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Cap Chevalier | Tag OSM d'origine : place=hamlet | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Position OSM à vérifier : Cap Salomon | Tag OSM d'origine : natural=cape",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Dostaly | Tag OSM d'origine : place=locality"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : La Cherry | Tag OSM d'origine : place=locality"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Position OSM à vérifier : La Trinité | Tag OSM d'origine : place=town",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Le Carbet | Tag OSM d'origine : place=village"
+  },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance": {
    "coord_status": "ok",
    "lat": 14.46818,
    "lon": -60.8666,
    "modifie_le": "2026-11-22",
    "note": "Position : centre du bassin de la marina (OSM w924392073, ODbL)"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Position OSM à vérifier : Le Prêcheur | Tag OSM d'origine : place=village",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Position OSM à vérifier : Le Robert | Tag OSM d'origine : place=town",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=bay"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay | Zone recalée (anciennement MQ/region:Côte Atlantique)",
+   "sous_type": "Point de mouillage publié",
+   "zone_key": "MQ/region:Côte sud"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Tag OSM d'origine : natural=bay",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Saint-Pierre | Tag OSM d'origine : place=village"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Position OSM à vérifier : Pointe Marin | Tag OSM d'origine : natural=cape",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Sainte-Marie | Tag OSM d'origine : place=town"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "mouillage",
+   "note": "Position OSM à vérifier : Schœlcher | Tag OSM d'origine : place=town | Zone recalée (anciennement MQ/region:Nord Caraïbe)",
+   "sous_type": "Point de mouillage publié",
+   "zone_key": "MQ/region:Baie de Fort-de-France"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Tartane | Tag OSM d'origine : place=hamlet"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Position OSM à vérifier : Trois-Rivières | Tag OSM d'origine : place=hamlet"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Cabrits / pointe des Salines": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=coastline"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=coastline"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=coastline"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=coastline"
+  },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine": {
+   "modifie_le": "2026-11-23",
+   "nature_repere": "repere",
+   "note": "Tag OSM d'origine : natural=coastline"
   }
  },
  "zones": {}

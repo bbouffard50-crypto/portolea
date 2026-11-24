@@ -15,7 +15,11 @@ import import_points_gps as imp
 
 FICHIER = Path(__file__).resolve().parent.parent / "data/admin/corrections.json"
 CHAMPS_LIEU = ("nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
-               "description", "activites")
+               "description", "activites", "nature_repere", "zone", "ponton")
+# D026 : le point d'un lieu est soit dans le mouillage, soit un repère à proximité (bourg, quai, pointe, îlet) ; la zone de
+# mouillage, facultative, est un polygone [[lon, lat], …] tracé par le fondateur.
+NATURES = ("mouillage", "repere")
+MIN_SOMMETS = 3
 CHAMPS_ZONE = ("nom", "parent", "texte", "activites")
 # Activités cochées dans l'admin : clé -> (libellé, icône Lucide de design-system/icons), dans l'ordre d'affichage.
 ACTIVITES = {
@@ -23,6 +27,7 @@ ACTIVITES = {
     "randonnee": ("Randonnée", "footprints"), "glisse": ("Kitesurf, planche", "wind"), "peche": ("Pêche", "fish"),
     "observation": ("Observation de la faune", "binoculars"), "visite": ("Visite, histoire", "landmark"),
     "restaurant": ("Restaurant", "utensils"), "avitaillement": ("Avitaillement", "shopping-basket"),
+    "excursion": ("Excursions, sorties en mer", "ship"),
 }
 COORD = ("ok", "approx", "nc")
 PUBLICATION = ("publie", "brouillon", "archive")
@@ -87,6 +92,61 @@ def _coord(valeur, axe):
     return round(v, 7)  # précision des sources OSM : relire une position ne la modifie pas
 
 
+def _anneau(valeur):
+    """[[lon, lat], …] d'un polygone : au moins trois sommets, dans la zone couverte."""
+    if not isinstance(valeur, list) or any(not isinstance(p, (list, tuple)) or len(p) != 2 for p in valeur):
+        raise ValueError("Zone : une liste de sommets [longitude, latitude].")
+    sommets = [[_coord(lon, "lon"), _coord(lat, "lat")] for lon, lat in valeur]
+    if sommets[0] == sommets[-1] and len(sommets) > 1:
+        sommets.pop()  # anneau fermé (GeoJSON) : le dernier sommet répète le premier
+    if len(sommets) < MIN_SOMMETS:
+        raise ValueError(f"Zone : au moins {MIN_SOMMETS} sommets.")
+    return sommets
+
+
+def _zone(valeur):
+    """[[[lon, lat], …], …] : les polygones de la zone de mouillage tracée par le fondateur (un mouillage peut en avoir
+    plusieurs, de part et d'autre d'un îlet), ou None. Un seul anneau [[lon, lat], …] est accepté et rangé dans une liste."""
+    if not valeur:
+        return None
+    if not isinstance(valeur, list):
+        raise ValueError("Zone : une liste de sommets [longitude, latitude].")
+    anneaux = valeur if valeur and isinstance(valeur[0], (list, tuple)) and valeur[0] and isinstance(valeur[0][0], (list, tuple)) else [valeur]
+    return [_anneau(a) for a in anneaux]
+
+
+def _ponton(valeur):
+    """[lon, lat] du ponton d'annexe (débarquement), ou None."""
+    if not valeur:
+        return None
+    if not isinstance(valeur, (list, tuple)) or len(valeur) != 2:
+        raise ValueError("Ponton : un point [longitude, latitude].")
+    return [_coord(valeur[0], "lon"), _coord(valeur[1], "lat")]
+
+
+def _centroide_anneau(anneau):
+    """(aire signée, lat, lon) du centre d'un polygone [[lon, lat], …] (formule du lacet) ; aire nulle s'il est dégénéré."""
+    aire = cx = cy = 0.0
+    for (x1, y1), (x2, y2) in zip(anneau, anneau[1:] + anneau[:1]):
+        d = x1 * y2 - x2 * y1
+        aire += d
+        cx += (x1 + x2) * d
+        cy += (y1 + y2) * d
+    if abs(aire) < 1e-12:
+        return 0.0, sum(p[1] for p in anneau) / len(anneau), sum(p[0] for p in anneau) / len(anneau)
+    return aire / 2, cy / (3 * aire), cx / (3 * aire)
+
+
+def centroide(zone):
+    """(lat, lon) du centre de la zone : ses polygones pondérés par leur aire, ou la moyenne des sommets si tout est dégénéré."""
+    parts = [_centroide_anneau(a) for a in zone]
+    total = sum(abs(a) for a, _, _ in parts)
+    if total < 1e-12:
+        pts = [p for a in zone for p in a]
+        return round(sum(p[1] for p in pts) / len(pts), 7), round(sum(p[0] for p in pts) / len(pts), 7)
+    return round(sum(abs(a) * la for a, la, _ in parts) / total, 7), round(sum(abs(a) * lo for a, _, lo in parts) / total, 7)
+
+
 def _activites(valeur):
     choisies = valeur or []
     if not isinstance(choisies, list) or any(a not in ACTIVITES for a in choisies):
@@ -114,10 +174,19 @@ def verifier_lieu(entree, source, zones):
     lat, lon = (None, None) if coord == "nc" else (_coord(entree.get("lat"), "lat"), _coord(entree.get("lon"), "lon"))
     if entree.get("statut_publication") not in PUBLICATION:
         raise ValueError("Statut de publication inconnu.")
+    nature = entree.get("nature_repere") or None
+    if nature not in (None, *NATURES):
+        raise ValueError("Nature du repère inconnue : « mouillage » ou « repere ».")
+    zone = _zone(entree.get("zone"))
+    ponton = _ponton(entree.get("ponton"))
+    if zone and nature != "repere":
+        lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026)
+        coord = "ok"
     return {"nom": nom, "type": type_, "sous_type": sous_type, "zone_key": entree["zone_key"], "lat": lat, "lon": lon,
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),
             "statut_publication": entree["statut_publication"],
-            "description": _texte(entree.get("description"), MAX_TEXTE, "Description"), "activites": _activites(entree.get("activites"))}
+            "description": _texte(entree.get("description"), MAX_TEXTE, "Description"), "activites": _activites(entree.get("activites")),
+            "nature_repere": nature, "zone": zone, "ponton": ponton}
 
 
 def verifier_zone(entree, zone, zones):

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ICI.parent))
 import build  # noqa: E402
 import composants  # noqa: E402
 import donnees  # noqa: E402
+import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
 
@@ -172,9 +173,9 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 110),
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 115),
                                 ("assets/site.css", 72), ("assets/accueil.js", 26), ("assets/site.js", 5),
-                                ("assets/lieu.js", 12), ("assets/carte.js", 6), ("assets/zone.js", 6)):
+                                ("assets/lieu.js", 13), ("assets/carte.js", 6), ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
 
@@ -194,7 +195,7 @@ class Fiche(unittest.TestCase):
         self.assertLessEqual(len(CONTENU["titre_page"]), 60)
         self.assertLessEqual(len(CONTENU["description"]), 155)
         self.assertIn(f'<link rel="canonical" href="{build.SITE_URL}{URL_FICHE}">', FICHE)
-        self.assertIn("Vérifié le 20 novembre 2026", FICHE)
+        self.assertNotIn("Vérifié le", FICHE)  # la date de vérification reste dans les données structurées
         self.assertNotIn("{{", FICHE)
 
     def test_donnees_structurees(self):
@@ -250,14 +251,16 @@ class Fiche(unittest.TestCase):
 
     def test_pictos_connus_seulement(self):
         """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
-        schoelcher = FICHIERS["fr/martinique/nord-caraibe/schlcher-case-navire-fond-lahaye/index.html"]
+        schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
         pictos = re.search(r'<ul class="l-pictos".*?</ul>', schoelcher, re.S).group(0)
         self.assertEqual(pictos.count("<li"), 2)
         self.assertNotIn("Non renseigné", pictos)
-        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: houle, fond et profondeur, bateaux, sécurité, ambiance, affluence. '
+        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: houle, type de fond, bateaux, sécurité, ambiance, affluence. '
                       '<a href="/fr/compte/connexion/">Compléter</a></p>', schoelcher)
         self.assertNotIn("l-pictos--long", schoelcher)
-        self.assertNotIn('<ul class="l-pictos', FICHE)  # Tyrrel Bay : critères portés par la fiche rédigée, aucun picto connu
+        pictos = re.search(r'<ul class="l-pictos.*?</ul>', FICHE, re.S).group(0)  # Tyrrel Bay : critères du bloc « criteres » (D024)
+        self.assertIn('<span class="l-picto__valeur">Ancre · Bouée · Quai</span>', pictos)
+        self.assertIn("Non renseigné&nbsp;: bateaux, sécurité, ambiance, affluence.", FICHE)
         anse = FICHIERS["fr/martinique/baie-de-fort-de-france/anse-a-l-ane/index.html"]
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', anse, re.S).group(0)
         self.assertGreater(pictos.count("<li"), 4)
@@ -265,12 +268,63 @@ class Fiche(unittest.TestCase):
         self.assertIn(f'data-pictos>Les {pictos.count("<li")} critères</button>', anse)
 
     def test_secteur_replie_et_avis(self):
-        schoelcher = FICHIERS["fr/martinique/nord-caraibe/schlcher-case-navire-fond-lahaye/index.html"]
+        schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
         secteur = re.search(r'<details class="l-secteur">.*?</details>', schoelcher, re.S).group(0)
-        self.assertIn('<span class="l-secteur__titre">Secteur Nord Caraïbe</span>', secteur)
+        self.assertIn('<span class="l-secteur__titre">Secteur Baie de Fort-de-France</span>', secteur)  # zone recalée par le fondateur (D026)
         self.assertIn("Mouillages et secteurs, du nord Caraïbe au sud", secteur)
         self.assertIn('<p class="l-avis">', schoelcher)
-        self.assertNotIn("l-vide", schoelcher)
+
+    def test_gabarit_unique_des_mouillages(self):
+        """D024 : fiche rédigée ou automatique, même structure. Rose d'abri, six rubriques fixes, Services / À terre / À voir
+        toujours là (« Non renseigné » sinon), cinq questions communes ; la fiche rédigée remplace par thème et ajoute les siennes."""
+        schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
+        for page in (FICHE, schoelcher):  # relecture du 23/11 : rose et rubriques à droite, le centre garde le texte
+            bref = section(page, "t-bref")
+            self.assertIn('<div class="n-rose">', bref)
+            self.assertEqual(re.findall(r"<dt>([^<]+)</dt>", bref)[:3], list(page_lieu.RUBRIQUES_BREF))
+            self.assertNotIn('<div class="n-rose">', section(page, "t-mouillage"))
+            self.assertNotIn("<dt>Type de fond</dt>", section(page, "t-mouillage"))
+            for ident in ("t-services", "t-terre", "t-voir"):
+                self.assertIsNotNone(section(page, ident), ident)
+            questions = re.findall(r"<summary data-faq-q>(.*?)&nbsp;\?", section(page, "t-questions"))
+            self.assertEqual([q.split(" ")[0] for q in questions[:5]], ["Où", "Tyrrel" if page is FICHE else "Schœlcher", "Quel", "Combien", "Quelles"])
+        self.assertIn('<p class="l-source">D’après OpenStreetMap, à confirmer sur place.</p>', section(schoelcher, "t-services"))  # faits web
+        self.assertIn('<p class="l-source">D’après OpenStreetMap et Wikidata, à confirmer sur place.</p>', section(schoelcher, "t-voir"))
+        rupert = FICHIERS["fr/dominique/prince-rupert-bay/index.html"]  # pays sans collecte web : rubrique vide
+        self.assertIn('<p class="l-vide">Non renseigné. ', section(rupert, "t-voir"))
+        self.assertIn('<dd class="n-attributs__vide">Non renseigné</dd>', schoelcher)
+        self.assertIn("<strong>Abri non renseigné</strong>", schoelcher)
+        self.assertNotIn('class="l-vide"', FICHE)
+        tyrrel = section(FICHE, "t-mouillage")
+        self.assertIn("<dt>Tenue</dt>", tyrrel)  # attributs propres à la fiche rédigée, au centre
+        self.assertIn("<dt>VHF</dt>", tyrrel)
+        self.assertNotIn("<dt>Fond</dt>", tyrrel)  # déjà dans le picto « Type de fond »
+        self.assertIn("<strong>Relativement abritée des alizés</strong>", section(FICHE, "t-bref"))  # rose de la fiche rédigée, à droite
+        carbet = FICHIERS["fr/martinique/nord-caraibe/le-carbet-grande-anse-et-le-coin/index.html"]
+        self.assertIn("<dt>Réglementation</dt><dd>Zone réglementée : Deux secteurs du projet de ZMEL</dd>", carbet)  # D025
+        self.assertIn("<dt>Accès</dt>", carbet)
+        self.assertIn("<dt>Plage et annexe</dt><dd>Plage accessible en annexe</dd>", carbet)
+        self.assertIn("<h3 class=\"t-h3\">Activités</h3>", section(carbet, "t-voir"))
+        dublanc = FICHIERS["fr/dominique/dublanc/index.html"]
+        self.assertIn("<dt>Activités</dt><dd class=\"n-attributs__vide\">Non renseigné</dd>", section(dublanc, "t-voir"))
+        for page in (carbet, schoelcher, rupert, FICHE):
+            self.assertNotIn("Position approximative", page)
+            self.assertNotIn("Vérifié le", page)
+        self.assertNotIn("(Préfecture, secteurs du projet", carbet)  # références des guides : provenance interne
+        self.assertNotIn("Rade au fond de sable, où l’on mouille", section(carbet, "t-mouillage"))  # l'intro n'est pas répétée sous « Le mouillage »
+        self.assertIn("Un restaurateur fournirait eau et glace", section(carbet, "t-mouillage"))  # la suite du texte, elle, reste
+        self.assertEqual(page_lieu.sans_intro("A b. C d ; E f.", "A b. C d"), "E f.")
+        self.assertEqual(page_lieu.sans_intro("Bequia : ancre. Fond.", "Bequia\u202f: ancre."), "Fond.")  # intro typographiée
+        bequia = FICHIERS["fr/saint-vincent-et-les-grenadines/bequia/port-elizabeth-admiralty-bay-mouillage-principal/index.html"]
+        self.assertNotIn("Mouillage principal de Bequia", section(bequia, "t-mouillage"))
+        self.assertEqual(page_lieu.sans_references("Ancre ([Préf](https://x), [Ti](https://y)). Eau (puits)."), "Ancre. Eau (puits).")
+        self.assertEqual(section(FICHE, "t-bref").count("n-rose__secteur--abrite"), 3)
+        faq = section(FICHE, "t-questions")
+        self.assertIn("Combien coûte une nuit à Tyrrel Bay", faq)
+        self.assertNotIn("demandez au gestionnaire", faq)  # la réponse rédigée (theme prix) remplace la commune
+        self.assertIn("permis de croisière de la Grenade", faq)
+        self.assertIn("Où faire la clearance à Carriacou", faq)
+        self.assertEqual(faq.count("data-faq-q"), 8)
 
     def test_meteo_croisee_avec_l_abri(self):
         meteo = re.search(r'<section class="l-meteo"[^>]*>', FICHE).group(0)
@@ -339,7 +393,7 @@ class Photos(unittest.TestCase):
         self.assertEqual(graphe(FICHE)[3]["image"][0], image)
 
     def test_a_voir_photo_sinon_carte(self):
-        voir = section(FICHE, "t-voir")
+        voir = re.search(r'<ul class="l-voir">.*?</ul>', section(FICHE, "t-voir"), re.S).group(0)
         items = {re.search(r'<h3 class="l-voir__nom">(?:<a [^>]*>)?([^<]+)', li).group(1): li
                  for li in re.findall(r"<li>.*?</li>", voir, re.S)}
         self.assertIn("<img ", items["Sandy Island"])
@@ -413,6 +467,28 @@ class CarteInteractive(unittest.TestCase):
         self.assertIn("assets/carte/carriacou.pmtiles", copies)
         for police in page_lieu.POLICES_APERCU:
             self.assertIn(f"assets/carte/polices/{police}/0-255.pbf", copies)
+
+    def test_zone_ou_secteur_approximatif(self):
+        """D026 : un simple repère (bourg, pointe) porte un cercle pointillé de 250 m ; une zone tracée, un polygone ; Tyrrel Bay, rien."""
+        carbet = FICHIERS["fr/martinique/nord-caraibe/le-carbet-grande-anse-et-le-coin/index.html"]  # repère : le bourg
+        forme = json.loads(re.search(r'<script type="application/json" class="l-carte__zone">(.*?)</script>', carbet).group(1))
+        self.assertEqual((forme["properties"]["genre"], len(forme["geometry"]["coordinates"][0])), ("approx", 37))
+        self.assertIn('<path class="c-zone c-zone--approx" d="M', carbet)
+        self.assertIn("secteur de mouillage non délimité, pas un point d’approche", carbet)
+        self.assertIn("Ce point est un repère à proximité, pas le mouillage lui-même", section(carbet, "t-questions"))
+        self.assertNotIn("l-carte__zone", FICHE)
+        self.assertIn("Repère WGS 84, pas un point d’approche", FICHE)
+        lieu = {**TYRREL, "zone": [[[-61.49, 12.45], [-61.48, 12.45], [-61.48, 12.46]], [[-61.47, 12.45], [-61.46, 12.45], [-61.46, 12.46]]],
+                "nature_repere": "mouillage", "ponton": [-61.485, 12.455]}  # deux polygones (de part et d'autre d'un îlet) et un ponton
+        svg, _ = page_lieu.carte(D, lieu, CONTENU, [])
+        trace = re.search(r'<path class="c-zone c-zone--zone" d="(M[^"]*)"', svg).group(1)
+        self.assertEqual(trace.count(" Z"), 2)
+        self.assertIn('<rect class="c-ponton"', svg)
+        self.assertIn("Centre de la zone de mouillage tracée", page_lieu.geometrie.note_position(lieu))
+        # Ponton d'annexe posé par le fondateur (bourg des Trois-Îlets) : repère toujours visible sur la carte interactive
+        trois_ilets = FICHIERS["fr/martinique/baie-de-fort-de-france/bourg-des-trois-ilets/index.html"]
+        self.assertIn('<div class="l-repere" data-c="ponton" data-lat="14.54053" data-lon="-61.03585">', trois_ilets)
+        self.assertIn("Ponton d’annexe", trois_ilets)
 
     def test_carte_fixe_sans_javascript(self):
         self.assertIn('<div class="l-carte__fixe" role="img" aria-label="Carte de Tyrrel Bay', FICHE)
@@ -642,7 +718,23 @@ class FichesAuto(unittest.TestCase):
     def test_chaque_fiche_reprend_son_passage(self):
         for lieu in self.ESCALES:
             if lieu is not TYRREL:
-                self.assertIn('id="t-mouillage"', self.page(lieu), lieu["ext_key"])  # la colonne amarrage du guide
+                page = self.page(lieu)  # la colonne amarrage du guide, ou toute entière en intro quand elle est courte (D025)
+                self.assertTrue('id="t-mouillage"' in page or 'class="l-bref__resume"' in page, lieu["ext_key"])
+
+    def test_description_reecrite(self):
+        """D025 : la description réécrite (data/review/descriptions.csv) remplace le guide à l'affichage, pas pour les critères ;
+        refusée (relu = non) ou périmée (le guide a changé), elle est ignorée."""
+        cle = "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin"
+        source = fiche_auto.passages()[cle]
+        ligne = {"lieu": cle, "mouillage": "Rade de sable où l’on mouille par mer calme.", "terre": "Restaurants de plage.",
+                 "source": fiche_auto.empreinte(source), "relu": ""}
+        p = fiche_auto.reecrit(source, ligne)
+        self.assertEqual([x for _, x in p["colonnes"]], ["Rade de sable où l’on mouille par mer calme.", "Restaurants de plage."])
+        self.assertIs(fiche_auto.reecrit(source, {**ligne, "relu": "non"}), source)
+        self.assertIs(fiche_auto.reecrit(source, {**ligne, "source": "autre"}), source)
+        carbet = FICHIERS["fr/martinique/nord-caraibe/le-carbet-grande-anse-et-le-coin/index.html"]
+        self.assertIn('<p class="l-bref__resume">Rade au fond de sable, où l’on mouille à l’ancre par mer calme seulement', carbet)
+        self.assertIn("Zone réglementée : Deux secteurs du projet de ZMEL", carbet)  # les critères restent tirés du guide
 
     def test_passage_aligne_sur_l_index(self):
         dinner = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
@@ -754,7 +846,7 @@ class PlanEtServices(unittest.TestCase):
         mouillage = FichesAuto.page(None, next(x for x in FichesAuto.ESCALES if x["type"] == "mouillage"))
         self.assertNotIn('class="l-essentiel"', mouillage)
         marin = FichesAuto.page(None, next(x for x in ports if x["nom"] == "Le Marin, port de plaisance"))
-        self.assertIn('<a href="tel:+596596748383">+596 596 74 83 83</a>', section(marin, "t-mouillage"))  # dans le texte du guide
+        self.assertIn('<a href="tel:+596596748383">+596 596 74 83 83</a>', marin)  # dans le texte du guide (intro ou section)
 
 
 class CorrectionsAdmin(unittest.TestCase):

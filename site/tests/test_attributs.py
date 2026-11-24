@@ -88,6 +88,33 @@ class Affichage(unittest.TestCase):
         self.assertEqual(o[1][3:], ("Rouleur, exposé au N, NO", "mauvais"))
         self.assertTrue(all(x[4] == "inconnu" for x in o[2:]))
 
+    def test_sources_du_web_et_de_la_fiche_redigee(self):
+        """D024 : guides < web (« à confirmer ») < fiche rédigée < fondateur."""
+        web = {"x": {"fond": "sable", "profondeur": "5–8", "prix": "gratuit"}}
+        a = am.attributs("x", passage("Ancre."), fondateur={}, faits_web=web)
+        self.assertEqual(a["_web"], {"fond", "profondeur", "prix"})
+        self.assertEqual(am.pictos(a)[2][3:], ("Sable · 5–8 m, à confirmer", "moyen"))
+        a = am.attributs("x", passage("Ancre."), fondateur={"x": {"prix": "-"}}, redige={"fond": "vase"}, faits_web=web)
+        self.assertEqual((a["fond"], a.get("prix"), a["_web"]), ("vase", None, {"profondeur"}))
+        self.assertEqual(am.pictos(a)[2][3:], ("Vase · 5–8 m, à confirmer", "moyen"))
+        self.assertEqual(am.rose_secteurs({"abri_de": "NE;E", "houle": "variable", "houle_de": "N;E"}), ({"NE", "E"}, {"N"}))
+        self.assertEqual(am.rose_secteurs({"houle": "abrite", "houle_de": "N"}), (set(), set()))
+        self.assertEqual(am.tri({"S", "N", "O"}), ["N", "S", "O"])
+
+    def test_acces_plage_activites_et_restriction(self):
+        """D025 : accès, plage et activités tirés du passage ; la phrase de la restriction accompagne « Zone réglementée »."""
+        a = am.automatique(passage("Ancre sur sable. Passe entre les récifs, approche de jour. Mouillage interdit dans la réserve ; "
+                                   "plage de sable où débarquer en annexe. Snorkeling et sentier vers le fort."))
+        self.assertEqual((a["acces"], a["plage"], a["activites"]), ("delicat", "oui", "snorkeling;randonnee;visite"))
+        self.assertEqual(a["reglemente_detail"], "Mouillage interdit dans la réserve")
+        a = am.automatique(passage("Accès facile, baie ouverte. Plage privée, débarquement difficile par ressac. Sorties en mer au départ du bourg."))
+        self.assertEqual((a["acces"], a["plage"], a["activites"]), ("facile", "non", "excursion"))
+        a = am.automatique(passage("Ancre. Plage selon la houle, à confirmer."))
+        self.assertEqual(a["plage"], "?")
+        self.assertNotIn("acces", a)
+        self.assertEqual(am.pictos({"amarrage": "ancre", "fond": "sable"})[0][2:4], ("Type de mouillage", "Ancre"))
+        self.assertEqual(am.pictos({"fond": "sable"})[2][2:4], ("Type de fond", "Sable"))
+
     def test_pastilles(self):
         self.assertEqual([p[2] for p in am.pastilles({"nuit": "non", "reglemente": "oui", "annexe": "oui"})],
                          ["Jour seulement", "Zone réglementée", "Ponton d’annexe"])

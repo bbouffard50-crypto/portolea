@@ -10,6 +10,7 @@ const $ = id => document.getElementById(id);
 let E = null;                       // état servi par /api/etat
 let zones = {}, parCle = {}, nb = {}; // zone par clé, lieu par clé, nombre de lieux par zone (sous-zones comprises)
 let carte = null, repere = null;
+let polygones = [], polygone = [], dessin = false; // zone de mouillage (D026) : polygones tracés, puis celui en cours (sommets [lon, lat])
 let ouvert = null;                  // { genre: 'lieu' | 'zone', x } en cours de modification
 let sale = false, ajout = false, ongletActif = 'lieux';
 
@@ -165,6 +166,24 @@ function placerRepere(centrer) {
   if (centrer) carte.flyTo({ center: [lon, lat], zoom: Math.max(carte.getZoom(), 14) });
 }
 
+function majPolygone() {
+  const source = carte && carte.getSource('polygone');
+  if (!source) return;
+  const anneaux = [...polygones, ...(polygone.length >= 3 ? [polygone] : [])].map(a => [[...a, a[0]]]);
+  source.setData({ type: 'FeatureCollection', features: [
+    ...anneaux.map(a => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: a }, properties: {} })),
+    ...polygone.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p }, properties: {} })),
+  ] });
+  const faits = polygones.length ? `${polygones.length} polygone(s) tracé(s). ` : '';
+  $('l-aide-polygone').textContent = dessin ? `${faits}Tracé en cours : ${polygone.length} sommet(s). Cliquez sur la carte pour ajouter un sommet, puis « Terminer ».`
+    : polygone.length ? `${faits}Polygone en attente : ${polygone.length} sommets.`
+    : polygones.length ? `${faits}Le point d’un mouillage délimité devient le centre de sa zone à l’enregistrement ; « Tracer » ajoute un polygone (de l’autre côté d’un îlet).`
+    : 'Pas de zone : la fiche n’a que son point.';
+  $('l-polygone-dessiner').textContent = dessin ? 'Terminer le tracé' : polygone.length ? 'Reprendre le tracé'
+    : polygones.length ? 'Tracer un autre polygone' : 'Tracer la zone de mouillage';
+  $('l-polygone-dessiner').setAttribute('aria-pressed', String(dessin));
+}
+
 function poser(p) { // position choisie à la souris : vérifiée par le fondateur
   $('l-lat').value = p.lat.toFixed(6);
   $('l-lon').value = p.lng.toFixed(6);
@@ -220,6 +239,11 @@ async function ouvrirLieu(x, centrer) {
   $('l-lat').value = x.lat ?? '';
   $('l-lon').value = x.lon ?? '';
   $('l-coord').value = x.coord;
+  $('l-nature').value = x.nature || '';
+  polygones = (x.polygone || []).map(a => a.map(p => p.slice()));
+  polygone = [];
+  dessin = false;
+  majPolygone();
   $('l-pub').value = x.pub;
   $('l-note').value = x.note;
   $('l-voir').hidden = !x.url;
@@ -268,7 +292,9 @@ async function enregistrerLieu(e) {
   e.preventDefault();
   const corps = { k: ouvert.x.k, nom: $('l-nom').value, sous_type: $('l-type').value, zone_key: $('l-zone').value,
     lat: $('l-lat').value.replace(',', '.'), lon: $('l-lon').value.replace(',', '.'), coord_status: $('l-coord').value,
-    statut_publication: $('l-pub').value, note: $('l-note').value };
+    statut_publication: $('l-pub').value, note: $('l-note').value, nature_repere: $('l-nature').value,
+    zone: [...polygones, ...(polygone.length >= 3 ? [polygone] : [])] };
+  dessin = false;
   if (!$('l-services').hidden) {
     corps.services = Object.fromEntries([...$('l-services-lignes').querySelectorAll('select')].map(s => [s.id.slice(2), s.value]));
   }
@@ -387,10 +413,17 @@ function initCarte() {
         balisage: { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18,
                     attribution: 'balisage <a href="https://www.openseamap.org">OpenSeaMap</a>' },
         lieux: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+        polygone: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
       },
       layers: [
         { id: 'osm', type: 'raster', source: 'osm' },
         { id: 'balisage', type: 'raster', source: 'balisage', minzoom: 10 },
+        { id: 'polygone-aplat', type: 'fill', source: 'polygone', filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': '#9e2168', 'fill-opacity': 0.18 } },
+        { id: 'polygone-trait', type: 'line', source: 'polygone', filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'line-color': '#9e2168', 'line-width': 2 } },
+        { id: 'polygone-sommets', type: 'circle', source: 'polygone', filter: ['==', ['geometry-type'], 'Point'],
+          paint: { 'circle-color': '#ffffff', 'circle-radius': 4, 'circle-stroke-color': '#9e2168', 'circle-stroke-width': 2 } },
         { id: 'lieux', type: 'circle', source: 'lieux', paint: {
           'circle-color': ['match', ['get', 'type'], 'mouillage', COULEURS.mouillage, 'port_marina', COULEURS.port_marina,
             'reparation', COULEURS.reparation, COULEURS.poi],
@@ -413,6 +446,11 @@ function initCarte() {
   carte.on('mouseleave', 'lieux', () => { carte.getCanvas().style.cursor = ''; bulle.remove(); });
   carte.on('click', e => {
     if (ajout) return nouveauPoint(e.lngLat);
+    if (dessin && ouvert?.genre === 'lieu') {
+      polygone.push([+e.lngLat.lng.toFixed(6), +e.lngLat.lat.toFixed(6)]);
+      sale = true;
+      return majPolygone();
+    }
     const p = e.point, f = carte.queryRenderedFeatures([[p.x - 6, p.y - 6], [p.x + 6, p.y + 6]], { layers: ['lieux'] })[0];
     if (f) {
       if (ouvert?.x.k !== f.properties.k) ouvrirLieu(parCle[f.properties.k], false);
@@ -439,6 +477,12 @@ $('form-lieu').addEventListener('submit', enregistrerLieu);
 $('form-zone').addEventListener('submit', enregistrerZone);
 $('l-type').addEventListener('change', () => { $('l-services').hidden = typeChoisi() !== 'port_marina'; });
 $('l-coord').addEventListener('change', () => { aidePosition(); placerRepere(true); });
+$('l-polygone-dessiner').addEventListener('click', () => {
+  dessin = !dessin;
+  if (!dessin && polygone.length >= 3) { polygones.push(polygone); polygone = []; } // « Terminer » range le polygone
+  majPolygone();
+});
+$('l-polygone-effacer').addEventListener('click', () => { polygones = []; polygone = []; dessin = false; sale = true; majPolygone(); });
 for (const id of ['l-lat', 'l-lon']) $(id).addEventListener('change', () => placerRepere(true));
 $('ajouter').addEventListener('click', () => (ajout ? arreterAjout() : demarrerAjout()));
 $('construire').addEventListener('click', construire);

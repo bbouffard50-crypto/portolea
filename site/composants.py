@@ -98,8 +98,9 @@ def json_ld(graphe):
     return json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False).replace("</", "<\\/")
 
 
-def rose(abrites, description):
-    """Rose d'abri à huit secteurs (composant RoseAbri du design system), dessinée à l'assemblage."""
+def rose(abrites, description, exposes=()):
+    """Rose d'abri à huit secteurs (composant RoseAbri du design system), dessinée à l'assemblage ; `exposes` : les
+    secteurs d'où la houle fait rouler (D024)."""
     centre, grand, petit = 66, 50, 18
 
     def point(rayon, degres):
@@ -109,7 +110,8 @@ def rose(abrites, description):
     o = [f'<svg viewBox="0 0 132 132" role="img" aria-label="{e(description)}">']
     for i, nom in enumerate(["N", "NE", "E", "SE", "S", "SO", "O", "NO"]):
         a0, a1 = i * 45 - 22.5, i * 45 + 22.5
-        classe = "n-rose__secteur n-rose__secteur--abrite" if nom in abrites else "n-rose__secteur"
+        classe = ("n-rose__secteur n-rose__secteur--abrite" if nom in abrites
+                  else "n-rose__secteur n-rose__secteur--expose" if nom in exposes else "n-rose__secteur")
         o.append(f'<path class="{classe}" d="M{point(petit, a0)} L{point(grand, a0)} A{grand} {grand} 0 0 1 {point(grand, a1)} '
                  f'L{point(petit, a1)} A{petit} {petit} 0 0 0 {point(petit, a0)}Z"/>')
     for nom, degres in (("N", 0), ("E", 90), ("S", 180), ("O", 270)):

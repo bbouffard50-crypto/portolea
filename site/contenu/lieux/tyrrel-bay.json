@@ -41,6 +41,11 @@
     "detail": "Vents de nord-est à sud-est",
     "description": "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."
   },
+  "criteres": {
+    "amarrage": "ancre;bouee;quai", "nuit": "oui", "houle": "abrite", "abri_de": "NE;E;SE", "fond": "sable;herbier",
+    "prix": "payant", "prix_detail": "bouée 23 ou 30 US$, quai 60 US$",
+    "reglemente": "oui"
+  },
   "attributs": [
     {"label": "Fond", "valeur": "Sable et herbiers"},
     {"label": "Tenue", "valeur": "Variable", "nuance": "visez une plaque de sable nette, ou prenez une bouée"},
@@ -141,7 +146,7 @@
     ]
   },
   "faq": [
-    {"q": "Combien coûte une nuit à Tyrrel Bay ?",
+    {"q": "Combien coûte une nuit à Tyrrel Bay ?", "theme": "prix",
      "r": "Nootic n’a pas relevé de tarif pour le mouillage sur ancre ; comptez en revanche le permis de croisière de la Grenade, de 50 à 150 XCD par mois selon la longueur. Carriacou Marine annonce ses bouées à 23 ou 30 US$ la nuit et son quai à 60 US$ ; Tyrell Bay Marina facture 1 US$ par pied et par jour le long du quai. Faites confirmer les montants."},
     {"q": "Où faire la clearance à Carriacou ?",
      "r": "À Tyrrel Bay, le port d’entrée à privilégier. Pré-enregistrez-vous sur SailClear, envoyez votre heure d’arrivée à tyrellbay@grenadaports.com, puis appelez « Tyrell Bay Port Authorities » sur le canal VHF 16. Hillsborough figure au répertoire portuaire, mais ne comptez pas dessus pour une entrée internationale sans confirmation. Petite Martinique n’est pas un port d’entrée."},
@@ -149,7 +154,7 @@
      "r": "Oui, deux chantiers le font. Carriacou Marine a un portique de 40 t et 18 pi de large au plus ; Tyrell Bay Marina & Boatyard, un portique de 150 t et 31 à 32 pi. Un catamaran trop large pour le premier peut demander au second. Comptez environ 308 US$ et 260 US$ pour sortir et remettre à l’eau un 40 pieds, hors calage."},
     {"q": "Où faire le plein à Tyrrel Bay ?",
      "r": "Au quai de Carriacou Marine, qui vend de l’essence et du gazole SOL. L’eau potable au quai reste à confirmer ; Tyrell Bay Marina affiche eau et électricité."},
-    {"q": "Tyrrel Bay est-elle un bon abri ?",
+    {"q": "Tyrrel Bay est-elle un bon abri ?", "theme": "abri",
      "r": "La baie est relativement abritée sous les alizés, sur un fond de sable et d’herbiers à la tenue variable : faites crocher sur une plaque de sable nette ou prenez une bouée. Ne la tenez pas pour un abri cyclonique sans consigne des autorités."}
   ]
 }

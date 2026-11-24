@@ -144,6 +144,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c-point { stroke: var(--surface); stroke-width: 1; }
 .c-point--mouillage { fill: var(--large); }
 .c-point--port { fill: var(--encre); }
+.c-zone { fill: var(--large); fill-opacity: 0.18; stroke: var(--large); stroke-width: 1.5; stroke-linejoin: round; }
+.c-zone--approx { fill: none; stroke-dasharray: 4 3; }
+.c-ponton { fill: var(--encre); stroke: var(--surface); stroke-width: 1.5; }
 .c-picto { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .c-marque__fond { fill: var(--large); stroke: var(--surface); stroke-width: 2; }
 .c-marque--port .c-marque__fond { fill: var(--encre); }
@@ -273,6 +276,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-picto--moyen { border-left-color: var(--alerte); }
 .l-picto--mauvais { border-left-color: var(--danger); }
 .l-pictos__manque { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+/* Gabarit unique des mouillages (D024) : rubrique vide, fait web à confirmer, secteur rouleur de la rose */
+.l-vide, .l-source { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-vide { padding: var(--espace-3) var(--espace-4); border: 1px dashed var(--trait-fort); border-radius: var(--rayon-m); }
+.n-attributs__vide { color: var(--encre-douce); font-weight: 400; font-style: italic; }
+.n-rose__secteur--expose { fill: var(--alerte); }
+.n-rose__cle--expose { background: var(--alerte); border-color: var(--alerte); }
 .l-pictos__tout { display: none; align-self: flex-start; }
 @media (max-width: 899px) { /* téléphone : quatre critères d'abord, les autres au bouton (lieu.js) ; .js posé en tête de fiche, avant le rendu */
   .js .l-pictos--long:not(.l-pictos--ouvert) > li:nth-child(n+5) { display: none; }

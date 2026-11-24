@@ -16,6 +16,7 @@ import subprocess
 import sys
 import threading
 import webbrowser
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -28,10 +29,10 @@ PORT = 8004
 SITE = "http://localhost:8000"  # site/serveur.py
 CHAMPS = [c for c, _, _ in am.CHAMPS] + ["relu"]
 AUTO = ("amarrage", "nuit", "houle", "houle_de", "fond", "profondeur", "tirant_max", "longueur_max", "prix", "ambiance",
-        "affluence", "annexe", "reglemente")  # champs que les guides peuvent remplir
+        "affluence", "annexe", "reglemente", "reglemente_detail", "acces", "plage", "activites")  # champs que les guides peuvent remplir
 COLONNES = ["lieu", "nom", "zone"] + [c for champ in CHAMPS for c in ([f"{champ}_auto", champ] if champ in AUTO else [champ])]
 PERMIS = {c: v for c, _, v in am.CHAMPS} | {"relu": ("oui",)}
-MULTIPLES = ("amarrage", "fond", "houle_de")
+MULTIPLES = ("amarrage", "fond", "houle_de", "abri_de", "activites")
 NR = ("", "Non renseigné")
 OPTIONS = {
     "nuit": [NR, ("oui", "Nuit possible"), ("non", "Jour seulement"), ("?", "À confirmer")],
@@ -43,12 +44,15 @@ OPTIONS = {
     "affluence": [NR, ("faible", "Peu de bateaux"), ("moyenne", "Fréquenté"), ("forte", "Souvent plein")],
     "annexe": [NR, ("oui", "Ponton d’annexe"), ("non", "Débarquement difficile"), ("?", "À confirmer")],
     "reglemente": [NR, ("oui", "Oui"), ("non", "Non")],
+    "acces": [NR, ("facile", "Approche facile"), ("delicat", "Approche à préparer (passe, récifs, de jour)"), ("?", "À confirmer")],
+    "plage": [NR, ("oui", "Plage accessible en annexe"), ("non", "Pas de plage accessible"), ("?", "À confirmer")],
 }
 TEXTES = {"profondeur": "Profondeur (m)", "tirant_max": "Tirant d’eau max (m)", "longueur_max": "Longueur max (m)",
           "prix_detail": "Détail du prix", "securite_note": "Note sécurité", "ambiance_note": "Note ambiance",
-          "affluence_periode": "Période chargée"}
+          "affluence_periode": "Période chargée", "reglemente_detail": "Restriction (texte court)"}
 LIBELLES = {"nuit": "Nuit", "houle": "Houle", "multicoque": "Catamaran", "prix": "Prix", "securite": "Sécurité",
-            "ambiance": "Ambiance", "affluence": "Affluence", "annexe": "Annexe", "reglemente": "Zone réglementée"}
+            "ambiance": "Ambiance", "affluence": "Affluence", "annexe": "Annexe", "reglemente": "Zone réglementée",
+            "acces": "Accès", "plage": "Plage"}
 DIRECTIONS = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"]
 
 
@@ -103,11 +107,27 @@ def colonne_fondateur(champ, valeur, auto):
         permis = [m + s for m in am.MODES for s in ("", "?")]
     elif champ == "fond":
         permis = list(am.FONDS)
-    elif champ == "houle_de":
+    elif champ in ("houle_de", "abri_de"):
         permis = DIRECTIONS
     if permis and not all(x in permis for x in (am._liste(valeur) if champ in MULTIPLES else [valeur])):
         raise ValueError(f"valeur refusée pour {champ} : {valeur}")
     return valeur
+
+
+def description(cle, passage, valeurs):
+    """La description réécrite d'un mouillage, telle que le fondateur la laisse dans le formulaire (D025)."""
+    lignes = fiche_auto.lire_descriptions()
+    mouillage, terre = valeurs["desc_mouillage"].strip(), valeurs.get("desc_terre", "").strip()
+    if not mouillage and not terre:
+        lignes.pop(cle, None)
+    else:
+        ancienne = lignes.get(cle, {})
+        changee = (ancienne.get("mouillage"), ancienne.get("terre")) != (mouillage, terre)
+        lignes[cle] = {"lieu": cle, "nom": ancienne.get("nom", valeurs.get("nom", "")), "mouillage": mouillage, "terre": terre,
+                       "source": fiche_auto.empreinte(passage) if passage else "", "relu": valeurs.get("desc_relu", ""),
+                       "date": date.today().isoformat() if changee or not ancienne.get("date") else ancienne["date"]}
+    fiche_auto.ecrire_descriptions(lignes)
+    fiche_auto.descriptions.cache_clear()
 
 
 def enregistrer(entree):
@@ -119,6 +139,8 @@ def enregistrer(entree):
             raise ValueError(f"mouillage inconnu : {cle}")
         auto = am.automatique(connus[cle])
         fondateur[cle] = {c: v for c in CHAMPS if c in valeurs and (v := colonne_fondateur(c, valeurs[c], auto.get(c, "")))}
+        if "desc_mouillage" in valeurs:
+            description(cle, connus[cle], valeurs)
     ecrire(fondateur)
     return sum(1 for v in fondateur.values() if v.get("relu") == "oui")
 
@@ -135,11 +157,13 @@ def _texte(champ, valeur):
 def _cases(champ, valeurs, choix):
     cases = "".join(f'<label class="case"><input type="checkbox" data-m="{champ}" value="{v}"{" checked" if v in valeurs else ""}>'
                     f"{v}</label>" for v in choix)
-    return f'<fieldset><legend>{"Fond" if champ == "fond" else "Houle venant de"}</legend>{cases}</fieldset>'
+    legende = {"fond": "Fond", "houle_de": "Houle venant de", "abri_de": "Secteurs abrités (rose d’abri)", "activites": "Activités"}[champ]
+    return f'<fieldset><legend>{legende}</legend>{cases}</fieldset>'
 
 
 def carte(cle, nom, zone, chemin, passage, fondateur):
     a = am.attributs(cle, passage, fondateur)
+    desc = fiche_auto.descriptions().get(cle, {})
     modes = am._liste(a.get("amarrage", ""))
     amarrage = ""
     for m, libelle in am.MODES.items():
@@ -150,10 +174,16 @@ def carte(cle, nom, zone, chemin, passage, fondateur):
     guide = "".join(f"<p><strong>{html.escape(t)}</strong> : {html.escape(am.nettoyer(v))}</p>" for t, v in passage["colonnes"] if v) \
         if passage else "<p>Pas de passage dans les guides.</p>"
     relu = a.get("relu") == "oui"
+    relue = "".join(f'<option value="{v}"{" selected" if v == desc.get("relu", "") else ""}>{t}</option>'
+                    for v, t in (("", "—"), ("oui", "Oui"), ("non", "Non : afficher le guide")))  # Python 3.9 : pas de f-string imbriquée
     return (f'<article data-lieu="{html.escape(cle)}" data-recherche="{html.escape((nom + " " + zone).lower())}"{" class=relu" if relu else ""}>'
             f'<header><h3><a href="{SITE}{chemin}" target="_blank">{html.escape(nom)}</a></h3>'
             f'<label class="case relu"><input type="checkbox" data-c="relu"{" checked" if relu else ""}>Relu</label></header>'
             f"<details><summary>Texte du guide</summary>{guide}</details>"
+            f'<fieldset class="desc"><legend>Description réécrite (D025) : vide = texte du guide</legend>'
+            f'<label>Le mouillage<textarea data-c="desc_mouillage" rows="4">{html.escape(desc.get("mouillage", ""))}</textarea></label>'
+            f'<label>À terre<textarea data-c="desc_terre" rows="2">{html.escape(desc.get("terre", ""))}</textarea></label>'
+            f'<label>Relue<select data-c="desc_relu">{relue}</select></label></fieldset>'
             f'<fieldset><legend>Amarrage</legend>{amarrage}</fieldset>'
             f'<div class="grille">{_choix("nuit", a.get("nuit", ""))}{_choix("houle", a.get("houle", ""))}'
             f'{_choix("prix", a.get("prix", ""))}{_texte("prix_detail", a.get("prix_detail", ""))}'
@@ -162,8 +192,10 @@ def carte(cle, nom, zone, chemin, passage, fondateur):
             f'{_choix("securite", a.get("securite", ""))}{_texte("securite_note", a.get("securite_note", ""))}'
             f'{_choix("ambiance", a.get("ambiance", ""))}{_texte("ambiance_note", a.get("ambiance_note", ""))}'
             f'{_choix("affluence", a.get("affluence", ""))}{_texte("affluence_periode", a.get("affluence_periode", ""))}'
-            f'{_choix("annexe", a.get("annexe", ""))}{_choix("reglemente", a.get("reglemente", ""))}</div>'
-            f'{_cases("houle_de", am._liste(a.get("houle_de", "")), DIRECTIONS)}{_cases("fond", am._liste(a.get("fond", "")), list(am.FONDS))}'
+            f'{_choix("annexe", a.get("annexe", ""))}{_choix("reglemente", a.get("reglemente", ""))}'
+            f'{_texte("reglemente_detail", a.get("reglemente_detail", ""))}{_choix("acces", a.get("acces", ""))}{_choix("plage", a.get("plage", ""))}</div>'
+            f'{_cases("houle_de", am._liste(a.get("houle_de", "")), DIRECTIONS)}{_cases("abri_de", am._liste(a.get("abri_de", "")), DIRECTIONS)}'
+            f'{_cases("fond", am._liste(a.get("fond", "")), list(am.FONDS))}{_cases("activites", am._liste(a.get("activites", "")), list(am.ACTIVITES))}'
             "</article>")
 
 
@@ -174,6 +206,7 @@ STYLE = """
   h1 { font-size: 22px; margin: 0 0 4px } h2 { font-size: 18px; margin: 28px 0 8px } h3 { font-size: 16px; margin: 0 }
   .consigne, summary, legend { color: var(--doux) }
   .filtres { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 }
+  .desc textarea { width: 100%; box-sizing: border-box; font: inherit } .desc label { display: block; margin: 4px 0 }
   article { border: 1px solid var(--trait); border-radius: 8px; padding: 12px 14px; margin: 10px 0 }
   article.relu { background: var(--relu) }
   header { display: flex; justify-content: space-between; align-items: center; gap: 12px }
@@ -214,7 +247,7 @@ function valeurs(c) {
   const modes = [...c.querySelectorAll('[data-mode]')];
   v.amarrage = [...modes.filter(m => m.value === 'oui').map(m => m.dataset.mode),
                 ...modes.filter(m => m.value === '?').map(m => m.dataset.mode + '?')].join(';');
-  for (const m of ['fond', 'houle_de']) v[m] = [...c.querySelectorAll(`[data-m=${m}]:checked`)].map(x => x.value).join(';');
+  for (const m of ['fond', 'houle_de', 'abri_de', 'activites']) v[m] = [...c.querySelectorAll(`[data-m=${m}]:checked`)].map(x => x.value).join(';');
   return v;
 }
 async function envoyer(url, corps) {

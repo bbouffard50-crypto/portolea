@@ -8,6 +8,7 @@ tirée de son passage dans les guides : la ligne du tableau qui la décrit et le
 Rien n'est déduit du texte (fond, abri, tarifs) : une section sans source n'apparaît pas sur la fiche.
 """
 import csv
+import hashlib
 import json
 import re
 from functools import lru_cache
@@ -63,6 +64,52 @@ def passage(ligne, section, h2):
     if h2 is not section and h2["texte"]:
         contexte.insert(0, (h2["titre"], h2["texte"]))
     return {"titre": ligne["nom"], "colonnes": ligne["colonnes"], "contexte": [c for c in contexte if c[1]]}
+
+
+TECHNIQUE = re.compile(r"^services|eau|carburant|technique|chantier|accastillage|mise à sec|approvisionnement", re.I)  # colonne de services
+DESCRIPTIONS = Path(__file__).resolve().parent.parent / "data/review/descriptions.csv"
+COLONNES_DESC = ["lieu", "nom", "mouillage", "terre", "source", "date", "relu"]
+
+
+def empreinte(p):
+    """Empreinte du passage des guides : une description réécrite ne vaut que pour le texte dont elle est tirée (§3.7)."""
+    return hashlib.sha1("\n".join(x for _, x in p["colonnes"]).encode("utf-8")).hexdigest()[:12]
+
+
+def lire_descriptions(chemin=DESCRIPTIONS):
+    """{lieu : ligne} de data/review/descriptions.csv : descriptions réécrites (D025), relues par le fondateur."""
+    if not chemin.exists():
+        return {}
+    with chemin.open(encoding="utf-8") as f:
+        return {r["lieu"]: r for r in csv.DictReader(f)}
+
+
+@lru_cache(maxsize=None)
+def descriptions():
+    return lire_descriptions()
+
+
+def ecrire_descriptions(lignes, chemin=DESCRIPTIONS):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    with chemin.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLONNES_DESC, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(sorted(lignes.values(), key=lambda r: r["lieu"]))
+
+
+def reecrit(p, ligne):
+    """Le passage tel que la fiche l'affiche : la description réécrite remplace la cellule d'amarrage et celle d'à terre,
+    sauf si le fondateur l'a refusée (relu = non) ou si le guide a changé depuis (empreinte différente)."""
+    if not p or not ligne or ligne.get("relu") == "non" or ligne.get("source") != empreinte(p):
+        return p
+    colonnes = list(p["colonnes"])
+    if ligne.get("mouillage"):
+        colonnes[0] = (colonnes[0][0], ligne["mouillage"])
+    terre = next((i for i, (t, _) in enumerate(colonnes) if i and not TECHNIQUE.search(t)),
+                 1 if len(colonnes) > 1 else None)  # guides à deux colonnes « services et vie à terre » : la seconde
+    if ligne.get("terre") and terre is not None:
+        colonnes[terre] = (colonnes[terre][0], ligne["terre"])
+    return {**p, "colonnes": colonnes}
 
 
 @lru_cache(maxsize=None)
@@ -175,7 +222,8 @@ def construire(d, lieu, voisins, photos, videos=()):
     pays = donnees.imp.PAYS[zone["pays"]]
     ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
     genre = etiquette(lieu)
-    p = passages().get(lieu["ext_key"])
+    source = passages().get(lieu["ext_key"])
+    p = reecrit(source, descriptions().get(lieu["ext_key"])) if lieu["type"] == "mouillage" else source
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
                     or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
     titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Nootic", f"{nom} : {genre.lower()} | Nootic",
@@ -186,7 +234,9 @@ def construire(d, lieu, voisins, photos, videos=()):
     if voisins:
         liste = ", ".join(f"{donnees.nom_court(v['nom'])} ({dist})" for v, dist in voisins)
         faq.append({"q": f"Quelles escales sont proches de {nom} ?", "r": f"À moins de 10 milles : {liste}."})
-    bref = [["Position", "Vérifiée" if lieu["coord_status"] == "ok" else "Approximative"]]  # type et zone : déjà en tête
+    if lieu["type"] == "mouillage":
+        faq = []  # les cinq questions communes d'un mouillage sont posées par page_lieu.faq_mouillage (D024)
+    bref = []  # type, zone et coordonnées : déjà en tête
     if voisins:
         bref.append(["Escale la plus proche", f"{donnees.nom_court(voisins[0][0]['nom'])}, {voisins[0][1]}"])
     return {
@@ -195,7 +245,7 @@ def construire(d, lieu, voisins, photos, videos=()):
                               "vérifiés en 2026.", 155), "resume": texte_resume, "photos": photos,
         "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
         "activites": lieu.get("activites") or [],
-        "en_bref": bref, "faq": faq, "guide": p, "carte": {"fond": fond(lieu), "points": [], "noms": []},
+        "en_bref": bref, "faq": faq, "guide": p, "guide_source": source, "carte": {"fond": fond(lieu), "points": [], "noms": []},
     }
 
 
