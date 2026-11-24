@@ -47,6 +47,7 @@ CONTENU = ICI / "contenu"
 PHOTOS = CONTENU / "photos"
 FONDS = ICI / "assets/carte"
 POINTS_OSM = ICI.parent / "data/raw/osm"
+REGLEMENTATION = CONTENU / "reglementation"  # etl/reglementation.py : une FeatureCollection par région
 VIGNETTES = ICI.parent / "data/raw/videos"  # vignettes YouTube en cache local, non versionné : l'artifact refuse les images extérieures
 POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  # 0-255 seulement : l'aperçu reste léger
 PUB_ACTIVE = bool(os.environ.get("NOOTIC_PUB"))
@@ -303,6 +304,47 @@ def objets_plan(nom_fiche):
     return json.loads(chemin.read_text(encoding="utf-8"))["elements"] if chemin.exists() else []
 
 
+LEGENDE_REGL = [("mouillage_interdit", "Mouillage interdit"), ("acces_interdit", "Accès interdit"), ("reglemente", "Zone réglementée"),
+                ("protege", "Espace protégé"), ("mouillage_zone", "Zone de mouillage balisée"), ("bouee", "Bouées d’amarrage")]
+_REGL = {}  # région -> [(emprise, feature)]
+
+
+def _coordonnees(g):
+    """Tous les [lon, lat] d'une géométrie GeoJSON."""
+    c = g["coordinates"]
+    if g["type"] == "Point":
+        return [c]
+    if g["type"] == "LineString":
+        return c
+    return [p for a in c for p in a] if g["type"] == "Polygon" else [p for poly in c for a in poly for p in a]
+
+
+def reglementation(lieu, marge=4):
+    """Zones réglementées, espaces protégés et mouillages balisés (etl/reglementation.py) dont l'emprise touche les `marge` milles
+    autour du lieu ; sans leur provenance, qui reste dans site/contenu (page Crédits seulement)."""
+    if not _REGL:
+        for chemin in sorted(REGLEMENTATION.glob("*.geojson")):
+            for f in json.loads(chemin.read_text(encoding="utf-8"))["features"]:
+                pts = _coordonnees(f["geometry"])
+                emprise = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+                _REGL.setdefault(chemin.stem, []).append((emprise, f))
+    dlat = marge / 60
+    dlon = dlat / math.cos(math.radians(lieu["lat"]))
+    ouest, sud, est, nord = lieu["lon"] - dlon, lieu["lat"] - dlat, lieu["lon"] + dlon, lieu["lat"] + dlat
+    proches = [f for region in _REGL.values() for (o, s, e_, n), f in region if o <= est and e_ >= ouest and s <= nord and n >= sud]
+    return {"type": "FeatureCollection",
+            "features": [{**f, "properties": {k: v for k, v in f["properties"].items() if k != "s"}} for f in proches]}
+
+
+def bloc_reglementation(fc):
+    """Légende des zones présentes autour du lieu, et rappel que les textes officiels font foi."""
+    presents = {f["properties"]["k"]: f["properties"]["c"] for f in fc["features"]}
+    legende = "".join(f'<li><span class="l-plan__cle l-plan__cle--{"point" if k == "bouee" else "aplat"}" style="--c: {presents[k]}"></span>{e(t)}</li>'
+                      for k, t in LEGENDE_REGL if k in presents)
+    return (f'<div class="l-plan l-plan--regl"><ul class="l-plan__legende">{legende}</ul><p class="l-plan__note">Zones d’après OpenStreetMap '
+            'et OpenSeaMap, peut-être incomplètes ou périmées : les arrêtés préfectoraux et les cartes officielles font foi.</p></div>')
+
+
 def _couleur(tags, genre):
     """Couleur d'une marque : sa première couleur OpenSeaMap, sinon celle de son côté en région IALA B (Amériques)."""
     couleur = tags.get(f"seamark:{genre}:colour", tags.get("seamark:light:colour", "")).split(";")[0]
@@ -440,8 +482,9 @@ def b64(chemin):
     return base64.b64encode(chemin.read_bytes()).decode()
 
 
-def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None):
-    """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche ; pour un port, son plan."""
+def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None):
+    """La carte : fixe (SVG), puis interactive quand lieu.js a chargé MapLibre et le fond de la fiche ; pour un port, son plan ;
+    `regl` : zones réglementées et protégées des environs (reglementation)."""
     voisins = typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""
     fixe = f'<div class="l-carte__fixe" role="img" aria-label="Carte de {e(fiche["nom"])} et de ses environs.{e(voisins)}">{vue}</div>'
     legende = ('<figcaption class="l-carte__legende">Repères indicatifs, pas des points d’approche. '
@@ -480,10 +523,12 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None):
         sources = f' data-fond="/assets/carte/{nom_fond}.pmtiles" data-polices="/assets/carte/polices/"'
     nombres = lambda t: ",".join(f"{v:.5f}" for v in t)  # noqa: E731
     geojson = plan and plan["features"] and json.dumps(plan, separators=(",", ":")).replace("</", "<\\/")
+    regl_json = regl and json.dumps(regl, separators=(",", ":")).replace("</", "<\\/")
     return (f'<figure class="l-carte"{sources} data-cadre="{nombres(cadre)}" data-limites="{nombres(emprise_fond(nom_fond))}">'
-            f'{bloc_filtres(points)}<div class="l-carte__vue">{fixe}</div>{legende}{bloc_plan(plan, lieu) if plan else ""}'
+            f'{bloc_filtres(points)}<div class="l-carte__vue">{fixe}</div>{legende}{bloc_plan(plan, lieu) if plan else ""}{bloc_reglementation(regl) if regl else ""}'
             f'<template class="l-carte__reperes">{centre}{"".join(bloc_repere(p) for p in points)}</template>{donnees_fond}'
             + (f'<script type="application/json" class="l-carte__plan">{geojson}</script>' if geojson else "")
+            + (f'<script type="application/json" class="l-carte__regl">{regl_json}</script>' if regl_json else "")
             + (f'<script type="application/json" class="l-carte__zone">{json.dumps(forme, separators=(",", ":"))}</script>' if forme else "") + '</figure>')
 
 
@@ -1066,6 +1111,8 @@ def construire(d, nom, fiche=None, apercu=True):
     points = points_carte(d, lieu, fiche, nom, proches)
     port = lieu["type"] == "port_marina"
     plan = plan_port(objets_plan(nom)) if port else None
+    regl = reglementation(lieu)
+    regl = regl if regl["features"] else None
     services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []
     documents = documents_ports().get(lieu["ext_key"], []) if port else []
     attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"]),
@@ -1110,7 +1157,7 @@ def construire(d, nom, fiche=None, apercu=True):
         bandeau_bref = bloc_abri(fiche, abrites, exposes)
 
     def rendre(apercu):
-        figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan)
+        figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan, regl)
         guide = bloc_guide(fiche, zone["nom"])
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
         voisins_ = bloc_voisins(d, lieu, proches)

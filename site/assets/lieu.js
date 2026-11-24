@@ -175,6 +175,23 @@
       });
     }
 
+    // Bulle d'un objet de la carte (type, nom) et curseur sur une couche cliquable.
+    var bulle = function (p, lngLat) {
+      var el = document.createElement('div');
+      el.className = 'l-repere__bulle';
+      [['l-repere__type', p.t], ['l-repere__nom', p.n]].forEach(function (x) {
+        if (!x[1]) return;
+        var ligne = el.appendChild(document.createElement('p'));
+        ligne.className = x[0];
+        ligne.textContent = x[1];
+      });
+      new maplibregl.Popup({ offset: 10, maxWidth: '240px' }).setLngLat(lngLat).setDOMContent(el).addTo(carte);
+    };
+    var curseur = function (couche) {
+      carte.on('mouseenter', couche, function () { carte.getCanvas().style.cursor = 'pointer'; });
+      carte.on('mouseleave', couche, function () { carte.getCanvas().style.cursor = ''; });
+    };
+
     // Plan du port (OpenStreetMap / OpenSeaMap) : ouvrages, chenal et balisage, redessinés à chaque changement de style.
     var source = figure.querySelector('.l-carte__plan');
     var plan = source && JSON.parse(source.textContent);
@@ -197,24 +214,32 @@
           paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 16, 7],
             'circle-stroke-color': c('encre'), 'circle-stroke-width': 1.5 } });
       });
-      carte.on('click', 'plan-marques', function (e) {
-        var p = e.features[0].properties;
-        var bulle = document.createElement('div');
-        bulle.className = 'l-repere__bulle';
-        [['l-repere__type', p.t], ['l-repere__nom', p.n]].forEach(function (x) {
-          if (!x[1]) return;
-          var el = bulle.appendChild(document.createElement('p'));
-          el.className = x[0];
-          el.textContent = x[1];
-        });
-        new maplibregl.Popup({ offset: 10, maxWidth: '240px' }).setLngLat(e.features[0].geometry.coordinates).setDOMContent(bulle).addTo(carte);
-      });
-      carte.on('mouseenter', 'plan-marques', function () { carte.getCanvas().style.cursor = 'pointer'; });
-      carte.on('mouseleave', 'plan-marques', function () { carte.getCanvas().style.cursor = ''; });
+      carte.on('click', 'plan-marques', function (e) { bulle(e.features[0].properties, e.features[0].geometry.coordinates); });
+      curseur('plan-marques');
       var bouton = figure.querySelector('[data-plan]');
       if (bouton) bouton.addEventListener('click', function () {
         var b = bouton.getAttribute('data-plan').split(',').map(Number);
         carte.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 32, maxZoom: 17.5, duration: doux ? 600 : 0 });
+      });
+    }
+    // Zones réglementées, espaces protégés et mouillages balisés des environs (OpenStreetMap / OpenSeaMap, etl/reglementation.py).
+    var sourceRegl = figure.querySelector('.l-carte__regl');
+    var regl = sourceRegl && JSON.parse(sourceRegl.textContent);
+    if (regl) {
+      carte.on('style.load', function () {
+        var c = function (nom) { return getComputedStyle(figure).getPropertyValue('--' + nom).trim(); };
+        carte.addSource('regl', { type: 'geojson', data: regl });
+        carte.addLayer({ id: 'regl-aplat', type: 'fill', source: 'regl', filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.18 } });
+        carte.addLayer({ id: 'regl-trait', type: 'line', source: 'regl', filter: ['!=', ['geometry-type'], 'Point'],
+          paint: { 'line-color': ['get', 'c'], 'line-width': 1.5, 'line-dasharray': [3, 2] } });
+        carte.addLayer({ id: 'regl-points', type: 'circle', source: 'regl', minzoom: 12, filter: ['==', ['geometry-type'], 'Point'],
+          paint: { 'circle-color': ['get', 'c'], 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 16, 6],
+            'circle-stroke-color': c('encre'), 'circle-stroke-width': 1.5 } });
+      });
+      ['regl-aplat', 'regl-points'].forEach(function (couche) {
+        carte.on('click', couche, function (e) { bulle(e.features[0].properties, e.lngLat); });
+        curseur(couche);
       });
     }
     carte.once('load', function () {

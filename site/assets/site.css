@@ -257,6 +257,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-plan__cle--digue { height: 6px; background: var(--encre-douce); }
 .l-plan__cle--chenal { background: repeating-linear-gradient(90deg, #c2185b 0 5px, transparent 5px 8px); }
 .l-plan__cle--point { width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--encre); }
+.l-plan__cle--aplat { height: 12px; background: color-mix(in srgb, var(--c) 25%, transparent); border: 1.5px dashed var(--c); }
 .l-plan__note { flex-basis: 100%; }
 .l-documents { margin-top: var(--espace-5); display: flex; flex-direction: column; gap: var(--espace-2); }
 .l-essentiel { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--espace-2); }

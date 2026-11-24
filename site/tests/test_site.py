@@ -175,7 +175,7 @@ class Accueil(unittest.TestCase):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 115),
                                 ("assets/site.css", 72), ("assets/accueil.js", 26), ("assets/site.js", 5),
-                                ("assets/lieu.js", 13), ("assets/carte.js", 6), ("assets/zone.js", 6)):
+                                ("assets/lieu.js", 15), ("assets/carte.js", 6), ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
 

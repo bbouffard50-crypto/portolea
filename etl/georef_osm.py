@@ -245,14 +245,15 @@ def fetch(region):
     return overpass(OVERPASS_QUERY.format(b=b), CACHE / f"overpass-{region}.json", region)
 
 
-def overpass(query, path, region, retries=6):
-    """Exécute une requête Overpass ; la réponse est mise en cache dans `path`."""
+def overpass(query, path, region, retries=6, endpoints=None):
+    """Exécute une requête Overpass ; la réponse est mise en cache dans `path`. `endpoints` : serveurs à essayer, sinon ENDPOINTS."""
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     body = urllib.parse.urlencode({"data": query}).encode()
     delay, last = 10, None
+    endpoints = endpoints or ENDPOINTS
     for attempt in range(retries):
-        url = ENDPOINTS[attempt % len(ENDPOINTS)]
+        url = endpoints[attempt % len(endpoints)]
         try:
             # curl plutôt qu'urllib : le Python système de macOS échoue sur le TLS d'Overpass
             res = subprocess.run(
