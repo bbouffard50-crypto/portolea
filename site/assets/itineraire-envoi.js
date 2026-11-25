@@ -1,0 +1,156 @@
+/* Portolea — enregistrer un itinéraire et l'envoyer par un lien privé (D048, docs/COMPTE-ENTREPRISE.md).
+   Le bouton « Enregistrer / Envoyer » du générateur (itineraire-page.js) passe le programme affiché. On garde la demande
+   (pour recalculer) et une copie publique du programme : noms et positions des escales, étapes, heures, formalités.
+   Puis on crée le lien /{lg}/i/{jeton}/, en mon nom ou au nom de mon entreprise. */
+(function () {
+  'use strict';
+  var page = document.querySelector('.i-page');
+  if (!page) return;
+  var URL_SB = page.getAttribute('data-supabase-url'), CLE = page.getAttribute('data-supabase-cle');
+  var LANGUE = document.documentElement.lang || 'fr', CLE_SESSION = 'portolea.session';
+  var LANGUES = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', pl: 'Polski' };
+  var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
+  var dialogue = null, courant = null, entreprise = null, membreId = null;
+
+  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
+  function rafraichir() {
+    var s = session();
+    if (!s) return Promise.reject(new Error('anonyme'));
+    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } }, true).then(function (j) {
+      s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in };
+      localStorage.setItem(CLE_SESSION, JSON.stringify(s));
+      return s;
+    });
+  }
+  function api(chemin, options, sansJeton) {
+    options = options || {};
+    var appel = function (s) {
+      var h = { apikey: CLE, 'Content-Type': 'application/json' };
+      if (s) h.Authorization = 'Bearer ' + s.access_token;
+      if (options.prefer) h.Prefer = options.prefer;
+      return fetch(URL_SB + chemin, { method: options.method || 'GET', headers: h, body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            var j = t ? JSON.parse(t) : null;
+            if (!r.ok) throw new Error((j && (j.message || j.msg)) || ('Erreur ' + r.status));
+            return j;
+          });
+        });
+    };
+    return sansJeton ? appel(null) : rafraichir().then(appel);
+  }
+  function sujet(s) { try { return JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch (e) { return null; } }
+
+  // Ce que voit le client, et rien d'autre : la page de partage ne lit que cette copie (jamais la demande).
+  function copiePublique(x) {
+    var p = x.programme, lieux = {}, b = x.demande.bateau || {};
+    var garder = function (cle) {
+      if (!cle || lieux[cle]) return;
+      var l = x.lieu(cle) || {};
+      lieux[cle] = { n: x.court(cle), la: l.la, lo: l.lo, u: /^\/[a-z]{2}\/[^\s"'<>]*$/.test(l.u || '') ? l.u : null, i: x.ile(l), p: x.pays(l.p) };
+    };
+    var jours = p.jours.map(function (f) {
+      [f.de, f.vers, f.nuit].forEach(garder);
+      (f.formalites || []).forEach(function (fo) { garder(fo.lieu); });
+      return { date: p.datesSupposees ? null : f.date, type: f.type, de: f.de, vers: f.vers, nuit: f.nuit || null,
+        nm: f.etape ? f.etape.nm : null, heures: f.etape ? f.etape.heures : null, depart: f.departLocal || null, arrivee: f.arriveeLocal || null,
+        trace: f.etape && f.etape.trace ? f.etape.trace.map(function (c) { return [Math.round(c[0] * 1e3) / 1e3, Math.round(c[1] * 1e3) / 1e3]; }) : null,
+        formalites: (f.formalites || []).map(function (fo) { return { type: fo.type, lieu: fo.lieu, bureau: fo.bureau || null }; }) };
+    });
+    garder(x.demande.depart);
+    return { v: 1, nuits: p.nuits, nm: p.total.nm, heures: p.total.heures, mois: p.meteo ? p.meteo.mois : null, datesSupposees: !!p.datesSupposees,
+      depart: x.demande.depart, retour: x.demande.retour || x.demande.depart, bateau: { type: b.type || null, longueur: b.longueur || null },
+      jours: jours, lieux: lieux };
+  }
+
+  function creer() {
+    dialogue = document.createElement('dialog');
+    dialogue.className = 'k-dialogue';
+    dialogue.setAttribute('aria-labelledby', 'envoi-titre');
+    var langues = Object.keys(LANGUES).map(function (lg) { return '<option value="' + lg + '" translate="no">' + LANGUES[lg] + '</option>'; }).join('');
+    dialogue.innerHTML = '<form class="k-form" data-envoi novalidate>'
+      + '<h2 class="t-h2" id="envoi-titre">Enregistrer et envoyer</h2>'
+      + '<div class="n-champ"><label class="n-champ__label" for="envoi-nom">Titre</label><input class="n-champ__saisie" id="envoi-nom" name="titre" type="text" maxlength="120" required></div>'
+      + '<fieldset class="k-groupe" data-envoi-nom hidden><legend class="t-h3">Envoyé</legend>'
+      + '<label class="k-case"><input type="radio" name="au_nom" value="moi" checked> <span>En mon nom</span></label>'
+      + '<label class="k-case"><input type="radio" name="au_nom" value="entreprise"> <span data-envoi-entreprise></span></label>'
+      + '<p class="t-petit k-legal" data-envoi-non-verifiee hidden>Marque pas encore vérifiée : le lien s’affichera aux couleurs de Portolea. '
+      + 'Vérifiez votre adresse dans « Mon entreprise ».</p></fieldset>'
+      + '<div class="k-grille"><div class="n-champ"><label class="n-champ__label" for="envoi-langue">Langue du client</label>'
+      + '<select class="n-champ__saisie" id="envoi-langue" name="langue">' + langues + '</select></div>'
+      + '<div class="n-champ"><label class="n-champ__label" for="envoi-expire">Le lien expire</label><select class="n-champ__saisie" id="envoi-expire" name="expire">'
+      + '<option value="30">dans 30 jours</option><option value="90" selected>dans 3 mois</option><option value="365">dans un an</option><option value="0">jamais</option></select></div></div>'
+      + '<div class="n-champ"><label class="n-champ__label" for="envoi-message">Mot au client <span class="t-petit">(facultatif)</span></label>'
+      + '<textarea class="n-champ__saisie k-zone" id="envoi-message" name="message" maxlength="1000" rows="3"></textarea></div>'
+      + '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>'
+      + '<div class="k-actions"><button class="n-btn n-btn--primaire" type="submit">Enregistrer et créer le lien</button>'
+      + '<button class="n-btn n-btn--discret" type="button" data-fermer>Annuler</button></div></form>'
+      + '<div class="k-form" data-envoi-fait hidden><h2 class="t-h2">Lien prêt</h2>'
+      + '<p>Votre client l’ouvre sans compte, le télécharge en PDF ou en GPX. « Révoquer », dans Mes itinéraires, le coupe aussitôt.</p>'
+      + '<div class="k-ligne"><input class="n-champ__saisie" type="text" readonly aria-label="Lien de l’itinéraire" data-envoi-lien>'
+      + '<button class="n-btn n-btn--secondaire" type="button" data-copier>Copier</button></div>'
+      + '<div class="k-actions"><a class="n-btn n-btn--secondaire" data-envoi-ouvrir target="_blank" rel="noopener">Ouvrir</a>'
+      + '<a class="n-btn n-btn--secondaire" data-envoi-courriel>Envoyer par e-mail</a>'
+      + '<a class="n-btn n-btn--discret" href="/' + LANGUE + '/compte/#itineraires">Mes itinéraires</a>'
+      + '<button class="n-btn n-btn--discret" type="button" data-fermer>Fermer</button></div></div>';
+    document.body.appendChild(dialogue);
+    dialogue.addEventListener('click', function (e) {
+      if (e.target.closest('[data-fermer]')) dialogue.close();
+      else if (e.target.closest('[data-copier]')) {
+        var lien = dialogue.querySelector('[data-envoi-lien]').value;
+        (navigator.clipboard ? navigator.clipboard.writeText(lien) : Promise.reject()).then(function () { dire('Lien copié.'); }, function () { window.prompt('Copiez le lien :', lien); });
+      }
+    });
+    dialogue.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); enregistrer(e.target); });
+  }
+
+  function erreur(t) { var el = dialogue.querySelector('.k-erreur'); el.textContent = t || ''; el.hidden = !t; }
+
+  function ouvrir(x) {
+    if (!URL_SB) { dire('Site de test : l’enregistrement des itinéraires n’est pas encore activé.'); return; }
+    var s = session();
+    if (!s) { sessionStorage.setItem('portolea.retour', location.pathname); dire('Connectez-vous pour enregistrer et envoyer cet itinéraire.'); return; }
+    courant = x;
+    if (!dialogue) creer();
+    var f = dialogue.querySelector('form');
+    f.hidden = false; dialogue.querySelector('[data-envoi-fait]').hidden = true; erreur('');
+    f.titre.value = x.titre || 'Ma croisière';
+    f.langue.value = LANGUE;
+    membreId = sujet(s);
+    api('/rest/v1/entreprises?select=id,nom,verifiee_le').then(function (rows) {
+      entreprise = rows && rows[0] ? rows[0] : null;
+      dialogue.querySelector('[data-envoi-nom]').hidden = !entreprise;
+      if (entreprise) {
+        dialogue.querySelector('[data-envoi-entreprise]').textContent = 'Au nom de ' + entreprise.nom;
+        dialogue.querySelector('[data-envoi-non-verifiee]').hidden = !!entreprise.verifiee_le;
+        f.au_nom.value = 'entreprise';
+      }
+    }, function () { entreprise = null; });
+    dialogue.showModal();
+  }
+
+  function enregistrer(f) {
+    var titre = f.titre.value.trim();
+    if (!titre) return erreur('Donnez un titre à l’itinéraire.');
+    var jours = parseInt(f.expire.value, 10), auNom = entreprise && f.au_nom.value === 'entreprise';
+    var corps = { auteur_id: membreId, entreprise_id: auNom ? entreprise.id : null, titre: titre, langue: f.langue.value,
+      message: f.message.value.trim() || null, parametres: courant.demande, resultat: copiePublique(courant) };
+    erreur('');
+    api('/rest/v1/itineraires', { method: 'POST', corps: corps, prefer: 'return=representation' }).then(function (rows) {
+      return api('/rest/v1/partages', { method: 'POST', prefer: 'return=representation', corps: { itineraire_id: rows[0].id, cree_par: membreId,
+        expire_le: jours ? new Date(Date.now() + jours * 864e5).toISOString() : null } });
+    }).then(function (rows) {
+      var lien = location.origin + '/' + corps.langue + '/i/' + rows[0].jeton + '/';
+      f.hidden = true;
+      var fait = dialogue.querySelector('[data-envoi-fait]');
+      fait.hidden = false;
+      fait.querySelector('[data-envoi-lien]').value = lien;
+      fait.querySelector('[data-envoi-ouvrir]').href = lien;
+      fait.querySelector('[data-envoi-courriel]').href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent('Voici votre itinéraire : ' + lien);
+    }).catch(function (e) { erreur(e.message === 'anonyme' ? 'Session expirée : reconnectez-vous.' : e.message); });
+  }
+
+  window.portolea = window.portolea || {};
+  window.portolea.envoyerItineraire = ouvrir;
+})();

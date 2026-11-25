@@ -1,0 +1,53 @@
+/* Portolea — itinéraire partagé (D048), feuille chargée par la seule page /{lg}/i/ : aux couleurs de l'entreprise
+   (--p-principale, --p-accent, posées par partage.js après contrôle du contraste), sinon à celles de Portolea. */
+.p-partage { padding-block: var(--espace-5) var(--espace-7); }
+.p-attente { color: var(--encre-douce); }
+.p-introuvable { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-4); max-width: var(--mesure); }
+.p-doc { --p-principale: var(--large); --p-accent: var(--large); display: flex; flex-direction: column; gap: var(--espace-5); max-width: 820px; margin-inline: auto; }
+.p-marque { display: flex; flex-wrap: wrap; gap: var(--espace-3) var(--espace-4); align-items: center; padding: var(--espace-4) var(--espace-5);
+  border-radius: var(--rayon-l); background: var(--p-principale); color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.n-scope .p-marque a, .p-marque a { color: #fff; text-decoration-color: rgb(255 255 255 / .6); }
+.p-marque__logo { max-width: 180px; max-height: 64px; padding: 6px; border-radius: var(--rayon-m); background: #fff; object-fit: contain; }
+.p-marque__texte { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.p-marque__nom { font-size: 20px; line-height: 26px; }
+.p-marque__ligne { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; overflow-wrap: anywhere; }
+.p-tete { display: flex; flex-direction: column; gap: var(--espace-2); }
+.p-tete .t-h1, .p-tete .t-lead { margin: 0; }
+.p-surtitre { margin: 0; color: var(--p-accent); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; font-size: 13px; }
+.p-accueil { margin: 0; max-width: var(--mesure); white-space: pre-line; }
+.p-message { margin: 0; padding: var(--espace-4); border-left: 4px solid var(--p-accent); border-radius: var(--rayon-m); background: var(--surface-creux); }
+.p-message p { margin: 0 0 6px; white-space: pre-line; overflow-wrap: anywhere; }
+.p-message footer { color: var(--encre-douce); }
+.p-actions { align-items: center; }
+.n-scope .p-actions .n-btn--primaire { background: var(--p-accent); border-color: var(--p-accent); color: #fff; }
+.p-carte { position: relative; height: 420px; border-radius: var(--rayon-l); overflow: hidden; border: 1px solid var(--trait); }
+.p-repere { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50%; background: var(--p-principale); color: #fff; font-size: 13px; font-weight: 700; box-shadow: var(--ombre-1); }
+.p-jours { display: grid; gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
+.p-jour { display: flex; flex-direction: column; gap: var(--espace-2); padding: var(--espace-4); border: 1px solid var(--trait); border-left: 4px solid var(--p-principale); border-radius: var(--rayon-m); break-inside: avoid; }
+.p-jour__tete { display: flex; flex-direction: column; gap: 2px; }
+.p-jour__date { margin: 0; color: var(--encre-douce); font-size: 14px; }
+.p-jour__titre { margin: 0; }
+.p-faits { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.p-faits li { display: flex; gap: 6px; align-items: center; }
+.p-faits__nom { color: var(--encre-douce); }
+.p-faits svg.lucide, .p-formalite svg.lucide, .p-nuit svg.lucide { width: 18px; height: 18px; flex: none; color: var(--p-principale); }
+.p-formalite, .p-nuit { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+.p-nuit__ile { color: var(--encre-douce); }
+.p-compte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-3); padding: var(--espace-5); border-radius: var(--rayon-l); background: var(--haut-fond); }
+.p-compte .t-h2, .p-compte p { margin: 0; }
+.p-avantages { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.p-avantages li { display: flex; gap: 10px; align-items: flex-start; }
+.p-avantages svg.lucide { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--large); }
+.p-avertissement { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-m); background: var(--surface-creux); }
+.p-avertissement svg.lucide { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.p-pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--encre-douce); }
+
+/* PDF : la feuille d'impression du navigateur. On garde la marque, le programme, l'avertissement et la mention Portolea. */
+@media print {
+  .s-entete, .s-pied, .p-actions, .p-carte, .p-compte, [data-imprimer-non], .n-annonce { display: none !important; }
+  .p-partage { padding: 0; }
+  .p-doc { max-width: none; gap: 14px; }
+  .p-jour { padding: 10px 12px; }
+  .p-jour a, .p-pied a { color: inherit; text-decoration: none; }
+  @page { margin: 14mm; }
+}
