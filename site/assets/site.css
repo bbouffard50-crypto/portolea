@@ -571,10 +571,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- Pages de pays et d'îles (D019) ---------- */
 .z-titre { display: flex; align-items: center; gap: var(--espace-4); }
 .z-drapeau { flex: none; border: 1px solid var(--trait); border-radius: 2px; }
-.z-puces { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--espace-2); margin-top: var(--espace-4); }
-.z-puces > div, .z-infos > div { padding: var(--espace-2) var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); }
+.z-infos > div { padding: var(--espace-2) var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); }
 .z-puces dd { display: flex; align-items: center; gap: 6px; font-weight: 600; }
-.z-partie { display: flex; flex-direction: column; gap: var(--espace-4); padding-top: var(--espace-7); scroll-margin-top: 64px; }
 .z-partie p { max-width: 68ch; }
 .z-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .n-marqueur.z-pastille { width: 22px; height: 22px; box-shadow: none; }
@@ -583,7 +581,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-infos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--espace-2); }
 .z-infos > div { display: flex; flex-direction: column; gap: var(--espace-1); padding: var(--espace-4); }
 .z-pavillon { display: flex; align-items: center; gap: var(--espace-2); }
-.n-scope .l-bref .z-dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: var(--espace-4); }
 .z-frise { display: flex; flex-direction: column; margin: 0; padding-left: var(--espace-4); list-style: none; border-left: 2px solid var(--trait-fort); }
 .z-frise li { position: relative; padding-block: var(--espace-2); }
 .z-frise li::before { content: ""; position: absolute; left: calc(-1 * var(--espace-4) - 6px); top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--large); }
@@ -597,12 +594,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-an .z-risque td.z-on { background: var(--alerte); }
 .z-detail { display: flex; flex-direction: column; gap: var(--espace-3); }
 .z-detail li { display: grid; grid-template-columns: 6.5em 1fr; gap: var(--espace-3); }
-/* Mobile : une colonne, le calendrier avant la découverte, la carte d'identité en dernier (D021) */
-.z-page { display: flex; flex-direction: column; }
-.z-cote, .z-principal { display: contents; }
-.z-page #saison { order: 1; }
-.z-page #decouvrir, .z-page #histoire { order: 2; }
-.z-page #identite { order: 3; margin-top: var(--espace-7); padding-top: var(--espace-4); }
+/* Pages de zone (D046) : la grille des fiches ; sur téléphone, la carte d'identité ferme la page */
+.l-cote > #identite { order: 7; }
 
 /* ---------- Publicité : place réservée, mention visible ---------- */
 .s-pub { display: flex; flex-direction: column; align-items: center; gap: var(--espace-1); }
@@ -668,18 +661,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .l-principal .l-sommaire .n-filtres { flex-wrap: wrap; }
   .n-scope .l-cote .t-h2 { font-size: 19px; line-height: 26px; }
   .l-sommaire { top: calc(64px + env(safe-area-inset-top, 0px)); }
-  .l-section, .l-bref, .z-partie { scroll-margin-top: 128px; }
-  /* Bureau : carte et arrivée à gauche, en-tête et identité à droite ; découvrir et histoire côte à côte ; calendrier dessous */
-  .s-section:has(> .z-page) { padding-top: var(--espace-4); }
-  .z-page { flex-flow: row wrap; align-items: flex-start; column-gap: var(--espace-7); }
-  .z-page > * { flex: 0 0 100%; min-width: 0; }
-  .z-page > .z-principal, .z-page > #decouvrir { flex: 1 1 calc(60% - var(--espace-7)); }
-  .z-page > .z-cote, .z-page > #histoire { flex: 1 1 calc(40% - var(--espace-7)); }
-  .z-cote { display: block; order: 1; padding-top: var(--espace-7); }
-  .z-principal { display: block; }
-  .z-page #saison { order: 3; }
-  .z-cote .z-puces { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
-  .n-scope .z-cote .z-dl { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .l-section, .l-bref { scroll-margin-top: 128px; }
+  .l-cote > #identite { order: 1; }  /* page de zone (D046) : sous « En bref », avant les photos */
+  .l-principal .h-regions { grid-template-columns: minmax(0, 1fr); }  /* les escales d'une zone, sur la largeur de la colonne */
   .l-operateurs { grid-template-columns: 1fr 1fr; align-items: start; }
   .h-guide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-7) var(--espace-8); max-width: none; align-items: start; }
   .h-q--large { grid-column: 1 / -1; }

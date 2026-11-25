@@ -189,7 +189,7 @@ def bloc_carte(d, nom, lieux, publiees):
             f'<script type="application/json" data-icones>{json.dumps(pictos)}</script></figure>')
 
 
-def partie(cle, titre, corps, classe="z-partie"):
+def partie(cle, titre, corps, classe="l-section z-partie"):
     return (cle, titre, f'<section class="{classe}" id="{cle}" aria-labelledby="t-{cle}"><h2 class="t-h2" id="t-{cle}">{titre}</h2>{corps}</section>'
             if corps else "")
 
@@ -262,7 +262,7 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources):
                partie("saison", "Quand venir", bloc_saison(c)),
                partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", paragraphes),
                partie("histoire", "Un peu d’histoire", histoire and f'<ol class="z-frise">{histoire}</ol>'),
-               partie("identite", "Carte d’identité", bloc_identite(f, c) if pays else "", "z-partie l-bref")]
+               partie("identite", "Carte d’identité", bloc_identite(f, c) if pays else "", "l-bref")]
     code = z["pays"]
     return (drapeau(code, 40, f"Drapeau : {imp.PAYS[code]}"), bloc_puces(z, f, c, dr), e(c.get("accroche") or chapo), parties,
             bool(carte))
@@ -304,16 +304,20 @@ def presentation(zone, nom, medias):
     return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos_.get(zone["ext_key"], []), False)
 
 
-def colonnes(tete, parties):
-    """Page de zone (D021) : le sommaire, puis la carte et l'arrivée à gauche, l'en-tête et la carte d'identité à droite ;
-    découvrir et l'histoire côte à côte, le calendrier sur toute la largeur. Sur mobile, une colonne dans l'ordre d'un
-    équipage : en-tête, sommaire, escales, arrivée, saison, découverte, histoire, identité (site.css)."""
+def colonnes(titre_, chapo, texte, puces, galerie, videos, parties):
+    """Page de zone (D046) : la grille des fiches (D022, lieu.html). À gauche, le titre, l'accroche, le sommaire puis les
+    parties dans l'ordre d'un équipage (escales, arrivée, saison, découverte, histoire) ; à droite, colonne collante,
+    « En bref » (pavillon, monnaie, langues…), la carte d'identité, les photos et les vidéos. Sur téléphone, une colonne :
+    titre, en bref, photos, sommaire, parties, vidéos, identité (site.css, l'ordre des fiches)."""
     p = {cle: corps for cle, _, corps in parties}
-    sommaire = ""
-    if sum(bool(x) for x in p.values()) > 2:  # déjà dans la colonne de la page : sans la marge propre au sommaire des fiches
-        sommaire = page_lieu.bloc_sommaire(parties).replace('class="s-contenu l-sommaire"', 'class="l-sommaire"')
-    return (f'<div class="z-page"><div class="z-cote">{tete}{p["identite"]}</div>{sommaire}'
-            f'<div class="z-principal">{p["escales"]}{p["arriver"]}</div>{p["decouvrir"]}{p["histoire"]}{p["saison"]}</div>')
+    entete = f'<header class="l-titre">{titre_}<p class="t-lead s-section__chapo">{chapo}</p>{texte}</header>'
+    bref = (f'<section class="l-bref" id="bref" aria-labelledby="t-bref"><h2 class="u-masque" id="t-bref">En bref</h2>{puces}</section>'
+            if puces else "")
+    ordre = ("escales", "arriver", "saison", "decouvrir", "histoire")  # la carte d'identité, à côté, reste hors du sommaire
+    sommaire = page_lieu.bloc_sommaire([x for x in parties if x[0] in ordre]) if sum(bool(p[k]) for k in ordre) > 2 else ""
+    principal = "".join(p[k] for k in ordre)
+    return (f'<div class="s-contenu l-corps"><div class="l-cote">{bref}{p["identite"]}{galerie}{videos}</div>'
+            f'<div class="l-principal">{entete}{sommaire}{principal}</div></div>')
 
 
 def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, description, tete=("", "", ""), scripts=(), drapeau_="", puces="",
@@ -321,12 +325,15 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
     """`tete` : (texte et activités, galerie, vidéos) de presentation(), pour les pages de zone ;
     `drapeau_`, `puces` et `parties` : le drapeau à côté du titre, les faits pratiques dessous et le reste (blocs_zone)."""
     texte, galerie, videos = tete
-    titre_ = f'<p class="t-etiquette">{e(etiquette)}</p><h1 class="t-h1">{e(titre)}</h1>'
+    titre_ = f'<p class="t-etiquette{" l-bref__sur" if parties else ""}">{e(etiquette)}</p><h1 class="t-h1">{e(titre)}</h1>'
     if drapeau_:
         titre_ = f'<div class="z-titre">{drapeau_}<div>{titre_}</div></div>'
-    entete = f'<header class="s-section__tete">{titre_}<p class="t-lead s-section__chapo">{chapo}</p>{puces}{texte}</header>{galerie}'
-    contenu = (f'<div class="s-contenu"><nav class="l-fil" aria-label="Fil d’Ariane">{bloc_fil(etapes)}</nav>'
-               f'<section class="s-section">{colonnes(entete, parties) if parties else entete + corps}{videos}</section></div>')
+    fil = f'<nav class="l-fil" aria-label="Fil d’Ariane">{bloc_fil(etapes)}</nav>'
+    if parties:
+        contenu = f'<div class="s-contenu">{fil}</div>{colonnes(titre_, chapo, texte, puces, galerie, videos, parties)}'
+    else:
+        entete = f'<header class="s-section__tete">{titre_}<p class="t-lead s-section__chapo">{chapo}</p>{puces}{texte}</header>{galerie}'
+        contenu = f'<div class="s-contenu">{fil}<section class="s-section">{entete + corps}{videos}</section></div>'
     url = f"{SITE_URL}{relatif}"
     graphe = noeuds_site() + [
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -337,7 +344,7 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
     return {"nom": relatif.strip("/").replace("/", "-"), "chemin": relatif.strip("/") + "/index.html", "url": url,
             "relatif": relatif, "titre": titre_page, "description": description, "json_ld": json_ld(graphe),
             "contenu": contenu, "contenu_apercu": None, "symboles": "",
-            "scripts": (["site.js", "lieu.js"] if galerie or videos else ["site.js"]) + list(scripts), "index": False}  # galerie et lecteur
+            "scripts": (["site.js", "lieu.js"] if galerie or videos or parties else ["site.js"]) + list(scripts), "index": False}  # galerie, lecteur, sommaire, colonne collante
 
 
 def compte(lieux, publiees, d):

@@ -1108,12 +1108,12 @@ class PagesDePays(unittest.TestCase):
         c = self.dominique["contenu"]
         self.assertIn('<img class="z-drapeau" src="/assets/drapeaux/DM.png"', c)
         self.assertIn("<dt>Pavillon de courtoisie</dt>", c)
-        # Colonne de côté (en-tête, identité), sommaire, colonne principale (escales, arrivée), puis le reste (D021)
-        ordre = [c.index(x) for x in ('class="z-cote"', "<h1", 'class="z-puces"', 'id="identite"', 'class="l-sommaire"',
-                                      'class="z-principal"', 'id="escales"', 'id="arriver"', 'id="decouvrir"', 'id="histoire"', 'id="saison"')]
+        # La grille des fiches (D046) : colonne de côté (en bref, identité), puis la principale (titre, sommaire, parties)
+        ordre = [c.index(x) for x in ('class="l-cote"', 'id="bref"', 'class="z-puces"', 'id="identite"', 'class="l-principal"',
+                                      "<h1", 'class="l-sommaire"', 'id="escales"', 'id="arriver"', 'id="saison"', 'id="decouvrir"', 'id="histoire"')]
         self.assertEqual(ordre, sorted(ordre))
         sommaire = re.search(r'class="l-sommaire".*?</nav>', c).group(0)
-        self.assertEqual(re.findall(r'href="#(\w+)"', sommaire), ["escales", "arriver", "saison", "decouvrir", "histoire", "identite"])
+        self.assertEqual(re.findall(r'href="#(\w+)"', sommaire), ["escales", "arriver", "saison", "decouvrir", "histoire"])
         self.assertIn("<dt>Capitale</dt><dd>Roseau</dd>", c)
         self.assertEqual(self.dominique["scripts"][-2:], ["carte.js", "zone.js"])
         points = json.loads(re.search(r"<script type=\"application/json\" data-points>(.*?)</script>", c).group(1))
