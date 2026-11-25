@@ -54,6 +54,7 @@ COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/ca
           (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
           (RACINE / "data/frequentation", "frequentation", "*.json")]  # relevés AIS de etl/frequentation_ais.py (NOOTIC_FREQUENTATION)
 
+          (ICI / "assets/photos-fondateur", "assets/photos-fondateur", "*.webp"),  # D039 : qui sommes-nous, licence Portolea
 
 # Fiches automatiques dont on produit aussi l'aperçu (fond de carte intégré) : une par grande zone.
 ECHANTILLONS = ["guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg",
