@@ -28,19 +28,34 @@
     }, { passive: true });
   });
 
-  // ---------- Vidéos : le lecteur YouTube ne se charge qu'au clic (aperçu : la vidéo s'ouvre sur YouTube) ----------
-  page.addEventListener('click', function (e) {
-    var lien = !apercu && e.target.closest('[data-video]');
-    if (!lien) return;
-    e.preventDefault();
-    var lecteur = document.createElement('iframe');
-    lecteur.className = 'l-video__lecteur';
-    lecteur.src = 'https://www.youtube-nocookie.com/embed/' + lien.getAttribute('data-video') + '?autoplay=1&playsinline=1&rel=0';
-    lecteur.title = lien.getAttribute('data-titre');
-    lecteur.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    lien.parentNode.replaceChild(lecteur, lien);
-    lecteur.focus();
-  });
+  // ---------- Vidéos : lecteur YouTube chargé au clic, en fenêtre (plein écran sur téléphone, le retour la ferme) ----------
+  var lecteur = !apercu && page.querySelector('.l-lecteur');
+  if (lecteur && lecteur.showModal) {
+    var cadre = lecteur.querySelector('.l-lecteur__cadre'), empile = false;
+    page.addEventListener('click', function (e) {
+      var lien = e.target.closest('[data-video]');
+      if (!lien) return;
+      e.preventDefault();
+      var titre = lien.getAttribute('data-titre');
+      cadre.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + lien.getAttribute('data-video')
+        + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      cadre.firstChild.title = lecteur.querySelector('.l-lecteur__titre').textContent = titre;
+      lecteur.classList.toggle('l-lecteur--court', !!lien.closest('.l-video--court'));
+      lecteur.showModal();
+      document.documentElement.classList.add('s-sans-defilement');
+      history.pushState(null, '');
+      empile = true;
+    });
+    lecteur.addEventListener('click', function (e) {
+      if (e.target === lecteur || e.target.closest('[data-lecteur-fermer]')) lecteur.close();
+    });
+    lecteur.addEventListener('close', function () {
+      cadre.innerHTML = '';  // arrête la lecture
+      document.documentElement.classList.remove('s-sans-defilement');
+      if (empile) { empile = false; history.back(); }
+    });
+    window.addEventListener('popstate', function () { empile = false; if (lecteur.open) lecteur.close(); });
+  }
 
   // ---------- Onglets : la section en cours surlignée ; nom et pastilles rappelés quand « En bref » sort de l'écran ----------
   var sommaire = page.querySelector('.l-sommaire');

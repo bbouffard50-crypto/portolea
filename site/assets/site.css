@@ -469,6 +469,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-video__duree { position: absolute; right: 8px; bottom: 8px; padding: 1px 6px; border-radius: 4px; background: rgb(10 22 29 / 0.78); color: #fff; font: 600 12px/18px var(--font-texte); font-variant-numeric: tabular-nums; }
 .l-video__titre { display: -webkit-box; overflow: hidden; font: 600 15px/21px var(--font-texte); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .l-video__source, .l-video__sujet, .l-videos__note { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+/* Lecteur vidéo : plein écran sur téléphone (zones sûres de l'encoche), fenêtre centrée au-delà de 640 px */
+.s-sans-defilement { overflow: hidden; }
+.l-lecteur { --haut: calc(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); border: 0; background: #000; color: #fff; }
+.l-lecteur[open] { display: flex; flex-direction: column; }
+.l-lecteur::backdrop { background: rgb(10 22 29 / 0.85); }
+.l-lecteur__tete { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 8px 0 16px; font: 600 15px/21px var(--font-texte); }
+.l-lecteur__titre { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.l-lecteur__fermer { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.16); color: #fff; }
+.l-lecteur__cadre { flex: 1; display: grid; place-items: center; }
+.l-lecteur iframe { width: min(100%, var(--haut) * 16 / 9); aspect-ratio: 16 / 9; border: 0; }
+.l-lecteur--court iframe { width: min(100%, var(--haut) * 9 / 16); aspect-ratio: 9 / 16; }
+@media (min-width: 640px) and (min-height: 500px) {
+  .l-lecteur { --haut: calc(100dvh - 156px); width: fit-content; height: fit-content; margin: auto; padding: 0; border-radius: var(--rayon-l); }
+  .l-lecteur iframe { width: min(960px, 92vw, var(--haut) * 16 / 9); }
+  .l-lecteur--court iframe { width: min(92vw, var(--haut) * 9 / 16); }
+  .l-lecteur__tete { width: 0; min-width: 100%; }  /* la vidéo seule donne la largeur */
+}
 /* Téléphone (D022) : les deux colonnes se fondent dans la grille (display: contents) ; ordre : en bref, photos,
    onglets, météo, sections, vidéos, fin de fiche, publicité. */
 .l-corps { display: grid; gap: var(--espace-7); padding-top: var(--espace-4); padding-bottom: var(--espace-7); }

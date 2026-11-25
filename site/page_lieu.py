@@ -1053,7 +1053,11 @@ def bloc_videos(videos, apercu):
     return (f'<section class="l-section" id="videos" aria-labelledby="t-videos"><h2 class="t-h2" id="t-videos">En vidéo</h2>'
             f'<p class="l-section__chapo">Des vidéos récentes publiées sur YouTube, choisies pour préparer l’escale.</p>'
             f'<ul class="l-videos">{"".join(o)}</ul><p class="l-videos__note">La vidéo se lit avec le lecteur de YouTube, '
-            f'qui peut enregistrer votre visite.</p></section>')
+            f'qui peut enregistrer votre visite.</p></section>'
+            f'<dialog class="l-lecteur" aria-labelledby="t-lecteur"><div class="l-lecteur__tete">'
+            f'<p class="l-lecteur__titre" id="t-lecteur"></p><button class="l-lecteur__fermer" type="button" '
+            f'data-lecteur-fermer aria-label="Fermer la vidéo">{icones.svg("x")}</button></div>'
+            f'<div class="l-lecteur__cadre"></div></dialog>')
 
 
 def bloc_affiliation(choisies, ile, mention):
