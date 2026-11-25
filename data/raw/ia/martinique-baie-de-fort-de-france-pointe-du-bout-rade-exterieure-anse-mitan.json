@@ -1,0 +1,565 @@
+{
+ "empreinte": "61aca84b064ac88f3d5d7c5b65c0ea22a881a298",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Pointe du Bout",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "position_wgs84": "14.5543, -61.0559",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "calme": "Animé en journée (Calme)",
+   "debarquement": "ponton",
+   "plage": "Petite plage (Plage)",
+   "activites": "culture et patrimoine (Activités)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "profondeur": "2–5 (Profondeur (m, ex. 3–8))",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_pharmacie": "Sur place (Pharmacie)"
+  },
+  "guide": [
+   "Pointe du Bout, rade extérieure / Anse Mitan",
+   "Amarrage, fond et vigilance : Sur ancre si autorisée, séparément de la marina ; sable et herbiers signalés, viser le sable nu. Laisser libres les axes des navettes, chenaux nautiques et zones de baignade. Ponton d’annexe signalé côté plage : vérifier sur place. Pour l’eau, passer par la marina sur accord.",
+   "À terre / voiture / activité : Supérette, restaurants, laverie, loueur à Pointe du Bout ; plages et navettes pour Fort-de-France."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rade ouverte d'Anse Mitan, où plusieurs bateaux peuvent mouiller ensemble ; pas de capacité chiffrée trouvée."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles françaises ; le courant local reste négligeable au mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La pointe du Bout protège partiellement des alizés d'est à nord-est ; l'anse reste ouverte vers l'ouest."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique juin à novembre ; rafales et houle à surveiller",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique notoire aux Antilles, de juin à novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de trou à cyclone reconnu au mouillage ; à quitter en cas d'alerte, la marina servant d'abri."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/martinique/trois-ilets/view/docking",
+    "justification": "Mouillage sur ancre possible, mais axes des navettes et chenaux à laisser libres ; aucun arrêté d'interdiction trouvé."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Libre hors axes des navettes, chenaux et zones de baignade ; à vérifier sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/martinique/trois-ilets/view/docking",
+    "justification": "Une fiche Noonsite signale de ne pas mouiller dans le passage des ferries, qui créent un fort sillage."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de douane signalée au mouillage de Pointe du Bout ; formalités prévues au port d'entrée de Fort-de-France."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fort-de-France, port d'entrée principal de la baie voisine",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fort-de-France, capitale de l'île, sert de port d'entrée principal pour les formalités douanières."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le ponton d'annexe est côté plage, à quelques centaines de mètres du mouillage habituel."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Débarquement par ponton d'annexe signalé côté plage, et non les pieds dans l'eau."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La Martinique est française et utilise l'euro."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage gratuit ; eau via la marina sur accord ; services et ponton payants",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage libre et gratuit ; l'eau se prend à la marina sur accord, selon la fiche du guide."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "De décembre à avril et pendant les vacances scolaires françaises",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique hivernale, avec surcroît de plaisanciers pendant les vacances de fin d'année."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/martinique/trois-ilets/view/docking",
+    "justification": "Les navettes et ferries créent des sillages qui font rouler les bateaux au mouillage par certaines houles."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Entrée de la baie large et dégagée ; prudence de jour face au trafic des navettes près de la pointe."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident grave signalé ; vigilance habituelle face aux vols d'annexe en zone touristique."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Lieu très fréquenté par les plaisanciers et les touristes, notamment en saison sèche."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie urbanisée et touristique ; qualité de l'eau correcte, dégradée près des rejets de la côte."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et moustiques signalés selon la saison et le vent, de façon ponctuelle."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "pauvres",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond surtout sableux et herbiers, peu de récifs signalés dans la rade."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-12-17/83736-baie-de-fort-de-france-navigation-abritee-entre-reliefs-volcaniques-mouillages-surs-et-coeur-creole",
+    "justification": "Article sur la baie de Fort-de-France vantant ses reliefs volcaniques et ses mouillages abrités."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau disponible à la marina de Pointe du Bout, sur accord, selon la fiche du guide."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Loueur signalé à Pointe du Bout dans la fiche du guide."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Navettes et bus vers Fort-de-France partent de Pointe du Bout, selon la fiche du guide."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Navettes maritimes régulières entre Pointe du Bout et Fort-de-France, bien établies."
+   }
+  ],
+  "remarque": "Trois pages (Navily, Figaro Nautisme, arrêté baie des Flamands) ont renvoyé une erreur HTTP 403 à la lecture et n'ont pas été exploitées ; la noonsite Trois-Îlets aussi. Les valeurs s'appuient donc sur les extraits de recherche et sur mes connaissances. Aucune bouée, aucun gestionnaire ni aucun arrêté interdisant le mouillage à Pointe du Bout n'ont été trouvés : bouees, tirant_max, longueur_max, statut confirmé et surete_note restent absents. Les services de la marina (plein, gazole, mécanique, travel-lift, etc.) ne sont pas renseignés faute de source. Le Figaro Nautisme (2025-12-17) et la fiche Noonsite Trois-Îlets sont cités d'après leurs titres et extraits. Les valeurs « connaissance » (capacite, abri_de, clearance, prix_devise, etc.) sont à relire par un plaisancier local.",
+  "_tours": 9,
+  "_cout_usd": 0.045373470000000006
+ }
+}

@@ -336,6 +336,18 @@ def web(chemin=WEB):
     return res
 
 
+def champs_relus(lieu):
+    """Champs du référentiel dont le fait du web ou de l'agent a été relu (relu = oui) pour ce lieu."""
+    res = set()
+    for chemin in (WEB, IA):
+        if not chemin.exists():
+            continue
+        with chemin.open(encoding="utf-8") as f:
+            lignes = {r["champ"]: r["valeur"] for r in csv.DictReader(f) if r["lieu"] == lieu and r.get("relu", "").strip() == "oui"}
+        res |= set(referentiel.depuis_ancien(lignes)) | {c for c in lignes if c in NOUVEAUX}
+    return res
+
+
 def ia(chemin=IA):
     """{lieu : {champ du référentiel : valeur}} des propositions de l'agent (etl/completer_ia.py, D033) ; « relu = non » est
     écartée, une proposition de confiance « faible » attend « relu = oui »."""
@@ -352,6 +364,18 @@ def ia(chemin=IA):
     return res
 
 
+def ia_lignes(chemin=IA):
+    """{lieu : {champ : ligne du CSV}} de toutes les propositions de l'agent, « faible » et écartées comprises (relecture)."""
+    if not chemin.exists():
+        return {}
+    res = {}
+    with chemin.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["valeur"].strip():
+                res.setdefault(r["lieu"], {})[r["champ"]] = r
+    return res
+
+
 def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriques_web=None, faits_ia=None):
     """{champ du référentiel : valeur} (D029) : guides, complétés (jamais contredits) par le web, puis par l'agent (`faits_ia`,
     D033, après le web), puis fiche rédigée (`redige`, anciens champs), puis fondateur ; « - » efface. « _web » nomme les champs
@@ -364,10 +388,12 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
         du_web.setdefault(k, v)
     for k, v in (ia() if faits_ia is None else faits_ia).get(lieu, {}).items():
         du_web.setdefault(k, v)
+    relus = champs_relus(lieu) if faits_web is None and faits_ia is None else set()  # D036 : relu = plus « à confirmer »
     for k, v in du_web.items():
         if k not in res and v != "-":  # le web complète les guides, il ne les contredit pas
             res[k] = v
-            res["_web"].add(k)
+            if k not in relus:
+                res["_web"].add(k)
     fondateur = (corrections() if fondateur is None else fondateur).get(lieu, {})
     for source, marque in ((referentiel.depuis_ancien(redige or {}), False), (fondateur, True)):
         for k, v in source.items():
@@ -378,6 +404,11 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
                 res[k] = v
                 if marque:
                     res["_fondateur"].add(k)
+    for k in referentiel.TEXTES:  # aucune source citée sur les pages (25/11)
+        if res.get(k):
+            res[k] = referentiel.sans_source(res[k])
+            if not res[k]:
+                del res[k]
     return res
 
 

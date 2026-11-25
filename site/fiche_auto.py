@@ -15,6 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import attributs_mouillage
+import textes_uniques  # noqa: E402
 import donnees
 from composants import degres_minutes
 
@@ -224,6 +225,7 @@ def construire(d, lieu, voisins, photos, videos=()):
     genre = etiquette(lieu)
     source = passages().get(lieu["ext_key"])
     p = reecrit(source, descriptions().get(lieu["ext_key"])) if lieu["type"] == "mouillage" else source
+    p = textes_uniques.passage(p)  # D036 : aucun texte des guides publié tel quel
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
                     or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
     titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Nootic", f"{nom} : {genre.lower()} | Nootic",

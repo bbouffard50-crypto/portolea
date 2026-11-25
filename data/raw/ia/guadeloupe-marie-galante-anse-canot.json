@@ -1,0 +1,569 @@
+{
+ "empreinte": "645c44668d003a1617f9f4b3012e456b46056e20",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse Canot",
+  "zone": "Guadeloupe · Marie-Galante",
+  "position_wgs84": "15.9833, -61.3070",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "profondeur": "3–5 (Profondeur (m, ex. 3–8))"
+  },
+  "guide": [
+   "Anse Canot",
+   "Type, fonds, prix et approche : Ancre sous réserve ; sable entre les herbiers, bien contrôler la tenue et l’évitage. Abri moyen selon l’office, mouillage souvent rouleur et casiers côté sud. Si la houle entre ou que la place manque, évaluer Saint-Louis.",
+   "Eau, carburant, technique et vie à terre : Plage et départ à pied vers le sentier du Vieux-Fort ; aucun plein, atelier, magasin ou véhicule garanti à la plage. Débarquement au sable seulement si le ressac le permet."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petit plan d'eau entre herbiers, mouillage forain parfois sans place libre ; aucun effectif publié trouvé."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marées de faible amplitude en Guadeloupe ; aucune source ne signale de courant gênant au mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E ; NE ; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte nord-ouest de Marie-Galante, sous le vent des alizés ; l'abri reste moyen, avec rafales venues des reliefs."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N ; NO",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houle de nord-ouest ou de nord, plus marquée en hiver, qui entre dans l'anse lorsqu'elle est forte."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houle de nord en hiver (déc.–mars) ; cyclones juin–nov.",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Hiver plus houleux sur la côte nord-ouest ; risque cyclonique de juin à novembre, saison générale aux Antilles."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
+    "justification": "Un guide indique qu'un mouillage forain ne protège pas d'un cyclone : il faut quitter l'anse en cas d'alerte."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
+    "justification": "Le mouillage forain de la baie de Saint-Louis, voisine, est gratuit selon un guide pratique de 2026."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La Guadeloupe est un département français : la monnaie est l'euro."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage forain gratuit ; baie de Saint-Louis proche, mouillage sur sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
+    "justification": "Guide 2026 : mouillage forain gratuit dans la baie de Saint-Louis ; pas de tarif spécifique relevé à Anse Canot."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse de plage sans bureau ni quai d'accueil : les formalités d'entrée se font dans un port officiel."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Grand-Bourg (Marie-Galante) à vérifier ; sinon Pointe-à-Pitre",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Formalités d'entrée à effectuer dans un port officiel ; Grand-Bourg est le port de l'île, à confirmer auprès des autorités."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php",
+    "justification": "La plage est proche du mouillage et l'annexe sert à la rejoindre ; trajet court, sous 200 m environ."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
+    "justification": "Le guide juge l'annexe indispensable pour débarquer : on n'accoste pas à pied depuis le mouillage."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Janvier à avril, saison sèche et vacances ; mieux arriver tôt",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php",
+    "justification": "Saison sèche de janvier à avril très fréquentée ; un guide conseille de ne pas arriver trop tard pour trouver place."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php",
+    "justification": "Page touristique : plage calme et peu fréquentée ; un guide qualifie aussi le mouillage de calme hors saison."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Calme en saison sèche ; abri moindre quand la houle entre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
+    "justification": "Un guide note un abri moindre par houle ; le mouillage reste calme en saison sèche selon les sources touristiques."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php",
+    "justification": "Plage décrite comme rarement fréquentée, avec quelques bateaux au mouillage hors pointe de saison."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.antillesexception.com/en/Caribbean-destination/marie-galante-holidays/marie-galante-beaches/Anse-Canot-beach",
+    "justification": "Mer calme et transparente, décrite comme apte à la baignade ; eau claire sans indice de pollution."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses possibles sur la côte nord-ouest selon les saisons ; aucune nuisance permanente relevée dans les sources."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php",
+    "justification": "Jardins coralliens et poissons tropicaux à quelques brasses du rivage ; tortues parfois signalées, selon une page touristique."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php",
+    "justification": "Plage de sable blanc encadrée de végétation, rochers et falaises, avec vue sur la Guadeloupe ; cadre très apprécié."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de herbiers et casiers côté sud : approche à faire de jour, en repérant les casiers et la tenue."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saint-Louis, à environ 1 km au sud, offre épiceries et commerces de bourg, accessibles à pied."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Boulangerie dans le bourg de Saint-Louis, à environ 1 km du mouillage."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Restaurants dans le bourg de Saint-Louis, à environ 1 km du mouillage."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pharmacie dans le bourg de Saint-Louis, à environ 1 km du mouillage."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
+    "justification": "Le mouillage de Saint-Louis n'a ni eau ni électricité ; aucune prise d'eau au quai relevée."
+   }
+  ],
+  "remarque": "Propositions faites sans accès aux pages Navily (HTTP 403) ; les sources web lues sont Antilles Exception, Tropicalement Votre et Boatcible. Champs laissés vides faute de source fiable : bouees, tirant_max, longueur_max, statut, statut_detail, surete, surete_note, svc_* non cités (dont gazole, essence, marché, urgences, ferry, aéroport). Le statut réglementaire est incertain : la bande des 300 m de plage est encadrée par l'arrêté préfectoral 2018/116, sans confirmation pour Anse Canot. Les sources divergent sur la saison : un guide dit « plus calme hors saison », d'autres parlent de saison sèche calme ; à vérifier. Le libellé « Grande-Terre » donné par Navily semble une erreur de classement. Le texte « dossier » indique des casiers au sud, donc à confirmer sur place.",
+  "_tours": 11,
+  "_cout_usd": 0.05034621
+ }
+}

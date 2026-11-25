@@ -105,7 +105,7 @@ def run():
                                              "publishedAfter": DEPUIS, "q": f"{donnees.nom_court(lieu['nom'])} {zone}",
                                              "key": cle_api})
             except QuotaEpuise:
-                print("Quota YouTube du jour épuisé : relancer demain pour les escales restantes.")
+                print("Quota YouTube du jour épuisé : relancer après minuit heure du Pacifique (9 h à Paris) pour les escales restantes.")
                 break
             ids = [x["id"]["videoId"] for x in recherche.get("items", [])]
             details = appel("videos", {"part": "snippet,contentDetails", "id": ",".join(ids), "key": cle_api}) if ids else {}

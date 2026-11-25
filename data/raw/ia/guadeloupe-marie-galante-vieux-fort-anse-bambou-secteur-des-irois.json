@@ -1,0 +1,553 @@
+{
+ "empreinte": "a5bc42ca37e1affba1441b001fc7e7a953ddf865",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Vieux-Fort / Anse Bambou / secteur des Irois",
+  "zone": "Guadeloupe · Marie-Galante",
+  "position_wgs84": "15.9923, -61.2991",
+  "connu": {
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)"
+  },
+  "guide": [
+   "Vieux-Fort / Anse Bambou / secteur des Irois",
+   "Type, fonds, prix et approche : Petites plages et baies du nord-ouest, dont la baie des Irois dans le pilote. Éviter les abords de l’îlet et les hauts-fonds sans vérification ; pas de quai ni fond homogène établi pour ces secteurs.",
+   "Eau, carburant, technique et vie à terre : Randonnée Vieux-Fort par le sentier côtier et plages ; pas de plein, de commerces de port ou de location sur place confirmés."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.navily.com/en/blog/marie-galante-best-anchorages",
+    "justification": "Guide Navily : eaux turquoise d'Anse Bambou, proche des plages de Moustique et Vieux-Fort. Beauté jugée d'après une description courte."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.navily.com/en/blog/marie-galante-best-anchorages",
+    "justification": "Le même guide Navily décrit des eaux turquoise à Anse Bambou, ce qui suggère une eau claire. Pas de mesure de qualité trouvée."
+   },
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de quai ni de bouée établie signalés pour ce secteur ; mouillage à l'ancre devant la plage, à confirmer sur place."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite anse sur plage, peu de place pour un mouillage organisé ; estimation d'après la taille du site."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage visitée en journée depuis Anse Canot, mais peu de bateaux au mouillage ; estimation sans comptage."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite anse de la côte sous le vent, peu fréquentée la nuit ; pas de source sur le bruit."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "leger",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest sous le vent de Marie-Galante, houle généralement réduite ; pas de mesure locale."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest de l'île, à l'abri des alizés d'est et nord-est ; déduction géographique, sans recoupement."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N;NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houles de nord et nord-est les plus susceptibles d'atteindre la côte ouest ; déduction, sans recoupement local."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; courants négligeables dans une petite anse à l'ancre."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; alizés et houle plus soutenus en hiver",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle de juin à novembre dans les Antilles ; alizés renforcés en hiver."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone connu sur ce secteur ; à quitter en cas d'alerte, à confirmer."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun arrêté de restriction ou de bouées trouvé pour la baie ; mouillage libre a priori, non vérifié."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de formalités douanières signalées sur ce mouillage ; à vérifier auprès des autorités."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage proche du point de mouillage probable ; trajet estimé sous 200 m, sans mesure."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable où l'annexe peut accoster ; débarquement les pieds dans l'eau probable, non vérifié."
+   },
+   {
+    "champ": "surete",
+    "valeur": "aucun",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident signalé dans mes recherches, mais aucune source détaillée sur la sûreté de ce secteur."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et moustiques possibles selon le vent et la saison, comme sur la plupart des côtes antillaises."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage libre sur plage, sans bouée payante connue ; gratuit a priori, les prix ne sont pas daté."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guadeloupe française, monnaie euro ; cohérent avec un prix nul."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web (FR et EN) et 1 page lue (la seconde lecture a été refusée, HTTP 403). Les sources trouvées sont peu précises : elles ne parlent d'Anse Bambou que dans un guide Navily, et la baie des Irois n'apparaît que dans une table des matières. Plusieurs résultats concernent d'autres Vieux-Fort (Basse-Terre, Sainte-Lucie) et ont été écartés. Aucune donnée fiable trouvée sur les profondeurs, les tirants, les bouées, les services, le statut réglementaire ou la sûreté : ces champs restent absents. Les services (svc_*) ne sont pas proposés : la seule mention (« pas de plein, de commerces ou de location confirmés ») n'est pas une absence établie. Les valeurs « faible » sont des déductions géographiques à vérifier avant publication.",
+  "_tours": 8,
+  "_cout_usd": 0.057133319999999994
+ }
+}

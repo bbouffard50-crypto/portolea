@@ -1,0 +1,426 @@
+{
+ "empreinte": "b4ee2e73e7b5fa2feeec46c1aa9f33691447c484",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse de Corossol",
+  "zone": "Saint-Barthélemy · Saint-Barthélemy",
+  "position_wgs84": "17.9067, -62.8580",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "herbier ; corail (Nature du fond)",
+   "profondeur": "3–8 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Respecter les bouées de la réserve, pas d’ancre sur herbiers/coraux ni près des câbles (Détail du statut (texte court))",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_aeroport": "Sur place (Aéroport)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Saint-Jean / Corossol / Anse des Cayes et Flamands",
+   "Amarrage, fond et prix : Rades exposées différemment ; récifs, baignade et contraintes de l’aéroport à Saint-Jean. Pas de bouée ou de nuit retenue sans contrôle des limites, permissions et météo. Saint-Jean : fonds 3–8 m, récifs, patates et zones balisées ; exposée aux houles de nord et nord-est en hiver. Respecter les bouées de la réserve, pas d’ancre sur herbiers/coraux ni près des câbles.",
+   "Services et déplacements : Plages, commerces et location selon accès routier ; pas de plein ou portique en rade confirmé. Saint-Jean : restaurants de plage, commerces, boulangerie et supermarché proches."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées écologiques de la réserve ; nombre et gestionnaire non vérifiés",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
+    "justification": "La réserve pose des bouées écologiques (20 t et 25 m max, 96 h). Corossol n'y est pas nommée ; nombre et gestion restent inconnus."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://anchorages.co/groups/saint-barthelemy/forum/topic/anchoring-in-st-barth/",
+    "justification": "Un plaisancier évoque « many mooring buoys » utilisées toute l'année ; aucun décompte précis trouvé."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "25",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
+    "justification": "Limite de 25 m pour les bouées écologiques de la réserve ; à transposer à Corossol avec prudence."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Petites Antilles ; le courant local reste négligeable en général."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houles de N et NE en hiver ; cyclones de juin à novembre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique notoire de juin à novembre ; houles de nord et nord-est dominantes en hiver."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://anchorages.co/groups/saint-barthelemy/forum/topic/anchoring-in-st-barth/",
+    "justification": "Un plaisancier parle d'un abri correct hors saison cyclonique seulement ; aucun trou à cyclone reconnu."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les formalités d'entrée se font au port de Gustavia, pas au mouillage de Corossol."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Gustavia (capitainerie et douane)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://anchorages.co/groups/saint-barthelemy/forum/topic/anchoring-in-st-barth/",
+    "justification": "Le port de Gustavia accueille les formalités ; un plaisancier vante l'accueil du bureau du port."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "long",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://anchorages.co/groups/saint-barthelemy/forum/topic/anchoring-in-st-barth/",
+    "justification": "Il faut mouiller derrière les bouées, d'où un trajet annexe long, parfois sous vent fort, selon un plaisancier."
+   },
+   {
+    "champ": "activites",
+    "valeur": "peche ; visite ; gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lonelyplanet.fr/destinations/amerique/saint-barthelemy/que-faire/corossol",
+    "justification": "Corossol est un village de pêcheurs au patrimoine îlien ; restaurants et commerces sur place."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes et 2 pages lues (forum anchorages, règles de zones de l'Agence de l'environnement). Le PDF du dépliant RN 2023 n'a pas pu être lu. Aucune source ne confirme les bouées de Corossol ni leur tarif, donc les champs prix, tirant_max, abri_de, sûreté, calme, affluence, eau et services ne sont pas renseignés. La page Lonely Planet n'a pas été lue directement (l'information vient des résultats de recherche).",
+  "_tours": 8,
+  "_cout_usd": 0.052965019999999995
+ }
+}

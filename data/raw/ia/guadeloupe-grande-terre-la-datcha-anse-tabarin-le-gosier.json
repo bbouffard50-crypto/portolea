@@ -1,0 +1,497 @@
+{
+ "empreinte": "a6c2cf43b49e92ebfc285a5b3f0715743bd7210a",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "La Datcha",
+  "zone": "Guadeloupe · Grande-Terre",
+  "position_wgs84": "16.2048, -61.4995",
+  "connu": {
+   "fond": "sable ; herbier (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_carenage": "Sur place (Aire de carénage)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "activites": "plongée ; culture et patrimoine ; randonnée (Activités)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_laverie": "Sur place (Laverie)"
+  },
+  "guide": [
+   "La Datcha / Anse Tabarin, Le Gosier",
+   "Type, fonds, prix et approche : Même projet communal, pas une seconde zone de 60 postes ; plage et trafic d’annexes. Ne pas traiter le ponton de plage comme un quai visiteurs ; fonds sableux, herbiers/récif par secteurs.",
+   "Eau, carburant et technique : Eau, carburant, carénage et prix de passage NC.",
+   "À terre : Front de mer, bars, commerces du bourg ; point de départ pour l’îlet selon les services du jour."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "bouee",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
+    "justification": "Fiche Ville du Gosier (20/01/2026) : une fois les bouées en service, mouillage obligatoire sur bouées ; ancre interdite en zone de travaux."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Une soixantaine de bouées, gérées par la Ville du Gosier ; plateforme de réservation annoncée, date inconnue",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
+    "justification": "Fiche Ville du Gosier : environ 60 mouillages sur bouées ; réservation prévue par plateforme, modalités non publiées. Longueur max non indiquée."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
+    "justification": "Environ 60 mouillages sur bouées annoncés pour la zone : bien au-delà d'une dizaine de bateaux, sur un plan d'eau de la baie du bourg."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
+    "justification": "Arrêté inter-préfectoral 2026-57 et arrêté municipal du 23/01/2026 : mouillage sur bouées obligatoire, ancre interdite en zone de travaux."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "ZMEL : bouées obligatoires, ancre interdite en zone travaux ; arrêté 2026-57 du 13/01/2026",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
+    "justification": "Fiche Ville du Gosier : zone de mouillages encadrée par convention inter-préfectorale ; interdiction de navigation et de baignade dans la zone de travaux."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique, juin à novembre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle aux Antilles, du 1er juin au 30 novembre ; à considérer pour la présence de bateaux au mouillage."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/ilet-du-gosier/9644",
+    "justification": "Résumé de recherche (page Navily non lue) : courant parfois soutenu traversant le mouillage de l'îlet du Gosier ; à confirmer sur place."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/ilet-du-gosier/9644",
+    "justification": "Résumé de recherche (page non lue) : conditions parfois rouleuses, avec courant et trafic de navettes et d'annexes en journée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/ilet-du-gosier/9644",
+    "justification": "Résumé de recherche (page non lue) : mouillage animé en journée, avec baignade et kayaks vers l'îlet depuis la côte."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Pôle Caraïbes se situe aux Abymes, à plus de 3 km du Gosier ; pas d'aéroport à proximité immédiate."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Cabinets médicaux dans le bourg du Gosier, à quelques minutes à pied du front de mer."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis stationnés dans le bourg du Gosier, sur le front de mer ; liaisons vers Pointe-à-Pitre et l'aéroport."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Agences de location de voitures dans le Gosier et sur les axes voisins, à quelques kilomètres du mouillage."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Supermarché du bourg (signalé sur place) : eau en bouteilles et bidons disponible sur place."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de quai visiteurs : mouillage sur bouées, sans point d'eau au quai selon les informations disponibles."
+   }
+  ],
+  "remarque": "Pages lues : fiche ZMEL de la Ville du Gosier (PDF du 20/01/2026, partiellement illisible) et lesilesdeguadeloupe.com (sans information utile). Non lues (HTTP 403) : fiche Navily de l'îlet du Gosier et projet de règlement de police de la DM Guadeloupe. Les éléments tirés de Navily ne viennent que des résumés de recherche ; ils sont en confiance faible. Non proposés faute de source fiable : profondeur, tirant_max, longueur_max (un résumé mentionnait 11 m pour une bouée visiteur sur Navily, non vérifié), abri_de, houle_de, abri_cyclonique, prix, clearance, surete, eau, nuisances, fonds_marins, paysage, debarque_mouille, trajet_annexe. Attention : la fiche date du 20/01/2026 ; l'état de mise en service des bouées et de la plateforme de réservation à la date du jour est inconnu, à vérifier auprès de la Ville du Gosier (0590 84 86 86) avant publication.",
+  "_tours": 11,
+  "_cout_usd": 0.07298078
+ }
+}

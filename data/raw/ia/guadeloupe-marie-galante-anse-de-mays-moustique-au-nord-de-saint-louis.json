@@ -1,0 +1,478 @@
+{
+ "empreinte": "8db4cffa8ddbb7fc875e0839b4001c83b956e63e",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse de Mays",
+  "zone": "Guadeloupe · Marie-Galante",
+  "position_wgs84": "15.9798, -61.3081",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "paysage": "Agréable (Paysage)",
+   "profondeur": "1–4 (Profondeur (m, ex. 3–8))"
+  },
+  "guide": [
+   "Anse de Mays / Moustique, au nord de Saint-Louis",
+   "Type, fonds, prix et approche : Escale de beau temps à vérifier ; sable de plage, mais fond et profondeur au point d’ancrage non attestés ici. Ne pas entrer au jugé dans une zone de baignade.",
+   "Eau, carburant, technique et vie à terre : Plage et sentier ; aucun service nautique confirmé. Courses et voiture à Saint-Louis."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://guide971.goodbarber.com/en-marie-galante/i/29134054/anse-de-mays-beach",
+    "justification": "Un guide en ligne décrit des bateaux mouillant çà et là le week-end ; aucun nombre de places n'est donné."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.lonelyplanet.fr/poi/saint-louis",
+    "justification": "Saint-Louis, voisin, est présenté comme très abrité du vent ; l'anse serait sur la même côte. Déduction non vérifiée."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; courant de marée négligeable au mouillage, sauf fort courant local signalé à vérifier."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, coups de vent possibles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique des Antilles, de juin à novembre ; abri à prévoir en cas de dépression."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse ouverte sur une plage, sans trou à cyclone connu ; à quitter en cas d'alerte (déduction)."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de formalités douanières connues au mouillage ; les démarches se font dans un port d'entrée de l'île ou de Guadeloupe."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse de sable avec plage accessible ; débarquement à pied possible, à confirmer sur place."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de capitainerie ni de bouée payante connue sur ce site ; l'ancrage sur sable est en général libre."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Devise de la Guadeloupe, département français."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Aucun tarif connu pour l'ancrage sur plage ; à confirmer sur place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun tarif trouvé dans les sources consultées ; information à vérifier."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident signalé dans les sources trouvées ; vigilance habituelle, en l'absence de source directe."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://guide971.goodbarber.com/en-marie-galante/i/29134054/anse-de-mays-beach",
+    "justification": "Un guide en ligne décrit des eaux plus calmes à l'abri, fréquentées surtout le week-end ; ambiance de plage calme."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://guide971.goodbarber.com/en-marie-galante/i/29134054/anse-de-mays-beach",
+    "justification": "Quelques bateaux y mouillent le week-end selon un guide en ligne ; pas de chiffre."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://guide971.goodbarber.com/en-marie-galante/i/29134054/anse-de-mays-beach",
+    "justification": "Un guide en ligne indique une fréquentation nautique surtout le week-end."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Courses à Saint-Louis selon le guide existant, bourg voisin à quelques kilomètres ; distance non mesurée."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide existant signale une voiture à Saint-Louis ; location à confirmer, distance non mesurée."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes web. Presque toutes les pages utiles ont refusé la lecture (HTTP 403, 410, 429) : Navily (mouillage et région), Wild Open Water, guide971 et lesilesdeguadeloupe. Une seule page a été lue (lesilesdeguadeloupe, sans info de mouillage). Les champs « web » s'appuient donc surtout sur les extraits de recherche (guide971, Lonely Planet), non vérifiés en entier. Les coordonnées de la Baie de Saint-Louis (Navily) sont celles d'une autre baie, non appliquées à Anse de Mays. Laissés vides faute de source : bouees, tirant_max, longueur_max, statut et statut_detail (aucune réglementation de mouillage trouvée pour Saint-Louis ou Anse de Mays), clearance_detail, trajet_annexe, houle_de, vent_irregulier, approche, eau, nuisances, fonds_marins et les autres services. Incohérence à signaler : le guide dit « au nord de Saint-Louis », une source dit « entre Saint-Louis et Vieux-Fort ». Les coordonnées du dossier (15,9798 ; -61,3081) sont cohérentes avec le nord de Saint-Louis.",
+  "_tours": 12,
+  "_cout_usd": 0.058277850000000006
+ }
+}

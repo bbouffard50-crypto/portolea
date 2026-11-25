@@ -131,6 +131,7 @@ def champs():
 
 
 MULTIPLES = tuple(c for c, _, genre, _ in FAITS if genre == "multi")
+TEXTES = tuple(c for c, _, genre, _ in FAITS if genre == "texte")
 
 
 def _liste(valeur):
@@ -300,3 +301,28 @@ def faits_du_texte(amarrage, tout):
         o["capacite"] = "petite"
     o.update(services_du_texte(tout))
     return o
+
+
+# ---- Aucune source citée sur les pages (décision du fondateur, 25/11) ----
+SOURCES_CITEES = (r"Navily|Noonsite|Waterway ?Guide|Active ?Captain|Navionics|No ?Foreign ?Land|Facebook|Google(?: ?Maps)?|TripAdvisor|"
+                  r"Abaco Sun|Caribbean Compass|All At Sea|Boatcible|Doyle(?:['’]s)?\s+(?:cruising\s+)?guide|guide\s+(?:de\s+)?Doyle|Imray|Cruisers? ?Forum|Hisse et Oh|Sandee|Sail ?blogs?|Wikip[ée]dia|Wikidata|OpenStreetMap|OpenSeaMap|\bOSM\b")
+_INDICES = r"avis|commentaires?|témoignages?|récits?|blogs?|forums?|fiches?|guides?|sources?|infos?"
+_PARENTHESE = re.compile(rf"\s*\((?:[^()]*\b(?:{SOURCES_CITEES}|{_INDICES})\b[^()]*|(?-i:[a-z]+_[a-z_]+|[a-z_]+=[^)]*))\)", re.I)
+_SUR = re.compile(rf"\s+(?:cartographiée?s?\s+|relevée?s?\s+)?(?:sur|dans)\s+(?:{SOURCES_CITEES})\b", re.I)
+_CLAUSE = re.compile(rf",?\s*(?:selon|d[’']après|signalée?s? (?:sur|par)|décrite? par|cité(?:e|s)? par|info|source\s*:)\s+"
+                     rf"(?:(?:un|une|des|les?|la|l[’'])\s*)?(?:(?:site|fiche|page|groupe|blog|guide)\s+)?"
+                     rf"(?:{SOURCES_CITEES}|{_INDICES})\b(?:\s+(?:de \d{{4}}|sans date|non datée?|ancien(?:ne)?s?|\d{{4}}))?", re.I)
+_NOM = re.compile(SOURCES_CITEES, re.I)
+
+
+def sans_source(texte):
+    """Le texte sans mention de la source d'un fait : parenthèses (« (Navily) », « (témoignage ancien) »), tournures
+    (« selon Noonsite », « selon des avis ») ; une proposition qui nomme encore un site est retirée. « Selon la longueur » reste."""
+    if not texte:
+        return texte
+    t = _PARENTHESE.sub("", str(texte))
+    t = _SUR.sub("", _CLAUSE.sub("", t))
+    parties = [p.strip(" ,") for p in re.split(r"\s*;\s*", t)]
+    t = " ; ".join(p for p in parties if p and not _NOM.search(p))
+    t = re.sub(r"\s{2,}", " ", t).strip(" ;,")
+    return t[:1].upper() + t[1:] if t else ""

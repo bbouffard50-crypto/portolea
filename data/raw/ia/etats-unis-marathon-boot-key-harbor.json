@@ -1,0 +1,502 @@
+{
+ "empreinte": "d4d7785ad19b44444dff47981dc184fc43063366",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Boot Key Harbor",
+  "zone": "États-Unis · Marathon",
+  "position_wgs84": "24.7085, -81.0887",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; vase (Nature du fond)",
+   "profondeur": "2,5–5 (Profondeur (m, ex. 3–8))",
+   "activites": "culture et patrimoine (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)"
+  },
+  "guide": [
+   "Boot Key Harbor, Marathon",
+   "Amarrage, fond, prix : À mi-chemin entre Miami et Key West, l’un des plus grands mouillages des Keys. Accès par Hawk Channel ou l’Intracoastal Waterway ; hauts-fonds et récifs hors chenaux, suivre le balisage. Fonds 2,5 à 5 m, sable, vase et calcaire : tenue à vérifier, filer plus de chaîne. Abri de la houle océanique, exposé aux vents forts d’est à nord-est. Champ de bouées municipal de la ville de Marathon et zones d’ancrage réglementées.",
+   "Approvisionnement, chantier, déplacements et visite : Pontons annexes de Marathon : Publix, West Marine, restaurants, laveries ; carburant et pompage dans les marinas voisines. Coups de vent d’hiver et systèmes tropicaux : suivre la météo."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "226 bouées municipales gérées par la ville de Marathon ; premier arrivé, sans réservation (VHF 16)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
+    "justification": "Wikipedia : champ de 226 bouées administré par la ville. Attribution premier arrivé sans réservation, selon des fiches de marina. Un autre site donne plus de 200 bouées."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
+    "justification": "Champ municipal de 226 bouées sur une grande partie du port : plan d'eau de grande capacité."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "1,8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68D-14-003",
+    "justification": "6 pieds (≈1,8 m) : tirant maximal de la zone Boot Key Anchoring Limitation Area (R. 68D-14.003). Limite du mouillage, pas forcément des bouées."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible dans les Keys et courants de marée généralement modérés au mouillage de Boot Key."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Rafales de grains d'été et coups de vent d'hiver ; le guide signale des coups de vent et systèmes tropicaux."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : cyclones ; hiver : coups de vent de fronts froids",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison cyclonique de juin à novembre et coups de vent d'hiver, comme indiqué dans le guide (suivre la météo)."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "reglemente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
+    "justification": "Port décrit comme refuge pour les plaisanciers en tempête ; Irma (2017) a pourtant dispersé ou coulé plus de 200 bateaux."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68D-14-003",
+    "justification": "Zone de mouillage limité à Boot Key (tirant max 6 ft) à côté du champ municipal de bouées ; zones d'ancrage réglementées."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Tirant max 6 ft en zone de mouillage limité ; déplacement tous les 90 jours (Monroe County)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://flsenate.gov/Laws/Statutes/2025/327.4108",
+    "justification": "Règle des 90 jours (statut 327.4108 de Floride, version 2025) pour les mouillages près d'un champ public ; tirant 6 ft par R. 68D-14.003."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Annexe depuis le mouillage jusqu'aux pontons de Marathon, distance variable selon la place sur le champ de bouées."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "plein",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://theboatgalley.com/things-to-know-before-entering-boot-key-harbor",
+    "justification": "Un guide de plaisanciers indique que le champ de bouées se remplit vers Thanksgiving ; souvent plein en saison."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Hiver : le champ de bouées se remplit vers Thanksgiving",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://theboatgalley.com/things-to-know-before-entering-boot-key-harbor",
+    "justification": "Blog de plaisanciers : le champ de bouées est généralement complet avant Thanksgiving, période de forte affluence."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Sargasses et moustiques possibles selon le vent et la saison, de façon ponctuelle."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Publix à Marathon, accessible en annexe depuis les pontons annexes (guide)."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "West Marine à Marathon, accessible en annexe depuis les pontons annexes (guide)."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Carburant dans les marinas voisines, selon le guide ; pas de station sur place."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Carburant dans les marinas voisines, selon le guide ; pas de station sur place."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Distributeurs bancaires dans le centre de Marathon, à quelques kilomètres du mouillage."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Hôpital de Marathon (Fishermen's Community Hospital), à quelques kilomètres de Boot Key."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes, 2 pages lues (Wikipedia, Cornell LII). Pages en erreur 403 : theboatgalley.com (page détaillée), Justia (R. 68D-14.003). Non renseignés faute de source fiable : longueur_max (sources contradictoires, 50 ou 60 ft), prix, abri_de, houle_de, surete, calme, eau, plage, fonds_marins, paysage, clearance, abri de la zone et la plupart des services. Les valeurs « connaissance » et celles de services sont à vérifier. Le tirant 1,8 m concerne la zone de mouillage limité, pas forcément le champ de bouées. Le virgule décimale suit le style du dossier ; à remplacer par un point si le champ numérique l'exige.",
+  "_tours": 9,
+  "_cout_usd": 0.04832888
+ }
+}

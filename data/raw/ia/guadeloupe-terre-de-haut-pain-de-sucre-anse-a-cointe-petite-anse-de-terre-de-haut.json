@@ -1,0 +1,511 @@
+{
+ "empreinte": "8bd0ce5f1fae02c8df6f7231070cadecbfc8b9ac",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Pain de Sucre",
+  "zone": "Guadeloupe · Terre-de-Haut",
+  "position_wgs84": "15.8609, -61.6012",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "fond": "sable (Nature du fond)",
+   "profondeur": "10 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut",
+   "Type et fond : Bouées payantes. Sable, blocs et habitats sensibles ; bancs de sable signalés vers 10 m, ce qui ne vaut pas permission d’ancrer. Si complet, demander un autre poste, pas de report automatique derrière les bouées.",
+   "Débarquement, commodités et balade : Petite plage et palmes-masque-tuba par mer calme ; débarquement en annexe selon conditions puis marche vers le bourg. Pas de services nautiques ni location confirmés dans l’anse."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "12 bouées visiteurs ; gérées par LSM ; réservation possible à l'avance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
+    "justification": "Navily annonce 12 bouées visiteurs ; Noonsite (extrait de recherche) indique une gestion par LSM avec réservation anticipée. Page Noonsite non lisible (403)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
+    "justification": "Une douzaine de bouées visiteurs correspond à « une dizaine de bateaux » ; chiffre issu d'un listing Navily, non vérifié sur place."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
+    "justification": "Navily indique que l'ancrage est interdit et que des bouées visiteurs sont proposées ; le guide précise aussi que les bouées sont payantes."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage interdit ; bouées visiteurs payantes gérées par LSM, réservables à l'avance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
+    "justification": "Résume le listing Navily (ancrage interdit, 12 bouées) et la gestion LSM signalée par Noonsite ; à confirmer auprès de la capitainerie."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique juin–novembre ; alizés soutenus de décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Repère climatique général des Petites Antilles : saison cyclonique de juin à novembre, alizés plus soutenus en hiver."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de trou à cyclone reconnu dans l'anse ; le mouillage est à quitter en cas d'alerte cyclonique."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Saintes ont un poste d'entrée/sortie aux formalités (douane, police) au bourg de Terre-de-Haut, même île que le mouillage."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Terre-de-Haut, bourg (même île)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Formalités d'entrée au bourg de Terre-de-Haut, à environ 1 à 2 km du Pain de Sucre ; à vérifier auprès des autorités locales."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide évoque un débarquement en annexe selon conditions puis une marche vers le bourg ; distance exacte non documentée."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;observation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/anastasia/posts/2015/5/30/457-pain-de-sucre-les-saintes",
+    "justification": "Un billet de 2015 signale baignade et plongée avec tuba depuis le bateau ; le guide mentionne aussi des dauphins fréquents au mouillage."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.mailasail.com/anastasia/posts/2015/5/30/457-pain-de-sucre-les-saintes",
+    "justification": "Un billet de 2015 décrit le mouillage du Pain de Sucre plus calme que le mouillage principal ; données anciennes, à confirmer."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "exceptionnel",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
+    "justification": "Un article nautique de janvier 2026 qualifie la baie des Saintes de mouillage d'exception ; page complète non lisible (403)."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bars et snacks dans le bourg de Terre-de-Haut, à quelques centaines de mètres à un kilomètre et demi du Pain de Sucre."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le ferry reliant Terre-de-Haut à la Guadeloupe continentale accoste au bourg, à distance de marche ou de taxi."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le bourg de Terre-de-Haut compte des boulangeries, à environ 1 à 3 km du mouillage."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Épiceries et petites supérettes au bourg de Terre-de-Haut, à 1 à 3 km du mouillage ; pas de supermarché sur place."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis et moto-taxis sur l'île pour rejoindre le bourg depuis le Pain de Sucre ; disponibilité non vérifiée."
+   }
+  ],
+  "remarque": "Pages Navily, Noonsite, Figaro Nautisme et le PDF de la DM (SC Baie de Pont-Pierre et Pain de Sucre) ont renvoyé 403 ; les faits viennent donc des extraits de recherche, ce qui explique les confiances moyennes. Le billet Mailasail (2015) est ancien. Rien trouvé de fiable sur tirant d'eau, longueur max, abri, houle, prix ni arrêté actuel de la ZMEL : ces champs restent vides. Le statut réglementaire et la gestion des bouées sont à confirmer auprès de LSM ou de la capitainerie de Terre-de-Haut (VHF 8 ou 12 selon les sources).",
+  "_tours": 10,
+  "_cout_usd": 0.04883871000000001
+ }
+}

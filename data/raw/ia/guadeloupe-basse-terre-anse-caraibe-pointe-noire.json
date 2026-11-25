@@ -1,0 +1,602 @@
+{
+ "empreinte": "9e894d489f014ef785ebeff377ed6553f6f971c4",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse Caraïbe",
+  "zone": "Guadeloupe · Basse-Terre",
+  "position_wgs84": "16.2133, -61.7841",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "fond": "roche (Nature du fond)",
+   "statut_detail": "Anse répertoriée, pas de bouée visiteur ou périmètre d’ancrage confirmé ici (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "activites": "plongée ; culture et patrimoine ; randonnée (Activités)",
+   "profondeur": "3–6 (Profondeur (m, ex. 3–8))",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Anse Caraïbe, Pointe-Noire",
+   "Type, fonds, prix et approche : Anse répertoriée, pas de bouée visiteur ou périmètre d’ancrage confirmé ici ; plage, côte rocheuse par endroits et débarquement exposé au ressac.",
+   "Eau, carburant, technique et vie à terre : Plage et sorties nature ; faire les pleins ailleurs."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite anse à plage réduite et côte rocheuse, sans périmètre d'ancrage confirmé : quelques bateaux au plus."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; les courants de marée sont en général négligeables sur cette côte."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Relief montagneux de Basse-Terre : rafales et sautes de vent fréquentes près de la côte sous le vent."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest de Basse-Terre : les alizés d'est et nord-est sont en grande partie coupés par le relief de l'île."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique (1er juin au 30 novembre)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique atlantique officielle, du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone ni mouillage réglementé identifié ici : à quitter en cas d'alerte par défaut."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune formalité de douane signalée sur place dans les sources consultées."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite plage : mouillage proche du rivage, trajet annexe probablement inférieur à 200 m, à confirmer."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun tarif de mouillage trouvé pour cette plage ; aucune redevance signalée dans les sources consultées."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Devise métropolitaine par défaut ; sans objet si le mouillage est gratuit."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.antillesexception.com/en/Caribbean-destination/guadeloupe-holidays/guadeloupe-beaches/Anse-Caraibes-beach",
+    "justification": "Plage décrite comme tranquille et agréable par un guide touristique ; pas de nuisance nocturne signalée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.antillesexception.com/en/Caribbean-destination/guadeloupe-holidays/guadeloupe-beaches/Anse-Caraibes-beach",
+    "justification": "Plage surtout fréquentée par les habitants ; pas de flux de plaisanciers signalé."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et jours fériés, par les habitants de la région",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.antillesexception.com/en/Caribbean-destination/guadeloupe-holidays/guadeloupe-beaches/Anse-Caraibes-beach",
+    "justification": "Un guide touristique indique que la plage est particulièrement fréquentée par les habitants le week-end."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte rocheuse par endroits et ressac au débarquement : approche et débarquement de jour conseillés."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Site de plongée et de baignade fréquenté ; eau généralement claire sur cette côte, à confirmer."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.divessi.com/divecenter/716214",
+    "justification": "Club de plongée sur la plage proposant plongées bateau et bloc, vers des sites voisins de la réserve Cousteau."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Cadre volcanique et forêt de Basse-Terre, à proximité du parc national."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.antillesexception.com/en/Caribbean-destination/guadeloupe-holidays/guadeloupe-beaches/Anse-Caraibes-beach",
+    "justification": "Douches et parking signalés à la plage par un guide touristique."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun quai ni point d'eau signalé sur ce mouillage ; le plein d'eau se fait ailleurs."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun point de carburant signalé sur place ; les pleins se font ailleurs."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun point de carburant signalé sur place ; les pleins se font ailleurs."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni d'engin de levage sur une plage de mouillage : réparations en ville."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'engin de levage sur une plage de mouillage de ce type."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage sur une plage de mouillage de ce type."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage sur une plage de mouillage de ce type."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'atelier sur place ; les services techniques se trouvent en ville."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de voilerie sur place ; les services nautiques se trouvent en ville."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de gréement sur place ; les services nautiques se trouvent en ville."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'avitaillement nautique sur place ; les boutiques se trouvent en ville."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'hôpital sur place ; les urgences sont à Basse-Terre, à plusieurs dizaines de minutes."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aéroport de Pointe-à-Pitre à plus d'une heure de route : hors de la catégorie « à proximité »."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de liaison maritime régulière depuis cette anse."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes web, 1 page lue (antillesexception). Les PDF de la DM Guadeloupe (annexe III des mouillages, Shom « caraibes gliss Pointe-Noire ») et l'article Navily ont répondu 403 : aucune information vérifiée sur les bouées, les arrêtés ou la zone réglementée de Pointe-Noire. Les champs bouees, tirant_max, longueur_max, houle_de, surete, surete_note, calme_note, nuisances, debarque_mouille, clearance_detail et abri_cyclonique (valeur sûre) restent à renseigner par un plaisancier ou la capitainerie. Source du sable : Lonely Planet indique un sable noir, antillesexception un sable rouge : non renseigné. Les valeurs « absent » des services techniques (faible à moyenne confiance) sont des déductions du caractère de plage de mouillage, à vérifier auprès du club de plongée ou de la capitainerie.",
+  "_tours": 10,
+  "_cout_usd": 0.05898719
+ }
+}

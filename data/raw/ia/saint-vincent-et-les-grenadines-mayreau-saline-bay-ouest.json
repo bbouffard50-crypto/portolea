@@ -1,0 +1,563 @@
+{
+ "empreinte": "60f19f8a23e722e8eed3fa53492cbd7d85e2c086",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Saline Bay",
+  "zone": "Saint-Vincent-et-les-Grenadines · Mayreau",
+  "position_wgs84": "12.6352, -61.3980",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "O (Houle venant de)",
+   "fond": "sable (Nature du fond)",
+   "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
+   "calme": "Animé en journée (Calme)",
+   "svc_ferry": "Sur place (Ferry)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)"
+  },
+  "guide": [
+   "Saline Bay, ouest",
+   "Type, fonds, prix et approche : Ancre là où permis dans la zone de gestion, sable par endroits, 3 à 7 m. Ponton du village. Plus vaste que Salt Whistle et ouverte à la houle d’ouest ; quai de ferry et zone désignée pour grands navires à garder libres. Le tarif d’ancre du cœur des Cays ne doit pas être transposé automatiquement à cette baie.",
+   "Services et balades : Terminal de passagers refait, restaurants et services du village à pied en montant. Confirmer le débarquement de l’annexe en dehors des ferries ; ne pas compter sur eau, station ou loueur au quai."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Environ 10 bouées visiteurs, sur sable ; contact VHF 16 ; réinstallées début 2022",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/saline-bay/19774",
+    "justification": "Fiche Navily : une dizaine de bouées, bouées visiteurs, VHF 16. Réinstallation début 2022 signalée par Noonsite ; infos parfois anciennes."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/saline-bay/19774",
+    "justification": "Une dizaine de bouées plus quelques mouillages sur ancre, selon la fiche Navily ; la baie reste plus vaste que Salt Whistle."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest de Mayreau : les alizés d'est sont coupés par l'île. La houle d'ouest reste exposée, comme le dit le guide."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, risque de coups de vent et de houle",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle de juin à novembre dans les Antilles ; prévoir une veille météo."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte à l'ouest, sans trou à cyclone connu ; il faut partir en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/saline-bay/19774",
+    "justification": "Saline Bay est dans la zone du parc marin Tobago Cays : mouillage libre limité à certains endroits, frais applicables."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Dans le parc marin Tobago Cays ; ancrage sur sable seulement, frais de mouillage à confirmer",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/saline-bay/19774",
+    "justification": "Fiche Navily : ancrage sur sable et bouées dans la zone du parc. Montants et date des frais non trouvés."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de bureau de douane ou d'immigration connu à Mayreau ; formalités traitées ailleurs. À vérifier."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Clifton, Union Island",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Formalités d'entrée et de sortie traitées à Clifton (Union Island), port d'entrée le plus proche pour les yachts."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Charters en journée ; plein quand un paquebot est à quai",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/mayreau/view/docking",
+    "justification": "Noonsite : baie très fréquentée par les charters, et plus encore quand un paquebot est en escale à Mayreau."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Quai de ferry et zone réservée aux grands navires à respecter ; approche de jour recommandée (déduction)."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident grave trouvé dans les recherches ; vigilance habituelle conseillée pour l'annexe et les bateaux seuls."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/saline-bay/19774",
+    "justification": "Très fréquentée par les charters en journée ; un visiteur a noté seulement quelques bateaux lors d'un calme."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable au sud de la baie, réputée pour son sable clair et son cadre agréable."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie bordée de collines et de plage de sable, cadre typique des Grenadines ; qualification subjective."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de loueur connu sur Mayreau, petite île ; le guide conseille de ne pas compter sur un loueur au quai."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de banque ni de distributeur connu sur Mayreau ; prévoir du liquide en EC$ ou en US$."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de pharmacie connue sur Mayreau ; les officines sont sur les îles voisines."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de service mécanique nautique connu à Mayreau ; ces services se trouvent plutôt à Union Island ou Clifton."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de voilerie connue à Mayreau ; les services nautiques lourds sont plutôt à Clifton (Union Island)."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de gréeur connu à Mayreau ; les services nautiques lourds sont plutôt à Clifton (Union Island)."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de shipchandler connu à Mayreau ; les approvisionnements nautiques se trouvent plutôt à Clifton."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de travel-lift à Mayreau ; les chantiers de la région sont plutôt à Clifton (Union Island)."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de grue de levage connue à Mayreau ; les levages se font plutôt à Clifton (Union Island)."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage connue à Mayreau ; les chantiers de la région sont plutôt à Clifton (Union Island)."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage connue à Mayreau ; les carénages se font plutôt à Clifton (Union Island)."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de pompage des eaux noires connu à Mayreau ; les bateaux doivent se rendre ailleurs."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web, dont 3 pages lues. Navily (fiche Saline Bay) et Noonsite (Mayreau et Tobago Cays) ont répondu 403 à la lecture ; les faits Navily et Noonsite viennent donc des extraits de recherche, pas de la page complète. Les pages Tobago Cays lues ne citent ni Saline Bay ni Mayreau. Les tarifs sont volontairement absents (prix_montant, prix_devise, prix_detail) : les sources se contredisent et le guide demande de ne pas transposer les tarifs du cœur des Cays. Tirant, longueur max, marée, eau, sûreté détaillée, débarquement, approche et tri ne sont pas renseignés faute de source fiable. Les services sont des déductions de connaissance (absence de services nautiques lourds sur Mayreau) : à valider sur place. Les champs services absents d'Union Island ou Clifton ne sont pas proposés.",
+  "_tours": 10,
+  "_cout_usd": 0.046474650000000006
+ }
+}

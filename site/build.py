@@ -38,13 +38,14 @@ DIST = RACINE / "dist"
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
 SCRIPTS = ["site.js", "recherche.js", "carte.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js"]
+SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
 RECHERCHE_ENTETE = (
-    '<form class="s-entete__recherche h-recherche" role="search" action="/fr/antilles/" data-recherche-entete>'
+    f'<form class="s-entete__recherche h-recherche" role="search" action="/{donnees.LANGUE}/recherche/" data-recherche-entete>'
     + icones.svg("search") + '<div class="h-combo"><input id="q-entete" class="h-recherche__saisie" type="search" name="q" '
     'placeholder="Chercher un mouillage, un port, une île" aria-label="Chercher un mouillage, un port ou une île" autocomplete="off">'
     '</div><svg class="s-symboles" aria-hidden="true" focusable="false">'
-    + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in ("anchor", "sailboat", "hammer", "map-pin"))
+    + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES_RECHERCHE)
     + "</svg></form>")
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
@@ -67,7 +68,7 @@ def fiches():
 
 def robots():
     return "\n".join(["User-agent: *", "Allow: /", "Disallow: /apercu/", "Disallow: /go/",
-                      f"Disallow: /{donnees.LANGUE}/compte/", "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
+                      f"Disallow: /{donnees.LANGUE}/compte/", f"Disallow: /{donnees.LANGUE}/recherche/", "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
 
 
 def plan_du_site(urls):
@@ -106,6 +107,34 @@ def page_introuvable():
     return {"nom": "404", "chemin": "404.html", "url": f"{SITE_URL}/404", "titre": "Page introuvable | Nootic",
             "description": "Cette page n’existe pas encore sur Nootic.", "json_ld": json_ld(noeuds_site()),
             "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"], "index": False}
+
+
+def page_recherche():
+    """Résultats d'une recherche (?q=…), remplis par recherche.js : filtres par type, lieux proches d'une position.
+    Hors plan du site et des moteurs (robots.txt) ; l'en-tête n'a pas son propre champ sur cette page."""
+    filtres = (("", "Tout"), ("zone", "Îles et pays"), ("mouillage", "Mouillages"), ("port", "Ports"))
+    contenu = "\n".join([
+        '<div class="s-contenu">', '<section class="s-section r-page" data-resultats>',
+        '<h1 class="t-h1">Recherche</h1>',
+        f'<form class="r-form" action="/{donnees.LANGUE}/recherche/" method="get" role="search">',
+        '<div class="n-recherche h-combo">' + icones.svg("search")
+        + '<input id="q-page" class="n-champ__saisie" type="search" name="q" autocomplete="off" spellcheck="false" '
+        'enterkeyhint="search" placeholder="Un lieu, une île, un port, des coordonnées" aria-label="Chercher un lieu, une île ou un port"></div>',
+        '<button class="n-btn n-btn--primaire" type="submit">Chercher</button>',
+        '<button class="n-btn n-btn--secondaire r-autour" type="button" data-autour>' + icones.svg("locate-fixed") + "Autour de moi</button>",
+        "</form>",
+        '<div class="n-filtres" role="group" aria-label="Type de lieu">'
+        + "".join(f'<button class="n-filtre" type="button" data-filtre="{t}" aria-pressed="{str(not t).lower()}">{e(n)}</button>'
+                  for t, n in filtres) + "</div>",
+        '<p class="r-compte" aria-live="polite"></p>', '<ol class="r-liste"></ol>',
+        f'<noscript><p>La recherche a besoin de JavaScript. Parcourez <a href="/{donnees.LANGUE}/{donnees.BASSIN}/">toutes les destinations</a>.</p></noscript>',
+        '<svg class="s-symboles" aria-hidden="true" focusable="false">'
+        + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES_RECHERCHE) + "</svg>",
+        "</section>", "</div>"])
+    return {"nom": "recherche", "chemin": f"{donnees.LANGUE}/recherche/index.html", "url": f"{SITE_URL}/{donnees.LANGUE}/recherche/",
+            "titre": "Recherche | Nootic", "description": "Chercher un mouillage, un port ou une île des Antilles sur Nootic.",
+            "json_ld": json_ld(noeuds_site()), "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"],
+            "index": False}
 
 
 def hebergeur():
@@ -150,7 +179,8 @@ def assembler():
 
     styles = feuille()
     scripts = {nom: (ICI / "assets" / nom).read_text(encoding="utf-8") for nom in SCRIPTS}
-    index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux}, page_zone.zones_carte(d)),
+    index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux + pages_zones}, page_zone.zones_carte(d),
+                                               {p["relatif"]: p["recherche"] for p in pages_lieux}),
                        ensure_ascii=False, separators=(",", ":"))
     fichiers = {"assets/site.css": styles, "assets/recherche.json": index}
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
@@ -167,14 +197,15 @@ def assembler():
         return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{apercus.get(m.group(1), m.group(1))}"', texte)
 
     accueil = pages[0]
-    for page in pages + [page_introuvable()]:
+    recherche = page_recherche()
+    for page in pages + [page_introuvable(), recherche]:
         # D031 : recherche.js partout (l'accueil s'en sert aussi), et un champ de recherche dans l'en-tête hors accueil
         page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
-            "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is accueil else RECHERCHE_ENTETE,
+            "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is accueil or page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = remplir(gabarit, valeurs)

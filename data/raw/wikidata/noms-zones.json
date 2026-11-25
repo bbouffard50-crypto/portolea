@@ -1,0 +1,3428 @@
+{
+ "AG": {
+  "alias": [
+   "Antigue-et-Barbude",
+   "Antigua & Barbuda",
+   "Antigua–Barbuda"
+  ],
+  "libelles": {
+   "de": "Antigua und Barbuda",
+   "en": "Antigua and Barbuda",
+   "es": "Antigua y Barbuda",
+   "fr": "Antigua-et-Barbuda",
+   "it": "Antigua e Barbuda",
+   "nl": "Antigua en Barbuda",
+   "pap": "Antigua y Barbuda"
+  },
+  "wikidata": "Q781"
+ },
+ "AG/ile:Antigua": {
+  "alias": [
+   "Antigue",
+   "Wadadli"
+  ],
+  "libelles": {
+   "de": "Antigua",
+   "en": "Antigua",
+   "es": "Isla Antigua",
+   "fr": "Antigua",
+   "it": "Antigua",
+   "nl": "Antigua",
+   "pap": "Antigua"
+  },
+  "wikidata": "Q316390"
+ },
+ "AG/ile:Barbuda": {
+  "alias": [],
+  "libelles": {
+   "de": "Barbuda",
+   "en": "Barbuda",
+   "es": "Barbuda",
+   "fr": "Barbuda",
+   "it": "Barbuda",
+   "nl": "Barbuda",
+   "pap": "Barbuda"
+  },
+  "wikidata": "Q238752"
+ },
+ "AG/ile:Great Bird Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Great Bird Island",
+   "en": "Great Bird Island",
+   "fr": "Great Bird Island",
+   "nl": "Great Bird Island"
+  },
+  "wikidata": "Q5598777"
+ },
+ "AG/ile:Redonda": {
+  "alias": [],
+  "libelles": {
+   "de": "Redonda",
+   "en": "Redonda",
+   "es": "Isla Redonda",
+   "fr": "Redonda",
+   "it": "Redonda",
+   "nl": "Redonda",
+   "pap": "Redonda"
+  },
+  "wikidata": "Q457261"
+ },
+ "AI": {
+  "alias": [
+   "Malliouhana"
+  ],
+  "libelles": {
+   "de": "Anguilla",
+   "en": "Anguilla",
+   "es": "Anguila",
+   "fr": "Anguilla",
+   "it": "Anguilla",
+   "nl": "Anguilla",
+   "pap": "Anguilla"
+  },
+  "wikidata": "Q25228"
+ },
+ "AI/ile:Anguilla": {
+  "alias": [
+   "Malliouhana"
+  ],
+  "libelles": {
+   "de": "Anguilla",
+   "en": "Anguilla",
+   "es": "Anguila",
+   "fr": "Anguilla",
+   "it": "Anguilla",
+   "nl": "Anguilla",
+   "pap": "Anguilla"
+  },
+  "wikidata": "Q25228"
+ },
+ "AI/ile:Dog Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Dog Island",
+   "en": "Dog Island",
+   "es": "Isla Dog",
+   "fr": "Dog Island",
+   "it": "Dog Island",
+   "nl": "Dog Island"
+  },
+  "wikidata": "Q2628897"
+ },
+ "AI/ile:Prickly Pear Cays": {
+  "alias": [],
+  "libelles": {
+   "de": "Prickly Pear Cays",
+   "en": "Prickly Pear Cays",
+   "es": "Cayos Prickly Pear",
+   "fr": "Prickly Pear Cays",
+   "it": "Prickly Pear Cays",
+   "nl": "Prickly Pear Cays"
+  },
+  "wikidata": "Q3911374"
+ },
+ "AI/ile:Sandy Island": {
+  "alias": [
+   "Sandy Island, Anguilla"
+  ],
+  "libelles": {
+   "en": "Sandy Island",
+   "fr": "Sandy Island",
+   "it": "Sandy Island",
+   "nl": "Sandy Island"
+  },
+  "wikidata": "Q1955783"
+ },
+ "AI/ile:Seal Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Seal Island",
+   "en": "Seal Island",
+   "es": "Isla Seal",
+   "fr": "Seal Island",
+   "it": "Seal Island",
+   "nl": "Seal Island, Anguilla"
+  },
+  "wikidata": "Q7440521"
+ },
+ "AW": {
+  "alias": [
+   "île d'Aruba",
+   "Island of Aruba",
+   "Country of Aruba"
+  ],
+  "libelles": {
+   "de": "Aruba",
+   "en": "Aruba",
+   "es": "Aruba",
+   "fr": "Aruba",
+   "it": "Aruba",
+   "nl": "Aruba",
+   "pap": "Aruba"
+  },
+  "wikidata": "Q21203"
+ },
+ "AW/ile:Aruba": {
+  "alias": [
+   "île d'Aruba",
+   "Island of Aruba",
+   "Country of Aruba"
+  ],
+  "libelles": {
+   "de": "Aruba",
+   "en": "Aruba",
+   "es": "Aruba",
+   "fr": "Aruba",
+   "it": "Aruba",
+   "nl": "Aruba",
+   "pap": "Aruba"
+  },
+  "wikidata": "Q21203"
+ },
+ "BB": {
+  "alias": [
+   "la Barbade",
+   "Barbadoes"
+  ],
+  "libelles": {
+   "de": "Barbados",
+   "en": "Barbados",
+   "es": "Barbados",
+   "fr": "Barbade",
+   "it": "Barbados",
+   "nl": "Barbados",
+   "pap": "Barbados"
+  },
+  "wikidata": "Q244"
+ },
+ "BB/ile:Barbade": {
+  "alias": [
+   "la Barbade",
+   "Barbadoes"
+  ],
+  "libelles": {
+   "de": "Barbados",
+   "en": "Barbados",
+   "es": "Barbados",
+   "fr": "Barbade",
+   "it": "Barbados",
+   "nl": "Barbados",
+   "pap": "Barbados"
+  },
+  "wikidata": "Q244"
+ },
+ "BL": {
+  "alias": [
+   "Collectivite d'outre-mer de Saint-Barthelemy",
+   "Saint-Barth",
+   "Ouanalao",
+   "Collectivité de Saint-Barthélemy",
+   "Saint Barths",
+   "Ile Saint-Barthélemy",
+   "St. Barthelemy"
+  ],
+  "libelles": {
+   "de": "Saint-Barthélemy",
+   "en": "Saint Barthélemy",
+   "es": "San Bartolomé",
+   "fr": "Saint-Barthélemy",
+   "it": "Saint-Barthélemy",
+   "nl": "Saint-Barthélemy",
+   "pap": "Sint Barth"
+  },
+  "wikidata": "Q25362"
+ },
+ "BL/ile:Saint-Barthélemy": {
+  "alias": [
+   "Collectivite d'outre-mer de Saint-Barthelemy",
+   "Saint-Barth",
+   "Ouanalao",
+   "Collectivité de Saint-Barthélemy",
+   "Saint Barths",
+   "Ile Saint-Barthélemy",
+   "St. Barthelemy"
+  ],
+  "libelles": {
+   "de": "Saint-Barthélemy",
+   "en": "Saint Barthélemy",
+   "es": "San Bartolomé",
+   "fr": "Saint-Barthélemy",
+   "it": "Saint-Barthélemy",
+   "nl": "Saint-Barthélemy",
+   "pap": "Sint Barth"
+  },
+  "wikidata": "Q25362"
+ },
+ "BL/ile:Île Fourchue": {
+  "alias": [],
+  "libelles": {
+   "en": "île Fourchue",
+   "es": "Isla Fourchue",
+   "fr": "île Fourchue",
+   "nl": "Île Fourchue"
+  },
+  "wikidata": "Q5643258"
+ },
+ "BL/ile:Île Frégate": {
+  "alias": [
+   "Île Frégate (France)"
+  ],
+  "libelles": {
+   "en": "Île Frégate",
+   "es": "Isla Frégate",
+   "fr": "île Frégate"
+  },
+  "wikidata": "Q17347083"
+ },
+ "BL/ile:Île Petit Jean": {
+  "alias": [],
+  "libelles": {
+   "fr": "île Petit Jean"
+  },
+  "wikidata": "Q28040370"
+ },
+ "BL/ile:Île Toc Vers": {
+  "alias": [],
+  "libelles": {
+   "en": "Île Toc Vers",
+   "es": "Isla Toc Vers",
+   "fr": "île Toc Vers"
+  },
+  "wikidata": "Q20662648"
+ },
+ "BQ": {
+  "alias": [
+   "Bonaire, Saint-Eustache et Saba",
+   "Îles BES",
+   "BES islands",
+   "Bonaire, Saint Eustatius and Saba"
+  ],
+  "libelles": {
+   "de": "Karibische Niederlande",
+   "en": "Caribbean Netherlands",
+   "es": "Caribe neerlandés",
+   "fr": "Pays-Bas caribéens",
+   "it": "Paesi Bassi caraibici",
+   "nl": "Caribisch Nederland",
+   "pap": "Hulanda Karibense"
+  },
+  "wikidata": "Q27561"
+ },
+ "BQ/ile:Bonaire": {
+  "alias": [],
+  "libelles": {
+   "de": "Bonaire",
+   "en": "Bonaire",
+   "es": "Bonaire",
+   "fr": "Bonaire",
+   "it": "Bonaire",
+   "nl": "Bonaire",
+   "pap": "Boneiru"
+  },
+  "wikidata": "Q25396"
+ },
+ "BQ/ile:Diamond Rock": {
+  "alias": [],
+  "libelles": {
+   "en": "Diamond Rock",
+   "nl": "Diamond Rock"
+  },
+  "wikidata": "Q21808805"
+ },
+ "BQ/ile:Green Island": {
+  "alias": [
+   "Dutch Green Island"
+  ],
+  "libelles": {
+   "de": "Green Island",
+   "en": "Green Island",
+   "es": "Isla Verde",
+   "fr": "Green Island",
+   "it": "Green Island",
+   "nl": "Green Island",
+   "pap": "Green Island"
+  },
+  "wikidata": "Q955448"
+ },
+ "BQ/ile:Klein Bonaire": {
+  "alias": [
+   "Petit Bonaire"
+  ],
+  "libelles": {
+   "de": "Klein Bonaire",
+   "en": "Klein Bonaire",
+   "es": "Klein Bonaire",
+   "fr": "Klein Bonaire",
+   "it": "Klein Bonaire",
+   "nl": "Klein Bonaire",
+   "pap": "Klein Bonaire"
+  },
+  "wikidata": "Q1544807"
+ },
+ "BQ/ile:Saba": {
+  "alias": [
+   "Public Entity Saba"
+  ],
+  "libelles": {
+   "de": "Saba",
+   "en": "Saba",
+   "es": "Saba",
+   "fr": "Saba",
+   "it": "Saba",
+   "nl": "Saba",
+   "pap": "Saba"
+  },
+  "wikidata": "Q25528"
+ },
+ "BQ/ile:Saint-Eustache": {
+  "alias": [
+   "Statia",
+   "St.-Eustache",
+   "Statius",
+   "Saint Eustatius",
+   "St. Eustatius"
+  ],
+  "libelles": {
+   "de": "Sint Eustatius",
+   "en": "Sint Eustatius",
+   "es": "San Eustaquio",
+   "fr": "Saint-Eustache",
+   "it": "Sint Eustatius",
+   "nl": "Sint Eustatius",
+   "pap": "Sint Eustatius"
+  },
+  "wikidata": "Q26180"
+ },
+ "BS": {
+  "alias": [
+   "Commonwealth des Bahamas",
+   "les Bahamas",
+   "Commonwealth of The Bahamas",
+   "Bahama Islands",
+   "Bahamas, The"
+  ],
+  "libelles": {
+   "de": "Bahamas",
+   "en": "The Bahamas",
+   "es": "Bahamas",
+   "fr": "Bahamas",
+   "it": "Bahamas",
+   "nl": "Bahama's",
+   "pap": "Bahamas"
+  },
+  "wikidata": "Q778"
+ },
+ "BS/archipel:Abacos": {
+  "alias": [
+   "Îles Abaco",
+   "Little Abaco",
+   "Abaco Island",
+   "Abaco and Cays"
+  ],
+  "libelles": {
+   "de": "Abaco",
+   "en": "Abaco Islands",
+   "es": "Islas Ábaco",
+   "fr": "îles Abacos",
+   "it": "isole Abaco",
+   "nl": "Abaco-eilanden"
+  },
+  "wikidata": "Q304371"
+ },
+ "BS/archipel:Abacos/ile:Elbow Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Elbow Cay",
+   "en": "Elbow Cay",
+   "es": "Cayo Elbow",
+   "fr": "Elbow Cay",
+   "nl": "Elbow Cay"
+  },
+  "wikidata": "Q10769613"
+ },
+ "BS/archipel:Abacos/ile:Grand Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Grand Cay",
+   "en": "Grand Cay",
+   "es": "Grand Cay",
+   "fr": "Grand Cay",
+   "it": "Grand Cay",
+   "nl": "Grand Cay"
+  },
+  "wikidata": "Q2524373"
+ },
+ "BS/archipel:Abacos/ile:Great Abaco": {
+  "alias": [
+   "Grand Abaco"
+  ],
+  "libelles": {
+   "de": "Great Abaco",
+   "en": "Great Abaco",
+   "fr": "Great Abaco"
+  },
+  "wikidata": "Q3115935"
+ },
+ "BS/archipel:Abacos/ile:Great Guana Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Great Guana Cay",
+   "en": "Great Guana Cay",
+   "nl": "Great Guana Cay"
+  },
+  "wikidata": "Q5599274"
+ },
+ "BS/archipel:Abacos/ile:Green Turtle Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Green Turtle Cay",
+   "en": "Green Turtle Cay",
+   "es": "Cayo Green Turtle",
+   "nl": "Green Turtle Cay"
+  },
+  "wikidata": "Q3249446"
+ },
+ "BS/archipel:Abacos/ile:Little Abaco Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Little Abaco Island",
+   "nl": "Little Abaco Island"
+  },
+  "wikidata": "Q21714184"
+ },
+ "BS/archipel:Abacos/ile:Man-O-War Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Man-O-War Cay",
+   "en": "Man-O-War Cay",
+   "es": "Cayo Man-O-War",
+   "nl": "Man-O-War Cay"
+  },
+  "wikidata": "Q6746110"
+ },
+ "BS/archipel:Abacos/ile:Walker’s Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Walker’s Cay",
+   "en": "Walker's Cay",
+   "es": "Cayo Walker",
+   "fr": "Walker's Cay"
+  },
+  "wikidata": "Q1512796"
+ },
+ "BS/archipel:Andros": {
+  "alias": [
+   "Andros, Bahamas",
+   "Andros International",
+   "île Andros",
+   "Andros Island"
+  ],
+  "libelles": {
+   "de": "Andros",
+   "en": "Andros",
+   "es": "Andros",
+   "fr": "Andros",
+   "it": "Andros",
+   "nl": "Andros"
+  },
+  "wikidata": "Q514070"
+ },
+ "BS/archipel:Andros/ile:Mangrove Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Mangrove Cay",
+   "en": "Mangrove Cay",
+   "es": "Cayo Mangrove",
+   "fr": "Mangrove Cay",
+   "it": "Mangrove Cay",
+   "nl": "Mangrove Cay"
+  },
+  "wikidata": "Q2702334"
+ },
+ "BS/archipel:Andros/ile:North Andros": {
+  "alias": [],
+  "libelles": {
+   "de": "North Andros",
+   "en": "North Andros",
+   "es": "Andros Norte",
+   "fr": "North Andros",
+   "it": "North Andros",
+   "nl": "North Andros"
+  },
+  "wikidata": "Q2699411"
+ },
+ "BS/archipel:Andros/ile:South Andros": {
+  "alias": [],
+  "libelles": {
+   "de": "South Andros",
+   "en": "South Andros",
+   "es": "Andros Sur",
+   "fr": "South Andros",
+   "it": "South Andros",
+   "nl": "South Andros"
+  },
+  "wikidata": "Q2408672"
+ },
+ "BS/archipel:Berry Islands": {
+  "alias": [],
+  "libelles": {
+   "de": "Berry Islands",
+   "en": "Berry Islands",
+   "es": "Islas Berry",
+   "fr": "îles Berry",
+   "it": "Berry Islands",
+   "nl": "Berry Islands"
+  },
+  "wikidata": "Q827173"
+ },
+ "BS/archipel:Berry Islands/ile:Chub Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Chub Cay",
+   "en": "Chub Cay",
+   "nl": "Chub Cay"
+  },
+  "wikidata": "Q14206632"
+ },
+ "BS/archipel:Berry Islands/ile:Frazer’s Hog Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Frazer's Hog Cay",
+   "nl": "Frazer's Hog Cay"
+  },
+  "wikidata": "Q21713980"
+ },
+ "BS/archipel:Berry Islands/ile:Great Harbour Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Great Harbour Cay",
+   "en": "Great Harbour Cay",
+   "es": "Cayo Great Harbour",
+   "fr": "Great Harbour",
+   "nl": "Great Harbour Cay"
+  },
+  "wikidata": "Q5672275"
+ },
+ "BS/archipel:Berry Islands/ile:Little Harbour Cay": {
+  "alias": [],
+  "libelles": {
+   "nl": "Little Harbour Cay"
+  },
+  "wikidata": "Q21714199"
+ },
+ "BS/archipel:Bimini": {
+  "alias": [
+   "Bimini Islands",
+   "South Bimini"
+  ],
+  "libelles": {
+   "de": "Bimini",
+   "en": "Bimini",
+   "es": "Bimini",
+   "fr": "îles Bimini",
+   "it": "Bimini",
+   "nl": "Bimini"
+  },
+  "wikidata": "Q863476"
+ },
+ "BS/archipel:Bimini/ile:Gun Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Gun Cay",
+   "fr": "Gun Cay",
+   "nl": "Gun Cay"
+  },
+  "wikidata": "Q21714062"
+ },
+ "BS/archipel:Bimini/ile:North Bimini": {
+  "alias": [
+   "North Bimini Island"
+  ],
+  "libelles": {
+   "de": "North Bimini",
+   "en": "North Bimini",
+   "nl": "North Bimini"
+  },
+  "wikidata": "Q14216657"
+ },
+ "BS/archipel:Bimini/ile:North Cat Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Cat Cays",
+   "es": "Cayos Cat",
+   "fr": "Cat Cays"
+  },
+  "wikidata": "Q5051008"
+ },
+ "BS/archipel:Bimini/ile:South Bimini": {
+  "alias": [
+   "Bimini Islands"
+  ],
+  "libelles": {
+   "de": "Bimini",
+   "en": "Bimini",
+   "es": "Bimini",
+   "fr": "îles Bimini",
+   "it": "Bimini",
+   "nl": "Bimini"
+  },
+  "wikidata": "Q863476"
+ },
+ "BS/archipel:Crooked-Acklins/ile:Acklins Island": {
+  "alias": [
+   "Acklins (district)",
+   "Acklin",
+   "Acklin Island",
+   "Aklin Island"
+  ],
+  "libelles": {
+   "de": "Acklins",
+   "en": "Acklins",
+   "es": "Acklins",
+   "fr": "Acklins",
+   "it": "Acklins",
+   "nl": "Acklins"
+  },
+  "wikidata": "Q341919"
+ },
+ "BS/archipel:Crooked-Acklins/ile:Crooked Island": {
+  "alias": [
+   "île de Crooked"
+  ],
+  "libelles": {
+   "de": "Crooked Island",
+   "en": "Crooked Island",
+   "es": "Isla de Crooked",
+   "fr": "Crooked Island",
+   "it": "Crooked Island",
+   "nl": "Crooked Island"
+  },
+  "wikidata": "Q1140993"
+ },
+ "BS/archipel:Crooked-Acklins/ile:Samana Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Samana Cay",
+   "en": "Samana Cay",
+   "es": "Cayo Samaná",
+   "fr": "Samana Cay",
+   "nl": "Samana Cay"
+  },
+  "wikidata": "Q1738882"
+ },
+ "BS/archipel:Eleuthera": {
+  "alias": [
+   "Cape Eleuthera",
+   "Eleuthera Island"
+  ],
+  "libelles": {
+   "de": "Eleuthera",
+   "en": "Eleuthera",
+   "es": "Eleuthera",
+   "fr": "Eleuthera",
+   "it": "Eleuthera",
+   "nl": "Eleuthera"
+  },
+  "wikidata": "Q1141700"
+ },
+ "BS/archipel:Eleuthera/ile:Eleuthera": {
+  "alias": [
+   "Cape Eleuthera",
+   "Eleuthera Island"
+  ],
+  "libelles": {
+   "de": "Eleuthera",
+   "en": "Eleuthera",
+   "es": "Eleuthera",
+   "fr": "Eleuthera",
+   "it": "Eleuthera",
+   "nl": "Eleuthera"
+  },
+  "wikidata": "Q1141700"
+ },
+ "BS/archipel:Eleuthera/ile:Harbour Island": {
+  "alias": [
+   "Harbor Island",
+   "Harbour Island Bahamas",
+   "Eleuthera & Harbour Island"
+  ],
+  "libelles": {
+   "de": "Harbour Island",
+   "en": "Harbour Island",
+   "es": "Isla Harbour",
+   "fr": "Harbour Island",
+   "it": "Harbour Island",
+   "nl": "Harbour Island"
+  },
+  "wikidata": "Q2357510"
+ },
+ "BS/archipel:Exumas/ile:Big Major Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "pig beach",
+   "en": "Pig Beach",
+   "es": "Cayo Big Major",
+   "fr": "Pig Beach",
+   "it": "Pig Beach",
+   "nl": "Pig beach"
+  },
+  "wikidata": "Q7193206"
+ },
+ "BS/archipel:Exumas/ile:Cave Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Cave Cay",
+   "fr": "île de Cave Cay"
+  },
+  "wikidata": "Q3593354"
+ },
+ "BS/archipel:Exumas/ile:Great Exuma": {
+  "alias": [],
+  "libelles": {
+   "de": "Great Exuma",
+   "en": "Great Exuma",
+   "fr": "Great Exuma"
+  },
+  "wikidata": "Q3115948"
+ },
+ "BS/archipel:Exumas/ile:Great Guana Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Great Guana",
+   "en": "Great Guana"
+  },
+  "wikidata": "Q21714030"
+ },
+ "BS/archipel:Exumas/ile:Hawksbill Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Hawksbill Cay",
+   "nl": "Hawksbill Cay"
+  },
+  "wikidata": "Q21714080"
+ },
+ "BS/archipel:Exumas/ile:Highborne Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Highborne Cay"
+  },
+  "wikidata": "Q140982724"
+ },
+ "BS/archipel:Exumas/ile:Little Exuma": {
+  "alias": [],
+  "libelles": {
+   "de": "Little Exuma",
+   "en": "Little Exuma",
+   "nl": "Little Exuma"
+  },
+  "wikidata": "Q14430105"
+ },
+ "BS/archipel:Exumas/ile:Little Farmer’s Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Little Farmer's Cay",
+   "nl": "Little Farmer's Cay"
+  },
+  "wikidata": "Q21714195"
+ },
+ "BS/archipel:Exumas/ile:Moriah Harbour Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Moriah Harbour Cay",
+   "nl": "Moriah Harbour Cay"
+  },
+  "wikidata": "Q21712488"
+ },
+ "BS/archipel:Exumas/ile:Norman’s Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Norman’s Cay",
+   "en": "Norman's Cay",
+   "es": "Cayo Norman",
+   "fr": "Norman's Cay",
+   "nl": "Norman's Cay"
+  },
+  "wikidata": "Q1999825"
+ },
+ "BS/archipel:Exumas/ile:Shroud Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Shroud Cay",
+   "en": "Shroud Cay",
+   "nl": "Shroud Cay"
+  },
+  "wikidata": "Q21712825"
+ },
+ "BS/archipel:Exumas/ile:Staniel Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Staniel Cay",
+   "en": "Staniel Cay",
+   "nl": "Staniel Cay"
+  },
+  "wikidata": "Q14220885"
+ },
+ "BS/archipel:Exumas/ile:Stocking Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Stocking Island",
+   "en": "Stocking Island",
+   "es": "Isla Stocking",
+   "nl": "Stocking Island"
+  },
+  "wikidata": "Q7618091"
+ },
+ "BS/archipel:Inagua": {
+  "alias": [
+   "Îles Inagua",
+   "District d'Inagua"
+  ],
+  "libelles": {
+   "de": "Inagua",
+   "en": "Inagua",
+   "es": "Inagua",
+   "fr": "Inagua",
+   "it": "Great Inagua",
+   "nl": "Inagua"
+  },
+  "wikidata": "Q1353668"
+ },
+ "BS/archipel:Inagua/ile:Great Inagua": {
+  "alias": [],
+  "libelles": {
+   "en": "Great Inagua",
+   "fr": "Great Inagua",
+   "nl": "Great Inagua Island"
+  },
+  "wikidata": "Q3115958"
+ },
+ "BS/archipel:Inagua/ile:Little Inagua": {
+  "alias": [],
+  "libelles": {
+   "de": "Little Inagua",
+   "en": "Little Inagua",
+   "fr": "Little Inagua"
+  },
+  "wikidata": "Q1143658"
+ },
+ "BS/archipel:Jumentos Cays": {
+  "alias": [],
+  "libelles": {
+   "nl": "Jumentos Cays"
+  },
+  "wikidata": "Q21713538"
+ },
+ "BS/archipel:Ragged Islands/ile:Flamingo Cay": {
+  "alias": [],
+  "libelles": {
+   "nl": "Flamingo Cay"
+  },
+  "wikidata": "Q21713968"
+ },
+ "BS/archipel:Ragged Islands/ile:Hog Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Hog Cay"
+  },
+  "wikidata": "Q21714107"
+ },
+ "BS/archipel:Ragged Islands/ile:Ragged Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Ragged Island",
+   "en": "Ragged Island",
+   "es": "Isla Ragged",
+   "fr": "Ragged Island",
+   "it": "Ragged Island",
+   "nl": "Ragged Island"
+  },
+  "wikidata": "Q1532634"
+ },
+ "BS/archipel:Ragged Islands/ile:Water Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Water Cay"
+  },
+  "wikidata": "Q21712996"
+ },
+ "BS/ile:Booby Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Booby Cay",
+   "nl": "Booby Cay"
+  },
+  "wikidata": "Q21713714"
+ },
+ "BS/ile:Cat Island": {
+  "alias": [
+   "île Cat"
+  ],
+  "libelles": {
+   "de": "Cat Island",
+   "en": "Cat Island",
+   "es": "Isla Cat",
+   "fr": "Cat Island",
+   "it": "Cat",
+   "nl": "Cat Island"
+  },
+  "wikidata": "Q1050154"
+ },
+ "BS/ile:Conception Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Conception Island",
+   "en": "Conception Island",
+   "es": "Isla Concepción",
+   "nl": "Conception Island, Bahamas"
+  },
+  "wikidata": "Q5158415"
+ },
+ "BS/ile:Long Island": {
+  "alias": [
+   "Long Island, Bahamas"
+  ],
+  "libelles": {
+   "de": "Long Island",
+   "en": "Long Island",
+   "es": "Isla Larga",
+   "fr": "Long Island",
+   "it": "Long Island",
+   "nl": "Long Island"
+  },
+  "wikidata": "Q890879"
+ },
+ "BS/ile:Mayaguana": {
+  "alias": [],
+  "libelles": {
+   "de": "Mayaguana",
+   "en": "Mayaguana",
+   "es": "Mayaguana",
+   "fr": "Mayaguana",
+   "it": "Mayaguana",
+   "nl": "Mayaguana"
+  },
+  "wikidata": "Q1540098"
+ },
+ "BS/ile:New Providence": {
+  "alias": [
+   "Nouvelle-Providence"
+  ],
+  "libelles": {
+   "de": "New Providence",
+   "en": "New Providence",
+   "es": "Nueva Providencia",
+   "fr": "New Providence",
+   "it": "New Providence",
+   "nl": "New Providence"
+  },
+  "wikidata": "Q858513"
+ },
+ "BS/ile:Paradise Island": {
+  "alias": [
+   "Hog Island (former)"
+  ],
+  "libelles": {
+   "de": "Paradise Island",
+   "en": "Paradise Island",
+   "es": "Isla Paradise",
+   "fr": "Paradise Island",
+   "it": "Paradise Island (Bahamas)",
+   "nl": "Paradise Island"
+  },
+  "wikidata": "Q3181503"
+ },
+ "BS/ile:Rum Cay": {
+  "alias": [
+   "Mamana",
+   "Santa Maria de la Concepción"
+  ],
+  "libelles": {
+   "de": "Rum Cay",
+   "en": "Rum Cay",
+   "es": "Cayo Rum",
+   "fr": "Rum Cay",
+   "it": "Rum Cay",
+   "nl": "Rum Cay"
+  },
+  "wikidata": "Q1859950"
+ },
+ "BS/ile:San Salvador Island": {
+  "alias": [
+   "Colombus island",
+   "Watling Island",
+   "San Salvador District",
+   "Guanahani"
+  ],
+  "libelles": {
+   "de": "San Salvador",
+   "en": "San Salvador Island",
+   "es": "San Salvador",
+   "fr": "San Salvador",
+   "it": "San Salvador",
+   "nl": "San Salvador"
+  },
+  "wikidata": "Q845540"
+ },
+ "CU": {
+  "alias": [
+   "République de Cuba",
+   "Republic of Cuba"
+  ],
+  "libelles": {
+   "de": "Kuba",
+   "en": "Cuba",
+   "es": "Cuba",
+   "fr": "Cuba",
+   "it": "Cuba",
+   "nl": "Cuba",
+   "pap": "Cuba"
+  },
+  "wikidata": "Q241"
+ },
+ "CU/archipel:Canarreos": {
+  "alias": [],
+  "libelles": {
+   "de": "Canarreos-Archipel",
+   "en": "Canarreos Archipelago",
+   "es": "Archipiélago de los Canarreos",
+   "fr": "archipel des Canarreos"
+  },
+  "wikidata": "Q1032819"
+ },
+ "CU/archipel:Canarreos/ile:Cayo Largo": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo Largo del Sur",
+   "en": "Cayo Largo del Sur",
+   "es": "Cayo Largo del Sur",
+   "fr": "Cayo Largo",
+   "it": "Cayo Largo del Sur",
+   "nl": "Cayo Largo del Sur"
+  },
+  "wikidata": "Q1052027"
+ },
+ "CU/archipel:Canarreos/ile:Isla de la Juventud": {
+  "alias": [
+   "île des Pins",
+   "Isle of Pines",
+   "The Isle of Pines",
+   "Isle of Pines, Cuba",
+   "Isle of Youth",
+   "Isle of Pine, Cuba"
+  ],
+  "libelles": {
+   "de": "Isla de la Juventud",
+   "en": "Isla de la Juventud",
+   "es": "Isla de la Juventud",
+   "fr": "île de la Jeunesse",
+   "it": "Isola della Gioventù",
+   "nl": "Isla de la Juventud"
+  },
+  "wikidata": "Q115027"
+ },
+ "CU/archipel:Jardines de la Reina": {
+  "alias": [],
+  "libelles": {
+   "de": "Nationalpark Jardines de la Reina",
+   "en": "Jardines de la Reina National Park",
+   "es": "Archipiélago de los Jardines de la Reina",
+   "fr": "Jardines de la Reina",
+   "nl": "Jardines de la Reina"
+  },
+  "wikidata": "Q1638699"
+ },
+ "CU/archipel:Sabana-Camagüey/ile:Cayo Coco": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo Coco",
+   "en": "Cayo Coco",
+   "es": "Cayo Coco",
+   "fr": "Cayo Coco",
+   "it": "Cayo Coco",
+   "nl": "Cayo Coco"
+  },
+  "wikidata": "Q1052012"
+ },
+ "CU/archipel:Sabana-Camagüey/ile:Cayo Guillermo": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo Guillermo",
+   "en": "Cayo Guillermo",
+   "es": "Cayo Guillermo",
+   "fr": "Cayo Guillermo",
+   "it": "Cayo Guillermo",
+   "nl": "Cayo Guillermo"
+  },
+  "wikidata": "Q1052009"
+ },
+ "CU/archipel:Sabana-Camagüey/ile:Cayo Santa María": {
+  "alias": [],
+  "libelles": {
+   "en": "Cayo Santa María",
+   "es": "Cayo Santa María",
+   "fr": "Cayo Santa Maria",
+   "nl": "Cayo Santa Maria"
+  },
+  "wikidata": "Q2943426"
+ },
+ "CW": {
+  "alias": [
+   "île de Curaçao",
+   "Island Territory of Curaçao",
+   "Curacau",
+   "Curaçoa",
+   "Curaςao",
+   "Curocao"
+  ],
+  "libelles": {
+   "de": "Curaçao",
+   "en": "Curaçao",
+   "es": "Curazao",
+   "fr": "Curaçao",
+   "it": "Curaçao",
+   "nl": "Curaçao",
+   "pap": "Kòrsou"
+  },
+  "wikidata": "Q25279"
+ },
+ "CW/ile:Curaçao": {
+  "alias": [
+   "île de Curaçao",
+   "Island Territory of Curaçao",
+   "Curacau",
+   "Curaçoa",
+   "Curaςao",
+   "Curocao"
+  ],
+  "libelles": {
+   "de": "Curaçao",
+   "en": "Curaçao",
+   "es": "Curazao",
+   "fr": "Curaçao",
+   "it": "Curaçao",
+   "nl": "Curaçao",
+   "pap": "Kòrsou"
+  },
+  "wikidata": "Q25279"
+ },
+ "CW/ile:Klein Curaçao": {
+  "alias": [
+   "Petite Curacao",
+   "Petit Curaçao"
+  ],
+  "libelles": {
+   "de": "Klein Curaçao",
+   "en": "Klein Curaçao",
+   "es": "Klein Curazao",
+   "fr": "Klein Curaçao",
+   "it": "Klein Curaçao",
+   "nl": "Klein Curaçao",
+   "pap": "Klein Kòrsou"
+  },
+  "wikidata": "Q1366804"
+ },
+ "DM": {
+  "alias": [
+   "le Commonwealth de Dominique",
+   "Isle de la Dominique",
+   "Commonwealth of Dominica",
+   "The Commonwealth of Dominica",
+   "Wai‘tu kubuli",
+   "Wai'tu kubuli"
+  ],
+  "libelles": {
+   "de": "Dominica",
+   "en": "Dominica",
+   "es": "Dominica",
+   "fr": "Dominique",
+   "it": "Dominica",
+   "nl": "Dominica",
+   "pap": "Dominica"
+  },
+  "wikidata": "Q784"
+ },
+ "DM/ile:Dominique": {
+  "alias": [
+   "le Commonwealth de Dominique",
+   "Isle de la Dominique",
+   "Commonwealth of Dominica",
+   "The Commonwealth of Dominica",
+   "Wai‘tu kubuli",
+   "Wai'tu kubuli"
+  ],
+  "libelles": {
+   "de": "Dominica",
+   "en": "Dominica",
+   "es": "Dominica",
+   "fr": "Dominique",
+   "it": "Dominica",
+   "nl": "Dominica",
+   "pap": "Dominica"
+  },
+  "wikidata": "Q784"
+ },
+ "DO": {
+  "alias": [
+   "Dominicaine",
+   "la République dominicaine",
+   "Rep. Dominicaine",
+   "Dominicana",
+   "DomRep"
+  ],
+  "libelles": {
+   "de": "Dominikanische Republik",
+   "en": "Dominican Republic",
+   "es": "República Dominicana",
+   "fr": "République dominicaine",
+   "it": "Repubblica Dominicana",
+   "nl": "Dominicaanse Republiek",
+   "pap": "Republika Dominikano"
+  },
+  "wikidata": "Q786"
+ },
+ "DO/archipel:Cayos Siete Hermanos": {
+  "alias": [],
+  "libelles": {
+   "en": "Cayos Siete Hermanos",
+   "es": "Cayos Siete Hermanos"
+  },
+  "wikidata": "Q5759331"
+ },
+ "DO/ile:Cayo Levantado": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo Levantado",
+   "en": "Cayo Levantado",
+   "es": "Cayo Levantado",
+   "nl": "Cayo Levantado"
+  },
+  "wikidata": "Q4208698"
+ },
+ "DO/ile:Isla Beata": {
+  "alias": [],
+  "libelles": {
+   "de": "Isla Beata",
+   "en": "Beata Island",
+   "es": "Isla Beata",
+   "fr": "île Beata",
+   "nl": "Isla Beata"
+  },
+  "wikidata": "Q34765"
+ },
+ "DO/ile:Isla Catalina": {
+  "alias": [],
+  "libelles": {
+   "de": "Isla Catalina",
+   "en": "Catalina Island",
+   "es": "Isla Catalina",
+   "fr": "île Catalina",
+   "it": "Isola Catalina",
+   "nl": "Isla Catalina"
+  },
+  "wikidata": "Q477915"
+ },
+ "GD": {
+  "alias": [
+   "la Grenade"
+  ],
+  "libelles": {
+   "de": "Grenada",
+   "en": "Grenada",
+   "es": "Granada",
+   "fr": "Grenade",
+   "it": "Grenada",
+   "nl": "Grenada",
+   "pap": "Grenada"
+  },
+  "wikidata": "Q769"
+ },
+ "GD/archipel:Grenadines": {
+  "alias": [],
+  "libelles": {
+   "de": "Grenadinen",
+   "en": "Grenadines",
+   "es": "Granadinas",
+   "fr": "Grenadines",
+   "it": "Grenadine",
+   "nl": "Grenadines"
+  },
+  "wikidata": "Q503482"
+ },
+ "GD/archipel:Grenadines/ile:Carriacou": {
+  "alias": [],
+  "libelles": {
+   "de": "Carriacou",
+   "en": "Carriacou Island",
+   "es": "Carriacou",
+   "fr": "île de Carriacou",
+   "it": "Carriacou",
+   "nl": "Carriacou"
+  },
+  "wikidata": "Q795647"
+ },
+ "GD/ile:Calivigny Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Calivigny Island"
+  },
+  "wikidata": "Q24679870"
+ },
+ "GD/ile:Grenade": {
+  "alias": [
+   "la Grenade"
+  ],
+  "libelles": {
+   "de": "Grenada",
+   "en": "Grenada",
+   "es": "Granada",
+   "fr": "Grenade",
+   "it": "Grenada",
+   "nl": "Grenada",
+   "pap": "Grenada"
+  },
+  "wikidata": "Q769"
+ },
+ "GP": {
+  "alias": [
+   "La Guadeloupe",
+   "Gwadloup",
+   "Karukera",
+   "Gwada"
+  ],
+  "libelles": {
+   "de": "Guadeloupe",
+   "en": "Guadeloupe",
+   "es": "Guadalupe",
+   "fr": "Guadeloupe",
+   "it": "Guadalupa",
+   "nl": "Guadeloupe",
+   "pap": "Guadelupe"
+  },
+  "wikidata": "Q17012"
+ },
+ "GP/archipel:Les Saintes": {
+  "alias": [
+   "Archipel des Saintes",
+   "Isles des Saintes"
+  ],
+  "libelles": {
+   "de": "Îles des Saintes",
+   "en": "Îles des Saintes",
+   "es": "Les Saintes",
+   "fr": "îles des Saintes",
+   "it": "Isole di Les Saintes",
+   "nl": "Îles des Saintes"
+  },
+  "wikidata": "Q292657"
+ },
+ "GP/archipel:Les Saintes/ile:Terre-de-Bas": {
+  "alias": [
+   "Tèdébà"
+  ],
+  "libelles": {
+   "de": "Terre-de-Bas",
+   "en": "Terre-de-Bas",
+   "es": "Terre-de-Bas",
+   "fr": "Terre-de-Bas",
+   "it": "Terre-de-Bas",
+   "nl": "Terre-de-Bas",
+   "pap": "Terre-de-Bas"
+  },
+  "wikidata": "Q1014805"
+ },
+ "GP/archipel:Les Saintes/ile:Terre-de-Haut": {
+  "alias": [
+   "Tèdého"
+  ],
+  "libelles": {
+   "de": "Terre-de-Haut",
+   "en": "Terre-de-Haut",
+   "es": "Terre-de-Haut",
+   "fr": "Terre-de-Haut",
+   "it": "Terre-de-Haut",
+   "nl": "Terre-de-Haut",
+   "pap": "Terre-de-Haut"
+  },
+  "wikidata": "Q996237"
+ },
+ "GP/ile:Basse-Terre": {
+  "alias": [
+   "Bastè"
+  ],
+  "libelles": {
+   "de": "Basse-Terre",
+   "en": "Basse-Terre",
+   "es": "Basse-Terre",
+   "fr": "Basse-Terre",
+   "it": "Basse-Terre",
+   "nl": "Basse-Terre",
+   "pap": "Basse-Terre"
+  },
+  "wikidata": "Q167024"
+ },
+ "GP/ile:Grande-Terre": {
+  "alias": [
+   "Île de Grande-Terre"
+  ],
+  "libelles": {
+   "de": "Grande-Terre",
+   "en": "Grande-Terre",
+   "es": "Grande-Terre",
+   "fr": "Grande-Terre",
+   "nl": "Grande-Terre"
+  },
+  "wikidata": "Q527799"
+ },
+ "GP/ile:La Désirade": {
+  "alias": [],
+  "libelles": {
+   "de": "La Désirade",
+   "en": "La Désirade",
+   "es": "La Désirade",
+   "fr": "La Désirade",
+   "nl": "La Désirade",
+   "pap": "La Désirade"
+  },
+  "wikidata": "Q3208509"
+ },
+ "GP/ile:Marie-Galante": {
+  "alias": [
+   "Mawigalant",
+   "Marigalant"
+  ],
+  "libelles": {
+   "de": "Marie-Galante",
+   "en": "Marie-Galante",
+   "es": "Marie-Galante",
+   "fr": "Marie-Galante",
+   "it": "Marie-Galante",
+   "nl": "Marie-Galante"
+  },
+  "wikidata": "Q1334492"
+ },
+ "HT": {
+  "alias": [
+   "République d'Haïti",
+   "la République d’Haïti",
+   "Republic of Haiti",
+   "Hayti",
+   "Haitian Republic",
+   "Ayiti"
+  ],
+  "libelles": {
+   "de": "Haiti",
+   "en": "Haiti",
+   "es": "Haití",
+   "fr": "Haïti",
+   "it": "Haiti",
+   "nl": "Haïti",
+   "pap": "Haiti"
+  },
+  "wikidata": "Q790"
+ },
+ "HT/ile:Petite Cayemite": {
+  "alias": [],
+  "libelles": {
+   "en": "Petite Cayemite",
+   "es": "Caimito Chico"
+  },
+  "wikidata": "Q26225764"
+ },
+ "HT/ile:Île de la Gonâve": {
+  "alias": [],
+  "libelles": {
+   "de": "Île de la Gonâve",
+   "en": "Gonâve Island",
+   "es": "Isla de la Guanaba",
+   "fr": "La Gonâve",
+   "it": "isola de la Gonâve",
+   "nl": "Île de la Gonâve"
+  },
+  "wikidata": "Q268282"
+ },
+ "HT/ile:Île de la Tortue": {
+  "alias": [
+   "Turtle Island",
+   "Tortuga Island"
+  ],
+  "libelles": {
+   "de": "Île de la Tortue",
+   "en": "Tortuga",
+   "es": "Isla de la Tortuga",
+   "fr": "île de la Tortue",
+   "it": "Tortuga",
+   "nl": "Île de la Tortue"
+  },
+  "wikidata": "Q208345"
+ },
+ "HT/ile:Île à Vache": {
+  "alias": [],
+  "libelles": {
+   "de": "île-à-Vache",
+   "en": "île-à-Vache",
+   "es": "Isla de la Vaca (comuna)",
+   "fr": "île-à-Vache",
+   "it": "île-à-Vache",
+   "nl": "île-à-Vache"
+  },
+  "wikidata": "Q12893508"
+ },
+ "JM": {
+  "alias": [
+   "la Jamaïque",
+   "Commonwealth of Jamaica"
+  ],
+  "libelles": {
+   "de": "Jamaika",
+   "en": "Jamaica",
+   "es": "Jamaica",
+   "fr": "Jamaïque",
+   "it": "Giamaica",
+   "nl": "Jamaica",
+   "pap": "Jamaica"
+  },
+  "wikidata": "Q766"
+ },
+ "JM/archipel:Pedro Cays": {
+  "alias": [],
+  "libelles": {
+   "de": "Pedro Cays",
+   "en": "Pedro Cays",
+   "es": "Pedro Cays",
+   "it": "Pedro Cays"
+  },
+  "wikidata": "Q1531776"
+ },
+ "JM/ile:Jamaïque": {
+  "alias": [
+   "la Jamaïque",
+   "Commonwealth of Jamaica"
+  ],
+  "libelles": {
+   "de": "Jamaika",
+   "en": "Jamaica",
+   "es": "Jamaica",
+   "fr": "Jamaïque",
+   "it": "Giamaica",
+   "nl": "Jamaica",
+   "pap": "Jamaica"
+  },
+  "wikidata": "Q766"
+ },
+ "JM/ile:Lime Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Lime Cay",
+   "es": "Cayo Lime",
+   "fr": "Lime Cay",
+   "nl": "Lime Cay"
+  },
+  "wikidata": "Q3241039"
+ },
+ "KN": {
+  "alias": [
+   "Fédération de Saint-Christophe-et-Niévès",
+   "Saint-Christophe-et-Nevis",
+   "Saint-Christopher-et-Nevis",
+   "la fédération de Saint-Christophe-et-Niévès",
+   "Saint Christopher and Nevis",
+   "Federation of Saint Christopher and Nevis",
+   "Federation of Saint Kitts and Nevis",
+   "St. Kitts and Nevis",
+   "St. Kitts & Nevis"
+  ],
+  "libelles": {
+   "de": "St. Kitts und Nevis",
+   "en": "Saint Kitts and Nevis",
+   "es": "San Cristóbal y Nieves",
+   "fr": "Saint-Christophe-et-Niévès",
+   "it": "Saint Kitts e Nevis",
+   "nl": "Saint Kitts en Nevis",
+   "pap": "Saint Kitts i Nevis"
+  },
+  "wikidata": "Q763"
+ },
+ "KN/ile:Nevis": {
+  "alias": [
+   "Île Nevis",
+   "Île Niévès",
+   "Île de Nevis",
+   "Nevis Island",
+   "Dulcina",
+   "Meavis",
+   "Meves",
+   "Mevis",
+   "Neves"
+  ],
+  "libelles": {
+   "de": "Nevis",
+   "en": "Nevis",
+   "es": "Isla Nieves",
+   "fr": "Niévès",
+   "it": "Nevis",
+   "nl": "Nevis",
+   "pap": "Nevis"
+  },
+  "wikidata": "Q207794"
+ },
+ "KN/ile:Saint-Kitts": {
+  "alias": [
+   "Île Saint-Christophe",
+   "Saint Christopher Island",
+   "Saint Christopher",
+   "St. Christopher",
+   "St. Christopher's"
+  ],
+  "libelles": {
+   "de": "St. Kitts",
+   "en": "Saint Kitts",
+   "es": "Isla de San Cristóbal",
+   "fr": "Saint-Christophe",
+   "it": "Saint Kitts",
+   "nl": "Saint Kitts",
+   "pap": "Sint Kitts"
+  },
+  "wikidata": "Q204989"
+ },
+ "KY": {
+  "alias": [
+   "îles Caymans",
+   "Caymans"
+  ],
+  "libelles": {
+   "de": "Cayman Islands",
+   "en": "Cayman Islands",
+   "es": "Islas Caimán",
+   "fr": "îles Caïmans",
+   "it": "Isole Cayman",
+   "nl": "Kaaimaneilanden",
+   "pap": "Islanan Kaiman"
+  },
+  "wikidata": "Q5785"
+ },
+ "KY/ile:Cayman Brac": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayman Brac",
+   "en": "Cayman Brac",
+   "es": "Caimán Brac",
+   "fr": "Cayman Brac",
+   "it": "Cayman Brac",
+   "nl": "Cayman Brac"
+  },
+  "wikidata": "Q516133"
+ },
+ "KY/ile:Grand Cayman": {
+  "alias": [],
+  "libelles": {
+   "de": "Grand Cayman",
+   "en": "Grand Cayman",
+   "es": "Gran Caimán",
+   "fr": "Grand Cayman",
+   "it": "Grand Cayman",
+   "nl": "Grand Cayman"
+  },
+  "wikidata": "Q737765"
+ },
+ "KY/ile:Little Cayman": {
+  "alias": [],
+  "libelles": {
+   "de": "Little Cayman",
+   "en": "Little Cayman",
+   "es": "Pequeña Caimán",
+   "fr": "Little Cayman",
+   "it": "Little Cayman",
+   "nl": "Little Cayman"
+  },
+  "wikidata": "Q1141722"
+ },
+ "LC": {
+  "alias": [
+   "Iyonola",
+   "Hewanorra"
+  ],
+  "libelles": {
+   "de": "St. Lucia",
+   "en": "Saint Lucia",
+   "es": "Santa Lucía",
+   "fr": "Sainte-Lucie",
+   "it": "Saint Lucia",
+   "nl": "Saint Lucia",
+   "pap": "Saint Lucia"
+  },
+  "wikidata": "Q760"
+ },
+ "LC/ile:Maria Islands": {
+  "alias": [],
+  "libelles": {
+   "en": "Maria Islands",
+   "fr": "Maria Islands"
+  },
+  "wikidata": "Q27437677"
+ },
+ "LC/ile:Pigeon Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Pigeon Island",
+   "en": "Pigeon Island",
+   "es": "Isla Pigeon",
+   "fr": "Pigeon Island (Sainte-Lucie)",
+   "nl": "Pigeon Island"
+  },
+  "wikidata": "Q7193299"
+ },
+ "LC/ile:Sainte-Lucie": {
+  "alias": [
+   "Iyonola",
+   "Hewanorra"
+  ],
+  "libelles": {
+   "de": "St. Lucia",
+   "en": "Saint Lucia",
+   "es": "Santa Lucía",
+   "fr": "Sainte-Lucie",
+   "it": "Saint Lucia",
+   "nl": "Saint Lucia",
+   "pap": "Saint Lucia"
+  },
+  "wikidata": "Q760"
+ },
+ "MF": {
+  "alias": [
+   "Saint-Martin (Antilles françaises)",
+   "Saint-Martin (France)",
+   "Collectivité de Saint-Martin",
+   "St. Martin",
+   "Collectivity of Saint Martin",
+   "St. Martin (French part)"
+  ],
+  "libelles": {
+   "de": "Saint-Martin",
+   "en": "Saint-Martin",
+   "es": "San Martín",
+   "fr": "Saint-Martin",
+   "it": "Saint-Martin",
+   "nl": "Sint-Maarten",
+   "pap": "Sint Maarten (Fransia)"
+  },
+  "wikidata": "Q126125"
+ },
+ "MF/ile:Petite Clef": {
+  "alias": [],
+  "libelles": {
+   "en": "Petite Clef",
+   "fr": "Petite Clef"
+  },
+  "wikidata": "Q27572564"
+ },
+ "MF/ile:Rocher Créole": {
+  "alias": [],
+  "libelles": {
+   "en": "Creole Rock",
+   "fr": "rocher Créole",
+   "nl": "Creole Rock"
+  },
+  "wikidata": "Q28040396"
+ },
+ "MF/ile:Saint-Martin": {
+  "alias": [
+   "Saint-Martin (Antilles françaises)",
+   "Saint-Martin (France)",
+   "Collectivité de Saint-Martin",
+   "St. Martin",
+   "Collectivity of Saint Martin",
+   "St. Martin (French part)"
+  ],
+  "libelles": {
+   "de": "Saint-Martin",
+   "en": "Saint-Martin",
+   "es": "San Martín",
+   "fr": "Saint-Martin",
+   "it": "Saint-Martin",
+   "nl": "Sint-Maarten",
+   "pap": "Sint Maarten (Fransia)"
+  },
+  "wikidata": "Q126125"
+ },
+ "MF/ile:Île Tintamarre": {
+  "alias": [],
+  "libelles": {
+   "de": "Tintamarre",
+   "en": "Île Tintamarre",
+   "es": "Tintamarre",
+   "fr": "Tintamarre",
+   "nl": "Tintamarre"
+  },
+  "wikidata": "Q1571601"
+ },
+ "MF/ile:Îlet Pinel": {
+  "alias": [],
+  "libelles": {
+   "en": "Pinel Island",
+   "fr": "îlet Pinel à Saint-Martin",
+   "nl": "Pinel Island"
+  },
+  "wikidata": "Q21427420"
+ },
+ "MQ": {
+  "alias": [
+   "Iguanacaera",
+   "Jouanacaera",
+   "île aux fleurs",
+   "Matnik",
+   "Matinik",
+   "Territorial Collectivity of Martinique",
+   "Wanakaera"
+  ],
+  "libelles": {
+   "de": "Martinique",
+   "en": "Martinique",
+   "es": "Martinica",
+   "fr": "Martinique",
+   "it": "Martinica",
+   "nl": "Martinique",
+   "pap": "Martinique"
+  },
+  "wikidata": "Q17054"
+ },
+ "MQ/region:Baie de Fort-de-France": {
+  "alias": [],
+  "libelles": {
+   "en": "Fort-de-France Bay",
+   "fr": "baie de Fort-de-France"
+  },
+  "wikidata": "Q5470690"
+ },
+ "MS": {
+  "alias": [
+   "île de Montserrat",
+   "Island of Montserrat"
+  ],
+  "libelles": {
+   "de": "Montserrat",
+   "en": "Montserrat",
+   "es": "Montserrat",
+   "fr": "Montserrat",
+   "it": "Montserrat",
+   "nl": "Montserrat",
+   "pap": "Montserrat"
+  },
+  "wikidata": "Q13353"
+ },
+ "MS/ile:Montserrat": {
+  "alias": [
+   "île de Montserrat",
+   "Island of Montserrat"
+  ],
+  "libelles": {
+   "de": "Montserrat",
+   "en": "Montserrat",
+   "es": "Montserrat",
+   "fr": "Montserrat",
+   "it": "Montserrat",
+   "nl": "Montserrat",
+   "pap": "Montserrat"
+  },
+  "wikidata": "Q13353"
+ },
+ "PR": {
+  "alias": [
+   "État libre associé de Porto Rico",
+   "Free Associated State of Puerto Rico",
+   "Territory of Puerto Rico",
+   "Commonwealth of Puerto Rico",
+   "Island of Enchantment",
+   "Borikén"
+  ],
+  "libelles": {
+   "de": "Puerto Rico",
+   "en": "Puerto Rico",
+   "es": "Puerto Rico",
+   "fr": "Porto Rico",
+   "it": "Porto Rico",
+   "nl": "Puerto Rico",
+   "pap": "Puerto Rico"
+  },
+  "wikidata": "Q1183"
+ },
+ "PR/archipel:La Cordillera": {
+  "alias": [],
+  "libelles": {
+   "en": "La Cordillera"
+  },
+  "wikidata": "Q49296200"
+ },
+ "PR/archipel:La Cordillera/ile:Cayo Diablo": {
+  "alias": [],
+  "libelles": {
+   "en": "Cayo Diablo"
+  },
+  "wikidata": "Q49634668"
+ },
+ "PR/archipel:La Cordillera/ile:Cayo Icacos": {
+  "alias": [
+   "Icacos Island"
+  ],
+  "libelles": {
+   "en": "Cayo Icacos",
+   "es": "Icacos",
+   "nl": "Cayo Icacos"
+  },
+  "wikidata": "Q5055420"
+ },
+ "PR/archipel:La Cordillera/ile:Cayo Lobos": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo Lobo",
+   "en": "Cayo Lobos"
+  },
+  "wikidata": "Q49634685"
+ },
+ "PR/archipel:La Cordillera/ile:Isla Palominos": {
+  "alias": [
+   "Palominos Island",
+   "Palomino Island"
+  ],
+  "libelles": {
+   "en": "Isla Palominos",
+   "es": "Isla Palominos"
+  },
+  "wikidata": "Q60159"
+ },
+ "PR/ile:Cayo Luis Peña": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo de Luis Peña",
+   "en": "Cayo Luis Peña",
+   "es": "Cayo Luis Peña",
+   "fr": "Cayo Luis Peña",
+   "nl": "Cayo Luis Peña"
+  },
+  "wikidata": "Q5055421"
+ },
+ "PR/ile:Cayo Norte": {
+  "alias": [],
+  "libelles": {
+   "de": "Cayo Norte",
+   "en": "Cayo Norte",
+   "es": "Cayo Norte",
+   "fr": "Cayo Norte",
+   "nl": "Cayo Norte"
+  },
+  "wikidata": "Q60189"
+ },
+ "PR/ile:Culebra": {
+  "alias": [
+   "Culebra Island",
+   "Culebra, Puerto Rico",
+   "Culebra, PR",
+   "Culebra Municipio"
+  ],
+  "libelles": {
+   "de": "Culebra",
+   "en": "Culebra",
+   "es": "Culebra",
+   "fr": "Culebra",
+   "it": "Culebra",
+   "nl": "Culebra"
+  },
+  "wikidata": "Q775056"
+ },
+ "PR/ile:Isla Caja de Muertos": {
+  "alias": [
+   "Caja de Muertos Island"
+  ],
+  "libelles": {
+   "de": "Caja de Muertos",
+   "en": "Caja de Muertos",
+   "es": "Caja de Muertos",
+   "fr": "Caja de Muertos",
+   "it": "Caja de Muertos",
+   "nl": "Caja de Muertos"
+  },
+  "wikidata": "Q82988"
+ },
+ "PR/ile:Isla Culebrita": {
+  "alias": [
+   "Culebrita Island",
+   "Isla de Culebrita"
+  ],
+  "libelles": {
+   "de": "Culebrita",
+   "en": "Culebrita",
+   "es": "Isla Culebrita",
+   "fr": "Culebrita",
+   "nl": "Culebrita"
+  },
+  "wikidata": "Q1143391"
+ },
+ "PR/ile:Isla Desecheo": {
+  "alias": [
+   "Île Desecheo"
+  ],
+  "libelles": {
+   "de": "Desecheo",
+   "en": "Desecheo Island",
+   "es": "Desecheo",
+   "fr": "Desecheo",
+   "it": "Desecheo",
+   "nl": "Desecheo Island"
+  },
+  "wikidata": "Q1200572"
+ },
+ "PR/ile:Isla Monito": {
+  "alias": [],
+  "libelles": {
+   "de": "Monito",
+   "en": "Monito Island",
+   "es": "Islote Monito",
+   "fr": "Monito",
+   "nl": "Monito Island"
+  },
+  "wikidata": "Q1319780"
+ },
+ "PR/ile:Isla de Mona": {
+  "alias": [
+   "Île Mona",
+   "Mona Island"
+  ],
+  "libelles": {
+   "de": "Mona",
+   "en": "Isla de Mona",
+   "es": "Isla de Mona",
+   "fr": "Isla Mona",
+   "it": "Mona",
+   "nl": "Mona"
+  },
+  "wikidata": "Q94899"
+ },
+ "PR/ile:Porto Rico": {
+  "alias": [
+   "État libre associé de Porto Rico",
+   "Free Associated State of Puerto Rico",
+   "Territory of Puerto Rico",
+   "Commonwealth of Puerto Rico",
+   "Island of Enchantment",
+   "Borikén"
+  ],
+  "libelles": {
+   "de": "Puerto Rico",
+   "en": "Puerto Rico",
+   "es": "Puerto Rico",
+   "fr": "Porto Rico",
+   "it": "Porto Rico",
+   "nl": "Puerto Rico",
+   "pap": "Puerto Rico"
+  },
+  "wikidata": "Q1183"
+ },
+ "PR/ile:Vieques": {
+  "alias": [
+   "Vieques, Puerto Rico",
+   "Vieques Island",
+   "Vieques Municipio",
+   "Crab Island",
+   "Crab Island (Puerto Rico)",
+   "Vieques, PR"
+  ],
+  "libelles": {
+   "de": "Vieques",
+   "en": "Vieques",
+   "es": "Vieques",
+   "fr": "Vieques",
+   "it": "Vieques",
+   "nl": "Vieques",
+   "pap": "Vieques"
+  },
+  "wikidata": "Q737624"
+ },
+ "SX": {
+  "alias": [
+   "État de Saint Martin",
+   "Sint Maarten (partie néerlandaise)",
+   "St Maarten",
+   "Land Sint Maarten",
+   "Saint Martin (Dutch part)",
+   "St Martin",
+   "Sint Maarten (Dutch part)"
+  ],
+  "libelles": {
+   "de": "Sint Maarten",
+   "en": "Sint Maarten",
+   "es": "San Martín",
+   "fr": "Saint-Martin",
+   "it": "Sint Maarten",
+   "nl": "Sint Maarten",
+   "pap": "Sint Maarten"
+  },
+  "wikidata": "Q26273"
+ },
+ "SX/ile:Sint Maarten": {
+  "alias": [
+   "État de Saint Martin",
+   "Sint Maarten (partie néerlandaise)",
+   "St Maarten",
+   "Land Sint Maarten",
+   "Saint Martin (Dutch part)",
+   "St Martin",
+   "Sint Maarten (Dutch part)"
+  ],
+  "libelles": {
+   "de": "Sint Maarten",
+   "en": "Sint Maarten",
+   "es": "San Martín",
+   "fr": "Saint-Martin",
+   "it": "Sint Maarten",
+   "nl": "Sint Maarten",
+   "pap": "Sint Maarten"
+  },
+  "wikidata": "Q26273"
+ },
+ "TC": {
+  "alias": [
+   "Îles Turks-et-Caïcos",
+   "Turks & Caicos",
+   "Turks and Caicos"
+  ],
+  "libelles": {
+   "de": "Turks- und Caicosinseln",
+   "en": "Turks and Caicos Islands",
+   "es": "Islas Turcas y Caicos",
+   "fr": "Îles Turques et Caïques",
+   "it": "Turks e Caicos",
+   "nl": "Turks- en Caicoseilanden"
+  },
+  "wikidata": "Q18221"
+ },
+ "TC/archipel:Caïcos": {
+  "alias": [
+   "îles Caïques"
+  ],
+  "libelles": {
+   "de": "Caicos-Inseln",
+   "en": "Caicos Islands",
+   "fr": "îles Caïcos"
+  },
+  "wikidata": "Q599570"
+ },
+ "TC/archipel:Caïcos/ile:East Caicos": {
+  "alias": [],
+  "libelles": {
+   "de": "East Caicos",
+   "en": "East Caicos",
+   "es": "Caicos del Este",
+   "fr": "East Caicos",
+   "it": "East Caicos",
+   "nl": "East Caicos"
+  },
+  "wikidata": "Q921616"
+ },
+ "TC/archipel:Caïcos/ile:French Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "French Cay",
+   "fr": "French Cay"
+  },
+  "wikidata": "Q16507947"
+ },
+ "TC/archipel:Caïcos/ile:Little Water Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Little Water Cay",
+   "fr": "Little Water Cay"
+  },
+  "wikidata": "Q16508671"
+ },
+ "TC/archipel:Caïcos/ile:Long Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Long Cay",
+   "en": "Long Cay",
+   "es": "Cayo Largo",
+   "fr": "Long Cay",
+   "nl": "Long Cay"
+  },
+  "wikidata": "Q1232322"
+ },
+ "TC/archipel:Caïcos/ile:Middle Caicos": {
+  "alias": [],
+  "libelles": {
+   "de": "Middle Caicos",
+   "en": "Middle Caicos",
+   "es": "Caicos Central",
+   "fr": "Middle Caicos",
+   "it": "Middle Caicos",
+   "nl": "Middle Caicos"
+  },
+  "wikidata": "Q1475037"
+ },
+ "TC/archipel:Caïcos/ile:North Caicos": {
+  "alias": [],
+  "libelles": {
+   "de": "North Caicos",
+   "en": "North Caicos",
+   "es": "Caicos del Norte",
+   "fr": "North Caicos",
+   "it": "North Caicos",
+   "nl": "North Caicos"
+  },
+  "wikidata": "Q174861"
+ },
+ "TC/archipel:Caïcos/ile:Parrot Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Parrot Cay",
+   "en": "Parrot Cay",
+   "es": "Parrot Cay",
+   "fr": "Parrot Cay",
+   "nl": "Parrot Cay"
+  },
+  "wikidata": "Q843871"
+ },
+ "TC/archipel:Caïcos/ile:Pine Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Pine Cay",
+   "en": "Pine Cay",
+   "es": "Cayo Pine",
+   "fr": "Pine Cay",
+   "it": "Pine Cay",
+   "nl": "Pine Cay"
+  },
+  "wikidata": "Q843866"
+ },
+ "TC/archipel:Caïcos/ile:Providenciales": {
+  "alias": [],
+  "libelles": {
+   "de": "Providenciales",
+   "en": "Providenciales",
+   "es": "Providenciales",
+   "fr": "Providenciales",
+   "it": "Providenciales",
+   "nl": "Providenciales"
+  },
+  "wikidata": "Q1616654"
+ },
+ "TC/archipel:Caïcos/ile:South Caicos": {
+  "alias": [],
+  "libelles": {
+   "de": "South Caicos",
+   "en": "South Caicos",
+   "es": "Caicos del Sur",
+   "fr": "South Caicos",
+   "it": "South Caicos",
+   "nl": "South Caicos"
+  },
+  "wikidata": "Q1814473"
+ },
+ "TC/archipel:Caïcos/ile:West Caicos": {
+  "alias": [],
+  "libelles": {
+   "de": "West Caicos",
+   "en": "West Caicos",
+   "es": "Caicos del Oeste",
+   "fr": "West Caicos",
+   "it": "West Caicos",
+   "nl": "West Caicos"
+  },
+  "wikidata": "Q132149"
+ },
+ "TC/archipel:Turks/ile:Big Sand Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Big Sand Cay",
+   "en": "Big Sand Cay",
+   "fr": "Big Sand Cay"
+  },
+  "wikidata": "Q15155393"
+ },
+ "TC/archipel:Turks/ile:Gibbs Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Gibbs Cay",
+   "fr": "Gibbs Cay"
+  },
+  "wikidata": "Q16508098"
+ },
+ "TC/archipel:Turks/ile:Grand Turk": {
+  "alias": [],
+  "libelles": {
+   "de": "Grand Turk",
+   "en": "Grand Turk",
+   "es": "Isla Gran Turca",
+   "fr": "Grand Turk",
+   "it": "Grand Turk",
+   "nl": "Grand Turk"
+  },
+  "wikidata": "Q1473924"
+ },
+ "TC/archipel:Turks/ile:Salt Cay": {
+  "alias": [
+   "Island Salt Cay"
+  ],
+  "libelles": {
+   "de": "Salt Cay",
+   "en": "Salt Cay",
+   "es": "Isla Salt Cay",
+   "fr": "Salt Cay",
+   "it": "Salt Cay",
+   "nl": "Salt Cay"
+  },
+  "wikidata": "Q426843"
+ },
+ "TT": {
+  "alias": [
+   "République de Trinité-et-Tobago",
+   "Trinidad-et-Tobago",
+   "République de Trinidad-et-Tobago",
+   "Republic of Trinidad and Tobago",
+   "Trinidad & Tobago"
+  ],
+  "libelles": {
+   "de": "Trinidad und Tobago",
+   "en": "Trinidad and Tobago",
+   "es": "Trinidad y Tobago",
+   "fr": "Trinité-et-Tobago",
+   "it": "Trinidad e Tobago",
+   "nl": "Trinidad en Tobago",
+   "pap": "Trinidad i Tobago"
+  },
+  "wikidata": "Q754"
+ },
+ "TT/ile:Chacachacare": {
+  "alias": [],
+  "libelles": {
+   "de": "Chacachacare",
+   "en": "Chacachacare",
+   "es": "Isla Chacachacare",
+   "fr": "Chacachacare",
+   "it": "Chacachacare",
+   "nl": "Chacachacare"
+  },
+  "wikidata": "Q77021"
+ },
+ "TT/ile:Gaspar Grande": {
+  "alias": [],
+  "libelles": {
+   "de": "Gaspar Grande",
+   "en": "Gaspar Grande",
+   "es": "Isla Gaspar Grande",
+   "fr": "Gaspar Grande"
+  },
+  "wikidata": "Q739745"
+ },
+ "TT/ile:Huevos Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Huevos",
+   "en": "Huevos",
+   "es": "Isla Huevos",
+   "it": "Huevos",
+   "nl": "Huevos"
+  },
+  "wikidata": "Q3392500"
+ },
+ "TT/ile:Little Tobago": {
+  "alias": [
+   "île des Oiseaux de Paradis",
+   "île Ingram",
+   "Bird of Paradise Island",
+   "Ingram's Island"
+  ],
+  "libelles": {
+   "en": "Little Tobago",
+   "es": "Pequeña Tobago",
+   "fr": "Petite Tobago",
+   "it": "Little Tobago",
+   "nl": "Little Tobago"
+  },
+  "wikidata": "Q2915498"
+ },
+ "TT/ile:Soldado Rock": {
+  "alias": [],
+  "libelles": {
+   "en": "Soldado Rock"
+  },
+  "wikidata": "Q15278431"
+ },
+ "TT/ile:Tobago": {
+  "alias": [
+   "Tabago",
+   "Nieuw-Walcheren",
+   "Tobago Island"
+  ],
+  "libelles": {
+   "de": "Tobago",
+   "en": "Tobago",
+   "es": "Tobago",
+   "fr": "Tobago",
+   "it": "Tobago",
+   "nl": "Tobago",
+   "pap": "Tobago"
+  },
+  "wikidata": "Q185111"
+ },
+ "UM": {
+  "alias": [
+   "US Minor Outlying Islands",
+   "U.S. Minor Outlying Islands"
+  ],
+  "libelles": {
+   "de": "Kleinere Amerikanische Überseeinseln",
+   "en": "United States Minor Outlying Islands",
+   "es": "Islas ultramarinas de Estados Unidos",
+   "fr": "îles mineures éloignées des États-Unis",
+   "it": "Isole minori esterne degli Stati Uniti d'America",
+   "nl": "Amerikaanse Kleinere Afgelegen Eilanden"
+  },
+  "wikidata": "Q16645"
+ },
+ "UM/ile:La Navasse": {
+  "alias": [
+   "Île de Navassa",
+   "La Navase",
+   "Île de la Navase",
+   "Île Navassa",
+   "Lanavaz",
+   "Lavash",
+   "Navaza",
+   "Navaza Island",
+   "Navase"
+  ],
+  "libelles": {
+   "de": "Navassa",
+   "en": "Navassa Island",
+   "es": "Isla de Navaza",
+   "fr": "île de la Navasse",
+   "it": "isola Navassa",
+   "nl": "Navassa"
+  },
+  "wikidata": "Q25359"
+ },
+ "US": {
+  "alias": [
+   "États-Unis d'Amérique",
+   "the States",
+   "the United States of America",
+   "US of America",
+   "the US",
+   "the US of A"
+  ],
+  "libelles": {
+   "de": "Vereinigte Staaten",
+   "en": "United States",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "it": "Stati Uniti",
+   "nl": "Verenigde Staten",
+   "pap": "Estadonan Uni di Merka"
+  },
+  "wikidata": "Q30"
+ },
+ "US/region:Floride/archipel:Florida Keys": {
+  "alias": [
+   "Cayes de Floride",
+   "Cayes",
+   "Keys (Floride)"
+  ],
+  "libelles": {
+   "de": "Florida Keys",
+   "en": "Florida Keys",
+   "es": "Cayos de la Florida",
+   "fr": "Keys",
+   "it": "Florida Keys",
+   "nl": "Florida Keys"
+  },
+  "wikidata": "Q537749"
+ },
+ "US/region:Floride/archipel:Florida Keys/ile:Bahia Honda Key": {
+  "alias": [],
+  "libelles": {
+   "de": "Bahia Honda Key",
+   "en": "Bahia Honda Key",
+   "es": "Cayo Bahía Honda",
+   "fr": "Bahia Honda Key",
+   "nl": "Bahia Honda Key"
+  },
+  "wikidata": "Q800240"
+ },
+ "US/region:Floride/archipel:Florida Keys/ile:Key West": {
+  "alias": [
+   "Keywest",
+   "Key West, Florida",
+   "Key West, FL"
+  ],
+  "libelles": {
+   "de": "Key West",
+   "en": "Key West",
+   "es": "Cayo Hueso",
+   "fr": "Key West",
+   "it": "Key West",
+   "nl": "Key West"
+  },
+  "wikidata": "Q485186"
+ },
+ "US/region:Floride/archipel:Florida Keys/ile:Marathon": {
+  "alias": [
+   "Marathon, Florida",
+   "Marathon, FL"
+  ],
+  "libelles": {
+   "de": "Marathon",
+   "en": "Marathon",
+   "es": "Marathon",
+   "fr": "Marathon",
+   "it": "Marathon",
+   "nl": "Marathon"
+  },
+  "wikidata": "Q988947"
+ },
+ "US/region:Floride/ile:Boca Chita Key": {
+  "alias": [],
+  "libelles": {
+   "en": "Boca Chita Key",
+   "es": "Cayo Boca Chita",
+   "fr": "Boca Chita Key",
+   "nl": "Boca Chita Key"
+  },
+  "wikidata": "Q2908230"
+ },
+ "US/region:Floride/ile:Elliott Key": {
+  "alias": [],
+  "libelles": {
+   "en": "Elliott Key",
+   "fr": "Elliott Key",
+   "nl": "Elliott Key"
+  },
+  "wikidata": "Q3051499"
+ },
+ "US/region:Floride/ile:Key Biscayne": {
+  "alias": [
+   "Key Biscayne, Florida",
+   "Key Biscayne, FL"
+  ],
+  "libelles": {
+   "de": "Key Biscayne",
+   "en": "Key Biscayne",
+   "es": "Key Biscayne",
+   "fr": "Key Biscayne",
+   "it": "Key Biscayne",
+   "nl": "Key Biscayne"
+  },
+  "wikidata": "Q1650594"
+ },
+ "US/region:Floride/ile:Miami Beach": {
+  "alias": [
+   "Miami Beach, Florida",
+   "Miami Beach, FL"
+  ],
+  "libelles": {
+   "de": "Miami Beach",
+   "en": "Miami Beach",
+   "es": "Miami Beach",
+   "fr": "Miami Beach",
+   "it": "Miami Beach",
+   "nl": "Miami Beach"
+  },
+  "wikidata": "Q201516"
+ },
+ "US/region:Floride/ile:Virginia Key": {
+  "alias": [],
+  "libelles": {
+   "de": "Virginia Key",
+   "en": "Virginia Key",
+   "es": "Virginia Key",
+   "fr": "Virginia Key",
+   "it": "Virginia Key",
+   "nl": "Virginia Key"
+  },
+  "wikidata": "Q3030402"
+ },
+ "US/region:Floride/ile:Watson Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Watson Island",
+   "es": "Isla Watson",
+   "fr": "Watson Island",
+   "it": "Watson Island",
+   "nl": "Watson Island"
+  },
+  "wikidata": "Q9009720"
+ },
+ "VC": {
+  "alias": [
+   "Saint-Vincent-et-Grenadines",
+   "St. Vincent and the Grenadines",
+   "Saint Vincent",
+   "St. Vincent"
+  ],
+  "libelles": {
+   "de": "St. Vincent und die Grenadinen",
+   "en": "Saint Vincent and the Grenadines",
+   "es": "San Vicente y las Granadinas",
+   "fr": "Saint-Vincent-et-les-Grenadines",
+   "it": "Saint Vincent e Grenadine",
+   "nl": "Saint Vincent en de Grenadines",
+   "pap": "Sint Vincent & the Grenadines"
+  },
+  "wikidata": "Q757"
+ },
+ "VC/archipel:Grenadines": {
+  "alias": [],
+  "libelles": {
+   "de": "Grenadinen",
+   "en": "Grenadines",
+   "es": "Granadinas",
+   "fr": "Grenadines",
+   "it": "Grenadine",
+   "nl": "Grenadines"
+  },
+  "wikidata": "Q503482"
+ },
+ "VC/archipel:Grenadines/ile:Bequia": {
+  "alias": [],
+  "libelles": {
+   "de": "Bequia",
+   "en": "Bequia",
+   "es": "Bequia",
+   "fr": "Bequia",
+   "it": "Bequia",
+   "nl": "Bequia"
+  },
+  "wikidata": "Q257857"
+ },
+ "VC/archipel:Grenadines/ile:Canouan": {
+  "alias": [],
+  "libelles": {
+   "de": "Canouan",
+   "en": "Canouan",
+   "es": "Canouan",
+   "fr": "Canouan",
+   "it": "Canouan",
+   "nl": "Canouan"
+  },
+  "wikidata": "Q647143"
+ },
+ "VC/archipel:Grenadines/ile:Mayreau": {
+  "alias": [],
+  "libelles": {
+   "de": "Mayreau",
+   "en": "Mayreau",
+   "es": "Mayreau",
+   "fr": "Mayreau",
+   "nl": "Mayreau"
+  },
+  "wikidata": "Q1914529"
+ },
+ "VC/archipel:Grenadines/ile:Mustique": {
+  "alias": [],
+  "libelles": {
+   "de": "Mustique",
+   "en": "Mustique",
+   "es": "Mustique",
+   "fr": "Moustique",
+   "it": "Mustique",
+   "nl": "Mustique"
+  },
+  "wikidata": "Q607357"
+ },
+ "VC/archipel:Tobago Cays": {
+  "alias": [],
+  "libelles": {
+   "de": "Tobago Cays",
+   "en": "Tobago Cays",
+   "es": "Cayos de Tobago",
+   "fr": "Tobago Cays",
+   "it": "Tobago Cays",
+   "nl": "Tobago Cays"
+  },
+  "wikidata": "Q2117248"
+ },
+ "VC/ile:Saint-Vincent": {
+  "alias": [
+   "Saint-Vincent-et-Grenadines",
+   "St. Vincent and the Grenadines",
+   "St. Vincent"
+  ],
+  "libelles": {
+   "de": "St. Vincent und die Grenadinen",
+   "en": "Saint Vincent and the Grenadines",
+   "es": "San Vicente y las Granadinas",
+   "fr": "Saint-Vincent-et-les-Grenadines",
+   "it": "Saint Vincent e Grenadine",
+   "nl": "Saint Vincent en de Grenadines",
+   "pap": "Sint Vincent & the Grenadines"
+  },
+  "wikidata": "Q757"
+ },
+ "VE": {
+  "alias": [
+   "République bolivarienne du Venezuela",
+   "Bolivarian Republic of Venezuela",
+   "BR Venezuela",
+   "Republic of Venezuela"
+  ],
+  "libelles": {
+   "de": "Venezuela",
+   "en": "Venezuela",
+   "es": "Venezuela",
+   "fr": "Venezuela",
+   "it": "Venezuela",
+   "nl": "Venezuela",
+   "pap": "Venezuela"
+  },
+  "wikidata": "Q717"
+ },
+ "VE/archipel:Islas Caracas": {
+  "alias": [],
+  "libelles": {
+   "en": "Caracas Islands",
+   "es": "Islas Caracas",
+   "nl": "Caracas Islands"
+  },
+  "wikidata": "Q5037564"
+ },
+ "VE/archipel:Islas Chimanas": {
+  "alias": [],
+  "libelles": {
+   "en": "Islas Chimanas",
+   "es": "Islas Chimanas",
+   "fr": "îles Chimanas",
+   "nl": "Islas Chimanas"
+  },
+  "wikidata": "Q6083803"
+ },
+ "VE/archipel:Las Aves": {
+  "alias": [],
+  "libelles": {
+   "de": "Las Aves",
+   "en": "Las Aves archipelago",
+   "es": "Archipiélago Las Aves",
+   "fr": "archipel de Las Aves",
+   "it": "Arcipelago di Las Aves",
+   "nl": "Las Aves archipelago",
+   "pap": "Islanan Las Aves"
+  },
+  "wikidata": "Q1806440"
+ },
+ "VE/archipel:Las Aves/ile:Aves de Barlovento": {
+  "alias": [],
+  "libelles": {
+   "en": "Aves de Barlovento"
+  },
+  "wikidata": "Q31873226"
+ },
+ "VE/archipel:Las Aves/ile:Aves de Sotavento": {
+  "alias": [],
+  "libelles": {
+   "en": "Aves de Sotavento"
+  },
+  "wikidata": "Q31873236"
+ },
+ "VE/archipel:Los Hermanos": {
+  "alias": [],
+  "libelles": {
+   "de": "Los Hermanos",
+   "en": "Los Hermanos Archipelago",
+   "es": "Islas Los Hermanos",
+   "fr": "archipel de Los Hermanos",
+   "it": "Los Hermanos",
+   "nl": "Los Hermanos Archipelago"
+  },
+  "wikidata": "Q1553413"
+ },
+ "VE/archipel:Los Monjes": {
+  "alias": [
+   "Islas Los Monjes"
+  ],
+  "libelles": {
+   "de": "Los Monjes",
+   "en": "Los Monjes Archipelago",
+   "es": "archipiélago Los Monjes",
+   "fr": "archipel de Los Monjes",
+   "it": "Arcipelago di Los Monjes",
+   "nl": "Los Monjes"
+  },
+  "wikidata": "Q1243835"
+ },
+ "VE/archipel:Los Roques": {
+  "alias": [],
+  "libelles": {
+   "de": "Los Roques",
+   "en": "Los Roques archipelago",
+   "es": "Archipiélago Los Roques",
+   "fr": "archipel de Los Roques",
+   "it": "Los Roques",
+   "nl": "Islas Los Roques"
+  },
+  "wikidata": "Q318678"
+ },
+ "VE/archipel:Los Roques/ile:Cayo de Agua": {
+  "alias": [],
+  "libelles": {
+   "en": "Cayo de Agua",
+   "es": "Cayo de Agua"
+  },
+  "wikidata": "Q5759312"
+ },
+ "VE/archipel:Los Roques/ile:Crasquí": {
+  "alias": [
+   "Craski"
+  ],
+  "libelles": {
+   "en": "Crasqui",
+   "es": "Crasquí"
+  },
+  "wikidata": "Q5790573"
+ },
+ "VE/archipel:Los Roques/ile:Francisquí": {
+  "alias": [],
+  "libelles": {
+   "en": "Francisquí de Abajo",
+   "es": "Francisquí de Abajo"
+  },
+  "wikidata": "Q140558892"
+ },
+ "VE/archipel:Los Roques/ile:Gran Roque": {
+  "alias": [],
+  "libelles": {
+   "en": "Gran Roque",
+   "es": "Gran Roque",
+   "fr": "Gran Roque",
+   "nl": "Gran Roque"
+  },
+  "wikidata": "Q3110081"
+ },
+ "VE/archipel:Los Testigos": {
+  "alias": [],
+  "libelles": {
+   "de": "Los Testigos",
+   "en": "Los Testigos Islands",
+   "es": "Archipiélago Los Testigos",
+   "fr": "archipel Los Testigos",
+   "it": "Los Testigos",
+   "nl": "Los Testigos Islands"
+  },
+  "wikidata": "Q1332426"
+ },
+ "VE/archipel:Los Tortuguillos": {
+  "alias": [],
+  "libelles": {
+   "en": "Los Tortuguillos Islands",
+   "es": "Islas Los Tortuguillos",
+   "fr": "Îles Los Tortuguillos"
+  },
+  "wikidata": "Q5922377"
+ },
+ "VE/ile:Isla La Blanquilla": {
+  "alias": [],
+  "libelles": {
+   "de": "La Blanquilla",
+   "en": "Blanquilla Island",
+   "es": "Isla La Blanquilla",
+   "fr": "île de la Blanquilla",
+   "it": "La Blanquilla",
+   "nl": "Blanquilla",
+   "pap": "La Blanquilla"
+  },
+  "wikidata": "Q1366578"
+ },
+ "VE/ile:Isla La Sola": {
+  "alias": [],
+  "libelles": {
+   "de": "La Sola",
+   "en": "La Sola Island",
+   "es": "Isla La Sola",
+   "fr": "Isla la Sola",
+   "it": "La Sola",
+   "nl": "La Sola Island"
+  },
+  "wikidata": "Q1799150"
+ },
+ "VE/ile:Isla de Aves": {
+  "alias": [
+   "Île Aves",
+   "Îles d'Aves",
+   "Îles Las Aves"
+  ],
+  "libelles": {
+   "de": "Aves",
+   "en": "Isla Aves",
+   "es": "Isla de Aves",
+   "fr": "Isla de Aves",
+   "it": "Aves",
+   "nl": "Isla Aves"
+  },
+  "wikidata": "Q790669"
+ },
+ "VE/ile:Isla de Patos": {
+  "alias": [],
+  "libelles": {
+   "de": "Isla de Patos",
+   "en": "Patos Island",
+   "es": "Isla de Patos",
+   "fr": "Isla de Patos",
+   "it": "Patos",
+   "nl": "Isla de Patos"
+  },
+  "wikidata": "Q959563"
+ },
+ "VE/ile:La Orchila": {
+  "alias": [],
+  "libelles": {
+   "de": "La Orchila",
+   "en": "La Orchila",
+   "es": "Isla La Orchila",
+   "fr": "La Orchila",
+   "it": "La Orchila",
+   "nl": "La Orchila"
+  },
+  "wikidata": "Q266329"
+ },
+ "VE/region:Nueva Esparta": {
+  "alias": [
+   "Etat de Nueva Esparta",
+   "Nueva Esparta State"
+  ],
+  "libelles": {
+   "de": "Nueva Esparta",
+   "en": "Nueva Esparta",
+   "es": "Nueva Esparta",
+   "fr": "Nueva Esparta",
+   "it": "Nueva Esparta",
+   "nl": "Nueva Esparta"
+  },
+  "wikidata": "Q204876"
+ },
+ "VE/region:Nueva Esparta/ile:Cubagua": {
+  "alias": [],
+  "libelles": {
+   "de": "Cubagua",
+   "en": "Cubagua",
+   "es": "Isla de Cubagua",
+   "fr": "Cubagua",
+   "it": "Cubagua",
+   "nl": "Cubagua"
+  },
+  "wikidata": "Q1142895"
+ },
+ "VE/region:Nueva Esparta/ile:Isla Margarita": {
+  "alias": [
+   "Margarita Island (Venezuela)",
+   "Isla de Margarita, Venezuela",
+   "Margarita, Nueva Esparta"
+  ],
+  "libelles": {
+   "de": "Isla Margarita",
+   "en": "Margarita Island",
+   "es": "Isla de Margarita",
+   "fr": "île Margarita",
+   "it": "Margarita",
+   "nl": "Isla Margarita",
+   "pap": "isla di Margarita"
+  },
+  "wikidata": "Q334738"
+ },
+ "VE/region:Sucre": {
+  "alias": [],
+  "libelles": {
+   "de": "Sucre",
+   "en": "Sucre",
+   "es": "Municipio Sucre",
+   "fr": "Sucre",
+   "nl": "Sucre"
+  },
+  "wikidata": "Q2674191"
+ },
+ "VG": {
+  "alias": [
+   "îles Vierges du Royaume-Uni",
+   "Virgin Islands of the United Kingdom",
+   "Virgin Islands, United Kingdom"
+  ],
+  "libelles": {
+   "de": "Britische Jungferninseln",
+   "en": "British Virgin Islands",
+   "es": "Islas Vírgenes Británicas",
+   "fr": "îles Vierges britanniques",
+   "it": "Isole Vergini Britanniche",
+   "nl": "Britse Maagdeneilanden",
+   "pap": "British Virgin Islands"
+  },
+  "wikidata": "Q25305"
+ },
+ "VG/ile:Anegada": {
+  "alias": [
+   "Drowned Island"
+  ],
+  "libelles": {
+   "de": "Anegada",
+   "en": "Anegada",
+   "es": "Anegada",
+   "fr": "Anegada",
+   "it": "Anegada",
+   "nl": "Anegada"
+  },
+  "wikidata": "Q519873"
+ },
+ "VG/ile:Beef Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Beef Island",
+   "en": "Beef Island",
+   "es": "Isla Beef",
+   "fr": "Beef Island",
+   "nl": "Beef Island"
+  },
+  "wikidata": "Q2893661"
+ },
+ "VG/ile:Cooper Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Cooper Island",
+   "en": "Cooper Island",
+   "es": "Isla Cooper",
+   "fr": "île de Cooper",
+   "nl": "Cooper Island"
+  },
+  "wikidata": "Q3133275"
+ },
+ "VG/ile:Eustatia Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Eustatia Island",
+   "es": "Isla de Eustatia",
+   "nl": "Eustatia Island"
+  },
+  "wikidata": "Q5414344"
+ },
+ "VG/ile:Fallen Jerusalem Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Fallen Jerusalem Island",
+   "es": "Isla Fallen Jerusalem",
+   "nl": "Fallen Jerusalem Island"
+  },
+  "wikidata": "Q5432249"
+ },
+ "VG/ile:Frenchman’s Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Frenchman’s Cay",
+   "en": "Frenchman's Cay",
+   "es": "Cayo Frenchman",
+   "nl": "Frenchman's Cay"
+  },
+  "wikidata": "Q5502699"
+ },
+ "VG/ile:Ginger Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Ginger Island",
+   "en": "Ginger Island",
+   "es": "Isla Ginger",
+   "nl": "Ginger Island"
+  },
+  "wikidata": "Q3326161"
+ },
+ "VG/ile:Great Camanoe": {
+  "alias": [],
+  "libelles": {
+   "de": "Great Camanoe",
+   "en": "Great Camanoe",
+   "es": "Gran Camanoe",
+   "nl": "Great Camanoe"
+  },
+  "wikidata": "Q3324815"
+ },
+ "VG/ile:Guana Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Guana Island",
+   "es": "Isla de Guana",
+   "fr": "Guana",
+   "it": "Guana",
+   "nl": "Guana Island"
+  },
+  "wikidata": "Q3112577"
+ },
+ "VG/ile:Jost Van Dyke": {
+  "alias": [],
+  "libelles": {
+   "de": "Jost Van Dyke",
+   "en": "Jost Van Dyke",
+   "es": "Jost Van Dyke",
+   "fr": "Jost Van Dyke",
+   "it": "Jost Van Dyke",
+   "nl": "Jost Van Dyke"
+  },
+  "wikidata": "Q1330151"
+ },
+ "VG/ile:Little Jost Van Dyke": {
+  "alias": [
+   "Little Jost Van Dyke Island"
+  ],
+  "libelles": {
+   "en": "Little Jost Van Dyke",
+   "es": "Pequeña Jost Van Dyke"
+  },
+  "wikidata": "Q6650556"
+ },
+ "VG/ile:Marina Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Marina Cay",
+   "en": "Marina Cay",
+   "es": "Cayo Marina",
+   "nl": "Marina Cay"
+  },
+  "wikidata": "Q6763796"
+ },
+ "VG/ile:Necker Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Necker Island",
+   "en": "Necker Island",
+   "es": "Isla Necker",
+   "fr": "Necker Island",
+   "it": "isola Necker",
+   "nl": "Necker Island"
+  },
+  "wikidata": "Q747129"
+ },
+ "VG/ile:Norman Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Norman Island",
+   "en": "Norman Island",
+   "es": "Isla de Norman",
+   "nl": "Norman Island"
+  },
+  "wikidata": "Q1551288"
+ },
+ "VG/ile:Pelican Island": {
+  "alias": [
+   "Witch Island"
+  ],
+  "libelles": {
+   "en": "Pelican Island",
+   "es": "Isla Pelican",
+   "nl": "Pelican Island"
+  },
+  "wikidata": "Q7161393"
+ },
+ "VG/ile:Peter Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Peter Island",
+   "es": "Isla de Peter",
+   "fr": "Peter Island",
+   "nl": "Peter Island"
+  },
+  "wikidata": "Q368672"
+ },
+ "VG/ile:Prickly Pear Island": {
+  "alias": [],
+  "libelles": {
+   "en": "Prickly Pear",
+   "es": "Isla Prickly Pear",
+   "nl": "Prickly Pear"
+  },
+  "wikidata": "Q7242699"
+ },
+ "VG/ile:Saba Rock": {
+  "alias": [],
+  "libelles": {
+   "en": "Saba Rock",
+   "es": "Roca Saba",
+   "nl": "Saba Rock"
+  },
+  "wikidata": "Q7395790"
+ },
+ "VG/ile:Salt Island": {
+  "alias": [
+   "Salt Island, British Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Salt Island",
+   "en": "Salt Island",
+   "es": "Isla Salt",
+   "nl": "Salt Island"
+  },
+  "wikidata": "Q1637613"
+ },
+ "VG/ile:Sandy Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Sandy Cay",
+   "es": "Cayo Sandy"
+  },
+  "wikidata": "Q7417196"
+ },
+ "VG/ile:Sandy Spit": {
+  "alias": [],
+  "libelles": {
+   "en": "Sandy Spit",
+   "es": "Sandy Spit",
+   "fr": "Sandy Spit",
+   "nl": "Sandy Spit"
+  },
+  "wikidata": "Q3472113"
+ },
+ "VG/ile:Scrub Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Scrub Island",
+   "en": "Scrub Island",
+   "es": "Isla Scrub",
+   "fr": "Scrub Island",
+   "it": "Scrub Island",
+   "nl": "Scrub Island"
+  },
+  "wikidata": "Q841472"
+ },
+ "VG/ile:The Indians": {
+  "alias": [],
+  "libelles": {
+   "en": "The Indians",
+   "es": "The Indians",
+   "fr": "The Indians",
+   "nl": "The Indians"
+  },
+  "wikidata": "Q3521377"
+ },
+ "VG/ile:Tortola": {
+  "alias": [
+   "Tortola BVI",
+   "Tortola, British Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Tortola",
+   "en": "Tortola",
+   "es": "Tórtola",
+   "fr": "Tortola",
+   "it": "Tortola",
+   "nl": "Tortola",
+   "pap": "Tortola"
+  },
+  "wikidata": "Q827604"
+ },
+ "VG/ile:Virgin Gorda": {
+  "alias": [],
+  "libelles": {
+   "de": "Virgin Gorda",
+   "en": "Virgin Gorda",
+   "es": "Virgen Gorda",
+   "fr": "Virgin Gorda",
+   "it": "Virgin Gorda",
+   "nl": "Virgin Gorda"
+  },
+  "wikidata": "Q1139293"
+ },
+ "VI": {
+  "alias": [
+   "îles Vierges des É-U",
+   "Virgin Islands of the United States",
+   "US Virgin Islands",
+   "American Virgin Islands",
+   "the United States Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Amerikanische Jungferninseln",
+   "en": "United States Virgin Islands",
+   "es": "Islas Vírgenes de los Estados Unidos",
+   "fr": "îles Vierges des États-Unis",
+   "it": "Isole Vergini degli Stati Uniti",
+   "nl": "Amerikaanse Maagdeneilanden",
+   "pap": "U.S. Virgin Islands"
+  },
+  "wikidata": "Q11703"
+ },
+ "VI/ile:Hassel Island": {
+  "alias": [
+   "Hassell Island",
+   "Hassel Island, U.S. Virgin Islands",
+   "Hassel Island, United States Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Hassel",
+   "en": "Hassel Island",
+   "es": "Isla Hassel",
+   "fr": "Hassel Island",
+   "nl": "Hassel Island"
+  },
+  "wikidata": "Q3128196"
+ },
+ "VI/ile:St Croix": {
+  "alias": [
+   "Saint Croix, U.S. Virgin Islands",
+   "Saint Croix, US Virgin Islands",
+   "St Croix, U.S. Virgin Islands",
+   "St Croix, United States Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Saint Croix",
+   "en": "Saint Croix",
+   "es": "Saint Croix",
+   "fr": "Sainte-Croix",
+   "it": "Saint Croix",
+   "nl": "Saint Croix",
+   "pap": "Sint Croix"
+  },
+  "wikidata": "Q642481"
+ },
+ "VI/ile:St John": {
+  "alias": [
+   "Saint John, United States Virgin Islands",
+   "Saint John, U.S. Virgin Islands",
+   "Saint John, US Virgin Islands",
+   "St John, U.S. Virgin Islands",
+   "St John, US Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Saint John",
+   "en": "Saint John",
+   "es": "Saint John",
+   "fr": "Saint John",
+   "it": "Saint John",
+   "nl": "Saint John",
+   "pap": "Sint John"
+  },
+  "wikidata": "Q849441"
+ },
+ "VI/ile:St Thomas": {
+  "alias": [
+   "Saint Thomas, U.S. Virgin Islands",
+   "St. Thomas, U.S. Virgin Islands",
+   "St. Thomas, US Virgin Islands",
+   "Saint Thomas, United States Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Saint Thomas",
+   "en": "Saint Thomas",
+   "es": "Saint Thomas",
+   "fr": "Saint Thomas",
+   "it": "Saint Thomas",
+   "nl": "Saint Thomas",
+   "pap": "Sint Thomas"
+  },
+  "wikidata": "Q463937"
+ },
+ "VI/ile:Water Island": {
+  "alias": [
+   "Water Island, U.S. Virgin Islands",
+   "Water Island, USVI",
+   "Water Island, United States Virgin Islands"
+  ],
+  "libelles": {
+   "de": "Water Island",
+   "en": "Water Island",
+   "es": "Water Island",
+   "fr": "Water Island",
+   "it": "Water Island",
+   "nl": "Water Island"
+  },
+  "wikidata": "Q679803"
+ }
+}

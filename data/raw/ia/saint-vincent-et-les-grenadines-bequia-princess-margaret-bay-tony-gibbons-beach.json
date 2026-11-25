@@ -1,0 +1,566 @@
+{
+ "empreinte": "4f278e3568a6e424f5d1c6a8d3b53f169f516d2e",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Princess Margaret Bay",
+  "zone": "Saint-Vincent-et-les-Grenadines · Bequia",
+  "position_wgs84": "13.0017, -61.2420",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_laverie": "Sur place (Laverie)"
+  },
+  "guide": [
+   "Princess Margaret Bay / Tony Gibbons Beach",
+   "Type de mouillage, fonds et prix : Ancre dans le sable, hors nage et chenaux d’annexes. Le guide local demande aux yachts de rester à au moins 200 yards de la plage ; vérifier la consigne matérialisée sur place. Peut rouler hors alizé établi.",
+   "Services, accès et excursions : Ponton annexe près de Jack’s Beach Bar, taxi nautique ou sentier depuis le bourg. Plage et restaurants, pas de plein ou de levage à l’anse."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.noforeignland.com/?p=7503",
+    "justification": "Baie décrite comme large et sableuse, où plusieurs bateaux peuvent mouiller sans se gêner."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "4–6",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/vc/areas/grenadines",
+    "justification": "Zones sableuses de bonne tenue signalées entre 4 et 6 m de profondeur."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible en mer des Caraïbes ; courant local négligeable au mouillage."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/vc/areas/grenadines",
+    "justification": "Un guide signale des rafales et des conditions variables ; surveiller l'ancre et les profondeurs."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E;NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houle de secteur est à nord-est, transmise par l'alizé ; le guide note un roulis hors alizé établi."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique) ; houle de l'est hors alizé",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique de juin à novembre dans les Antilles ; roulis signalé quand l'alizé n'est pas établi."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte sur le large, sans trou à cyclone connu ; à quitter en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Consigne de rester au large de la plage pour protéger les baigneurs ; mouillage sinon permis."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Rester à 200 yards (≈180 m) de la plage ; consigne du guide local à vérifier sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Consigne de 200 yards reprise du guide local ; elle n'a pas été confirmée par une source officielle."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de douane sur cette anse ; les formalités se font au port d'entrée de Bequia."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Port Elizabeth (Admiralty Bay), Bequia",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port Elizabeth, sur Admiralty Bay, est le port d'entrée et de formalités de Bequia."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Environ 180 m de la plage ; trajet court mais exposé au clapot selon le vent."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse sableuse avec accès à la plage en annexe, débarquement possible les pieds dans l'eau."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage libre à Bequia, sans droit connu ; tarif non vérifié à une date récente."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Devise officielle de Saint-Vincent-et-les-Grenadines."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage libre, aucun droit connu (tarif non daté)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun droit de mouillage connu ; à confirmer, la date de vérification n'est pas connue."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/",
+    "justification": "Noonsite, guide de navigation, signale des soucis de sécurité au mouillage de Princess Margaret."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Noonsite signale des soucis de sécurité ; ne rien laisser dans l'annexe",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/",
+    "justification": "Noonsite signale des problèmes de sécurité à Princess Margaret ; vigilance recommandée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie décrite comme généralement calme et sûre pour la baignade, avec des rafales ponctuelles."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Baie généralement calme ; rafales ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie généralement calme ; rafales possibles selon la saison et le vent."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/",
+    "justification": "Noonsite décrit Princess Margaret Beach comme un mouillage populaire et fréquenté."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison (déc.–avril) et week-ends",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fréquentation accrue en haute saison hivernale et le week-end, déduite des usages des Grenadines."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rochers signalés entre Princess Margaret et Lower Beach ; mieux vaut approcher de jour."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau de fond sableux généralement claire dans cette partie de Bequia ; non mesurée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses possibles à certaines saisons sur la côte sous le vent ; à confirmer."
+   }
+  ],
+  "remarque": "Champs laissés vides faute de source fiable : bouees, tirant_max, longueur_max, abri_de, fonds_marins, paysage, et les services « svc_* » (non vérifiés sur place ou sur les pages lues). Plusieurs propositions reposent sur la connaissance générale (confiance faible ou moyenne) : à relire avant publication. La consigne des 200 yards et l'absence de bouées de mouillage restent à confirmer sur place ; les sources lues ne se prononcent pas sur les bouées de Princess Margaret. Les pages Noonsite et noforeignland utilisées sont des résumés de guides, pas des sources officielles. Mon recherche a porté sur 4 requêtes et 1 page lue, dans la limite fixée ; en l'absence d'une page de capitainerie, rien n'a été trouvé sur les arrêtés.",
+  "_tours": 6,
+  "_cout_usd": 0.044632950000000005
+ }
+}

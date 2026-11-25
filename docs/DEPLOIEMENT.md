@@ -4,6 +4,9 @@ Une seule fois, par le fondateur :
 1. Créer un compte gratuit sur https://dash.cloudflare.com/sign-up.
 2. `npx wrangler@4.20.0 login` : une page Cloudflare s'ouvre, cliquer « Allow ».
 3. `npx wrangler@4.20.0 pages project create nootic --production-branch main`
+4. Recherches sans résultat (D035) : `npx wrangler@4.20.0 kv namespace create RECHERCHES`, puis dans le tableau de bord
+   Cloudflare (Workers & Pages → nootic → Settings → Bindings) lier cet espace KV sous le nom `RECHERCHES`.
+   Lecture : `npx wrangler@4.20.0 kv key list --namespace-id <id>` (clé « langue:texte », métadonnée `n` = nombre de recherches).
 
 À chaque mise à jour :
 ```
@@ -12,6 +15,7 @@ python3 etl/frequentation_ais.py --aisstream   # navires AIS du jour, 30 min d'�
 python3 site/build.py
 npx wrangler@4.20.0 pages deploy dist --project-name nootic --branch main
 ```
+Lancer le déploiement depuis la racine du dépôt : le dossier `functions/` (compte des recherches sans résultat) part avec `dist/`.
 Le site répond sur https://nootic.pages.dev (ou le nom proposé par Cloudflare si « nootic » est pris).
 Hors moteurs de recherche tant que `NOOTIC_URL` n'est pas réglé sur le vrai domaine (voir `_headers`).
 

@@ -136,7 +136,7 @@ répartis. Une décimale.
 
 Conditions et garde-fous, appliqués dans cet ordre :
 1. **Statut interdit** → pas de score, « Mouillage interdit » à la place.
-2. **Pas assez de données** : moins de deux critères de Sécurité notés, ou moins de 40 % des poids connus → « Pas encore de note ».
+2. **Pas assez de données** : moins de deux critères de Sécurité notés, ou moins de 25 % des poids connus (40 % jusqu'au 25/11) → « Pas encore de note ».
 3. **Plafonds de sécurité** (« un beau lieu où l'on dérape n'est pas un bon mouillage ») :
    Tenue ≤ 2 ou Houle ≤ 1 → score plafonné à 5 ; Sûreté = 0 → plafonné à 4 ; Approche ≤ 1 → plafonné à 6.
 4. **Confiance** : part des poids connus ≥ 75 % élevée, ≥ 50 % moyenne, sinon « note estimée ».

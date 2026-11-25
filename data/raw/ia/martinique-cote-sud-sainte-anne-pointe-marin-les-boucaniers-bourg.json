@@ -1,0 +1,494 @@
+{
+ "empreinte": "806ae0c6fdd2eb697e0da32d18fe6834020d2cf8",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Sainte-Anne",
+  "zone": "Martinique · Côte sud",
+  "position_wgs84": "14.4354, -60.8893",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "E (Houle venant de)",
+   "fond": "sable ; herbier ; roche (Nature du fond)",
+   "profondeur": "3–8 (Profondeur (m, ex. 3–8))",
+   "affluence": "Souvent plein (Affluence)",
+   "statut_detail": "Une ZMEL Marin–Sainte-Anne a reçu une autorisation environnementale en juin 2026 : ce n’est pas une preuve que de nouvelles bouées sont en service devant Sainte-Anne (Détail du statut (texte court))",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_eau_bidons": "Sur place (Eau en bidons)"
+  },
+  "guide": [
+   "Sainte-Anne, Pointe Marin / Les Boucaniers / bourg",
+   "Amarrage, fond et vigilance : Ancre sur sable nu là où le plan le permet ; mouillage fréquenté, surveiller évitage, baignade et accès des navires. Une ZMEL Marin–Sainte-Anne a reçu une autorisation environnementale en juin 2026 : ce n’est pas une preuve que de nouvelles bouées sont en service devant Sainte-Anne. Pas de service d’eau ou carburant au mouillage vérifié ; pleins au Marin. Récifs et hauts-fonds à l’approche : suivre impérativement le balisage et les cartes détaillées. Fonds de 3 à 8 m sur sable et herbiers. Bon abri des alizés d’est/nord-est derrière barrières et pointes, mais rafales possibles depuis les mornes ; vigilance par forte houle d’est/sud-est. Respecter les périmètres de protection des herbiers et les chenaux d’annexes/planches. Marin à environ 2-3 milles pour carburant, eau et formalités.",
+   "À terre / voiture / activité : Annexe : ponton face à l’église signalé, respecter les usages locaux. Épiceries, restaurants, laverie, loueurs à Sainte-Anne. Balade au Calvaire ou départ vers les Salines. Marché, boulangeries, glaciers, pharmacie au bourg."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Très vaste mouillage forain ; plusieurs centaines de bateaux en haute saison selon des guides consultés."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage très faible en Martinique ; aucun courant notable signalé au mouillage de Sainte-Anne."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "L'article dit que les mouillages de Sainte-Anne sont protégés des alizés ; le dossier précise l'abri d'est/nord-est."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique juin–novembre ; fortes houles d'est/sud-est à surveiller",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique officielle juin–novembre dans les Antilles françaises ; houles d'est/sud-est signalées dans le dossier."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone reconnu devant Sainte-Anne dans mes recherches ; mouillage forain à quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de capitainerie à Sainte-Anne ; formalités effectuées au Marin (VHF 9), selon les guides consultés."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Le Marin (marina, VHF 9), à environ 2–3 milles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier et les guides placent les formalités et le carburant au Marin, à 2–3 milles."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Mouillage forain gratuit à ce jour selon des guides ; un tarif pourrait venir avec une future zone organisée."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Martinique : département français, monnaie l'euro."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage forain gratuit ; une future zone organisée pourrait être payante",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Gratuité actuelle signalée par des guides ; le projet de zone organisée peut introduire un tarif."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/martinique/le-marin/view/docking",
+    "justification": "Un guide signale des vols au niveau du ponton d'annexe de Sainte-Anne ; page non relue, extrait de recherche seulement."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols d'annexe et d'ancre signalés près du ponton de l'église",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/martinique/le-marin/view/docking",
+    "justification": "Vols d'ancre et de chaîne mentionnés près de la zone d'annexes de Sainte-Anne ; à vérifier sur la page source."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "L'article décrit une eau cristalline autour de Sainte-Anne et Pointe Marin ; qualité au mouillage non mesurée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison sur la côte sud ; pas de nuisance permanente signalée."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "La plage de Pointe Marin s'étend sur plus d'un kilomètre, bordée de cocotiers et de végétation tropicale."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Fonds de sable et herbiers au mouillage ; intérêt plus marqué près des îlets, en réserve naturelle."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "Plage bordée de cocotiers et de raisiniers, cadre décrit comme idyllique par l'article."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Décembre à avril, surtout vacances de Noël et de Pâques",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison touristique caribéenne de décembre à avril ; pointes lors des vacances de fin d'année et de Pâques."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Glaciers signalés au bourg de Sainte-Anne dans le dossier guide."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Restaurants et snacks au bourg et sur la plage, cités dans le dossier guide."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de service d'eau au mouillage vérifié ; pleins d'eau au Marin, à 2–3 milles."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de carburant au mouillage ; pleins au Marin, à 2–3 milles, donc hors rayon de 1 à 3 km."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas d'essence au mouillage ; pleins au Marin, à 2–3 milles selon le dossier guide."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Loueurs de voitures signalés à Sainte-Anne dans le dossier guide."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'aéroport Aimé-Césaire, au Lamentin, est à plus de 40 km de Sainte-Anne, bien au-delà de 3 km."
+   }
+  ],
+  "remarque": "Pages lues : seulement bateaux.com (contenu exploitable). Navily, Noonsite et Figaro Nautisme ont renvoyé 403 et n'ont pas pu être relues ; les informations qui s'appuient uniquement sur les extraits de recherche (vols d'annexe, gratuité, formalités au Marin, « plus de 400 bateaux ») sont notées en confiance moyenne ou faible. Laissés absents faute de source fiable : bouees (le statut des bouées de la ZMEL n'est pas confirmé par le dossier), tirant_max, longueur_max, trajet_annexe, debarque_mouille, calme, calme_note, et la plupart des services (médecin, mécanique, shipchandler, travel-lift, cale, carénage, douches, gaz, taxi, distributeur, poubelles, eaux noires). Aucun champ « connu » ou « guide » n'a été contredit ; la ZMEL et les bouées n'ont pas été renseignées au-delà de ce que le dossier dit déjà.",
+  "_tours": 9,
+  "_cout_usd": 0.04873745
+ }
+}

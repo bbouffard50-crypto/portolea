@@ -1,0 +1,489 @@
+{
+ "empreinte": "6810cff8e5bce91a4b57d82cffa202b559b3a61d",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse du Colombier",
+  "zone": "Saint-Barthélemy · Saint-Barthélemy",
+  "position_wgs84": "17.9241, -62.8700",
+  "connu": {
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Bouées de réserve selon zonage (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "paysage": "Agréable (Paysage)"
+  },
+  "guide": [
+   "Colombier / Pointe à Colombier et île Petit Jean",
+   "Amarrage, fond et prix : Bouées de réserve selon zonage ; ancre uniquement si le secteur officiel et le gestionnaire l’autorisent. Sable et herbiers de tortues, houle de secteur ouest ou nord à surveiller. Anse de Colombier : fonds 4–10 m sable et herbiers, vérifier la tenue ; bon abri par vent d’est à sud-est, inconfortable si la houle tourne au nord.",
+   "Services et déplacements : Aucun plein, course ni chantier ; plage et sentier. Petit Jean n’est pas un poste de nuit vérifié. Plage sauvage, sentier de randonnée ; pas d’eau ni de carburant."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "30 bouées connectées posées par l’ATE en sept. 2025 ; limite 25 m et 96 h consécutives",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.journaldesaintbarth.com/en/actualites/environnement/environnement-des-hydrophones-a-lecoute-de-la-faune-des-recifs-202509251724.html",
+    "justification": "Journal de Saint-Barth : 30 bouées lancées dans la baie en sept. 2025 ; Navily en indique 20 (ancien). Durée 96 h selon la brochure ATE."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "25",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.agencedelenvironnement.fr/upload/Newsletter-ATE-n-18-janvier-2024-68547160605cf.pdf",
+    "justification": "Newsletter ATE de janv. 2024 : taille maximale de 25 m sur bouée comme à l’ancre, et moins de 20 tonnes."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Antilles et courant peu sensible dans cette anse ; aucune source ne signale de courant gênant."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Dossier du guide : bon abri par vent d’est à sud-est."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N; NO; O",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Dossier du guide : houle de secteur ouest ou nord à surveiller, inconfortable si elle tourne au nord."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; houle de nord ou d’ouest à surveiller",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique des Antilles du 1er juin au 30 novembre ; houle de nord ou d’ouest signalée dans le dossier."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone signalé dans les sources ; prudence, à quitter en cas d’alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Formalités d’entrée et de sortie faites à Gustavia, pas au mouillage du Colombier."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Gustavia (douane et capitainerie), sur la côte sud de l’île",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Gustavia est le port d’entrée de Saint-Barthélemy, où se trouvent la douane et la capitainerie."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage dans une petite anse avec une plage proche ; trajet en annexe probablement inférieur à 200 m."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Petite plage de sable accessible à pied depuis le mouillage, selon les descriptions de l’anse."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
+    "justification": "Bateaux.com : l’anse est un mouillage tranquille dont la quiétude contraste avec Gustavia."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
+    "justification": "Bateaux.com : anse propice à la baignade et au snorkeling, fonds marins riches et variés ; clarté non chiffrée."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucune possibilité de course sur place."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : pas d’eau au mouillage."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : pas d’eau au mouillage, ni en bidons."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun plein de carburant au mouillage."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun plein de carburant au mouillage."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun chantier sur place."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun chantier sur place."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun chantier sur place."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun chantier sur place."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Dossier du guide : aucun chantier sur place."
+   }
+  ],
+  "remarque": "Cinq recherches et trois pages lues (une page Navily en 403, un dépliant ATE en PDF illisible par l’outil ; l’essentiel vient des extraits de recherche). Sources en désaccord : Navily indique 20 bouées, le Journal de Saint-Barth 30 ; Yachtway indique l’ancrage possible, ce qui contredit la brochure ATE (mouillage sur bouées seulement dans les baies de Colombier et Fourchue) : je n’ai donc pas proposé de valeur pour « ancre ». Non renseignés faute de source : capacité, tirant d’eau, vent irrégulier, approche, sûreté, affluence, nuisances, prix (un « gratuit jusqu’à 4 jours » apparaît dans un extrait de guide non vérifié), et les services restants (eau, carburant, etc. non couverts). Les champs « manquants » sont passés en revue et leur valeur n’est pas inventée.",
+  "_tours": 9,
+  "_cout_usd": 0.06769161
+ }
+}

@@ -1,0 +1,567 @@
+{
+ "empreinte": "813a0c9e0a5b602cfe2416c470f714d13bfd33dc",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Le Carbet",
+  "zone": "Martinique · Nord Caraïbe",
+  "position_wgs84": "14.7122, -61.1834",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "statut_detail": "Deux secteurs du projet de ZMEL (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "activites": "excursions (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "svc_glace": "Sur place (Glace)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_distributeur": "Sur place (Distributeur)"
+  },
+  "guide": [
+   "Le Carbet : Grande Anse et Le Coin",
+   "Amarrage, fond et vigilance : Rade sur sable signalé ; ancre si autorisée et seulement par mer calme. Deux secteurs du projet de ZMEL ; pas de bouées visiteurs en service ni de grille confirmées. Eau et glace signalées chez un restaurateur par Ti’Ponton, pas un point d’eau portuaire garanti.",
+   "À terre / voiture / activité : Restaurants de plage et sorties en mer ; voiture à organiser par le bourg ou Saint-Pierre."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rade ouverte et large, sur sable ; aucun nombre de mouillages confirmé, c'est une estimation à partir de la géographie."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Antilles françaises ont une marée de faible amplitude, généralement négligeable pour le mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest de la Martinique, sous le vent des alizés de E et NE, abritée par le relief de l'île."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N;NO",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.martinique.org/en/things-to-do/nature-environment/anse-du-carbet",
+    "justification": "Un site touristique indique que la plage est fortement touchée par la houle lors de coups de vent du nord ou nord-ouest."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Relief volcanique de la Montagne Pelée proche : rafales et effets de sous le vent plausibles au mouillage."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Cyclonique juin à novembre ; coups de vent N-NO rares",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle de juin à novembre ; les coups de vent du N-NO sont peu fréquents selon un site touristique."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rade ouverte sur sable, sans trou à cyclone connu ; à quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le Carbet ne semble pas être un port d'entrée ; les formalités se font dans un port plus important."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fort-de-France, environ 25 km par la côte",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fort-de-France est le port d'entrée principal de la Martinique, au sud du Carbet."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable accessible à l'annexe, sous réserve de la houle du moment."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de redevance connue pour l'ancrage libre sur la rade ; les bouées visiteurs ne sont pas en service selon le guide."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La Martinique utilise l'euro ; sans objet si le mouillage est gratuit."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Ancrage libre, pas de tarif connu sur la rade",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de tarif connu pour l'ancrage libre ; le statut futur de la ZMEL pourrait changer cela."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'incident relevé dans mes sources ; vigilance habituelle en rade ouverte et pour l'annexe."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.martinique.org/en/things-to-do/nature-environment/anse-du-carbet",
+    "justification": "Un site touristique décrit l'eau généralement calme ; la houle forte reste liée aux coups de vent du nord-ouest."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Eau généralement calme ; houle forte par coups de vent N-NO",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.martinique.org/en/things-to-do/nature-environment/anse-du-carbet",
+    "justification": "Un site touristique décrit une eau calme la plupart du temps, avec une houle forte rare par coups de vent du N-NO."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La rivière du Carbet et les ruissellements après pluie peuvent troubler l'eau de la rade."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison sur la côte nord-ouest de la Martinique."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.martinique.org/en/things-to-do/nature-environment/anse-du-carbet",
+    "justification": "Un site touristique met en avant la vue sur la montagne Pelée depuis la plage."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage et restaurants fréquentés le week-end ; peu de bateaux au mouillage, estimation."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à une trentaine de kilomètres du Carbet."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le CHU et les urgences principales sont à Fort-de-France, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le bourg du Carbet, à quelques kilomètres, dispose de médecins en cabinet."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le bourg du Carbet compte des boulangeries à quelques centaines de mètres ou kilomètres de la rade."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les liaisons par ferry partent de Fort-de-France, pas du Carbet."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni de travel-lift connu au Carbet ; ils se trouvent plus au sud de l'île."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de quai ni de point d'eau portuaire ; l'eau n'est signalée que chez un restaurateur (guide)."
+   }
+  ],
+  "remarque": "Peu de données web propres à Le Carbet : les recherches n'ont donné ni profondeur, ni tenue de fond, ni nombre de bouées. Les arrêtés RAA 2022-329 et 2024-062 (ZMEL, autorisation des Voiles du Carbet) ont été repérés dans les résultats mais pas lus : la page RAA 2024-062 renvoie une 404 et le PDF de l'OFB une erreur. Champs laissés vides faute de source fiable : bouees, profondeur, tirant_max, longueur_max, trajet_annexe, approche, fonds_marins, sûreté (note), affluence_periode, et les services non cités (marché, eau en bidons, poubelles, tri, huiles, eaux noires, mécanique, voilerie, électricité, gréement, shipchandler, grue, cale, carénage, douches, laverie, gaz, location de voiture, taxi). Les propositions « connaissance » (capacité, marée, abris, clearance, services de proximité) sont à vérifier localement avant publication.",
+  "_tours": 7,
+  "_cout_usd": 0.04551362
+ }
+}

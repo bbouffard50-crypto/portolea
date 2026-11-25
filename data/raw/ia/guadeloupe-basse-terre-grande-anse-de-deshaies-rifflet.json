@@ -1,0 +1,545 @@
+{
+ "empreinte": "1708361de1ddd0dbe99c434d84c5669341b83560",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Grande Anse de Deshaies",
+  "zone": "Guadeloupe · Basse-Terre",
+  "position_wgs84": "16.3062, -61.7939",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "fond": "sable ; roche (Nature du fond)",
+   "profondeur": "6 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "plongée ; culture et patrimoine ; randonnée (Activités)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_cale": "Sur place (Cale de halage)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_distributeur": "Sur place (Distributeur)"
+  },
+  "guide": [
+   "Grande Anse de Deshaies / Rifflet",
+   "Type, fonds, prix et approche : Ancre sous réserve par bonnes conditions ; sable et roches vers 6 m rapportés, ressac à la plage. Ne pas décider de la nuit ou de l’annexe à partir du seul vent prévu.",
+   "Eau, carburant, technique et vie à terre : Restauration de plage et promenade ; courses, voiture et services de bord via Deshaies."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "32 bouées payantes dont 4 pros ; 20 à 25 €/nuit selon longueur ; séjour 1 mois max si place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Boatcible (2026) reprend un article Figaro Nautisme 2025 : 32 bouées payantes, tarifs 20-25 €. Navily indique environ 30 bouées (extrait de recherche)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Plus de 30 bouées payantes plus une zone d'ancrage délimitée : nettement plus qu'une dizaine de bateaux."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "15",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/anse-deshaies/13136",
+    "justification": "Fiche Navily (extrait de recherche, page non lue) : bouée visiteur de 15 m maximum, saisonnière."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée très faible aux Antilles, courant négligeable au mouillage de Deshaies."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;SE;S",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Falaises hautes qui protègent des alizés (E-NE) ; secteurs abrités déduits de la configuration, à vérifier."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N;NE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "La baie reste ouverte au nord, ce qui peut lever une houle inconfortable selon l'article Figaro repris par Boatcible."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=53851",
+    "justification": "Relief élevé autour de la baie qui peut canaliser des rafales descendantes (résumé de recherche Noonsite, page non lue)."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; la baie n'offre aucun abri contre un ouragan",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "L'article indique que la baie ne protège pas d'un ouragan ; la période cyclonique est la saison habituelle des Antilles."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Pas de trou à cyclone signalé ; l'article précise que la baie ne protège pas d'un ouragan, donc quitter en alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Mouillage sur sable et zone d'ancrage délimitée pour les plaisanciers, bouées payantes ; pas d'interdiction signalée."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Mouillage libre hors bouées ; vitesse limitée à 5 nds à moins de 300 m de la côte",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Consigne de vitesse à 5 nœuds près de la côte et ancrage sur sable sans herbiers ni patates de corail, selon l'article."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Les formalités d'entrée et sortie se font au Pélican, à Deshaies, et non au mouillage de Grande Anse."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Deshaies : formalités au Pélican",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "L'article indique que la clearance se fait au Pélican ; port d'entrée le plus proche."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "long",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=53851",
+    "justification": "Le guide signale du ressac à la plage ; trajet en annexe probablement exposé au clapot (déduction)."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Ressac signalé à la plage : débarquement à pied dans l'eau peu probable, déduction non vérifiée."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "20",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Bouée payante à partir de 20 € la nuit selon la longueur ; tarif 2025 repris par Boatcible, à confirmer."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Tarifs de bouées exprimés en euros dans l'article."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouée 20 à 25 € selon longueur (tarif 2025) ; eau 4,50 €/m³ ; électricité 1,50 €/kWh",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Tarifs repris de l'article Figaro 2025 via Boatcible ; une date récente est à vérifier auprès de la capitainerie."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
+    "justification": "Casiers de pêche sur l'approche et consigne de prudence du guide : approche de jour recommandée, de nuit déconseillée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=53851",
+    "justification": "Bateaux locaux occupant la plupart des bouées (résumé de recherche Noonsite, page non lue)."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-08-26/80682-guadeloupe-deshaies-mouillage-incontournable-sur-la-route-du-nord",
+    "justification": "Article Figaro présentant le mouillage comme incontournable sur la route du Nord ; appréciation subjective."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport de Pointe-à-Pitre est à une heure de route environ, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de liaison maritime régulière connue depuis Deshaies."
+   }
+  ],
+  "remarque": "Pages Navily, Noonsite (docking) et Figaro (2025) renvoient une erreur 403 à la lecture ; les valeurs « bouées », « tarifs » et « abri » s'appuient sur la page Boatcible (2026) qui reprend l'article Figaro 2025, et les chiffres Navily et Noonsite viennent des extraits de recherche, non lus en entier. Les champs tirant_max, fonds_marins, eau, nuisances, calme, surete, svc_* de proximité (marché, médecin, etc.) restent vides faute de source fiable. Les tarifs et le nombre de bouées sont à confirmer auprès de la capitainerie ou de la commune de Deshaies. Aucune mention d'arrêté propre à Deshaies n'a été trouvée (arrêté préfectoral 2018/116 pour le cadre général, et une ZMEL de Deshaies seulement en projet) : statut mis à « autorise » par défaut, à vérifier.",
+  "_tours": 10,
+  "_cout_usd": 0.047922629999999994
+ }
+}

@@ -2,11 +2,11 @@ lieu,nom,zone,redigee,relu,amarrage,fond,profondeur,statut,abri_de,prix_montant,
 caraibes-gps/1.14/White Sound,White Sound,Bahamas · Green Turtle Cay,,,oui,,,,,,oui,,,,,,,,,,oui,oui,,oui,,,,
 "caraibes-gps/1.26/North Mooring Field, Warderick Wells",North Mooring Field,Bahamas · Warderick Wells Cay,,,oui,oui,oui,oui,,,,oui,,,,,,,oui,,oui,,,oui,,,oui,
 "caraibes-gps/1.26/Pirate’s Lair, Warderick Wells",Pirate’s Lair,Bahamas · Warderick Wells Cay,,,oui,oui,oui,oui,,,,oui,,,,,,,oui,,oui,,,oui,,,,
-caraibes-gps/3.37.1/Dublanc,Dublanc,Dominique · Dominique,,,,oui,,,,,oui,,,,,,,oui,,,,,,oui,,,,
-caraibes-gps/3.38.1/Mahaut,Mahaut,Dominique · Dominique,,,,oui,,,,,oui,,,,,,,,,,,,,oui,,,,
+caraibes-gps/3.37.1/Dublanc,Dublanc,Dominique · Dominique,,,,oui,,,,,oui,,,,,,,oui,,,,,,oui,,,,oui
+caraibes-gps/3.38.1/Mahaut,Mahaut,Dominique · Dominique,,,,oui,,,,,oui,,,,,,,,,,,,,oui,,,,oui
 caraibes-gps/3.38.1/Massacre,Massacre,Dominique · Dominique,,,,oui,,,,,oui,,,,,,,,,,,,,oui,,,,
 caraibes-gps/3.36/Prince Rupert Bay,Prince Rupert Bay,Dominique · Dominique,,,oui,oui,,,,,oui,,,oui,,,,,,,oui,,oui,oui,,,oui,oui
-caraibes-gps/1.05.4/Bahia Honda Key,Bahia Honda Key,États-Unis · Bahia Honda Key,,,oui,oui,oui,oui,,,,oui,,,,,,oui,,,,,,oui,,,,
+caraibes-gps/1.05.4/Bahia Honda Key,Bahia Honda Key,États-Unis · Bahia Honda Key,,,oui,oui,oui,oui,,,,oui,,,,,,oui,,,,,,oui,,,,oui
 caraibes-gps/1.01/Dinner Key Mooring Facility,Dinner Key Mooring Facility,États-Unis · Floride,,,oui,,,oui,,,,,,,,,,,,,oui,,,oui,,,oui,
 caraibes-gps/1.05.3/Boot Key Harbor,Boot Key Harbor,États-Unis · Marathon,,,oui,oui,oui,,,,oui,oui,,,,,,,,,oui,,,oui,,,,
 caraibes-gps/1.05/Marine Stadium Basin,Marine Stadium Basin,États-Unis · Virginia Key,,,oui,oui,,oui,,,,,,,,,,,,,oui,,,oui,,,oui,oui
@@ -36,76 +36,76 @@ guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bl
 guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre,Saint-Félix,Guadeloupe · Grande-Terre,,,,oui,oui,,,,,oui,,,,,,oui,,,oui,,,oui,oui,oui,oui,oui
 guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse des Galets / Pointe des Colibris,Anse des Galets,Guadeloupe · La Désirade,,,,oui,oui,,,,,oui,,,,,,,,,oui,,,oui,oui,oui,oui,
 "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / Pointe Doublé, est de La Désirade","Baie-Mahault / Pointe Doublé, est de La Désirade",Guadeloupe · La Désirade,,,,oui,,,,,oui,oui,,,,,,,,,oui,,,oui,oui,oui,oui,oui
-guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Plage du Souffleur / Anse Petite-Rivière,Plage du Souffleur,Guadeloupe · La Désirade,,,oui,oui,,,,,,oui,,,,,,oui,,,oui,,,oui,oui,oui,oui,
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Plage du Souffleur / Anse Petite-Rivière,Plage du Souffleur,Guadeloupe · La Désirade,,,oui,oui,,,,,,oui,,,,,,oui,,,oui,,,oui,oui,oui,oui,oui
 "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Ballet, au sud",Anse Ballet,Guadeloupe · Marie-Galante,,,oui,oui,,,,,oui,,,,,,,,,oui,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot,Anse Canot,Guadeloupe · Marie-Galante,,,oui,oui,oui,,,,oui,,,,,,,oui,,,oui,,,oui,oui,oui,oui,
-"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis",Anse de Mays,Guadeloupe · Marie-Galante,,,oui,oui,oui,,,,oui,,,,,,,oui,,oui,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort / Anse Bambou / secteur des Irois,Vieux-Fort / Anse Bambou / secteur des Irois,Guadeloupe · Marie-Galante,,,,,,,,,,oui,,,,,,oui,,,oui,,,oui,oui,,oui,
-guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis,Guadeloupe,,,oui,oui,,,,,,,,,,,,oui,,,oui,,,oui,oui,oui,oui,
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot,Anse Canot,Guadeloupe · Marie-Galante,,,oui,oui,oui,,,,oui,,,,,,,oui,,,oui,,,oui,oui,oui,oui,oui
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis",Anse de Mays,Guadeloupe · Marie-Galante,,,oui,oui,oui,,,,oui,,,,,,,oui,,oui,oui,,,oui,oui,oui,oui,oui
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort / Anse Bambou / secteur des Irois,Vieux-Fort / Anse Bambou / secteur des Irois,Guadeloupe · Marie-Galante,,,,,,,,,,oui,,,,,,oui,,,oui,,,oui,oui,,oui,oui
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis,Guadeloupe,,,oui,oui,,,,,,,,,,,,oui,,,oui,,,oui,oui,oui,oui,oui
 "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Fidelin / Fideling, Terre-de-Bas",Anse Fidelin,Guadeloupe · Terre-de-Bas,,,oui,oui,,,,,oui,,,,,,,,oui,,oui,,,,oui,oui,oui,
 "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet",Figuier,Guadeloupe · Terre-de-Bas,,,,oui,,,,,,,,,,,,,,,oui,,,,oui,oui,,
-"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas",Grande-Anse,Guadeloupe · Terre-de-Bas,,,oui,oui,,,,,,,,,,,,oui,,,oui,,,,oui,oui,oui,
-"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas",Petite-Anse,Guadeloupe · Terre-de-Bas,,,,,,,,,,,,,,,,oui,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Galet,Anse Galet,Guadeloupe · Terre-de-Haut,,,oui,oui,oui,oui,,,oui,,,,,,,oui,,,oui,,oui,,oui,oui,oui,
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas",Grande-Anse,Guadeloupe · Terre-de-Bas,,,oui,oui,,,,,,,,,,,,oui,,,oui,,,,oui,oui,oui,oui
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas",Petite-Anse,Guadeloupe · Terre-de-Bas,,,,,,,,,,,,,,,,oui,,,oui,,,,oui,oui,oui,oui
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Galet,Anse Galet,Guadeloupe · Terre-de-Haut,,,oui,oui,oui,oui,,,oui,,,,,,,oui,,,oui,,oui,,oui,oui,oui,oui
 guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Marigot,Anse Marigot,Guadeloupe · Terre-de-Haut,,,oui,,oui,,,,,,,,oui,,,,,,oui,,,oui,oui,oui,oui,
 guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Baie de Pompierre,Baie de Pompierre,Guadeloupe · Terre-de-Haut,,,,,,oui,,,,oui,,,,,,oui,,,oui,,,,oui,oui,oui,
 guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg,Guadeloupe · Terre-de-Haut,,,oui,oui,oui,,,,oui,,,oui,,,oui,,,,oui,,oui,oui,oui,oui,oui,
 guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet à Cabrit / Anse Sous-le-Vent,Îlet à Cabrit,Guadeloupe · Terre-de-Haut,,,oui,oui,,,,,,,,oui,,,,oui,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,Pain de Sucre,Guadeloupe · Terre-de-Haut,,,oui,oui,oui,,,,,,,,,,,oui,oui,,,,,oui,oui,oui,oui,
-caraibes-gps/2.53/Deadman’s Bay,Deadman’s Bay,Îles Vierges britanniques · Peter Island,,,oui,,,oui,,,,,,,,,,,oui,,oui,,,oui,,,oui,
-caraibes-gps/2.18.1/Black River Bay,Black River Bay,Jamaïque · Jamaïque,,,oui,oui,oui,,,,oui,,,,,,,,,,,,oui,oui,,,,
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,Pain de Sucre,Guadeloupe · Terre-de-Haut,,,oui,oui,oui,,,,,,,,,,,oui,oui,,,,,oui,oui,oui,oui,oui
+caraibes-gps/2.53/Deadman’s Bay,Deadman’s Bay,Îles Vierges britanniques · Peter Island,,,oui,,,oui,,,,,,,,,,,oui,,oui,,,oui,,,oui,oui
+caraibes-gps/2.18.1/Black River Bay,Black River Bay,Jamaïque · Jamaïque,,,oui,oui,oui,,,,oui,,,,,,,,,,,,oui,oui,,,,oui
 caraibes-gps/2.18/Bowden Harbour,Bowden Harbour,Jamaïque · Jamaïque,,,,,,,,,,,,,,,,,,,oui,,,oui,,,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant,Anse Cafard,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,,,oui,oui,,,,,,,oui,,oui,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière,Anse Chaudière,Martinique · Anses-d’Arlet et Diamant,,,oui,,,oui,,,oui,,,,,,,,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,,oui,,,,,,,,,,oui,oui,,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,,,,oui,,,,,,,oui,oui,,oui,,oui,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,,,,,oui,,,,,,,oui,,,oui,,oui,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon,Cap Salomon,Martinique · Anses-d’Arlet et Diamant,,,oui,,,,,oui,,oui,,,,,,,oui,,oui,oui,,,oui,oui,oui,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure",Grande Anse d’Arlet,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,oui,,,oui,,,,,,,oui,oui,,oui,,oui,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière,La Cherry,Martinique · Anses-d’Arlet et Diamant,,,,,,,,,,,,,,,,,,,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet,Petite Anse d’Arlet,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,,,,,,,,,,,,,,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Anse à Bœuf,Martinique · Baie de Fort-de-France,,,,oui,oui,,,,,,,,,,,,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,Martinique · Baie de Fort-de-France,,,oui,oui,oui,,,oui,oui,,,oui,,,,oui,,,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,Martinique · Baie de Fort-de-France,,,oui,,,,,oui,,,,oui,,,,,,,oui,,,oui,oui,oui,oui,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands",Martinique · Baie de Fort-de-France,,,oui,oui,oui,,,oui,,,,oui,,,,,,,oui,,,oui,oui,oui,oui,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan",Pointe du Bout,Martinique · Baie de Fort-de-France,,,oui,oui,oui,,,oui,,,,oui,,,,oui,,,oui,,,oui,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant,Anse Cafard,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,,,oui,oui,,,,,oui,,oui,,oui,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière,Anse Chaudière,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,,oui,,,oui,,,,,,,,,,oui,oui,,,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,,oui,,,,oui,,,,,oui,oui,oui,oui,oui,oui,,oui,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,,oui,,oui,,,,,,,oui,oui,,oui,oui,oui,,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,oui,oui,,oui,oui,,oui,oui,oui,,oui,oui,oui,oui,oui,oui,,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon,Cap Salomon,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,,oui,,oui,,oui,,,,,,,oui,oui,oui,oui,,,oui,oui,oui,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure",Grande Anse d’Arlet,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,oui,oui,,oui,oui,,,oui,oui,oui,oui,oui,oui,oui,oui,oui,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière,La Cherry,Martinique · Anses-d’Arlet et Diamant,,,,,,,,,,,,oui,,oui,,oui,oui,oui,oui,oui,,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet,Petite Anse d’Arlet,Martinique · Anses-d’Arlet et Diamant,,,oui,oui,oui,,,,,,,,,,,,,oui,oui,oui,,oui,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Anse à Bœuf,Martinique · Baie de Fort-de-France,,,oui,oui,oui,,,,,,,,,,,,,,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,Martinique · Baie de Fort-de-France,,,oui,oui,oui,,,oui,oui,,,oui,oui,,,oui,,oui,oui,oui,,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,Martinique · Baie de Fort-de-France,,,oui,oui,,oui,,oui,,,,oui,,,,,,,oui,,,oui,oui,oui,oui,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands",Martinique · Baie de Fort-de-France,,,oui,oui,oui,oui,,oui,oui,oui,,oui,,,oui,,oui,oui,oui,oui,,oui,oui,oui,oui,oui
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan",Pointe du Bout,Martinique · Baie de Fort-de-France,,,oui,oui,oui,oui,,oui,oui,,,oui,oui,,oui,oui,,oui,oui,oui,,oui,oui,oui,oui,oui
 nootic/f85ea8eb,Pointe Étienne,Martinique · Baie de Fort-de-France,,,,,,,,,,,,,,,,,,,,,,,,,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher,Martinique · Baie de Fort-de-France,,,oui,,,,,oui,,,,,,,,,,,oui,,,oui,oui,oui,oui,
-nootic/33e6ebeb,Baie de Saint-Pée,Martinique · Côte Atlantique,,,,,,,,,,,,,,,,,,,,,,,,,,
-nootic/7b45f201,Baie des Raisiniers,Martinique · Côte Atlantique,,,,,,,,,,,,,,,,,,,,,,,,,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion,Martinique · Côte Atlantique,,,,,oui,oui,,,,,,,,,,,,,oui,,,,oui,oui,,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher,Martinique · Baie de Fort-de-France,,,oui,,,,,oui,,,,,,,,,,,oui,oui,,oui,oui,oui,oui,
+nootic/33e6ebeb,Baie de Saint-Pée,Martinique · Côte Atlantique,,,oui,,,,,,,,,,,,,,,,,oui,,,,,,
+nootic/7b45f201,Baie des Raisiniers,Martinique · Côte Atlantique,,,oui,oui,,,,,,,,oui,,oui,,oui,,,,,,,,,,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion,Martinique · Côte Atlantique,,,oui,,oui,oui,,,,,,,,,,,,,oui,oui,,,oui,oui,,
 nootic/b7f3ef26,Caye Pariade,Martinique · Côte Atlantique,,,,,,,,,,,,,,,,,,,,,,,,,,
 nootic/b71fdbd9,Cul-de-sac de Paquemar,Martinique · Côte Atlantique,,,,,,,,,,,,,,,,,,,,,,,,,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly,Havre du François,Martinique · Côte Atlantique,,,oui,oui,,,,,,oui,,,,,,,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel,Îlet Chancel,Martinique · Côte Atlantique,,,oui,,,,,,,,,,,,,,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte,Martinique · Côte Atlantique,,,oui,,,,,,,oui,,,,,,,,,oui,,,,oui,oui,oui,
-nootic/6086d347,Îlet Lavigne,Martinique · Côte Atlantique,,,,,,,,,,,,,,,,,,,,,,,,,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose,Îlet Madame,Martinique · Côte Atlantique,,,oui,oui,,,,,,oui,,,,,,,,,,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry,Martinique · Côte Atlantique,,,oui,oui,,,,,oui,oui,,,,,,,,,oui,,,,oui,oui,,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy",La Trinité,Martinique · Côte Atlantique,,,oui,,,,,,,,,,,,,,,,oui,,,oui,oui,oui,,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg","Le Robert, havre",Martinique · Côte Atlantique,,,oui,oui,,,,,,oui,,,,,,,,,oui,,,oui,oui,oui,,
-nootic/3d9f36ad,Pointe Rose,Martinique · Côte Atlantique,,,,,,,,,,,,,,,,,,,,,,,,,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe,Sainte-Marie,Martinique · Côte Atlantique,,,,,,,,,oui,,,,,,,,,,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique,Tartane,Martinique · Côte Atlantique,,,,,,,,,oui,,,,,,,oui,,,oui,,oui,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan,Anse Caritan,Martinique · Côte sud,,,oui,oui,,,,oui,,,,,,,,,,,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote,Anse Figuier,Martinique · Côte sud,,,oui,oui,,,,,,,,,,,,oui,,,oui,,,oui,oui,oui,oui,
-nootic/9eb1bc59,Anse Mabouyas,Martinique · Côte sud,,,,,,,,,,,,,,,,,,,,,,,,,,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique",Anse Meunier,Martinique · Côte sud,,,oui,oui,oui,,,,oui,,,,,,,oui,,oui,oui,,,,oui,oui,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel,Anse Michel,Martinique · Côte sud,,,oui,oui,oui,,,,oui,oui,,,,,,,,,oui,,oui,oui,oui,oui,,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",Baie des Anglais,Martinique · Côte sud,,,oui,oui,,oui,,,,oui,,,,,,,,,oui,,,,oui,oui,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,Martinique · Côte sud,,,oui,,oui,,,,,oui,,,,,,,,,,,,,oui,oui,,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier,Cap Chevalier,Martinique · Côte sud,,,,oui,,,,,,oui,,,,,,,,,oui,,,oui,oui,oui,oui,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",Cul-de-Sac du Marin,Martinique · Côte sud,,,oui,oui,oui,oui,,oui,oui,oui,oui,oui,oui,,,oui,,,oui,,,oui,oui,oui,oui,oui
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,Martinique · Côte sud,,,oui,oui,oui,,,oui,oui,,,,,,,,,oui,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade,Petite Grenade,Martinique · Côte sud,,,oui,,oui,,,,,oui,,,,,,,,,oui,,,,oui,oui,,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg",Sainte-Anne,Martinique · Côte sud,,,oui,oui,oui,oui,,,oui,oui,,,oui,,,,,,oui,,oui,oui,oui,oui,oui,
-nootic/33c9ac7b,"Sainte-Luce, devant le bourg",Martinique · Côte sud,,,,,,,,,,,,,,,,,,,,,,,,,,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce",Trois-Rivières,Martinique · Côte sud,,,,,,,,,,,,,,,,,,,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron,Anse à Voile,Martinique · Nord Caraïbe,,,,oui,,oui,,,oui,,,,oui,,,oui,,oui,oui,,,,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,Martinique · Nord Caraïbe,,,,oui,,,,,oui,,,oui,,,,oui,,oui,oui,,,oui,oui,oui,oui,
-guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin,Le Carbet,Martinique · Nord Caraïbe,,,oui,oui,,oui,,,oui,,,,,,,oui,,,oui,,,oui,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly,Havre du François,Martinique · Côte Atlantique,,,oui,oui,oui,oui,,oui,oui,oui,,,,,,,,,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel,Îlet Chancel,Martinique · Côte Atlantique,,,oui,oui,,oui,,,,,,,,oui,,oui,oui,oui,oui,oui,oui,,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte,Martinique · Côte Atlantique,,,oui,,,oui,,,,oui,,,,,,,,,oui,,,,oui,oui,oui,
+nootic/6086d347,Îlet Lavigne,Martinique · Côte Atlantique,,,,,,oui,,,,,,,,,,,,,oui,,,,,,,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose,Îlet Madame,Martinique · Côte Atlantique,,,oui,oui,,oui,,,,oui,,oui,oui,oui,,oui,oui,,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry,Martinique · Côte Atlantique,,,oui,oui,oui,oui,,oui,oui,oui,,oui,oui,oui,oui,oui,,oui,oui,oui,oui,,oui,oui,,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy",La Trinité,Martinique · Côte Atlantique,,,oui,,,,,,,oui,,,,,,,,,oui,oui,,oui,oui,oui,,oui
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg","Le Robert, havre",Martinique · Côte Atlantique,,,oui,oui,,oui,,,,oui,,,,,,,,,oui,oui,,oui,oui,oui,,oui
+nootic/3d9f36ad,Pointe Rose,Martinique · Côte Atlantique,,,,oui,,,,,,,,,,,,,oui,,oui,,,,,,,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe,Sainte-Marie,Martinique · Côte Atlantique,,,,,,,,,oui,,,,,,,,,,oui,oui,,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique,Tartane,Martinique · Côte Atlantique,,,oui,,,,,,oui,,,oui,,,,oui,,,oui,oui,oui,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan,Anse Caritan,Martinique · Côte sud,,,oui,oui,,oui,,oui,oui,,,oui,oui,,,oui,,oui,oui,oui,,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote,Anse Figuier,Martinique · Côte sud,,,oui,oui,,,,,oui,,,oui,oui,oui,,oui,,,oui,oui,,oui,oui,oui,oui,oui
+nootic/9eb1bc59,Anse Mabouyas,Martinique · Côte sud,,,,oui,,,,,,,,,,oui,,oui,,,oui,oui,,,,,,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique",Anse Meunier,Martinique · Côte sud,,,oui,oui,oui,,,,oui,,oui,oui,,oui,oui,oui,oui,oui,oui,,,,oui,oui,,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel,Anse Michel,Martinique · Côte sud,,,oui,oui,oui,oui,oui,oui,oui,oui,,oui,,oui,,oui,oui,,oui,oui,oui,oui,oui,oui,,oui
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",Baie des Anglais,Martinique · Côte sud,,,oui,oui,,oui,,,,oui,,oui,,,,,,oui,oui,oui,,,oui,oui,,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,Martinique · Côte sud,,,oui,,oui,,,,,oui,,,,,,,,,oui,oui,,,oui,oui,,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier,Cap Chevalier,Martinique · Côte sud,,,,oui,,,,,oui,oui,,,,oui,oui,oui,oui,,oui,oui,,oui,oui,oui,oui,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",Cul-de-Sac du Marin,Martinique · Côte sud,,,oui,oui,oui,oui,,oui,,oui,oui,oui,oui,oui,oui,oui,,,oui,oui,oui,oui,oui,oui,oui,oui
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,Martinique · Côte sud,,,oui,oui,oui,,,oui,oui,,,oui,oui,,oui,oui,,oui,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade,Petite Grenade,Martinique · Côte sud,,,oui,oui,oui,,,,,oui,,oui,oui,,,oui,,oui,oui,,,,oui,oui,,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg",Sainte-Anne,Martinique · Côte sud,,,oui,oui,oui,oui,oui,oui,oui,oui,,,oui,oui,oui,oui,,oui,oui,oui,oui,oui,oui,oui,oui,
+nootic/33c9ac7b,"Sainte-Luce, devant le bourg",Martinique · Côte sud,,,oui,,,oui,,,,,,,,,,,,,oui,oui,,,,,,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce",Trois-Rivières,Martinique · Côte sud,,,oui,,,,,,,,,,,,,,,,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron,Anse à Voile,Martinique · Nord Caraïbe,,,oui,oui,,oui,,,oui,,,,oui,,,oui,,oui,oui,oui,,,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,Martinique · Nord Caraïbe,,,oui,oui,,,,,oui,,,oui,,,,oui,,oui,oui,,,oui,oui,oui,oui,
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin,Le Carbet,Martinique · Nord Caraïbe,,,oui,oui,,oui,oui,oui,oui,,,oui,,,,oui,,oui,oui,oui,oui,oui,oui,oui,oui,
 guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse,Le Prêcheur,Martinique · Nord Caraïbe,,,,oui,,oui,,,oui,,,,,,,,,,oui,,oui,,oui,oui,oui,
-"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",Saint-Pierre,Martinique · Nord Caraïbe,,,oui,oui,oui,oui,,,oui,,,,,,,oui,oui,,oui,,oui,oui,oui,oui,oui,
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",Saint-Pierre,Martinique · Nord Caraïbe,,,oui,oui,oui,oui,oui,,oui,oui,,,,,,oui,oui,,oui,oui,oui,oui,oui,oui,oui,
 "caraibes-gps/3.33/Little Bay, port",Little Bay,Montserrat · Montserrat,,,oui,,,,,,oui,oui,,oui,,,,oui,,,oui,,oui,oui,,,oui,
 "caraibes-gps/4.36/Kralendijk, bouées visiteurs",Kralendijk,Pays-Bas caribéens · Bonaire,,,oui,,,oui,,,,,,,,,,,,,,oui,,oui,,,oui,
 caraibes-gps/2.32/Cayo Icacos,Cayo Icacos,Porto Rico · Cayo Icacos,,,oui,oui,,,,,,oui,,,,,,,,,,,,oui,,,oui,

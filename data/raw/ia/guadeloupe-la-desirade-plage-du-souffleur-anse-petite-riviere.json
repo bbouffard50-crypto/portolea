@@ -1,0 +1,534 @@
+{
+ "empreinte": "3cd6b780a6224aec17847352a296322a3eed102d",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Plage du Souffleur",
+  "zone": "Guadeloupe · La Désirade",
+  "position_wgs84": "16.3265, -61.0182",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "fond": "sable (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Plage du Souffleur / Anse Petite-Rivière",
+   "Type, fonds, prix et approche : Plages et récifs ; sable à terre, profondeur d’accès et fond d’ancre NC. Ne pas traiter la zone de baignade comme un mouillage.",
+   "Services et visites : Plages à visiter par la route depuis Beauséjour ; ni chantier ni plein nautique vérifiés."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée dans les sources consultées ; mouillage à l'ancre",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/anse-du-souffleur/49735",
+    "justification": "Navily décrit un mouillage à l'ancre, sans pontoon ni eau ; aucune bouée n'est mentionnée. Absence non confirmée."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bord-de-mer indique très peu de bateaux à proximité de la plage ; capacité déduite, non chiffrée."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; aucun courant de marée signalé pour ce secteur, effet négligeable en pratique."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sud, à l'abri de la masse de l'île face aux alizés de NE-E ; déduction géographique non vérifiée."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, orages et fortes houles",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique des Antilles françaises, du 1er juin au 30 novembre ; fait connu."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone connu signalé sur cette côte dans les sources ; à quitter par défaut en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/anse-du-souffleur/49735",
+    "justification": "Navily indique que le mouillage est autorisé ; aucun arrêté local le concernant n'a été trouvé."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Mouillage à l'ancre signalé sur Navily ; ne pas mouiller dans la zone de baignade",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/anse-du-souffleur/49735",
+    "justification": "Navily signale le mouillage autorisé ; la zone de baignade ne doit pas être traitée comme un mouillage, selon le guide."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/de/mouillage/anse-du-souffleur/49735",
+    "justification": "Navily indique l'accès en annexe possible ; distance plage-mouillage non précisée, probablement courte."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Plage de sable à pente douce, accessible directement depuis la route ; débarquement à pied sur le sable plausible."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bord-de-mer indique un accès plage libre et gratuit ; aucun droit de mouillage signalé dans les pages lues."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Monnaie officielle de la Guadeloupe, département français ; utile seulement si un prix est renseigné."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Plage et mouillage libres, aucun droit signalé dans les sources",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bord-de-mer décrit un accès libre et gratuit à la plage ; aucun tarif de mouillage relevé."
+   },
+   {
+    "champ": "surete",
+    "valeur": "aucun",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Aucun incident signalé dans les pages lues ; seule une faible présence de requins est mentionnée."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Aucun vol signalé dans les pages lues ; faible présence de requins signalée",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bord-de-mer signale une faible présence de requins ; aucun vol d'annexe n'y est mentionné."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Plage de village peu fréquentée, bordée de routes et d'immeubles ; ambiance calme décrite par l'annuaire."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Plage de village bordée de routes et d'immeubles, peu fréquentée même en haute saison",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bord-de-mer décrit une plage de village peu fréquentée, même en haute saison, en bord de route."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Peu fréquentée même en haute saison, très peu de bateaux près de la plage selon Bord-de-mer."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bord-de-mer décrit une eau cristalline, très transparente et turquoise ; avis d'annuaire, sans mesure."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/anse-du-souffleur/",
+    "justification": "Bar-restaurant de plage signalé par Bord-de-mer ; Navily mentionne aussi un snack sur place."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petites épiceries probables dans le village de Beauséjour ; distance non vérifiée, à confirmer."
+   }
+  ],
+  "remarque": "Navily (fiche française et blog) et le blog Navily ont renvoyé une erreur 403 : l'autorisation de mouillage et l'absence de bouées viennent des extraits de recherche, non vérifiés sur la page complète. Aucune profondeur, aucun tirant ni aucune longueur max trouvés, donc ces champs restent vides. Aucun arrêté local couvrant cette plage n'a été trouvé ; l'arrêté de 2020 sur les corps-morts concerne la réserve de Petite-Terre, pas cette plage à ce stade. Les champs abri_de et svc_supermarche sont des déductions faibles, à relire avant publication.",
+  "_tours": 9,
+  "_cout_usd": 0.047973230000000006
+ }
+}

@@ -216,7 +216,7 @@ def evaluer(a):
     interdit = a.get("statut") == "interdit"
     securite_connus = sum(1 for c in R.GROUPES[0][3] if notes.get(c) is not None)
     plafond = None
-    if interdit or securite_connus < 2 or part < 0.4:
+    if interdit or securite_connus < 2 or part < 0.25:  # 25 % des poids (fondateur, 25/11 ; 40 % avant)
         note = None
     else:
         for c, seuil, maximum, raison in PLAFONDS:

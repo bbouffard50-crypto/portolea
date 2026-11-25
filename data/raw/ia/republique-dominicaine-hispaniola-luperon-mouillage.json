@@ -1,0 +1,537 @@
+{
+ "empreinte": "287fcd9070cf3fead8fbf896a1fa4b0b1e65979a",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Luperón mouillage",
+  "zone": "République dominicaine · Hispaniola",
+  "position_wgs84": "19.8987, -70.9555",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "vase (Nature du fond)",
+   "profondeur": "3–6 (Profondeur (m, ex. 3–8))",
+   "activites": "nature (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+  },
+  "guide": [
+   "Luperón",
+   "Amarrage, fond et prix : Ancre dans vase ou bouée dans le secteur dédié. VHF 68 pour information locale. Échouement dans la vase signalé le 25 juillet 2026 ; bouée à 90 EUR/mois relevée en septembre 2026. Prix privé ponctuel, à confirmer ; ne pas suivre un bateau local sans contrôler votre sonde et votre route. Chenal d’entrée étroit et sinueux bordé de récifs et de mangrove, entrée de jour recommandée ; bassin intérieur à fond de vase de 3 à 6 m, réputé abri naturel face aux coups de vent et à la houle de la côte nord.",
+   "Services, déplacements et visite : Petit commerce et restaurants à terre, eau et carburant par arrangement, vérifier ponton d’annexe et bidons ; location/taxi local, pas de portique garanti. L’état du ponton rapporté en 2015–2019 n’est pas traité comme actuel. Quelques services nautiques et petites épiceries."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées de deux opérateurs locaux seuls autorisés ; autres bouées non entretenues ; VHF 68",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
+    "justification": "Les seules bouées autorisées par le port appartiennent à deux opérateurs locaux ; beaucoup d'autres sont abandonnées. VHF 68 pour les services."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Plus de 200 bateaux souvent présents dans la baie, d'après un récit publié en mars 2026."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée très faible en mer des Caraïbes ; aucun courant notable signalé dans les sources consultées."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NE;E",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Les vagues des alizés (est et nord-est) se brisent sur les hauts-fonds près de l'entrée, selon un récit de 2026."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
+    "justification": "Forts coups de vent signalés : mouillages cassés et bateaux à la dérive ; brise de terre nocturne décrite."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; Fiona (2022) a fait chasser des bateaux au mouillage",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
+    "justification": "Saison cyclonique atlantique ; la tempête Fiona de 2022 a fait se détacher de nombreux bateaux dans la baie."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Présentée comme l'un des meilleurs refuges cycloniques des Caraïbes, sans impact direct d'ouragan recensé ; des bateaux ont chassé lors de Fiona."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/dominican-republic-no-work-area-declared-for-luperon-bay-wildlife-refuge/",
+    "justification": "Mouillage pratiqué librement ; la baie est un refuge faunique, sans interdiction de mouillage signalée."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Baie classée refuge faunique, cogestion annoncée ; vérifier les règles en vigueur",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/dominican-republic-no-work-area-declared-for-luperon-bay-wildlife-refuge/",
+    "justification": "Un accord de cogestion du refuge faunique de la baie de Luperón a été annoncé, avec une zone sans travaux."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Luperón est habituellement citée comme port d'entrée pour les plaisanciers ; à confirmer auprès de la capitainerie."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Luperón même ; Puerto Plata à environ 1 h 30 de route",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://mrandmrshowe.com/lifestyle-blog/luperon-contacts-need-to-know",
+    "justification": "Puerto Plata est à environ 1 h 30 de route ; l'information vient d'un blog de plaisanciers, à confirmer."
+   },
+   {
+    "champ": "surete",
+    "valeur": "aucun",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Ville décrite comme amicale et sûre ; aucun vol signalé dans le récit de mars 2026."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Aucun vol signalé dans un récit de 2026 ; ville jugée amicale ; rats au môle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Un récit de 2026 décrit une ville amicale, sans vol signalé, mais des rats fréquentent les poubelles du môle."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "plein",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Le nombre de bateaux dépasse souvent 200 dans la baie, selon un récit de mars 2026."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Hiver 2023-2024 : plus de 200 bateaux souvent présents, selon un récit de 2026",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Le récit de mars 2026 cite un hiver 2023-2024 où la baie était très fréquentée ; la période de pointe reste à confirmer."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Fruits et légumes frais vendus sur les étals de la ville, selon un récit de mars 2026."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://v2.noonsite.com/place/dominican-republic/luperon/view/fuel-and-lpg",
+    "justification": "Carburant livré en bidons par des prestataires locaux, signalé dans un retour ancien (2016) ; à confirmer."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://v2.noonsite.com/place/dominican-republic/luperon/view/fuel-and-lpg",
+    "justification": "Carburant livré en bidons par des prestataires locaux, signalé dans un retour ancien (2016) ; à confirmer."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "Des poubelles sont installées au môle, où des rats fréquentent les containers, selon un récit de mars 2026."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingworld.com/interview/beating-the-thorny-path-a-modern-pilgrimage-to-luperon-162394",
+    "justification": "La marina Puerto Blanco dispose d'un chantier de carénage, selon un récit de mars 2026."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport le plus proche est celui de Puerto Plata, à environ une heure et demie de route."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de liaison par ferry connue au départ de Luperón ; les liaisons passent par d'autres ports."
+   }
+  ],
+  "remarque": "Pages lues : seul l'article de Yachting World (31 mars 2026) a pu être lu. Noonsite (docking, clearance, général, rapport) et Navily renvoient 403/401 ; le lien du blog mrandmrshowe redirige vers un domaine sans rapport, je ne l'ai pas suivi. Les faits Noonsite et Navily (bouées, VHF 68, carburant, Fiona) viennent des résumés de recherche, pas de la lecture des pages : confiance moyenne. Recherches : 3 sur 6. Prix non proposés : le guide indique 90 EUR/mois (relevé 2026), l'article parle d'environ 90 USD/mois (hiver 2023-2024) ; devise et date ne concordent pas, à arbitrer. Non renseignés faute de source : tirant_max, longueur_max, abri_de, trajet_annexe, débarquement, eau, nuisances, plage, fonds, paysage, calme, et la plupart des services. Le nom d'un opérateur local (surnom) est omis volontairement.",
+  "_tours": 12,
+  "_cout_usd": 0.051515570000000004
+ }
+}

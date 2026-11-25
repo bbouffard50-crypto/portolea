@@ -105,6 +105,17 @@ class Verification(unittest.TestCase):
         self.assertEqual(ci.verifier([{"champ": "tirant_max", "valeur": "environ 2 m", "confiance": "haute", "source": "web", "justification": ""}],
                                      self.MANQUANTS), [])
 
+    def test_une_profondeur_est_une_plage_sans_commentaire(self):
+        def prof(valeur):
+            r = ci.verifier([{"champ": "profondeur", "valeur": valeur, "confiance": "haute", "source": "web", "justification": ""}],
+                            ("profondeur",))
+            return r[0]["valeur"] if r else None
+        self.assertEqual(prof("5 à 15"), "5–15")
+        self.assertEqual(prof("3-8 m"), "3–8")
+        self.assertEqual(prof("4,5"), "4,5")
+        self.assertIsNone(prof("5 à 15 (mouillage dans la baie, sable et vase)"))
+        self.assertIsNone(prof("Rarement plus de 10 m"))
+
 
 class Reponse(unittest.TestCase):
     def test_sortie_structuree(self):
@@ -185,6 +196,104 @@ class Sources(unittest.TestCase):
     def test_sans_fichier(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(am.ia(Path(tmp) / "absent.csv"), {})
+
+
+class Formulaire(unittest.TestCase):
+    """Le formulaire de relecture (localhost:8004) montre la proposition de l'agent sous son champ."""
+
+    def test_proposition_sous_le_champ(self):
+        import attributs_mouillages as form
+        notes = {"roulis": {"valeur": "leger", "confiance": "moyenne", "source": "web", "url": "https://www.noonsite.com/place/x",
+                            "justification": "Houle faible signalée.", "relu": ""},
+                 "fond": {"valeur": "sable;herbier", "confiance": "faible", "source": "connaissance", "url": "", "justification": "Déduit.", "relu": ""},
+                 "svc_restaurant": {"valeur": "sur_place", "confiance": "haute", "source": "web", "url": "https://ex.org/p", "justification": "Un snack.", "relu": "non"}}
+        h = form.formulaire_referentiel({"amarrage": "ancre", "_web": set(), "_fondateur": set()}, notes)
+        boutons = ' <button type="button" data-valider="oui">Accepter</button><button type="button" data-valider="non">Écarter</button></small>'
+        self.assertIn('<small class="ia" data-ia="roulis" data-faible="0">Agent : <b>Léger roulis</b> (moyenne<span class="ia__etat"></span>) — Houle faible signalée. '
+                      '[<a href="https://www.noonsite.com/place/x" target="_blank">www.noonsite.com</a>]' + boutons, h)
+        self.assertIn('<small class="ia faible" data-ia="fond" data-faible="1">Agent : <b>sable · herbier</b> (faible<span class="ia__etat">, en attente de relecture</span>) — Déduit. [connaissance du modèle]' + boutons, h)
+        self.assertIn('<small class="ia ecartee" data-ia="svc_restaurant" data-faible="0">Agent : <b>Sur place</b> (haute<span class="ia__etat">, écartée</span>)', h)
+        self.assertIn('<button type="button" data-valider="non" class=actif>Écarter</button>', h)
+        self.assertEqual(h.count('<small class="ia'), 3)
+        self.assertNotIn('class="ia', form.formulaire_referentiel({"_web": set(), "_fondateur": set()}, {}))
+
+    def test_ia_lignes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = Path(tmp) / "ia.csv"
+            ci.ecrire([{"lieu": "a", "champ": "roulis", "valeur": "leger", "confiance": "faible", "source": "web", "url": "", "justification": "", "date": "", "relu": "non"},
+                       {"lieu": "a", "champ": "eau", "valeur": "", "confiance": "haute", "source": "web", "url": "", "justification": "", "date": "", "relu": ""}], chemin)
+            lignes = am.ia_lignes(chemin)
+            self.assertEqual(list(lignes["a"]), ["roulis"])  # toutes gardées, sauf sans valeur
+            self.assertEqual(lignes["a"]["roulis"]["relu"], "non")
+
+    def test_relire_ia_reecrit_la_ligne(self):
+        import attributs_mouillages as form
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = Path(tmp) / "ia.csv"
+            ci.ecrire([{"lieu": "a", "champ": "roulis", "valeur": "leger", "confiance": "faible", "source": "web", "url": "", "justification": "j", "date": "d", "relu": ""},
+                       {"lieu": "a", "champ": "eau", "valeur": "claire", "confiance": "haute", "source": "web", "url": "", "justification": "", "date": "", "relu": ""}], chemin)
+            self.assertEqual(form.relire_ia("a", "roulis", "oui", chemin)["valeur"], "leger")
+            lignes = ci.lire(chemin)
+            self.assertEqual([(r["champ"], r["relu"], r["justification"]) for r in lignes], [("roulis", "oui", "j"), ("eau", "", "")])
+            with self.assertRaises(ValueError):
+                form.relire_ia("a", "fond", "oui", chemin)
+
+    def test_valider_copie_puis_retire_la_valeur(self):
+        from unittest import mock
+        import attributs_mouillages as form
+        cle, nom, zone, chemin, passage = next(m for m in form.mouillages() if m[4])
+        fondateur, ecrits = {}, []
+        ligne = {"lieu": cle, "champ": "roulis", "valeur": "leger", "confiance": "moyenne", "source": "web", "url": "", "justification": "", "date": "", "relu": ""}
+        with mock.patch.object(form.am, "corrections", lambda: fondateur), mock.patch.object(form, "ecrire", ecrits.append), \
+                mock.patch.object(form, "relire_ia", lambda lieu, champ, relu, chemin: {**ligne, "relu": relu}):
+            self.assertEqual(form.valider({"lieu": cle, "champ": "roulis", "relu": "oui"}), {"valeur": "leger", "relu": "oui"})
+            self.assertEqual(fondateur[cle]["roulis"], "leger")
+            r = form.valider({"lieu": cle, "champ": "roulis", "relu": "non"})
+            self.assertEqual(r["relu"], "non")
+            self.assertNotIn("roulis", fondateur[cle])  # acceptée puis écartée : la colonne du fondateur se vide
+            fondateur[cle]["roulis"] = "calme"  # saisie du fondateur : un refus de la proposition n'y touche pas
+            form.valider({"lieu": cle, "champ": "roulis", "relu": "non"})
+            self.assertEqual(fondateur[cle]["roulis"], "calme")
+            with self.assertRaises(ValueError):
+                form.valider({"lieu": cle, "champ": "roulis", "relu": "peut-être"})
+            with self.assertRaises(ValueError):
+                form.valider({"lieu": "inconnu", "champ": "roulis", "relu": "oui"})
+        self.assertEqual(len(ecrits), 3)
+
+    def test_description_position_zone(self):
+        import attributs_mouillages as form
+        zone = [[[-61.04, 14.54], [-61.03, 14.54], [-61.03, 14.55], [-61.04, 14.54]]]
+        h = form._lieu({"description": "On mouille <devant> le bourg.", "lat": 14.5387672, "lon": -61.033545, "coord_status": "approx",
+                        "nature_repere": "repere", "zone": zone, "reperes": [{"genre": "ponton"}]})
+        self.assertIn('<textarea data-c="description" rows="3" placeholder="Vide : la fiche affiche le texte tiré du guide">On mouille &lt;devant&gt; le bourg.</textarea>', h)
+        self.assertIn('<input data-c="lat" inputmode="decimal" value="14.5387672">', h)  # repère : la position se saisit
+        self.assertIn('<option value="approx" selected>Approximative</option>', h)
+        self.assertIn("repère à proximité (bourg, quai, pointe…) · 1 repère (ponton, bouée…)", h)
+        self.assertIn("Zone de mouillage tracée : 1 polygone, 4 sommets, centre 14.54", h)
+        self.assertIn('href="https://www.openstreetmap.org/?mlat=14.5387672&mlon=-61.033545#map=16/14.5387672/-61.033545"', h)
+        h = form._lieu({"lat": 14.5, "lon": -61.0, "coord_status": "ok", "zone": zone})
+        self.assertIn('<input data-c="lat" inputmode="decimal" value="14.5" disabled>', h)  # D026 : centre de la zone
+        self.assertIn("point dans le mouillage, centre de la zone", h)
+        h = form._lieu({"lat": None, "lon": None, "coord_status": "nc"})
+        self.assertIn("Aucune zone de mouillage tracée", h)
+        self.assertNotIn("openstreetmap", h)
+        self.assertEqual(form._lieu(None), "")
+
+    def test_corriger_lieu_seulement_si_change(self):
+        import attributs_mouillages as form
+        import corrections
+        z, x = form.donnees.imp.load({"lieux": {}, "zones": {}})
+        origine = ({e["ext_key"]: e for e in z}, {e["ext_key"]: e for e in x})
+        cle, lieu = next((c, l) for c, l in form.lieux_courants().items() if l["type"] == "mouillage" and not l.get("zone") and c in origine[1])
+        corr = corrections.lire(Path("/nonexistent/corrections.json"))
+        self.assertFalse(form.corriger_lieu(cle, {"description": lieu.get("description") or "", "lat": str(lieu["lat"]), "lon": str(lieu["lon"]),
+                                                  "coord_status": lieu["coord_status"]}, lieu, corr, origine))
+        self.assertEqual(corr["lieux"], {})
+        self.assertTrue(form.corriger_lieu(cle, {"description": " Essai. ", "lat": "14.5", "coord_status": "approx"}, lieu, corr, origine))
+        self.assertEqual(corr["lieux"][cle]["description"], "Essai.")
+        self.assertEqual((corr["lieux"][cle]["lat"], corr["lieux"][cle]["coord_status"]), (14.5, "approx"))
+        with self.assertRaises(ValueError):
+            form.corriger_lieu(cle, {"lat": "abc"}, lieu, corr, origine)
 
 
 class Parcours(unittest.TestCase):

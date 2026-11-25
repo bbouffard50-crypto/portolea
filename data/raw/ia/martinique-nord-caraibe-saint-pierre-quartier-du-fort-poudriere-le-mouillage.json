@@ -1,0 +1,450 @@
+{
+ "empreinte": "ada8564be2fbc74a1149139451c7f66e29df8772",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Saint-Pierre",
+  "zone": "Martinique · Nord Caraïbe",
+  "position_wgs84": "14.7417, -61.1764",
+  "connu": {
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "houle_de": "O (Houle venant de)",
+   "fond": "sable (Nature du fond)",
+   "profondeur": "10–25 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Ancre uniquement hors périmètre des épaves et autres zones interdites (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "activites": "plongée ; culture et patrimoine (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "tenue_experience": "derapages",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_distributeur": "Sur place (Distributeur)"
+  },
+  "guide": [
+   "Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",
+   "Amarrage, fond et vigilance : Rade de sable volcanique, fond qui descend vite ; houle du large possible. Ancre uniquement hors périmètre des épaves et autres zones interdites. Cap Nord signale des bouées partiellement installées en rade centrale, avec des dégradations : confirmer quelle bouée est attribuable, son coût et sa disponibilité. Eau livrée et collecte d’eaux grises annoncées par le gestionnaire, à confirmer avant de compter dessus. Grandes profondeurs près du rivage : 10 à 25 m assez près de la côte ; tenue moyenne à bonne sur sable/cendres volcaniques, prévoir de la chaîne et surveiller le dérapage par rafales catabatiques. Protégée des alizés d’est par le relief, mais dévente/rafales descendant de la montagne Pelée et ressac par houle d’ouest/nord-ouest.",
+   "À terre / voiture / activité : Marché, supermarché, restaurants, laveries, loueur au centre ; ruines de 1902, musée et plongée sur épaves avec un club. Demander où laisser l’annexe sans gêner les navettes ou pêcheurs. Débarquement en annexe sur la plage ou au ponton du front de mer ; boulangeries, musées. Pas de marina ni de pompe à carburant."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées de la ZMO (inaugurée déc. 2023), gérées par la SAEPP ; réservation en ligne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "Page de l'offre : zone de mouillage organisée inaugurée en déc. 2023, gérée par la SAEPP, réservation en ligne. Nombre de bouées non indiqué."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://move.noonsite.com/place/martinique/st-pierre-martinique/view/docking",
+    "justification": "Résultat de recherche Noonsite : plus de 100 bouées annoncées dans la baie. Chiffre non vérifié sur la page elle-même."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible aux Antilles françaises ; courant dans la rade généralement négligeable pour un mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Relief qui protège des alizés d'est, d'après le guide ; dévente et rafales de la Pelée restent à surveiller."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre (cyclones) ; meilleure période déc.–juin",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/saint-pierre-roadstead-the-1902-wrecks/",
+    "justification": "Yachtway indique déc.–juin comme meilleure période ; la saison cyclonique couvre juin à novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "reglemente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "La ZMO prévoit des procédures de risque cyclonique ; aucun trou à cyclone reconnu n'est signalé dans mes sources."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "La page de l'offre cite une clearance simplifiée au bureau du port (capitainerie) de Saint-Pierre."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Saint-Pierre même : clearance simplifiée au bureau de la capitainerie",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "Le port d'entrée le plus proche est celui de Saint-Pierre, où la clearance simplifiée est proposée par le gestionnaire."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Débarquement sur la plage ou au ponton du front de mer, proche du mouillage, d'après le guide du dossier."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident signalé dans mes sources ; la vigilance habituelle en rade reste de mise."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Bouées avec détecteurs de présence, ponton vidéosurveillé, équipe présente 7 j/7 (ZMO)",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "La page de l'offre décrit des détecteurs de présence sur les bouées, une vidéosurveillance du ponton et une équipe 7 j/7."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Ville historique au pied du mont Pelée, face à la rade ; appréciation subjective."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/saint-pierre-roadstead-the-1902-wrecks/",
+    "justification": "Les épaves de 1902 sont interdites à l'ancre et signalées par des bouées ; attention aux dangers balisés."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "Le gestionnaire de la ZMO propose le pompage des eaux grises et noires par barge."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/la-rade-de-saint-pierre-zone-de-mouillage-organisee-saint-pierre-en-5127917/",
+    "justification": "Livraison d'eau proposée par le gestionnaire de la ZMO ; le guide demande de la confirmer avant de compter dessus."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Loueur de voitures au centre, déjà mentionné dans le guide du dossier."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide signale l'absence de marina ; aucun travel-lift n'est mentionné dans mes sources."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plus de 3 km de Saint-Pierre ; pas d'aéroport sur place."
+   }
+  ],
+  "remarque": "Pages Noonsite (docking) et Navily retournées en HTTP 403, non lues ; Yachtway et martinique-tour lues. Non renseignés faute de source fiable : nombre exact de bouées, tirant d'eau et longueur max, prix par nuit (un seul chiffre de ~16 € trouvé, attaché à Marin et sans date), débarquement les pieds dans l'eau, calme, affluence, eau, nuisances, et la plupart des services. Les sources divergent sur la tenue et la possibilité d'ancrer près de la ville ; à vérifier auprès de la capitainerie.",
+  "_tours": 8,
+  "_cout_usd": 0.03605541
+ }
+}

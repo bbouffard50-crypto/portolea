@@ -22,6 +22,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
 import attributs_mouillage as am  # noqa: E402
+import corrections  # noqa: E402
 import evaluation  # noqa: E402
 import referentiel  # noqa: E402
 import donnees  # noqa: E402
@@ -34,6 +35,9 @@ SANS_AUTO = ("bouees", "saison", "clearance_detail", "surete_note", "calme_note"
 AUTO = tuple(c for c in CHAMPS if c not in SANS_AUTO)  # champs que les guides (ou le calcul) peuvent proposer
 COLONNES = ["lieu", "nom", "zone"] + [c for champ in CHAMPS for c in ([f"{champ}_auto", champ] if champ in AUTO else [champ])]
 PERMIS = {c: v for c, _, v in am.CHAMPS} | {"relu": ("oui",)}
+CHAMPS_LIEU = ("description", "lat", "lon", "coord_status")  # saisis ici, rangés dans data/admin/corrections.json comme par l'admin
+POSITIONS = (("ok", "Vérifiée"), ("approx", "Approximative"), ("nc", "Sans position"))
+ADMIN = "http://localhost:8003"
 MULTIPLES = referentiel.MULTIPLES
 NR = ("", "Non renseigné")
 DIRECTIONS = list(referentiel.SECTEURS)
@@ -125,10 +129,71 @@ def description(cle, passage, valeurs):
     fiche_auto.descriptions.cache_clear()
 
 
+def lieux_courants():
+    """{clé : lieu tel que le site le voit, corrections de l'admin comprises}."""
+    return {x["ext_key"]: x for x in donnees.charger()["lieux"]}
+
+
+def corriger_lieu(cle, valeurs, lieu, corr, origine):
+    """Description et position saisies dans le formulaire → corr["lieux"], contrôlées comme dans l'admin ; rien si inchangé.
+    `origine` : (zones, lieux) des sources, sans corrections. Un mouillage délimité par une zone garde le centre de celle-ci (D026)."""
+    zones, sources = origine
+    source = None if corr["lieux"].get(cle, {}).get("nouveau") else sources[cle]
+    avant = corrections.verifier_lieu(lieu, source, zones)
+    apres = corrections.verifier_lieu({**lieu, **{k: valeurs[k] for k in CHAMPS_LIEU if k in valeurs}}, source, zones)
+    if apres != avant:
+        corrections.poser(corr, "lieux", cle, apres, source)
+        return True
+    return False
+
+
+def relire_ia(lieu, champ, relu, chemin):
+    """Pose « relu » (oui, non ou vide) sur la proposition (lieu, champ) de l'agent et réécrit le CSV ; renvoie la ligne."""
+    with chemin.open(encoding="utf-8") as f:
+        lecteur = csv.DictReader(f)
+        colonnes, lignes = lecteur.fieldnames, list(lecteur)
+    ligne = next((x for x in lignes if x["lieu"] == lieu and x["champ"] == champ), None)
+    if ligne is None:
+        raise ValueError(f"pas de proposition de l'agent pour {champ}")
+    ligne["relu"] = relu
+    with chemin.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, colonnes)
+        w.writeheader()
+        w.writerows(lignes)
+    return ligne
+
+
+def valider(entree):
+    """Un clic sur une proposition de l'agent : {lieu, champ, relu}. « oui » copie sa valeur dans la colonne du fondateur (le site
+    cesse d'afficher « à confirmer »), « non » l'écarte, « » annule ; enregistré aussitôt. Renvoie la valeur que le champ doit montrer."""
+    lieu, champ, relu = entree.get("lieu", ""), entree.get("champ", ""), entree.get("relu", "")
+    if relu not in ("oui", "non", ""):
+        raise ValueError("relu : oui, non ou vide")
+    connus = {cle: passage for cle, *_, passage in mouillages()}
+    if lieu not in connus:
+        raise ValueError(f"mouillage inconnu : {lieu}")
+    ligne = relire_ia(lieu, champ, relu, am.IA)
+    fondateur = am.corrections()
+    auto = am.automatique(connus[lieu])
+    proposee = colonne_fondateur(champ, ligne["valeur"], auto.get(champ, ""))
+    actuelle = fondateur.get(lieu, {})
+    if relu == "oui":
+        if proposee:
+            actuelle[champ] = proposee
+        else:
+            actuelle.pop(champ, None)  # la valeur des guides : rien à écrire
+        fondateur[lieu] = actuelle
+    elif actuelle.get(champ) == proposee and proposee:
+        actuelle.pop(champ, None)  # acceptée puis écartée ou annulée : la colonne du fondateur se vide
+    ecrire(fondateur)
+    return {"valeur": am.attributs(lieu, connus[lieu], fondateur).get(champ, ""), "relu": relu}
+
+
 def enregistrer(entree):
     """`entree` : {lieu : {champ : valeur affichée}} ; renvoie le nombre de mouillages relus."""
     connus = {cle: passage for cle, *_, passage in mouillages()}
     fondateur = am.corrections()
+    lieux, corr, origine, modifies = lieux_courants(), corrections.lire(), None, 0
     for cle, valeurs in entree.items():
         if cle not in connus:
             raise ValueError(f"mouillage inconnu : {cle}")
@@ -136,7 +201,14 @@ def enregistrer(entree):
         fondateur[cle] = {c: v for c in CHAMPS if c in valeurs and (v := colonne_fondateur(c, valeurs[c], auto.get(c, "")))}
         if "desc_mouillage" in valeurs or "desc_terre" in valeurs:
             description(cle, connus[cle], valeurs)
+        if any(c in valeurs for c in CHAMPS_LIEU):
+            if origine is None:
+                z, x = donnees.imp.load({"lieux": {}, "zones": {}})
+                origine = ({e["ext_key"]: e for e in z}, {e["ext_key"]: e for e in x})
+            modifies += corriger_lieu(cle, valeurs, lieux[cle], corr, origine)
     ecrire(fondateur)
+    if modifies:
+        corrections.ecrire(corr)
     return sum(1 for v in fondateur.values() if v.get("relu") == "oui")
 
 
@@ -157,6 +229,35 @@ def _cases(champ, libelle, options, valeurs):
     cases = "".join(f'<label class="case"><input type="checkbox" data-m="{champ}" value="{v}"{" checked" if v in valeurs else ""}>'
                     f"{html.escape(t)}</label>" for v, t in options)
     return f"<fieldset><legend>{html.escape(libelle)}</legend>{cases}</fieldset>"
+
+
+LIBELLES_IA = {**referentiel.LIBELLE_FAIT, **referentiel.LIBELLE_VALEUR}
+LIBELLES_IA.update({(f"svc_{s}", v): t for s in referentiel.SERVICES for v, t in referentiel.PRESENCE})
+ETATS_IA = {"oui": ", acceptée", "non": ", écartée", "faible": ", en attente de relecture", "": ""}
+
+
+def _ia(champ, notes):
+    """La proposition de l'agent pour ce champ (D033), sous le champ : valeur lisible, confiance, justification, source."""
+    r = (notes or {}).get(champ)
+    if not r:
+        return ""
+    valeur = " · ".join(LIBELLES_IA.get((champ, v), v) for v in am._liste(r["valeur"]))
+    etat = r.get("relu", "").strip()
+    faible = r.get("confiance") == "faible"
+    classe = " acceptee" if etat == "oui" else " ecartee" if etat == "non" else " faible" if faible else ""
+    source = (f'<a href="{html.escape(r["url"])}" target="_blank">{html.escape(r["url"].split("/")[2])}</a>' if r.get("url", "").startswith("http")
+              else "connaissance du modèle")
+    boutons = "".join(f'<button type="button" data-valider="{v}"{" class=actif" if etat == v else ""}>{t}</button>'
+                      for v, t in (("oui", "Accepter"), ("non", "Écarter")))
+    return (f'<small class="ia{classe}" data-ia="{html.escape(champ)}" data-faible="{int(faible)}">Agent : <b>{html.escape(valeur)}</b> '
+            f'({html.escape(r.get("confiance", ""))}<span class="ia__etat">{ETATS_IA[etat if etat in ("oui", "non") else "faible" if faible else ""]}</span>)'
+            f' — {html.escape(r.get("justification", ""))} [{source}] {boutons}</small>')
+
+
+def _avec(widget, champ, notes):
+    """Le champ et, dessous, la proposition de l'agent, dans une seule cellule de la grille."""
+    note = _ia(champ, notes)
+    return f'<div class="champ">{widget}{note}</div>' if note else widget
 
 
 def _etoiles(note):
@@ -183,16 +284,17 @@ def _fait(champ, a):
     return _texte(champ, libelle, a.get(champ, ""))
 
 
-def formulaire_referentiel(a):
+def formulaire_referentiel(a, notes_ia=None):
     """Les champs du référentiel (D029) : faits par blocs, dix critères à saisir, six critères calculés (forçables),
-    nuit, services « Autour ». Chaque critère montre ses valeurs avec leurs étoiles de mer ; un calculé, sa valeur du moment."""
+    nuit, services « Autour ». Chaque critère montre ses valeurs avec leurs étoiles de mer ; un calculé, sa valeur du moment ;
+    `notes_ia` : {champ : ligne} des propositions de l'agent (D033), affichées sous leur champ."""
     s = evaluation.evaluer(a)
     o = []
     for titre, champs in BLOCS:
-        multi = "".join(_fait(c, a) for c in champs if FAITS[c][1] == "multi")
-        simples = "".join(_fait(c, a) for c in champs if FAITS[c][1] != "multi")
+        multi = "".join(_avec(_fait(c, a), c, notes_ia) for c in champs if FAITS[c][1] == "multi")
+        simples = "".join(_avec(_fait(c, a), c, notes_ia) for c in champs if FAITS[c][1] != "multi")
         o.append(f'<fieldset class="bloc"><legend>{titre}</legend><div class="grille">{simples}</div>{multi}</fieldset>')
-    saisis = "".join(_choix(c, libelle, [(v, f"{t}{_etoiles(n)}" if n is not None else t) for v, t, n in valeurs], a.get(c, ""))
+    saisis = "".join(_avec(_choix(c, libelle, [(v, f"{t}{_etoiles(n)}" if n is not None else t) for v, t, n in valeurs], a.get(c, "")), c, notes_ia)
                      for c, libelle, _, calcule, valeurs in referentiel.CRITERES if not calcule)
     notes = {x["cle"]: x for x in s["criteres"]}
     calcules = ""
@@ -209,13 +311,14 @@ def formulaire_referentiel(a):
     calcules += _choix("nuit", "Nuit", [(v, f"Forcer : {t}") for v, t in referentiel.NUIT],
                        a.get("nuit", ""), f"Calcul : {nuit}")
     o.append(f'<fieldset class="bloc"><legend>Critères à saisir (étoiles de mer)</legend><div class="grille">{saisis}</div>'
-             f'<div class="grille">{_texte("surete_note", "Sûreté : précision", a.get("surete_note", ""))}'
-             f'{_texte("calme_note", "Calme : précision", a.get("calme_note", ""))}'
-             f'{_texte("affluence_periode", "Période chargée", a.get("affluence_periode", ""))}</div></fieldset>')
+             f'<div class="grille">{_avec(_texte("surete_note", "Sûreté : précision", a.get("surete_note", "")), "surete_note", notes_ia)}'
+             f'{_avec(_texte("calme_note", "Calme : précision", a.get("calme_note", "")), "calme_note", notes_ia)}'
+             f'{_avec(_texte("affluence_periode", "Période chargée", a.get("affluence_periode", "")), "affluence_periode", notes_ia)}</div></fieldset>')
     o.append(f'<fieldset class="bloc"><legend>Critères calculés à partir des faits : ne forcer que si le calcul se trompe</legend>'
              f'<div class="grille">{calcules}</div></fieldset>')
     autour = "".join(f'<div class="categorie"><strong>{html.escape(cat)}</strong><div class="grille">'
-                     + "".join(_choix(f"svc_{k}", libelle, referentiel.PRESENCE, a.get(f"svc_{k}", ""), "—") for k, libelle in liste)
+                     + "".join(_avec(_choix(f"svc_{k}", libelle, referentiel.PRESENCE, a.get(f"svc_{k}", ""), "—"), f"svc_{k}", notes_ia)
+                               for k, libelle in liste)
                      + "</div></div>" for cat, liste in referentiel.AUTOUR)
     o.append(f'<details class="bloc"><summary>Autour : services à terre (sur place, à proximité, absent)</summary>{autour}</details>')
     note = "Pas encore de note" if s["note"] is None else f'{str(s["note"]).replace(".", ",")}/10 {s["libelle"]}'
@@ -224,8 +327,43 @@ def formulaire_referentiel(a):
     return "".join(o)
 
 
-def carte(cle, nom, zone, chemin, passage, fondateur):
+def _lieu(lieu):
+    """Description, position et zone de mouillage du lieu (fichier de l'admin), à saisir ou à lire ici."""
+    if not lieu:
+        return ""
+    zone, reperes = lieu.get("zone") or [], lieu.get("reperes") or []
+    centre = zone and lieu.get("nature_repere") != "repere"  # D026 : le point d'un mouillage délimité est le centre de sa zone
+    lat, lon = lieu.get("lat"), lieu.get("lon")
+    position = "".join(f'<option value="{v}"{" selected" if v == lieu.get("coord_status") else ""}>{t}</option>' for v, t in POSITIONS)
+    fige = " disabled" if centre else ""
+    carte_osm = (f' <a href="https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=16/{lat}/{lon}" target="_blank">Voir sur OpenStreetMap</a>'
+                 if lat is not None and lon is not None else "")
+    nature = "repère à proximité (bourg, quai, pointe…)" if lieu.get("nature_repere") == "repere" else "point dans le mouillage"
+    if centre:
+        nature += ", centre de la zone"
+    if reperes:
+        nature += f" · {len(reperes)} repère{'s' if len(reperes) > 1 else ''} (ponton, bouée…)"
+    if zone:
+        sommets = sum(len(anneau) for anneau in zone)
+        c_lat, c_lon = corrections.centroide(zone)
+        trace = (f"Zone de mouillage tracée : {len(zone)} polygone{'s' if len(zone) > 1 else ''}, {sommets} sommets, "
+                 f"centre {c_lat:.5f}, {c_lon:.5f}. À retoucher dans l’admin (carte ou import KML).")
+    else:
+        trace = "Aucune zone de mouillage tracée : importer le KML de Google Earth dans l’admin (Importer) ou la tracer sur sa carte."
+    return (f'<fieldset class="lieu"><legend>Description, position et zone (fichier de l’admin, <a href="{ADMIN}" target="_blank">localhost:8003</a>)</legend>'
+            f'<label>Description<textarea data-c="description" rows="3" placeholder="Vide : la fiche affiche le texte tiré du guide">'
+            f'{html.escape(lieu.get("description") or "")}</textarea></label>'
+            f'<div class="position"><label>Latitude<input data-c="lat" inputmode="decimal" value="{"" if lat is None else lat}"{fige}></label>'
+            f'<label>Longitude<input data-c="lon" inputmode="decimal" value="{"" if lon is None else lon}"{fige}></label>'
+            f'<label>Position<select data-c="coord_status">{position}</select></label>'
+            f'<span class="doux">{nature}{carte_osm}</span></div>'
+            f'<p class="doux">{trace}</p></fieldset>')
+
+
+def carte(cle, nom, zone, chemin, passage, fondateur, notes_ia=None, lieu=None):
     a = am.attributs(cle, passage, fondateur)
+    notes_ia = am.ia_lignes().get(cle, {}) if notes_ia is None else notes_ia
+    lieu = lieux_courants().get(cle) if lieu is None else lieu
     desc = fiche_auto.descriptions().get(cle, {})
     modes = am._liste(a.get("amarrage", ""))
     amarrage = ""
@@ -246,8 +384,9 @@ def carte(cle, nom, zone, chemin, passage, fondateur):
             f'<fieldset class="desc"><legend>Texte « À terre » (la description du mouillage s’écrit dans le champ « Description » de l’admin, D029)</legend>'
             f'<label>À terre<textarea data-c="desc_terre" rows="2">{html.escape(desc.get("terre", ""))}</textarea></label>'
             f'<label>Relue<select data-c="desc_relu">{relue}</select></label></fieldset>'
-            f'<fieldset><legend>Type de mouillage</legend>{amarrage}</fieldset>'
-            f"{formulaire_referentiel(a)}"
+            f"{_lieu(lieu)}"
+            f'<fieldset><legend>Type de mouillage</legend>{amarrage}{_ia("amarrage", notes_ia)}</fieldset>'
+            f"{formulaire_referentiel(a, notes_ia)}"
             "</article>")
 
 
@@ -259,7 +398,17 @@ STYLE = """
   .consigne, summary, legend { color: var(--doux) }
   .filtres { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 }
   .desc textarea { width: 100%; box-sizing: border-box; font: inherit } .desc label { display: block; margin: 4px 0 }
+  .lieu { display: block } .lieu textarea { width: 100%; box-sizing: border-box; font: inherit } .lieu > label { margin: 4px 0 }
+  .position { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 6px 0 } .position input { width: 12ch }
+  .doux { color: var(--doux); font-size: 13px } p.doux { margin: 6px 0 0 }
   article { border: 1px solid var(--trait); border-radius: 8px; padding: 12px 14px; margin: 10px 0 }
+  .champ { display: flex; flex-direction: column; min-width: 0 } .champ > label { flex: none }
+  .ia { display: block; color: var(--doux); font-size: 13px; line-height: 1.35; margin: 2px 0 8px } .ia b { color: var(--accent); font-weight: 600 }
+  .ia.faible b { color: inherit } .ia.ecartee { text-decoration: line-through; opacity: .6 } .ia a { color: var(--accent) }
+  .ia.acceptee b { color: #1d7a3a } @media (prefers-color-scheme: dark) { .ia.acceptee b { color: #7ed49a } }
+  .ia button { font: inherit; font-size: 12px; padding: 0 8px; margin-left: 4px; border: 1px solid var(--trait); border-radius: 10px;
+    background: transparent; color: inherit; cursor: pointer; text-decoration: none; opacity: 1 }
+  .ia button.actif { background: var(--accent); border-color: var(--accent); color: #fff }
   article.relu { background: var(--relu) }
   header { display: flex; justify-content: space-between; align-items: center; gap: 12px }
   a { color: var(--accent) }
@@ -317,6 +466,35 @@ document.getElementById('enregistrer').addEventListener('click', async () => {
     etat.textContent = `Enregistré : ${j.relus} mouillages relus sur ${cartes.length}.`;
   } catch (e) { etat.textContent = 'Échec : ' + e.message; }
 });
+function remplir(carte, champ, valeur) {
+  const parts = valeur.split(';');
+  if (champ === 'amarrage') {
+    for (const m of carte.querySelectorAll('[data-mode]')) m.value = parts.includes(m.dataset.mode) ? 'oui' : parts.includes(m.dataset.mode + '?') ? '?' : '';
+    return;
+  }
+  const cases = carte.querySelectorAll(`[data-m="${champ}"]`);
+  if (cases.length) { for (const c of cases) c.checked = parts.includes(c.value); return; }
+  const x = carte.querySelector(`[data-c="${champ}"]`);
+  if (x) x.value = valeur;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-valider]');
+  if (!b) return;
+  const note = b.closest('.ia'), carte = b.closest('article');
+  const relu = b.classList.contains('actif') ? '' : b.dataset.valider;
+  etat.textContent = 'Enregistrement…';
+  try {
+    const j = await envoyer('/api/valider', {lieu: carte.dataset.lieu, champ: note.dataset.ia, relu});
+    const faible = note.dataset.faible === '1' && relu !== 'oui';
+    note.classList.toggle('acceptee', relu === 'oui');
+    note.classList.toggle('ecartee', relu === 'non');
+    note.classList.toggle('faible', faible);
+    note.querySelector('.ia__etat').textContent = relu === 'oui' ? ', acceptée' : relu === 'non' ? ', écartée' : faible ? ', en attente de relecture' : '';
+    for (const x of note.querySelectorAll('[data-valider]')) x.classList.toggle('actif', x.dataset.valider === relu);
+    remplir(carte, note.dataset.ia, j.valeur);
+    etat.textContent = relu === 'oui' ? 'Proposition acceptée et enregistrée.' : relu === 'non' ? 'Proposition écartée.' : 'Annulé.';
+  } catch (err) { etat.textContent = 'Échec : ' + err.message; }
+});
 document.getElementById('construire').addEventListener('click', async () => {
   etat.textContent = 'Mise à jour du site (environ une minute)…';
   try { await envoyer('/api/construire', {}); etat.textContent = 'Site à jour : rechargez la fiche sur localhost:8000.'; }
@@ -326,7 +504,7 @@ document.getElementById('construire').addEventListener('click', async () => {
 
 
 def page():
-    fondateur = am.corrections()
+    fondateur, notes, lieux = am.corrections(), am.ia_lignes(), lieux_courants()
     liste = mouillages()
     relus = sum(1 for cle, *_ in liste if fondateur.get(cle, {}).get("relu") == "oui")
     o, zone_courante = [], None
@@ -334,12 +512,16 @@ def page():
         if zone != zone_courante:
             o.append(f"<h2>{html.escape(zone)}</h2>")
             zone_courante = zone
-        o.append(carte(cle, nom, zone, chemin, passage, fondateur))
+        o.append(carte(cle, nom, zone, chemin, passage, fondateur, notes.get(cle, {}), lieux.get(cle)))
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, '
             f'initial-scale=1"><title>Relire les mouillages</title><style>{STYLE}</style></head><body>'
             f"<h1>Relire les mouillages</h1><p class=consigne>{len(liste)} mouillages, {relus} relus. Chaque fiche montre ce que "
             "le site affiche, pré-rempli d’après les guides. Corrigez, complétez ce que vous savez (dix critères à saisir, "
-            "faits, services autour), cochez « Relu », puis « Enregistrer ». Laisser « Non renseigné » plutôt que deviner.</p>"
+            "faits, services autour), cochez « Relu », puis « Enregistrer ». Laisser « Non renseigné » plutôt que deviner. "
+            "Sous un champ, « Agent : … » est la proposition de l’agent de complétion (D033) avec sa confiance, sa raison et sa source : "
+            "« Accepter » la copie dans votre colonne et l’enregistre aussitôt (le site cesse d’afficher « à confirmer »), « Écarter » la retire ; "
+            "un second clic annule. Sinon le site l’affiche « à confirmer » tant que vous ne l’avez pas remplacée par votre saisie. Description, position et zone "
+            "sont celles de l’admin : ce qui est saisi ici va dans son fichier de corrections.</p>"
             '<div class="filtres"><input id="q" placeholder="Chercher un mouillage ou une île"><select id="f">'
             '<option value="">Tous</option><option value="a">À relire</option><option value="r">Relus</option></select></div>'
             f'{"".join(o)}<div class="barre"><button id="enregistrer" type="button">Enregistrer</button>'
@@ -381,6 +563,8 @@ class Formulaire(http.server.BaseHTTPRequestHandler):
             with VERROU:
                 if self.path == "/api/enregistrer":
                     return self.repondre(200, {"relus": enregistrer(entree)})
+                if self.path == "/api/valider":
+                    return self.repondre(200, valider(entree))
                 if self.path == "/api/construire":
                     subprocess.run([sys.executable, str(RACINE / "site/build.py")], check=True, capture_output=True)
                     return self.repondre(200, {})

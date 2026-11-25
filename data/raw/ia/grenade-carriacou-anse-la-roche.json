@@ -1,0 +1,409 @@
+{
+ "empreinte": "68fdeccae2a9fea208852309fb924e48d11c46ae",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Anse La Roche",
+  "zone": "Grenade · Carriacou",
+  "position_wgs84": "12.5184, -61.4479",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; roche (Nature du fond)",
+   "profondeur": "3–6 (Profondeur (m, ex. 3–8))",
+   "affluence": "Quelques bateaux (Affluence)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "paysage": "Agréable (Paysage)",
+   "approche": "Facile de jour (Approche)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Anse La Roche",
+   "Type, fond, prix et approche : Ancre de beau temps sur sable, 3 à 6 m rapportés. Petite aire d’évitage, renverses/rafales et houle de nord ; ne pas arriver tard en comptant sur un dernier emplacement. Prix NC. Crique sauvage au nord ; approche franche. Abritée des alizés d’est, houle de nord et nord-ouest en hiver : mouillage rouleur.",
+   "Services et sorties : Plage, bar de plage selon ouverture et marche depuis les hauteurs. Pas de plein, chantier ou location sur place ; prudence pour l’annexe et les tortues en saison. Petit restaurant de plage."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/grenada/tyrell-bay-hillsborough-carriacou/view/clearance",
+    "justification": "Les formalités d'entrée se font à Tyrell Bay, seul port d'entrée de Carriacou selon Noonsite ; pas à Anse La Roche."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Carriacou Marine, fond de Tyrell Bay (Carriacou), seul port d'entrée de l'île",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/grenada/tyrell-bay-hillsborough-carriacou/view/clearance",
+    "justification": "Bureaux de douane et d'immigration à Carriacou Marine ; mouillage possible avec pavillon Q en attendant les formalités."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/anse-la-roche/12936",
+    "justification": "Navily indique le mouillage autorisé sur fond de sable, accès en annexe ; aucune bouée obligatoire ni arrêté trouvé."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide dit la crique abritée des alizés d'est ; la houle de N et NO, elle, y entre en hiver."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide décrit une petite aire d'évitage avec quelques bateaux seulement, donc 1 à 3 bateaux à la fois."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone signalé ici ; les mangroves nord de Tyrell Bay sont la référence locale, à quitter en alerte."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.puregrenada.com/anse-la-roche",
+    "justification": "PureGrenada décrit une baie calme à fond de sable, avec un récif proche pour le snorkeling."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;randonnee;observation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.puregrenada.com/anse-la-roche",
+    "justification": "Sites de plongée faciles à proximité, snorkeling sur le récif, raies et langoustes ; sentier de randonnée depuis la plage."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houle de N et NO en hiver, mouillage rouleur ; août à octobre : saison cyclonique",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide signale houle de N et NO en hiver ; la saison cyclonique régionale court d'août à octobre."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Pleine saison de décembre à avril, plus de charters et de voiliers",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Affluence maximale pendant la haute saison touristique des Antilles, de décembre à avril."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Petites Antilles ; aucun courant notable signalé dans le dossier ni le guide."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Fond de sable et récif fréquenté pour le snorkeling ; eau claire plausible, sans signalement de pollution."
+   }
+  ],
+  "remarque": "Pages Navily et Noonsite renvoyées en 403 à la lecture ; leurs valeurs viennent des extraits de recherche (confiance moyenne). Seul PureGrenada a été lu. Non trouvés, donc laissés vides : bouees, tirant_max, longueur_max, trajet_annexe, debarque_mouille, prix_montant, prix_devise, prix_detail, surete, surete_note, calme, calme_note, nuisances, statut_detail, et les services. Le guide dit « Pas de plein, chantier ou location » : je ne l'ai pas converti en services absents, car il reste ambigu (plein d'eau ou de carburant ?). Recherches : 5 ; pages lues : 1.",
+  "_tours": 9,
+  "_cout_usd": 0.05875719
+ }
+}

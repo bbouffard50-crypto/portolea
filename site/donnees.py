@@ -2,6 +2,7 @@
 
 Tout vient de etl/import_points_gps.load() : les pages n'affichent aucun chiffre saisi à la main.
 """
+import json
 import re
 import sys
 import unicodedata
@@ -74,6 +75,11 @@ LIBELLE_SOUS_TYPE = {
 LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
 CATEGORIE = {"mouillage": "mouillage", "port_marina": "port", "reparation": "chantier", "poi": "repere"}
 NIVEAU = {"pays": "Pays", "region": "Région", "archipel": "Archipel", "ile": "Île"}
+# Noms des zones dans les langues du site (etl/noms_zones.py, Wikidata CC0), cherchés comme le nom affiché.
+NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
+ALIAS_ZONES = {  # sigles et noms d'usage que Wikidata n'a pas ou que etl/noms_zones.py écarte comme codes
+    "VG": ["BVI"], "VI": ["USVI"], "SX": ["SXM"], "MF": ["SXM"], "TT/ile:Trinidad": ["Trinité"],
+}
 
 
 def slug(texte):
@@ -251,17 +257,39 @@ def exemples(d):
     return [{"nom": par_cle[c]["nom"], "url": d["chemins_lieux"][c]} for c in EXEMPLES]
 
 
-def index_recherche(d, publiees=(), zones_carte=None):
+def alias_zone(noms, nom):
+    """Les autres noms d'une zone (libellés de Wikidata dans chaque langue, puis ses alias), sans doublon du nom affiché."""
+    vus, res = {slug(nom)}, []
+    for v in list(noms.get("libelles", {}).values()) + noms.get("alias", []):
+        if slug(v) not in vus:
+            vus.add(slug(v))
+            res.append(v)
+    return res
+
+
+def index_recherche(d, publiees=(), zones_carte=None, extras=None):
     """Index du champ de recherche : zones puis lieux. Clés courtes, le fichier part sur le réseau.
-    « f » marque les lieux dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu ».
-    `zones_carte` : {clé de zone: champs de la mini-fiche de la carte de l'accueil} (page_zone.zones_carte)."""
+    « f » marque les lieux et les zones dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu ».
+    `zones_carte` : {clé de zone: champs de la mini-fiche de la carte de l'accueil} (page_zone.zones_carte).
+    `extras` : {chemin d'une fiche: {q: Nootik score, g: usages adaptés et services}} (page_lieu.construire).
+    « a » : autres noms de la zone (toutes langues) ; « ph » : rang des îles phares, proposées au champ vide."""
+    noms = json.loads(NOMS_ZONES.read_text(encoding="utf-8")) if NOMS_ZONES.exists() else {}
+    phares = {z["cle"]: i for i, z in enumerate(iles_phares(d, 5), 1)}
     items = []
     for z in d["zones"]:
         cle = z["ext_key"]
         if z["niveau"] != "pays" and d["chemins"][cle] == d["chemins"][z["pays"]]:
             continue  # l'île principale partage la page du pays : une seule entrée
         precision = NIVEAU[z["niveau"]] if z["niveau"] == "pays" else f"{NIVEAU[z['niveau']]} · {imp.PAYS[z['pays']]}"
-        items.append({"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone", **(zones_carte or {}).get(cle, {})})
+        item = {"n": nom_zone(z), "s": precision, "u": d["chemins"][cle], "t": "zone", **(zones_carte or {}).get(cle, {})}
+        if item["u"] in publiees:
+            item["f"] = 1
+        alias = alias_zone(noms.get(cle, {}), item["n"]) + ALIAS_ZONES.get(cle, [])
+        if alias:
+            item["a"] = alias
+        if cle in phares:
+            item["ph"] = phares[cle]
+        items.append(item)
     for lieu in d["lieux"]:
         zone = d["par_cle"][lieu["zone_key"]]
         if est_la_zone(lieu, zone):
@@ -271,6 +299,7 @@ def index_recherche(d, publiees=(), zones_carte=None):
         item = {"n": lieu["nom"], "s": f"{libelle} · {ou}", "u": d["chemins_lieux"][lieu["ext_key"]], "t": CATEGORIE[lieu["type"]]}
         if item["u"] in publiees:
             item["f"] = 1
+            item.update((extras or {}).get(item["u"], {}))
         if lieu["lat"] is not None:
             item["la"], item["lo"] = round(lieu["lat"], 5), round(lieu["lon"], 5)
         items.append(item)

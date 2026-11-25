@@ -60,6 +60,7 @@ GROUPES = RACINE / "data/raw/facebook/groupes.txt"  # une URL de groupe par lign
 EXCLUS = {"tenue_experience", "nuit"} | set(referentiel.CALCULES)  # constaté sur place, ou calculé depuis les faits
 NUMERIQUES = ("prix_montant", "tirant_max", "longueur_max")
 NOMBRE = re.compile(r"^\d+([.,]\d+)?$")
+PLAGE = re.compile(r"^(\d+(?:[.,]\d+)?)(?:\s*(?:–|-|à)\s*(\d+(?:[.,]\d+)?))?\s*m?$")  # profondeur : « 3 », « 3–8 »
 LONGUEUR_TEXTE, LONGUEUR_JUSTIFICATION = 120, 160
 TOURS, TOURS_NAVIGATEUR, TOURS_FACEBOOK, PAUSE, DELAI = 20, 40, 12, 2.0, 900  # tours par appel (web, Chrome, + Facebook), pause, délai
 BUNDLE = Path.home() / "Library/Application Support/Claude/claude-code"  # le CLI livré avec l'application de bureau
@@ -151,7 +152,7 @@ def dossier(nom, zone, lieu, passage, a):
             continue
         m = {"champ": champ, "libelle": titre, "genre": genre}
         if genre == "texte":
-            m["texte"] = f"libre, {LONGUEUR_TEXTE} caractères au plus" + (", un nombre" if champ in NUMERIQUES else "")
+            m["texte"] = f"libre, {LONGUEUR_TEXTE} caractères au plus" + (", un nombre" if champ in NUMERIQUES else ", un nombre ou une plage en mètres (ex. 3–8), sans commentaire" if champ == "profondeur" else "")
         else:
             m["valeurs"] = {v: t for v, t in valeurs}
         manquants.append(m)
@@ -250,6 +251,11 @@ def verifier(propositions, attendus):
         if genre == "texte":
             if len(valeur) > LONGUEUR_TEXTE or (champ in NUMERIQUES and not NOMBRE.match(valeur)):
                 continue
+            if champ == "profondeur":
+                plage = PLAGE.match(valeur)
+                if not plage:
+                    continue
+                valeur = plage.group(1) + (f"–{plage.group(2)}" if plage.group(2) else "")
         elif genre == "multi":
             parts = [v.strip() for v in valeur.split(";") if v.strip()]
             if not parts or any(v not in permises for v in parts):

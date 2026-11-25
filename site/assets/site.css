@@ -97,10 +97,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .h-option { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px; border-radius: var(--rayon-s); cursor: pointer; }
 .h-option[aria-selected="true"], .h-option:hover { background: var(--haut-fond); }
 .h-option__signe { display: grid; place-items: center; color: var(--encre-douce); }
-.h-option__nom { display: block; font-weight: 600; line-height: 20px; }
+.h-option__nom { display: block; font-weight: 500; line-height: 20px; }
+.h-option__nom mark, .r-ligne__nom mark { background: none; color: inherit; font-weight: 700; }  /* lettres trouvées */
 .h-option__zone { display: block; font-size: 14px; line-height: 18px; color: var(--encre-douce); }
 .h-option--vide { grid-template-columns: minmax(0, 1fr); color: var(--encre-douce); cursor: default; }
 .h-option--vide:hover { background: transparent; }
+.h-liste__titre { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px; font-size: 14px; color: var(--encre-douce); }
+.h-liste__effacer { min-height: 32px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+/* Page de résultats (/fr/recherche/) */
+.r-form { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin-top: var(--espace-4); }
+.r-form .n-recherche { flex: 1 1 260px; }
+.r-autour { gap: 6px; }
+.r-autour svg.lucide { width: 18px; height: 18px; }
+.r-page .n-filtres { margin-top: var(--espace-3); }
+.r-compte { margin: var(--espace-4) 0 var(--espace-2); color: var(--encre-douce); }
+.r-liste { margin: 0; padding: 0; list-style: none; }
+.r-ligne { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--trait); }
+.r-ligne .h-option__signe { align-self: start; padding-top: 2px; }
+.n-scope .r-ligne__nom { font-weight: 500; color: var(--encre); text-decoration: none; }
+.r-ligne__nom:hover { text-decoration: underline; }
+.r-ligne__zone { margin: 2px 0 0; font-size: 14px; line-height: 18px; color: var(--encre-douce); }
+.r-ligne__note { font: 650 17px/22px var(--font-display); white-space: nowrap; }
+.r-ligne__note small { font-size: 13px; font-weight: 500; color: var(--encre-douce); }
 .h-route__resultat { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-2); padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-m); background: var(--haut-fond); }
 .h-route__resultat:empty { display: none; }
 .h-route__distance { font: 650 24px/30px var(--font-display); font-variant-numeric: tabular-nums; }
@@ -248,7 +266,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-bref__resume { max-width: var(--mesure); font-size: 15px; line-height: 22px; }
 .l-bref .l-pictos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .l-bref .l-coord { padding-top: var(--espace-2); border-top: 1px solid var(--trait); }
-.l-bref--mouillage .l-bref__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.l-bref--mouillage .l-bref__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .n-scope .l-bref--mouillage .l-bref__actions .n-btn { min-width: 0; padding: 0 4px; gap: 3px; justify-content: center; font-size: 13px; white-space: nowrap; }
 .n-scope .l-bref--mouillage .l-bref__actions svg.lucide { flex: none; width: 16px; height: 16px; }
 .l-carte { display: flex; flex-direction: column; gap: var(--espace-2); min-width: 0; margin: 0; }
@@ -293,7 +311,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-picto--moyen { border-left-color: var(--alerte); }
 .l-picto--mauvais { border-left-color: var(--danger); }
 /* Nootik score (D029) : groupes en barres, détail des critères en étoiles de mer */
-.n-etoiles { display: inline-block; flex: none; width: 80px; height: 16px; background: var(--trait); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6c.9 0 1.5 2.7 2.2 4.7 2.1-.1 5.3-.8 5.6.1.3.9-2.5 2.5-4.1 3.9.8 2 2.3 4.9 1.5 5.5-.8.6-3.2-1.5-5.2-2.6-2 1.1-4.4 3.2-5.2 2.6-.8-.6.7-3.5 1.5-5.5C4.7 8.9 1.9 7.3 2.2 6.4c.3-.9 3.5-.2 5.6-.1.7-2 1.3-4.7 2.2-4.7z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6c.9 0 1.5 2.7 2.2 4.7 2.1-.1 5.3-.8 5.6.1.3.9-2.5 2.5-4.1 3.9.8 2 2.3 4.9 1.5 5.5-.8.6-3.2-1.5-5.2-2.6-2 1.1-4.4 3.2-5.2 2.6-.8-.6.7-3.5 1.5-5.5C4.7 8.9 1.9 7.3 2.2 6.4c.3-.9 3.5-.2 5.6-.1.7-2 1.3-4.7 2.2-4.7z'/%3E%3C/svg%3E") 0 0 / 16px 16px repeat-x; }
+.n-etoiles { display: inline-block; flex: none; width: 90px; height: 18px; background: var(--trait); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M9.84 3.05A1.5 1.5 0 0 1 12.8 3.58C12.69 7.62 13.27 8.22 17.32 8.26A1.5 1.5 0 0 1 17.73 11.23C13.86 12.38 13.47 13.12 14.68 16.97A1.5 1.5 0 0 1 11.98 18.29C9.69 14.96 8.87 14.81 5.58 17.16A1.5 1.5 0 0 1 3.49 15C5.95 11.79 5.84 10.96 2.59 8.56A1.5 1.5 0 0 1 3.99 5.91C7.81 7.26 8.56 6.89 9.84 3.05ZM9.2 10.8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM9.69 6.23a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM13.7 9.85a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM11.5 14.79a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM6.12 14.22a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM5 8.93a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z'/%3E%3C/svg%3E") 0 0 / 18px 18px repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M9.84 3.05A1.5 1.5 0 0 1 12.8 3.58C12.69 7.62 13.27 8.22 17.32 8.26A1.5 1.5 0 0 1 17.73 11.23C13.86 12.38 13.47 13.12 14.68 16.97A1.5 1.5 0 0 1 11.98 18.29C9.69 14.96 8.87 14.81 5.58 17.16A1.5 1.5 0 0 1 3.49 15C5.95 11.79 5.84 10.96 2.59 8.56A1.5 1.5 0 0 1 3.99 5.91C7.81 7.26 8.56 6.89 9.84 3.05ZM9.2 10.8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM9.69 6.23a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM13.7 9.85a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM11.5 14.79a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM6.12 14.22a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM5 8.93a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z'/%3E%3C/svg%3E") 0 0 / 18px 18px repeat-x; }  /* étoile de mer : bras incurvés, points de la peau en creux */
 .n-etoiles > span { display: block; height: 100%; width: var(--n); background: var(--lagon); }
 .l-crits, .l-crits ul { margin: 0; padding: 0; list-style: none; }
 .l-score__manque { margin: 0; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
@@ -312,6 +330,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-score__libelle { font-weight: 600; font-size: 16px; line-height: 20px; }
 .l-score__confiance { flex-basis: 100%; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
 .l-score__usages { margin: 0; font-size: 14px; line-height: 20px; }
+.l-score__avis { justify-self: start; }
 .l-pictos__manque { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 /* Gabarit unique des mouillages (D024) : rubrique vide, fait web à confirmer, secteur rouleur de la rose */
 .l-vide, .l-source { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
@@ -319,6 +338,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .n-attributs__vide { color: var(--encre-douce); font-weight: 400; font-style: italic; }
 .n-rose__secteur--expose { fill: var(--alerte); }
 .n-rose__cle--expose { background: var(--alerte); border-color: var(--alerte); }
+.n-rose__secteur { stroke: var(--trait-fort); stroke-width: 1; stroke-linejoin: round; }  /* D037 : rose des vents marine, une branche par secteur */
+.n-rose__ombre { fill: #000; fill-opacity: .16; }
+.n-rose__moyeu { stroke: var(--trait-fort); }
 .l-pictos__tout { display: none; align-self: flex-start; }
 @media (max-width: 899px) { /* téléphone : quatre critères d'abord, les autres au bouton (lieu.js) ; .js posé en tête de fiche, avant le rendu */
   .js .l-pictos--long:not(.l-pictos--ouvert) > li:nth-child(n+5) { display: none; }
@@ -406,8 +428,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Photos : défilement natif, une photo à la fois ; crédit de la licence sur chaque photo. */
 .l-galerie { position: relative; min-width: 0; margin: 0; }
-.l-cote > .l-galerie { margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
-.l-cote > .l-galerie .l-galerie__defile { border-radius: 0; }
+.l-cote > .l-galerie, .l-media > .l-galerie { margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.l-cote > .l-galerie .l-galerie__defile, .l-media > .l-galerie .l-galerie__defile { border-radius: 0; }
 .l-galerie__defile { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--rayon-l); background: var(--surface-creux); }
 .l-galerie__defile::-webkit-scrollbar { display: none; }
 .l-photo { position: relative; flex: 0 0 100%; aspect-ratio: 4 / 3; scroll-snap-align: start; }
@@ -424,6 +446,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-galerie__prec:disabled, .l-galerie__suiv:disabled { opacity: 0; pointer-events: none; }
 
 /* Vidéos : vignette et lien ; le lecteur YouTube remplace la vignette au clic. */
+/* Mouillage (D037) : photos et vidéos sous le titre ; les vidéos défilent en bandeau, un bouton pour en ajouter */
+.l-media { display: grid; gap: var(--espace-4); }
+.l-media .l-photo { aspect-ratio: 16 / 9; }
+.l-media #videos { display: grid; gap: var(--espace-2); }
+.l-media #videos > * { margin: 0; }
+.n-scope .l-media .t-h2 { font-size: 19px; line-height: 26px; }
+.l-media .l-videos { display: flex; align-items: flex-start; max-width: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: var(--espace-2); }
+.l-media .l-video { flex: 0 0 240px; scroll-snap-align: start; }
+.l-media .l-video--court { flex-basis: 135px; }
+.l-media__envoi { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2) var(--espace-3); }
+.l-media__vide { margin: 0; color: var(--encre-douce); }
 .l-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-5) var(--espace-3); max-width: 480px; }
 .l-video { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .l-video:not(.l-video--court) { grid-column: 1 / -1; }
@@ -447,6 +480,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-cote > .l-meteo { order: 4; }
 .l-principal > * { order: 5; }
 .l-principal > .l-titre { order: 0; }  /* D031 : le nom du mouillage en tête, sur téléphone aussi */
+.l-principal > .l-media { order: 0; }  /* D037 : photos et vidéos sous le nom */
 .l-titre .t-h1 { margin: 0; }
 .l-principal > .l-titre + .l-section { margin-top: calc(-1 * var(--espace-4)); }
 .u-masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -595,8 +629,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 }
 @media (min-width: 600px) {
   .s-contenu { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
-  .l-cote > .l-galerie { margin-inline: 0; }
-  .l-cote > .l-galerie .l-galerie__defile { border-radius: var(--rayon-l); }
+  .l-cote > .l-galerie, .l-media > .l-galerie { margin-inline: 0; }
+  .l-cote > .l-galerie .l-galerie__defile, .l-media > .l-galerie .l-galerie__defile { border-radius: var(--rayon-l); }
   .h-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-6); }
   .h-duo { grid-template-columns: 1fr 1fr; }
   .s-pied__grille { grid-template-columns: 1.5fr 1fr 1fr 0.8fr; }

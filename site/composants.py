@@ -99,21 +99,24 @@ def json_ld(graphe):
 
 
 def rose(abrites, description, exposes=()):
-    """Rose d'abri à huit secteurs (composant RoseAbri du design system), dessinée à l'assemblage ; `exposes` : les
-    secteurs d'où la houle fait rouler (D024)."""
-    centre, grand, petit = 66, 50, 18
+    """Rose d'abri en rose des vents marine (D037) : une branche par secteur, longues aux points cardinaux, la moitié droite
+    ombrée ; dessinée à l'assemblage ; `exposes` : les secteurs d'où la houle fait rouler (D024)."""
+    centre, base = 66, 9
 
     def point(rayon, degres):
         a = math.radians(degres - 90)
         return f"{centre + rayon * math.cos(a):.2f} {centre + rayon * math.sin(a):.2f}"
 
     o = [f'<svg viewBox="0 0 132 132" role="img" aria-label="{e(description)}">']
-    for i, nom in enumerate(["N", "NE", "E", "SE", "S", "SO", "O", "NO"]):
-        a0, a1 = i * 45 - 22.5, i * 45 + 22.5
+    branches = list(enumerate(["N", "NE", "E", "SE", "S", "SO", "O", "NO"]))
+    for i, nom in branches[1::2] + branches[::2]:  # les cardinales par-dessus
+        degres, pointe = i * 45, 34 if i % 2 else 50
         classe = ("n-rose__secteur n-rose__secteur--abrite" if nom in abrites
                   else "n-rose__secteur n-rose__secteur--expose" if nom in exposes else "n-rose__secteur")
-        o.append(f'<path class="{classe}" d="M{point(petit, a0)} L{point(grand, a0)} A{grand} {grand} 0 0 1 {point(grand, a1)} '
-                 f'L{point(petit, a1)} A{petit} {petit} 0 0 0 {point(petit, a0)}Z"/>')
+        o.append(f'<path class="{classe}" d="M{point(pointe, degres)} L{point(base, degres + 45)} L{centre} {centre} '
+                 f'L{point(base, degres - 45)}Z"/><path class="n-rose__ombre" d="M{point(pointe, degres)} '
+                 f'L{point(base, degres + 45)} L{centre} {centre}Z"/>')
+    o.append(f'<circle class="n-rose__moyeu" cx="{centre}" cy="{centre}" r="3"/>')
     for nom, degres in (("N", 0), ("E", 90), ("S", 180), ("O", 270)):
         x, y = point(60, degres).split()
         o.append(f'<text class="n-rose__cardinal" x="{x}" y="{y}">{nom}</text>')

@@ -1,0 +1,637 @@
+{
+ "empreinte": "7268bf7d23862da1efa8e0842353b4b8345a0381",
+ "date": "2026-11-24",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Malgretoute",
+  "zone": "Sainte-Lucie · Sainte-Lucie",
+  "position_wgs84": "13.8470, -61.0660",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "debarquement": "ponton",
+   "plage": "Petite plage (Plage)",
+   "activites": "excursions (Activités)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Soufrière / Anse Chastanet–Mamin / Rachette Point / Malgretoute / Beauséjour",
+   "Amarrage, fond, prix : Secteurs de bouées SMMA, récifs et fonds qui plongent ; acheter le permis au ranger en uniforme, SMMA VHF 16. Ne pas mouiller à Hummingbird Beach, secteur prioritaire pêche, sauf ouverture annoncée pour mauvais temps. Débarquement en annexe au ponton du bourg de Soufrière ou sur la plage d’Anse Chastanet ; marché local, supermarché, restaurants, excursions vers le volcan et les cascades. Port d’entrée : douane et immigration à Soufrière. Débarquement en annexe au ponton du bourg de Soufrière ou sur la plage d’Anse Chastanet ; marché local, supermarché, restaurants, excursions vers le volcan et les cascades. Port d’entrée : douane et immigration à Soufrière.",
+   "Eau, carburant, chantier, commerces et excursions : Superettes, taxis et guides depuis la ville ; eau et carbu à organiser en amont, pas de levage. Sulphur Springs, jardins, snorkeling."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées SMMA blanches et bleues, env. 45 dans la baie (chiffre ancien) ; permis au ranger, VHF 16",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Bouées blanches et bleues gérées par la SMMA ; environ 45 bouées dans la baie selon une source de 2012 ; rangers joignables VHF."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Baie de Soufrière découpée en cinq secteurs de bouées ; Malgretoute en fait partie. Nombre total ancien, à vérifier."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Antilles ; aucune source ne signale de courant gênant au mouillage de Malgretoute."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Baie abritée des vents dominants (alizés d'est) ; la source ne précise pas les secteurs exacts, déduction plausible."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Rafales et vents tourbillonnants descendant de la montagne, signalés pour la baie de Soufrière."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; orages et rafales plus fréquents en saison humide",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison cyclonique de l'Atlantique nord de juin à novembre ; fait général pour les Petites Antilles."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Abri d'urgence cité à Prince Rupert Bay, à environ 25 km ; aucun trou à cyclone reconnu dans la baie."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Moorings réservés aux bateaux de plaisance ; permis requis, rangers SMMA. Les sources divergent sur l'ancrage de nuit."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Bouées SMMA ; permis auprès d'un ranger en uniforme ; ancrage restreint, parfois interdit la nuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Permis de mouillage (Coral Conservation Permit) acheté au ranger ; ancrage encadré par la SMMA selon les sources."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/",
+    "justification": "Soufrière figure parmi les ports d'entrée officiels ; le mouillage de Malgretoute n'est pas un port, formalités au bourg."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Soufrière (douane et immigration au bourg)",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/",
+    "justification": "Liste officielle des ports d'entrée de Sainte-Lucie incluant Soufrière ; le dossier guide confirme douane et immigration au bourg."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Annexe vers le bourg de Soufrière ou Anse Chastanet ; distance estimée de quelques centaines de mètres à environ 1 km."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Débarquement à l'annexe sur le ponton du bourg ou la plage d'Anse Chastanet, pas à pied dans l'eau."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "54",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/",
+    "justification": "Tarif SMMA jusqu'à 70 ft : EC$54 par nuit. Date du tarif non vérifiée ; Noonsite cite aussi un permis à EC$25."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/",
+    "justification": "Tarifs SMMA publiés en dollars des Caraïbes orientales (EC$), avec équivalent US$."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "≤70 ft : EC$54/nuit, EC$324/semaine (US$20/120) ; 70–120 ft : EC$270/nuit ; à confirmer auprès du SMMA",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/",
+    "justification": "Grille SMMA par longueur de bateau sur la page officielle ; sources divergentes sur le montant exact, à vérifier."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Houle des mauvais temps et sillages des bateaux d'excursion et de plongée ; plan d'eau abrité des alizés."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Rangers SMMA patrouillent chaque jour ; aucun incident grave relevé dans mes sources. Vigilance habituelle sur annexe."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Bateaux d'excursion et de plongée actifs en journée ; secteur plus calme la nuit."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie dotée de plusieurs dizaines de bouées et de nombreux bateaux d'excursion ; affluence élevée en haute saison."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie encadrée par les pentes boisées du volcan, Pitons visibles plus au sud ; paysage très apprécié des plaisanciers."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Restaurants et bars cités dans la baie de Soufrière, dont au secteur d'Anse Chastanet."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Laverie citée comme manquante pour les yachts dans la baie de Soufrière."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Alimentation en eau et électricité pour les yachts citée comme insuffisante dans la baie."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Gestion des eaux noires et des déchets citée comme manquante pour les yachts."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Alimentation électrique pour les yachts citée comme manquante à la baie de Soufrière."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Réparation de bateaux citée comme manquante à la baie de Soufrière."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.enezgreen.com/en/idyllic-mooring-in-the-bay-of-soufriere/",
+    "justification": "Dépôt de propane pour les yachts cité comme manquant dans la baie."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Hôpital communautaire de Soufrière situé dans le bourg, à quelques kilomètres du mouillage."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Superettes et épiceries au bourg de Soufrière ; eau en bidons à acheter en ville, selon le dossier guide."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aéroport Hewanorra à Vieux Fort, au sud de l'île, à plus d'une heure de route de Soufrière."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de liaison ferry connue au départ de Soufrière."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le dossier guide indique l'absence de levage sur place."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le dossier guide indique l'absence de levage sur place, donc pas de grue."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de chantier ni de cale de halage signalés dans les sources ; déduction à partir de l'absence de levage."
+   }
+  ],
+  "remarque": "Sources web utilisées : enezgreen.com (page de la baie de Soufrière, ancienne, vers 2012) et stlucia.org (page officielle formalités, tarifs SMMA). Les autres pages n'ont pas pu être lues : noonsite.com renvoie 403 et une page sail-the-net renvoyait un contenu sans rapport. Sources en conflit à signaler : tarif SMMA (EC$54 pour un permis de mouillage selon stlucia.org, EC$25 selon Noonsite) et ancrage autorisé ou non (la nuit en particulier). Aucune donnée fiable trouvée sur le fond, la profondeur, le tirant d'eau, la longueur max, la sûreté détaillée ou la qualité de l'eau : champs laissés vides. Recherches : 3 requêtes web (français et anglais), 4 pages lues.",
+  "_tours": 10,
+  "_cout_usd": 0.05237446000000001
+ }
+}
