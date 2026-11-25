@@ -1163,16 +1163,16 @@ def bloc_en_bref(fiche, lieu, zone, badges, bandeau, relatif, contacts=(), servi
             f'<p class="l-bref__resume">{telephones(e(fiche["resume"]))}</p>{reste}{bloc_coord(lieu)}{actions}</section>')
 
 
-def bloc_avis(photo=True):
-    """Avis et photos des marins : une invitation tant que le compte n'existe pas (D005). Mouillage (D037) : sans bouton
-    photo, l'ajout se fait sous le titre (bloc_media)."""
-    photo = f'<a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("camera")}Ajouter une photo</a>' if photo else ""
+def bloc_avis(boutons=True):
+    """Avis et photos des marins : une invitation tant que le compte n'existe pas (D005). Mouillage (D037) : sans boutons,
+    l'avis se donne depuis le Nootik score (bloc_score) et la photo sous le titre (bloc_media)."""
+    boutons = (f'<div class="n-rang"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("pen-line")}'
+               f'Donner le premier avis</a><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("camera")}'
+               f'Ajouter une photo</a></div>' if boutons else "")
     return (f'<section class="l-section" id="avis" aria-labelledby="t-avis"><h2 class="t-h2" id="t-avis">Avis et photos des marins</h2>'
             f'<p class="l-avis">{icones.svg("message-circle")}<span>Aucun avis ni photo pour l’instant. Vous avez mouillé ici&nbsp;? '
             f'Donnez la date de votre passage, le vent et la tenue de l’ancre&nbsp;; votre photo aidera les prochains équipages '
-            f'à reconnaître la baie.</span></p><div class="n-rang">'
-            f'<a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("pen-line")}Donner le premier avis</a>'
-            f'{photo}</div></section>')
+            f'à reconnaître la baie.</span></p>{boutons}</section>')
 
 
 def bloc_corrections():

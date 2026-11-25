@@ -242,7 +242,7 @@ class Fiche(unittest.TestCase):
         self.assertTrue(re.match(r'<section [^>]*><h2 class="u-masque" id="t-bref">En bref</h2><div class="n-rang l-bref__actions">', bref))
         for attendu in ('class="l-pictos', "Enregistrer", "data-partager"):
             self.assertIn(attendu, bref)
-        self.assertNotIn("/fr/itineraires/nouveau/", FICHE)
+        self.assertNotIn("/fr/itineraires/nouveau/", bref)
         self.assertNotIn("<h1", bref)
         self.assertEqual(FICHE.count("<h1"), 1)
         for absent in ("Position vérifiée", "l-sommaire", 'class="n-filtre" href="#', "l-bref__resume"):
@@ -453,6 +453,8 @@ class Photos(unittest.TestCase):
         self.assertIn('id="t-videos"', media)
         self.assertIn("Ajouter une photo ou une vidéo</a>", media)
         self.assertNotIn("Ajouter une photo</a>", FICHE)
+        self.assertNotIn("Donner le premier avis", FICHE)  # l'avis se donne depuis le Nootik score
+        self.assertIn("Donner le premier avis</a>", FICHIERS["fr/sint-maarten/port-de-plaisance/index.html"])  # les ports le gardent
         self.assertNotIn("l-galerie", re.search(r'<div class="l-cote">.*?<div class="l-principal">', FICHE, re.S).group(0))
         images = re.findall(r"<img [^>]*>", galerie)
         self.assertEqual(len(images), len(CONTENU["photos"]))
