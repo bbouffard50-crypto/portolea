@@ -24,7 +24,7 @@ import fiche_auto  # noqa: E402
 
 SORTIE = RACINE / "data/meteo"
 ERDDAP = "https://pae-paha.pacioos.hawaii.edu/erddap/griddap"
-AGENT = "NooticBot/0.1 (guide nautique ; meteo des escales, 4 requetes par jour)"
+AGENT = "PortoleaBot/0.1 (guide nautique ; meteo des escales, 4 requetes par jour)"
 EMPRISE = "[(10):(27.5)][(275):(301)]"  # Floride au Venezuela, longitudes 0-360 comme les grilles
 MAILLE = 0.5
 DISTANCE_MAX = 60  # km : au-delà, aucune maille de mer n'est assez proche pour parler de l'escale
@@ -149,7 +149,7 @@ def main():
     url_vagues, url_gfs = requetes(t0)
     vagues, gfs = lire(telecharger(url_vagues)), lire(telecharger(url_gfs))
     produite = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    ecrites, sans = 0, []
+    ecrites, sans = set(), []
     for lieu in fiche_auto.escales(d, set()):
         p = prevision(lieu, d["par_cle"][lieu["zone_key"]]["pays"], vagues, gfs, produite)
         if p is None:
@@ -158,8 +158,16 @@ def main():
         cible = SORTIE / fichier(d, lieu)
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        ecrites += 1
-    print(f"{ecrites} prévisions écrites dans {SORTIE.relative_to(RACINE)}/ (modèle à partir de {t0:%d/%m %H} h UTC)")
+        ecrites.add(cible)
+    # Servi à part (projet Pages portolea-meteo, PORTOLEA_METEO) : le site, sur un autre domaine, doit pouvoir le lire.
+    (SORTIE / "_headers").write_text("/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=600\n", encoding="utf-8")
+    # Fiche renommée ou retirée : son ancienne prévision ne doit pas partir en ligne.
+    for ancien in set(SORTIE.rglob("*.json")) - ecrites:
+        ancien.unlink()
+    for dossier in sorted(SORTIE.rglob("*"), reverse=True):
+        if dossier.is_dir() and not any(dossier.iterdir()):
+            dossier.rmdir()
+    print(f"{len(ecrites)} prévisions écrites dans {SORTIE.relative_to(RACINE)}/ (modèle à partir de {t0:%d/%m %H} h UTC)")
     if sans:
         print(f"Sans maille de mer à moins de {DISTANCE_MAX} km : {', '.join(sans)}")
 

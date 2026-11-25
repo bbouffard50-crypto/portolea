@@ -22,5 +22,9 @@ Hors moteurs de recherche tant que `NOOTIC_URL` n'est pas réglé sur le vrai do
 Météo marine (D017), à régler à la mise en ligne : la prévision vieillit (signalée après 18 h, cachée après 72 h).
 Fréquentation AIS (D032) : même logique, `etl/frequentation_ais.py --aisstream` une fois par jour (30 min d'écoute, clé `AISSTREAM_CLE` en secret),
 `data/frequentation/` servi à part (`NOOTIC_FREQUENTATION`) ; les relevés vieillissent (« relevé ancien » après 36 h, cachés après 7 jours).
-Planifier `etl/meteo.py` toutes les 6 h (GitHub Actions, dépôt à créer) et servir `data/meteo/` à part,
-par exemple dans un projet Pages `nootic-meteo`, avec `NOOTIC_METEO` réglé sur son adresse au build du site.
+Planifier `etl/meteo.py` toutes les 6 h (GitHub Actions, dépôt à créer) et servir `data/meteo/` à part :
+`npx wrangler@4.20.0 pages project create portolea-meteo --production-branch main` (une fois), puis après chaque `etl/meteo.py`
+`npx wrangler@4.20.0 pages deploy data/meteo --project-name portolea-meteo --branch main`. Le `_headers` écrit par le script
+autorise le site à lire ces fichiers depuis un autre domaine (CORS). Construire le site avec
+`PORTOLEA_METEO=https://portolea-meteo.pages.dev python3 site/build.py` ; sans cette variable, la fiche lit `/meteo/` du site,
+figé au dernier déploiement du site (caché au bout de 72 h).

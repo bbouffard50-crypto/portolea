@@ -1,9 +1,24 @@
-/* Nootic — fiche lieu : météo marine (etl/meteo.py), affichée à l'heure de l'escale.
+/* Portolea — fiche lieu : météo marine (etl/meteo.py), affichée à l'heure de l'escale.
    La section reste cachée sans prévision, ou si la prévision a plus de 72 h. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
   if (!page) return;
+  var EN = document.documentElement.lang === 'en';
+  var LOCALE = EN ? 'en-GB' : 'fr-FR';
+  var T = EN ? {
+    chapo: function (km, date, h) { return 'Offshore, ' + km + ' km from the anchorage. Forecast issued ' + date + ' at ' + h + ', local time.'; },
+    retard: 'Update overdue: check a more recent forecast.', vers: '· around ', a: ' to ', nds: 'kn',
+    abrite: 'sheltered sector', nonAbrite: 'shelter not confirmed on this side',
+    roule: 'the anchorage may roll', calme: 'outside known rolly sectors',
+    vent: 'Wind', houle: 'Swell', mer: 'Sea', eau: 'Water', heure: 'Time', air: 'Air'
+  } : {
+    chapo: function (km, date, h) { return 'Au large, à ' + km + ' km de l’escale. Prévision du ' + date + ' à ' + h + ', heure locale.'; },
+    retard: 'Mise à jour en retard : vérifiez une prévision plus récente.', vers: '· vers ', a: ' à ', nds: 'nds',
+    abrite: 'secteur abrité', nonAbrite: 'abri non confirmé de ce côté',
+    roule: 'le mouillage peut rouler', calme: 'hors des secteurs rouleurs connus',
+    vent: 'Vent', houle: 'Houle', mer: 'Mer', eau: 'Eau', heure: 'Heure', air: 'Air'
+  };
   var meteo = page.querySelector('[data-meteo]');
   if (meteo) {
     var integree = meteo.querySelector('[data-meteo-donnees]');
@@ -24,14 +39,13 @@
       .filter(function (x) { return x.t.getTime() >= maintenant - 90 * 60000; });
     if (!pas.length) return;
     var fuseau = p.fuseau;
-    var heure = new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, hour: 'numeric' });
-    var jour = new Intl.DateTimeFormat('fr-FR', { timeZone: fuseau, weekday: 'long', day: 'numeric', month: 'long' });
+    var heure = new Intl.DateTimeFormat(LOCALE, EN ? { timeZone: fuseau, hour: '2-digit', minute: '2-digit' } : { timeZone: fuseau, hour: 'numeric' });
+    var jour = new Intl.DateTimeFormat(LOCALE, { timeZone: fuseau, weekday: 'long', day: 'numeric', month: 'long' });
     var cle = new Intl.DateTimeFormat('en-CA', { timeZone: fuseau, year: 'numeric', month: '2-digit', day: '2-digit' });
 
-    section.querySelector('[data-meteo-chapo]').textContent = 'Au large, à ' + p.distance_km + ' km de l’escale. Prévision du '
-      + jour.format(produite).replace(/^\S+ /, '') + ' à ' + heure.format(produite) + ', heure locale.';
+    section.querySelector('[data-meteo-chapo]').textContent = T.chapo(p.distance_km, jour.format(produite).replace(/^\S+,? /, ''), heure.format(produite));
     if (age > 18) {
-      section.querySelector('[data-meteo-retard]').appendChild(el('p', 'n-badge n-badge--alerte', 'Mise à jour en retard : vérifiez une prévision plus récente.'));
+      section.querySelector('[data-meteo-retard]').appendChild(el('p', 'n-badge n-badge--alerte', T.retard));
     }
 
     var premier = pas[0];
@@ -40,17 +54,17 @@
     var croise = section.querySelector('[data-meteo-abri]');
     if (abri) {
       var v = secteur(premier.dir), ok = abri.split(';').indexOf(v) >= 0;
-      croise.appendChild(el('span', 'n-badge n-badge--' + (ok ? 'succes' : 'alerte'), 'Vent ' + v + ' · ' + (ok ? 'secteur abrité' : 'abri non confirmé de ce côté')));
+      croise.appendChild(el('span', 'n-badge n-badge--' + (ok ? 'succes' : 'alerte'), T.vent + ' ' + afficher(v) + ' · ' + (ok ? T.abrite : T.nonAbrite)));
     }
     if (houleDe && premier.houle != null) {
       var h = secteur(premier.hdir), roule = houleDe.split(';').indexOf(h) >= 0;
-      croise.appendChild(el('span', 'n-badge n-badge--' + (roule ? 'alerte' : 'succes'), 'Houle ' + h + ' · ' + (roule ? 'le mouillage peut rouler' : 'hors des secteurs rouleurs connus')));
+      croise.appendChild(el('span', 'n-badge n-badge--' + (roule ? 'alerte' : 'succes'), T.houle + ' ' + afficher(h) + ' · ' + (roule ? T.roule : T.calme)));
     }
     croise.hidden = !croise.childNodes.length;
     var resume = section.querySelector('[data-meteo-maintenant]');
-    section.querySelector('[data-meteo-heure]').textContent = '· vers ' + heure.format(premier.t);
-    [['Vent', ventTexte(premier)], ['Houle', houleTexte(premier)], ['Mer', metres(premier.mer)],
-      ['Eau', degres(p.eau)]].forEach(function (c) {
+    section.querySelector('[data-meteo-heure]').textContent = T.vers + heure.format(premier.t);
+    [[T.vent, ventTexte(premier)], [T.houle, houleTexte(premier)], [T.mer, metres(premier.mer)],
+      [T.eau, degres(p.eau)]].forEach(function (c) {
       var bloc = el('div');
       bloc.appendChild(el('dt', '', c[0]));
       bloc.appendChild(el('dd', '', c[1]));
@@ -74,7 +88,7 @@
       details.appendChild(titre);
       var table = el('table', 'l-meteo__table');
       var tete = el('tr');
-      ['Heure', 'Vent', 'Houle', 'Mer', 'Air'].forEach(function (t) { var th = el('th', '', t); th.scope = 'col'; tete.appendChild(th); });
+      [T.heure, T.vent, T.houle, T.mer, T.air].forEach(function (t) { var th = el('th', '', t); th.scope = 'col'; tete.appendChild(th); });
       table.appendChild(el('thead')).appendChild(tete);
       var corps = table.appendChild(el('tbody'));
       liste.forEach(function (x) {
@@ -109,13 +123,15 @@
     return n;
   }
 
-  function nombre(x, n) { return x.toLocaleString('fr-FR', { minimumFractionDigits: n, maximumFractionDigits: n }); }
+  function nombre(x, n) { return x.toLocaleString(LOCALE, { minimumFractionDigits: n, maximumFractionDigits: n }); }
   function metres(x) { return x == null ? '—' : nombre(x, 1) + ' m'; }
   function degres(x) { return x == null ? '—' : nombre(x, Math.round(x) === x ? 0 : 1) + ' °C'; }
   function secteur(d) { return ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(d / 45) % 8]; }
   function cardinal(d) { return ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'][Math.round(d / 22.5) % 16]; }
-  function ventTexte(x) { return x.kt + ' nds ' + cardinal(x.dir); }
-  function houleTexte(x) { return x.houle == null ? '—' : metres(x.houle) + ' · ' + x.periode + ' s ' + cardinal(x.hdir); }
+  // Les secteurs restent en français (N, SO, O…) pour être comparés aux attributs des fiches ; seul l'affichage change.
+  function afficher(c) { return EN ? c.replace(/O/g, 'W') : c; }
+  function ventTexte(x) { return x.kt + ' ' + T.nds + ' ' + afficher(cardinal(x.dir)); }
+  function houleTexte(x) { return x.houle == null ? '—' : metres(x.houle) + ' · ' + x.periode + ' s ' + afficher(cardinal(x.hdir)); }
 
   // Flèche dans le sens où vont le vent ou la houle (la direction donnée est celle d'où ils viennent).
   function fleche(d) {
@@ -129,10 +145,10 @@
     var vents = liste.map(function (x) { return x.kt; });
     var houles = liste.map(function (x) { return x.houle; }).filter(function (x) { return x != null; });
     var min = Math.min.apply(null, vents), max = Math.max.apply(null, vents);
-    var texte = 'Vent ' + (min === max ? min : min + ' à ' + max) + ' nds';
+    var texte = T.vent + ' ' + (min === max ? min : min + T.a + max) + ' ' + T.nds;
     if (houles.length) {
       var hmin = Math.min.apply(null, houles), hmax = Math.max.apply(null, houles);
-      texte += ' · houle ' + (hmin === hmax ? metres(hmin) : nombre(hmin, 1) + ' à ' + metres(hmax));
+      texte += ' · ' + T.houle.toLowerCase() + ' ' + (hmin === hmax ? metres(hmin) : nombre(hmin, 1) + T.a + metres(hmax));
     }
     return texte;
   }
