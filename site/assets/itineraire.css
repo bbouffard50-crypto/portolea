@@ -42,6 +42,12 @@
 .i-champ .v-aide { margin: 0; color: var(--encre-douce); }
 .i-ajout { display: flex; gap: var(--espace-2); }
 .i-ajout .n-champ__saisie { flex: 1; min-width: 0; }
+.i-ajout .h-combo { flex: 1; }
+/* Suggestions des ports et destinations : picto, nom, île sur une ligne ; la liste de l'en-tête (site.css) les met sur deux. */
+.i-demande .h-option__nom, .i-demande .h-option__zone { display: inline; }
+.i-demande .h-option__zone::before { content: " — "; }
+.n-scope .i-demande .h-liste { inset: calc(100% + 6px) auto auto 0; width: max-content; min-width: 100%; max-width: min(100vw - 32px, 440px); }  /* plus large que son champ : les noms tiennent sur une ligne */
+.i-grille > .n-champ:last-child .h-liste { left: auto; right: 0; }  /* le port de retour, à droite : la liste reste dans la feuille */
 .i-visites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--espace-2); }
 .i-visites:empty { display: none; }
 .i-visite { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: var(--rayon-pilule); background: var(--haut-fond); font-weight: 600; }
@@ -297,6 +303,7 @@
 }
 @media (max-width: 599px) {
   .i-ajout { flex-direction: column; }
+  .n-scope .i-demande .h-liste { width: 100%; max-width: none; }  /* téléphone : la liste a la largeur de son champ, pas plus */
   .i-ruban li { min-width: max-content; }  /* « Saint-Vincent-et-les-Grenadines » sur une ligne : le ruban défile */
   .n-scope .i-jour__titre { font-size: 22px; line-height: 28px; }
   .i-etape strong { font-size: 22px; line-height: 28px; }

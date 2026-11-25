@@ -67,6 +67,12 @@ class Page(unittest.TestCase):
         # Port de départ et de retour : un seul candidat, sinon on demande de choisir dans la liste (« Marin » : trente escales).
         self.assertIn("trouver(form.depart.value, escales, true)", SCRIPT)
         self.assertIn("trouver(form.retour.value, escales, true)", SCRIPT)
+        # Listes de suggestions du script (picto, nom, île, classées) sous les trois champs : plus de datalist, un cadre pour la liste.
+        self.assertNotIn("datalist", HTML)
+        for ident in ("i-depart", "i-retour", "i-visiter"):
+            self.assertRegex(HTML, f'<div class="h-combo"><input class="n-champ__saisie" id="{ident}"[^>]*>', ident)
+        self.assertIn("suggestions(form.depart, listeEscales, true, portChoisi)", SCRIPT)
+        self.assertIn("suggestions(racine.querySelector('#i-visiter'), function () { return candidats.destinations; }, false, ajouterVisite)", SCRIPT)
         self.assertIn("Indiquez un nombre de nuits entier, de 1 à 30.", SCRIPT)
         self.assertIn('role="status" data-annonce', HTML)  # un programme calculé s'annonce en une phrase, pas en entier
         self.assertNotIn("aria-live", HTML[HTML.index("data-resultat") - 60:HTML.index("data-resultat") + 40])

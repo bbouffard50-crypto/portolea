@@ -22,6 +22,7 @@
   var dire = window.portolea.dire || function (t) { window.alert(t); };
   var form = racine.querySelector('[data-form]'), resultat = racine.querySelector('[data-resultat]');
   var D = null, F = VIDE, moteur = null, escales = {}, destinations = {}, noms = {}, visites = [], reglages = {};
+  var candidats = { escales: [], destinations: [] };   // lignes des listes de suggestions : {t: libellé, n: nom, z: île ou pays, g: genre, k: clé}
   var demande = null, principal = null, programme = null, carte = null, reperes = [], lecture = null, chargement = null;
   var agenda = null, veille = null, heureChoisie = false, guide = 0, terres = null, poids = {}, pret = null, saisis = {};
   var LARGE = '(min-width: 1100px)';   // la carte interactive se charge d'office à côté des journées ; en dessous, à la demande
@@ -121,6 +122,12 @@
   function fiche(cle) { return F.escales[cle] || {}; }
   function court(cle) { return fiche(cle).c || lieu(cle).n; }
   function ile(l) { return D.zones[l.z] || D.zones[l.p] || ''; }
+  /* L'île de l'escale, à défaut son pays (« Bequia », « Martinique ») : ce que l'équipage cherche, quand « Côte sud » ne lui dit rien. */
+  function ileOuPays(l) {
+    var m = l.z.split('/');
+    for (var n = m.length; n > 0; n--) if (m[n - 1].indexOf('ile:') === 0) return D.zones[m.slice(0, n).join('/')] || D.zones[l.p] || '';
+    return D.zones[l.p] || '';
+  }
   function pays(code) { return D.zones[code] || code; }
   function nomLieu(cle, lien) {
     var l = lieu(cle);
@@ -291,20 +298,24 @@
     chargement = Promise.all([lire_(racine.getAttribute('data-donnees')), contenu]).then(function (r) {
       D = r[0]; F = r[1]; moteur = I.creer(D);
       var vus = {};
+      candidats = { escales: [], destinations: [] };
       D.lieux.forEach(function (l) {
-        var zone = D.zones[l.z] || D.zones[l.p] || '', texte = l.n + (zone && l.n.indexOf(zone) < 0 ? ' — ' + zone : '');
+        var ou = ileOuPays(l), texte = l.n + (ou && l.n.indexOf(ou) < 0 ? ' — ' + ou : '');
         if (vus[texte]) texte += ' (' + (l.t === 'm' ? 'mouillage' : 'port') + ')';
         vus[texte] = 1; escales[texte] = l.k; noms[l.k] = texte;
+        candidats.escales.push({ t: texte, n: l.n, z: ou, g: l.t, k: l.k });
       });
       // Destinations : pays, archipels, îles, chacun sous un libellé qui ne désigne que lui (« Grenadines (Grenade) »).
       var lib = I.libelles(D);
       poids = lib.poids;
       Object.keys(lib.noms).forEach(function (z) { noms[z] = lib.noms[z]; });
-      Object.keys(lib.table).forEach(function (texte) { destinations[texte] = lib.table[texte]; });
+      Object.keys(lib.table).forEach(function (texte) {
+        var z = lib.table[texte];
+        destinations[texte] = z;
+        candidats.destinations.push({ t: texte, n: D.zones[z], z: z.length === 2 ? '' : D.zones[z.slice(0, 2)] || '', g: z.length === 2 ? 'pays' : 'zone', k: z });
+      });
       Object.keys(escales).forEach(function (t) { if (!destinations[t]) destinations[t] = escales[t]; });
-      var options = function (table) { return Object.keys(table).sort(function (a, b) { return a.localeCompare(b, 'fr'); }).map(function (t) { return '<option value="' + esc(t) + '">'; }).join(''); };
-      racine.querySelector('#i-escales').innerHTML = options(escales);
-      racine.querySelector('#i-destinations').innerHTML = options(destinations);
+      candidats.destinations = candidats.destinations.concat(candidats.escales);
       racine.querySelector('[data-fournisseurs-liste]').innerHTML = (D.fournisseurs || []).map(function (f) {   // logos : SVG du build, pas une saisie
         return '<li><button class="n-btn n-btn--secondaire n-btn--large k-tiers" type="button" data-fournisseur="' + esc(f[0]) + '"' + (f[3] ? '' : ' data-bientot="1"') + '>'
           + '<svg class="k-tiers__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + f[2] + '</svg><span>Continuer avec ' + esc(f[1]) + '</span>'
@@ -315,6 +326,71 @@
   }
   /* `strict` : port de départ ou de retour, un seul candidat ; « Marin » ne choisit pas au hasard entre trente escales. */
   function trouver(saisie, table, strict) { return I.trouver(saisie, table, poids, strict); }
+
+  /* ---- listes de suggestions : picto, nom, île, les meilleures réponses en tête (huit au plus) ---- */
+  var SIGNES = { p: ['n-marqueur n-marqueur--petit n-marqueur--port', 'sailboat'], m: ['n-marqueur n-marqueur--petit', 'anchor'], pays: ['', 'flag'], zone: ['', 'map-pin'] };
+  function simple(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  /* Rang d'un texte pour une saisie déjà simplifiée : 0 le même, 1 la contient en mots entiers (« marin » : Le Marin avant les
+     marinas), 2 commence par elle, 3 un mot commence par elle ; 99 sinon (« le marin » n'est pas « Isle Marina »). */
+  function rang(texte, s) {
+    var t = simple(texte);
+    if (t === s) return 0;
+    if (new RegExp('(^| )' + s + '( |$)').test(t)) return 1;
+    if (t.indexOf(s) === 0) return 2;
+    return new RegExp('(^| )' + s).test(t) ? 3 : 99;
+  }
+  /* Les candidats qui répondent à la saisie, les mieux classés d'abord : sur le nom, puis sans l'article (« le marin » : Le Marin
+     avant les marinas), puis sur l'île (« martinique » : ses escales). À rang égal, les ports avant les mouillages pour un port
+     de départ, sinon la zone la plus fournie ; puis le nom le plus court. */
+  function classer(saisie, liste, portsDabord) {
+    var s = simple(saisie), sn = s.replace(/^(?:les|le|la|l|aux|au|du|des|de|d) /, '');
+    if (!s) return [];
+    return liste.map(function (c) {
+      var r = rang(c.n, s);
+      if (sn !== s) r = Math.min(r, rang(c.n, sn) + 5);
+      return [Math.min(r, rang(c.z, s) + 10), c];
+    }).filter(function (x) { return x[0] < 50; }).sort(function (a, b) {
+      return a[0] - b[0] || (portsDabord ? (a[1].g === 'p' ? 0 : 1) - (b[1].g === 'p' ? 0 : 1) : (poids[b[1].k] || 0) - (poids[a[1].k] || 0))
+        || a[1].n.length - b[1].n.length || a[1].n.localeCompare(b[1].n, 'fr');
+    }).slice(0, 8).map(function (x) { return x[1]; });
+  }
+  /* Un champ et sa liste (même forme que la recherche de l'en-tête) : `liste()` rend les candidats, `surChoix(c)` reçoit celui pris. */
+  function suggestions(champ, liste, portsDabord, surChoix) {
+    var ul = document.createElement('ul'), lignes = [], actif = -1;
+    ul.className = 'h-liste'; ul.id = champ.id + '-liste'; ul.setAttribute('role', 'listbox'); ul.hidden = true;
+    champ.parentNode.appendChild(ul);
+    champ.setAttribute('role', 'combobox'); champ.setAttribute('aria-autocomplete', 'list'); champ.setAttribute('aria-expanded', 'false'); champ.setAttribute('aria-controls', ul.id);
+    function fermer() { ul.hidden = true; actif = -1; champ.setAttribute('aria-expanded', 'false'); champ.removeAttribute('aria-activedescendant'); }
+    function marquer(i) {
+      for (var k = 0; k < ul.children.length; k++) ul.children[k].setAttribute('aria-selected', String(k === i));
+      actif = i;
+      if (i < 0) champ.removeAttribute('aria-activedescendant');
+      else { champ.setAttribute('aria-activedescendant', ul.children[i].id); ul.children[i].scrollIntoView({ block: 'nearest' }); }
+    }
+    function prendre(c) { champ.value = c.t; fermer(); surChoix(c); }
+    function afficher() {
+      lignes = D ? classer(champ.value, liste(), portsDabord) : [];
+      if (!lignes.length) { fermer(); return; }
+      ul.innerHTML = lignes.map(function (c, i) {
+        var signe = SIGNES[c.g], svg = '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + signe[1] + '"></use></svg>';
+        return '<li class="h-option" role="option" id="' + ul.id + '-' + i + '" aria-selected="false" data-i="' + i + '">'
+          + '<span class="h-option__signe">' + (signe[0] ? '<span class="' + signe[0] + '">' + svg + '</span>' : svg) + '</span>'
+          + '<span><span class="h-option__nom">' + esc(c.n) + '</span>' + (c.z ? '<span class="h-option__zone">' + esc(c.z) + '</span>' : '') + '</span></li>';
+      }).join('');
+      actif = -1; ul.hidden = false; champ.setAttribute('aria-expanded', 'true');
+    }
+    champ.addEventListener('input', function () { if (D) afficher(); else demarrer().then(afficher, function () { /* hors ligne : pas de liste */ }); });
+    champ.addEventListener('blur', function () { setTimeout(fermer, 150); });
+    champ.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { fermer(); return; }
+      if (ul.hidden || !lignes.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); marquer((actif + 1) % lignes.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marquer((actif + lignes.length - 1) % lignes.length); }
+      else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); e.stopPropagation(); prendre(lignes[actif]); }
+    });
+    ul.addEventListener('mousedown', function (e) { e.preventDefault(); });   // le champ garde le focus
+    ul.addEventListener('click', function (e) { var li = e.target.closest('[data-i]'); if (li) prendre(lignes[+li.getAttribute('data-i')]); });
+  }
   function dessinerVisites() {
     racine.querySelector('[data-visites]').innerHTML = visites.map(function (v, x) {
       return '<li class="i-visite">' + esc(noms[v] || v) + '<button type="button" class="i-visite__retirer" data-retirer-visite="' + x + '" aria-label="Retirer ' + esc(noms[v] || v) + '">×</button></li>';
@@ -1195,6 +1271,10 @@
     if (!moteur) etat('attente');
     demarrer().then(function () { enAttente = false; etat(''); faire(); }, function () { enAttente = false; etat(''); horsLigne(); });
   }
+  var listeEscales = function () { return candidats.escales; }, portChoisi = function () { form.dispatchEvent(new Event('change', { bubbles: true })); };
+  suggestions(form.depart, listeEscales, true, portChoisi);
+  suggestions(form.retour, listeEscales, true, portChoisi);
+  suggestions(racine.querySelector('#i-visiter'), function () { return candidats.destinations; }, false, ajouterVisite);
   form.addEventListener('submit', function (e) { e.preventDefault(); quandPret(soumettre); });
   form.addEventListener('change', function (e) {
     saisis[e.target.name] = 1;

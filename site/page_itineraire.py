@@ -47,9 +47,11 @@ def _pastilles(nom, choix, defaut):
         for v, l in choix) + "</div>"
 
 
-def _champ(ident, libelle, attributs, aide=""):
+def _champ(ident, libelle, attributs, aide="", combo=False):
+    """`combo` : le script pose sous le champ sa liste de suggestions (picto, nom, île), classée par pertinence."""
+    saisie = f'<input class="n-champ__saisie" id="{ident}" {attributs}>'
     return (f'<div class="n-champ"><label class="n-champ__label" for="{ident}">{libelle}</label>'
-            f'<input class="n-champ__saisie" id="{ident}" {attributs}>' + (f'<p class="n-champ__aide t-petit">{aide}</p>' if aide else "") + "</div>")
+            + (f'<div class="h-combo">{saisie}</div>' if combo else saisie) + (f'<p class="n-champ__aide t-petit">{aide}</p>' if aide else "") + "</div>")
 
 
 def formulaire():
@@ -57,13 +59,13 @@ def formulaire():
     return (
         '<form class="v-form i-demande" data-form novalidate>'
         '<div class="i-grille">'
-        + _champ("i-depart", "Port de départ", 'name="depart" list="i-escales" autocomplete="off" spellcheck="false" placeholder="Ex. Le Marin" required')
+        + _champ("i-depart", "Port de départ", 'name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Le Marin" required', combo=True)
         + _champ("i-retour", 'Port de retour <span class="v-facultatif">le même si vide</span>',
-                 'name="retour" list="i-escales" autocomplete="off" spellcheck="false" placeholder="Le même que le départ"')
+                 'name="retour" autocomplete="off" spellcheck="false" placeholder="Le même que le départ"', combo=True)
         + "</div>"
         '<div class="n-champ"><label class="n-champ__label" for="i-visiter">Ce que vous souhaitez visiter <span class="v-facultatif">facultatif</span></label>'
-        '<div class="i-ajout"><input class="n-champ__saisie" id="i-visiter" list="i-destinations" autocomplete="off" spellcheck="false" '
-        'placeholder="Une île, un archipel, un mouillage : les Grenadines, Bequia…">'
+        '<div class="i-ajout"><div class="h-combo"><input class="n-champ__saisie" id="i-visiter" autocomplete="off" spellcheck="false" '
+        'placeholder="Une île, un archipel, un mouillage : les Grenadines, Bequia…"></div>'
         '<button class="n-btn n-btn--secondaire" type="button" data-ajouter-visite>Ajouter</button></div>'
         '<ul class="i-visites" data-visites></ul><p class="i-portee" data-portee hidden></p></div>'
         '<fieldset class="v-champ i-champ"><legend>Quand&nbsp;?</legend>'
@@ -100,7 +102,7 @@ def formulaire():
         "</details>"
         '<p class="k-erreur n-alerte n-alerte--danger" data-erreur hidden role="alert"></p>'
         f'<div class="v-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit">{icones.svg("route")}Créer mon itinéraire</button></div>'
-        '<datalist id="i-escales"></datalist><datalist id="i-destinations"></datalist></form>')
+        "</form>")
 
 
 def _photos():
