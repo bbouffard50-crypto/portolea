@@ -106,7 +106,7 @@ grenadines-1-bequia-union.md,Mustique et Canouan,"Canouan : L’Anse Guyac, côt
 grenadines-1-bequia-union.md,Mustique et Canouan,"Canouan : Mahault Bay, nord",VC,Grenadines,Canouan,auto,Mahault Bay,natural=bay,w397330426,12.7338659,-61.3224413,
 grenadines-1-bequia-union.md,Mustique et Canouan,"Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef",VC,Grenadines,Canouan,auto,Carenage Bay,natural=bay,w397330430,12.7171481,-61.3212432,
 grenadines-1-bequia-union.md,Mustique et Canouan,Canouan : Riley Bay et Friendship Bay,VC,Grenadines,Canouan,auto,Riley Bay,natural=bay,w397330433,12.7009201,-61.322879,"Friendship Bay (natural=bay, w397317833)"
-grenadines-1-bequia-union.md,Mayreau,"Salt Whistle Bay, nord-ouest",VC,Grenadines,Mayreau,sans_match,,,,,,
+grenadines-1-bequia-union.md,Mayreau,"Salt Whistle Bay, nord-ouest",VC,Grenadines,Mayreau,auto,Salt Whistle Anchorage,seamark:type=anchorage,n280047067,12.6475162,-61.3906451,
 grenadines-1-bequia-union.md,Mayreau,"Saline Bay, ouest",VC,Grenadines,Mayreau,auto,Saline Bay,natural=bay,w397330439,12.6351802,-61.3979622,
 grenadines-1-bequia-union.md,Mayreau,Twassante Bay et côte au vent de Mayreau,VC,Grenadines,Mayreau,auto,Twassante Bay,natural=bay,w569095744,12.6414891,-61.3972115,
 grenadines-1-bequia-union.md,Mayreau,Carnash Bay et plage dite Careenage dans certains guides,VC,Grenadines,Mayreau,auto,Carnash Bay,natural=bay,w397330441,12.6477804,-61.3920516,
@@ -123,7 +123,7 @@ grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent",
 grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent",Ashton / Clifton côté intérieur des récifs / Frigate Island (SVG),VC,Grenadines,,auto,Frigate Island,place=island,r3016169,12.5822128,-61.4363675,"Ashton (place=town, n2356449042) | Clifton (place=town, n2356449047)"
 grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent","Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island",VC,Grenadines,,auto,Richmond Bay,natural=bay,n2356449272,12.607273,-61.4291303,"Bloody Bay (natural=bay, n2356449044)"
 grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent",Palm Island / Prune Island,VC,Grenadines,,auto,Palm Island,natural=coastline,w25000564,12.5864125,-61.3963144,
-grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent","Petit-Saint-Vincent (PSV), côte sous le vent",VC,Grenadines,,sans_match,,,,,,
+grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent","Petit-Saint-Vincent (PSV), côte sous le vent",VC,Grenadines,,a_verifier,Petit St. Vincent,place=islet,w24999849,12.536413,-61.3839684,
 grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent",Mopion / Morpion et Punaise / Pinese,VC,Grenadines,,auto,Mopion,natural=coastline,w24999852,12.5463827,-61.3952319,
 grenadines-1-bequia-union.md,"Union Island, Palm Island et Petit-Saint-Vincent","Happy Island, Dove Cay / Big L’Islet, Ellen / Round Cay, Pelican / Flat Cay, Jondell, Bloody Head et Craby Rock",VC,Grenadines,,auto,Happy Island,natural=coastline,w430609682,12.5936473,-61.409895,"Bloody Head (place=locality, n2356449045)"
 grenadines-2-carriacou-ilots.md,"Tyrrel Bay : port d’entrée, mouillage et deux chantiers",Carriacou Marine,GD,Grenadines,Carriacou,sans_match,,,,,,
@@ -136,7 +136,7 @@ grenadines-2-carriacou-ilots.md,"Carriacou : côte ouest, parc Sandy Island Oyst
 grenadines-2-carriacou-ilots.md,"Carriacou : côte ouest, parc Sandy Island Oyster Bed et côte au vent",Windward / Watering Bay,GD,Grenadines,Carriacou,a_verifier,Windward,place=village,n3073687240,12.5159402,-61.4314345,
 grenadines-2-carriacou-ilots.md,"Carriacou : côte ouest, parc Sandy Island Oyster Bed et côte au vent","Grand Bay / Jew Bay, Carriacou",GD,Grenadines,Carriacou,auto,Jew Bay,natural=bay,w312653986,12.4950042,-61.4227994,"Grand Bay (place=village, n279034145)"
 grenadines-2-carriacou-ilots.md,"Carriacou : côte ouest, parc Sandy Island Oyster Bed et côte au vent",Cassada Bay / Cow Bay,GD,Grenadines,Carriacou,sans_match,,,,,,
-grenadines-2-carriacou-ilots.md,Petite Martinique : juridiction grenadienne,Village / quais principaux,GD,Grenadines,Petite Martinique,sans_match,,,,,,
+grenadines-2-carriacou-ilots.md,Petite Martinique : juridiction grenadienne,Village / quais principaux,GD,Grenadines,Petite Martinique,a_verifier,Petite Martinique,place=island,w24999663,12.518769,-61.3864524,
 grenadines-2-carriacou-ilots.md,Petite Martinique : juridiction grenadienne,Banc de sable au nord des quais / secteur du passage vers PSV,GD,Grenadines,Petite Martinique,sans_match,,,,,,
 grenadines-2-carriacou-ilots.md,Îlots grenadiens et passage au nord de la Grenade,"Jack-a-Dan / Jack Adan, au nord de Hillsborough",GD,Grenadines,,a_verifier,Hillsborough,place=town,n279034393,12.4833286,-61.4567557,
 grenadines-2-carriacou-ilots.md,Îlots grenadiens et passage au nord de la Grenade,"Mabouya / Maboya, Sister Rocks (Large et Small) et Point Cistern",GD,Grenadines,,sans_match,,,,,,

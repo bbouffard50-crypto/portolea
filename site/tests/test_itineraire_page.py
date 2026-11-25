@@ -1,0 +1,150 @@
+"""python3 -m unittest discover -s site/tests
+
+Page « Préparer un itinéraire » (D040) : photo de une et idées de croisière, formulaire ouvert à tous, accès membre, crochets
+que lit itineraire-page.js, icônes disponibles, règles du système de design, avertissement de navigation, branchement dans le site.
+"""
+import re
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI.parent))
+import build  # noqa: E402
+import page_itineraire  # noqa: E402
+
+PAGE = page_itineraire.construire()[0]
+HTML = PAGE["contenu"]
+SCRIPT = (ICI.parent / "assets/itineraire-page.js").read_text(encoding="utf-8")
+STYLES = (ICI.parent / "assets/itineraire.css").read_text(encoding="utf-8")
+
+
+class Page(unittest.TestCase):
+    def test_adresse_et_scripts(self):
+        self.assertEqual(PAGE["chemin"], "fr/itineraires/nouveau/index.html")  # la cible du bouton de l'accueil et de l'en-tête (D020, D039)
+        self.assertEqual(PAGE["scripts"][:4], ["site.js", "carte.js", "itineraire.js", "itineraire-page.js"])  # le moteur avant sa page ; l'envoi (D048) suit
+        self.assertTrue(set(PAGE["scripts"]) <= set(build.SCRIPTS))
+        self.assertIn("<h1", HTML)
+        self.assertLess(len(PAGE["description"]), 200)
+
+    def test_formulaire_rapide_et_expert(self):
+        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "loue", "niveau", "equipage", "style",
+                      "rythme", "nuit", "derogation", "heureDepart", "heureRetour", "quand"):
+            self.assertRegex(HTML, f'name="{champ}"', champ)
+        self.assertIn('id="i-visiter"', HTML)  # ce que l'on souhaite visiter
+        self.assertIn("Port de retour", HTML)
+        expert = HTML[HTML.index("<details"):HTML.index("</details>")]
+        self.assertIn('name="niveau"', expert)  # le bateau et l'équipage se précisent au second temps
+        self.assertNotIn('name="depart"', expert)
+        champs = set(re.findall(r'<(?:input|select) class="n-champ__saisie" id="([^"]+)"', HTML))
+        self.assertEqual(champs - set(re.findall(r'<label class="n-champ__label" for="([^"]+)"', HTML)), set())  # un libellé par champ
+        self.assertGreater(len(champs), 9)
+
+    def test_acces_membre_et_avertissement(self):
+        self.assertIn('data-etat="connexion" hidden', HTML)  # la connexion s'ouvre à la demande
+        self.assertIn("data-fournisseurs-liste", HTML)  # boutons posés par le script : la page ne nomme aucun tiers (D036)
+        self.assertNotRegex(HTML, r"(?i)google|facebook|linkedin|microsoft")
+        self.assertIn("data-supabase-url=", HTML)
+        self.assertIn("pas une route de navigation", HTML)  # CLAUDE.md §8
+        self.assertIn("cartes et les bulletins officiels", HTML.replace(" ", " "))
+        self.assertNotRegex(HTML, r"Nootic|noonsite|Navily")
+
+    def test_crochets_du_script(self):
+        # Tout attribut data-… que le script cherche dans la page au chargement existe dans le HTML servi.
+        for crochet in ("data-form", "data-resultat", "data-visites", "data-ajouter-visite", "data-demo", "data-erreur", "data-portee", "data-rappel",
+                        "data-rappel-texte", "data-modifier", 'data-etat="attente"', "data-donnees=", "data-fiches=", "data-cotes=", "data-fond=", "data-polices="):
+            self.assertIn(crochet, HTML, crochet)
+        for ident in re.findall(r"querySelector\('#(i-[a-z-]+)'\)", SCRIPT):
+            self.assertIn(f'id="{ident}"', HTML, ident)
+        for champ in re.search(r"var CHAMPS = \[([^\]]+)\]", SCRIPT).group(1).replace("'", "").split(", "):
+            self.assertIn(f'name="{champ}"', HTML, champ)
+
+    def test_saisie_et_lecture_du_programme(self):
+        self.assertIn("I.libelles(D)", SCRIPT)  # libellés et recherche des destinations : dans le moteur, testés avec lui
+        self.assertIn("I.trouver(saisie, table, poids, strict)", SCRIPT)
+        # Port de départ et de retour : un seul candidat, sinon on demande de choisir dans la liste (« Marin » : trente escales).
+        self.assertIn("trouver(form.depart.value, escales, true)", SCRIPT)
+        self.assertIn("trouver(form.retour.value, escales, true)", SCRIPT)
+        self.assertIn("Indiquez un nombre de nuits entier, de 1 à 30.", SCRIPT)
+        self.assertIn('role="status" data-annonce', HTML)  # un programme calculé s'annonce en une phrase, pas en entier
+        self.assertNotIn("aria-live", HTML[HTML.index("data-resultat") - 60:HTML.index("data-resultat") + 40])
+        self.assertNotRegex(SCRIPT, r"\n  charger\(\)\.then")  # les données attendent le premier geste (demarrer)
+        self.assertIn('target="_blank" rel="noopener"', SCRIPT)  # une fiche ouverte ne ferme pas le programme
+
+    def test_robustesse_du_calcul(self):
+        # Une exception du moteur ne laisse pas « Calcul du programme… » à l'écran ; un recalcul qui échoue garde le programme affiché.
+        self.assertRegex(SCRIPT, r"try \{ p = moteur\.programme\(demande\); \} catch \(e\) \{ p = \{ erreur: 'Calcul impossible pour cette demande\.' \}; \}")
+        self.assertIn("if (avant && programme && !resultat.hidden) { revenir(avant);", SCRIPT)
+        self.assertIn("'Revenir aux vitesses de Portolea'", SCRIPT)  # des vitesses réglées qui font échouer la demande : un bouton les remet
+        for appel in ("calculer(avant)", "membre().then(function () { calculer(); }"):  # le profil n'est pas une « demande d'avant »
+            self.assertIn(appel, SCRIPT)
+        # sessionStorage refusé par le navigateur : aucun accès nu, tout passe par memo() ou un try.
+        hors_memo = re.sub(r"function memo\(cle, valeur\) \{.*?\n  \}\n", "", SCRIPT, flags=re.S)
+        self.assertEqual([l for l in hors_memo.splitlines() if "sessionStorage." in l and "try" not in l], [])
+        # Le formulaire repris tout de suite, « Pas encore de dates » au mois en cours, avant les données.
+        demarrage = SCRIPT[SCRIPT.index("if (!cfg.url) racine.querySelector('[data-demo]')"):]
+        self.assertIn("form.mois.value = new Date().getMonth() + 1;", demarrage)
+        self.assertLess(demarrage.index("form.mois.value"), demarrage.index("var repris = restaurer();"))
+        self.assertNotIn("restaurer()", SCRIPT[SCRIPT.index("function demarrer()"):SCRIPT.index("if (!cfg.url) racine.querySelector('[data-demo]')")])
+        self.assertIn("window.addEventListener('beforeprint'", SCRIPT)  # impression par le menu du navigateur aussi
+        self.assertIn("if (carte.getSource('trace')) poser();", SCRIPT)  # carte gardée : le tracé suit même pendant un mouvement
+
+    def test_cibles_impression_et_credit(self):
+        # Système de design, règle 3 : ce qui se touche mesure au moins cible-tactile (48 px).
+        for selecteur in (".i-portee__ile", ".i-allonger", ".i-rappel .n-btn", ".i-rythmes .n-btn", ".i-pas__jour", ".i-plus > summary", ".i-frise__jour", ".i-table__jour"):
+            regle = re.search(re.escape(selecteur) + r" \{([^}]*)\}", STYLES)
+            self.assertTrue(regle, selecteur)
+            hauteur = re.search(r"min-height:\s*([^;]+);", regle.group(1))
+            self.assertTrue(hauteur and (hauteur.group(1).strip() == "var(--cible-tactile)" or int(re.match(r"\d+", hauteur.group(1)).group()) >= 44), selecteur)
+        for petit in (".i-visite__retirer::after", ".i-repere::after"):  # dessin de 28 px, zone de toucher agrandie
+            self.assertRegex(STYLES, re.escape(petit) + r" \{[^}]*inset: -10px")
+        impression = STYLES[STYLES.index("@media print"):]
+        for masque in (".i-bloc--videos", ".i-rythmes", ".l-galerie__nav", ".s-entete", ".s-pied"):
+            self.assertIn(masque, impression)
+        self.assertIn(".i-une__vue .l-photo__credit { top: 8px; bottom: auto; }", STYLES)  # le crédit de une hors de la feuille
+
+    def test_une_et_idees_de_croisiere(self):
+        self.assertIn('class="i-feuille"', HTML)  # le titre et le formulaire sur une feuille qui mord sur la photo
+        self.assertLess(HTML.index('class="i-feuille"'), HTML.index("<h1"))
+        idees = re.findall(r'data-idee data-depart="([^"]+)" data-visiter="([^"]+)" data-nuits="(\d+)"', HTML)
+        self.assertEqual(len(idees), len(page_itineraire.IDEES))
+        self.assertEqual(HTML.count('class="i-idee__credit"'), HTML.count('-480.webp" width='))  # une photo, son crédit dessous
+        if 'class="i-une__vue"' in HTML:  # la photo de une, seule image prioritaire, créditée
+            une = HTML[HTML.index('class="i-une__vue"'):HTML.index("</figure>")]
+            self.assertIn('fetchpriority="high"', une)
+            self.assertIn("l-photo__credit", une)
+
+    def test_reperes_de_carte(self):
+        # MapLibre place chaque repère en position absolue : une position relative les fait dériver au zoom (vu le 25/11/2026).
+        regle = re.search(r"\.i-repere \{([^}]*)\}", STYLES).group(1)
+        self.assertNotRegex(regle, r"(?<![-\w])position\s*:")
+
+    def test_regles_du_systeme_de_design(self):
+        self.assertNotRegex(STYLES, r"gradient\(")  # pas de dégradé
+        self.assertNotRegex(STYLES, r"color:\s*#fff|color:\s*white")  # pas de blanc en dur : le thème Nuit inverse les couleurs
+        # site.css prend déjà ces classes pour les pages d'information : ne pas les redéfinir ici
+        prises = r"i-(?:form|texte|photos|videos|retour|facultatif|piege)\b(?![_-])"
+        self.assertEqual(re.findall(r"\." + prises, STYLES) + re.findall(r'class="[^"]*\b' + prises, HTML + SCRIPT), [])
+        self.assertIn("prefers-reduced-motion", STYLES)
+        self.assertIn("@media print", STYLES)
+
+    def test_icones_dessinees_par_le_script(self):
+        symboles = set(re.findall(r'<symbol id="i-([a-z0-9-]+)"', HTML))
+        self.assertEqual(set(re.findall(r"ico\('([a-z0-9-]+)'\)", SCRIPT)) - symboles, set())
+
+    def test_styles_de_la_page(self):
+        classes = set(re.findall(r"\.(i-[a-z_-]+)", STYLES))
+        utilisees = set(re.findall(r'class="[^"]*?\b(i-[a-z_]+(?:-[a-z_]+)*)', HTML + SCRIPT))
+        self.assertGreater(len(utilisees & classes), 25)
+        self.assertIn('href="/assets/itineraire.css', HTML)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_syntaxe_des_scripts(self):
+        for nom in ("itineraire.js", "itineraire-page.js"):
+            subprocess.run(["node", "--check", str(ICI.parent / "assets" / nom)], check=True, capture_output=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

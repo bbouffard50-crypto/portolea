@@ -1,0 +1,530 @@
+"""python3 -m unittest discover -s site/tests
+
+Moteur d'itinéraire (D040) : itineraire.js lancé par node sur les données réelles (site/itineraire_donnees.py).
+Soleil, vitesses, durée d'étape selon le vent, puis programmes entiers : heures de jour, niveau, formalités, ponts, nuit en mer,
+embarquement, avitaillement, et le calage sur les croisières réelles de la Martinique aux Grenadines.
+"""
+import gzip
+import json
+import re
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI.parent))
+import donnees  # noqa: E402
+import itineraire_donnees  # noqa: E402
+import page_itineraire  # noqa: E402
+import passages  # noqa: E402
+import referentiel  # noqa: E402
+
+HARNAIS = r"""
+const [D, source] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+global.window = {portolea: {}};
+eval(source);
+const I = window.portolea.itineraire, M = I.creer(D);
+const k = n => D.lieux.find(l => l.k.includes(n)).k, L = n => M.lieu(k(n));
+const cata = {type: 'cata', longueur: 12.8, tirant: 1.3};
+const local = (ms, jour) => I.hhmm((ms + I.decalage('America/Martinique', ms) * 60000 - jour) / 60000);
+const marin = {depart: k('Cul-de-Sac du Marin'), debut: '2027-02-06', fin: '2027-02-13', bateau: cata, heureDepart: '11:00'};
+// Location au départ de la marina : embarquement à 17 h, les Grenadines demandées.
+const soir = {...marin, depart: k('Le Marin, port de plaisance'), heureDepart: '17:00', fin: '2027-02-20', visiter: ['VC/archipel:Grenadines']};
+const etape = (a, b, bateau, r) => { const e = M.etape(L(a), L(b), bateau || cata, 2, r); return e && {nm: e.nm, heures: e.heures, allure: e.allure,
+  moteur: e.partMoteur, expose: e.expose, devente: e.devente, vent: e.vent, parcouru: e.parcouru}; };
+const leger = p => p.erreur ? p : {...p, variantes: p.variantes.map(v => v.escales), jours: p.jours.map(f => ({...f, etape: f.etape && {nm: f.etape.nm,
+  heures: f.etape.heures, allure: f.etape.allure}}))};
+const jan = Date.UTC(2027, 0, 15), juin = Date.UTC(2027, 5, 21);
+const prog = marin7 => {
+  const p = M.programme(marin7);
+  return [leger(p), p.erreur ? [] : M.alternatives(marin7, p, 2).map(a => ({lieu: a.lieu, note: a.note, arrivee: a.journee.arrivee || 0, limite: a.journee.limite || 0}))];
+};
+const [p7, alternatives] = prog(marin);
+console.log(JSON.stringify({
+  soleil: [local(I.soleil(14.6, -61.07, jan).lever, jan), local(I.soleil(14.6, -61.07, jan).coucher, jan), local(I.soleil(14.6, -61.07, juin).coucher, juin)],
+  vitesses: [I.vitesses(cata), I.vitesses({type: 'mono', longueur: 10}), I.vitesses({type: 'mono', longueur: 16.5}),
+             I.vitesses({type: 'moteur_rapide', longueur: 9}), I.vitesses(cata, {voile: 7, moteur: 8})],
+  rodney: etape('Cul-de-Sac du Marin', 'IGY Rodney'), retourRodney: etape('IGY Rodney', 'Cul-de-Sac du Marin'),
+  rodneySansMarge: etape('Cul-de-Sac du Marin', 'IGY Rodney', cata, {marge: 0}),
+  rodneyMono: etape('Cul-de-Sac du Marin', 'IGY Rodney', {type: 'mono', longueur: 10}),
+  rodneyVedette: etape('Cul-de-Sac du Marin', 'IGY Rodney', {type: 'moteur_rapide', longueur: 10}),
+  auVent: etape('Bourg / Coquelet', 'Saint-François : marina'), sousLeVent: etape('Saint-François : marina', 'Bourg / Coquelet'),
+  auVentVoile: etape('Bourg / Coquelet', 'Saint-François : marina', cata, {seuilMoteur: 0}),
+  devent: etape('Saint-Pierre : Quartier', 'Grande Anse d’Arlet'),
+  grenadines: etape('Port Elizabeth', 'Clifton Harbour'),
+  p7, alternatives, p7bis: leger(M.programme(marin)),
+  junior: leger(M.programme({...marin, niveau: 'junior', equipage: 'famille_enfants', style: 'famille', rythme: 'detente'})),
+  rodneyJ1: leger(M.programme({...marin, heureDepart: '08:00', imposes: {0: k('IGY Rodney')}})),
+  arletBourg: leger(M.programme({...marin, depart: k('4.03/Marigot Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00',
+                                  imposes: {0: k('Anse du Bourg des Anses-d’Arlet')}})),
+  petiteAnse: leger(M.programme({...marin, depart: k('4.03/Marigot Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00',
+                                 imposes: {0: k('Petite Anse d’Arlet')}})),
+  anseNoire: M.programme({...marin, depart: k('4.03/Marigot Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00',
+                          imposes: {0: k('Anse Noire')}}),
+  voeuProche: leger(M.programme({...marin, visiter: ['LC']})),
+  voeuLoin: leger(M.programme({...marin, visiter: ['GD', 'nulle part']})),
+  voeuBequia: leger(M.programme({...marin, fin: '2027-02-20', niveau: 'expert', visiter: ['VC/archipel:Grenadines/ile:Bequia']})),
+  voeuBequiaLent: leger(M.programme({...marin, fin: '2027-02-20', niveau: 'expert', visiter: ['VC/archipel:Grenadines/ile:Bequia'],
+                                     reglages: {voile: 4, moteur: 4.5}})),
+  g14: leger(M.programme(soir)), g9: leger(M.programme({...soir, fin: '2027-02-15'})), g7: leger(M.programme({...soir, fin: '2027-02-13'})),
+  juniorLoin: leger(M.programme({...marin, niveau: 'junior', visiter: ['VC/archipel:Grenadines']})),
+  portee: M.destinations(marin).filter(z => ['MQ', 'LC', 'VC/archipel:Grenadines', 'GD'].includes(z.zone)),
+  pitons: etape('Malgretoute', 'Port Elizabeth'),
+  wallilabou: etape('Wallilabou', '4.06/Malgretoute'),
+  sansDate: leger(M.programme({depart: marin.depart, nuits: 7, mois: 7, annee: 2027, bateau: cata})),
+  simpson: leger(M.programme({...marin, depart: k('Simpson Bay Marina'), fin: '2027-02-11'})),
+  nuit: leger(M.programme({...marin, fin: '2027-02-16', niveau: 'expert', loue: false, rythme: 'intense', nuit: 'voulue', heureRetour: '17:00'})),
+  nuitLoueur: leger(M.programme({...marin, fin: '2027-02-16', niveau: 'expert', rythme: 'intense', nuit: 'voulue'})),
+  grenade: leger(M.programme({...marin, depart: k('Port Louis Marina'), niveau: 'expert'})),
+  allerConfirme: leger(M.programme({...marin, retour: k('Port Louis Marina'), fin: '2027-02-16'})),
+  allerJunior: M.programme({...marin, retour: k('Port Louis Marina'), fin: '2027-02-16', niveau: 'junior'}),
+  allerExpert: leger(M.programme({...marin, retour: k('Port Louis Marina'), fin: '2027-02-16', niveau: 'expert'})),
+  aout: leger(M.programme({...marin, debut: '2027-08-07', fin: '2027-08-14'})),
+  noel: leger(M.programme({...marin, debut: '2026-12-26', fin: '2027-01-02', niveau: 'junior', rythme: 'equilibre'})),
+  bimini: leger(M.programme({...marin, depart: k('Bimini Big Game'), fin: '2027-02-11', bateau: {type: 'moteur_rapide', longueur: 11, tirant: 0.9}})),
+  inconnu: M.programme({...marin, depart: 'nulle part'}),
+  // Sans heure : à bord à 17 h sur un bateau loué (nuit au port), 9 h sur son propre bateau.
+  // Sous le vent : la plus grande longitude atteinte par la route à la latitude d'une île (côte au vent = plus à l'est).
+  routesAbritees: [['Baliceaux', '4.06/Malgretoute', 13.13, 13.38], ['4.06/Malgretoute', 'Kingstown', 13.13, 13.38], ['Mount Hartman', 'L’Esterre', 11.98, 12.24],
+               ['Le Marin, port de plaisance', 'Le François', 14.43, 14.86]].map(([a, b, s, n]) => {
+    const e = M.etape(L(a), L(b), cata, 2), pts = [[L(a).lo, L(a).la]].concat(e.trace, [[L(b).lo, L(b).la]]), ech = [];
+    for (let i = 0; i + 1 < pts.length; i++) for (let x = 0; x <= 30; x++) ech.push([pts[i][0] + (pts[i + 1][0] - pts[i][0]) * x / 30, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * x / 30]);
+    return Math.max(...ech.filter(q => q[1] > s && q[1] < n).map(q => q[0]));
+  }),
+  heures: [M.programme({depart: marin.depart, debut: marin.debut, fin: marin.fin, bateau: cata}).embarquement,
+           M.programme({depart: marin.depart, debut: marin.debut, fin: marin.fin, bateau: cata, loue: false}).embarquement],
+  nuitsDecimales: M.programme({depart: marin.depart, nuits: 2.5, mois: 2, bateau: cata}).erreur || '',
+  // Entrer dans un pays : au port d'entrée. Nuit imposée (comme « Changer d'escale ») dans l'anse d'à côté ou à un bureau de sortie.
+  entrees: {
+    cumberland: M.programme({...marin, depart: k('4.06/Malgretoute'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '06:30', imposes: {0: k('Cumberland Bay')}}).erreur || '',
+    ashton: M.programme({...marin, depart: k('Tyrrel Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00', imposes: {0: D.lieux.find(l => l.n === 'Ashton Harbour').k}}).erreur || '',
+    prickly: M.programme({...marin, depart: k('Clifton Harbour'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '07:00', imposes: {0: k('Prickly Bay et chantiers')}}).erreur || '',
+    clifton: M.programme({...marin, depart: k('Tyrrel Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00', imposes: {0: k('Clifton Harbour')}}).erreur || '',
+  },
+  libelles: (lib => ({
+    saisies: ['Grenadines', '  grenadines ', 'grenadines (grenade)', 'sainte lucie', 'Grenade', 'mayreau', 'nulle part'].map(s => I.trouver(s, lib.table, lib.poids)),
+    noms: ['VC/archipel:Grenadines', 'GD/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'AI', 'AI/ile:Anguilla'].map(z => lib.noms[z]),
+    uniques: Object.keys(lib.table).length === new Set(Object.values(lib.table)).size,
+    poids: [lib.poids['VC/archipel:Grenadines'], lib.poids['GD/archipel:Grenadines'], lib.poids['GD'], lib.poids['GD/ile:Grenade']],
+  }))(I.libelles(D)),
+}));
+"""
+
+
+@unittest.skipUnless(shutil.which("node"), "node absent")
+class Itineraire(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.D, cls.F = itineraire_donnees.construire(donnees.charger())
+        cls.lieux = {e["k"]: e for e in cls.D["lieux"]}
+        entree = json.dumps([cls.D, (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8")])
+        cls.R = json.loads(subprocess.run(["node", "-e", HARNAIS], input=entree, capture_output=True, text=True, check=True).stdout)
+
+    def territoire(self, cle):
+        pays = self.lieux[cle]["p"]
+        return self.D["formalites"].get(pays, {}).get("t", pays)
+
+    def navigations(self, programme):
+        return [f for f in programme["jours"] if f["type"] == "navigation"]
+
+    # --- données ---
+    def test_donnees(self):
+        d = self.D
+        self.assertGreater(len(d["lieux"]), 700)
+        self.assertEqual(len(d["aretes"][0]), 4)  # deux nœuds, part exposée, part déventée
+        arlet = next(e for e in d["lieux"] if "Grande Anse d’Arlet" in e["k"])
+        self.assertEqual((arlet["nuit"], arlet["t"], arlet["p"]), ("jour", "m", "MQ"))
+        self.assertIn("famille", arlet["ex"])
+        self.assertEqual({k for c in list(d["clearance"].values()) + list(d["formalites"].values()) for k in c} & {"source", "verifie_le"}, set())
+        for nom, contenu in (("moteur", d), ("fiches", self.F)):
+            public = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"))
+            self.assertFalse("https://" in public or "verifie_le" in public, nom)  # ni provenance ni date de vérification (CLAUDE.md §5 et §8)
+            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 180, nom)  # ce que le réseau transporte
+        # Une étape existe sur le site (fondateur, 25/11/2026) : ni repère ni chantier sans fiche, donc ni Young Island ni Tobago Cays pour l'instant.
+        self.assertEqual([e["k"] for e in d["lieux"] if not e.get("u") or e.get("rep") or e["t"] == "r"], [])
+        self.assertFalse([e["n"] for e in d["lieux"] if e["n"].startswith("Young Island")])  # repère sans page (exemple du fondateur)
+
+    # --- soleil et vitesses ---
+    def test_soleil(self):
+        lever, coucher, juin = self.R["soleil"]
+        self.assertIn(lever, ("06:32", "06:33", "06:34"))
+        self.assertIn(coucher, ("17:52", "17:53", "17:54", "17:55"))  # 17 h 54 en moyenne de janvier à Fort-de-France
+        self.assertIn(juin, ("18:33", "18:34", "18:35", "18:36"))
+
+    def test_vitesses_de_plan(self):
+        cata, mono10, mono16, vedette, regle = self.R["vitesses"]
+        self.assertEqual(cata, {"voile": 5.5, "moteur": 6.5})
+        self.assertEqual(mono10, {"voile": 5, "moteur": 5.5})
+        self.assertEqual(mono16, {"voile": 6.5, "moteur": 7})
+        self.assertEqual(vedette, {"voile": 0, "moteur": 22})
+        self.assertEqual(regle, {"voile": 7, "moteur": 8})  # l'équipage règle ses vitesses
+
+    # --- durée d'une étape ---
+    def test_etape_dans_un_canal(self):
+        e = self.R["rodney"]
+        self.assertAlmostEqual(e["nm"], 24.8, delta=1.5)
+        self.assertTrue(4.5 <= e["heures"] <= 5.5, e)  # 6,5 nœuds dans le canal, marge de 15 % : 4 à 5 h chez les loueurs
+        self.assertEqual(e["allure"], "travers")
+        self.assertGreater(e["expose"], 0.6)
+        self.assertTrue(60 <= e["vent"]["dir"] <= 100 and 12 <= e["vent"]["force"] <= 18)
+        self.assertAlmostEqual(self.R["retourRodney"]["nm"], e["nm"], places=1)
+        self.assertEqual(e["heures"] * 4 % 1, 0)  # arrondie au quart d'heure
+
+    def test_reglages_et_bateaux(self):
+        self.assertLess(self.R["rodneySansMarge"]["heures"], self.R["rodney"]["heures"])
+        self.assertGreater(self.R["rodneyMono"]["heures"], self.R["rodney"]["heures"])  # un monocoque de 10 m va moins vite
+        self.assertLess(self.R["rodneyVedette"]["heures"], 3.5)
+        self.assertGreater(self.R["rodneyVedette"]["heures"], 24.8 / 22)  # ralentie par la mer du large
+
+    def test_le_sens_du_vent_compte(self):
+        au_vent, sous_le_vent, voile = self.R["auVent"], self.R["sousLeVent"], self.R["auVentVoile"]
+        self.assertGreater(au_vent["heures"], sous_le_vent["heures"])  # même distance, pas la même durée
+        self.assertGreater(au_vent["moteur"], 0.8)  # face à l'alizé, la voile avance à moins de 4 nœuds vers le but : au moteur
+        self.assertEqual(voile["allure"], "louvoyage")  # réglage « toujours à la voile »
+        self.assertAlmostEqual(voile["parcouru"] / voile["nm"], 1.7, delta=0.15)  # un catamaran tire des bords à 1,7 fois la distance
+        self.assertGreater(voile["heures"], 12)
+
+    def test_devent_et_mer_plate(self):
+        devent, grenadines = self.R["devent"], self.R["grenadines"]
+        self.assertGreater(devent["devente"], 0.7)  # la côte sous le vent de la Martinique
+        self.assertEqual(devent["allure"], "moteur")
+        self.assertLess(grenadines["devente"], 0.2)  # entre des îles basses : la mer est cassée, le vent passe
+        self.assertLess(grenadines["moteur"], 0.3)
+
+    # --- programme ---
+    def test_programme_de_7_nuits(self):
+        p = self.R["p7"]
+        self.assertNotIn("erreur", p)
+        self.assertEqual(self.R["p7bis"], p)  # mêmes données, même demande : même programme
+        self.assertEqual([f["date"] for f in p["jours"]], [f"2027-02-{j:02d}" for j in range(6, 14)])
+        self.assertEqual(len(p["escales"]), 7)
+        premiere = p["jours"][0]
+        self.assertEqual(premiere["departLocal"], "11:00")
+        self.assertLessEqual(premiere["etape"]["heures"], 3)
+        for f in self.navigations(p):
+            self.assertLessEqual(f["arrivee"], f["limite"], f["vers"])
+            self.assertIn(round((f["coucher"] - f["limite"]) / 60000), (60, 90), f["vers"])  # au mouillage avant la nuit
+            self.assertLessEqual(f["etape"]["nm"], 60)  # équipage confirmé : jusqu'aux traversées de jour entre deux îles
+            self.assertGreaterEqual(f["departLocal"], "07:00")
+        for cle in p["escales"]:
+            self.assertNotEqual(self.lieux[cle].get("nuit"), "jour", cle)
+            self.assertNotEqual(self.lieux[cle].get("st"), "interdit", cle)
+        fin = p["jours"][-1]
+        self.assertEqual((fin["type"], fin["vers"]), ("retour", p["jours"][0]["de"]))
+        self.assertLessEqual(fin["arriveeLocal"], "10:00")
+        self.assertLessEqual(fin["etape"]["heures"], 2)
+        self.assertTrue(50 <= p["total"]["nm"] <= 160, p["total"])
+        self.assertEqual(len(p["variantes"]), 2)
+        for variante in p["variantes"]:
+            self.assertGreaterEqual(len(set(variante) - set(p["escales"])), 2)
+
+    def test_autres_escales_possibles(self):
+        choisie = next(f["nuit"] for f in self.R["p7"]["jours"] if f["j"] == 2)
+        autres = self.R["alternatives"]
+        self.assertEqual(len(autres), 3)
+        self.assertNotIn(choisie, [a["lieu"] for a in autres])
+        for a in autres:
+            self.assertLessEqual(a["arrivee"], a["limite"])
+
+    def test_equipage_junior_en_famille(self):
+        p = self.R["junior"]
+        self.assertNotIn("erreur", p)
+        self.assertEqual((p["rythme"], p["niveau"]), ("detente", 1))
+        for f in self.navigations(p):
+            self.assertLessEqual(f["etape"]["nm"], 20)
+            self.assertLessEqual(f["etape"]["heures"], 4)
+            self.assertEqual(round((f["coucher"] - f["limite"]) / 60000), 90)
+        for cle in p["escales"][:-1]:
+            e = self.lieux[cle]
+            self.assertGreaterEqual(e.get("cr", {}).get("approche", 10), 8, cle)
+            self.assertGreaterEqual(e.get("cr", {}).get("roulis", 10), 8, cle)
+            self.assertNotIn("famille", e.get("ex", {}), cle)
+        self.assertGreaterEqual(sum(f["type"] == "repos" for f in p["jours"]), 1)
+
+    def test_formalites_au_changement_de_territoire(self):
+        p = self.R["rodneyJ1"]
+        self.assertNotIn("erreur", p)
+        j1 = p["jours"][0]
+        self.assertEqual([(f["type"], f["quand"]) for f in j1["formalites"]], [("sortie", "avant"), ("entree", "arrivee")])
+        self.assertEqual(j1["formalites"][1]["bureau"], "Rodney Bay, marina")
+        self.assertEqual(j1["formalites"][1]["duree"], 90)
+        for programme in (p, self.R["allerExpert"], self.R["p7"], self.R["grenade"]):
+            for f in programme["jours"]:
+                if f.get("etape") and self.territoire(f["de"]) != self.territoire(f["vers"]):
+                    types = {x["type"]: x for x in f["formalites"]}
+                    self.assertIn("entree", types, f["vers"])
+                    self.assertIn(f["vers"], self.D["clearance"], f["vers"])  # on entre par un bureau de clearance
+                    self.assertNotEqual(self.D["clearance"][f["vers"]].get("en"), 0, f["vers"])  # un port d'entrée, pas l'anse d'à côté
+                    sortie = types.get("sortie")
+                    self.assertTrue(sortie, f["de"])  # aucun de ces pays ne dispense de la sortie
+                    # À l'entrée (court séjour), au bureau de l'escale, ou la veille à un bureau avant une dernière nuit au mouillage.
+                    self.assertTrue(sortie["quand"] == "groupee" or (sortie["lieu"] if sortie["quand"] == "faite" else f["de"]) in self.D["clearance"], f["de"])
+        # De Sainte-Lucie, on rentre en Martinique par un point de clearance : le bourg des Anses-d'Arlet, ou l'anse voisine
+        # d'où l'on va au bureau en annexe (moins de 1,5 mille) ; pas par une anse plus lointaine.
+        for programme in (self.R["arletBourg"], self.R["petiteAnse"]):
+            entree = programme["jours"][0]["formalites"][-1]
+            self.assertEqual((entree["type"], entree["bureau"]), ("entree", "Les Anses-d'Arlet, Cyberbase"))
+            self.assertIn(entree["quand"], ("arrivee", "lendemain"))  # 16 h 30 par le nord de Sainte-Lucie : le bureau a pu fermer
+        voisine = next(e for e in self.D["lieux"] if "Petite Anse d’Arlet" in e["k"])
+        self.assertTrue(0 < self.D["clearance"][voisine["k"]]["a"] <= 1.5)
+        self.assertIn("erreur", self.R["anseNoire"])
+
+    def test_entree_par_un_port_d_entree(self):
+        # Hors des îles françaises, on va droit au port d'entrée : la baie du bureau, pas l'anse voisine ni l'autre versant.
+        c = {self.lieux[k]["n"]: v for k, v in self.D["clearance"].items()}
+        for nom in ("Cumberland Bay", "Ashton Harbour", "Mount Hartman Bay", "True Blue Bay", "Friendship Bay, sud", "Carlisle Bay",
+                    "L’Esterre Bay / Paradise Beach / Lauriston Point", "Prickly Bay et chantiers du sud de Grenade"):
+            self.assertEqual(c[nom].get("en"), 0, nom)  # la sortie s'y fait en voisin, pas l'entrée ; Prickly Bay : bureau de sortie
+        for nom in ("Point Bay / côté nord d’Admiralty Bay", "Princess Margaret Bay / Tony Gibbons Beach", "Lower Bay", "Malgretoute", "Rodney Bay",
+                    "Falmouth Harbour", "Simpson Bay", "Petite Anse d’Arlet", "Fort-de-France, baie des Flamands / Fort Saint-Louis"):
+            self.assertNotIn("en", c[nom], nom)  # même baie, bureau à pied, ou île française (déclaration en ligne)
+        directs = {p for p, r in passages.formalites().items() if r["entree_directe"] == "oui"}
+        aussi = {cle for b in passages.clearance() for cle in b["aussi"]}
+        for cle, b in self.D["clearance"].items():
+            if self.lieux[cle]["p"] in directs and b.get("a", 0) > 0.75 and cle not in aussi:
+                self.assertEqual(b.get("en"), 0, cle)
+        e = self.R["entrees"]
+        for refuse in ("cumberland", "ashton", "prickly"):
+            self.assertTrue(e[refuse], refuse)  # aucun programme n'entre par là, même imposé
+        self.assertEqual(e["clifton"], "")  # Clifton est un port d'entrée
+        entree = next(x for f in self.R["g14"]["jours"] for x in f.get("formalites", []) if x["type"] == "entree" and self.lieux[x["lieu"]]["p"] == "VC")
+        self.assertEqual(entree["bureau"], "Port Elizabeth, Bequia")  # les Grenadines s'ouvrent par Admiralty Bay
+
+    def test_routes_sous_le_vent(self):
+        # Aux Antilles on longe les îles sous le vent (à l'ouest), sauf pour aller sur leur côte au vent (fondateur, 25/11/2026).
+        baliceaux, kingstown, grenade, francois = self.R["routesAbritees"]
+        self.assertLess(baliceaux, -61.16)  # Baliceaux → Malgretoute : à l'ouest de Saint-Vincent
+        self.assertLess(kingstown, -61.16)
+        self.assertLess(grenade, -61.62)  # Mount Hartman → Carriacou : à l'ouest de la Grenade
+        self.assertGreater(francois, -60.95)  # Le François est sur la côte au vent : la route y va, par l'est
+
+    def test_ponts_a_horaires(self):
+        p = self.R["simpson"]
+        self.assertNotIn("erreur", p)
+        self.assertEqual(p["jours"][0]["type"], "attente")  # départ à 11 h : le pont de 10 h 30 est passé, celui de 16 h est trop tard
+        sortie = next(f for f in p["jours"] if f.get("ponts"))
+        self.assertEqual(sortie["ponts"][0]["nom"], "Simpson Bay Bridge")
+        self.assertIn(sortie["departLocal"], ("08:30", "10:30", "16:00"))
+        # Bateau à rendre à 10 h : l'ouverture de 9 h 30 ne laisse pas l'heure de marge, le programme rentre la veille.
+        self.assertEqual(p["jours"][-1]["type"], "arrivee")
+        retour = p["jours"][-2]
+        self.assertEqual(retour["ponts"][-1]["sens"], "entree")
+        self.assertIn(retour["arriveeLocal"], ("09:45", "11:45", "14:15", "17:15"))  # une ouverture d'entrée, plus un quart d'heure
+        self.assertIn("escales_peu_documentees", p["alertes"])
+
+    def test_nuit_en_mer(self):
+        p = self.R["nuit"]
+        self.assertNotIn("erreur", p)
+        mers = [(x, f) for x, f in enumerate(p["jours"]) if f["type"] == "nuit_en_mer"]
+        self.assertEqual(len(mers), 1)
+        x, f = mers[0]
+        self.assertTrue(60 <= f["etape"]["nm"] <= 130, f["etape"])
+        self.assertTrue("15:00" <= f["departLocal"] <= "17:00" and "06:30" <= f["arriveeLocal"] <= "12:00", f)
+        self.assertEqual((p["jours"][x + 1]["type"], p["jours"][x + 1]["nuit"]), ("repos", f["vers"]))  # une journée de repos à l'arrivée
+        self.assertEqual(p["niveau"], 3)
+        self.assertEqual([f for f in self.R["nuitLoueur"]["jours"] if f["type"] == "nuit_en_mer"], [])  # bateau loué sans dérogation
+
+    def test_grenade_et_carriacou(self):
+        p = self.R["grenade"]
+        self.assertNotIn("erreur", p)
+        self.assertEqual(p["niveau"], 3)  # zone de niveau 3 chez les loueurs
+        self.assertTrue(any("Carriacou" in self.lieux[cle]["z"] for cle in p["escales"]), p["escales"])  # une nuit à Carriacou
+        self.assertTrue(80 <= p["total"]["nm"] <= 150, p["total"])  # 104 milles dans le programme type d'un loueur
+
+    def test_aller_simple(self):
+        self.assertIn("hors de portée", self.R["allerJunior"]["erreur"])  # Sainte-Lucie → Saint-Vincent : plus de 20 milles
+        for p in (self.R["allerConfirme"], self.R["allerExpert"]):
+            self.assertNotIn("erreur", p)
+            self.assertIn("Port Louis Marina", p["jours"][-1]["vers"])
+            self.assertEqual([x["p"] for x in p["pays"]], ["MQ", "LC", "VC", "GD"])
+            self.assertTrue(150 <= p["total"]["nm"] <= 230, p["total"])
+
+    def test_destinations_souhaitees(self):
+        self.assertEqual(self.D["zones"]["LC"], "Sainte-Lucie")
+        self.assertEqual(self.D["zones"]["VC/archipel:Grenadines/ile:Bequia"], "Bequia")
+        proche = self.R["voeuProche"]
+        souhait = proche["souhaits"][0]
+        self.assertEqual((souhait["cle"], souhait["atteint"], souhait["nuitsMin"], len(proche["souhaits"])), ("LC", True, 2, 1))
+        self.assertGreaterEqual(souhait["nuits"], 3)  # on y reste : pas une nuit pour dire qu'on y est allé
+        self.assertIn("LC", [self.lieux[cle]["p"] for cle in proche["escales"]])  # une nuit à Sainte-Lucie, que le programme libre évitait
+        self.assertNotIn("LC", [self.lieux[cle]["p"] for cle in self.R["p7"]["escales"]])
+        self.assertNotIn("souhait_non_atteint", proche["alertes"])
+        loin = self.R["voeuLoin"]  # Grenade en 7 nuits depuis Le Marin : le programme sort quand même, et le dit
+        self.assertNotIn("erreur", loin)
+        self.assertEqual(loin["souhaits"][1], {"cle": "nulle part", "atteint": False, "inconnu": True})
+        grenade = loin["souhaits"][0]
+        self.assertEqual((grenade["cle"], grenade["atteint"], grenade["nuits"]), ("GD", False, 0))
+        self.assertGreater(grenade["nuitsMin"], 7)  # il faudrait plus de nuits : le programme dit combien
+        self.assertIn("souhait_non_atteint", loin["alertes"])
+
+    def test_grenadines_a_portee_de_jour(self):
+        # À 6,5 nœuds dans les canaux, Bequia se rejoint de jour depuis Le Marin en 14 nuits, retour compris.
+        p = self.R["voeuBequia"]
+        self.assertEqual((p["souhaits"][0]["cle"], p["souhaits"][0]["atteint"]), ("VC/archipel:Grenadines/ile:Bequia", True))
+        self.assertIn("Cul-de-Sac du Marin", p["jours"][-1]["vers"])
+        self.assertEqual([f for f in p["jours"] if f["type"] == "nuit_en_mer"], [])
+        self.assertTrue(8 <= self.R["wallilabou"]["heures"] <= 9, self.R["wallilabou"])  # Saint-Vincent → Pitons, 38 milles au près
+        lent = self.R["voeuBequiaLent"]  # un bateau réglé plus lent n'y arrive plus : le programme le dit
+        self.assertEqual(lent["souhaits"][0]["atteint"], False)
+        self.assertEqual(lent["vitesses"], {"voile": 4, "moteur": 4.5})
+
+    def test_libelles_des_destinations(self):
+        # « Grenadines » saisi seul : celles de Saint-Vincent, pas celles de la Grenade (le tour de Martinique du fondateur, D049).
+        l = self.R["libelles"]
+        self.assertEqual(l["saisies"], ["VC/archipel:Grenadines", "VC/archipel:Grenadines", "GD/archipel:Grenadines", "LC", "GD", "VC/archipel:Grenadines/ile:Mayreau", None])
+        self.assertEqual(l["noms"][:2], ["Grenadines (Saint-Vincent-et-les-Grenadines)", "Grenadines (Grenade)"])
+        self.assertEqual(l["noms"][2:4], ["Grenade (pays)", "Grenade (île)"])  # le pays compte Carriacou, l'île non
+        self.assertEqual(l["noms"][4:], ["Anguilla", "Anguilla"])  # mêmes escales : un seul libellé à saisir
+        self.assertTrue(l["uniques"])  # un libellé, une zone
+        self.assertGreater(l["poids"][0], l["poids"][1])
+        self.assertGreater(l["poids"][2], l["poids"][3])
+
+    def test_embarquement_du_soir(self):
+        """Bateau loué, équipage à bord à 17 h : nuit au port, mise en main le lendemain matin, premier appareillage à 10 h."""
+        p = self.R["g14"]
+        j0, j1 = p["jours"][0], p["jours"][1]
+        self.assertEqual((j0["type"], j0.get("embarquement"), j0["nuit"]), ("attente", True, j0["de"]))
+        self.assertEqual(j1["departLocal"], "10:00")
+        self.assertEqual(p["embarquement"], {"heure": "17:00", "soir": True, "retour": "10:00"})
+        libre = self.R["p7"]  # départ à 11 h : on navigue dès le premier jour
+        self.assertEqual((libre["embarquement"]["soir"], libre["jours"][0]["type"]), (False, "navigation"))
+
+    def test_grenadines_depuis_le_marin(self):
+        """Calage sur vingt programmes publics de loueurs, de croisiéristes et de journaux de bord (relevé du 25/11/2026) :
+        Bequia en deux ou trois jours de mer par Sainte-Lucie, la traversée de 54 milles au lever du soleil, six à huit nuits
+        aux Grenadines sur quatorze en ne naviguant que de jour, 250 à 305 milles en tout."""
+        p = self.R["g14"]
+        souhait = p["souhaits"][0]
+        self.assertTrue(souhait["atteint"])
+        self.assertTrue(6 <= souhait["nuits"] <= 10, souhait)
+        self.assertTrue(240 <= p["total"]["nm"] <= 310, p["total"])
+        self.assertEqual([x["p"] for x in p["pays"]], ["MQ", "LC", "VC", "LC", "MQ"])  # par Sainte-Lucie, à l'aller comme au retour
+        zones = {self.lieux[cle]["z"] for cle in p["escales"]}
+        self.assertGreaterEqual(len({z for z in zones if z.startswith("VC/archipel:")}), 4)  # le tour de l'archipel, pas un seul mouillage
+        self.assertTrue(any("ile:Mayreau" in z or z == "VC/archipel:Grenadines" for z in zones), zones)  # jusqu'au sud : Mayreau ou Union
+        traversee = max(self.navigations(p), key=lambda f: f["etape"]["nm"])
+        self.assertTrue(48 <= traversee["etape"]["nm"] <= 58 and traversee["aube"] and traversee["departLocal"] <= "06:45", traversee)
+        self.assertTrue(9 <= self.R["pitons"]["heures"] <= 10.5, self.R["pitons"])  # 10 h chez les loueurs, 7 h 40 dans un journal de bord
+        for f in self.navigations(p):
+            self.assertLessEqual(f["arrivee"], f["limite"], f["vers"])
+            self.assertLessEqual(f["etape"]["nm"], 60)
+        self.assertEqual([c for c in p["escales"] if self.lieux[c]["t"] == "r"], [])  # un chantier n'est pas une escale de croisière
+        # Formalités à chaque frontière, entrée aux Grenadines par Bequia.
+        entrees = [fo for fo in p["formalites"] if fo["type"] == "entree"]
+        self.assertEqual([self.lieux[fo["lieu"]]["p"] for fo in entrees], ["LC", "VC", "LC", "MQ"])
+        self.assertIn("Bequia", entrees[1]["bureau"])
+        # Dix jours : trois à cinq nuits sur place. Une semaine : une ou deux, et le programme dit que c'est juste.
+        self.assertTrue(3 <= self.R["g9"]["souhaits"][0]["nuits"] <= 5, self.R["g9"]["souhaits"])
+        semaine = self.R["g7"]
+        self.assertTrue(semaine["souhaits"][0]["atteint"] and semaine["souhaits"][0]["nuits"] <= 2, semaine["souhaits"])
+        self.assertIn("souhait_effleure", semaine["alertes"])
+        self.assertNotIn("souhait_effleure", p["alertes"])
+        self.assertEqual(semaine["souhaits"][0]["nuitsMin"], 6)
+        # Un équipage junior reste près des côtes : les Grenadines sont hors de portée, et le programme le dit.
+        junior = self.R["juniorLoin"]["souhaits"][0]
+        self.assertEqual((junior["atteint"], junior["nuitsMin"]), (False, None))
+        portee = {z["zone"]: z["nuits"] for z in self.R["portee"]}
+        self.assertTrue(portee["MQ"] == 1 and portee["LC"] <= 2 < portee["VC/archipel:Grenadines"] <= 6, portee)
+
+    def test_avitaillement_et_eau(self):
+        marin = next(e for e in self.D["lieux"] if "Le Marin, port de plaisance" in e["k"])
+        self.assertEqual((marin["ap"], marin["av"]), ("le-marin", [2, 1, 1]))  # vivres, eau, carburant
+        chatham = next(e for e in self.D["lieux"] if "Chatham Bay" in e["k"])
+        self.assertNotIn("ap", chatham)  # ni port ni table à moins de 1,5 mille : le moteur lit la fiche
+        bequia = self.F["ports"]["bequia"]
+        self.assertIn("Tobago Cays", bequia["t"])  # le conseil du port
+        self.assertTrue({"supermarche", "eau", "carburant"} <= {s[0] for s in bequia["s"]})
+        self.assertEqual({s[4] for port in self.F["ports"].values() for s in port["s"]}, {0, 1, 2})  # officiel, pratique, à confirmer
+        p = self.R["g14"]
+        nuits = [f for f in p["jours"] if f.get("nuit")]
+        self.assertEqual((nuits[0]["avit"]["ici"], nuits[0]["avit"]["eau"]), (True, True))  # le plein au port de départ
+        self.assertTrue(any(not f["avit"]["ici"] and not f["avit"]["eau"] for f in nuits))  # une nuit au moins sur les réserves du bord
+        self.assertLessEqual(p["avitaillement"]["sansEau"], p["avitaillement"]["eauMax"])
+        self.assertNotIn("eau_a_prevoir", p["alertes"])
+
+    def test_escales_classiques_et_contenu(self):
+        bequia = next(e for e in self.D["lieux"] if "Port Elizabeth / Admiralty Bay" in e["k"])
+        self.assertGreaterEqual(bequia["cl"], 0.9)  # presque tous les programmes relevés y font étape (une liste d'îles ne compte pas)
+        fiche = self.F["escales"][bequia["k"]]
+        self.assertEqual((fiche["c"], len(fiche["ph"])), ("Port Elizabeth", 3))
+        photo = fiche["ph"][0]  # identifiant, largeur, hauteur, auteur, licence, page du crédit
+        self.assertEqual((photo[1], len(photo), photo[4][:2]), (960, 6, "CC"))
+        self.assertTrue(photo[5].startswith("commons.wikimedia.org/wiki/File:"))
+        self.assertTrue(0 < len(fiche["tx"]) <= 241 and 0 < len(fiche["te"]) <= 321)
+        self.assertEqual(fiche["cv"]["paysage"], "tres_beau")
+        self.assertIn("tres_beau", self.F["lib"]["cv"]["paysage"][1])
+        self.assertEqual(self.F["lib"]["ac"]["randonnee"][1], "footprints")  # libellé, icône
+        salt = next(e for e in self.D["lieux"] if "Salt Whistle" in e["k"])
+        self.assertEqual((salt["p"], salt["cl"]), ("VC", 0.7))  # 14 programmes sur 20 dorment à Mayreau, la plupart ici
+        self.assertNotIn("cl", next(e for e in self.D["lieux"] if "Anse Chastanet" in e["k"]))  # jamais nommée par un programme
+        self.assertIn("a", self.F["zones"]["VC/archipel:Grenadines"])
+        self.assertEqual(self.F["zones"]["VC"]["m"][:9], "Dollar EC")
+        self.assertEqual(self.F["zones"]["VC/archipel:Grenadines"]["n"][:4], "les ")  # « les Grenadines » : l'article pour les titres
+
+    def test_photos_qui_montrent_l_escale(self):
+        """La vue d'une journée est une photo de l'escale vue du bateau : couvertures choisies à l'œil, sinon photos au bon
+        cadre dont le titre ne dit pas un sujet rapproché ; faute de quoi la page dessine une planche de carte."""
+        par_nom = {e["n"]: self.F["escales"].get(e["k"], {}) for e in self.D["lieux"]}
+        marin = par_nom["Le Marin, port de plaisance"]["ph"]
+        self.assertEqual(len(marin), 1)  # la vue de la baie, pas l'école ni la bibliothèque du bourg
+        self.assertNotIn("ph", par_nom["Saline Bay, ouest"])  # chèvres, orchestre, cimetière : aucune ne montre le mouillage
+        self.assertNotIn("ph", par_nom["Blue Lagoon, Saint-Vincent"])
+        choisies = json.loads(itineraire_donnees.COUVERTURES.read_text(encoding="utf-8"))["escales"]
+        existantes = {p["id"] for photos in json.loads((ICI.parent / "contenu/photos-escales.json").read_text(encoding="utf-8")).values() for p in photos}
+        self.assertEqual([i for ids in choisies.values() for i in ids if i not in existantes], [])  # la table ne garde pas une photo retirée de la fiche
+        for cle, fiche in self.F["escales"].items():
+            for photo in fiche.get("ph", []) if cle not in choisies else []:
+                self.assertTrue(1.2 <= photo[1] / photo[2] <= 2.1, photo[0])  # ni portrait ni panorama
+        cotes = json.loads((ICI.parent / "contenu/cotes.json").read_text(encoding="utf-8"))["anneaux"]
+        self.assertGreater(len(cotes), 300)  # les côtes des planches, près des escales
+        self.assertTrue(all(len(a) >= 8 and len(a) % 2 == 0 for a in cotes))
+        bequia = [a for a in cotes if any(-61300 <= a[i] <= -61150 and 12950 <= a[i + 1] <= 13100 for i in range(0, len(a), 2))]
+        self.assertTrue(bequia)
+
+    def test_idees_de_croisiere_et_sources(self):
+        cles, zones = {e["k"] for e in self.D["lieux"]}, self.D["zones"]
+        for titre, _, depart, visiter, nuits, _ in page_itineraire.IDEES:
+            self.assertIn(depart, cles, titre)
+            self.assertTrue(all(z in zones for z in visiter.split(",")), titre)
+            self.assertTrue(1 <= nuits <= 30)
+        # D036 : aucun texte montré par le script ne nomme une source (les titres de vidéos restent ceux de leur auteur).
+        montre = json.dumps([{k: v for k, v in fiche.items() if k != "vi"} for fiche in self.F["escales"].values()]
+                            + [self.F["ports"], self.F["zones"], list(self.D["clearance"].values()), list(self.D["formalites"].values())], ensure_ascii=False)
+        self.assertEqual(re.findall(referentiel.SOURCES_CITEES, montre, re.I)[:5], [])
+        self.assertEqual(re.findall(r"(?i)doyle (?:signale|rapporte)|mes sources|sources (?:consultées|lues)|rapports non datés|un guide mentionne", montre)[:5], [])
+        # Un texte de guide en attente de réécriture ne passe pas dans le programme : la vie à terre vient avec sa réécriture.
+        fiches = itineraire_donnees.fiches_publiees(donnees.charger())
+        for cle, (_, fiche) in fiches.items():
+            brutes = [x for _, x in (fiche.get("guide_source") or {}).get("colonnes") or []]
+            if len(brutes) > 1 and fiche["guide"]["colonnes"][1][1] == brutes[1]:
+                self.assertNotIn("te", self.F["escales"].get(cle, {}), cle)
+        for fiche in self.F["escales"].values():
+            for photo in fiche.get("ph", []):
+                self.assertTrue(photo[3].strip() and photo[4] and photo[5], photo[0])  # auteur, licence, page : le crédit qu'exigent les licences
+
+    def test_sans_date_la_saison(self):
+        p = self.R["sansDate"]
+        self.assertNotIn("erreur", p)
+        self.assertTrue(p["datesSupposees"])
+        self.assertEqual(p["jours"][0]["date"], "2027-07-10")  # un samedi de juillet
+        self.assertEqual((p["meteo"]["source"], p["meteo"]["mois"]), ("saison", 7))
+        self.assertIn("saison_cyclonique", p["alertes"])
+        hiver = self.R["p7"]
+        self.assertFalse(hiver["datesSupposees"])
+        self.assertEqual(hiver["meteo"]["mois"], 2)
+        self.assertTrue(60 <= hiver["meteo"]["vent"]["dir"] <= 100)
+
+    def test_saisons_et_donnees_pauvres(self):
+        self.assertIn("saison_cyclonique", self.R["aout"]["alertes"])
+        self.assertGreater(self.R["aout"]["jours"][0]["limite"] - self.R["p7"]["jours"][0]["limite"], 0)
+        noel = self.R["noel"]
+        self.assertIn("vents_de_noel", noel["alertes"])
+        self.assertEqual(noel["rythme"], "detente")  # un cran de moins pour un équipage junior
+        self.assertIn("escales_peu_documentees", self.R["bimini"]["alertes"])
+        self.assertIn("inconnue", self.R["inconnu"]["erreur"])
+
+
+if __name__ == "__main__":
+    unittest.main()

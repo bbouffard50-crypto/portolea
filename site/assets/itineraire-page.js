@@ -1,0 +1,1295 @@
+/* Portolea — page « Préparer un itinéraire » (D040, docs/ITINERAIRE.md §0, §1 et §8). HTML : site/page_itineraire.py.
+   Après site.js, carte.js et itineraire.js (le moteur : window.portolea.itineraire). Le formulaire est ouvert à tous ; le
+   calcul demande un membre connecté : connexion à la demande, saisie gardée dans sessionStorage, calcul relancé au retour.
+   Sans configuration Supabase : démonstration, calcul ouvert.
+   Rendu du programme : couverture (vues, titre, chiffres, pays), frise des jours, carte du tracé qui suit la lecture, table
+   des journées, « avant de partir » (formalités, avitaillement, vent), puis une journée par feuille : photo de l'escale ou
+   planche de carte, trois chiffres, fil heure par heure (clearance comprise), à faire sur place, avitaillement, mouillage,
+   vidéos, calcul, escale à échanger. Variantes, réglage des vitesses, GPX, impression.
+   Le contenu des étapes vient de /assets/itineraire-fiches.json (site/itineraire_donnees.py) et les côtes des planches de
+   /assets/itineraire-cotes.json (etl/portes_passage.py --cotes) : sans eux, le programme reste complet. */
+(function () {
+  'use strict';
+  var racine = document.querySelector('.i-page');
+  var I = window.portolea && window.portolea.itineraire;
+  if (!racine || !I) return;
+  var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle') };
+  var LANGUE = document.documentElement.lang || 'fr', URL_ESPACE = '/' + LANGUE + '/compte/';
+  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.itineraire', CLE_LANCER = 'portolea.itineraire.lancer';
+  var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
+  var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
+  var VIDE = { escales: {}, ports: {}, zones: {}, lib: { cv: {}, sv: {}, ac: {} } };
+  var dire = window.portolea.dire || function (t) { window.alert(t); };
+  var form = racine.querySelector('[data-form]'), resultat = racine.querySelector('[data-resultat]');
+  var D = null, F = VIDE, moteur = null, escales = {}, destinations = {}, noms = {}, visites = [], reglages = {};
+  var demande = null, principal = null, programme = null, carte = null, reperes = [], lecture = null, chargement = null;
+  var agenda = null, veille = null, heureChoisie = false, guide = 0, terres = null, poids = {}, pret = null, saisis = {};
+  var LARGE = '(min-width: 1100px)';   // la carte interactive se charge d'office à côté des journées ; en dessous, à la demande
+  function calme() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function annoncer(texte) { var el = racine.querySelector('[data-annonce]'); if (el) el.textContent = texte; }
+
+  /* ---- session (même rangement que compte.js) ; un navigateur qui refuse le stockage du site ne bloque pas le calcul ---- */
+  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
+  function garder(s) { try { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); } catch (e) { /* stockage refusé */ } }
+  function oublier() { try { localStorage.removeItem(CLE_SESSION); } catch (e) { /* stockage refusé */ } }
+  /* sessionStorage : `valeur` absente, on lit ; null, on efface ; sinon on écrit. Refusé : rien, et la lecture rend null. */
+  function memo(cle, valeur) {
+    try {
+      if (valeur === undefined) return sessionStorage.getItem(cle);
+      if (valeur === null) sessionStorage.removeItem(cle); else sessionStorage.setItem(cle, valeur);
+    } catch (e) { /* stockage refusé */ }
+    return null;
+  }
+  function api(chemin, options) {
+    options = options || {};
+    var s = session(), entetes = { apikey: cfg.cle, 'Content-Type': 'application/json' };
+    if (s) entetes.Authorization = 'Bearer ' + s.access_token;
+    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var json = null;
+          try { json = t ? JSON.parse(t) : null; } catch (e) { json = null; }
+          if (!r.ok) { var e2 = new Error((json && (json.message || json.msg || json.error_description)) || ('Erreur ' + r.status)); e2.statut = r.status; throw e2; }
+          return json;
+        });
+      });
+  }
+  function rafraichir() {
+    var s = session();
+    if (!s) return Promise.reject(new Error('anonyme'));
+    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } })
+      .then(function (j) { garder({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in }); return session(); },
+        function () { oublier(); throw new Error('anonyme'); });
+  }
+  function sujet(jeton) { try { return JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) { return null; } }
+  /* Le membre a-t-il fini son inscription ? Rend son profil (pseudo, bateau). */
+  function membre() {
+    return rafraichir().then(function (s) {
+      return api('/rest/v1/profils?select=pseudo,bateau&id=eq.' + sujet(s.access_token));
+    }).then(function (rangs) { if (!rangs || !rangs[0]) throw new Error('profil'); return rangs[0]; });
+  }
+  function connecter(f) {
+    memo('portolea.retour', location.pathname);
+    memo(CLE_LANCER, '1');
+    brouillon();
+    var p = new URLSearchParams({ provider: f, redirect_to: location.origin + URL_ESPACE, scopes: SCOPES[f] || '' });
+    location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
+  }
+
+  /* ---- petits outils d'écriture ---- */
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
+  function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', ',').replace(/,0$/, ''); }
+  function milles(x, decimales) { return nombre(x, decimales) + (x < 2 ? ' mille' : ' milles'); }
+  function pluriel(n, mot, mots) { return n + ' ' + (n > 1 ? mots || mot + 's' : mot); }
+  function heure(hhmm) { var p = hhmm.split(':'); return +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
+  function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) : '') : mm + ' min'; }
+  function dateLongue(iso, annee) {
+    var o = { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' };
+    if (annee) o.year = 'numeric';
+    return new Intl.DateTimeFormat('fr-FR', o).format(new Date(iso + 'T00:00:00Z'));
+  }
+  function capitale(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function enumere(liste) { return liste.length < 2 ? liste.join('') : liste.slice(0, -1).join(', ') + ' et ' + liste[liste.length - 1]; }
+  var ROSE = ['nord', 'nord-nord-est', 'nord-est', 'est-nord-est', 'est', 'est-sud-est', 'sud-est', 'sud-sud-est', 'sud', 'sud-sud-ouest', 'sud-ouest',
+              'ouest-sud-ouest', 'ouest', 'ouest-nord-ouest', 'nord-ouest', 'nord-nord-ouest'];
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  function secteur(deg) { return ROSE[Math.round(deg / 22.5) % 16]; }
+  var ALLURES = { travers: 'au travers', pres: 'au près', louvoyage: 'en tirant des bords', arriere: 'au portant', moteur: 'au moteur' };
+  var TYPES = { navigation: 'Navigation', traversee: 'Traversée', repos: 'Jour au mouillage', attente: 'Au port', embarquement: 'Embarquement',
+                nuit_en_mer: 'Nuit en mer', retour: 'Retour au port', arrivee: 'Fin de croisière' };
+  var ICONES = { navigation: 'sailboat', traversee: 'sailboat', repos: 'anchor', attente: 'anchor', embarquement: 'ship', nuit_en_mer: 'moon', retour: 'flag', arrivee: 'flag' };
+  var ALERTES = {
+    saison_cyclonique: 'Saison cyclonique (juin à novembre) : suivez les bulletins et repérez les abris.',
+    vents_de_noel: 'Vents de Noël : alizé renforcé de la mi-décembre à la fin janvier, mer formée dans les canaux.',
+    programme_tendu: 'Programme soutenu : plusieurs grandes étapes rapprochées. Allongez la croisière pour plus de marge.',
+    escales_peu_documentees: 'Peu d’escales documentées dans ce secteur : le guide s’enrichit, le programme aussi.',
+    eau_a_prevoir: 'Longue période sans point d’eau : partez réservoirs pleins et économisez l’eau douce.'
+  };
+  // Services d'avitaillement d'un port (table des ports) : libellé et icône.
+  var SERVICES = { supermarche: ['Supermarché', 'shopping-basket'], epicerie: ['Épicerie', 'shopping-basket'], marche: ['Marché', 'shopping-basket'],
+                   boulangerie: ['Boulangerie', 'shopping-basket'], eau: ['Eau', 'droplets'], carburant: ['Carburant', 'fuel'], glace: ['Glace', 'shopping-basket'],
+                   gaz: ['Gaz', 'fuel'], laverie: ['Laverie', 'droplets'], livraison: ['Livraison à bord', 'ship'], vendeurs_barque: ['Vendeurs en barque', 'sailboat'],
+                   rien: ['À savoir', 'info'] };
+  // Critères de nature qui valent d'être dits : valeur -> tournure.
+  var NATURE = { plage: { remarquable: 'Plage remarquable', belle: 'Belle plage' },
+                 fonds_marins: { exceptionnels: 'Fonds marins exceptionnels', tres_beaux: 'Très beaux fonds marins', interessants: 'Fonds marins intéressants' },
+                 paysage: { exceptionnel: 'Paysage exceptionnel', tres_beau: 'Très beau paysage' }, eau: { cristalline: 'Eau cristalline', claire: 'Eau claire' } };
+
+  function lieu(cle) { return moteur.lieu(cle); }
+  function fiche(cle) { return F.escales[cle] || {}; }
+  function court(cle) { return fiche(cle).c || lieu(cle).n; }
+  function ile(l) { return D.zones[l.z] || D.zones[l.p] || ''; }
+  function pays(code) { return D.zones[code] || code; }
+  function nomLieu(cle, lien) {
+    var l = lieu(cle);
+    return lien && l.u ? '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(court(cle)) + '</a>' : esc(court(cle));
+  }
+  function drapeau(code) {
+    return '<img class="i-drapeau" src="/assets/drapeaux/' + (code === 'BQ' ? 'NL' : code) + '.png" alt="" width="21" height="14" loading="lazy">';
+  }
+  /* Nom d'une destination avec son article : « les Grenadines », « la Martinique », « Bequia ». */
+  function avecArticle(cle) {
+    var z = F.zones[cle], nom = D.zones[cle] || (lieu(cle) ? court(cle) : cle), m = z && z.n && /^(les |le |la |l’|l')/i.exec(z.n);
+    return m ? m[1].toLowerCase() + nom : nom;
+  }
+  /* Un nom derrière « à » ou « de » : « au Marin », « aux Saintes », « du Marin », « d’Admiralty Bay ». */
+  function a(n) { return /^les /i.test(n) ? 'aux ' + n.slice(4) : /^le /i.test(n) ? 'au ' + n.slice(3) : 'à ' + n; }
+  function de(n) { return /^les /i.test(n) ? 'des ' + n.slice(4) : /^le /i.test(n) ? 'du ' + n.slice(3) : /^(la |l’|l')/i.test(n) ? 'de ' + n : (/^[aeiouéèî]/i.test(n) ? 'd’' : 'de ') + n; }
+  /* Le message d'erreur du formulaire ; `action` : [libellé, geste] d'un bouton qui le règle. */
+  function erreur(t, action) {
+    var el = form.querySelector('[data-erreur]');
+    el.textContent = t || ''; el.hidden = !t;
+    if (t && action) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'n-btn n-btn--discret i-erreur__action'; b.textContent = action[0];
+      b.addEventListener('click', action[1]);
+      el.appendChild(document.createTextNode(' ')); el.appendChild(b);
+    }
+    if (t) el.scrollIntoView({ block: 'nearest' });
+  }
+  function etat(nom) { racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== nom; }); }
+  function heureLocale(ms, l) { return I.hhmm(((ms + I.decalage(D.fuseaux[l.p] || 'America/Martinique', ms) * 60000) % 86400000 + 86400000) % 86400000 / 60000); }
+
+  /* ---- images : photos libres des fiches, créditées ; sans photo, une planche de carte ---- */
+  function lienLicence(photo) {
+    var m = /^CC (BY(?:-SA)?) (\d\.\d)$/.exec(photo[4]);
+    if (m) return 'https://creativecommons.org/licenses/' + m[1].toLowerCase() + '/' + m[2] + '/';
+    return /^CC0/.test(photo[4]) ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://' + photo[5];
+  }
+  function credit(photo) {
+    if (photo[4] === 'Portolea') return 'Photo ' + esc(photo[3]);
+    return 'Photo <a href="https://' + esc(photo[5]) + '" rel="noopener">' + esc(photo[3]) + '</a>, <a href="' + esc(lienLicence(photo)) + '" rel="license noopener">' + esc(photo[4]) + '</a>';
+  }
+  function image(photo, tailles, alt, prioritaire) {
+    var base = '/assets/photos/' + photo[0];
+    return '<img src="' + esc(base) + '-960.webp" srcset="' + esc(base) + '-480.webp 480w, ' + esc(base) + '-960.webp 960w" sizes="' + tailles + '" width="' + photo[1]
+      + '" height="' + photo[2] + '" alt="' + esc(alt) + '" ' + (prioritaire ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
+  }
+  /* La photo d'une escale : la sienne, sinon celle d'une voisine du même pays à moins de 2 milles (dite comme telle). */
+  var photos = {};
+  function photoDe(cle) {
+    if (photos[cle] !== undefined) return photos[cle];
+    var l = lieu(cle), ph = fiche(cle).ph, mieux = null;
+    if (ph) return (photos[cle] = { photo: ph[0], toutes: ph, de: null });
+    D.lieux.forEach(function (v) {
+      var autre = F.escales[v.k];
+      if (!autre || !autre.ph || v.p !== l.p) return;
+      var ecart = Math.hypot((v.lo - l.lo) * Math.cos(l.la * Math.PI / 180), v.la - l.la) * 60;
+      if (ecart <= 2 && (!mieux || ecart < mieux.ecart)) mieux = { photo: autre.ph[0], toutes: [autre.ph[0]], de: v.k, ecart: ecart };
+    });
+    return (photos[cle] = mieux);
+  }
+  /* Planche d'une journée sans photo : un extrait de carte aux couleurs des cartes du site (eau, terre), la route du jour
+     ou les cercles du mouillage. Les côtes arrivent après le programme : la planche se redessine alors. */
+  function cadre(points, L, H, mini) {
+    var lons = points.map(function (p) { return p[0]; }), lats = points.map(function (p) { return p[1]; });
+    var o = Math.min.apply(null, lons), e = Math.max.apply(null, lons), s = Math.min.apply(null, lats), n = Math.max.apply(null, lats);
+    var cx = (o + e) / 2, cy = (s + n) / 2, cos = Math.cos(cy * Math.PI / 180);   // `mini` : milles de haut au moins
+    var k = Math.min(L / Math.max((e - o) * cos * 60 * 1.3, mini * L / H), H / Math.max((n - s) * 60 * 1.3, mini)) * 60;   // pixels par degré de latitude
+    var x = function (lon) { return Math.round((L / 2 + (lon - cx) * cos * k) * 10) / 10; }, y = function (lat) { return Math.round((H / 2 - (lat - cy) * k) * 10) / 10; };
+    var dx = L / 2 / k / cos * 1000, dy = H / 2 / k * 1000, contours = '', fond = '<rect class="n-carte__eau" width="' + L + '" height="' + H + '"/>';
+    (terres || []).forEach(function (t) {
+      if (t.b[0] > (cx * 1000 + dx) || t.b[2] < (cx * 1000 - dx) || t.b[1] > (cy * 1000 + dy) || t.b[3] < (cy * 1000 - dy)) return;
+      for (var i = 0; i < t.p.length; i += 2) contours += (i ? 'L' : 'M') + x(t.p[i] / 1000) + ' ' + y(t.p[i + 1] / 1000);
+      contours += 'Z';
+    });
+    // Le trait de côte sous la terre : les anneaux sont découpés par tuile, le remplissage du voisin couvre la couture.
+    if (contours) fond += '<path class="i-planche__cote" d="' + contours + '"/><path class="n-carte__terre" d="' + contours + '"/>';
+    return { x: x, y: y, fond: fond,
+      /* Les noms des îles du cadre, au milieu de leurs escales, à l'écart des positions déjà prises : la planche dit où l'on est. */
+      noms: function (poses) {
+        var iles = {}, h = '';
+        D.lieux.forEach(function (v) {
+          if (Math.abs((v.lo - cx) * 1000) > dx || Math.abs((v.la - cy) * 1000) > dy || !D.zones[v.z] || v.z.length < 3) return;
+          var i = iles[v.z] || (iles[v.z] = { lo: 0, la: 0, n: 0 });
+          i.lo += v.lo; i.la += v.la; i.n++;
+        });
+        Object.keys(iles).sort(function (z1, z2) { return iles[z2].n - iles[z1].n; }).forEach(function (z) {
+          var px = x(iles[z].lo / iles[z].n), py = y(iles[z].la / iles[z].n);
+          if (poses.length > 8 || py < 56 || py > H - 40 || px < 60 || px > L - 60 || poses.some(function (q) { return Math.abs(q[0] - px) < 90 && Math.abs(q[1] - py) < 20; })) return;
+          poses.push([px, py]);
+          h += '<text class="i-planche__nom" x="' + px + '" y="' + py + '" text-anchor="middle">' + esc(D.zones[z]) + '</text>';
+        });
+        return h;
+      } };
+  }
+  function dessin(h, L, H) {
+    return '<svg class="i-planche" viewBox="0 0 ' + L + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + h + '</svg>';
+  }
+  function planche(f, cle) {
+    var L = 640, H = 274, l = lieu(cle), route = f.etape && f.etape.nm >= 1.5;
+    var pts = route ? [[lieu(f.de).lo, lieu(f.de).la]].concat(f.etape.trace, [[l.lo, l.la]]) : [[l.lo, l.la]];
+    var c = cadre(pts, L, H, route ? 8 : 12), h = c.fond, px = c.x(l.lo), py = c.y(l.la);
+    if (route) {
+      var trace = pts.map(function (p) { return c.x(p[0]) + ',' + c.y(p[1]); }).join(' ');
+      h += '<polyline class="i-planche__lisere" points="' + trace + '"/><polyline class="i-planche__route" points="' + trace + '"/>'
+        + '<circle class="i-planche__depart" cx="' + c.x(pts[0][0]) + '" cy="' + c.y(pts[0][1]) + '" r="6"/>';
+    } else h += [26, 52, 84].map(function (r) { return '<circle class="n-carte__sonde" cx="' + px + '" cy="' + py + '" r="' + r + '"/>'; }).join('');
+    h += '<circle class="i-planche__anneau" cx="' + px + '" cy="' + py + '" r="15"/><circle class="i-planche__escale" cx="' + px + '" cy="' + py + '" r="7"/>';
+    return dessin(h + c.noms([[px, py]]), L, H);
+  }
+  /* La planche du voyage : toutes les étapes, une escale par nuit, les îles où l'on dort. Elle tient la place de la carte
+     tant qu'on ne la demande pas ; dessinée aux dimensions de son cadre, pour que les noms restent lisibles au téléphone. */
+  function plancheVoyage(p, L, H) {
+    L = L || 343; H = H || 300;
+    var pts = [[lieu(demande.depart).lo, lieu(demande.depart).la]], poses = [], vus = {}, iles = {}, points = '', textes = '';
+    p.jours.forEach(function (f) { if (f.etape) pts = pts.concat(f.etape.trace, [[lieu(f.vers).lo, lieu(f.vers).la]]); });
+    var c = cadre(pts, L, H, 12), h = c.fond;
+    var libre = function (x, y, l, t) { return !poses.some(function (q) { return Math.abs(q[0] - x) < l && Math.abs(q[1] - y) < t; }); };
+    p.jours.forEach(function (f) {
+      if (!f.etape) return;
+      var trace = [[lieu(f.de).lo, lieu(f.de).la]].concat(f.etape.trace, [[lieu(f.vers).lo, lieu(f.vers).la]]).map(function (q) { return c.x(q[0]) + ',' + c.y(q[1]); }).join(' ');
+      h += '<polyline class="i-planche__lisere" points="' + trace + '"/><polyline class="i-planche__route" points="' + trace + '"/>';
+    });
+    p.jours.forEach(function (f, n) {
+      var cle = f.nuit || (n === p.jours.length - 1 ? f.vers : null);
+      if (!cle || vus[cle]) return;
+      vus[cle] = 1;
+      var l = lieu(cle), px = c.x(l.lo), py = c.y(l.la), m = l.z.split('/'), z, i;
+      while (m.length > 1 && !/^(ile|archipel):/.test(m[m.length - 1])) m.pop();   // l'île ou l'archipel, sinon le pays : pas la côte
+      z = m.join('/'); i = iles[z] || (iles[z] = { x: -1e9, y: 0, n: 0 });
+      i.x = Math.max(i.x, px); i.y += py; i.n++;
+      points += '<circle class="i-planche__escale" cx="' + px + '" cy="' + py + '" r="5"/>';
+      // Le jour à gauche du point, côté large ; les noms des îles à droite. Sans place, pas de numéro : la table les donne tous.
+      if (libre(px - 14, py, 18, 12)) { poses.push([px - 14, py]); textes += '<text class="i-planche__num" x="' + (px - 9) + '" y="' + (py + 4) + '" text-anchor="end">' + (n + 1) + '</text>'; }
+    });
+    Object.keys(iles).forEach(function (z) {
+      var nom = D.zones[z] || D.zones[z.slice(0, 2)] || '', large = nom.length * 6.8, px = Math.min(iles[z].x + 10, L - 6 - large), py = iles[z].y / iles[z].n + 4;
+      if (!nom || py < 14 || py > H - 8 || !libre(px + large / 2, py, large / 2 + 12, 13)) return;
+      poses.push([px + large / 2, py]);
+      textes += '<text class="i-planche__nom" x="' + px + '" y="' + py + '">' + esc(nom) + '</text>';
+    });
+    return dessin(h + points + textes, L, H);
+  }
+  function voyage(el) { el.innerHTML = plancheVoyage(programme, el.clientWidth, el.clientHeight); }
+  /* Les côtes des planches : chargées après le premier programme, elles redessinent les planches déjà posées. */
+  function cotes() {
+    var source = racine.getAttribute('data-cotes');
+    if (terres || !source) return;
+    terres = [];
+    lire_(source).then(function (d) {
+      terres = d.anneaux.map(function (p) {
+        for (var b = [1e9, 1e9, -1e9, -1e9], i = 0; i < p.length; i += 2) { b[0] = Math.min(b[0], p[i]); b[1] = Math.min(b[1], p[i + 1]); b[2] = Math.max(b[2], p[i]); b[3] = Math.max(b[3], p[i + 1]); }
+        return { p: p, b: b };
+      });
+      resultat.querySelectorAll('[data-planche]').forEach(function (el) {
+        var quoi = el.getAttribute('data-planche'), f = programme.jours[+quoi], svg = el.querySelector('svg');
+        if (!svg) return;
+        if (quoi === 'voyage') voyage(el);
+        else if (f) svg.outerHTML = planche(f, f.nuit || f.vers);
+      });
+    }, function () { terres = null; });
+  }
+
+  /* ---- données et listes du formulaire ---- */
+  function lire_(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
+  function charger() {
+    if (chargement) return chargement;
+    var contenu = lire_(racine.getAttribute('data-fiches')).catch(function () { return VIDE; });   // sans contenu, le programme reste complet
+    chargement = Promise.all([lire_(racine.getAttribute('data-donnees')), contenu]).then(function (r) {
+      D = r[0]; F = r[1]; moteur = I.creer(D);
+      var vus = {};
+      D.lieux.forEach(function (l) {
+        var zone = D.zones[l.z] || D.zones[l.p] || '', texte = l.n + (zone && l.n.indexOf(zone) < 0 ? ' — ' + zone : '');
+        if (vus[texte]) texte += ' (' + (l.t === 'm' ? 'mouillage' : 'port') + ')';
+        vus[texte] = 1; escales[texte] = l.k; noms[l.k] = texte;
+      });
+      // Destinations : pays, archipels, îles, chacun sous un libellé qui ne désigne que lui (« Grenadines (Grenade) »).
+      var lib = I.libelles(D);
+      poids = lib.poids;
+      Object.keys(lib.noms).forEach(function (z) { noms[z] = lib.noms[z]; });
+      Object.keys(lib.table).forEach(function (texte) { destinations[texte] = lib.table[texte]; });
+      Object.keys(escales).forEach(function (t) { if (!destinations[t]) destinations[t] = escales[t]; });
+      var options = function (table) { return Object.keys(table).sort(function (a, b) { return a.localeCompare(b, 'fr'); }).map(function (t) { return '<option value="' + esc(t) + '">'; }).join(''); };
+      racine.querySelector('#i-escales').innerHTML = options(escales);
+      racine.querySelector('#i-destinations').innerHTML = options(destinations);
+      racine.querySelector('[data-fournisseurs-liste]').innerHTML = (D.fournisseurs || []).map(function (f) {   // logos : SVG du build, pas une saisie
+        return '<li><button class="n-btn n-btn--secondaire n-btn--large k-tiers" type="button" data-fournisseur="' + esc(f[0]) + '"' + (f[3] ? '' : ' data-bientot="1"') + '>'
+          + '<svg class="k-tiers__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + f[2] + '</svg><span>Continuer avec ' + esc(f[1]) + '</span>'
+          + (f[3] ? '' : ' <span class="n-badge k-bientot">bientôt</span>') + '</button></li>';
+      }).join('');
+    }).catch(function (e) { chargement = null; throw e; });
+    return chargement;
+  }
+  /* `strict` : port de départ ou de retour, un seul candidat ; « Marin » ne choisit pas au hasard entre trente escales. */
+  function trouver(saisie, table, strict) { return I.trouver(saisie, table, poids, strict); }
+  function dessinerVisites() {
+    racine.querySelector('[data-visites]').innerHTML = visites.map(function (v, x) {
+      return '<li class="i-visite">' + esc(noms[v] || v) + '<button type="button" class="i-visite__retirer" data-retirer-visite="' + x + '" aria-label="Retirer ' + esc(noms[v] || v) + '">×</button></li>';
+    }).join('');
+    if (moteur) portee();
+  }
+  function ajouterVisite() {
+    var champ = racine.querySelector('#i-visiter'), cle = trouver(champ.value, destinations);
+    if (!cle) { if (champ.value.trim()) dire('Destination inconnue : choisissez dans la liste.'); return; }
+    if (visites.indexOf(cle) < 0 && visites.length < 5) visites.push(cle);
+    champ.value = '';
+    dessinerVisites();
+  }
+  function basculerQuand() {
+    var choix = form.quand.value;
+    form.querySelectorAll('[data-si]').forEach(function (el) { el.hidden = el.getAttribute('data-si') !== choix; });
+  }
+  /* Les îles à portée de ce départ et de cette durée, avec les nuits qu'il faut au moins pour y dormir et rentrer : un
+     toucher les ajoute aux souhaits. Celles qui demandent plus de nuits sont dites, en clair. Le compte ne regarde ni les
+     heures des bureaux ni la durée du jour : à une nuit près, c'est « de justesse », le programme dira s'il y arrive. */
+  var attentePortee = null;
+  function portee() {
+    clearTimeout(attentePortee);
+    attentePortee = setTimeout(function () {
+      var boite = racine.querySelector('[data-portee]'), d, nuits;
+      try { d = lire(); } catch (e) { boite.hidden = true; return; }
+      nuits = d.fin ? Math.round((Date.parse(d.fin) - Date.parse(d.debut)) / 86400000) : d.nuits;
+      var zones = moteur.destinations(d).filter(function (z) {
+        var morceaux = z.zone.split('/');
+        return !z.ici && morceaux.length <= 2 && !/region:/.test(z.zone) && !(morceaux.length === 2 && z.nom === D.zones[morceaux[0]]);
+      });
+      var proches = zones.filter(function (z) { return z.nuits <= nuits && visites.indexOf(z.zone) < 0; }).slice(0, 8), loin = zones.filter(function (z) { return z.nuits > nuits; }).slice(0, 3);
+      boite.hidden = !proches.length && !loin.length;
+      boite.innerHTML = (proches.length ? '<span class="i-portee__titre">À portée en ' + pluriel(nuits, 'nuit') + ' :</span> ' + proches.map(function (z) {
+        var juste = z.nuits > nuits - 2;
+        return '<button type="button" class="i-portee__ile" data-souhait="' + esc(z.zone) + '"'
+          + (juste ? ' title="Selon les horaires des bureaux et la durée du jour, le programme peut ne pas y arriver."' : '') + '>' + esc(noms[z.zone] || z.nom)
+          + ' <small>' + (juste ? 'de justesse, ' + pluriel(z.nuits, 'nuit') + ' au moins' : 'dès ' + pluriel(z.nuits, 'nuit')) + '</small></button>';
+      }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">Plus loin : ' + loin.map(function (z) { return esc(noms[z.zone] || z.nom) + ', ' + pluriel(z.nuits, 'nuit') + ' au moins'; }).join(' ; ') + '.</span>' : '');
+    }, 350);
+  }
+  /* Bateau loué : embarquement à 17 h ; son bateau : à 9 h. Tant que l'équipage n'a pas choisi son heure. */
+  function heureParDefaut() { if (!heureChoisie) form.heureDepart.value = form.loue.value === 'non' ? '09:00' : '17:00'; }
+  /* Une idée de croisière : le formulaire rempli, le calcul lancé. */
+  function idee(bouton) {
+    var depart = bouton.getAttribute('data-depart');
+    if (!noms[depart]) { dire('Cette idée attend que son port de départ soit publié.'); return; }
+    form.depart.value = noms[depart]; form.retour.value = '';
+    visites = bouton.getAttribute('data-visiter').split(',').filter(function (z) { return D.zones[z]; });
+    form.quand.value = 'duree'; form.nuits.value = bouton.getAttribute('data-nuits');
+    form.mois.value = new Date().getMonth() + 1;
+    dessinerVisites(); basculerQuand();
+    soumettre();
+  }
+
+  /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
+  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'loue', 'niveau', 'equipage', 'style', 'rythme', 'nuit', 'heureDepart', 'heureRetour'];
+  function brouillon() {
+    var b = { visites: visites, reglages: reglages, derogation: form.derogation.checked, heureChoisie: heureChoisie };
+    CHAMPS.forEach(function (c) { b[c] = form[c].value; });
+    try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
+  }
+  function restaurer() {
+    var b = null;
+    try { b = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { b = null; }
+    if (!b) return false;
+    CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '') form[c].value = b[c]; });
+    form.derogation.checked = !!b.derogation;
+    visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
+    return true;
+  }
+  /* Arrivée depuis l'accueil (?depart=&arrivee=&mois=) ou depuis une fiche (?arrivee=/fr/…/ : une destination à visiter).
+     Un départ donné par l'adresse de sa fiche (/fr/…/) prend le libellé de l'escale, comme l'arrivée. */
+  function depuisAdresse() {
+    var p = new URLSearchParams(location.search), arrivee = p.get('arrivee') || '', dep = p.get('depart') || '';
+    if (dep.charAt(0) === '/') {
+      var ld = D.lieux.filter(function (x) { return x.u === dep; })[0];
+      if (ld) form.depart.value = noms[ld.k];
+    } else if (dep) form.depart.value = dep;
+    if (arrivee.charAt(0) === '/') {
+      var l = D.lieux.filter(function (x) { return x.u === arrivee; })[0];
+      if (l && visites.indexOf(l.k) < 0) visites.push(l.k);
+    } else if (arrivee) form.retour.value = arrivee;
+    if (+p.get('mois') >= 1 && +p.get('mois') <= 12) { form.quand.value = 'duree'; form.mois.value = +p.get('mois'); }
+  }
+
+  /* Plusieurs escales répondent à la saisie : on le dit, plutôt que d'en prendre une au hasard. */
+  function plusieurs(saisie) { return saisie.trim() && trouver(saisie, escales) ? 'Plusieurs escales répondent à « ' + saisie.trim() + ' » : ' : ''; }
+  function lire() {
+    var d = { depart: trouver(form.depart.value, escales, true), visiter: visites.slice(), reglages: reglages };
+    if (!d.depart) throw new Error(plusieurs(form.depart.value) ? plusieurs(form.depart.value) + 'choisissez le port de départ dans la liste.'
+      : 'Choisissez le port de départ dans la liste.');
+    if (form.retour.value.trim()) {
+      d.retour = trouver(form.retour.value, escales, true);
+      if (!d.retour) throw new Error(plusieurs(form.retour.value) ? plusieurs(form.retour.value) + 'choisissez le port de retour dans la liste.'
+        : 'Port de retour inconnu : choisissez dans la liste, ou laissez vide pour revenir au départ.');
+    }
+    if (form.quand.value === 'dates') {
+      if (!form.debut.value || !form.fin.value) throw new Error('Indiquez les deux dates, ou choisissez « Pas encore de dates ».');
+      if (form.fin.value <= form.debut.value) throw new Error('Le retour du bateau doit suivre l’embarquement.');
+      d.debut = form.debut.value; d.fin = form.fin.value;
+    } else {
+      d.nuits = +form.nuits.value; d.mois = +form.mois.value;
+      if (!(d.nuits >= 1 && d.nuits <= 30) || d.nuits % 1) throw new Error('Indiquez un nombre de nuits entier, de 1 à 30.');
+    }
+    d.bateau = { type: form.type.value, longueur: +form.longueur.value || 12.8, tirant: +form.tirant.value || 1.3 };
+    d.loue = form.loue.value !== 'non'; d.niveau = form.niveau.value; d.equipage = form.equipage.value; d.style = form.style.value;
+    d.rythme = form.rythme.value; d.nuit = form.nuit.value; d.derogation = form.derogation.checked;
+    d.heureDepart = form.heureDepart.value || (d.loue ? '17:00' : '09:00'); d.heureRetour = form.heureRetour.value || '10:00';
+    return d;
+  }
+
+  /* ---- calcul ---- */
+  /* `avant` : la demande du programme affiché, quand on le recalcule (nuits, rythme, vitesses) ; si le nouveau calcul
+     échoue, ce programme reste, la demande d'avant revient et l'erreur se dit, au lieu d'un écran vide. */
+  function calculer(avant) {
+    etat('attente'); erreur('');
+    setTimeout(function () {   // laisse le navigateur afficher « Calcul du programme… »
+      var p;
+      try { p = moteur.programme(demande); } catch (e) { p = { erreur: 'Calcul impossible pour cette demande.' }; }
+      etat('');
+      if (p.erreur) {
+        if (avant && programme && !resultat.hidden) { revenir(avant); dire(p.erreur + ' Le programme affiché reste celui d’avant.'); return; }
+        // Des vitesses réglées à la main suivent la demande : on le dit, et un bouton les remet (sinon rien ne les montre ici).
+        var main = Object.keys(reglages).length;
+        resultat.hidden = true;
+        erreur(p.erreur + (main ? ' Vos vitesses réglées à la main comptent dans ce calcul.' : ''), main ? ['Revenir aux vitesses de Portolea', function () {
+          reglages = {}; demande = Object.assign({}, demande, { reglages: {} }); brouillon(); calculer();
+        }] : null);
+        return;
+      }
+      principal = programme = p;
+      afficher();
+      annoncer('Programme calculé : ' + pluriel(p.nuits, 'nuit') + ', ' + milles(p.total.nm, 0) + '.');
+      guide = Date.now() + 2500;   // le retour en haut de page ne fait pas défiler la carte de jour en jour : elle garde le voyage entier
+      racine.querySelector('[data-rappel]').scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
+      rendreFocus();
+    }, 30);
+  }
+  /* La demande d'avant revient, avec les champs du formulaire qu'un recalcul touche. */
+  function revenir(avant) {
+    demande = avant; reglages = avant.reglages || {};
+    if (avant.fin) form.fin.value = avant.fin;
+    if (avant.nuits) form.nuits.value = avant.nuits;
+    if (avant.rythme) form.rythme.value = avant.rythme;
+    var v = programme && programme.vitesses;   // le panneau des vitesses reprend les valeurs du programme affiché
+    if (v) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
+      var k = c.getAttribute('data-reglage');
+      c.value = k === 'marge' ? Math.round((reglages.marge == null ? 0.15 : reglages.marge) * 100) : v[k];
+    });
+    brouillon();
+  }
+  /* Après un nouveau rendu, le focus va où va la vue : la journée montrée, sinon le titre de la couverture. */
+  function rendreFocus(selecteur) {
+    var el = selecteur ? resultat.querySelector(selecteur) : null;
+    if (!el) el = resultat.querySelector('.i-couv__titre');
+    if (!el) return;
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+  }
+  function soumettre() {
+    try { demande = lire(); } catch (e) { erreur(e.message); return; }
+    brouillon();
+    if (!cfg.url) { calculer(); return; }
+    if (!session()) { memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
+    etat('attente');
+    membre().then(function () { calculer(); }, function (e) {
+      if (e.message === 'anonyme' || e.statut === 401) { oublier(); etat('connexion'); }
+      else if (e.message === 'profil') { memo('portolea.retour', location.pathname); memo(CLE_LANCER, '1'); location.href = URL_ESPACE; }
+      else { etat(''); erreur('Connexion à votre compte impossible pour l’instant : réessayez dans un moment.'); }
+    });
+  }
+
+  /* ---- ce que dit le programme : formalités, avitaillement, à faire ---- */
+  function genre(f) { return f.embarquement ? 'embarquement' : f.type === 'navigation' && f.etape.heures > 8 ? 'traversee' : f.type; }
+  /* Heures d'un bureau le jour où la formalité se fait : « Ouvert 8 h 30-12 h, 13 h-18 h », « Fermé ce jour-là », ou rien sans
+     horaires. Sans dates, le programme suppose un embarquement le samedi : le jour est nommé (« Ouvert le dimanche 8 h-12 h 30 »). */
+  var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  function heuresBureau(c, ms, l) {
+    if (!c || !Object.keys(c.h).length || !ms) return '';
+    var locale = ms + I.decalage(D.fuseaux[l.p] || 'America/Martinique', ms) * 60000, jour = (new Date(locale).getUTCDay() + 6) % 7, plages = c.h[jour];
+    var nomme = programme && programme.datesSupposees ? 'le ' + JOURS[jour] + ' ' : '';
+    if (!plages || !plages.length) return 'Fermé ' + (nomme || 'ce jour-là ').trim() + '.';
+    return 'Ouvert ' + nomme + plages.map(function (p) { return heure(I.hhmm(p[0])) + '-' + heure(I.hhmm(p[1])); }).join(', ') + '.';
+  }
+  /* Une formalité en une phrase, puis ses précisions : [titre, détail]. */
+  function formalite(fo) {
+    var l = lieu(fo.lieu), c = D.clearance[fo.lieu], regle = D.formalites[l.p] || {};
+    var doute = fo.inconnu ? 'Heures du bureau à confirmer par téléphone.' : fo.fiabilite && fo.fiabilite !== 'officiel' ? 'Heures à confirmer sur place.' : '';
+    var ou = fo.bureau ? esc(fo.bureau) + (c && c.a && fo.lieu ? ', à ' + milles(c.a) + ' du mouillage' : '') : '', quand, details = [];
+    if (fo.type === 'interne') return ['Formalité du port à l’arrivée', 'Comptez ' + duree(fo.duree / 60) + ' au bureau du port.'];
+    var ouvert = heuresBureau(c, fo.debut, l);
+    if (fo.type === 'sortie') {
+      if (fo.quand === 'groupee') return ['Sortie ' + deLe(l.p) + ' : déjà faite', 'Entrée et sortie se font en une fois pour un court séjour' + (regle.g ? ' (' + regle.g + ' h au plus)' : '') + ' : à confirmer au bureau en arrivant.'];
+      if (fo.quand === 'faite') return ['Sortie ' + deLe(l.p) + ' : déjà faite', 'Faite d’avance' + (fo.bureau ? ', ' + esc(fo.bureau) : '') + ' : elle vaut encore au départ' + (regle.v ? ' (' + regle.v + ' h)' : '') + '.'];
+      quand = { avant: 'avant d’appareiller', veille: 'la veille', matin: 'le matin, dès l’ouverture' }[fo.quand];
+      details.push(ou + ' : comptez ' + duree(fo.duree / 60) + '.');
+      if (fo.anticipee) details.push('Elle vaut ' + fo.valide + ' h : le temps d’une dernière nuit au mouillage avant la traversée.');
+      if (ouvert) details.push(ouvert);
+      if (c && c.n) details.push(esc(c.n) + '.');
+      if (doute) details.push(doute);
+      return ['Sortie ' + deLe(l.p) + ' ' + quand, details.join(' ')];
+    }
+    quand = fo.quand === 'arrivee' ? 'à l’arrivée' : 'le lendemain matin, dès l’ouverture';
+    details.push(ou + ' : comptez ' + duree(fo.duree / 60) + (fo.debut ? ', vers ' + heure(heureLocale(fo.debut, l)) : '') + '.');
+    if (ouvert) details.push(ouvert);
+    if (c && c.n) details.push(esc(c.n) + '.');
+    if (fo.declaration) details.push(esc(fo.declaration) + (fo.preavis && !/avant/.test(fo.declaration) ? ' (' + fo.preavis + ' h avant)' : '') + '.');
+    if (regle.frais) details.push('Frais : ' + esc(regle.frais) + '.');
+    if (doute) details.push(doute);
+    return ['Entrée ' + auLa(l.p) + ' ' + quand, details.join(' ')];
+  }
+  /* « de la Martinique », « de Sainte-Lucie » ; « à la Martinique », « à Sainte-Lucie ». */
+  function deLe(code) { return de(avecArticle(code)); }
+  function auLa(code) { return a(avecArticle(code)); }
+  /* Ce qu'on trouve à l'escale : la table d'avitaillement du port quand elle existe, sinon les services de la fiche. */
+  function vivres(cle) {
+    var l = lieu(cle), port = l.ap && F.ports[l.ap], fi = fiche(cle), sv = fi.sv || [];
+    if (port) {
+      return { port: port, loin: l.ad || 0, niveau: l.av, noms: port.s.filter(function (s) { return s[0] !== 'rien'; }).map(function (s) { return s[0]; }) };
+    }
+    var y = function (c) { return sv.indexOf(c) >= 0; }, po = fi.po || '';
+    return { port: null, loin: 0, niveau: [y('supermarche') ? 2 : y('boulangerie') || y('marche') ? 1 : l.t === 'p' ? 1 : 0, +(y('eau_quai') || po.charAt(2) === '1'), +(y('gazole') || po.charAt(1) === '1')],
+             noms: sv.filter(function (c) { return ['supermarche', 'boulangerie', 'marche', 'glace', 'eau_quai', 'eau_bidons', 'gazole', 'essence', 'laverie', 'gaz'].indexOf(c) >= 0; }) };
+  }
+  /* Le mot du jour sur les vivres et l'eau : ce qu'il faut faire ici, vu la suite du programme. */
+  function conseilVivres(f, x) {
+    var v = f.avit, suite = programme.jours.slice(x + 1).filter(function (g) { return g.nuit; }), phrases = [];
+    if (!v) return '';
+    var prochain = function (cle) { var g = suite.filter(function (h) { return h.avit && h.avit[cle]; })[0]; return g ? court(g.nuit) : null; };
+    if (v.ici && v.sans >= 2) phrases.push('Dernières courses avant ' + pluriel(v.sans, 'nuit') + ' sans commerce.');
+    if (v.eau && v.sansEau >= 3) phrases.push('Dernier point d’eau avant ' + pluriel(v.sansEau, 'nuit') + ' : faites le plein.');
+    if (!v.ici && prochain('ici')) phrases.push('Prochains commerces : ' + esc(prochain('ici')) + '.');
+    if (!v.eau && v.ici && prochain('eau')) phrases.push('Pas d’eau ici ; prochain point d’eau : ' + esc(prochain('eau')) + '.');
+    return phrases.join(' ');
+  }
+  function listeServices(port) {
+    var par = {}, ordre = [];
+    port.s.forEach(function (s) { if (!par[s[0]]) { par[s[0]] = []; ordre.push(s[0]); } par[s[0]].push(s); });
+    return '<ul class="i-services">' + ordre.map(function (t) {
+      return '<li>' + ico(SERVICES[t][1]) + '<span><strong>' + SERVICES[t][0] + '</strong> ' + par[t].map(function (s) {
+        return esc(s[1]) + (s[2] ? ' (' + esc(s[2]) + ')' : '') + (s[3] ? ', à commander ' + esc(s[3]) : '') + (s[4] === 2 ? ' <em class="i-doute">à confirmer</em>' : '');
+      }).filter(function (t2) { return t2.trim(); }).join(' ; ') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function blocVivres(f, x) {
+    var v = vivres(f.nuit), n = v.niveau || [0, 0, 0], titre, texte = [];
+    var quoi = [n[0] >= 2 ? 'vivres' : n[0] === 1 ? 'dépannage' : '', n[1] ? 'eau' : '', n[2] ? 'carburant' : ''].filter(Boolean);
+    titre = quoi.length ? capitale(enumere(quoi)) + (v.loin ? ' à ' + milles(v.loin) : ' sur place') + (v.port ? '' : ', à confirmer') : 'Rien sur place';
+    if (v.port && v.port.t) texte.push(esc(v.port.t));
+    else if (!quoi.length) texte.push('Ni commerce, ni eau, ni carburant connus ici : on vit sur les réserves du bord.');
+    var conseil = conseilVivres(f, x);
+    if (conseil) texte.push('<strong>' + conseil + '</strong>');
+    return '<section class="i-bloc i-bloc--vivres"><h4 class="i-bloc__titre">' + ico('shopping-basket') + 'Avitaillement <span>' + esc(titre) + '</span></h4>'
+      + (texte.length ? '<p>' + texte.join(' ') + '</p>' : '')
+      + (v.port && v.port.s.length ? '<details class="i-plus"><summary>Commerces et services' + (v.loin ? ' ' + esc(de(v.port.n)) : '') + '</summary>' + listeServices(v.port) + '</details>' : '') + '</section>';
+  }
+  /* À faire sur place : activités, atouts de nature, à voir ; l'agenda du mois s'y ajoute quand il est chargé. « À voir » ne
+     garde que ce qui porte un nom (« Site historique : Fort Hamilton ») : un genre seul (« Point de vue ») n'apprend rien. */
+  function blocFaire(cle, x) {
+    var fi = fiche(cle), lib = F.lib, h = '';
+    var atouts = Object.keys(fi.cv || {}).map(function (c) { return (NATURE[c] || {})[fi.cv[c]]; }).filter(Boolean);
+    var puces = (fi.ac || []).filter(function (c) { return lib.ac[c]; }).map(function (c) { return '<li>' + ico(lib.ac[c][1]) + esc(lib.ac[c][0]) + '</li>'; })
+      .concat(atouts.map(function (t) { return '<li>' + ico('star') + esc(t) + '</li>'; }));
+    var voir = (fi.vo || []).filter(function (v) { return v.indexOf(':') > 0; }).map(function (v) { return v.replace(/ \(\d+\)/, ''); });
+    if (puces.length) h += '<ul class="i-puces">' + puces.join('') + '</ul>';
+    if (voir.length) h += '<p class="i-voir">' + ico('binoculars') + '<span>À voir : ' + voir.map(esc).join(' ; ') + '. <em class="i-doute">À confirmer sur place.</em></span></p>';
+    h += '<div data-agenda="' + x + '"></div>';
+    return '<section class="i-bloc i-bloc--faire"' + (puces.length || voir.length ? '' : ' data-vide hidden') + '><h4 class="i-bloc__titre">' + ico('compass') + 'À faire sur place</h4>' + h + '</section>';
+  }
+  /* À terre : la vie à terre de la fiche (services, balades, adresses), sous son propre titre. */
+  function blocTerre(cle) {
+    var te = fiche(cle).te;
+    return te ? '<section class="i-bloc i-bloc--terre"><h4 class="i-bloc__titre">' + ico('footprints') + 'À terre</h4><p>' + esc(te) + '</p></section>' : '';
+  }
+  function blocMouillage(cle, rouleuse) {
+    var l = lieu(cle), fi = fiche(cle), faits = [], c = D.clearance[cle];
+    // Port d'entrée d'un pays dont la fiche classe tous les mouillages d'entrée « de jour » (roulis) : on y dort pour la clearance.
+    if (rouleuse) faits.push(['moon', 'Nuit souvent rouleuse : la fiche classe ce mouillage « de jour ». On y dort pour la clearance, c’est le port d’entrée ' + de(pays(l.p)) + '.']);
+    if (fi.am) faits.push([l.t === 'm' ? 'anchor' : 'ship', fi.am]);
+    if (fi.fd) faits.push(['waves', 'Fond : ' + fi.fd.charAt(0).toLowerCase() + fi.fd.slice(1)]);
+    if (fi.px) faits.push(['coins', fi.px]);
+    if (fi.po) faits.push(['droplets', ['Essence', 'Gazole', 'Eau', 'Douches', 'Toilettes'].filter(function (s, n) { return fi.po.charAt(n) === '1'; }).join(', ')]);
+    if (fi.vhf) faits.push(['radio', 'VHF ' + fi.vhf.join(', ')]);
+    if (l.st === 'bouees' || l.st === 'restreint') faits.push(['shield', l.st === 'bouees' ? 'Bouées obligatoires' : 'Zone réglementée']);
+    if (c && !(programme.formalites || []).some(function (fo) { return fo.lieu === cle; })) faits.push(['stamp', (c.en === 0 ? 'Clearance de sortie possible' : 'Clearance possible') + (c.a ? ' à ' + milles(c.a) : ' sur place')]);
+    faits = faits.filter(function (t) { return t[1]; });
+    if (!fi.tx && !faits.length && !l.u) return '';
+    return '<section class="i-bloc i-bloc--mouillage"><h4 class="i-bloc__titre">' + ico(l.t === 'm' ? 'anchor' : 'ship') + (l.t === 'm' ? 'Le mouillage' : 'Le port')
+      + (fi.rg && fi.rg[3] ? ' <span class="n-badge n-badge--top">' + ico('star') + 'Top mouillage</span>' : '') + '</h4>'
+      + (fi.tx ? '<p>' + esc(fi.tx) + '</p>' : '')
+      + (faits.length ? '<ul class="i-faits">' + faits.map(function (t) { return '<li>' + ico(t[0]) + '<span>' + esc(t[1]) + '</span></li>'; }).join('') + '</ul>' : '')
+      + (l.u ? '<p><a class="i-lien" href="' + esc(l.u) + '" target="_blank" rel="noopener">La fiche complète ' + esc(de(court(cle))) + ico('chevron-right') + '</a></p>' : '') + '</section>';
+  }
+  function blocVideos(cle) {
+    var vi = fiche(cle).vi;
+    if (!vi) return '';
+    return '<section class="i-bloc i-bloc--videos"><h4 class="i-bloc__titre">' + ico('play') + 'En vidéo</h4><ul class="i-films">' + vi.map(function (v) {
+      var url = v[1] ? 'https://www.youtube.com/shorts/' + v[0] : 'https://www.youtube.com/watch?v=' + v[0];
+      return '<li class="l-video' + (v[1] ? ' l-video--court' : '') + '"><a class="l-video__lien" href="' + esc(url) + '" data-video="' + esc(v[0]) + '" data-titre="' + esc(v[3]) + '" target="_blank" rel="noopener" '
+        + 'aria-label="Lire la vidéo « ' + esc(v[3]) + ' »"><img src="https://i.ytimg.com/vi/' + esc(v[0]) + '/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">'
+        + '<span class="l-video__lecture">' + ico('play') + '</span><span class="l-video__duree">' + Math.floor(v[2] / 60) + ':' + ('0' + v[2] % 60).slice(-2) + '</span></a>'
+        + '<p class="l-video__titre"' + (v[5] !== LANGUE ? ' lang="' + esc(v[5]) + '"' : '') + '>' + esc(v[3]) + '</p><p class="l-video__source">' + esc(v[4]) + '</p></li>';
+    }).join('') + '</ul><p class="l-videos__note">La vidéo se lit avec le lecteur de YouTube, qui peut enregistrer votre visite.</p></section>';
+  }
+  function calcul(e) {
+    var v = programme.vitesses, parts = [];
+    parts.push(milles(e.nm) + (e.parcouru > e.nm + 0.3 ? ', ' + nombre(e.parcouru) + ' en tirant des bords' : '') + ', à ' + nombre(e.vitesse) + ' nœuds de moyenne vers le but');
+    parts.push('soit ' + duree(e.brut) + ', plus ' + Math.round(e.marge * 100) + ' % de marge et 30 min de manœuvres');
+    var detail = [];
+    if (e.partMoteur > 0.05) detail.push(Math.round(e.partMoteur * 100) + ' % au moteur (' + nombre(v.moteur) + ' nœuds)');
+    if (e.expose > 0.05) detail.push(Math.round(e.expose * 100) + ' % dans la mer du large');
+    if (e.devente > 0.05) detail.push(Math.round(e.devente * 100) + ' % sous le vent d’une île');
+    return parts.join(', ') + ' : ' + duree(e.heures) + '.' + (detail.length ? ' ' + detail.join(', ') + '.' : '')
+      + ' Vent moyen de la saison : ' + secteur(e.vent.dir) + ', ' + nombre(e.vent.force, 0) + ' nœuds.';
+  }
+
+  /* ---- rendu d'une journée ---- */
+  function vue(f, x, cle) {
+    var p = photoDe(cle), g = genre(f), nom = court(cle);
+    var etiquette = '<p class="i-jour__etiquettes"><span class="i-jour__num">Jour ' + (x + 1) + '</span><span class="i-jour__genre">' + ico(ICONES[g]) + TYPES[g] + '</span></p>';
+    if (!p) return '<div class="i-jour__vue i-jour__vue--planche" data-planche="' + x + '">' + planche(f, cle) + etiquette + '</div>';
+    var tailles = '(min-width: 1100px) 660px, 100vw', alt = (p.de ? court(p.de) : nom) + ', ' + ile(lieu(cle));
+    if (p.toutes.length < 2) return '<figure class="i-jour__vue">' + image(p.photo, tailles, alt) + etiquette
+      + '<figcaption class="l-photo__credit">' + (p.de ? esc(court(p.de)) + ', tout près. ' : '') + credit(p.photo) + '</figcaption></figure>';
+    // Plusieurs photos : la galerie des fiches (défilement natif, boutons, compteur). Les suivantes attendent le premier geste.
+    return '<figure class="i-jour__vue l-galerie"><ul class="l-galerie__defile" tabindex="0" aria-label="Photos ' + esc(de(nom)) + '">' + p.toutes.map(function (ph, i) {
+      var img = image(ph, tailles, alt);
+      return '<li class="l-photo">' + (i ? img.replace(' src=', ' data-src=').replace(' srcset=', ' data-srcset=') : img) + '<p class="l-photo__credit">' + credit(ph) + '</p></li>';
+    }).join('') + '</ul>' + etiquette + '<div class="l-galerie__nav"><button class="l-galerie__prec" type="button" aria-label="Photo précédente" disabled>' + ico('chevron-right') + '</button>'
+      + '<span class="l-galerie__compte">1 / ' + p.toutes.length + '</span><button class="l-galerie__suiv" type="button" aria-label="Photo suivante">' + ico('chevron-right') + '</button></div></figure>';
+  }
+  function etapeDe(f) {
+    var e = f.etape, faits = [], marge = f.coucher && f.type === 'navigation' ? (f.coucher - f.arrivee) / 3600000 : null;
+    faits.push(['route', 'Distance', milles(e.nm, e.nm < 10 ? 1 : 0), ALLURES[e.allure]]);
+    faits.push(['clock', 'En mer', duree(e.heures), e.partMoteur > 0.3 ? Math.round(e.partMoteur * 100) + ' % au moteur' : 'à la voile']);
+    faits.push(['anchor', 'Arrivée', heure(f.arriveeLocal), f.type === 'nuit_en_mer' ? 'le lendemain matin' : marge != null ? duree(marge) + ' avant la nuit' : '']);
+    return '<ul class="i-etape">' + faits.map(function (t) {
+      return '<li>' + ico(t[0]) + '<span class="i-etape__nom">' + t[1] + '</span><strong>' + t[2] + '</strong>' + (t[3] ? '<span class="i-etape__plus">' + t[3] + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  /* L'accroche de l'île : dite à la première nuit qu'on y passe (ou de son archipel, de son pays, quand l'île n'en a pas). */
+  function accroche(cle, x) {
+    var l = lieu(cle), morceaux = l.z.split('/'), deja = programme.jours.slice(0, x).filter(function (g) { return g.nuit; }).map(function (g) { return lieu(g.nuit).z; });
+    for (var n = morceaux.length; n >= 1; n--) {
+      var z = morceaux.slice(0, n).join('/'), t = F.zones[z];
+      if (!t || !t.a) continue;
+      if (deja.some(function (d) { return d === z || d.indexOf(z + '/') === 0; })) return '';
+      var nuits = programme.jours.filter(function (g) { return g.nuit && (lieu(g.nuit).z === z || lieu(g.nuit).z.indexOf(z + '/') === 0); }).length;
+      return '<div class="i-chapitre"><p class="i-chapitre__nom">' + drapeau(l.p) + '<strong>' + esc(D.zones[z]) + '</strong><span>' + pluriel(nuits, 'nuit') + ' ici</span></p><p>' + esc(t.a) + '</p></div>';
+    }
+    return '';
+  }
+  /* Le fil de la journée, heure par heure : formalités à leur place (celles d'hier à finir, celles de demain à préparer),
+     appareillage, ponts, pause, arrivée, coucher du soleil. */
+  function fil(f, x) {
+    var e = f.etape, pas = [], jours = programme.jours, hier = jours[x - 1], demain = jours[x + 1], dernier = x === jours.length - 1;
+    var ajouter = function (h, icone, titre, detail, classe) { pas.push({ h: h, i: icone, t: titre, d: detail || '', c: classe || '' }); };
+    var officiel = function (fo, h, court_) { var texte = formalite(fo); ajouter(h, 'stamp', texte[0], court_ ? '' : texte[1], 'formalite'); };
+    var aHeure = function (fo) { return fo.debut ? heure(heureLocale(fo.debut, lieu(fo.lieu))) : ''; };
+    ((hier && hier.formalites) || []).forEach(function (fo) {   // l'entrée remise à ce matin : dite « ce matin », pas « le lendemain matin »
+      if (fo.type !== 'entree' || fo.quand !== 'lendemain') return;
+      var texte = formalite(fo);
+      ajouter(aHeure(fo), 'stamp', texte[0].replace(' le lendemain matin', ' ce matin'), texte[1], 'formalite');
+    });
+    (f.formalites || []).forEach(function (fo) {
+      if (fo.type !== 'sortie') return;
+      if (fo.quand === 'matin') officiel(fo, aHeure(fo));
+      else if (fo.quand === 'avant') officiel(fo, 'Avant');
+      else officiel(fo, '', fo.quand === 'veille');   // la veille : dite en détail hier ; groupée ou déjà faite : un rappel
+    });
+    if (e) {
+      var marge = f.coucher && f.type === 'navigation' ? (f.coucher - f.arrivee) / 3600000 : null;
+      ajouter(heure(f.departLocal), ICONES[genre(f)], 'Appareillage' + (f.aube ? ', au lever du soleil' : ''),
+        capitale(milles(e.nm, e.nm < 10 ? 1 : 0)) + ' ' + ALLURES[e.allure] + ', ' + duree(e.heures) + ' de mer. Vent moyen de la saison : ' + secteur(e.vent.dir) + ', ' + nombre(e.vent.force, 0) + ' nœuds.');
+      (f.ponts || []).forEach(function (p) { if (p.sens === 'sortie') ajouter(heure(heureLocale(p.heure, lieu(f.de))), 'flag', esc(p.nom), 'Ouverture du pont : on sort avec elle.'); });
+      if (f.pause) ajouter('En route', 'utensils', 'Pause déjeuner à ' + nomLieu(f.pause.lieu, true), 'Deux heures au mouillage, sur la route.');
+      (f.ponts || []).forEach(function (p) { if (p.sens === 'entree') ajouter(heure(heureLocale(p.heure, lieu(f.vers))), 'flag', esc(p.nom), 'Ouverture du pont : on entre avec elle.'); });
+      ajouter(heure(f.arriveeLocal), 'anchor', 'Arrivée ' + esc(a(court(f.vers))) + (f.type === 'nuit_en_mer' ? ', le lendemain matin' : ''),
+        marge != null ? capitale(duree(marge)) + ' de jour devant vous.' : dernier ? 'Bateau au port avant ' + heure(programme.embarquement.retour) + '.' : '');
+    }
+    (f.formalites || []).forEach(function (fo) {
+      if (fo.type === 'interne') officiel(fo, '');
+      else if (fo.type === 'entree' && fo.quand === 'arrivee') officiel(fo, aHeure(fo));
+      else if (fo.type === 'entree') ajouter('Demain', 'stamp', formalite(fo)[0], 'Bureau fermé à l’heure d’arrivée : la formalité se fait demain matin.', 'formalite');
+    });
+    ((demain && demain.formalites) || []).forEach(function (fo) { if (fo.type === 'sortie' && fo.quand === 'veille') { var texte = formalite(fo); ajouter(aHeure(fo), 'stamp', texte[0].replace(' la veille', ' pour demain'), texte[1], 'formalite'); } });
+    if (f.coucherLocal && f.type === 'navigation') ajouter(heure(f.coucherLocal), 'sun', 'Coucher du soleil');
+    if (f.apresNuitEnMer) ajouter('', 'moon', 'Journée de repos après la nuit en mer');
+    if (f.houle) ajouter('', 'waves', 'Mouillage ouvert à la houle de nord', 'Il roule quand elle rentre : à surveiller dans le bulletin.');
+    if (dernier && demande.loue !== false && (vivres(f.vers).niveau || [])[2]) ajouter('', 'fuel', 'Plein de carburant avant de rendre le bateau', 'La veille, la station est plus calme.');
+    if (!pas.length) return '';
+    return '<section class="i-bloc i-bloc--fil"><h4 class="i-bloc__titre">' + ico('clock') + 'Au fil de la journée</h4><ol class="i-fil">' + pas.map(function (p) {
+      return '<li class="i-fil__pas' + (p.c ? ' i-fil__pas--' + p.c : '') + '"><span class="i-fil__heure">' + p.h + '</span><span class="i-fil__noeud">' + ico(p.i) + '</span>'
+        + '<span class="i-fil__texte"><strong>' + p.t + '</strong>' + (p.d ? '<span>' + p.d + '</span>' : '') + '</span></li>';
+    }).join('') + '</ol></section>';
+  }
+  function embarquement(f) {
+    var v = vivres(f.de), premier = programme.jours.filter(function (g) { return g.etape; })[0], sortie = premier && (premier.formalites || []).filter(function (fo) { return fo.type === 'sortie' && fo.quand === 'avant'; })[0];
+    var liste = ['Inventaire et mise en main du bateau' + (programme.embarquement.soir ? ' : comptez la matinée du lendemain.' : '.')];
+    // Ne promettre que ce que la table du port dit sûr (un service « à confirmer » ne compte pas).
+    var n = v.niveau || [0, 0, 0], eau = n[1] && n[2] ? 'eau et carburant sur place' : n[1] ? 'eau sur place, pas de carburant' : n[2] ? 'carburant sur place, pas d’eau' : 'ni eau ni carburant sûrs sur place';
+    liste.push(n[0] >= 2 && n[1] && n[2] ? 'Le plein de vivres, d’eau et de carburant : tout se trouve ici.'
+      : (n[0] >= 2 ? 'Le plein de vivres se fait ici' : n[0] === 1 ? 'De quoi compléter les vivres ici ; le gros des courses, avant d’embarquer' : 'Peu de commerces ici : les vivres, avant d’embarquer') + ' ; ' + eau + '.');
+    if (sortie) liste.push('Clearance de sortie ' + deLe(lieu(sortie.lieu).p) + ' : ' + esc(sortie.bureau) + ', avant d’appareiller.');
+    if (programme.pays.some(function (q) { return /Dollar EC/.test((F.zones[q.p] || {}).m || ''); })) liste.push('Des dollars EC en petites coupures : bouées, parcs et vendeurs en barque se paient en espèces.');
+    return '<section class="i-bloc i-bloc--depart"><h4 class="i-bloc__titre">' + ico('list-checks') + 'Avant de larguer les amarres</h4><ul class="i-liste">'
+      + liste.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></section>';
+  }
+  function journee(f, x) {
+    var g = genre(f), cle = f.nuit || f.vers, l = lieu(cle), dernier = x === programme.jours.length - 1;
+    var quand = programme.datesSupposees ? '' : capitale(dateLongue(f.date));
+    var titre = g === 'embarquement' ? 'Embarquement ' + esc(a(court(cle))) : g === 'attente' ? 'Une nuit ' + esc(a(court(cle)))
+      : g === 'repos' ? 'Une journée ' + esc(a(court(cle))) : g === 'arrivee' ? 'Fin de croisière ' + esc(a(court(cle))) : dernier ? 'Retour ' + esc(a(court(cle))) : esc(court(cle));
+    var h = '<li class="i-jour i-jour--' + g + '" id="i-jour-' + x + '" data-jour="' + x + '"' + (g === 'nuit_en_mer' ? ' data-theme="dark"' : '') + '>' + vue(f, x, cle) + '<div class="i-jour__corps">';
+    h += '<header class="i-jour__tete">' + (quand ? '<p class="i-jour__date">' + esc(quand) + '</p>' : '')
+      + '<h3 class="i-jour__titre">' + titre + (l.note != null && f.nuit ? ' <span class="n-note" title="Portolea score"><span class="n-note__nombre">' + nombre(l.note) + '</span></span>' : '') + '</h3>'
+      + '<p class="i-jour__lieu">' + drapeau(l.p) + '<span>' + esc(ile(l)) + (ile(l) !== pays(l.p) ? ', ' + esc(pays(l.p)) : '') + (f.etape && !dernier ? ' · depuis ' + nomLieu(f.de) : '') + '</span></p></header>';
+    if (f.etape) h += etapeDe(f);
+    if (f.nuit) h += accroche(cle, x);
+    if (g === 'embarquement' || (x === 0 && f.nuit)) h += embarquement(f);
+    h += fil(f, x);
+    if (f.nuit) h += blocFaire(cle, x) + blocTerre(cle) + blocVivres(f, x) + blocMouillage(cle, f.rouleuse) + blocVideos(cle);
+    if (f.etape) h += '<details class="i-plus i-calcul"><summary>Le calcul de l’étape</summary><p>' + calcul(f.etape) + '</p></details>';
+    if (f.nuit) h += '<div class="i-autres"><button class="n-btn n-btn--discret" type="button" data-autres="' + f.j + '">' + ico('refresh-cw') + 'Changer d’escale</button><ul class="i-autres__liste" data-autres-liste hidden></ul></div>';
+    return h + '</div></li>';
+  }
+
+  /* ---- rendu du voyage ---- */
+  function titreVoyage(p) {
+    var atteints = p.souhaits.filter(function (s) { return s.atteint; }).map(function (s) { return avecArticle(s.cle); });
+    if (atteints.length) return 'Cap sur ' + enumere(atteints);
+    var vus = [];
+    p.pays.forEach(function (q) { if (vus.indexOf(pays(q.p)) < 0) vus.push(pays(q.p)); });
+    return vus.length > 1 ? enumere(vus) : 'Autour ' + deLe(p.pays[0].p);
+  }
+  /* Les plus belles vues du voyage : une photo par escale, celles des destinations souhaitées et des escales classiques d'abord. */
+  function vuesVoyage(p, combien) {
+    var cles = [], vues = [], prises = {};
+    p.jours.forEach(function (f) { if (f.nuit && cles.indexOf(f.nuit) < 0 && fiche(f.nuit).ph) cles.push(f.nuit); });
+    var souhaits = (demande.visiter || []).concat.apply(demande.visiter || [], (demande.visiter || []).map(function (z) { return (D.liees || {})[z] || []; }));
+    var poids = function (cle) { var l = lieu(cle); return (souhaits.some(function (z) { return l.k === z || l.z === z || l.z.indexOf(z + '/') === 0; }) ? 2 : 0) + (l.cl || 0) + (l.note || 5) / 20; };
+    cles.sort(function (a, b) { return poids(b) - poids(a); }).forEach(function (cle) {
+      var ph = fiche(cle).ph[0];
+      if (vues.length < combien && !prises[ph[5]]) { prises[ph[5]] = 1; vues.push({ cle: cle, photo: ph }); }   // deux escales voisines partagent parfois la même photo
+    });
+    return vues;
+  }
+  function couverture(p) {
+    var jours = p.jours, premier = jours[0].date, dernier = jours[jours.length - 1].date, b = demande.bateau, vues = vuesVoyage(p, 3);
+    var quand = p.datesSupposees ? 'En ' + MOIS[p.meteo.mois - 1] + ', dates à préciser' : 'Du ' + dateLongue(premier) + ' au ' + dateLongue(dernier, true);
+    // Sans dates, le moteur suppose un embarquement le samedi : les heures des bureaux et des ponts en dépendent, on le dit.
+    var suppose = p.datesSupposees ? ' Programme calculé pour un embarquement un samedi : heures des bureaux à revoir avec vos dates.' : '';
+    var iles = [], escalesVues = [];
+    jours.forEach(function (f) { if (!f.nuit) return; if (escalesVues.indexOf(f.nuit) < 0) escalesVues.push(f.nuit); var z = lieu(f.nuit).z; if (iles.indexOf(z) < 0) iles.push(z); });
+    var h = '<header class="i-couv' + (vues.length ? '' : ' i-couv--sans') + '">';
+    if (vues.length) {
+      h += '<div class="i-couv__vues i-couv__vues--' + vues.length + '">' + vues.map(function (v, n) {
+        return '<figure class="i-couv__vue">' + image(v.photo, n ? '(min-width: 800px) 380px, 100vw' : '(min-width: 800px) 750px, 100vw', court(v.cle) + ', ' + ile(lieu(v.cle)), n === 0)
+          + '<figcaption class="l-photo__credit">' + esc(court(v.cle)) + '. ' + credit(v.photo) + '</figcaption></figure>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="i-feuille i-couv__feuille"><p class="i-surtitre">Votre croisière · ' + pluriel(p.nuits, 'nuit') + '</p><h2 class="i-couv__titre">' + esc(titreVoyage(p)) + '</h2>'
+      + '<p class="i-couv__resume">' + quand + ', au départ ' + esc(de(court(demande.depart)))
+      + (demande.retour && demande.retour !== demande.depart ? ', bateau rendu ' + esc(a(court(demande.retour))) : '') + '.' + suppose + '</p>'
+      + '<ul class="i-chiffres"><li><strong>' + nombre(p.total.nm, 0) + '</strong> milles</li><li><strong>' + duree(p.total.heures) + '</strong> de mer</li>'
+      + '<li><strong>' + escalesVues.length + '</strong> ' + (escalesVues.length > 1 ? 'escales' : 'escale') + '</li><li><strong>' + iles.length + '</strong> ' + (iles.length > 1 ? 'îles ou côtes' : 'île') + '</li></ul>'
+      + souhaits(p) + ruban(p)
+      + '<ul class="i-badges"><li class="n-badge">' + ico('gauge') + 'Niveau ' + p.niveau + ' sur 3</li>'
+      + '<li class="n-badge">' + ico('sailboat') + esc({ cata: 'Catamaran', mono: 'Monocoque', moteur_lent: 'Trawler', moteur_semi: 'Vedette', moteur_rapide: 'Moteur rapide' }[b.type]) + ' ' + nombre(b.longueur) + ' m</li>'
+      + '<li class="n-badge">Rythme ' + { detente: 'détente', equilibre: 'équilibré', intense: 'intense' }[p.rythme] + '</li>'
+      + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + pluriel(p.total.aubes, 'départ') + ' à l’aube</li>' : '') + '</ul></div></header>';
+    return h;
+  }
+  /* Le voyage en un coup d'œil : une ligne par journée, qui y mène. */
+  function table(p) {
+    var avant = null;
+    return '<ol class="i-table">' + p.jours.map(function (f, x) {
+      var cle = f.nuit || f.vers, g = genre(f), e = f.etape, code = lieu(cle).p, tete = '';
+      if (code !== avant) { avant = code; tete = '<li class="i-table__pays">' + drapeau(code) + '<strong>' + esc(pays(code)) + '</strong></li>'; }
+      return tete + '<li><button type="button" class="i-table__jour" data-voir="' + x + '"><span class="i-table__num">J' + (x + 1) + '</span>'
+        + '<span class="i-table__nom">' + esc(court(cle)) + '<small>' + esc(ile(lieu(cle))) + '</small></span>'
+        + '<span class="i-table__mer">' + ((f.formalites || []).length ? ico('stamp') : '') + (e ? milles(e.nm, 0) + ' · ' + duree(e.heures) : g === 'embarquement' ? 'embarquement' : 'au mouillage') + '</span></button></li>';
+    }).join('') + '</ol>';
+  }
+  function souhaits(p) {
+    var juste = p.alertes.indexOf('souhait_effleure') >= 0;   // peu de nuits sur place pour beaucoup de route
+    return p.souhaits.map(function (s) {
+      var nom = capitale(avecArticle(s.cle)), texte;
+      if (s.inconnu) texte = esc(s.cle) + ' : destination inconnue du guide.';
+      else if (!s.atteint) texte = esc(nom) + ' : hors de portée dans ces dates' + (s.nuitsMin ? '. Il faut au moins ' + pluriel(s.nuitsMin, 'nuit') + ' pour y dormir et rentrer.' : ', pour ce bateau et ce niveau.');
+      else if (juste && s.nuitsMin) texte = esc(nom) + ' : ' + pluriel(s.nuits, 'nuit') + ' sur place seulement, l’aller et le retour prennent le reste. Avec ' + pluriel(s.nuitsMin + 3, 'nuit') + ', vous y resteriez plus longtemps.';
+      else texte = esc(nom) + ' : ' + pluriel(s.nuits, 'nuit') + ' sur place.';
+      // Manquée : les nuits qu'il faut au moins (le moteur les a vérifiées) ; effleurée : trois de plus, pour y rester.
+      var plus = s.inconnu || !s.nuitsMin || (s.atteint && !juste) ? 0 : Math.min(30, s.atteint ? s.nuitsMin + 3 : s.nuitsMin);
+      return '<p class="i-souhait' + (s.atteint && !juste ? '' : ' i-souhait--manque') + '">' + ico(s.atteint ? 'check' : 'circle-alert') + '<span>' + texte
+        + (plus > p.nuits ? ' <button type="button" class="n-btn n-btn--secondaire i-allonger" data-allonger="' + plus + '">Passer à ' + plus + ' nuits</button>' : '') + '</span></p>';
+    }).join('');
+  }
+  function ruban(p) {
+    return '<ol class="i-ruban" aria-label="Pays traversés">' + p.pays.map(function (q) {
+      return '<li style="flex-grow:' + q.nuits + '">' + drapeau(q.p) + '<span class="i-ruban__nom">' + esc(pays(q.p)) + '</span><span class="i-ruban__nuits">' + pluriel(q.nuits, 'nuit') + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function frise(p) {
+    var maxi = p.jours.reduce(function (m, f) { return Math.max(m, f.etape ? f.etape.nm : 0); }, 1);
+    return '<nav class="i-frise" aria-label="Les jours du programme"><ol>' + p.jours.map(function (f, x) {
+      var g = genre(f), cle = f.nuit || f.vers, v = f.avit || {};
+      return '<li><button type="button" class="i-frise__jour i-frise__jour--' + g + '" data-voir="' + x + '" title="' + TYPES[g] + '" aria-label="Jour ' + (x + 1) + ', ' + esc(court(cle))
+        + (f.etape ? ', ' + milles(f.etape.nm, 0) : '') + '">'
+        + '<span class="i-frise__num">J' + (x + 1) + '</span>' + ico(ICONES[g]) + '<span class="i-frise__nom">' + esc(court(cle)) + '</span>'
+        + '<span class="i-frise__barre"><span style="width:' + (f.etape ? Math.max(6, Math.round(100 * f.etape.nm / maxi)) : 0) + '%"></span></span>'
+        + '<span class="i-frise__signes">' + ((f.formalites || []).length ? '<span class="i-frise__signe i-frise__signe--formalites" title="Formalités">' + ico('stamp') + '</span>' : '')
+        + (v.ici && (x === 0 || v.sans >= 2) ? '<span class="i-frise__signe i-frise__signe--vivres" title="Avitaillement">' + ico('shopping-basket') + '</span>' : '') + '</span></button></li>';
+    }).join('') + '</ol></nav>';
+  }
+  /* Avant de partir : les formalités du voyage, le plan d'avitaillement, le vent de la saison. */
+  function preparer(p) {
+    var jour = function (x) { return 'J' + (x + 1); };
+    // Les passages au bureau ; une sortie faite d'avance ou groupée avec l'entrée n'en est pas un de plus.
+    var passages = p.formalites.filter(function (fo) { return fo.type !== 'interne' && fo.quand !== 'faite' && fo.quand !== 'groupee'; });
+    var groupees = p.formalites.filter(function (fo) { return fo.quand === 'groupee'; }).map(function (fo) { return lieu(fo.lieu).p; });
+    var h = '<section class="i-preparer" aria-label="Avant de partir">';
+    h += '<article class="i-carton i-carton--formalites"><h3 class="i-carton__titre">' + ico('stamp') + 'Formalités</h3>';
+    if (!passages.length) h += '<p>Aucune frontière à passer : le programme reste dans le même pays.</p>';
+    else {
+      var vus = {}, regles = [];
+      h += '<ol class="i-pas">' + passages.map(function (fo) {
+        var l = lieu(fo.lieu), t = formalite(fo);
+        if (fo.type === 'entree' && !vus[l.p]) { vus[l.p] = 1; var r = D.formalites[l.p] || {}; if (r.note) regles.push('<li><strong>' + esc(pays(l.p)) + '.</strong> ' + esc(r.note) + '.</li>'); }
+        return '<li><button type="button" class="i-pas__jour" data-voir="' + fo.jour + '">' + jour(fo.jour) + '</button><span><strong>' + t[0] + '</strong>'
+          + (fo.bureau ? ' · ' + esc(fo.bureau) : '') + (fo.type === 'entree' && groupees.indexOf(l.p) >= 0 ? ' · sortie faite en même temps' : '') + '</span></li>';
+      }).join('') + '</ol>';
+      h += '<details class="i-plus"><summary>Ce qu’il faut savoir par pays</summary><ul class="i-liste">' + regles.join('')
+        + '<li>À bord : papiers du bateau, passeports, liste d’équipage et la clearance de sortie du port précédent.</li></ul></details>'
+        + '<p class="t-petit">Heures et frais indicatifs : vérifiez-les auprès des autorités avant de partir.</p>';
+    }
+    h += '</article><article class="i-carton"><h3 class="i-carton__titre">' + ico('shopping-basket') + 'Avitaillement</h3>';
+    var nuits = p.jours.filter(function (f) { return f.nuit; }), depart = vivres(demande.depart), pleins = [], secs = [], bloc = null;
+    nuits.forEach(function (f, n) {
+      var x = p.jours.indexOf(f);
+      if (n && f.avit.ici && nuits[n - 1].nuit !== f.nuit) pleins.push('<li><button type="button" class="i-pas__jour" data-voir="' + x + '">' + jour(x) + '</button><span><strong>' + esc(court(f.nuit)) + '</strong> · '
+        + enumere(['vivres', f.avit.eau ? 'eau' : '', (lieu(f.nuit).av || vivres(f.nuit).niveau)[2] ? 'carburant' : ''].filter(Boolean))
+        + (lieu(f.nuit).av ? '' : ' <em class="i-doute">à confirmer</em>') + '</span></li>');
+      // Sur les réserves du bord : ni vivres (pas même de quoi dépanner), ni eau. Sans table d'avitaillement, c'est « connus ».
+      if (!f.avit.eau && !vivres(f.nuit).niveau[0]) {
+        if (!bloc) { bloc = { de: x, a: x, noms: [], inconnu: false }; secs.push(bloc); }
+        bloc.a = x; bloc.inconnu = bloc.inconnu || !lieu(f.nuit).av;
+        if (bloc.noms.indexOf(court(f.nuit)) < 0) bloc.noms.push(court(f.nuit));
+      } else bloc = null;
+    });
+    h += '<p><strong>Au départ, ' + esc(court(demande.depart)) + '.</strong> ' + esc((depart.port && depart.port.t) || (depart.niveau[0] >= 2 ? 'Commerces sur place pour le plein du départ.' : 'Peu de commerces au départ : arrivez avec vos vivres.')) + '</p>';
+    if (pleins.length) h += '<p class="i-carton__sous">En route</p><ol class="i-pas">' + pleins.join('') + '</ol>';
+    if (secs.length) h += '<p class="i-carton__sous">Sur les réserves du bord</p><ul class="i-liste">' + secs.map(function (s) {
+      return '<li>' + (s.de === s.a ? jour(s.de) : jour(s.de) + ' à ' + jour(s.a)) + ' : ' + esc(enumere(s.noms)) + ', ni commerce ni eau' + (s.inconnu ? ' connus' : '') + '.</li>';
+    }).join('') + '</ul>';
+    if (depart.port && depart.port.s.length) h += '<details class="i-plus"><summary>Commerces et services ' + esc(de(depart.port.n)) + '</summary>' + listeServices(depart.port) + '</details>';
+    h += '</article><article class="i-carton"><h3 class="i-carton__titre">' + ico('wind') + 'Vent et saison</h3>'
+      + '<p><strong>' + capitale(secteur(p.meteo.vent.dir)) + ', ' + nombre(p.meteo.vent.force, 0) + ' nœuds</strong> en moyenne en ' + MOIS[p.meteo.mois - 1] + ', souvent plus dans les canaux entre les îles.</p>'
+      + '<p class="t-petit">C’est la moyenne de la saison : la prévision la remplacera à l’approche du départ.</p>'
+      + p.alertes.filter(function (a) { return ALERTES[a]; }).map(function (a) { return '<p class="i-alerte">' + ico('triangle-alert') + '<span>' + esc(ALERTES[a]) + '</span></p>'; }).join('')
+      + '</article></section>';
+    return h;
+  }
+  function variantes() {
+    if (!principal.variantes || !principal.variantes.length) return '';
+    return '<section class="i-variantes"><h3 class="t-h3">Trois façons de faire ce voyage</h3><ul>' + [principal].concat(principal.variantes).map(function (q, x) {
+      var etapes = q.escales.filter(function (c, i, t) { return t.indexOf(c) === i; }).map(function (c) { return esc(court(c)); });
+      return '<li><button type="button" class="i-variante' + (q === programme ? ' i-variante--choisie' : '') + '" data-variante="' + x + '" aria-pressed="' + (q === programme) + '">'
+        + '<strong>' + (x ? 'Variante ' + x : 'Programme conseillé') + '</strong><span>' + nombre(q.total.nm, 0) + ' milles, ' + duree(q.total.heures) + ' de mer</span>'
+        + '<span class="i-variante__etapes">' + etapes.slice(0, 6).join(' · ') + (etapes.length > 6 ? '…' : '') + '</span></button></li>';
+    }).join('') + '</ul></section>';
+  }
+  function reglagesVitesse(p) {
+    var v = p.vitesses, rythmes = { detente: 'Détente', equilibre: 'Équilibré', intense: 'Intense' };
+    return '<div class="i-rythmes" role="group" aria-label="Rythme de la croisière"><span class="i-rythmes__titre">Rythme</span>' + Object.keys(rythmes).map(function (r) {
+      return '<button type="button" class="n-btn n-btn--secondaire" data-rythme="' + r + '" aria-pressed="' + (p.rythme === r) + '">' + rythmes[r] + '</button>';
+    }).join('') + '</div>'
+      + '<details class="v-plus i-reglages"><summary>' + ico('gauge') + 'Mon bateau va plus vite, ou moins vite</summary>'
+      + '<p class="t-petit v-aide">Le programme compte ' + nombre(v.voile || v.moteur) + ' nœuds de vitesse de plan' + (v.voile ? ' à la voile (6,5 dans les canaux pour 5,5 de plan), ' + nombre(v.moteur) + ' au moteur' : '')
+      + ', 15 % de marge et 30 min de manœuvres par étape. Changez ces valeurs : tout se recalcule.</p><div class="i-grille">'
+      + (v.voile ? '<div class="n-champ"><label class="n-champ__label" for="r-voile">Vitesse à la voile (nœuds)</label><input class="n-champ__saisie" id="r-voile" data-reglage="voile" type="number" min="2" max="15" step="0.5" value="' + v.voile + '"></div>' : '')
+      + '<div class="n-champ"><label class="n-champ__label" for="r-moteur">Vitesse au moteur (nœuds)</label><input class="n-champ__saisie" id="r-moteur" data-reglage="moteur" type="number" min="2" max="40" step="0.5" value="' + v.moteur + '"></div>'
+      + '<div class="n-champ"><label class="n-champ__label" for="r-marge">Marge (%)</label><input class="n-champ__saisie" id="r-marge" data-reglage="marge" type="number" min="0" max="30" step="5" value="' + Math.round((reglages.marge == null ? 0.15 : reglages.marge) * 100) + '"></div>'
+      + '</div><div class="v-actions"><button class="n-btn n-btn--secondaire" type="button" data-recalculer>' + ico('refresh-cw') + 'Recalculer</button>'
+      + '<button class="n-btn n-btn--discret" type="button" data-reglages-defaut>Revenir aux valeurs de Portolea</button></div></details>';
+  }
+  /* La demande en une ligne, sous laquelle le programme prend la page. */
+  function rappel() {
+    var b = demande.bateau, morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(programme.nuits, 'nuit')];
+    (demande.visiter || []).forEach(function (z) { morceaux.push(D.zones[z] || (lieu(z) ? court(z) : z)); });
+    morceaux.push({ cata: 'catamaran', mono: 'monocoque', moteur_lent: 'trawler', moteur_semi: 'vedette', moteur_rapide: 'moteur rapide' }[b.type] + ' ' + nombre(b.longueur) + ' m');
+    racine.querySelector('[data-rappel-texte]').textContent = morceaux.join(' · ');
+    racine.querySelector('[data-rappel]').hidden = false;
+    racine.classList.add('i-page--programme');
+  }
+  function modifier() {
+    racine.classList.remove('i-page--programme');
+    racine.querySelector('[data-rappel]').hidden = true;
+    form.scrollIntoView({ block: 'start' });
+    form.depart.focus();
+  }
+  function afficher() {
+    var p = programme, garde = carte ? carte.getContainer() : null;
+    photos = {};
+    arreter();
+    if (garde && garde.parentNode) garde.parentNode.removeChild(garde);
+    resultat.innerHTML = couverture(p) + frise(p)
+      + '<div class="i-corps"><div class="i-colonne">'
+      + '<h3 class="i-rubrique">Le voyage en un coup d’œil</h3>' + table(p)
+      + '<h3 class="i-rubrique">Avant de partir</h3>' + preparer(p)
+      + '<h3 class="i-rubrique">Le programme, jour par jour</h3><ol class="i-jours">' + p.jours.map(journee).join('') + '</ol>'
+      + variantes() + reglagesVitesse(p)
+      + '<div class="v-actions i-actions"><button class="n-btn n-btn--secondaire" type="button" data-gpx>' + ico('download') + 'Étapes en GPX</button>'
+      + '<button class="n-btn n-btn--primaire" type="button" data-enregistrer>' + ico('send') + 'Enregistrer / Envoyer</button>'
+      + '<button class="n-btn n-btn--secondaire" type="button" data-imprimer>' + ico('download') + 'Imprimer ou PDF</button>'
+      + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div></div>'
+      + '<aside class="i-cote" aria-label="Carte du tracé"><div class="i-carte" id="i-carte"></div>'
+      + '<p class="i-carte__mention">Tracé indicatif : ce n’est pas une route de navigation.</p>'
+      + '<button type="button" class="n-btn n-btn--secondaire i-lire" data-carte hidden>' + ico('map') + '<span>Carte interactive</span></button>'
+      + '<button type="button" class="n-btn n-btn--secondaire i-lire" data-lire>' + ico('play') + '<span>Dérouler le voyage</span></button></aside></div>';
+    resultat.hidden = false;
+    rappel();
+    var hote = document.getElementById('i-carte');
+    if (garde) {   // la carte déjà chargée reprend sa place et reçoit le nouveau tracé
+      hote.parentNode.replaceChild(garde, hote);
+      carte.resize();
+      // Le tracé est-il déjà posé ? Alors on le remplace, même carte en mouvement (isStyleLoaded() est faux tant que des tuiles
+      // chargent) ; sinon l'écouteur 'load' posera le programme courant.
+      if (carte.getSource('trace')) poser();
+    } else {   // la planche du voyage d'abord ; la carte la remplace, d'office à l'ordinateur, à la demande en dessous
+      hote.innerHTML = '<div class="i-carte__apercu" data-planche="voyage"></div>';
+      voyage(hote.firstChild);
+      resultat.querySelector('[data-lire]').hidden = true;   // « Dérouler le voyage » se joue sur la carte
+      if (window.matchMedia && window.matchMedia(LARGE).matches) tracer(); else resultat.querySelector('[data-carte]').hidden = false;
+    }
+    suivre(); evenements(); cotes();
+  }
+
+  /* ---- agenda : les rendez-vous du mois près de chaque escale (calendrier du site, chargé au premier programme) ---- */
+  function evenements() {
+    var page = document.querySelector('.s-page'), source = page && page.getAttribute('data-evenements');
+    if (!source || !window.fetch) return;
+    agenda = agenda || lire_(source);
+    var p = programme;
+    agenda.then(function (liste) {
+      if (p !== programme) return;
+      p.jours.forEach(function (f, x) {
+        var boite = resultat.querySelector('[data-agenda="' + x + '"]');
+        if (!f.nuit || !boite) return;
+        var l = lieu(f.nuit), proches = liste.filter(function (ev) {
+          return ev.m.indexOf(p.meteo.mois) >= 0 && Math.hypot((ev.lo - l.lo) * Math.cos(l.la * Math.PI / 180), ev.la - l.la) * 60 <= 3;
+        }).slice(0, 2);
+        if (!proches.length) return;
+        boite.innerHTML = '<ul class="i-agenda">' + proches.map(function (ev) {
+          return '<li>' + ico('calendar-days') + '<span><strong>' + esc(ev.n) + '</strong>, ' + esc(ev.q) + (ev.v ? ' (' + esc(ev.v) + ')' : '') + '</span></li>';
+        }).join('') + '</ul>';
+        var bloc = boite.closest('[data-vide]');
+        if (bloc) bloc.hidden = false;
+      });
+    }, function () { agenda = null; });
+  }
+
+  /* ---- carte du tracé ---- */
+  function lignes() {
+    return { type: 'FeatureCollection', features: programme.jours.filter(function (f) { return f.etape; }).map(function (f) {
+      return { type: 'Feature', properties: { j: programme.jours.indexOf(f), nuit: f.type === 'nuit_en_mer' ? 1 : 0 }, geometry: { type: 'LineString', coordinates:
+        [[lieu(f.de).lo, lieu(f.de).la]].concat(f.etape.trace, [[lieu(f.vers).lo, lieu(f.vers).la]]) } };
+    }) };
+  }
+  function cadrer(coordonnees, anime) {
+    var b = coordonnees.reduce(function (r, c) { return [Math.min(r[0], c[0]), Math.min(r[1], c[1]), Math.max(r[2], c[0]), Math.max(r[3], c[1])]; }, [180, 90, -180, -90]);
+    carte.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 56, maxZoom: 10.5, animate: !!anime, duration: 900 });
+  }
+  function poser() {
+    var c = getComputedStyle(racine), large = c.getPropertyValue('--large').trim() || '#0b5cad', fond = c.getPropertyValue('--surface').trim() || '#fff';
+    var lagon = c.getPropertyValue('--lagon').trim() || large;
+    if (carte.getSource('trace')) { carte.getSource('trace').setData(lignes()); carte.setFilter('trace-jour', ['==', ['get', 'j'], -1]); }
+    else {
+      carte.addSource('trace', { type: 'geojson', data: lignes() });
+      carte.addLayer({ id: 'trace-fond', type: 'line', source: 'trace', paint: { 'line-color': fond, 'line-width': 6, 'line-opacity': 0.9 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+      carte.addLayer({ id: 'trace', type: 'line', source: 'trace', paint: { 'line-color': large, 'line-width': 3, 'line-opacity': 0.5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+      carte.addLayer({ id: 'trace-jour', type: 'line', source: 'trace', filter: ['==', ['get', 'j'], -1], paint: { 'line-color': lagon, 'line-width': 5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+    }
+    reperes.forEach(function (m) { m.remove(); });
+    reperes = [];
+    var vues = {};
+    programme.jours.forEach(function (f, x) {
+      var cle = f.nuit || (x === programme.jours.length - 1 ? f.vers : null);
+      if (!cle) return;
+      var l = lieu(cle);
+      if (vues[cle]) { vues[cle].setAttribute('data-jours', vues[cle].getAttribute('data-jours') + ' ' + x); return; }
+      var el = document.createElement('button');
+      el.type = 'button'; el.className = 'i-repere'; el.textContent = x + 1; el.title = court(cle); el.setAttribute('data-voir', x); el.setAttribute('data-jours', x);
+      vues[cle] = el;
+      reperes.push(new maplibregl.Marker({ element: el }).setLngLat([l.lo, l.la]).addTo(carte));
+    });
+    cadrer(lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]));
+  }
+  function tracer() {
+    var outils = window.portolea.carte, conteneur = document.getElementById('i-carte');
+    if (!outils || !conteneur || !window.fetch || carte) return;   // une seule carte : afficher() la remet en place à chaque programme
+    var police = outils.polices(racine.getAttribute('data-polices'));
+    Promise.all([outils.bibliotheques(), outils.fond(racine.getAttribute('data-fond'))]).then(function (r) {
+      if (!document.body.contains(conteneur) || carte) return;   // un nouveau programme a remplacé celui-ci
+      conteneur.innerHTML = '';   // la planche du voyage laisse la place
+      resultat.querySelector('[data-carte]').hidden = true;
+      resultat.querySelector('[data-lire]').hidden = false;
+      outils.protocoles(r[1], police);
+      carte = new maplibregl.Map({ container: conteneur, style: outils.style(racine), locale: outils.TEXTES, attributionControl: { compact: true },
+        center: [lieu(demande.depart).lo, lieu(demande.depart).la], zoom: 7, minZoom: 4, maxZoom: 13, cooperativeGestures: true,
+        dragRotate: false, pitchWithRotate: false, touchPitch: false });
+      carte.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+      carte.on('load', poser);
+    }).catch(function () {   // hors ligne, ou carte refusée par le navigateur : la planche du voyage reprend sa place
+      var b = resultat.querySelector('[data-carte]'), derouleur = resultat.querySelector('[data-lire]');
+      if (!carte && document.body.contains(conteneur)) {
+        if (!conteneur.querySelector('[data-planche]')) { conteneur.innerHTML = '<div class="i-carte__apercu" data-planche="voyage"></div>'; voyage(conteneur.firstChild); }
+        if (derouleur) derouleur.hidden = true;   // « Dérouler le voyage » se joue sur la carte
+      }
+      if (!b) return;
+      if (b.disabled) dire('Carte indisponible pour l’instant : le programme reste complet.');
+      b.hidden = false; b.disabled = false; b.lastChild.textContent = 'Carte interactive';
+    });
+  }
+  /* Le jour montré : frise, carte du jour, repère ; `defile` fait venir la journée à l'écran. */
+  function voir(x, defile) {
+    var f = programme.jours[x], bouton = resultat.querySelector('.i-frise__jour[data-voir="' + x + '"]');
+    resultat.querySelectorAll('.i-frise__jour').forEach(function (b) {
+      b.classList.toggle('i-frise__jour--actif', b === bouton);
+      if (b === bouton) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    resultat.querySelectorAll('.i-jour').forEach(function (li) { li.classList.toggle('i-jour--actif', +li.getAttribute('data-jour') === x); });
+    reperes.forEach(function (m) { var el = m.getElement(); el.classList.toggle('i-repere--actif', (' ' + (el.getAttribute('data-jours') || '') + ' ').indexOf(' ' + x + ' ') >= 0); });
+    if (bouton && bouton.scrollIntoView) bouton.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (carte && carte.getLayer('trace-jour')) {
+      carte.setFilter('trace-jour', ['==', ['get', 'j'], x]);
+      var a = lieu(f.de), b = lieu(f.vers);
+      if (f.etape) cadrer([[a.lo, a.la]].concat(f.etape.trace, [[b.lo, b.la]]), !calme());
+      else carte.easeTo({ center: [b.lo, b.la], zoom: Math.max(carte.getZoom(), 9.5), duration: calme() ? 0 : 900 });
+    }
+    if (defile) { guide = Date.now() + 1200; document.getElementById('i-jour-' + x).scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  /* La carte et la frise suivent la lecture : la journée qui occupe le haut de l'écran devient le jour montré. */
+  function suivre() {
+    if (veille) veille.disconnect();
+    if (!window.IntersectionObserver) return;
+    var courant = -1;
+    veille = new IntersectionObserver(function (entrees) {
+      if (Date.now() < guide || lecture) return;
+      entrees.forEach(function (en) {
+        var x = +en.target.getAttribute('data-jour');
+        if (en.isIntersecting && x !== courant) { courant = x; voir(x); }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    resultat.querySelectorAll('.i-jour').forEach(function (li) { veille.observe(li); });
+  }
+  function arreter() {
+    if (lecture) { clearInterval(lecture); lecture = null; }
+    var b = racine.querySelector('[data-lire]');
+    if (b) b.innerHTML = ico('play') + '<span>Dérouler le voyage</span>';
+  }
+  function derouler() {
+    if (lecture) { arreter(); return; }
+    var x = 0, b = racine.querySelector('[data-lire]');
+    b.innerHTML = ico('pause') + '<span>Arrêter</span>';
+    voir(0);
+    lecture = setInterval(function () { x += 1; if (x >= programme.jours.length) { arreter(); return; } voir(x); }, 2000);
+  }
+
+  /* ---- autres escales, réglages, variantes, export ---- */
+  function autres(bouton) {
+    var j = +bouton.getAttribute('data-autres'), liste = bouton.parentNode.querySelector('[data-autres-liste]');
+    if (!liste.hidden) { liste.hidden = true; return; }
+    liste.innerHTML = '<li class="t-petit">Recherche des escales possibles…</li>';   // chacune est essayée pour de bon : une seconde parfois
+    liste.hidden = false;
+    setTimeout(function () { montrerAutres(liste, j, moteur.alternatives(demande, programme, j, 4)); }, 30);
+  }
+  function montrerAutres(liste, j, choix) {
+    liste.innerHTML = choix.length ? choix.map(function (a) {
+      var l = lieu(a.lieu), e = a.journee.etape, p = photoDe(a.lieu);
+      return '<li><button type="button" class="i-autre" data-choisir="' + esc(a.lieu) + '" data-nuit="' + j + '">'
+        + (p && !p.de ? '<span class="i-autre__vue">' + image(p.photo, '96px', '') + '</span>' : '<span class="i-autre__vue i-autre__vue--sans">' + ico(l.t === 'm' ? 'anchor' : 'ship') + '</span>')
+        + '<span class="i-autre__texte"><strong>' + esc(court(a.lieu)) + '</strong>'
+        + (l.note != null ? ' <span class="n-note"><span class="n-note__nombre">' + nombre(l.note) + '</span></span>' : '')
+        + '<span class="t-petit">' + esc(ile(l)) + ' · ' + (e ? milles(e.nm) + ', ' + duree(e.heures) : 'rester sur place') + '</span></span></button></li>';
+    }).join('') : '<li class="t-petit">Pas d’autre escale possible ce jour-là.</li>';
+    liste.hidden = false;
+  }
+  /* Échange : l'escale choisie pour cette nuit, les nuits d'avant gardées, la suite recalculée. */
+  function choisir(cle, j) {
+    var imposes = {};
+    programme.jours.forEach(function (f) { if (f.nuit && f.j < j) imposes[f.j] = f.nuit; });
+    imposes[j] = cle;
+    var essai = Object.assign({}, demande, { imposes: imposes }), p;
+    try { p = moteur.programme(essai); } catch (e) { p = { erreur: 'calcul' }; }
+    if (p.erreur) { dire('Avec cette escale, le retour ne tient plus dans les dates.'); return; }
+    demande = essai; principal = programme = p;
+    afficher();
+    annoncer('Escale changée : la suite du programme est recalculée, ' + milles(p.total.nm, 0) + ' en tout.');
+    var x = programme.jours.map(function (f) { return f.j; }).indexOf(j);
+    voir(x, true);
+    rendreFocus('#i-jour-' + x + ' .i-jour__titre');
+  }
+  /* Plus de nuits pour atteindre une destination, ou y rester : la demande et le formulaire suivent, tout se recalcule. */
+  function allonger(nuits) {
+    var avant = demande;
+    if (demande.debut) {
+      var fin = new Date(Date.parse(demande.debut) + nuits * 86400000).toISOString().slice(0, 10);
+      demande = Object.assign({}, demande, { fin: fin, imposes: {} }); form.fin.value = fin;
+    } else { demande = Object.assign({}, demande, { nuits: nuits, imposes: {} }); form.nuits.value = nuits; }
+    brouillon();
+    calculer(avant);
+  }
+  function recalculer(defaut) {
+    var avant = demande;
+    reglages = {};
+    if (!defaut) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
+      var v = parseFloat(c.value);
+      if (!isNaN(v)) reglages[c.getAttribute('data-reglage')] = c.getAttribute('data-reglage') === 'marge' ? v / 100 : v;
+    });
+    demande = Object.assign({}, demande, { reglages: reglages });
+    brouillon();
+    calculer(avant);
+  }
+  function gpx() {
+    var points = [lieu(demande.depart)].concat(programme.jours.filter(function (f) { return f.etape; }).map(function (f) { return lieu(f.vers); }));
+    var texte = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Portolea" xmlns="http://www.topografix.com/GPX/1/1">\n'
+      + '<metadata><name>Croisière Portolea</name><desc>Étapes d’un programme : des repères, pas une route de navigation.</desc></metadata>\n'
+      + points.map(function (l) { return '<wpt lat="' + l.la + '" lon="' + l.lo + '"><name>' + esc(l.n) + '</name></wpt>'; }).join('\n') + '\n</gpx>\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([texte], { type: 'application/gpx+xml' }));
+    a.download = 'croisiere-portolea.gpx'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  /* Impression, par le bouton comme par le menu du navigateur : tout ce qui est replié s'ouvre et les photos attendues se
+     chargent le temps de l'aperçu ; les replis se referment après. */
+  var replis = [];
+  window.addEventListener('beforeprint', function () {
+    replis = Array.prototype.filter.call(resultat.querySelectorAll('details'), function (d) { return !d.open; });
+    replis.forEach(function (d) { d.open = true; });
+    montrerPhotos(resultat);
+    resultat.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+  });
+  window.addEventListener('afterprint', function () { replis.forEach(function (d) { d.open = false; }); replis = []; });
+  function imprimer() { window.print(); }
+
+  /* ---- événements ---- */
+  // Galerie d'une journée : les photos après la première se chargent au premier geste ; le compteur et les boutons suivent le défilement.
+  function rangPhoto(d) { return Math.round(d.scrollLeft / d.clientWidth); }
+  function montrerPhotos(el) { el.querySelectorAll('img[data-src]').forEach(function (i) { i.srcset = i.getAttribute('data-srcset'); i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); }); }
+  ['pointerover', 'focusin'].forEach(function (ev) {
+    resultat.addEventListener(ev, function (e) {
+      var g = e.target.closest('.l-galerie');
+      if (g) montrerPhotos(g);
+    }, { passive: true });
+  });
+  resultat.addEventListener('scroll', function (e) {
+    var d = e.target, g = d.classList && d.classList.contains('l-galerie__defile') ? d.parentNode : null;
+    if (!g) return;
+    var i = rangPhoto(d), n = d.children.length;
+    g.querySelector('.l-galerie__compte').textContent = (i + 1) + ' / ' + n;
+    g.querySelector('.l-galerie__prec').disabled = i === 0;
+    g.querySelector('.l-galerie__suiv').disabled = i === n - 1;
+  }, { capture: true, passive: true });
+  var retaille = null;
+  window.addEventListener('resize', function () {   // téléphone tourné : la planche du voyage reprend les dimensions de son cadre
+    clearTimeout(retaille);
+    retaille = setTimeout(function () { var el = programme && resultat.querySelector('[data-planche="voyage"]'); if (el) voyage(el); }, 200);
+  });
+  function horsLigne() { erreur('Données indisponibles hors ligne : réessayez une fois connecté à Internet.'); }
+  /* Un envoi (formulaire, idée de croisière) qui attend les données : « Calcul du programme… » tout de suite, et un second
+     envoi pendant l'attente est ignoré. */
+  var enAttente = false;
+  function quandPret(faire) {
+    if (enAttente) return;
+    enAttente = true;
+    if (!moteur) etat('attente');
+    demarrer().then(function () { enAttente = false; etat(''); faire(); }, function () { enAttente = false; etat(''); horsLigne(); });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); quandPret(soumettre); });
+  form.addEventListener('change', function (e) {
+    saisis[e.target.name] = 1;
+    if (e.target.name === 'type') reglages = {};   // les vitesses réglées valent pour un type de bateau
+    if (e.target.name === 'quand') basculerQuand();
+    else if (e.target.name === 'loue') heureParDefaut();
+    else if (e.target.name === 'heureDepart') heureChoisie = true;
+    if (moteur && e.target.id !== 'i-visiter') portee();
+  });
+  racine.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'i-visiter') { e.preventDefault(); demarrer().then(ajouterVisite, horsLigne); } });
+  racine.addEventListener('click', function (e) {
+    var c = function (s) { return e.target.closest(s); }, b;
+    if (c('[data-ajouter-visite]')) demarrer().then(ajouterVisite, horsLigne);
+    else if ((b = c('[data-retirer-visite]'))) { visites.splice(+b.getAttribute('data-retirer-visite'), 1); dessinerVisites(); }
+    else if ((b = c('[data-souhait]'))) { if (visites.length < 5) visites.push(b.getAttribute('data-souhait')); dessinerVisites(); }
+    else if ((b = c('[data-allonger]'))) allonger(+b.getAttribute('data-allonger'));
+    else if ((b = c('[data-idee]'))) quandPret(function () { idee(b); });
+    else if ((b = c('[data-fournisseur]'))) {
+      if (b.hasAttribute('data-bientot')) dire(NOMS[b.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.');
+      else connecter(b.getAttribute('data-fournisseur'));
+    }
+    else if ((b = c('[data-video]'))) {   // le lecteur ne se charge qu'au clic
+      e.preventDefault();
+      var lecteur = document.createElement('iframe');
+      lecteur.className = 'l-video__lecteur';
+      lecteur.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-video') + '?autoplay=1&playsinline=1&rel=0';
+      lecteur.title = b.getAttribute('data-titre');
+      lecteur.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      b.parentNode.replaceChild(lecteur, b);
+      lecteur.focus();
+    }
+    else if ((b = c('.l-galerie__prec, .l-galerie__suiv'))) {
+      var defile = b.parentNode.parentNode.querySelector('.l-galerie__defile');
+      defile.scrollTo({ left: (rangPhoto(defile) + (b.classList.contains('l-galerie__suiv') ? 1 : -1)) * defile.clientWidth, behavior: calme() ? 'auto' : 'smooth' });
+    }
+    else if ((b = c('[data-carte]'))) { b.disabled = true; b.lastChild.textContent = 'Chargement de la carte…'; tracer(); }
+    else if ((b = c('[data-rythme]'))) {
+      var avant = demande;
+      demande = Object.assign({}, demande, { rythme: b.getAttribute('data-rythme'), imposes: {} });
+      form.rythme.value = demande.rythme;
+      brouillon(); calculer(avant);
+    }
+    else if ((b = c('[data-voir]'))) { arreter(); voir(+b.getAttribute('data-voir'), true); }
+    else if (c('[data-lire]')) derouler();
+    else if ((b = c('[data-autres]'))) autres(b);
+    else if ((b = c('[data-choisir]'))) choisir(b.getAttribute('data-choisir'), +b.getAttribute('data-nuit'));
+    else if ((b = c('[data-variante]'))) {
+      programme = [principal].concat(principal.variantes)[+b.getAttribute('data-variante')];
+      afficher();
+      annoncer((programme === principal ? 'Programme conseillé' : 'Variante') + ' : ' + milles(programme.total.nm, 0) + ', ' + duree(programme.total.heures) + ' de mer.');
+      racine.querySelector('[data-rappel]').scrollIntoView({ block: 'start' });
+      rendreFocus();
+    }
+    else if (c('[data-recalculer]')) recalculer(false);
+    else if (c('[data-reglages-defaut]')) recalculer(true);
+    else if (c('[data-modifier]')) modifier();
+    else if (c('[data-gpx]')) gpx();
+    else if (c('[data-enregistrer]') && window.portolea.envoyerItineraire) {  // D048 : itineraire-envoi.js
+      window.portolea.envoyerItineraire({ demande: demande, programme: programme, titre: titreVoyage(programme), lieu: lieu, court: court, ile: ile, pays: pays });
+    }
+    else if (c('[data-imprimer]')) imprimer();
+  });
+
+  /* ---- démarrage : les données (650 Ko) attendent le premier geste ou le temps mort qui suit le chargement de la page,
+     sauf demande déjà en cours ; le profil préremplit alors le bateau, sans reprendre un champ déjà saisi ---- */
+  function demarrer() {
+    if (pret) return pret;
+    pret = charger().then(function () {
+      depuisAdresse();
+      dessinerVisites(); basculerQuand(); heureParDefaut();
+      if (memo(CLE_LANCER) && (session() || !cfg.url)) { memo(CLE_LANCER, null); soumettre(); return null; }
+      if (!cfg.url || !session() || repris) return null;
+      return membre().then(function (profil) {
+        var b = profil.bateau || {};
+        if (b.longueur_m && !saisis.longueur) form.longueur.value = b.longueur_m;
+        if (b.tirant_eau_m && !saisis.tirant) form.tirant.value = b.tirant_eau_m;
+        if (b.type && !saisis.type) form.type.value = /cata/i.test(b.type) ? 'cata' : /moteur/i.test(b.type) ? 'moteur_semi' : 'mono';
+      }, function () { /* profil illisible : le formulaire garde ses valeurs */ });
+    });
+    pret.catch(function () { pret = null; });   // hors ligne : le message vient à l'envoi, le geste suivant réessaie
+    return pret;
+  }
+  if (!cfg.url) racine.querySelector('[data-demo]').hidden = false;
+  // Le formulaire tel qu'on l'a laissé, tout de suite (il ne lit que sessionStorage) : une saisie commencée avant l'arrivée
+  // des données n'est pas écrasée. « Pas encore de dates » part du mois en cours ; le brouillon et ?mois= passent après.
+  form.mois.value = new Date().getMonth() + 1;
+  var repris = restaurer();
+  basculerQuand(); heureParDefaut();
+  var enCours = !!(memo(CLE_LANCER) || memo(CLE_BROUILLON));
+  if (enCours || /[?&](depart|arrivee|mois)=/.test(location.search)) demarrer();
+  else {
+    ['focusin', 'pointerdown', 'keydown'].forEach(function (ev) { racine.addEventListener(ev, demarrer, { passive: true }); });
+    var apres = function () { setTimeout(demarrer, 2500); };   // les listes prêtes à la première frappe ; jamais en économie de données
+    if (!(navigator.connection && navigator.connection.saveData)) {
+      if (document.readyState === 'complete') apres(); else window.addEventListener('load', apres);
+    }
+  }
+})();

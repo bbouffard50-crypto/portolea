@@ -1,0 +1,416 @@
+"""Données du générateur d'itinéraire (D040, docs/ITINERAIRE.md) : deux JSON, lus par site/assets/itineraire.js et sa page.
+
+assets/itineraire.json, le moteur : les escales qui ont une page sur le site, et elles seules (fondateur, 25/11/2026 : un
+programme ne propose pas une étape que le site ne montre pas ; un repère ou un chantier sans fiche n'en est pas une), avec
+leur nœud du graphe de navigation, leur note, leurs notes par usage, les attributs des filtres, la part des programmes qui y
+font étape (escale classique) et le niveau d'avitaillement ; graphe (site/contenu/passages.json) ; ponts, clearance,
+formalités et vent (site/passages.py).
+assets/itineraire-fiches.json, le contenu des étapes, chargé à côté : nom court, photos et leur crédit, vidéos, accroche, « à
+terre », activités, à voir, services, critères de nature, rang ; avitaillement détaillé des ports ; accroche et monnaie des îles.
+Tout est déjà public sur les fiches : aucune source, aucune provenance ici (CLAUDE.md §5), hors crédits photo exigés par les
+licences. Une escale ajoutée au guide après le dernier calcul du graphe (etl/portes_passage.py) est rattachée au nœud le plus
+proche, en attendant.
+"""
+import heapq
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI.parent / "etl"))
+import attributs_mouillage  # noqa: E402
+import donnees as donnees_site  # noqa: E402
+import evaluation  # noqa: E402
+import fiche_auto  # noqa: E402
+import passages  # noqa: E402
+import referentiel  # noqa: E402
+from meteo import FUSEAUX  # noqa: E402
+
+GRAPHE = ICI / "contenu/passages.json"
+COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos qui montrent l'escale, choisies à l'œil, dans l'ordre voulu
+TYPES = {"mouillage": "m", "port_marina": "p", "reparation": "r", "poi": "m"}  # un repère retenu est un mouillage pour le moteur
+GUIDES = "guides-gp-vc-gd/"  # guides détaillés : un passage par lieu, donc des faits qui valent pour ce lieu précis
+RATTACHE_MAX = 3.0  # milles : au-delà, une escale absente du graphe n'est pas rattachée
+BUREAU_MAX = 1.5  # milles : un bureau de clearance ou les commerces d'un port servent aussi les escales voisines du même pays
+# Entrer dans un pays qui veut qu'on aille droit au port d'entrée : devant le bureau seulement. Milles : collé au bureau ;
+# sinon à vol d'oiseau et par la mer, les deux (la même baie, pas l'anse d'à côté ni l'autre versant de l'île).
+MEME_BAIE = (0.35, 0.75, 1.3)
+LONGUEUR_MIN = 6  # mètres : une « longueur maximale » plus courte est une erreur de lecture du guide, on l'ignore
+# Zones qu'une destination souhaitée entraîne avec elle : pour un équipage, les Tobago Cays font partie des Grenadines.
+LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"]}
+CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement")  # notes sur 10 lues par les filtres et les règles
+NATURE = ("paysage", "plage", "fonds_marins", "eau")  # critères montrés sur une étape, par leur valeur en clair
+PHOTOS, VIDEOS, A_VOIR, TEXTE, A_TERRE = 3, 2, 4, 240, 320  # au plus par escale : médias, faits, caractères des textes
+CADRE = (1.2, 2.1)  # largeur sur hauteur d'une photo montrée en grand : ni portrait ni panorama, que le cadrage couperait
+FIABLE = {"officiel": 0, "pratique": 1, "non_verifie": 2}  # 2 : affiché « à confirmer », et ne compte pas pour le moteur
+_NOMBRE = re.compile(r"\d+(?:[.,]\d+)?")
+_GENERIQUE = re.compile(r"^(?:Un|Une) (?:mouillage|marina|port|champ de bouées) d")  # résumé par défaut d'une fiche sans texte
+_DISTANCE = re.compile(r"\(\D*\d+(?:,\d+)? k?m\)$")  # fait du web qui ne dit qu'une distance : « Bequia (île, 0,7 km) »
+_LIEN = re.compile(r"\s*\(?https?://\S+\)?")
+# Formule d'une fiche qui renvoie à une source sans la nommer : le texte ne se recopie pas dans un programme (D036).
+_RENVOI = re.compile(r"\bmes sources\b|\bsources (?:consultées|lues)\b|\brapports? non datés?\b|\bun guide (?:mentionne|signale|rapporte)\b|"
+                     r"\brelevée? (?:à|le|du)\b|\bnotée?s? (?:au|le) \d|\(GTA\b", re.I)  # … ou une date de relevé (CLAUDE.md §8)
+_PRESTATAIRE = re.compile(r"accident|\btours\b|catamaran|charters?\b", re.I)  # « à voir » : ni fait divers ni loueur
+# Titre d'une photo de sujet rapproché ou d'intérieur : elle illustre la fiche, pas l'escale vue du bateau.
+_HORS_SUJET = re.compile(r"goat|heron|egret|iguana|kuhreiher|\bbird|fish|crab|shrimp|oyster|shell|coral|polyp|flower|\bband\b|graveyard|cemetery|"
+                         r"seating|inside|airbus|airport|school|library|prison|syndicat|megablock|eruption|container ship|building|mus[eé]e|museum|"
+                         r"memorial|monument|rhumerie|palais|maison|[eé]glise|\(olivier|cessna|boeing|havilland|citizen|\bduck|baguette|satellite|ISS0|"
+                         r"\b[A-Z][a-z]+us [a-z]+(?:ii|us|is|um|a)\b", re.I)
+
+
+def _nombre(texte):
+    """Premier nombre d'un attribut (« 4–10 », « 2,5 m ») ou None."""
+    m = _NOMBRE.search(str(texte or ""))
+    return float(m[0].replace(",", ".")) if m else None
+
+
+def _milles(a, b):
+    """Milles entre deux escales du moteur, à plat (elles sont voisines)."""
+    return math.hypot((a["lo"] - b["lo"]) * math.cos(math.radians(b["la"])), a["la"] - b["la"]) * 60
+
+
+def fiches_publiees(d, a_construire=None):
+    """{clé du lieu : (nom de fiche, fiche)} des escales qui ont une page. `a_construire` : la liste (nom, fiche automatique
+    ou None, …) de site/build.py ; sans elle, on la refait comme lui (fiches rédigées, puis une fiche par autre escale)."""
+    import page_lieu
+    if a_construire is None:
+        dossier = ICI / "contenu/lieux"
+        a_construire = [(p.stem, None) for p in sorted(dossier.glob("*.json"))]
+        redigees = {json.loads((dossier / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] for nom, _ in a_construire}
+        photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
+        for lieu in fiche_auto.escales(d, redigees):
+            proches = [(v, page_lieu.distance(lieu, v)) for v in page_lieu.voisins(d, lieu)]
+            a_construire.append((fiche_auto.nom_fiche(d, lieu), fiche_auto.construire(
+                d, lieu, proches, photos.get(lieu["ext_key"], []), videos.get(lieu["ext_key"], []))))
+    sortie = {}
+    for nom, fiche, *_ in a_construire:
+        fiche = page_lieu.charger_fiche(nom, fiche)
+        sortie[fiche["lieu"]] = (nom, fiche)
+    return sortie
+
+
+def escales_possibles(d, textes=None, fiches=None):
+    """[(lieu, attributs de mouillage ou None)] : les lieux où un programme peut faire étape, coordonnées connues.
+    Mouillages, ports et chantiers ; plus les repères des guides détaillés dont le texte décrit un amarrage (ancre, bouée,
+    quai) et qui ne sont pas interdits : des mouillages que le site range encore parmi les repères (Tobago Cays, Young
+    Island, îlets Pigeon…). La liste sert au graphe de navigation (etl/portes_passage.py) comme au moteur. Avec `fiches`
+    (fiches_publiees), les attributs d'un mouillage sont ceux de sa page : même note ici et là."""
+    textes = fiche_auto.passages() if textes is None else textes
+    sortie = []
+    for x in d["lieux"]:
+        if x.get("lat") is None or x["type"] not in TYPES:
+            continue
+        a = None
+        if x["type"] == "mouillage" and fiches and x["ext_key"] in fiches:
+            import page_lieu
+            a = page_lieu.attributs_du_lieu(x, fiches[x["ext_key"]][1])
+        elif x["type"] == "mouillage" or (x["type"] == "poi" and x["ext_key"].startswith(GUIDES)):
+            a = attributs_mouillage.attributs(x["ext_key"], textes.get(x["ext_key"]))
+        if x["type"] == "poi" and not (a and a.get("amarrage") and a.get("statut") != "interdit"):
+            continue
+        sortie.append((x, a))
+    return sortie
+
+
+def escale(lieu, noeud, url, a, score=None):
+    """Une escale pour le moteur. Un port n'a pas d'attributs de mouillage : ni note ni filtre, il passe pour abrité."""
+    e = {"k": lieu["ext_key"], "n": lieu["nom"], "t": TYPES[lieu["type"]], "p": lieu["zone_key"][:2], "z": lieu["zone_key"],
+         "la": round(lieu["lat"], 4), "lo": round(lieu["lon"], 4), "nd": noeud[0], "ec": noeud[1]}
+    if url:
+        e["u"] = url
+    if lieu["type"] == "poi":
+        e["rep"] = 1  # un repère où l'on mouille : étape de nuit seulement si les faits le disent (moteur : refusNuit)
+    if lieu["ext_key"].startswith("osm/"):
+        e["osm"] = 1  # connue par son seul nom (port de pêche, quai de commerce…) : le moteur ne la choisit qu'à défaut
+    if a is None:
+        return e
+    s = score or evaluation.evaluer(a)
+    notes = {c["cle"]: c["note"] for c in s["criteres"]}
+    e.update({"note": s["note"], "nuit": s["nuit"], "us": {u["cle"]: u["note"] for u in s["usages"] if u["note"] is not None},
+              "ex": {u["cle"]: u["exclu"] for u in s["usages"] if u["exclu"]},
+              "cr": {c: notes[c] for c in CRITERES if notes.get(c) is not None},
+              "te": _nombre(a.get("tirant_max")), "pr": _nombre(a.get("profondeur")),
+              "lg": next((n for n in [_nombre(a.get("longueur_max"))] if n and n >= LONGUEUR_MIN), None),
+              "st": a.get("statut"), "hd": [h for h in (a.get("houle_de") or "").split(";") if h],
+              "act": len([x for x in (a.get("activites") or "").split(";") if x]),
+              "eau": int(a.get("svc_eau_quai") in evaluation.PRESENT), "gaz": int(a.get("svc_gazole") in evaluation.PRESENT),
+              # « nf » : la nuit est un fait dit par le guide ou le fondateur (champ nuit), pas une déduction des notes de roulis et de tenue
+              "nf": int(a.get("nuit") in ("agreable", "calme", "jour")) or None})
+    return {k: v for k, v in e.items() if v not in (None, [], {}, "")}
+
+
+def _voisines(lieux, sieges):
+    """{clé d'escale : (clé du siège, milles)} : chaque siège lui-même, puis les escales du même pays à moins de BUREAU_MAX
+    milles du siège le plus proche (on y va en annexe ou à pied)."""
+    par_cle, sortie = {e["k"]: e for e in lieux}, {}
+    for cle in sieges:
+        siege = par_cle.get(cle)
+        if not siege:
+            continue
+        for e in lieux:
+            ecart = 0.0 if e is siege else _milles(e, siege)
+            if e["p"] == siege["p"] and ecart <= BUREAU_MAX and ecart < sortie.get(e["k"], (None, 99))[1]:
+                sortie[e["k"]] = (cle, ecart)
+    for cle in sieges:  # le bureau ou le port de sa propre escale passe avant celui d'une voisine
+        if cle in par_cle:
+            sortie[cle] = (cle, 0.0)
+    return sortie
+
+
+def _par_mer(graphe, source, borne):
+    """{nœud : milles par la mer depuis le nœud `source`}, jusqu'à `borne` milles : plus courts chemins du graphe de navigation."""
+    if "_voisins" not in graphe:
+        n, v = graphe["noeuds"], [[] for _ in graphe["noeuds"]]
+        for a, b, *_ in graphe["aretes"]:
+            nm = math.hypot((n[a][0] - n[b][0]) * math.cos(math.radians(n[a][1])), n[a][1] - n[b][1]) * 60
+            v[a].append((b, nm))
+            v[b].append((a, nm))
+        graphe["_voisins"] = v
+    dist, tas = {source: 0.0}, [(0.0, source)]
+    while tas:
+        d, a = heapq.heappop(tas)
+        if d > dist[a]:
+            continue
+        for b, nm in graphe["_voisins"][a]:
+            if d + nm <= borne and d + nm < dist.get(b, borne + 1):
+                dist[b] = d + nm
+                heapq.heappush(tas, (d + nm, b))
+    return dist
+
+
+def bureaux(lieux, graphe):
+    """{clé d'escale : bureau de clearance} : l'escale du bureau, et ses voisines (« a » : milles jusqu'au bureau), où l'on
+    mouille pour aller faire les formalités en annexe ou à pied. « n » : ce qu'il faut savoir du bureau. « en » : 0 quand on
+    n'entre pas dans le pays par cette escale : bureau de sortie seulement, ou pays où l'on va droit au port d'entrée et
+    escale hors de la baie du bureau (MEME_BAIE, ou nommée par la table : colonne aussi). La sortie, elle, se fait en voisin."""
+    par_lieu = {c["lieu"]: c for c in passages.clearance() if c["lieu"]}
+    par_cle = {e["k"]: e for e in lieux}
+    directe = {pays for pays, r in passages.formalites().items() if r["entree_directe"] == "oui"}
+    colle, vol, mer = MEME_BAIE
+    sortie, mers = {}, {}
+    for cle, (siege, ecart) in _voisines(lieux, list(par_lieu)).items():
+        c, e, s = par_lieu[siege], par_cle[cle], par_cle[siege]
+        sortie[cle] = {"nom": c["nom"], "h": {str(j): plages for j, plages in c["horaires"].items()}, "d": c["duree_h"], "f": c["fiabilite"]}
+        if c["note"]:
+            sortie[cle]["n"] = c["note"]
+        if ecart:
+            sortie[cle]["a"] = round(ecart, 1)
+        entree = c["sens"] != "sortie"
+        if entree and ecart > colle and e["p"] in directe and cle not in c["aussi"]:
+            if siege not in mers:
+                mers[siege] = _par_mer(graphe, s["nd"], mer)
+            entree = ecart <= vol and mers[siege].get(e["nd"], 99) + e["ec"] + s["ec"] <= mer
+        if not entree:
+            sortie[cle]["en"] = 0
+    return sortie
+
+
+def avitaillements(lieux, graphe):
+    """({clé d'escale : (clé du port, [vivres 0 à 2, eau 0 ou 1, carburant 0 ou 1], milles)}, {clé du port : détail public}).
+    Un service « non_verifie » s'affiche « à confirmer » et ne compte pas pour le moteur (docs/ITINERAIRE.md §5.2). Une voisine
+    hors de la baie du port (MEME_BAIE) en garde les commerces, à pied ou en taxi, pas l'eau ni le carburant (quai, barge).
+    Détail d'un port : son nom, conseil, services [type, nom, horaires, délai, fiabilité]."""
+    par_port, sieges = {}, {}
+    for r in passages.avitaillement():
+        par_port.setdefault(r["cle"], []).append(r)
+        sieges[r["lieu"]] = r["cle"]
+    par_cle, ports, niveaux = {e["k"]: e for e in lieux}, {}, {}
+    for siege, cle in sieges.items():
+        if siege not in par_cle:
+            continue
+        lignes = par_port[cle]
+
+        def a(genre, fiable=True):
+            return any(r["type"] == genre and (r["fiabilite"] != "non_verifie") == fiable for r in lignes)
+        vivres = 2 if a("supermarche") or (a("epicerie") and a("marche")) else int(any(a(g) for g in ("epicerie", "marche", "boulangerie")))
+        niveaux[cle] = [vivres, int(a("eau")), int(a("carburant"))]
+        ports[cle] = {"n": lignes[0]["port"], "t": next((r["note"] for r in lignes if r["type"] == "conseil"), ""),  # le port, pas son escale (« Bourg »)
+                      "s": [[r["type"], r["nom"], r["horaires"], r["delai"], FIABLE[r["fiabilite"]]] for r in lignes if r["type"] != "conseil"]}
+    colle, vol, mer = MEME_BAIE
+    par_escale, mers = {}, {}
+    for cle, (siege, ecart) in _voisines(lieux, list(sieges)).items():
+        niveau, e, s = niveaux[sieges[siege]], par_cle[cle], par_cle[siege]
+        if ecart > colle:
+            if siege not in mers:
+                mers[siege] = _par_mer(graphe, s["nd"], mer)
+            if not (ecart <= vol and mers[siege].get(e["nd"], 99) + e["ec"] + s["ec"] <= mer):
+                niveau = [niveau[0], 0, 0]  # Friendship Bay n'a pas la barge d'Admiralty Bay
+        par_escale[cle] = (sieges[siege], niveau, round(ecart, 1))
+    return par_escale, ports
+
+
+def rattacher(lieu, noeuds):
+    """[nœud, écart en milles] du nœud du graphe le plus proche d'une escale que le graphe ne connaît pas encore, ou None."""
+    cos = math.cos(math.radians(lieu["lat"]))
+    ecart, n = min((math.hypot((p[0] - lieu["lon"]) * cos, p[1] - lieu["lat"]) * 60, n) for n, p in enumerate(noeuds))
+    return [n, round(ecart, 2)] if ecart <= RATTACHE_MAX else None
+
+
+def hors_graphe(d):
+    """Clés des escales possibles que le graphe ne connaît pas : relancer etl/portes_passage.py quand il y en a."""
+    connues = json.loads(GRAPHE.read_text(encoding="utf-8"))["lieux"]
+    return [x["ext_key"] for x, _ in escales_possibles(d) if x["ext_key"] not in connues]
+
+
+def _photo(p, dims):
+    """[identifiant, largeur, hauteur, auteur, licence, page du crédit sans « https:// »] : de quoi réserver la place de
+    l'image et écrire le crédit qu'exige la licence (le script refait les liens, comme page_lieu.credit)."""
+    auteur = _LIEN.sub("", p["auteur"]).strip()
+    if not auteur:  # auteur connu par sa seule adresse (flickr.com/people/jeffgunn/) : son pseudonyme, le crédit reste nominatif
+        auteur = p["auteur"].strip(" ()").rstrip("/").rsplit("/", 1)[-1]
+    return [p["id"], dims["largeur"], dims["hauteur"], auteur, p["licence"], re.sub(r"^https?://", "", p["page"])]
+
+
+def vues(cle, photos, dims, choisies):
+    """Les photos d'une escale à montrer en grand, la meilleure d'abord : celles de la table des couvertures quand l'escale
+    y figure ; sinon celles de la fiche qui tiennent dans le cadre et dont le titre ne dit pas un sujet rapproché."""
+    par_id = {p["id"]: p for p in photos if p["id"] in dims}
+    if cle in choisies:
+        return [par_id[i] for i in choisies[cle] if i in par_id][:PHOTOS]
+    return [p for p in par_id.values() if CADRE[0] <= dims[p["id"]]["largeur"] / dims[p["id"]]["hauteur"] <= CADRE[1]
+            and not _HORS_SUJET.search(p.get("alt", "").split(" : ", 1)[-1])][:PHOTOS]  # « Escale : titre de la photo »
+
+
+def contenu(lieu, fiche, a, score, rangs, dims, web, choisies=None):
+    """Le contenu d'une étape à cette escale, ce que sa fiche montre déjà : clés courtes, absentes quand on ne sait pas.
+    Un repère ou un chantier n'a pas de page : on en garde les faits (amarrage, fond, activités), pas le texte du guide,
+    qui n'est pas réécrit (D036)."""
+    import contacts
+    import page_lieu
+    import services_port
+    cle, o = lieu["ext_key"], {}
+    nom, f = fiche or (None, {})
+    court = f["nom"] if fiche else donnees_site.nom_court(lieu["nom"])
+    if court != lieu["nom"]:
+        o["c"] = court
+    photos = vues(cle, f.get("photos", []), dims, choisies or {})
+    if photos:
+        o["ph"] = [_photo(p, dims[p["id"]]) for p in photos]
+    if f.get("videos"):
+        o["vi"] = [[v["id"], int(v["format"] == "short"), v["duree"], v["titre"], v["chaine"], v["langue"]] for v in f["videos"][:VIDEOS]]
+    # D036 : un texte encore identique à celui du guide (réécriture en attente) ne se recopie pas ici ; il viendra avec elle.
+    brutes = [x for _, x in (f.get("guide_source") or {}).get("colonnes") or []]
+    resume = (f.get("resume") or "").split("\n")[0].strip()
+    plat = lambda x: " ".join(x.split())  # la fiche pose des espaces insécables, le guide non
+    du_guide = bool(brutes) and plat(resume) == plat((attributs_mouillage.intro(f["guide_source"], f["nom"]) or "").split("\n")[0])
+    if resume and not _GENERIQUE.match(resume) and not du_guide and not _RENVOI.search(resume):
+        o["tx"] = fiche_auto.couper(resume, TEXTE)
+    colonnes = (f.get("guide") or {}).get("colonnes") or []
+    if len(colonnes) > 1 and not (len(brutes) > 1 and colonnes[1][1] == brutes[1]):  # la vie à terre : services, balades, adresses
+        terre = re.sub(r"\*\*", "", page_lieu.sans_references(colonnes[1][1])).strip()
+        if terre and not _RENVOI.search(terre):
+            o["te"] = fiche_auto.couper(terre, A_TERRE)
+    activites = list(f.get("activites") or lieu.get("activites") or [])
+    activites += [c for c in ((a or {}).get("activites") or "").split(";") if c and c not in activites]
+    if activites:
+        o["ac"] = activites
+    voir = [i["nom"] for i in f.get("a_voir") or []] or [referentiel.sans_source(v) for v, _ in web.get(cle, {}).get("voir", [])]
+    voir = [v for v in voir if v and not _DISTANCE.search(v) and not _PRESTATAIRE.search(v)][:A_VOIR]
+    if voir:
+        o["vo"] = voir
+    if a is not None:
+        sur = [c for c in referentiel.SERVICES if a.get(f"svc_{c}") == "sur_place"]
+        pres = [c for c in referentiel.SERVICES if a.get(f"svc_{c}") == "proximite"]
+        valeurs = {c["cle"]: c["valeur"] for c in score["criteres"] if c["cle"] in NATURE and c["valeur"] is not None}
+        pictos = {c: v for c, _, _, v, niveau in attributs_mouillage.pictos(a) if niveau != "inconnu"}
+        o.update({"sv": sur, "sx": pres, "cv": valeurs, "am": pictos.get("amarrage"), "fd": pictos.get("fond"),
+                  "px": None if _RENVOI.search(pictos.get("prix") or "") else pictos.get("prix"), "cd": a.get("clearance_detail")})
+    elif fiche:
+        services = services_port.services(cle, f.get("guide"), nom)
+        code = "".join("1" if v == "oui" else "0" if v == "non" else "?" for _, _, _, v, _ in services)
+        if code.strip("?"):
+            o["po"] = code  # essence, gazole, eau, douches, toilettes
+    rang = rangs["rangs"].get(cle)
+    if rang:
+        o["rg"] = [rang["rang"], rang["n"], rang["zone_nom"], int(rang["top"])]
+    o["fo"] = rangs["fiches"].get(cle, {}).get("forts")
+    source = f.get("guide_source") or f.get("guide")
+    o["vhf"] = [v for genre, _, v, _ in contacts.contacts(source) if genre == "vhf"] if source else None
+    return {k: v for k, v in o.items() if v not in (None, [], {}, "")}
+
+
+def libelles():
+    """Libellés que le script affiche pour les codes des escales : critères de nature, services, activités (libellé, icône)."""
+    return {"cv": {c: [nom, {v: l for v, l, _ in valeurs}] for c, nom, _, _, valeurs in referentiel.CRITERES if c in NATURE},
+            "sv": dict(referentiel.LIBELLE_SERVICE), "ac": {c: list(v) for c, v in donnees_site.ACTIVITES.items()}}
+
+
+def construire(d, a_construire=None, rangs=None):
+    """(moteur, fiches) : les deux dictionnaires écrits dans assets/itineraire.json et assets/itineraire-fiches.json.
+    `d` vient de donnees.charger() ; `a_construire` et `rangs` (classement.calculer) viennent de site/build.py, refaits sans eux."""
+    import classement
+    import page_lieu
+    import page_zone
+    graphe = json.loads(GRAPHE.read_text(encoding="utf-8"))
+    fiches = fiches_publiees(d, a_construire)
+    possibles = escales_possibles(d, fiches=fiches)
+    scores = {x["ext_key"]: evaluation.evaluer(a) for x, a in possibles if a is not None}
+    if rangs is None:
+        rangs = classement.calculer(d, {cle: scores.get(cle) for cle in fiches})
+    classiques, lieux, gardes = passages.classiques(), [], []
+    for x, a in possibles:
+        cle = x["ext_key"]
+        if cle not in fiches or cle not in d["chemins_lieux"]:
+            continue  # pas de page sur le site : pas une étape (Tobago Cays, Young Island… tant qu'ils restent des repères)
+        noeud = graphe["lieux"].get(cle) or rattacher(x, graphe["noeuds"])
+        if not noeud:
+            continue
+        e = escale(x, noeud, d["chemins_lieux"][cle], a, scores.get(cle))
+        if cle in classiques:
+            e["cl"] = round(classiques[cle], 2)
+        lieux.append(e)
+        gardes.append((x, a))
+    par_escale, ports = avitaillements(lieux, graphe)
+    dims, web, contenus = page_lieu.index_photos(), attributs_mouillage.web_rubriques(), {}
+    choisies = json.loads(COUVERTURES.read_text(encoding="utf-8"))["escales"] if COUVERTURES.exists() else {}
+    for e, (x, a) in zip(lieux, gardes):
+        cle = e["k"]
+        if cle in par_escale:
+            e["ap"], e["av"], ecart = par_escale[cle]
+            if ecart:
+                e["ad"] = ecart
+        c = contenu(x, fiches.get(cle), a, scores.get(cle), rangs, dims, web, choisies)
+        if a is None and "po" in c:  # port : eau et gazole au quai, pour le moteur comme pour un mouillage
+            e.update({k: 1 for k, v in (("gaz", c["po"][1]), ("eau", c["po"][2])) if v == "1"})
+        if c:
+            contenus[cle] = c
+    presents = {e["k"] for e in lieux}
+    vent = {}
+    for (lat, lon, mois), (direction, force) in sorted(passages.vent().items()):
+        vent.setdefault(f"{lat:g},{lon:g}", [None] * 12)[mois - 1] = [direction, force]
+    zones, textes = {}, {}  # pays, archipels et îles qui ont une escale : ce que l'équipage peut vouloir visiter
+    for e in lieux:
+        morceaux = e["z"].split("/")
+        for n in range(1, len(morceaux) + 1):
+            cle = "/".join(morceaux[:n])
+            if cle in d["par_cle"] and cle not in zones:
+                zones[cle] = d["par_cle"][cle]["nom"]
+                z = page_zone.contenu_zone(d["chemins"][cle]) if cle in d["chemins"] else {}
+                texte = {k: z[source] for k, source in (("n", "nom_article"), ("a", "accroche"), ("m", "monnaie"), ("l", "langues")) if z.get(source)}
+                if texte:
+                    textes[cle] = texte
+    moteur = {
+        "lieux": lieux, "zones": dict(sorted(zones.items())), "liees": {z: l for z, l in LIEES.items() if z in zones},
+        "noeuds": graphe["noeuds"], "aretes": graphe["aretes"],
+        "ponts": {p["cle"]: {"nom": p["nom"], "e": p["entree"], "s": p["sortie"], "j": p["jours"], "etat": p["etat"]} for p in passages.ponts()},
+        "acces": {lieu: suites for lieu, suites in passages.acces_ponts().items() if lieu in presents},
+        "clearance": bureaux(lieux, graphe),
+        "formalites": {pays: {"t": r["territoire"], "s": r["sortie"], "g": r["groupee_h"], "i": r["interne"], "d": r["declaration"],
+                              "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"]}
+                       for pays, r in passages.formalites().items()},
+        "vent": vent, "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
+    }
+    return moteur, {"escales": contenus, "ports": ports, "zones": textes, "lib": libelles()}
+
+
+def donnees(d):
+    """Le dictionnaire du moteur seul (assets/itineraire.json)."""
+    return construire(d)[0]
+
+
+if __name__ == "__main__":
+    for nom, contenu_ in zip(("itineraire.json", "itineraire-fiches.json"), construire(donnees_site.charger())):
+        texte = json.dumps(contenu_, ensure_ascii=False, separators=(",", ":"))
+        print(f"{nom} : {len(texte.encode('utf-8')) // 1024} Ko")

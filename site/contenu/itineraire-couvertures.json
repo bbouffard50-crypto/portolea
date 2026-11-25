@@ -1,0 +1,529 @@
+{
+ "_note": "Photos qui montrent l'escale, dans l'ordre où l'itinéraire les prend (la première en grand). Toutes les photos des fiches dans le cadre ont été jugées à l'œil le 25/11/2026, deux lectures indépendantes, note de 0 à 3 : gardées quand les deux lectures disent qu'elles montrent l'escale (2 ou 3), la mieux notée d'abord ; une photo discutée ne sert que faute d'autre. Liste vide : aucune ne la montre (l'étape reçoit une planche de carte). Escale absente d'ici : photos de la fiche dans le cadre, sujets rapprochés écartés par leur titre (site/itineraire_donnees.py).",
+ "escales": {
+  "caraibes-gps/1.01/Dinner Key Marina": [
+   "etats-unis-floride-dinner-key-marina-3"
+  ],
+  "caraibes-gps/1.01/Dinner Key Mooring Facility": [
+   "etats-unis-floride-dinner-key-mooring-facility-3"
+  ],
+  "caraibes-gps/1.02/Island Gardens Deep Harbour": [],
+  "caraibes-gps/1.02/Miamarina at Bayside": [
+   "etats-unis-floride-miamarina-at-bayside-1"
+  ],
+  "caraibes-gps/1.03/Crandon Marina": [],
+  "caraibes-gps/1.04/No Name Harbor": [
+   "etats-unis-key-biscayne-no-name-harbor-3"
+  ],
+  "caraibes-gps/1.05/Black Point Marina": [],
+  "caraibes-gps/1.05/Boca Chita Harbor": [
+   "etats-unis-boca-chita-key-boca-chita-harbor-1",
+   "etats-unis-boca-chita-key-boca-chita-harbor-2"
+  ],
+  "caraibes-gps/1.05/Elliott Key Harbor": [],
+  "caraibes-gps/1.05/Marine Stadium Basin": [
+   "etats-unis-virginia-key-marine-stadium-basin-1",
+   "etats-unis-virginia-key-marine-stadium-basin-2",
+   "etats-unis-virginia-key-marine-stadium-basin-3"
+  ],
+  "caraibes-gps/1.05/Marine Stadium Marina": [
+   "etats-unis-virginia-key-marine-stadium-marina-1",
+   "etats-unis-virginia-key-marine-stadium-marina-2"
+  ],
+  "caraibes-gps/1.06/Bimini Big Game Club Marina": [
+   "bahamas-north-bimini-bimini-big-game-club-marina-3"
+  ],
+  "caraibes-gps/1.07/Bimini Cove Marina": [
+   "bahamas-south-bimini-bimini-cove-marina-2",
+   "bahamas-south-bimini-bimini-cove-marina-3"
+  ],
+  "caraibes-gps/1.08/Old Bahama Bay Marina": [],
+  "caraibes-gps/1.09/Freeport Harbour": [],
+  "caraibes-gps/1.09/Port Lucaya Marina": [
+   "bahamas-grand-bahama-port-lucaya-marina-3"
+  ],
+  "caraibes-gps/1.10/Great Harbour Cay Marina": [],
+  "caraibes-gps/1.11/Chub Cay Marina": [],
+  "caraibes-gps/1.12/Boat Harbour Marina": [
+   "bahamas-great-abaco-boat-harbour-marina-1"
+  ],
+  "caraibes-gps/1.18/Nassau Harbour": [
+   "bahamas-new-providence-nassau-harbour-1"
+  ],
+  "caraibes-gps/1.21/Spanish Wells Harbour": [
+   "bahamas-st-georges-cay-spanish-wells-harbour-1",
+   "bahamas-st-georges-cay-spanish-wells-harbour-2"
+  ],
+  "caraibes-gps/1.22/Romora Bay Marina": [
+   "bahamas-harbour-island-romora-bay-marina-1",
+   "bahamas-harbour-island-romora-bay-marina-2",
+   "bahamas-harbour-island-romora-bay-marina-3"
+  ],
+  "caraibes-gps/1.22/Valentines Marina": [
+   "bahamas-harbour-island-valentines-marina-1",
+   "bahamas-harbour-island-valentines-marina-2",
+   "bahamas-harbour-island-valentines-marina-3"
+  ],
+  "caraibes-gps/1.26/North Mooring Field, Warderick Wells": [],
+  "caraibes-gps/1.29/Elizabeth Harbour": [
+   "bahamas-great-exuma-elizabeth-harbour-3"
+  ],
+  "caraibes-gps/1.31/Clarence Town Harbour": [],
+  "caraibes-gps/1.45/Cockburn Harbour": [],
+  "caraibes-gps/2.01/Marina Hemingway": [],
+  "caraibes-gps/2.02/Marina Gaviota Varadero": [],
+  "caraibes-gps/2.03/Marina Los Morros": [],
+  "caraibes-gps/2.05/Marina Puerto de Vita": [
+   "cuba-marina-puerto-de-vita-1"
+  ],
+  "caraibes-gps/2.06/Marina Cayo Largo": [
+   "cuba-cayo-largo-marina-cayo-largo-1"
+  ],
+  "caraibes-gps/2.07/Marina Cienfuegos": [
+   "cuba-marina-cienfuegos-2"
+  ],
+  "caraibes-gps/2.09/Marina Santiago de Cuba": [
+   "cuba-marina-santiago-de-cuba-2"
+  ],
+  "caraibes-gps/2.10/George Town Harbour": [],
+  "caraibes-gps/2.10/Spotts Port Terminal": [],
+  "caraibes-gps/2.14/Errol Flynn Marina": [],
+  "caraibes-gps/2.16/Montego Bay": [
+   "jamaique-montego-bay-2"
+  ],
+  "caraibes-gps/2.16/Montego Bay Yacht Club": [
+   "jamaique-montego-bay-yacht-club-2"
+  ],
+  "caraibes-gps/2.23/Luperón champ de bouées": [
+   "republique-dominicaine-hispaniola-luperon-champ-de-bouees-3"
+  ],
+  "caraibes-gps/2.24/Ocean World Marina": [],
+  "caraibes-gps/2.25/Marina Puerto Bahía": [
+   "republique-dominicaine-hispaniola-marina-puerto-bahia-2"
+  ],
+  "caraibes-gps/2.27/Marina Casa de Campo": [],
+  "caraibes-gps/2.27/Puerto de La Romana": [
+   "republique-dominicaine-hispaniola-puerto-de-la-romana-2"
+  ],
+  "caraibes-gps/2.28/Marina Zar Par": [],
+  "caraibes-gps/2.28/Puerto de Santo Domingo": [],
+  "caraibes-gps/2.31/Marina Puerto Chico": [],
+  "caraibes-gps/2.31/Safe Harbor Puerto del Rey": [
+   "porto-rico-safe-harbor-puerto-del-rey-1"
+  ],
+  "caraibes-gps/2.31/SunBay Marina": [],
+  "caraibes-gps/2.32/Cayo Icacos": [
+   "porto-rico-cayo-icacos-cayo-icacos-2",
+   "porto-rico-cayo-icacos-cayo-icacos-1"
+  ],
+  "caraibes-gps/2.35/Green Beach": [
+   "porto-rico-vieques-green-beach-3"
+  ],
+  "caraibes-gps/2.36/Salinas": [
+   "porto-rico-salinas-2",
+   "porto-rico-salinas-3"
+  ],
+  "caraibes-gps/2.36/The Yacht Club Marina at Palmas del Mar": [],
+  "caraibes-gps/2.39/Crown Bay Marina": [
+   "iles-vierges-americaines-st-thomas-crown-bay-marina-3"
+  ],
+  "caraibes-gps/2.39/Yacht Haven Grande (St Thomas)": [],
+  "caraibes-gps/2.40/American Yacht Harbor": [
+   "iles-vierges-americaines-st-thomas-american-yacht-harbor-1"
+  ],
+  "caraibes-gps/2.45/Green Cay Marina": [],
+  "caraibes-gps/2.46/Nanny Cay Marina": [
+   "iles-vierges-britanniques-tortola-nanny-cay-marina-1"
+  ],
+  "caraibes-gps/2.48/Great Harbour (Jost Van Dyke)": [
+   "iles-vierges-britanniques-jost-van-dyke-great-harbour-jost-van-dyke-2"
+  ],
+  "caraibes-gps/2.49/Virgin Gorda Yacht Harbour": [
+   "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-2",
+   "iles-vierges-britanniques-virgin-gorda-virgin-gorda-yacht-harbour-1"
+  ],
+  "caraibes-gps/2.53/Deadman’s Bay": [
+   "iles-vierges-britanniques-peter-island-deadmans-bay-1",
+   "iles-vierges-britanniques-peter-island-deadmans-bay-2"
+  ],
+  "caraibes-gps/2.54/Scrub Island Marina": [
+   "iles-vierges-britanniques-scrub-island-scrub-island-marina-1"
+  ],
+  "caraibes-gps/3.04/Blowing Point": [
+   "anguilla-blowing-point-2"
+  ],
+  "caraibes-gps/3.05/Marina Fort Louis": [
+   "saint-martin-marina-fort-louis-2"
+  ],
+  "caraibes-gps/3.05/Marina Royale": [
+   "saint-martin-marina-royale-1"
+  ],
+  "caraibes-gps/3.06/Port de l’Anse Marcel": [
+   "saint-martin-port-de-l-anse-marcel-3",
+   "saint-martin-port-de-l-anse-marcel-2"
+  ],
+  "caraibes-gps/3.10/Lagoon Marina (Island Water World)": [
+   "sint-maarten-lagoon-marina-island-water-world-1"
+  ],
+  "caraibes-gps/3.10/Port de Plaisance": [
+   "sint-maarten-port-de-plaisance-2"
+  ],
+  "caraibes-gps/3.10/Simpson Bay Marina": [
+   "sint-maarten-simpson-bay-marina-2"
+  ],
+  "caraibes-gps/3.12/Port de Gustavia": [],
+  "caraibes-gps/3.13/Anse du Colombier": [
+   "saint-barthelemy-anse-du-colombier-1",
+   "saint-barthelemy-anse-du-colombier-2",
+   "saint-barthelemy-anse-du-colombier-3"
+  ],
+  "caraibes-gps/3.14/Anse de Corossol": [
+   "saint-barthelemy-anse-de-corossol-2"
+  ],
+  "caraibes-gps/3.16/Fort Bay Harbour": [],
+  "caraibes-gps/3.20/Port Zante Marina": [
+   "saint-kitts-et-nevis-saint-kitts-port-zante-marina-2"
+  ],
+  "caraibes-gps/3.22/Christophe Harbour Marina": [
+   "saint-kitts-et-nevis-saint-kitts-christophe-harbour-marina-1"
+  ],
+  "caraibes-gps/3.23/Charlestown Harbour": [
+   "saint-kitts-et-nevis-nevis-charlestown-harbour-2",
+   "saint-kitts-et-nevis-nevis-charlestown-harbour-3"
+  ],
+  "caraibes-gps/3.24/Nelson’s Dockyard": [],
+  "caraibes-gps/3.25/Antigua Yacht Club Marina": [
+   "antigua-et-barbuda-antigua-antigua-yacht-club-marina-3"
+  ],
+  "caraibes-gps/3.25/Falmouth Harbour Marina": [
+   "antigua-et-barbuda-antigua-falmouth-harbour-marina-2"
+  ],
+  "caraibes-gps/3.26/Jolly Harbour Marina": [
+   "antigua-et-barbuda-antigua-jolly-harbour-marina-2",
+   "antigua-et-barbuda-antigua-jolly-harbour-marina-3"
+  ],
+  "caraibes-gps/3.27/Heritage Quay": [],
+  "caraibes-gps/3.33/Little Bay, port": [
+   "montserrat-little-bay-port-2"
+  ],
+  "caraibes-gps/3.36/Prince Rupert Bay": [],
+  "caraibes-gps/4.01/IGY Rodney Bay Marina": [
+   "sainte-lucie-igy-rodney-bay-marina-3",
+   "sainte-lucie-igy-rodney-bay-marina-2"
+  ],
+  "caraibes-gps/4.03/Marigot Bay": [
+   "sainte-lucie-marigot-bay-2",
+   "sainte-lucie-marigot-bay-3"
+  ],
+  "caraibes-gps/4.03/Marigot Bay Yacht Haven": [
+   "sainte-lucie-marigot-bay-yacht-haven-2",
+   "sainte-lucie-marigot-bay-yacht-haven-3"
+  ],
+  "caraibes-gps/4.06/Malgretoute": [
+   "sainte-lucie-malgretoute-1",
+   "sainte-lucie-malgretoute-3"
+  ],
+  "caraibes-gps/4.08/Bridgetown Deep Water Harbour": [],
+  "caraibes-gps/4.10/Port St Charles Marina": [
+   "barbade-port-st-charles-marina-1",
+   "barbade-port-st-charles-marina-2"
+  ],
+  "caraibes-gps/4.11/Port Ferdinand Marina": [
+   "barbade-port-ferdinand-marina-2",
+   "barbade-port-ferdinand-marina-1"
+  ],
+  "caraibes-gps/4.14/Wallilabou Bay": [
+   "saint-vincent-et-les-grenadines-saint-vincent-wallilabou-bay-2",
+   "saint-vincent-et-les-grenadines-saint-vincent-wallilabou-bay-3"
+  ],
+  "caraibes-gps/4.22/Secret Harbour Marina": [
+   "grenade-secret-harbour-marina-2"
+  ],
+  "caraibes-gps/4.23/Clarkes Court Boatyard and Marina": [],
+  "caraibes-gps/4.23/Whisper Cove Marina": [],
+  "caraibes-gps/4.24/Le Phare Bleu Marina": [],
+  "caraibes-gps/4.26/Coral Cove Marina": [
+   "trinite-et-tobago-trinidad-coral-cove-marina-3"
+  ],
+  "caraibes-gps/4.26/CrewsInn Marina": [
+   "trinite-et-tobago-trinidad-crewsinn-marina-3"
+  ],
+  "caraibes-gps/4.28/Port of Spain Harbour": [],
+  "caraibes-gps/4.31/Scarborough Harbour": [
+   "trinite-et-tobago-tobago-scarborough-harbour-1",
+   "trinite-et-tobago-tobago-scarborough-harbour-3"
+  ],
+  "caraibes-gps/4.31/Store Bay": [],
+  "caraibes-gps/4.33/Port de Barcadera": [],
+  "caraibes-gps/4.34/Oranjestad Harbour": [],
+  "caraibes-gps/4.34/Wind Creek Marina": [],
+  "caraibes-gps/4.36/Harbour Village Marina": [],
+  "caraibes-gps/4.36/Kralendijk, bouées visiteurs": [
+   "pays-bas-caribeens-bonaire-kralendijk-bouees-visiteurs-1"
+  ],
+  "caraibes-gps/4.38/Caracasbaai": [
+   "curacao-caracasbaai-2"
+  ],
+  "caraibes-gps/4.39/Schottegat": [
+   "curacao-schottegat-1",
+   "curacao-schottegat-2"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Bequia Marina, Occar / Hamilton": [
+   "saint-vincent-et-les-grenadines-bequia-bequia-marina-occar-hamilton-2",
+   "saint-vincent-et-les-grenadines-bequia-bequia-marina-occar-hamilton-3",
+   "saint-vincent-et-les-grenadines-bequia-bequia-marina-occar-hamilton-1"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Glossy Bay / Sandy Lane Yacht Club": [],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Carnash Bay et plage dite Careenage dans certains guides": [
+   "saint-vincent-et-les-grenadines-mayreau-carnash-bay-et-plage-dite-careenage-dans-certains-guides-2"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Chatham Bay, Union Island": [
+   "saint-vincent-et-les-grenadines-grenadines-chatham-bay-union-island-3"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock": [
+   "saint-vincent-et-les-grenadines-grenadines-clifton-anchorage-yacht-club-bougainvilla-et-lambis-dock-1"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island": [
+   "saint-vincent-et-les-grenadines-grenadines-clifton-harbour-union-island-2"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Friendship Bay, sud": [
+   "saint-vincent-et-les-grenadines-bequia-friendship-bay-sud-1",
+   "saint-vincent-et-les-grenadines-bequia-friendship-bay-sud-3"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Lower Bay": [
+   "saint-vincent-et-les-grenadines-bequia-lower-bay-1",
+   "saint-vincent-et-les-grenadines-bequia-lower-bay-2"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Mustique : Britannia Bay / Lovell": [
+   "saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-2",
+   "saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-1"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Mustique : Endeavour Bay, Macaroni Bay et côte au vent": [
+   "saint-vincent-et-les-grenadines-mustique-mustique-endeavour-bay-macaroni-bay-et-cote-au-vent-1",
+   "saint-vincent-et-les-grenadines-mustique-mustique-endeavour-bay-macaroni-bay-et-cote-au-vent-2"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Point Bay / côté nord d’Admiralty Bay": [
+   "saint-vincent-et-les-grenadines-bequia-point-bay-cote-nord-d-admiralty-bay-2",
+   "saint-vincent-et-les-grenadines-bequia-point-bay-cote-nord-d-admiralty-bay-3",
+   "saint-vincent-et-les-grenadines-bequia-point-bay-cote-nord-d-admiralty-bay-1"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Port Elizabeth / Admiralty Bay, mouillage principal": [
+   "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-2",
+   "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-3",
+   "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-1"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Princess Margaret Bay / Tony Gibbons Beach": [
+   "saint-vincent-et-les-grenadines-bequia-princess-margaret-bay-tony-gibbons-beach-3",
+   "saint-vincent-et-les-grenadines-bequia-princess-margaret-bay-tony-gibbons-beach-1"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Saline Bay, ouest": [],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Spring Bay / Industry Bay–Crescent Beach / Hope Bay": [
+   "saint-vincent-et-les-grenadines-bequia-spring-bay-industry-baycrescent-beach-hope-bay-1",
+   "saint-vincent-et-les-grenadines-bequia-spring-bay-industry-baycrescent-beach-hope-bay-2"
+  ],
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Twassante Bay et côte au vent de Mayreau": [
+   "saint-vincent-et-les-grenadines-mayreau-twassante-bay-et-cote-au-vent-de-mayreau-3"
+  ],
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Blue Lagoon, Saint-Vincent": [],
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Hillsborough Bay": [
+   "grenade-carriacou-hillsborough-bay-1",
+   "grenade-carriacou-hillsborough-bay-3"
+  ],
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/L’Esterre Bay / Paradise Beach / Lauriston Point": [
+   "grenade-carriacou-l-esterre-bay-paradise-beach-lauriston-point-1",
+   "grenade-carriacou-l-esterre-bay-paradise-beach-lauriston-point-3"
+  ],
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade": [
+   "grenade-port-louis-marina-st-georges-grenade-2",
+   "grenade-port-louis-marina-st-georges-grenade-3"
+  ],
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Accul / plage de la Caravelle": [
+   "guadeloupe-grande-terre-anse-accul-plage-de-la-caravelle-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Champagne / Anse du Mancenillier": [
+   "guadeloupe-grande-terre-anse-champagne-anse-du-mancenillier-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Fidelin / Fideling, Terre-de-Bas": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Galet": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Marigot": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie": [
+   "guadeloupe-grande-terre-anse-bertrand-bourg-porte-d-enfer-grande-vigie-2"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Baie de Pompierre": [
+   "guadeloupe-terre-de-haut-baie-de-pompierre-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande Baie, Le Gosier": [
+   "guadeloupe-grande-terre-grande-baie-le-gosier-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas": [
+   "guadeloupe-terre-de-bas-grande-anse-terre-de-bas-2"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Le Moule : port de pêche": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier": [],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut": [
+   "guadeloupe-terre-de-haut-pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut-2"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas": [
+   "guadeloupe-terre-de-bas-petite-anse-bord-de-mer-terre-de-bas-2"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bleu": [
+   "guadeloupe-grande-terre-pointe-fouillole-lagon-bleu-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : marina de la Grande Saline": [
+   "guadeloupe-grande-terre-saint-francois-marina-de-la-grande-saline-2",
+   "guadeloupe-grande-terre-saint-francois-marina-de-la-grande-saline-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : port de pêche / gare maritime": [
+   "guadeloupe-grande-terre-saint-francois-port-de-peche-gare-maritime-2",
+   "guadeloupe-grande-terre-saint-francois-port-de-peche-gare-maritime-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Sainte-Anne : anse du bourg / port de pêche": [
+   "guadeloupe-grande-terre-sainte-anne-anse-du-bourg-port-de-peche-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet à Cabrit / Anse Sous-le-Vent": [
+   "guadeloupe-terre-de-haut-ilet-a-cabrit-anse-sous-le-vent-1",
+   "guadeloupe-terre-de-haut-ilet-a-cabrit-anse-sous-le-vent-2",
+   "guadeloupe-terre-de-haut-ilet-a-cabrit-anse-sous-le-vent-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Ballet, au sud": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot": [
+   "guadeloupe-marie-galante-anse-canot-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis": [
+   "guadeloupe-marie-galante-anse-de-mays-moustique-au-nord-de-saint-louis-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse des Galets / Pointe des Colibris": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Bourg de Bouillante / Source chaude du Curé": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants": [
+   "guadeloupe-basse-terre-anse-a-la-barque-bouillante-vieux-habitants-3",
+   "guadeloupe-basse-terre-anse-a-la-barque-bouillante-vieux-habitants-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / port du bourg": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-de-Marie-Galante : port local / La Feuillère": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg": [
+   "guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg-2",
+   "guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grand-Bourg : bassin plaisance / port de pêche et de navettes": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Deshaies / Rifflet": [
+   "guadeloupe-basse-terre-grande-anse-de-deshaies-rifflet-2",
+   "guadeloupe-basse-terre-grande-anse-de-deshaies-rifflet-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Trois-Rivières": [
+   "guadeloupe-basse-terre-grande-anse-de-trois-rivieres-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Morne-à-l’Eau : Vieux-Bourg / port": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Canal : port local": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe-Noire : bourg / port local": [
+   "guadeloupe-basse-terre-pointe-noire-bourg-port-local-2",
+   "guadeloupe-basse-terre-pointe-noire-bourg-port-local-3"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur": [
+   "guadeloupe-port-louis-bassin-du-port-anse-de-la-guerite-anse-du-souffleur-1"
+  ],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Sainte-Rose : port / Morne Rouge": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort / Anse Bambou / secteur des Irois": [],
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant": [
+   "martinique-anses-d-arlet-et-diamant-anse-cafard-grande-anse-du-diamant-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan": [
+   "martinique-cote-sud-anse-caritan-2",
+   "martinique-cote-sud-anse-caritan-3"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière": [
+   "martinique-anses-d-arlet-et-diamant-anse-chaudiere-1",
+   "martinique-anses-d-arlet-et-diamant-anse-chaudiere-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour": [
+   "martinique-anses-d-arlet-et-diamant-anse-dufour-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote": [
+   "martinique-cote-sud-anse-figuier-rade-de-riviere-pilote-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire": [
+   "martinique-anses-d-arlet-et-diamant-anse-noire-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet": [
+   "martinique-anses-d-arlet-et-diamant-anse-du-bourg-des-anses-d-arlet-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers": [
+   "martinique-baie-de-fort-de-france-anse-a-buf-secteur-vers-l-ilet-a-ramiers-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron": [
+   "martinique-nord-caraibe-anse-a-voile-anse-couleuvre-anse-ceron-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne": [
+   "martinique-baie-de-fort-de-france-anse-a-l-ane-1",
+   "martinique-baie-de-fort-de-france-anse-a-l-ane-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote": [
+   "martinique-nord-caraibe-case-pilote-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur": [
+   "martinique-cote-sud-cul-de-sac-du-marin-rade-la-duprey-et-secteur-interieur-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis": [
+   "martinique-baie-de-fort-de-france-fort-de-france-baie-des-flamands-fort-saint-louis-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML": [
+   "martinique-baie-de-fort-de-france-fort-de-france-centre-de-carenage-des-tourelles-station-cap-dcml-3"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines": [
+   "martinique-cote-sud-grande-anse-des-salines-1",
+   "martinique-cote-sud-grande-anse-des-salines-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure": [
+   "martinique-anses-d-arlet-et-diamant-grande-anse-d-arlet-incluant-la-rade-exterieure-1"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grand’Rivière": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance": [
+   "martinique-cote-sud-le-marin-port-de-plaisance-3"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Vauclin, port de pêche / Pointe Faula": [
+   "martinique-cote-atlantique-le-vauclin-port-de-peche-pointe-faula-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet": [
+   "martinique-anses-d-arlet-et-diamant-petite-anse-d-arlet-1",
+   "martinique-anses-d-arlet-et-diamant-petite-anse-d-arlet-3"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse": [
+   "martinique-cote-sud-sainte-luce-bourg-corps-de-garde-pointe-borgnese-2",
+   "martinique-cote-sud-sainte-luce-bourg-corps-de-garde-pointe-borgnese-3"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe": [
+   "martinique-cote-atlantique-sainte-marie-marigot-basse-pointe-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé": [
+   "martinique-nord-caraibe-schlcher-case-navire-fond-lahaye-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique": [
+   "martinique-cote-atlantique-tartane-la-crique-1",
+   "martinique-cote-atlantique-tartane-la-crique-2"
+  ],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze": [],
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose": [
+   "martinique-cote-atlantique-ilet-madame-pointe-la-rose-1",
+   "martinique-cote-atlantique-ilet-madame-pointe-la-rose-2"
+  ]
+ }
+}
