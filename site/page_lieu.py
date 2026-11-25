@@ -455,15 +455,20 @@ def etoiles(note):
 def bloc_score(attributs):
     """Nootik score (D029, D031) : la note globale sur 10 et son libellé, la confiance, puis chaque critère connu avec sa valeur
     en clair et ses étoiles de mer, par groupe (pas de chiffre par critère) ; les critères inconnus tiennent en une ligne.
-    Usages adaptés et déconseillés, puis « Donnez votre avis » (D037). « Interdit » remplace la note."""
+    Usages adaptés et déconseillés, puis « Donnez votre avis » (D037). « Interdit » remplace la note.
+    D056 : avec une note, le détail des critères se replie (details) ; les critères de sécurité sous 4/10 restent visibles
+    (vigilance). Sans note : « Trop peu d'informations », les critères connus dépliés, le nombre à renseigner, l'avis en premier."""
     s = evaluation.evaluer(attributs)
     confiance = {"elevee": "Confiance élevée", "moyenne": "Confiance moyenne", "estimee": "Note estimée"}[s["confiance"]]
     connus = sum(1 for c in s["criteres"] if c["note"] is not None)
     applicables = sum(1 for c in s["criteres"] if not c["sans_objet"])
+    note = s["note"] is not None or s["interdit"]  # D056 : sans note, ni « Note estimée » ni accordéon
     tete = (f'<div class="l-score__tete{" l-score__tete--interdit" if s["interdit"] else ""}">'
             + (f'<span class="l-score__note">{_dec(s["note"])}<small>/10</small></span>' if s["note"] is not None else "")
             + f'<span class="l-score__libelle">{e(s["libelle"])}</span>'
-            + f'<span class="l-score__confiance">{confiance} · {connus} critères sur {applicables}'
+            + (f'<span class="l-score__confiance">{confiance} · {connus} critères sur {applicables}' if note else
+               f'<span class="l-score__confiance">Trop peu d’informations pour noter ce mouillage ({connus} critère'
+               f'{"s" if connus > 1 else ""} sur {applicables})')
             + (f" · plafonné : {e(s['plafond'])}" if s["plafond"] else "") + "</span></div>")
     groupes, inconnus = [], []
     for g in s["groupes"]:
@@ -477,17 +482,35 @@ def bloc_score(attributs):
                           + (etoiles(c["note"]) if c["note"] is not None else "") + "</li>")
         if lignes:
             groupes.append(f'<li><p class="l-crit__groupe">{e(g["libelle"])}</p><ul>{"".join(lignes)}</ul></li>')
-    manque = (f'<p class="l-score__manque">Non renseigné&nbsp;: {e(", ".join(inconnus))}. '
-              f'<a href="/fr/compte/connexion/">Compléter</a></p>' if inconnus else "")
+    if not inconnus:
+        manque = ""
+    elif note:
+        manque = (f'<p class="l-score__manque">Non renseigné&nbsp;: {e(", ".join(inconnus))}. '
+                  f'<a href="/fr/compte/connexion/">Compléter</a></p>')
+    else:
+        manque = (f'<p class="l-score__manque">{len(inconnus)} critère{"s" if len(inconnus) > 1 else ""} à renseigner. '
+                  f'<a href="/fr/compte/connexion/">Compléter</a></p>')
+    detail, vigilance = (f'<ul class="l-crits">{"".join(groupes)}</ul>' if groupes else "") + manque, ""
+    if note and groupes:  # D056 : le détail se replie ; la sécurité médiocre reste visible
+        securite = s["groupes"][0]["cle"]
+        alertes = [c for c in s["criteres"] if c["groupe"] == securite and c["note"] is not None and c["note"] < evaluation.SEUIL_DECONSEILLE]
+        vigilance = (f'<ul class="l-score__vigilance" aria-label="Points de vigilance">' + "".join(
+            f'<li>{icones.svg("triangle-alert")}<span><strong>{e(c["libelle"])}</strong>&nbsp;: '
+            f'{e(c["valeur_libelle"][0].lower() + c["valeur_libelle"][1:])}</span></li>' for c in alertes) + "</ul>" if alertes else "")
+        detail = (f'<details class="l-score__detail"><summary>{icones.svg("chevron-down")}Détail des {connus} critère'
+                  f'{"s" if connus > 1 else ""}</summary>{detail}</details>')
     usages = []
     if s["adapte"]:
         usages.append(f'<strong>Adapté à</strong>&nbsp;: {e(", ".join(s["adapte"]))}.')
     if s["deconseille"]:
         usages.append("<strong>Déconseillé pour</strong>&nbsp;: " + e(", ".join(f"{nom} ({raison})" for nom, raison in s["deconseille"])) + ".")
-    return (f'<div class="l-score" role="group" aria-label="Nootik score"><p class="l-score__titre">Nootik score</p>{tete}'
-            + (f'<ul class="l-crits">{"".join(groupes)}</ul>' if groupes else "") + manque
-            + (f'<p class="l-score__usages">{" ".join(usages)}</p>' if usages else "")
-            + f'<a class="n-btn n-btn--secondaire l-score__avis" href="/fr/compte/connexion/">{icones.svg("pen-line")}Donnez votre avis</a></div>')
+    if note:  # vigilance et usages avant le détail replié
+        corps = vigilance + (f'<p class="l-score__usages">{" ".join(usages)}</p>' if usages else "") + detail
+    else:
+        corps = detail + (f'<p class="l-score__usages">{" ".join(usages)}</p>' if usages else "")
+    return (f'<div class="l-score" role="group" aria-label="Nootik score"><p class="l-score__titre">Nootik score</p>{tete}{corps}'
+            f'<a class="n-btn n-btn--{"secondaire" if note else "primaire"} l-score__avis" href="/fr/compte/connexion/">'
+            f'{icones.svg("pen-line")}Donnez votre avis</a></div>')
 
 
 def bloc_pictos(attributs):

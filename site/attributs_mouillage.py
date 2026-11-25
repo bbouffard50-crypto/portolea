@@ -467,8 +467,8 @@ def pictos(a):
         bateaux.append(f'Tirant d’eau ≤ {a["tirant_max"]} m')
     if a.get("longueur_max"):
         bateaux.append(f'≤ {a["longueur_max"]} m de long')
-    if a.get("maree") in ("oui", "non"):
-        bateaux.append("Marée à prendre en compte" if a["maree"] == "oui" else "Marée négligeable")
+    if a.get("maree") == "oui":  # marée ou courant négligeable : rien à afficher (fondateur, 25/11)
+        bateaux.append("Marée à prendre en compte")
     o.append(("bateaux", "sailboat", "Bateaux", " · ".join(bateaux) or "Non renseigné", "info" if bateaux else "inconnu"))
 
     capacite = referentiel.LIBELLE_FAIT.get(("capacite", a.get("capacite", "")), "")
@@ -495,7 +495,8 @@ CHAMPS_PICTO = {"amarrage": ("amarrage",), "fond": ("fond", "profondeur"), "bate
 def a_confirmer(picto, a):
     """Un picto dont une valeur ne tient qu'au web (D024) le dit, en orange : le fondateur ne l'a pas relue."""
     cle, icone, libelle, valeur, niveau = picto
-    if niveau == "inconnu" or not any(c in a.get("_web", ()) for c in CHAMPS_PICTO[cle]) or valeur.endswith("à confirmer"):
+    champs = [c for c in CHAMPS_PICTO[cle] if c != "maree" or a.get("maree") == "oui"]  # marée négligeable : pas affichée
+    if niveau == "inconnu" or not any(c in a.get("_web", ()) for c in champs) or valeur.endswith("à confirmer"):
         return picto
     return (cle, icone, libelle, f"{valeur}, à confirmer", "moyen" if niveau in ("bon", "info") else niveau)
 

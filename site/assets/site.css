@@ -332,6 +332,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-score__confiance { flex-basis: 100%; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
 .l-score__usages { margin: 0; font-size: 14px; line-height: 20px; }
 .l-score__avis { justify-self: start; }
+/* D056 : vigilance toujours visible, détail des critères replié (details) */
+.l-score__vigilance { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }
+.l-score__vigilance li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; }
+.n-scope .l-score__vigilance svg.lucide { width: 16px; height: 16px; margin-top: 2px; color: var(--alerte); }
+.l-score__detail > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 14px; color: var(--lagon); cursor: pointer; list-style: none; }
+.l-score__detail > summary::-webkit-details-marker { display: none; }
+.n-scope .l-score__detail > summary svg.lucide { width: 18px; height: 18px; transition: transform 150ms ease; }
+.l-score__detail[open] > summary svg.lucide { transform: rotate(180deg); }
+.l-score__detail > :not(summary) { margin-bottom: var(--espace-2); }
 .l-pictos__manque { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 /* Gabarit unique des mouillages (D024) : rubrique vide, fait web à confirmer, secteur rouleur de la rose */
 .l-vide, .l-source { font-size: 14px; line-height: 20px; color: var(--encre-douce); }

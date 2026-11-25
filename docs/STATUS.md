@@ -157,3 +157,5 @@
 - 2026-11-25 : fiche port sur la grille du mouillage (D018 révisée) : plus d'onglets, titre et médias à gauche, fiche technique du guide à droite
   (places, tirant d'eau, tarif, port d'entrée : 55 ports sur 151 ; rien si la ligne couvre plusieurs ports). `test_chiffres_du_port`, ordre du port mis à jour.
   À valider par le fondateur avant commit. `test_pictos_connus_seulement` échoue à cause des changements non commités d'une autre session (attributs_mouillage).
+- 2026-11-25 : Portolea score replié (D056, validé par le fondateur) : `page_lieu.bloc_score` (vigilance, `<details>`, cas sans note), styles dans `site.css`, test `test_score_replie_et_sans_note`. 251 fiches avec accordéon (187 avec vigilance), 95 sans note. Vu à l'écran (Prince Rupert Bay, Crocus Bay ; ordinateur, téléphone).
+- 2026-11-25 : marée ou courant négligeable plus affichée (fondateur) : le picto « Bateaux » ne garde que « Marée à prendre en compte » (24 mouillages) ; les 270 « négligeable » disparaissent, et une marée relevée sur le web ne marque plus « à confirmer » un tirant d'eau relu (`attributs_mouillage.pictos`, `a_confirmer`).

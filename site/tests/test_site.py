@@ -317,24 +317,47 @@ class Fiche(unittest.TestCase):
                       '<span class="n-etoiles" role="img" aria-label="4,5 étoiles de mer sur 5"><span style="--n:90%"></span></span>', score)
         self.assertIn('<p class="l-crit__groupe">Sécurité</p>', score)
         self.assertRegex(score, r'<p class="l-score__manque">Non renseigné&nbsp;: [^<]*paysage[^<]*\. <a href="/fr/compte/connexion/">Compléter</a></p>')
+        self.assertRegex(score, r'<details class="l-score__detail"><summary><svg [^>]*>.*?</svg>Détail des \d+ critères</summary>'
+                                r'<ul class="l-crits">')  # D056 : le détail replié, le manque avec lui
+        self.assertLess(score.index("<details"), score.index("l-score__manque"))
         self.assertLess(FICHE.index('class="l-score"'), FICHE.index('class="l-pictos'))
         # D037 : le bouton d'avis ferme le bloc du score
         self.assertRegex(FICHE.split('class="l-pictos')[0], r'<a class="n-btn n-btn--secondaire l-score__avis" href="/fr/compte/connexion/">'
                                                            r'<svg [^>]*>.*?</svg>Donnez votre avis</a></div><ul $')
         schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
-        self.assertIn("Note estimée · ", schoelcher)
+        self.assertIn("Note estimée · " if "l-score__note" in schoelcher else "Trop peu d’informations", schoelcher)  # D056
         self.assertNotIn("l-score", FICHE.split('class="l-pictos')[1])  # une seule fois
         self.assertNotIn('class="l-score"', PAGE)  # pas sur l'accueil
         self.assertIn(".n-etoiles {", FICHIERS["assets/site.css"])
+
+    def test_score_replie_et_sans_note(self):
+        """D056 : avec une note, la vigilance (sécurité sous 4/10) et les usages restent visibles, le détail se replie ;
+        sans note, ni « Note estimée » ni accordéon : le nombre de critères à renseigner et l'avis en bouton principal."""
+        marin = {"fond": "vase", "abri_de": "N;NE;E;SE;S;NO", "roulis": "souvent", "approche": "jour", "surete": "vigilance",
+                 "calme": "anime_jour", "affluence": "plein", "paysage": "agreable", "prix_montant": "0"}
+        score = page_lieu.bloc_score(marin)
+        vigilance = re.search(r'<ul class="l-score__vigilance".*?</ul>', score).group(0)
+        self.assertIn("<strong>Houle et roulis</strong>&nbsp;: souvent rouleur", vigilance)
+        self.assertNotIn("Approche", vigilance)  # facile de jour : pas sous 4/10
+        self.assertLess(score.index("l-score__vigilance"), score.index("<details"))
+        self.assertIn("n-btn--secondaire l-score__avis", score)
+        sans = page_lieu.bloc_score({"roulis": "calme", "paysage": "tres_beau"})
+        self.assertIn('<span class="l-score__libelle">Pas encore de note</span>', sans)
+        self.assertIn("Trop peu d’informations pour noter ce mouillage (2 critères sur ", sans)
+        for absent in ("Note estimée", "<details", "l-score__vigilance", "l-score__note"):
+            self.assertNotIn(absent, sans)
+        self.assertIn('<ul class="l-crits">', sans)  # les critères connus, dépliés
+        self.assertRegex(sans, r'<p class="l-score__manque">\d+ critères à renseigner\. <a href="/fr/compte/connexion/">Compléter</a></p>')
+        self.assertIn("n-btn--primaire l-score__avis", sans)
 
     def test_pictos_connus_seulement(self):
         """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
         schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
         pictos = re.search(r'<ul class="l-pictos".*?</ul>', schoelcher, re.S).group(0)
-        self.assertEqual(pictos.count("<li"), 4)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée par l'agent (D033)
+        self.assertEqual(pictos.count("<li"), 3)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux »
         self.assertNotIn("Non renseigné", pictos)
-        self.assertIn("Marée négligeable</span>", pictos)  # D036 : relu, plus « à confirmer »
-        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: capacité. '
+        self.assertNotIn("Marée", pictos)  # marée ou courant négligeable : pas affiché (fondateur, 25/11)
+        self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: bateaux, capacité. '
                       '<a href="/fr/compte/connexion/">Compléter</a></p>', schoelcher)
         self.assertNotIn("l-pictos--long", schoelcher)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', FICHE, re.S).group(0)  # Tyrrel Bay : critères du bloc « criteres » (D024)
