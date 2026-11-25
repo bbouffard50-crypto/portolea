@@ -65,15 +65,12 @@ RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins list�
 MAX_PAR_CATEGORIE = 25  # repères OpenStreetMap par catégorie sur la carte
 ORDRE_OFFRES = ["bateau", "hebergement", "activites", "voiture", "equipement"]
 # Sections de la colonne principale, dans l'ordre de lecture ; après « | », celles qui suivent les vidéos sur téléphone.
-# Mouillage : la maquette du fondateur (D022) ; port : l'ordre des questions d'un équipage (D018). La publicité reste
+# Mouillage : la maquette du fondateur (D022) ; port : la même grille, dans l'ordre des questions d'un équipage (D018, 25/11). La publicité reste
 # après les règles et le mouillage.
 ORDRE = {"mouillage": ("mouillage", "carte", "services", "terre", "voir", "acces", "pub1", "corrections", "|",
                        "affiliation", "avis", "questions", "proximite", "pub2"),
-         "port": ("acces", "carte", "mouillage", "services", "pub1", "terre", "voir", "|",
-                  "affiliation", "proximite", "pub2", "avis", "questions", "corrections")}
-# Onglets : neuf au plus ; « Découvrir » réunit à voir et vidéos, les services d'un mouillage se lisent sous le mouillage.
-LIBELLES = {"bref": "En bref", "meteo": "Météo", "acces": "Accès", "carte": "Carte", "mouillage": "Mouillage",
-            "services": "Services", "terre": "À terre", "voir": "Découvrir", "videos": "Découvrir", "avis": "Avis", "proximite": "Autour"}
+         "port": ("mouillage", "carte", "services", "acces", "terre", "voir", "pub1", "corrections", "|",
+                  "affiliation", "avis", "questions", "proximite", "pub2")}
 LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
 MARQUEUR = {"mouillage": ("", "anchor"), "port_marina": (" n-marqueur--port", "sailboat"),
             "reparation": (" n-marqueur--port", "hammer"), "poi": (" n-marqueur--repere", None)}
@@ -1145,11 +1142,11 @@ def bloc_titre(fiche, zone):
             f'<h1 class="t-h1" id="t-titre">{e(fiche["nom"])}</h1><p class="l-bref__zone">{e(zone)}</p></header>')
 
 
-def bloc_en_bref(fiche, lieu, zone, badges, bandeau, relatif, contacts=(), services=""):
+def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""):
     """La carte « En bref » (D022) : titre, zone, pastilles, intro, le mouillage en pictos ou les services du port,
     qui appeler, le reste, la position, puis enregistrer, partager, itinéraire.
-    Mouillage (D031, D037) : le titre passe à gauche (bloc_titre), la position avec la carte ; la carte s'ouvre sur
-    enregistrer et partager, sans itinéraire."""
+    Mouillage (D031, D037), port depuis le 25/11 : le titre passe à gauche (bloc_titre), la position avec la carte ; la carte
+    s'ouvre sur enregistrer et partager (et itinéraire pour un port)."""
     appels = f"<dl>{bloc_contacts(contacts)}</dl>" if contacts else ""
     lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
     itineraire = f"/fr/itineraires/nouveau/?arrivee={quote(relatif, safe='')}"
@@ -1158,13 +1155,9 @@ def bloc_en_bref(fiche, lieu, zone, badges, bandeau, relatif, contacts=(), servi
                + ("" if lieu["type"] == "mouillage" else
                   f'<a class="n-btn n-btn--secondaire" href="{itineraire}">{icones.svg("route")}Itinéraire</a>') + "</div>")
     reste = f'{bandeau}{services}{appels}' + (f"<dl>{lignes}</dl>" if lignes else "")
-    if lieu["type"] == "mouillage":
-        return (f'<section class="l-bref l-bref--mouillage" id="bref" aria-labelledby="t-bref"><h2 class="u-masque" id="t-bref">En bref</h2>'
-                f'{actions}' + (f'<div class="n-rang">{badges}</div>' if badges else "") + f"{reste}</section>")
-    return (f'<section class="l-bref" id="bref" aria-labelledby="t-bref">'
-            f'<p class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</p><h1 class="t-h1" id="t-bref">{e(fiche["nom"])}</h1>'
-            f'<p class="l-bref__zone">{e(zone)}</p><div class="n-rang">{badges}</div>'
-            f'<p class="l-bref__resume">{telephones(e(fiche["resume"]))}</p>{reste}{bloc_coord(lieu)}{actions}</section>')
+    port = " l-bref--port" if lieu["type"] != "mouillage" else ""
+    return (f'<section class="l-bref l-bref--mouillage{port}" id="bref" aria-labelledby="t-bref"><h2 class="u-masque" id="t-bref">En bref</h2>'
+            f'{actions}' + (f'<div class="n-rang">{badges}</div>' if badges else "") + f"{reste}</section>")
 
 
 def bloc_avis(boutons=True):
@@ -1261,6 +1254,9 @@ def construire(d, nom, fiche=None, apercu=True):
     regl = regl if regl["features"] else None
     services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []
     documents = documents_ports().get(lieu["ext_key"], []) if port else []
+    partage = port and sum(x["type"] == "port_marina" and fiche_auto.passages().get(x["ext_key"]) is fiche.get("guide_source")
+                           for x in d["lieux"]) > 1  # une ligne du guide pour plusieurs ports : ses chiffres sont à l'un d'eux
+    chiffres, entree_guide = services_port.chiffres(fiche.get("guide_source"), donnees.nom_court(lieu["nom"]), partage) if port else ([], False)
     attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"]),
                                               redige=fiche.get("criteres")) if lieu["type"] == "mouillage" else None
     if attributs is not None:  # un repère « ponton d'annexe » (D026) donne le débarquement (D029)
@@ -1287,7 +1283,7 @@ def construire(d, nom, fiche=None, apercu=True):
             etapes.append((donnees.nom_zone(z), chemin))
     etapes.append((fiche["nom"], None))
 
-    entree = any("Port d’entrée" in r["titre"] for r in fiche["regles"])
+    entree = entree_guide or any("Port d’entrée" in r["titre"] for r in fiche["regles"])
     badges = '<span class="n-badge n-badge--reglement">' + icones.svg("stamp") + "Port d’entrée</span>" if entree else ""
     # Pour l'index de recherche (donnees.index_recherche) : note, usages adaptés et services, « snorkeling martinique », « gazole ».
     score = evaluation.evaluer(attributs) if attributs is not None else None
@@ -1310,22 +1306,22 @@ def construire(d, nom, fiche=None, apercu=True):
         bandeau_bref = bloc_score(attributs) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques)
     elif fiche.get("abri"):
         bandeau_bref = bloc_abri(fiche, abrites, exposes)
+    if chiffres:  # port : sa fiche technique, avant ses services
+        bandeau_bref += f'<dl class="n-attributs l-bref__rubriques">{"".join(ligne_attribut(c, v) for c, v in chiffres)}</dl>'
 
     def rendre(apercu):
         figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan, regl, ais=relatif.strip("/").split("/", 1)[1] + ".json")
-        if lieu["type"] == "mouillage":  # D029 : un seul texte, à gauche ; sans guide ni description, le résumé y passe
-            guide = bloc_guide(fiche, zone["nom"], lieu.get("description") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)
-        else:
-            guide = bloc_guide(fiche, zone["nom"])
+        # D029 : un seul texte, à gauche ; sans guide ni description, le résumé y passe (port compris depuis le 25/11)
+        guide = bloc_guide(fiche, zone["nom"], lieu.get("description") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
         voisins_ = bloc_voisins(d, lieu, proches)
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
         genre = "mouillage" if lieu["type"] == "mouillage" else "port"
-        nom_mouillage = "Le mouillage" if genre == "mouillage" else "Amarrage"
+        nom_mouillage = "Le mouillage" if genre == "mouillage" else "La marina" if fiche["etiquette"] == "Marina" else "Le port"
         s = {
             "acces": section("acces", "Accès et formalités", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
             # D037 : ni titre visible ni chapeau au-dessus de la carte
-            "carte": section("carte", "Carte", (bloc_coord(lieu) if genre == "mouillage" else "") + figure).replace(
+            "carte": section("carte", "Carte", bloc_coord(lieu) + figure).replace(
                 '<h2 class="t-h2" id="t-carte">', '<h2 class="t-h2 u-masque" id="t-carte">'),
             "mouillage": section("mouillage", nom_mouillage, bloc_attributs_propres(fiche) + guide["mouillage"]
                                  or (vide("Le texte du mouillage reste à écrire.") if attributs is not None else "")),
@@ -1352,27 +1348,17 @@ def construire(d, nom, fiche=None, apercu=True):
         }
         videos = bloc_videos(fiche.get("videos", []), apercu)
         meteo = bloc_meteo(relatif, apercu, abrites, exposes)
-        media = bloc_media(fiche["nom"], photos, dims, apercu, videos) if genre == "mouillage" else ""
-        # Onglets : la colonne (En bref, Météo), puis les sections dans l'ordre de lecture ; « Découvrir » mène aux
-        # vidéos quand il n'y a rien à voir.
-        ordre = ORDRE[genre]
-        cles = ["bref", "meteo"] + [k for k in ordre if k in LIBELLES and (genre != "mouillage" or k != "services")]
-        if not s["voir"] and videos:
-            cles[cles.index("voir")] = "videos"
-        presentes = {"bref": True, "meteo": meteo, "videos": videos, **s}
-        sommaire = [(k, "Amarrage" if k == "mouillage" and genre == "port" else LIBELLES[k], presentes[k]) for k in cles]
+        media = bloc_media(fiche["nom"], photos, dims, apercu, videos)
         return remplir(modele, {
             "fil": bloc_fil(etapes),
-            "en_bref": bloc_en_bref(fiche, lieu, zone_nom, badges, bandeau_bref, relatif,
+            "en_bref": bloc_en_bref(fiche, lieu, badges, bandeau_bref, relatif,
                                     contacts_guide.contacts(fiche.get("guide_source") or fiche.get("guide")), bloc_services_port(services) if services else ""),
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos and not media else "",
             "s_videos": "" if media else videos, "s_meteo": meteo, "pub_colonne": bloc_pub("colonne", apercu),
             "media_lieu": media,
-            # Mouillage (D031) : ni onglets ni rappel ; le titre ouvre la colonne de gauche, le texte suit sans intertitre visible
-            "titre_lieu": bloc_titre(fiche, zone_nom) if genre == "mouillage" else "",
-            "sommaire": "" if genre == "mouillage" else bloc_sommaire(sommaire, f'<strong>{e(fiche["nom"])}</strong>{badges}'),
-            "sections": colonne_principale(s, ordre).replace('<h2 class="t-h2" id="t-mouillage">', '<h2 class="t-h2 u-masque" id="t-mouillage">')
-            if genre == "mouillage" else colonne_principale(s, ordre),
+            # D031, étendu aux ports le 25/11 : ni onglets ni rappel ; le titre ouvre la colonne de gauche, le texte suit sans intertitre visible
+            "titre_lieu": bloc_titre(fiche, zone_nom),
+            "sections": colonne_principale(s, ORDRE[genre]).replace('<h2 class="t-h2" id="t-mouillage">', '<h2 class="t-h2 u-masque" id="t-mouillage">'),
         })
 
     contenu = rendre(False)

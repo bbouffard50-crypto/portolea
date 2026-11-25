@@ -24,6 +24,7 @@ import fiche_auto  # noqa: E402
 import attributs_mouillage  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
+import services_port  # noqa: E402
 
 D = donnees.charger()
 FICHIERS = build.assembler()
@@ -922,14 +923,26 @@ class FichesAuto(unittest.TestCase):
         self.assertNotIn("Passage «", self.page(dinner))  # D036 : la page ne dit pas d'où vient son texte
 
     def test_port_dans_l_ordre_des_questions(self):
-        """Port (D018) : accès, carte, amarrage, services, à terre, voisins, avis, questions, avertissement."""
+        """Port (D018), sur la grille du mouillage depuis le 25/11 : titre, le port, carte, services, avis, questions, voisins."""
         dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))
-        ordre = ["t-bref", "l-sommaire", "t-acces", "t-carte", "t-mouillage", "t-services", "t-proximite", "t-avis", "t-questions",
-                 "Informations indicatives"]
+        ordre = ["t-bref", "t-titre", "t-mouillage", "t-carte", "t-services", "t-avis", "t-questions", "t-proximite"]
         positions = [dinner.index(x) for x in ordre]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('href="#mouillage">Amarrage</a>', dinner)
-        self.assertIn('aria-label="Services du port"', re.search(r'<section class="l-bref".*?</section>', dinner, re.S).group(0))
+        self.assertNotIn("l-sommaire", dinner)  # plus d'onglets
+        bref = re.search(r'<section class="l-bref.*?</section>', dinner, re.S).group(0)
+        self.assertIn('aria-label="Services du port"', bref)
+        self.assertIn("<dt>Places</dt><dd>Plus de 580</dd>", bref)  # fiche technique tirée du guide
+        self.assertIn("Port d’entrée", bref)
+
+    def test_chiffres_du_port(self):
+        """Un chiffre n'est retenu que s'il est seul de son genre dans une ligne qui porte le nom du port."""
+        ligne = lambda titre, texte: {"titre": titre, "colonnes": [("Amarrage", texte)]}
+        self.assertEqual(services_port.chiffres(ligne("Port X", "Environ **400 places**, tirant d’eau jusqu’à **4 m**. "
+                                                      "Port d’entrée."), "Port X"),
+                         ([("Places", "Environ 400"), ("Tirant d’eau max", "4 m")], True))
+        self.assertEqual(services_port.chiffres(ligne("Port X / Port Y", "150 places à X, 220 places à Y. Pas un port d’entrée."),
+                                                "Port X"), ([], False))
+        self.assertEqual(services_port.chiffres(ligne("Port Y", "400 places"), "Port X"), ([], False))
 
     def test_sections_sans_source_absentes(self):
         dinner = self.page(next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina"))

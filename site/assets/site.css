@@ -267,6 +267,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-bref .l-pictos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .l-bref .l-coord { padding-top: var(--espace-2); border-top: 1px solid var(--trait); }
 .l-bref--mouillage .l-bref__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.l-bref--port .l-bref__actions > :last-child { grid-column: 1 / -1; }  /* itinéraire, sous enregistrer et partager */
 .n-scope .l-bref--mouillage .l-bref__actions .n-btn { min-width: 0; padding: 0 4px; gap: 3px; justify-content: center; font-size: 13px; white-space: nowrap; }
 .n-scope .l-bref--mouillage .l-bref__actions svg.lucide { flex: none; width: 16px; height: 16px; }
 .l-carte { display: flex; flex-direction: column; gap: var(--espace-2); min-width: 0; margin: 0; }

@@ -140,3 +140,34 @@ def services(lieu, passage, nom_fiche, fondateur=None, officiel=None):
         tarif = fondateur.get(f"{cle}_tarif", tarif) if avec_tarif and valeur == "oui" else ""
         o.append((cle, libelle, icone, valeur, tarif))
     return o
+
+
+# Chiffres clés du port, lus dans la ligne du guide qui le décrit. Deux valeurs différentes pour un même chiffre (la ligne
+# couvre plusieurs ports, ou un barème par saison) : rien n'est affiché plutôt qu'un chiffre peut-être faux.
+CHIFFRES = [
+    ("Places", re.compile(r"((?:plus de |environ |~\s?)?\d+(?:[  ]\d{3})?)\s*(?:places|postes|anneaux)\b", re.I), "{}"),
+    ("Bouées", re.compile(r"((?:plus de |environ |~\s?)?\d+)\s*(?:bouées|corps-morts)\b", re.I), "{}"),
+    ("Tirant d’eau max", re.compile(r"tirant d['’]eau[^.;\d]{0,30}?((?:~\s?)?\d+(?:,\d+)?(?:\s?[–-]\s?\d+(?:,\d+)?)?)\s?m\b", re.I), "{} m"),
+    ("Longueur max", re.compile(r"(?:longueur|LOA|maximum annoncé)[^.;\d]{0,20}?(\d+\s?(?:pi|m))\b", re.I), "{}"),
+    ("Tarif indicatif", re.compile(r"(\d+(?:,\d+)?\s?(?:USD|US\$|EUR|€|BSD|EC\$|XCD|ANG|TTD)\s?(?:/\s?(?:pi|pied|m|nuit|jour)"
+                                   r"(?:\s?/\s?(?:jour|nuit))?|(?:par|la) (?:nuit|pied)))", re.I), "{}"),
+]
+ENTREE = re.compile(r"port d['’]entrée", re.I)
+GENERIQUES = re.compile(r"\b(marina|port|harbou?r|yacht|club|de|du|des|la|le|les|the|at|et|and)\b|[^\w\s]", re.I)
+
+
+def chiffres(passage, nom, partage=False):
+    """([(libellé, valeur)], port d'entrée) d'après le guide, seulement si sa ligne porte le nom du port
+    (ses mots propres : « Dinner Key » pour Dinner Key Marina) et ne décrit pas d'autre port (`partage`)."""
+    mots = GENERIQUES.sub(" ", nom).lower().split() or nom.lower().split()
+    if not passage or partage or not all(m in passage["titre"].lower() for m in mots):
+        return [], False
+    texte = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", " ".join(v for _, v in passage["colonnes"])).replace("**", "")
+    res = []
+    for libelle, motif, forme in CHIFFRES:
+        valeurs = {re.sub(r"\s+", " ", v).strip() for v in motif.findall(texte)}
+        if len(valeurs) == 1:
+            v = valeurs.pop()
+            res.append((libelle, forme.format(v[0].upper() + v[1:]).replace("~ ", "~")))
+    entree = any(ENTREE.search(x) and not re.search(r"\b(pas|ni|non|aucun)\b(\s\w+){0,2}\sport d", x, re.I) for x in phrases(passage))
+    return res, entree
