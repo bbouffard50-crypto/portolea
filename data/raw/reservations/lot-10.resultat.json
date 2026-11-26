@@ -1,0 +1,302 @@
+[
+{
+"lieu": "caraibes-gps/1.01/Dinner Key Marina",
+"nom": "Dinner Key Marina",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility",
+"reservation": "",
+"via": "",
+"note": "réservation de passage par téléphone seulement ; aucun formulaire en ligne"
+},
+{
+"lieu": "osm/w435578463",
+"nom": "Grove Harbour Marina",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "https://groveharbourmarina.com/",
+"reservation": "",
+"via": "",
+"note": "site actif ; simple formulaire de demande (Storage Inquiries), pas de réservation en ligne"
+},
+{
+"lieu": "osm/w970679229",
+"nom": "Lagoon Marina",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "non vérifié : aucun site connu, recherche web impossible (quota épuisé)"
+},
+{
+"lieu": "osm/w970679197",
+"nom": "Main Marina",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "non vérifié : aucun site connu, recherche web impossible (quota épuisé)"
+},
+{
+"lieu": "caraibes-gps/1.02/Miamarina at Bayside",
+"nom": "Miamarina at Bayside",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "https://miami.gov/Parks-Public-Places/Marinas/Miamarina-at-Bayside",
+"reservation": "",
+"via": "",
+"note": "réservation de passage par téléphone seulement ; formulaire en ligne limité à la liste d'attente"
+},
+{
+"lieu": "caraibes-gps/1.03/Crandon Marina",
+"nom": "Crandon Marina",
+"zone": "États-Unis · Key Biscayne",
+"nature": "marina",
+"site": "https://www.miamidade.gov/parks/marinas.asp",
+"reservation": "",
+"via": "",
+"note": "marina du comté Miami-Dade ; aucune réservation en ligne trouvée, contact par téléphone"
+},
+{
+"lieu": "osm/n2079367915",
+"nom": "Key Biscayne Yacht Club",
+"zone": "États-Unis · Key Biscayne",
+"nature": "marina",
+"site": "https://www.kbyc.org/",
+"reservation": "",
+"via": "",
+"note": "club privé : formulaire demandant club d'origine et numéro de membre (réciprocité) · formulaire réservé aux membres d'un club : non retenu (https://www.kbyc.org/Our_Club/Marina/Marina_Q_A)"
+},
+{
+"lieu": "caraibes-gps/1.04/No Name Harbor",
+"nom": "No Name Harbor",
+"zone": "États-Unis · Key Biscayne",
+"nature": "plaisance_public",
+"site": "https://www.floridastateparks.org/parks-and-trails/bill-baggs-cape-florida-state-park/hours-fees",
+"reservation": "",
+"via": "",
+"note": "mouillage du parc d'État ; droits payés sur place, aucune réservation en ligne trouvée"
+},
+{
+"lieu": "osm/n3060595253",
+"nom": "Hurricane Hole Marina",
+"zone": "États-Unis · Key West",
+"nature": "marina",
+"site": "https://hurricaneholekeywest.com/",
+"reservation": "",
+"via": "",
+"note": "dockage sur demande (téléphone, e-mail, SMS) ; réservation en ligne seulement pour locations de bateaux"
+},
+{
+"lieu": "caraibes-gps/1.05.2/Key West Bight",
+"nom": "Key West Bight",
+"zone": "États-Unis · Key West",
+"nature": "marina",
+"site": "https://keywestbightmarina.com/",
+"reservation": "https://keywestbightmarina.com/reservations/",
+"via": "site",
+"note": "marina municipale de Key West ; formulaire en ligne de demande de réservation de passage"
+},
+{
+"lieu": "osm/n3060595241",
+"nom": "Murray Marine",
+"zone": "États-Unis · Key West",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "devenu Beach Weekend Marina en 2024 : bateaux de location et stockage, pas de passage"
+},
+{
+"lieu": "osm/r15741992",
+"nom": "Oasis Marina",
+"zone": "États-Unis · Key West",
+"nature": "marina",
+"site": "https://www.integramarinas.com/marinas/the-perry-marina/",
+"reservation": "https://www.integramarinas.com/marinas/the-perry-marina/",
+"via": "site",
+"note": "The Perry Marina (Stock Island) : page Integra, bouton Book Directly vers moteur de réservation"
+},
+{
+"lieu": "osm/n3067883937",
+"nom": "Stock Island Yacht Club & Marina - Key West Harbour",
+"zone": "États-Unis · Key West",
+"nature": "marina",
+"site": "https://stockislandmarinafl.com/",
+"reservation": "https://dockwa.com/explore/destination/rncryd-stock-island-marina?form=transient",
+"via": "dockwa",
+"note": "site du port : lien Dockwa pour réserver un passage (formulaire transient)"
+},
+{
+"lieu": "osm/w961607051",
+"nom": "Sunset Marina",
+"zone": "États-Unis · Key West",
+"nature": "marina",
+"site": "https://sunsetmarinakw.com/",
+"reservation": "",
+"via": "",
+"note": "passage par téléphone ou e-mail ; site : réservation en ligne indisponible"
+},
+{
+"lieu": "osm/n8922500078",
+"nom": "15th Street Marina Marathon (at Boot Key Harbor)",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.bootkeymarina.com/",
+"reservation": "https://dockwa.com/explore/destination/7ecqg2y-15th-street-marina-marathon-at-boot-key-harbor",
+"via": "dockwa",
+"note": "page Transient du site : bouton Book on Dockwa pour réserver en ligne"
+},
+{
+"lieu": "osm/n8928599380",
+"nom": "Banana Bay Resort & Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.bananabay.com/",
+"reservation": "https://dockwa.com/explore/destination/55cp1r-banana-bay-resort-and-marina?form=transient",
+"via": "dockwa",
+"note": "page Marina du site : bouton Reserve a Marina Slip vers Dockwa"
+},
+{
+"lieu": "osm/w396013568",
+"nom": "Bayside Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "marina d'un magasin de pêche Bass Pro ; page 404, aucune réservation trouvée"
+},
+{
+"lieu": "osm/w965364676",
+"nom": "Bud n'Mary's Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.budnmarys.com/",
+"reservation": "",
+"via": "",
+"note": "passage limité (45 pieds max, pas de voiliers) ; réservation par téléphone ou contact"
+},
+{
+"lieu": "osm/n3060410108",
+"nom": "Captain Hook's Marina & Dive Center",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://captainhooks.com/",
+"reservation": "",
+"via": "",
+"note": "centre de plongée et excursions ; aucune page de réservation de place à quai"
+},
+{
+"lieu": "osm/w965392909",
+"nom": "Caribee Boat Sales & Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.caribeeboats.com/",
+"reservation": "",
+"via": "",
+"note": "concessionnaire de bateaux avec ponton carburant ; aucune réservation de place trouvée"
+},
+{
+"lieu": "osm/w828589972",
+"nom": "Coast Guard Basin",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "bassin des garde-côtes américains (zone restreinte) : pas de plaisance de passage"
+},
+{
+"lieu": "osm/n3060410068",
+"nom": "Driftwood Marina & Storage",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "seule une page Facebook connue (source OSM) ; aucun site trouvé"
+},
+{
+"lieu": "osm/n3059042376",
+"nom": "Duck Key Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.duckkeymarina.com/",
+"reservation": "",
+"via": "",
+"note": "page Book Online vide ; réservation de place par e-mail ou téléphone seulement"
+},
+{
+"lieu": "osm/n3060410048",
+"nom": "Grassy Key Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "non vérifié : aucun site connu (domaine homonyme en vente), recherche web impossible"
+},
+{
+"lieu": "osm/n8922857152",
+"nom": "Hawks Cay Resort Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.hawkscay.com/amenities/hawks-cay-marina",
+"reservation": "https://dockwa.com/explore/destination/rncrx7-hawks-cay-resort-marina?form=transient",
+"via": "dockwa",
+"note": "page Marina du resort : places à la journée ou semaine via Dockwa"
+},
+{
+"lieu": "osm/w965374081",
+"nom": "IslaMarina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://islamarinakeys.com/",
+"reservation": "",
+"via": "",
+"note": "Dockwa du site = demande de dockage (inquiry), pas de réservation de passage confirmée"
+},
+{
+"lieu": "osm/w962279125",
+"nom": "Marathon Marina & Boat Yard",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://shmarinas.com/locations/safe-harbor-marathon/",
+"reservation": "",
+"via": "",
+"note": "Safe Harbor Marathon : site inaccessible au robot (403), réservation non vérifiée"
+},
+{
+"lieu": "osm/n8928610265",
+"nom": "Marlin Bay Resort & Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://www.marlinbay.com/",
+"reservation": "https://www.marlinbay.com/marina",
+"via": "site",
+"note": "page Marina : formulaire en ligne de demande de place (arrivée, départ, dimensions du bateau)"
+},
+{
+"lieu": "osm/w965369753",
+"nom": "Plantation Yacht Harbor Marina",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "non vérifié : site communal sans page marina, aucun site propre trouvé"
+},
+{
+"lieu": "osm/n3358983501",
+"nom": "Scouts BSA Florida Sea Base",
+"zone": "États-Unis · Marathon",
+"nature": "marina",
+"site": "https://seabaseha.org/",
+"reservation": "",
+"via": "",
+"note": "marina privée de la base scoute ; pas d'accueil annoncé de plaisanciers de passage"
+}
+]

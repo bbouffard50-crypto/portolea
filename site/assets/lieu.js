@@ -1,4 +1,4 @@
-/* Nootic — fiche lieu : galerie de photos, vidéos YouTube lues au clic, carte interactive chargée à l'approche.
+/* Portolea — fiche lieu : galerie de photos, vidéos YouTube lues au clic, carte interactive chargée à l'approche.
    La carte s'appuie sur carte.js (bibliothèques, données, style). */
 (function () {
   'use strict';
@@ -103,7 +103,7 @@
 
   // ---------- Carte ----------
   var figure = page.querySelector('.l-carte[data-fond]');
-  var outils = window.nootic && window.nootic.carte;
+  var outils = window.portolea && window.portolea.carte;
   if (!figure || !outils) return;
 
   // Filtres : actifs dès l'affichage, appliqués aux repères quand la carte est prête.
@@ -152,8 +152,8 @@
     carte.addControl(new maplibregl.ScaleControl({ unit: 'nautical' }), 'bottom-left');
     plein.on('fullscreenstart', function () { carte.cooperativeGestures.disable(); });
     plein.on('fullscreenend', function () { carte.cooperativeGestures.enable(); });
-    figure.nooticCarte = carte;  // frequentation.js (navires AIS, D032) y accroche sa couche
-    figure.dispatchEvent(new CustomEvent('nootic:carte', { detail: carte }));
+    figure.portoleaCarte = carte;  // frequentation.js (navires AIS, D032) y accroche sa couche
+    figure.dispatchEvent(new CustomEvent('portolea:carte', { detail: carte }));
 
     var reperes = [];
     chaque(figure.querySelector('.l-carte__reperes').content.querySelectorAll('.l-repere'), function (r) {

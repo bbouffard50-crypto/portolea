@@ -1,7 +1,7 @@
 {
- "empreinte": "37e09d90441461747448fa6ef23c5e9773700346",
+ "empreinte": "14092b25663c9b0a97b0210c6a5c976a160aa332",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Inagua",
   "niveau": "archipel",
@@ -12,60 +12,68 @@
    "Lantern Head Harbour (port ou marina)",
    "Man of War Bay Harbour (port ou marina)",
    "Mathew Town Port (port ou marina)",
-   "Mathew Town Roadstead (port ou marina)"
+   "Mathew Town Roadstead (port ou marina)",
+   "Matthew Town (point d’intérêt)",
+   "Great Inagua (point d’intérêt)",
+   "Little Inagua (point d’intérêt)"
   ],
-  "guide": []
+  "guide": [
+   "Great Inagua : Matthew Town ; Little Inagua — Escale, fond et limites : Great Inagua : côte et poste officiel à confirmer, ancre de beau temps seulement si secteur autorisé. Little Inagua : parc, pas de port, bouée yacht ou place de nuit identifiée.",
+   "Great Inagua : Matthew Town ; Little Inagua — Services et accès à terre : Matthew Town pour appoint sur arrangement ; flamants et salines avec guide, autonomie complète à Little Inagua."
+  ]
  },
  "reponse": {
-  "nom_article": "les Inagua",
+  "nom_article": "Inagua",
   "description": [
-   "Grande Inagua, l'île principale de l'archipel, est la plus méridionale des Bahamas. Son relief est bas et plat, et le parc national occupe une grande partie de l'intérieur. Une partie des terres est exploitée par Morton Salt, qui produit du sel par évaporation solaire et fait vivre la majorité des habitants. Le parc, créé en 1963, accueille un grand nombre de flamants roses. Peu de voiliers viennent jusqu'ici, ce qui fait l'intérêt de l'escale pour qui cherche le calme.",
-   "Pour un voilier, la principale escale est Mathew Town, seul village de l'île et seul endroit où trouver quelques commerces. On peut mouiller en rade, face à la ville, sur un fond assez peu profond, où la houle peut parfois se lever. Plus au nord, Man of War Bay est mieux abritée des alizés de nord-est. Le quai de la ville est réservé à la Defence Force, donc les bateaux de plaisance ne doivent pas y accoster. Dans toute approche, surveillez l'eau de près : les patates de corail sont nombreuses et le traceur ne suffit pas."
+   "Inagua est le district le plus méridional des Bahamas, à la sortie du passage du Vent, face à Cuba et Haïti. Il comprend Great Inagua, deuxième île de l'archipel par la taille, plate et aride, et Little Inagua, déserte, plus petite. On y vient pour les flamants roses : la plus grande colonie nicheuse de flamants des Caraïbes occupe l'intérieur de Great Inagua, autour des lacs et des salines.",
+   "Pour un voilier, l'escale de référence est Matthew Town, seul port de Great Inagua et lieu d'entrée dans le pays. Le quai public offre un abri limité et la rade devant la ville roule souvent. Plus au nord, Man of War Bay est mieux protégée des vents d'est, avec un bon tenu sur le sable, mais des têtes de corail et des roches affleurantes demandent de la prudence. On trouve à Matthew Town de quoi s'avitailler en petite quantité.",
+   "Little Inagua est un parc national où l'on prélève rien : pas de port, pas d'infrastructure, pas d'eau douce. On y mouille par beau temps, à l'abri de la côte sud-ouest, en autonomie complète. Great Inagua se visite avec un guide pour les flamants et les salines, à organiser à Matthew Town."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Mathew Town est un port d'entrée officiel, mais douane et immigration n'ont pas de bureau au quai : le bureau le plus proche est à l'aéroport, à environ 4 km du mouillage. Prévenez la Defence Force par VHF à l'arrivée. Les frais annoncés varient selon les sources ; à confirmer."
+    "Matthew Town est le port d'entrée de l'île. Douane et immigration y sont regroupées ; la déclaration se fait en ligne avant l'arrivée, puis en personne à terre. Prévoir une taxe par personne."
    ],
    [
     "Mouillages",
-    "Rade de Mathew Town, face à la ville, fond assez peu profond, houle parfois. Le quai de la ville est réservé à la Defence Force. Man of War Bay, au nord, est mieux abritée des alizés de nord-est : on mouille au nord du quai de sel, sur sable, vers 4 m d'eau (profondeur annoncée)."
+    "Man of War Bay, au nord de Matthew Town, protège des vents d'est ; attention aux roches et aux coraux. Devant la ville et près de l'aéroport, le mouillage est souvent agité. Little Inagua : côte sud-ouest, par temps établi."
    ],
    [
-    "Services à terre",
-    "Quelques commerces et un bar à Mathew Town. Visite du parc du lac Windsor avec un garde-parc, 50 $ (tarif annoncé). Pas d'information fiable sur l'avitaillement, le carburant ou les réparations : prévoyez de tout apporter."
+    "Services et approche",
+    "Matthew Town offre eau au quai et petit avitaillement. Dans le parc de Great Inagua, le mouillage est réglementé : s'adresser au Bahamas National Trust. Visite des flamants uniquement avec un guide ou un garde."
    ]
   ],
   "histoire": [
    [
-    "1844–1849",
-    "George Matthew gouverne les Bahamas ; la localité de Mathew Town, qui porte son nom, est tracée sous son mandat."
+    "Vers 500–800",
+    "Les Lucayens s'installent sur les îles d'Inagua."
    ],
    [
-    "1870",
-    "Le phare de Mathew Town, entièrement blanc, entre en service ; il fonctionne toujours."
+    "1500–1825",
+    "De nombreux navires espagnols chargés de trésors se perdent sur les récifs de l'île."
    ],
    [
-    "1952",
-    "Les flamants roses de l'île tombent à environ 5 000 oiseaux, chassés pour leur chair et leurs plumes, d'après les sources consultées."
+    "XVIIe siècle",
+    "L'exploitation du sel commence à Great Inagua."
    ],
    [
-    "1963",
-    "Le parc national d'Inagua est créé pour protéger les flamants et les oiseaux de l'île."
+    "Années 1950",
+    "Morton Salt reprend les salines, aujourd'hui première activité de l'île."
+   ],
+   [
+    "2002",
+    "Little Inagua devient parc national."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://sailmagazine.com/cruising/great-inagua-island/",
-   "https://www.waterwayguide.com/anchorage/2-1260/man-of-war-bay-great-inagua",
-   "https://www.noonsite.com/place/bahamas/great-inagua/matthew-town/",
-   "https://www.noonsite.com/place/bahamas/great-inagua/matthew-town/view/clearance",
+   "https://en.wikipedia.org/wiki/Inagua",
    "https://www.noforeignland.com/guides/countries/bs/areas/inagua-islands",
-   "https://www.unisco.com/international-ports/great-inagua-bahamas",
-   "https://www.bahamas.com/island/inagua"
+   "https://bnt.bs/explore/inagua/little-inagua-national-park"
   ],
-  "remarque": "Lantern Head et Alfred Sound figurent dans le dossier comme escales, mais aucune des sources consultées ne les décrit : je n'ai rien écrit à leur sujet et il faudra compléter (Alfred Sound n'apparaît que sur une carte britannique ancienne de 1873). Les informations d'entrée (contacts, VHF, frais) datent en grande partie de 2012–2018 et sont à vérifier avant l'arrivée. Les sources divergent sur le nombre de flamants et d'habitants ; j'ai évité les chiffres de population. La page de formalités de Noonsite a répondu 403 à la lecture directe ; ses informations viennent des extraits de recherche. Les dates d'histoire viennent aussi des extraits de recherche, non de pages lues en entier.",
-  "_tours": 8,
-  "_cout_usd": 0.05717122
- }
+  "_tours": 7,
+  "_cout_usd": 0.0744108,
+  "_faux": []
+ },
+ "verifie": true
 }

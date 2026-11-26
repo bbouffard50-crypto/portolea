@@ -42,6 +42,9 @@ Validation à la main d'une marque tant que l'envoi du code n'est pas configuré
 (id dans **Table Editor → entreprises**).
 Puis `db/migrations/007_flotte.sql` (flotte des entreprises, D055). Exécutée le 26/11/2026.
 Puis `db/migrations/008_parcours_pro.sql` (accord explicite, logo et couleurs proposés, bases, D055). Exécutée le 26/11/2026.
+Puis `db/migrations/009_photos_sans_credit.sql` (photos des membres sans nom d'auteur, D061 ; après 004). Exécutée le 26/11/2026.
+Puis `db/migrations/010_droits_service.sql` (droits de la clé de service : file « À valider », traduction et export des avis). Exécutée le 26/11/2026.
+Puis `db/migrations/011_lecture_publique_avis.sql` (avis et photos publiés lisibles sans compte : `mon_role()` en security definer). Exécutée le 26/11/2026.
 
 **Clé de service pour l'admin local** (file « À valider ») : Settings → API → `service_role` (secret) → dans `.env` :
 `PORTOLEA_SUPABASE_SERVICE=…`. Jamais dans le site ni dans `dist/` ; elle passe outre toutes les règles de la base.

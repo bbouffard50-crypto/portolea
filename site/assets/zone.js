@@ -1,8 +1,8 @@
-/* Nootic — page de pays ou d'île : carte des mouillages et ports, chargée quand elle approche de l'écran. site.js et carte.js d'abord. */
+/* Portolea — page de pays ou d'île : carte des mouillages et ports, chargée quand elle approche de l'écran. site.js et carte.js d'abord. */
 (function () {
   'use strict';
   var figure = document.querySelector('.z-carte[data-zone-fond]');
-  var outils = window.nootic && window.nootic.carte;
+  var outils = window.portolea && window.portolea.carte;
   if (!figure || !outils) return;
   var escales = JSON.parse(figure.querySelector('[data-points]').textContent);
   var pictos = JSON.parse(figure.querySelector('[data-icones]').textContent);
@@ -17,6 +17,7 @@
     var boite = creer('div', 'l-repere__bulle');
     boite.appendChild(creer('p', 'l-repere__type', x.s));
     boite.appendChild(creer('p', 'l-repere__nom', x.n));
+    if (x.q) boite.appendChild(creer('p', null, x.q.toLocaleString(document.documentElement.lang || 'fr', { minimumFractionDigits: 1 }) + '/10'));
     if (x.u) {
       var lien = creer('a', 'n-btn n-btn--secondaire', 'Ouvrir la fiche');
       lien.href = x.u;

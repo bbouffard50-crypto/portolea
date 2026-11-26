@@ -97,10 +97,11 @@
     var bloc = document.createElement('div');
     bloc.className = 'n-champ k-flotte-choix';
     bloc.setAttribute('data-flotte-choix', '');
-    bloc.innerHTML = '<label class="n-champ__label" for="i-flotte">Bateau de ma flotte</label>'
+    bloc.innerHTML = '<label class="n-champ__label" for="i-flotte"></label>'
       + '<select class="n-champ__saisie" id="i-flotte"><option value="">Autre bateau</option></select>'
       + '<p class="t-petit">Mes bateaux n’y sont pas ? <button class="n-btn n-btn--discret" type="button" data-flotte-relancer>Relancer l’analyse de mon site</button> '
       + '<a href="/' + LANGUE + '/compte/#entreprise">Gérer ma flotte</a></p>';
+    bloc.querySelector('label').textContent = 'Sélectionner un bateau de la flotte de ' + entreprise.nom;   // nom saisi par le pro : en texte
     var select = bloc.querySelector('select');
     flotte.forEach(function (b, x) { var o = document.createElement('option'); o.value = String(x); o.textContent = libelleBateau(b); select.appendChild(o); });
     select.addEventListener('change', function () {

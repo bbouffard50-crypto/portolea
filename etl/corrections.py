@@ -82,13 +82,13 @@ def appliquer(zones, lieux, corr):
         res.append(x)
     for cle, c in corr["lieux"].items():
         if c.get("nouveau"):
-            res.append({"ext_key": cle, **{k: c.get(k) for k in CHAMPS_LIEU}, "nom_url": c["nom"], "source": "Nootic",
+            res.append({"ext_key": cle, **{k: c.get(k) for k in CHAMPS_LIEU}, "nom_url": c["nom"], "source": "Portolea",
                         "source_hash": _empreinte(json.dumps(c, sort_keys=True))})
     return zones, res
 
 
 def nouvelle_cle():
-    return f"nootic/{uuid.uuid4().hex[:8]}"
+    return f"portolea/{uuid.uuid4().hex[:8]}"
 
 
 def _texte(valeur, maximum, libelle):

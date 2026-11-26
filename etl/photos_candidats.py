@@ -26,7 +26,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 CACHE = RACINE / "data/raw/photos/commons"
 VIGNETTES = RACINE / "data/raw/photos/candidats"
 SORTIE = RACINE / "data/review/photos-candidats.json"
-USER_AGENT = "nootic-etl/0.1 (guide nautique Nootic)"
+USER_AGENT = "portolea-etl/0.1 (guide nautique Portolea)"
 RAYON, RETENUES = 1500, 3
 EXCLUS = re.compile(r"map|carte|plan\b|logo|diagram|chart|flag|drapeau|coat of arms|seal|blason|\.svg|\.png|\.tif", re.I)
 

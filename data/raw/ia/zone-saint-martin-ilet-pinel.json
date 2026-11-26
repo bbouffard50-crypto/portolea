@@ -1,7 +1,7 @@
 {
- "empreinte": "b52bbb53042355d6adb2e38f3f99367b7c7fa358",
+ "empreinte": "575af20481227aa4f8a9b5ba3f23494101e1cf9a",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Îlet Pinel",
   "niveau": "île",
@@ -16,49 +16,46 @@
   ]
  },
  "reponse": {
-  "nom_article": "Îlet Pinel",
+  "nom_article": "l'îlet Pinel",
   "description": [
-   "L'îlet Pinel est un petit îlot du nord-est de Saint-Martin, dans le périmètre de la réserve naturelle nationale, créée en 1998. Le site se visite surtout pour sa plage et son récif, souvent lors d'une excursion depuis l'île voisine. C'est une escale de journée, pour une baignade et une pause à terre, plutôt qu'un mouillage prolongé.",
-   "Pour un voilier, Pinel se fréquente au mouillage sur les bouées de la réserve, réservées aux bateaux de plaisance, avec débarquement en annexe sur la plage. Le chenal d'accès est peu profond et balisé. La nuit au mouillage est interdite sans autorisation écrite de la Réserve. À terre, des restaurants de plage fonctionnent en saison. Ni eau ni carburant sur les bouées, et pas de chantier."
+   "L'îlet Pinel est un petit îlot plat de la côte nord-est de Saint-Martin, séparé de la Grande-Terre par un bras d'eau étroit, face à Cul-de-Sac. Plages de sable clair, eau turquoise, herbiers et récif tout proche : c'est une étape de baignade et de snorkeling très fréquentée, surtout en journée. L'îlot fait partie de la Réserve naturelle nationale de Saint-Martin.",
+   "Pour un voilier, l'approche demande de l'attention : on passe par le chenal peu profond et balisé entre Green Cay et Pinel, plus abrité de la houle du large que les îlots voisins, avec des brises thermiques l'après-midi. Le mouillage se fait sur les bouées de la réserve ; il ne faut jamais ancrer sur le récif ni dans les herbiers. Le mouillage de nuit est interdit à Pinel.",
+   "À terre, on débarque en annexe sur les plages. Des restaurants de plage ouvrent en saison. Il n'y a ni eau, ni carburant, ni chantier. L'îlot redevient un espace naturel calme en fin d'après-midi, quand les navettes d'excursion repartent."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Pas de port d'entrée sur l'îlet. Les formalités se font à Marigot, côté français de Saint-Martin. Le mouillage de nuit est interdit à Pinel sans autorisation écrite de la Réserve."
+    "Entrée et formalités",
+    "Pinel n'a pas de port d'entrée. Les formalités se font dans un port officiel de l'île, comme Marigot, Anse Marcel ou Oyster Pond, avant de rejoindre la réserve."
    ],
    [
-    "Bouées de la Réserve",
-    "Bouées jaunes réservées aux bateaux de plaisance, dont le nombre varie selon les sources. Gabarit et profondeurs à confirmer auprès de la Réserve. Respecter la charge inscrite sur chaque coffre. Hors bouées, l'ancrage est limité aux petites unités sur sable."
+    "Bouées et interdictions",
+    "Le mouillage se fait sur les bouées jaunes de la réserve, dont le parc est en cours de réorganisation. Pas d'ancre sur le récif ni dans les herbiers. Pas de nuit à Pinel : repartir avant le soir."
    ],
    [
-    "Approche",
-    "Entrée par un chenal peu profond, à suivre sur les balises. Pinel est plus abrité de la houle du large, mais les brises thermiques de l'après-midi peuvent être soutenues. Rester à l'écart des récifs et des herbiers."
+    "Approche et services",
+    "Entrée par le chenal entre Green Cay et Pinel, peu profond et balisé. Débarquement en annexe sur les plages. Ni eau ni carburant ; restaurants de plage en saison."
    ]
   ],
   "histoire": [
    [
-    "3 septembre 1998",
-    "Création de la réserve naturelle nationale de Saint-Martin par décret, qui couvre le nord-est de l'île et son milieu marin."
+    "Légende",
+    "Selon la tradition locale, l'îlot doit son nom à un corsaire, le capitaine Pinel, qui y aurait trouvé refuge ; aucun document ne le confirme."
    ],
    [
-    "Novembre 2009",
-    "Ouverture à Pinel du premier sentier sous-marin de Saint-Martin."
-   ],
-   [
-    "27 octobre 2011",
-    "Classement de la réserve sur la liste de la convention de Ramsar."
+    "Époque contemporaine",
+    "L'îlot est inclus dans la Réserve naturelle nationale de Saint-Martin, qui limite les aménagements et encadre le mouillage."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
-   "https://reservenaturelle-saint-martin.com/en/node/431",
-   "https://reservenaturelle-saint-martin.com/sites/default/files/telechargements/vang_autorisation_mouillage_nocturne_vf.pdf",
-   "https://www.com-saint-martin.fr/en/thematiques/cadre-de-vie-et-transition-ecologique/patrimoine-naturel/reserve-naturelle",
-   "https://aida.ineris.fr/reglementation/decret-ndeg-98-802-030998-portant-creation-reserve-naturelle-saint-martin-guadeloupe"
+   "https://reservenaturelle-saint-martin.com/sites/default/files/fiches-pdf/site-ilet-pinel.pdf",
+   "https://reservenaturelle-saint-martin.com/sites/default/files/telechargements/autorisation_de_mouillage_nocture-vf.pdf",
+   "https://en.wikipedia.org/wiki/Pinel_Island"
   ],
-  "remarque": "Corrections : arriver ramené à 3 paires, et phrases trop proches du guide reformulées. Chiffres de bouées et gabarit retirés faute de confirmation pour Pinel (gabarit à vérifier auprès de la Réserve). Histoire limitée aux faits sourcés : la tradition du flibustier est retirée. Dans la description, retirés faute de source : plage ouest abritée, interdiction de pêche, navettes, épicerie et pharmacie à Cul-de-Sac, boutique. Le sentier de 2009 et le classement Ramsar viennent de résultats de recherche, non lus en entier. Aucune date de mise à jour, aucun tarif.",
   "_tours": 4,
-  "_cout_usd": 0.03017722
- }
+  "_cout_usd": 0.07034760000000001,
+  "_faux": []
+ },
+ "verifie": true
 }

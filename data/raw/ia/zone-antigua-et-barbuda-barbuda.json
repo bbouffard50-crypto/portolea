@@ -1,7 +1,7 @@
 {
- "empreinte": "33cef693e41da090cf992a0f1729ea7114bafaa9",
+ "empreinte": "1916f5a99d1ba22931638028d7ceb9dfa24e8ad7",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Barbuda",
   "niveau": "île",
@@ -27,49 +27,61 @@
  "reponse": {
   "nom_article": "Barbuda",
   "description": [
-   "Barbuda est une île plate du nord des Petites Antilles, à environ 48 km au nord d'Antigua, avec laquelle elle forme le pays Antigua-et-Barbuda. Elle couvre environ 160 km². À l'ouest, la lagune de Codrington occupe une grande partie du littoral ; à l'est, des hauteurs culminent autour de 38 m. Le paysage mêle étangs salés et broussailles, et des récifs ceinturent l'île. Le climat est tropical, avec peu de variations saisonnières. Environ 2 200 habitants vivent surtout à Codrington. On y vient pour la colonie de frégates, les plages roses et le calme.",
-   "Pour un voilier, le mouillage principal est Low Bay, sur fond de sable, où l'on jette l'ancre selon l'état de la mer. Pour gagner le village de Codrington, mieux vaut organiser une navette locale que de remonter la lagune à la voile, car son chenal n'est pas stable. Cocoa Point et Pink Sand Beach se visitent depuis la plage, en annexe. Il n'y a ni carburant ni eau sur l'île. La colonie de frégates se visite en embarcation guidée.",
-   "Au sud et à l'ouest, les écueils ne sont pas signalés : il faut repérer les bancs à vue. Mieux vaut approcher de jour, le soleil haut, sur des fonds de trois à sept mètres de sable clair. Palmetto Point, Gravenor Bay, Spanish Point et Two Foot Bay n'offrent d'abri que par vent d'est, au pied des dunes et du récif, sans place de nuit assurée. Ne vous engagez pas vers une plage en comptant pouvoir faire demi-tour. Les grottes de Two Foot Bay et ses plages demandent un trajet terrestre ou un guide. Aucun barème national de mouillage n'a été trouvé."
+   "Barbuda est une île basse de corail, à une quarantaine de kilomètres au nord d'Antigua. Son point culminant, les Highlands, ne dépasse pas 45 m. Plages de sable blanc ou rosé sur des kilomètres, lagune de Codrington bordée de mangrove, falaises calcaires et grottes à l'est : l'île reste peu construite et peu fréquentée. Codrington en est la seule localité. On y vient pour l'isolement et la nature, notamment la colonie de frégates de la lagune.",
+   "Les mouillages se trouvent sur la côte ouest et sud, à Low Bay, à Gravenor Bay et vers Spanish Point, devant de longues plages de sable blanc. Ils protègent des alizés d'est, mais n'offrent aucun abri quand la houle vient du sud ou de l'ouest. Les récifs et les hauts-fonds n'y sont pas balisés : approchez le soleil haut et ne vous engagez pas vers une plage sans espace pour faire demi-tour.",
+   "À terre, les services sont rares : ni carburant ni eau, quelques paillotes isolées sur la plage et un petit choix de provisions. On rejoint Codrington en taxi. Two Foot Bay, ses grottes et les falaises de l'est se visitent par la route ou avec un guide. Les frégates s'observent depuis une embarcation locale guidée, sans pénétrer dans la lagune avec le voilier."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Les formalités d'entrée se font en principe à Antigua, avant de gagner Barbuda. Codrington comme port d'entrée reste incertain : à confirmer auprès des autorités avant le départ."
+    "Si vous arrivez de l'étranger, faites l'entrée à Antigua. Avant de vous présenter à Codrington, renseignez-vous auprès de la douane et de l'immigration. Pavillon de quarantaine hissé, équipage à bord jusqu'aux formalités."
    ],
    [
-    "Low Bay et Codrington",
-    "Mouillage sur sable à Low Bay, selon la mer. Le village de Codrington se rejoint en navette ou en taxi, la lagune n'étant pas stable. Pas de carburant ni d'eau ; courses limitées, à prévoir avant d'arriver."
+    "Mouillages",
+    "Low Bay, Gravenor Bay et Two Foot Bay se prennent de jour, par vent d'est, sur fond de sable. Aucune place de nuit n'est assurée, et une houle de sud ou d'ouest les rend intenables. Le cordon de sable et le chenal de la lagune bougent : ne les franchissez pas."
    ],
    [
-    "Côte sud et ouest",
-    "Écueils non signalés : repérer les bancs à vue et approcher de jour, soleil haut. Fonds de trois à sept mètres sur sable clair, abri d'est seulement. Ne pas rester si la houle passe au sud ou à l'ouest."
+    "Services et visite",
+    "Ni station nautique ni chantier. L'annexe s'échoue sur la plage ; taxi ou voiture de location, avec un contact local, pour Codrington, les grottes et Two Foot Bay. Les frégates se visitent avec un guide autorisé."
    ]
   ],
   "histoire": [
    [
-    "1685",
-    "L'île est confiée à la famille Codrington, qui la détient jusqu'en 1870."
+    "1493",
+    "Christophe Colomb aperçoit Barbuda lors de son deuxième voyage."
    ],
    [
-    "1834",
-    "L'esclavage est aboli à Barbuda."
+    "1668",
+    "Le village de Codrington est fondé ; l'île est ensuite louée à la famille Codrington pendant près de deux siècles."
    ],
    [
-    "1er novembre 1981",
-    "Barbuda devient une partie du pays indépendant d'Antigua-et-Barbuda."
+    "2005",
+    "La lagune de Codrington est classée site Ramsar."
    ],
    [
     "Septembre 2017",
-    "L'ouragan Irma détruit la plupart des bâtiments ; la population est évacuée vers Antigua."
+    "Le cyclone Irma détruit la grande majorité des bâtiments et toute la population est évacuée vers Antigua."
    ]
   ],
-  "evenements": [],
-  "sources": [
-   "https://en.wikipedia.org/wiki/Barbuda",
-   "https://barbudaful.net/visiting/your-journey/anchorages"
+  "evenements": [
+   {
+    "mois": [
+     5,
+     6
+    ],
+    "nom": "Caribana",
+    "texte": "Fête de Barbuda à Codrington, au moment de la Pentecôte, avec défilés, musique et danse."
+   }
   ],
-  "remarque": "Non vérifié : le statut de Codrington comme port d'entrée (les sources consultées se contredisent ; la page de formalités n'a pu être lue, erreur 401) ; aucun tarif de mouillage ; aucune information sûre sur Two Foot Bay hors dossier ; aucune fête ou régate annuelle sûre trouvée. La date d'annexion à Antigua diverge (1859 ou 1860) et n'a pas été retenue. Les chiffres de population et de superficie viennent de sources différentes. Corrections : description et arriver réécrites pour s'éloigner du guide ; aucune nouvelle recherche effectuée, les faits repris sont ceux du dossier et des sources déjà lues.",
+  "sources": [
+   "https://fr.wikipedia.org/wiki/Barbuda",
+   "https://en.wikipedia.org/wiki/Codrington_Lagoon",
+   "https://www.noonsite.com/place/antigua-barbuda/formalities",
+   "https://wicnews.com/antigua-barbuda/caribana-2026-to-bring-music-culture-to-barbuda"
+  ],
   "_tours": 2,
-  "_cout_usd": 0.00332061
- }
+  "_cout_usd": 0.0435932,
+  "_faux": []
+ },
+ "verifie": false
 }

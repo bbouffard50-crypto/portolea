@@ -1,7 +1,7 @@
 {
- "empreinte": "4aaf9769023a1472e34ecfd3868acd3eeacd02e1",
+ "empreinte": "5a59ef0c3fcdb302c85f40bdbcf2c7128d3b0051",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Los Testigos",
   "niveau": "archipel",
@@ -17,39 +17,42 @@
  "reponse": {
   "nom_article": "Los Testigos",
   "description": [
-   "Les îles Los Testigos forment un petit archipel de la mer des Caraïbes, à environ 80 km au nord-est de l'île Margarita. Elles appartiennent au Venezuela, qui les administre comme dépendances fédérales. L'archipel compte six îles principales, dont Testigo Grande est la plus grande, et plusieurs îlots rocheux. Peu peuplé, il abrite surtout des familles de pêcheurs et une petite base de la marine. On y vient pour la plongée, le snorkeling et les colonies d'oiseaux de mer.",
-   "Pour un voilier, l'archipel n'est pas une escale retenue : il n'offre ni assistance nautique ni approvisionnement. Les sources citent des mouillages sur Testigo Grande, dans la baie de Balandra et face au village de Tamarindo, sans profondeurs garanties ; les profondeurs annoncées restent à vérifier sur place. L'accès se fait uniquement en bateau privé, et la mer peut interdire l'approche. Un récit non daté signale des abordages armés : mieux vaut s'informer auprès de navigateurs récents avant de passer."
+   "Los Testigos forment un petit archipel isolé du sud-est de la mer des Caraïbes, à environ 80 kilomètres au nord-est de l'île Margarita. Six îles principales et quelques îlots rocheux s'y partagent à peine plus de six kilomètres carrés. Testigo Grande, la plus grande, abrite un village de pêcheurs d'environ deux cents habitants. Conejo, Iguana, Morro Blanco, Noreste et Rajado complètent le groupe. L'archipel dépend des Dépendances fédérales du Venezuela. On y vient pour la mer claire, la plongée et le sentiment d'être loin de tout.",
+   "Pour un voilier, Los Testigos est un repère de l'est et une escale de mouillage forain, rien de plus. Les abris se trouvent autour de Testigo Grande, notamment dans le sud-est de la baie Balandra, par environ cinq mètres sur fond de sable dur, et devant le village de Tamarindo. Une petite base de la marine vénézuélienne occupe l'île principale. Il ne faut compter ni sur une assistance nautique ni sur un avitaillement : l'équipage doit arriver autonome en eau, en vivres et en carburant."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Une source indique qu'il n'y a pas de port d'entrée sur l'archipel. Une autre parle d'un enregistrement auprès des garde-côtes à Isla Iguana, avec un séjour de trois jours au plus. Les avis divergent : à confirmer auprès des autorités."
+    "Entrée et formalités",
+    "L'archipel n'est pas un port d'entrée habituel pour le Venezuela. Les formalités d'entrée se règlent ailleurs, dans un port d'entrée officiel. Une présence de la marine existe sur Testigo Grande : s'attendre à un contact radio ou à un contrôle."
    ],
    [
     "Mouillages",
-    "Les sources citent un mouillage abrité au sud-est de la baie de Balandra, sur Testigo Grande, et un autre au large du village de Tamarindo. Aucun service à terre ni ravitaillement. Accès en bateau privé uniquement."
+    "Autour de Testigo Grande : sud-est de la baie Balandra, environ cinq mètres sur sable dur, et devant le village de Tamarindo. Le mouillage est ouvert et peut devenir inconfortable par houle ou vent d'est établi."
    ],
    [
-    "Approche",
-    "La houle et les vents peuvent couper l'accès, surtout hors de la saison sèche, de décembre à avril environ. Un récit non daté signale des abordages armés : renseignez-vous avant d'approcher et ne comptez pas sur un abri."
+    "Services et prudence",
+    "Aucun service nautique ni avitaillement sérieux : faire le plein de tout avant le départ. Des agressions et des vols ont été signalés par le passé dans la région de Margarita et des Testigos ; rester vigilant et s'informer avant de partir."
    ]
   ],
   "histoire": [
    [
     "1938",
-    "Les îles passent sous l'administration du ministère de l'Intérieur et de la Justice, dans le cadre des dépendances fédérales."
+    "Les îles sont placées sous l'autorité du ministère de l'Intérieur et de la Justice au sein des Dépendances fédérales du Venezuela."
    ],
    [
-    "1972",
-    "L'archipel est déclaré parc national en août."
+    "Recensement de 2001",
+    "L'archipel compte environ 200 habitants, essentiellement des familles de pêcheurs."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Los_Testigos_Islands"
+   "https://en.wikipedia.org/wiki/Los_Testigos_Islands",
+   "https://www.CruisersWiki.org/wiki/Los_Testigos",
+   "https://noonsite.com/?p=5894"
   ],
-  "remarque": "CruisersWiki et Noonsite ont répondu 403 : leurs informations (mouillages, formalités) viennent seulement des extraits des résultats de recherche, non vérifiés sur la page. Les sources divergent sur les formalités d'entrée et sur le nombre d'îles. Le dossier ne retient pas d'escale ; Isla de Patos n'est pas traitée ici. Aucune recherche en français n'a donné de résultat utile.",
-  "_tours": 10,
-  "_cout_usd": 0.055293320000000014
- }
+  "_tours": 7,
+  "_cout_usd": 0.0840372,
+  "_faux": []
+ },
+ "verifie": true
 }

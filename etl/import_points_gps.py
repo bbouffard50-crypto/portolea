@@ -26,6 +26,9 @@ CSV_PROVENANCE = RAW / "_provenance/provenance.csv"
 CSV_ZONES = RAW / "zones-points.csv"
 CSV_GEOREF = RAW / "georef-guadeloupe-grenadines.csv"
 CSV_GEOREF_MQ = RAW / "georef-martinique.csv"  # etl/georef_osm.py martinique
+CSV_OSM = RAW / "osm-escales.csv"  # etl/escales_osm.py : mouillages, ports et marinas OpenStreetMap absents des guides
+CSV_RECLASSEMENT = RAW / "reperes-mouillages.csv"  # etl/escales_osm.py : repères des guides devenus mouillages (mouillage OSM à côté)
+DATASET_OSM = "osm"
 DATASET = "caraibes-gps"
 DATASET_GUIDES = "guides-gp-vc-gd"
 
@@ -38,7 +41,7 @@ TYPES = {
     "Point de mouillage publié": "mouillage",
     "Champ de bouées": "mouillage",
     "Chantier": "reparation",
-    "Repère de baie / plan d’eau": "poi",
+    "Repère de baie / plan d’eau": "mouillage",  # une baie listée comme escale par les guides est un mouillage (25/11/2026)
     "Repère d’île / îlot": "poi",
     "Repère géographique": "poi",
     "Point distinct non confirmé": "poi",
@@ -83,9 +86,11 @@ def zone_chain(z, ext_key):
     return chain
 
 
-def build_records(points_rows, provenance_rows, zone_rows):
+def build_records(points_rows, provenance_rows, zone_rows, reclassement_rows=()):
+    """`reclassement_rows` : repères (île, point) des guides près desquels OpenStreetMap place un mouillage : type « mouillage »."""
     prov = {(p["fiche"], p["spot"]): p for p in provenance_rows}
     zmap = {(z["fiche"], z["spot"]): z for z in zone_rows}
+    recl = {(r["fiche"], r["spot"]): r for r in reclassement_rows}
     zones, records, seen = {}, [], set()
     for row in points_rows:
         key = (row["fiche"], row["spot"])
@@ -105,17 +110,22 @@ def build_records(points_rows, provenance_rows, zone_rows):
         if (lat is None) != (lon is None):
             raise ValueError(f"{ext_key}: latitude et longitude doivent être toutes deux renseignées ou vides")
         p = prov.get(key, {})
-        raw = "\x1f".join(list(row.values()) + list(p.values()) + list(zmap[key].values()))
+        r = recl.get(key, {})
+        raw = "\x1f".join(list(row.values()) + list(p.values()) + list(zmap[key].values()) + list(r.values()))
+        note = row["note"] or None
+        if r:
+            note = f'{note + " · " if note else ""}Mouillage OpenStreetMap {r["osm_id"]} à {r["distance_m"]} m du repère {row["spot"]}'
+            lat, lon = parse_coord(r["lat"], "lat", ext_key), parse_coord(r["lon"], "lon", ext_key)  # le point du mouillage
         records.append({
             "ext_key": ext_key,
             "zone_key": chain[-1]["ext_key"],
-            "type": TYPES[row["type"]],
+            "type": "mouillage" if r else TYPES[row["type"]],
             "sous_type": row["type"],
             "nom": row["spot"],
             "lat": lat,
             "lon": lon,
             "coord_status": "ok" if lat is not None else "nc",
-            "note": row["note"] or None,
+            "note": note,
             "source": (p.get("source") or "").strip() or None,
             "source_hash": hashlib.sha256(raw.encode("utf-8")).hexdigest(),
         })
@@ -176,6 +186,41 @@ def build_georef_records(rows):
     return list(zones.values()), records
 
 
+TYPES_OSM = ("mouillage", "port_marina")
+
+
+def build_osm_records(rows, zones):
+    """Escales OpenStreetMap (etl/escales_osm.py) : chaque ligne rattachée à une zone déjà connue (`zones` : clés)."""
+    records, seen = [], set()
+    for row in rows:
+        ext_key = f"{DATASET_OSM}/{row['osm_id']}"
+        if ext_key in seen:
+            raise ValueError(f"{ext_key}: doublon")
+        seen.add(ext_key)
+        if row["type"] not in TYPES_OSM:
+            raise ValueError(f"{ext_key}: type inconnu {row['type']!r}")
+        if row["zone_key"] not in zones:
+            raise ValueError(f"{ext_key}: zone inconnue {row['zone_key']!r}")
+        lat = parse_coord(row["lat"], "lat", ext_key)
+        lon = parse_coord(row["lon"], "lon", ext_key)
+        if lat is None or lon is None or not row["nom"].strip():
+            raise ValueError(f"{ext_key}: nom et coordonnées obligatoires")
+        records.append({
+            "ext_key": ext_key,
+            "zone_key": row["zone_key"],
+            "type": row["type"],
+            "sous_type": row["sous_type"] or None,
+            "nom": row["nom"].strip(),
+            "lat": lat,
+            "lon": lon,
+            "coord_status": "ok",
+            "note": row.get("note") or None,
+            "source": f"OpenStreetMap {row['osm_id']}",
+            "source_hash": hashlib.sha256("\x1f".join(row.values()).encode("utf-8")).hexdigest(),
+        })
+    return records
+
+
 def read_csv(path):
     with open(path, encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -185,10 +230,12 @@ def load(corr=None):
     """Zones et lieux des sources, corrigés par l'admin (etl/corrections.py) ; `corr` remplace le fichier de corrections."""
     import corrections  # import tardif : corrections.py s'appuie sur ce module
 
-    z1, r1 = build_records(read_csv(CSV_POINTS), read_csv(CSV_PROVENANCE), read_csv(CSV_ZONES))
+    z1, r1 = build_records(read_csv(CSV_POINTS), read_csv(CSV_PROVENANCE), read_csv(CSV_ZONES),
+                           read_csv(CSV_RECLASSEMENT) if CSV_RECLASSEMENT.exists() else ())
     z2, r2 = build_georef_records(read_csv(CSV_GEOREF) + (read_csv(CSV_GEOREF_MQ) if CSV_GEOREF_MQ.exists() else []))
     zones = {z["ext_key"]: z for z in z1 + z2}  # dict : ordre d'insertion conservé, parents d'abord
-    return corrections.appliquer(list(zones.values()), r1 + r2, corrections.lire() if corr is None else corr)
+    r3 = build_osm_records(read_csv(CSV_OSM), zones) if CSV_OSM.exists() else []
+    return corrections.appliquer(list(zones.values()), r1 + r2 + r3, corrections.lire() if corr is None else corr)
 
 
 INSERT_ZONE = """

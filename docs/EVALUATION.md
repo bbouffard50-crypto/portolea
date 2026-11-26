@@ -6,7 +6,7 @@ Point de départ : le brief du fondateur (matrice de critères, préférences de
 à fixer le vocabulaire des critères, jamais comme donnée (CLAUDE.md §6).
 
 ## 1. Principes
-1. **Un Nootik score global et un score par critère** (décision du fondateur, 24/11, qui remplace la règle D016 « pas de note
+1. **Un Portolea score global et un score par critère** (décision du fondateur, 24/11, qui remplace la règle D016 « pas de note
    globale ») : la fiche affiche une note sur 10 avec son libellé, puis le détail par critère en barres, comme La Fourchette ou
    TripAdvisor. Les défauts rédhibitoires restent visibles au-dessus du score (badges Interdit, Jour seulement, Débarquement
    difficile…) et un mouillage interdit affiche « Interdit » à la place de la note. Les scores par usage (§4) servent le générateur
@@ -52,7 +52,7 @@ Sept champs nouveaux, tous à trois valeurs au plus, dans le même CSV de relect
 formulaire 8004 ; les listes Services et À terre sont converties en niveau par un simple comptage (0 / 1-2 / 3+ catégories).
 
 ## 3. Grille port et marina
-Revue et détaillée le 25/11 dans `docs/REFERENTIEL-PORT.md` (D052) ; le tableau ci-dessous est l'esquisse d'origine.
+Revue et détaillée le 25/11 dans `docs/REFERENTIEL-PORT.md` (D052, à valider) ; le tableau ci-dessous est l'esquisse d'origine.
 | Bloc | Critère | Valeurs | Source |
 |---|---|---|---|
 | Accès | Chenal et balisage, tirant d'eau à l'entrée, arrivée de nuit, VHF/assistance | facile / delicat ; m ; possible / deconseillee | G W F |
@@ -133,7 +133,7 @@ autres communautés compris, et n'afficher que des notes par critère, jamais le
 lancement** ; ensuite aucun rafraîchissement : les notes évoluent par les avis des membres (§10) et les signaux calculés.
 Risque signalé et accepté par le fondateur le 24/11 (CLAUDE.md §6 amendé) : CGU des sites concernés (Navily, Noforeignland,
 Navionics, Active Captain, Google Maps, forums), droit d'auteur sur les textes, droit sui generis des bases de données ; ce qui
-peut rattacher une collecte à Nootic : un compte utilisé pour lire les avis, l'adresse IP, le rythme des requêtes, et après coup
+peut rattacher une collecte à Portolea : un compte utilisé pour lire les avis, l'adresse IP, le rythme des requêtes, et après coup
 la ressemblance statistique des notes (les éditeurs de bases y glissent parfois des entrées pièges). Règles de collecte :
 - On stocke, par avis, seulement les **valeurs de critères extraites** (clé → niveau), l'identifiant de source, la date de visite
   et la note d'origine ; jamais le texte, le pseudo ni la photo. Les textes ne transitent qu'en mémoire pendant l'extraction.
@@ -141,7 +141,7 @@ la ressemblance statistique des notes (les éditeurs de bases y glissent parfois
   petit modèle en lot pour les cas ambigus, sortie JSON contrainte au barème ; aucune phrase recopiée sur le site.
 - Débit faible, robots.txt respecté, une seule passe ; valeurs extraites dans `data/raw/avis/` (hors Git), pages sources non conservées.
 - Provenance interne par critère : `source = avis_tiers:<site>`, nombre d'avis, date ; la fiche publique dit seulement
-  « Nootik score, d'après n sources ».
+  « Portolea score, d'après n sources ».
 Familles de sources de la collecte unique, du moins exposé au plus exposé (le fondateur demande de chercher partout, pas
 seulement chez Navily : la diversité réduit l'argument « partie substantielle d'une base », pas les CGU propres à chaque site) :
 
@@ -169,13 +169,13 @@ distance aux routes, bars, ferries, aéroports (OSM) ; affluence → bouées, ba
 fonds marins → Allen Coral Atlas (CC BY 4.0), `natural=reef`, aires protégées (D027) ; eau → turbidité Copernicus Marine ;
 nuisances → stations d'épuration, ports de commerce (OSM) ; tenue → nature du fond. Wikivoyage (CC BY-SA) et blogs : faits seulement.
 
-## 10. Pondération par les avis Nootic (après le lancement)
+## 10. Pondération par les avis Portolea (après le lancement)
 Le score initial (§9, §11) est figé au lancement. Score affiché = moyenne bayésienne : `(n0 × score_initial + Σ notes des avis) / (n0 + n)`,
 avec n0 = 5 (poids de la base initiale : cinq avis la contrebalancent, puis elle s'efface), avis plus vieux que 24 mois à demi-poids, avis d'un « contributeur de confiance » à poids 1,5, note
 d'un curseur rattachée à son critère (un avis « très rouleur » ne baisse que Houle, donc Nuit sûre et Famille, pas Snorkeling).
 Les filtres éliminatoires ne se négocient pas par les avis : un mouillage interdit reste hors classement quelle que soit sa note.
 
-## 11. Affichage du Nootik score sur la fiche
+## 11. Affichage du Portolea score sur la fiche
 - **Bloc score** (colonne « En bref ») : note sur 10 à une décimale, libellé (Excellent ≥ 9, Très bon 8–8,9, Bon 7–7,9, Correct 5–6,9,
   Mitigé < 5 : jamais « déconseillé » en général, un lieu plein et animé comme Le Marin reste la bonne escale technique), « d'après n sources »,
   indice de confiance (élevée ≥ 6 critères connus, moyenne ≥ 4, estimée sinon) ; « Interdit » remplace la note quand `statut = interdit`.
@@ -189,10 +189,10 @@ Les filtres éliminatoires ne se négocient pas par les avis : un mouillage inte
 - **Notes du fondateur** : dans l'admin (colonne « En bref » → Modifier, ou localhost:8004), une note de 0 à 5 par critère
   (`note_<critère>` dans `attributs-mouillages.csv`) remplace le calcul de ce critère (le fondateur prime, comme pour tout attribut) ;
   la moyenne bayésienne des avis (§10) s'appliquera ensuite par-dessus.
-- **Répartition des avis** (cinq bandes Excellent → Mauvais avec effectifs) : seulement quand il existe des avis Nootic ; les avis
+- **Répartition des avis** (cinq bandes Excellent → Mauvais avec effectifs) : seulement quand il existe des avis Portolea ; les avis
   tiers n'y figurent pas, pour ne pas donner un chiffre dont on ne peut montrer l'origine.
 - Note globale = moyenne des huit critères pondérée par l'usage Général (§4) ; note d'un critère = combinaison des sources
-  (fondateur 3, avis Nootic 1 chacun, avis tiers 0,5 chacun plafonnés à 3 au total, signaux calculés 1, guides 1), puis
-  pondération bayésienne du §10 quand les avis Nootic arrivent.
+  (fondateur 3, avis Portolea 1 chacun, avis tiers 0,5 chacun plafonnés à 3 au total, signaux calculés 1, guides 1), puis
+  pondération bayésienne du §10 quand les avis Portolea arrivent.
 - Le générateur d'itinéraire (phase 2, « Itinéraire ») consomme les scores par usage et les filtres durs du §6, plus distances,
   angle du vent par bord et heures de jour : hors de ce document.

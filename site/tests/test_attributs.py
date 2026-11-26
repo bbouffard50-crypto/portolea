@@ -45,7 +45,6 @@ class Guides(unittest.TestCase):
             self.assertNotIn("corail", fond, texte)
         self.assertEqual(am.lecture_guides(passage("Fond de sable et herbier."))["fond"], "sable;herbier")
 
-
     def test_doute(self):
         a = am.lecture_guides(passage("Les bouées aperçues peuvent être privées."))
         self.assertEqual(a["amarrage"], "bouee?")
@@ -99,7 +98,7 @@ class Fondateur(unittest.TestCase):
 
 class Affichage(unittest.TestCase):
     def test_pictos_des_faits(self):
-        """D029 : les pictos ne portent que des faits ; les critères notés sont dans le Nootik score."""
+        """D029 : les pictos ne portent que des faits ; les critères notés sont dans le Portolea score."""
         o = am.pictos({"amarrage": "ancre;bouee?", "fond": "sable;herbier", "profondeur": "3–8", "capacite": "petite",
                        "prix_montant": "40", "prix_devise": "XCD"})
         self.assertEqual([x[0] for x in o], ["amarrage", "fond", "bateaux", "capacite", "prix"])

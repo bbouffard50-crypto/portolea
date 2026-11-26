@@ -1,0 +1,12 @@
+# Worker d'envoi des messages de contact (D039) : npx wrangler@4.20.0 deploy -c workers/courrier/wrangler.toml
+# Destinataire en secret, hors Git : npx wrangler@4.20.0 secret put DESTINATAIRE -c workers/courrier/wrangler.toml
+name = "portolea-courrier"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[vars]
+EXPEDITEUR = "formulaire@portolea.com"
+
+[[send_email]]
+name = "ENVOI"

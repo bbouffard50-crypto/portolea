@@ -1,18 +1,23 @@
-"""Back office local de Nootic (D004, version locale D015) : tableaux et carte des lieux et des îles.
+"""Back office local de Portolea (D004, version locale D015) : tableaux et carte des lieux et des îles.
 
-Usage : python3 admin/serveur.py   (ou double-clic sur « Administrer Nootic.command »)
+Usage : python3 admin/serveur.py   (ou double-clic sur « Administrer Portolea.command »)
   Sert l'admin sur http://localhost:8003 (pris : le premier port libre de 8005 à 8009) et ouvre le navigateur. Les modifications vont dans data/admin/corrections.json
   (lieux, îles et zones : nom, position, description, activités…), data/review/services-ports.csv (services des ports),
   data/review/attributs-mouillages.csv (le mouillage en bref, D016) et site/contenu/photos|videos-escales.json (admin/medias.py) ;
   « Mettre à jour le site » relance site/build.py, que site/serveur.py sert ensuite sur http://localhost:8000.
   N'écoute que sur cette machine et refuse les requêtes venues d'une autre page (en-têtes Host et Origin).
+  Le site local la sert aussi sur http://localhost:8000/admin/ (site/serveur.py). Identifiant et mot de passe : choisis à la
+  première ouverture, gardés dans data/admin/acces.json (empreinte PBKDF2, hors Git) ; supprimer ce fichier pour les changer.
 """
 import base64
 import copy
+import hashlib
+import hmac
 import http.server
 import json
 import math
 import re
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -34,6 +39,7 @@ import corrections  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import medias  # noqa: E402
+import moderation  # noqa: E402
 import page_lieu  # noqa: E402
 import services_port  # noqa: E402
 import services_ports  # noqa: E402
@@ -44,10 +50,48 @@ PORTS = (8003, *range(8005, 8010))  # 8004 : relecture des mouillages (etl/attri
 SITE = "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
+             "/moderation.js": (ICI / "moderation.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
 VERROU = threading.Lock()  # une écriture ou une construction à la fois
+ACCES = RACINE / "data/admin/acces.json"  # identifiant et empreinte du mot de passe, hors Git
+PUBLICS = {"/tokens.css"}  # la page de connexion en a besoin
+SESSIONS = {}  # jeton du cookie -> fin de validité ; relancer le serveur oblige à se reconnecter
+DUREE_SESSION = 12 * 3600
+ECHECS = []  # instants des essais manqués : cinq par minute au plus
+
+
+def empreinte(mot, sel):
+    return hashlib.pbkdf2_hmac("sha256", mot.encode("utf-8"), sel, 300_000).hex()
+
+
+def acces():
+    return json.loads(ACCES.read_text(encoding="utf-8")) if ACCES.exists() else None
+
+
+def connexion(entree):
+    """Le jeton d'une nouvelle session ; à la première ouverture (pas encore de fichier d'accès), crée l'accès."""
+    identifiant, mot = str(entree.get("identifiant") or "").strip(), str(entree.get("mot") or "")
+    a = acces()
+    if a is None:
+        if not identifiant or len(mot) < 10:
+            raise ValueError("Un identifiant et un mot de passe de 10 caractères au moins.")
+        sel = secrets.token_bytes(16)
+        ACCES.write_text(json.dumps({"identifiant": identifiant, "sel": sel.hex(), "empreinte": empreinte(mot, sel)}), encoding="utf-8")
+        ACCES.chmod(0o600)
+    else:
+        maintenant = time.time()
+        ECHECS[:] = [t for t in ECHECS if t > maintenant - 60]
+        if len(ECHECS) >= 5:
+            raise PermissionError("Trop d'essais : réessayer dans une minute.")
+        bon_mot = hmac.compare_digest(empreinte(mot, bytes.fromhex(a["sel"])), a["empreinte"])
+        if not (hmac.compare_digest(identifiant, a["identifiant"]) and bon_mot):
+            ECHECS.append(maintenant)
+            raise ValueError("Identifiant ou mot de passe incorrect.")
+    jeton = secrets.token_urlsafe(32)
+    SESSIONS[jeton] = time.time() + DUREE_SESSION
+    return jeton
 
 
 def sources():
@@ -268,7 +312,7 @@ def media(entree):
 
 # ---- Export et import des fiches (fichier JSON) ----
 
-FORMAT = "nootic-fiches"
+FORMAT = "portolea-fiches"
 CHAMPS_FICHE = ("nom", "sous_type", "zone_key", "lat", "lon", "coord_status", "nature_repere", "zone", "note", "statut_publication",
                 "description", "activites", "reperes")
 LIBELLES_CHAMPS = {"nom": "Nom", "sous_type": "Type", "zone_key": "Île ou zone", "lat": "Latitude", "lon": "Longitude",
@@ -418,7 +462,7 @@ def importer(entree):
     except ValueError:
         raise ValueError("Ce fichier n'est pas un JSON lisible.") from None
     if not isinstance(fichier, dict) or fichier.get("format") != FORMAT:
-        raise ValueError("Ce fichier n'est pas un export de fiches Nootic (bouton « Exporter »).")
+        raise ValueError("Ce fichier n'est pas un export de fiches Portolea (bouton « Exporter »).")
     zones_src, lieux_src = sources()
     zones_c, lieux_c = imp.load()
     zones_c, lieux_c = {z["ext_key"]: z for z in zones_c}, {x["ext_key"]: x for x in lieux_c}
@@ -647,10 +691,22 @@ class Admin(http.server.BaseHTTPRequestHandler):
         """Un autre nom d'hôte qui pointerait vers cette machine (rebinding DNS) n'obtient rien."""
         return self.headers.get("Host") in (f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}")
 
+    def jeton(self):
+        cookie = re.search(r"(?:^|;\s*)portolea_admin=([\w-]+)", self.headers.get("Cookie") or "")
+        return cookie.group(1) if cookie else None
+
+    def connecte(self):
+        return SESSIONS.get(self.jeton(), 0) > time.time()
+
     def do_GET(self):
         if not self.hote_connu():
             return self.repondre(403, {"erreur": "Refusé"})
         url = urlsplit(self.path)
+        if not (self.connecte() or url.path in PUBLICS):
+            if url.path == "/":
+                page = (ICI / "connexion.html").read_bytes()
+                return self.repondre(200, page if acces() else page.replace(b'<html lang="fr">', b'<html lang="fr" data-creer="1">', 1), "text/html")
+            return self.repondre(401, {"erreur": "Connexion requise"})
         if url.path in STATIQUES:
             chemin, type_ = STATIQUES[url.path]
             return self.repondre(200, chemin.read_bytes(), type_)
@@ -659,11 +715,21 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if url.path == "/api/services":
             return self.repondre(200, services(parse_qs(url.query).get("lieu", [""])[0]))
         if url.path == "/api/export":
-            nom = f"nootic-fiches-{time.strftime('%Y-%m-%d')}.json"
+            nom = f"portolea-fiches-{time.strftime('%Y-%m-%d')}.json"
             return self.repondre(200, json.dumps(exporter(), ensure_ascii=False, indent=1).encode("utf-8"), "application/json",
                                  [("Content-Disposition", f'attachment; filename="{nom}"')])
         if url.path == "/api/tableau":
             return self.repondre(200, tableau())
+        if url.path == "/api/avis":  # vue « Avis » : suivi de tous les avis, filtre par statut (D042)
+            try:
+                return self.repondre(200, moderation.lister_avis(parse_qs(url.query).get("statut", [""])[0] or None))
+            except ValueError as err:
+                return self.repondre(503, {"erreur": str(err)})
+        if url.path == "/api/moderation":  # file d'attente des avis, photos, suggestions, signalements (D042)
+            try:
+                return self.repondre(200, moderation.file())
+            except ValueError as err:
+                return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/bref":
             try:
                 return self.repondre(200, bref(parse_qs(url.query).get("lieu", [""])[0]))
@@ -680,11 +746,27 @@ class Admin(http.server.BaseHTTPRequestHandler):
         origine_ok = self.headers.get("Origin") == f"http://{self.headers.get('Host')}"
         if not (self.hote_connu() and origine_ok and self.headers.get("Content-Type", "").startswith("application/json")):
             return self.repondre(403, {"erreur": "Refusé"})
+        chemin = urlsplit(self.path).path
+        if chemin == "/api/connexion":
+            try:
+                with VERROU:
+                    jeton = connexion(json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}"))
+            except PermissionError as err:
+                return self.repondre(429, {"erreur": str(err)})
+            except ValueError as err:
+                return self.repondre(401, {"erreur": str(err)})
+            return self.repondre(200, {}, entetes=[("Set-Cookie", f"portolea_admin={jeton}; Path=/; HttpOnly; SameSite=Strict; Max-Age={DUREE_SESSION}")])
+        if chemin == "/api/deconnexion":
+            SESSIONS.pop(self.jeton(), None)
+            return self.repondre(200, {}, entetes=[("Set-Cookie", "portolea_admin=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0")])
+        if not self.connecte():
+            return self.repondre(401, {"erreur": "Connexion requise"})
         actions = {"/api/lieu": enregistrer_lieu, "/api/zone": enregistrer_zone, "/api/construire": lambda _: construire(),
                    "/api/lignes": enregistrer_lignes, "/api/media": media, "/api/import": importer, "/api/trace": trace,
                    "/api/export": lambda e: exporter(set(e["cles"])),  # la liste affichée ; GET /api/export : tout
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
-                   "/api/bref": enregistrer_bref}
+                   "/api/bref": enregistrer_bref,
+                   "/api/moderation": lambda e: {"ligne": moderation.decider(e)}}
         action = actions.get(urlsplit(self.path).path)
         if not action:
             return self.repondre(404, {"erreur": "Introuvable"})

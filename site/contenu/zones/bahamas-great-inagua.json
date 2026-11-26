@@ -1,41 +1,45 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Inagua. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.noforeignland.com/guides/countries/bs/areas/inagua-islands, https://www.noonsite.com/place/bahamas/great-inagua/matthew-town/view/clearance, https://bnt.bs/parks/inagua-national-park/, https://en.wikipedia.org/wiki/Matthew_Town. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Great Inagua",
  "description": [
-  "Great Inagua est la plus au sud des îles Inagua, dans le sud des Bahamas, à environ 90 km de la pointe est de Cuba. Le relief est plat, avec quelques collines de sable, et un grand lac, le lac Windsor, occupe une part importante de l’intérieur. L’île compte un peu plus de 800 habitants, dans sa seule localité, Matthew Town. On vient ici pour les flamants roses, nombreux dans les marais, et pour des salines encore en activité, dans un paysage calme et sec.",
-  "Pour un voilier, Matthew Town est le principal port et le lieu d’entrée. Les formalités se font de jour seulement, car les cartes ne sont pas toujours à jour. Le quai côté bâbord est réservé à la Défense bahamienne : les bateaux privés n’y accostent pas. Devant la ville, on peut mouiller par beau temps, mais l’ancre tient mal sur le sable posé sur le corail dur. Man of War Bay, plus abritée des vents d’est, est une autre option. Alfred Sound et Lantern Head ne sont pas décrits de façon fiable : n’y compter qu’après vérification sur place.",
-  "Little Inagua, au nord-est, est inhabitée. C’est un parc terrestre et marin où nichent des tortues marines menacées. Il n’y a ni port ni services, et aucune bouée ou place de nuit n’y est identifiée à ce jour. Il faut donc prévoir une autonomie complète avant d’y aller."
+  "Great Inagua est la plus méridionale et la plus grande île de l’archipel des Bahamas après Andros. Plate, aride, bordée de lagunes et de salines, elle est à quelques dizaines de milles de Cuba et d’Haïti. On y vient pour son parc national, où niche l’une des plus grandes colonies de flamants des Caraïbes, et pour son isolement, loin des routes habituelles de la croisière.",
+  "Pour un voilier, l’escale est Matthew Town, sur la côte ouest, port d’entrée des Bahamas. On mouille devant la ville par temps établi, mais le fond est parfois mauvais et l’endroit roule souvent. Plus au nord-ouest, Man of War Bay offre un abri correct par vent d’est, avec un bon tenue sur le sable mais sans accès ni service à terre. Les rochers près de la surface imposent une entrée de jour.",
+  "À terre, Matthew Town dépanne pour l’eau et quelques vivres, en s’arrangeant à l’avance. L’île vit de la saline exploitée sur place. La visite des flamants et des salines se fait avec un guide local. Le parc national est géré par le Bahamas National Trust : on n’y mouille que dans les zones prévues et l’accès se fait sur autorisation."
  ],
  "arriver": [
   [
    "Entrée et formalités",
-   "Matthew Town est le port d’entrée principal de l’île. Appeler la Défense bahamienne sur VHF pour signaler l’arrivée ; elle prévient la douane et l’immigration. Entrée de jour seulement, les cartes n’étant pas toujours à jour."
+   "Matthew Town est port d’entrée. Appelez la Défense des Bahamas en VHF avant d’arriver. La douane et l’immigration sont à l’aéroport, à environ 4 km du mouillage. Prévoyez l’enregistrement en ligne et les frais d’immigration à payer par personne."
   ],
   [
-   "Mouillages et quais",
-   "Mouillage devant Matthew Town par beau temps, avec une ancre à surveiller. Le quai côté bâbord relève de la Défense : pas d’accostage privé. Une marina récente est signalée au nord de l’entrée, à confirmer. Man of War Bay offre un abri contre les vents d’est."
+   "Mouillages",
+   "Devant Matthew Town, mouillage de beau temps, roulis fréquent, tenue inégale sur sable et corail. À Man of War Bay, bon abri de l’est, tenue sur sable, rochers affleurants au nord : entrée de jour de préférence."
   ],
   [
-   "Services à terre",
-   "Appoint sur arrangement à Matthew Town. Les flamants et les salines se visitent avec un guide. À Little Inagua, il n’y a aucun service : prévoir une autonomie complète à bord."
+   "Services et approche",
+   "Le quai du gouvernement à Matthew Town a de l’eau mais peu d’approvisionnement ; des courants et des arêtes de béton peuvent abîmer la coque. Les cartes ne montrent pas toujours l’entrée à jour : arrivez de jour."
   ]
  ],
  "histoire": [
   [
-   "1599",
-   "Le galion espagnol Santa Rosa, chargé de trésors, fait naufrage dans la région."
+   "1844-1849",
+   "Matthew Town est fondée sous le gouverneur George Matthew, dont elle porte le nom."
   ],
   [
-   "XIXe siècle",
-   "Matthew Town porte le nom de George Matthew, gouverneur des Bahamas."
+   "1848",
+   "Une compagnie des marais salants, parmi les premières sociétés formelles des Bahamas, est créée pour exploiter le sel."
   ],
   [
-   "1935",
-   "Les frères Erickson, originaires du Massachusetts, fondent une société de sel et rachètent les salines abandonnées."
+   "1870",
+   "Le phare de Great Inagua est construit à Matthew Town."
   ],
   [
-   "Milieu des années 1950",
-   "Morton Salt rachète les salines, qui deviennent l’activité principale de l’île."
+   "Années 1950",
+   "Morton rachète les salines, qui comptent plus de 80 bassins et restent le principal employeur de l’île."
+  ],
+  [
+   "1965",
+   "Le parc national d’Inagua est créé pour protéger les flamants."
   ]
  ]
 }

@@ -1,0 +1,152 @@
+[
+  {
+    "lieu": "osm/n821820182",
+    "nom": "Majors Cay Harbour",
+    "zone": "Bahamas · Crooked Island",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "havre public de Crooked Island ; aucun exploitant ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/n821820418",
+    "nom": "Portland Harbour",
+    "zone": "Bahamas · Crooked Island",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "havre public de Crooked Island ; aucun exploitant ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/w198597091",
+    "nom": "Crystal Waters",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "domaine privé Crystal Waters (villa à vendre) avec ponton ; pas de marina de passage"
+  },
+  {
+    "lieu": "osm/w198944754",
+    "nom": "Lubbers Marina",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "marina privée de l'île Lubbers Quarters (locations de villas) ; aucun site trouvé"
+  },
+  {
+    "lieu": "osm/w198597067",
+    "nom": "North End Boat Basin",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site ni exploitant trouvé ; simple mention dans des annuaires"
+  },
+  {
+    "lieu": "osm/w198922418",
+    "nom": "Sea Horse Marina",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "ponton probable du loueur Sea Horse Boat Rentals ; aucune marina de passage identifiée"
+  },
+  {
+    "lieu": "osm/n2147951720",
+    "nom": "Tilloo Public Dock",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "quai public sans services ; pas de réservation en ligne"
+  },
+  {
+    "lieu": "osm/n4115456554",
+    "nom": "Bell Channel Club & Marina",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "copropriété résidentielle : marina des propriétaires ; domaine bellchannelclub.com détourné par un site de casino"
+  },
+  {
+    "lieu": "osm/w387226789",
+    "nom": "Bradford Marine",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "https://bradford-marine.com/",
+    "reservation": "",
+    "via": "",
+    "note": "chantier naval ; site sans page de réservation, seulement contact et demande de renseignements"
+  },
+  {
+    "lieu": "caraibes-gps/1.08/Old Bahama Bay Marina",
+    "nom": "Old Bahama Bay Marina",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "https://www.oldbahamabayresorts.com/marina",
+    "reservation": "",
+    "via": "",
+    "note": "réservation par téléphone, WhatsApp ou e-mail ; Dockwa non membre ; aucun formulaire"
+  },
+  {
+    "lieu": "caraibes-gps/1.09/Port Lucaya Marina",
+    "nom": "Port Lucaya Marina",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "marina en réaménagement (2026) ; site portlucayamarina.com mort ; Dockwa non membre"
+  },
+  {
+    "lieu": "osm/w77431514",
+    "nom": "Coral Harbour Canal",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "canal résidentiel de Coral Harbour ; aucun exploitant ni site trouvé"
+  },
+  {
+    "lieu": "osm/w175467578",
+    "nom": "Coral Harbour Marina & Canal",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "canal résidentiel de Coral Harbour ; aucun exploitant ni site trouvé"
+  },
+  {
+    "lieu": "osm/w80397059",
+    "nom": "Venice Bay Canal & Marina",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "lotissement résidentiel à canal ; marina annoncée, aucun exploitant ni site"
+  },
+  {
+    "lieu": "osm/w352388306",
+    "nom": "Dársena",
+    "zone": "Cuba · Cuba",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "bassin Dársena de Varadero (probable marina Marlin) ; sites Marlin hors service, contact par e-mail"
+  }
+]

@@ -4,15 +4,17 @@ Usage : python3 etl/rediger_iles.py                 toutes les zones sans texte 
         python3 etl/rediger_iles.py --zone "Culebra"  une seule zone (bout de nom)
         python3 etl/rediger_iles.py --limite 5        s'arrêter après 5 zones interrogées
         python3 etl/rediger_iles.py --essai           affiche le dossier de la première zone sans rien appeler
-        python3 etl/rediger_iles.py --modele sonnet   modèle (défaut : haiku)
+        python3 etl/rediger_iles.py --modele haiku    modèle (défaut : sonnet ; haiku inventait trop, relecture du 26/11)
+        python3 etl/rediger_iles.py --refaire         récrit aussi les textes déjà rédigés par l'agent (D059), jamais les autres
 
 Pour chaque zone : un dossier (nom, niveau, pays, zone parente, escales publiées et ce que les guides en disent) est soumis à
 Claude Code en ligne de commande (`claude -p`, abonnement du fondateur, aucune clé API), qui cherche sur le web (WebSearch,
 WebFetch) puis rédige, en français et dans ses mots, le même texte qu'une île rédigée à la main : nom avec article, deux ou trois
 paragraphes « Découvrir », « Arriver par la mer », une frise d'histoire et les fêtes annuelles. Contrôles par code avant écriture :
 format de la page (page_zone.valider), longueurs, aucune coordonnée, aucune adresse web ni source citée, ressemblance avec les
-guides (site/textes_uniques : plus longue suite de mots courants, part des suites de cinq mots). Un texte refusé est redemandé une
-fois avec ses défauts, puis laissé de côté. Un texte rédigé existant n'est jamais remplacé.
+guides (site/textes_uniques : plus longue suite de mots courants, part des suites de cinq mots), aucune mention de la recherche ni
+du site (« les sources », « escale publiée »). Puis un second agent vérifie chaque fait sur le web ; ses erreurs sont renvoyées au
+rédacteur une fois, puis revérifiées. Un texte refusé est laissé de côté. Un texte rédigé à la main n'est jamais remplacé.
 Cache : data/raw/ia/zone-<zone>.json (empreinte du dossier → réponse) : rien n'est régénéré si les escales et les guides n'ont pas changé.
 """
 import hashlib
@@ -44,18 +46,25 @@ LONGUEURS = {"paragraphe": 900, "titre": 60, "arriver": 400, "date": 40, "fait":
 COORDONNEE = re.compile(r"\d+\s?°|\b\d{1,3}[.,]\d{4,}\b")
 WEB = re.compile(r"https?://|www\.|\.com\b|\.org\b", re.I)
 INTERNE = re.compile(r"\bdossiers?\b", re.I)  # le mot de la consigne, pas du lecteur
+# Le texte parle du lieu, jamais de la recherche qui l'a écrit ni du site (relecture du 26/11 : 130 textes sur 199).
+META = re.compile(r"\b(?:une|des|les|aucune|plusieurs|certaines|d['’]autres) sources?\b(?! (?:chaud|therm|sulf|soufr|d['’]eau|de |du |naturel|minéral))"
+                  r"|\bsources? (?:consultées|disponibles|citent|signale|divergent|indiquent|mentionnent|récentes)"
+                  r"|\bselon (?:les|des|un|une|certain\w*) (?:sources?|guides?|avis|sites?|récits?|annonces?|témoignages?|comptes|"
+                  r"navigateurs|plaisanciers|informations|listes)|Portolea|\b(?:escales?|points?|mouillages?|ports?) publiée?s?"
+                  r"|(?:^|[\s«(])(?:je\s|j[’'](?:ai|avais|en|y)\b)|\bcitée?s? comme\b|\brécits?\b|comptes? rendus|\bpas trouvé\b", re.I)
 GENERIQUES = {"ile", "isla", "island", "los", "las", "les", "the", "st", "saint", "cay", "cays", "cote", "baie", "de", "du", "et"}
 
 SYSTEME = """Tu es rédacteur de Portolea, guide nautique collaboratif des Antilles, pour des équipages de voiliers de croisière.
-On te donne le dossier d'une île (ou d'un archipel, d'une région) : son pays, la zone qui la contient, les escales que Portolea
-y publie et ce que les guides en disent. Cherche d'abord sur le web (4 recherches et 4 pages au plus, en français et en anglais :
-sites officiels, offices du tourisme, autorités portuaires, Wikipédia), puis rédige en français, dans tes mots, le texte de sa page.
+On te donne le dossier d'une île (ou d'un archipel, d'une région) : son pays, la zone qui la contient, ses mouillages et ports
+connus et ce que les guides en disent. Cherche d'abord sur le web (6 recherches et 6 pages au plus, en français, en anglais ou en
+espagnol : sites officiels, parcs et réserves marines, douanes, autorités portuaires, offices du tourisme, Wikipédia en suivant
+ses références), puis rédige en français, dans tes mots, le texte de sa page, comme l'auteur d'un guide qui connaît l'endroit.
 Champs :
 - nom_article : le nom tel qu'il suit « Découvrir » (« Anguilla », « la Barbade », « les Exumas »).
 - description : 2 ou 3 paragraphes de 50 à 120 mots. Le premier dit l'île elle-même (géographie, caractère, pourquoi y venir) ;
   le suivant, ce qui compte pour un voilier (où mouiller, où entrer, ce qu'on trouve à terre), d'après les escales du dossier.
-  Une île sans escale publiée (seulement des points d'intérêt) : dis ce qu'on sait de son approche et de ses abris, sans rien
-  promettre ; si on n'y mouille pas, dis-le.
+  Une île sans mouillage ni port connu (seulement des points d'intérêt) : dis ce qu'on sait de son approche et de ses abris,
+  sans rien promettre ; si on n'y mouille pas ou si on n'y débarque pas, dis-le.
 - arriver : 2 ou 3 paires [titre court, texte de 300 caractères au plus] : port d'entrée et formalités, mouillages et ports,
   services ou approche. Sans port d'entrée sur l'île, dis où se fait l'entrée dans le pays si tu le sais.
 - histoire : 2 à 5 paires [date ou période, un fait en une phrase], seulement des faits établis.
@@ -65,10 +74,32 @@ Règles :
 - Des faits, en phrases courtes et claires, ton sobre et concret ; jamais une phrase copiée ou paraphrasée de près d'un site ou du
   dossier (reprends les faits du « guide », jamais ses tournures : pas plus de quatre mots courants à la suite), jamais « selon les guides », jamais le nom d'un guide nautique, d'un site ou d'une application, ni d'un particulier.
 - Ne contredis pas le dossier. N'invente rien : un champ dont tu ne sais rien reste vide (liste vide).
-- N'écris jamais « dossier » ni « Portolea publie » : parle des mouillages et des ports eux-mêmes.
-- Aucune coordonnée GPS, aucune adresse web dans les textes, aucune date de mise à jour. Profondeurs et tarifs : « annoncés »,
-  sans garantie ; tu n'écris pas un guide de navigation officiel.
+- Parle du lieu, jamais de ta recherche ni du site : pas de « dossier », « Portolea », « escale publiée », « source(s) »,
+  « selon les récits », « je n'ai pas trouvé ». Un fait dont tu n'es pas sûr est omis, pas assorti d'une réserve.
+- Un statut légal (parc national, réserve, interdiction) ne s'écrit que s'il est confirmé par un site officiel ou l'organisme
+  gestionnaire, pas par Wikipédia seule.
+- Sécurité d'abord, et précise quand tu la sais : réserve ou parc marin, interdiction de mouiller ou de débarquer, mouillage de
+  nuit interdit, permis et qui le délivre, ports d'entrée, risques connus et récents (vols, abordages).
+- Noms exacts des lieux (pas « Cooper » pour Cooper Island) ; distances et directions vérifiées sur la carte.
+- Aucune coordonnée GPS, aucune adresse web dans les textes, aucune date de mise à jour. Pas de formule répétée
+  (« sans garantie », « à vérifier ») : un chiffre douteux n'est pas donné.
 Réponds uniquement par le JSON demandé."""
+
+VERIFICATEUR = """Tu vérifies, avant publication, la page d'une île écrite pour des équipages de voiliers de croisière. On te donne
+la page (nom, paragraphes, arrivée par la mer, histoire, fêtes) et le dossier qui a servi à l'écrire. Vérifie sur le web (8 recherches
+et 8 pages au plus) chaque fait : dates, statuts (parc, réserve, interdictions de mouiller, de débarquer ou de nuit), permis, ports
+d'entrée et formalités, risques de sécurité, distances et directions, noms de lieux, services à terre. Sources : sites officiels,
+parcs et réserves, douanes, autorités portuaires, Wikipédia et ses références ; jamais Navily, Noonsite, ActiveCaptain ni Waterway
+Guide comme preuve. Un statut légal (parc national, réserve, aire protégée, interdiction) se prouve par un texte officiel ou la liste
+de l'organisme gestionnaire, pas par Wikipédia seule : sans cette preuve, signale-le comme une erreur. Renvoie seulement les erreurs certaines, chacune avec la phrase publiée, le problème, la correction et l'adresse
+qui la prouve ; ajoute un risque de sécurité ou une règle majeure que la page omet alors qu'elle est établie (« phrase » vide).
+Ne signale ni le style ni un fait seulement non confirmé. Réponds uniquement par le JSON demandé."""
+
+SCHEMA_VERIF = {"type": "object", "additionalProperties": False, "required": ["erreurs"],
+                "properties": {"erreurs": {"type": "array", "items": {
+                    "type": "object", "additionalProperties": False, "required": ["phrase", "probleme", "correction", "url"],
+                    "properties": {"phrase": {"type": "string"}, "probleme": {"type": "string"}, "correction": {"type": "string"},
+                                   "url": {"type": "string"}}}}}}
 
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["nom_article", "description", "arriver", "histoire", "evenements"],
           "properties": {
@@ -91,7 +122,12 @@ def fichier(d, z):
     return page_zone.CONTENU / (relatif.strip("/").split("/", 1)[1].replace("/", "-") + ".json")
 
 
-def zones(d, nom=None):
+def ecrit_par_l_agent(f):
+    """Un texte de l'agent (D059), que --refaire peut remplacer ; jamais un texte du fondateur ou d'une autre session."""
+    return f.exists() and "D059" in json.loads(f.read_text(encoding="utf-8")).get("_note", "")
+
+
+def zones(d, nom=None, refaire=False):
     """[(zone, lieux publiés de la zone et de ses sous-zones)] : îles, archipels et régions sans texte rédigé qui ont une page
     (au moins un lieu publié, escale ou point d'intérêt), les plus fournies d'abord ; `nom` : celles dont le nom contient ce bout."""
     enfants = {}
@@ -106,7 +142,7 @@ def zones(d, nom=None):
     escales = sorted(d["lieux"], key=lambda l: l["type"] not in TYPES)  # les escales d'abord, puis les points d'intérêt
     res = []
     for z in d["zones"]:
-        if z["niveau"] not in NIVEAUX or fichier(d, z).exists():
+        if z["niveau"] not in NIVEAUX or (fichier(d, z).exists() and not (refaire and ecrit_par_l_agent(fichier(d, z)))):
             continue
         if nom and nom.lower() not in z["nom"].lower():
             continue
@@ -178,6 +214,8 @@ def defauts(c, sources):
             o.append(f"{rubrique} : mot interne « dossier »")
         if re.search(r"selon (?:les|un|des) (?:guides?|avis|sites?)|d[’']après les guides", texte, re.I):
             o.append(f"{rubrique} : source citée")
+        if (m := META.search(texte)):
+            o.append(f"{rubrique} : parle de ses sources ou du site (« {m.group(0).strip()} »)")
         if rubrique == "nom_article":
             continue
         for s in sources:
@@ -205,7 +243,7 @@ def _typo(x):
 def contenu(c, doss, modele):
     """Le JSON de la page : les champs remplis, avec la provenance en _note (interne, jamais affichée)."""
     o = {"_note": f"Rédigé par l'agent (D059, {date.today().isoformat()}, {modele}) d'après les guides des escales et le web"
-                  + (f" : {', '.join(s[:6])}" if (s := [u for u in c.get("sources", []) if "navily" not in u.lower()]) else "") + ". Publié sans relecture (D057).",
+                  + (f" : {', '.join(s[:6])}" if (s := [u for u in c.get("sources", []) if "navily" not in u.lower()]) else "") + ". Vérifié par un second agent, publié sans relecture (D057).",
          "nom_article": _typo(nom_article(c["nom_article"], doss.get("zone", c["nom_article"]))), "description": [_typo(x) for x in c["description"]],
          "arriver": [[_typo(a), _typo(b)] for a, b in c["arriver"]]}
     if c.get("histoire"):
@@ -217,15 +255,15 @@ def contenu(c, doss, modele):
 
 # ---- Appel ----
 
-def commande(cli, modele):
-    return [cli, "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA), "--model", modele, "--max-turns", str(TOURS),
-            "--no-session-persistence", "--setting-sources", "", "--append-system-prompt", SYSTEME,
+def commande(cli, modele, systeme=SYSTEME, schema=SCHEMA):
+    return [cli, "-p", "--output-format", "json", "--json-schema", json.dumps(schema), "--model", modele, "--max-turns", str(TOURS),
+            "--no-session-persistence", "--setting-sources", "", "--append-system-prompt", systeme,
             "--strict-mcp-config", "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch", "WebFetch"]
 
 
-def appeler(cli, texte, modele, cwd):
+def appeler(cli, texte, modele, cwd, systeme=SYSTEME, schema=SCHEMA):
     env = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT")}
-    r = subprocess.run(commande(cli, modele), input=texte, capture_output=True, text=True, env=env, cwd=cwd, timeout=DELAI)
+    r = subprocess.run(commande(cli, modele, systeme, schema), input=texte, capture_output=True, text=True, env=env, cwd=cwd, timeout=DELAI)
     if r.returncode != 0 and not r.stdout.strip():
         raise RuntimeError((r.stderr or "").strip()[-400:] or f"code {r.returncode}")
     return lire_reponse(r.stdout)
@@ -235,14 +273,42 @@ def empreinte(doss, modele):
     return hashlib.sha1(json.dumps([doss, modele], ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
-def run(nom=None, limite=None, essai=False, modele="haiku", appel=None):
+def a_verifier(reponse, doss):
+    """Ce que reçoit le vérificateur : la page et son dossier."""
+    page = {k: v for k, v in reponse.items() if k in page_zone.CLES}
+    return "Page à vérifier :\n" + json.dumps(page, ensure_ascii=False) + "\n\nDossier :\n" + json.dumps(doss, ensure_ascii=False)
+
+
+def a_corriger(texte, reponse, erreurs):
+    """La demande de correction : le dossier, la réponse refusée et ce qui ne va pas."""
+    return (texte + "\n\nTa réponse précédente a été refusée : " + " ; ".join(erreurs) + ". Corrige ces points (supprime une phrase "
+            "que tu ne peux pas corriger sûrement) et renvoie la page entière.\n"
+            + json.dumps({k: v for k, v in reponse.items() if not k.startswith("_")}, ensure_ascii=False))
+
+
+def erreurs_de_fait(verif):
+    return [f"fait faux : « {e['phrase'][:120]} » → {e['correction'][:200]}" if e.get("phrase") else f"omis : {e['correction'][:200]}"
+            for e in verif.get("erreurs", [])]
+
+
+def run(nom=None, limite=None, essai=False, modele="sonnet", appel=None, refaire=False):
+    """`appel(texte)` remplace l'appel au CLI dans les tests (rédacteur et vérificateur : le texte du vérificateur commence par
+    « Page à vérifier »)."""
     d = donnees.charger()
     passages = fiche_auto.passages()
-    cibles = zones(d, nom)
+    cibles = zones(d, nom, refaire)
     cli = trouver_cli() if appel is None else "test"
     if not cli and not essai:
         sys.exit("Claude Code introuvable : installer le CLI `claude` (ou l'application de bureau Claude) et s'y connecter.")
     cwd = tempfile.mkdtemp(prefix="portolea-iles-")  # hors du projet : aucun CLAUDE.md ni réglage n'est chargé
+
+    def ecrire_(texte):
+        return appeler(cli, texte, modele, cwd) if appel is None else appel(texte)
+
+    def verifier_(reponse, doss):
+        texte = a_verifier(reponse, doss)
+        return appeler(cli, texte, modele, cwd, VERIFICATEUR, SCHEMA_VERIF) if appel is None else appel(texte)
+
     ecrites, refusees, interroges = [], [], 0
     for i, (z, escales) in enumerate(cibles, 1):
         doss = dossier(d, z, escales, passages)
@@ -254,22 +320,27 @@ def run(nom=None, limite=None, essai=False, modele="haiku", appel=None):
         slug = fichier(d, z).stem
         cache = CACHE / f"zone-{slug}.json"
         h = empreinte(doss, modele)
+        sources = sources_guide(doss)
         reponse = None
         if cache.exists():
             j = json.loads(cache.read_text(encoding="utf-8"))
-            if j.get("empreinte") == h and not defauts(j["reponse"], sources_guide(doss)):  # un refus est retenté au passage suivant
+            if j.get("empreinte") == h and j.get("verifie") and not defauts(j["reponse"], sources):  # un refus est retenté
                 reponse = j["reponse"]
         if reponse is None:
             if limite is not None and interroges >= limite:
                 break
             interroges += 1
             try:
-                reponse = appeler(cli, texte, modele, cwd) if appel is None else appel(texte)
-                erreurs = defauts(reponse, sources_guide(doss))
-                if erreurs:  # une seconde chance, défauts à l'appui
-                    texte2 = texte + "\n\nTa première réponse a été refusée : " + " ; ".join(erreurs) + ". Corrige ces points.\n" \
-                             + json.dumps({k: v for k, v in reponse.items() if not k.startswith("_")}, ensure_ascii=False)
-                    reponse = appeler(cli, texte2, modele, cwd) if appel is None else appel(texte2)
+                reponse = ecrire_(texte)
+                if (erreurs := defauts(reponse, sources)):  # une seconde chance, défauts à l'appui
+                    reponse = ecrire_(a_corriger(texte, reponse, erreurs))
+                faux = []
+                if not defauts(reponse, sources):  # le vérificateur, puis une correction et une seconde vérification
+                    faux = erreurs_de_fait(verifier_(reponse, doss))
+                    if faux:
+                        reponse = ecrire_(a_corriger(texte, reponse, faux))
+                        faux = erreurs_de_fait(verifier_(reponse, doss)) if not defauts(reponse, sources) else []
+                reponse["_faux"] = faux
             except Exception as e:  # noqa: BLE001 — on passe à la zone suivante, l'erreur est dite
                 print(f"[{i}/{len(cibles)}] {z['nom']} : échec ({str(e)[:200]})")
                 if "logged in" in str(e).lower():
@@ -277,15 +348,16 @@ def run(nom=None, limite=None, essai=False, modele="haiku", appel=None):
                 continue
             CACHE.mkdir(parents=True, exist_ok=True)
             cache.write_text(json.dumps({"empreinte": h, "date": date.today().isoformat(), "modele": modele, "dossier": doss,
-                                         "reponse": reponse}, ensure_ascii=False, indent=1), encoding="utf-8")
+                                         "reponse": reponse, "verifie": not reponse["_faux"] and not defauts(reponse, sources)},
+                                        ensure_ascii=False, indent=1), encoding="utf-8")
             time.sleep(PAUSE if appel is None else 0)
-        erreurs = defauts(reponse, sources_guide(doss))
+        erreurs = defauts(reponse, sources) + reponse.get("_faux", [])
         if erreurs:
             refusees.append(z["nom"])
             print(f"[{i}/{len(cibles)}] {z['nom']} : refusé ({' ; '.join(erreurs)[:300]})")
             continue
         cible = fichier(d, z)
-        if cible.exists():  # rédigé entre-temps (fondateur, autre session) : jamais remplacé
+        if cible.exists() and not (refaire and ecrit_par_l_agent(cible)):  # rédigé entre-temps (fondateur, autre session) : jamais remplacé
             continue
         cible.write_text(json.dumps(contenu(reponse, doss, modele), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         ecrites.append(z["nom"])
@@ -309,5 +381,5 @@ if __name__ == "__main__":
             return v
         return defaut
 
-    zone_, limite_, modele_ = option("--zone"), option("--limite"), option("--modele", "haiku")
-    run(zone_, limite=int(limite_) if limite_ else None, essai="--essai" in args, modele=modele_)
+    zone_, limite_, modele_ = option("--zone"), option("--limite"), option("--modele", "sonnet")
+    run(zone_, limite=int(limite_) if limite_ else None, essai="--essai" in args, modele=modele_, refaire="--refaire" in args)

@@ -55,7 +55,7 @@ class Appliquer(unittest.TestCase):
         _, lieux = c.appliquer(ZONES, [LIEU], {"lieux": {"nootic/1a2b3c4d": nouveau}, "zones": {}})
         self.assertEqual(len(lieux), 2)
         self.assertEqual((lieux[1]["ext_key"], lieux[1]["nom_url"], lieux[1]["statut_publication"], lieux[1]["source"]),
-                         ("nootic/1a2b3c4d", "Anse La Roche", "brouillon", "Nootic"))
+                         ("nootic/1a2b3c4d", "Anse La Roche", "brouillon", "Portolea"))
 
     def test_zone_renommee_rattachee_et_presentee(self):
         corr = {"lieux": {}, "zones": {CARRIACOU: {"nom": "Carriacou et Petite Martinique", "parent": "GD", "texte": "Île sœur."}}}
@@ -129,9 +129,9 @@ class Poser(unittest.TestCase):
 
     def test_lieu_nouveau_garde_tout(self):
         corr = vide()
-        c.poser(corr, "lieux", "nootic/1", c.verifier_lieu(entree(), None, PAR_CLE), None)
-        self.assertTrue(corr["lieux"]["nootic/1"]["nouveau"])
-        self.assertEqual(corr["lieux"]["nootic/1"]["nom"], "Tyrrel Bay")
+        c.poser(corr, "lieux", "portolea/1", c.verifier_lieu(entree(), None, PAR_CLE), None)
+        self.assertTrue(corr["lieux"]["portolea/1"]["nouveau"])
+        self.assertEqual(corr["lieux"]["portolea/1"]["nom"], "Tyrrel Bay")
 
     def test_fichier(self):
         with tempfile.TemporaryDirectory() as dossier:

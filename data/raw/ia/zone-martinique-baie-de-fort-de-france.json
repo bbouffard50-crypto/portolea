@@ -1,114 +1,102 @@
 {
- "empreinte": "d62fa110c9513a37cfdec40aae696ab1419246ab",
+ "empreinte": "96b1b388c2aa210aec6abc6d11309afd342a8d1c",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Baie de Fort-de-France",
   "niveau": "région",
   "pays": "Martinique",
   "dans": "Martinique",
   "escales": [
-   "Anse à Bœuf (mouillage)",
+   "Fort-de-France, Étang Z’Abricots (port ou marina)",
+   "Fort-de-France, centre de carénage des Tourelles (port ou marina)",
+   "Trois-Îlets (port ou marina)",
+   "Le Lamentin (port ou marina)",
+   "Schœlcher (mouillage)",
+   "Fort-de-France, baie des Flamands (mouillage)",
+   "Pointe du Bout (mouillage)",
    "Anse à l’Âne (mouillage)",
    "Bourg des Trois-Îlets (mouillage)",
-   "Fort-de-France, baie des Flamands (mouillage)",
-   "Fort-de-France, centre de carénage des Tourelles (port ou marina)",
-   "Fort-de-France, Étang Z’Abricots (port ou marina)",
-   "Le Lamentin (port ou marina)",
+   "Anse à Bœuf (mouillage)",
    "Morne Cabri (port ou marina)",
-   "Pointe du Bout (mouillage)",
-   "Pointe Étienne (mouillage)",
-   "Schœlcher (mouillage)",
-   "Trois-Îlets (port ou marina)",
-   "Yacht Club de la Martinique (port ou marina)"
+   "Yacht Club de la Martinique (port ou marina)",
+   "Pointe Étienne (mouillage)"
   ],
   "guide": [
-   "Anse à Bœuf / secteur vers l’îlet à Ramiers — Amarrage, fond et vigilance : Point signalé par un guide privé : sable, 3–8 m indicatifs ; lieu à repérer sur carte, aucun poste aménagé ni accès visiteur confirmé. Ne pas le retenir comme refuge sans reconnaissance.",
-   "Anse à Bœuf / secteur vers l’îlet à Ramiers — À terre / voiture / activité : Pas de commerces ni de loueur au mouillage vérifiés ; arrêt nature si les conditions et règles le permettent.",
-   "Anse à l’Âne — Amarrage, fond et vigilance : Ancre sur sable dans secteurs permis ; clapot des navettes et houle possibles. Pontons d’annexe signalés ; vérifier la partie accessible et ne pas gêner le service. Pas de plein de carburant à flot confirmé ; une station à terre est signalée.",
-   "Anse à l’Âne — À terre / voiture / activité : Supérette, boulangerie et restaurants ; location signalée, à réserver. Plage et navette.",
-   "Bourg des Trois-Îlets — Amarrage, fond et vigilance : Ancre signalée dans la rade ; fond et tenue à contrôler, accès sans gêner la navette. Le ponton du bourg n’est pas une place de nuit.",
-   "Bourg des Trois-Îlets — À terre / voiture / activité : Commerces du bourg ; louer à Pointe du Bout ou organiser une livraison. Navette, patrimoine créole et visite de la Savane des Esclaves par la route.",
-   "Fort-de-France, baie des Flamands / Fort Saint-Louis — Amarrage, fond et vigilance : Ancre uniquement dans le polygone de l’article 3 ; fonds vaseux signalés, remous des navettes. Hors chenaux et domaine militaire. Régime expérimental 48 h d’affilée, 8 jours par mois, 24 h avant retour jusqu’au 30 novembre 2026 selon le texte consulté ; vérifier le régime à partir du 1er décembre. Pas de borne d’eau ni de carburant au mouillage.",
-   "Fort-de-France, baie des Flamands / Fort Saint-Louis — À terre / voiture / activité : Centre accessible en annexe ; demander le point autorisé pour l’amarrer, sans utiliser les débarcadères de navettes. Marché, accastillage Sea Services, loueurs et patrimoine à terre.",
-   "Fort-de-France, centre de carénage des Tourelles / station CAP DCML — Amarrage, accès et coût : Installation technique du port : entrée et poste sur accord, devis. Ne pas confondre avec le mouillage des Flamands, ni compter sur un quai commercial comme poste visiteur.",
-   "Fort-de-France, centre de carénage des Tourelles / station CAP DCML — Eau, carburant, mise à sec et accastillage : Réparation, entretien, stockage et carburant documentés ; vérifier produit, eau, capacité de levage et accès plaisance. Accastillage en ville : Sea Services, 109 rue Ernest Deproge, +596 596 70 26 69. Bassin de Radoub distinct, à traiter comme site professionnel.",
-   "Fort-de-France, centre de carénage des Tourelles / station CAP DCML — Courses, voiture et sorties : Courses, transports et loueurs à Fort-de-France ; marché, bibliothèque Schœlcher et visite du fort selon ouverture.",
    "Fort-de-France, Étang Z’Abricots — Amarrage, accès et coût : Cœur de la baie de Fort-de-France, près de l’aéroport Aimé Césaire. 330 places sur pontons flottants, tirant d’eau jusqu’à 3,50 m ; jusqu’à 25 m annoncé. Appeler la capitainerie sur VHF 09 avant de franchir le chenal d’entrée balisé, +596 596 56 01 01. Bureau : lun–ven 8 h–12 h 30 et 13 h 30–17 h ; sam 8 h–12 h ; fermé dim.. Réservation en ligne ou par téléphone recommandée en haute saison. Clearance : pas de borne de douane sur place, à la gare maritime de Fort-de-France ou au Marin. Pas de barème d’escale actuel vérifié : demander un devis.",
    "Fort-de-France, Étang Z’Abricots — Eau, carburant, mise à sec et accastillage : Eau et électricité sur tous les pontons, facturation à la consommation ou au forfait. Douches et WC sécurisés, badge ou code remis à l’enregistrement. Pompage eaux noires et grises sur demande auprès des agents portuaires. Pas de pompe à carburant à quai : jerricans à la station routière proche, ou par bateau aux Tourelles / au Marin. Chantier naval adjacent avec portique, accastillage, mécanique marine, électronique et voilerie sur place. Laverie et Wi-Fi.",
    "Fort-de-France, Étang Z’Abricots — Courses, voiture et sorties : Restaurants, bars, boulangerie et supérette sur le front de mer de la marina ; Carrefour Dillon et La Galleria à 5–10 min en taxi. Pour le marché couvert, les loueurs et le centre, prévoir un trajet vers Fort-de-France.",
+   "Fort-de-France, centre de carénage des Tourelles / station CAP DCML — Amarrage, accès et coût : Installation technique du port : entrée et poste sur accord, devis. Ne pas confondre avec le mouillage des Flamands, ni compter sur un quai commercial comme poste visiteur.",
+   "Fort-de-France, centre de carénage des Tourelles / station CAP DCML — Eau, carburant, mise à sec et accastillage : Réparation, entretien, stockage et carburant documentés ; vérifier produit, eau, capacité de levage et accès plaisance. Accastillage en ville : Sea Services, 109 rue Ernest Deproge, +596 596 70 26 69. Bassin de Radoub distinct, à traiter comme site professionnel.",
+   "Fort-de-France, centre de carénage des Tourelles / station CAP DCML — Courses, voiture et sorties : Courses, transports et loueurs à Fort-de-France ; marché, bibliothèque Schœlcher et visite du fort selon ouverture.",
+   "Trois-Îlets, marina de la Pointe du Bout — Amarrage, accès et coût : Rive sud de la baie de Fort-de-France. Environ 200 places, surtout bateaux à l’année et loueurs ; places visiteurs limitées ; tirant d’eau max ~2,50 à 3 m selon bassin ; 19 m de long et 6 m de large annoncés. Appeler sur VHF 09, +596 596 66 07 74. Bureau : semaine 8 h–12 h et 14 h–16 h 30. Mouillage possible dehors, Anse Mitan. Clearance : pas de douane, à Fort-de-France. Ancien repère 15,47–39,11 € en 2023, pas un tarif 2026.",
+   "Trois-Îlets, marina de la Pointe du Bout — Eau, carburant, mise à sec et accastillage : Eau et électricité à quai, tarifs journaliers à l’arrivée. Douches et WC pour les plaisanciers enregistrés. Pas de pompage fixe des eaux noires : rejet interdit dans le bassin. Pas de station carburant : Fort-de-France ou Le Marin. Pas de chantier lourd ni de levage : petits dépannages par prestataires mobiles du Marin ou de Fort-de-France.",
+   "Trois-Îlets, marina de la Pointe du Bout — Courses, voiture et sorties : Supérettes, boulangeries, restaurants, boutiques, pharmacies, distributeurs et laveries à quelques pas ; agence de voiture à Pointe du Bout ; plages, plongée et navette vers Fort-de-France.",
    "Le Lamentin, Port Cohé — Amarrage, accès et coût : Ancien site de plaisance près de l’aéroport, en réhabilitation ; ni poste visiteur, ni tarif, ni tirant d’eau actuel vérifiés. Appeler la CACEM avant d’y engager un voilier.",
    "Le Lamentin, Port Cohé — Eau, carburant, mise à sec et accastillage : Pontons et installations anciennes recensés ; eau, carburant, levage et accastillage non confirmés pour le visiteur. Ne pas le choisir pour un plein.",
    "Le Lamentin, Port Cohé — Courses, voiture et sorties : Loueurs au Lamentin et à l’aéroport ; transfert à prévoir, pas de comptoir vérifié au port.",
+   "Schœlcher : Case-Navire / Fond Lahayé — Amarrage, fond et vigilance : Case-Navire est cité comme mouillage ; à Fond Lahayé, appontement de pêche. Fond et tenue non vérifiés ; ancre uniquement après contrôle du plan communal, hors baignade, sans compter sur un quai visiteur.",
+   "Schœlcher : Case-Navire / Fond Lahayé — À terre / voiture / activité : Courses et transports vers Fort-de-France ; voiture à organiser par la capitale ou l’aéroport.",
+   "Fort-de-France, baie des Flamands / Fort Saint-Louis — Amarrage, fond et vigilance : Ancre uniquement dans le polygone de l’article 3 ; fonds vaseux signalés, remous des navettes. Hors chenaux et domaine militaire. Régime expérimental 48 h d’affilée, 8 jours par mois, 24 h avant retour jusqu’au 30 novembre 2026 selon le texte consulté ; vérifier le régime à partir du 1er décembre. Pas de borne d’eau ni de carburant au mouillage.",
+   "Fort-de-France, baie des Flamands / Fort Saint-Louis — À terre / voiture / activité : Centre accessible en annexe ; demander le point autorisé pour l’amarrer, sans utiliser les débarcadères de navettes. Marché, accastillage Sea Services, loueurs et patrimoine à terre.",
    "Pointe du Bout, rade extérieure / Anse Mitan — Amarrage, fond et vigilance : Sur ancre si autorisée, séparément de la marina ; sable et herbiers signalés, viser le sable nu. Laisser libres les axes des navettes, chenaux nautiques et zones de baignade. Ponton d’annexe signalé côté plage : vérifier sur place. Pour l’eau, passer par la marina sur accord.",
    "Pointe du Bout, rade extérieure / Anse Mitan — À terre / voiture / activité : Supérette, restaurants, laverie, loueur à Pointe du Bout ; plages et navettes pour Fort-de-France.",
-   "Schœlcher : Case-Navire / Fond Lahayé — Amarrage, fond et vigilance : Case-Navire est cité comme mouillage ; à Fond Lahayé, appontement de pêche. Fond et tenue non vérifiés ; ancre uniquement après contrôle du plan communal, hors baignade, sans compter sur un quai visiteur.",
-   "Schœlcher : Case-Navire / Fond Lahayé — À terre / voiture / activité : Courses et transports vers Fort-de-France ; voiture à organiser par la capitale ou l’aéroport."
+   "Anse à l’Âne — À terre / voiture / activité : Supérette, boulangerie et restaurants ; location signalée, à réserver. Plage et navette."
   ]
  },
  "reponse": {
   "nom_article": "la baie de Fort-de-France",
   "description": [
-   "La baie de Fort-de-France ouvre la côte ouest de la Martinique sur la mer des Caraïbes. C'est un petit golfe : moins de 4 km séparent la capitale de la Pointe du Bout. Encadrée de reliefs volcaniques, elle finit en mangrove au fond de l'anse et reste abritée des alizés, ce qui la rend calme presque toute l'année. Fort-de-France offre à terre marché, patrimoine colonial et services. La baie fait partie du réseau des Plus Belles Baies du Monde depuis 2011.",
-   "Pour un voilier, la baie offre plusieurs options. L'Étang Z'Abricots, près de l'aéroport, est la grande marina : environ 330 places sur pontons flottants, avec eau et électricité partout, douches sécurisées, laverie et Wi-Fi, et un chantier voisin. Les Tourelles, centre de carénage technique, accueillent réparations et stockage sur accord. Du côté de la Pointe du Bout, le mouillage sur sable se fait à l'écart des navettes et des zones de baignade. Anse à l'Âne offre à terre une supérette, une boulangerie et des restaurants."
+   "La baie de Fort-de-France est la grande échancrure de la côte caraïbe de la Martinique, au centre de l'île. Elle s'ouvre vers l'ouest et se referme sur le Cul-de-Sac Royal, au fond. Sur sa rive nord se dresse la capitale, dominée par le Fort Saint-Louis ; la rive sud, plus touristique, regroupe les Trois-Îlets, la Pointe du Bout et l'Anse Mitan. Les reliefs volcaniques la protègent bien des vents.",
+   "Pour un voilier, c'est la zone la plus équipée de l'île. Au fond de la baie, l'Étang Z'Abricots offre la plus grande marina, avec des pontons flottants, un chantier et un portique. Sur la rive sud, la marina de la Pointe du Bout accueille peu de visiteurs ; on mouille à l'extérieur, devant l'Anse Mitan. Devant la ville, la baie des Flamands permet de poser l'ancre sous le fort, dans un secteur réglementé.",
+   "Plusieurs autres escales existent : Schœlcher, l'Anse à l'Âne, le bourg des Trois-Îlets, l'Anse à Bœuf, Morne Cabri ou la Pointe Étienne. Les services sont nombreux à terre : commerces, loueurs de voitures, restaurants, accastillage en ville et navettes maritimes entre la capitale et la rive sud."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "L'Étang Z'Abricots n'a pas de guichet douanier : le dédouanement se fait au Marin ou à Fort-de-France, à la gare maritime. Prévenir la capitainerie sur le canal 09 de la VHF avant d'entrer dans le chenal balisé."
+    "Formalités",
+    "Aucune des marinas de la baie ne dispose d'un guichet de douane. Pour l'entrée dans le pays, rendez-vous à la gare maritime de Fort-de-France ou au Marin."
    ],
    [
-    "Mouillages et ports",
-    "Devant le fort Saint-Louis, ancre seulement dans le périmètre réglementaire, sur fond vaseux, en dehors des chenaux et loin du domaine militaire. Séjour sous régime d'essai : à vérifier avant d'arriver. Pointe du Bout : ancre si permise, loin du port. Le quai du bourg des Trois-Îlets ne convient pas pour la nuit."
+    "Marinas et mouillages",
+    "Étang Z'Abricots : VHF 09, chenal balisé, réservation conseillée en haute saison. Pointe du Bout : VHF 09, places visiteurs limitées, mouillage à l'Anse Mitan. Aux Flamands, l'ancre n'est permise que dans le polygone réglementé."
    ],
    [
-    "Services et approche",
-    "Port Cohé, au Lamentin, est un ancien site en réhabilitation : accueil visiteur, carburant et tarifs n'y sont pas confirmés. À l'Étang Z'Abricots, pas de pompe sur les pontons : du carburant en jerricans à la station proche, ou transporté depuis les Tourelles."
+    "Services",
+    "Carburant : aucune pompe à quai à Z'Abricots ni à Pointe du Bout ; prévoir Les Tourelles ou Le Marin. Le Lamentin (Port Cohé) est en réhabilitation : à ne pas choisir pour un plein."
    ]
   ],
   "histoire": [
    [
-    "1640",
-    "Jacques Dyel du Parquet fait fortifier le promontoire qui avance dans le Cul-de-Sac Royal, origine du fort Saint-Louis."
+    "1638-1640",
+    "Un premier fort de palissades est élevé au fond de la baie, au Cul-de-Sac Royal : c'est le premier Fort-Royal, ancêtre du Fort Saint-Louis."
    ],
    [
-    "1839",
-    "Un séisme détruit en partie la ville de Fort-de-France."
+    "XVIIe siècle",
+    "Le fort est reconstruit en pierre, selon les principes de Vauban, avec l'appui financier de Louis XIV."
    ],
    [
-    "1890",
-    "Un incendie frappe à son tour la ville."
+    "1807",
+    "La ville de Fort-Royal reçoit le nom de Fort-de-France."
    ],
    [
-    "2011",
-    "La baie rejoint le réseau international des Plus Belles Baies du Monde."
+    "1902",
+    "L'éruption de la montagne Pelée détruit Saint-Pierre et fait de Fort-de-France la capitale de l'île."
+   ],
+   [
+    "1973",
+    "Le Fort Saint-Louis est classé monument historique ; il reste un site de la Marine nationale."
    ]
   ],
-  "evenements": [
-   {
-    "mois": [
-     7,
-     8
-    ],
-    "nom": "Tour des Yoles",
-    "texte": "Régate traditionnelle de yoles rondes, dont l'étape finale rallie Fort-de-France."
-   },
-   {
-    "mois": [
-     2,
-     3
-    ],
-    "nom": "Carnaval de Fort-de-France",
-    "texte": "Défilés et parades pendant la période précédant le Carême, aux dates variables d'une année à l'autre."
-   }
-  ],
+  "evenements": [],
   "sources": [
+   "https://www.cheminsdememoire.gouv.fr/en/fort-saint-louis-fort-de-france",
    "https://en.wikipedia.org/wiki/Fort-de-France_Bay",
-   "https://www.martinique.org/en/water-sports-and-activities/port-de-plaisance-de-letang-zabricots",
-   "https://www.aircaraibes.com/destinations/martinique/regate-tour-yoles"
+   "https://www.douane.gouv.fr/fiche/navigation-dans-les-departements-doutre-mer",
+   "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-12-17/83736-baie-de-fort-de-france-navigation-abritee-entre-reliefs-volcaniques-mouillages-surs-et-coeur-creole"
   ],
-  "remarque": "Correction des trois champs arriver refusés : reformulés à partir des faits du dossier, sans reprendre les tournures du guide. Aucune nouvelle recherche : les autres champs sont inchangés. Pages effectivement lues : la page anglaise de Wikipédia et la fiche du port Z'Abricots. Les faits de 1640, 1839 et 1890 viennent de résultats de recherche, non vérifiés dans une source primaire. Le régime expérimental de la baie des Flamands court jusqu'au 30 novembre 2026 et reste à revérifier à partir du 1er décembre. Profondeurs et tarifs non vérifiés, à demander sur place.",
   "_tours": 2,
-  "_cout_usd": 0.00469023
- }
+  "_cout_usd": 0.034837200000000006,
+  "_faux": []
+ },
+ "verifie": false
 }

@@ -5,7 +5,7 @@ les lieux voisins et les distances viennent des données. La carte suit le trait
 mis en cache pour les Grenadines (carte_hero.REQUETE) : une fiche hors de cette emprise demandera d'élargir la requête.
 
 Publicité : trois emplacements au plus, jamais avant les règles et le mouillage, toujours marqués « Publicité »,
-avec leur place réservée. Le site public n'en affiche aucun tant qu'aucune régie n'est configurée (NOOTIC_PUB) ;
+avec leur place réservée. Le site public n'en affiche aucun tant qu'aucune régie n'est configurée (PORTOLEA_PUB) ;
 l'aperçu les montre pour juger de la mise en page.
 
 Photos et vidéos (D009) : photos libres réduites par etl/photos.py, créditées sous l'image ; sans photo, la carte
@@ -35,6 +35,8 @@ from urllib.parse import quote
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 import attributs_mouillage  # noqa: E402
+import attributs_port  # noqa: E402
+import classement  # noqa: E402
 import evaluation  # noqa: E402
 import referentiel  # noqa: E402
 import textes_uniques  # noqa: E402
@@ -45,6 +47,8 @@ import donnees  # noqa: E402
 import corrections  # noqa: E402  (genres des repères du fondateur)
 import fiche_auto  # noqa: E402
 import services_port  # noqa: E402
+import evenements  # noqa: E402
+import panneau_avis  # noqa: E402
 from composants import (SITE_URL, date_fr, degres_minutes, e, icones, icones_du_modele, json_ld,  # noqa: E402
                         milles, noeuds_site, questions_reponses, remplir, rose, typo)
 
@@ -55,22 +59,23 @@ POINTS_OSM = ICI.parent / "data/raw/osm"
 REGLEMENTATION = CONTENU / "reglementation"  # etl/reglementation.py : une FeatureCollection par région
 VIGNETTES = ICI.parent / "data/raw/videos"  # vignettes YouTube en cache local, non versionné : l'artifact refuse les images extérieures
 POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  # 0-255 seulement : l'aperçu reste léger
-PUB_ACTIVE = bool(os.environ.get("NOOTIC_PUB"))
+PUB_ACTIVE = bool(os.environ.get("PORTOLEA_PUB"))
 METEO = ICI.parent / "data/meteo"  # prévisions écrites par etl/meteo.py
-METEO_URL = os.environ.get("NOOTIC_METEO", "/meteo").rstrip("/")  # où le site publié les lit
+METEO_URL = os.environ.get("PORTOLEA_METEO", "/meteo").rstrip("/")  # où le site publié les lit
 FREQUENTATION = ICI.parent / "data/frequentation"  # relevés AIS quotidiens de etl/frequentation_ais.py (D032)
-FREQUENTATION_URL = os.environ.get("NOOTIC_FREQUENTATION", "/frequentation").rstrip("/")
+FREQUENTATION_URL = os.environ.get("PORTOLEA_FREQUENTATION", "/frequentation").rstrip("/")
 EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (300, 600)}
 RAYON, NB_VOISINS = 10, 6  # milles, nombre de mouillages et ports voisins listés
 MAX_PAR_CATEGORIE = 25  # repères OpenStreetMap par catégorie sur la carte
 ORDRE_OFFRES = ["bateau", "hebergement", "activites", "voiture", "equipement"]
 # Sections de la colonne principale, dans l'ordre de lecture ; après « | », celles qui suivent les vidéos sur téléphone.
 # Mouillage : la maquette du fondateur (D022) ; port : la même grille, dans l'ordre des questions d'un équipage (D018, 25/11). La publicité reste
-# après les règles et le mouillage.
-ORDRE = {"mouillage": ("mouillage", "carte", "services", "terre", "voir", "acces", "pub1", "corrections", "|",
-                       "affiliation", "avis", "questions", "proximite", "pub2"),
-         "port": ("mouillage", "carte", "services", "acces", "terre", "voir", "pub1", "corrections", "|",
-                  "affiliation", "avis", "questions", "proximite", "pub2")}
+# après les règles et le mouillage. Le bloc « affiliation » n'est plus affiché (D041 : site gratuit sans publicité ni
+# affiliation pour l'instant) ; son code reste en place en attendant de décider où le replacer.
+ORDRE = {"mouillage": ("mouillage", "carte", "services", "terre", "voir", "agenda", "acces", "pub1", "corrections", "|",
+                       "avis", "questions", "proximite", "pub2"),
+         "port": ("mouillage", "carte", "services", "acces", "terre", "voir", "agenda", "pub1", "corrections", "|",
+                  "avis", "questions", "proximite", "pub2")}
 LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
 MARQUEUR = {"mouillage": ("", "anchor"), "port_marina": (" n-marqueur--port", "sailboat"),
             "reparation": (" n-marqueur--port", "hammer"), "poi": (" n-marqueur--repere", None)}
@@ -105,6 +110,7 @@ OSM_PLAN = [
     ("amenity", {"drinking_water", "water_point"}, "services", "droplets", "Eau potable"),
 ]
 DOCUMENTS = ICI.parent / "data/review/documents-ports.csv"
+RESERVATIONS = ICI.parent / "data/review/reservations-ports.csv"  # D061 : page où réserver sa place en ligne
 GENRES_DOCUMENTS = {"plan": ("Plan du port", "map"), "balisage": ("Chenal et balisage", "navigation"),
                     "mouillage": ("Zones de mouillage", "anchor"), "carte": ("Carte marine", "compass"),
                     "avis": ("Avis aux navigateurs", "bell")}
@@ -260,7 +266,7 @@ def emprise_fond(nom):
         return tuple(v / 1e7 for v in struct.unpack_from("<iiii", f.read(127), 102))
 
 
-def points_carte(d, lieu, fiche, nom_fiche, proches):
+def points_carte(d, lieu, fiche, nom_fiche, proches, notes=None):
     """Repères de la carte : ceux de la fiche, d'OpenStreetMap, les lieux à voir et les mouillages voisins.
 
     Un point de la fiche qui cite un objet OpenStreetMap (« osm ») en prend la position ; sans catégorie, il ne fait
@@ -296,8 +302,10 @@ def points_carte(d, lieu, fiche, nom_fiche, proches):
                            "lien": d["chemins_lieux"][cible["ext_key"]]})
     for autre in proches:
         classe, picto = MARQUEUR[autre["type"]]
+        note = (notes or {}).get(autre["ext_key"])
         points.append({"c": "mouillages", "nom": donnees.nom_court(autre["nom"]), "icone": picto, "classe": classe,
-                       "texte": f'{LIBELLE_TYPE[autre["type"]]} à {distance(lieu, autre)}', "lat": autre["lat"],
+                       "texte": f'{LIBELLE_TYPE[autre["type"]]} à {distance(lieu, autre)}' + (f" · {_dec(note)}/10" if note is not None else ""),
+                       "lat": autre["lat"],
                        "lon": autre["lon"], "approx": autre["coord_status"] == "approx",
                        "lien": d["chemins_lieux"][autre["ext_key"]]})
     return points
@@ -418,6 +426,12 @@ def documents_ports():
     return res
 
 
+def reservations_ports():
+    """{lieu : url} : la page de l'exploitant (ou de sa plateforme) où réserver sa place en ligne (D061). Lien seulement."""
+    with RESERVATIONS.open(encoding="utf-8") as f:
+        return {r["lieu"]: r["url"] for r in csv.DictReader(f) if r["url"]}
+
+
 def bloc_documents(docs):
     if not docs:
         return ""
@@ -452,13 +466,14 @@ def etoiles(note):
     return f'<span class="n-etoiles" role="img" aria-label="{texte}"><span style="--n:{round(n * 20)}%"></span></span>'
 
 
-def bloc_score(attributs):
-    """Nootik score (D029, D031) : la note globale sur 10 et son libellé, la confiance, puis chaque critère connu avec sa valeur
+def bloc_score(attributs, rang=None, genre="mouillage"):
+    """Portolea score (D029, D031) : la note globale sur 10 et son libellé, la confiance, puis chaque critère connu avec sa valeur
     en clair et ses étoiles de mer, par groupe (pas de chiffre par critère) ; les critères inconnus tiennent en une ligne.
     Usages adaptés et déconseillés, puis « Donnez votre avis » (D037). « Interdit » remplace la note.
     D056 : avec une note, le détail des critères se replie (details) ; les critères de sécurité sous 4/10 restent visibles
-    (vigilance). Sans note : « Trop peu d'informations », les critères connus dépliés, le nombre à renseigner, l'avis en premier."""
-    s = evaluation.evaluer(attributs)
+    (vigilance). Sans note : « Trop peu d'informations », les critères connus dépliés, le nombre à renseigner, l'avis en premier.
+    `rang` (classement.calculer, D045) : la place du mouillage dans sa zone de référence, lien vers le classement."""
+    s = evaluation.evaluer(attributs, genre=genre)
     confiance = {"elevee": "Confiance élevée", "moyenne": "Confiance moyenne", "estimee": "Note estimée"}[s["confiance"]]
     connus = sum(1 for c in s["criteres"] if c["note"] is not None)
     applicables = sum(1 for c in s["criteres"] if not c["sans_objet"])
@@ -467,9 +482,11 @@ def bloc_score(attributs):
             + (f'<span class="l-score__note">{_dec(s["note"])}<small>/10</small></span>' if s["note"] is not None else "")
             + f'<span class="l-score__libelle">{e(s["libelle"])}</span>'
             + (f'<span class="l-score__confiance">{confiance} · {connus} critères sur {applicables}' if note else
-               f'<span class="l-score__confiance">Trop peu d’informations pour noter ce mouillage ({connus} critère'
+               f'<span class="l-score__confiance">Trop peu d’informations pour noter ce {"mouillage" if genre == "mouillage" else "port"} ({connus} critère'
                f'{"s" if connus > 1 else ""} sur {applicables})')
-            + (f" · plafonné : {e(s['plafond'])}" if s["plafond"] else "") + "</span></div>")
+            + (f' · {s["nb_avis"]} avis de marins' if s.get("nb_avis") else "")
+            + (f" · plafonné : {e(s['plafond'])}" if s["plafond"] else "") + "</span>"
+            + (f'<a class="l-score__rang" href="{rang["url"]}">{e(classement.libelle(rang))}</a>' if rang else "") + "</div>")
     groupes, inconnus = [], []
     for g in s["groupes"]:
         lignes = []
@@ -508,22 +525,22 @@ def bloc_score(attributs):
         corps = vigilance + (f'<p class="l-score__usages">{" ".join(usages)}</p>' if usages else "") + detail
     else:
         corps = detail + (f'<p class="l-score__usages">{" ".join(usages)}</p>' if usages else "")
-    return (f'<div class="l-score" role="group" aria-label="Nootik score"><p class="l-score__titre">Nootik score</p>{tete}{corps}'
+    return (f'<div class="l-score" role="group" aria-label="Portolea score"><p class="l-score__titre">Portolea score</p>{tete}{corps}'
             f'<a class="n-btn n-btn--{"secondaire" if note else "primaire"} l-score__avis" href="/fr/compte/connexion/">'
             f'{icones.svg("pen-line")}Donnez votre avis</a></div>')
 
 
-def bloc_pictos(attributs):
+def bloc_pictos(attributs, genre="mouillage"):
     """Le mouillage en bref : une icône par critère, sa valeur, et un liseré vert, orange ou rouge selon qu'il est
     favorable ou non (gris : non renseigné). La valeur écrite porte le sens : la couleur ne fait que le souligner."""
-    tous = attributs_mouillage.pictos(attributs)
+    tous = attributs_mouillage.pictos(attributs) if genre == "mouillage" else attributs_port.pictos(attributs)
     o = [f'<li class="l-picto l-picto--{niveau}">{icones.svg(icone)}<span class="l-picto__nom">{libelle}</span>'
          f'<span class="l-picto__valeur">{e(valeur)}</span></li>'
          for _, icone, libelle, valeur, niveau in tous if niveau != "inconnu"]
     manque = [libelle[0].lower() + libelle[1:] for _, _, libelle, _, niveau in tous if niveau == "inconnu"]
     liste = ""
     if o:
-        liste = (f'<ul class="l-pictos{" l-pictos--long" if len(o) > 4 else ""}" aria-label="Le mouillage en bref">{"".join(o)}</ul>'
+        liste = (f'<ul class="l-pictos{" l-pictos--long" if len(o) > 4 else ""}" aria-label="{"Le mouillage" if genre == "mouillage" else "Le port"} en bref">{"".join(o)}</ul>'
                  + (f'<button class="n-btn n-btn--discret l-pictos__tout" type="button" data-pictos>Les {len(o)} critères</button>'
                     if len(o) > 4 else ""))
     if manque:
@@ -814,11 +831,13 @@ def rubriques_mouillage(a, abrites, exposes):
             ("Douane", douane, ""), ("Cyclones", referentiel.LIBELLE_FAIT.get(("abri_cyclonique", a.get("abri_cyclonique", "")), ""), "")]
 
 
-def ligne_attribut(libelle, valeur, nuance=""):
+def ligne_attribut(libelle, valeur, nuance="", action=""):
+    """`action` : HTML d'un bouton posé sous la valeur (D061 : « Réserver une place » sous le fait Réservation)."""
     if not valeur:
         return f'<div><dt>{e(libelle)}</dt><dd class="n-attributs__vide">Non renseigné</dd></div>'
     nuance = f'<span class="n-attributs__nuance">{e(nuance)}</span>' if nuance else ""
-    return f'<div><dt>{e(libelle)}</dt><dd>{e(valeur)}{nuance}</dd></div>'
+    classe = ' class="n-attributs__avec-action"' if action else ""  # sur toute la largeur au téléphone
+    return f'<div{classe}><dt>{e(libelle)}</dt><dd>{e(valeur)}{nuance}{action}</dd></div>'
 
 
 # Rubriques de la colonne de droite, sous les pictos et la rose : ce que les pictos ne disent pas déjà.
@@ -886,7 +905,7 @@ def faq_mouillage(fiche, lieu, abrites, exposes, proches, ou, rubriques):
     remplace l'une d'elles par son « theme » et ajoute ses propres questions après."""
     nom = fiche["nom"]
     v = {libelle: valeur for libelle, valeur, _ in rubriques}
-    manque = f"Nootic n’a pas encore d’information vérifiée sur ce point {a_(nom)}. Vous connaissez la baie ? Complétez la fiche."
+    manque = f"Portolea n’a pas encore d’information vérifiée sur ce point {a_(nom)}. Vous connaissez la baie ? Complétez la fiche."
     if abrites or exposes:
         abri = f"{nom} est abrité des secteurs {', '.join(abrites)}" if abrites else nom
         if exposes:
@@ -902,7 +921,7 @@ def faq_mouillage(fiche, lieu, abrites, exposes, proches, ou, rubriques):
     else:
         fond = manque
     prix = (f"{v['Prix']}. Faites confirmer les montants sur place." if v["Prix"] else
-            f"Nootic n’a pas relevé de tarif pour {nom} : demandez au gestionnaire ou à la capitainerie la plus proche, "
+            f"Portolea n’a pas relevé de tarif pour {nom} : demandez au gestionnaire ou à la capitainerie la plus proche, "
             "et dites-nous ce que vous avez payé.")
     voisins_ = (f"À moins de {RAYON} milles : " + ", ".join(f"{donnees.nom_court(x['nom'])} ({distance(lieu, x)})" for x in proches) + "."
                 if proches else f"Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.")
@@ -945,6 +964,9 @@ def bloc_a_terre(fiche):
 AUTOUR_NAUTIQUE = ("Eau", "Carburant", "Déchets", "Réparation", "Accastillage", "Sortie de l’eau", "Confort")
 
 
+AUTOUR_NAUTIQUE_PORT = ("Au ponton", "Réparation", "Accastillage", "Sortie de l’eau")
+
+
 def bloc_autour(a, nautique):
     """Services « Autour » saisis par le fondateur (D029), par catégorie : sur place, à proximité. Ceux des guides et du web
     sont déjà dans le texte et les listes de la section : ils ne sont pas répétés."""
@@ -957,6 +979,38 @@ def bloc_autour(a, nautique):
         if presents:
             lignes.append(f"<li><strong>{e(categorie)}</strong>&nbsp;: {e(', '.join(presents))}</li>")
     return f'<ul class="l-autour">{"".join(lignes)}</ul>' if lignes else ""
+
+
+def bloc_autour_port(a, nautique):
+    """Services d'un port (D052), par catégorie : au ponton (avec tarif), réparation, levage… ou commerces et transports à terre.
+    Toutes les sources comptent (OSM, tables de l'itinéraire, fondateur) : rien ne les dit ailleurs sur la fiche."""
+    lignes = []
+    for categorie, liste in referentiel.AUTOUR_PORT:
+        if (categorie in AUTOUR_NAUTIQUE_PORT) != nautique:
+            continue
+        presents = []
+        for k, libelle in liste:
+            if a.get(f"svc_{k}") not in ("sur_place", "proximite"):
+                continue
+            tarif = dict(referentiel.TARIF_PONTON).get(a.get(f"svc_{k}_tarif", ""), "")
+            presents.append(libelle + (" (à proximité)" if a.get(f"svc_{k}") == "proximite" else "") + (f" ({tarif.lower()})" if tarif else ""))
+        if presents:
+            lignes.append(f"<li><strong>{e(categorie)}</strong>&nbsp;: {e(', '.join(presents))}</li>")
+    return f'<ul class="l-autour">{"".join(lignes)}</ul>' if lignes else ""
+
+
+def bloc_faits_port(a, reservation=""):
+    """« Le port » : les faits que ni les pictos ni les pastilles ne montrent (réservation, chenal, gardiennage, langues…).
+    D061 : avec une adresse de réservation en ligne, le fait Réservation dit « En ligne » (l'adresse le prouve, quoi qu'en dise
+    le référentiel) et porte le bouton « Réserver une place », placé près du fait à la demande du fondateur (26/11)."""
+    faits = attributs_port.faits_fiche(a or {})
+    bouton = ""
+    if reservation:
+        bouton = (f'<a class="n-btn n-btn--primaire n-attributs__action" href="{e(reservation)}" rel="noopener nofollow" target="_blank">'
+                  f'{icones.svg("calendar-check")}Réserver une place</a>')
+        faits = [("Réservation", "En ligne")] + [(l, v) for l, v in faits if l != "Réservation"]
+    lignes = "".join(ligne_attribut(l, v, action=bouton if l == "Réservation" else "") for l, v in faits)
+    return f'<dl class="n-attributs">{lignes}</dl>' if faits else ""
 
 
 def bloc_activites(cles, nuance=""):
@@ -999,6 +1053,67 @@ def bloc_a_voir(d, lieu, fiche, dims, apercu):
     return "".join(o)
 
 
+# ---------- Agenda : régates, fêtes et festivals autour du lieu (D039) ----------
+
+_AGENDA = {}
+
+
+def agenda_du_lieu(cle):
+    """Les événements relus rattachés au lieu (data/review/evenements.csv), chargés une fois par construction."""
+    if "index" not in _AGENDA:
+        _AGENDA["index"] = evenements.par_lieu(evenements.lire())
+    return _AGENDA["index"].get(cle, [])
+
+
+def ou_agenda(lieu, ev):
+    d = milles((lieu["lat"], lieu["lon"]), (ev["lat"], ev["lon"]))
+    ville = e(ev["ville"]) if ev["ville"] else ""
+    if d < 1:
+        return ville or "sur place"
+    return f"{ville}, à {round(d)} M" if ville else f"à {round(d)} M"
+
+
+def bloc_agenda(lieu, liste):
+    """L'année d'un coup d'œil (une bande par événement, comme sur les pages d'île), puis chaque événement :
+    quand, nom avec le picto de son genre, où, ce qu'on y vit, l'effet sur le mouillage. Jamais de source (D036)."""
+    if not liste:
+        return ""
+    icones.ensure_files({evenements.GENRES[ev["genre"]][1] for ev in liste})
+    tete = "".join(f'<th scope="col" title="{m}">{m[0].upper()}</th>' for m in evenements.MOIS)
+    rangs = "".join(f'<tr><th scope="row">{e(ev["nom"])}</th>'
+                    + "".join(f'<td{" class=z-on" if m in ev["mois"] else ""}></td>' for m in range(1, 13)) + "</tr>" for ev in liste)
+    items = []
+    for ev in liste:
+        libelle, icone = evenements.GENRES[ev["genre"]]
+        prochaine = ""
+        if ev["prochaine"]:
+            debut, _, fin = ev["prochaine"].partition("/")
+            prochaine = f' <span class="l-agenda__dates">Prochaine édition : {"du " + date_fr(debut) + " au " + date_fr(fin) if fin and fin != debut else "le " + date_fr(debut)}.</span>'
+        conseil = f'<p class="l-agenda__conseil">{icones.svg("anchor")}{e(ev["conseil"])}</p>' if ev["conseil"] else ""
+        items.append(f'<li><span class="z-quand">{e(evenements.quand_court(ev["mois"]))}</span><div>'
+                     f'<strong><span class="l-agenda__genre" title="{libelle}">{icones.svg(icone)}</span>{e(ev["nom"])}</strong> '
+                     f'<span class="l-agenda__ou">{ou_agenda(lieu, ev)}</span>'
+                     f'<p>{e(ev["quand"][:1].upper() + ev["quand"][1:])}. {e(ev["texte"])}{prochaine}</p>{conseil}</div></li>')
+    return (f'<table class="z-an l-agenda__an" aria-hidden="true"><thead><tr><td></td>{tete}</tr></thead><tbody>{rangs}</tbody></table>'
+            f'<ul class="z-detail l-agenda">{"".join(items)}</ul>'
+            '<p class="l-corriger">Dates fixées chaque année par les organisateurs : vérifiez-les avant de prévoir votre escale.</p>')
+
+
+def evenements_json_ld(liste, url, lieu):
+    """Les éditions datées, en Event schema.org : les moteurs les lient à la fiche."""
+    graphe = []
+    for ev in liste:
+        if not ev["prochaine"]:
+            continue
+        debut, _, fin = ev["prochaine"].partition("/")
+        graphe.append({"@type": "Event", "name": ev["nom"], "startDate": debut, "endDate": fin or debut, "description": ev["texte"],
+                       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                       "location": {"@type": "Place", "name": ev["ville"] or lieu["nom"],
+                                    "geo": {"@type": "GeoCoordinates", "latitude": ev["lat"], "longitude": ev["lon"]}},
+                       "url": f"{url}#agenda"})
+    return graphe
+
+
 # ---------- Photos et vidéos ----------
 
 def index_photos():
@@ -1022,7 +1137,7 @@ def image(photo, dims, apercu, tailles, prioritaire=False, taille_apercu=960):
 
 def credit(photo):
     """Crédit exigé par la licence : auteur et licence, chacun avec son lien."""
-    if photo["licence"] == "Nootic":  # photo du fondateur envoyée depuis l'admin : pas de licence libre à citer
+    if photo["licence"] == "Portolea":  # photo du fondateur envoyée depuis l'admin : pas de licence libre à citer
         return f'Photo {e(photo["auteur"])}'
     return (f'Photo <a href="{e(photo["page"])}">{e(photo["auteur"])}</a>, '
             f'<a href="{e(photo["licence_url"])}" rel="license">{e(photo["licence"])}</a>')
@@ -1092,15 +1207,17 @@ def bloc_affiliation(choisies, ile, mention):
             f'<ul class="s-affil__offres">{cartes}</ul></section>')
 
 
-def bloc_voisins(d, lieu, proches):
+def bloc_voisins(d, lieu, proches, notes=None):
+    """Les voisins à moins de RAYON milles, avec leur Portolea score quand ils en ont un (D045)."""
     o = []
     for autre in proches:
+        note = (notes or {}).get(autre["ext_key"])
         classe, picto = MARQUEUR[autre["type"]]
         if autre["coord_status"] == "approx":
             classe += " n-marqueur--approx"
         zone = d["par_cle"][autre["zone_key"]]
         ou = donnees.nom_zone(zone) if zone["niveau"] == "pays" else f'{zone["nom"]}, {donnees.imp.PAYS[zone["pays"]]}'
-        position = ""
+        position = f' · <span class="l-voisins__note">{_dec(note)}/10</span>' if note is not None else ""
         o.append(f'<li><a class="n-lieu n-lieu--plat" href="{d["chemins_lieux"][autre["ext_key"]]}">'
                  f'<span class="n-marqueur n-marqueur--petit{classe}">{icones.svg(picto) if picto else ""}</span>'
                  f'<span><span class="n-lieu__nom">{e(donnees.nom_court(autre["nom"]))}</span>'
@@ -1111,12 +1228,7 @@ def bloc_voisins(d, lieu, proches):
 
 def bloc_renvois(d, lieu):
     zone = d["par_cle"][lieu["zone_key"]]
-    liens = [f'<a href="{d["chemins"][zone["ext_key"]]}">Toute l’île de {e(zone["nom"])}</a>']
-    for type_ in donnees.TYPES:
-        h = donnees.hub(d, zone["ext_key"], type_)
-        if h:
-            liens.insert(0, f'<a href="{h["url"]}">Les {h["texte"]} de {e(zone["nom"])}</a>')
-    return f'<p class="l-renvois">{"&nbsp;· ".join(liens)}</p>'
+    return f'<p class="l-renvois"><a href="{d["chemins"][zone["ext_key"]]}">Toute l’île de {e(zone["nom"])}</a></p>'
 
 
 def bloc_faq(faq):
@@ -1159,10 +1271,13 @@ def bloc_coord(lieu):
             f'<span class="l-coord__note">{e(geometrie.note_position(lieu))}</span></p>')
 
 
-def bloc_titre(fiche, zone):
-    """Mouillage (D031, maquette du fondateur) : genre, nom et zone en tête de la colonne de gauche, avant le texte."""
+def bloc_titre(fiche, zone, rang=None):
+    """Mouillage (D031, maquette du fondateur) : genre, nom et zone en tête de la colonne de gauche, avant le texte.
+    Un top de sa zone de référence (D045) porte le badge « Top mouillage », qui mène au classement."""
+    top = (f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
+           f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
     return (f'<header class="l-titre"><p class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</p>'
-            f'<h1 class="t-h1" id="t-titre">{e(fiche["nom"])}</h1><p class="l-bref__zone">{e(zone)}</p></header>')
+            f'<h1 class="t-h1" id="t-titre">{e(fiche["nom"])}</h1><p class="l-bref__zone">{e(zone)}</p>{top}</header>')
 
 
 def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""):
@@ -1183,16 +1298,24 @@ def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""
             f'{actions}' + (f'<div class="n-rang">{badges}</div>' if badges else "") + f"{reste}</section>")
 
 
-def bloc_avis(boutons=True):
-    """Avis et photos des marins : une invitation tant que le compte n'existe pas (D005). Mouillage (D037) : sans boutons,
-    l'avis se donne depuis le Nootik score (bloc_score) et la photo sous le titre (bloc_media)."""
+def bloc_avis(boutons=True, avis=()):
+    """Avis et photos des marins : une invitation tant qu'il n'y en a pas (D005). Mouillage (D037) : sans boutons,
+    l'avis se donne depuis le Portolea score (bloc_score) et la photo sous le titre (bloc_media).
+    `avis` (D042) : les avis publiés du dernier export ; le compte et la moyenne sont dans la page, la liste se charge en direct
+    (avis.js), même quand l'export n'en connaît pas encore."""
     boutons = (f'<div class="n-rang"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("pen-line")}'
-               f'Donner le premier avis</a><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("camera")}'
+               f'{"Donner le premier avis" if not avis else "Donner mon avis"}</a><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("camera")}'
                f'Ajouter une photo</a></div>' if boutons else "")
+    n, moyenne, _ = evaluation.resume_avis(avis)
+    if n:
+        chapeau = (f'<p class="l-avis l-avis--resume" data-avis-resume>{icones.svg("message-circle")}<span><strong>{n} avis</strong> de marins, '
+                   f'note moyenne {_dec(moyenne)} sur 5 {etoiles(moyenne * 2)}</span></p>')
+    else:
+        chapeau = (f'<p class="l-avis" data-avis-resume>{icones.svg("message-circle")}<span>Aucun avis ni photo pour l’instant. Vous avez mouillé ici&nbsp;? '
+                   f'Donnez la date de votre passage, le vent et la tenue de l’ancre&nbsp;; votre photo aidera les prochains équipages '
+                   f'à reconnaître la baie.</span></p>')
     return (f'<section class="l-section" id="avis" aria-labelledby="t-avis"><h2 class="t-h2" id="t-avis">Avis et photos des marins</h2>'
-            f'<p class="l-avis">{icones.svg("message-circle")}<span>Aucun avis ni photo pour l’instant. Vous avez mouillé ici&nbsp;? '
-            f'Donnez la date de votre passage, le vent et la tenue de l’ancre&nbsp;; votre photo aidera les prochains équipages '
-            f'à reconnaître la baie.</span></p>{boutons}</section>')
+            f'{chapeau}<div data-avis-liste></div>{boutons}</section>')
 
 
 def bloc_corrections():
@@ -1251,12 +1374,50 @@ def bloc_pub(nom, apercu):
 
 # ---------- Page ----------
 
-def construire(d, nom, fiche=None, apercu=True):
+def charger_fiche(nom, fiche=None):
+    """La fiche rédigée (site/contenu/lieux/<nom>.json) ou automatique (`fiche`, de fiche_auto), typographie appliquée."""
+    return typo(fiche or json.loads((CONTENU / "lieux" / f"{nom}.json").read_text(encoding="utf-8")))
+
+
+def attributs_du_lieu(lieu, fiche):
+    """Les attributs d'un mouillage (None pour un port) : guide de la fiche ou passage des guides, critères rédigés."""
+    if lieu["type"] != "mouillage":
+        return None
+    attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"]),
+                                              redige=fiche.get("criteres"))
+    # un repère « ponton d'annexe » (D026) donne le débarquement (D029)
+    attributs["_ponton"] = any(r.get("genre") == "ponton" for r in lieu.get("reperes") or [])
+    return attributs
+
+
+def attributs_du_port(lieu, fiche, nom):
+    """Les attributs d'un port au référentiel port (D052 ; None pour un mouillage) : guides, OSM, tables, fondateur."""
+    if lieu["type"] != "port_marina":
+        return None
+    return attributs_port.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche_auto.passages().get(lieu["ext_key"]), lieu, nom,
+                                    nom=donnees.nom_court(lieu["nom"]))
+
+
+def score_du_lieu(d, nom, fiche=None):
+    """(clé du lieu, Portolea score ou None) d'une fiche avant sa construction : le classement (D045) les veut tous d'abord ;
+    un port est noté sur sa grille (D052), le score dit son genre."""
+    fiche = charger_fiche(nom, fiche)
+    lieu = next(x for x in d["lieux"] if x["ext_key"] == fiche["lieu"])
+    attributs = attributs_du_lieu(lieu, fiche)
+    if attributs is not None:
+        return lieu["ext_key"], evaluation.evaluer(attributs)
+    a_port = attributs_du_port(lieu, fiche, nom)
+    return lieu["ext_key"], (evaluation.evaluer(a_port, genre="port") if a_port is not None else None)
+
+
+def construire(d, nom, fiche=None, apercu=True, classement_=None):
     """La page d'une fiche : rédigée (site/contenu/lieux/<nom>.json) ou automatique (`fiche`, de fiche_auto).
 
     `apercu` : produire aussi la version autonome de la page, qui intègre fond de carte et photos.
+    `classement_` : classement.calculer(...) de tous les mouillages publiés (D045) ; sans lui, ni rang ni note des voisins.
     """
-    fiche = typo(fiche or json.loads((CONTENU / "lieux" / f"{nom}.json").read_text(encoding="utf-8")))
+    fiche = charger_fiche(nom, fiche)
+    classement_ = classement_ or classement.VIDE
     affiliation = typo(json.loads((CONTENU / "affiliation.json").read_text(encoding="utf-8")))
     modele = (ICI / "pages/lieu.html").read_text(encoding="utf-8")
     lieu = next(x for x in d["lieux"] if x["ext_key"] == fiche["lieu"])
@@ -1270,24 +1431,28 @@ def construire(d, nom, fiche=None, apercu=True):
     choisies = offres(d, lieu, affiliation)
     dims = index_photos()
     photos = [p for p in fiche.get("photos", []) if p["id"] in dims]  # une photo pas encore préparée attend etl/photos.py
-    points = points_carte(d, lieu, fiche, nom, proches)
+    points = points_carte(d, lieu, fiche, nom, proches, classement_["notes"])
     port = lieu["type"] == "port_marina"
     plan = plan_port(objets_plan(nom)) if port else None
     regl = reglementation(lieu)
     regl = regl if regl["features"] else None
     services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []
     documents = documents_ports().get(lieu["ext_key"], []) if port else []
+    reservation = reservations_ports().get(lieu["ext_key"], "") if port else ""  # D061
     partage = port and sum(x["type"] == "port_marina" and fiche_auto.passages().get(x["ext_key"]) is fiche.get("guide_source")
                            for x in d["lieux"]) > 1  # une ligne du guide pour plusieurs ports : ses chiffres sont à l'un d'eux
     chiffres, entree_guide = services_port.chiffres(fiche.get("guide_source"), donnees.nom_court(lieu["nom"]), partage) if port else ([], False)
-    attributs = attributs_mouillage.attributs(lieu["ext_key"], fiche.get("guide_source") or fiche.get("guide") or fiche_auto.passages().get(lieu["ext_key"]),
-                                              redige=fiche.get("criteres")) if lieu["type"] == "mouillage" else None
-    if attributs is not None:  # un repère « ponton d'annexe » (D026) donne le débarquement (D029)
-        attributs["_ponton"] = any(r.get("genre") == "ponton" for r in lieu.get("reperes") or [])
+    attributs = attributs_du_lieu(lieu, fiche)
+    a_port = attributs_du_port(lieu, fiche, nom)  # D052 : référentiel port (None pour un mouillage)
+    rang = (classement_.get("ports") or classement.VIDE["ports"])["rangs"].get(lieu["ext_key"]) if port else classement_["rangs"].get(lieu["ext_key"])
     abrites, exposes = abri_secteurs(fiche, attributs)
     rubriques = rubriques_mouillage(attributs, abrites, exposes) if attributs is not None else []
+    # Critères encore vides sur la fiche : le panneau d'avis les demande en premier (D042)
+    manquants = ([c["cle"] for c in evaluation.evaluer(attributs)["criteres"] if c["valeur"] is None] if attributs is not None
+                 else [c["cle"] for c in evaluation.evaluer(a_port, genre="port")["criteres"] if c["valeur"] is None] if a_port is not None else [])
     faits_web = attributs_mouillage.web_rubriques().get(lieu["ext_key"], {}) if attributs is not None else {}
     questions = faq_mouillage(fiche, lieu, abrites, exposes, proches, zone_nom, rubriques) if attributs is not None else fiche["faq"]
+    agenda = agenda_du_lieu(lieu["ext_key"])
 
     icones.ensure_files(icones_du_modele(modele) | {"shield", "navigation", "triangle-alert", "chevron-down", "radio",
                         "phone", "message-circle", "play", "chevron-right", "info", "copy", "bookmark", "share-2", "route",
@@ -1296,9 +1461,10 @@ def construire(d, nom, fiche=None, apercu=True):
                         | {ic for ic, _ in fiche["a_terre"]} | {x["icone"] for x in fiche["a_voir"]} | {ic for _, ic in ICONES_WEB}
                         | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p}
                         | {p["icone"] for p in points} | {c[1] for c in CATEGORIES.values()}
-                        | {s[2] for s in services} | ({"map"} if port else set()) | {GENRES_DOCUMENTS[d["genre"]][1] for d in documents})
+                        | {s[2] for s in services} | ({"map"} if port else set()) | {GENRES_DOCUMENTS[d["genre"]][1] for d in documents}
+                        | ({"calendar-check"} if reservation else set()))
 
-    etapes, vus = [("Nootic", f"/{donnees.LANGUE}/")], set()
+    etapes, vus = [("Portolea", f"/{donnees.LANGUE}/")], set()
     for z in ancetres(d, lieu["zone_key"]):
         chemin = d["chemins"][z["ext_key"]]
         if chemin not in vus:
@@ -1306,10 +1472,10 @@ def construire(d, nom, fiche=None, apercu=True):
             etapes.append((donnees.nom_zone(z), chemin))
     etapes.append((fiche["nom"], None))
 
-    entree = entree_guide or any("Port d’entrée" in r["titre"] for r in fiche["regles"])
+    entree = entree_guide or any("Port d’entrée" in r["titre"] for r in fiche["regles"]) or (a_port or {}).get("clearance") == "oui"
     badges = '<span class="n-badge n-badge--reglement">' + icones.svg("stamp") + "Port d’entrée</span>" if entree else ""
     # Pour l'index de recherche (donnees.index_recherche) : note, usages adaptés et services, « snorkeling martinique », « gazole ».
-    score = evaluation.evaluer(attributs) if attributs is not None else None
+    score = evaluation.evaluer(attributs) if attributs is not None else evaluation.evaluer(a_port, genre="port") if a_port is not None else None
     recherche = {"g": [u["cle"] for u in (score or {}).get("usages", []) if u["note"] is not None and u["note"] >= evaluation.SEUIL_ADAPTE]
                  + [cle for cle, _, _, valeur, _ in services if valeur == "oui"]}
     if entree or (attributs or {}).get("clearance") == "oui" or any(
@@ -1317,27 +1483,35 @@ def construire(d, nom, fiche=None, apercu=True):
         recherche["g"].append("entree")  # clearance possible sur place
     if score and score["note"] is not None:
         recherche["q"] = score["note"]
+    if rang and rang["top"]:
+        recherche["tp"] = rang["rang"]  # badge « Top mouillage » dans la ligne de résultat (D045)
+    if agenda:
+        recherche["ev"] = sorted({m for ev in agenda for m in ev["mois"]})
     icones.ensure_files({"stamp", "circle-check"} | {icone_web(v) for faits in faits_web.values() for v, _ in faits})
     if attributs is not None:
         icones.ensure_files({p[1] for p in attributs_mouillage.pictos(attributs)} | {p[1] for p in attributs_mouillage.pastilles(attributs)})
         badges += "".join(f'<span class="n-badge n-badge--{classe}">{icones.svg(icone)}{texte}</span>'
                           for classe, icone, texte in attributs_mouillage.pastilles(attributs))
+    if a_port is not None:
+        icones.ensure_files({p[1] for p in attributs_port.pictos(a_port)} | {p[1] for p in attributs_port.pastilles(a_port)})
+        badges += "".join(f'<span class="n-badge n-badge--{classe}">{icones.svg(icone)}{texte}</span>'
+                          for classe, icone, texte in attributs_port.pastilles(a_port))
 
     # Colonne de droite d'un mouillage : pictos, rose d'abri, puis réglementation, accès, plage et annexe (relecture du 23/11).
     bandeau_bref = ""
     if attributs is not None:
-        bandeau_bref = bloc_score(attributs) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques)
+        bandeau_bref = bloc_score(attributs, rang) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques)
+    elif a_port is not None:  # port (D052) : score et pictos du référentiel port ; les chiffres du guide sont dans les pictos
+        bandeau_bref = bloc_score(a_port, rang, "port") + bloc_pictos(a_port, "port") + (bloc_abri(fiche, abrites, exposes) if fiche.get("abri") else "")
     elif fiche.get("abri"):
         bandeau_bref = bloc_abri(fiche, abrites, exposes)
-    if chiffres:  # port : sa fiche technique, avant ses services
-        bandeau_bref += f'<dl class="n-attributs l-bref__rubriques">{"".join(ligne_attribut(c, v) for c, v in chiffres)}</dl>'
 
     def rendre(apercu):
         figure = bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan, regl, ais=relatif.strip("/").split("/", 1)[1] + ".json")
         # D029 : un seul texte, à gauche ; sans guide ni description, le résumé y passe (port compris depuis le 25/11)
         guide = bloc_guide(fiche, zone["nom"], lieu.get("description") or ("" if fiche.get("guide") else fiche["resume"]), entier=True)
         a_voir = bloc_a_voir(d, lieu, fiche, dims, apercu)
-        voisins_ = bloc_voisins(d, lieu, proches)
+        voisins_ = bloc_voisins(d, lieu, proches, classement_["notes"])
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
         genre = "mouillage" if lieu["type"] == "mouillage" else "port"
         nom_mouillage = "Le mouillage" if genre == "mouillage" else "La marina" if fiche["etiquette"] == "Marina" else "Le port"
@@ -1346,27 +1520,30 @@ def construire(d, nom, fiche=None, apercu=True):
             # D037 : ni titre visible ni chapeau au-dessus de la carte
             "carte": section("carte", "Carte", bloc_coord(lieu) + figure).replace(
                 '<h2 class="t-h2" id="t-carte">', '<h2 class="t-h2 u-masque" id="t-carte">'),
-            "mouillage": section("mouillage", nom_mouillage, bloc_attributs_propres(fiche) + guide["mouillage"]
+            "mouillage": section("mouillage", nom_mouillage, (bloc_faits_port(a_port, reservation) if a_port is not None or reservation else "")
+                                 + bloc_attributs_propres(fiche) + guide["mouillage"]
                                  or (vide("Le texte du mouillage reste à écrire.") if attributs is not None else "")),
-            "services": section("services", "Services", (bloc_autour(attributs, True) if attributs is not None else "")
+            "services": section("services", "Services", (bloc_autour(attributs, True) if attributs is not None else bloc_autour_port(a_port, True) if a_port is not None else "")
                                 + (f'<div class="l-operateurs">{bloc_services(fiche)}</div>' if fiche["services"] else "")
                                 + bloc_web(faits_web.get("services")) + guide["services"]
-                                or (vide("Aucun service nautique relevé : eau, carburant ou technique restent à trouver ailleurs.") if attributs is not None else "")),
-            "terre": section("terre", "À terre", (bloc_autour(attributs, False) if attributs is not None else "")
+                                or (vide("Aucun service nautique relevé : eau, carburant ou technique restent à trouver ailleurs.") if attributs is not None or a_port is not None else "")),
+            "terre": section("terre", "À terre", (bloc_autour(attributs, False) if attributs is not None else bloc_autour_port(a_port, False) if a_port is not None else "")
                              + (f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>' if fiche["a_terre"] else "")
                              + bloc_web(faits_web.get("terre")) + guide["terre"]
-                             or (vide("Commerces, restaurants et transports à terre restent à décrire.") if attributs is not None else "")),
+                             or (vide("Commerces, restaurants et transports à terre restent à décrire.") if attributs is not None or a_port is not None else "")),
             "voir": section("voir", "Histoire, à voir, à faire",
                             (bloc_activites_mouillage(fiche, attributs) if attributs is not None else bloc_activites(fiche.get("activites")))
                             + ((a_voir and f'<ul class="l-voir">{a_voir}</ul>') + bloc_web(faits_web.get("voir"))
                                or (vide("Histoire, culture et lieux à voir autour de la baie restent à décrire.") if attributs is not None else "")),
                             "Histoire, culture et activités autour de la baie. Distances à vol d’oiseau." if a_voir else ""),
+            "agenda": section("agenda", "Quand venir : régates, fêtes et festivals", bloc_agenda(lieu, agenda),
+                              "Ce qui se passe à terre ou sur l’eau autour de ce lieu, pour choisir la saison de l’escale." if agenda else ""),
             "affiliation": bloc_affiliation(choisies, zone["nom"], affiliation["mention"]),
             "proximite": section("proximite", "Mouillages et ports à proximité",
                                  (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
-            "avis": bloc_avis(genre != "mouillage"),
+            "avis": bloc_avis(genre != "mouillage", evaluation.avis_du_lieu(lieu["ext_key"])),
             "questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(questions)}</div>'),
-            "corrections": bloc_corrections(),
+            "corrections": bloc_corrections() + panneau_avis.html(fiche["nom"], lieu["ext_key"], genre, manquants),
             "pub1": bloc_pub("contenu-1", apercu), "pub2": bloc_pub("contenu-2", apercu),
         }
         videos = bloc_videos(fiche.get("videos", []), apercu)
@@ -1375,12 +1552,12 @@ def construire(d, nom, fiche=None, apercu=True):
         return remplir(modele, {
             "fil": bloc_fil(etapes),
             "en_bref": bloc_en_bref(fiche, lieu, badges, bandeau_bref, relatif,
-                                    contacts_guide.contacts(fiche.get("guide_source") or fiche.get("guide")), bloc_services_port(services) if services else ""),
+                                    contacts_guide.contacts(fiche.get("guide_source") or fiche.get("guide"))),  # D052 : les services sont dans les pictos
             "visuel": bloc_galerie(fiche["nom"], photos, dims, apercu) if photos and not media else "",
             "s_videos": "" if media else videos, "s_meteo": meteo, "pub_colonne": bloc_pub("colonne", apercu),
             "media_lieu": media,
             # D031, étendu aux ports le 25/11 : ni onglets ni rappel ; le titre ouvre la colonne de gauche, le texte suit sans intertitre visible
-            "titre_lieu": bloc_titre(fiche, zone_nom),
+            "titre_lieu": bloc_titre(fiche, zone_nom, rang),
             "sections": colonne_principale(s, ORDRE[genre]).replace('<h2 class="t-h2" id="t-mouillage">', '<h2 class="t-h2 u-masque" id="t-mouillage">'),
         })
 
@@ -1398,12 +1575,12 @@ def construire(d, nom, fiche=None, apercu=True):
          "inLanguage": donnees.LANGUE, "isPartOf": {"@id": f"{SITE_URL}/#site"}, "dateModified": fiche["verifie_le"],
          "about": {"@id": f"{url}#lieu"},
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]},
-    ]
+    ] + evenements_json_ld(agenda, url, lieu)
     return {
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": fiche["description"],
         "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True) if apercu else None,
-        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js", "frequentation.js"], "index": False,
+        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js", "frequentation.js", "avis.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
         "recherche": {k: v for k, v in recherche.items() if v},
     }

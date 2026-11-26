@@ -17,8 +17,12 @@ const lien = (texte, href) => el('a', { href, target: '_blank', rel: 'noopener' 
 function basculer(vue) {
   $('vue-tableaux').hidden = vue !== 'tableaux';
   $('vue-carte').hidden = vue !== 'carte';
+  $('vue-moderation').hidden = vue !== 'moderation';
+  $('vue-avis').hidden = vue !== 'avis';
   $('voir-tableaux').setAttribute('aria-pressed', String(vue === 'tableaux'));
   $('voir-carte').setAttribute('aria-pressed', String(vue === 'carte'));
+  $('voir-moderation').setAttribute('aria-pressed', String(vue === 'moderation'));
+  $('voir-avis').setAttribute('aria-pressed', String(vue === 'avis'));
   if (vue !== 'carte' || !carte) return;
   carte.resize();
   if (!carteVue) carte.fitBounds([[-85, 9], [-59, 27.5]], { duration: 0 });
@@ -78,7 +82,7 @@ function liste(c, options, valeur, attrs) {
 function celluleMedias(k, nom) {
   const m = medias(k);
   const photos = el('button', { type: 'button', class: 'a-t-media', 'data-medias': k, 'aria-label': `Photos de ${nom}` },
-    ...m.photos.slice(0, 3).map(p => el('img', { src: `/vignette/${p.id}.webp`, alt: '', loading: 'lazy' })),
+    ...m.photos.slice(0, 3).map(p => el('img', { src: `vignette/${p.id}.webp`, alt: '', loading: 'lazy' })),
     el('span', {}, m.photos.length ? `${m.photos.length} photo${m.photos.length > 1 ? 's' : ''}` : 'Ajouter'));
   const videos = el('button', { type: 'button', class: 'a-t-media', 'data-medias': k, 'aria-label': `Vidéos de ${nom}` },
     ...m.videos.map(v => el('img', { src: `https://i.ytimg.com/vi/${v.id}/default.jpg`, alt: '', loading: 'lazy' })),
@@ -176,7 +180,7 @@ async function enregistrerLignes() {
   $('t-enregistrer').disabled = true;
   $('t-etat').textContent = 'Enregistrement…';
   try {
-    const r = await api('/api/lignes', corps);
+    const r = await api('api/lignes', corps);
     brouillons.clear();
     T = r.tableau;
     tFrais = true;
@@ -204,8 +208,8 @@ function deuxTemps(texte, action) { // un premier clic demande confirmation, le 
 function afficherMedias() {
   const k = mediasDe, m = medias(k);
   $('dm-photos').replaceChildren(...(m.photos.length ? m.photos.map((p, i) => el('li', {},
-    el('img', { src: `/vignette/${p.id}.webp`, alt: '' }),
-    el('span', { class: 'a-aide' }, `${p.auteur} · ${p.licence === 'Nootic' ? 'votre photo' : p.licence}`),
+    el('img', { src: `vignette/${p.id}.webp`, alt: '' }),
+    el('span', { class: 'a-aide' }, `${p.auteur} · ${p.licence === 'Portolea' ? 'votre photo' : p.licence}`),
     i ? el('button', { type: 'button', class: 'a-lien', 'data-premiere': p.id }, 'Mettre en premier') : el('span', { class: 'a-badge' }, 'en tête'),
     deuxTemps('Retirer', () => agir({ action: 'retirer_photo', id: p.id })))) : [el('li', { class: 'a-aide' }, 'Aucune photo.')]));
   $('dm-videos').replaceChildren(...(m.videos.length ? m.videos.map(v => el('li', {},
@@ -219,7 +223,7 @@ function ouvrirMedias(k) {
   const x = parCle[k] || zones[k];
   $('dm-titre').textContent = `Photos et vidéos : ${x.nom}`;
   $('dm-message').textContent = '';
-  try { $('dm-auteur').value = localStorage.getItem('nootic-auteur') || $('dm-auteur').value; } catch { /* stockage indisponible */ }
+  try { $('dm-auteur').value = localStorage.getItem('portolea-auteur') || $('dm-auteur').value; } catch { /* stockage indisponible */ }
   afficherMedias();
   $('d-medias').showModal();
 }
@@ -229,7 +233,7 @@ async function agir(corps, attente) {
   m.className = 'a-message';
   m.textContent = attente || 'Enregistrement…';
   try {
-    const r = await api('/api/media', { k: mediasDe, ...corps });
+    const r = await api('api/media', { k: mediasDe, ...corps });
     (T.lieux[mediasDe] ? T.lieux : T.zones)[mediasDe] = { ...medias(mediasDe), ...r };
     afficherMedias();
     afficherTableau();
@@ -254,7 +258,7 @@ const lireFichier = f => new Promise((ok, ko) => {
 async function envoyerPhotos() {
   const fichiers = [...$('dm-fichiers').files], auteur = $('dm-auteur').value.trim();
   if (!fichiers.length) return;
-  try { localStorage.setItem('nootic-auteur', auteur); } catch { /* stockage indisponible */ }
+  try { localStorage.setItem('portolea-auteur', auteur); } catch { /* stockage indisponible */ }
   for (const [i, f] of fichiers.entries()) {
     const ok = await agir({ action: 'ajouter_photo', contenu: await lireFichier(f), auteur },
       `Envoi de ${f.name} (${i + 1} sur ${fichiers.length})…`);
@@ -275,7 +279,7 @@ async function ouvrirBref(k) {
   corps.replaceChildren(el('p', { class: 'a-aide' }, 'Chargement…'));
   $('d-bref').showModal();
   try {
-    corps.innerHTML = (await api(`/api/bref?lieu=${encodeURIComponent(k)}`)).html; // HTML de notre propre serveur (mouillage D016, port D052)
+    corps.innerHTML = (await api(`api/bref?lieu=${encodeURIComponent(k)}`)).html; // HTML de notre propre serveur (mouillage D016, port D052)
   } catch (err) {
     corps.replaceChildren(el('p', { class: 'a-message a-message--erreur' }, err.message));
   }
@@ -292,13 +296,12 @@ function valeursBref(c) { // même lecture que le formulaire de etl/attributs_mo
 }
 
 async function enregistrerBref() {
-  const corps = $('db-corps'), m = $('db-message'), mouillage = parCle[brefDe].type === 'mouillage';
+  const corps = $('db-corps'), m = $('db-message');
   m.className = 'a-message';
   m.textContent = 'Enregistrement…';
   try {
-    if (mouillage) await api('/api/bref', { k: brefDe, valeurs: valeursBref(corps.querySelector('article')) });
-    else await api('/api/services', { k: brefDe, services: Object.fromEntries([...corps.querySelectorAll('select')].map(s => [s.id.slice(2), s.value])) });
-    T = await api('/api/tableau');
+    await api('api/bref', { k: brefDe, valeurs: valeursBref(corps.querySelector('article')) });
+    T = await api('api/tableau');
     afficherTableau();
     rappeler();
     m.className = 'a-message a-message--ok';
@@ -313,12 +316,14 @@ async function enregistrerBref() {
 
 document.addEventListener('etat', async () => {
   remplir($('t-pays'), [['', 'Tous les pays'], ...lesPays().map(z => [z.k, z.nom])]);
-  if (!tFrais) T = await api('/api/tableau');
+  if (!tFrais) T = await api('api/tableau');
   tFrais = false;
   afficherTableau();
 });
 $('voir-tableaux').addEventListener('click', () => basculer('tableaux'));
 $('voir-carte').addEventListener('click', () => basculer('carte'));
+$('voir-moderation').addEventListener('click', () => { basculer('moderation'); document.dispatchEvent(new Event('moderation')); });
+$('voir-avis').addEventListener('click', () => { basculer('avis'); document.dispatchEvent(new Event('avis')); });
 $('ajouter').addEventListener('click', () => basculer('carte'));
 $('t-onglets').addEventListener('click', e => { const b = e.target.closest('[data-table]'); if (b) { table = b.dataset.table; afficherTableau(); } });
 for (const id of ['t-q', 't-pays', 't-niveau']) $(id).addEventListener('input', afficherTableau);
@@ -354,7 +359,7 @@ function selection() { // ce que la vue ouverte affiche : { cles, nom du fichier
     quoi = 'zones';
   }
   const nom = [quoi, pays && norm(zones[pays].nom).replace(/[^a-z0-9]+/g, '-'), new Date().toISOString().slice(0, 10)].filter(Boolean);
-  return { cles: fiches.map(x => x.k), nom: `nootic-${nom.join('-')}.json` };
+  return { cles: fiches.map(x => x.k), nom: `portolea-${nom.join('-')}.json` };
 }
 
 function majExport() {
@@ -368,7 +373,7 @@ async function exporterListe() {
   const { cles, nom } = selection(), bouton = $('exporter');
   bouton.disabled = true;
   try {
-    const contenu = JSON.stringify(await api('/api/export', { cles }), null, 1);
+    const contenu = JSON.stringify(await api('api/export', { cles }), null, 1);
     const url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
     const lienFichier = el('a', { href: url, download: nom });
     document.body.append(lienFichier);
@@ -434,7 +439,7 @@ $('di-fichier').addEventListener('change', async () => {
   messageImport('Lecture et vérification (les vidéos ajoutées sont vérifiées auprès de YouTube)…');
   try {
     importCorps = /\.km[lz]$/i.test(f.name) ? { kml: await lireFichier(f), fichier: f.name } : { contenu: await f.text() };
-    afficherApercu(await api('/api/import', { ...importCorps, appliquer: false }));
+    afficherApercu(await api('api/import', { ...importCorps, appliquer: false }));
     messageImport('');
   } catch (err) {
     messageImport(err.message, 'erreur');
@@ -444,7 +449,7 @@ $('di-appliquer').addEventListener('click', async () => {
   $('di-appliquer').disabled = true;
   messageImport('Import en cours…');
   try {
-    const r = await api('/api/import', { ...importCorps, appliquer: true });
+    const r = await api('api/import', { ...importCorps, appliquer: true });
     T = r.tableau;
     tFrais = true;
     charger(r.etat);

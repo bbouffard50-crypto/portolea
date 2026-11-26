@@ -1,70 +1,79 @@
 {
- "empreinte": "172436f5f97899a2d21b25810de67c1be4856c5e",
+ "empreinte": "a6547656098e7bf4f5a9196d6a042e41a8d369c7",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Turks",
   "niveau": "archipel",
   "pays": "Turks-et-Caïcos",
   "dans": "Turks-et-Caïcos",
   "escales": [
-   "Deane’s Dock (port ou marina)"
+   "Deane’s Dock (port ou marina)",
+   "Big Sand Cay (point d’intérêt)",
+   "South Dock (point d’intérêt)",
+   "Cockburn Town (point d’intérêt)",
+   "Salt Cay (point d’intérêt)",
+   "Balfour Town (point d’intérêt)",
+   "Gibbs Cay (point d’intérêt)"
   ],
   "guide": [
    "Salt Cay / Gibbs Cay et petits cays des Turks — Mouillage et prix : Salt Cay : le tourisme cite une zone d’ancre à l’ouest près de Deane’s Dock / Balfour Town ; vérifier la mer, le sable, la permission et l’accès du jour. Gibbs Cay : excursion, récifs/baignade, pas de poste yacht confirmé. Salt Cay : fonds 2,5 à 6 m sur sable blanc, approche attentive des récifs ; abri des vents d’est/nord-est, exposé au clapot par vent ou houle de sud/sud-ouest ; éviter coraux et zones de baignade.",
-   "Salt Cay / Gibbs Cay et petits cays des Turks — Services, accès et visite : À Balfour Town, carburant et achats élémentaires signalés à terre, pas de plein direct ou de levage vérifié. Salines, plongée et excursions via opérateur. Salt Cay : village calme, anciennes salines, petites épiceries et restaurants locaux."
+   "Salt Cay / Gibbs Cay et petits cays des Turks — Services, accès et visite : À Balfour Town, carburant et achats élémentaires signalés à terre, pas de plein direct ou de levage vérifié. Salines, plongée et excursions via opérateur. Salt Cay : village calme, anciennes salines, petites épiceries et restaurants locaux.",
+   "West Caicos / French Cay / Big Sand Cay — Mouillage et prix : Haltes de récif exposées, par beau temps et si carte/règles le permettent, pas de nuit fiable ni de quai public vérifié ; ne pas utiliser les bouées de plongée comme bouées yacht.",
+   "West Caicos / French Cay / Big Sand Cay — Services, accès et visite : Excursions plongée avec opérateur ; zéro eau, station, chantier ou courses à compter.",
+   "Grand Turk : South Dock / Cockburn Town — Mouillage et prix : South Dock pour clearance sur instruction, pas un quai de plaisance privé. Côté ouest, halte sur ancre uniquement là où autorisée, sable entre zones protégées et tombants ; attention à la houle d’ouest.",
+   "Grand Turk : South Dock / Cockburn Town — Services, accès et visite : Achats, taxis et visites historiques en ville ; plein au quai et chantier NC. Ne pas gêner navires de croisière et navettes."
   ]
  },
  "reponse": {
   "nom_article": "les Turks",
   "description": [
-   "Les Turks forment la partie orientale de l'archipel des Turks-et-Caïcos, territoire britannique d'outre-mer des Antilles, à l'écart des îles Caïques où se concentrent hôtels et touristes. Ce sont des îles basses et sèches, bordées de plages de sable blanc et de récifs, entourées d'eaux peu profondes qui ont longtemps fourni le sel de la région. Grand Turk, la capitale, et Salt Cay, la deuxième de l'ensemble, sont les plus habitées ; quelques petits cays inhabités complètent le tableau. Le calme et les fonds clairs attirent surtout ceux qui cherchent des mouillages sans foule, la plongée et l'observation des baleines.",
-   "Pour un voilier, l'escale est Deane's Dock, le seul port et la seule marina de Salt Cay : un quai et un brise-lames en béton y abritent quelques bateaux de pêche, un ferry communautaire et un centre de plongée. Le mouillage se fait le plus souvent sur la côte ouest, abritée des alizés, à l'extérieur d'un port étroit. Balfour Town, la localité principale, regroupe l'essentiel des commerces de l'île, dont de petites épiceries et des restaurants. Gibbs Cay se visite en excursion, sans poste d'accueil pour yachts confirmé."
+   "Les îles Turks forment la partie orientale du territoire des Turks-et-Caïcos, séparées des Caicos par le profond chenal du Passage des Turks. Elles se limitent pour l'essentiel à Grand Turk, siège de l'administration, et à Salt Cay, ancienne île du sel. Autour s'égrènent de petits cays : Gibbs Cay, Big Sand Cay et d'autres îlots secs, plats et désertiques.",
+   "Pour un voilier, l'archipel est surtout une affaire de haltes de beau temps. À Salt Cay, on mouille à l'ouest, devant Balfour Town et Deane's Dock, sur sable blanc par 2,5 à 6 m, à l'abri des vents d'est et nord-est ; la houle de sud ou de sud-ouest y rend le mouillage inconfortable. Les récifs demandent une approche attentive à la vue. Gibbs Cay se visite en journée. Big Sand Cay n'offre qu'un mouillage de sable exposé, sans bouée.",
+   "Salt Cay vit au ralenti : on y voit les anciennes salines, on y trouve quelques épiceries et des tables locales, et un peu de carburant à Balfour Town. À Grand Turk, la ville de Cockburn Town est accessible en taxi. Aucun chantier ni levage n'est à compter dans l'archipel, et le quai de Grand Turk est partagé avec les navires de croisière."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Salt Cay n'est pas un port d'entrée. Déclarez l'arrivée en ligne au moins 24 h avant, puis rejoignez directement un port d'entrée : South Dock à Grand Turk, marinas et quais de Providenciales, ou Cockburn Harbour à South Caicos. Le permis de croisière (90 jours) s'obtient là."
+    "Entrée et formalités",
+    "Salt Cay n'est pas port d'entrée : l'entrée se fait à Grand Turk (quai gouvernemental, horaires limités), à Providenciales ou à South Caicos. Préavis de 24 h minimum en ligne. Permis de croisière : 300 USD, valable 90 jours, délivré à l'arrivée."
    ],
    [
-    "Mouillage et quai",
-    "Le mouillage se fait de préférence sur la côte ouest, à l'abri des alizés, souvent à l'extérieur du port de Deane's Dock, étroit et au quai en béton parfois glissant. Fonds annoncés de 2,5 à 6 m sur sable ; évitez coraux et zones de baignade, et surveillez la houle de sud-ouest."
+    "Mouillages",
+    "À Salt Cay, mouillage à l'ouest près de Deane's Dock. À Grand Turk, ancre côté ouest seulement hors zones protégées, sur le sable avant le tombant. Éviter coraux et baignade ; ne jamais prendre les bouées de plongée."
    ],
    [
-    "Carburant et achats",
-    "Le carburant est rare et cher à Salt Cay : faites le plein à Providenciales, Grand Turk ou South Caicos. À Balfour Town, on trouve l'essentiel des épiceries et restaurants ; plongée et excursions passent par des opérateurs locaux."
+    "Approche et protections",
+    "Big Sand Cay est un sanctuaire protégé, site de ponte des tortues. Gibbs Cay fait partie du parc national terrestre et marin des cays de Grand Turk. Nourrir les raies y est interdit. Houle d'ouest à Grand Turk."
    ]
   ],
   "histoire": [
    [
-    "1512",
-    "Juan Ponce de León atteint les îles, peuplées d'Amérindiens qui disparaîtront peu après."
-   ],
-   [
     "1673",
-    "Des Bermudiens s'installent à Salt Cay et y lancent la production de sel, à l'origine de Balfour Town."
+    "Des Bermudiens commencent à récolter le sel par évaporation solaire à Salt Cay."
    ],
    [
-    "1766",
-    "Les îles passent sous administration coloniale britannique ; Grand Turk devient la capitale."
+    "1678",
+    "La récolte du sel démarre à Grand Turk."
    ],
    [
-    "Fin du XVIIIe siècle",
-    "Le sel des îles sert à conserver les vivres de l'armée de George Washington pendant la guerre d'Indépendance américaine."
-   ],
-   [
-    "7 septembre 2017",
-    "L'ouragan Irma endommage la totalité des habitations de Salt Cay."
+    "Jusqu'aux années 1960",
+    "Le sel reste pendant près de trois siècles la principale industrie de l'archipel, puis les exportations cessent."
    ]
   ],
   "evenements": [],
-  "remarque": "Aucune fête ni régate annuelle n'est confirmée par les pages lues, donc la liste est vide. Profondeurs de mouillage et tarifs sont annoncés, sans garantie. Population de Salt Cay : 108 habitants (recensement de 2012). Le dossier ne précise pas de port d'entrée à Salt Cay ; les pages lues confirment qu'il n'en a pas. Dates des fêtes ou du permis à revérifier auprès des autorités avant départ.",
   "sources": [
-   "https://visittci.com/deanes-dock",
-   "https://en.wikipedia.org/wiki/Salt_Cay,_Turks_Islands",
-   "https://borderforce.gov.tc/vessel-clearance"
+   "https://borderforce.gov.tc/vessel-clearance",
+   "https://www.visittci.com/salt-cay/deanes-dock",
+   "https://visittci.com/nature-and-history/history/salt-industry",
+   "https://www.timespub.tc/2022/06/shaking-it-out/",
+   "https://protectedplanet.net/13976",
+   "https://www.visittci.com/about/national-parks"
   ],
-  "_tours": 9,
-  "_cout_usd": 0.057728220000000004
- }
+  "_tours": 2,
+  "_cout_usd": 0.030351200000000002,
+  "_faux": [
+   "omis : Ajouter que les voiliers de plus de 18 m doivent mouiller dans une zone de mouillage désignée et avoir un permis de mouillage. Ajouter que les bouées de plongée sont réservées aux détenteurs d'une lic"
+  ]
+ },
+ "verifie": false
 }

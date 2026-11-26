@@ -1,7 +1,7 @@
 {
- "empreinte": "aa0091c1ab9f249df1a44f70206787a8309b2166",
+ "empreinte": "265032a9ce8b762949ea5196b1caa52868020e55",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Anses-d’Arlet et Diamant",
   "niveau": "région",
@@ -45,52 +45,45 @@
  "reponse": {
   "nom_article": "les Anses-d'Arlet et le Diamant",
   "description": [
-   "Les Anses-d'Arlet et le Diamant bordent la côte sud de la Martinique, face à la mer des Caraïbes. Le paysage mêle baies de sable clair, villages de pêcheurs et, au large du Diamant, un rocher qui sert de repère aux navigateurs. La région est calme et appréciée des plongeurs et des amateurs de fonds marins, avec l'ambiance d'un bourg de pêche plutôt que celle d'une station balnéaire.",
-   "Pour un voilier, la Grande Anse d'Arlet et l'Anse du Bourg sont les mouillages les plus fréquentés, sur un fond de sable clair entre 4 et 10 m, avec de la vase sur les bords. La rade y est bien abritée des alizés d'est et de sud-est ; en hiver, la houle d'ouest ou de nord-ouest y fait du ressac. Les bouées de ces deux baies ne sont pas utilisables avant la fin de 2026. Cap Salomon offre cinq bouées écologiques gratuites le jour, Anse Dufour une place étroite pour l'ancre, et la Petite Anse d'Arlet un port-abri de pêche où l'accès au quai demande un accord.",
-   "Anse Noire et Anse Chaudière ont des fonds de sable, mais à terre, rien n'est confirmé côté carburant, location ou ravitaillement, et Chaudière n'offre pas un repli sûr par houle de nuit. Anse Cafard est une baie ouverte où le débarquement en annexe peut être difficile. Le Rocher du Diamant, battu par le courant et la houle, ne convient pas pour passer la nuit."
+   "Sur la côte sud-ouest de la Martinique, les Anses-d'Arlet et le Diamant alignent des baies de sable clair ou noir sous des mornes verts, face à la mer des Caraïbes. Villages de pêcheurs au clocher bien visible depuis la plage, fonds riches en tortues et en poissons, et le Rocher du Diamant qui ferme l'horizon au large : c'est l'un des coins les plus photogéniques de l'île.",
+   "Côté mouillage, les alizés d'est ne gênent guère dans les anses, mais une houle d'ouest ou de nord-ouest y lève du ressac en hiver. À Grande Anse d'Arlet et devant le Bourg, la zone de mouillage organisée est fermée : ni bouée ni ancre dans le périmètre interdit. L'Anse Dufour et l'Anse Noire se visitent dans la journée, sur le sable, en restant à distance des nageurs et des herbiers. Le Cap Salomon dispose de cinq bouées utilisables de jour.",
+   "À terre, le Bourg et Grande Anse d'Arlet réunissent boulangerie, épiceries, restaurants et pharmacie ; le Diamant offre courses, restaurants et location de voiture. Aucun avitaillement en carburant ou en eau n'est prévu pour les bateaux. Le Rocher du Diamant se contemple de loin ou avec un club de plongée : on n'y débarque pas."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Il n'y a pas de port d'entrée aux Anses-d'Arlet : les démarches se font au Marin ou à Fort-de-France. Ce point reste à confirmer auprès des autorités avant le départ."
+    "Entrée et règles",
+    "Pas de port d'entrée dans cette zone : les formalités se font ailleurs en Martinique. Ancrage et amarrage sont interdits à Grande Anse d'Arlet et devant le Bourg ; l'ancrage sur les herbiers est à proscrire dans tout le secteur."
    ],
    [
-    "Bouées et mouillage",
-    "Les bouées de la Grande Anse et du Bourg sont hors service d'ici la fin de 2026, et l'ancrage y est interdit dans le périmètre. Cap Salomon : cinq bouées écologiques gratuites le jour, jusqu'à 13 m et 16 t annoncés ; si toutes sont prises, on choisit une autre escale."
+    "Mouillages",
+    "Cap Salomon : cinq bouées gratuites, de jour seulement, sans nuit ni bateaux à couple ; si elles sont toutes occupées, il faut aller ailleurs. Anses Dufour et Noire : ancre de jour sur sable, peu de place. Rocher du Diamant : pas de mouillage."
    ],
    [
-    "Petite Anse d'Arlet",
-    "Le port-abri de pêche ne reçoit les plaisanciers qu'avec accord, et les équipements des pêcheurs ne se prennent pas sans permission. Prévoir courses et véhicule à l'avance, le village n'ayant pas d'agence au ponton."
+    "Services",
+    "Pas de carburant ni d'eau pour les bateaux. Courses, boulangerie et pharmacie au Bourg et à Grande Anse ; location de voiture au Diamant ou dans la commune. Petite Anse d'Arlet est un abri de pêcheurs : quai sur accord."
    ]
   ],
   "histoire": [
    [
-    "12 juin 1837",
-    "Un décret du gouverneur Mackau crée la commune du Sud, avec les Anses-d'Arlet pour siège, le Diamant et Sainte-Luce."
+    "Janvier 1804",
+    "La Royal Navy s'empare du Rocher du Diamant, le fortifie et le déclare navire de guerre sous le nom de HMS Diamond Rock."
    ],
    [
-    "1762-1763",
-    "Les Anglais détruisent l'église des Anses-d'Arlet pendant la guerre."
-   ],
-   [
-    "1848",
-    "Sainte-Luce se détache de la commune du Sud."
-   ],
-   [
-    "1862",
-    "Le Diamant se détache à son tour de la commune du Sud."
-   ],
-   [
-    "2007",
-    "L'ouragan Dean détruit le clocher de l'église Saint-Henri, reconstruit en 2008."
+    "Juin 1805",
+    "Les forces franco-espagnoles reprennent le rocher aux Britanniques."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://fr.wikipedia.org/wiki/Les_Anses-d%27Arlet"
+   "https://rci.fm/martinique/infos/Societe/Lancrage-et-lamarrage-interdits-aux-Anses-dArlet",
+   "https://rci.fm/martinique?node=5586355",
+   "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-10-07/81844-naviguer-pecher-plonger-ce-quil-faut-savoir-pour-respecter-le-parc-naturel-marin-de-martinique",
+   "https://www.wikipedia.org/wiki/Diamond_Rock",
+   "https://www.martinique.org/en/blog/highlights/diamond-rock"
   ],
-  "remarque": "Recherches limitées : seule la page Wikipédia française a pu être lue ; les pages de guides et d'offices du tourisme ont renvoyé une erreur 403 et n'ont été vues que par leurs extraits, donc non citées. Le fait que les formalités se fassent au Marin ou à Fort-de-France vient d'un extrait non vérifié : à confirmer. Aucune fête ou régate annuelle sûre n'a été trouvée, d'où la liste vide. La date de fin de fermeture des bouées (fin 2026) n'a pas été recoupée.",
   "_tours": 2,
-  "_cout_usd": 0.00406441
- }
+  "_cout_usd": 0.049773200000000004,
+  "_faux": []
+ },
+ "verifie": true
 }

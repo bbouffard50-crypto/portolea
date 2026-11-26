@@ -1,6 +1,6 @@
 """python3 -m unittest discover -s site/tests
 
-Nootik score (D029, docs/ALGORITHME-SCORE.md) : critères calculés, groupes, score du lieu, plafonds, nuit, usages.
+Portolea score (D029, docs/ALGORITHME-SCORE.md) : critères calculés, groupes, score du lieu, plafonds, nuit, usages.
 """
 import sys
 import unittest

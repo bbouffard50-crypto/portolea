@@ -1,0 +1,142 @@
+[
+ {
+  "lieu": "osm/n4622719025",
+  "nom": "Marina Chapelín",
+  "zone": "Cuba · Cuba",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "marina Marlin (Varadero) ; formulaire d'amarrage du groupe, choix de la marina non vérifiable"
+ },
+ {
+  "lieu": "osm/w48232717",
+  "nom": "Marina Marlin",
+  "zone": "Cuba · Cuba",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "Marlin Santiago de Cuba ; formulaire d'amarrage du groupe, liste des marinas non vérifiable"
+ },
+ {
+  "lieu": "caraibes-gps/2.09/Marina Santiago de Cuba",
+  "nom": "Marina Santiago de Cuba",
+  "zone": "Cuba · Cuba",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "doublon de Marina Marlin (Santiago) ; formulaire d'amarrage du groupe Marlin, liste non vérifiable"
+ },
+ {
+  "lieu": "osm/n7039940533",
+  "nom": "Marlin Boca de Samá (Marina Samá)",
+  "zone": "Cuba · Cuba",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "marina Marlin (étiquette OSM) ; formulaire d'amarrage du groupe, liste des marinas non vérifiable"
+ },
+ {
+  "lieu": "osm/n1545998150",
+  "nom": "Marlin Marina Trinidad",
+  "zone": "Cuba · Cuba",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "Marlin Trinidad (Ancón) ; formulaire d'amarrage du groupe, liste non vérifiable ; ancien site mort"
+ },
+ {
+  "lieu": "caraibes-gps/2.07/Puerto de Casilda",
+  "nom": "Puerto de Casilda",
+  "zone": "Cuba · Cuba",
+  "nature": "plaisance_public",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "quai de croisière et de commerce ; la marina de plaisance voisine est Marlin Trinidad"
+ },
+ {
+  "lieu": "osm/n6540835385",
+  "nom": "pescacabagan",
+  "zone": "Cuba · Cuba",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "centre de pêche (Cabagán), pas une marina de plaisance ; aucune réservation"
+ },
+ {
+  "lieu": "caraibes-gps/2.06/Marina El Colony",
+  "nom": "Marina El Colony",
+  "zone": "Cuba · Isla de la Juventud",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "base Marlin de Colony ; formulaire d'amarrage du groupe, liste des marinas non vérifiable"
+ },
+ {
+  "lieu": "osm/n2184482246",
+  "nom": "Puerto Santa Lucía",
+  "zone": "Cuba · Los Colorados",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "petit port de Santa Lucía (Matahambre), aucun exploitant ni site trouvé ; pas de réservation"
+ },
+ {
+  "lieu": "osm/w522947109",
+  "nom": "Marinas & Náutica Marlin Isabela",
+  "zone": "Cuba · Sabana-Camagüey",
+  "nature": "marina",
+  "site": "https://www.marinasmarlin.com/",
+  "reservation": "https://www.marinasmarlin.com/marine/reservation",
+  "via": "site",
+  "note": "base Marlin d'Isabela de Sagua (étiquette OSM) ; formulaire d'amarrage du groupe, liste non vérifiable"
+ },
+ {
+  "lieu": "osm/r5972693",
+  "nom": "Dry Dock Marina",
+  "zone": "Saint-Kitts-et-Nevis · Saint-Kitts",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site ni exploitant trouvé ; fiche Berthfinder sans contact, pas de réservation en ligne"
+ },
+ {
+  "lieu": "osm/n3101301760",
+  "nom": "Aquamania",
+  "zone": "Sint Maarten · Sint Maarten",
+  "nature": "marina",
+  "site": "https://stmaarten-activities.com/",
+  "reservation": "",
+  "via": "",
+  "note": "opérateur d'excursions et plongée de Simpson Bay Resort, pas de place à quai à réserver"
+ },
+ {
+  "lieu": "osm/w365932286",
+  "nom": "Gateway Marina",
+  "zone": "Sint Maarten · Sint Maarten",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "marina à baux longue durée près de l'aéroport ; ancien site gatewaymarinasxm.com repris par un tiers"
+ },
+ {
+  "lieu": "osm/n6869955843",
+  "nom": "Groot Baai Marina",
+  "zone": "Sint Maarten · Sint Maarten",
+  "nature": "marina",
+  "site": "https://dockmaarten.com/",
+  "reservation": "",
+  "via": "",
+  "note": "emplacement de Dock Maarten Marina ; contact par e-mail ou WhatsApp, pas de réservation en ligne"
+ }
+]

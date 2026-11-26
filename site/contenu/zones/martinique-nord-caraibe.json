@@ -1,37 +1,33 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Saint-Pierre,_Martinique, https://wikimonde.com/article/Montagne_Pel%C3%A9e, https://www.cruiserswiki.org/wiki/St_Pierre, https://www.boatnews.com/story/44458/the-harbour-of-saint-pierre-north-of-martinique-a-fascinating-historical-stopover, https://www.martinique.org/en/communes/le-precheur, https://www.visorando.com/randonnee-precheur-grand-riviere/. Publié sans relecture (D057).",
- "nom_article": "Nord Caraïbe",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.biodiversite-martinique.fr/sites/default/files/reserve_naturelle_territoriale_marine_du_precheur-_albert_falco_une_oasis_marine_pnm_2020.pdf, https://figaronautisme.meteoconsult.fr/actus-nautisme-loisirs/2025-03-05/34302-martinique-plongee-sur-les-epaves-de-saint-pierre, https://en.wikipedia.org/wiki/1902_eruption_of_Mount_Pel%C3%A9e. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "le nord Caraïbe de la Martinique",
  "description": [
-  "La Martinique est une île française des Petites Antilles, située entre la Dominique au nord et Sainte-Lucie au sud. Son relief est volcanique : la montagne Pelée, au nord, est un volcan actif et le point culminant de l’île, à près de 1 400 mètres. Les côtes nord et ouest sont plus sauvages, plus découpées et plus exposées que la côte sud. On y vient pour ses paysages verts, ses villages créoles et une histoire marquée par la catastrophe de Saint-Pierre.",
-  "Sur la côte nord, les anses Anse à Voile, Couleuvre et Céron sont exposées à la houle et sans poste plaisance confirmé ; on les découvre mieux par la route. À Grand’Rivière, le port est un port territorial de pêche dont le quai n’est accessible que sur autorisation, et la rade d’approche, exposée, ne convient pas à une nuit à l’ancre. Le Prêcheur n’a pas de quai visiteur, et son mouillage est limité aux secteurs autorisés de la réserve. Saint-Pierre offre une rade de sable volcanique, à l’écart des épaves protégées.",
-  "Saint-Pierre, ville détruite en 1902, dispose d’un marché, d’un supermarché, de restaurants, de laveries et d’un loueur de voiture au centre, avec ses ruines, un musée et la plongée sur épaves. Au Carbet, la rade sur sable ne se fréquente à l’ancre que si elle est autorisée et par mer calme ; le bourg propose des restaurants de plage et des sorties en mer. Bellefontaine est un petit site de pêche où l’on fait l’essentiel des courses, et Case-Pilote, port de pêche équipé, offre un bourg avec courses simples et une sortie en mer avec un opérateur local."
+  "La côte nord-ouest de la Martinique s’étend de Grand’Rivière à Case-Pilote, sous les pentes de la montagne Pelée. Le littoral est sauvage : anses de sable sombre, falaises, forêt humide, villages de pêcheurs. Les routes sont étroites et sinueuses. On y vient pour les randonnées, les cascades, la plongée et l’histoire de Saint-Pierre, détruite en 1902.",
+  "Pour un voilier, c’est une côte de mouillages ouverts et non de ports. Les fonds descendent vite, parfois à 10 ou 25 m près du rivage. La houle de nord ou d’ouest y rend les nuits inconfortables, et la montagne envoie des rafales descendantes. Le sable volcanique offre une tenue moyenne à bonne : prévoyez de la chaîne.",
+  "La rade de Saint-Pierre est l’escale la plus pratique, avec commerces, restaurants, loueur et clubs de plongée. Ailleurs, les escales sont brèves et réservées au beau temps : Le Carbet, Bellefontaine, Case-Pilote. Autour du Prêcheur, la réserve marine Albert Falco limite le mouillage à des secteurs autorisés."
  ],
  "arriver": [
   [
-   "Entrée dans le pays",
-   "Aucun port d’entrée n’est confirmé pour ce secteur. Une ancienne source cite Saint-Pierre : à vérifier auprès des autorités avant l’arrivée. Le Marin, dans le sud de l’île, concentre l’essentiel de la plaisance."
+   "Entrée et ports",
+   "Aucun port d’entrée sur cette côte : les formalités se font dans un port d’entrée de l’île, plus au sud. Grand’Rivière a un port de pêche où l’on accoste seulement sur autorisation. Case-Pilote a un port de pêche et de plaisance, sans place de passage garantie."
   ],
   [
-   "Saint-Pierre, rade",
-   "Rade de cendres et de sable : les profondeurs annoncées vont de 10 à 25 m près du rivage, d’où une longue chaîne. Ancrer hors des épaves et zones interdites ; surveiller le dérapage lors des rafales venues de la Pelée. Bouées partielles, eau et collecte annoncées : à confirmer."
+   "Mouillages",
+   "Saint-Pierre est la rade la plus fréquentée : sable volcanique, ancre hors des zones d’épaves interdites. Des bouées sont partiellement installées. Au Prêcheur, ne mouillez que dans les secteurs autorisés de la réserve."
   ],
   [
-   "Grand’Rivière et Le Prêcheur",
-   "Au Prêcheur, aucun quai visiteur ; l’ancre ne se jette que dans les portions permises de la réserve, sur sable et face à une houle de nord. À Grand’Rivière, le quai de pêche s’utilise sur accord et la rade exposée ne convient pas à une nuit."
+   "À terre",
+   "Saint-Pierre offre marché, supermarché, laveries et loueur, mais ni marina ni carburant. Laissez l’annexe sans gêner pêcheurs et navettes. Ailleurs, les achats restent modestes et la voiture est à organiser."
   ]
  ],
  "histoire": [
   [
-   "1635",
-   "Pierre Belain d’Esnambuc fonde Saint-Pierre, qui devient la capitale économique et culturelle de l’île."
-  ],
-  [
    "8 mai 1902",
-   "L’éruption de la montagne Pelée détruit Saint-Pierre en quelques minutes, avec des milliers de victimes."
+   "L’éruption de la montagne Pelée détruit Saint-Pierre et fait environ 28 000 morts."
   ],
   [
-   "Après 1902",
-   "La ville ne retrouve ni sa population ni son rang régional ; ses ruines sont aujourd’hui conservées."
+   "1902",
+   "Des dizaines de navires coulent dans la rade de Saint-Pierre ; les épaves, dont le Roraïma, sont aujourd’hui des sites de plongée."
   ]
  ]
 }

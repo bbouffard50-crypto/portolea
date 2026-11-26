@@ -1,7 +1,7 @@
 {
- "empreinte": "f2bd83dc90b6845049fce7e0f37d75931421efe9",
+ "empreinte": "ab06494463c1dcda02934b11a40ca3f2a7ed2eb8",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Crooked Island",
   "niveau": "île",
@@ -23,53 +23,55 @@
  "reponse": {
   "nom_article": "Crooked Island",
   "description": [
-   "Crooked Island est la plus grande île du district de Crooked-Acklins, dans le sud des Bahamas. Avec Acklins et quelques cayes voisines, elle borde le Bight of Acklins, une vaste lagune peu profonde. L'île couvre environ 148 km² pour un peu plus de 300 habitants, surtout à Colonel Hill, la localité principale. Peu aménagée, elle convient à ceux qui cherchent le calme, la pêche et les fonds de corail plutôt que la vie nocturne ou le confort hôtelier.",
-   "Pour un voilier, Landrail Point est le mouillage le mieux décrit : profondeurs annoncées de 3 à 15 pieds sur sable, tenue généralement bonne, mais le secteur roule dès que le vent dépasse 15 nœuds, surtout d'est. French Wells offre un bon abri contre le vent, sur un fond mêlé de sable et de corail. Majors Cay Harbour et Portland Harbour figurent parmi les escales, sans détails fiables sur leur abri ou leurs fonds : vérifiez sur carte. Pittstown, Landrail Point, French Wells et Albert Town sont des repères à identifier avant d'approcher, car les bancs bougent et les têtes de corail sont nombreuses. À terre, le ravitaillement est variable ; ni station à flot ni chantier ne sont à compter, et le taxi se prend sur arrangement local."
+   "Crooked Island est une île basse des Bahamas du sud-est, l'une de celles qui entourent la Bight of Acklins, vaste lagon peu profond. Elle compte à peine trois cents habitants, qui vivent de pêche et de petite agriculture. Colonel Hill est le bourg principal ; Pittstown et Landrail Point sont des hameaux de la côte nord. On y vient pour le calme, les plages désertes, les ruines de plantations loyalistes et le phare de Bird Rock.",
+   "Pour un voilier, l'île borde le Crooked Island Passage, grand couloir de navigation entre Atlantique et Caraïbes. La côte nord, vers Landrail Point et Pittstown, offre des mouillages ouverts sur sable blanc, mais le fond de marne tient mal par endroits. Majors Cay Harbour et Portland Harbour sont les deux abris portuaires connus. Dans la Bight, les bancs, les courants et les récifs imposent de naviguer à vue, soleil dans le dos.",
+   "À terre, le ravitaillement est variable et les villages sont petits. Il n'y a ni carburant à flot ni chantier sur lesquels compter. Les déplacements se font en taxi, sur arrangement local. Prévoyez vivres, eau et pièces avant d'arriver."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Les listes officielles mentionnent l'aéroport de Colonel Hill et un quai public pour les formalités douanières. Pittstown et Albert Town n'y figurent pas. Les guides signalent que ces listes ne sont pas toujours à jour : confirmez avant d'arriver."
+    "Entrée dans le pays",
+    "Crooked Island est un port d'entrée officiel, à Colonel Hill (aéroport et quai public). Prévenez d'abord la douane : certains ports ne sont ouverts que sur demande. Pavillon de quarantaine jusqu'aux formalités."
    ],
    [
-    "Mouillages",
-    "Landrail Point : fond de 3 à 15 pieds sur sable, bonne tenue, mais houle au vent de plus de 15 nœuds, surtout d'est. French Wells : bon abri contre le vent, fond mêlé de sable et de corail. Majors Cay Harbour et Portland Harbour : je n'ai pas trouvé de détails fiables."
+    "Mouillages et abris",
+    "Au nord de Landrail Point, mouillage devant une plage de sable blanc, ouvert, au fond de marne où l'ancre peut déraper. Majors Cay Harbour et Portland Harbour servent d'abris ; reconnaissez-les avant d'entrer."
    ],
    [
     "Approche et services",
-    "Repérez les côtes et les têtes de corail avant d'entrer ; les bancs de sable bougent. Les villages ont un ravitaillement variable, sans station à flot ni chantier. Un taxi se prend sur arrangement local."
+    "Le phare de Bird Rock marque le nord de l'île, avec un récif qui s'étend au nord-nord-ouest de la tour. Peu de services à terre : un quai à Landrail Point, ravitaillement limité."
    ]
   ],
   "histoire": [
    [
-    "Époque lucayenne",
-    "Les Lucayens nomment l'île Jumento."
+    "Avant 1492",
+    "Les Lucayens appelaient l'île Jumento ; les Espagnols la nommèrent ensuite Isabella."
    ],
    [
-    "Premières explorations européennes",
-    "Les Espagnols la baptisent Isabella."
+    "Années 1780",
+    "Des loyalistes américains s'installent et font cultiver le coton par plus d'un millier d'esclaves."
    ],
    [
-    "Fin des années 1780",
-    "Des loyalistes américains s'installent et lancent des plantations de coton qui emploient plus de 1 000 esclaves."
+    "XIXe siècle",
+    "Après l'abolition de l'esclavage, les plantations deviennent non rentables et la pêche aux éponges prend le relais."
    ],
    [
-    "1833–1838",
-    "L'abolition de l'esclavage dans l'Empire britannique rend ces plantations peu rentables."
+    "Vers 1870-1876",
+    "Le phare de Bird Rock, tour de pierre de 112 pieds, est construit pour signaler le passage et son récif."
    ],
    [
-    "Après le coton",
-    "La pêche aux éponges prend le relais avant de décliner ; aujourd'hui, la population vit surtout de la pêche et d'une petite agriculture."
+    "1960",
+    "L'ouragan Donna traverse les Bahamas du sud, dont Crooked Island."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Crooked_Island,_Bahamas",
-   "https://www.noforeignland.com/guides/countries/bs/areas/acklins-crooked-island",
-   "https://www.bahamascustoms.gov.bs/about-us/"
+   "https://www.tribune242.com/news/2026/jun/12/lighthouses-shipwrecks-of-bird-rock-light-fortune-island/",
+   "https://www.noonsite.com/?p=54189"
   ],
-  "remarque": "Lacunes : la page Waterway Guide de Landrail Point n'a pas pu être lue (erreur 403), donc les détails de mouillage viennent d'une seule source. Majors Cay Harbour et Portland Harbour n'ont aucune information fiable dans les sources lues ; il faut les vérifier sur carte et dans un guide à jour. Les chiffres de population sont préliminaires (2022). L'époque de l'arrivée des loyalistes varie selon les sources ; j'ai retenu la fin des années 1780. Le premier bureau de poste à Pitts Town n'est pas daté, donc il n'est pas repris.",
-  "_tours": 10,
-  "_cout_usd": 0.060629470000000005
- }
+  "_tours": 2,
+  "_cout_usd": 0.022823200000000002,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -36,6 +36,14 @@ class Controles(unittest.TestCase):
         self.assertIn("description : mot interne « dossier »",
                       ri.defauts({**BON, "description": [BON["description"][0], "Le dossier retient trois mouillages."]}, GUIDE))
 
+    def test_ni_sources_ni_site(self):
+        for mauvais in ("Les sources divergent sur le droit d’ancrer.", "Aucune escale publiée sur l’île.", "Portolea n’y publie rien.",
+                        "Je n’ai trouvé aucun détail fiable.", "D’anciens récits signalent un abri.", "Le port est cité comme port d’entrée."):
+            self.assertTrue(any("parle de ses sources" in x for x in ri.defauts({**BON, "description": [BON["description"][0], mauvais]}, GUIDE)), mauvais)
+        for bon in ("Les sources chaudes de Wotten Waven se visitent à pied.", "J’ouvert ouvre le carnaval avant l’aube.",
+                    "Le mouillage dépend de la houle, selon la saison."):
+            self.assertEqual(ri.defauts({**BON, "description": [BON["description"][0], bon]}, GUIDE), [], bon)
+
     def test_nom_de_la_zone(self):
         self.assertEqual(ri.nom_article("Saint-Jean", "St John"), "St John")
         for propose, zone in (("Margarita", "Isla Margarita"), ("Tintamarre", "Île Tintamarre"), ("les Colorados", "Los Colorados"),
@@ -48,6 +56,64 @@ class Controles(unittest.TestCase):
         self.assertNotIn("sources", c)
         self.assertIn("https://fr.wikipedia.org/wiki/Culebra", c["_note"])  # provenance interne, jamais affichée
         self.assertEqual(c["arriver"], [["Entrée", "Le port d’entrée le plus proche est Fajardo."]])  # apostrophe typographique
+
+
+class Verification(unittest.TestCase):
+    """Le rédacteur, puis le vérificateur : une erreur de fait est renvoyée une fois, revérifiée, et bloque la publication."""
+
+    def setUp(self):
+        import tempfile
+        self.dossier = Path(tempfile.mkdtemp())
+        self.sauve = {k: getattr(ri, k) for k in ("zones", "fichier", "dossier", "CACHE", "PAUSE")}
+        self.sauve_d = (ri.donnees.charger, ri.fiche_auto.passages)
+        zone = {"nom": "Culebra", "ext_key": "PR/ile:Culebra"}
+        ri.zones = lambda d, nom=None, refaire=False: [(zone, [])]
+        ri.fichier = lambda d, z: self.dossier / "porto-rico-culebra.json"
+        ri.dossier = lambda d, z, e, p: {"zone": "Culebra", "guide": GUIDE}
+        ri.CACHE, ri.PAUSE = self.dossier / "cache", 0
+        ri.donnees.charger, ri.fiche_auto.passages = (lambda: {}), (lambda: {})
+
+    def tearDown(self):
+        for k, v in self.sauve.items():
+            setattr(ri, k, v)
+        ri.donnees.charger, ri.fiche_auto.passages = self.sauve_d
+
+    def faux_appel(self, verdicts):
+        appels = []
+
+        def appel(texte):
+            appels.append(texte)
+            return dict(BON) if not texte.startswith("Page à vérifier") else {"erreurs": verdicts.pop(0)}
+        return appel, appels
+
+    def test_publie_si_verifie(self):
+        appel, appels = self.faux_appel([[]])
+        self.assertEqual(ri.run(appel=appel), ["Culebra"])
+        self.assertEqual(len(appels), 2)  # rédaction, vérification
+        self.assertIn("Vérifié par un second agent", (self.dossier / "porto-rico-culebra.json").read_text(encoding="utf-8"))
+
+    def test_erreur_corrigee_puis_revérifiée(self):
+        erreur = {"phrase": "La Marine quitte l'île.", "probleme": "date", "correction": "en 1975", "url": "https://x"}
+        appel, appels = self.faux_appel([[erreur], []])
+        self.assertEqual(ri.run(appel=appel), ["Culebra"])
+        self.assertEqual(len(appels), 4)
+        self.assertIn("fait faux", appels[2])  # la correction demandée cite l'erreur
+
+    def test_erreur_persistante_bloque(self):
+        erreur = {"phrase": "", "probleme": "omis", "correction": "Mouillage de nuit interdit dans la réserve.", "url": "https://x"}
+        appel, _ = self.faux_appel([[erreur], [erreur]])
+        self.assertEqual(ri.run(appel=appel), [])
+        self.assertFalse((self.dossier / "porto-rico-culebra.json").exists())
+
+    def test_refaire_ne_touche_qu_aux_textes_de_l_agent(self):
+        f = self.dossier / "porto-rico-culebra.json"
+        f.write_text('{"_note": "Texte du fondateur"}', encoding="utf-8")
+        appel, _ = self.faux_appel([[]])
+        self.assertEqual(ri.run(appel=appel, refaire=True), [])
+        self.assertIn("fondateur", f.read_text(encoding="utf-8"))
+        f.write_text('{"_note": "Rédigé par l\'agent (D059, 2026-11-26, haiku)"}', encoding="utf-8")
+        appel, _ = self.faux_appel([[]])
+        self.assertEqual(ri.run(appel=appel, refaire=True), ["Culebra"])
 
 
 if __name__ == "__main__":

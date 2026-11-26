@@ -1,4 +1,4 @@
-/* Admin Nootic : tracés de Google Earth sans lieu (D026), en orange sur la carte et dans l'onglet « À rattacher ». Chacun se
+/* Admin Portolea : tracés de Google Earth sans lieu (D026), en orange sur la carte et dans l'onglet « À rattacher ». Chacun se
    rattache à un lieu proche, devient un nouveau mouillage (en brouillon) ou est écarté. Chargé après admin.js et tableaux.js. */
 'use strict';
 const traces = () => (E && E.a_rattacher) || [];
@@ -48,7 +48,7 @@ function ligneTrace(t) {
     message.className = 'a-message';
     message.textContent = 'Enregistrement…';
     try {
-      const r = await api('/api/trace', { id: t.id, ...corps });
+      const r = await api('api/trace', { id: t.id, ...corps });
       T = r.tableau;
       tFrais = true;
       charger(r.etat);

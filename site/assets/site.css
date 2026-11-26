@@ -1,4 +1,4 @@
-/* Nootic — site public. Mobile d'abord ; couleurs, tailles et rayons viennent de tokens.css.
+/* Portolea — site public. Mobile d'abord ; couleurs, tailles et rayons viennent de tokens.css.
    Préfixes : n- composants du design system, s- ossature du site, h- page d'accueil. */
 
 :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
@@ -103,8 +103,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .n-scope .s-pied__liens a, .s-pied__liens span { display: inline-flex; align-items: center; min-height: 40px; color: var(--encre); text-decoration: none; }
 .n-scope .s-pied__liens a:hover { text-decoration: underline; }
 .s-pied__liens span { font-weight: 600; }
+.n-scope .s-pied__reseaux { display: flex; gap: var(--espace-1); margin: var(--espace-1) 0 0 -12px; }
+.n-scope .s-pied__reseaux a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--encre-douce); }
+.n-scope .s-pied__reseaux a:hover, .n-scope .s-pied__reseaux a:focus-visible { color: var(--encre); background: var(--trait); }
 .s-pied__bas { display: grid; gap: var(--espace-1); margin-top: var(--espace-5); padding-top: var(--espace-4); border-top: 1px solid var(--trait); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
-
 
 .h-recherche { display: flex; flex: 1; align-items: center; min-width: 0; }
 .h-recherche .h-combo { flex: 1; }
@@ -298,6 +300,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .r-ligne__note { font: 650 17px/22px var(--font-display); white-space: nowrap; }
 .r-ligne__note small { font-size: 13px; font-weight: 500; color: var(--encre-douce); }
 
+.n-scope .h-fiche__nom a { color: inherit; text-decoration: none; }
+.n-scope .h-fiche__nom a:hover { text-decoration: underline; }
+.n-scope .h-fiche__fermer svg.lucide { width: 18px; height: 18px; }
+.n-scope .h-fiche__faits { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: var(--espace-2); }
+.n-scope .h-fiche__faits svg.lucide { width: 16px; height: 16px; color: var(--encre-douce); }
+.n-scope .h-fiche__actions .n-btn { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.n-scope .h-fiche__actions .n-btn svg.lucide { width: 16px; height: 16px; }
 
 .n-scope .h-chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .h-chiffres > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding-inline: var(--espace-3); border-left: 1px solid var(--trait); }
@@ -436,7 +445,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-picto--bon { border-left-color: var(--succes); }
 .l-picto--moyen { border-left-color: var(--alerte); }
 .l-picto--mauvais { border-left-color: var(--danger); }
-/* Nootik score (D029) : groupes en barres, détail des critères en étoiles de mer */
+/* Portolea score (D029) : groupes en barres, détail des critères en étoiles de mer */
 .n-etoiles { --etoile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M9.8 3.1A1.5 1.5 0 0 1 12.8 3.6C12.7 7.6 13.3 8.2 17.3 8.3A1.5 1.5 0 0 1 17.7 11.2C13.9 12.4 13.5 13.1 14.7 17A1.5 1.5 0 0 1 12 18.3C9.7 15 8.9 14.8 5.6 17.2A1.5 1.5 0 0 1 3.5 15C6 11.8 5.8 11 2.6 8.6A1.5 1.5 0 0 1 4 5.9C7.8 7.3 8.6 6.9 9.8 3.1ZM9.2 10.8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM9.7 6.2a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM13.7 9.8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM11.5 14.8a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM6.1 14.2a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM5 8.9a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z'/%3E%3C/svg%3E"); display: inline-block; flex: none; width: 90px; height: 18px; background: var(--trait); -webkit-mask: var(--etoile) 0 0 / 18px 18px repeat-x; mask: var(--etoile) 0 0 / 18px 18px repeat-x; }  /* étoile de mer : bras incurvés, points de la peau en creux */
 .n-etoiles > span { display: block; height: 100%; width: var(--n); background: var(--lagon); }
 .l-crits, .l-crits ul { margin: 0; padding: 0; list-style: none; }
@@ -455,6 +464,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-score__tete--interdit .l-score__libelle { color: var(--danger); font-size: 22px; line-height: 28px; }
 .l-score__libelle { font-weight: 600; font-size: 16px; line-height: 20px; }
 .l-score__confiance { flex-basis: 100%; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
+.l-score__rang { flex-basis: 100%; font: 600 13px/18px var(--font-texte); }  /* D045 : rang dans la zone de référence */
 .l-score__usages { margin: 0; font-size: 14px; line-height: 20px; }
 .l-score__avis { justify-self: start; }
 /* D056 : vigilance toujours visible, détail des critères replié (details) */
@@ -471,6 +481,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-vide, .l-source { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 .l-vide { padding: var(--espace-3) var(--espace-4); border: 1px dashed var(--trait-fort); border-radius: var(--rayon-m); }
 .n-attributs__vide { color: var(--encre-douce); font-weight: 400; font-style: italic; }
+.n-attributs__action { display: flex; width: fit-content; margin-top: 6px; }  /* « Réserver une place » sous le fait Réservation (D061) */
+.n-attributs__avec-action { grid-column: 1 / -1; }  /* au téléphone, la case du bouton prend les deux colonnes */
+@media (min-width: 640px) { .n-attributs__avec-action { grid-column: auto; } }
 .n-rose__secteur--expose { fill: var(--alerte); }
 .n-rose__cle--expose { background: var(--alerte); border-color: var(--alerte); }
 .n-rose__secteur { stroke: var(--trait-fort); stroke-width: 1; stroke-linejoin: round; }  /* D037 : rose des vents marine, une branche par secteur */
@@ -635,6 +648,25 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-principal > .l-titre { order: 0; }  /* D031 : le nom du mouillage en tête, sur téléphone aussi */
 .l-principal > .l-media { order: 0; }  /* D037 : photos et vidéos sous le nom */
 .l-titre .t-h1 { margin: 0; }
+.l-titre__rang { margin: var(--espace-2) 0 0; }
+.n-badge--top { background: var(--surface-creux); text-decoration: none; color: var(--encre); }
+.n-badge--top svg.lucide { color: var(--note); fill: var(--note); }
+.l-voisins__note { font-variant-numeric: tabular-nums; color: var(--encre); }
+/* Liste classée (D045) : hubs, « Les mieux notés » des zones, top 10 de l'accueil */
+.z-classement { list-style: none; margin: 0 0 var(--espace-4); padding: 0; }
+.z-rang { display: flex; align-items: flex-start; gap: var(--espace-3); border-top: 1px solid var(--trait); }
+.z-rang:first-child { border-top: 0; }
+.z-rang__n { flex: 0 0 32px; margin-top: var(--espace-3); font: 600 19px/32px var(--font-display); text-align: center; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.z-rang > .n-lieu { flex: 1; min-width: 0; }
+.z-rang__corps { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.z-rang__corps .n-badge { align-self: flex-start; margin-top: 4px; }
+.z-rang__note { align-self: center; font: 600 22px/28px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.z-rang__note small { font-size: 13px; color: var(--encre-douce); }
+.h-ile__top { font-size: 14px; line-height: 20px; }
+.z-partie .h-iles { margin: 0 0 var(--espace-5); padding: 0; list-style: none; }
+.z-partie .h-iles + .t-h3 { margin-bottom: var(--espace-3); }
+.h-ile__top a { position: relative; z-index: 1; }
+.r-ligne__top { margin-top: 4px; }
 .l-principal > .l-titre + .l-section { margin-top: calc(-1 * var(--espace-4)); }
 .u-masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .l-cote > #videos { order: 6; }
@@ -747,8 +779,26 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-an .z-risque td.z-on { background: var(--alerte); }
 .z-detail { display: flex; flex-direction: column; gap: var(--espace-3); }
 .z-detail li { display: grid; grid-template-columns: 6.5em 1fr; gap: var(--espace-3); }
-/* Pages de zone (D046) : la grille des fiches ; sur téléphone, la carte d'identité ferme la page */
+/* Agenda d'une fiche (D039) : mêmes bandes et même liste que les pages d'île */
+.l-agenda__an { margin-bottom: var(--espace-4); }
+.l-agenda li p { margin-top: var(--espace-1); }
+.l-agenda__genre { display: inline-grid; vertical-align: -3px; margin-right: 6px; color: var(--large); }
+.n-scope .l-agenda__genre svg.lucide { width: 18px; height: 18px; }
+.l-agenda__ou, .l-agenda__dates { font-size: 14px; color: var(--encre-douce); }
+.l-agenda__conseil { display: grid; grid-template-columns: 16px 1fr; gap: var(--espace-2); margin-top: var(--espace-1); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.n-scope .l-agenda__conseil svg.lucide { width: 16px; height: 16px; margin-top: 2px; }
+/* Pages de zone (D046, D054) : la grille des fiches ; la carte d'identité (pavillon, monnaie, langues, faits) ferme la page sur téléphone */
 .l-cote > #identite { order: 7; }
+.z-top { margin: 0; padding: 0; list-style: none; }
+.z-top li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--espace-2); padding: 6px 0; border-top: 1px solid var(--trait); }
+.z-top__n { font: 600 14px/20px var(--font-texte); text-align: center; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.z-top a { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; }
+.n-scope .z-top a svg.lucide { flex: none; width: 16px; height: 16px; color: var(--encre-douce); }
+.z-top__nom { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.z-top__ile { font-weight: 400; color: var(--encre-douce); }
+.z-top__ile::before { content: " – "; }
+.z-top__note { font: 600 16px/20px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.z-top__note small { font-size: 12px; font-weight: 400; color: var(--encre-douce); }
 
 /* ---------- Publicité : place réservée, mention visible ---------- */
 .s-pub { display: flex; flex-direction: column; align-items: center; gap: var(--espace-1); }
@@ -802,8 +852,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .n-scope .l-cote .t-h2 { font-size: 19px; line-height: 26px; }
   .l-sommaire { top: calc(64px + env(safe-area-inset-top, 0px)); }
   .l-section, .l-bref { scroll-margin-top: 128px; }
-  .l-cote > #identite { order: 1; }  /* page de zone (D046) : sous « En bref », avant les photos */
+  .l-cote > #palmares, .l-cote > #identite { order: 1; }  /* page de zone (D046) : sous « En bref », avant les photos */
   .l-principal .h-regions { grid-template-columns: minmax(0, 1fr); }  /* les escales d'une zone, sur la largeur de la colonne */
+  .l-principal .h-iles { grid-template-columns: repeat(2, minmax(0, 1fr)); }  /* cartes d'îles d'un groupement (D053), colonne aux deux tiers */
   .l-operateurs { grid-template-columns: 1fr 1fr; align-items: start; }
   .h-guide { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-7) var(--espace-8); max-width: none; align-items: start; }
   .h-q--large { grid-column: 1 / -1; }
@@ -814,6 +865,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   html { scroll-behavior: auto; }
   .s-faq summary svg.lucide { transition: none; }
 }
+
+/* Qui sommes-nous, contact (D039) */
+.i-texte { display: flex; flex-direction: column; gap: var(--espace-3); max-width: var(--mesure); }
+.i-texte .t-h2 { margin-top: var(--espace-4); }
+.i-texte .t-h2:first-child { margin-top: 0; }
 /* Qui sommes-nous : modules sur toute la largeur de page ; la prose garde sa mesure */
 .i-page .s-section__tete { max-width: none; }
 .i-page .s-section__tete > .t-h1, .i-page .s-section__tete > .s-section__chapo { max-width: var(--mesure); }
@@ -853,8 +909,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .i-fondateur__colonnes > p { margin: 0 0 var(--espace-3); }
   .i-colonnes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-5); }
   .i-cartes--trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .i-cartes--quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .i-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-6); }
 }
+.i-form { display: flex; flex-direction: column; gap: var(--espace-4); max-width: 560px; }
+.n-scope .i-form__message { min-height: 160px; padding-block: 10px; resize: vertical; }
+.i-facultatif { font-weight: 400; color: var(--encre-douce); }
+.i-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.n-scope .i-retour { display: none; gap: 8px; align-items: flex-start; max-width: 560px; margin-bottom: var(--espace-4); padding: 12px 14px; border-radius: var(--rayon-m); background: var(--surface-creux); }
+.i-retour:target { display: flex; }
+.i-retour svg.lucide { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.i-retour--ok svg.lucide { color: var(--large); }
+.i-retour--erreur { color: var(--danger); }
 
 /* ---------- Carte des Antilles (/fr/carte/, D060 lot B) : barre fine, carte sur toute la hauteur, annuaire dessous ---------- */
 .m-page { display: flex; flex-direction: column; }

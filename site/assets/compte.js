@@ -353,7 +353,7 @@
   }
 
   /* ---- Mon entreprise (D048, docs/COMPTE-ENTREPRISE.md) ---- */
-  var entreprise = null, monRole = null, logoEnAttente = null, retirerLogo = false;
+  var entreprise = null, monRole = null, logoEnAttente = null, retirerLogo = false, logoPropose = null;
   var CLE_INVITATION = 'portolea.invitation', CHAMPS_MARQUE = ['nom', 'site_web', 'telephone', 'email_contact', 'ville', 'texte_accueil'];
   function rpc(nom, corps) { return api('/rest/v1/rpc/' + nom, { method: 'POST', corps: corps || {} }); }
   function sel(s) { return racine.querySelector(s); }
@@ -448,7 +448,6 @@
     if (proprio) remplirMarque();
     chargerEquipe();
     chargerFlotte();
-    chargerTrouve();
     chargerBases();
   }
 
@@ -457,7 +456,15 @@
     CHAMPS_MARQUE.forEach(function (k) { f[k].value = entreprise[k] || ''; });
     f.couleur_principale.value = entreprise.couleur_principale || '#0b4f6c';
     f.couleur_accent.value = entreprise.couleur_accent || '#c2410c';
-    f.logo.value = ''; logoEnAttente = null; retirerLogo = false;
+    f.logo.value = ''; logoEnAttente = null; retirerLogo = false; logoPropose = null;
+    // Logo et couleurs relevés sur le site (D055) : ils préremplissent ce formulaire ; « Enregistrer la marque » les garde.
+    var p = entreprise.marque_proposee;
+    racine.querySelectorAll('[data-marque-proposee]').forEach(function (el) { el.hidden = !p; });
+    if (p) {
+      if (lisible(p.couleur_principale)) f.couleur_principale.value = lisible(p.couleur_principale);
+      if (lisible(p.couleur_accent)) f.couleur_accent.value = lisible(p.couleur_accent);
+      if (/^[0-9a-f-]{36}\/logo-[0-9]{1,15}\.(png|webp)$/.test(p.logo_chemin || '')) logoPropose = p.logo_chemin;
+    }
     apercuMarque();
   }
   function apercuMarque() {
@@ -468,7 +475,7 @@
     sel('[data-contraste]').textContent = p !== f.couleur_principale.value.toLowerCase() || a !== f.couleur_accent.value.toLowerCase()
       ? 'Couleur trop claire pour un texte blanc : elle sera assombrie (' + p + ', ' + a + ') pour rester lisible.'
       : 'Contraste vérifié : les textes restent lisibles sur vos couleurs.';
-    var u = logoEnAttente ? URL.createObjectURL(logoEnAttente) : retirerLogo ? null : urlLogo(entreprise.logo_chemin);
+    var u = logoEnAttente ? URL.createObjectURL(logoEnAttente) : retirerLogo ? null : urlLogo(logoPropose || entreprise.logo_chemin);
     img.hidden = !u;
     if (u) img.src = u;
     sel('[data-retirer-logo]').hidden = !u;
@@ -504,7 +511,9 @@
     if (corps.site_web && !/^https?:\/\//i.test(corps.site_web)) corps.site_web = 'https://' + corps.site_web;
     corps.couleur_principale = lisible(f.couleur_principale.value);
     corps.couleur_accent = lisible(f.couleur_accent.value);
-    var ancien = entreprise.logo_chemin, avant = entreprise.verifiee_le, envoi = Promise.resolve(retirerLogo ? null : ancien);
+    var ancien = entreprise.logo_chemin, avant = entreprise.verifiee_le, envoi = Promise.resolve(retirerLogo ? null : logoPropose || ancien);
+    var propose = entreprise.marque_proposee;
+    if (propose) corps.marque_proposee = null;
     if (logoEnAttente) {
       var chemin = entreprise.id + '/logo-' + Date.now() + (logoEnAttente.type === 'image/png' ? '.png' : '.webp');
       envoi = stockage(chemin, { method: 'POST', corps: logoEnAttente }).then(function (r) {
@@ -516,7 +525,9 @@
       corps.logo_chemin = logo;
       return api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' });
     }).then(function (rows) {
-      if (ancien && ancien !== corps.logo_chemin) stockage(ancien, { method: 'DELETE' }).catch(function () {});
+      [ancien, propose && propose.logo_chemin].forEach(function (c) {   // logos qui ne servent plus : l'ancien, la proposition non retenue
+        if (c && c !== corps.logo_chemin) stockage(c, { method: 'DELETE' }).catch(function () {});
+      });
       var siteChange = entreprise.site_web !== rows[0].site_web;
       entreprise = rows[0];
       erreur('', f);
@@ -673,36 +684,12 @@
         function (e) { erreur(e.message, sel('[data-flotte]')); });
   }
 
-  /* ---- Trouvé sur votre site (D055) : logo et couleurs proposés, bases parmi les ports de Portolea ---- */
-  function chargerTrouve() {
-    var p = entreprise.marque_proposee, zone = sel('[data-trouve]');
-    zone.hidden = !p || monRole !== 'proprietaire';
-    if (zone.hidden) return;
-    var apercu = sel('[data-trouve-apercu]'), img = sel('[data-trouve-logo]'), accent = sel('[data-trouve-accent]');
-    apercu.style.setProperty('--marque', lisible(p.couleur_principale) || '');
-    texte('[data-trouve-nom]', entreprise.nom);
-    img.hidden = !p.logo_chemin;
-    if (p.logo_chemin) img.src = urlLogo(p.logo_chemin);
-    accent.hidden = !lisible(p.couleur_accent);
-    if (!accent.hidden) { accent.style.background = lisible(p.couleur_accent); accent.style.color = '#fff'; }
-  }
-  function reprendreMarque() {
-    var p = entreprise.marque_proposee, ancien = entreprise.logo_chemin, corps = { marque_proposee: null };
-    if (/^[0-9a-f-]{36}\/logo-[0-9]{1,15}\.(png|webp)$/.test(p.logo_chemin || '')) corps.logo_chemin = p.logo_chemin;
-    if (lisible(p.couleur_principale)) corps.couleur_principale = lisible(p.couleur_principale);
-    if (lisible(p.couleur_accent)) corps.couleur_accent = lisible(p.couleur_accent);
-    api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' }).then(function (rows) {
-      if (ancien && corps.logo_chemin && ancien !== corps.logo_chemin) stockage(ancien, { method: 'DELETE' }).catch(function () {});
-      entreprise = rows[0];
-      afficherEntreprise();
-      dire('Logo et couleurs repris. Ils s’afficheront sur vos itinéraires une fois votre adresse vérifiée.');
-    }, function (e) { dire(e.message); });
-  }
+  /* ---- Bases (D055) : ports trouvés sur le site parmi ceux de Portolea ; logo et couleurs proposés : voir remplirMarque ---- */
   function ignorerMarque() {
     var p = entreprise.marque_proposee;
     if (p.logo_chemin && p.logo_chemin !== entreprise.logo_chemin) stockage(p.logo_chemin, { method: 'DELETE' }).catch(function () {});
     api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: { marque_proposee: null }, prefer: 'return=representation' })
-      .then(function (rows) { entreprise = rows[0]; chargerTrouve(); }, function (e) { dire(e.message); });
+      .then(function (rows) { entreprise = rows[0]; remplirMarque(); }, function (e) { dire(e.message); });
   }
   function chargerBases() {
     var zone = sel('[data-bases]'), proprio = monRole === 'proprietaire';
@@ -913,7 +900,6 @@
       else if (e.target.closest('[data-inviter]')) inviter();
       else if (e.target.closest('[data-relancer-analyse]')) relancerAnalyse(false);
       else if (e.target.closest('[data-valider-flotte]')) validerFlotte();
-      else if (e.target.closest('[data-reprendre-marque]')) reprendreMarque();
       else if (e.target.closest('[data-ignorer-marque]')) ignorerMarque();
       else if (e.target.closest('[data-valider-bases]')) validerBases();
       else if (e.target.closest('[data-copier-invitation]')) copier(sel('[data-invitation-lien]').value);

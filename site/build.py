@@ -8,8 +8,8 @@ Usage : python3 site/build.py
   dist/apercu/<page>-artifact.html         la même, sans doctype ni <head> ni <body>, pour la publier en artifact
   dist/assets/photos/, dist/assets/carte/  photos des fiches (etl/photos.py), fonds de carte et polices, copiés tels quels
 
-Pages : l'accueil (page_accueil.py), une fiche par fichier de site/contenu/lieux/ (page_lieu.py) et une fiche
-automatique pour chaque autre escale placée (fiche_auto.py). Aperçus : l'accueil, les fiches rédigées et ECHANTILLONS.
+Pages : l'accueil (page_accueil.py), une fiche par fichier de site/contenu/lieux/ (page_lieu.py), une fiche
+automatique pour chaque autre escale placée (fiche_auto.py), les pages du compte (page_compte.py, D038). Aperçus : l'accueil, les fiches rédigées et ECHANTILLONS.
 Les fichiers de site/pages/ sont des modèles avec des champs {{…}} : ils ne s'affichent pas seuls.
 
 Les pages sont du HTML, du CSS et du JavaScript sans dépendance ; ce script ne fait que les assembler
@@ -31,9 +31,16 @@ sys.path.insert(0, str(ICI))
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
+import page_compte  # noqa: E402
+import panneau_avis  # noqa: E402
+import page_proposer  # noqa: E402
+import page_itineraire  # noqa: E402  (D040 : générateur d'itinéraire)
 import page_carte  # noqa: E402  (D060 lot B : carte des Antilles)
+import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
+import classement  # noqa: E402
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
+import evenements  # noqa: E402
 import i18n  # noqa: E402  (D043 : versions dans les autres langues)
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, questions_reponses, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
@@ -41,7 +48,8 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
-SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js"]
+SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js", "compte.js", "avis.js", "proposer.js",
+           "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage
 SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
 RECHERCHE_ENTETE = (
@@ -59,8 +67,11 @@ COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/ca
           (ICI / "contenu/illustrations", "assets/illustrations", "*.webp"),  # D060 : héros de l'accueil (etl/illustrations.py)
           (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
           (ICI / "assets/marque", "assets/marque", "*"),  # D050 : symbole, favicon, icône iOS
-          (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
-          (RACINE / "data/frequentation", "frequentation", "*.json")]  # relevés AIS de etl/frequentation_ais.py (NOOTIC_FREQUENTATION)
+          (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (PORTOLEA_METEO : servies ailleurs)
+          (RACINE / "data/frequentation", "frequentation", "*.json")]  # relevés AIS de etl/frequentation_ais.py (PORTOLEA_FREQUENTATION)
+
+
+SYMBOLE = "assets/marque/portolea-symbole.svg"  # logo de l'en-tête et du pied (D050), intégré aux aperçus
 
 # Fiches automatiques dont on produit aussi l'aperçu (fond de carte intégré) : une par grande zone.
 ECHANTILLONS = ["guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg",
@@ -75,7 +86,9 @@ def fiches():
 
 def robots():
     return "\n".join(["User-agent: *", "Allow: /", "Disallow: /apercu/", "Disallow: /go/",
-                      f"Disallow: /{donnees.LANGUE}/compte/", f"Disallow: /{donnees.LANGUE}/recherche/", "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
+                      f"Disallow: /{donnees.LANGUE}/compte/", f"Disallow: /{donnees.LANGUE}/recherche/", f"Disallow: /{donnees.LANGUE}/proposer-un-lieu/",
+                      *(f"Disallow: /{lg}/i/" for lg in i18n.LANGUES),
+                      "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
 
 
 def plan_du_site(urls):
@@ -86,7 +99,7 @@ def plan_du_site(urls):
 
 def resume_pour_ia(d, t, pages_lieux):
     """llms.txt : présentation du site, de ses destinations et de ses fiches, en Markdown, pour les assistants d'IA."""
-    o = ["# Nootic", "",
+    o = ["# Portolea", "",
          f"> Guide nautique collaboratif des Antilles, de Miami au Venezuela : mouillages, ports et marinas. Pour chaque "
          f"lieu, le fond, l’abri, les règles et les services à terre. {t['lieux']} lieux dans {t['pays']} pays et "
          f"territoires, données vérifiées le {donnees.DATE_DONNEES}.", "",
@@ -113,15 +126,15 @@ def page_introuvable():
         '<p class="t-lead s-section__chapo">Cette page est en préparation. Cherchez une escale depuis l’accueil, '
         f'ou parcourez <a href="/{donnees.LANGUE}/{donnees.BASSIN}/">toutes les destinations</a>.</p>', '</header>',
         f'<p><a class="n-btn n-btn--primaire" href="/{donnees.LANGUE}/">Chercher une escale</a></p>', '</section>', '</div>'])
-    return {"nom": "404", "chemin": "404.html", "url": f"{SITE_URL}/404", "titre": "Page introuvable | Nootic",
-            "description": "Cette page n’existe pas encore sur Nootic.", "json_ld": json_ld(noeuds_site()),
+    return {"nom": "404", "chemin": "404.html", "url": f"{SITE_URL}/404", "titre": "Page introuvable | Portolea",
+            "description": "Cette page n’existe pas encore sur Portolea.", "json_ld": json_ld(noeuds_site()),
             "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"], "index": False}
 
 
 def page_recherche():
     """Résultats d'une recherche (?q=…), remplis par recherche.js : filtres par type, lieux proches d'une position.
     Hors plan du site et des moteurs (robots.txt) ; l'en-tête n'a pas son propre champ sur cette page."""
-    filtres = (("", "Tout"), ("zone", "Îles et pays"), ("mouillage", "Mouillages"), ("port", "Ports"))
+    filtres = (("", "Tout"), ("zone", "Îles et pays"), ("mouillage", "Mouillages"), ("top", "Top mouillages"), ("port", "Ports"))
     contenu = "\n".join([
         '<div class="s-contenu">', '<section class="s-section r-page" data-resultats>',
         '<h1 class="t-h1">Recherche</h1>',
@@ -141,7 +154,7 @@ def page_recherche():
         + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES_RECHERCHE) + "</svg>",
         "</section>", "</div>"])
     return {"nom": "recherche", "chemin": f"{donnees.LANGUE}/recherche/index.html", "url": f"{SITE_URL}/{donnees.LANGUE}/recherche/",
-            "titre": "Recherche | Nootic", "description": "Chercher un mouillage, un port ou une île des Antilles sur Nootic.",
+            "titre": "Recherche | Portolea", "description": "Chercher un mouillage, un port ou une île des Antilles sur Portolea.",
             "json_ld": json_ld(noeuds_site()), "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"],
             "index": False}
 
@@ -173,9 +186,25 @@ def questions(titre):
     return graphe
 
 
+def chiffres_du_site(d, a_construire, photos, videos):
+    """Qui sommes-nous : fiches publiées, pays et territoires couverts, photos et vidéos qu'elles affichent."""
+    cles = {json.loads((ICI / "contenu/lieux" / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] if fiche is None else fiche["lieu"]
+            for nom, fiche, _ in a_construire}
+    pays = {l["zone_key"].split("/")[0] for l in d["lieux"] if l["ext_key"] in cles}
+    return {"n_fiches": str(len(a_construire)), "n_pays": str(len(pays)),
+            "n_photos": str(sum(len(photos.get(c, [])) for c in cles)), "n_videos": str(sum(len(videos.get(c, [])) for c in cles))}
+
+
+def modeles_bateaux():
+    """Catalogue des modèles de location (D055) pour l'espace membre : nom, alias, type et dimensions du chantier."""
+    cles = ("cle", "nom", "alias", "type", "longueur_m", "largeur_m", "tirant_m")
+    modeles = json.loads((ICI / "contenu/modeles-bateaux.json").read_text(encoding="utf-8"))
+    return json.dumps([{k: m[k] for k in cles if m.get(k) is not None} for m in modeles], ensure_ascii=False, separators=(",", ":"))
+
+
 def hebergeur():
     """Fichiers lus par Cloudflare Pages : la racine mène à l'accueil ; tant que le domaine n'est pas choisi,
-    le site en ligne reste hors des moteurs de recherche (ses adresses canoniques pointent vers nootic.example)."""
+    le site en ligne reste hors des moteurs de recherche (ses adresses canoniques pointent vers portolea.example)."""
     fichiers = {"_redirects": f"/ /{donnees.LANGUE}/ 302\n"}
     if SITE_URL.endswith(".example"):
         fichiers["_headers"] = "/*\n  X-Robots-Tag: noindex\n"
@@ -214,24 +243,43 @@ def assembler():
     gabarit = (ICI / "pages/gabarit.html").read_text(encoding="utf-8")
     corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
     d = donnees.charger()
-    pages_lieux = [page_lieu.construire(d, nom) for nom in fiches()]
+    a_construire = [(nom, None, True) for nom in fiches()]  # (nom de fiche, fiche automatique ou None, aperçu)
     redigees = {json.loads((ICI / "contenu/lieux" / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] for nom in fiches()}
     photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
     for lieu in fiche_auto.escales(d, redigees):
         nom = fiche_auto.nom_fiche(d, lieu)
         proches = [(v, page_lieu.distance(lieu, v)) for v in page_lieu.voisins(d, lieu)]
         fiche = fiche_auto.construire(d, lieu, proches, photos.get(lieu["ext_key"], []), videos.get(lieu["ext_key"], []))
-        pages_lieux.append(page_lieu.construire(d, nom, fiche, apercu=nom in ECHANTILLONS))
+        a_construire.append((nom, fiche, nom in ECHANTILLONS))
+    # Classement des mouillages (D045) : tous les scores d'abord, chaque fiche connaît ensuite son rang et la note de ses voisins
+    scores = dict(page_lieu.score_du_lieu(d, nom, fiche) for nom, fiche, _ in a_construire)
+    rangs = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "mouillage"})
+    rangs["ports"] = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "port"}, "port")  # D052 : « Top port » à part
+    rangs["notes"].update(rangs["ports"]["notes"])  # la note d'un port voisin, sur la carte et dans la liste
+    pages_lieux = [page_lieu.construire(d, nom, fiche, apercu=apercu, classement_=rangs) for nom, fiche, apercu in a_construire]
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
-    pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux})
-    pages = [page_accueil.construire(d, exemple)] + pages_lieux + pages_zones
+    pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux}, rangs)
+    pages = [page_accueil.construire(d, exemple, rangs)] + pages_lieux + pages_zones
 
     styles = feuille()
     scripts = {nom: (ICI / "assets" / nom).read_text(encoding="utf-8") for nom in SCRIPTS}
     index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux + pages_zones}, page_zone.zones_carte(d),
                                                {p["relatif"]: p["recherche"] for p in pages_lieux}),
                        ensure_ascii=False, separators=(",", ":"))
-    fichiers = {"assets/site.css": styles, "assets/recherche.json": index,
+    # Calendrier des événements (D039) : le générateur d'itinéraire le lit au premier calcul
+    agenda = json.dumps(evenements.publics(evenements.lire(), d["chemins_lieux"]), ensure_ascii=False, separators=(",", ":"))
+    itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(d, a_construire, rangs)
+    fichiers = {"assets/site.css": styles, "assets/recherche.json": index, "assets/evenements.json": agenda,
+                "assets/compte.css": (ICI / "assets/compte.css").read_text(encoding="utf-8"),  # pages du compte seulement (D038)
+                "assets/avis.css": (ICI / "assets/avis.css").read_text(encoding="utf-8"),  # panneau d'avis des fiches (D042)
+                "assets/avis.json": json.dumps(panneau_avis.donnees(), ensure_ascii=False, separators=(",", ":")),  # son niveau 2
+                # Générateur d'itinéraire (D040) : sa feuille, les données du moteur et le contenu des étapes, lus par sa seule page
+                "assets/itineraire.css": (ICI / "assets/itineraire.css").read_text(encoding="utf-8"),
+                "assets/partage.css": (ICI / "assets/partage.css").read_text(encoding="utf-8"),  # D048 : itinéraire partagé
+                "assets/modeles-bateaux.json": modeles_bateaux(),  # D055 : catalogue lu par « Ma flotte »
+                "assets/itineraire.json": json.dumps(itineraire_moteur, ensure_ascii=False, separators=(",", ":")),
+                "assets/itineraire-fiches.json": json.dumps(itineraire_fiches, ensure_ascii=False, separators=(",", ":")),
+                "assets/itineraire-cotes.json": (ICI / "contenu/cotes.json").read_text(encoding="utf-8"),  # côtes des planches (etl/portes_passage.py --cotes)
                 "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))}  # D060 lot B : zones de la carte des Antilles
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
     # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui
@@ -239,6 +287,8 @@ def assembler():
     version = hashlib.sha256("".join(fichiers[f] for f in sorted(fichiers)).encode("utf-8")).hexdigest()[:8]
     gabarit = gabarit.replace('href="/assets/site.css"', f'href="/assets/site.css?v={version}"')
     gabarit = gabarit.replace('data-index="/assets/recherche.json"', f'data-index="/assets/recherche.json?v={version}"')
+    gabarit = gabarit.replace('data-evenements="/assets/evenements.json"', f'data-evenements="/assets/evenements.json?v={version}"')
+    page_compte.VERSION = version  # sa feuille est liée depuis le contenu, avec la même version
 
     tete = [f"<style>\n{polices_integrees(styles)}</style>"]
     apercus = {page["relatif"]: f"{page['nom']}.html" for page in pages if page.get("contenu_apercu", True) is not None}
@@ -247,9 +297,11 @@ def assembler():
         return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{apercus.get(m.group(1), m.group(1))}"', texte)
 
     recherche = page_recherche()
-    carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
-    cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
-    fixes = [  # D060 : le guide et les questions quittent l'accueil ; avertissement et crédits, exigés par CLAUDE.md §6 et §8
+    fixes = [page_fixe("qui-sommes-nous", "Qui sommes-nous", "Portolea, le guide nautique que les équipages écrivent ensemble : "
+                       "pourquoi le site existe, qui l’a créé, ce qu’il promet et comment il se finance.", chiffres_du_site(d, a_construire, photos, videos)),
+             page_fixe("contact", "Contact", "Écrire à Portolea : une question, une erreur sur une fiche, un lieu à ajouter "
+                       "ou une proposition de partenariat.")]
+    fixes += [  # D060 : le guide et les questions quittent l'accueil ; avertissement et crédits, exigés par CLAUDE.md §6 et §8
         page_fixe("preparer-sa-croisiere", "Préparer sa croisière aux Antilles",
                   "Saison des alizés et des cyclones, clearance pays par pays, bouées et redevances, monnaies : ce qu’un équipage "
                   "vérifie avant une croisière aux Antilles.", graphe=questions("Préparer sa croisière aux Antilles")),
@@ -264,7 +316,21 @@ def assembler():
                   "licence libre et carnets de bord du fondateur.",
                   {"date_donnees": donnees.DATE_DONNEES, "illustrations": page_accueil.mention_illustrations()},
                   graphe=lambda c, u: [ariane("Crédits, sources et licences", u)])]
-    for page in pages + carte + fixes + [page_introuvable(), recherche]:
+    fixes += [  # D061 : pages légales liées par l'inscription et le pied ; la version affichée est celle que le membre accepte
+        page_fixe("conditions", "Conditions d’utilisation",
+                  "Les règles de Portolea : compte, avis et photos des membres, licence accordée sur les contributions, modération, "
+                  "signalement, comptes entreprise et sécurité de navigation.", {"version_cgu": page_compte.CGU_VERSION},
+                  graphe=lambda c, u: [ariane("Conditions d’utilisation", u)]),
+        page_fixe("confidentialite", "Politique de confidentialité",
+                  "Ce que Portolea garde de vous, pourquoi, chez quels prestataires, combien de temps, et comment exporter ou "
+                  "supprimer vos données.", {"version_cgu": page_compte.CGU_VERSION},
+                  graphe=lambda c, u: [ariane("Politique de confidentialité", u)]),
+        page_fixe("mentions-legales", "Mentions légales", "Éditeur, directeur de la publication et hébergeur du site Portolea.",
+                  graphe=lambda c, u: [ariane("Mentions légales", u)])]
+    itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
+    carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
+    cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
+    for page in pages + fixes + carte + itineraire + [page_introuvable(), recherche] + page_compte.construire() + page_proposer.construire() + page_partage.construire():  # compte, proposer : hors plan du site
         # D031 : recherche.js partout, et un champ de recherche dans l'en-tête (D060 : sur l'accueil aussi, montré par accueil.js
         # quand le héros est passé ; la page de résultats a le sien)
         page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
@@ -275,13 +341,16 @@ def assembler():
             "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
-        fichiers[page["chemin"]] = rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"')
+        fichiers[page["chemin"]] = (rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('href="/assets/avis.css"', f'href="/assets/avis.css?v={version}"')
+                                   .replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"'))
         if page.get("contenu_apercu", True) is None:
             continue
         # Aperçus : la page avec ses styles, ses données et ses scripts, sans dépendre d'aucun autre fichier.
-        corps_apercu = [vers_apercus(remplir(corps, {**valeurs, "contenu": page["contenu_apercu"], "attribut_apercu": " data-apercu"}))]
+        corps_apercu = [vers_apercus(remplir(corps, {**valeurs, "contenu": page["contenu_apercu"], "attribut_apercu": " data-apercu"}))
+                        .replace('<link rel="stylesheet" href="/assets/avis.css">', f'<style>{fichiers["assets/avis.css"]}</style>')
+                        .replace(f'src="/{SYMBOLE}"', f'src="data:image/svg+xml;base64,{base64.b64encode((ICI / SYMBOLE).read_bytes()).decode("ascii")}"')]
         if page["index"]:
-            corps_apercu.append(f"<script>window.NOOTIC_INDEX = {index};</script>")
+            corps_apercu.append(f"<script>window.PORTOLEA_INDEX = {index};\nwindow.PORTOLEA_EVENEMENTS = {agenda};</script>")
         corps_apercu += [f"<script>\n{scripts[nom]}</script>" for nom in page["scripts"]]
         fichiers[f"apercu/{page['nom']}.html"] = "\n".join([
             "<!doctype html>", '<html lang="fr">', "<head>", '<meta charset="utf-8">',
@@ -295,9 +364,12 @@ def assembler():
 
     fichiers.update(hebergeur())
     fichiers["robots.txt"] = robots()
-    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + carte + fixes])
+    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + fixes + carte + itineraire])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
+    redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
+    fichiers["_redirects"] = redirections + fichiers["_redirects"]
+    fichiers["_headers"] = entetes + fichiers.get("_headers", "")
     return fichiers
 
 

@@ -1,0 +1,43 @@
+<div class="s-contenu">
+<section class="s-section i-page">
+  <header class="s-section__tete">
+    <p class="t-etiquette">Contact</p>
+    <h1 class="t-h1">Écrire à Portolea</h1>
+    <p class="t-lead s-section__chapo">Une question, une erreur sur une fiche, un lieu à ajouter, une proposition de partenariat&nbsp;: chaque message est lu.</p>
+  </header>
+  <!-- Retour de functions/api/contact.js : la redirection vers #envoye ou #erreur affiche l'un de ces messages (:target). -->
+  <p class="i-retour i-retour--ok" id="envoye" role="status">{{icone:check}}Merci, votre message est bien arrivé. La réponse partira vers l’adresse indiquée.</p>
+  <p class="i-retour i-retour--erreur" id="erreur" role="alert">{{icone:triangle-alert}}Le message n’est pas parti. Vérifiez votre adresse et votre message, puis réessayez.</p>
+  <form class="i-form" action="/api/contact" method="post">
+    <div class="n-champ">
+      <label class="n-champ__label" for="contact-nom">Nom ou pseudo <span class="i-facultatif">(facultatif)</span></label>
+      <input class="n-champ__saisie" id="contact-nom" name="nom" maxlength="80" autocomplete="name">
+    </div>
+    <div class="n-champ">
+      <label class="n-champ__label" for="contact-email">Adresse e-mail</label>
+      <input class="n-champ__saisie" id="contact-email" name="email" type="email" maxlength="120" autocomplete="email" required>
+    </div>
+    <div class="n-champ">
+      <label class="n-champ__label" for="contact-sujet">Sujet</label>
+      <select class="n-champ__saisie" id="contact-sujet" name="sujet">
+        <option value="question">Une question</option>
+        <option value="fiche">Corriger ou ajouter un lieu</option>
+        <option value="partenariat">Publicité ou partenariat</option>
+        <option value="presse">Presse</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+    <div class="n-champ">
+      <label class="n-champ__label" for="contact-message">Message</label>
+      <textarea class="n-champ__saisie i-form__message" id="contact-message" name="message" rows="7" minlength="10" maxlength="4000" required></textarea>
+    </div>
+    <!-- Champ piège : invisible, un robot le remplit, la fonction ignore alors le message. -->
+    <div class="i-piege" aria-hidden="true">
+      <label for="contact-site">Ne pas remplir</label>
+      <input id="contact-site" name="site" tabindex="-1" autocomplete="off">
+    </div>
+    <p class="n-champ__aide">Votre adresse sert uniquement à vous répondre. Les messages sont effacés au bout d’un an. Voir la page <a href="/fr/confidentialite/">Confidentialité</a>.</p>
+    <p><button class="n-btn n-btn--primaire" type="submit">Envoyer</button></p>
+  </form>
+</section>
+</div>

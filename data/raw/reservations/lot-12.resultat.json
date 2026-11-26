@@ -1,0 +1,192 @@
+[
+ {
+  "lieu": "caraibes-gps/2.10/George Town Harbour",
+  "nom": "George Town Harbour",
+  "zone": "Îles Caïmans · Grand Cayman",
+  "nature": "plaisance_public",
+  "site": "https://www.caymanport.com",
+  "reservation": "",
+  "via": "",
+  "note": "port de croisière et de commerce ; aucune réservation de place pour yachts"
+ },
+ {
+  "lieu": "osm/n776041203",
+  "nom": "Governors Creek",
+  "zone": "Îles Caïmans · Grand Cayman",
+  "nature": "marina",
+  "site": "https://www.ciyachtclub.ky",
+  "reservation": "https://www.ciyachtclub.ky/reservation",
+  "via": "site",
+  "note": "marina du Cayman Islands Yacht Club (Governors Creek) ; formulaire de demande de place en ligne"
+ },
+ {
+  "lieu": "osm/n775748060",
+  "nom": "Morgans Harbour Marina",
+  "zone": "Îles Caïmans · Grand Cayman",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "ensemble résidentiel nautique ; aucun site propre trouvé"
+ },
+ {
+  "lieu": "osm/n776042247",
+  "nom": "Salt Creek",
+  "zone": "Îles Caïmans · Grand Cayman",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "crique sans exploitant identifié ; aucun site trouvé"
+ },
+ {
+  "lieu": "osm/w62186626",
+  "nom": "Spanish Bay Reef",
+  "zone": "Îles Caïmans · Grand Cayman",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "site de plongée sur récif, pas une marina ; aucun site trouvé"
+ },
+ {
+  "lieu": "caraibes-gps/2.10/Spotts Port Terminal",
+  "nom": "Spotts Port Terminal",
+  "zone": "Îles Caïmans · Grand Cayman",
+  "nature": "plaisance_public",
+  "site": "https://www.caymanport.com",
+  "reservation": "",
+  "via": "",
+  "note": "terminal de croisière de secours (Port Authority) ; pas de réservation de place"
+ },
+ {
+  "lieu": "caraibes-gps/2.45/Green Cay Marina",
+  "nom": "Green Cay Marina",
+  "zone": "Îles Vierges américaines · St Croix",
+  "nature": "marina",
+  "site": "https://tamarindreef.com/marina.cfm",
+  "reservation": "",
+  "via": "",
+  "note": "page marina sans formulaire ; réservation par téléphone ou e-mail seulement"
+ },
+ {
+  "lieu": "osm/w985663079",
+  "nom": "Salt River Marina",
+  "zone": "Îles Vierges américaines · St Croix",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "domaine saltrivermarina.com redirigé vers Facebook ; aucun site propre"
+ },
+ {
+  "lieu": "caraibes-gps/2.40/American Yacht Harbor",
+  "nom": "American Yacht Harbor",
+  "zone": "Îles Vierges américaines · St Thomas",
+  "nature": "marina",
+  "site": "https://www.igymarinas.com",
+  "reservation": "https://www.igymarinas.com/reserve-a-slip/?marina_id=1089",
+  "via": "site",
+  "note": "formulaire IGY Marinas « Reserve a Slip » avec arrivée, départ, dimensions du bateau"
+ },
+ {
+  "lieu": "caraibes-gps/2.39/Crown Bay Marina",
+  "nom": "Crown Bay Marina",
+  "zone": "Îles Vierges américaines · St Thomas",
+  "nature": "marina",
+  "site": "https://crownbay.com",
+  "reservation": "https://crownbay.com/reservations/",
+  "via": "site",
+  "note": "page Reservations du site avec formulaire de demande en ligne"
+ },
+ {
+  "lieu": "caraibes-gps/2.39/Yacht Haven Grande (St Thomas)",
+  "nom": "Yacht Haven Grande (St Thomas)",
+  "zone": "Îles Vierges américaines · St Thomas",
+  "nature": "marina",
+  "site": "https://www.igymarinas.com/marinas/marina-yacht-haven-grande/",
+  "reservation": "https://www.igymarinas.com/reserve-a-slip/?marina_id=1091",
+  "via": "site",
+  "note": "formulaire IGY Marinas « Reserve a Slip » (mégayachts), dates et dimensions du bateau"
+ },
+ {
+  "lieu": "osm/n4013157848",
+  "nom": "James Young Marina",
+  "zone": "Îles Vierges britanniques · Beef Island",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "marina d'East End ; contact par e-mail ou téléphone seulement ; aucun site actif trouvé"
+ },
+ {
+  "lieu": "caraibes-gps/2.48/Great Harbour (Jost Van Dyke)",
+  "nom": "Great Harbour (Jost Van Dyke)",
+  "zone": "Îles Vierges britanniques · Jost Van Dyke",
+  "nature": "marina",
+  "site": "https://bviports.org",
+  "reservation": "",
+  "via": "",
+  "note": "jetées de village et ferries (BVI Ports Authority) ; mouillage, pas de réservation de place"
+ },
+ {
+  "lieu": "caraibes-gps/2.54/Scrub Island Marina",
+  "nom": "Scrub Island Marina",
+  "zone": "Îles Vierges britanniques · Scrub Island",
+  "nature": "marina",
+  "site": "https://www.scrubisland.com",
+  "reservation": "https://www.scrubisland.com/marina-reservation/",
+  "via": "site",
+  "note": "page Marina Reservation du site, avec widget Dockwa intégré"
+ },
+ {
+  "lieu": "osm/n2287910827",
+  "nom": "Hodge's Creek Marina",
+  "zone": "Îles Vierges britanniques · Tortola",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "page Facebook seulement (domaine redirigé) ; slips réservés aux loueurs (Catamaran Co., Dream Yacht)"
+ },
+ {
+  "lieu": "caraibes-gps/2.46/Nanny Cay Marina",
+  "nom": "Nanny Cay Marina",
+  "zone": "Îles Vierges britanniques · Tortola",
+  "nature": "marina",
+  "site": "https://nannycay.com/marina/",
+  "reservation": "",
+  "via": "",
+  "note": "réservation par e-mail, téléphone ou VHF ; seul formulaire de contact général (option Marina)"
+ },
+ {
+  "lieu": "osm/n2286686717",
+  "nom": "Prospect Reef Marina",
+  "zone": "Îles Vierges britanniques · Tortola",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "marina de résidence ; contacter le bureau pour un poste ; aucun site trouvé"
+ },
+ {
+  "lieu": "osm/n4602482630",
+  "nom": "Sunsail Tortola",
+  "zone": "Îles Vierges britanniques · Tortola",
+  "nature": "marina",
+  "site": "https://www.sunsail.com",
+  "reservation": "",
+  "via": "",
+  "note": "base de charter Sunsail/Moorings ; pas de réservation en ligne pour bateaux de passage"
+ },
+ {
+  "lieu": "caraibes-gps/2.49/Virgin Gorda Yacht Harbour",
+  "nom": "Virgin Gorda Yacht Harbour",
+  "zone": "Îles Vierges britanniques · Virgin Gorda",
+  "nature": "marina",
+  "site": "https://www.vgyh.vg",
+  "reservation": "https://www.vgyh.vg/booknow",
+  "via": "site",
+  "note": "page Book Now : formulaire Slip Request (dates, dimensions du bateau)"
+ }
+]

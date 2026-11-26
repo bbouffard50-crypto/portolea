@@ -1,7 +1,7 @@
 {
- "empreinte": "539806158542e1aba3cd2f30830f454c094bf1b2",
+ "empreinte": "339942b38d06ce4979d2cd120092efc8dffd48c6",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "St John",
   "niveau": "île",
@@ -31,54 +31,51 @@
   ]
  },
  "reponse": {
-  "nom_article": "Saint John",
+  "nom_article": "Saint John (Îles Vierges américaines)",
   "description": [
-   "Saint John est une petite île des îles Vierges américaines, à quelques milles à l'est de Saint-Thomas et au sud-ouest de Tortola. Plus de la moitié de ses terres est protégée par le parc national, créé en 1956 : sentiers ombragés, criques de sable blanc et eaux claires attirent les marcheurs et les plongeurs. Peu peuplée, l'île garde une ambiance calme et vit surtout du tourisme.",
-   "Pour un voilier, Cruz Bay, sur la côte ouest, est le lieu des formalités d'entrée et du ravitaillement à terre. Dans les baies du parc, les bateaux jusqu'à 60 pieds prennent un corps mort, et les plus grands les gros corps morts réservés ; l'ancre n'est permise qu'à Francis Bay (au large) et à Lind Point. Les fonds annoncés vont de 4 à 10 mètres, sable et herbiers : on mouille avec soin. Les baies sont abritées des alizés, moins des houles du nord en hiver. Coral Bay, sur la côte sud, offre une logistique réduite ; Hurricane Hole reste un espace fédéral, pas un refuge libre."
+   "Saint John est la plus petite des trois grandes îles des Îles Vierges américaines, à l'est de Saint Thomas, dont la sépare le Pillsbury Sound. Environ 60 % de l'île sont couverts par le parc national des Îles Vierges, créé en 1956 : collines boisées, ruines de sucreries, sentiers et longues plages de sable blanc bordées de récifs. C'est l'une des escales les plus belles et les plus fréquentées de la région.",
+   "Pour un voilier, l'île se résume à une côte nord de baies ouvertes, une côte sud plus sauvage et un fjord à l'est. Au nord, Hawksnest, Trunk, Cinnamon, Maho, Francis et Leinster offrent des fonds de 4 à 10 m sur sable et herbiers, abrités des alizés mais exposés aux houles de nord en hiver. Le parc impose bouées et zones d'ancre définies : l'ancre ne se jette jamais dans les herbiers.",
+   "À terre, tout se concentre à Cruz Bay : douane et immigration, supermarchés, boulangeries, laveries, restaurants et location de voitures. Coral Bay, à l'est, n'offre qu'un petit ravitaillement par la route. Les criques du parc n'ont aucun commerce : eau, carburant et vivres se prennent avant de partir. Randonnée et snorkeling sont les principales activités."
   ],
   "arriver": [
    [
-    "Entrée aux États-Unis",
-    "Cruz Bay, sur la côte ouest, est le port d'entrée de l'île. Les bureaux de la douane et de l'immigration américaines sont à terre, près du quai dédié aux annexes. Les procédures et horaires évoluent : à vérifier avant l'arrivée."
+    "Entrée et formalités",
+    "Cruz Bay est le port d'entrée de l'île : bureau des douanes et de l'immigration américaines, débarquement en annexe au quai prévu à cet effet. Les formalités se font avant toute autre escale dans les eaux américaines."
    ],
    [
-    "Corps morts et mouillages",
-    "Dans les eaux du parc, les bateaux jusqu'à 60 pieds prennent un corps mort blanc à bandes bleues ; les plus grands prennent les gros corps morts. Seuls Francis Bay (au large) et Lind Point sont des mouillages à l'ancre désignés. Pas d'ancre dans les herbiers."
+    "Mouillages du parc",
+    "Dans les eaux du parc, on prend une bouée, payée sur place, selon la baie et la taille du bateau. L'ancre n'est permise que dans quelques zones désignées, dont Francis Bay et Lind Point. Pas de nuit à l'ancre à Cruz Bay."
    ],
    [
-    "Tarifs et séjour",
-    "Passer la nuit sur un corps mort ou à l'ancre entre 17 h et 7 h coûte un tarif annoncé de 26 dollars, à payer avant la nuit. Le séjour est limité à 7 nuits consécutives par baie. Des stations de paiement flottantes sont à Leinster, Francis et Caneel."
+    "Hurricane Hole et Coral Bay",
+    "Hurricane Hole, dans le monument national des récifs coralliens, interdit le mouillage libre ; seules des bouées de tempête sont autorisées, sur enregistrement auprès du parc. Coral Bay relève du Territoire. Aux baies du sud comme Great Lameshur, on utilise les bouées du parc."
    ]
   ],
   "histoire": [
    [
-    "Vers 700 à la fin du XVe siècle",
-    "Des Taïnos vivent sur l'île, attestés par des pétroglyphes et des objets retrouvés sur place."
-   ],
-   [
-    "1493",
-    "Christophe Colomb longe l'île sans y accoster."
-   ],
-   [
-    "1717-1718",
-    "Des planteurs danois s'installent sur l'île et fondent une colonie à Coral Bay."
-   ],
-   [
     "1733",
-    "Une révolte d'esclaves dure six mois sur l'île."
+    "Des esclaves akwamu prennent le fort de Coral Bay le 23 novembre : c'est la révolte de 1733, l'une des plus anciennes insurrections de la région."
    ],
    [
     "1917",
-    "Les États-Unis achètent l'île au Danemark."
+    "Le Danemark cède ses Antilles, dont Saint John, aux États-Unis."
+   ],
+   [
+    "1956",
+    "Le parc national des Îles Vierges est créé, sur des terres en grande partie données par Laurance Rockefeller."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+   "https://www.nps.gov/viis/planyourvisit/boating-information.htm",
+   "https://www.nps.gov/vicr/planyourvisit/boating-information.htm",
+   "https://www.nps.gov/viis/learn/news/2026-04-10-hurricane-hole-storm-mooring-permits.htm",
+   "https://home.nps.gov/viis/learn/timeline.htm",
    "https://en.wikipedia.org/wiki/Saint_John,_U.S._Virgin_Islands"
   ],
-  "remarque": "Non vérifié : les règles de corps morts de Cruz Bay et de Hurricane Hole (permis de tempête), la situation de Great Lameshur et de Coral Bay (eaux du DPNR) : la page du parc ne les couvre pas et aucune source actuelle du DPNR n'a été trouvée. Les informations sur les formalités douanières viennent de sources anciennes (dont une mise à jour de 2018) : à confirmer. Les tarifs NPS sont à présenter comme annoncés. Aucun événement annuel sûr trouvé : liste vide.",
-  "_tours": 8,
-  "_cout_usd": 0.062015930000000004
- }
+  "_tours": 2,
+  "_cout_usd": 0.0261432,
+  "_faux": []
+ },
+ "verifie": true
 }

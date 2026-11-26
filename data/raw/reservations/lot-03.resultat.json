@@ -1,0 +1,302 @@
+[
+  {
+    "lieu": "osm/w1572061035",
+    "nom": "Fisherman's Village",
+    "zone": "Bahamas · North Bimini",
+    "nature": "marina",
+    "site": "https://biminibaymarina.com/",
+    "reservation": "https://biminibaymarina.com/reservation-request",
+    "via": "site",
+    "note": "Exploité par Bimini Bay Marina ; page « Reservation Request » sur son site."
+  },
+  {
+    "lieu": "osm/n8768782729",
+    "nom": "Resorts World Bimini Mega Marina",
+    "zone": "Bahamas · North Bimini",
+    "nature": "marina",
+    "site": "https://biminibaymarina.com/",
+    "reservation": "https://biminibaymarina.com/reservation-request",
+    "via": "site",
+    "note": "Mega Marina gérée par Bimini Bay Marina ; ponton Resorts World distinct, réservé via Dockwa."
+  },
+  {
+    "lieu": "osm/n2415285913",
+    "nom": "Atlantis Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "https://www.atlantisbahamas.com/rooms/atlantis-marina",
+    "reservation": "https://www.atlantisbahamas.com/atlantis-marina-reservation-form",
+    "via": "site",
+    "note": "Page « Atlantis Marina Reservation » avec formulaire de bateau (Formstack) intégré."
+  },
+  {
+    "lieu": "osm/n3447269396",
+    "nom": "Bay Street Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "https://www.baystreetmarina.com/",
+    "reservation": "https://www.baystreetmarina.com/reservations",
+    "via": "site",
+    "note": "Page « Make a Reservation » ; renvoi de l'association des marinas des Bahamas (Book Now)."
+  },
+  {
+    "lieu": "osm/w73928596",
+    "nom": "Blue Water Cay Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "https://legendarybluewatercay.com/",
+    "reservation": "https://legendarybluewatercay.com/reserve-online/",
+    "via": "site",
+    "note": "Legendary Marina Resort ; page « Reserve Online » avec moteur de réservation de places."
+  },
+  {
+    "lieu": "osm/w371290331",
+    "nom": "Fox Hill Creek Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé"
+  },
+  {
+    "lieu": "osm/w593998193",
+    "nom": "Hurricane Hole Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "https://hurricaneholemarina.com/",
+    "reservation": "https://hurricaneholemarina.com/reservations/",
+    "via": "site",
+    "note": "Page « Reserve a Berth » : formulaire de demande de place (Jotform), confirmation par l'équipe."
+  },
+  {
+    "lieu": "osm/w522613051",
+    "nom": "Nassau Harbour Club Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "site mort (domaine réduit à une page de contact) ; téléphone et e-mail seulement"
+  },
+  {
+    "lieu": "osm/w73928595",
+    "nom": "Palm Cay Marina",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "https://palmcay.com/",
+    "reservation": "https://palmcay.com/call-to-action/marina-reservations/",
+    "via": "site",
+    "note": "Page « Reservations » : formulaire au harbourmaster (bateau, dates) ; Snag-a-Slip existe aussi."
+  },
+  {
+    "lieu": "osm/w22581339",
+    "nom": "Sea Breeze Canal",
+    "zone": "Bahamas · Paradise Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "canal résidentiel (Sea Breeze) ; aucune marina d'accueil ni site trouvés"
+  },
+  {
+    "lieu": "caraibes-gps/1.07/Bimini Cove Marina",
+    "nom": "Bimini Cove Marina",
+    "zone": "Bahamas · South Bimini",
+    "nature": "marina",
+    "site": "https://www.biminicoveresort.com/",
+    "reservation": "",
+    "via": "",
+    "note": "site protégé (Cloudflare), non lu ; réservation par téléphone ou e-mail d'après annuaires"
+  },
+  {
+    "lieu": "caraibes-gps/1.17/Spanish Cay Marina",
+    "nom": "Spanish Cay Marina",
+    "zone": "Bahamas · Spanish Cay",
+    "nature": "marina",
+    "site": "https://www.spanishcay.com/",
+    "reservation": "",
+    "via": "",
+    "note": "site sans formulaire (lien « contact » mort) ; e-mail, téléphone ou VHF 16"
+  },
+  {
+    "lieu": "caraibes-gps/1.21/Spanish Wells Harbour",
+    "nom": "Spanish Wells Harbour",
+    "zone": "Bahamas · St George’s Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port du village ; marina Yacht Haven (swyachthaven.com) sans formulaire de réservation"
+  },
+  {
+    "lieu": "caraibes-gps/1.27/Staniel Cay Yacht Club",
+    "nom": "Staniel Cay Yacht Club",
+    "zone": "Bahamas · Staniel Cay",
+    "nature": "marina",
+    "site": "https://stanielcay.com/marina/",
+    "reservation": "https://dockwa.com/explore/destination/16c2pw-staniel-cay-yacht-club",
+    "via": "dockwa",
+    "note": "bouton BOOK NOW du site renvoie à Dockwa (page bloquée aux robots, non ouverte)"
+  },
+  {
+    "lieu": "caraibes-gps/1.17/Walker’s Cay Marina",
+    "nom": "Walker’s Cay Marina",
+    "zone": "Bahamas · Walker’s Cay",
+    "nature": "marina",
+    "site": "https://www.walkerscay.com/",
+    "reservation": "",
+    "via": "",
+    "note": "page Marina : e-mail, téléphone, VHF 74 ; pas de formulaire en ligne"
+  },
+  {
+    "lieu": "caraibes-gps/4.08/Bridgetown Deep Water Harbour",
+    "nom": "Bridgetown Deep Water Harbour",
+    "zone": "Barbade · Barbade",
+    "nature": "marina",
+    "site": "https://barbadosport.com/",
+    "reservation": "",
+    "via": "",
+    "note": "port de commerce et de croisière (Barbados Port Inc.), pas de réservation de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/4.11/Port Ferdinand Marina",
+    "nom": "Port Ferdinand Marina",
+    "zone": "Barbade · Barbade",
+    "nature": "marina",
+    "site": "https://www.pendry.com/barbados/",
+    "reservation": "",
+    "via": "",
+    "note": "portferdinand.com redirige vers le resort Pendry ; marina privée, aucune page de réservation"
+  },
+  {
+    "lieu": "caraibes-gps/4.10/Port St Charles Marina",
+    "nom": "Port St Charles Marina",
+    "zone": "Barbade · Barbade",
+    "nature": "marina",
+    "site": "https://www.portstcharles.com/berthing",
+    "reservation": "",
+    "via": "",
+    "note": "berthing par e-mail au dockmaster ; Book Now du site semble dédié aux villas"
+  },
+  {
+    "lieu": "osm/n2397309843",
+    "nom": "Shallow Draft",
+    "zone": "Barbade · Barbade",
+    "nature": "marina",
+    "site": "https://barbadosport.com/",
+    "reservation": "",
+    "via": "",
+    "note": "poste du port (Barbados Port Inc.), attribué par VHF 12 ; pas de formulaire"
+  },
+  {
+    "lieu": "osm/n2397309723",
+    "nom": "The Careenage",
+    "zone": "Barbade · Barbade",
+    "nature": "marina",
+    "site": "https://barbadosport.com/",
+    "reservation": "",
+    "via": "",
+    "note": "postes en bassin : demande au Harbour Master de Barbados Port Inc., par téléphone seulement"
+  },
+  {
+    "lieu": "osm/n3469561195",
+    "nom": "Marina Gaviota Bautista",
+    "zone": "Cuba · Cayo Coco",
+    "nature": "marina",
+    "site": "https://www.gaviota-grupo.com",
+    "reservation": "",
+    "via": "",
+    "note": "exploitant Gaviota (d'après le nom) ; site institutionnel, aucune réservation de poste en ligne"
+  },
+  {
+    "lieu": "osm/w1033568763",
+    "nom": "Marina Marlin Cayo Guillermo",
+    "zone": "Cuba · Cayo Guillermo",
+    "nature": "marina",
+    "site": "https://www.marinasmarlin.com/",
+    "reservation": "https://www.marinasmarlin.com/marine/reservation",
+    "via": "site",
+    "note": "formulaire Marinas Marlin (bateau, équipage, choix de marina) ; liste des marinas non vérifiée"
+  },
+  {
+    "lieu": "caraibes-gps/2.06/Marina Cayo Largo",
+    "nom": "Marina Cayo Largo",
+    "zone": "Cuba · Cayo Largo",
+    "nature": "marina",
+    "site": "https://www.marinasmarlin.com/",
+    "reservation": "https://www.marinasmarlin.com/marine/reservation",
+    "via": "site",
+    "note": "Repère Marlin selon le guide du fondateur ; formulaire Marlin, marina non vérifiée dans la liste."
+  },
+  {
+    "lieu": "osm/n2583867188",
+    "nom": "Marina Las Brujas",
+    "zone": "Cuba · Cayo Santa María",
+    "nature": "marina",
+    "site": "https://www.gaviota-grupo.com",
+    "reservation": "",
+    "via": "",
+    "note": "site institutionnel Gaviota (application web), aucune réservation de poste vue ; marinasgaviota.cu muet"
+  },
+  {
+    "lieu": "osm/n1755206648",
+    "nom": "Alborán",
+    "zone": "Cuba · Cuba",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé"
+  },
+  {
+    "lieu": "osm/n2947870628",
+    "nom": "Almendares",
+    "zone": "Cuba · Cuba",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé"
+  },
+  {
+    "lieu": "osm/n3666487431",
+    "nom": "Base de Pesca",
+    "zone": "Cuba · Cuba",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "base de pêche (quai de pêche), aucun site"
+  },
+  {
+    "lieu": "osm/w1234189657",
+    "nom": "Base de Pesca Deportiva \"Luis Salgado\"",
+    "zone": "Cuba · Cuba",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "base de pêche sportive de Matanzas, aucun site trouvé"
+  },
+  {
+    "lieu": "osm/n4408093795",
+    "nom": "Base de Pesca Varadero",
+    "zone": "Cuba · Cuba",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "base de pêche de Varadero, aucun site trouvé"
+  },
+  {
+    "lieu": "osm/n4377810104",
+    "nom": "Base de pesca",
+    "zone": "Cuba · Cuba",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "base de pêche (quai de pêche), aucun site"
+  }
+]

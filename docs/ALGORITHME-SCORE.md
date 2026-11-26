@@ -1,7 +1,7 @@
-# Algorithme du Nootik score (D029, codé le 24/11 : `site/evaluation.py`)
+# Algorithme du Portolea score (D029, codé le 24/11 : `site/evaluation.py`)
 
 Complète `docs/REFERENTIEL-MOUILLAGE.md` : pour chaque critère, **valeur → note sur 10**, et pour les critères calculés, la règle
-qui choisit la valeur. Puis la note de chaque groupe, le Nootik score du lieu, les garde-fous et les usages. Tout est déterministe
+qui choisit la valeur. Puis la note de chaque groupe, le Portolea score du lieu, les garde-fous et les usages. Tout est déterministe
 (tables et règles), aucun appel LLM.
 
 Conventions :
@@ -130,7 +130,7 @@ Moyenne pondérée des critères notés du groupe :
 | Nature | Fonds marins 55, Paysage 45 |
 | Prix | Prix 100 |
 
-## 5. Nootik score du lieu
+## 5. Portolea score du lieu
 **Score = Sécurité × 35 % + Confort × 20 % + À terre × 20 % + Nature × 15 % + Prix × 10 %**, groupes non notés retirés et poids
 répartis. Une décimale.
 

@@ -1,4 +1,4 @@
-Nootic est un guide nautique collaboratif : mouillages, ports et spots de plongée, consultés d’abord sur un téléphone, souvent en mer, parfois sans réseau. L’interface est claire et calme. Elle emprunte son vocabulaire visuel à la carte marine, pas au décor de bord de mer.
+Portolea est un guide nautique collaboratif : mouillages, ports et spots de plongée, consultés d’abord sur un téléphone, souvent en mer, parfois sans réseau. L’interface est claire et calme. Elle emprunte son vocabulaire visuel à la carte marine, pas au décor de bord de mer.
 
 ## Principes
 
@@ -76,7 +76,7 @@ Peu de couleur, beaucoup de neutres froids. Les neutres tirent légèrement vers
 - États : `circle-check`, `triangle-alert`, `circle-alert`, `shield` (règle), `wifi-off` (hors ligne).
 - Les fichiers SVG sont dans `design-system/icons/` et sont posés tels quels dans la page : aucun script ni serveur d’icônes, donc rien à charger hors ligne. Pas d’emoji, pas d’illustrations figuratives.
 - Interface : 103 icônes rangées par usage (navigation, compte et connexion, actions, contribution, carte, itinéraires, hors ligne, états, administration), dans `Icones`.
-- Nootic n’a pas encore de logo : le nom s’écrit en Commissioner 650, en `encre`. Ne pas dessiner de symbole en attendant.
+- Portolea n’a pas encore de logo : le nom s’écrit en Commissioner 650, en `encre`. Ne pas dessiner de symbole en attendant.
 
 ## Mise en œuvre
 

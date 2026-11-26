@@ -1,4 +1,4 @@
-/* Admin Nootic (admin/serveur.py) : carte des lieux, fiche d'un lieu et services de son port, îles et zones. */
+/* Admin Portolea (admin/serveur.py) : carte des lieux, fiche d'un lieu et services de son port, îles et zones. */
 'use strict';
 const COULEURS = { mouillage: '#0a7872', port_marina: '#0a5b7c', reparation: '#a86c00', poi: '#647c8a' };
 const PUB = { publie: 'Publié', brouillon: 'Brouillon', archive: 'Archivé' };
@@ -34,8 +34,9 @@ async function api(chemin, corps) {
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) };
   let r;
   try { r = await fetch(chemin, options); } catch {
-    throw new Error('Le serveur ne répond pas : relancer « Administrer Nootic.command ».');
+    throw new Error('Le serveur ne répond pas : relancer « Administrer Portolea.command ».');
   }
+  if (r.status === 401) location.reload(); // session expirée : la page de connexion
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.erreur || `Erreur ${r.status}`);
   return j;
@@ -205,7 +206,7 @@ async function servicesPort(x) {
   $('l-services-lignes').replaceChildren();
   let s = { auto: {}, fondateur: {} };
   if (x.k) {
-    try { s = await api(`/api/services?lieu=${encodeURIComponent(x.k)}`); } catch (err) { message('l', err.message, true); }
+    try { s = await api(`api/services?lieu=${encodeURIComponent(x.k)}`); } catch (err) { message('l', err.message, true); }
   }
   if (ouvert?.x !== x) return; // un autre lieu a été ouvert entre-temps
   for (const [cle, libelle, avecTarif] of E.services) {
@@ -302,7 +303,7 @@ async function enregistrerLieu(e) {
   const bouton = e.submitter;
   bouton.disabled = true;
   try {
-    const r = await api('/api/lieu', corps);
+    const r = await api('api/lieu', corps);
     sale = false;
     charger(r.etat);
     rappeler();
@@ -353,7 +354,7 @@ async function enregistrerZone(e) {
   const bouton = e.submitter;
   bouton.disabled = true;
   try {
-    const r = await api('/api/zone', { k: ouvert.x.k, nom: $('z-nom').value, parent: $('z-parent').value, texte: $('z-texte').value });
+    const r = await api('api/zone', { k: ouvert.x.k, nom: $('z-nom').value, parent: $('z-parent').value, texte: $('z-texte').value });
     sale = false;
     charger(r.etat);
     rappeler();
@@ -388,12 +389,12 @@ async function construire(e) {
   bouton.disabled = true;
   etat.textContent = 'Mise à jour du site… (une dizaine de secondes)';
   try {
-    const r = await api('/api/construire', {});
+    const r = await api('api/construire', {});
     if (r.ok) {
       bouton.classList.remove('a-bouton--rappel');
       etat.replaceChildren(`Site à jour (${r.duree} s). `,
         el('a', { href: `${E.site}/fr/`, target: '_blank', rel: 'noopener' }, 'Ouvrir le site ↗'),
-        ' — il doit être lancé par « Ouvrir Nootic.command ».');
+        ' — il doit être lancé par « Ouvrir Portolea.command ».');
     } else {
       etat.replaceChildren('La mise à jour a échoué. ', el('details', {}, el('summary', {}, 'Détails'), el('pre', {}, r.sortie)));
     }
@@ -468,6 +469,7 @@ for (const id of ['q', 'f-pays', 'f-type', 'f-coord', 'f-pub']) $(id).addEventLi
 $('q-zones').addEventListener('input', afficherZones);
 $('onglet-lieux').addEventListener('click', () => onglet('lieux'));
 $('onglet-zones').addEventListener('click', () => onglet('zones'));
+$('deconnexion').addEventListener('click', () => { if (abandonner()) api('api/deconnexion', {}).finally(() => location.reload()); });
 $('liste-lieux').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) ouvrirLieu(parCle[b.dataset.k], true); });
 $('liste-zones').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) ouvrirZone(zones[b.dataset.z]); });
 for (const b of document.querySelectorAll('[data-retour]')) {
@@ -490,4 +492,4 @@ $('construire').addEventListener('click', construire);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ajout) arreterAjout(); });
 window.addEventListener('beforeunload', e => { if (sale) e.preventDefault(); });
 
-api('/api/etat').then(charger).catch(err => { $('compte').textContent = err.message; });
+api('api/etat').then(charger).catch(err => { $('compte').textContent = err.message; });

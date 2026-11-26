@@ -6,7 +6,7 @@ leur nœud du graphe de navigation, leur note, leurs notes par usage, les attrib
 font étape (escale classique) et le niveau d'avitaillement ; graphe (site/contenu/passages.json) ; ponts, clearance,
 formalités et vent (site/passages.py).
 assets/itineraire-fiches.json, le contenu des étapes, chargé à côté : nom court, photos et leur crédit, vidéos, accroche, « à
-terre », activités, à voir, services, critères de nature, rang ; avitaillement détaillé des ports ; accroche et monnaie des îles.
+terre », activités, à voir, services, critères de nature, rang ; avitaillement détaillé des ports ; monnaie et langues des îles.
 Tout est déjà public sur les fiches : aucune source, aucune provenance ici (CLAUDE.md §5), hors crédits photo exigés par les
 licences. Une escale ajoutée au guide après le dernier calcul du graphe (etl/portes_passage.py) est rattachée au nœud le plus
 proche, en attendant.
@@ -393,7 +393,7 @@ def construire(d, a_construire=None, rangs=None):
             if cle in d["par_cle"] and cle not in zones:
                 zones[cle] = d["par_cle"][cle]["nom"]
                 z = page_zone.contenu_zone(d["chemins"][cle]) if cle in d["chemins"] else {}
-                texte = {k: z[source] for k, source in (("n", "nom_article"), ("a", "accroche"), ("m", "monnaie"), ("l", "langues")) if z.get(source)}
+                texte = {k: z[source] for k, source in (("n", "nom_article"), ("m", "monnaie"), ("l", "langues")) if z.get(source)}
                 if texte:
                     textes[cle] = texte
     moteur = {

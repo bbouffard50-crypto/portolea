@@ -30,6 +30,7 @@ class Serveur(unittest.TestCase):
         tmp = Path(cls.dossier.name)
         cls.services_csv = tmp / "services-ports.csv"
         cls.patches = [mock.patch.object(corrections, "FICHIER", tmp / "corrections.json"),
+                       mock.patch.object(serveur, "ACCES", tmp / "acces.json"),
                        mock.patch.object(services_port, "CORRECTIONS", cls.services_csv),
                        mock.patch.object(services_port.corrections, "__defaults__", (cls.services_csv,)),
                        mock.patch.object(serveur.services_ports, "RACINE", tmp),  # son message cite le CSV sous RACINE
@@ -47,6 +48,10 @@ class Serveur(unittest.TestCase):
         cls.http = serveur.http.server.ThreadingHTTPServer(("127.0.0.1", 0), serveur.Admin)
         cls.port = cls.http.server_port
         threading.Thread(target=cls.http.serve_forever, daemon=True).start()
+        cls.cookie = ""
+        code, _, entetes = cls.requete_brute("POST", "/api/connexion", {"identifiant": "fondateur", "mot": "un mot de passe"})
+        assert code == 200, code  # première ouverture : crée l'accès
+        cls.cookie = entetes["Set-Cookie"].split(";")[0]
 
     @classmethod
     def tearDownClass(cls):
@@ -55,13 +60,19 @@ class Serveur(unittest.TestCase):
             p.stop()
         cls.dossier.cleanup()
 
-    def requete(self, methode, chemin, corps=None, **entetes):
-        hote = f"localhost:{self.port}"
-        entetes = {"Host": hote, "Origin": f"http://{hote}", "Content-Type": "application/json", **entetes}
-        c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
+    @classmethod
+    def requete_brute(cls, methode, chemin, corps=None, **entetes):
+        hote = f"localhost:{cls.port}"
+        entetes = {"Host": hote, "Origin": f"http://{hote}", "Content-Type": "application/json", "Cookie": cls.cookie, **entetes}
+        c = http.client.HTTPConnection("127.0.0.1", cls.port, timeout=60)
         c.request(methode, chemin, body=None if corps is None else json.dumps(corps), headers=entetes)
         r = c.getresponse()
-        return r.status, json.loads(r.read() or b"{}") if r.getheader("Content-Type", "").startswith("application/json") else None
+        corps = r.read()
+        return r.status, json.loads(corps or b"{}") if r.getheader("Content-Type", "").startswith("application/json") else corps, r.headers
+
+    def requete(self, methode, chemin, corps=None, **entetes):
+        code, corps, _ = self.requete_brute(methode, chemin, corps, **entetes)
+        return code, corps if isinstance(corps, dict) or corps is None else None
 
     def lieu(self, etat, cle):
         return next(x for x in etat["lieux"] if x["k"] == cle)
@@ -76,8 +87,27 @@ class Serveur(unittest.TestCase):
         self.assertEqual(len(etat["lieux"]), len(serveur.imp.load()[1]))
         self.assertTrue(all(x["url"] for x in etat["lieux"] if x["pub"] == "publie"))
 
+    def test_connexion(self):
+        self.assertEqual(self.requete("GET", "/api/etat", Cookie="")[0], 401)
+        self.assertEqual(self.requete("POST", "/api/lieu", {}, Cookie="portolea_admin=faux")[0], 401)
+        self.assertEqual(self.requete("GET", "/admin.js", Cookie="")[0], 401)
+        code, page, _ = self.requete_brute("GET", "/", Cookie="")
+        self.assertIn(b'api/connexion', page)  # la page de connexion, l'accès existant déjà
+        self.assertNotIn(b'data-creer', page)
+        self.assertIn(b'id="deconnexion"', self.requete_brute("GET", "/")[1])  # connecté : l'admin
+        with mock.patch.object(serveur, "ECHECS", []):
+            for _ in range(5):
+                self.assertEqual(self.requete("POST", "/api/connexion", {"identifiant": "fondateur", "mot": "faux"}, Cookie="")[0], 401)
+            self.assertEqual(self.requete("POST", "/api/connexion", {"identifiant": "fondateur", "mot": "un mot de passe"}, Cookie="")[0], 429)
+        code, _, entetes = self.requete_brute("POST", "/api/connexion", {"identifiant": "fondateur", "mot": "un mot de passe"}, Cookie="")
+        autre = entetes["Set-Cookie"].split(";")[0]
+        self.assertIn("HttpOnly", entetes["Set-Cookie"])
+        self.assertEqual(self.requete("GET", "/api/etat", Cookie=autre)[0], 200)
+        self.assertEqual(self.requete("POST", "/api/deconnexion", {}, Cookie=autre)[0], 200)
+        self.assertEqual(self.requete("GET", "/api/etat", Cookie=autre)[0], 401)
+
     def test_refus(self):
-        self.assertEqual(self.requete("GET", "/api/etat", Host="nootic.example")[0], 403)  # rebinding DNS
+        self.assertEqual(self.requete("GET", "/api/etat", Host="portolea.example")[0], 403)  # rebinding DNS
         self.assertEqual(self.requete("POST", "/api/construire", {}, Origin="https://autre.example")[0], 403)
         self.assertEqual(self.requete("POST", "/api/construire", {}, **{"Content-Type": "text/plain"})[0], 403)
 
@@ -103,7 +133,7 @@ class Serveur(unittest.TestCase):
         modele = etat["lieux"][0]
         code, r = self.requete("POST", "/api/lieu", self.formulaire(modele, k=None, nom="Anse d’essai", statut_publication="brouillon"))
         self.assertEqual(code, 200)
-        self.assertTrue(r["k"].startswith("nootic/"))
+        self.assertTrue(r["k"].startswith("portolea/"))
         self.assertIsNone(self.lieu(r["etat"], r["k"])["url"])
         self.assertNotIn(r["k"], {x["ext_key"] for x in donnees.charger()["lieux"]})
 
@@ -172,7 +202,7 @@ class Serveur(unittest.TestCase):
         _, r = self.poster_media(k=z["k"], action="ajouter_photo", contenu=contenu, auteur="Benoit")
         _, r = self.poster_media(k=z["k"], action="ajouter_photo", contenu=contenu, auteur="Benoit")
         premiere, seconde = [p["id"] for p in r["photos"]][:2]
-        self.assertEqual(r["photos"][0]["licence"], "Nootic")
+        self.assertEqual(r["photos"][0]["licence"], "Portolea")
         self.assertEqual(self.requete("GET", f"/vignette/{premiere}.webp")[0], 200)
         _, r = self.poster_media(k=z["k"], action="premiere_photo", id=seconde)
         self.assertEqual([p["id"] for p in r["photos"]][:2], [seconde, premiere])

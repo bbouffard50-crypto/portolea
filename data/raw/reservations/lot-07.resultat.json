@@ -1,0 +1,302 @@
+[
+{
+"lieu": "caraibes-gps/3.16/Fort Bay Harbour",
+"nom": "Fort Bay Harbour",
+"zone": "Pays-Bas caribéens · Saba",
+"nature": "plaisance_public",
+"site": "https://sabagov.nl/units-directorates/fort-bay-harbor",
+"reservation": "",
+"via": "",
+"note": "mouillages du parc marin en premier arrivé, pas de réservation en ligne"
+},
+{
+"lieu": "osm/w474942781",
+"nom": "Club Nautico La Parguera",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "seulement une page Facebook, pas de site propre ; contact par téléphone"
+},
+{
+"lieu": "osm/w333977232",
+"nom": "Club Náutico de Boquerón",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "aucun site trouvé (annuaires seulement)"
+},
+{
+"lieu": "osm/n2080483222",
+"nom": "Club Náutico de San Juan",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://clubnauticodesanjuan.com/",
+"reservation": "https://clubnauticodesanjuan.com/V2/request-dockage/",
+"via": "site",
+"note": "bouton « Request Dockage » : formulaire de demande de place (dates, bateau)"
+},
+{
+"lieu": "osm/n3475180044",
+"nom": "Congrejos Yacht Club",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://cangrejosyachtclub.com/",
+"reservation": "",
+"via": "",
+"note": "club privé à adhésion, aucun formulaire de réservation sur le site"
+},
+{
+"lieu": "osm/n1382988171",
+"nom": "Marina De Salinas",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://www.marinadesalinas.com",
+"reservation": "",
+"via": "",
+"note": "page marina en 404, contact général seulement ; fiche Dockwa non vérifiable (anti-bot)"
+},
+{
+"lieu": "osm/w663043197",
+"nom": "Marina Pescaderia",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://www.marinapuertoreal.com",
+"reservation": "",
+"via": "",
+"note": "probablement renommée Marina Puerto Real (à confirmer) : formulaire de réservation de place · identité Marina Puerto Real non prouvée : adresse non retenue (https://www.marinapuertoreal.com/reserve.html)"
+},
+{
+"lieu": "caraibes-gps/2.31/Marina Puerto Chico",
+"nom": "Marina Puerto Chico",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://www.gcmarinas.com/",
+"reservation": "https://www.gcmarinas.com/reserve-now/?b_marina=Puerto+Chico",
+"via": "site",
+"note": "« Reserve Now » de Grand Caribbean Marinas : demande de place, Puerto Chico sélectionnable"
+},
+{
+"lieu": "osm/w497934609",
+"nom": "Puerto de las Américas Rafael Cordero Santiago",
+"zone": "Porto Rico · Porto Rico",
+"nature": "plaisance_public",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "port de commerce de Ponce (conteneurs), ancien site parqué, pas de plaisance"
+},
+{
+"lieu": "caraibes-gps/2.31/Safe Harbor Puerto del Rey",
+"nom": "Safe Harbor Puerto del Rey",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://safeharbor.com/locations/safe-harbor-puerto-del-rey/",
+"reservation": "",
+"via": "",
+"note": "formulaire « Inquire now » générique (option Transient Slips), pas de réservation directe"
+},
+{
+"lieu": "caraibes-gps/2.36/Salinas",
+"nom": "Salinas",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://www.marinadesalinas.com",
+"reservation": "",
+"via": "",
+"note": "page marina en 404, contact général seulement ; fiche Dockwa non vérifiable (anti-bot)"
+},
+{
+"lieu": "caraibes-gps/2.31/SunBay Marina",
+"nom": "SunBay Marina",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://www.sunbaymarina.com/sunbay-marina-services",
+"reservation": "",
+"via": "",
+"note": "site sans formulaire de réservation : téléphone et page contact seulement"
+},
+{
+"lieu": "caraibes-gps/2.36/The Yacht Club Marina at Palmas del Mar",
+"nom": "The Yacht Club Marina at Palmas del Mar",
+"zone": "Porto Rico · Porto Rico",
+"nature": "marina",
+"site": "https://theyachtclubmarina.com/",
+"reservation": "",
+"via": "",
+"note": "site d'une page, téléphone et e-mail ; annonces Dockwa/Snag-A-Slip non vérifiables (anti-bot)"
+},
+{
+"lieu": "osm/n1249360536",
+"nom": "Ceramar Shipyard",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "chantier naval industriel (Ciramar), pas une marina de plaisance ; aucun site vérifié"
+},
+{
+"lieu": "osm/n1743869204",
+"nom": "Club Nautico Haina",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "aucun site trouvé ; petit club/chantier dans le port commercial de Haina"
+},
+{
+"lieu": "osm/n3213289768",
+"nom": "La Marina Casa de Campo",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://www.casadecampo.com.do/marina/",
+"reservation": "https://www.casadecampo.com.do/marina/slip-reservation/",
+"via": "site",
+"note": "bouton « Book Slip » : formulaire de réservation de place (bateau, dates d'arrivée)"
+},
+{
+"lieu": "caraibes-gps/2.26/Marina Cap Cana",
+"nom": "Marina Cap Cana",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://marinacapcana.com/services/",
+"reservation": "https://marinacapcana.com/contact-us/",
+"via": "site",
+"note": "menu « Make Reservation » : formulaire « Boat Slip Reservation » (yacht, équipage, VHF)"
+},
+{
+"lieu": "caraibes-gps/2.27/Marina Casa de Campo",
+"nom": "Marina Casa de Campo",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://www.casadecampo.com.do/marina/",
+"reservation": "https://www.casadecampo.com.do/marina/slip-reservation/",
+"via": "site",
+"note": "bouton « Book Slip » : formulaire de réservation de place (bateau, dates d'arrivée)"
+},
+{
+"lieu": "caraibes-gps/2.25/Marina Puerto Bahía",
+"nom": "Marina Puerto Bahía",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://www.puertobahia.do",
+"reservation": "https://www.puertobahia.do/#contact",
+"via": "site",
+"note": "formulaire « Slip Booking » (dates, bateau) en bas de la page d'accueil"
+},
+{
+"lieu": "caraibes-gps/2.28/Marina Zar Par",
+"nom": "Marina Zar Par",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://marinazarpar.com/",
+"reservation": "",
+"via": "",
+"note": "site avec simple formulaire de contact (reCAPTCHA), aucune page de réservation"
+},
+{
+"lieu": "osm/w496492048",
+"nom": "Muelle",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "ponton OSM sans nom près de Marina Casa de Campo ; exploitant non confirmé"
+},
+{
+"lieu": "caraibes-gps/2.24/Ocean World Marina",
+"nom": "Ocean World Marina",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://oceanworldmarina.com/",
+"reservation": "https://oceanworldmarina.com/reservations/",
+"via": "site",
+"note": "« Reserve a Slip » : formulaire de demande de place (bateau, dates, besoins)"
+},
+{
+"lieu": "osm/w174002280",
+"nom": "Puerto Sans Souci",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://sansouci.com.do/",
+"reservation": "",
+"via": "",
+"note": "port de commerce et ferries de Santo Domingo, aucune réservation de place de plaisance"
+},
+{
+"lieu": "caraibes-gps/2.27/Puerto de La Romana",
+"nom": "Puerto de La Romana",
+"zone": "République dominicaine · Hispaniola",
+"nature": "plaisance_public",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "terminal commercial et croisière, pas un quai visiteurs ; yachts : Casa de Campo"
+},
+{
+"lieu": "osm/n2606132100",
+"nom": "Puerto de Rio Haina",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "port de commerce de Haina (conteneurs), pas de plaisance"
+},
+{
+"lieu": "caraibes-gps/2.28/Puerto de Santo Domingo",
+"nom": "Puerto de Santo Domingo",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://sansouci.com.do/",
+"reservation": "",
+"via": "",
+"note": "port de commerce et croisière de Santo Domingo, pas de réservation plaisance en ligne"
+},
+{
+"lieu": "osm/n4556357357",
+"nom": "Terminal Amber Cove",
+"zone": "République dominicaine · Hispaniola",
+"nature": "marina",
+"site": "https://www.ambercoveport.com/",
+"reservation": "",
+"via": "",
+"note": "terminal de croisière privé (Carnival), pas de places pour plaisanciers"
+},
+{
+"lieu": "caraibes-gps/3.12/Port de Gustavia",
+"nom": "Port de Gustavia",
+"zone": "Saint-Barthélemy · Saint-Barthélemy",
+"nature": "marina",
+"site": "https://portdegustavia.fr/",
+"reservation": "",
+"via": "",
+"note": "aucune réservation en ligne ; seulement pré-déclaration des formalités d'escale (clairances)"
+},
+{
+"lieu": "caraibes-gps/3.23/Charlestown Harbour",
+"nom": "Charlestown Harbour",
+"zone": "Saint-Kitts-et-Nevis · Nevis",
+"nature": "marina",
+"site": "https://www.naspakn.com",
+"reservation": "",
+"via": "",
+"note": "quai du ferry ; mouillages attribués par VHF 16, pas de réservation en ligne"
+},
+{
+"lieu": "osm/w669015263",
+"nom": "Budget Marine",
+"zone": "Saint-Kitts-et-Nevis · Saint-Kitts",
+"nature": "marina",
+"site": "https://www.budgetmarine.com",
+"reservation": "",
+"via": "",
+"note": "magasin d'accastillage, pas une marina"
+}
+]

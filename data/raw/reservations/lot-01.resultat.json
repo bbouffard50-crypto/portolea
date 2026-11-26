@@ -1,0 +1,302 @@
+[
+  {
+    "lieu": "caraibes-gps/3.04/Blowing Point",
+    "nom": "Blowing Point",
+    "zone": "Anguilla · Anguilla",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "terminal de ferry vers Saint-Martin ; pas de marina ni de réservation de place"
+  },
+  {
+    "lieu": "caraibes-gps/3.25/Antigua Yacht Club Marina",
+    "nom": "Antigua Yacht Club Marina",
+    "zone": "Antigua-et-Barbuda · Antigua",
+    "nature": "plaisance_public",
+    "site": "https://www.asmarinaresort.com/marina",
+    "reservation": "https://www.asmarinaresort.com/marina",
+    "via": "site",
+    "note": "formulaire « Request a Berth » sur la page Marina (ex-Antigua Yacht Club Marina)"
+  },
+  {
+    "lieu": "caraibes-gps/3.25/Falmouth Harbour Marina",
+    "nom": "Falmouth Harbour Marina",
+    "zone": "Antigua-et-Barbuda · Antigua",
+    "nature": "plaisance_public",
+    "site": "https://antigua-marina.com/",
+    "reservation": "https://antigua-marina.com/book-a-berth/",
+    "via": "site",
+    "note": "page Book a Berth : formulaire avec dimensions du bateau et dates"
+  },
+  {
+    "lieu": "caraibes-gps/3.27/Heritage Quay",
+    "nom": "Heritage Quay",
+    "zone": "Antigua-et-Barbuda · Antigua",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "quai de croisière et centre commercial de St John's ; pas de marina de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/3.26/Jolly Harbour Marina",
+    "nom": "Jolly Harbour Marina",
+    "zone": "Antigua-et-Barbuda · Antigua",
+    "nature": "marina",
+    "site": "https://jhmarina.com/",
+    "reservation": "",
+    "via": "",
+    "note": "site sans formulaire dédié : contact avec option Booking, WhatsApp ou téléphone"
+  },
+  {
+    "lieu": "caraibes-gps/3.24/Nelson’s Dockyard",
+    "nom": "Nelson’s Dockyard",
+    "zone": "Antigua-et-Barbuda · Antigua",
+    "nature": "marina",
+    "site": "https://www.nationalparksantigua.com/marina/",
+    "reservation": "",
+    "via": "",
+    "note": "page marina sans formulaire ; réservation par téléphone ou e-mail (autorité des parcs)"
+  },
+  {
+    "lieu": "osm/r5263514",
+    "nom": "Aruba Nautical Club",
+    "zone": "Aruba · Aruba",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; club nautique, contact par téléphone ou VHF"
+  },
+  {
+    "lieu": "osm/n4509681294",
+    "nom": "Cruise Ship Dock",
+    "zone": "Aruba · Aruba",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "quai des paquebots d'Oranjestad ; port de croisière, pas de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/4.34/Oranjestad Harbour",
+    "nom": "Oranjestad Harbour",
+    "zone": "Aruba · Aruba",
+    "nature": "marina",
+    "site": "https://www.arubaports.com/main/oranjestad/",
+    "reservation": "",
+    "via": "",
+    "note": "port de croisière et de commerce (Aruba Ports Authority) ; pas de place de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/4.33/Port de Barcadera",
+    "nom": "Port de Barcadera",
+    "zone": "Aruba · Aruba",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de commerce (Aruba Ports Authority) ; pas de réservation de place de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/4.34/Wind Creek Marina",
+    "nom": "Wind Creek Marina",
+    "zone": "Aruba · Aruba",
+    "nature": "marina",
+    "site": "https://www.windcreekmarina.com/",
+    "reservation": "https://www.windcreekmarina.com/",
+    "via": "site",
+    "note": "formulaire « Quick Berthing Request » sur l'accueil (inscription puis demande de place)"
+  },
+  {
+    "lieu": "osm/w522512644",
+    "nom": "Hawks Nest Marina",
+    "zone": "Bahamas · Cat Island",
+    "nature": "marina",
+    "site": "https://hawks-nest.com/",
+    "reservation": "",
+    "via": "",
+    "note": "formulaires marina à demander par e-mail ; pas de réservation en ligne"
+  },
+  {
+    "lieu": "caraibes-gps/1.11/Chub Cay Marina",
+    "nom": "Chub Cay Marina",
+    "zone": "Bahamas · Chub Cay",
+    "nature": "marina",
+    "site": "https://chubcay.com/marina",
+    "reservation": "",
+    "via": "",
+    "note": "marina privée réservée aux membres : pas de quai de passage"
+  },
+  {
+    "lieu": "osm/n821820182",
+    "nom": "Majors Cay Harbour",
+    "zone": "Bahamas · Crooked Island",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "havre public de Crooked Island sans marina identifiée ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/n821820418",
+    "nom": "Portland Harbour",
+    "zone": "Bahamas · Crooked Island",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "havre public de Crooked Island sans marina identifiée ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w198597091",
+    "nom": "Crystal Waters",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w198944754",
+    "nom": "Lubbers Marina",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w198597067",
+    "nom": "North End Boat Basin",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w198922418",
+    "nom": "Sea Horse Marina",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w198597383",
+    "nom": "Sea Spray Marina",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "https://seasprayresort.com/",
+    "reservation": "https://seasprayresort.com/marina/book-a-slip",
+    "via": "site",
+    "note": "page Book a Slip du site, module de réservation Dockwa intégré"
+  },
+  {
+    "lieu": "osm/n2147951720",
+    "nom": "Tilloo Public Dock",
+    "zone": "Bahamas · Elbow Cay",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "quai public sans services (OSM) ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "caraibes-gps/1.24/Cape Eleuthera Marina",
+    "nom": "Cape Eleuthera Marina",
+    "zone": "Bahamas · Eleuthera",
+    "nature": "marina",
+    "site": "https://www.capeeleuthera.com/marina",
+    "reservation": "https://capeeleuthera.com/marina/#!/book-slip",
+    "via": "site",
+    "note": "section Book a Slip : formulaire de demande avec dates (Inquire on Slip)"
+  },
+  {
+    "lieu": "osm/n4115456554",
+    "nom": "Bell Channel Club & Marina",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w1004992400",
+    "nom": "Blue Marlin Cove",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "https://bluemarlincove.com/",
+    "reservation": "https://bluemarlincove.com/blue-marlin-cove-marina/marina-reservation.shtml",
+    "via": "site",
+    "note": "page Marina Reservation du site, réservation via Dockwa (badge Book Now)"
+  },
+  {
+    "lieu": "osm/w387226789",
+    "nom": "Bradford Marine",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "chantier naval ; bradfordmarine.com protégé non vérifié ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/n5451943637",
+    "nom": "Freeport",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de commerce de Freeport (conteneurs, croisière) ; pas de réservation de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/1.09/Freeport Harbour",
+    "nom": "Freeport Harbour",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de commerce de Freeport (conteneurs, croisière) ; pas de réservation de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/1.08/Old Bahama Bay Marina",
+    "nom": "Old Bahama Bay Marina",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "domaine oldbahamabay.com parqué ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "caraibes-gps/1.09/Port Lucaya Marina",
+    "nom": "Port Lucaya Marina",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "Port Lucaya Marketplace sans page marina ; recherche web non faite (quota atteint)"
+  },
+  {
+    "lieu": "osm/w1187017153",
+    "nom": "Xquisite Catamaran Center",
+    "zone": "Bahamas · Grand Bahama",
+    "nature": "marina",
+    "site": "https://xquisite.center/",
+    "reservation": "",
+    "via": "",
+    "note": "chantier et marina de catamarans ; aucun formulaire de réservation de place"
+  }
+]

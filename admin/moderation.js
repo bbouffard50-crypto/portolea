@@ -1,0 +1,249 @@
+/* Admin Nootic — file « À valider » (D042, docs/AVIS.md §6) : avis, photos, suggestions et signalements en attente dans
+   Supabase, servis par /api/moderation (clé de service côté serveur). Publier, refuser avec motif, corriger puis publier ;
+   P / R au clavier, flèches entre les entrées. S'appuie sur admin.js ($, el, api, parCle, message). */
+'use strict';
+(function () {
+  const GENRES = { avis: 'Avis', photo: 'Photo', suggestion: 'Suggestion', signalement: 'Signalement' };
+  const ROLES = { membre: 'membre', confiance: 'contributeur de confiance', moderateur: 'modérateur', editeur: 'éditeur', admin: 'admin' };
+  const SUGGESTION = { ajout: 'Nouveau lieu proposé', modification: 'Modification proposée', erreur: 'Erreur signalée' };
+  const STATUTS = { en_relecture: 'En attente', publie: 'Publié', refuse: 'Refusé', retire: 'Retiré' };
+  let F = null, charge = false, A = null;
+  const zoneMsg = () => (!$('vue-avis').hidden ? 'av' : 'm');
+
+  const quand = iso => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const lieu = k => parCle[k] || null;
+  const lienLieu = k => {
+    const x = lieu(k);
+    if (!x) return el('span', {}, k || '—');
+    return x.url ? el('a', { href: `${E.site}${x.url}`, target: '_blank', rel: 'noopener' }, x.nom) : el('span', {}, x.nom);
+  };
+  const etoiles = n => el('span', { class: 'a-etoiles', 'aria-label': `${n} sur 5` }, '★'.repeat(n) + '☆'.repeat(5 - n));
+
+  function auteur(x) {
+    const h = x.historique || { publie: 0, refuse: 0 };
+    return el('span', { class: 'a-carte__auteur' },
+      `${x.pseudo}${x.role && x.role !== 'membre' ? ` · ${ROLES[x.role] || x.role}` : ''} · ${h.publie} publié${h.publie > 1 ? 's' : ''}, ${h.refuse} refusé${h.refuse > 1 ? 's' : ''} · ${quand(x.cree_le)}`);
+  }
+
+  function faits(x) {
+    const L = F.libelles, lignes = [];
+    for (const [c, v] of Object.entries(x.criteres || {})) {
+      const actuel = x.fiche && x.fiche[c];
+      lignes.push([L.criteres[c] || c, L.valeurs[`${c}:${v}`] || v, actuel ? `fiche : ${L.valeurs[`${c}:${actuel}`] || actuel}` : 'fiche : non renseigné']);
+    }
+    for (const [c, v] of Object.entries(x.conditions || {})) lignes.push([`Conditions · ${c.replace('_', ' ')}`, String(v), '']);
+    const FAITS_AVIS = { profondeur_m: 'Profondeur mouillée (m)', prix_montant: 'Prix payé', prix_unite: 'Unité du prix', tenue_experience: 'Tenue constatée' };
+    for (const [c, v] of Object.entries(x.faits || {})) {
+      const vals = Array.isArray(v) ? v : [v];
+      lignes.push([FAITS_AVIS[c] || L.faits[c] || c, vals.map(w => L.faits_valeurs[`${c}:${w}`] || String(w)).join(', '), '']);
+    }
+    if (x.services && x.services.length) lignes.push(['Services vus', x.services.map(s => L.services[s] || s).join(', '), '']);
+    if (x.bateau && (x.bateau.type || x.bateau.longueur_m)) lignes.push(['Bateau', [x.bateau.type, x.bateau.longueur_m && `${x.bateau.longueur_m} m`].filter(Boolean).join(', '), '']);
+    if (!lignes.length) return null;
+    return el('dl', { class: 'a-carte__faits' }, ...lignes.map(([t, v, f]) => el('div', {}, el('dt', {}, t), el('dd', {}, v, f ? el('span', { class: 'a-carte__fiche' }, ` — ${f}`) : null))));
+  }
+
+  function actions(genre, x, carte) {
+    const motif = el('select', { 'aria-label': 'Motif du refus' }, el('option', { value: '' }, 'Motif du refus…'),
+      ...F.libelles.motifs.map(([v, t]) => el('option', { value: v }, t)));
+    const precision = el('input', { type: 'text', placeholder: 'Précision pour le membre (facultatif)', maxlength: '300' });
+    const decider = async (action, extra) => {
+      const corps = { genre, id: x.id, action, ...extra };
+      try {
+        await api('api/moderation', corps);
+        carte.classList.add('a-carte--fait');
+        carte.querySelectorAll('button, select, input, textarea').forEach(b => { b.disabled = true; });
+        if (zoneMsg() === 'av') { A = null; setTimeout(() => chargerAvis(true), 1200); } else { F.total -= 1; resume(); }
+        message(zoneMsg(), `${GENRES[genre]} : ${action === 'refuser' || action === 'rejeter' ? 'refusé' : action === 'retirer' ? 'retiré' : 'publié'}.`);
+        suivant(carte);
+      } catch (err) { message(zoneMsg(), err.message, true); }
+    };
+    const refuser = () => {
+      if (!motif.value) { message(zoneMsg(), 'Choisissez un motif de refus.', true); motif.focus(); return; }
+      const libelle = motif.selectedOptions[0].textContent + (precision.value.trim() ? ` — ${precision.value.trim()}` : '');
+      decider(genre === 'signalement' ? 'rejeter' : 'refuser', genre === 'signalement' ? { reponse: libelle } : { motif: libelle });
+    };
+    const b = (texte, f, principal) => el('button', { type: 'button', class: `a-bouton${principal ? ' a-bouton--principal' : ''}` }, texte);
+    const zone = el('div', { class: 'a-carte__actions' });
+    if (genre === 'avis' && x.statut !== 'en_relecture') {
+      // Vue « Avis » : un avis publié se retire ou se refuse, un avis refusé ou retiré se publie.
+      if (x.statut === 'publie') {
+        const retirer = b('Retirer', null, true), ref = b('Refuser');
+        retirer.addEventListener('click', () => decider('retirer', { motif: motif.value ? motif.selectedOptions[0].textContent : '' }));
+        ref.addEventListener('click', refuser);
+        zone.append(retirer, ref, motif, precision);
+        carte.dataset.p = 'retirer';
+      } else {
+        const publier = b('Publier', null, true);
+        publier.addEventListener('click', () => decider('publier', {}));
+        zone.append(publier);
+        carte.dataset.p = 'publier';
+      }
+    } else if (genre === 'avis') {
+      const publier = b('Publier', null, true), corriger = b('Corriger puis publier'), ref = b('Refuser');
+      publier.addEventListener('click', () => decider('publier', {}));
+      corriger.addEventListener('click', () => {
+        if (carte.querySelector('textarea')) return;
+        const ta = el('textarea', { maxlength: '2000', 'aria-label': 'Texte corrigé' }, x.texte || '');
+        const ok = b('Publier le texte corrigé', null, true);
+        ok.addEventListener('click', () => decider('corriger', { texte: ta.value }));
+        zone.before(ta, el('div', { class: 'a-carte__actions' }, ok));
+        ta.focus();
+      });
+      ref.addEventListener('click', refuser);
+      zone.append(publier, corriger, ref, motif, precision);
+      carte.dataset.p = 'publier';
+    } else if (genre === 'photo') {
+      const publier = b('Publier', null, true), ref = b('Refuser');
+      publier.addEventListener('click', () => decider('publier', {}));
+      ref.addEventListener('click', refuser);
+      zone.append(publier, ref, motif, precision);
+      carte.dataset.p = 'publier';
+    } else if (genre === 'suggestion') {
+      const accepter = b(x.genre === 'ajout' ? 'Créer la fiche' : 'Accepter', null, true), ref = b('Refuser');
+      accepter.addEventListener('click', async () => {
+        if (x.genre !== 'ajout') { decider('accepter', {}); return; }
+        const SOUS_TYPE = { mouillage: 'Point de mouillage publié', port_marina: 'Port / quai', plongee_spot: 'Repère de baie / plan d’eau' };
+        try {
+          const proche = lePlusProche(x.lat, x.lon);
+          const r = await api('api/lieu', { k: null, nom: x.nom, sous_type: SOUS_TYPE[x.type_lieu] || SOUS_TYPE.mouillage, zone_key: proche ? proche.zone : '',
+            lat: String(x.lat), lon: String(x.lon), coord_status: 'ok', statut_publication: 'brouillon', nature_repere: '', zone: [],
+            note: `Proposé par ${x.pseudo} (suggestion ${x.id})${x.texte ? ' : ' + x.texte.slice(0, 300) : ''}` });
+          charger(r.etat); rappeler();
+          decider('accepter', { place_ext_key: r.k });
+        } catch (err) { message(zoneMsg(), err.message, true); }
+      });
+      ref.addEventListener('click', refuser);
+      zone.append(accepter, ref, motif, precision);
+      carte.dataset.p = 'accepter';
+    } else {
+      const traiter = b('Traité', null, true), rejeter = b('Rejeter');
+      const reponse = el('input', { type: 'text', placeholder: 'Réponse à l’auteur (DSA)', maxlength: '500' });
+      traiter.addEventListener('click', () => decider('traiter', { reponse: reponse.value }));
+      rejeter.addEventListener('click', () => decider('rejeter', { reponse: reponse.value || 'Signalement non retenu.' }));
+      zone.append(traiter, rejeter, reponse);
+      carte.dataset.p = 'traiter';
+    }
+    carte.dataset.r = genre === 'signalement' ? 'rejeter' : 'refuser';
+    carte.addEventListener('keydown', e => {
+      if (e.target.matches('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'p' || e.key === 'P') { e.preventDefault(); zone.querySelector('.a-bouton--principal').click(); }
+      else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); refuser(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); suivant(carte); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); const p = carte.previousElementSibling; if (p) p.focus(); }
+    });
+    return zone;
+  }
+
+  function suivant(carte) {
+    let n = carte.nextElementSibling;
+    while (n && n.classList.contains('a-carte--fait')) n = n.nextElementSibling;
+    if (n) n.focus();
+  }
+
+  function carte(genre, x) {
+    const c = el('li', { class: 'a-carte', tabindex: '0' });
+    const tete = el('div', { class: 'a-carte__tete' }, el('span', { class: 'a-carte__genre' }, genre === 'suggestion' ? SUGGESTION[x.genre] || GENRES[genre] : GENRES[genre]),
+      el('strong', {}, lienLieu(x.ext_key || x.place_ext_key || (x.objet === 'lieu' ? x.objet_id : null))), auteur(x));
+    c.append(tete);
+    if (genre === 'avis') {
+      const statut = el('span', { class: `a-badge ${x.statut === 'publie' ? 'a-badge--modifie' : x.statut === 'en_relecture' ? 'a-badge--brouillon' : 'a-badge--archive'}` }, STATUTS[x.statut] || x.statut);
+      c.append(el('div', {}, etoiles(x.note), ` · séjour ${x.visite.slice(0, 7)} `, statut, x.langue !== 'fr' ? el('span', { class: 'a-badge a-badge--approx' }, x.langue) : null));
+      if (x.motif_refus) c.append(el('p', { class: 'a-aide' }, `Motif : ${x.motif_refus}`));
+      if (x.texte) c.append(el('p', { class: 'a-carte__texte', lang: x.langue }, x.texte));
+      if (x.texte && x.langue !== 'fr') c.append(x.traduction_fr ? el('p', { class: 'a-carte__texte a-carte__trad' }, el('span', { class: 'a-aide' }, 'Traduction automatique : '), x.traduction_fr)
+        : el('p', { class: 'a-aide' }, 'Pas encore de traduction française : lancer python3 etl/traduire_avis.py.'));
+      const f = faits(x); if (f) c.append(f);
+    } else if (genre === 'photo') {
+      c.append(x.url ? el('a', { href: x.url, target: '_blank', rel: 'noopener' }, el('img', { class: 'a-carte__photo', src: x.url, alt: '' }))
+        : el('p', { class: 'a-aide' }, 'Image indisponible (adresse signée refusée).'));
+      c.append(el('p', { class: 'a-aide' }, `${x.largeur} × ${x.hauteur}${x.legende ? ` · « ${x.legende} »` : ''}${x.avis_id ? ` · jointe à l’avis ${x.avis_id}` : ''}`));
+    } else if (genre === 'suggestion') {
+      if (x.genre === 'ajout') c.append(el('p', { class: 'a-carte__texte' }, `${x.nom} (${x.type_lieu}) · ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}${x.zone_ext_key ? ` · ${x.zone_ext_key}` : ''}`));
+      if (x.texte) c.append(el('p', { class: 'a-carte__texte' }, x.texte));
+      const contenu = x.contenu || {};
+      const f = faits({ criteres: contenu.criteres, conditions: contenu.conditions, faits: contenu.faits, services: contenu.services });
+      if (f) c.append(f);
+      if (contenu.modification) c.append(el('pre', { class: 'a-carte__texte' }, JSON.stringify(contenu.modification, null, 1)));
+      if (x.genre === 'ajout') {
+        const voir = el('button', { type: 'button', class: 'a-lien' }, 'Voir sur la carte');
+        voir.addEventListener('click', () => { basculer('carte'); if (carte) carte.flyTo({ center: [x.lon, x.lat], zoom: 14 }); });
+        c.append(voir, el('p', { class: 'a-aide' }, '« Créer la fiche » ajoute un point en brouillon (note : proposé par le membre) et accepte la proposition ; '
+          + 'un doublon se refuse avec le motif « Doublon ».'));
+      } else c.append(el('p', { class: 'a-aide' }, 'Accepter enregistre la décision ; la fiche se corrige ensuite dans Carte ou Tableaux.'));
+    } else {
+      c.append(el('p', { class: 'a-carte__texte' }, `${x.objet} ${x.objet_id} · motif : ${x.motif}${x.email ? ` · ${x.email}` : ''}`));
+      if (x.texte) c.append(el('p', { class: 'a-carte__texte' }, x.texte));
+    }
+    c.append(actions(genre, x, c));
+    return c;
+  }
+
+  function resume() {
+    const n = F ? F.total : 0;
+    $('m-compte').textContent = String(n);
+    $('m-compte').hidden = !n;
+    const na = F ? F.avis.length : 0;
+    $('av-compte').textContent = String(na);
+    $('av-compte').hidden = !na;
+    if (!F) return;
+    $('m-resume').textContent = n ? `${F.avis.length} avis · ${F.photos.length} photos · ${F.suggestions.length} suggestions · ${F.signalements.length} signalements`
+      : 'Rien à valider.';
+  }
+
+  async function charger() {
+    message(zoneMsg(), 'Chargement…');
+    try {
+      F = await api('api/moderation');
+    } catch (err) { F = null; message(zoneMsg(), err.message, true); resume(); return; }
+    message(zoneMsg(), '');
+    resume();
+    const tout = [...F.signalements.map(x => ['signalement', x]), ...F.avis.map(x => ['avis', x]), ...F.photos.map(x => ['photo', x]),
+      ...F.suggestions.map(x => ['suggestion', x])];
+    $('m-liste').replaceChildren(...tout.map(([g, x]) => carte(g, x)));
+    charge = true;
+    if (carte && carte.isStyleLoaded && carte.isStyleLoaded()) propositionsCarte(); else if (carte) carte.on('load', propositionsCarte);
+  }
+
+  // Lieux proposés en orange sur la carte (comme les tracés « À rattacher »), bulle au clic.
+  function propositionsCarte() {
+    if (!carte || !F) return;
+    const features = F.suggestions.filter(x => x.genre === 'ajout' && x.lat !== null).map(x => ({ type: 'Feature',
+      properties: { nom: `${x.nom} (proposé par ${x.pseudo})` }, geometry: { type: 'Point', coordinates: [x.lon, x.lat] } }));
+    const source = carte.getSource('propositions');
+    if (source) { source.setData({ type: 'FeatureCollection', features }); return; }
+    carte.addSource('propositions', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+    carte.addLayer({ id: 'propositions', type: 'circle', source: 'propositions',
+      paint: { 'circle-color': '#ffffff', 'circle-radius': 7, 'circle-stroke-color': '#e8590c', 'circle-stroke-width': 3 } });
+    carte.on('click', 'propositions', e => { new maplibregl.Popup().setLngLat(e.lngLat).setText(e.features[0].properties.nom).addTo(carte); });
+  }
+  // Vue « Avis » : tous les avis ou ceux d'un statut, recherche sur le lieu, le pseudo et le texte, mêmes cartes et actions.
+  async function chargerAvis(silencieux) {
+    if (!silencieux) message('av', 'Chargement…');
+    try {
+      A = await api('api/avis?statut=' + encodeURIComponent($('av-statut').value));
+    } catch (err) { A = null; message('av', err.message, true); $('av-liste').replaceChildren(); return; }
+    message('av', '');
+    const c = A.comptes;
+    $('av-resume').textContent = `${c.en_relecture} en attente · ${c.publie} publié${c.publie > 1 ? 's' : ''} · ${c.refuse} refusé${c.refuse > 1 ? 's' : ''} · ${c.retire} retiré${c.retire > 1 ? 's' : ''}`;
+    $('av-compte').textContent = String(c.en_relecture);
+    $('av-compte').hidden = !c.en_relecture;
+    afficherAvis();
+  }
+  function afficherAvis() {
+    if (!A) return;
+    const q = norm($('av-q').value.trim());
+    const liste = A.avis.filter(x => !q || norm(`${x.ext_key} ${(lieu(x.ext_key) || {}).nom || ''} ${x.pseudo} ${x.texte || ''}`).includes(q));
+    const ancien = F; F = A;  // les cartes lisent les libellés dans F.libelles
+    $('av-liste').replaceChildren(...(liste.length ? liste.map(x => carte('avis', x)) : [el('li', { class: 'a-aide' }, 'Aucun avis.')]));
+    F = ancien;
+  }
+  document.addEventListener('avis', () => { if (!A) chargerAvis(); });
+  $('av-statut').addEventListener('change', () => chargerAvis());
+  $('av-q').addEventListener('input', afficherAvis);
+  $('av-rafraichir').addEventListener('click', () => chargerAvis());
+  document.addEventListener('moderation', () => { if (!charge) charger(); });
+  $('m-rafraichir').addEventListener('click', charger);
+  // Le badge au chargement de l'admin, sans bloquer le reste ; sans clé de service, il reste caché.
+  document.addEventListener('etat', () => { if (!charge && !F) api('api/moderation').then(f => { F = f; resume(); }, () => {}); }, { once: true });
+})();

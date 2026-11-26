@@ -1,11 +1,23 @@
-"""Nootik score (D029, docs/ALGORITHME-SCORE.md) : note sur 10 de chaque critère, des cinq groupes et du lieu, nuit, usages.
+"""Portolea score (D029, docs/ALGORITHME-SCORE.md) : note sur 10 de chaque critère, des cinq groupes et du lieu, nuit, usages.
 
 Code pur : barèmes et règles en tables (referentiel.py). Un critère sans valeur sort de la moyenne et baisse la confiance ;
 « sans objet » ne compte pas ; un mouillage interdit n'a pas de note ; plafonds de sécurité.
 """
+import csv
+import json
 import re
+from collections import Counter
+from datetime import date
+from pathlib import Path
 
 import referentiel as R
+
+# Avis publiés des membres (D042, etl/avis_membres.py) : jamais de texte, seulement notes, dates et critères.
+AVIS_CSV = Path(__file__).resolve().parent.parent / "data/review/avis-membres.csv"
+N0 = 5               # poids de la base initiale : cinq avis la contrebalancent (EVALUATION §10)
+VIEUX_MOIS = 24      # au-delà, un avis pèse moitié moins
+POIDS_CONFIANCE = 1.5
+_AVIS = None
 
 TENUE_FOND = {"sable": 10, "vase_compacte": 9, "sable_vaseux": 8, "vase": 7, "vase_molle": 5, "gravier": 4, "galets": 3,
               "herbier": 2, "corail": 1, "roche": 1, "dalle": 0}  # barème du fondateur (24/11), corail ajouté
@@ -290,25 +302,94 @@ def _pondere(notes, poids):
     return sum(notes[c] * p for c, p in connus.items()) / sum(connus.values()), sum(connus.values()) / sum(poids.values())
 
 
+def lire_avis(chemin=AVIS_CSV):
+    """{lieu : [{note, visite, confiance, criteres}]} du CSV des avis publiés ; {} sans fichier."""
+    if not chemin.exists():
+        return {}
+    o = {}
+    with chemin.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            try:
+                criteres = json.loads(r.get("criteres") or "{}")
+            except ValueError:
+                criteres = {}
+            o.setdefault(r["lieu"], []).append({"note": int(r["note"]), "visite": r.get("visite") or "", "confiance": r.get("confiance") == "oui",
+                                                "criteres": criteres if isinstance(criteres, dict) else {}})
+    return o
+
+
+def avis_du_lieu(lieu):
+    """Les avis publiés d'un lieu, lus une fois par construction."""
+    global _AVIS
+    if _AVIS is None:
+        _AVIS = lire_avis()
+    return _AVIS.get(lieu, [])
+
+
+def poids_avis(avis, aujourd_hui=None):
+    """1, × 1,5 pour un contributeur de confiance, ÷ 2 au-delà de 24 mois de séjour."""
+    aujourd_hui = aujourd_hui or date.today()
+    w = POIDS_CONFIANCE if avis.get("confiance") else 1.0
+    v = avis.get("visite") or ""
+    try:
+        age = (aujourd_hui.year - int(v[:4])) * 12 + aujourd_hui.month - int(v[5:7])
+    except ValueError:
+        return w
+    return w * 0.5 if age > VIEUX_MOIS else w
+
+
+def note_avec_avis(cle, note_initiale, avis, aujourd_hui=None):
+    """(note, valeur la plus citée, n) d'un critère d'après les avis : moyenne bayésienne (N0 × note initiale + Σ poids × note)
+    / (N0 + Σ poids) ; sans note initiale, la moyenne pondérée des avis. (None, None, 0) si aucun avis ne renseigne le critère."""
+    notes = []
+    for a in avis:
+        v = (a.get("criteres") or {}).get(cle)
+        n = R.NOTE_VALEUR.get((cle, v))
+        if n is not None:
+            notes.append((n, poids_avis(a, aujourd_hui), v))
+    if not notes:
+        return None, None, 0
+    somme, poids = sum(n * w for n, w, _ in notes), sum(w for _, w, _ in notes)
+    note = somme / poids if note_initiale is None else (N0 * note_initiale + somme) / (N0 + poids)
+    return note, Counter(v for _, _, v in notes).most_common(1)[0][0], len(notes)
+
+
+def resume_avis(avis):
+    """(n, moyenne des notes sur 5 à une décimale, répartition {5: n, …, 1: n}) ; (0, None, {}) sans avis."""
+    if not avis:
+        return 0, None, {}
+    notes = [a["note"] for a in avis]
+    return len(notes), round(sum(notes) / len(notes), 1), {k: notes.count(k) for k in (5, 4, 3, 2, 1)}
+
+
 def libelle(note):
     if note is None:
         return "Pas encore de note"
     return "Excellent" if note >= 9 else "Très bon" if note >= 8 else "Bon" if note >= 7 else "Correct" if note >= 5 else "Mitigé"
 
 
-def evaluer(a, genre="mouillage"):
+def evaluer(a, avis=None, genre="mouillage"):
     """Portolea score d'un mouillage (attributs_mouillage.attributs) ou d'un port (`genre` = port, grille D052) d'après ses attributs :
-    {genre, interdit, note, libelle, confiance, part_connue, plafond, groupes, criteres, nuit, usages, adapte, deconseille, debutant}.
-    `interdit` : le lieu n'a pas de note (mouillage interdit, port sans place visiteurs) et `libelle` dit pourquoi."""
+    {interdit, note, libelle, confiance, part_connue, plafond, groupes, criteres, nuit, usages, adapte, deconseille, debutant, nb_avis}.
+    `interdit` : le lieu n'a pas de note (mouillage interdit, port sans place visiteurs) et `libelle` dit pourquoi.
+    `avis` : les avis publiés des membres (sinon ceux du lieu `_lieu` des attributs) : chaque critère qu'ils renseignent
+    est pondéré par la moyenne bayésienne de note_avec_avis (D042, EVALUATION §10) ; un critère inconnu prend leur valeur."""
     a = a or {}
     g = grille(genre)
     mouillage = g is GRILLES["mouillage"]
+    if avis is None:
+        avis = avis_du_lieu(a["_lieu"]) if a.get("_lieu") else []
     crit, notes = [], {}
     for cle, nom, groupe, _, _ in g["criteres"]:
         v, n, origine = critere(a, cle, genre)
         sans_objet = v is not None and n is None
+        nb = 0
+        if avis and not sans_objet:
+            n2, v2, nb = note_avec_avis(cle, n, avis)
+            if nb:
+                n, v, origine = n2, v if v is not None else v2, origine or "avis"
         notes[cle] = n
-        crit.append({"cle": cle, "libelle": nom, "groupe": groupe, "valeur": v, "origine": origine, "sans_objet": sans_objet,
+        crit.append({"cle": cle, "libelle": nom, "groupe": groupe, "valeur": v, "origine": origine, "sans_objet": sans_objet, "avis": nb,
                      "valeur_libelle": R.LIBELLE_VALEUR.get((cle, v), "Non renseigné"),
                      "note": None if n is None else round(n, 1), "etoiles": None if n is None else round(n) / 2})
     applicables = {c["cle"] for c in crit if not c["sans_objet"]}
@@ -355,4 +436,4 @@ def evaluer(a, genre="mouillage"):
     return {"genre": "mouillage" if mouillage else "port", "interdit": interdit, "note": note, "libelle": ferme if interdit else libelle(note),
             "confiance": "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee", "part_connue": round(part, 2),
             "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
-            "adapte": adapte, "deconseille": deconseille, "debutant": debutant}
+            "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis)}

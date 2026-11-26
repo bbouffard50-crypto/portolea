@@ -1,0 +1,592 @@
+/* Portolea — panneau « Donnez votre avis » des fiches (D042, docs/AVIS.md §2). HTML construit par site/panneau_avis.py.
+   Connexion à la demande (le brouillon reste dans sessionStorage, compte.js ramène ici après l'inscription), envoi à
+   Supabase par son API REST avec le jeton du membre (règles et quotas vérifiés par la base), photos réduites en WebP
+   dans le navigateur, sans métadonnées. Sans configuration : démo. */
+(function () {
+  'use strict';
+  /* ---- constructeurs du formulaire, depuis /assets/avis.json ; partagés avec proposer.js (window.portolea.avisFormulaire) ---- */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function pastilles(nom, valeurs, multiple, decochable) {
+    var genre = multiple ? 'checkbox' : 'radio';
+    return '<div class="v-pastilles" role="group"' + (decochable !== false && !multiple ? ' data-decochable' : '') + '>' + valeurs.map(function (v) {
+      return '<label class="v-pastille"><input type="' + genre + '" name="' + nom + '" value="' + esc(v[0]) + '"><span>' + esc(v[1]) + '</span></label>';
+    }).join('') + '</div>';
+  }
+  function critere(c, manque) {
+    return '<fieldset class="v-critere' + (manque ? ' v-critere--manque' : '') + '"><legend>' + esc(c.libelle)
+      + (manque ? '<span class="n-badge">Personne ne l’a encore dit</span>' : '') + '</legend>' + pastilles('crit_' + c.cle, c.valeurs) + '</fieldset>';
+  }
+  function bloc(titre, contenu, classe) {
+    return '<fieldset class="v-bloc' + (classe ? ' ' + classe : '') + '"><legend class="t-h3">' + esc(titre) + '</legend>' + contenu + '</fieldset>';
+  }
+  // La grille du genre (D052) : critères, groupes, faits et services d'un mouillage ou d'un port.
+  function grille(ref, genre) {
+    var port = genre === 'port' || genre === 'port_marina';
+    return { criteres: port ? ref.criteres_port || [] : ref.criteres, groupes: port ? ref.groupes_port || [] : ref.groupes,
+      autour: port ? ref.autour_port || [] : ref.autour, faitsLibelles: port ? ref.faits_libelles_port || {} : ref.faits_libelles || {} };
+  }
+  // Le niveau 2 d'un avis ou d'un lieu proposé : conditions, critères (ceux de `manque` en tête), faits, services (port : sa grille, D052).
+  function niveau2Html(ref, genre, manque) {
+    manque = manque || [];
+    var g = grille(ref, genre);
+    var options = function (liste) { return liste.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>'; }).join(''); };
+    var prix = '<fieldset class="v-critere"><legend>Prix payé</legend><div class="v-prix">'
+      + '<label class="v-pastille v-pastille--case"><input type="checkbox" name="gratuit"><span>Gratuit</span></label>'
+      + '<input class="n-champ__saisie" type="number" name="fait_prix_montant" min="0" step="0.01" inputmode="decimal" aria-label="Montant" placeholder="Montant">'
+      + '<select class="n-champ__saisie" name="fait_prix_devise" aria-label="Devise">' + options(ref.faits.prix_devise) + '</select>'
+      + '<select class="n-champ__saisie" name="fait_prix_unite" aria-label="Unité">' + options(ref.unites) + '</select></div></fieldset>';
+    if (genre !== 'mouillage' && !g.criteres.length) return prix;
+    var o = [bloc('Conditions pendant votre séjour', ref.conditions.map(function (c) {
+      return '<fieldset class="v-critere"><legend>' + esc(c[1]) + '</legend>' + pastilles('cond_' + c[0], c[2]) + '</fieldset>';
+    }).join(''))];
+    var manquants = g.criteres.filter(function (c) { return manque.indexOf(c.cle) >= 0; });
+    if (manquants.length) o.push(bloc('Ce qui manque sur cette fiche', manquants.map(function (c) { return critere(c, true); }).join(''), 'v-bloc--manque'));
+    g.groupes.forEach(function (gr) {
+      var du = g.criteres.filter(function (c) { return c.groupe === gr[0] && manque.indexOf(c.cle) < 0; });
+      if (du.length) o.push(bloc(gr[1], du.map(function (c) { return critere(c, false); }).join('')));
+    });
+    if (genre !== 'mouillage') {
+      o.push(bloc('Ce que vous avez constaté',
+        '<fieldset class="v-critere"><legend>Poste occupé</legend>' + pastilles('fait_poste', ref.faits_port.poste) + '</fieldset>'
+        + '<fieldset class="v-critere"><legend>Électricité au quai</legend>' + pastilles('fait_tension', ref.faits_port.tension, true) + '</fieldset>'
+        + prix));
+      o.push('<details class="v-plus"><summary>Services vus au ponton et autour</summary>' + g.autour.map(function (a) {
+        return '<fieldset class="v-critere"><legend>' + esc(a[0]) + '</legend>' + pastilles('services', a[1], true) + '</fieldset>';
+      }).join('') + '</details>');
+      return o.join('');
+    }
+    o.push(bloc('Ce que vous avez constaté',
+      '<fieldset class="v-critere"><legend>Amarrage utilisé</legend>' + pastilles('fait_amarrage', ref.faits.amarrage) + '</fieldset>'
+      + '<fieldset class="v-critere"><legend>Fond trouvé</legend>' + pastilles('fait_fond', ref.faits.fond, true) + '</fieldset>'
+      + '<fieldset class="v-critere"><legend>Profondeur où vous avez mouillé</legend><div class="v-prix">'
+      + '<input class="n-champ__saisie" type="number" name="fait_profondeur_m" min="0" max="60" step="0.1" inputmode="decimal" aria-label="Profondeur en mètres" placeholder="m"></div></fieldset>'
+      + '<fieldset class="v-critere"><legend>L’ancre a-t-elle tenu ?</legend>' + pastilles('fait_tenue_experience', ref.faits.tenue_experience) + '</fieldset>'
+      + prix
+      + '<fieldset class="v-critere"><legend>Trajet en annexe</legend>' + pastilles('fait_trajet_annexe', ref.faits.trajet_annexe) + '</fieldset>'));
+    o.push('<details class="v-plus"><summary>Services vus à terre</summary>' + ref.autour.map(function (a) {
+      return '<fieldset class="v-critere"><legend>' + esc(a[0]) + '</legend>' + pastilles('services', a[1], true) + '</fieldset>';
+    }).join('') + '</details>');
+    return o.join('');
+  }
+  function fournisseursHtml(ref) {
+    return ref.fournisseurs.map(function (f) {  // logos : SVG du build (page_compte.FOURNISSEURS), pas une saisie
+      return '<li><button class="n-btn n-btn--secondaire n-btn--large k-tiers" type="button" data-fournisseur="' + esc(f[0]) + '"' + (f[3] ? '' : ' data-bientot="1"') + '>'
+        + '<svg class="k-tiers__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + f[2] + '</svg><span>Continuer avec ' + esc(f[1]) + '</span>'
+        + (f[3] ? '' : ' <span class="n-badge k-bientot">bientôt</span>') + '</button></li>';
+    }).join('');
+  }
+  // Ce que le formulaire dit, bloc par bloc : {conditions, criteres, faits, services} depuis les champs cond_/crit_/fait_/services.
+  function lireBlocs(form) {
+    var d = { conditions: {}, criteres: {}, faits: {}, services: [] };
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.type === 'file') return;
+      var m = /^(cond|crit|fait)_(.+)$/.exec(el.name);
+      if (el.name === 'services') { if (el.checked) d.services.push(el.value); return; }
+      if (!m) return;
+      var b = { cond: 'conditions', crit: 'criteres', fait: 'faits' }[m[1]], cle = m[2];
+      if (el.type === 'radio') { if (el.checked) d[b][cle] = el.value; }
+      else if (el.type === 'checkbox') { if (el.checked) (d[b][cle] = d[b][cle] || []).push(el.value); }
+      else if (el.type === 'number') { if (el.value !== '') d[b][cle] = parseFloat(el.value); }
+      else if (el.tagName === 'SELECT') { d[b][cle] = el.value; }
+    });
+    if (form.elements.gratuit && form.elements.gratuit.checked) d.faits.prix_montant = 0;
+    if (d.faits.prix_montant === undefined) { delete d.faits.prix_devise; delete d.faits.prix_unite; }
+    return d;
+  }
+  window.portolea = window.portolea || {};
+  window.portolea.avisFormulaire = { niveau2: niveau2Html, fournisseurs: fournisseursHtml, lireBlocs: lireBlocs, esc: esc };
+
+  var racine = document.querySelector('.v-avis');
+  if (!racine) return;
+  var page = document.querySelector('.s-page');
+  var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle'),
+    lieu: racine.getAttribute('data-lieu'), genre: racine.getAttribute('data-genre'), photosMax: parseInt(racine.getAttribute('data-photos-max'), 10) || 5,
+    manque: (racine.getAttribute('data-manque') || '').split(',').filter(Boolean) };
+  var LANGUE = document.documentElement.lang || 'fr';
+  var URL_ESPACE = '/' + LANGUE + '/compte/';
+  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.avis.' + cfg.lieu, CLE_OUVRIR = 'portolea.avis.ouvrir';
+  var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
+  var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
+  var LIBELLES_NOTE = ['', 'À éviter', 'Décevant', 'Correct', 'Très bien', 'Exceptionnel'];
+  var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
+  var form = racine.querySelector('form'), volet = racine.querySelector('.v-avis__volet');
+  page.appendChild(racine);  // hors des colonnes de la fiche (la colonne « En bref », collante, a son propre empilement) : le volet passe au-dessus de tout
+  var uid = null, profil = null, existant = null, photos = [], ouvreur = null, envoiEnCours = false, referentielPromesse = null;
+
+  /* ---- session Supabase (même rangement que compte.js) ---- */
+  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
+  function garder(s) { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); }
+  function oublier() { localStorage.removeItem(CLE_SESSION); }
+  function sujet(jeton) {
+    try { return JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) { return null; }
+  }
+  function api(chemin, options) {
+    options = options || {};
+    var s = session();
+    var entetes = { apikey: cfg.cle };
+    if (!(options.corps instanceof Blob)) entetes['Content-Type'] = 'application/json';
+    else entetes['Content-Type'] = options.corps.type;
+    if (s) entetes.Authorization = 'Bearer ' + s.access_token;
+    if (options.prefer) entetes.Prefer = options.prefer;
+    var corps = options.corps === undefined ? undefined : (options.corps instanceof Blob ? options.corps : JSON.stringify(options.corps));
+    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: corps }).then(function (r) {
+      if (r.status === 204) return null;
+      return r.text().then(function (t) {
+        var json = null;
+        try { json = t ? JSON.parse(t) : null; } catch (e) { json = null; }
+        if (!r.ok) {
+          var e = new Error((json && (json.message || json.msg || json.error_description || json.error)) || ('Erreur ' + r.status));
+          e.code = json && json.code; e.statut = r.status; throw e;
+        }
+        return json;
+      });
+    });
+  }
+  function rafraichir() {
+    var s = session();
+    if (!s) return Promise.reject(new Error('anonyme'));
+    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
+    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } })
+      .then(function (j) {
+        garder({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in });
+        return session();
+      }, function () { oublier(); throw new Error('anonyme'); });
+  }
+
+  /* ---- panneau ---- */
+  function montrer(etat) {
+    racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== etat; });
+  }
+  function erreur(texte) {
+    var el = form.querySelector('[data-erreur]');
+    el.textContent = texte || ''; el.hidden = !texte;
+    if (texte) el.scrollIntoView({ block: 'nearest' });
+  }
+  function ouvrir(mode, declencheur) {
+    ouvreur = declencheur || null;
+    racine.hidden = false;
+    document.body.classList.add('v-avis-ouvert');
+    volet.scrollTop = 0;
+    if (!cfg.url) { montrer('demo'); volet.focus(); return; }
+    if (!session()) { montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); connexionPrete(); volet.focus(); return; }
+    montrer('attente');
+    Promise.all([charger(), referentiel()]).then(function (r) {
+      if (mode === 'modification' || mode === 'erreur') { formulaireSuggestion(mode, r[1]); return; }
+      construireNiveau2(r[1]); formulaire(mode);
+    }, function (e) {
+      if (e.message === 'anonyme' || e.statut === 401) { oublier(); montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); }
+      else if (e.message === 'profil') { sessionStorage.setItem('portolea.retour', location.pathname); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); location.href = URL_ESPACE; }
+      else if (e.message === 'referentiel') { montrer('demo'); racine.querySelector('[data-etat="demo"] p').textContent = 'Le formulaire est indisponible hors ligne : réessayez une fois connecté à Internet.'; }
+      else { montrer('formulaire'); erreur(traduire(e)); }
+    });
+  }
+  function connexionPrete() {
+    referentiel().then(construireFournisseurs, function () {
+      racine.querySelector('[data-fournisseurs-liste]').innerHTML = '<li class="t-petit">Connexion indisponible hors ligne.</li>';
+    });
+  }
+  function fermer() {
+    racine.hidden = true;
+    document.body.classList.remove('v-avis-ouvert');
+    if (ouvreur && ouvreur.focus) ouvreur.focus();
+  }
+  function connecter(fournisseur) {
+    sessionStorage.setItem('portolea.retour', location.pathname);
+    var p = new URLSearchParams({ provider: fournisseur, redirect_to: location.origin + URL_ESPACE, scopes: SCOPES[fournisseur] || '' });
+    location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
+  }
+
+  /* ---- données du membre ---- */
+  function charger() {
+    return rafraichir().then(function (s) {
+      uid = sujet(s.access_token);
+      if (!uid) throw new Error('anonyme');
+      return api('/rest/v1/profils?select=pseudo,langue,bateau,role&id=eq.' + uid);
+    }).then(function (rows) {
+      profil = rows && rows[0];
+      if (!profil) throw new Error('profil');
+      return api('/rest/v1/avis?select=*&ext_key=eq.' + encodeURIComponent(cfg.lieu) + '&membre_id=eq.' + uid);
+    }).then(function (rows) { existant = rows && rows[0] ? rows[0] : null; });
+  }
+  function bateauTexte(b) {
+    if (!b || (!b.type && !b.longueur_m)) return '';
+    var o = [];
+    if (b.type) o.push(b.type);
+    if (b.longueur_m) o.push(b.longueur_m + ' m');
+    if (b.tirant_eau_m) o.push('tirant d’eau ' + b.tirant_eau_m + ' m');
+    return o.join(', ');
+  }
+
+  /* ---- niveau 2 et boutons de connexion, construits depuis /assets/avis.json (un fichier pour toutes les fiches) ---- */
+  function referentiel() {
+    if (!referentielPromesse) {
+      referentielPromesse = fetch('/assets/avis.json').then(function (r) { if (!r.ok) throw new Error('referentiel'); return r.json(); })
+        .catch(function () { referentielPromesse = null; throw new Error('referentiel'); });
+    }
+    return referentielPromesse;
+  }
+  function construireNiveau2(ref) {
+    var zone = racine.querySelector('[data-niveau2-contenu]');
+    if (!zone.childElementCount) zone.innerHTML = niveau2Html(ref, cfg.genre, cfg.manque);
+  }
+  function construireFournisseurs(ref) {
+    var ul = racine.querySelector('[data-fournisseurs-liste]');
+    if (!ul.childElementCount) ul.innerHTML = fournisseursHtml(ref);
+  }
+
+  /* ---- formulaire ---- */
+  function moisCourant() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+  function formulaire(mode) {
+    var visite = form.elements.visite;
+    visite.max = moisCourant();
+    var texteBateau = bateauTexte(profil.bateau);
+    racine.querySelector('[data-bateau]').hidden = !texteBateau;
+    racine.querySelector('[data-bateau-texte]').textContent = texteBateau;
+    racine.querySelector('[data-titre]').textContent = existant ? 'Modifier mon avis' : 'Votre avis';
+    racine.querySelector('[data-envoyer-texte]').textContent = existant ? 'Mettre à jour mon avis' : 'Publier mon avis';
+    racine.querySelector('[data-supprimer]').hidden = !existant;
+    form.reset(); photos = []; rendrePhotos(); erreur('');
+    if (existant) ecrire(depuisBase(existant));
+    else {
+      var brouillon = null;
+      try { brouillon = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { brouillon = null; }
+      if (brouillon) ecrire(brouillon); else visite.value = moisCourant();
+    }
+    noteLibelle(); compteur();
+    var niveau2 = racine.querySelector('[data-niveau2]');
+    if (mode === 'completer') niveau2.open = true;
+    montrer('formulaire');
+    if (mode === 'photo') form.elements.photos.click();
+    else if (mode === 'completer') niveau2.scrollIntoView({ block: 'start' });
+    else volet.focus();
+  }
+  function depuisBase(a) {
+    return { note: String(a.note), visite: (a.visite || '').slice(0, 7), texte: a.texte || '', conditions: a.conditions || {},
+      criteres: a.criteres || {}, faits: a.faits || {}, services: a.services || [] };
+  }
+  function lire() {
+    var d = lireBlocs(form);
+    d.note = form.elements.note.value || ''; d.visite = form.elements.visite.value; d.texte = form.elements.texte.value.trim();
+    return d;
+  }
+  function ecrire(d) {
+    if (d.note) form.elements.note.value = d.note;
+    form.elements.visite.value = d.visite || moisCourant();
+    form.elements.texte.value = d.texte || '';
+    var blocs = { cond: d.conditions || {}, crit: d.criteres || {}, fait: d.faits || {} };
+    Array.prototype.forEach.call(form.elements, function (el) {
+      var m = /^(cond|crit|fait)_(.+)$/.exec(el.name || '');
+      if (el.name === 'services') { el.checked = (d.services || []).indexOf(el.value) >= 0; return; }
+      if (!m) return;
+      var v = blocs[m[1]][m[2]];
+      if (v === undefined) return;
+      if (el.type === 'radio' || el.type === 'checkbox') el.checked = Array.isArray(v) ? v.indexOf(el.value) >= 0 : String(v) === el.value;
+      else el.value = v;
+    });
+    if (form.elements.gratuit) form.elements.gratuit.checked = (d.faits || {}).prix_montant === 0;
+  }
+  function brouillon() { if (!existant) try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(lire())); } catch (e) { /* plein */ } }
+  function noteLibelle() { racine.querySelector('[data-note-libelle]').textContent = LIBELLES_NOTE[parseInt(form.elements.note.value, 10) || 0]; }
+  function compteur() { racine.querySelector('[data-compteur]').textContent = String(form.elements.texte.value.length); }
+
+  /* ---- proposer une modification, signaler une erreur (table suggestions, D042 lot 6) ---- */
+  var formSugg = racine.querySelector('[data-form-suggestion]');
+  function formulaireSuggestion(mode, ref) {
+    var champ = formSugg.elements.champ;
+    if (champ.options.length <= 1 && ref) {
+      var g = grille(ref, cfg.genre);
+      var o = g.criteres.map(function (c) { return '<option value="' + esc(c.cle) + '">' + esc(c.libelle) + '</option>'; });
+      Object.keys(g.faitsLibelles).forEach(function (k) { o.push('<option value="' + esc(k) + '">' + esc(g.faitsLibelles[k]) + '</option>'); });
+      champ.insertAdjacentHTML('beforeend', o.join(''));
+    }
+    formSugg.reset();
+    formSugg.elements.genre.value = mode;
+    racine.querySelector('[data-titre]').textContent = mode === 'erreur' ? 'Signaler une erreur' : 'Proposer une modification';
+    racine.querySelectorAll('[data-si-modification]').forEach(function (el) { el.hidden = mode !== 'modification'; });
+    montrer('suggestion');
+    (mode === 'modification' ? champ : formSugg.elements.texte).focus();
+  }
+  function envoyerSuggestion() {
+    if (envoiEnCours) return;
+    var genre = formSugg.elements.genre.value, texte = formSugg.elements.texte.value.trim();
+    var champ = formSugg.elements.champ.value, valeur = formSugg.elements.valeur.value.trim();
+    var err = racine.querySelector('[data-erreur-suggestion]');
+    var erreurS = function (t) { err.textContent = t || ''; err.hidden = !t; };
+    if (genre === 'modification' && !champ) return erreurS('Choisissez l’information à corriger.');
+    if (genre === 'modification' && !valeur) return erreurS('Indiquez la valeur que vous proposez.');
+    if (genre === 'erreur' && texte.length < 10) return erreurS('Décrivez l’erreur en quelques mots.');
+    if (texte.length > 1000) return erreurS('Mille caractères au plus.');
+    erreurS('');
+    var corps = { genre: genre, ext_key: cfg.lieu, texte: texte || null,
+      contenu: genre === 'modification' ? { modification: { champ: champ, valeur: valeur.slice(0, 200) } } : {} };
+    var bouton = formSugg.querySelector('button[type="submit"]');
+    envoiEnCours = true; bouton.disabled = true;
+    api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
+      racine.querySelector('[data-merci-texte]').textContent = genre === 'erreur' ? 'Merci ! Un modérateur vérifie et corrige la fiche.'
+        : 'Merci ! Un modérateur vérifie votre proposition avant de corriger la fiche.';
+      montrer('merci');
+    }).catch(function (e) {
+      if (e.statut === 401) { oublier(); montrer('connexion'); return; }
+      erreurS(traduire(e));
+    }).then(function () { envoiEnCours = false; bouton.disabled = false; });
+  }
+  if (formSugg) formSugg.addEventListener('submit', function (e) { e.preventDefault(); envoyerSuggestion(); });
+
+  /* ---- photos : réduites en WebP dans le navigateur, sans métadonnées ---- */
+  function ajouterPhotos(fichiers) {
+    var place = cfg.photosMax - photos.length;
+    if (fichiers.length > place) dire(place <= 0 ? 'Cinq photos au plus par avis.' : 'Seules les ' + place + ' premières photos sont gardées (cinq au plus).');
+    Array.prototype.slice.call(fichiers, 0, Math.max(place, 0)).forEach(function (f) {
+      reduire(f).then(function (p) { photos.push(p); rendrePhotos(); }, function () { dire('Photo illisible : ' + f.name); });
+    });
+  }
+  function reduire(fichier) {
+    return new Promise(function (resoudre, rejeter) {
+      var url = URL.createObjectURL(fichier), img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var l = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+        if (l < 400 || h < 400) { rejeter(new Error('petite')); return; }
+        var c = document.createElement('canvas'); c.width = l; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, l, h);
+        c.toBlob(function (blob) {
+          if (!blob) { rejeter(new Error('webp')); return; }
+          resoudre({ blob: blob, largeur: l, hauteur: h, apercu: URL.createObjectURL(blob), legende: '' });
+        }, 'image/webp', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rejeter(new Error('format')); };
+      img.src = url;
+    });
+  }
+  function rendrePhotos() {
+    var ul = racine.querySelector('[data-photos]');
+    ul.innerHTML = '';
+    photos.forEach(function (p, i) {
+      var li = document.createElement('li');
+      var img = document.createElement('img'); img.src = p.apercu; img.alt = ''; img.width = 96; img.height = 72;
+      var legende = document.createElement('input'); legende.type = 'text'; legende.className = 'n-champ__saisie'; legende.maxLength = 200;
+      legende.placeholder = 'Légende (facultatif)'; legende.value = p.legende; legende.setAttribute('aria-label', 'Légende de la photo ' + (i + 1));
+      legende.addEventListener('input', function () { p.legende = legende.value; });
+      var retirer = document.createElement('button'); retirer.type = 'button'; retirer.className = 'n-btn n-btn--discret'; retirer.textContent = 'Retirer';
+      retirer.addEventListener('click', function () { URL.revokeObjectURL(p.apercu); photos.splice(i, 1); rendrePhotos(); });
+      li.appendChild(img); li.appendChild(legende); li.appendChild(retirer); ul.appendChild(li);
+    });
+    racine.querySelector('.v-ajouter-photo').hidden = photos.length >= cfg.photosMax;
+  }
+
+  /* ---- envoi ---- */
+  function traduire(e) {
+    var m = e.message || '';
+    if (/schema cache|Could not find the table/i.test(m)) return 'La base n’est pas encore prête pour les avis (migration 004 à exécuter, docs/SUPABASE.md §3).';
+    if (/quota_atteint/.test(m)) return 'Vous avez atteint la limite du jour (10 avis, 20 photos, 10 suggestions). Revenez demain.';
+    if (/inscription_non_finalisee/.test(m)) return 'Finalisez d’abord votre inscription dans votre espace membre.';
+    if (/date_de_visite_invalide/.test(m)) return 'Le mois du séjour doit être passé ou en cours.';
+    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return 'Une valeur n’est pas reconnue : rechargez la page et réessayez.';
+    if (/chemin_invalide|avis_inconnu/.test(m)) return 'L’envoi de la photo a été refusé.';
+    if (e.statut === 401) return 'Votre session a expiré : reconnectez-vous.';
+    if (e.statut === 403) return 'La base a refusé l’envoi : ' + (m || 'droits insuffisants') + '.';
+    if (e.statut === 413 || /too large|exceeded/i.test(m)) return 'Une photo est trop lourde après réduction : essayez une autre.';
+    return m || 'Envoi impossible pour l’instant.';
+  }
+  function envoyer() {
+    if (envoiEnCours) return;
+    var d = lire();
+    if (!d.note) return erreur('Choisissez une note, de une à cinq étoiles de mer.');
+    if (!/^\d{4}-\d{2}$/.test(d.visite) || d.visite > moisCourant()) return erreur('Indiquez le mois de votre séjour (passé ou en cours).');
+    if (d.texte.length > 2000) return erreur('Votre avis dépasse 2 000 caractères.');
+    erreur('');
+    var corps = { ext_key: cfg.lieu, note: parseInt(d.note, 10), texte: d.texte || null, visite: d.visite + '-01',
+      conditions: d.conditions, criteres: d.criteres, faits: d.faits, services: d.services, langue: profil.langue || LANGUE };
+    var bouton = form.querySelector('[data-envoyer]');
+    envoiEnCours = true; bouton.disabled = true;
+    var requete = existant
+      ? api('/rest/v1/avis?id=eq.' + existant.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
+      : api('/rest/v1/avis', { method: 'POST', corps: corps, prefer: 'return=representation' });
+    var avis = null, ratees = 0;
+    requete.then(function (rows) {
+      avis = rows[0]; existant = avis;
+      return photos.reduce(function (suite, p) {
+        return suite.then(function () { return envoyerPhoto(p, avis.id).catch(function () { ratees += 1; }); });
+      }, Promise.resolve());
+    }).then(function () {
+      sessionStorage.removeItem(CLE_BROUILLON);
+      photos.forEach(function (p) { URL.revokeObjectURL(p.apercu); }); photos = [];
+      var texte = avis.statut === 'publie' ? 'Merci ! Votre avis est publié.' : 'Merci ! Votre avis est en relecture, il paraîtra sous 48 h.';
+      if (ratees) texte += ' ' + ratees + (ratees > 1 ? ' photos n’ont pas pu être envoyées.' : ' photo n’a pas pu être envoyée.');
+      racine.querySelector('[data-merci-texte]').textContent = texte;
+      montrer('merci');
+      marquerOuvreurs();
+    }).catch(function (e) {
+      if (e.statut === 401) { oublier(); montrer('connexion'); return; }
+      erreur(traduire(e));
+    }).then(function () { envoiEnCours = false; bouton.disabled = false; });
+  }
+  function envoyerPhoto(p, avisId) {
+    var chemin = uid + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + '.webp';
+    return api('/storage/v1/object/photos/' + chemin, { method: 'POST', corps: p.blob }).then(function () {
+      return api('/rest/v1/photos', { method: 'POST', corps: { ext_key: cfg.lieu, avis_id: avisId, chemin: chemin,
+        largeur: p.largeur, hauteur: p.hauteur, legende: p.legende.trim() || null } });
+    });
+  }
+  function supprimer() {
+    if (!existant || !window.confirm('Supprimer votre avis sur ce lieu ? Les photos jointes restent, retirez-les depuis Mes photos.')) return;
+    api('/rest/v1/avis?id=eq.' + existant.id, { method: 'DELETE' }).then(function () {
+      existant = null; dire('Avis supprimé.'); fermer(); marquerOuvreurs();
+    }, function (e) { erreur(traduire(e)); });
+  }
+  function marquerOuvreurs() {
+    page.querySelectorAll('.l-score__avis').forEach(function (a) {
+      var t = a.lastChild;
+      if (t && t.nodeType === 3) t.textContent = existant ? 'Modifier mon avis' : 'Donnez votre avis';
+    });
+  }
+
+  /* ---- branchement ---- */
+  // Boutons de la fiche qui menaient à la connexion : « Donnez votre avis », « Compléter », « Ajouter une photo », ceux du bloc Avis des ports.
+  page.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href$="/compte/connexion/"]');
+    if (!a) return;
+    var mode = a.classList.contains('l-score__avis') || a.closest('#avis') && /avis/i.test(a.textContent) ? 'avis'
+      : a.closest('.l-score__manque') ? 'completer' : a.closest('.l-media__envoi') || a.closest('#avis') ? 'photo'
+      : a.closest('.l-corriger') ? (/erreur/i.test(a.textContent) ? 'erreur' : 'modification') : null;
+    if (!mode) return;
+    e.preventDefault();
+    ouvrir(mode, a);
+  });
+  racine.addEventListener('click', function (e) {
+    if (e.target.closest('[data-fermer]')) { fermer(); return; }
+    var f = e.target.closest('[data-fournisseur]');
+    if (f) {
+      if (f.hasAttribute('data-bientot')) { dire(NOMS[f.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.'); return; }
+      connecter(f.getAttribute('data-fournisseur')); return;
+    }
+    if (e.target.closest('[data-supprimer]')) { supprimer(); return; }
+    // Pastille déjà cochée : un second clic l'efface (« Je ne sais pas »)
+    var radio = e.target.matches('input[type="radio"]') && e.target.closest('[data-decochable]') ? e.target : null;
+    if (radio) {
+      var etait = radio.getAttribute('data-etait') === '1';
+      racine.querySelectorAll('input[type="radio"][name="' + radio.name + '"]').forEach(function (r) { r.removeAttribute('data-etait'); });
+      if (etait) setTimeout(function () { radio.checked = false; brouillon(); }, 0);
+    }
+  });
+  racine.addEventListener('pointerdown', function (e) {
+    var label = e.target.closest('.v-pastille');
+    var radio = label && label.querySelector('input[type="radio"]');
+    if (radio && radio.checked) radio.setAttribute('data-etait', '1');
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); envoyer(); });
+  form.addEventListener('input', function (e) {
+    if (e.target.name === 'texte') compteur();
+    brouillon();
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'note') noteLibelle();
+    if (e.target.name === 'photos') { ajouterPhotos(e.target.files); e.target.value = ''; return; }
+    if (e.target.name === 'gratuit' && e.target.checked) form.elements.fait_prix_montant.value = '';
+    brouillon();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !racine.hidden) fermer(); });
+
+  /* ---- avis publiés : lus en direct par tout le monde (RLS : statut publié), photos du bucket privé via la clé publique ---- */
+  function etoilesHtml(note5) {
+    return '<span class="n-etoiles" role="img" aria-label="' + note5 + ' étoiles de mer sur 5"><span style="--n:' + Math.round(note5 * 20) + '%"></span></span>';
+  }
+  function moisFr(iso) {
+    var d = new Date(iso.slice(0, 7) + '-15T12:00:00Z');
+    return isNaN(d) ? iso.slice(0, 7) : d.toLocaleDateString(LANGUE === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' });
+  }
+  function chargerImage(img, chemin) {
+    fetch(cfg.url + '/storage/v1/object/authenticated/photos/' + chemin, { headers: { apikey: cfg.cle, Authorization: 'Bearer ' + cfg.cle } })
+      .then(function (r) { if (!r.ok) throw new Error('photo'); return r.blob(); })
+      .then(function (b) { img.src = URL.createObjectURL(b); }, function () { var li = img.closest('li'); if (li) li.remove(); });
+  }
+  function photosHtml(liste) {
+    if (!liste.length) return '';
+    return '<ul class="l-avis-item__photos">' + liste.map(function (p) {
+      return '<li><img width="160" height="120" alt="' + esc(p.legende || 'Photo d’un membre') + '" loading="lazy" data-chemin="' + esc(p.chemin) + '">'
+        + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function rendreAvis(section, liste, membres, photos, ref, trad) {
+    trad = trad || {};
+    var pseudo = {}, role = {};
+    membres.forEach(function (m) { pseudo[m.id] = m.pseudo; role[m.id] = m.role; });
+    var html = liste.map(function (a) {
+      var qui = a.membre_id && pseudo[a.membre_id] ? pseudo[a.membre_id] : 'membre supprimé';
+      var badge = a.membre_id && role[a.membre_id] && role[a.membre_id] !== 'membre' ? ' <span class="n-badge">contributeur de confiance</span>' : '';
+      var bateau = bateauTexte(a.bateau);
+      var crits = [];
+      if (ref) Object.keys(a.criteres || {}).forEach(function (c) {
+        var def = grille(ref, cfg.genre).criteres.filter(function (x) { return x.cle === c; })[0];
+        var val = def && def.valeurs.filter(function (v) { return v[0] === a.criteres[c]; })[0];
+        if (def && val) crits.push('<li><span>' + esc(def.libelle) + '</span> ' + esc(val[1]) + '</li>');
+      });
+      return '<li class="l-avis-item"><p class="l-avis-item__tete"><strong>' + esc(qui) + '</strong>' + badge
+        + ' <span>· séjour ' + esc(moisFr(a.visite)) + (bateau ? ' · ' + esc(bateau) : '') + '</span></p>'
+        + etoilesHtml(a.note) + texteAvis(a, trad[a.id])
+        + (crits.length ? '<ul class="l-avis-item__crits">' + crits.join('') + '</ul>' : '')
+        + photosHtml(photos.filter(function (p) { return p.avis_id === a.id; }))
+        + '<p class="l-avis-item__pied"><a href="/' + LANGUE + '/contact/">Signaler</a></p></li>';
+    }).join('');
+    var seules = photos.filter(function (p) { return !liste.some(function (a) { return a.id === p.avis_id; }); });
+    section.querySelector('[data-avis-liste]').innerHTML = '<ul class="l-avis-liste">' + html + '</ul>'
+      + (seules.length ? '<p class="l-avis-item__tete"><strong>Photos des marins</strong></p>' + photosHtml(seules) : '');
+    var total = liste.reduce(function (s, a) { return s + a.note; }, 0);
+    var resume = section.querySelector('[data-avis-resume]');
+    if (resume && liste.length) {
+      var moy = Math.round(total / liste.length * 10) / 10;
+      resume.className = 'l-avis l-avis--resume';
+      resume.querySelector('span').innerHTML = '<strong>' + liste.length + ' avis</strong> de marins, note moyenne ' + String(moy).replace('.', ',') + ' sur 5 ' + etoilesHtml(moy);
+    }
+    section.querySelectorAll('img[data-chemin]').forEach(function (img) { chargerImage(img, img.getAttribute('data-chemin')); });
+  }
+  // Avis dans une autre langue : sa traduction (etl/traduire_avis.py) d'abord, l'original d'un clic ; sans traduction, l'original seul.
+  function texteAvis(a, traduction) {
+    if (!a.texte) return '';
+    var original = '<p class="l-avis-item__texte" lang="' + esc(a.langue) + '"' + (traduction ? ' hidden' : '') + '>' + esc(a.texte) + '</p>';
+    if (!traduction) return original;
+    return '<p class="l-avis-item__texte" lang="' + esc(LANGUE) + '">' + esc(traduction) + '</p>' + original
+      + '<p class="l-avis-item__trad"><button type="button" class="n-btn n-btn--discret" data-original aria-pressed="false">Traduit automatiquement · voir l’original</button></p>';
+  }
+  function afficherAvisPublies() {
+    var section = document.getElementById('avis');
+    if (!section || !cfg.url || !section.querySelector('[data-avis-liste]')) return;
+    var lieu = encodeURIComponent(cfg.lieu);
+    api('/rest/v1/avis?select=id,membre_id,note,texte,langue,visite,criteres,bateau,cree_le&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
+      .then(function (liste) {
+        liste = liste || [];
+        var ids = liste.map(function (a) { return a.membre_id; }).filter(function (m, i, l) { return m && l.indexOf(m) === i; });
+        var avecCriteres = liste.some(function (a) { return a.criteres && Object.keys(a.criteres).length; });
+        var autres = liste.filter(function (a) { return a.texte && a.langue !== LANGUE; }).map(function (a) { return a.id; });
+        return Promise.all([
+          ids.length ? api('/rest/v1/membres_publics?select=id,pseudo,role&id=in.(' + ids.join(',') + ')') : [],
+          api('/rest/v1/photos?select=id,avis_id,chemin,legende&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=30'),
+          avecCriteres ? referentiel().catch(function () { return null; }) : null,
+          autres.length ? api('/rest/v1/avis_traductions?select=avis_id,texte&langue=eq.' + LANGUE + '&avis_id=in.(' + autres.join(',') + ')').catch(function () { return []; }) : []
+        ]).then(function (r) {
+          var trad = {};
+          (r[3] || []).forEach(function (t) { trad[t.avis_id] = t.texte; });
+          if (liste.length || (r[1] && r[1].length)) rendreAvis(section, liste, r[0] || [], r[1] || [], r[2], trad);
+        });
+      }).catch(function () { /* hors ligne : la page garde son résumé du dernier export */ });
+  }
+  afficherAvisPublies();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-original]');
+    if (!b) return;
+    var item = b.closest('.l-avis-item'), textes = item.querySelectorAll('.l-avis-item__texte');
+    var original = b.getAttribute('aria-pressed') !== 'true';
+    textes[0].hidden = original; textes[1].hidden = !original;
+    b.setAttribute('aria-pressed', String(original));
+    b.textContent = original ? 'Texte original · voir la traduction' : 'Traduit automatiquement · voir l’original';
+  });
+
+  // Retour de la connexion (compte.js nous a ramenés ici) : on rouvre le panneau là où le membre en était.
+  var reprise = sessionStorage.getItem(CLE_OUVRIR);
+  if (reprise && cfg.url && session()) { sessionStorage.removeItem(CLE_OUVRIR); ouvrir(reprise, page.querySelector('.l-score__avis')); }
+  else if (cfg.url && session()) {
+    // Membre connecté : « Modifier mon avis » si un avis existe déjà, sans ouvrir le panneau.
+    charger().then(marquerOuvreurs, function () { /* anonyme ou profil incomplet : rien à changer */ });
+  }
+})();

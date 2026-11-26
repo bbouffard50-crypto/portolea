@@ -1,0 +1,1084 @@
+ext_key,nom,type,lat,lon,pays_zone,pays_mr,ecart,niveau,territoire,souverain,mrgid,pol_type,autre_revendication,statut_publication
+caraibes-gps/1.01/Coconut Grove,Coconut Grove,poi,25.7126,-80.25699,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,port_marina,25.72633,-80.233,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.01/Dinner Key Mooring Facility,Dinner Key Mooring Facility,mouillage,25.72825,-80.22948,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,port_marina,25.787,-80.177,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.02/Miamarina at Bayside,Miamarina at Bayside,port_marina,25.7783,-80.185,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.03/Crandon Marina,Crandon Marina,port_marina,25.72583,-80.1558,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.04/No Name Harbor,No Name Harbor,port_marina,25.67677,-80.16282,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.05.1/Miami Beach Marina,Miami Beach Marina,port_marina,25.77088,-80.14058,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+caraibes-gps/1.05.2/Key West Bight,Key West Bight,port_marina,24.56335,-81.8011,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.05.3/Boot Key Harbor,Boot Key Harbor,mouillage,24.70847,-81.08868,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+caraibes-gps/1.05.4/Bahia Honda Key,Bahia Honda Key,mouillage,24.66819,-81.26507,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.05/Black Point Marina,Black Point Marina,port_marina,25.53889,-80.32833,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.05/Boca Chita Harbor,Boca Chita Harbor,port_marina,25.52433,-80.175,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.05/Elliott Key Harbor,Elliott Key Harbor,port_marina,25.45317,-80.19644,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+caraibes-gps/1.05/Marine Stadium Basin,Marine Stadium Basin,mouillage,25.74697,-80.17103,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,port_marina,25.74357,-80.17198,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.05/Virginia Key,Virginia Key,poi,25.74262,-80.15271,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+caraibes-gps/1.06/Alice Town,Alice Town,poi,25.728,-79.29721,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.06/Bimini Big Game Club Marina,Bimini Big Game Club Marina,port_marina,25.72233,-79.29083,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.06/North Bimini,North Bimini,poi,25.75058,-79.2528,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.07/Bimini Cove Marina,Bimini Cove Marina,port_marina,25.70981,-79.30027,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.07/Gun Cay,Gun Cay,poi,25.58063,-79.29876,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.07/Honeymoon Harbour,Honeymoon Harbour,poi,25.58692,-79.30193,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.07/North Cat Cay,North Cat Cay,poi,25.55456,-79.28103,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.07/South Bimini,South Bimini,poi,25.70208,-79.27463,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.08/Old Bahama Bay Marina,Old Bahama Bay Marina,port_marina,26.70054,-78.99115,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.08/West End,West End,poi,26.68711,-78.97702,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.09/Freeport Harbour,Freeport Harbour,port_marina,26.52087,-78.78035,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.09/Port Lucaya Marina,Port Lucaya Marina,port_marina,26.51391,-78.64196,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.10/Bullock’s Harbour,Bullock’s Harbour,poi,25.75205,-77.86895,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.10/Great Harbour Cay Marina,Great Harbour Cay Marina,port_marina,25.7475,-77.86,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.11/Chub Cay Marina,Chub Cay Marina,port_marina,25.41108,-77.9046,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.11/Frazer’s Hog Cay,Frazer’s Hog Cay,poi,25.41279,-77.85156,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.11/Hoffman’s Cay,Hoffman’s Cay,poi,25.62761,-77.73789,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.11/Little Harbour Cay,Little Harbour Cay,poi,25.57804,-77.72004,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.12/Boat Harbour Marina,Boat Harbour Marina,port_marina,26.54598,-77.0464,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.12/Marsh Harbour,Marsh Harbour,poi,26.54124,-77.0636,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.13/Cherokee Sound,Cherokee Sound,mouillage,26.27729,-77.06197,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.13/Little Harbour,Little Harbour,mouillage,26.33333,-77.01667,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.13/Treasure Cay Marina,Treasure Cay Marina,mouillage,26.67103,-77.28232,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.14/Black Sound,Black Sound,mouillage,26.76076,-77.32146,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.14/Green Turtle Cay,Green Turtle Cay,poi,26.76799,-77.33079,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.14/Green Turtle Club Marina,Green Turtle Club Marina,port_marina,26.78125,-77.33667,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.14/New Plymouth,New Plymouth,poi,26.75831,-77.32917,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.14/White Sound,White Sound,mouillage,26.78003,-77.33648,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.15/Elbow Cay,Elbow Cay,poi,26.5278,-76.96807,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.15/Hope Town Harbour,Hope Town Harbour,mouillage,26.53822,-76.96148,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.16/Great Guana Cay,Great Guana Cay,poi,26.6666,-77.10782,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.16/Man-O-War Cay,Man-O-War Cay,poi,26.59929,-77.00862,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.16/Scotland Cay,Scotland Cay,poi,26.6461,-77.07071,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.17/Fox Town,Fox Town,poi,26.91767,-77.7998,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.17/Grand Cay,Grand Cay,poi,27.21983,-78.32771,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.17/Little Abaco Island,Little Abaco Island,poi,26.88207,-77.6446,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.17/Spanish Cay Marina,Spanish Cay Marina,port_marina,26.93881,-77.52485,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.17/Walker’s Cay Marina,Walker’s Cay Marina,port_marina,27.25748,-78.3955,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.18/Nassau Harbour,Nassau Harbour,port_marina,25.1,-77.36667,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.18/Paradise Island,Paradise Island,poi,25.0803,-77.31253,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.18/West Bay,West Bay,mouillage,25.03333,-77.58333,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.19/Fresh Creek,Fresh Creek,mouillage,24.7257,-77.7842,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.19/Morgan’s Bluff,Morgan’s Bluff,poi,25.16667,-78.03333,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.20/Central Andros,Central Andros,poi,24.43889,-77.95194,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.20/Mangrove Cay,Mangrove Cay,poi,24.2,-77.75,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.20/South Andros,South Andros,poi,23.92361,-77.64889,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.21/Russell Island,Russell Island,poi,25.54274,-76.77805,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.21/Spanish Wells Harbour,Spanish Wells Harbour,port_marina,25.54117,-76.75683,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.21/St George’s Cay,St George’s Cay,poi,25.55,-76.76667,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.22/Dunmore Town,Dunmore Town,poi,25.50216,-76.63633,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.22/Harbour Island,Harbour Island,poi,25.5,-76.63333,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.22/Romora Bay Marina,Romora Bay Marina,port_marina,25.49242,-76.63663,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.22/Valentines Marina,Valentines Marina,port_marina,25.49754,-76.63822,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.23/Governor’s Harbour,Governor’s Harbour,poi,25.19401,-76.25069,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.23/Hatchet Bay,Hatchet Bay,mouillage,25.34922,-76.49348,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.23/Rock Sound,Rock Sound,mouillage,24.83123,-76.23964,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.24/Cape Eleuthera Marina,Cape Eleuthera Marina,port_marina,24.83667,-76.34181,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.24/Powell Pointe,Powell Pointe,poi,24.84252,-76.34056,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.25/Allan’s Cay,Allan’s Cay,mouillage,24.75,-76.837,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.25/Highborne Cay Marina,Highborne Cay Marina,port_marina,24.7096,-76.82278,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.25/Leaf Cay,Leaf Cay,poi,24.75,-76.84166,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.25/Norman’s Cay,Norman’s Cay,poi,24.62033,-76.81255,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.25/Norman’s Cay Marina,Norman’s Cay Marina,port_marina,24.6118,-76.8159,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.26/Cambridge Cay,Cambridge Cay,poi,24.30077,-76.53695,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.26/Emerald Rock,Emerald Rock,poi,24.38548,-76.62721,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.26/Hawksbill Cay,Hawksbill Cay,poi,24.47637,-76.76783,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+"caraibes-gps/1.26/North Mooring Field, Warderick Wells","North Mooring Field, Warderick Wells",mouillage,24.39208,-76.63235,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.26/O’Brien’s Cay,O’Brien’s Cay,poi,24.32122,-76.55256,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+"caraibes-gps/1.26/Pirate’s Lair, Warderick Wells","Pirate’s Lair, Warderick Wells",mouillage,24.3735,-76.6146,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.26/Shroud Cay,Shroud Cay,poi,24.53635,-76.78293,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.26/Warderick Wells Cay,Warderick Wells Cay,poi,24.38705,-76.62374,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.27/Big Major Cay,Big Major Cay,mouillage,24.182,-76.453,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.27/Staniel Cay Yacht Club,Staniel Cay Yacht Club,port_marina,24.17256,-76.44532,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.27/Thunderball Grotto,Thunderball Grotto,poi,24.17857,-76.44707,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.28/Black Point,Black Point,poi,24.09045,-76.39134,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.28/Cave Cay,Cave Cay,poi,23.90913,-76.27108,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.28/Great Guana Cay,Great Guana Cay,poi,24.08882,-76.39116,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.28/Little Farmer’s Cay,Little Farmer’s Cay,poi,23.95,-76.31667,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.29/Elizabeth Harbour,Elizabeth Harbour,port_marina,23.50796,-75.73009,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.29/George Town,George Town,poi,23.51616,-75.78665,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.29/Stocking Island,Stocking Island,poi,23.52771,-75.76198,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.30/Little Exuma,Little Exuma,poi,23.42399,-75.5757,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.30/Moriah Harbour Cay,Moriah Harbour Cay,poi,23.46128,-75.67377,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.30/Red Shanks Cay,Red Shanks Cay,mouillage,23.48024,-75.73639,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.31/Clarence Town Harbour,Clarence Town Harbour,port_marina,23.09775,-74.94971,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.31/Salt Pond,Salt Pond,poi,23.34594,-75.12311,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.31/Thompson Bay,Thompson Bay,mouillage,23.33914,-75.134,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.32/Arthur’s Town,Arthur’s Town,poi,24.6224,-75.67151,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.32/Fernández Bay,Fernández Bay,mouillage,24.31646,-75.48305,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.32/New Bight,New Bight,poi,24.32078,-75.47002,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.33/Booby Cay,Booby Cay,poi,23.83844,-75.08823,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.33/Conception Island,Conception Island,poi,23.83467,-75.1144,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.34/Cockburn Town,Cockburn Town,poi,24.05179,-74.53138,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.34/Port Nelson,Port Nelson,poi,23.64967,-74.84157,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.34/Rum Cay,Rum Cay,poi,23.68116,-74.86139,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.34/San Salvador Island,San Salvador Island,poi,24.04584,-74.49142,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/Acklins Island,Acklins Island,poi,22.36728,-74.02877,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/Albert Town,Albert Town,poi,22.60091,-74.34687,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/Crooked Island,Crooked Island,poi,22.71615,-74.17364,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/French Wells,French Wells,poi,22.69321,-74.28792,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/Landrail Point,Landrail Point,poi,22.80307,-74.3408,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.35/Long Cay,Long Cay,poi,22.60244,-74.33161,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/Pittstown,Pittstown,poi,22.83126,-74.34279,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.35/Samana Cay,Samana Cay,poi,23.08178,-73.73866,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.36/Abraham’s Bay,Abraham’s Bay,mouillage,22.3537,-73.00876,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.36/Mayaguana,Mayaguana,poi,22.38168,-72.94258,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.37/Great Inagua,Great Inagua,poi,21.05741,-73.32545,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.37/Little Inagua,Little Inagua,poi,21.49675,-73.00636,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.37/Matthew Town,Matthew Town,poi,20.94982,-73.67346,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.38/Duncan Town,Duncan Town,poi,22.19083,-75.72583,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.38/Flamingo Cay,Flamingo Cay,poi,22.88296,-75.8654,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.38/Hog Cay,Hog Cay,poi,22.25258,-75.74789,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.38/Jumentos Cays,Jumentos Cays,poi,22.7,-75.91667,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+caraibes-gps/1.38/Ragged Island,Ragged Island,poi,22.19352,-75.72878,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.38/Water Cay,Water Cay,poi,23.01475,-75.72439,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+caraibes-gps/1.39/Blue Haven Marina,Blue Haven Marina,port_marina,21.81854,-72.14722,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.39/Leeward Passage,Leeward Passage,mouillage,21.8144,-72.1294,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.40/Sapodilla Bay,Sapodilla Bay,mouillage,21.74367,-72.28863,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.40/South Bank Marina,South Bank Marina,port_marina,21.76583,-72.17972,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.40/South Side Marina,South Side Marina,port_marina,21.76033,-72.22388,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.41/Grace Bay,Grace Bay,mouillage,21.79977,-72.18873,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.41/Long Bay,Long Bay,mouillage,21.78133,-72.15542,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.41/Turtle Cove Marina,Turtle Cove Marina,port_marina,21.78517,-72.22867,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.42/Bellefield Landing,Bellefield Landing,poi,21.90598,-72.03257,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.42/Little Water Cay,Little Water Cay,poi,21.83638,-72.14739,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.42/North Caicos,North Caicos,poi,21.90493,-71.95521,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.42/Parrot Cay,Parrot Cay,poi,21.91941,-72.05945,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.42/Pine Cay,Pine Cay,poi,21.87361,-72.09268,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.43/East Caicos,East Caicos,poi,21.68458,-71.50776,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.43/Joe Grant Cay,Joe Grant Cay,poi,21.76667,-71.61667,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.43/Middle Caicos,Middle Caicos,poi,21.79756,-71.72785,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.44/Big Sand Cay,Big Sand Cay,poi,21.1953,-71.24771,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.44/French Cay,French Cay,poi,21.50705,-72.20133,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.44/West Caicos,West Caicos,poi,21.67133,-72.45621,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.45/Cockburn Harbour,Cockburn Harbour,port_marina,21.49104,-71.53603,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.45/Long Cay,Long Cay,poi,21.47079,-71.55391,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.45/South Caicos,South Caicos,poi,21.50766,-71.52051,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.46/Cockburn Town,Cockburn Town,poi,21.46122,-71.14188,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.47/Balfour Town,Balfour Town,poi,21.32406,-71.21548,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.47/Deane’s Dock,Deane’s Dock,port_marina,21.33218,-71.21376,TC,TC,non,mer_territoriale,Turks and Caicos Islands,United Kingdom,49125,12NM,,publie
+caraibes-gps/1.47/Gibbs Cay,Gibbs Cay,poi,21.44201,-71.11245,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/1.47/Salt Cay,Salt Cay,poi,21.3268,-71.20617,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.01/Marina Hemingway,Marina Hemingway,port_marina,23.08639,-82.50056,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.02/Marina Dársena Varadero,Marina Dársena Varadero,port_marina,23.1885,-81.2437,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.02/Marina Gaviota Varadero,Marina Gaviota Varadero,port_marina,23.19083,-81.12917,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.03/Cabo San Antonio,Cabo San Antonio,poi,21.86342,-84.95196,CU,CU,non,mer_territoriale,Cuba,Cuba,49126,12NM,,publie
+caraibes-gps/2.03/Marina Los Morros,Marina Los Morros,port_marina,21.90139,-84.9075,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.03/María La Gorda,María La Gorda,poi,21.81578,-84.49483,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.04/Archipiélago Sabana-Camagüey,Archipiélago Sabana-Camagüey,poi,23.06675,-80.15177,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.04/Archipiélago de los Colorados,Archipiélago de los Colorados,poi,22.65,-84.15,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.04/Cayo Coco,Cayo Coco,poi,22.50098,-78.42705,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.04/Cayo Guillermo,Cayo Guillermo,poi,22.595,-78.66639,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.04/Cayo Santa María,Cayo Santa María,poi,22.64507,-79.05796,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.05/Baracoa,Baracoa,poi,20.34801,-74.49714,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.05/Guardalavaca,Guardalavaca,poi,21.121,-75.83404,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.05/Marina Puerto de Vita,Marina Puerto de Vita,port_marina,21.07383,-75.95293,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Archipiélago de los Canarreos,Archipiélago de los Canarreos,poi,21.62646,-82.29777,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.06/Cayo Largo del Sur,Cayo Largo del Sur,poi,21.60519,-81.52192,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Cayo Rico,Cayo Rico,poi,21.63191,-81.65885,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Cayo Rosario,Cayo Rosario,poi,21.63387,-81.88333,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Isla de la Juventud,Isla de la Juventud,poi,21.71282,-82.83298,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Marina Cayo Largo,Marina Cayo Largo,port_marina,21.62263,-81.56445,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Marina El Colony,Marina El Colony,port_marina,21.61719,-82.98072,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.06/Siguanea,Siguanea,mouillage,21.62152,-83.0543,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.07/Bahía de Cienfuegos,Bahía de Cienfuegos,mouillage,22.12763,-80.47478,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.07/Marina Cienfuegos,Marina Cienfuegos,port_marina,22.134,-80.4548,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.07/Puerto de Casilda,Puerto de Casilda,port_marina,21.7536,-79.98953,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.07/Trinidad,Trinidad,poi,21.79956,-79.98349,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.08/Golfo de Guacanayabo,Golfo de Guacanayabo,mouillage,20.46573,-77.47182,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.08/Jardines de la Reina,Jardines de la Reina,poi,20.86778,-78.97259,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.09/Bahía de Guantánamo,Bahía de Guantánamo,mouillage,20.00771,-75.12278,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.09/Bahía de Santiago de Cuba,Bahía de Santiago de Cuba,mouillage,20.01282,-75.85377,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.09/Marea del Portillo,Marea del Portillo,poi,19.91761,-77.18393,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+caraibes-gps/2.09/Marina Santiago de Cuba,Marina Santiago de Cuba,port_marina,19.978,-75.878,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+caraibes-gps/2.10/George Town Harbour,George Town Harbour,port_marina,19.29629,-81.38439,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+caraibes-gps/2.10/Spotts Port Terminal,Spotts Port Terminal,port_marina,19.27247,-81.31844,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.11/Camana Bay,Camana Bay,port_marina,19.32482,-81.36312,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+caraibes-gps/2.11/Cayman Islands Yacht Club,Cayman Islands Yacht Club,poi,19.35709,-81.37752,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.11/North Sound,North Sound,mouillage,19.35886,-81.27058,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+caraibes-gps/2.11/Stingray City,Stingray City,mouillage,19.3757,-81.3048,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+caraibes-gps/2.12/Cayman Brac,Cayman Brac,poi,19.71667,-79.81667,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.12/Cayman Brac Port of Entry,Cayman Brac Port of Entry,port_marina,19.73333,-79.78333,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.12/West End Point,West End Point,poi,19.68398,-79.89319,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.13/Bloody Bay,Bloody Bay,mouillage,19.68328,-80.08153,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+caraibes-gps/2.13/Little Cayman,Little Cayman,poi,19.69146,-80.04303,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.13/South Hole Sound,South Hole Sound,mouillage,19.67251,-80.05675,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+caraibes-gps/2.14/Errol Flynn Marina,Errol Flynn Marina,port_marina,18.18057,-76.45326,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+caraibes-gps/2.14/Port Antonio,Port Antonio,poi,18.17889,-76.45215,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+caraibes-gps/2.14/West Harbour,West Harbour,mouillage,18.1815,-76.45489,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.15/Kingston Harbour,Kingston Harbour,mouillage,17.95489,-76.79954,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.15/Lime Cay,Lime Cay,poi,17.91842,-76.81964,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.15/Pedro Cays,Pedro Cays,poi,17.0,-77.83333,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.15/Port Royal,Port Royal,poi,17.93738,-76.84062,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+caraibes-gps/2.15/Royal Jamaica Yacht Club,Royal Jamaica Yacht Club,poi,17.9447,-76.77222,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+caraibes-gps/2.16/Bogue Lagoon,Bogue Lagoon,mouillage,18.45019,-77.93986,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.16/Montego Bay,Montego Bay,port_marina,18.46376,-77.94613,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.16/Montego Bay Yacht Club,Montego Bay Yacht Club,port_marina,18.46167,-77.9425,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.17/Bloody Bay,Bloody Bay,mouillage,18.3476,-78.33544,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.17/Lucea Harbour,Lucea Harbour,mouillage,18.44365,-78.16236,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.17/Negril,Negril,poi,18.26844,-78.3481,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+caraibes-gps/2.18.1/Black River Bay,Black River Bay,mouillage,18.01032,-77.845,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.18/Bowden Harbour,Bowden Harbour,mouillage,17.88667,-76.32333,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.18/Ocho Rios,Ocho Rios,poi,18.4076,-77.10312,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+caraibes-gps/2.18/Oracabessa,Oracabessa,mouillage,18.40465,-76.95472,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.18/Port Morant,Port Morant,port_marina,17.87724,-76.32744,JM,JM,non,eaux_archipelagiques,Jamaica,Jamaica,49588,Archipelagic waters,,publie
+caraibes-gps/2.19/Golfe de la Gonâve,Golfe de la Gonâve,mouillage,19.0,-73.5,HT,HT,non,zee,Haiti,Haiti,8408,200NM,,publie
+caraibes-gps/2.19/Île de la Gonâve,Île de la Gonâve,poi,18.84142,-73.03713,HT,HT,non,terre,Haiti,Haiti,,Union EEZ and country,,publie
+caraibes-gps/2.20/Grande Cayemite,Grande Cayemite,poi,18.61464,-73.75253,HT,HT,non,terre,Haiti,Haiti,,Union EEZ and country,,publie
+caraibes-gps/2.20/Petite Cayemite,Petite Cayemite,poi,18.61009,-73.80845,HT,HT,non,terre,Haiti,Haiti,,Union EEZ and country,,publie
+caraibes-gps/2.20/Île de la Tortue,Île de la Tortue,poi,20.05315,-72.79289,HT,HT,non,terre,Haiti,Haiti,,Union EEZ and country,,publie
+caraibes-gps/2.20/Île à Vache,Île à Vache,poi,18.07171,-73.64153,HT,HT,non,terre,Haiti,Haiti,,Union EEZ and country,,publie
+caraibes-gps/2.21/La Navasse,La Navasse,poi,18.4017,-75.0075,UM,UM,non,terre,Navassa Island,Haiti,,Overlapping claim,,publie
+caraibes-gps/2.22/Cayos Siete Hermanos,Cayos Siete Hermanos,poi,19.86667,-71.83333,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.22/Monte Cristi,Monte Cristi,poi,19.84799,-71.64604,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.22/Puerto de Manzanillo,Puerto de Manzanillo,mouillage,19.7309,-71.76305,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.23/Luperón champ de bouées,Luperón champ de bouées,mouillage,19.90083,-70.94883,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.23/Luperón mouillage,Luperón mouillage,mouillage,19.89867,-70.9555,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.24/Cofresí,Cofresí,poi,19.82396,-70.73565,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.24/Ocean World Marina,Ocean World Marina,port_marina,19.83492,-70.72558,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.25/Cayo Levantado,Cayo Levantado,poi,19.16671,-69.27581,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.25/Los Haitises,Los Haitises,poi,19.04856,-69.70799,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.25/Marina Puerto Bahía,Marina Puerto Bahía,port_marina,19.19614,-69.35497,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.25/Santa Bárbara de Samaná,Santa Bárbara de Samaná,poi,19.20404,-69.33407,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.26/Marina Cap Cana,Marina Cap Cana,port_marina,18.50266,-68.38339,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.26/Punta Cana,Punta Cana,poi,18.55655,-68.36916,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.27/Bayahíbe,Bayahíbe,poi,18.36795,-68.83946,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.27/Isla Catalina,Isla Catalina,poi,18.3579,-69.00719,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.27/Isla Saona,Isla Saona,poi,18.14676,-68.6877,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.27/Marina Casa de Campo,Marina Casa de Campo,port_marina,18.39851,-68.90428,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.27/Puerto de La Romana,Puerto de La Romana,port_marina,18.41647,-68.95905,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.28/Boca Chica,Boca Chica,poi,18.44836,-69.60797,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.28/Marina Zar Par,Marina Zar Par,port_marina,18.44605,-69.62497,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.28/Puerto de Santo Domingo,Puerto de Santo Domingo,port_marina,18.47072,-69.88244,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.29/Bahía de Ocoa,Bahía de Ocoa,mouillage,18.37308,-70.64389,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.29/Bahía de las Calderas,Bahía de las Calderas,mouillage,18.2228,-70.53204,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+caraibes-gps/2.29/Barahona,Barahona,poi,18.20861,-71.10068,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.29/Isla Alto Velo,Isla Alto Velo,poi,17.4759,-71.64195,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.29/Isla Beata,Isla Beata,poi,17.57517,-71.51707,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.29/Las Salinas,Las Salinas,poi,18.21244,-70.54741,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+caraibes-gps/2.30/Bayamón,Bayamón,poi,18.39856,-66.15572,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.30/Cataño,Cataño,poi,18.44134,-66.11822,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.30/Puerto de San Juan,Puerto de San Juan,mouillage,18.4528,-66.11362,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.31/Ceiba,Ceiba,poi,18.26412,-65.6485,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.31/Fajardo,Fajardo,poi,18.32579,-65.65238,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.31/Marina Puerto Chico,Marina Puerto Chico,port_marina,18.34412,-65.63099,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.31/Safe Harbor Puerto del Rey,Safe Harbor Puerto del Rey,port_marina,18.28773,-65.63599,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.31/SunBay Marina,SunBay Marina,port_marina,18.33867,-65.632,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.32/Cayo Diablo,Cayo Diablo,poi,18.36245,-65.53127,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.32/Cayo Icacos,Cayo Icacos,mouillage,18.3867,-65.5876,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.32/Cayo Lobos,Cayo Lobos,poi,18.37745,-65.56988,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.32/Isla Palominos,Isla Palominos,mouillage,18.3519,-65.5834,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.33/Bahía Tamarindo,Bahía Tamarindo,mouillage,18.31746,-65.32044,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.33/Dakity,Dakity,mouillage,18.294,-65.285,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.33/Dewey,Dewey,poi,18.30301,-65.30099,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.33/Ensenada Honda (Culebra),Ensenada Honda (Culebra),mouillage,18.30218,-65.28294,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.33/Flamenco,Flamenco,mouillage,18.33134,-65.31627,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.34/Cayo Luis Peña,Cayo Luis Peña,poi,18.30635,-65.33294,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.34/Cayo Norte,Cayo Norte,poi,18.3369,-65.25655,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.34/Isla Culebrita,Isla Culebrita,poi,18.31571,-65.22922,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.35/Ensenada Sun Bay,Ensenada Sun Bay,mouillage,18.09302,-65.46155,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.35/Esperanza,Esperanza,poi,18.09719,-65.47071,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.35/Green Beach,Green Beach,mouillage,18.1109,-65.5771,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.35/Puerto Real (Vieques),Puerto Real (Vieques),mouillage,18.09385,-65.47877,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.36/Bahía de Jobos,Bahía de Jobos,mouillage,17.9419,-66.2211,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.36/Bahía de Patillas,Bahía de Patillas,poi,18.00635,-66.01572,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.36/Isla Caja de Muertos,Isla Caja de Muertos,poi,17.89469,-66.51989,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.36/Puerto de Ponce,Puerto de Ponce,mouillage,17.96584,-66.61961,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.36/Salinas,Salinas,port_marina,17.96247,-66.29211,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.36/The Yacht Club Marina at Palmas del Mar,The Yacht Club Marina at Palmas del Mar,port_marina,18.07758,-65.79862,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.37/Bahía de Boquerón,Bahía de Boquerón,mouillage,18.01885,-67.19129,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.37/Bahía de Guánica,Bahía de Guánica,mouillage,17.9598,-66.9106,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.37/La Parguera,La Parguera,mouillage,17.9672,-67.0674,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.37/Puerto Real (Cabo Rojo),Puerto Real (Cabo Rojo),mouillage,18.06968,-67.19101,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.37/Puerto de Mayagüez,Puerto de Mayagüez,mouillage,18.205,-67.1737,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+caraibes-gps/2.37/Rincón,Rincón,poi,18.34023,-67.2499,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.38/Isla Desecheo,Isla Desecheo,poi,18.38457,-67.48062,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.38/Isla Monito,Isla Monito,poi,18.15988,-67.94913,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.38/Isla de Mona,Isla de Mona,poi,18.08134,-67.8913,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+caraibes-gps/2.39/Charlotte Amalie Harbor,Charlotte Amalie Harbor,mouillage,18.33468,-64.92939,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.39/Crown Bay Marina,Crown Bay Marina,port_marina,18.33399,-64.95222,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.39/Yacht Haven Grande (St Thomas),Yacht Haven Grande (St Thomas),port_marina,18.33562,-64.92121,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.40/American Yacht Harbor,American Yacht Harbor,port_marina,18.32527,-64.85207,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.40/Benner Bay,Benner Bay,mouillage,18.31857,-64.86764,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.40/Red Hook,Red Hook,poi,18.32608,-64.85176,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.41/Buck Island (St Thomas),Buck Island (St Thomas),poi,18.27745,-64.89375,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.41/Hassel Island,Hassel Island,poi,18.3294,-64.93542,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.41/Honeymoon Beach (Water Island),Honeymoon Beach (Water Island),poi,18.31412,-64.9607,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.41/Water Island,Water Island,poi,18.32104,-64.95181,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.42/Caneel Bay,Caneel Bay,mouillage,18.34329,-64.78847,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.42/Cruz Bay,Cruz Bay,mouillage,18.3319,-64.79764,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.42/Hawksnest Bay,Hawksnest Bay,mouillage,18.34801,-64.78292,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.42/Lind Point,Lind Point,poi,18.3369,-64.79875,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.43/Cinnamon Bay,Cinnamon Bay,mouillage,18.3544,-64.7593,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.43/Francis Bay,Francis Bay,mouillage,18.36468,-64.74958,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.43/Leinster Bay,Leinster Bay,mouillage,18.36745,-64.72847,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.43/Maho Bay,Maho Bay,mouillage,18.35856,-64.74736,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.43/Trunk Bay,Trunk Bay,mouillage,18.35245,-64.76986,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.44/Coral Bay,Coral Bay,mouillage,18.33023,-64.69097,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.44/Great Lameshur Bay,Great Lameshur Bay,mouillage,18.31662,-64.72291,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.44/Hurricane Hole,Hurricane Hole,mouillage,18.34329,-64.69652,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.45/Buck Island Reef (St Croix),Buck Island Reef (St Croix),poi,17.78692,-64.61931,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.45/Christiansted Harbor,Christiansted Harbor,mouillage,17.75303,-64.7032,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.45/Frederiksted,Frederiksted,poi,17.71233,-64.88179,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie
+caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,port_marina,17.76358,-64.6557,VI,VI,non,mer_territoriale,United States Virgin Islands,United States,49227,12NM,,publie
+caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,port_marina,18.40083,-64.63556,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.46/Road Harbour,Road Harbour,mouillage,18.41985,-64.60991,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.46/Wickham’s Cay,Wickham’s Cay,mouillage,18.426611,-64.615638,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.47/Brewers Bay,Brewers Bay,mouillage,18.44503,-64.65237,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.47/Cane Garden Bay,Cane Garden Bay,mouillage,18.42569,-64.66128,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.47/Frenchman’s Cay,Frenchman’s Cay,poi,18.38299,-64.69943,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.47/Soper’s Hole,Soper’s Hole,mouillage,18.38586,-64.70352,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.47/Trellis Bay,Trellis Bay,mouillage,18.44676,-64.53197,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.48/Great Harbour (Jost Van Dyke),Great Harbour (Jost Van Dyke),port_marina,18.44436,-64.75119,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.48/Little Harbour (Jost Van Dyke),Little Harbour (Jost Van Dyke),poi,18.44004,-64.73323,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.48/Little Jost Van Dyke,Little Jost Van Dyke,poi,18.45443,-64.72048,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.48/Sandy Cay,Sandy Cay,poi,18.43601,-64.70979,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.48/Sandy Spit,Sandy Spit,poi,18.44985,-64.70887,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.48/White Bay (Jost Van Dyke),White Bay (Jost Van Dyke),mouillage,18.44122,-64.76299,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.49/Savannah Bay,Savannah Bay,mouillage,18.46642,-64.42207,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.49/Spanish Town,Spanish Town,poi,18.4481,-64.43474,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.49/The Baths,The Baths,poi,18.42915,-64.4455,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.49/Virgin Gorda Yacht Harbour,Virgin Gorda Yacht Harbour,port_marina,18.44988,-64.43659,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.50/Bitter End Yacht Club,Bitter End Yacht Club,poi,18.50015,-64.35788,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.50/Eustatia Island,Eustatia Island,poi,18.51046,-64.35825,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.50/Leverick Bay,Leverick Bay,mouillage,18.50002,-64.38289,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.50/Mosquito Island,Mosquito Island,poi,18.51058,-64.39435,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.50/Necker Island,Necker Island,poi,18.52682,-64.35843,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.50/North Sound (Virgin Gorda),North Sound (Virgin Gorda),mouillage,18.50085,-64.37455,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,mouillage,18.50151,-64.3298,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.50/Prickly Pear Island,Prickly Pear Island,poi,18.5071,-64.36787,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.50/Saba Rock,Saba Rock,poi,18.50319,-64.35786,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.51/Anegada,Anegada,poi,18.73129,-64.32873,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.51/Pomato Point,Pomato Point,poi,18.72353,-64.39868,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.51/Setting Point,Setting Point,poi,18.7233,-64.38171,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.52/Benures Bay,Benures Bay,mouillage,18.32218,-64.6074,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.52/Pelican Island,Pelican Island,poi,18.33269,-64.6257,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.52/The Bight (Norman Island),The Bight (Norman Island),mouillage,18.31607,-64.61819,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.52/The Caves (Norman Island),The Caves (Norman Island),mouillage,18.31628,-64.62465,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.52/The Indians,The Indians,poi,18.33249,-64.62892,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.53/Deadman’s Bay,Deadman’s Bay,mouillage,18.3555,-64.57,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.53/Great Harbour (Peter Island),Great Harbour (Peter Island),mouillage,18.3587,-64.58601,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.53/Little Harbour (Peter Island),Little Harbour (Peter Island),mouillage,18.35489,-64.60296,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.53/RMS Rhone,RMS Rhone,mouillage,18.3687,-64.5356,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.53/Salt Island,Salt Island,poi,18.37209,-64.52745,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Beef Island,Beef Island,poi,18.44175,-64.52966,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Cooper Island,Cooper Island,poi,18.3786,-64.50992,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Fallen Jerusalem Island,Fallen Jerusalem Island,poi,18.41777,-64.45119,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Ginger Island,Ginger Island,poi,18.38829,-64.47747,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Great Camanoe,Great Camanoe,poi,18.48355,-64.53108,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Guana Island,Guana Island,poi,18.47387,-64.56699,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Manchioneel Bay,Manchioneel Bay,mouillage,18.3845,-64.51451,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Marina Cay,Marina Cay,poi,18.46101,-64.52528,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/2.54/Scrub Island Marina,Scrub Island Marina,port_marina,18.46652,-64.52433,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/2.54/The Dogs,The Dogs,poi,18.48771,-64.46232,VG,VG,non,mer_territoriale,British Virgin Islands,United Kingdom,49130,12NM,,publie
+caraibes-gps/3.01/Road Bay,Road Bay,mouillage,18.1991,-63.09297,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.01/Sandy Ground,Sandy Ground,poi,18.19985,-63.09017,AI,AI,non,terre,Anguilla,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.02/Crocus Bay,Crocus Bay,mouillage,18.22008,-63.06907,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.02/Little Bay,Little Bay,mouillage,18.22854,-63.07114,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.03/Dog Island,Dog Island,poi,18.27732,-63.25344,AI,AI,non,terre,Anguilla,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.03/Prickly Pear Cays,Prickly Pear Cays,poi,18.26594,-63.18029,AI,AI,non,terre,Anguilla,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.03/Sandy Island,Sandy Island,poi,18.21235,-63.11843,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.03/Seal Island,Seal Island,poi,18.26844,-63.14868,AI,AI,non,terre,Anguilla,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.04/Blowing Point,Blowing Point,port_marina,18.17135,-63.09301,AI,AI,non,terre,Anguilla,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.04/Meads Bay,Meads Bay,mouillage,18.18451,-63.13851,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.04/Rendezvous Bay,Rendezvous Bay,mouillage,18.17324,-63.11013,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.04/Shoal Bay East,Shoal Bay East,mouillage,18.25261,-63.03809,AI,AI,non,mer_territoriale,Anguilla,United Kingdom,49131,12NM,,publie
+caraibes-gps/3.04/Sombrero Island,Sombrero Island,poi,18.58996,-63.42579,AI,AI,non,terre,Anguilla,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.05/Baie de Marigot,Baie de Marigot,mouillage,18.06733,-63.09024,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,port_marina,18.0695,-63.08769,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.05/Marina Royale,Marina Royale,port_marina,18.06486,-63.08726,MF,MF,non,terre,Collectivity of Saint Martin,France,,Union EEZ and country,,publie
+caraibes-gps/3.06/Baie de Grand-Case,Baie de Grand-Case,mouillage,18.10145,-63.0606,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.06/Port de l’Anse Marcel,Port de l’Anse Marcel,port_marina,18.1125,-63.03717,MF,MF,non,terre,Collectivity of Saint Martin,France,,Union EEZ and country,,publie
+caraibes-gps/3.07/Baie Orientale,Baie Orientale,mouillage,18.08925,-63.01833,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.07/Petite Clef,Petite Clef,mouillage,18.10605,-63.022403,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.07/Rocher Créole,Rocher Créole,poi,18.1181,-63.05699,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.07/Île Tintamarre,Île Tintamarre,mouillage,18.117164,-62.988874,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.07/Îlet Pinel,Îlet Pinel,mouillage,18.104623,-63.016609,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.08/Baie Longue,Baie Longue,mouillage,18.05766,-63.14406,MF,MF,non,mer_territoriale,Collectivity of Saint Martin,France,49207,12NM,,publie
+caraibes-gps/3.08/Baie Rouge,Baie Rouge,mouillage,18.06906,-63.12634,MF,MF,non,eaux_interieures,Collectivity of Saint Martin,France,49555,Internal waters,,publie
+caraibes-gps/3.08/Terres Basses,Terres Basses,poi,18.06959,-63.14233,MF,MF,non,terre,Collectivity of Saint Martin,France,,Union EEZ and country,,publie
+caraibes-gps/3.09/Simpson Bay,Simpson Bay,mouillage,18.03643,-63.1049,SX,SX,non,mer_territoriale,Sint-Maarten,Netherlands,49213,12NM,,publie
+caraibes-gps/3.09/Simpson Bay Bridge,Simpson Bay Bridge,poi,18.03591,-63.09413,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.10/Cole Bay,Cole Bay,mouillage,18.0232,-63.08521,SX,SX,non,mer_territoriale,Sint-Maarten,Netherlands,49213,12NM,,publie
+caraibes-gps/3.10/Lagoon Marina (Island Water World),Lagoon Marina (Island Water World),port_marina,18.03339,-63.08557,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.10/Port de Plaisance,Port de Plaisance,port_marina,18.04076,-63.0895,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.10/Simpson Bay Lagoon,Simpson Bay Lagoon,mouillage,18.03184,-63.08578,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.10/Simpson Bay Marina,Simpson Bay Marina,port_marina,18.03391,-63.08942,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.11/Great Bay,Great Bay,mouillage,18.01892,-63.0524,SX,SX,non,mer_territoriale,Sint-Maarten,Netherlands,49213,12NM,,publie
+caraibes-gps/3.11/Little Bay,Little Bay,mouillage,18.01795,-63.06383,SX,SX,non,mer_territoriale,Sint-Maarten,Netherlands,49213,12NM,,publie
+caraibes-gps/3.11/Maho Beach,Maho Beach,poi,18.03967,-63.12073,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.11/Philipsburg,Philipsburg,poi,18.026,-63.04582,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.12/Port de Gustavia,Port de Gustavia,port_marina,17.89667,-62.85033,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.12/Rade de Gustavia,Rade de Gustavia,mouillage,17.89651,-62.84998,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.13/Anse du Colombier,Anse du Colombier,mouillage,17.92411,-62.87003,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.13/Pointe à Colombier,Pointe à Colombier,poi,17.92701,-62.87206,BL,BL,non,terre,Saint-Barthélemy,France,,Union EEZ and country,,publie
+caraibes-gps/3.13/Île Petit Jean,Île Petit Jean,poi,17.92035,-62.87606,BL,BL,non,terre,Saint-Barthélemy,France,,Union EEZ and country,,publie
+caraibes-gps/3.14/Anse de Corossol,Anse de Corossol,mouillage,17.90667,-62.858,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.14/Anse des Cayes,Anse des Cayes,mouillage,17.91237,-62.84321,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.14/Anse des Flamands,Anse des Flamands,mouillage,17.92003,-62.8571,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.14/Baie de Saint-Jean,Baie de Saint-Jean,mouillage,17.90556,-62.83718,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.15.1/Anse du Gouverneur,Anse du Gouverneur,mouillage,17.88212,-62.8324,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.15.2/Anse de Public,Anse de Public,mouillage,17.90372,-62.85406,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.15/Gros Îlets,Gros Îlets,poi,17.89961,-62.86059,BL,BL,non,eaux_interieures,Saint-Barthélemy,France,49558,Internal waters,,publie
+caraibes-gps/3.15/Île Bonhomme,Île Bonhomme,poi,17.93349,-62.85092,BL,BL,non,terre,Saint-Barthélemy,France,,Union EEZ and country,,publie
+caraibes-gps/3.15/Île Fourchue,Île Fourchue,poi,17.95836,-62.90362,BL,BL,non,terre,Saint-Barthélemy,France,,Union EEZ and country,,publie
+caraibes-gps/3.15/Île Frégate,Île Frégate,poi,17.93954,-62.83364,BL,BL,non,terre,Saint-Barthélemy,France,,Union EEZ and country,,publie
+caraibes-gps/3.15/Île Toc Vers,Île Toc Vers,poi,17.94264,-62.81845,BL,BL,non,terre,Saint-Barthélemy,France,,Union EEZ and country,,publie
+caraibes-gps/3.16/Fort Bay Harbour,Fort Bay Harbour,port_marina,17.616,-63.252,BQ,BQ,non,terre,Saba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.17/Diamond Rock,Diamond Rock,poi,17.64766,-63.25621,BQ,BQ,non,mer_territoriale,Saba,Netherlands,49216,12NM,,publie
+caraibes-gps/3.17/Green Island,Green Island,poi,17.6491,-63.23,BQ,BQ,non,mer_territoriale,Saba,Netherlands,49216,12NM,,publie
+caraibes-gps/3.17/Ladder Bay,Ladder Bay,mouillage,17.6319,-63.25641,BQ,BQ,non,mer_territoriale,Saba,Netherlands,49216,12NM,,publie
+caraibes-gps/3.17/Wells Bay,Wells Bay,mouillage,17.64137,-63.25257,BQ,BQ,non,terre,Saba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.18/Gallows Bay,Gallows Bay,mouillage,17.4766,-62.98634,BQ,BQ,non,terre,Sint-Eustatius,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.18/Oranje Bay,Oranje Bay,mouillage,17.4816,-62.98851,BQ,BQ,non,mer_territoriale,Sint-Eustatius,Netherlands,49223,12NM,,publie
+caraibes-gps/3.18/Oranjestad,Oranjestad,poi,17.48303,-62.9864,BQ,BQ,non,terre,Sint-Eustatius,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.19/Tumble Down Dick Bay,Tumble Down Dick Bay,mouillage,17.49858,-63.00114,BQ,BQ,non,terre,Sint-Eustatius,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.19/White Wall,White Wall,poi,17.46786,-62.95984,BQ,BQ,non,terre,Sint-Eustatius,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/3.20/Basseterre Road,Basseterre Road,mouillage,17.28333,-62.71667,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.20/Port Zante Marina,Port Zante Marina,port_marina,17.29277,-62.72446,KN,KN,non,terre,Saint Kitts and Nevis,Saint Kitts and Nevis,,Union EEZ and country,,publie
+caraibes-gps/3.21/Frigate Bay,Frigate Bay,mouillage,17.28007,-62.68949,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.21/Shitten Bay,Shitten Bay,mouillage,17.22582,-62.66156,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.21/South Friars Bay,South Friars Bay,mouillage,17.26849,-62.67438,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.21/White House Bay,White House Bay,mouillage,17.25005,-62.65769,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.22/Banana Bay,Banana Bay,mouillage,17.22547,-62.63882,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.22/Christophe Harbour Marina,Christophe Harbour Marina,port_marina,17.2449,-62.65649,KN,KN,non,terre,Saint Kitts and Nevis,Saint Kitts and Nevis,,Union EEZ and country,,publie
+caraibes-gps/3.22/Cockleshell Bay,Cockleshell Bay,mouillage,17.22865,-62.6343,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.23/Charlestown Harbour,Charlestown Harbour,port_marina,17.1388,-62.63032,KN,KN,non,terre,Saint Kitts and Nevis,Saint Kitts and Nevis,,Union EEZ and country,,publie
+caraibes-gps/3.23/Oualie Bay,Oualie Bay,poi,17.20009,-62.61146,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.23/Pinney’s Beach,Pinney’s Beach,poi,17.1529,-62.62877,KN,KN,non,mer_territoriale,Saint Kitts and Nevis,Saint Kitts and Nevis,49132,12NM,,publie
+caraibes-gps/3.24/Antigua Slipway,Antigua Slipway,reparation,17.0075,-61.76292,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.24/English Harbour,English Harbour,mouillage,17.00274,-61.76374,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.24/Freeman Bay,Freeman Bay,mouillage,17.00416,-61.76054,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.24/Nelson’s Dockyard,Nelson’s Dockyard,port_marina,17.00697,-61.76448,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.25/Antigua Yacht Club Marina,Antigua Yacht Club Marina,port_marina,17.01219,-61.77129,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.25/Falmouth Harbour,Falmouth Harbour,mouillage,17.01727,-61.77525,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,port_marina,17.01387,-61.77021,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.26/Deep Bay,Deep Bay,mouillage,17.12668,-61.8883,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.26/Five Islands Harbour,Five Islands Harbour,mouillage,17.09547,-61.89255,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.26/Hermitage Bay,Hermitage Bay,mouillage,17.08624,-61.89534,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.26/Jolly Harbour Marina,Jolly Harbour Marina,port_marina,17.06639,-61.88311,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.27/Dickenson Bay,Dickenson Bay,mouillage,17.15982,-61.84994,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.27/Heritage Quay,Heritage Quay,port_marina,17.12119,-61.84622,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.27/Runaway Bay,Runaway Bay,mouillage,17.14538,-61.85895,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.27/Saint John’s Harbour,Saint John’s Harbour,mouillage,17.12574,-61.86341,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.28/Cades Reef,Cades Reef,poi,17.00705,-61.87363,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.28/Carlisle Bay,Carlisle Bay,mouillage,17.01042,-61.8356,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.28/Curtain Bluff,Curtain Bluff,poi,17.01346,-61.84385,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.28/Morris Bay,Morris Bay,poi,17.0176,-61.8469,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.29/Great Bird Island,Great Bird Island,poi,17.14512,-61.72423,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.29/Green Island,Green Island,poi,17.07086,-61.66673,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.29/Jumby Bay,Jumby Bay,mouillage,17.15559,-61.76108,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.29/Long Island,Long Island,poi,17.15514,-61.75587,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.29/Nonsuch Bay,Nonsuch Bay,mouillage,17.07717,-61.68758,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.29/North Sound,North Sound,mouillage,17.14353,-61.75007,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.30/Cocoa Point,Cocoa Point,poi,17.54374,-61.76651,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.30/Codrington,Codrington,poi,17.6394,-61.82437,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.30/Low Bay,Low Bay,mouillage,17.65665,-61.8585,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.30/Pink Sand Beach,Pink Sand Beach,poi,17.59232,-61.82402,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.31/Gravenor Bay,Gravenor Bay,mouillage,17.54978,-61.75135,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.31/Palmetto Point,Palmetto Point,poi,17.58043,-61.85716,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.31/Spanish Point,Spanish Point,poi,17.54468,-61.73357,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+caraibes-gps/3.31/Two Foot Bay,Two Foot Bay,mouillage,17.67872,-61.77717,AG,AG,non,eaux_archipelagiques,Antigua and Barbuda,Antigua and Barbuda,49584,Archipelagic waters,,publie
+caraibes-gps/3.32/Redonda,Redonda,poi,16.93781,-62.34559,AG,AG,non,terre,Antigua and Barbuda,Antigua and Barbuda,,Union EEZ and country,,publie
+"caraibes-gps/3.33/Little Bay, port","Little Bay, port",mouillage,16.80183,-62.20367,MS,MS,non,terre,Montserrat,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.34/Carr’s Bay,Carr’s Bay,mouillage,16.79536,-62.21296,MS,MS,non,mer_territoriale,Montserrat,United Kingdom,49134,12NM,,publie
+caraibes-gps/3.34/Rendezvous Bay,Rendezvous Bay,mouillage,16.80631,-62.21022,MS,MS,non,mer_territoriale,Montserrat,United Kingdom,49134,12NM,,publie
+caraibes-gps/3.35/Plymouth,Plymouth,poi,16.70555,-62.21292,MS,MS,non,terre,Montserrat,United Kingdom,,Union EEZ and country,,publie
+caraibes-gps/3.36/Cabrits,Cabrits,poi,15.58517,-61.47017,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.36/Portsmouth,Portsmouth,poi,15.58288,-61.45592,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.36/Prince Rupert Bay,Prince Rupert Bay,mouillage,15.57883,-61.46283,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.37.1/Dublanc,Dublanc,mouillage,15.51484,-61.46914,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.37/Douglas Bay,Douglas Bay,mouillage,15.59586,-61.46554,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.37/Toucari Bay,Toucari Bay,mouillage,15.60991,-61.46556,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.38.1/Mahaut,Mahaut,mouillage,15.3633,-61.39745,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.38.1/Massacre,Massacre,mouillage,15.3475,-61.39174,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.38/Canefield,Canefield,poi,15.33137,-61.38916,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.38/Mero,Mero,poi,15.41866,-61.42894,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.38/Salisbury,Salisbury,poi,15.43689,-61.43637,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.39/Newtown,Newtown,poi,15.29437,-61.38173,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.39/Roseau,Roseau,mouillage,15.298604,-61.390559,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.40/Champagne Beach,Champagne Beach,mouillage,15.24573,-61.37384,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.40/Scotts Head,Scotts Head,poi,15.21556,-61.37391,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.40/Soufrière Bay,Soufrière Bay,mouillage,15.22488,-61.36353,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+caraibes-gps/3.41/Calibishie,Calibishie,poi,15.59297,-61.34901,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.41/Castle Bruce,Castle Bruce,poi,15.44397,-61.25723,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/3.41/Rosalie,Rosalie,poi,15.36667,-61.26667,DM,DM,non,terre,Dominica,Dominica,,Union EEZ and country,,publie
+caraibes-gps/4.01/Gros Islet,Gros Islet,poi,14.06667,-60.95,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.01/IGY Rodney Bay Marina,IGY Rodney Bay Marina,port_marina,14.07631,-60.95006,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.01/Pigeon Island,Pigeon Island,poi,14.09286,-60.96476,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.01/Rodney Bay,Rodney Bay,mouillage,14.07945,-60.96131,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.02/Castries Harbour,Castries Harbour,mouillage,14.01411,-60.99905,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.02/Choc Bay,Choc Bay,mouillage,14.04064,-60.97449,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.02/Vigie,Vigie,poi,14.01858,-60.99537,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.03/Marigot Bay,Marigot Bay,mouillage,13.96633,-61.02383,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.03/Marigot Bay Yacht Haven,Marigot Bay Yacht Haven,port_marina,13.96573,-61.02325,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.04/Anse La Raye,Anse La Raye,poi,13.94619,-61.03879,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.04/Canaries,Canaries,poi,13.90224,-61.06459,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.05/Anse Cochon,Anse Cochon,mouillage,13.92748,-61.05816,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.06/Anse Chastanet,Anse Chastanet,mouillage,13.86489,-61.07878,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.06/Anse Mamin,Anse Mamin,mouillage,13.87063,-61.07952,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.06/Hummingbird Beach,Hummingbird Beach,poi,13.858,-61.062,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.06/Malgretoute,Malgretoute,mouillage,13.847,-61.066,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.06/Rachette Point,Rachette Point,poi,13.85684,-61.06819,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.06/Soufrière Bay,Soufrière Bay,mouillage,13.85277,-61.06433,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.07/Anse des Pitons (Jalousie),Anse des Pitons (Jalousie),mouillage,13.82422,-61.06648,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.07/Laborie Bay,Laborie Bay,mouillage,13.74879,-61.00141,LC,LC,non,mer_territoriale,Saint Lucia,Saint Lucia,49135,12NM,,publie
+caraibes-gps/4.07/Maria Islands,Maria Islands,poi,13.72589,-60.93098,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.07/Vieux Fort,Vieux Fort,poi,13.71667,-60.95,LC,LC,non,terre,Saint Lucia,Saint Lucia,,Union EEZ and country,,publie
+caraibes-gps/4.08/Bridgetown Deep Water Harbour,Bridgetown Deep Water Harbour,port_marina,13.10611,-59.63194,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.08/Careenage,Careenage,mouillage,13.092855,-59.615958,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.09/Carlisle Bay,Carlisle Bay,mouillage,13.08787,-59.61475,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,mouillage,13.083491,-59.611645,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.10/Port St Charles Marina,Port St Charles Marina,port_marina,13.26116,-59.64245,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.10/Speightstown,Speightstown,poi,13.25072,-59.64396,BB,BB,non,terre,Barbados,Barbados,,Union EEZ and country,,publie
+caraibes-gps/4.11/Folkestone Marine Park,Folkestone Marine Park,poi,13.1915,-59.64023,BB,BB,non,terre,Barbados,Barbados,,Union EEZ and country,,publie
+caraibes-gps/4.11/Holetown,Holetown,poi,13.18672,-59.63808,BB,BB,non,terre,Barbados,Barbados,,Union EEZ and country,,publie
+caraibes-gps/4.11/Paynes Bay,Paynes Bay,mouillage,13.16618,-59.63814,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.11/Port Ferdinand Marina,Port Ferdinand Marina,port_marina,13.263,-59.645,BB,BB,non,mer_territoriale,Barbados,Barbados,49137,12NM,,publie
+caraibes-gps/4.12/Chateaubelair,Chateaubelair,poi,13.29069,-61.24043,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.12/Richmond Bay,Richmond Bay,poi,13.31043,-61.23505,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.13/Cumberland Bay,Cumberland Bay,mouillage,13.26549,-61.2618,VC,VC,non,mer_territoriale,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49140,12NM,,publie
+caraibes-gps/4.13/Petit Bordel,Petit Bordel,poi,13.28711,-61.24458,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.13/Troumaka,Troumaka,poi,13.28011,-61.25762,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.14/Barrouallie,Barrouallie,poi,13.23676,-61.27275,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.14/Wallilabou Bay,Wallilabou Bay,mouillage,13.24783,-61.27167,VC,VC,non,mer_territoriale,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49140,12NM,,publie
+caraibes-gps/4.15/Buccament Bay,Buccament Bay,mouillage,13.1914,-61.26951,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+caraibes-gps/4.15/Keartons Bay,Keartons Bay,mouillage,13.24431,-61.27541,VC,VC,non,mer_territoriale,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49140,12NM,,publie
+caraibes-gps/4.15/Questelles,Questelles,poi,13.17619,-61.24893,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.16/Campden Park,Campden Park,poi,13.17455,-61.24447,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.16/Kingstown Harbour,Kingstown Harbour,mouillage,13.14978,-61.23451,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+caraibes-gps/4.16/Ottley Hall Marina,Ottley Hall Marina,reparation,13.1619,-61.2461,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.17/Georgetown,Georgetown,poi,13.28054,-61.1185,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.17/Owia,Owia,poi,13.37522,-61.144,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+caraibes-gps/4.18/Grenville Harbour,Grenville Harbour,mouillage,12.11313,-61.61907,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.18/Levera Beach,Levera Beach,poi,12.22707,-61.61059,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.18/Sauteurs Bay,Sauteurs Bay,mouillage,12.22734,-61.64357,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.19/Gouyave Bay,Gouyave Bay,mouillage,12.1604,-61.73415,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.19/Halifax Harbour,Halifax Harbour,mouillage,12.11068,-61.74778,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.19/Victoria,Victoria,poi,12.19021,-61.70677,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.20/Beauséjour Bay,Beauséjour Bay,mouillage,12.09792,-61.75409,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.20/Dragon Bay,Dragon Bay,mouillage,12.08555,-61.76217,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.20/Grand Mal Bay,Grand Mal Bay,mouillage,12.07307,-61.75718,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.20/Molinère Bay,Molinère Bay,mouillage,12.08343,-61.76558,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.21/Grand Anse Bay,Grand Anse Bay,mouillage,12.02633,-61.7622,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.21/Morne Rouge Bay,Morne Rouge Bay,mouillage,12.01959,-61.77376,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.21/True Blue Bay,True Blue Bay,mouillage,11.99709,-61.77003,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.22/Hog Island,Hog Island,poi,11.99991,-61.73814,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.22/Mount Hartman Bay,Mount Hartman Bay,mouillage,11.99942,-61.75046,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.22/Secret Harbour Marina,Secret Harbour Marina,port_marina,12.00423,-61.7519,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.23/Clarkes Court Boatyard and Marina,Clarkes Court Boatyard and Marina,port_marina,12.01079,-61.73902,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.23/Whisper Cove Marina,Whisper Cove Marina,port_marina,12.01,-61.73367,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.23/Woburn Bay,Woburn Bay,mouillage,12.00635,-61.73439,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.24/Calivigny Island,Calivigny Island,poi,11.99458,-61.72634,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.24/Le Phare Bleu Marina,Le Phare Bleu Marina,port_marina,12.00362,-61.72453,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.24/Port Egmont,Port Egmont,mouillage,12.00324,-61.71832,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.25/Grenada Marine,Grenada Marine,reparation,12.02305,-61.67916,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+caraibes-gps/4.25/La Sagesse Bay,La Sagesse Bay,mouillage,12.02148,-61.67118,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.25/Saint David’s Harbour,Saint David’s Harbour,mouillage,12.01985,-61.67901,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+caraibes-gps/4.26/Chaguaramas Bay,Chaguaramas Bay,mouillage,10.67824,-61.63947,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.26/Coral Cove Marina,Coral Cove Marina,port_marina,10.68023,-61.6319,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.26/CrewsInn Marina,CrewsInn Marina,port_marina,10.67912,-61.63215,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.26/Peake Yacht Services,Peake Yacht Services,reparation,10.68054,-61.63598,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.26/Power Boats Trinidad,Power Boats Trinidad,reparation,10.68155,-61.63388,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.27/Chacachacare,Chacachacare,poi,10.68845,-61.75462,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.27/Gaspar Grande,Gaspar Grande,poi,10.66464,-61.65679,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.27/Huevos Island,Huevos Island,poi,10.69631,-61.71463,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.27/Monos Island,Monos Island,poi,10.69315,-61.68604,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.27/Scotland Bay,Scotland Bay,mouillage,10.69891,-61.66705,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.28/Carenage,Carenage,poi,10.68867,-61.59301,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.28/Las Cuevas Bay,Las Cuevas Bay,mouillage,10.78046,-61.39865,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.28/Maracas Bay,Maracas Bay,mouillage,10.76352,-61.43441,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.28/Port of Spain Harbour,Port of Spain Harbour,port_marina,10.65,-61.51667,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.28/Soldado Rock,Soldado Rock,poi,10.07709,-62.01441,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.29/Charlotteville,Charlotteville,poi,11.32555,-60.54713,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.29/Man O’ War Bay (Tobago),Man O’ War Bay (Tobago),mouillage,11.32696,-60.5605,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.29/Pirate’s Bay,Pirate’s Bay,mouillage,11.32967,-60.5516,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.30/Bloody Bay,Bloody Bay,mouillage,11.30274,-60.63081,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.30/Castara Bay,Castara Bay,mouillage,11.27885,-60.69794,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.30/Englishman’s Bay,Englishman’s Bay,mouillage,11.29087,-60.67234,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.30/Parlatuvier Bay,Parlatuvier Bay,mouillage,11.29954,-60.65427,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.31/Buccoo Bay,Buccoo Bay,mouillage,11.17788,-60.81148,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.31/Mount Irvine Bay,Mount Irvine Bay,mouillage,11.19033,-60.80189,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.31/Pigeon Point,Pigeon Point,poi,11.17319,-60.83819,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.31/Scarborough Harbour,Scarborough Harbour,port_marina,11.18333,-60.73333,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.31/Store Bay,Store Bay,mouillage,11.15579,-60.84112,TT,TT,non,eaux_archipelagiques,Trinidad and Tobago,Trinidad and Tobago,49586,Archipelagic waters,,publie
+caraibes-gps/4.32/Goat Island,Goat Island,poi,11.30063,-60.51908,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.32/Little Tobago,Little Tobago,poi,11.29916,-60.50139,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.32/Speyside,Speyside,poi,11.29694,-60.53795,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.32/St Giles Islands,St Giles Islands,poi,11.35504,-60.52174,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+caraibes-gps/4.33/Bucuti,Bucuti,mouillage,12.50788,-70.03716,AW,AW,non,mer_territoriale,Aruba,Netherlands,49217,12NM,,publie
+caraibes-gps/4.33/Port de Barcadera,Port de Barcadera,port_marina,12.48098,-69.99694,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.33/Varadero Marina and Boatyard,Varadero Marina and Boatyard,reparation,12.49841,-70.01709,AW,AW,non,mer_territoriale,Aruba,Netherlands,49217,12NM,,publie
+caraibes-gps/4.34/Oranjestad Harbour,Oranjestad Harbour,port_marina,12.51667,-70.03333,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.34/Wind Creek Marina,Wind Creek Marina,port_marina,12.51795,-70.03908,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.35/Eagle Beach,Eagle Beach,poi,12.54588,-70.05973,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.35/Palm Beach,Palm Beach,poi,12.56847,-70.03887,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.35/Rodgers Beach,Rodgers Beach,poi,12.41719,-69.88413,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.35/San Nicolas,San Nicolas,poi,12.43624,-69.90713,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,port_marina,12.165,-68.283,BQ,BQ,non,terre,Bonaire,Netherlands,,Union EEZ and country,,publie
+"caraibes-gps/4.36/Kralendijk, bouées visiteurs","Kralendijk, bouées visiteurs",mouillage,12.15,-68.277,BQ,BQ,non,terre,Bonaire,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.37/Klein Bonaire,Klein Bonaire,poi,12.1585,-68.30837,BQ,BQ,non,terre,Bonaire,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.37/Lac Bay,Lac Bay,mouillage,12.09972,-68.23306,BQ,BQ,non,mer_territoriale,Bonaire,Netherlands,49218,12NM,,publie
+caraibes-gps/4.37/No Name Beach,No Name Beach,poi,12.16833,-68.3054,BQ,BQ,non,mer_territoriale,Bonaire,Netherlands,49218,12NM,,publie
+caraibes-gps/4.38/Caracasbaai,Caracasbaai,port_marina,12.06667,-68.86667,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+caraibes-gps/4.38/Jan Thiel Bay,Jan Thiel Bay,mouillage,12.076,-68.88047,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+caraibes-gps/4.38/Spanish Water,Spanish Water,mouillage,12.07743,-68.85188,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+caraibes-gps/4.39/Curaçao Marine Zone,Curaçao Marine Zone,reparation,12.10917,-68.92217,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.39/Schottegat,Schottegat,port_marina,12.11839,-68.92697,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+caraibes-gps/4.39/Willemstad,Willemstad,poi,12.12246,-68.88641,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.40/Blue Bay,Blue Bay,mouillage,12.13333,-68.98333,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.40/Piscadera Bay,Piscadera Bay,mouillage,12.13231,-68.96861,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.40/Santa Martha Bay,Santa Martha Bay,mouillage,12.27455,-69.12598,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+caraibes-gps/4.40/Westpunt,Westpunt,poi,12.38083,-69.16269,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+caraibes-gps/4.41/Fuik Bay,Fuik Bay,mouillage,12.05,-68.81667,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.41/Klein Curaçao,Klein Curaçao,poi,11.99119,-68.64313,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+caraibes-gps/4.42/Coche,Coche,poi,10.77723,-63.9312,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.42/Cubagua,Cubagua,poi,10.81627,-64.18202,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.42/Margarita,Margarita,poi,10.94968,-64.09228,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.43/Isla La Sola,Isla La Sola,poi,11.31084,-63.57053,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.43/Isla de Patos,Isla de Patos,poi,10.63934,-61.86382,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.43/Los Frailes,Los Frailes,poi,11.21376,-63.74143,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.43/Los Testigos,Los Testigos,poi,11.37482,-63.10163,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.44/Isla La Blanquilla,Isla La Blanquilla,poi,11.84926,-64.60171,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.44/Isla La Tortuga,Isla La Tortuga,poi,10.93333,-65.33333,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.44/Islas Los Tortuguillos,Islas Los Tortuguillos,poi,10.95,-65.43333,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.44/La Orchila,La Orchila,poi,11.79584,-66.13812,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.44/Los Hermanos,Los Hermanos,poi,11.7753,-64.40489,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.45/Archipiélago Los Roques,Archipiélago Los Roques,poi,11.83333,-66.75,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.45/Cayo de Agua,Cayo de Agua,mouillage,11.832,-66.872,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.45/Crasquí,Crasquí,poi,11.88648,-66.73149,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.45/Francisquí,Francisquí,poi,11.96667,-66.65,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.45/Gran Roque,Gran Roque,mouillage,11.946845,-66.679418,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.46.1/Marina Américo Vespucio,Marina Américo Vespucio,port_marina,10.20066,-64.66546,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.46.2/Mochima,Mochima,mouillage,10.34663,-64.34116,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.46/Aves de Barlovento,Aves de Barlovento,poi,11.975,-67.4375,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.46/Aves de Sotavento,Aves de Sotavento,poi,12.00833,-67.65417,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.46/Isla de Aves,Isla de Aves,poi,15.66871,-63.61801,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.46/Islas Caracas,Islas Caracas,poi,10.37337,-64.44648,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+caraibes-gps/4.46/Islas Chimanas,Islas Chimanas,poi,10.28452,-64.62228,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+caraibes-gps/4.46/Los Monjes,Los Monjes,poi,12.41667,-70.91667,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Ashton / Clifton côté intérieur des récifs / Frigate Island (SVG),Ashton / Clifton côté intérieur des récifs / Frigate Island (SVG),poi,12.5822128,-61.4363675,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Baliceaux / Balliceaux, Landing Bay et côte sous le vent","Baliceaux / Balliceaux, Landing Bay et côte sous le vent",mouillage,12.94921,-61.142724,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues,Baradal / réserve des tortues,mouillage,12.6305,-61.356,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Battowia / Bettowia,Battowia / Bettowia,poi,12.9623016,-61.1309803,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Bequia Marina, Occar / Hamilton","Bequia Marina, Occar / Hamilton",port_marina,13.0132701,-61.2428068,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Big Savan, Little Savan, Savan Rocks et North Savan Rocks","Big Savan, Little Savan, Savan Rocks et North Savan Rocks",poi,12.8033044,-61.2158872,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Bullet Cay, Church Cay, Bequia Bullet et Syrup/Chirrup Cay","Bullet Cay, Church Cay, Bequia Bullet et Syrup/Chirrup Cay",poi,13.039943,-61.2029336,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Glossy Bay / Sandy Lane Yacht Club,Canouan : Glossy Bay / Sandy Lane Yacht Club,mouillage,12.7029972,-61.3534438,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Grand Bay / Charlestown,Canouan : Grand Bay / Charlestown,port_marina,12.7109638,-61.3265384,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Mahault Bay, nord","Canouan : Mahault Bay, nord",mouillage,12.7338659,-61.3224413,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Riley Bay et Friendship Bay,Canouan : Riley Bay et Friendship Bay,mouillage,12.7009201,-61.322879,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef","Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef",mouillage,12.7171481,-61.3212432,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Carnash Bay et plage dite Careenage dans certains guides,Carnash Bay et plage dite Careenage dans certains guides,mouillage,12.6477804,-61.3920516,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Chatham Bay, Union Island","Chatham Bay, Union Island",mouillage,12.6010838,-61.4521365,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock","Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock",port_marina,12.5961841,-61.41821,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island","Clifton Harbour, Union Island",port_marina,12.5959388,-61.413293,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Friendship Bay, sud","Friendship Bay, sud",mouillage,12.9898563,-61.2365745,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Happy Island, Dove Cay / Big L’Islet, Ellen / Round Cay, Pelican / Flat Cay, Jondell, Bloody Head et Craby Rock","Happy Island, Dove Cay / Big L’Islet, Ellen / Round Cay, Pelican / Flat Cay, Jondell, Bloody Head et Craby Rock",poi,12.5936473,-61.409895,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Isle à Quatre,Isle à Quatre,poi,12.9572482,-61.2557439,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Jamesby,Jamesby,poi,12.6286633,-61.3604821,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Lower Bay,Lower Bay,mouillage,12.9971366,-61.2466382,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Mopion / Morpion et Punaise / Pinese,Mopion / Morpion et Punaise / Pinese,poi,12.5463827,-61.3952319,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Mustique : Britannia Bay / Lovell,Mustique : Britannia Bay / Lovell,mouillage,12.8792913,-61.1889553,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Mustique : Endeavour Bay, Macaroni Bay et côte au vent","Mustique : Endeavour Bay, Macaroni Bay et côte au vent",mouillage,12.890252,-61.1858708,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Paget Farm / La Pompe / côte de Moonhole,Paget Farm / La Pompe / côte de Moonhole,poi,12.9883694,-61.2533583,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island,Palm Island / Prune Island,mouillage,12.5852,-61.4012,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Bateau / côté intérieur,Petit Bateau / côté intérieur,mouillage,12.633,-61.358,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Canouan, Canouan Baleine / Small L’Islet et Sail Rock","Petit Canouan, Canouan Baleine / Small L’Islet et Sail Rock",poi,12.7923498,-61.2796504,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Nevis / Petite Niévès,Petit Nevis / Petite Niévès,poi,12.973449,-61.2434095,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Rameau / chenal intérieur,Petit Rameau / chenal intérieur,mouillage,12.636,-61.358,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Tabac, extérieur du récif","Petit Tabac, extérieur du récif",poi,12.6233557,-61.3485656,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit-Saint-Vincent (PSV), côte sous le vent","Petit-Saint-Vincent (PSV), côte sous le vent",mouillage,12.5335,-61.3865,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Petite Mustique, Rabbit Island et Petit Cay","Petite Mustique, Rabbit Island et Petit Cay",poi,12.838802,-61.1943069,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Point Bay / côté nord d’Admiralty Bay,Point Bay / côté nord d’Admiralty Bay,mouillage,13.0114317,-61.2442121,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Port Elizabeth / Admiralty Bay, mouillage principal","Port Elizabeth / Admiralty Bay, mouillage principal",mouillage,13.011307,-61.2352667,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Princess Margaret Bay / Tony Gibbons Beach,Princess Margaret Bay / Tony Gibbons Beach,mouillage,13.0016963,-61.2419814,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island","Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island",mouillage,12.607273,-61.4291303,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Saline Bay, ouest","Saline Bay, ouest",mouillage,12.6351802,-61.3979622,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/Salt Whistle Bay, nord-ouest","Salt Whistle Bay, nord-ouest",mouillage,12.6475162,-61.3906451,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Spring Bay / Industry Bay–Crescent Beach / Hope Bay,Spring Bay / Industry Bay–Crescent Beach / Hope Bay,mouillage,13.0197121,-61.2218103,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-1-bequia-union.md/Twassante Bay et côte au vent de Mayreau,Twassante Bay et côte au vent de Mayreau,mouillage,12.6414891,-61.3972115,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-1-bequia-union.md/West Cay, Big Cay, Middle Cay/Whale Cay, Pigeon/Rahmay, All Awash","West Cay, Big Cay, Middle Cay/Whale Cay, Pigeon/Rahmay, All Awash",poi,12.9904024,-61.2905808,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Anse La Roche,Anse La Roche,mouillage,12.518358,-61.4479032,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Bird Island, Conference Island, Glover Island, Telescope Rock et Labaye Rock","Bird Island, Conference Island, Glover Island, Telescope Rock et Labaye Rock",poi,12.2078899,-61.5497945,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Blue Lagoon, Saint-Vincent","Blue Lagoon, Saint-Vincent",port_marina,13.1264589,-61.1914995,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Diamond Rock, London Bridge, Les Tantes (N/S/E/O), Upper Rock et Lee Rock","Diamond Rock, London Bridge, Les Tantes (N/S/E/O), Upper Rock et Lee Rock",poi,12.2568471,-61.5928877,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Fota / Petite Dominique, Bonaparte Rocks et Rose Rock","Fota / Petite Dominique, Bonaparte Rocks et Rose Rock",poi,12.5147362,-61.3997233,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Frigate Island (Grenade), au sud de Carriacou","Frigate Island (Grenade), au sud de Carriacou",poi,12.4155261,-61.4775194,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Grand Bay / Jew Bay, Carriacou","Grand Bay / Jew Bay, Carriacou",mouillage,12.4950042,-61.4227994,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Hillsborough Bay,Hillsborough Bay,mouillage,12.4833286,-61.4567557,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Isle de Ronde / Ronde Island : Corn Store Bay,Isle de Ronde / Ronde Island : Corn Store Bay,mouillage,12.3054523,-61.5864543,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Jack-a-Dan / Jack Adan, au nord de Hillsborough","Jack-a-Dan / Jack Adan, au nord de Hillsborough",poi,12.4833286,-61.4567557,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Large Island, Mushroom / GoCola, Petit Cola, Little Mel / Little Mushroom","Large Island, Mushroom / GoCola, Petit Cola, Little Mel / Little Mushroom",poi,12.4066587,-61.489405,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/L’Esterre Bay / Paradise Beach / Lauriston Point,L’Esterre Bay / Paradise Beach / Lauriston Point,mouillage,12.4749827,-61.48706,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",port_marina,12.0445657,-61.7492008,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Prickly Bay et chantiers du sud de Grenade,Prickly Bay et chantiers du sud de Grenade,mouillage,11.9963251,-61.7632023,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Saline Island, au sud de Carriacou","Saline Island, au sud de Carriacou",poi,12.4311587,-61.4727453,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Sandy Island (Levera), Green Island et Sugarloaf","Sandy Island (Levera), Green Island et Sugarloaf",poi,12.222269,-61.5858765,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Sandy Island, Carriacou","Sandy Island, Carriacou",poi,12.4851156,-61.4822261,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Tyrrel Bay,Tyrrel Bay,mouillage,12.4581674,-61.4872764,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Village / quais principaux,Village / quais principaux,port_marina,12.518769,-61.3864524,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/White Island,White Island,poi,12.4346849,-61.4810325,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Windward / Watering Bay,Windward / Watering Bay,mouillage,12.5159402,-61.4314345,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Young Island / Fort Duvernette / Milligan Cay, Saint-Vincent","Young Island / Fort Duvernette / Milligan Cay, Saint-Vincent",poi,13.1302186,-61.2027366,VC,VC,non,terre,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Accul / plage de la Caravelle,Anse Accul / plage de la Caravelle,mouillage,16.2186077,-61.3981199,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Champagne / Anse du Mancenillier,Anse Champagne / Anse du Mancenillier,mouillage,16.2513982,-61.2636768,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Fidelin / Fideling, Terre-de-Bas","Anse Fidelin / Fideling, Terre-de-Bas",mouillage,15.8462812,-61.6328502,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Galet,Anse Galet,mouillage,15.8590058,-61.6469739,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Marigot,Anse Marigot,mouillage,15.8753437,-61.5774036,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,mouillage,16.2603956,-61.2147274,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,mouillage,16.3236384,-61.297027,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Baie de Pompierre,Baie de Pompierre,mouillage,15.8738598,-61.5693082,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg / Coquelet / Anse Mire,mouillage,15.8727111,-61.5843866,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet","Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet",mouillage,15.837504,-61.5913421,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande Baie, Le Gosier","Grande Baie, Le Gosier",mouillage,16.2072112,-61.4931309,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas","Grande-Anse, Terre-de-Bas",mouillage,15.8462812,-61.6328502,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier","La Datcha / Anse Tabarin, Le Gosier",mouillage,16.2048325,-61.4994516,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Le Moule : port de pêche,Le Moule : port de pêche,port_marina,16.3314306,-61.3440148,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",port_marina,16.2197779,-61.5268191,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,mouillage,15.8608566,-61.6011997,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas","Petite-Anse / Bord de Mer, Terre-de-Bas",mouillage,15.8462812,-61.6328502,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bleu,Pointe Fouillole / Lagon Bleu,mouillage,16.2182175,-61.5260431,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : marina de la Grande Saline,Saint-François : marina de la Grande Saline,port_marina,16.2532002,-61.2750706,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : port de pêche / gare maritime,Saint-François : port de pêche / gare maritime,port_marina,16.2532002,-61.2750706,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre,Saint-Félix / Pointe de la Saline / Petit-Havre,mouillage,16.2070651,-61.4338482,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Sainte-Anne : anse du bourg / port de pêche,Sainte-Anne : anse du bourg / port de pêche,port_marina,16.225685,-61.3859128,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet du Gosier,Îlet du Gosier,poi,16.1991334,-61.4910621,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet à Cabrit / Anse Sous-le-Vent,Îlet à Cabrit / Anse Sous-le-Vent,mouillage,15.8752104,-61.5962679,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet à Cochon / Îlet Cochon,Îlet à Cochon / Îlet Cochon,poi,16.2161932,-61.5393045,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Ballet, au sud","Anse Ballet, au sud",mouillage,15.9047461,-61.3311087,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot,Anse Canot,mouillage,15.9833147,-61.3069631,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",mouillage,16.2132931,-61.784089,GP,GP,non,mer_territoriale,Guadeloupe,France,49224,12NM,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis","Anse de Mays / Moustique, au nord de Saint-Louis",mouillage,15.9797641,-61.3080535,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse des Galets / Pointe des Colibris,Anse des Galets / Pointe des Colibris,mouillage,16.2990253,-61.0973297,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Bourg de Bouillante / Source chaude du Curé,Anse du Bourg de Bouillante / Source chaude du Curé,mouillage,16.1319557,-61.7699572,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",mouillage,16.0889653,-61.7687519,GP,GP,non,mer_territoriale,Guadeloupe,France,49224,12NM,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / Pointe Doublé, est de La Désirade","Baie-Mahault / Pointe Doublé, est de La Désirade",mouillage,16.3288559,-61.0130498,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / port du bourg,Baie-Mahault / port du bourg,mouillage,16.2764567,-61.5898919,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baille-Argent, Pointe-Noire","Baille-Argent, Pointe-Noire",poi,16.2570572,-61.8026472,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baillif / Bologne / Pointe des Pères,Baillif / Bologne / Pointe des Pères,poi,16.0225079,-61.7454024,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Basse-Terre : port de commerce et front de mer,Basse-Terre : port de commerce et front de mer,port_marina,16.0000778,-61.7333373,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Beauséjour / port de La Désirade (secteur Grande Anse),Beauséjour / port de La Désirade (secteur Grande Anse),port_marina,16.3037059,-61.0739166,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-Belle-Eau : port local / Sainte-Marie / plage des Roseaux,Capesterre-Belle-Eau : port local / Sainte-Marie / plage des Roseaux,port_marina,16.0423322,-61.5697274,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-de-Marie-Galante : port local / La Feuillère,Capesterre-de-Marie-Galante : port local / La Feuillère,port_marina,15.8927458,-61.221592,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Chicago, Sainte-Rose","Chicago, Sainte-Rose",poi,16.3327353,-61.698147,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg,Deshaies : baie et quai du bourg,port_marina,16.3061627,-61.7938974,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Ferry / Leroux / Petite Anse de Deshaies,Ferry / Leroux / Petite Anse de Deshaies,mouillage,16.2787356,-61.8016189,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Folle Anse / Trois-Îlets (plage) et quai sucrier,Folle Anse / Trois-Îlets (plage) et quai sucrier,port_marina,15.9408381,-61.3353293,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Goyave / îlet Fortune,Goyave / îlet Fortune,poi,16.1501136,-61.5615277,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grand-Bourg : bassin plaisance / port de pêche et de navettes,Grand-Bourg : bassin plaisance / port de pêche et de navettes,port_marina,15.8836417,-61.3146797,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Deshaies / Rifflet,Grande Anse de Deshaies / Rifflet,mouillage,16.3061627,-61.7938974,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Trois-Rivières,Grande Anse de Trois-Rivières,mouillage,15.9767433,-61.6441603,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/La Piscine, Sainte-Rose","La Piscine, Sainte-Rose",poi,16.3327353,-61.698147,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Lamentin / Rivière Salée,Lamentin / Rivière Salée,poi,16.2703423,-61.6303025,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Malendure / Pointe Pigeon, côté plage","Malendure / Pointe Pigeon, côté plage",poi,16.1721625,-61.7756268,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Morne-à-l’Eau : Vieux-Bourg / port,Morne-à-l’Eau : Vieux-Bourg / port,port_marina,16.3311175,-61.4579237,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec,Petit-Bourg : port communal et port à sec,port_marina,16.1913912,-61.5903488,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Canal : port local,Petit-Canal : port local,port_marina,16.3776349,-61.4877837,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Plage du Souffleur / Anse Petite-Rivière,Plage du Souffleur / Anse Petite-Rivière,mouillage,16.3265343,-61.0181616,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe Beautiran, Petit-Canal","Pointe Beautiran, Petit-Canal",poi,16.3900846,-61.5063238,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe du Fer à Cheval, Port-Louis","Pointe du Fer à Cheval, Port-Louis",poi,16.3851822,-61.5084815,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe à Lézard / Trois Tortues et côte de Bouillante,Pointe à Lézard / Trois Tortues et côte de Bouillante,poi,16.1394111,-61.7799691,GP,GP,non,mer_territoriale,Guadeloupe,France,49224,12NM,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe-Noire : bourg / port local,Pointe-Noire : bourg / port local,port_marina,16.2328276,-61.7896133,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,mouillage,16.4236586,-61.5342656,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage","Rivière-Sens, Gourbeyre : marina Sud Ancrage",port_marina,15.9843402,-61.7159292,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Saint-Louis : baie, bourg et port","Saint-Louis : baie, bourg et port",port_marina,15.9539965,-61.3167097,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Sainte-Rose : port / Morne Rouge,Sainte-Rose : port / Morne Rouge,port_marina,16.3327353,-61.698147,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Site de l’épave, Sainte-Rose","Site de l’épave, Sainte-Rose",poi,16.3327353,-61.698147,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Trois-Rivières : Bord de Mer / gare maritime,Trois-Rivières : Bord de Mer / gare maritime,poi,15.9767433,-61.6441603,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort / Anse Bambou / secteur des Irois,Vieux-Fort / Anse Bambou / secteur des Irois,mouillage,15.9923173,-61.2991443,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort,Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort,mouillage,15.9523144,-61.7089832,GP,GP,non,mer_territoriale,Guadeloupe,France,49224,12NM,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Habitants / plage de Rocroy,Vieux-Habitants / plage de Rocroy,poi,16.0593271,-61.7636981,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Blanc / Îlet Christophe / Passe à Colas,Îlet Blanc / Îlet Christophe / Passe à Colas,poi,16.3479594,-61.687995,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Caret, Sainte-Rose","Îlet Caret, Sainte-Rose",poi,16.3569777,-61.6384047,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Carénage, Sainte-Rose","Îlet Carénage, Sainte-Rose",poi,16.3327353,-61.698147,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Fajou, Morne-à-l’Eau","Îlet Fajou, Morne-à-l’Eau",poi,16.3311175,-61.4579237,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Macou, Morne-à-l’Eau","Îlet Macou, Morne-à-l’Eau",poi,16.3311175,-61.4579237,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Rousseau, Petit-Canal","Îlet Rousseau, Petit-Canal",poi,16.2937578,-61.4350701,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet de la Biche, Sainte-Rose","Îlet de la Biche, Sainte-Rose",poi,16.3327353,-61.698147,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",poi,16.1678331,-61.7901014,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant,Anse Cafard / Grande Anse du Diamant,mouillage,14.4687469,-61.0428714,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan,Anse Caritan,mouillage,14.4266643,-60.887062,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière,Anse Chaudière,mouillage,14.4793419,-61.0801118,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,mouillage,14.5259595,-61.0902062,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote,Anse Figuier / rade de Rivière-Pilote,mouillage,14.4596697,-60.910622,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique","Anse Meunier, dite Anse Moustique",mouillage,14.4122189,-60.8872508,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel,Anse Michel,mouillage,14.43794,-60.82516,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,mouillage,14.5281712,-61.0885897,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,mouillage,14.48766,-61.0812378,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Anse à Bœuf / secteur vers l’îlet à Ramiers,mouillage,14.544232,-61.0790742,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron,Anse à Voile / Anse Couleuvre / Anse Céron,mouillage,14.8483642,-61.2160077,MQ,MQ,non,mer_territoriale,Martinique,France,49225,12NM,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,mouillage,14.5427873,-61.0674827,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier","Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",mouillage,14.4248778,-60.8456423,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,mouillage,14.5667381,-60.8456251,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion / Spoutourne,mouillage,14.7346898,-60.9235077,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Trésor, Caravelle","Baie du Trésor, Caravelle",poi,14.7621575,-60.8887819,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,mouillage,14.6728531,-61.16335,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,mouillage,14.5387672,-61.033545,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier,Cap Chevalier / îlet Chevalier,mouillage,14.4425792,-60.8341408,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon,Cap Salomon,mouillage,14.507744,-61.1007743,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,port_marina,14.6403984,-61.1386326,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",mouillage,14.4607496,-60.8738528,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands / Fort Saint-Louis",mouillage,14.598912,-61.0748213,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML","Fort-de-France, centre de carénage des Tourelles / station CAP DCML",port_marina,14.6005333,-61.059925,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots","Fort-de-France, Étang Z’Abricots",port_marina,14.5965851,-61.0416825,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,mouillage,14.4014223,-60.8800066,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure","Grande Anse d’Arlet, incluant la rade extérieure",mouillage,14.5016869,-61.0864888,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grand’Rivière,Grand’Rivière,port_marina,14.8728303,-61.1819598,MQ,MQ,non,mer_territoriale,Martinique,France,49225,12NM,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly,Havre du François / Dostaly,mouillage,14.6004866,-60.8749974,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière,La Cherry / Taupinière,mouillage,14.4765707,-61.0072329,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy","La Trinité, baie du bourg / port du Cosmy",mouillage,14.7380399,-60.9645707,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin,Le Carbet : Grande Anse et Le Coin,mouillage,14.7122059,-61.1834327,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le François, marina de Pointe Bateau","Le François, marina de Pointe Bateau",port_marina,14.6205408,-60.8896592,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé","Le Lamentin, Port Cohé",port_marina,14.5927734,-61.0160843,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, Carenantilles / centre de carénage","Le Marin, Carenantilles / centre de carénage",port_marina,14.4710778,-60.870212,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,archive
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",port_marina,14.46818,-60.8666,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse,Le Prêcheur / La Charmeuse,mouillage,14.8017052,-61.2243435,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg","Le Robert, havre / bourg",mouillage,14.6894092,-60.9143472,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux","Le Robert, marina Jennifer Évasion / Four à Chaux",port_marina,14.652942,-60.9284837,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Vauclin, port de pêche / Pointe Faula","Le Vauclin, port de pêche / Pointe Faula",port_marina,14.5458664,-60.834059,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet,Petite Anse d’Arlet,mouillage,14.467042,-61.0714,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade,Petite Grenade / cul-de-sac de Petite Grenade,mouillage,14.5663786,-60.8337923,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan","Pointe du Bout, rade extérieure / Anse Mitan",mouillage,14.5542948,-61.0559362,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Rivière-Pilote, Poirier","Rivière-Pilote, Poirier",port_marina,14.4869512,-60.9032777,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Rocher du Diamant,Rocher du Diamant,poi,14.4432185,-61.0391633,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage","Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",mouillage,14.7417183,-61.1763904,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg","Sainte-Anne, Pointe Marin / Les Boucaniers / bourg",mouillage,14.4354071,-60.889283,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse","Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse",port_marina,14.4675082,-60.9209071,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe,Sainte-Marie / Marigot / Basse-Pointe,mouillage,14.78327,-60.9930355,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,mouillage,14.6169451,-61.1004559,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique,Tartane / La Crique,mouillage,14.7594246,-60.9173441,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce","Trois-Rivières, Sainte-Luce",mouillage,14.4737741,-60.9611864,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",port_marina,14.5577527,-61.0509352,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Cabrits / pointe des Salines,Îlet Cabrits / pointe des Salines,mouillage,14.3907375,-60.8677649,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,archive
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel,Îlet Chancel,mouillage,14.693374,-60.889034,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte / fond blanc Trapèze,mouillage,14.6880646,-60.8834954,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Loup-Garou,Îlet Loup-Garou,poi,14.6823954,-60.8483388,MQ,MQ,non,mer_territoriale,Martinique,France,49225,12NM,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose,Îlet Madame / Pointe La Rose,mouillage,14.6702856,-60.8826836,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,mouillage,14.6277387,-60.8532951,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+nootic/33c9ac7b,"Sainte-Luce, devant le bourg",mouillage,14.4667957,-60.921912,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+nootic/33e6ebeb,Baie de Saint-Pée,mouillage,14.6604666,-60.8929293,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+nootic/3d9f36ad,Pointe Rose,mouillage,14.6549741,-60.889054,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+nootic/6086d347,Îlet Lavigne,mouillage,14.6320536,-60.8891242,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+nootic/7b45f201,Baie des Raisiniers,mouillage,14.7433468,-60.9552426,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+nootic/9eb1bc59,Anse Mabouyas,mouillage,14.4668408,-60.9577017,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,brouillon
+nootic/b71fdbd9,Cul-de-sac de Paquemar,mouillage,14.5119121,-60.8348712,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+nootic/b7f3ef26,Caye Pariade,mouillage,14.5415421,-60.8056359,MQ,MQ,non,mer_territoriale,Martinique,France,49225,12NM,,publie
+nootic/f85ea8eb,Pointe Étienne,mouillage,14.5544121,-61.0484657,MQ,MQ,non,eaux_interieures,Martinique,France,49557,Internal waters,,publie
+osm/n10166376244,Port de Blachon,port_marina,16.276644,-61.625514,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n1023922233,Port de pêche de Petit-Canal,port_marina,16.37809,-61.495819,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n1023922668,Marina de Port-Louis,port_marina,16.410853,-61.532335,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+osm/n1023922745,Port Autonome de Pointe-à-Pitre,port_marina,16.229901,-61.545343,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n1023922846,Port de pêche d'Anse-Bertrand,port_marina,16.477255,-61.504966,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n1026960317,Port de Goyave,port_marina,16.137263,-61.572534,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n11528559695,Puerto de Punta Arenas,port_marina,10.505945,-64.231259,VE,VE,non,mer_territoriale,Venezuela,Venezuela,49150,12NM,,publie
+osm/n1249360536,Ceramar Shipyard,port_marina,18.215573,-70.515694,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+osm/n1382988171,Marina De Salinas,port_marina,17.959056,-66.29453,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+osm/n1411784390,Small Boats,port_marina,10.683416,-61.619212,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+osm/n1545998150,Marlin Marina Trinidad,port_marina,21.736657,-79.994938,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n1671374887,Prickley Bay Marina,port_marina,11.998373,-61.758819,GD,GD,non,terre,Grenada,Grenada,,Union EEZ and country,,publie
+osm/n1743869204,Club Nautico Haina,port_marina,18.428118,-70.011441,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+osm/n1755206648,Alborán,port_marina,22.126349,-80.451651,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n2079367915,Key Biscayne Yacht Club,port_marina,25.699821,-80.169929,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n2080483222,Club Náutico de San Juan,port_marina,18.45983,-66.087592,PR,PR,non,mer_territoriale,Puerto Rico,United States,49226,12NM,,publie
+osm/n2112369014,Man-O-War Marina,port_marina,26.594777,-77.006204,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n2147951720,Tilloo Public Dock,port_marina,26.477877,-76.992483,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n2184482246,Puerto Santa Lucía,port_marina,22.673417,-83.967586,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n2274307400,Libertalia,port_marina,18.547643,-73.796217,HT,HT,non,mer_territoriale,Haiti,Haiti,49128,12NM,,publie
+osm/n2286686717,Prospect Reef Marina,port_marina,18.410434,-64.614726,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n2287910827,Hodge's Creek Marina,port_marina,18.423499,-64.568117,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n2356449041,Ashton Harbour,port_marina,12.591658,-61.435302,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+osm/n2397309723,The Careenage,port_marina,13.095984,-59.615885,BB,BB,non,terre,Barbados,Barbados,,Union EEZ and country,,publie
+osm/n2397309843,Shallow Draft,port_marina,13.106879,-59.625985,BB,BB,non,terre,Barbados,Barbados,,Union EEZ and country,,publie
+osm/n2415285913,Atlantis Marina,port_marina,25.082973,-77.320937,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n2529713489,Errol Flynn Marina Boatyard,port_marina,18.181953,-76.45882,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+osm/n2583867188,Marina Las Brujas,port_marina,22.625657,-79.173707,CU,CU,non,eaux_interieures,Cuba,Cuba,49515,Internal waters,,publie
+osm/n2606132100,Puerto de Rio Haina,port_marina,18.420726,-70.0169,DO,DO,non,eaux_archipelagiques,Dominican Republic,Dominican Republic,49583,Archipelagic waters,,publie
+osm/n2688938516,Kleine werf,port_marina,12.10831,-68.932534,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/n2712743730,Loggerhead Marina Aventura,port_marina,25.969734,-80.129575,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n2793302296,Les Cayes,mouillage,18.190019,-73.746322,HT,HT,non,mer_territoriale,Haiti,Haiti,49128,12NM,,publie
+osm/n2841958136,Suntex Marina at Hollywood,port_marina,26.001362,-80.121497,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n288869612,The Carenage,port_marina,12.051371,-61.750023,GD,GD,non,eaux_archipelagiques,Grenada,Grenada,49585,Archipelagic waters,,publie
+osm/n2946368555,Muelle de la Marina de Guerra Revolucionariaa,port_marina,23.13918,-82.347604,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n2947870628,Almendares,port_marina,23.118865,-82.409317,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n2973678812,Port de Bananier,port_marina,16.003197,-61.598837,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n3058029130,Port of Miami Cruise Terminals,port_marina,25.777781,-80.173163,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n3059042376,Duck Key Marina,port_marina,24.774761,-80.915834,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n3060410048,Grassy Key Marina,port_marina,24.768431,-80.944388,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3060410068,Driftwood Marina & Storage,port_marina,24.734361,-81.012195,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3060410108,Captain Hook's Marina & Dive Center,port_marina,24.729995,-81.030412,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3060499556,Sea Dog Charters Marina,port_marina,24.709159,-81.111745,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3060595241,Murray Marine,port_marina,24.574323,-81.735518,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3060595253,Hurricane Hole Marina,port_marina,24.570997,-81.747301,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3067883937,Stock Island Yacht Club & Marina - Key West Harbour,port_marina,24.563978,-81.727061,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3101301760,Aquamania,port_marina,18.030741,-63.095481,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+osm/n3191003147,Canao Harbour,port_marina,12.175615,-68.864054,CW,CW,non,mer_territoriale,Curaçao,Netherlands,49215,12NM,,publie
+osm/n3213289768,La Marina Casa de Campo,port_marina,18.400498,-68.900756,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+osm/n3254873600,Marina Tarará,port_marina,23.177389,-82.212087,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n3291957080,Club Nautico Internacional Hemingway de La Habana,port_marina,23.089887,-82.49252,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n3292400817,Hollywood City Marina,port_marina,26.014672,-80.118723,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3358983501,Scouts BSA Florida Sea Base,port_marina,24.851332,-80.737766,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3425101793,Conch Inn & Marina,port_marina,26.546541,-77.051542,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n3447269396,Bay Street Marina,port_marina,25.076627,-77.328216,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n3469561195,Marina Gaviota Bautista,port_marina,22.524496,-78.343659,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n3475180044,Congrejos Yacht Club,port_marina,18.455822,-65.991723,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+osm/n3500087393,Minns Water Sports,port_marina,23.506576,-75.769891,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n355216885,Asiento Marina,port_marina,12.084796,-68.861765,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/n3568140308,buoy,mouillage,18.059983,-63.090332,MF,MF,non,terre,Collectivity of Saint Martin,France,,Union EEZ and country,,publie
+osm/n3660700768,Port de pêche de Vieux-Bourg,port_marina,16.342904,-61.510577,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n3666487431,Base de Pesca,port_marina,23.088627,-82.488607,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n367818647,Palm Bay Club,port_marina,25.837912,-80.179902,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n3766966878,Captain Marvin's,port_marina,19.353813,-81.38076,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n4001267393,Grand Bay,port_marina,12.706047,-61.328601,VC,VC,non,eaux_archipelagiques,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,49587,Archipelagic waters,,publie
+osm/n4013157848,James Young Marina,port_marina,18.440318,-64.562943,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n4115456554,Bell Channel Club & Marina,port_marina,26.515018,-78.636352,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n4377810104,Base de pesca,port_marina,23.110159,-81.363763,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n4408093795,Base de Pesca Varadero,port_marina,23.136799,-81.276692,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n4509681294,Cruise Ship Dock,port_marina,12.521203,-70.043595,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+osm/n4556357357,Terminal Amber Cove,port_marina,19.832581,-70.773207,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+osm/n4595645711,Watson Island Marina,port_marina,25.783722,-80.172329,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n4595655909,Gate D East,port_marina,25.776447,-80.169025,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n4595655912,Gate G West,port_marina,25.780553,-80.17861,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n4595655944,Gate J West,port_marina,25.774293,-80.177988,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n4595655983,Gate B East,port_marina,25.774453,-80.164502,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n4602482630,Sunsail Tortola,port_marina,18.425984,-64.614537,VG,VG,non,terre,British Virgin Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n4622719025,Marina Chapelín,port_marina,23.184241,-81.174074,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n4695097169,Port de Pêche de Saint-François,port_marina,16.249601,-61.271323,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+osm/n4748755337,Yacht Club de la Martinique,port_marina,14.602324,-61.06583,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+osm/n5104474553,Cudjoe Gardens Marina And Dive Center,port_marina,24.658027,-81.505632,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n5451943637,Freeport,port_marina,26.523944,-78.772484,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n5465481321,Base Náutica Pesca Fly Avaloncuba,port_marina,21.812696,-82.72621,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n5489297548,Newfound Harbor,port_marina,24.650459,-81.396892,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n5577062183,Lonjamar Pesquera,port_marina,11.086131,-63.97618,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/n622753000,Royal Marine Services,port_marina,12.133897,-68.964176,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/n6540835385,pescacabagan,port_marina,21.823768,-80.114709,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n6869955843,Groot Baai Marina,port_marina,18.018456,-63.043274,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+osm/n7039940533,Marlin Boca de Samá (Marina Samá),port_marina,21.104658,-75.775629,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/n775748059,West Bay Anchorage,mouillage,19.368135,-81.411719,KY,KY,non,mer_territoriale,Cayman Islands,United Kingdom,49127,12NM,,publie
+osm/n775748060,Morgans Harbour Marina,port_marina,19.376676,-81.380681,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n776041203,Governors Creek,port_marina,19.357103,-81.370289,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n776042247,Salt Creek,port_marina,19.364193,-81.374369,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+osm/n821820182,Majors Cay Harbour,port_marina,22.758728,-74.186215,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n821820418,Portland Harbour,port_marina,22.837148,-74.332338,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n821928872,New Found Harbour,port_marina,23.208523,-75.181576,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n822013367,Mudian Harbour,port_marina,22.982523,-74.841948,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n823359745,Man of War Bay Harbour,port_marina,21.050206,-73.650905,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n823738205,Lantern Head Harbour,port_marina,20.956988,-73.283323,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n823743587,Mathew Town Port,port_marina,20.935271,-73.682562,BS,BS,non,mer_territoriale,Bahamas,Bahamas,49124,12NM,,publie
+osm/n823750387,Alfred Sound Harbour,mouillage,21.139984,-73.575681,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/n824994306,Mathew Town Roadstead,port_marina,20.95,-73.7,BS,BS,non,mer_territoriale,Bahamas,Bahamas,49124,12NM,,publie
+osm/n8420221834,Centro Marítimo de Oriente,port_marina,10.204292,-64.663868,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/n8768782729,Resorts World Bimini Mega Marina,port_marina,25.752333,-79.277929,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/n8913511624,Bahia Mar Resort and Yachting Center,port_marina,26.111744,-80.1076,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n8914015433,Port Royale Marina,port_marina,26.210632,-80.100393,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n8922500078,15th Street Marina Marathon (at Boot Key Harbor),port_marina,24.706256,-81.108202,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n8922857152,Hawks Cay Resort Marina,port_marina,24.777918,-80.913134,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n8928599380,Banana Bay Resort & Marina,port_marina,24.716948,-81.084503,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/n8928610265,Marlin Bay Resort & Marina,port_marina,24.7159,-81.090863,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/n9193924972,Port de Pêche de Bergevin,port_marina,16.251008,-61.547999,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n9194749920,Port de L'Anse des Muries,port_marina,15.854485,-61.616353,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n9194755814,Port de Pêche de Saint Felix,port_marina,16.201493,-61.457207,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n9275528032,Port de Basse-Terre,port_marina,15.996236,-61.733475,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n9310643534,Port du Fond Curé,port_marina,15.864338,-61.587152,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/n9897256591,Port de Morne-à-l'Eau,port_marina,16.336562,-61.460172,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/r13328791,Sandyport Marina Village & Resort,port_marina,25.075025,-77.429193,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/r15741992,Oasis Marina,port_marina,24.564355,-81.737515,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/r2314264,Old Fort Bay Marina & Yacht Club,port_marina,25.042473,-77.50642,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/r5263514,Aruba Nautical Club,port_marina,12.470618,-69.977742,AW,AW,non,terre,Aruba,Netherlands,,Union EEZ and country,,publie
+osm/r5972693,Dry Dock Marina,port_marina,17.339451,-62.833749,KN,KN,non,terre,Saint Kitts and Nevis,Saint Kitts and Nevis,,Union EEZ and country,,publie
+osm/r6861829,Lyford Cay Yacht Club Canals & Marina,port_marina,25.033933,-77.520134,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/r9565481,Portofino Marina,port_marina,18.040446,-63.096839,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+osm/r9589206,Captain Oliver's Marina,port_marina,18.055632,-63.015426,MF,MF,non,terre,Collectivity of Saint Martin,France,,Union EEZ and country,,publie
+osm/w1004992400,Blue Marlin Cove,port_marina,26.653057,-78.942228,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w1033568763,Marina Marlin Cayo Guillermo,port_marina,22.568071,-78.643136,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/w1067766711,Boynton Harbor Marina,port_marina,26.528502,-80.054561,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w1103929865,Seahaven Marina,port_marina,26.058525,-80.136276,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w118031229,Pelican Harbor Marina,port_marina,25.849632,-80.166286,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w1187017153,Xquisite Catamaran Center,port_marina,26.494399,-78.692854,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w1234189657,"Base de Pesca Deportiva ""Luis Salgado""",port_marina,23.044453,-81.574223,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/w1562762808,Port de Pêche de Sainte-Anne,port_marina,16.222181,-61.391147,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+osm/w1572061035,Fisherman's Village,port_marina,25.74745,-79.281212,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w174002280,Puerto Sans Souci,port_marina,18.471297,-69.876167,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+osm/w175467578,Coral Harbour Marina & Canal,port_marina,24.983881,-77.465514,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w175589514,Lyford Cay Canal & Marina,port_marina,25.019714,-77.543263,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w175589516,Stuart Cove's Marina,port_marina,25.000889,-77.524077,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w182372729,Dr. A. C. Wathey Cruise Facility,port_marina,18.011902,-63.046064,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+osm/w198597067,North End Boat Basin,port_marina,26.552337,-76.959096,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w198597091,Crystal Waters,port_marina,26.504991,-76.981517,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w198597383,Sea Spray Marina,port_marina,26.509679,-76.974933,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w198922418,Sea Horse Marina,port_marina,26.534643,-76.963005,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/w198944754,Lubbers Marina,port_marina,26.492248,-76.995269,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w222217794,Albany Resort Marina,port_marina,25.003239,-77.506433,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w225635697,Marigot Port and Fisheries Complex,port_marina,15.542609,-61.287058,DM,DM,non,mer_territoriale,Dominica,Dominica,49136,12NM,,publie
+osm/w22581339,Sea Breeze Canal,port_marina,25.011553,-77.335335,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w263075237,Sea Isle Marina,port_marina,25.790883,-80.18467,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/w273006984,Hilton Fort Lauderdale Marina,port_marina,26.102008,-80.121172,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w290639907,Marina Palms Yacht Club & Residences,port_marina,25.934988,-80.150345,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w314352116,Marina de Cumaná,port_marina,10.477756,-64.185756,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/w314353852,Marina del Venetur,port_marina,10.97508,-63.81735,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/w314665160,Marina Residencias Isla Paraiso,port_marina,10.198252,-64.670508,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/w314937169,Marina Hotel VENETUR Maremares,port_marina,10.19767,-64.675906,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/w314937569,Marina Venetur Puerto La Cruz,port_marina,10.227733,-64.63603,VE,VE,non,terre,Venezuela,Venezuela,,Union EEZ and country,,publie
+osm/w323507973,Bahia Honda Marina,port_marina,24.657007,-81.278321,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w333977232,Club Náutico de Boquerón,port_marina,18.026514,-67.176163,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+osm/w352388306,Dársena,port_marina,23.130703,-81.298543,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/w362793636,Ocean Reef Club Marina,port_marina,25.312885,-80.27983,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w362883494,Key Largo Anglers Club,port_marina,25.310953,-80.297939,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w365931027,St. Maarten Ship Yard,port_marina,18.043039,-63.103029,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+osm/w365932286,Gateway Marina,port_marina,18.046172,-63.113028,SX,SX,non,terre,Sint-Maarten,Netherlands,,Union EEZ and country,,publie
+osm/w371290331,Fox Hill Creek Marina,port_marina,25.055245,-77.2886,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w374180178,Ocho Rios Cruise Ship Terminal,port_marina,18.408891,-77.110431,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+osm/w375459494,Danny's Marina,port_marina,17.953882,-76.725355,JM,JM,non,terre,Jamaica,Jamaica,,Union EEZ and country,,publie
+osm/w376395430,Kima Kalki Marina,port_marina,12.084485,-68.856805,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/w377040861,The Village Marina,port_marina,12.080046,-68.866169,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/w382946788,Sands Harbor Resort & Marina,port_marina,26.232933,-80.093131,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w382958804,Lighthouse Point Marina,port_marina,26.266768,-80.083761,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w387226789,Bradford Marine,port_marina,26.519712,-78.758946,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w396013568,Bayside Marina,port_marina,24.915574,-80.640163,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w41423678,Port de pêche de Trois-Rivières,port_marina,15.968002,-61.645273,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/w435578463,Grove Harbour Marina,port_marina,25.730193,-80.234302,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w435844296,Coral Reef Yacht Club,port_marina,25.732548,-80.231013,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w436265225,Delray Harbor Club Marina,port_marina,26.445725,-80.066038,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w473381568,Marina de Baie-Mahault,port_marina,16.268943,-61.588136,GP,GP,non,eaux_interieures,Guadeloupe,France,49556,Internal waters,,publie
+osm/w474942781,Club Nautico La Parguera,port_marina,17.97256,-67.038996,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+osm/w481554270,Port de Morne Rouge,port_marina,16.318278,-61.645014,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/w481807869,Port de Péche Baillargent,port_marina,16.260924,-61.805525,GP,GP,non,terre,Guadeloupe,France,,Union EEZ and country,,publie
+osm/w48232717,Marina Marlin,port_marina,19.983647,-75.87274,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/w489494924,NSU Vessel Basin,port_marina,26.091018,-80.111873,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w491885487,Santa Barbara Marina,port_marina,12.069642,-68.85165,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/w491941323,Seru Boca Marina,port_marina,12.070523,-68.843011,CW,CW,non,terre,Curaçao,Netherlands,,Union EEZ and country,,publie
+osm/w493483962,Old Wooden Bridge Guest Cottages & Marina LLC,port_marina,24.697173,-81.348246,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w494903704,Sunshine Key Marina,port_marina,24.672608,-81.248454,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w496492048,Muelle,port_marina,18.39726,-68.895163,DO,DO,non,terre,Dominican Republic,Dominican Republic,,Union EEZ and country,,publie
+osm/w497934609,Puerto de las Américas Rafael Cordero Santiago,port_marina,17.972623,-66.61639,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+osm/w522138607,Hawksbill Marina,port_marina,21.758709,-72.185153,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+osm/w522512644,Hawks Nest Marina,port_marina,24.148896,-75.524547,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w522613051,Nassau Harbour Club Marina,port_marina,25.074923,-77.312958,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/w522947109,Marinas & Náutica Marlin Isabela,port_marina,22.943094,-80.009297,CU,CU,non,terre,Cuba,Cuba,,Union EEZ and country,,publie
+osm/w549421670,Cocoplum Yacht Club,port_marina,25.703912,-80.251503,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w570985561,Trinidad & Tobago Yacht Club,port_marina,10.678848,-61.568425,TT,TT,non,terre,Trinidad and Tobago,Trinidad and Tobago,,Union EEZ and country,,publie
+osm/w583234855,Ambergris Cay Marina,port_marina,21.317367,-71.632292,TC,TC,non,terre,Turks and Caicos Islands,United Kingdom,,Union EEZ and country,,publie
+osm/w593998193,Hurricane Hole Marina,port_marina,25.079067,-77.319483,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w62186626,Spanish Bay Reef,port_marina,19.394361,-81.394376,KY,KY,non,terre,Cayman Islands,United Kingdom,,Union EEZ and country,,publie
+osm/w639831094,Morne Cabri,port_marina,14.606118,-61.021122,MQ,MQ,non,terre,Martinique,France,,Union EEZ and country,,publie
+osm/w663043197,Marina Pescaderia,port_marina,18.074479,-67.188905,PR,PR,non,terre,Puerto Rico,United States,,Union EEZ and country,,publie
+osm/w669015263,Budget Marine,port_marina,17.293586,-62.711184,KN,KN,non,terre,Saint Kitts and Nevis,Saint Kitts and Nevis,,Union EEZ and country,,publie
+osm/w73928595,Palm Cay Marina,port_marina,25.02077,-77.273949,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w73928596,Blue Water Cay Marina,port_marina,25.017662,-77.295937,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w76692192,Sunset Harbour Yacht Club,port_marina,25.795057,-80.145766,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w77431514,Coral Harbour Canal,port_marina,24.979106,-77.442572,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w80397059,Venice Bay Canal & Marina,port_marina,24.988275,-77.430869,BS,BS,non,terre,Bahamas,Bahamas,,Union EEZ and country,,publie
+osm/w828589972,Coast Guard Basin,port_marina,24.710258,-81.106332,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w88096686,Pier 66 Marina,port_marina,26.10184,-80.117149,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w958982447,Bill Bird Marina,port_marina,25.905924,-80.125031,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w961585508,Grandview Palace Marina,port_marina,25.848261,-80.144667,US,US,non,mer_territoriale,United States,United States,49171,12NM,,publie
+osm/w961607051,Sunset Marina,port_marina,24.578884,-81.750458,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w962279125,Marathon Marina & Boat Yard,port_marina,24.70462,-81.112189,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w963468881,Browns Marina,port_marina,25.72222,-79.299085,BS,BS,non,eaux_archipelagiques,Bahamas,Bahamas,49582,Archipelagic waters,,publie
+osm/w963636207,Sunrise Marina,port_marina,26.138964,-80.109624,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w965364676,Bud n'Mary's Marina,port_marina,24.897636,-80.657699,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w965369753,Plantation Yacht Harbor Marina,port_marina,24.964862,-80.568733,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w965374081,IslaMarina,port_marina,24.953592,-80.585542,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w965392909,Caribee Boat Sales & Marina,port_marina,24.918345,-80.636662,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w970679197,Main Marina,port_marina,25.635357,-80.293934,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w970679229,Lagoon Marina,port_marina,25.637654,-80.288872,US,US,non,terre,United States,United States,,Union EEZ and country,,publie
+osm/w985663079,Salt River Marina,port_marina,17.775198,-64.760912,VI,VI,non,terre,United States Virgin Islands,United States,,Union EEZ and country,,publie

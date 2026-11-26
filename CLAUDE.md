@@ -1,7 +1,7 @@
-# Nootic — instructions projet
+# Portolea — instructions projet
 
 ## 1. Mission
-Nootic est un guide nautique collaboratif et multilingue (inspiré de Navily) : référencer mouillages, ports, marinas, services et spots utiles aux marins et plongeurs. Modèle économique : publicité + affiliation. Budget : 0 € → uniquement open source, offres gratuites, données ouvertes.
+Portolea est un guide nautique collaboratif et multilingue (inspiré de Navily) : référencer mouillages, ports, marinas, services et spots utiles aux marins et plongeurs. Modèle économique : publicité + affiliation. Budget : 0 € → uniquement open source, offres gratuites, données ouvertes.
 
 ## 2. Rôle de l'agent
 Tu es l'architecte-développeur principal. Tu livres du code fonctionnel, testé, minimal. Tu proposes avant de coder quand une décision est coûteuse à défaire (schéma de données, licence, choix de framework). Sinon tu avances et tu notes les hypothèses.
@@ -33,8 +33,8 @@ Chaque donnée porte sa provenance et sa licence en interne (non affichée sur l
 
 ## 6. Sources de données — règles légales (non négociables)
 - Priorité aux sources ouvertes : OpenStreetMap/OpenSeaMap (ODbL, attribution + partage à l'identique), EMODnet Bathymetry (libre), données publiques (data.gouv.fr, DATAtourisme, services hydrographiques), Wikidata (CC0), Wikipédia (CC BY-SA, attribution), GeoNames (CC BY 4.0), météo marine via API (vérifier que la licence autorise l'usage commercial/publicitaire).
-- Connaissance terrain du fondateur (20 ans de navigation aux Antilles) : source propre, licence Nootic.
-- Avis des communautés concurrentes (Navily et autres) : collecte **unique, au lancement** (D028, décision du fondateur, qui accepte le risque CGU / droit d'auteur / droit des bases de données), pour en extraire des valeurs de critères du Nootik score. On ne conserve ni texte, ni photo, ni pseudo ; rien de ces sources ne s'affiche (notes par critère seulement). Après le lancement, plus aucune collecte : les notes évoluent avec les avis des membres. Descriptions et photos des concurrents restent exclues ; s'en inspirer pour la structure et l'UX uniquement.
+- Connaissance terrain du fondateur (20 ans de navigation aux Antilles) : source propre, licence Portolea.
+- Avis des communautés concurrentes (Navily et autres) : collecte **unique, au lancement** (D028, décision du fondateur, qui accepte le risque CGU / droit d'auteur / droit des bases de données), pour en extraire des valeurs de critères du Portolea score. On ne conserve ni texte, ni photo, ni pseudo ; rien de ces sources ne s'affiche (notes par critère seulement). Après le lancement, plus aucune collecte : les notes évoluent avec les avis des membres. Descriptions et photos des concurrents restent exclues ; s'en inspirer pour la structure et l'UX uniquement.
 - Avant tout scraping d'un site : lire robots.txt et CGU, limiter le débit, identifier le bot, ne collecter que des faits (nom, coordonnées, équipements), jamais les textes/photos. En cas de doute → écarter la source.
 - Contenu rédactionnel : généré à partir de faits structurés + sources ouvertes, reformulé et enrichi, jamais copié ni paraphrasé de près. Contrôle anti-plagiat (similarité) avant publication. Relecture humaine par échantillon.
 - Photos : uniquement licences libres (avec attribution) ou envoyées par les utilisateurs avec cession de licence dans les CGU.

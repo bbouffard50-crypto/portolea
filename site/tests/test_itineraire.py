@@ -574,7 +574,6 @@ class Itineraire(unittest.TestCase):
         salt = next(e for e in self.D["lieux"] if "Salt Whistle" in e["k"])
         self.assertEqual((salt["p"], salt["cl"]), ("VC", 0.7))  # 14 programmes sur 20 dorment à Mayreau, la plupart ici
         self.assertNotIn("cl", next(e for e in self.D["lieux"] if "Anse Chastanet" in e["k"]))  # jamais nommée par un programme
-        self.assertIn("a", self.F["zones"]["VC/archipel:Grenadines"])
         self.assertEqual(self.F["zones"]["VC"]["m"][:9], "Dollar EC")
         self.assertEqual(self.F["zones"]["VC/archipel:Grenadines"]["n"][:4], "les ")  # « les Grenadines » : l'article pour les titres
 

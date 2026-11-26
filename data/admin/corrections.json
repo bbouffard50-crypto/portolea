@@ -1,4 +1,5 @@
 {
+ "a_rattacher": [],
  "lieux": {
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues": {
    "coord_status": "approx",
@@ -1355,7 +1356,30 @@
     ]
    ],
    "zone_key": "MQ/region:Baie de Fort-de-France"
+  },
+  "portolea/ad104fb0": {
+   "activites": [
+    "snorkeling",
+    "plage"
+   ],
+   "coord_status": "approx",
+   "description": "Petite baie juste au sud de The Bight et des grottes de The Caves, choisie pour échapper à l'animation du Willy T et aux annexes rapides du soir. Un large banc de sable permet d'ancrer vers 5 m, où l'ancre tient bien, ou entre 8 et 10 m un peu plus au large ; plus près de la plage, le sable laisse place aux herbiers, à éviter. Quelques bouées de Pirates Bight (40 US$ la nuit, encaissés à bord avant la nuit) ; on peut aussi ancrer gratuitement à côté. Bon abri par vents de nord à est, sans houle hors saison cyclonique. Eau turquoise et snorkeling sur les fonds proches ; The Bight et ses restaurants sont à quelques minutes en annexe.",
+   "lat": 18.312934,
+   "lon": -64.6255343,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "nom": "Privateer Bay",
+   "note": "Fiche créée le 26/11/2026 (fondateur) d'après la vidéo BVI Junkie du 05/01/2024 (OosdljEM_sM). Position : nœud OSM 2414868712 (natural=bay), à préciser.",
+   "nouveau": true,
+   "reperes": null,
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "publie",
+   "type": "mouillage",
+   "zone": null,
+   "zone_key": "VG/ile:Norman Island"
   }
  },
+ "rattachements": {},
+ "traces_ignorees": [],
  "zones": {}
 }

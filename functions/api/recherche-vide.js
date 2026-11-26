@@ -1,4 +1,4 @@
-// Nootic — compte des recherches sans résultat (D035), fonction Cloudflare Pages : POST /api/recherche-vide {q, l}.
+// Portolea — compte des recherches sans résultat (D035), fonction Cloudflare Pages : POST /api/recherche-vide {q, l}.
 // Ne garde que le texte cherché, normalisé, et un compteur par langue : ni adresse IP, ni cookie, ni identifiant.
 // Espace Workers KV « RECHERCHES » lié au projet Pages (docs/DEPLOIEMENT.md) ; sans lui, la requête est ignorée.
 const LANGUES = new Set(['fr', 'en', 'es', 'it', 'de', 'nl']);

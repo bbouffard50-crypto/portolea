@@ -96,7 +96,7 @@ ACTIVITES = {  # clés du catalogue de l'admin (etl/corrections.py) ; cherchées
     "visite": r"musée|distillerie|\bforts?\b|batterie|habitation|histori|visites?\b|cathédrale|église|ruines?|phare|carnaval",
     "excursion": r"excursions?|sorties? en mer|catamaran de (jour|croisière)|tour de l['’]île|journée en mer|navette (vers|pour) l",
 }
-# D028 : mots déclencheurs des sept critères du Nootik score (texte d'amarrage pour statut, tenue, arrivée ; tout le passage sinon)
+# D028 : mots déclencheurs des sept critères du Portolea score (texte d'amarrage pour statut, tenue, arrivée ; tout le passage sinon)
 STATUT_INTERDIT = re.compile(r"mouillage (?:y est |est |strictement |totalement )?interdit|interdiction de mouiller|interdit de mouiller|"
                              r"ancrage interdit|défense de mouiller|mouillage et pêche interdits", re.I)
 STATUT_PARTIEL = re.compile(r"\bhors\b|\bsauf\b|en dehors|partiel|une partie|certaines zones|dans (le|la|les) (périmètre|zone|partie|réserve)|"
@@ -385,6 +385,7 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
     qui ne tiennent qu'au web ou à l'agent (affichés « à confirmer »), « _fondateur » ceux que le fondateur a saisis."""
     res = automatique(passage)
     res["_web"], res["_fondateur"] = set(), set()
+    res["_lieu"] = lieu  # pour les avis des membres (evaluation.avis_du_lieu, D042)
     du_web = referentiel.depuis_ancien((web() if faits_web is None else faits_web).get(lieu, {}))
     textes = [v for r in ("services", "terre") for v, _ in (web_rubriques() if rubriques_web is None else rubriques_web).get(lieu, {}).get(r, [])]
     for k, v in referentiel.services_du_web(textes).items():
@@ -448,7 +449,7 @@ def _liste(valeur):
 
 def pictos(a):
     """Les faits du mouillage en bref (D029) : [(clé, icône, libellé, valeur affichée, niveau)] ; niveau info ou inconnu.
-    Les critères notés (houle, sûreté, calme, affluence…) sont dans le Nootik score, en étoiles."""
+    Les critères notés (houle, sûreté, calme, affluence…) sont dans le Portolea score, en étoiles."""
     o = []
     modes = _liste(a.get("amarrage", ""))
     surs = [MODES[m] for m in modes if m in MODES]

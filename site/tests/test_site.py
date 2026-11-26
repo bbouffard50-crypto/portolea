@@ -22,6 +22,7 @@ import build  # noqa: E402
 import composants  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
+import i18n  # noqa: E402
 import attributs_mouillage  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
@@ -40,12 +41,12 @@ FICHE_ARTIFACT = FICHIERS["apercu/tyrrel-bay-artifact.html"]
 CONTENU = json.loads((ICI.parent / "contenu/lieux/tyrrel-bay.json").read_text(encoding="utf-8"))
 AFFILIATION = json.loads((ICI.parent / "contenu/affiliation.json").read_text(encoding="utf-8"))
 TYRREL = next(x for x in D["lieux"] if x["ext_key"] == CONTENU["lieu"])
-# Pages prévues par D003 et D005 que l'accueil peut lier sans qu'elles viennent des données.
-PAGES_FIXES = {"/fr/", "/en/", "/fr/carte/", "/fr/recherche/", "/fr/antilles/", "/fr/antilles/mouillages/", "/fr/antilles/ports/", "/fr/carte/",
+# Pages hors données que l'accueil et le gabarit peuvent lier (D003, D005, D039, D060) : toutes construites, sauf /en/ (D043).
+PAGES_FIXES = {"/fr/", "/en/", "/fr/recherche/", "/fr/antilles/", "/fr/antilles/mouillages/", "/fr/antilles/ports/", "/fr/carte/",
                "/fr/itineraires/", "/fr/itineraires/nouveau/", "/fr/compte/", "/fr/compte/connexion/", "/fr/compte/inscription/",
-               "/fr/avertissement/", "/fr/credits/", "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/",
-               "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/proposer-un-lieu/",  # D060 : pages liées par l'accueil
-               "/fr/qui-sommes-nous/", "/fr/contact/"}  # D039, liées par la navigation et le menu (D060)
+               "/fr/avertissement/", "/fr/credits/", "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/proposer-un-lieu/",
+               "/fr/qui-sommes-nous/", "/fr/contact/",
+               "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"}  # pages légales (D061)
 
 
 class Slug(unittest.TestCase):
@@ -165,10 +166,15 @@ class Accueil(unittest.TestCase):
         for credit in re.findall(r'<p class="l-photo__credit">(.*?)</p>', PAGE):
             self.assertTrue(credit.startswith(("Photo ", "Illustration ")), credit)
 
-    def test_hubs_a_partir_de_trois_lieux(self):
-        iles = donnees.iles_phares(D)
-        for h in donnees.autres_hubs(D, set()) + [t["hub"] for i in iles for t in i["types"] if t["hub"]]:
-            self.assertGreaterEqual(h["n"], donnees.SEUIL_HUB)
+    def test_autres_zones_a_partir_de_trois_escales(self):
+        """D058 : plus de hub de type par zone ; l'accueil cite les autres zones (3 escales au moins) par leur page."""
+        autres = donnees.autres_zones(D, {i["cle"] for i in donnees.iles_phares(D)})
+        self.assertGreater(len(autres), 10)
+        for z in autres:
+            self.assertGreaterEqual(z["n"], donnees.SEUIL_AUTRES)
+            self.assertTrue(z["url"].startswith("/fr/") and not z["url"].endswith(("/mouillages/", "/ports/")), z["url"])
+        self.assertIn(", Saint-Vincent", [z["libelle"] for z in autres if z["nom"] == "Grenadines"][0])
+        self.assertNotIn("/mouillages/", PAGE.replace("/fr/antilles/mouillages/", ""))
 
     def test_liens_internes_connus(self):
         """Tout lien interne de l'accueil mène à une page construite (ou prévue : PAGES_FIXES) ; les crédits photo sortent vers Commons."""
@@ -273,9 +279,9 @@ class Accueil(unittest.TestCase):
         self.assertEqual(liens, ["/fr/"])
         self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
         self.assertIn('<a class="n-btn n-btn--discret" href="/fr/compte/" data-membre hidden>Mon espace</a>', entete)  # traduit avec la page
-        self.assertIn('<a class="n-btn n-btn--discret" href="/fr/compte/" data-membre hidden>Mon espace</a>', entete)  # traduit avec la page
         pied = re.search(r'<footer class="s-pied">(.*?)</footer>', PAGE, re.S).group(1)
-        for chemin in ("/fr/carte/", "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/contact/", "/fr/avertissement/", "/fr/credits/"):
+        for chemin in ("/fr/carte/", "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/contact/", "/fr/avertissement/", "/fr/credits/",
+                       "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"):  # D061 : pages légales construites
             self.assertIn(f'href="{chemin}"', pied)
 
     def test_aucune_ressource_externe(self):
@@ -301,15 +307,14 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80),
-                                ("fr/grenade/carriacou/tyrrel-bay/index.html", 129),  # en-tête complet (D063) et liens du pied (D060) : 126,6 Ko
-                                ("assets/site.css", 96),  # D060 : accueil en cartes-photo et pages guide ; D063 : en-tête : 94,6 Ko
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 142),  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+                                ("assets/site.css", 100),  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 5),
                                 ("assets/lieu.js", 16),  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
                                 ("assets/carte.js", 6), ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
-        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
+        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 31)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
         self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
 
 
@@ -338,7 +343,7 @@ class Fiche(unittest.TestCase):
         noeuds = graphe(FICHE)
         self.assertEqual([n["@type"] for n in noeuds], ["Organization", "WebSite", "BreadcrumbList", "Place", "FAQPage"])
         fil = noeuds[2]["itemListElement"]
-        self.assertEqual([x["name"] for x in fil], ["Nootic", "Grenade", "Grenadines", "Carriacou", "Tyrrel Bay"])
+        self.assertEqual([x["name"] for x in fil], ["Portolea", "Grenade", "Grenadines", "Carriacou", "Tyrrel Bay"])
         self.assertEqual(fil[-1]["item"], f"{build.SITE_URL}{URL_FICHE}")
         self.assertAlmostEqual(noeuds[3]["geo"]["latitude"], TYRREL["lat"], places=4)
         self.assertAlmostEqual(noeuds[3]["geo"]["longitude"], TYRREL["lon"], places=4)
@@ -352,18 +357,19 @@ class Fiche(unittest.TestCase):
         connus |= {chemin + segment + "/" for chemin in D["chemins"].values() for segment, _, _ in donnees.TYPES.values()}
         connus |= {f"/go/{o['id']}/" for o in AFFILIATION["offres"]}
         connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : la même page dans les autres langues
-        liens = [l.split("?")[0] for l in re.findall(r'<a [^>]*href="([^"]+)"', FICHE)]
-        self.assertEqual([l for l in liens if not l.startswith(("#", "tel:", "geo:", "https://")) and l not in connus], [])
-        # Liens sortants : crédits des photos, licences et vidéos, rien d'autre.
+        liens = [l.split("?")[0].split("#")[0] for l in re.findall(r'<a [^>]*href="([^"]+)"', FICHE)]  # onglet de l'espace membre : même page
+        self.assertEqual([l for l in liens if l and not l.startswith(("tel:", "geo:", "https://")) and l not in connus], [])
+        # Liens sortants : crédits des photos, licences et vidéos, réseaux de Portolea (pied de page), rien d'autre.
         sortants = ("https://www.flickr.com/photos/", "https://commons.wikimedia.org/wiki/File:",
-                    "https://creativecommons.org/licenses/", "https://www.youtube.com/")
+                    "https://creativecommons.org/licenses/", "https://www.youtube.com/") + tuple(u.split("?")[0] for u in RESEAUX)
         self.assertEqual([l for l in liens if l.startswith("https://") and not l.startswith(sortants)], [])
 
     def test_ordre_des_sections(self):
         """Mouillage (D022, D037, maquette du fondateur) : la colonne (en bref, météo), puis le titre, les photos et vidéos, le
-        mouillage, la carte, les services, à terre, à voir, l'accès, l'avertissement, l'affiliation, les avis, les questions, les voisins."""
+        mouillage, la carte, les services, à terre, à voir, l'accès, l'avertissement, les avis, les questions, les voisins
+        (D041 : plus de bloc d'affiliation)."""
         ordre = ["t-bref", "t-meteo", "t-titre", "l-galerie", "t-videos", "t-mouillage", "t-carte", "t-services", "t-terre",
-                 "t-voir", "t-acces", "Informations indicatives", "t-affil", "t-avis", "t-questions", "t-proximite"]
+                 "t-voir", "t-acces", "Informations indicatives", "t-avis", "t-questions", "t-proximite"]
         positions = [FICHE.index(x) for x in ordre]
         self.assertEqual(positions, sorted(positions))
 
@@ -385,7 +391,7 @@ class Fiche(unittest.TestCase):
         self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <header class="l-titre"><p class="t-etiquette l-bref__sur">'
                                                       'Mouillage · Port d’entrée</p><h1 class="t-h1" id="t-titre">Tyrrel Bay</h1>'), principal[:200])
         self.assertIn('<h2 class="t-h2 u-masque" id="t-mouillage">Le mouillage</h2>', principal)
-        self.assertIn('<div class="l-fin"><section class="s-affil"', principal)  # après les vidéos sur téléphone
+        self.assertIn('<div class="l-fin"><section class="l-section" id="avis"', principal)  # après les vidéos sur téléphone
         carte = section(FICHE, "t-carte")
         self.assertIn('<h2 class="t-h2 u-masque" id="t-carte">Carte</h2><p class="l-coord">', carte)
         self.assertIn("12°27,49′ N", carte)
@@ -402,7 +408,7 @@ class Fiche(unittest.TestCase):
         self.assertIn("s-entete--recherche", FICHIERS["assets/accueil.js"])
         self.assertLess(FICHE.index("/assets/site.js?"), FICHE.index("/assets/recherche.js?"))
         self.assertLess(PAGE.index("/assets/recherche.js?"), PAGE.index("/assets/accueil.js?"))
-        self.assertIn("window.nootic.recherche", FICHIERS["assets/recherche.js"])
+        self.assertIn("window.portolea.recherche", FICHIERS["assets/recherche.js"])
         self.assertIn("R.relier(formulaire, q)", FICHIERS["assets/accueil.js"])
 
     def test_aucune_source_citee(self):
@@ -413,10 +419,10 @@ class Fiche(unittest.TestCase):
                            r"|Passage «", re.I)
         fautes = []
         for chemin, texte in FICHIERS.items():
-            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/credits/", chemin):  # D043 : crédits traduits
+            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/(?:credits|compte)/", chemin):  # compte : fournisseurs de connexion
                 continue
             t = re.sub(r"<script.*?</script>|<head>.*?</head>|<figcaption class=\"l-carte__legende\">.*?</figcaption>"
-                       r"|<div class=\"s-pied__bas\">.*?</div>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"", "", texte, flags=re.S)
+                       r"|<div class=\"s-pied__bas\">.*?</div>|<ul class=\"s-pied__reseaux[^\"]*\"[^>]*>.*?</ul>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"|data-lieu=\"[^\"]*\"", "", texte, flags=re.S)
             fautes += [(chemin, m.group(0)) for m in motif.finditer(t)]  # « Doyle » seul est la voilerie : seul le guide est visé
         self.assertEqual(fautes[:10], [])
 
@@ -436,12 +442,12 @@ class Fiche(unittest.TestCase):
                     copies.append((chemin, phrase[:60]))
         self.assertEqual(copies[:5], [])
 
-    def test_nootik_score(self):
-        """Nootik score (D029, D031) : note globale sur 10, libellé, confiance, puis chaque critère connu avec sa valeur en clair et
+    def test_portolea_score(self):
+        """Portolea score (D029, D031) : note globale sur 10, libellé, confiance, puis chaque critère connu avec sa valeur en clair et
         ses étoiles de mer (pas de chiffre par critère), les inconnus en une ligne ; en tête de « En bref », après les boutons."""
         score = re.search(r'<div class="l-score".*?</div>(?:<ul class="l-crits">.*?</ul></li></ul>)?(<p class="l-score__manque">.*?</p>)?'
                           r'(<p class="l-score__usages">.*?</p>)?</div>', FICHE, re.S).group(0)  # Tyrrel Bay
-        self.assertIn('<p class="l-score__titre">Nootik score</p>', score)
+        self.assertIn('<p class="l-score__titre">Portolea score</p>', score)
         self.assertRegex(score, r'<span class="l-score__note">\d,\d<small>/10</small></span><span class="l-score__libelle">')
         self.assertRegex(score, r"critères sur 1[56]</span>")
         self.assertNotIn("l-note", score)
@@ -510,7 +516,7 @@ class Fiche(unittest.TestCase):
         secteur = re.search(r'<details class="l-secteur">.*?</details>', schoelcher, re.S).group(0)
         self.assertIn('<span class="l-secteur__titre">Secteur Baie de Fort-de-France</span>', secteur)  # zone recalée par le fondateur (D026)
         self.assertIn("Mouillages et secteurs, du nord Caraïbe au sud", secteur)
-        self.assertIn('<p class="l-avis">', schoelcher)
+        self.assertIn('<p class="l-avis" data-avis-resume>', schoelcher)  # D042 : avis.js remplit la liste en direct
 
     def test_gabarit_unique_des_mouillages(self):
         """D024 : fiche rédigée ou automatique, même structure. Rose d'abri, six rubriques fixes, Services / À terre / À voir
@@ -599,6 +605,99 @@ class Fiche(unittest.TestCase):
         self.assertEqual(page_lieu.distance(a, {**b, "coord_status": "approx"}), "≈\u00a06\u00a0M")
 
 
+class ClassementFiche(unittest.TestCase):
+    """D045 : badge « Top mouillage » sous le titre, ligne de rang dans le bloc score, note des voisins."""
+    def test_badge_sur_les_tops_de_martinique(self):
+        fiches = {k: v for k, v in FICHIERS.items() if k.startswith("fr/martinique/") and 'class="l-score"' in v}
+        tops = [k for k, v in fiches.items() if "n-badge--top" in v]
+        self.assertTrue(1 <= len(tops) <= 10, tops)
+        page = fiches[tops[0]]
+        self.assertRegex(page, r'<a class="n-badge n-badge--top" href="/fr/martinique/#palmares">.*?Top mouillage · n° \d+ · Martinique</a>')
+        self.assertRegex(page, r'<a class="l-score__rang" href="/fr/martinique/#palmares">N° \d+( ex æquo)? sur \d+ mouillages classés · Martinique</a>')
+        classes = [k for k, v in fiches.items() if "l-score__rang" in v]
+        self.assertGreater(len(classes), len(tops))  # les autres classés ont le rang sans le badge
+        self.assertTrue(any('class="l-voisins__note"' in v for v in fiches.values()))
+
+    def test_classement_du_bassin(self):
+        """D058 : plus de hub par zone ; le classement vit sur la page des mouillages des Antilles, liste classée, numéros, note."""
+        self.assertNotIn("fr/martinique/mouillages/index.html", FICHIERS)
+        self.assertNotIn("fr/iles-vierges-americaines/st-thomas/ports/index.html", FICHIERS)
+        self.assertFalse([c for c in FICHIERS if c.endswith(("/mouillages/index.html", "/ports/index.html")) and not c.startswith(("fr/antilles/", "en/", "de/", "es/", "pl/"))])
+        bassin = FICHIERS["fr/antilles/mouillages/index.html"]
+        rangs = re.findall(r'<li class="z-rang"><span class="z-rang__n">(\d+)</span>', bassin)
+        self.assertGreaterEqual(len(rangs), 10)
+        self.assertEqual(rangs[0], "1")
+        self.assertEqual(rangs, sorted(rangs, key=int))
+        self.assertRegex(bassin, r'<span class="z-rang__note">\d,\d<small>/10</small></span>')
+        self.assertIn("Top mouillage · Martinique", bassin)
+        self.assertIn("toutes îles confondues", bassin)
+        self.assertIn("Tous les mouillages, pays par pays", bassin)
+
+    def test_zone_groupement_cartes_d_iles(self):
+        """D053 : un pays, un archipel ou une région dont les sous-zones ont des escales montre une carte par sous-zone
+        (nom, niveau, mieux noté, marina ou port, nombres), du nord au sud, ses escales hors sous-zone à part, et replie la liste."""
+        page = FICHIERS["fr/iles-vierges-americaines/index.html"]
+        cartes = re.findall(r'<li class="h-ile"><h3 class="h-ile__nom"><a href="(/fr/[^"]+)">([^<]+)</a></h3><p class="h-ile__zone">(\w+)</p>', page)
+        self.assertEqual([c[1] for c in cartes], ["St John", "St Thomas", "St Croix"])  # du nord au sud
+        self.assertEqual({c[2] for c in cartes}, {"Île"})
+        self.assertIn('<p class="h-ile__top">Marina&nbsp;: <a href="/fr/iles-vierges-americaines/st-thomas/', page)
+        self.assertIn("et 2 autres</p>", page)
+        self.assertRegex(page, r'<a href="/fr/iles-vierges-americaines/st-john/#escales" aria-label="St John : \d+ mouillages">')
+        self.assertIn('<a href="/fr/iles-vierges-americaines/st-croix/#escales" aria-label="St Croix : 1 mouillage">1 mouillage</a>', page)  # D058 : la page de l'île
+        self.assertNotIn("<span>1 mouillage</span>", page)
+        self.assertNotIn("autres escales</h3>", page)  # aucune escale hors des trois îles
+        grenadines = FICHIERS["fr/saint-vincent-et-les-grenadines/grenadines/index.html"]
+        self.assertRegex(grenadines, r'<li class="h-ile"><h3 class="h-ile__nom"><a href="/fr/saint-vincent-et-les-grenadines/bequia/">Bequia</a></h3>'
+                                     r'<p class="h-ile__zone">Île</p><p class="h-ile__top">Mieux noté&nbsp;: <a href="[^"]+">[^<]+</a> \d,\d/10</p>')
+        self.assertIn('Mieux noté&nbsp;: <a href="/fr/saint-vincent-et-les-grenadines/mustique/', grenadines)
+        self.assertNotIn(">Mustique</a> 6,", grenadines)  # « Mustique : Britannia Bay » -> « Britannia Bay » : l'île titre déjà la carte
+        ouvert, replie = grenadines.split('<details class="z-liste">')
+        self.assertIn('<h3 class="t-h3">Grenadines : autres escales</h3>', ouvert)  # Union Island, Palm Island… n'ont pas d'île en base
+        self.assertIn("Chatham Bay, Union Island", ouvert)
+        self.assertNotIn("Chatham Bay, Union Island", replie)
+        self.assertIn("Voir la liste des 20 escales", replie)  # 28 moins les 8 déjà visibles
+        bahamas = FICHIERS["fr/bahamas/index.html"]
+        self.assertIn('<p class="h-ile__zone">Archipel</p>', bahamas)
+        # D054 : la carte interactive juste sous « Découvrir », avant les cartes d'îles ; photos et vidéos empruntées aux escales ;
+        # plus d'accroche ni d'onglets ; « Cinnamon Bay – St John » dans les meilleurs spots
+        self.assertLess(page.index('<figure class="l-carte z-carte"'), page.index('<ul class="h-iles">'))
+        self.assertIn('<ul class="l-galerie__defile" tabindex="0" aria-label="Photos de Îles Vierges américaines">', page)
+        self.assertGreaterEqual(page.count('<li class="l-photo">'), 3)
+        self.assertIn('<li class="l-video', page)
+        self.assertNotIn("Territoire américain", page)
+        self.assertNotIn("l-sommaire", page)
+        self.assertRegex(page, r'<span class="z-top__nom">Cinnamon Bay<span class="z-top__ile">St John</span></span>')
+        self.assertEqual(page.count("<dt>Indicatif"), 1)
+        self.assertNotIn('<ul class="h-iles">', FICHIERS["fr/grenade/carriacou/index.html"])  # une île : la liste, comme avant
+
+    def test_zone_mieux_notes_et_pilules(self):
+        page = FICHIERS["fr/martinique/index.html"]
+        # D046 : les 10 mieux notés dans la colonne de droite, rang, nom et note, chacun lié à sa fiche
+        top = re.search(r'<section class="l-bref" id="palmares".*?<ol class="z-top">(.*?)</ol>', page, re.S).group(1)
+        self.assertEqual(top.count("<li>"), 10)
+        self.assertRegex(top, r'<li><span class="z-top__n">1</span><a href="/fr/martinique/[^"]+"><svg class="lucide".*?</svg>'
+                              r'<span class="z-top__nom">[^<]+<span class="z-top__ile">[^<]+</span></span></a><span class="z-top__note">\d,\d<small>/10</small></span></li>')
+        self.assertIn('<h2 class="t-h2" id="t-palmares">Les meilleurs spots</h2>', page)
+        self.assertNotIn("Tout le classement", page)
+        self.assertRegex(page, r'<span class="h-lien__n">Mouillage · \d,\d/10</span>')
+        self.assertRegex(page, r'"q":\d\.\d')  # la note dans les points de la carte (bulle, zone.js)
+
+    def test_recherche_filtre_top(self):
+        self.assertIn('data-filtre="top"', FICHIERS["fr/recherche/index.html"])
+
+    def test_estimee_sans_rang(self):
+        for k, v in FICHIERS.items():
+            if "Note estimée" in v and 'class="l-score"' in v:
+                self.assertNotIn("l-score__rang", v, k)
+
+    def test_bloc_titre(self):
+        rang = {"rang": 2, "n": 33, "ex_aequo": False, "top": True, "zone": "MQ", "zone_nom": "Martinique", "url": "/fr/martinique/#palmares"}
+        titre = page_lieu.bloc_titre({"etiquette": "Mouillage", "nom": "Anse"}, "Martinique", rang)
+        self.assertIn('Top mouillage · n° 2 · Martinique</a>', titre)
+        self.assertNotIn("n-badge--top", page_lieu.bloc_titre({"etiquette": "Mouillage", "nom": "Anse"}, "Martinique", {**rang, "top": False}))
+        self.assertNotIn("l-titre__rang", page_lieu.bloc_titre({"etiquette": "Mouillage", "nom": "Anse"}, "Martinique"))
+
+
 PHOTOS = CONTENU["photos"] + [x["photo"] for x in CONTENU["a_voir"] if x.get("photo")]
 
 
@@ -611,7 +710,7 @@ class Photos(unittest.TestCase):
         self.assertIn('id="t-videos"', media)
         self.assertIn("Ajouter une photo ou une vidéo</a>", media)
         self.assertNotIn("Ajouter une photo</a>", FICHE)
-        self.assertNotIn("Donner le premier avis", FICHE)  # l'avis se donne depuis le Nootik score
+        self.assertNotIn("Donner le premier avis", FICHE)  # l'avis se donne depuis le Portolea score
         self.assertIn("Donner le premier avis</a>", FICHIERS["fr/sint-maarten/port-de-plaisance/index.html"])  # les ports le gardent
         self.assertNotIn("l-galerie", re.search(r'<div class="l-cote">.*?<div class="l-principal">', FICHE, re.S).group(0))
         images = re.findall(r"<img [^>]*>", galerie)
@@ -834,17 +933,19 @@ class Monetisation(unittest.TestCase):
         self.assertEqual(page_lieu.offres(D, TYRREL, ailleurs), [])
 
     def test_liens_affilies_signales(self):
-        liens = re.findall(r'<a [^>]*href="/go/[^"]+"[^>]*>', FICHE)
+        """Le bloc n'est plus affiché (D041) ; s'il revient, chaque lien reste `rel="sponsored"` et marqué « Lien affilié »."""
+        html = page_lieu.bloc_affiliation(page_lieu.offres(D, TYRREL, AFFILIATION), "Grenadines", composants.typo(AFFILIATION["mention"]))
+        liens = re.findall(r'<a [^>]*href="/go/[^"]+"[^>]*>', html)
         self.assertEqual(len(liens), 3)
         for lien in liens:
             self.assertIn('rel="sponsored noopener"', lien)
-        self.assertEqual(FICHE.count('<span class="s-offre__mention">Lien affilié</span>'), len(liens))
-        self.assertIn(composants.typo(AFFILIATION["mention"]), FICHE)
+        self.assertEqual(html.count('<span class="s-offre__mention">Lien affilié</span>'), len(liens))
+        self.assertIn(composants.typo(AFFILIATION["mention"]), html)
 
-    def test_affiliation_hors_des_consignes(self):
-        for ident in ("t-acces", "t-mouillage", "t-services"):
-            self.assertNotIn("/go/", section(FICHE, ident))
-        self.assertGreater(FICHE.index('class="s-affil"'), FICHE.index('id="t-voir"'))
+    def test_pas_d_affiliation_sur_la_fiche(self):
+        """D041 : site gratuit, sans publicité ni affiliation pour l'instant."""
+        for texte in ("/go/", 'class="s-affil"', "Lien affilié", "Préparer votre escale"):
+            self.assertNotIn(texte, FICHE)
 
     def test_publicite_dans_l_apercu(self):
         emplacements = re.findall(r'data-pub="([^"]+)"', FICHE_LOCAL)
@@ -876,6 +977,111 @@ class Composants(unittest.TestCase):
         self.assertEqual(composants.degres_minutes(12.4581674, -61.4872764), "12°27,49′ N\u00a0\u00a061°29,24′ O")
 
 
+class PagesFixes(unittest.TestCase):
+    """D039 : qui sommes-nous et contact, pages sans données, dans le plan du site."""
+
+    def test_qui_sommes_nous(self):
+        page = FICHIERS["fr/qui-sommes-nous/index.html"]
+        self.assertIn("<title>Qui sommes-nous | Portolea</title>", page)
+        self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1)
+        self.assertIn('<a href="https://www.linkedin.com/in/benoit-bouffard-19587b1b/" target="_blank" rel="noopener">Benoit Bouffard</a>', page)
+        self.assertNotIn("Star Voyage", page)  # société du père anonymisée, sans mention d'indépendance (fondateur, 25/11)
+        self.assertIn('href="/fr/avertissement/"', page)
+        self.assertIn('href="/fr/contact/"', page)
+        self.assertIn('href="/fr/credits/"', page)
+        self.assertEqual(re.findall(r'src="/assets/photos-fondateur/fondateur-\d\.webp"', page), ['src="/assets/photos-fondateur/fondateur-2.webp"'])  # une seule photo
+        self.assertNotIn("youtube.com", page)  # vidéos retirées de la page
+        self.assertIn('<ul class="s-pied__reseaux i-reseaux" aria-label="Suivre Portolea">', page)
+        for reseau in ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036"):
+            self.assertEqual(page.count(f'href="{reseau}"'), 2)  # bloc « Prenez part » + pied de page
+        chiffres = dict(re.findall(r"<dt>([^<]+)</dt><dd>(\d+)</dd>", page))
+        self.assertEqual(set(chiffres), {"fiches d’escale", "pays et territoires", "photos créditées", "vidéos"})
+        redigees = {json.loads((build.ICI / "contenu/lieux" / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] for nom in build.fiches()}
+        self.assertEqual(int(chiffres["fiches d’escale"]), len(redigees) + len(fiche_auto.escales(donnees.charger(), redigees)))
+        self.assertGreater(int(chiffres["pays et territoires"]), 20)
+        self.assertGreater(int(chiffres["photos créditées"]), 100)
+
+    def test_formulaire_de_contact(self):
+        page = FICHIERS["fr/contact/index.html"]
+        form = re.search(r'<form class="i-form"[^>]*>', page).group(0)
+        self.assertIn('action="/api/contact"', form)
+        self.assertIn('method="post"', form)
+        for champ in ("email", "message"):
+            self.assertRegex(page, rf'<(input|textarea)[^>]* name="{champ}"[^>]* required')
+        sujets = re.findall(r'<option value="([^"]+)"', page)
+        fonction = (build.RACINE / "functions/api/contact.js").read_text(encoding="utf-8")
+        self.assertIn("new Set(['" + "', '".join(sujets) + "'])", fonction)  # mêmes sujets des deux côtés
+        self.assertIn('name="site" tabindex="-1"', page)  # champ piège
+        for ancre in ("envoye", "erreur"):  # retours de la fonction, affichés par :target
+            self.assertIn(f'id="{ancre}"', page)
+            self.assertIn(f"/fr/contact/#${{ancre}}", fonction)
+
+    def test_plan_du_site(self):
+        for url in ("/fr/qui-sommes-nous/", "/fr/contact/", "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"):
+            self.assertIn(f"<loc>{build.SITE_URL}{url}</loc>", FICHIERS["sitemap-fr.xml"])
+
+    def test_pages_legales(self):
+        """D061 : conditions et confidentialité existent, portent la version acceptée à l'inscription, la licence sur les
+        contributions, l'avertissement de navigation et l'ancre #suppression ; le pied et l'inscription y mènent."""
+        import page_compte
+        conditions, confidentialite = FICHIERS["fr/conditions/index.html"], FICHIERS["fr/confidentialite/index.html"]
+        mentions = FICHIERS["fr/mentions-legales/index.html"]
+        self.assertIn("<title>Conditions d’utilisation | Portolea</title>", conditions)
+        for page in (conditions, confidentialite):
+            self.assertIn(f"Version {page_compte.CGU_VERSION}", page)
+            self.assertNotIn("{{", page)
+        self.assertIn('id="licence"', conditions)
+        licence = re.search(r'id="licence".*?<h2', conditions, re.S).group(0)
+        for mot in ("non exclusive", "gratuite", "afficher", "traduire", "reproduire"):
+            self.assertIn(mot, licence)
+        self.assertIn("être l’auteur du texte et des photos", conditions)
+        self.assertIn("sans nom d’auteur", licence)  # photos de membres sans crédit (fondateur, 26/11)
+        self.assertNotIn("credit", (build.ICI / "assets/avis.js").read_text(encoding="utf-8"))
+        self.assertIn("ne sont pas destinées à la navigation", conditions)
+        self.assertIn('href="/fr/avertissement/"', conditions)
+        self.assertIn("15 ans", conditions)
+        self.assertIn('id="signaler"', conditions)  # DSA : notification et action
+        self.assertIn('id="suppression"', confidentialite)
+        self.assertIn("un an", confidentialite)  # messages de contact, functions/api/contact.js
+        self.assertIn("CNIL", confidentialite)
+        for prestataire in ("Supabase", "Cloudflare", "Resend", "YouTube"):
+            self.assertIn(prestataire, confidentialite)
+        self.assertIn('href="/fr/confidentialite/#suppression"', conditions)
+        self.assertIn('class="g-a-completer"', mentions)  # identité de l'éditeur et hébergeur : au fondateur
+        pied = re.search(r'<footer class="s-pied">.*?</footer>', PAGE, re.S).group(0)
+        for url in ("/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"):
+            self.assertIn(f'href="{url}"', pied)
+            self.assertIn(url.strip("/") + "/index.html", FICHIERS)
+        self.assertIn('href="/fr/conditions/#licence"', FICHE)  # rappel près de l'envoi d'un avis et des photos
+        self.assertIn("En publiant, vous confirmez être l’auteur de ces contenus", FICHE)
+
+
+class Marque(unittest.TestCase):
+    """D050 : symbole, favicon et baseline traduite."""
+
+    def test_favicons(self):
+        for lien in ('<link rel="icon" href="/assets/marque/favicon.ico" sizes="48x48">',
+                     '<link rel="icon" href="/assets/marque/portolea-symbole.svg" type="image/svg+xml">',
+                     '<link rel="apple-touch-icon" href="/assets/marque/apple-touch-icon.png">'):
+            self.assertIn(lien, PAGE)
+        for nom in ("favicon.ico", "portolea-symbole.svg", "apple-touch-icon.png"):
+            self.assertIn(f"assets/marque/{nom}", build.binaires())
+
+    def test_logo_et_baseline(self):
+        entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
+        self.assertIn('<img class="s-marque__symbole" src="/assets/marque/portolea-symbole.svg" width="36" height="36" alt="">', entete)
+        self.assertIn('<small class="s-marque__baseline">Chaque mouillage, cartographié ensemble</small>', entete)
+        self.assertIn("<p>Chaque mouillage, cartographié ensemble</p>", PAGE)  # pied de page
+        self.assertIn('src="data:image/svg+xml;base64,', LOCAL)  # aperçu sans fichier à côté
+
+    def test_baseline_anglaise(self):
+        marque = re.search(r'<a class="s-marque".*?</a>', PAGE, re.S).group(0)
+        tr = i18n.Traducteur("en")
+        self.assertIn('<small class="s-marque__baseline">Every Anchorage, Mapped Together</small>',
+                      tr.html(f'<html lang="fr"><body>{marque}<p>Chaque mouillage, cartographié ensemble</p></body></html>'))
+        self.assertEqual(tr.manquants, {})
+
+
 class Robots(unittest.TestCase):
     def test_robots_et_plan_du_site(self):
         self.assertIn(f"Sitemap: {build.SITE_URL}/sitemap.xml", FICHIERS["robots.txt"])
@@ -885,15 +1091,11 @@ class Robots(unittest.TestCase):
             self.assertIn(f"<loc>{canonique}</loc>", FICHIERS["sitemap-fr.xml"])  # D043 : un sitemap par langue
 
     def test_pages_de_destination(self):
-        """Chaque pays, île, archipel et hub a sa page, et aucun lien de fil d'Ariane ne mène à une page absente."""
+        """Chaque pays, île et archipel a sa page, et aucun lien de fil d'Ariane ne mène à une page absente."""
         for z in D["zones"]:
             if z["pays"] in donnees.HORS_ACCUEIL:
                 continue
             self.assertIn(D["chemins"][z["ext_key"]].strip("/") + "/index.html", FICHIERS)
-            for type_ in ("mouillage", "port_marina"):
-                h = donnees.hub(D, z["ext_key"], type_)
-                if h:
-                    self.assertIn(h["url"].strip("/") + "/index.html", FICHIERS)
         for chemin in ("fr/antilles/index.html", "fr/antilles/mouillages/index.html", "fr/antilles/ports/index.html"):
             self.assertIn(chemin, FICHIERS)
         for chemin, texte in FICHIERS.items():
@@ -909,6 +1111,7 @@ class Robots(unittest.TestCase):
 
     def test_fichiers_de_l_hebergeur(self):
         self.assertFalse([l for l in FICHIERS["_redirects"].splitlines() if l.startswith("/ ")])  # D043 : la racine est la page x-default
+        self.assertIn("Choose your language", FICHIERS["index.html"])
         self.assertIn("X-Robots-Tag: noindex", FICHIERS["_headers"])  # domaine pas encore choisi
         self.assertIn("Cette page n’existe pas encore", FICHIERS["404.html"])
         self.assertNotIn("404", FICHIERS["sitemap-fr.xml"])
@@ -916,7 +1119,7 @@ class Robots(unittest.TestCase):
 
     def test_resume_pour_ia(self):
         texte = FICHIERS["fr/llms.txt"]  # D043 : la racine porte la version anglaise dès qu'elle existe
-        self.assertTrue(texte.startswith("# Nootic\n\n> "))
+        self.assertTrue(texte.startswith("# Portolea\n\n> "))
         for _, _, destinations in donnees.destinations(D):
             for x in destinations:
                 self.assertIn(f"({build.SITE_URL}{x['url']})", texte)
@@ -932,7 +1135,7 @@ class Apercu(unittest.TestCase):
         for page in (LOCAL, ARTIFACT):
             self.assertIn("<style>", page)
             self.assertIn(" data-apercu", page)
-            self.assertIn("window.NOOTIC_INDEX = [", page)
+            self.assertIn("window.PORTOLEA_INDEX = [", page)
             self.assertFalse(re.search(r'(?:src|href)="/assets/', page))  # styles, script et index sont dans la page
             self.assertNotIn("{{", page)
 
@@ -947,7 +1150,7 @@ class Apercu(unittest.TestCase):
 
     def test_liens_entre_apercus(self):
         self.assertIn('<a class="n-btn h-sombre__btn" href="tyrrel-bay.html">Voir la fiche de Tyrrel Bay</a>', LOCAL)
-        self.assertIn('<a href="accueil.html">Nootic</a>', FICHE_LOCAL)  # fil d'Ariane
+        self.assertIn('<a href="accueil.html">Portolea</a>', FICHE_LOCAL)  # fil d'Ariane
         self.assertIn(f'href="{URL_FICHE}"', PAGE)  # le site publié garde ses vraies adresses
 
     def test_fiche_sans_fichier_externe(self):
@@ -957,7 +1160,7 @@ class Apercu(unittest.TestCase):
         for page in (FICHE_LOCAL, FICHE_ARTIFACT):
             self.assertIn("<style>", page)
             self.assertFalse(re.search(r'(?:src|href)="/assets/', page))
-            self.assertNotIn("window.NOOTIC_INDEX = ", page)  # la fiche n'embarque pas l'index de recherche
+            self.assertNotIn("window.PORTOLEA_INDEX = ", page)  # la fiche n'embarque pas l'index de recherche
             self.assertNotIn("{{", page)
 
 
@@ -1011,10 +1214,10 @@ class Recherche(unittest.TestCase):
     def lancer(self, requetes):
         """recherche.js, lancé par node sur l'index construit : {requête: noms trouvés, ou position et lieux proches}."""
         harnais = ("const [index, source, requetes] = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
-                   "global.window = {nootic: {}, NOOTIC_INDEX: index};"
+                   "global.window = {portolea: {}, PORTOLEA_INDEX: index};"
                    "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.s-page' ? {querySelector: () => null} : null};"
                    "eval(source);"
-                   "const R = window.nootic.recherche, f = x => x.f === 1;"
+                   "const R = window.portolea.recherche, f = x => x.f === 1;"
                    "R.charger().then(() => console.log(JSON.stringify(requetes.map(q => { const p = R.coordonnees(q);"
                    "  return p ? [p.la, p.lo, R.proches(p, f, 1)[0].x.n] : R.chercher(q, f).map(x => [x.n, x.s, x.g || []]); }))));")
         entree = json.dumps([json.loads(FICHIERS["assets/recherche.json"]), FICHIERS["assets/recherche.js"], requetes])
@@ -1052,7 +1255,7 @@ class Recherche(unittest.TestCase):
         index = json.loads(FICHIERS["assets/recherche.json"])
         self.assertEqual(sorted(i["ph"] for i in index if "ph" in i), [1, 2, 3, 4, 5])  # îles phares de l'accueil, champ vide
         tyrrel = next(i for i in index if i["u"] == URL_FICHE)
-        self.assertIsInstance(tyrrel["q"], float)  # Nootik score : départage à égalité
+        self.assertIsInstance(tyrrel["q"], float)  # Portolea score : départage à égalité
         self.assertTrue({"nuit", "entree"} <= set(tyrrel["g"]))  # usage adapté, clearance sur place
         usages = {g for i in index for g in i.get("g", [])}
         self.assertTrue({"snorkeling", "gazole", "eau", "entree"} <= usages, usages)
@@ -1100,7 +1303,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 292)  # dont 65 en Martinique (9 fiches créées le 24/11 depuis les tracés Google Earth du fondateur)
+        self.assertEqual(len(self.ESCALES), 712)  # D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -1140,8 +1343,8 @@ class FichesAuto(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
         self.assertNotIn("l-sommaire", dinner)  # plus d'onglets
         bref = re.search(r'<section class="l-bref.*?</section>', dinner, re.S).group(0)
-        self.assertIn('aria-label="Services du port"', bref)
-        self.assertIn("<dt>Places</dt><dd>Plus de 580</dd>", bref)  # fiche technique tirée du guide
+        self.assertIn('aria-label="Le port en bref"', bref)  # D052 : pictos du référentiel port, plus de bandeau des cinq services
+        self.assertIn('<span class="l-picto__nom">Places</span><span class="l-picto__valeur">580 places', bref)  # chiffre du guide, puis l'amarrage (D059)
         self.assertIn("Port d’entrée", bref)
 
     def test_chiffres_du_port(self):
@@ -1188,6 +1391,26 @@ class FichesAuto(unittest.TestCase):
         self.assertIn("4:13", contenu)
         self.assertNotIn("<iframe", contenu)
         self.assertEqual(contenu.count('<dialog class="l-lecteur"'), 1)  # une seule fenêtre de lecture, remplie au clic
+
+    def test_bouton_reserver_une_place(self):
+        """D061 : un port dont l'exploitant a un formulaire de réservation en ligne (data/review/reservations-ports.csv) porte
+        « Réserver une place » sous le fait Réservation de « Le port », qui dit alors « En ligne » (lien dans un nouvel onglet) ;
+        sans adresse, rien ; jamais sur un mouillage ni dans la barre de droite (fondateur, 26/11)."""
+        import fiche_auto
+        port = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
+        url = "https://www.example.com/reservations/"
+        nom, fiche = fiche_auto.nom_fiche(D, port), fiche_auto.construire(D, port, [], [], [])
+        with mock.patch.object(page_lieu, "reservations_ports", return_value={port["ext_key"]: url}):
+            page = page_lieu.construire(D, nom, fiche, apercu=False)["contenu"]
+        ligne = re.search(r'<div class="n-attributs__avec-action"><dt>Réservation</dt><dd>(.*?)</dd></div>', section(page, "t-mouillage"), re.S).group(1)
+        self.assertTrue(ligne.startswith('En ligne<a class="n-btn n-btn--primaire n-attributs__action" '  # le référentiel disait téléphone
+                                         f'href="{url}" rel="noopener nofollow" target="_blank"><svg'), ligne)
+        self.assertIn("Réserver une place</a>", ligne)
+        self.assertNotIn("Réserver une place", section(page, "t-bref"))
+        with mock.patch.object(page_lieu, "reservations_ports", return_value={}):
+            sans = page_lieu.construire(D, nom, fiche, apercu=False)["contenu"]
+        self.assertNotIn("Réserver une place", sans)
+        self.assertNotIn("Réserver une place", FICHE)  # Tyrrel Bay, mouillage
 
     def test_reperes_osm_plafonnes(self):
         for lieu in self.ESCALES:
@@ -1242,15 +1465,28 @@ class PlanEtServices(unittest.TestCase):
         self.assertIn("Pontons", page_lieu.bloc_plan(plan, {"lat": 14.1, "lon": -61.1}))
 
     def test_fiches_de_port(self):
+        """D052 : un port a son Portolea score et ses pictos (installation, places, bateaux, eau, sanitaires, wifi, électricité, carburant,
+        VHF, prix) dans « En bref », à la place du bandeau des cinq services ; ses pastilles avant la note ; ses services par catégorie."""
         ports = [x for x in FichesAuto.ESCALES if x["type"] == "port_marina"]
         for lieu in ports:
             page = FichesAuto.page(None, lieu)
-            self.assertIn('class="l-essentiel"', section(page, "t-bref"), lieu["nom"])
+            bref = section(page, "t-bref")
+            self.assertIn('class="l-score"', bref, lieu["nom"])
+            self.assertTrue('class="l-pictos' in bref or "l-pictos__manque" in bref, lieu["nom"])
+            self.assertNotIn('class="l-essentiel"', page)
             self.assertNotIn("Faites confirmer tarifs et services sur place", page)
-        mouillage = FichesAuto.page(None, next(x for x in FichesAuto.ESCALES if x["type"] == "mouillage"))
-        self.assertNotIn('class="l-essentiel"', mouillage)
+            self.assertIn('data-genre="port"', page)
         marin = FichesAuto.page(None, next(x for x in ports if x["nom"] == "Le Marin, port de plaisance"))
         self.assertIn('<a href="tel:+596596748383">+596 596 74 83 83</a>', marin)  # dans le texte du guide (intro ou section)
+        pictos = re.search(r'<ul class="l-pictos.*?</ul>', marin, re.S).group(0)
+        self.assertIn('<span class="l-picto__nom">Places</span><span class="l-picto__valeur">830 places · 200 visiteurs', pictos)
+        self.assertIn('<span class="l-picto__nom">VHF</span><span class="l-picto__valeur">Canal 09</span>', pictos)
+        self.assertIn('<span class="l-picto__nom">Carburant</span><span class="l-picto__valeur">Gazole · Essence</span>', pictos)
+        self.assertIn("Port d’entrée</span>", marin)
+        self.assertIn('<li><strong>Au ponton</strong>&nbsp;: ', marin)
+        self.assertIn('class="l-score__note"', marin)  # D057 : les critères de l'agent notent le port sans relecture
+        aruba = FichesAuto.page(None, next(x for x in ports if x["nom"] == "Aruba Nautical Club"))  # port OpenStreetMap sans guide
+        self.assertIn("Non renseigné&nbsp;: ", section(aruba, "t-bref"))
 
 
 class CorrectionsAdmin(unittest.TestCase):
@@ -1333,12 +1569,14 @@ class PagesDePays(unittest.TestCase):
         c = self.dominique["contenu"]
         self.assertIn('<img class="z-drapeau" src="/assets/drapeaux/DM.png"', c)
         self.assertIn("<dt>Pavillon de courtoisie</dt>", c)
-        # La grille des fiches (D046) : colonne de côté (en bref, identité), puis la principale (titre, sommaire, parties)
-        ordre = [c.index(x) for x in ('class="l-cote"', 'id="bref"', 'class="z-puces"', 'id="identite"', 'class="l-principal"',
-                                      "<h1", 'class="l-sommaire"', 'id="escales"', 'id="arriver"', 'id="saison"', 'id="decouvrir"', 'id="histoire"')]
+        # La grille des fiches (D046, D054) : colonne de côté (carte d'identité : pavillon, monnaie… puis faits), puis la principale
+        # (titre, parties, sans onglets)
+        ordre = [c.index(x) for x in ('class="l-cote"', 'id="identite"', 'class="z-puces"', 'class="z-dl"', 'class="l-principal"',
+                                      "<h1", 'id="decouvrir"', 'id="escales"', 'id="histoire"', 'id="arriver"', 'id="saison"')]
         self.assertEqual(ordre, sorted(ordre))
-        sommaire = re.search(r'class="l-sommaire".*?</nav>', c).group(0)
-        self.assertEqual(re.findall(r'href="#(\w+)"', sommaire), ["escales", "arriver", "saison", "decouvrir", "histoire"])
+        self.assertNotIn('id="bref"', c)  # un seul bloc « Carte d'identité »
+        self.assertNotIn("l-sommaire", c)
+        self.assertNotIn("/fr/dominique/mouillages/", c)  # D046 : plus de lien vers les hubs depuis la page de zone
         self.assertIn("<dt>Capitale</dt><dd>Roseau</dd>", c)
         self.assertEqual(self.dominique["scripts"][-2:], ["carte.js", "zone.js"])
         points = json.loads(re.search(r"<script type=\"application/json\" data-points>(.*?)</script>", c).group(1))
@@ -1383,3 +1621,448 @@ class PagesDePays(unittest.TestCase):
         self.assertIn("<tr class=z-risque><th scope=\"row\">Cyclones</th>", html)
         self.assertIn('<span class="z-quand">nov.–janv.</span>', html)
         self.assertEqual(self.pz.quand([7]), "juillet")
+
+
+class Compte(unittest.TestCase):
+    """Compte membre par un tiers (D038) : pages de connexion, d'inscription et espace membre."""
+    CONNEXION = FICHIERS["fr/compte/connexion/index.html"]
+    INSCRIPTION = FICHIERS["fr/compte/inscription/index.html"]
+    ESPACE = FICHIERS["fr/compte/index.html"]
+
+    def test_pages_hors_moteurs(self):
+        self.assertIn("Disallow: /fr/compte/", FICHIERS["robots.txt"])
+        for page in (self.CONNEXION, self.INSCRIPTION, self.ESPACE):
+            canonique = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
+            self.assertNotIn(canonique, FICHIERS["sitemap.xml"])
+            self.assertIn('<script src="/assets/compte.js?v=', page)
+            self.assertRegex(page, r'<link rel="stylesheet" href="/assets/compte\.css\?v=[0-9a-f]{8}">')  # feuille propre, hors site.css
+            self.assertNotIn("{{", page)
+        self.assertNotIn(".k-", FICHIERS["assets/site.css"])
+        self.assertLess(len(FICHIERS["assets/compte.css"].encode("utf-8")) / 1024, 8)
+        self.assertFalse(any(c.startswith("apercu/compte") or c.startswith("apercu/connexion") for c in FICHIERS))
+
+    def test_fournisseurs_tiers_seulement(self):
+        """Quatre boutons (pas de TikTok pour l'instant), aucun champ de mot de passe."""
+        for page, verbe in ((self.CONNEXION, "Continuer avec"), (self.INSCRIPTION, "S’inscrire avec")):
+            for nom in ("google", "facebook", "azure", "linkedin_oidc"):
+                self.assertIn(f'data-fournisseur="{nom}"', page)
+            self.assertEqual(page.count("k-tiers__logo"), 4)
+            self.assertNotIn("tiktok", page.lower())
+            self.assertIn(f"{verbe} Google", page)
+            self.assertNotIn('type="password"', page)
+            self.assertNotIn('type="email"', page)
+            self.assertNotIn('data-fournisseur="google" data-bientot', page)  # Google branché ; les autres selon .env
+            self.assertIn("Nous recevons seulement votre adresse e-mail et votre nom", page)
+        self.assertIn('href="/fr/compte/inscription/">Créer un compte</a>', self.CONNEXION)
+        self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', self.INSCRIPTION)
+
+    def test_configuration_au_build(self):
+        """Sans variables : démo (adresse vide) ; avec : adresse, clé publique et fournisseurs actifs posés sur la racine."""
+        import page_compte
+        with mock.patch.dict("os.environ", {"PORTOLEA_SUPABASE_URL": "", "PORTOLEA_SUPABASE_CLE": "", "PORTOLEA_FOURNISSEURS": ""}, clear=False):
+            self.assertEqual(page_compte.configuration(), {"url": "", "cle": "", "fournisseurs": []})
+        with mock.patch.dict("os.environ", {"PORTOLEA_SUPABASE_URL": "https://x.supabase.co", "PORTOLEA_SUPABASE_CLE": "cle-anon",
+                                            "PORTOLEA_FOURNISSEURS": "google,tiktok,inconnu"}):  # inconnus écartés
+            page = page_compte.page_connexion(page_compte.configuration())["contenu"]
+        self.assertIn('data-supabase-url="https://x.supabase.co" data-supabase-cle="cle-anon" data-fournisseurs="google"', page)
+        self.assertIn(f'data-cgu-version="{page_compte.CGU_VERSION}"', page)
+        self.assertIn('data-fournisseur="google">', page)
+        self.assertNotIn("tiktok", page.lower())
+        self.assertIn('data-fournisseur="facebook" data-bientot="1"', page)
+        with mock.patch.object(page_compte, "ENV", Path("/nulle/part/.env")), mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(page_compte.configuration()["url"], "")  # ni variable ni .env : démo
+
+    def test_consentement_a_la_finalisation(self):
+        """CGU, confidentialité et âge obligatoires ; e-mails facultatifs ; annuler efface la connexion créée."""
+        form = re.search(r'<form class="k-form" data-form-finaliser.*?</form>', self.ESPACE, re.S).group(0)
+        self.assertIn('name="pseudo" type="text" minlength="3" maxlength="30"', form)
+        self.assertIn('<input type="checkbox" name="cgu" required>', form)
+        self.assertIn('href="/fr/conditions/"', form)
+        self.assertIn('href="/fr/confidentialite/"', form)
+        self.assertIn('<input type="checkbox" name="age" required>', form)
+        self.assertIn('<input type="checkbox" name="alertes">', form)
+        self.assertIn("data-annuler-inscription", form)
+        self.assertNotIn("CGV", self.ESPACE)  # rien n'est vendu au membre
+
+    def test_espace_membre(self):
+        for onglet in ("apercu", "avis", "photos", "lieux", "itineraires", "suggestions", "profil", "connexions", "donnees"):
+            self.assertIn(f'data-onglet="{onglet}"', self.ESPACE)
+            self.assertIn(f'data-panneau="{onglet}"', self.ESPACE)
+        self.assertNotIn('id="profil"', self.ESPACE)  # pas d'ancre : le navigateur ne saute pas au panneau
+        self.assertIn('name="bateau_tirant"', self.ESPACE)
+        for lg, nom in (("fr", "Français"), ("en", "English"), ("de", "Deutsch"), ("es", "Español"), ("pl", "Polski")):
+            self.assertEqual(self.ESPACE.count(f'<option value="{lg}" translate="no">{nom}</option>'), 2)  # finalisation et profil (D043)
+        self.assertIn("data-exporter", self.ESPACE)
+        self.assertIn("data-supprimer-compte disabled", self.ESPACE)
+        self.assertIn("membre supprimé", self.ESPACE)
+        self.assertIn("data-deconnexion-partout", self.ESPACE)
+        self.assertIn("Vous n’êtes pas connecté.", self.ESPACE)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_compte_js(self):
+        """compte.js, lancé par node : sans configuration, la démo s'affiche ; règles du pseudo."""
+        harnais = ("const [source, etat] = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+                   "const attrs = {'data-compte': etat, 'data-supabase-url': '', 'data-supabase-cle': '', 'data-fournisseurs': '', 'data-cgu-version': '2026-11'};"
+                   "const demo = {hidden: true}, erreur = {hidden: true, textContent: ''}, etats = [];"
+                   "const racine = {getAttribute: k => attrs[k], addEventListener: () => {},"
+                   "  querySelector: s => s === '.k-erreur' ? erreur : null,"
+                   "  querySelectorAll: s => s === '.k-demo' ? [demo] : s === '[data-etat]' ? [{getAttribute: () => 'anonyme', set hidden(v) { etats.push(v); }}] : []};"
+                   "global.window = {portolea: {dire: () => {}}, addEventListener: () => {}}; global.localStorage = {getItem: () => null};"
+                   "global.location = {hash: '', pathname: '/fr/compte/'};"
+                   "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.k-compte' ? racine : null};"
+                   "eval(source);"
+                   "console.log(JSON.stringify({demo: demo.hidden, erreur: erreur.textContent, etats,"
+                   "  pseudos: ['Benoît B.', 'ab', 'Marin_des-Îles.2', 'x'.repeat(31), 'a<b>c'].map(window.portolea.compte.pseudoValide)}));")
+        def lancer(etat):
+            entree = json.dumps([FICHIERS["assets/compte.js"], etat])
+            return json.loads(subprocess.run(["node", "-e", harnais], input=entree, capture_output=True, text=True, check=True).stdout)
+        connexion = lancer("connexion")
+        self.assertFalse(connexion["demo"])  # la démo est montrée
+        self.assertEqual(connexion["pseudos"], [True, False, True, False, False])
+        espace = lancer("espace")
+        self.assertEqual(espace["etats"], [False])  # « Vous n'êtes pas connecté » montré
+        self.assertIn("pas encore activée", espace["erreur"])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_retour_apres_liaison(self):
+        """« #connexions#access_token=… » (retour de « Lier un compte ») : session gardée, ancre conservée, jetons effacés."""
+        harnais = ("const [source, hash] = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+                   "const attrs = {'data-compte': 'espace', 'data-supabase-url': 'https://x.supabase.co', 'data-supabase-cle': 'k',"
+                   "  'data-fournisseurs': 'google', 'data-cgu-version': '2026-11'};"
+                   "const stock = {}, adresses = [];"
+                   "const racine = {getAttribute: k => attrs[k], addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => []};"
+                   "global.window = {addEventListener: () => {}}; window.portolea = window.nootic = {dire: () => {}};"
+                   "global.localStorage = {getItem: k => stock[k] || null, setItem: (k, v) => { stock[k] = v; }, removeItem: k => { delete stock[k]; }};"
+                   "global.sessionStorage = {getItem: () => null, setItem: () => {}, removeItem: () => {}};"
+                   "global.history = {replaceState: (a, b, url) => adresses.push(url)};"
+                   "global.location = {hash: hash, pathname: '/fr/compte/', origin: 'http://localhost:8000'};"
+                   "global.fetch = () => new Promise(() => {});"
+                   "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.k-compte' ? racine : null};"
+                   "eval(source);"
+                   "console.log(JSON.stringify({session: JSON.parse(stock['portolea.session'] || stock['nootic.session'] || 'null'), adresses}));")
+        entree = json.dumps([FICHIERS["assets/compte.js"], "#connexions#access_token=abc&refresh_token=r&expires_in=3600"])
+        sortie = json.loads(subprocess.run(["node", "-e", harnais], input=entree, capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(sortie["session"]["access_token"], "abc")
+        self.assertEqual(sortie["session"]["refresh_token"], "r")
+        self.assertIn("/fr/compte/#connexions", sortie["adresses"])
+
+    def test_verifier_supabase(self):
+        """Le rapport de site/verifier_supabase.py : projet injoignable, fournisseur manquant, migration absente, tout prêt."""
+        import verifier_supabase as v
+        config = {"url": "https://x.supabase.co", "cle": "k", "fournisseurs": ["google", "azure"]}
+        lignes, ok = v.analyser(config, None, 0)
+        self.assertFalse(ok)
+        self.assertIn("ne répond pas", lignes[0])
+        lignes, ok = v.analyser(config, {"external": {"google": True, "azure": False}, "disable_signup": False}, 404)
+        self.assertFalse(ok)
+        self.assertIn("✓ Google activé", lignes)
+        self.assertTrue(any(l.startswith("✗ Microsoft pas encore activé") for l in lignes))
+        self.assertTrue(any("002_comptes.sql" in l for l in lignes))
+        lignes, ok = v.analyser(config, {"external": {"google": True, "azure": True}}, 200)
+        self.assertTrue(ok)
+        self.assertNotIn("✗", "".join(lignes))
+
+
+class CompteEntreprise(unittest.TestCase):
+    """Compte entreprise et itinéraires partagés (D048) : migration 006, onglet « Mon entreprise », envoi du code, page /fr/i/."""
+    MIGRATION = (ICI.parent.parent / "db/migrations/006_entreprises.sql").read_text(encoding="utf-8")
+    ESPACE = FICHIERS["fr/compte/index.html"]
+    PARTAGE = FICHIERS["fr/i/index.html"]
+    TABLES = ("entreprises", "entreprise_membres", "invitations", "codes_verification", "itineraires", "partages")
+
+    def test_migration_rls_et_droits(self):
+        m = self.MIGRATION
+        self.assertTrue(m.startswith("-- 006") and "BEGIN;" in m and m.rstrip().endswith("COMMIT;"))
+        for table in self.TABLES:
+            self.assertIn(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY;", m)
+        self.assertIn("REVOKE ALL ON " + ", ".join(self.TABLES) + " FROM anon, authenticated;", m)  # GRANT explicites ensuite
+        self.assertNotRegex(m, r"GRANT [^;]*ON codes_verification")  # codes jamais lisibles depuis le site
+        self.assertNotRegex(m, r"GRANT UPDATE \([^)]*(verifiee_le|email_verifie|verification)")  # la vérification ne s'écrit pas à la main
+        self.assertIn("membre_id     uuid NOT NULL UNIQUE REFERENCES profils(id)", m)  # une entreprise par membre
+        self.assertIn("GRANT EXECUTE ON FUNCTION demander_code(uuid, text) TO service_role;", m)
+        self.assertNotRegex(re.search(r"GRANT EXECUTE ON FUNCTION domaine_grand_public.*?TO authenticated;", m, re.S).group(0), "demander_code")
+        self.assertIn("GRANT EXECUTE ON FUNCTION itineraire_partage(text) TO anon;", m)
+        # Haché seulement : codes et invitations ; 15 minutes et 5 essais
+        self.assertIn("extensions.digest(e.id::text || ':' || code, 'sha256')", m)
+        self.assertIn("extensions.digest(j, 'sha256')", m)
+        self.assertIn("interval '15 minutes'", m)
+        self.assertIn("c.essais >= 5", m)
+        # Logos : PNG ou WebP, 1 Mo, jamais de SVG
+        self.assertIn("('logos', 'logos', true, 1048576, ARRAY['image/png', 'image/webp'])", m)
+        self.assertNotIn("image/svg", m)
+
+    def test_partage_ne_renvoie_que_les_champs_publics(self):
+        f = re.search(r"CREATE FUNCTION itineraire_partage.*?END \$\$;", self.MIGRATION, re.S).group(0)
+        self.assertIn("revoque_le IS NULL AND (expire_le IS NULL OR expire_le > now())", f)
+        self.assertIn("verifiee_le IS NOT NULL", f)  # marque seulement vérifiée
+        cles = set(re.findall(r"'([a-z_]+)', [a-z]\.", f))
+        self.assertEqual(cles, {"titre", "langue", "message", "resultat", "cree_le", "modifie_le", "expire_le", "nom", "logo_chemin",
+                                "couleur_principale", "couleur_accent", "site_web", "telephone", "email_contact", "ville", "texte_accueil"})
+        for prive in ("parametres", "auteur_id", "email_verifie", "jeton", "vues"):
+            self.assertNotIn(f"'{prive}'", f)
+
+    def test_domaines_grand_public(self):
+        """La règle SQL (expression rationnelle, même syntaxe en Python ici) : messageries grand public refusées, sous-domaines d'entreprise acceptés."""
+        motif = "".join(re.findall(r"'([^']*)'", re.search(r"SELECT lower\(p_domaine\) ~ \((.*?)\);", self.MIGRATION, re.S).group(1))).replace("\\\\", "\\")
+        for d in ("gmail.com", "hotmail.fr", "outlook.com", "yahoo.fr", "icloud.com", "orange.fr", "wanadoo.fr", "live.co.uk", "gmx.de", "proton.me"):
+            self.assertRegex(d, motif)
+        for d in ("starvoyage.com", "mail.starvoyage.com", "web.loueur.fr", "sunsail.co.uk", "gmail.starvoyage.com"):
+            self.assertNotRegex(d, motif)
+
+    def test_onglet_mon_entreprise(self):
+        e = self.ESPACE
+        self.assertIn('data-onglet="entreprise"', e)
+        for attr in ("data-form-creer-entreprise", "data-form-rejoindre", "data-ent=\"invitation\"", "data-form-marque", "data-form-code-envoyer",
+                     "data-form-code-verifier", "data-equipe", "data-inviter", "data-quitter-entreprise", "data-supprimer-entreprise disabled"):
+            self.assertIn(attr, e)
+        self.assertIn('accept="image/png,image/webp"', e)
+        self.assertNotIn("svg", re.search(r'<input class="k-fichier"[^>]*>', e).group(0))
+        self.assertIn('name="texte_accueil" maxlength="300"', e)
+        self.assertIn("les messageries grand public (Gmail, Outlook, Yahoo…) ne sont pas acceptées", e)
+        self.assertIn('autocomplete="one-time-code"', e)
+
+    def test_page_de_partage(self):
+        p = self.PARTAGE
+        self.assertIn("Informations indicatives, non destinées à la navigation.", p)  # écrit au build, pas par l'entreprise
+        self.assertIn('Réalisé avec <a href="/fr/">Portolea</a>', p)
+        for attr in ("data-imprimer", "data-gpx", "data-partager", "data-carte", 'href="/fr/compte/inscription/">Créer mon compte gratuit'):
+            self.assertIn(attr, p)
+        self.assertIn("/assets/partage.css?v=", p)
+        self.assertIn("/assets/partage.js?v=", p)
+        self.assertIn("@media print", FICHIERS["assets/partage.css"])
+        self.assertNotIn("/fr/i/", FICHIERS["sitemap.xml"])
+        self.assertIn("Disallow: /fr/i/", FICHIERS["robots.txt"])
+        redirections = FICHIERS["_redirects"].split("\n")
+        self.assertEqual(redirections[0], "/fr/i/* /fr/i/index.html 200")  # en tête : la première règle qui correspond gagne
+        self.assertIn("/fr/i/*\n  X-Robots-Tag: noindex\n  Referrer-Policy: no-referrer", FICHIERS["_headers"])
+        js = FICHIERS["assets/partage.js"]
+        self.assertNotIn("innerHTML", js)  # tout ce qui vient de la base est écrit en texte
+        self.assertIn("rel = 'noopener noreferrer nofollow'", js)
+
+    def test_bouton_enregistrer_envoyer(self):
+        self.assertIn("data-enregistrer>' + ico('send') + 'Enregistrer / Envoyer", FICHIERS["assets/itineraire-page.js"])
+        self.assertIn("/assets/itineraire-envoi.js?v=", FICHIERS["fr/itineraires/nouveau/index.html"])
+        envoi = FICHIERS["assets/itineraire-envoi.js"]
+        self.assertIn("parametres: courant.demande, resultat: copiePublique(courant)", envoi)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_contraste_des_couleurs(self):
+        harnais = ("const src = require('fs').readFileSync(0, 'utf8'); global.window = {portolea: {}};"
+                   "const racine = {getAttribute: () => '', querySelector: () => ({textContent: ''}), querySelectorAll: () => [], addEventListener: () => {}};"
+                   "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.p-partage' ? racine : null};"
+                   "global.location = {pathname: '/fr/i/'}; eval(src);"
+                   "const l = window.portolea.partage.lisible;"
+                   "console.log(JSON.stringify(['#0b4f6c', '#ffff00', '#FFFFFF', 'rouge', '#ff7f50'].map(l)));")
+        sortie = json.loads(subprocess.run(["node", "-e", harnais], input=FICHIERS["assets/partage.js"], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(sortie[0], "#0b4f6c")  # déjà lisible : inchangée
+        self.assertIsNone(sortie[3])
+
+        def contraste(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            lum = sum(k * (v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4) for k, v in zip((0.2126, 0.7152, 0.0722), c))
+            return 1.05 / (lum + 0.05)
+        for h in (sortie[1], sortie[2], sortie[4]):
+            self.assertGreaterEqual(contraste(h), 4.5)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_envoi_du_code(self):
+        """functions/api/entreprise-verification.js par node : non configuré, session refusée, refus de la base, envoi par Resend."""
+        harnais = (
+            "const {onRequestPost} = await import(process.argv[1]); const appels = [];"
+            "let rpc = {ok: true, json: async () => '042917'};"
+            "globalThis.fetch = async (url, o = {}) => { appels.push([url, o.headers, o.body ? JSON.parse(o.body) : null]);"
+            "  if (url.endsWith('/auth/v1/user')) return o.headers.Authorization === 'Bearer bon' ? {ok: true, json: async () => ({id: 'u1'})} : {ok: false};"
+            "  if (url.endsWith('/rpc/demander_code')) return rpc; return {ok: true}; };"
+            "const env = {SUPABASE_URL: 'https://x.supabase.co/', SUPABASE_SERVICE: 'eyJservice', RESEND_CLE: 'r', VERIFICATION_EXPEDITEUR: 'Portolea <code@portolea.com>'};"
+            "const envoi = (e, jeton) => onRequestPost({env: e, request: new Request('https://p/api', {method: 'POST',"
+            "  body: JSON.stringify({email: 'Contact@Starvoyage.com'}), headers: {Authorization: 'Bearer ' + jeton}})});"
+            "const r = []; let x;"
+            "x = await envoi({}, 'bon'); r.push([x.status, (await x.json()).erreur]);"
+            "x = await envoi(env, 'mauvais'); r.push([x.status]);"
+            "rpc = {ok: false, json: async () => ({message: 'Le domaine de l’adresse doit être celui du site web déclaré'})};"
+            "x = await envoi(env, 'bon'); r.push([x.status, (await x.json()).message]);"
+            "rpc = {ok: true, json: async () => '042917'}; appels.length = 0;"
+            "x = await envoi(env, 'bon'); r.push([x.status]);"
+            "console.log(JSON.stringify({r, appels}));")
+        fonction = ICI.parent.parent / "functions/api/entreprise-verification.js"
+        sortie = json.loads(subprocess.run(["node", "--input-type=module", "-e", harnais, fonction.as_uri()], capture_output=True, text=True, check=True).stdout)
+        r, appels = sortie["r"], sortie["appels"]
+        self.assertEqual(r[0], [503, "envoi_non_configure"])
+        self.assertEqual(r[1], [401])
+        self.assertEqual(r[2][0], 400)
+        self.assertIn("site web déclaré", r[2][1])
+        self.assertEqual(r[3], [200])
+        self.assertEqual(appels[1][0], "https://x.supabase.co/rest/v1/rpc/demander_code")
+        self.assertEqual(appels[1][2], {"p_membre": "u1", "p_email": "Contact@Starvoyage.com"})
+        self.assertEqual(appels[1][1]["apikey"], "eyJservice")
+        courriel = appels[2]
+        self.assertEqual(courriel[0], "https://api.resend.com/emails")
+        self.assertEqual(courriel[2]["to"], ["contact@starvoyage.com"])
+        self.assertEqual(courriel[2]["from"], "Portolea <code@portolea.com>")
+        self.assertIn("042917", courriel[2]["text"])
+
+
+class Flotte(unittest.TestCase):
+    """Flotte du loueur (D055) : migration 007, « Ma flotte », choix du bateau, fiche dans le dossier, relance de l'analyse."""
+    MIGRATION = (ICI.parent.parent / "db/migrations/007_flotte.sql").read_text(encoding="utf-8")
+
+    def test_migration(self):
+        m = self.MIGRATION
+        self.assertTrue(m.startswith("-- 007") and "BEGIN;" in m and m.rstrip().endswith("COMMIT;"))
+        for table in ("flotte", "flotte_analyses"):
+            self.assertIn(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY;", m)
+        self.assertIn("REVOKE ALL ON flotte, flotte_analyses FROM anon, authenticated;", m)
+        self.assertIn("ADD COLUMN analyse_site boolean NOT NULL DEFAULT true", m)  # le pro coupe l'analyse de son site
+        self.assertIn("GRANT UPDATE (analyse_site) ON entreprises TO authenticated;", m)
+        self.assertNotRegex(m, r"GRANT (INSERT|UPDATE)[^;]*ON flotte_analyses TO authenticated")  # la file passe par la fonction
+        self.assertNotRegex(m, r"GRANT INSERT \([^)]*source")  # « trouvé sur le site » : seul le script l'écrit
+        self.assertIn(">= 3 THEN", m)  # trois analyses par jour
+        self.assertIn("AFTER UPDATE OF site_web, analyse_site ON entreprises", m)  # analyse au lancement
+        for absent in ("photo", "nom_bateau", "description"):
+            self.assertNotIn(absent, re.search(r"CREATE TABLE flotte \(.*?\);", m, re.S).group(0))
+
+    def test_ma_flotte(self):
+        e = FICHIERS["fr/compte/index.html"]
+        for attr in ("data-flotte ", 'name="analyse_site"', "data-relancer-analyse", "data-flotte-liste", "data-form-bateau", 'list="modeles-bateaux"'):
+            self.assertIn(attr, e)
+        self.assertIn("Ni photo de bateau ni texte", e)
+        self.assertIn("data-valider-flotte hidden", e)  # tout valider d'un coup, pas bateau par bateau
+        modeles = json.loads(FICHIERS["assets/modeles-bateaux.json"])
+        self.assertGreaterEqual(len(modeles), 20)
+        self.assertEqual(len({m["cle"] for m in modeles}), len(modeles))
+        for m in modeles:
+            self.assertIn(m["type"], ("cata", "mono", "moteur_lent", "moteur_semi", "moteur_rapide"))
+            self.assertRegex(m["cle"], r"^[a-z0-9-]{2,60}$")  # contrainte de flotte.modele_cle
+            if m.get("tirant_m"):
+                self.assertTrue(0.5 <= m["tirant_m"] <= 3.5, m)
+            if m.get("longueur_m"):
+                self.assertTrue(8 <= m["longueur_m"] <= 25, m)
+
+    def test_parcours_pro(self):
+        """Inscription : « Vous êtes » pro ou non ; le pro donne son nom commercial, son site, et autorise ou non la lecture du site."""
+        e = FICHIERS["fr/compte/index.html"]
+        form = re.search(r'<form class="k-form" data-form-finaliser.*?</form>', e, re.S).group(0)
+        self.assertIn('<input type="radio" name="pro" value="non" checked>', form)
+        self.assertIn('<input type="radio" name="pro" value="oui">', form)
+        pro = re.search(r'data-pro hidden>.*?</fieldset>', form, re.S).group(0)
+        for champ in ('name="pro_nom"', 'name="pro_site" type="url"', '<input type="checkbox" name="pro_analyse">'):
+            self.assertIn(champ, pro)
+        self.assertNotIn('name="pro_analyse" checked', e)  # accord explicite : jamais coché d'avance
+        self.assertNotIn('name="pro_analyse" required', e)  # et jamais exigé pour créer le compte
+        self.assertIn("Rien n’est publié sans votre validation", pro)
+        self.assertIn("vous coupez cette lecture quand vous voulez", pro)
+        self.assertLess(form.index('name="pro"'), form.index('name="cgu"'))  # avant les conditions
+        creer = re.search(r'<form class="k-groupe" data-form-creer-entreprise.*?</form>', e, re.S).group(0)
+        self.assertIn('name="pro_analyse"', creer)  # même accord pour un membre déjà inscrit
+        for attr in ("data-marque-proposee hidden", "data-ignorer-marque", "data-bases hidden", "data-valider-bases hidden"):
+            self.assertIn(attr, e)
+        self.assertNotIn("data-trouve", e)  # un seul bloc logo et couleurs : la proposition du site le préremplit
+        self.assertEqual(e.count('name="couleur_principale"'), 1)
+        js = FICHIERS["assets/compte.js"]
+        self.assertIn("document: 'analyse_site', version: cfg.cgu, accepte: true", js)  # preuve de l'accord
+        self.assertIn("racine.hasAttribute('data-courriel')", js)  # l'e-mail n'est promis que s'il peut partir
+
+    def test_migration_parcours_pro(self):
+        m = (ICI.parent.parent / "db/migrations/008_parcours_pro.sql").read_text(encoding="utf-8")
+        self.assertTrue(m.startswith("-- 008") and "BEGIN;" in m and m.rstrip().endswith("COMMIT;"))
+        self.assertIn("ALTER COLUMN analyse_site SET DEFAULT false", m)
+        self.assertIn("'alertes_email', 'analyse_site')", m)
+        self.assertIn("ALTER TABLE entreprise_bases ENABLE ROW LEVEL SECURITY;", m)
+        self.assertIn("REVOKE ALL ON entreprise_bases FROM anon, authenticated;", m)
+        self.assertNotRegex(m, r"GRANT [^;]*TO anon")  # rien de public : l'affichage des bases sur les cartes reste à décider
+        self.assertNotRegex(m, r"GRANT INSERT \([^)]*source")  # « trouvé sur le site » : seul le script l'écrit
+
+    def test_choix_et_dossier(self):
+        envoi = FICHIERS["assets/itineraire-envoi.js"]
+        self.assertIn("/rest/v1/flotte?statut=eq.valide", envoi)  # seuls les bateaux validés sont proposés
+        self.assertIn("'Sélectionner un bateau de la flotte de ' + entreprise.nom", envoi)
+        self.assertIn("['largeur_m', 'cabines', 'couchettes', 'salles_eau', 'moteurs', 'eau_l', 'gasoil_l']", envoi)  # fiche : faits choisis
+        self.assertIn("bateau: ficheBateau(bateauChoisi)", envoi)
+        partage = FICHIERS["fr/i/index.html"]
+        self.assertIn('data-bateau hidden><h2 class="t-h2">Votre bateau</h2>', partage)
+        self.assertIn("à confirmer avec le loueur avant le départ", partage)
+        self.assertNotIn("innerHTML", FICHIERS["assets/partage.js"])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_relance_de_l_analyse(self):
+        harnais = (
+            "const {onRequestPost} = await import(process.argv[1]); const appels = []; let rpc = {ok: true, status: 200, json: async () => 12};"
+            "globalThis.fetch = async (url, o = {}) => { appels.push([url, o.headers]);"
+            "  if (url.includes('/rpc/demander_analyse_flotte')) return rpc; return {status: 204}; };"
+            "const env = {SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE: 's'};"
+            "const envoi = (e, jeton = 'jwt') => onRequestPost({env: e, request: new Request('https://p/api', {method: 'POST', headers: jeton ? {Authorization: 'Bearer ' + jeton} : {}})});"
+            "const r = []; let x;"
+            "x = await envoi({}); r.push([x.status, (await x.json()).erreur]);"
+            "x = await envoi(env, ''); r.push([x.status]);"
+            "x = await envoi(env); r.push([x.status, await x.json(), appels.length]);"
+            "x = await envoi({...env, GITHUB_JETON: 'g', GITHUB_DEPOT: 'portolea/site'}); r.push([x.status, (await x.json()).lance]);"
+            "rpc = {ok: false, status: 400, json: async () => ({message: 'Trois analyses par jour au plus'})}; const avant = appels.length;"
+            "x = await envoi({...env, GITHUB_JETON: 'g', GITHUB_DEPOT: 'portolea/site'}); r.push([x.status, (await x.json()).message, appels.length - avant]);"
+            "console.log(JSON.stringify({r, appels}));")
+        fonction = ICI.parent.parent / "functions/api/flotte-analyse.js"
+        sortie = json.loads(subprocess.run(["node", "--input-type=module", "-e", harnais, fonction.as_uri()], capture_output=True, text=True, check=True).stdout)
+        r, appels = sortie["r"], sortie["appels"]
+        self.assertEqual(r[0], [503, "non_configure"])
+        self.assertEqual(r[1], [401])
+        self.assertEqual(r[2], [200, {"ok": True, "id": 12, "lance": False}, 1])  # sans GitHub : en file seulement
+        self.assertEqual(appels[0][1]["Authorization"], "Bearer jwt")  # au nom du membre : la base vérifie équipe et débit
+        self.assertEqual(r[3], [200, True])
+        self.assertEqual(appels[2][0], "https://api.github.com/repos/portolea/site/actions/workflows/flotte.yml/dispatches")
+        self.assertEqual(r[4], [400, "Trois analyses par jour au plus", 1])  # refusé : le workflow n'est pas lancé
+
+
+class Agenda(unittest.TestCase):
+    """Calendrier événementiel (D039) : CSV cohérent, section « Quand venir » sur les fiches concernées, calendrier du générateur d'itinéraire."""
+    import evenements as ev
+    LISTE = ev.lire()
+    PAR_LIEU = ev.par_lieu(LISTE)
+
+    def test_csv_coherent(self):
+        cles = {x["ext_key"] for x in D["lieux"]}
+        ids = [x["id"] for x in self.LISTE]
+        self.assertEqual(len(ids), len(set(ids)))
+        for x in self.LISTE:
+            self.assertIn(x["genre"], self.ev.GENRES, x["id"])
+            self.assertTrue(x["mois"] and all(1 <= m <= 12 for m in x["mois"]), x["id"])
+            self.assertIn(x["zone"], D["par_cle"], x["id"])
+            self.assertTrue(set(x["lieux"]) <= cles, x["id"])
+            self.assertTrue(x["texte"] and x["quand"], x["id"])
+            if x["prochaine"]:
+                self.assertRegex(x["prochaine"], r"^\d{4}-\d{2}-\d{2}(/\d{4}-\d{2}-\d{2})?$", x["id"])
+
+    def test_fiche_avec_agenda(self):
+        if not self.PAR_LIEU:
+            self.skipTest("aucun événement rattaché")
+        cle, liste = max(self.PAR_LIEU.items(), key=lambda kv: len(kv[1]))
+        page = FICHIERS[D["chemins_lieux"][cle].strip("/") + "/index.html"]
+        self.assertIn('<section class="l-section" id="agenda"', page)
+        self.assertIn("Quand venir : régates, fêtes et festivals", page)
+        self.assertIn('<ul class="z-detail l-agenda">', page)
+        for ev in liste:
+            self.assertIn(composants.e(ev["nom"]), page)
+            self.assertNotIn(ev["url"], page)  # D036 : jamais de source sur la page
+        self.assertEqual(page.count("<tr><th scope=\"row\">"), len(liste))  # une bande par événement
+        dates = [ev for ev in liste if ev["prochaine"]]
+        self.assertEqual(page.count('"@type": "Event"'), len(dates))
+        # L'index de recherche porte les mois
+        index = json.loads(FICHIERS["assets/recherche.json"])
+        item = next(x for x in index if x["u"] == D["chemins_lieux"][cle])
+        self.assertEqual(item["ev"], sorted({m for ev in liste for m in ev["mois"]}))
+
+    def test_fiche_sans_agenda(self):
+        sans = next(x for x in D["lieux"] if x["type"] in ("mouillage", "port_marina") and x["lat"] is not None
+                    and x["ext_key"] not in self.PAR_LIEU)
+        page = FICHIERS[D["chemins_lieux"][sans["ext_key"]].strip("/") + "/index.html"]
+        self.assertNotIn('id="agenda"', page)
+
+    def test_calendrier_du_generateur(self):
+        agenda = json.loads(FICHIERS["assets/evenements.json"])
+        self.assertEqual(len(agenda), len(self.LISTE))
+        for x in agenda:
+            self.assertEqual(set(x) - {"u"}, {"i", "n", "g", "m", "q", "v", "la", "lo"})
+            self.assertNotIn("source", x)
+        # D060 : le panneau itinéraire a quitté l'accueil ; le calendrier se choisit sur la page du générateur
+        self.assertNotIn('id="mois"', PAGE)
+        self.assertRegex(PAGE, r'data-evenements="/assets/evenements\.json\?v=[0-9a-f]{8}"')
+        self.assertIn("window.PORTOLEA_EVENEMENTS = [", LOCAL)
+        self.assertNotIn("window.PORTOLEA_EVENEMENTS", FICHE)

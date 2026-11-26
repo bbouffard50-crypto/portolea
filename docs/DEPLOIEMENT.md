@@ -3,25 +3,54 @@
 Une seule fois, par le fondateur :
 1. Créer un compte gratuit sur https://dash.cloudflare.com/sign-up.
 2. `npx wrangler@4.20.0 login` : une page Cloudflare s'ouvre, cliquer « Allow ».
-3. `npx wrangler@4.20.0 pages project create nootic --production-branch main`
+3. `npx wrangler@4.20.0 pages project create portolea --production-branch main`
 4. Recherches sans résultat (D035) : `npx wrangler@4.20.0 kv namespace create RECHERCHES`, puis dans le tableau de bord
-   Cloudflare (Workers & Pages → nootic → Settings → Bindings) lier cet espace KV sous le nom `RECHERCHES`.
+   Cloudflare (Workers & Pages → portolea → Settings → Bindings) lier cet espace KV sous le nom `RECHERCHES`.
    Lecture : `npx wrangler@4.20.0 kv key list --namespace-id <id>` (clé « langue:texte », métadonnée `n` = nombre de recherches).
+5. Formulaire de contact (D039) : `npx wrangler@4.20.0 kv namespace create CONTACTS`, à lier de même sous le nom `CONTACTS`.
+   Lecture : `npx wrangler@4.20.0 kv key list --namespace-id <id>` (clé « date:code », métadonnées sujet et e-mail), puis
+   `npx wrangler@4.20.0 kv key get --namespace-id <id> "<clé>"` pour le message. Effacé seul au bout d'un an.
+   E-mail à chaque message (Worker `workers/courrier/`, aucun tiers) :
+   a. Tableau de bord Cloudflare → portolea.com → Email → Email Routing : activer, puis « Destination addresses » : ajouter ton
+      adresse et cliquer le lien de vérification reçu (seule une adresse vérifiée peut recevoir).
+   b. `npx wrangler@4.20.0 deploy -c workers/courrier/wrangler.toml`, puis
+      `npx wrangler@4.20.0 secret put DESTINATAIRE -c workers/courrier/wrangler.toml` (ton adresse vérifiée, hors Git).
+   c. Workers & Pages → portolea → Settings → Bindings → Service binding : nom `COURRIER`, service `portolea-courrier`, puis redéployer.
+   Essai : un message sur /fr/contact/ arrive de formulaire@portolea.com ; « Répondre » écrit au visiteur.
+6. Alertes de modération (D042) : `npx wrangler@4.20.0 kv namespace create ALERTES`, à lier sous le nom `ALERTES` (anti-rafale :
+   un e-mail par heure au plus). Variables du projet (Settings → Variables and Secrets, en *secret*) : `ALERTE_SECRET` (le même que
+   dans la table `reglages` de Supabase, `db/migrations/005_alertes.sql`), `RESEND_CLE` (https://resend.com, 3 000 e-mails par mois
+   gratuits ; sans domaine vérifié, l'expéditeur `onboarding@resend.dev` ne peut écrire qu'à l'adresse du compte Resend),
+   `ALERTE_EMAIL` (destinataire), `ALERTE_EXPEDITEUR` (facultatif, `Portolea <alertes@domaine>` une fois le domaine vérifié),
+   `NTFY_SUJET` (facultatif : nom de sujet privé et imprévisible sur https://ntfy.sh, pour une notification sur le téléphone),
+   `ALERTE_ADMIN` (facultatif : adresse de l'admin en ligne, citée dans l'e-mail).
+8. Compte entreprise (D048) : variables du projet, en *secret* : `SUPABASE_URL`, `SUPABASE_SERVICE` (clé service_role de Supabase,
+   jamais dans le dépôt ni dans `dist/`), `RESEND_CLE` (la même que pour les alertes), `VERIFICATION_EXPEDITEUR` (`Portolea <verification@domaine>`
+   une fois le domaine vérifié chez Resend). Sans elles, `/api/entreprise-verification` répond « envoi non configuré ».
+   Flotte (D055) : `GITHUB_JETON` (jeton GitHub à grain fin, seul dépôt, « Actions : Read and write »), `GITHUB_DEPOT` (`compte/depot`) :
+   `/api/flotte-analyse` lance alors aussitôt le workflow `flotte.yml`. Secrets du dépôt GitHub : `PORTOLEA_SUPABASE_URL`, `PORTOLEA_SUPABASE_SERVICE`. E-mail de fin d'analyse : secrets `RESEND_CLE` et `VERIFICATION_EXPEDITEUR`, variable `PORTOLEA_URL` ; dans `.env`, `RESEND_CLE` (ou `PORTOLEA_COURRIELS=1`) pour que le site promette cet e-mail.
+7. Avis des membres dans le score (D042) : dépôt GitHub → Settings → Secrets and variables → Actions : `PORTOLEA_SUPABASE_URL`,
+   `PORTOLEA_SUPABASE_CLE` (clé publique). L'action `.github/workflows/avis-membres.yml` exporte chaque nuit
+   `data/review/avis-membres.csv` ; `git pull` puis la mise en ligne habituelle reconstruisent le site avec les avis.
+   Traduction des avis (lot 5) : secrets `PORTOLEA_SUPABASE_SERVICE` (clé de service, elle seule écrit les traductions) et `DEEPL_CLE`
+   (https://www.deepl.com/pro-api, offre Free : 500 000 caractères par mois, carte demandée mais jamais débitée).
+   Sans cet espace, le formulaire affiche « Le message n'est pas parti ».
+5. Compte membre (D038) : projet Supabase et fournisseurs de connexion, pas à pas dans `docs/SUPABASE.md`.
 
 À chaque mise à jour :
 ```
 python3 etl/meteo.py   # prévisions du jour (D017)
 python3 etl/frequentation_ais.py --aisstream   # navires AIS du jour, 30 min d'écoute (D032, clé dans .env)
 python3 site/build.py
-npx wrangler@4.20.0 pages deploy dist --project-name nootic --branch main
+npx wrangler@4.20.0 pages deploy dist --project-name portolea --branch main
 ```
 Lancer le déploiement depuis la racine du dépôt : le dossier `functions/` (compte des recherches sans résultat) part avec `dist/`.
-Le site répond sur https://nootic.pages.dev (ou le nom proposé par Cloudflare si « nootic » est pris).
-Hors moteurs de recherche tant que `NOOTIC_URL` n'est pas réglé sur le vrai domaine (voir `_headers`).
+Le site répond sur https://portolea.pages.dev (ou le nom proposé par Cloudflare si « portolea » est pris).
+Hors moteurs de recherche tant que `PORTOLEA_URL` n'est pas réglé sur le vrai domaine (voir `_headers`).
 
 Météo marine (D017), à régler à la mise en ligne : la prévision vieillit (signalée après 18 h, cachée après 72 h).
 Fréquentation AIS (D032) : même logique, `etl/frequentation_ais.py --aisstream` une fois par jour (30 min d'écoute, clé `AISSTREAM_CLE` en secret),
-`data/frequentation/` servi à part (`NOOTIC_FREQUENTATION`) ; les relevés vieillissent (« relevé ancien » après 36 h, cachés après 7 jours).
+`data/frequentation/` servi à part (`PORTOLEA_FREQUENTATION`) ; les relevés vieillissent (« relevé ancien » après 36 h, cachés après 7 jours).
 Planifier `etl/meteo.py` toutes les 6 h (GitHub Actions, dépôt à créer) et servir `data/meteo/` à part :
 `npx wrangler@4.20.0 pages project create portolea-meteo --production-branch main` (une fois), puis après chaque `etl/meteo.py`
 `npx wrangler@4.20.0 pages deploy data/meteo --project-name portolea-meteo --branch main`. Le `_headers` écrit par le script

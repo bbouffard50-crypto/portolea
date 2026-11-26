@@ -1,0 +1,302 @@
+[
+{
+"lieu": "osm/w570985561",
+"nom": "Trinidad & Tobago Yacht Club",
+"zone": "Trinité-et-Tobago · Trinidad",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "aucun site officiel trouvé; aucune réservation en ligne; contact e-mail ou téléphone (annuaires)"
+},
+{
+"lieu": "osm/w583234855",
+"nom": "Ambergris Cay Marina",
+"zone": "Turks-et-Caïcos · Long Cay",
+"nature": "marina",
+"site": "https://www.ambergriscay.com/",
+"reservation": "",
+"via": "",
+"note": "site du resort sans page marina; concierge par e-mail ou téléphone"
+},
+{
+"lieu": "caraibes-gps/1.39/Blue Haven Marina",
+"nom": "Blue Haven Marina",
+"zone": "Turks-et-Caïcos · Providenciales",
+"nature": "marina",
+"site": "https://www.bluehavenmarina.com/",
+"reservation": "https://www.bluehavenmarina.com/contactus",
+"via": "site",
+"note": "page « Book a Slot » du site du port, formulaire avec bateau et dates"
+},
+{
+"lieu": "osm/w522138607",
+"nom": "Hawksbill Marina",
+"zone": "Turks-et-Caïcos · Providenciales",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "aucun site ni contact trouvé, seulement des annuaires"
+},
+{
+"lieu": "caraibes-gps/1.40/South Bank Marina",
+"nom": "South Bank Marina",
+"zone": "Turks-et-Caïcos · Providenciales",
+"nature": "marina",
+"site": "https://southbank.tc",
+"reservation": "https://www.southbank.tc/reserve",
+"via": "site",
+"note": "page « Reserve a slip » du site, formulaire de demande de réservation"
+},
+{
+"lieu": "caraibes-gps/1.40/South Side Marina",
+"nom": "South Side Marina",
+"zone": "Turks-et-Caïcos · Providenciales",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "site southsidemarinatci.com hors service (erreur Wix); réservation par VHF 16 ou téléphone"
+},
+{
+"lieu": "caraibes-gps/1.41/Turtle Cove Marina",
+"nom": "Turtle Cove Marina",
+"zone": "Turks-et-Caïcos · Providenciales",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "ancien site tcmarina.com à vendre; aucune réservation en ligne trouvée (téléphone)"
+},
+{
+"lieu": "caraibes-gps/1.47/Deane’s Dock",
+"nom": "Deane’s Dock",
+"zone": "Turks-et-Caïcos · Salt Cay",
+"nature": "plaisance_public",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "quai public de Salt Cay (ferry, jetée); pas de réservation en ligne"
+},
+{
+"lieu": "caraibes-gps/1.45/Cockburn Harbour",
+"nom": "Cockburn Harbour",
+"zone": "Turks-et-Caïcos · South Caicos",
+"nature": "plaisance_public",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "port de pêche (Seaview Marina), aucune réservation en ligne; appel VHF 16 conseillé"
+},
+{
+"lieu": "osm/n8420221834",
+"nom": "Centro Marítimo de Oriente",
+"zone": "Venezuela · Anzoátegui",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "aucun site ni information trouvés pour ce nom"
+},
+{
+"lieu": "caraibes-gps/4.46.1/Marina Américo Vespucio",
+"nom": "Marina Américo Vespucio",
+"zone": "Venezuela · Anzoátegui",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "ancien site marinaamericovespucio.net injoignable; aucune réservation en ligne trouvée"
+},
+{
+"lieu": "osm/w314937169",
+"nom": "Marina Hotel VENETUR Maremares",
+"zone": "Venezuela · Anzoátegui",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "marina de l'hôtel Venetur Maremares; site Venetur injoignable, pas de réservation en ligne"
+},
+{
+"lieu": "osm/w314665160",
+"nom": "Marina Residencias Isla Paraiso",
+"zone": "Venezuela · Anzoátegui",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "complexe résidentiel privé à Lechería; aucun site ni réservation trouvés"
+},
+{
+"lieu": "osm/w314937569",
+"nom": "Marina Venetur Puerto La Cruz",
+"zone": "Venezuela · Anzoátegui",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "marina Venetur; site Venetur (venetur.gob.ve) injoignable; aucune réservation en ligne trouvée"
+},
+{
+"lieu": "osm/w314353852",
+"nom": "Marina del Venetur",
+"zone": "Venezuela · Coche",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "marina Venetur; site Venetur (venetur.gob.ve) injoignable; aucune réservation en ligne trouvée"
+},
+{
+"lieu": "osm/n5577062183",
+"nom": "Lonjamar Pesquera",
+"zone": "Venezuela · Isla Margarita",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "quai de pêche (lonja pesquera) de Juan Griego; aucun site, pas de réservation"
+},
+{
+"lieu": "osm/w314352116",
+"nom": "Marina de Cumaná",
+"zone": "Venezuela · Sucre",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "marina vénézuélienne non documentée; aucun site ni réservation en ligne trouvés"
+},
+{
+"lieu": "osm/n11528559695",
+"nom": "Puerto de Punta Arenas",
+"zone": "Venezuela · Sucre",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "aucune information ni site trouvés (nature du port non établie)"
+},
+{
+"lieu": "osm/w323507973",
+"nom": "Bahia Honda Marina",
+"zone": "États-Unis · Bahia Honda Key",
+"nature": "marina",
+"site": "https://www.floridastateparks.org/parks-and-trails/bahia-honda-state-park",
+"reservation": "",
+"via": "",
+"note": "page du parc bloquée aux robots (403); réservation de place non vérifiée"
+},
+{
+"lieu": "osm/n5104474553",
+"nom": "Cudjoe Gardens Marina And Dive Center",
+"zone": "États-Unis · Bahia Honda Key",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "fiche Dockwa existante mais réservations inactives (non vérifiée, 403); site injoignable"
+},
+{
+"lieu": "osm/n5489297548",
+"nom": "Newfound Harbor",
+"zone": "États-Unis · Bahia Honda Key",
+"nature": "plaisance_public",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "baie ou mouillage public, pas d'exploitant identifié; aucun site ni réservation"
+},
+{
+"lieu": "osm/w493483962",
+"nom": "Old Wooden Bridge Guest Cottages & Marina LLC",
+"zone": "États-Unis · Bahia Honda Key",
+"nature": "marina",
+"site": "https://oldwoodenbridge.com/",
+"reservation": "",
+"via": "",
+"note": "site d'hébergement (cottages, cabines flottantes); places à quai sur demande par téléphone ou e-mail"
+},
+{
+"lieu": "osm/w494903704",
+"nom": "Sunshine Key Marina",
+"zone": "États-Unis · Bahia Honda Key",
+"nature": "marina",
+"site": "http://www.rvonthego.com/florida/sunshine-key-rv-resort-marina/",
+"reservation": "",
+"via": "",
+"note": "site de l'exploitant sans réservation en ligne; place à quai par téléphone"
+},
+{
+"lieu": "caraibes-gps/1.05/Boca Chita Harbor",
+"nom": "Boca Chita Harbor",
+"zone": "États-Unis · Boca Chita Key",
+"nature": "plaisance_public",
+"site": "https://www.nps.gov/bisc/",
+"reservation": "",
+"via": "",
+"note": "premier arrivé, premier servi : réservations non acceptées (parc national Biscayne)"
+},
+{
+"lieu": "caraibes-gps/1.05/Elliott Key Harbor",
+"nom": "Elliott Key Harbor",
+"zone": "États-Unis · Elliott Key",
+"nature": "plaisance_public",
+"site": "https://www.nps.gov/bisc/",
+"reservation": "",
+"via": "",
+"note": "premier arrivé, premier servi : réservations non acceptées (parc national Biscayne)"
+},
+{
+"lieu": "osm/w362883494",
+"nom": "Key Largo Anglers Club",
+"zone": "États-Unis · Elliott Key",
+"nature": "marina",
+"site": "https://klac.org/",
+"reservation": "",
+"via": "",
+"note": "site sans page marina ni réservation; membres et tournois de pêche"
+},
+{
+"lieu": "osm/w362793636",
+"nom": "Ocean Reef Club Marina",
+"zone": "États-Unis · Elliott Key",
+"nature": "marina",
+"site": "https://www.oceanreef.com/",
+"reservation": "",
+"via": "",
+"note": "marina privée du club; dockmaster par téléphone, pas de formulaire de réservation"
+},
+{
+"lieu": "caraibes-gps/1.05/Black Point Marina",
+"nom": "Black Point Marina",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "",
+"reservation": "",
+"via": "",
+"note": "site officiel non vérifié (page du comté bloquée aux robots, 403)"
+},
+{
+"lieu": "osm/w549421670",
+"nom": "Cocoplum Yacht Club",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "https://www.cocoplumyachtclub.com/",
+"reservation": "",
+"via": "",
+"note": "marina privée de club; seules des places à louer ou vendre, rien pour passagers"
+},
+{
+"lieu": "osm/w435844296",
+"nom": "Coral Reef Yacht Club",
+"zone": "États-Unis · Floride",
+"nature": "marina",
+"site": "https://www.coralreefyachtclub.org/",
+"reservation": "",
+"via": "",
+"note": "club privé; dockage visiteur sur réservation, formulaire à renvoyer par e-mail · formulaire à renvoyer par e-mail, club privé : non retenu (https://www.coralreefyachtclub.org/About/Visitors)"
+}
+]

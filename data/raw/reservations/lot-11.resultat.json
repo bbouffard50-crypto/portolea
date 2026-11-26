@@ -1,0 +1,302 @@
+[
+  {
+    "lieu": "osm/n3060499556",
+    "nom": "Sea Dog Charters Marina",
+    "zone": "États-Unis · Marathon",
+    "nature": "marina",
+    "site": "https://seadogcharters.net",
+    "reservation": "",
+    "via": "",
+    "note": "charter de pêche à Marathon, site en 403 (illisible), aucune réservation de quai trouvée"
+  },
+  {
+    "lieu": "caraibes-gps/1.05.1/Miami Beach Marina",
+    "nom": "Miami Beach Marina",
+    "zone": "États-Unis · Miami Beach",
+    "nature": "marina",
+    "site": "https://miamibeachmarina.com/",
+    "reservation": "https://miamibeachmarina.com/slips/",
+    "via": "site",
+    "note": "page Slips avec réservation en ligne (Molo) et formulaire de demande de place"
+  },
+  {
+    "lieu": "osm/w76692192",
+    "nom": "Sunset Harbour Yacht Club",
+    "zone": "États-Unis · Miami Beach",
+    "nature": "marina",
+    "site": "https://sunsetharbouryc.com/",
+    "reservation": "",
+    "via": "",
+    "note": "aucune réservation sur le site du club, fiches Dockwa et Snag-A-Slip non vérifiables (Cloudflare)"
+  },
+  {
+    "lieu": "caraibes-gps/1.05/Marine Stadium Marina",
+    "nom": "Marine Stadium Marina",
+    "zone": "États-Unis · Virginia Key",
+    "nature": "marina",
+    "site": "https://www.miami.gov/Parks-Public-Places/Marinas",
+    "reservation": "",
+    "via": "",
+    "note": "stockage à sec sur liste d'attente, pas de quai de passage réservable"
+  },
+  {
+    "lieu": "osm/n8913511624",
+    "nom": "Bahia Mar Resort and Yachting Center",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://bahiamaryachtingcenter.com/",
+    "reservation": "https://bahiamaryachtingcenter.com/dockage-and-slips/",
+    "via": "site",
+    "note": "page Dockage and Slips avec réservation Molo, formulaire de demande et lien Dockwa"
+  },
+  {
+    "lieu": "osm/w958982447",
+    "nom": "Bill Bird Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.miamidade.gov/global/recreation/park/haulover-park.page",
+    "reservation": "",
+    "via": "",
+    "note": "marina du comté, places de passage réservées par téléphone seulement (pas de formulaire)"
+  },
+  {
+    "lieu": "osm/w1067766711",
+    "nom": "Boynton Harbor Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://boynton-beach.org/255/Marina-Waterfront",
+    "reservation": "",
+    "via": "",
+    "note": "marina municipale, réservation par téléphone, catchboynton.com hors service, fiche Dockwa non vérifiable"
+  },
+  {
+    "lieu": "osm/w436265225",
+    "nom": "Delray Harbor Club Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://dhcmarina.com/",
+    "reservation": "",
+    "via": "",
+    "note": "site avec simple formulaire de contact, tarifs et disponibilités par téléphone"
+  },
+  {
+    "lieu": "osm/w961585508",
+    "nom": "Grandview Palace Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.grandviewpalaceyachtclub.com/",
+    "reservation": "",
+    "via": "",
+    "note": "club de membres, places sur demande via formulaire de contact général ou téléphone"
+  },
+  {
+    "lieu": "osm/w273006984",
+    "nom": "Hilton Fort Lauderdale Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://17thstreetyachtbasin.com/",
+    "reservation": "https://17thstreetyachtbasin.com/dockwa-reservation/",
+    "via": "site",
+    "note": "17th Street Yacht Basin, page de réservation via Dockwa, lien Molo sur le site"
+  },
+  {
+    "lieu": "osm/n3292400817",
+    "nom": "Hollywood City Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.hollywoodfl.org/Facilities/Facility/Details/HollywoodMarina-110",
+    "reservation": "",
+    "via": "",
+    "note": "marina municipale, contact par téléphone ou e-mail, pas de formulaire de réservation"
+  },
+  {
+    "lieu": "caraibes-gps/1.02/Island Gardens Deep Harbour",
+    "nom": "Island Gardens Deep Harbour",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.igymarinas.com/marinas/yacht-haven-grande-miami-island-gardens-marina/",
+    "reservation": "https://www.igymarinas.com/reserve-a-slip/?marina_id=1101",
+    "via": "site",
+    "note": "devenu Yacht Haven Grande Miami (IGY), formulaire Reserve a Berth pour grands yachts"
+  },
+  {
+    "lieu": "osm/w382958804",
+    "nom": "Lighthouse Point Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.port32marinas.com/p32marinas/lighthouse-point",
+    "reservation": "https://www.port32marinas.com/p32marinas/lighthouse-point",
+    "via": "site",
+    "note": "Port 32 Lighthouse Point, la page renvoie à Dockwa (transient reservation), lhpmarina.com bloqué"
+  },
+  {
+    "lieu": "osm/n2712743730",
+    "nom": "Loggerhead Marina Aventura",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://loggerheadmarinas.com/marina/aventura-marina",
+    "reservation": "",
+    "via": "",
+    "note": "Loggerhead Aventura Marina, seulement un formulaire Request Info, pas de réservation en ligne"
+  },
+  {
+    "lieu": "osm/w290639907",
+    "nom": "Marina Palms Yacht Club & Residences",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "domaine marinapalms.com mort, fiche Dockwa signalée mais non vérifiable (Cloudflare)"
+  },
+  {
+    "lieu": "osm/w489494924",
+    "nom": "NSU Vessel Basin",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "bassin universitaire de navires de recherche (NSU), pas de plaisance de passage, non vérifié"
+  },
+  {
+    "lieu": "osm/n367818647",
+    "nom": "Palm Bay Club",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé, quota de recherche web épuisé avant vérification"
+  },
+  {
+    "lieu": "osm/w118031229",
+    "nom": "Pelican Harbor Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.miamidade.gov/global/recreation/park/pelican-harbor-marina.page",
+    "reservation": "",
+    "via": "",
+    "note": "marina du comté, places de passage par téléphone seulement, pas de formulaire"
+  },
+  {
+    "lieu": "osm/w88096686",
+    "nom": "Pier 66 Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.piersixtysixmarina.com/",
+    "reservation": "https://www.piersixtysixmarina.com/",
+    "via": "site",
+    "note": "formulaire Slip Rental Reservations sur la page d'accueil (bouton Request a slip)"
+  },
+  {
+    "lieu": "osm/n8914015433",
+    "nom": "Port Royale Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé, portroyalemarina.com désigne un port de Géorgie (lac Lanier)"
+  },
+  {
+    "lieu": "osm/n3058029130",
+    "nom": "Port of Miami Cruise Terminals",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.miamidade.gov/portmiami/home.page",
+    "reservation": "",
+    "via": "",
+    "note": "port de croisière (PortMiami), pas de plaisance de passage"
+  },
+  {
+    "lieu": "osm/w382946788",
+    "nom": "Sands Harbor Resort & Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.sandsharbor.com/",
+    "reservation": "https://www.sandsharbor.com/pompano-beach-marina-hotel",
+    "via": "site",
+    "note": "page The Marina avec formulaire Reserve Your Slip (dates, dimensions du bateau)"
+  },
+  {
+    "lieu": "osm/w263075237",
+    "nom": "Sea Isle Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "domaine donné redirigé vers un site étranger sans rapport, aucun autre site trouvé"
+  },
+  {
+    "lieu": "osm/w1103929865",
+    "nom": "Seahaven Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://seahavenmarina.com/",
+    "reservation": "https://seahavenmarina.com/boats/",
+    "via": "site",
+    "note": "page Boats avec réservation en ligne (Molo) et formulaire de demande de place"
+  },
+  {
+    "lieu": "osm/w963636207",
+    "nom": "Sunrise Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "https://www.sunrisemarina.com",
+    "reservation": "",
+    "via": "",
+    "note": "Port Canaveral, stockage à sec et pêche, pas de réservation de quai en ligne"
+  },
+  {
+    "lieu": "osm/n2841958136",
+    "nom": "Suntex Marina at Hollywood",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "page Suntex en 404 et absente du répertoire, aucun site trouvé (piste Loggerhead Hollywood)"
+  },
+  {
+    "lieu": "osm/n4595645711",
+    "nom": "Watson Island Marina",
+    "zone": "États-Unis · Watson Island",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé, peut-être doublon d'Island Gardens (non vérifié)"
+  },
+  {
+    "lieu": "caraibes-gps/2.12/Cayman Brac Port of Entry",
+    "nom": "Cayman Brac Port of Entry",
+    "zone": "Îles Caïmans · Cayman Brac",
+    "nature": "plaisance_public",
+    "site": "https://www.caymanport.com/port-information/",
+    "reservation": "",
+    "via": "",
+    "note": "quai de commerce (Port Authority), yachts de passage sans frais ni réservation"
+  },
+  {
+    "lieu": "caraibes-gps/2.11/Camana Bay",
+    "nom": "Camana Bay",
+    "zone": "Îles Caïmans · Grand Cayman",
+    "nature": "plaisance_public",
+    "site": "https://www.camanabay.com/things-to-do-grand-cayman/the-harbour-watersports/",
+    "reservation": "",
+    "via": "",
+    "note": "ponton public gratuit sans réservation (premier arrivé), places longue durée sur demande"
+  },
+  {
+    "lieu": "osm/n3766966878",
+    "nom": "Captain Marvin's",
+    "zone": "Îles Caïmans · Grand Cayman",
+    "nature": "marina",
+    "site": "https://captainmarvins.com/",
+    "reservation": "",
+    "via": "",
+    "note": "opérateur d'excursions (Stingray City), réservation Peek pour sorties, pas de places à quai"
+  }
+]

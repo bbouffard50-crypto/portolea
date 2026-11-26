@@ -1,4 +1,4 @@
-/* Nootic — commun à toutes les pages : message bref, aperçu, copier, partager. Sans dépendance. */
+/* Portolea — commun à toutes les pages : message bref, aperçu, copier, partager. Sans dépendance. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
@@ -46,5 +46,17 @@
     }
   });
 
-  window.nootic = { apercu: apercu, dire: dire, aller: aller };
+  // Membre connecté (D038, compte.js garde la session) : l'en-tête mène à l'espace plutôt qu'à la connexion. Le lien « Mon
+  // espace » est dans la page (caché), donc traduit avec elle (D043).
+  var entete = page.querySelector('.s-entete__actions');
+  var connecte = false;
+  try { connecte = !!localStorage.getItem('portolea.session'); } catch (e) { /* stockage refusé */ }
+  if (entete && connecte) {
+    var connexion = entete.querySelector('a[href$="/compte/connexion/"]'), inscription = entete.querySelector('a[href$="/compte/inscription/"]');
+    var espace = entete.querySelector('a[data-membre]');
+    if (connexion && espace) { connexion.remove(); espace.hidden = false; }
+    if (inscription) inscription.remove();
+  }
+
+  window.portolea = { apercu: apercu, dire: dire, aller: aller };
 })();

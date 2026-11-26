@@ -191,7 +191,12 @@ def panneau_entreprise():
         "</div>",
         champ("m-accueil", "Mot d’accueil", '<textarea class="n-champ__saisie k-zone" id="m-accueil" name="texte_accueil" maxlength="300" rows="3"></textarea>',
               "300 caractères au plus, en tête des itinéraires envoyés."),
-        '<fieldset class="k-groupe"><legend class="t-h3">Couleurs et logo</legend>', '<div class="k-couleurs">',
+        '<fieldset class="k-groupe"><legend class="t-h3">Couleurs et logo</legend>',
+        '<p class="n-alerte" data-marque-proposee hidden>Logo et couleurs repris de votre site web. Vérifiez l’aperçu, puis '
+        '« Enregistrer la marque ».</p>',
+        '<div class="k-actions" data-marque-proposee hidden><button class="n-btn n-btn--discret" type="button" data-ignorer-marque>'
+        'Garder mes réglages</button></div>',
+        '<div class="k-couleurs">',
         '<label class="k-couleur"><input type="color" name="couleur_principale" value="#0b4f6c"> <span>Couleur principale</span></label>',
         '<label class="k-couleur"><input type="color" name="couleur_accent" value="#c2410c"> <span>Couleur d’accent</span></label>', "</div>",
         '<p class="t-petit k-legal" data-contraste>Les couleurs trop claires sont assombries pour que les textes restent lisibles.</p>',
@@ -233,13 +238,6 @@ def panneau_entreprise():
         '<button class="n-btn n-btn--danger" type="button" data-supprimer-entreprise disabled>Supprimer l’entreprise</button></div>'])
     types = "".join(f'<option value="{v}">{e(n)}</option>' for v, n in (("cata", "Catamaran"), ("mono", "Voilier monocoque"),
                     ("moteur_lent", "Moteur, trawler"), ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide")))
-    trouve = "".join([  # D055 : logo et couleurs relevés sur le site, repris ou ignorés par le propriétaire
-        '<section class="k-groupe" data-trouve hidden><h2 class="t-h3">Trouvé sur votre site</h2>',
-        '<p>Votre logo et vos couleurs, relevés sur votre site web. Reprenez-les d’un clic, ou gardez les vôtres ci-dessous.</p>',
-        '<div class="k-marque-apercu" data-trouve-apercu><img alt="" data-trouve-logo hidden><strong data-trouve-nom></strong>'
-        '<span class="n-badge" data-trouve-accent hidden>couleur d’accent</span></div>',
-        '<div class="k-actions">' + bouton("data-reprendre-marque", "Utiliser ce logo et ces couleurs", "primaire")
-        + bouton("data-ignorer-marque", "Ignorer", "discret") + "</div></section>"])
     bases = "".join([  # D055 : ports où le loueur est basé, proposés par l'analyse du site
         '<section class="k-groupe" data-bases hidden><h2 class="t-h3">Mes bases</h2>',
         '<p>Les ports où vos clients embarquent, reconnus sur votre site parmi les ports de Portolea.</p>',
@@ -287,7 +285,7 @@ def panneau_entreprise():
         '<div class="k-ent" data-ent="membre" hidden>',
         '<p class="t-lead"><strong data-ent-nom></strong> <span class="n-badge" data-ent-role></span> '
         '<span class="n-badge n-badge--succes" data-ent-verifiee hidden>' + icones.svg("badge-check") + "Marque vérifiée</span></p>",
-        verification, '<div data-proprio hidden>', trouve, marque, "</div>", flotte, bases,
+        verification, '<div data-proprio hidden>', marque, "</div>", flotte, bases,
         '<p class="t-petit k-legal" data-membre-seul hidden>Seul un propriétaire modifie la marque et invite.</p>',
         equipe, "</div>"])
 

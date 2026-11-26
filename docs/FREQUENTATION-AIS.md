@@ -21,7 +21,7 @@ pas un suivi en temps réel. Gratuit, open source, sans API commerciale.
    ne le dessine pas, la ligne dit « secteur approximatif ». Une zone n'est couverte que si un navire a été reçu à moins de 30 km
    (`PORTEE`) ; sinon pas de relevé, plutôt qu'un faux « 0 navire » là où aucun récepteur ne porte. Un flux muet n'écrit rien.
 3. **Publication** : `data/frequentation/<chemin de la fiche>.json` (hors Git), copié par `site/build.py` sous `/frequentation/`
-   (ou servi ailleurs : `NOOTIC_FREQUENTATION`), comme la météo. Aucune base, aucune API : des fichiers statiques.
+   (ou servi ailleurs : `PORTOLEA_FREQUENTATION`), comme la météo. Aucune base, aucune API : des fichiers statiques.
 4. **Affichage** (`site/assets/frequentation.js`) : une ligne sous la carte de la fiche et des points sur la carte interactive.
 
 Planification : une tâche par jour (cron, GitHub Actions) qui collecte 30 min à une heure fixe (par exemple 10 h locales,

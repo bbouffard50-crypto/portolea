@@ -1,58 +1,59 @@
 {
- "empreinte": "f9c1e76ad2e8291d6a54ee7004ab3b180fc2bafd",
+ "empreinte": "81ec91c94dcb395bf1ee130e9df161d5fd5cbe7f",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Sabana-Camagüey",
   "niveau": "archipel",
   "pays": "Cuba",
   "dans": "Cuba",
   "escales": [
+   "Marinas & Náutica Marlin Isabela (port ou marina)",
    "Marina Gaviota Bautista (port ou marina)",
    "Marina Marlin Cayo Guillermo (port ou marina)",
    "Marina Las Brujas (port ou marina)",
-   "Marinas & Náutica Marlin Isabela (port ou marina)"
+   "Archipiélago Sabana-Camagüey (point d’intérêt)",
+   "Cayo Coco (point d’intérêt)",
+   "Cayo Guillermo (point d’intérêt)",
+   "Cayo Santa María (point d’intérêt)"
   ],
-  "guide": []
+  "guide": [
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Poste, fond et restrictions : Récifs, barrages de sable et herbiers ; seules les zones expressément approuvées sont à retenir. Cayo Guillermo : état des guichets et informations contradictoires sur entrée/sortie ; ne pas en faire un premier port sans accord.",
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Eau, carburant, chantier, courses et visite : Services surtout hôteliers et routiers ; plein, accastillage et sortie d’eau non vérifiés pour les cayos. Plages par la terre plutôt qu’approche de nuit sur le récif."
+  ]
  },
  "reponse": {
-  "nom_article": "Sabana-Camagüey",
+  "nom_article": "l'archipel Sabana-Camagüey",
   "description": [
-   "L'archipel de Sabana-Camagüey borde la côte atlantique nord-centrale de Cuba, de la presqu'île d'Hicacos jusqu'à la baie de Nuevitas, sur environ 465 km. Il compte près de 2 500 cayos et îlots, entourés de mangroves, de forêts côtières et de récifs coralliens. C'est une zone de pêche importante et un refuge pour la faune, notamment les flamants roses de Cayo Coco. Plusieurs aires protégées y sont établies, dont la réserve de biosphère de la baie de Buena Vista.",
-   "Pour un voilier, l'archipel se découvre surtout par ses marinas. Celle de Cayo Guillermo, dans les Jardines del Rey, est la plus grande de la zone, selon les informations trouvées. Marina Gaviota Las Brujas, sur le cayo du même nom, propose excursions, pêche et plongée. À Isabela de Sagua, une marina Marlin est signalée. La marina Gaviota Bautista n'a pu être localisée. L'entrée et la sortie se font dans un port désigné : confirmez l'ouverture auprès de la marina avant de partir."
+   "L'archipel Sabana-Camagüey borde la côte nord de Cuba sur environ 465 km, de la pointe de Hicacos à la baie de Nuevitas. Il compte plus de deux mille cayos, îlots et récifs, séparés de la grande île par de vastes lagunes peu profondes. Cayo Coco, Cayo Guillermo et Cayo Santa María en sont les plus connus : plages blanches, mangroves, flamants et riche vie marine.",
+   "L'archipel attire les voyageurs pour ses fonds clairs, sa plongée et ses oiseaux, loin de l'agitation des villes.",
+   "Pour un voilier, la navigation est délicate : récifs, barrages de sable et herbiers obligent à rester dans les zones expressément autorisées. Les marinas sont rares et rattachées aux complexes hôteliers : Marlin Isabela, Gaviota Bautista, Marlin Cayo Guillermo et Las Brujas, sur Cayo Santa María. Ne comptez pas sur ces cayos pour vous ravitailler en carburant ou en matériel."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Il faut entrer par un port désigné, muni d'une marina. Les formalités (santé, immigration, douane, agriculture, garde-côtes) se font à l'arrivée. Certaines marinas Gaviota ont la douane sur place. Confirmez l'ouverture avant de partir : une panne peut fermer une marina."
+    "Entrée dans le pays",
+    "Ne faites pas de Cayo Guillermo votre premier port sans accord préalable : les informations sur l'entrée et la sortie y sont contradictoires. Contactez la marina et les garde-frontières avant de partir."
    ],
    [
-    "Cayo Guillermo et Las Brujas",
-    "Un témoignage de 2024 donne Cayo Guillermo ouvert à l'entrée, mais fermé la nuit ; à confirmer. Sa marina est plus grande que celle de Cayo Coco. À Las Brujas, la marina Gaviota propose excursions, pêche, plongée et un snack-bar."
+    "Mouillages et marinas",
+    "Quatre marinas : Marlin Isabela, Gaviota Bautista, Marlin Cayo Guillermo et Las Brujas. Ailleurs, ne mouillez que dans les zones approuvées : récifs, barrages de sable et herbiers sont nombreux."
    ],
    [
-    "Isabela de Sagua et mouillages",
-    "La marina Marlin d'Isabela de Sagua est signalée, sans détails sur ses services : demandez-les directement. Les mouillages sur les cayos inhabités sont généralement tolérés, mais l'annexe ne doit pas accoster hors marina, selon un témoignage à confirmer."
+    "Approche",
+    "Pour voir les plages, passez par la terre plutôt que d'approcher de nuit sur le récif."
    ]
   ],
-  "histoire": [
-   [
-    "1988-1989",
-    "Des relevés visuels des récifs coralliens de l'archipel signalent une forte baisse des poissons."
-   ],
-   [
-    "2000",
-    "Un second relevé des récifs confirme la baisse de la densité et de la biomasse des poissons."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Sabana-Camag%C3%BCey_Archipelago",
-   "https://www.ecured.cu/Marina_Gaviota_Las_Brujas",
-   "https://www.cuba.travel/en/wheretogo/villaclara/whattodo/nautical"
+   "https://www.wikipedia.org/wiki/Sabana-Camaguey_Archipelago",
+   "https://www.ecured.cu/Jardines_del_Rey",
+   "https://noonsite.com/place/cuba/formalities",
+   "https://explore.predictwind.com/es/marinas/cuba/villa-clara-province/marina-gaviota-cayo-santa-mara"
   ],
-  "remarque": "Recherches limitées (2 pages lues en entier ou partiellement, plusieurs extraits de recherche). Non vérifié : la marina Gaviota Bautista n'a pas été trouvée ; les informations sur Cayo Guillermo et Isabela de Sagua reposent sur des fiches courtes ou des témoignages anciens ; la page de formalités consultée a renvoyé une erreur 403, donc les règles d'entrée sont à confirmer auprès des autorités portuaires. Aucun champ événement : aucune fête ou régate annuelle sûre n'a été trouvée. Les chiffres (465 km, près de 2 500 cayos) viennent de la fiche encyclopédique et sont annoncés sans garantie.",
-  "_tours": 7,
-  "_cout_usd": 0.04579883999999999
- }
+  "_tours": 2,
+  "_cout_usd": 0.018385200000000004,
+  "_faux": []
+ },
+ "verifie": true
 }

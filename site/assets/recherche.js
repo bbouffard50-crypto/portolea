@@ -1,16 +1,16 @@
-/* Nootic — recherche, commune à toutes les pages : index (chargé à la première saisie), suggestions, page de résultats.
+/* Portolea — recherche, commune à toutes les pages : index (chargé à la première saisie), suggestions, page de résultats.
    Noms des îles dans toutes les langues (clé « a » de l'index), synonymes, fautes de frappe, usages et services des fiches,
    coordonnées, lieux autour de soi, recherches récentes, recherches sans résultat comptées (D035).
    L'accueil s'en sert (accueil.js) ; ailleurs, le champ de l'en-tête (D031) ; /fr/recherche/ affiche les résultats. site.js d'abord. */
 (function () {
   'use strict';
   var page = document.querySelector('.s-page');
-  if (!page || !window.nootic) return;
+  if (!page || !window.portolea) return;
 
   var SVG = 'http://www.w3.org/2000/svg';
-  var apercu = window.nootic.apercu;
-  var dire = window.nootic.dire;
-  var aller = window.nootic.aller;
+  var apercu = window.portolea.apercu;
+  var dire = window.portolea.dire;
+  var aller = window.portolea.aller;
   var LANGUE = (document.documentElement.lang || 'fr').slice(0, 2);
   // Textes de l'interface par langue : le site est en français pour l'instant, les autres langues s'ajoutent ici.
   var TEXTES = {
@@ -21,7 +21,8 @@
       milles: '{n} M', position: 'Position indisponible : autorisez la localisation ou saisissez des coordonnées.',
       introuvable: 'Aucune fiche pour « {q} » : essayez un autre nom.',
       apercu: '« {q} » trouvé : la page s’ouvre sur le site complet, cet aperçu ne contient que l’accueil.',
-      resultats: ['Aucun résultat', '1 résultat', '{n} résultats'], pour: '{compte} pour « {q} »', note: 'Nootik score'
+      resultats: ['Aucun résultat', '1 résultat', '{n} résultats'], pour: '{compte} pour « {q} »', note: 'Portolea score',
+      top: 'Top mouillage', tops: 'Les mouillages les mieux notés'
     }
   };
   var T = TEXTES[LANGUE] || TEXTES.fr;
@@ -84,6 +85,10 @@
     snorkeling: 'snorkeling snorkel plongee plonger palmes masque tuba diving dive',
     technique: 'technique avitaillement reparation entretien technical provisioning repair',
     sauvage: 'sauvage calme isole tranquille wild quiet secluded remote',
+    escale: 'escale etape stopover marina',
+    base: 'base depart embarquement charter location departure',
+    budget: 'budget economique cheap',
+    cyclonique: 'cyclone cyclonique hivernage hurricane',
     essence: 'essence carburant petrol gasoline fuel',
     gazole: 'gazole gasoil diesel carburant fuel',
     eau: 'eau water',
@@ -114,7 +119,7 @@
   function charger() {
     if (index) return Promise.resolve(index);
     if (!attente) {
-      attente = (window.NOOTIC_INDEX ? Promise.resolve(window.NOOTIC_INDEX)
+      attente = (window.PORTOLEA_INDEX ? Promise.resolve(window.PORTOLEA_INDEX)
         : fetch(page.getAttribute('data-index')).then(function (r) { return r.json(); }))
         .then(function (lieux) {
           // Les autres noms d'une zone valent aussi pour ce qu'elle contient : « anchorage grenada » trouve les mouillages de Grenade.
@@ -310,7 +315,7 @@
   }
 
   // ---------- Recherches récentes : adresses des dernières pages ouvertes, dans ce navigateur seulement ----------
-  var RECENTES = 'nootic.recherches';
+  var RECENTES = 'portolea.recherches';
   function lire() {
     try { return JSON.parse(localStorage.getItem(RECENTES)) || []; } catch (e) { return []; }
   }
@@ -520,13 +525,17 @@
     var type = '', position = null, minuterie = null, attenteVide = null;
     champ.value = new URLSearchParams(location.search).get('q') || '';
 
-    function garder(x) { return aUneFiche(x) && (!type || x.t === type || (type === 'port' && x.t === 'chantier')); }
+    function garder(x) {
+      if (type === 'top') return aUneFiche(x) && !!x.tp; // D045 : les mouillages qui portent le badge
+      return aUneFiche(x) && (!type || x.t === type || (type === 'port' && x.t === 'chantier'));
+    }
     function ligne(l, saisi) {
       var x = l.x, li = creer('li', 'r-ligne'), texte = creer('div'), lien = creer('a', 'r-ligne__nom');
       lien.href = x.u;
       lien.addEventListener('click', function () { retenir(x); });
       texte.appendChild(nommer(lien, x, saisi));
       texte.appendChild(creer('p', 'r-ligne__zone', l.detail || x.s));
+      if (x.tp) texte.appendChild(creer('span', 'n-badge n-badge--top r-ligne__top', T.top));
       li.appendChild(signe(x));
       li.appendChild(texte);
       if (x.q) {
@@ -543,12 +552,13 @@
         var saisi = champ.value.trim(), pos = position || coordonnees(saisi), lignes;
         if (pos) lignes = proches(pos, garder, 30, type === 'zone');
         else if (saisi.length >= 2) lignes = chercher(saisi, garder, 60).map(function (x) { return { x: x }; });
+        else if (type === 'top') lignes = index.filter(garder).sort(function (a, b) { return b.q - a.q; }).map(function (x) { return { x: x }; });
         else lignes = phares(garder).map(function (x) { return { x: x }; });
         liste.textContent = '';
         lignes.forEach(function (l) { liste.appendChild(ligne(l, pos ? '' : saisi)); });
         var n = dit(T.resultats[Math.min(lignes.length, 2)], { n: nombre(lignes.length, 0) });
         compte.textContent = position ? T.autourDetail : pos ? dit(T.pres, { q: saisi })
-          : saisi.length >= 2 ? dit(T.pour, { compte: n, q: saisi }) : T.phares;
+          : saisi.length >= 2 ? dit(T.pour, { compte: n, q: saisi }) : type === 'top' ? T.tops : T.phares;
         if (!lignes.length && !pos) attenteVide = setTimeout(function () { signaler(saisi); }, 2000); // saisie finie
         try { history.replaceState(null, '', saisi ? '?q=' + encodeURIComponent(saisi) : location.pathname); } catch (e) { /* aperçu */ }
       });
@@ -578,6 +588,6 @@
   var pageResultats = page.querySelector('[data-resultats]');
   if (pageResultats) resultats(pageResultats);
 
-  window.nootic.recherche = { charger: charger, chercher: chercher, suggestions: suggestions, ouvrir: ouvrir, relier: relier,
+  window.portolea.recherche = { charger: charger, chercher: chercher, suggestions: suggestions, ouvrir: ouvrir, relier: relier,
                               norme: norme, coordonnees: coordonnees, proches: proches };
 })();

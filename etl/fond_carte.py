@@ -25,7 +25,7 @@ RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / "site/assets/carte"
 REPARTITION = RACINE / "site/contenu/fonds.json"  # {lieu : archive} des escales découpées par groupe
 SOURCE = "https://build.protomaps.com/{date}.pmtiles"
-USER_AGENT = "nootic-etl/0.1"
+USER_AGENT = "portolea-etl/0.1"
 # Emprise (ouest, sud, est, nord) et zooms. Carriacou : de Large Island à Union Island, Petite Martinique et PSV inclus.
 ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 15)},
          # Carte de l'accueil, de Miami au Venezuela : zoom 7 au plus (2,6 Mo ; le zoom 8 en ajoute 3,2).

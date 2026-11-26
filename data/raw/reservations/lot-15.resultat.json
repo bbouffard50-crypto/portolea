@@ -1,0 +1,142 @@
+[
+ {
+  "lieu": "caraibes-gps/3.10/Port de Plaisance",
+  "nom": "Port de Plaisance",
+  "zone": "Sint Maarten · Sint Maarten",
+  "nature": "marina",
+  "site": "https://www.portdeplaisancemarina.com/",
+  "reservation": "https://www.portdeplaisancemarina.com/reservation/",
+  "via": "site",
+  "note": "page non ouverte (403), adresse vue en recherche ; demande de dockage en ligne"
+ },
+ {
+  "lieu": "osm/r9565481",
+  "nom": "Portofino Marina",
+  "zone": "Sint Maarten · Sint Maarten",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site propre trouvé ; petite marina de la lagune, pas de réservation en ligne"
+ },
+ {
+  "lieu": "caraibes-gps/4.26/Coral Cove Marina",
+  "nom": "Coral Cove Marina",
+  "zone": "Trinité-et-Tobago · Trinidad",
+  "nature": "marina",
+  "site": "https://coralcovemarinatt.com/",
+  "reservation": "",
+  "via": "",
+  "note": "site officiel (403 aux robots) ; aucun formulaire de place vu, contact e-mail ou téléphone"
+ },
+ {
+  "lieu": "osm/w323507973",
+  "nom": "Bahia Honda Marina",
+  "zone": "États-Unis · Bahia Honda Key",
+  "nature": "marina",
+  "site": "https://www.floridastateparks.org/parks-and-trails/bahia-honda-state-park",
+  "reservation": "",
+  "via": "",
+  "note": "réservation par téléphone ou VHF seulement (page concessionnaire bahiahondapark.com) ; pas de formulaire en ligne"
+ },
+ {
+  "lieu": "osm/n5104474553",
+  "nom": "Cudjoe Gardens Marina And Dive Center",
+  "zone": "États-Unis · Bahia Honda Key",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "site mort ; fiche Dockwa inactive, sans réservation ; aucun autre canal en ligne"
+ },
+ {
+  "lieu": "caraibes-gps/1.05/Black Point Marina",
+  "nom": "Black Point Marina",
+  "zone": "États-Unis · Floride",
+  "nature": "marina",
+  "site": "https://www.miamidade.gov/global/recreation/park/black-point-park-and-marina.page",
+  "reservation": "",
+  "via": "",
+  "note": "quai de passage : appeler la marina ; pas de réservation en ligne (page 403)"
+ },
+ {
+  "lieu": "osm/w970679229",
+  "nom": "Lagoon Marina",
+  "zone": "États-Unis · Floride",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "marina privée probable (Deering Bay, Coral Gables, co-op de postes) ; aucun site propre"
+ },
+ {
+  "lieu": "osm/w970679197",
+  "nom": "Main Marina",
+  "zone": "États-Unis · Floride",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "marina privée probable (Deering Bay, Coral Gables, co-op de postes) ; aucun site propre"
+ },
+ {
+  "lieu": "osm/n3060410048",
+  "nom": "Grassy Key Marina",
+  "zone": "États-Unis · Marathon",
+  "nature": "marina",
+  "site": "https://grassykeymarinaflorida.com/",
+  "reservation": "https://dockwa.com/explore/destination/pwcwp7-grassy-key-marina",
+  "via": "dockwa",
+  "note": "boutons RESERVATIONS du site renvoyant à Dockwa ; places à quai limitées"
+ },
+ {
+  "lieu": "osm/w962279125",
+  "nom": "Marathon Marina & Boat Yard",
+  "zone": "États-Unis · Marathon",
+  "nature": "marina",
+  "site": "https://shmarinas.com/locations/safe-harbor-marathon/",
+  "reservation": "https://dockwa.com/explore/destination/8qcdwx2-safe-harbor-marathon",
+  "via": "dockwa",
+  "note": "Safe Harbor Marathon ; page non ouverte (403), adresse Dockwa vue en recherche"
+ },
+ {
+  "lieu": "osm/w965369753",
+  "nom": "Plantation Yacht Harbor Marina",
+  "zone": "États-Unis · Marathon",
+  "nature": "marina",
+  "site": "https://islamorada.fl.us/427/Plantation-Yacht-Harbor-Marina",
+  "reservation": "",
+  "via": "",
+  "note": "marina du village d'Islamorada ; réservation par téléphone seulement (60 jours max), pas de formulaire"
+ },
+ {
+  "lieu": "osm/w489494924",
+  "nom": "NSU Vessel Basin",
+  "zone": "États-Unis · Watson Island",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "bassin privé de recherche NSU (Dania Beach), pas de plaisance de passage"
+ },
+ {
+  "lieu": "osm/n367818647",
+  "nom": "Palm Bay Club",
+  "zone": "États-Unis · Watson Island",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "marina rattachée à une copropriété (Miami) ; site mort ; aucune réservation en ligne trouvée"
+ },
+ {
+  "lieu": "osm/n4595645711",
+  "nom": "Watson Island Marina",
+  "zone": "États-Unis · Watson Island",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site propre ; mouillage municipal (téléphone) ou doublon d'Island Gardens, déjà traité"
+ }
+]

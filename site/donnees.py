@@ -18,8 +18,8 @@ LANGUE = "fr"
 BASSIN = "antilles"
 DATE_DONNEES = "20 novembre 2026"  # date de vérification des guides
 DATE_DONNEES_ISO = "2026-11-20"
-SEUIL_HUB = 3  # un hub de type n'existe qu'à partir de 3 lieux (D003)
-# type en base -> (segment d'URL du hub, singulier, pluriel)
+SEUIL_AUTRES = 3  # D058 : l'accueil cite les autres zones à partir de 3 escales
+# type en base -> (segment d'URL des pages du bassin, singulier, pluriel)
 TYPES = {
     "mouillage": ("mouillages", "mouillage", "mouillages"),
     "port_marina": ("ports", "port", "ports"),
@@ -35,7 +35,7 @@ REGIONS = [
      ["US/region:Floride", "BS", "TC"]),
     ("Grandes Antilles",
      "Les marinas et les ports d’entrée de Cuba, des Caïmans, de la Jamaïque, de la République dominicaine "
-     "et de Porto Rico. Nootic ne conseille pas d’escale en Haïti.",
+     "et de Porto Rico. Portolea ne conseille pas d’escale en Haïti.",
      ["CU", "KY", "JM", "HT", "DO", "PR"]),
     ("Îles Vierges",
      "Deux pays à quelques milles l’un de l’autre, chacun avec ses formalités. Baies abritées, champs de bouées "
@@ -135,8 +135,8 @@ def chemins_zones(zones):
 
 
 def est_la_zone(lieu, zone):
-    """Le repère d'île qui désigne l'île elle-même : il n'a pas de page à lui."""
-    return lieu["sous_type"] == REPERE_ILE and slug(nom_url(lieu)) == slug(nom_url(zone))
+    """Le repère d'île qui désigne l'île elle-même : il n'a pas de page à lui. Devenu mouillage (D047), il garde une fiche."""
+    return lieu.get("type", "poi") == "poi" and lieu["sous_type"] == REPERE_ILE and slug(nom_url(lieu)) == slug(nom_url(zone))
 
 
 def chemins_lieux(lieux, chemins, par_cle):
@@ -146,7 +146,11 @@ def chemins_lieux(lieux, chemins, par_cle):
         if est_la_zone(lieu, par_cle[lieu["zone_key"]]):
             res[lieu["ext_key"]] = chemins[lieu["zone_key"]]
             continue
-        base = chemins[lieu["zone_key"]] + slug(nom_url(lieu))
+        zone = par_cle[lieu["zone_key"]]
+        propre = slug(nom_url(lieu))
+        if propre == slug(nom_url(zone)) and lieu.get("type") in ("mouillage", "port_marina"):  # porte le nom de son île : sous sa page
+            propre = "mouillage" if lieu["type"] == "mouillage" else "port"
+        base = chemins[lieu["zone_key"]] + propre
         vus[base] += 1
         chemin = f"{base}/" if vus[base] == 1 else f"{base}-{vus[base]}/"
         if chemin in pris:
@@ -211,14 +215,6 @@ def situation(d, zone):
     return parent["nom"] if parent["niveau"] != "pays" else imp.PAYS[zone["pays"]]
 
 
-def hub(d, cle, type_):
-    """Lien vers le hub « type » d'une zone, ou None s'il a moins de SEUIL_HUB lieux."""
-    n = d["par_type"][(cle, type_)]
-    if n < SEUIL_HUB:
-        return None
-    return {"url": d["chemins"][cle] + TYPES[type_][0] + "/", "n": n, "texte": nombre(n, type_)}
-
-
 def iles_phares(d, combien=8):
     """Les îles qui comptent le plus de mouillages, puis de ports."""
     iles = [z for z in d["zones"] if z["niveau"] == "ile" and a_sa_page(d, z)]
@@ -226,8 +222,8 @@ def iles_phares(d, combien=8):
                      -d["total"][z["ext_key"]], z["nom"])
     res = []
     for z in sorted(iles, key=cle)[:combien]:
-        types = [{"type": t, "n": d["par_type"][(z["ext_key"], t)], "texte": nombre(d["par_type"][(z["ext_key"], t)], t),
-                  "hub": hub(d, z["ext_key"], t)} for t in TYPES if d["par_type"][(z["ext_key"], t)]]
+        types = [{"type": t, "n": d["par_type"][(z["ext_key"], t)], "texte": nombre(d["par_type"][(z["ext_key"], t)], t)}
+                 for t in TYPES if d["par_type"][(z["ext_key"], t)]]
         res.append({"cle": z["ext_key"], "nom": z["nom"], "url": d["chemins"][z["ext_key"]],
                     "situation": situation(d, z), "types": types})
     return res
@@ -238,16 +234,18 @@ def a_sa_page(d, zone):
     return zone["pays"] not in HORS_ACCUEIL and d["chemins"][zone["ext_key"]] != d["chemins"][zone["pays"]]
 
 
-def autres_hubs(d, sauf):
-    """Hubs de type des îles, archipels et régions absents de `sauf`, les plus fournis d'abord."""
+def autres_zones(d, sauf):
+    """Îles, archipels et régions absents de `sauf` qui comptent au moins SEUIL_AUTRES escales : lien vers leur page,
+    les plus fournis d'abord (D058 : plus de hub de type par zone)."""
     res = []
     for z in d["zones"]:
         if z["niveau"] == "pays" or z["ext_key"] in sauf or not a_sa_page(d, z):
             continue
-        for type_ in TYPES:
-            h = hub(d, z["ext_key"], type_)
-            if h:
-                res.append({"cle": z["ext_key"], "nom": z["nom"], "pays": PAYS_COURT.get(z["pays"], imp.PAYS[z["pays"]]), **h})
+        n = {t: d["par_type"][(z["ext_key"], t)] for t in TYPES}
+        if sum(n.values()) < SEUIL_AUTRES:
+            continue
+        res.append({"cle": z["ext_key"], "nom": z["nom"], "pays": PAYS_COURT.get(z["pays"], imp.PAYS[z["pays"]]), "n": sum(n.values()),
+                    "url": d["chemins"][z["ext_key"]], "texte": " et ".join(nombre(n[t], t) for t in TYPES if n[t])})
     homonymes = Counter(nom for nom, _ in {(h["nom"], h["cle"]) for h in res})
     for h in res:  # deux archipels « Grenadines » : on précise le pays
         h["libelle"] = f"{h['nom']}, {h['pays']}" if homonymes[h["nom"]] > 1 else h["nom"]
@@ -273,7 +271,7 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
     """Index du champ de recherche : zones puis lieux. Clés courtes, le fichier part sur le réseau.
     « f » marque les lieux et les zones dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu ».
     `zones_carte` : {clé de zone: champs de la mini-fiche de la carte de l'accueil} (page_zone.zones_carte).
-    `extras` : {chemin d'une fiche: {q: Nootik score, g: usages adaptés et services}} (page_lieu.construire).
+    `extras` : {chemin d'une fiche: {q: Portolea score, g: usages adaptés et services}} (page_lieu.construire).
     « a » : autres noms de la zone (toutes langues) ; « ph » : rang des îles phares, proposées au champ vide."""
     noms = json.loads(NOMS_ZONES.read_text(encoding="utf-8")) if NOMS_ZONES.exists() else {}
     phares = {z["cle"]: i for i, z in enumerate(iles_phares(d, 5), 1)}

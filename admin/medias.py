@@ -1,7 +1,7 @@
 """Photos et vidéos des lieux et des îles, depuis les tableaux de l'admin (D015).
 
 Mêmes fichiers que les planches de validation (etl/revue_photos.py, etl/revue_videos.py) : site/contenu/photos-escales.json
-et videos-escales.json, {clé de lieu ou de zone : [...]}. Une photo envoyée par le fondateur (licence « Nootic ») est copiée
+et videos-escales.json, {clé de lieu ou de zone : [...]}. Une photo envoyée par le fondateur (licence « Portolea ») est copiée
 en JPEG sans métadonnées (position GPS de l'appareil comprise) dans data/raw/photos/, puis réduite en WebP par
 etl/photos.py. Une vidéo s'ajoute par son lien YouTube si son auteur en permet l'intégration (D009) ; trois au plus.
 """
@@ -64,7 +64,7 @@ def ajouter_photo(cle, nom, contenu, auteur, alt):
     pid = f"{donnees.slug(nom)[:60]}-n{uuid.uuid4().hex[:6]}"
     photos.CACHE.mkdir(parents=True, exist_ok=True)
     image.save(photos.CACHE / f"{pid}.jpg", "JPEG", quality=92)
-    photo = {"id": pid, "alt": " ".join((alt or nom).split())[:160], "auteur": auteur, "licence": "Nootic",
+    photo = {"id": pid, "alt": " ".join((alt or nom).split())[:160], "auteur": auteur, "licence": "Portolea",
              "licence_url": "", "page": "", "fichier": ""}
     chemin_index = photos.SORTIE / "index.json"
     index = lire(chemin_index)

@@ -1,4 +1,6 @@
 {
+ "AI/ile:Anguilla": [],
+ "VG/ile:Virgin Gorda": [],
  "caraibes-gps/1.01/Dinner Key Marina": [
   {
    "chaine": "1776 Drone Airlines ",
@@ -1203,6 +1205,28 @@
    "titre": "The Baths, Virgin Gorda ✨ | Private Boat & Snorkeling in the British Virgin Islands"
   }
  ],
+ "caraibes-gps/2.52/Benures Bay": [
+  {
+   "chaine": "BVI Junkie",
+   "date": "2024-01-05",
+   "duree": 794,
+   "format": "video",
+   "id": "OosdljEM_sM",
+   "langue": "en",
+   "titre": "BVI (British Virgin Island)-Norman Island (Bight Bay) Explained"
+  }
+ ],
+ "caraibes-gps/2.52/The Bight (Norman Island)": [
+  {
+   "chaine": "BVI Junkie",
+   "date": "2024-01-05",
+   "duree": 794,
+   "format": "video",
+   "id": "OosdljEM_sM",
+   "langue": "en",
+   "titre": "BVI (British Virgin Island)-Norman Island (Bight Bay) Explained"
+  }
+ ],
  "caraibes-gps/2.53/Deadman’s Bay": [
   {
    "chaine": "The Wandering Hillbilly",
@@ -1737,15 +1761,6 @@
    "id": "i5etZaFy3-U",
    "langue": "no",
    "titre": "Prince Rupert Bay, Portsmouth Dominica "
-  },
-  {
-   "chaine": "Goldielox",
-   "date": "2025-03-31",
-   "duree": 35,
-   "format": "short",
-   "id": "qOC0qDhrAzk",
-   "langue": "en",
-   "titre": "Prince Rupert Bay, Dominica"
   }
  ],
  "caraibes-gps/3.37.1/Dublanc": [
@@ -1771,6 +1786,39 @@
   }
  ],
  "caraibes-gps/3.38.1/Massacre": [],
+ "caraibes-gps/4.01/IGY Rodney Bay Marina": [
+  {
+   "chaine": "Travel Saint Lucia",
+   "date": "2021-10-05",
+   "duree": 480,
+   "format": "video",
+   "id": "FlOXY2scJeg",
+   "langue": "en",
+   "titre": "WELCOME TO THE IGY RODNEY BAY MARINA!"
+  }
+ ],
+ "caraibes-gps/4.01/Rodney Bay": [
+  {
+   "chaine": "SV Paquita",
+   "date": "2026-02-03",
+   "duree": 641,
+   "format": "video",
+   "id": "K7EkgE_sN5I",
+   "langue": "en",
+   "titre": "Rodney Bay in Saint Lucia "
+  }
+ ],
+ "caraibes-gps/4.03/Marigot Bay": [
+  {
+   "chaine": "Chris Orr",
+   "date": "2023-04-20",
+   "duree": 292,
+   "format": "video",
+   "id": "ihZRc02J28w",
+   "langue": "en",
+   "titre": "4k Drone Footage | Marigot Bay, St. Lucia, Caribbean"
+  }
+ ],
  "caraibes-gps/4.08/Careenage": [
   {
    "chaine": "Star Hat",
@@ -1966,6 +2014,26 @@
   }
  ],
  "caraibes-gps/4.39/Schottegat": [],
+ "guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Rameau / chenal intérieur": [
+  {
+   "chaine": "Cap Taïa au gré du vent et des vagues",
+   "date": "2025-10-26",
+   "duree": 213,
+   "format": "video",
+   "id": "xaAdcJG9jOs",
+   "langue": "fr",
+   "titre": "Les Tobago Cays dans les Grenadines en Octobre 2025"
+  },
+  {
+   "chaine": "Easy Travel Dude",
+   "date": "2025-07-19",
+   "duree": 310,
+   "format": "video",
+   "id": "BT-_B7lVEac",
+   "langue": "en",
+   "titre": "Tobago Cays 2026: Everything Beginners Need to Know"
+  }
+ ],
  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Anse La Roche": [
   {
    "chaine": "Explore Carriacou and Petite Martinique",
@@ -1984,6 +2052,17 @@
    "id": "oiB6htCtkkA",
    "langue": "en",
    "titre": "ANSE LA ROCHE, CARRIACOU ⛱️🏖🌴🏝🥥🥃🍹🇬🇩🇬🇩🇬🇩"
+  }
+ ],
+ "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Blue Lagoon, Saint-Vincent": [
+  {
+   "chaine": "Horizon Yacht Charters",
+   "date": "2026-03-23",
+   "duree": 76,
+   "format": "video",
+   "id": "ojy8dc8N8ZI",
+   "langue": "en",
+   "titre": "Tour Blue Lagoon Marina in the Grenadines⛵️ Home of Horizon Yacht Charters!"
   }
  ],
  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Grand Bay / Jew Bay, Carriacou": [
@@ -2959,13 +3038,31 @@
  ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le François, marina de Pointe Bateau": [
   {
-   "chaine": "Excursions Beyond the Beach",
-   "date": "2026-07-30",
-   "duree": 59,
+   "chaine": "Villa Cap Ouest Les Anses d Arlet Martinique",
+   "date": "2018-02-04",
+   "duree": 49,
    "format": "short",
-   "id": "RXQ4G6kJUMU",
+   "id": "HCjaqnN25bQ",
    "langue": "fr",
-   "titre": "Sortie bateau aux ilets du François, baignoire de Joséphine et mangrove"
+   "titre": "Baignoire de Joséphine - Le François - Martinique - Drone 4K"
+  },
+  {
+   "chaine": "Martinique Travel",
+   "date": "2026-03-22",
+   "duree": 976,
+   "format": "video",
+   "id": "zumsY3i2rnU",
+   "langue": "fr",
+   "titre": "MARTINIQUE : 2 lieux mythiques à ne pas rater au François !"
+  },
+  {
+   "chaine": "La Martinique",
+   "date": "2017-10-09",
+   "duree": 21,
+   "format": "short",
+   "id": "vNBvXwZ5jpo",
+   "langue": "fr",
+   "titre": "LE FRANCOIS - MARTINIQUE"
   }
  ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé": [],
@@ -3158,6 +3255,17 @@
    "id": "SKvuRAeAMa8",
    "langue": "en",
    "titre": "Atlantis Marina February 2026. Paradise Island, Bahamas "
+  }
+ ],
+ "osm/n3060410048": [
+  {
+   "chaine": "James - BeBop",
+   "date": "2017-11-22",
+   "duree": 444,
+   "format": "video",
+   "id": "EhcCTx0d1ec",
+   "langue": "en",
+   "titre": "Drone Grassy Key, Florida"
   }
  ],
  "osm/n3425101793": [
@@ -3410,6 +3518,17 @@
    "id": "c-dODwfC9PM",
    "langue": "en",
    "titre": "Bimini Browns Marina Aerial on the Great Loop 🇧🇸"
+  }
+ ],
+ "portolea/ad104fb0": [
+  {
+   "chaine": "BVI Junkie",
+   "date": "2024-01-05",
+   "duree": 794,
+   "format": "video",
+   "id": "OosdljEM_sM",
+   "langue": "en",
+   "titre": "BVI (British Virgin Island)-Norman Island (Bight Bay) Explained"
   }
  ]
 }

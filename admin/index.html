@@ -4,31 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Nootic</title>
-  <link rel="stylesheet" href="/tokens.css">
+  <title>Admin Portolea</title>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css"
         integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
-  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="admin.css">
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"
           integrity="sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs=" crossorigin="anonymous" defer></script>
-  <script src="/admin.js" defer></script>
-  <script src="/tableaux.js" defer></script>
-  <script src="/traces.js" defer></script>
+  <script src="admin.js" defer></script>
+  <script src="tableaux.js" defer></script>
+  <script src="traces.js" defer></script>
+  <script src="moderation.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
-    <h1>Nootic <span>administration</span></h1>
+    <h1>Portolea <span>administration</span></h1>
     <p id="compte" class="a-compte"></p>
     <div class="a-vue" role="group" aria-label="Affichage">
       <button type="button" id="voir-tableaux" aria-pressed="true">Tableaux</button>
       <button type="button" id="voir-carte" aria-pressed="false">Carte</button>
+      <button type="button" id="voir-avis" aria-pressed="false">Avis <span id="av-compte" class="a-badge a-badge--brouillon" hidden></span></button>
+      <button type="button" id="voir-moderation" aria-pressed="false">À valider <span id="m-compte" class="a-badge a-badge--brouillon" hidden></span></button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
-    <a class="a-lien" href="/api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
+    <a class="a-lien" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
     <button type="button" id="importer" class="a-bouton">Importer</button>
     <button type="button" id="ajouter" class="a-bouton">Ajouter un point</button>
     <button type="button" id="construire" class="a-bouton a-bouton--principal">Mettre à jour le site</button>
     <div id="etat-site" class="a-etat" aria-live="polite"></div>
+    <button type="button" id="deconnexion" class="a-lien">Se déconnecter</button>
   </header>
   <main id="vue-tableaux" class="a-tableaux">
     <div class="a-tableaux__barre">
@@ -53,6 +57,31 @@
         <tbody id="t-corps"></tbody>
       </table>
     </div>
+  </main>
+  <main id="vue-avis" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <select id="av-statut" aria-label="Statut des avis">
+        <option value="en_relecture">En attente de modération</option>
+        <option value="publie">Publiés</option>
+        <option value="refuse">Refusés</option>
+        <option value="retire">Retirés</option>
+        <option value="">Tous</option>
+      </select>
+      <input type="search" id="av-q" placeholder="Lieu, pseudo, texte" aria-label="Chercher dans les avis">
+      <p id="av-resume" class="a-aide"></p>
+      <button type="button" id="av-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="av-message" class="a-message" aria-live="polite"></p>
+    <ul id="av-liste" class="a-cartes"></ul>
+  </main>
+  <main id="vue-moderation" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <p id="m-resume" class="a-aide"></p>
+      <button type="button" id="m-rafraichir" class="a-bouton">Rafraîchir</button>
+      <p class="a-aide">P publie, R refuse, flèches pour passer d’une entrée à l’autre.</p>
+    </div>
+    <p id="m-message" class="a-message" aria-live="polite"></p>
+    <ul id="m-liste" class="a-cartes"></ul>
   </main>
   <main id="vue-carte" class="a-corps" hidden>
     <aside class="a-panneau">

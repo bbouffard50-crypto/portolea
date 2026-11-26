@@ -1,0 +1,1160 @@
+{
+ "collecte": "2026-11-26",
+ "niveaux": {
+  "1": "Vigilance normale",
+  "2": "Vigilance renforcée",
+  "3": "Déconseillé sauf raison impérative",
+  "4": "Formellement déconseillé"
+ },
+ "pays": {
+  "AG": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/antigua-et-barbuda"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/antigua-et-barbuda/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-03-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/antigua-and-barbuda"
+   },
+   "us": {
+    "date": "2026-05-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Antigua and Barbuda - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.atg.html"
+   }
+  },
+  "AI": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/anguilla"
+   },
+   "uk": {
+    "date": "2025-05-15",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/anguilla"
+   },
+   "us": {
+    "date": "2026-05-21",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Anguilla - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aia.html"
+   }
+  },
+  "AW": {
+   "ca": {
+    "date": "2026-10-14",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/aruba"
+   },
+   "uk": {
+    "date": "2026-07-07",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/aruba"
+   },
+   "us": {
+    "date": "2026-08-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Aruba - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.abw.html"
+   }
+  },
+  "BB": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/barbade"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/barbade/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-01-23",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/barbados"
+   },
+   "us": {
+    "date": "2026-04-09",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Barbados - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html"
+   }
+  },
+  "BL": {
+   "ca": {
+    "date": "2026-09-24",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/saint-barthelemy"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy"
+   },
+   "us": {
+    "date": "2026-08-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Saint Barthelemy - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.blm.html"
+   }
+  },
+  "BQ": {
+   "ca": {
+    "date": "2026-10-14",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/bonaire"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/bonaire-st-eustatius-saba"
+   },
+   "us": {
+    "date": "2026-08-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Bonaire - Level 1: Exercise Normal Precautions ; Saba and Sint Eustatius - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bes.html"
+   }
+  },
+  "BS": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Faire preuve d’une grande prudence",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/bahamas"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/bahamas/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-05-28",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/bahamas"
+   },
+   "us": {
+    "date": "2026-07-27",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "The Bahamas - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhs.html"
+   }
+  },
+  "CU": {
+   "ca": {
+    "date": "2026-11-12",
+    "defaut_deduit": false,
+    "libelle": "Déconseillé sauf raison impérative",
+    "libelle_source": "Éviter tout voyage non-essentiel",
+    "niveau": 3,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/cuba"
+   },
+   "fr": {
+    "date": "2026-11-13",
+    "defaut_deduit": true,
+    "libelle": "Déconseillé sauf raison impérative",
+    "niveau": 3,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/cuba/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-09-25",
+    "defaut_deduit": false,
+    "libelle": "Déconseillé sauf raison impérative",
+    "libelle_source": "avoid_all_but_essential_travel_to_whole_country",
+    "niveau": 3,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/cuba"
+   },
+   "us": {
+    "date": "2025-05-06",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Cuba - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html"
+   }
+  },
+  "CW": {
+   "ca": {
+    "date": "2026-11-03",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/curacao"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/curacao"
+   },
+   "us": {
+    "date": "2026-09-08",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Curaçao - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cuw.html"
+   }
+  },
+  "DM": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/dominique"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/dominique/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/dominica"
+   },
+   "us": {
+    "date": "2026-05-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Dominica - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dma.html"
+   }
+  },
+  "DO": {
+   "ca": {
+    "date": "2026-11-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Faire preuve d’une grande prudence",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/republique-dominicaine"
+   },
+   "fr": {
+    "date": "2026-10-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/republique-dominicaine/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-08-07",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/dominican-republic"
+   },
+   "us": {
+    "date": "2025-06-11",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Dominican Republic - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dom.html"
+   }
+  },
+  "GD": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/grenade"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/grenade/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/grenada"
+   },
+   "us": {
+    "date": "2026-01-04",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Grenada - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grd.html"
+   }
+  },
+  "GP": {
+   "ca": {
+    "date": "2026-11-02",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/guadeloupe"
+   },
+   "uk": {
+    "date": "2026-10-22",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/guadeloupe"
+   },
+   "us": {
+    "date": "2026-08-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Guadeloupe - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.glp.html"
+   }
+  },
+  "HT": {
+   "ca": {
+    "date": "2026-10-30",
+    "defaut_deduit": false,
+    "libelle": "Formellement déconseillé",
+    "libelle_source": "Éviter tout voyage",
+    "niveau": 4,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/haiti"
+   },
+   "fr": {
+    "date": "2026-09-21",
+    "defaut_deduit": false,
+    "libelle": "Formellement déconseillé",
+    "niveau": 4,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/haiti/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Formellement déconseillé",
+    "libelle_source": "avoid_all_travel_to_whole_country",
+    "niveau": 4,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/haiti"
+   },
+   "us": {
+    "date": "2026-07-09",
+    "defaut_deduit": false,
+    "libelle": "Formellement déconseillé",
+    "libelle_source": "Haiti - Level 4: Do Not Travel",
+    "niveau": 4,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hti.html"
+   }
+  },
+  "JM": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Faire preuve d’une grande prudence",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/jamaique"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [
+     {
+      "extrait": "Les séjours et transits dans la ville de Spanish Town sont formellement déconseillés en raison de sa dangerosité liée aux activités des gangs.",
+      "niveau": 4,
+      "nom": "",
+      "zones": []
+     }
+    ],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/jamaique/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-05-06",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/jamaica"
+   },
+   "us": {
+    "date": "2026-06-22",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Jamaica - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "St. Ann’s Parish - Steer Town due to risk of crime .",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "St. Catherine’s Parish - Central Village, Waterford, March Pen, and Grange Lane due to risk of crime .",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Clarendon Parish - York Town and Western Park due to risk of crime .",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "St. Elizabeth’s Parish - Crawford District and New Town due to risk of crime .",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Hanover Parish - The Green Island Area due to risk of crime .",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "St. James Parish - Salt Spring, Flankers, Rose Heights, the Hart Street area, Norwood, and Mount Salem due to risk of…",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Kingston and St. Andrew Parish - August Town, Brooke Valley, Mountain View, Nannyville Gardens, Swallowfield area, New…",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Manchester Parish - Old England, New Hall, and Grey Ground due to risk of crime.",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "St. Thomas Parish - The Seaforth area (Blacksmith Lane and Navarre Lane) due to risk of crime .",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Westmoreland Parish - Grange Hill and Savanna-la-Mar due to risk of crime .",
+      "zones": []
+     }
+    ],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jam.html"
+   }
+  },
+  "KN": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/saint-kitts-et-nevis"
+   },
+   "fr": {
+    "date": "2026-10-04",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/saint-christophe-et-nieves/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-01-05",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/st-kitts-and-nevis"
+   },
+   "us": {
+    "date": "2026-07-06",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Saint Kitts and Nevis - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kna.html"
+   }
+  },
+  "KY": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/caimans-iles"
+   },
+   "uk": {
+    "date": "2025-10-29",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/cayman-islands"
+   },
+   "us": {
+    "date": "2026-05-20",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Cayman Islands - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cym.html"
+   }
+  },
+  "LC": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/sainte-lucie"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/sainte-lucie/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/st-lucia"
+   },
+   "us": {
+    "date": "2026-07-09",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Saint Lucia - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.lca.html"
+   }
+  },
+  "MF": {
+   "ca": {
+    "date": "2026-09-24",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/saint-martin"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy"
+   },
+   "us": {
+    "date": "2026-08-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "French Saint Martin - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.maf.html"
+   }
+  },
+  "MQ": {
+   "ca": {
+    "date": "2026-10-09",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/martinique"
+   },
+   "uk": {
+    "date": "2026-10-23",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/martinique"
+   },
+   "us": {
+    "date": "2026-08-19",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Martinique - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.mtq.html"
+   }
+  },
+  "MS": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/montserrat"
+   },
+   "uk": {
+    "date": "2026-07-03",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/montserrat"
+   },
+   "us": {
+    "date": "2026-07-06",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Montserrat - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.msr.html"
+   }
+  },
+  "PR": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/porto-rico"
+   }
+  },
+  "SX": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/sint-maarten"
+   },
+   "uk": {
+    "date": "2025-12-10",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/st-maarten"
+   },
+   "us": {
+    "date": "2026-08-23",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Sint Maarten - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sxm.html"
+   }
+  },
+  "TC": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Faire preuve d’une grande prudence",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/iles-turks-et-caicos"
+   },
+   "uk": {
+    "date": "2026-03-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/turks-and-caicos-islands"
+   },
+   "us": {
+    "date": "2026-07-06",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Turks and Caicos Islands - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tca.html"
+   }
+  },
+  "TT": {
+   "ca": {
+    "date": "2026-11-26",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Faire preuve d’une grande prudence (avec avertissements régionaux)",
+    "niveau": 2,
+    "regions": [
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Beetham Estate Gardens",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Cocorite (nord de Western Main Road)",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Centre-ville de Port d’Espagne (est de la rue Charlotte, sud et ouest de la rue Picadilly et nord de Independence…",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Laventille",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Sea Lots",
+      "zones": []
+     }
+    ],
+    "url": "https://voyage.gc.ca/destinations/trinite-et-tobago"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [
+     {
+      "extrait": "l es quartiers de Laventille, Morvant, Beetham et Sealots, sur les collines à l’Est de la capitale, sont à éviter absolument en raison des activités des bandes criminelles, de jour comme de nuit.",
+      "niveau": 3,
+      "nom": "À Port-d’Espagne",
+      "zones": []
+     },
+     {
+      "extrait": "Il convient d’éviter les villes de Rio Claro (Sud-est de l’île) et Sangre Grande, villes de départ vers la Syrie de dizaines de djihadistes en 2015 et 2016.",
+      "niveau": 3,
+      "nom": "À Rio Claro et à Sangre Grande",
+      "zones": []
+     },
+     {
+      "extrait": "Autour de la Capitale, les régions de Tunapuna, Curepe, Chaguanas et San Juan (à l’ouest de l’île) sont déconseillées, car elles concentrent une part importante des attaques à main armée et…",
+      "niveau": 3,
+      "nom": "Sur l’île de la Trinité",
+      "zones": []
+     }
+    ],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/trinite-et-tobago/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-11-11",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago"
+   },
+   "us": {
+    "date": "2026-04-12",
+    "defaut_deduit": false,
+    "libelle": "Déconseillé sauf raison impérative",
+    "libelle_source": "Trinidad and Tobago - Level 3: Reconsider Travel",
+    "niveau": 3,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html"
+   }
+  },
+  "US": {
+   "ca": {
+    "date": "2026-11-23",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/etats-unis"
+   },
+   "fr": {
+    "date": "2026-11-18",
+    "defaut_deduit": true,
+    "libelle": "Vigilance normale",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/etats-unis/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-11-20",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/usa"
+   }
+  },
+  "VC": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/saint-vincent-et-grenadines"
+   },
+   "fr": {
+    "date": "2026-09-15",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/saint-vincent-et-les-grenadines/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-04-23",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/st-vincent-and-the-grenadines"
+   },
+   "us": {
+    "date": "2026-07-06",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Saint Vincent and the Grenadines - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vct.html"
+   }
+  },
+  "VE": {
+   "ca": {
+    "date": "2026-10-13",
+    "defaut_deduit": false,
+    "libelle": "Formellement déconseillé",
+    "libelle_source": "Éviter tout voyage",
+    "niveau": 4,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/venezuela"
+   },
+   "fr": {
+    "date": "2026-11-18",
+    "defaut_deduit": false,
+    "libelle": "Déconseillé sauf raison impérative",
+    "niveau": 3,
+    "regions": [
+     {
+      "extrait": "Les zones frontalières avec la Colombie, le Brésil et le Guyana sont formellement déconseillées en raison de la présence de groupes armés et de bandes criminelles dédiées à divers trafics.",
+      "niveau": 4,
+      "nom": "Zones frontalières",
+      "zones": []
+     },
+     {
+      "extrait": "Cette zone fait l’objet d’une criminalité de plus en plus importante liée à divers trafics, aggravée par la présence de groupes armés.",
+      "niveau": 4,
+      "nom": "Arc minier (nord-est de l’Etat de Bolivar) et Delta Amacuro",
+      "zones": []
+     },
+     {
+      "extrait": "Dans la zone côtière de l’État de Sucre, plusieurs groupes criminels liés au narcotrafic sont très actifs, les règlements de comptes sont fréquents ainsi que les enlèvements et les vols à main armée.",
+      "niveau": 4,
+      "nom": "Nord de l’État de Sucre",
+      "zones": [
+       "VE/region:Sucre"
+      ]
+     },
+     {
+      "extrait": "Cette péninsule est sujette à des actes de banditisme et à des trafics de stupéfiants du fait de la proximité avec les îles d’Aruba, de Bonaire et de Curaçao.",
+      "niveau": 4,
+      "nom": "Péninsule de Paraguana",
+      "zones": []
+     },
+     {
+      "extrait": "Les îles Los Roques sont accessibles par avion ou par voie maritime moyennant une traversée relativement longue. Il est conseillé de se conformer aux recommandations générales de sécurité de la…",
+      "niveau": 2,
+      "nom": "",
+      "zones": [
+       "VE/archipel:Los Roques"
+      ]
+     }
+    ],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/venezuela/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-11-18",
+    "defaut_deduit": false,
+    "libelle": "Déconseillé sauf raison impérative",
+    "libelle_source": "avoid_all_travel_to_parts, avoid_all_but_essential_travel_to_parts",
+    "niveau": 3,
+    "regions": [
+     {
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Border areas",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Amazonas",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Bolívar",
+      "zones": []
+     },
+     {
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Delta Amacuro",
+      "zones": []
+     }
+    ],
+    "url": "https://www.gov.uk/foreign-travel-advice/venezuela"
+   },
+   "us": {
+    "date": "2026-06-26",
+    "defaut_deduit": false,
+    "libelle": "Déconseillé sauf raison impérative",
+    "libelle_source": "Venezuela - Level 3: Reconsider Travel",
+    "niveau": 3,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ven.html"
+   }
+  },
+  "VG": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/iles-vierges-britanniques"
+   },
+   "uk": {
+    "date": "2025-11-03",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/british-virgin-islands"
+   },
+   "us": {
+    "date": "2026-05-21",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "British Virgin Islands - Level 1: Exercise Normal Precautions",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.vgb.html"
+   }
+  },
+  "VI": {
+   "ca": {
+    "date": "2026-11-13",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://voyage.gc.ca/destinations/iles-vierges-americaines"
+   }
+  }
+ },
+ "sources": {
+  "ca": {
+   "conditions": "Attribution : « Contient des informations visées par la Licence du gouvernement ouvert – Canada ».",
+   "conditions_url": "https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada",
+   "licence": "Licence du gouvernement ouvert – Canada",
+   "organisme": "Gouvernement du Canada (voyage.gc.ca)"
+  },
+  "fr": {
+   "conditions": "Mentionner la source et la date de dernière mise à jour ; ne pas induire en erreur.",
+   "conditions_url": "https://www.diplomatie.gouv.fr/fr/mentions-legales",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "organisme": "France Diplomatie"
+  },
+  "uk": {
+   "conditions": "Attribution : « Contains public sector information licensed under the Open Government Licence v3.0 ».",
+   "conditions_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "licence": "Open Government Licence v3.0",
+   "organisme": "UK Foreign, Commonwealth & Development Office"
+  },
+  "us": {
+   "conditions": "Libre réutilisation ; travel.state.gov n'est pas collecté (refus des robots), seule l'API officielle l'est.",
+   "conditions_url": "https://cadataapi.state.gov/api/TravelAdvisories",
+   "licence": "Domaine public (œuvre du gouvernement fédéral, 17 U.S.C. § 105)",
+   "organisme": "U.S. Department of State"
+  }
+ }
+}

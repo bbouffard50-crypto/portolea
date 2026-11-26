@@ -1,7 +1,7 @@
 # Site communautaire (D005, validé)
 
 ## Comptes membres
-- Inscription gratuite : e-mail + mot de passe, ou lien magique par e-mail, ou compte Google / Apple (Supabase Auth, gratuit). Adresse e-mail vérifiée avant toute contribution ; captcha Turnstile à l'inscription.
+- Inscription gratuite, **uniquement par un compte tiers** (D038, `docs/ESPACE-USER.md`) : Google, Facebook, Microsoft, LinkedIn (Supabase Auth, gratuit). Pas de mot de passe, pas de lien magique : l'e-mail vérifié vient du fournisseur. CGU et politique de confidentialité acceptées à l'étape « Finaliser votre inscription », journalisées.
 - Profil minimal : pseudo, langue, bateau (facultatif). Rien d'autre n'est demandé (RGPD).
 - Double authentification proposée aux membres, obligatoire pour modérateurs, éditeurs et admins.
 - Le membre peut exporter ses données et supprimer son compte ; ses contributions publiées restent, signées « membre supprimé ».
@@ -11,7 +11,7 @@
 |---|---|---|
 | **Suggérer un lieu** (mouillage, port, spot de plongée, point utile) | clic sur la carte → formulaire court | après validation d'un modérateur |
 | **Suggérer une modification** (position, fond, abri, services, tarif, fermeture) | bouton « Proposer une modification » sur la fiche | après validation ; la fiche n'est jamais modifiée directement |
-| **Donner un avis** (note 1–5, texte, date de visite, conditions de vent, six curseurs à trois positions : tenue, houle, calme, affluence, débarquement, fonds marins, qui alimentent le Nootik score, D028) | fiche spot | immédiate, filtre automatique ; premières contributions d'un compte relues avant publication |
+| **Donner un avis** (note 1–5, texte, date de visite, conditions de vent, six curseurs à trois positions : tenue, houle, calme, affluence, débarquement, fonds marins, qui alimentent le Portolea score, D028) | fiche spot | immédiate, filtre automatique ; premières contributions d'un compte relues avant publication |
 | **Commenter** (question, info du jour, réponse à un avis) | fiche spot | comme les avis |
 | **Ajouter une photo** | fiche spot, avis, itinéraire | après validation |
 | **Signaler** un contenu (faux, dangereux, illégal) | tout contenu | traité dans l'admin (obligation DSA) |
@@ -22,10 +22,10 @@ Un avis et un commentaire sont le même objet ; seul l'avis a une note. Un membr
 ## Photos
 - Compression dans le navigateur avant envoi (WebP, 2 000 px max), stockage Cloudflare R2 (gratuit jusqu'à 10 Go).
 - **Métadonnées EXIF supprimées** (dont la position GPS de l'appareil), seule la date de prise est conservée.
-- L'envoi vaut cession de licence à Nootic, prévue dans les CGU (CLAUDE.md §6) ; crédit au pseudo de l'auteur.
+- L'envoi vaut cession de licence à Portolea, prévue dans les CGU (CLAUDE.md §6) ; crédit au pseudo de l'auteur.
 
 ## Itinéraires
-- **Préparer** : enchaîner des étapes (lieux Nootic ou points libres sur la carte), dates prévues, notes ; distances en milles nautiques calculées automatiquement. Rappel visible : une suite d'étapes n'est pas une route de navigation (CLAUDE.md §8).
+- **Préparer** : enchaîner des étapes (lieux Portolea ou points libres sur la carte), dates prévues, notes ; distances en milles nautiques calculées automatiquement. Rappel visible : une suite d'étapes n'est pas une route de navigation (CLAUDE.md §8).
 - **Garder un souvenir** : journal par étape (texte, photos), import de la trace réelle au format GPX depuis un traceur ou une application.
 - **Export GPX** des étapes, ouvrable dans les logiciels de navigation.
 - **Visibilité** : privé (défaut), lien partagé, public. Un itinéraire public n'affiche jamais une position en temps réel : publication des dates seulement après le retour, pour ne pas signaler un bateau absent ou un mouillage occupé.

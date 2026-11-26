@@ -1,7 +1,7 @@
 {
- "empreinte": "e9a80948672f3eb0ff84b2f64179ad83626e1f59",
+ "empreinte": "de0f0ed498dacbc14ae8887de76b240e6669a65e",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Dog Island",
   "niveau": "île",
@@ -18,45 +18,47 @@
  "reponse": {
   "nom_article": "Dog Island",
   "description": [
-   "Dog Island est une île inhabitée d'environ 200 hectares, à 13 km au nord-ouest d'Anguilla. Basse et rocheuse, elle alterne falaises basses et plages de sable, avec de grands étangs derrière deux d'entre elles et une végétation épineuse au centre. L'île et ses petits îlots voisins forment une zone d'oiseaux importante : la sterne fuligineuse y niche par plus de 100 000 couples. On s'y rend uniquement en bateau, pour la nature et les oiseaux.",
-   "Pour un voilier, Dog Island n'offre ni service ni accueil : pas de route, pas de commerce, pas d'hébergement. On ne facture pas la nuit à Dog Island ni aux petits îlots voisins, mais les fonds y sont mélangés et parsemés de récifs. Les bouées de parc se trouvent à Sandy Island et à Prickly Pear. Les restaurants n'ouvrent qu'en saison, selon l'îlot. L'eau, le carburant, les réparations et les sorties se trouvent à Anguilla.",
-   "Aucun abri ni mouillage sûr n'est établi pour Dog Island. Une source signale l'ancrage interdit dans la zone, et une anse, Great Bay, est mentionnée pour l'île sans précision sur le fond ni l'abri. L'accès se fait en fenêtre météo sûre, avec permis, et en respectant les restrictions de débarquement. Accostez à l'étale : les courants autour des îlots peuvent être plus forts qu'il n'y paraît. Ne comptez pas sur un mouillage de nuit sans l'avoir confirmé auprès des autorités."
+   "Dog Island est une île inhabitée d'environ 207 hectares, à une douzaine de kilomètres au nord-ouest d'Anguilla, à l'ouest des Prickly Pear Cays. Basse et rocailleuse, elle alterne falaises peu élevées et plages de sable, dont deux bordées d'un étang. L'intérieur est couvert de broussailles épineuses et de cactus. Trois petits îlots l'accompagnent à l'ouest et au nord.",
+   "C'est avant tout un sanctuaire d'oiseaux : plus de 100 000 couples de sternes fuligineuses y nichent, avec des fous, des frégates, des phaétons à bec rouge et des noddis. L'île et ses îlots forment une zone importante pour la conservation des oiseaux. Les rats noirs y ont été éradiqués, et des postes de surveillance permanents guettent leur retour, surtout depuis les bateaux restés la nuit au mouillage.",
+   "Pour un voilier, l'endroit demande de la prudence. Il n'y a ni port ni bouée : les fonds sont mélangés, avec des récifs, et le mouillage de nuit n'est pas autorisé. On n'y vient que par beau temps établi, avec le permis requis, en respectant les restrictions de débarquement. Il n'y a ni service ni commerce ; les visiteurs arrivent surtout en excursion depuis Anguilla."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Road Bay est cité comme port d'entrée des voiliers, avec douane et immigration réunies, ouvert de 8 h 30 à 12 h puis de 13 h à 16 h. Blowing Point est signalé avec réserve pour les plaisanciers. Après l'entrée, on obtient le permis de croisière et, si besoin, le permis du parc marin."
+    "Entrée dans le pays",
+    "Dog Island n'a pas de port d'entrée. Les formalités d'entrée à Anguilla se font dans un port d'entrée officiel de l'île principale, avant de visiter les îlots du nord-ouest."
    ],
    [
-    "Mouillages et permis",
-    "Le parc marin gère des zones de bouées, notamment à Sandy Island et Prickly Pear, avec un permis journalier annoncé d'environ 50 à 60 USD, à vérifier. Pour Dog Island, aucun droit de nuit n'est annoncé, mais une source signale l'ancrage interdit : demandez au parc avant de mouiller."
+    "Mouillage et débarquement",
+    "Pas de bouée ni de droit de nuit. Fonds de nature variable et récifs : le mouillage se limite à la journée, par mer calme. Un permis est nécessaire et le débarquement est restreint pour protéger les colonies d'oiseaux."
    ],
    [
-    "Accès et conditions",
-    "Dog Island n'a ni quai ni service. On y va en bateau privé ou en excursion depuis Anguilla, sans liaison régulière, par temps sûr. Les opérateurs suspendent souvent les visites pendant la saison cyclonique, de juin à novembre."
+    "Services",
+    "Aucun service nautique, ni eau, ni carburant, ni réparation. Il faut tout prévoir avant de partir d'Anguilla. L'île est surtout visitée lors d'excursions organisées."
    ]
   ],
   "histoire": [
    [
+    "1970",
+    "Deux couples se retrouvent bloqués sur l'île, épisode rapporté par la presse locale."
+   ],
+   [
     "2007",
-    "Une étude de faisabilité désigne les rats noirs comme cause probable du recul des reptiles et des oiseaux de mer."
+    "Une étude de faisabilité prépare l'éradication des rats noirs, responsables du recul des oiseaux marins et des reptiles."
    ],
    [
-    "2011",
-    "Le projet de restauration de Dog Island commence, avec des appâts posés sur 1 714 postes."
-   ],
-   [
-    "2014",
-    "La disparition des rats est confirmée, mais une surveillance reste nécessaire pour éviter une nouvelle invasion."
+    "2011-2014",
+    "Le projet de restauration de l'île installe 1 714 postes d'appâts ; le succès de l'éradication est confirmé en 2014."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Dog_Island,_Anguilla",
-   "https://www.traveldojo.com/dog-island-anguilla"
+   "https://caribbeanbirdingtrail.org/?p=3301",
+   "https://www.noonsite.com/place/anguilla/view/restrictions"
   ],
-  "remarque": "Deux pages de référence ont renvoyé une erreur 403 et n'ont pas été lues : la page des restrictions et la page des formalités d'entrée. Les informations sur Road Bay, Blowing Point et les permis viennent d'extraits de recherche, et les sources divergent sur les horaires et les tarifs (50 USD contre 60 USD par jour) : à vérifier avant publication. Une source signale l'ancrage interdit à Dog Island, ce qui peut contredire la lecture du dossier sur la nuit gratuite : le texte demande donc confirmation auprès des autorités. Une seule mention de Great Bay, sans détail. Pas de fête ni régate sûre trouvée pour l'île.",
-  "_tours": 10,
-  "_cout_usd": 0.056585590000000005
- }
+  "_tours": 6,
+  "_cout_usd": 0.08668020000000001,
+  "_faux": []
+ },
+ "verifie": true
 }

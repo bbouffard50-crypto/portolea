@@ -1,0 +1,302 @@
+[
+  {
+    "lieu": "caraibes-gps/1.12/Boat Harbour Marina",
+    "nom": "Boat Harbour Marina",
+    "zone": "Bahamas · Great Abaco",
+    "nature": "marina",
+    "site": "https://www.abacobahamasmarina.com/",
+    "reservation": "https://www.abacobahamasmarina.com/",
+    "via": "site",
+    "note": "formulaire « Slip Rental Reservations » (bateau, dates) sur la page d'accueil du site marina"
+  },
+  {
+    "lieu": "osm/n3425101793",
+    "nom": "Conch Inn & Marina",
+    "zone": "Bahamas · Great Abaco",
+    "nature": "marina",
+    "site": "https://www.conchinn.com/",
+    "reservation": "",
+    "via": "",
+    "note": "réservation de place par téléphone ou e-mail ; moteur en ligne du site orienté chambres"
+  },
+  {
+    "lieu": "caraibes-gps/1.29/Elizabeth Harbour",
+    "nom": "Elizabeth Harbour",
+    "zone": "Bahamas · Great Exuma",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "baie de mouillage de Georgetown ; aucun exploitant, pas de réservation de place"
+  },
+  {
+    "lieu": "osm/n3500087393",
+    "nom": "Minns Water Sports",
+    "zone": "Bahamas · Great Exuma",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "commerce de bateaux et moteurs (OSM) ; aucun site trouvé, pas de réservation de place"
+  },
+  {
+    "lieu": "caraibes-gps/1.10/Great Harbour Cay Marina",
+    "nom": "Great Harbour Cay Marina",
+    "zone": "Bahamas · Great Harbour Cay",
+    "nature": "marina",
+    "site": "https://www.greatharbourcay.com/marina",
+    "reservation": "https://www.greatharbourcay.com/marina#slip-request",
+    "via": "site",
+    "note": "formulaire « Request a slip » sur la page marina du site, Dockwa intégré"
+  },
+  {
+    "lieu": "osm/n823738205",
+    "nom": "Lantern Head Harbour",
+    "zone": "Bahamas · Great Inagua",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "petit port local de Matthew Town (Great Inagua) ; ni marina ni réservation"
+  },
+  {
+    "lieu": "osm/n823359745",
+    "nom": "Man of War Bay Harbour",
+    "zone": "Bahamas · Great Inagua",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "wharf de Great Inagua ; pas de marina ni de réservation en ligne"
+  },
+  {
+    "lieu": "osm/n823743587",
+    "nom": "Mathew Town Port",
+    "zone": "Bahamas · Great Inagua",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port local de Matthew Town ; pas de marina ni de réservation en ligne"
+  },
+  {
+    "lieu": "osm/n824994306",
+    "nom": "Mathew Town Roadstead",
+    "zone": "Bahamas · Great Inagua",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "rade de Matthew Town (mouillage) ; aucun exploitant, pas de réservation en ligne"
+  },
+  {
+    "lieu": "caraibes-gps/1.14/Green Turtle Club Marina",
+    "nom": "Green Turtle Club Marina",
+    "zone": "Bahamas · Green Turtle Cay",
+    "nature": "marina",
+    "site": "https://www.greenturtleclub.com/marina",
+    "reservation": "https://greenturtleclub.com/marina/#form",
+    "via": "site",
+    "note": "formulaire « Request for Marina Reservation » sur la page marina du site"
+  },
+  {
+    "lieu": "caraibes-gps/1.22/Romora Bay Marina",
+    "nom": "Romora Bay Marina",
+    "zone": "Bahamas · Harbour Island",
+    "nature": "marina",
+    "site": "https://www.romorabay.com/",
+    "reservation": "https://www.romorabay.com/marina/reservations",
+    "via": "site",
+    "note": "page « Reserve a Slip » avec formulaire de demande (dates, bateau)"
+  },
+  {
+    "lieu": "caraibes-gps/1.22/Valentines Marina",
+    "nom": "Valentines Marina",
+    "zone": "Bahamas · Harbour Island",
+    "nature": "marina",
+    "site": "https://www.valentinesresort.com/",
+    "reservation": "https://dockwa.com/explore/destination/qpc7dg-valentines-resort-marina?form=transient",
+    "via": "dockwa",
+    "note": "bouton « Book Your Slip » du site renvoie à Dockwa (page anti-bot, non ouverte)"
+  },
+  {
+    "lieu": "caraibes-gps/1.25/Highborne Cay Marina",
+    "nom": "Highborne Cay Marina",
+    "zone": "Bahamas · Highborne Cay",
+    "nature": "marina",
+    "site": "https://highbourne-exumas.com/",
+    "reservation": "https://dockwa.com/explore/destination/vgc8g5-highbourne-cay-marina",
+    "via": "dockwa",
+    "note": "bouton « Book Now » du site vers Dockwa (page anti-bot, non ouverte)"
+  },
+  {
+    "lieu": "caraibes-gps/1.31/Clarence Town Harbour",
+    "nom": "Clarence Town Harbour",
+    "zone": "Bahamas · Long Island",
+    "nature": "marina",
+    "site": "https://flyingfishmarina.com/",
+    "reservation": "",
+    "via": "",
+    "note": "marina Flying Fish du port : téléphone ou formulaire PDF, pas de réservation en ligne"
+  },
+  {
+    "lieu": "osm/n822013367",
+    "nom": "Mudian Harbour",
+    "zone": "Bahamas · Long Island",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "petit port de village (Taits Settlement) ; ni marina ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/n821928872",
+    "nom": "New Found Harbour",
+    "zone": "Bahamas · Long Island",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "petit port de village (Lower Deadmans) ; ni marina ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/n2112369014",
+    "nom": "Man-O-War Marina",
+    "zone": "Bahamas · Man-O-War Cay",
+    "nature": "marina",
+    "site": "https://www.manowarmarinavillage.com/",
+    "reservation": "",
+    "via": "",
+    "note": "« Reserve A Slip » ouvre seulement un e-mail ; pas de formulaire en ligne"
+  },
+  {
+    "lieu": "osm/w222217794",
+    "nom": "Albany Resort Marina",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "https://www.albanymarina.com/",
+    "reservation": "https://www.albanymarina.com/booking-request-form",
+    "via": "site",
+    "note": "formulaire « Booking Request » du site marina ; accès visiteurs non précisé"
+  },
+  {
+    "lieu": "osm/w77431514",
+    "nom": "Coral Harbour Canal",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "canal résidentiel probable (non vérifié) ; aucun exploitant ni site trouvé"
+  },
+  {
+    "lieu": "osm/w175467578",
+    "nom": "Coral Harbour Marina & Canal",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "canal résidentiel probable (non vérifié) ; aucun exploitant ni site trouvé"
+  },
+  {
+    "lieu": "osm/w175589514",
+    "nom": "Lyford Cay Canal & Marina",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "https://www.lyfordcay.com/",
+    "reservation": "",
+    "via": "",
+    "note": "marina du Lyford Cay Club (membres et invités) ; contact par e-mail ou téléphone seulement"
+  },
+  {
+    "lieu": "osm/r6861829",
+    "nom": "Lyford Cay Yacht Club Canals & Marina",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "https://www.lyfordcay.com/",
+    "reservation": "",
+    "via": "",
+    "note": "marina du Lyford Cay Club (membres et invités) ; contact par e-mail ou téléphone seulement"
+  },
+  {
+    "lieu": "caraibes-gps/1.18/Nassau Harbour",
+    "nom": "Nassau Harbour",
+    "zone": "Bahamas · New Providence",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de Nassau : plusieurs marinas distinctes, pas d'exploitant unique ni de réservation"
+  },
+  {
+    "lieu": "osm/r2314264",
+    "nom": "Old Fort Bay Marina & Yacht Club",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "club privé de membres (site oldfortbayclub.com sans page marina) ; pas de réservation"
+  },
+  {
+    "lieu": "osm/r13328791",
+    "nom": "Sandyport Marina Village & Resort",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "https://www.sandyport.com/",
+    "reservation": "",
+    "via": "",
+    "note": "résidence en canaux, quais privés ; site sans page marina ni réservation de place"
+  },
+  {
+    "lieu": "osm/w175589516",
+    "nom": "Stuart Cove's Marina",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "https://www.stuartcove.com/",
+    "reservation": "",
+    "via": "",
+    "note": "base de plongée Stuart Cove's (Coral Harbour) ; site sans dockage ni réservation de place"
+  },
+  {
+    "lieu": "osm/w80397059",
+    "nom": "Venice Bay Canal & Marina",
+    "zone": "Bahamas · New Providence",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "canal résidentiel probable (non vérifié) ; aucun exploitant ni site trouvé"
+  },
+  {
+    "lieu": "caraibes-gps/1.25/Norman’s Cay Marina",
+    "nom": "Norman’s Cay Marina",
+    "zone": "Bahamas · Norman’s Cay",
+    "nature": "marina",
+    "site": "https://normanscay.com/",
+    "reservation": "https://dockwa.com/explore/destination/g9c8976-normans-cay?form=transient",
+    "via": "dockwa",
+    "note": "bouton « Reserve a slip » de la page marina vers Dockwa (anti-bot, non ouvert)"
+  },
+  {
+    "lieu": "caraibes-gps/1.06/Bimini Big Game Club Marina",
+    "nom": "Bimini Big Game Club Marina",
+    "zone": "Bahamas · North Bimini",
+    "nature": "marina",
+    "site": "https://biggameclubbimini.com/",
+    "reservation": "https://dockwa.com/explore/destination/16c9dd-bimini-big-game-club-resort-marina?form=transient",
+    "via": "dockwa",
+    "note": "Dockwa lié depuis le site ; page Reservations du site = formulaire de message seul"
+  },
+  {
+    "lieu": "osm/w963468881",
+    "nom": "Browns Marina",
+    "zone": "Bahamas · North Bimini",
+    "nature": "marina",
+    "site": "https://www.brownsmarinabimini.com/",
+    "reservation": "",
+    "via": "",
+    "note": "formulaire de réservation PDF à télécharger seulement, pas de réservation en ligne"
+  }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "lieu": "osm/n4695097169",
+  "nom": "Port de Pêche de Saint-François",
+  "zone": "Guadeloupe · Grande-Terre",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port de pêche ; plaisance à la marina de la Grande Saline"
+ },
+ {
+  "lieu": "osm/w1562762808",
+  "nom": "Port de Pêche de Sainte-Anne",
+  "zone": "Guadeloupe · Grande-Terre",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port de pêche, pas de poste visiteur ni de marina"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : marina de la Grande Saline",
+  "nom": "Saint-François : marina de la Grande Saline",
+  "zone": "Guadeloupe · Grande-Terre",
+  "nature": "marina",
+  "site": "https://www.marina-saint-francois.com/",
+  "reservation": "",
+  "via": "",
+  "note": "site vitrine (commerces, capitainerie) ; réservation par e-mail, téléphone ou VHF 9 seulement"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : port de pêche / gare maritime",
+  "nom": "Saint-François : port de pêche",
+  "zone": "Guadeloupe · Grande-Terre",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port de pêche et gare maritime, pas un poste de marina"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-de-Marie-Galante : port local / La Feuillère",
+  "nom": "Capesterre-de-Marie-Galante",
+  "zone": "Guadeloupe · Marie-Galante",
+  "nature": "",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port départemental local ; pas de capitainerie ni réservation en ligne trouvée"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Folle Anse / Trois-Îlets (plage) et quai sucrier",
+  "nom": "Folle Anse",
+  "zone": "Guadeloupe · Marie-Galante",
+  "nature": "",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "quai sucrier du port de commerce (GPMG), pas une marina ; aucune réservation"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grand-Bourg : bassin plaisance / port de pêche et de navettes",
+  "nom": "Grand-Bourg",
+  "zone": "Guadeloupe · Marie-Galante",
+  "nature": "",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "guide interne cite Alizé Soft, lien introuvable ; port géré par la CCMG"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Saint-Louis : baie, bourg et port",
+  "nom": "Saint-Louis",
+  "zone": "Guadeloupe · Marie-Galante",
+  "nature": "",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "baie et petit port ; ZMEL en projet, aucune réservation en ligne trouvée"
+ },
+ {
+  "lieu": "osm/n9194749920",
+  "nom": "Port de L'Anse des Muries",
+  "zone": "Guadeloupe · Terre-de-Haut",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "petit port des Saintes, pas de marina ; aucun site ni réservation en ligne trouvé"
+ },
+ {
+  "lieu": "osm/n2274307400",
+  "nom": "Libertalia",
+  "zone": "Haïti · Petite Cayemite",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site trouvé ; pas de réservation en ligne repérée"
+ },
+ {
+  "lieu": "osm/w375459494",
+  "nom": "Danny's Marina",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site trouvé ; pas de réservation en ligne repérée"
+ },
+ {
+  "lieu": "caraibes-gps/2.14/Errol Flynn Marina",
+  "nom": "Errol Flynn Marina",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "site errolflynnmarina.com en panne (erreur 522), réservation non vérifiable"
+ },
+ {
+  "lieu": "osm/n2529713489",
+  "nom": "Errol Flynn Marina Boatyard",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "chantier de la marina Errol Flynn ; site officiel en panne (522), réservation non vérifiable"
+ },
+ {
+  "lieu": "caraibes-gps/2.16/Montego Bay",
+  "nom": "Montego Bay",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "plaisance_public",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port de commerce et croisière ; plaisance via Montego Bay Yacht Club"
+ },
+ {
+  "lieu": "caraibes-gps/2.16/Montego Bay Yacht Club",
+  "nom": "Montego Bay Yacht Club",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "marina",
+  "site": "https://www.mobayyachtclub.com/",
+  "reservation": "",
+  "via": "",
+  "note": "réservation par téléphone ou VHF 16 seulement, sans formulaire en ligne"
+ },
+ {
+  "lieu": "osm/w374180178",
+  "nom": "Ocho Rios Cruise Ship Terminal",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "terminal de croisière, pas de plaisance"
+ },
+ {
+  "lieu": "caraibes-gps/2.18/Port Morant",
+  "nom": "Port Morant",
+  "zone": "Jamaïque · Jamaïque",
+  "nature": "plaisance_public",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site trouvé ; pas de réservation en ligne repérée"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML",
+  "nom": "Fort-de-France, centre de carénage des Tourelles",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "nature": "",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "zone de réparation navale du port de Fort-de-France, pas de poste visiteur ni réservation"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots",
+  "nom": "Fort-de-France, Étang Z’Abricots",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "nature": "marina",
+  "site": "",
+  "reservation": "https://portail.alizee-soft.com/production/index.php?ID_PO=ZABRIC",
+  "via": "site",
+  "note": "portail Alizée-Soft du port (inscription requise) ; ancien site portetangzabricots.fr détourné"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé",
+  "nom": "Le Lamentin",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "ancien site de plaisance en réhabilitation (CACEM) ; aucune réservation"
+ },
+ {
+  "lieu": "osm/w639831094",
+  "nom": "Morne Cabri",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site trouvé ; pas de réservation en ligne repérée"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout",
+  "nom": "Trois-Îlets",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "nature": "marina",
+  "site": "",
+  "reservation": "https://portail.alizee-soft.com/production/index.php?ID_PO=3ILETS",
+  "via": "site",
+  "note": "portail Alizée-Soft de la marina (inscription requise) ; site marina3ilets.fr en construction"
+ },
+ {
+  "lieu": "osm/n4748755337",
+  "nom": "Yacht Club de la Martinique",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "nature": "marina",
+  "site": "https://www.yacht-club-martinique.com/",
+  "reservation": "",
+  "via": "",
+  "note": "club privé, ponton réservé aux membres ; pas de réservation en ligne"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le François, marina de Pointe Bateau",
+  "nom": "Le François",
+  "zone": "Martinique · Côte Atlantique",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "aucun site trouvé ; capitainerie joignable par téléphone ou VHF 9 seulement"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux",
+  "nom": "Le Robert, marina Jennifer Évasion",
+  "zone": "Martinique · Côte Atlantique",
+  "nature": "marina",
+  "site": "https://marinadurobert.fr/",
+  "reservation": "",
+  "via": "",
+  "note": "site sans formulaire de réservation de place ; contact par e-mail ou téléphone"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance",
+  "nom": "Le Marin",
+  "zone": "Martinique · Côte sud",
+  "nature": "marina",
+  "site": "https://sudnautique.fr/fr/",
+  "reservation": "https://portail.alizee-soft.com/SUDNAUTIQUE",
+  "via": "site",
+  "note": "lien « Réservez votre place » du site Sud Nautique (gestionnaire depuis 2026), portail Alizée-Soft"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Rivière-Pilote, Poirier",
+  "nom": "Rivière-Pilote",
+  "zone": "Martinique · Côte sud",
+  "nature": "",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port de pêche et centre nautique du Poirier, pas de poste visiteur ni réservation"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse",
+  "nom": "Sainte-Luce, bourg",
+  "zone": "Martinique · Côte sud",
+  "nature": "marina",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "pas de marina (rade et bouées) ; aucun site ni réservation en ligne trouvés"
+ },
+ {
+  "lieu": "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote",
+  "nom": "Case-Pilote",
+  "zone": "Martinique · Nord Caraïbe",
+  "nature": "plaisance_public",
+  "site": "",
+  "reservation": "",
+  "via": "",
+  "note": "port de pêche, quai sur accord seulement ; aucun site ni réservation"
+ },
+ {
+  "lieu": "caraibes-gps/4.36/Harbour Village Marina",
+  "nom": "Harbour Village Marina",
+  "zone": "Pays-Bas caribéens · Bonaire",
+  "nature": "marina",
+  "site": "https://www.harbourvillage.com/marina",
+  "reservation": "https://www.harbourvillage.com/bonaire-marina",
+  "via": "site",
+  "note": "page marina avec formulaire « Reservation Inquiry » (demande de place, dates, bateau)"
+ }
+]

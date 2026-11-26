@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Portolea</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--fond, #f4f6f8); font: 15px/1.4 system-ui, sans-serif; }
+    form { width: min(340px, calc(100vw - 32px)); display: grid; gap: 12px; padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 2px 12px #0002; }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    label { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
+    input { padding: 9px 10px; border: 1px solid #c8d0d8; border-radius: 6px; font: inherit; }
+    button { padding: 10px; border: 0; border-radius: 6px; background: var(--large, #0b4f6c); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    p { margin: 0; font-size: 13px; }
+    #erreur { color: #b42318; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <form id="f">
+    <h1>Portolea <span style="font-weight:400">administration</span></h1>
+    <p id="aide" hidden>Première ouverture : choisissez l'identifiant et le mot de passe de l'admin (10 caractères au moins).</p>
+    <label>Identifiant <input id="identifiant" autocomplete="username" required></label>
+    <label>Mot de passe <input id="mot" type="password" autocomplete="current-password" required></label>
+    <label id="l-confirmation" hidden>Confirmer le mot de passe <input id="confirmation" type="password" autocomplete="new-password"></label>
+    <button id="valider">Se connecter</button>
+    <p id="erreur" role="alert"></p>
+  </form>
+  <script>
+    const creer = document.documentElement.dataset.creer === '1';
+    const $ = id => document.getElementById(id);
+    if (creer) {
+      $('aide').hidden = $('l-confirmation').hidden = false;
+      $('mot').autocomplete = 'new-password';
+      $('valider').textContent = 'Créer l’accès';
+    }
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (creer && $('mot').value !== $('confirmation').value) { $('erreur').textContent = 'Les deux mots de passe diffèrent.'; return; }
+      const r = await fetch('api/connexion', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifiant: $('identifiant').value, mot: $('mot').value, creer }) }).catch(() => null);
+      if (r && r.ok) return location.reload();
+      $('erreur').textContent = r ? ((await r.json().catch(() => ({}))).erreur || `Erreur ${r.status}`) : 'Le serveur ne répond pas.';
+    });
+  </script>
+</body>
+</html>

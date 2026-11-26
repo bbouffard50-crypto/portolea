@@ -1,0 +1,37 @@
+// Portolea — formulaire de contact (D039), fonction Cloudflare Pages : POST /api/contact (formulaire HTML, sans JavaScript).
+// Garde le message un an dans l'espace Workers KV « CONTACTS » lié au projet Pages (docs/DEPLOIEMENT.md), sans adresse IP
+// ni cookie. Répond par une redirection vers /fr/contact/#envoye ou #erreur, que la feuille de styles affiche (:target).
+const SUJETS = new Set(['question', 'fiche', 'partenariat', 'presse', 'autre']);
+const UN_AN = 365 * 24 * 3600;
+
+export function lire(champs) {
+  if (champs.get('site')) return null; // champ piège, invisible pour un humain
+  const texte = (nom, max) => String(champs.get(nom) || '').trim().slice(0, max);
+  const m = { nom: texte('nom', 80), email: texte('email', 120), sujet: texte('sujet', 20), message: texte('message', 4000) };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email) || m.message.length < 10) return null;
+  if (!SUJETS.has(m.sujet)) m.sujet = 'autre';
+  return m;
+}
+
+export async function onRequestPost({ request, env }) {
+  const retour = (ancre) => Response.redirect(new URL(`/fr/contact/#${ancre}`, request.url).toString(), 303);
+  let m = null;
+  try { m = lire(await request.formData()); } catch (e) { /* corps illisible */ }
+  if (!m) return retour('erreur');
+  const date = new Date().toISOString();
+  let garde = false, envoye = false;
+  if (env.CONTACTS) {
+    try { // offre gratuite : 1 000 écritures par jour, partagées avec RECHERCHES
+      await env.CONTACTS.put(`${date}:${crypto.randomUUID().slice(0, 8)}`, JSON.stringify({ ...m, date }),
+        { expirationTtl: UN_AN, metadata: { sujet: m.sujet, email: m.email } });
+      garde = true;
+    } catch (e) { /* quota atteint : l'e-mail suffit */ }
+  }
+  if (env.COURRIER) { // Worker workers/courrier : e-mail au fondateur, réponse directe au visiteur
+    try {
+      const r = await env.COURRIER.fetch('https://courrier/', { method: 'POST', body: JSON.stringify({ ...m, date }) });
+      envoye = r.ok;
+    } catch (e) { /* Worker injoignable : la copie KV suffit */ }
+  }
+  return retour(garde || envoye ? 'envoye' : 'erreur');
+}

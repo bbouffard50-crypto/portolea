@@ -1,7 +1,7 @@
 # Outil d’administration (D004, validé)
 
 ## Version locale (D015, en service)
-Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l'admin s'ouvre sur http://localhost:8003 (si ce port est pris, le premier libre de 8005 à 8009 : la fenêtre du Terminal affiche l'adresse).
+Double-clic sur `Administrer Portolea.command` (ou `python3 site/serveur.py admin`) : l'admin s'ouvre sur http://localhost:8000/admin/, servie par le serveur du site (`python3 admin/serveur.py` la sert seule sur 8003). Identifiant et mot de passe (10 caractères au moins) se choisissent à la première ouverture ; empreinte PBKDF2 dans `data/admin/acces.json` (hors Git), à supprimer pour en changer. Session de 12 h (cookie HttpOnly), perdue au redémarrage du serveur ; 5 essais manqués par minute au plus.
 - **Tableaux** (vue d'ouverture) : Îles et zones, Ports et marinas, Mouillages ; colonnes nom, point GPS (pas pour les îles),
   photos, vidéos, description, activités, en bref, publication. Les cellules se modifient sur place (ligne surlignée), puis
   « Enregistrer n lignes » ; une ligne fausse bloque l'envoi et le message la nomme. Description vide : le texte tiré des guides
@@ -11,7 +11,7 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
   comprise), réduites en WebP, en tête de galerie, créditées « Photo <auteur> ». Originaux (`data/raw/photos/`) et WebP hors Git,
   comme les photos libres : garder ses originaux. Vidéos : lien YouTube, trois au plus, publiques et intégrables (clé de `.env`).
 - **Exporter n fiches** télécharge la liste affichée, filtres compris (tableau ouvert, pays, recherche ; sur la carte, ses
-  filtres), par exemple `nootic-mouillages-martinique-<date>.json` ; « tout exporter » prend toutes les fiches. Le fichier JSON donne lieux et zones avec nom,
+  filtres), par exemple `portolea-mouillages-martinique-<date>.json` ; « tout exporter » prend toutes les fiches. Le fichier JSON donne lieux et zones avec nom,
   position, publication, description, activités, services des ports, bref des mouillages, liens des vidéos, plus « info » en
   lecture seule (pays, adresse, crédits des photos, texte des guides), « fiche » (le contenu de la page publiée : résumé, en bref, passage du guide, rubriques du mouillage, faits du web, services et documents du port, réglementation, voisins, questions, photos avec le lien de l'image, vidéos ; pour une zone, sa page, ses escales et ses médias) et « aide » (valeurs permises). **Importer** relit ce fichier
   modifié : aperçu des changements fiche par fiche, puis « Appliquer » ; un champ absent garde sa valeur, une fiche sans clé devient
@@ -27,7 +27,7 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
 - **Carte** : onglet **Lieux** : chercher et filtrer (pays, type, position, publication), cliquer un lieu dans la liste ou sur la carte, modifier, « Enregistrer ». Repère magenta à glisser ; un lieu sans position se place d'un clic sur la carte.
 - Onglet **Îles et zones** : nom, rattachement, texte de présentation (une ligne vide sépare deux paragraphes).
 - **Ajouter un point** puis clic sur la carte : île la plus proche proposée, créé en brouillon.
-- **Mettre à jour le site** relance `site/build.py` (une dizaine de secondes) ; le site se consulte avec `Ouvrir Nootic.command`.
+- **Mettre à jour le site** traduit d'abord les blocs nouveaux ou modifiés dans les langues déjà ouvertes (`etl/traduire.py`, D043 : une langue est ouverte dès que `data/traductions/<lg>.csv` existe), puis relance `site/build.py` (une dizaine de secondes) ; le site se consulte avec `Ouvrir Portolea.command`.
 Fenêtre « En bref » d'un port : le formulaire du référentiel port (D052, le même que localhost:8004/ports).
 Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités), `data/review/attributs-ports.csv` (ports au référentiel, D052 ; les cinq services du bandeau y sont des colonnes `svc_*`),
 `data/review/attributs-mouillages.csv` (en bref, D016), `site/contenu/photos-escales.json` et `videos-escales.json` (médias, îles comprises).

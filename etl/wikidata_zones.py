@@ -19,7 +19,7 @@ import import_points_gps as imp  # noqa: E402
 
 SORTIE = RACINE / "data/raw/wikidata/pays.json"
 API = "https://www.wikidata.org/w/api.php"
-AGENT = "NooticBot/0.1 (guide nautique ; faits des pays, a chaque ajout de pays)"
+AGENT = "PortoleaBot/0.1 (guide nautique ; faits des pays, a chaque ajout de pays)"
 
 
 def appel(api=API, **params):

@@ -1,4 +1,4 @@
-/* Nootic — fiche lieu : navires AIS au mouillage, relevé quotidien (etl/frequentation_ais.py, D032).
+/* Portolea — fiche lieu : navires AIS au mouillage, relevé quotidien (etl/frequentation_ais.py, D032).
    Un instantané, partiel par nature : seuls les navires équipés d'un émetteur AIS et reçus par le réseau comptent.
    La ligne sous la carte le dit avec la date, l'heure et le détail par catégorie ; sur la carte interactive, un picto par
    navire (voilier, moteur, cargo, pêche, passagers, inconnu : les mêmes que dans la ligne), grossi par taille, anonyme
@@ -123,7 +123,7 @@
       carte.on('style.load', couche); // le style change avec le thème : la couche se repose à chaque fois
       if (carte.isStyleLoaded()) couche();
     };
-    if (figure.nooticCarte) poser(figure.nooticCarte);
-    else figure.addEventListener('nootic:carte', function (e) { poser(e.detail); });
+    if (figure.portoleaCarte) poser(figure.portoleaCarte);
+    else figure.addEventListener('portolea:carte', function (e) { poser(e.detail); });
   }
 })();

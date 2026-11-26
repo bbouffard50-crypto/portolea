@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&display=swap");
 
-/* Nootic — composants. Mobile d'abord ; toutes les valeurs viennent de tokens.css. */
+/* Portolea — composants. Mobile d'abord ; toutes les valeurs viennent de tokens.css. */
 
 .n-scope {
   font-family: var(--font-texte);

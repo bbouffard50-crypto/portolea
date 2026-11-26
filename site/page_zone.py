@@ -1,8 +1,9 @@
-"""Pages de destination : pays, régions, archipels et îles, leurs hubs « mouillages » et « ports » (D003),
-et l'annuaire du bassin (/fr/antilles/). Chaque page liste les escales de la zone, liées à leur fiche quand elle existe.
+"""Pages de destination : pays, régions, archipels et îles (D003 ; plus de hub de type par zone depuis D058),
+et l'annuaire du bassin (/fr/antilles/) avec ses pages mouillages et ports. Chaque page liste les escales de la zone, liées à leur fiche quand elle existe.
 
-Pages de pays, régions, archipels et îles (D019) : drapeau et faits pratiques sous le titre, puis mouillages et ports
-(carte zone.js et liste du nord au sud), arriver par la mer, quand venir, découvrir, histoire, carte d'identité.
+Pages de pays, régions, archipels et îles (D019, D046) : drapeau, titre et décompte des escales, puis découvrir, mouillages et ports
+(carte zone.js et liste du nord au sud), histoire, arriver par la mer, quand venir ; à côté, faits pratiques, mieux notés,
+carte d'identité.
 Faits : Wikidata (etl/wikidata_zones.py, etl/drapeaux.py) ; formalités : celles de l'accueil ; le reste est rédigé dans
 site/contenu/zones/<chemin>.json quand il existe."""
 import json
@@ -13,8 +14,9 @@ from pathlib import Path
 import donnees
 import fiche_auto
 import page_lieu
+import classement
 from composants import SITE_URL, e, icones, json_ld, noeuds_site
-from page_accueil import bloc_regions
+from page_accueil import PICTO, bloc_regions
 from page_lieu import ancetres, bloc_fil
 
 ESCALES = ("mouillage", "port_marina")
@@ -26,6 +28,7 @@ CONTENU = ICI / "contenu/zones"
 FAITS = donnees.RACINE / "data/raw/wikidata/pays.json"
 DRAPEAUX = donnees.RACINE / "data/raw/wikidata/drapeaux.json"
 LISTE_OUVERTE = 12  # au-delà, la liste des escales est repliée sous la carte
+MIEUX_NOTES = 10  # « Les mieux notés » d'une zone, dans la colonne de droite : 10 au plus (D045, D046)
 SANS_FAITS = {"US"}  # la page parle de la Floride : les chiffres des États-Unis n'y diraient rien
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
@@ -40,18 +43,16 @@ def lire(chemin):
 
 
 CLES_PAYS = {"langues", "monnaie", "pratique", "chiffres"}  # valent pour tout le pays : jamais dans le texte d'une île
-CLES = {"_note", "nom_article", "accroche", "description", "histoire", "arriver", "saisons", "evenements", "evenements_note"} | CLES_PAYS
+CLES = {"_note", "nom_article", "description", "histoire", "arriver", "saisons", "evenements", "evenements_note"} | CLES_PAYS
 
 
 def valider(c, pays):
     """Erreurs de format d'un texte rédigé (site/contenu/zones/*.json) ; `pays` : page de pays, sinon d'île ou d'archipel."""
     err = [f"clé inconnue : {k}" for k in c if k not in CLES]
     err += [f"clé réservée aux pays : {k}" for k in c if k in CLES_PAYS and not pays]
-    for k in ("nom_article", "accroche", "evenements_note", "langues", "monnaie", "_note"):
+    for k in ("nom_article", "evenements_note", "langues", "monnaie", "_note"):
         if k in c and not (isinstance(c[k], str) and c[k].strip()):
             err.append(f"{k} : texte attendu")
-    if len(c.get("accroche", "")) > 220:
-        err.append("accroche : 220 caractères au plus")
     if not all(isinstance(x, str) and x.strip() for x in c.get("description", [])):
         err.append("description : liste de paragraphes")
     for k in ("histoire", "arriver", "pratique", "chiffres"):
@@ -166,7 +167,7 @@ def bloc_puces(z, f, c, dr):
     return f'<dl class="z-puces">{dl}</dl>' if dl else ""
 
 
-def bloc_carte(d, nom, lieux, publiees):
+def bloc_carte(d, nom, lieux, publiees, notes=None):
     """Carte interactive des escales (zone.js), sur le fond de carte commun à ses escales, sinon celui de l'accueil."""
     places = [x for x in lieux if x.get("lat") is not None]
     if not places:
@@ -176,7 +177,8 @@ def bloc_carte(d, nom, lieux, publiees):
     points = [{"n": x["nom"], "t": "port" if x["type"] == "port_marina" else "mouillage",
                "s": donnees.LIBELLE_SOUS_TYPE.get(x["sous_type"], LIBELLE[x["type"]]),
                "u": d["chemins_lieux"][x["ext_key"]] if d["chemins_lieux"][x["ext_key"]] in publiees else "",
-               "la": round(x["lat"], 5), "lo": round(x["lon"], 5)} for x in places]
+               "la": round(x["lat"], 5), "lo": round(x["lon"], 5),
+               **({"q": notes[x["ext_key"]]} if notes and x["ext_key"] in notes else {})} for x in places]
     donnees_ = json.dumps(points, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # Les repères du design system (Marqueur) : rond et ancre pour un mouillage, carré et voilier pour un port.
     pictos = {"mouillage": icones.chemins("anchor"), "port": icones.chemins("sailboat")}
@@ -221,8 +223,12 @@ def bloc_saison(c):
             f'<ul class="z-detail">{detail}</ul>{note}')
 
 
-def bloc_identite(f, c):
-    """Carte d'identité du pays : faits Wikidata et chiffres du texte rédigé."""
+def bloc_identite(f, c, z, dr, pays):
+    """Carte d'identité (D054) : d'abord ce qu'on vérifie avant d'appareiller (pavillon, monnaie, langues, indicatif, pratique),
+    puis, pour un pays, les faits Wikidata et les chiffres du texte rédigé. Un seul bloc, sans doublon d'indicatif."""
+    puces = bloc_puces(z, f, c, dr)
+    if not pays:
+        return puces
     lignes = [("Capitale", f.get("capitale"))]
     if f.get("population"):
         annee = f" ({f['population_annee']})" if f.get("population_annee") else ""
@@ -233,15 +239,17 @@ def bloc_identite(f, c):
             lignes.append(("Densité", f"{milliers(round(f['population'] / f['superficie_km2']))} habitants au km²"))
     if f.get("sommet"):
         lignes.append(("Point culminant", f"{majuscule(f['sommet']['nom'])}, {milliers(f['sommet']['altitude_m'])} m"))
-    lignes += [tuple(x) for x in c.get("chiffres", [])]
+    lignes += [tuple(x) for x in c.get("chiffres", []) if not (f.get("indicatif") and x[0].lower().startswith("indicatif"))]
     dl = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in lignes if v)
-    return f'<dl class="z-dl">{dl}</dl>' if dl else ""
+    return puces + (f'<dl class="z-dl">{dl}</dl>' if dl else "")
 
 
-def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources):
+def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, iles="", ouvert=""):
     """Les parties d'une page de destination, dans l'ordre d'un équipage qui prépare son escale :
-    où s'arrêter, comment arriver, quand venir, puis l'île elle-même. Renvoie (drapeau, puces, chapô, parties)."""
+    où s'arrêter, comment arriver, quand venir, puis l'île elle-même. Renvoie (drapeau, puces, chapô, parties).
+    `iles` : les cartes des sous-zones d'un groupement (D053) ; `ouvert` : ses escales hors sous-zone, toujours visibles."""
     faits, dr, formalite = sources
+    cl = c
     c = contenu_zone(relatif)
     # Une île reprend de son pays ce qui vaut partout (langues, monnaie, pratique) et ajoute à ses saisons et
     # événements ceux du pays : jours fériés et saison cyclonique la concernent aussi.
@@ -250,34 +258,39 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources):
          **{k: list({x["nom"]: x for x in cp.get(k, []) + c.get(k, [])}.values()) for k in ("saisons", "evenements")}}  # l'île l'emporte à nom égal
     f = faits.get(z["pays"], {}) if z["pays"] not in SANS_FAITS else {}
     chapo = compte(lieux, publiees, d)
-    carte = bloc_carte(d, nom, lieux, publiees)
-    if len(lieux) > LISTE_OUVERTE:  # la carte les montre déjà : la liste complète ne repousse pas la suite de la page
-        escales = f'<details class="z-liste"><summary class="n-btn n-btn--secondaire">Voir la liste des {len(lieux)} escales</summary>{escales}</details>'
-    escales = (f'<p class="l-corriger">{e(chapo)} Du nord au sud.</p>' if c.get("accroche") and lieux else "") + carte + escales
+    carte = bloc_carte(d, nom, lieux, publiees, cl["notes"] if cl else None)
+    if escales and (len(lieux) > LISTE_OUVERTE or iles):  # la carte (et les cartes d'îles) les montrent déjà : la liste ne repousse pas la suite
+        n = len(lieux) - ouvert.count("<li>")
+        escales = f'<details class="z-liste"><summary class="n-btn n-btn--secondaire">Voir la liste des {n} escales</summary>{escales}</details>'
+    escales = carte + iles + ouvert + escales
     paragraphes = "".join(f"<p>{e(x)}</p>" for x in c.get("description", []))
     histoire = "".join(f'<li><span class="z-frise__date">{e(a)}</span><p>{e(t)}</p></li>' for a, t in c.get("histoire", []))
     pays = z["niveau"] == "pays" or d["chemins"][z["pays"]] == relatif
-    parties = [partie("escales", "Mouillages et ports", escales),
+    parties = [partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", paragraphes),
+               partie("escales", "Mouillages et ports", escales),
+               partie("histoire", "Un peu d’histoire", histoire and f'<ol class="z-frise">{histoire}</ol>'),
                partie("arriver", "Arriver par la mer", bloc_arriver(z, c, dr, formalite.get(d["chemins"][z["pays"]]))),
                partie("saison", "Quand venir", bloc_saison(c)),
-               partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", paragraphes),
-               partie("histoire", "Un peu d’histoire", histoire and f'<ol class="z-frise">{histoire}</ol>'),
-               partie("identite", "Carte d’identité", bloc_identite(f, c) if pays else "", "l-bref")]
+               partie("palmares", "Les meilleurs spots", bloc_mieux_notes(d, lieux, cl, z) if cl else "", "l-bref"),
+               partie("identite", "Carte d’identité", bloc_identite(f, c, z, dr, pays), "l-bref")]
     code = z["pays"]
-    return (drapeau(code, 40, f"Drapeau : {imp.PAYS[code]}"), bloc_puces(z, f, c, dr), e(c.get("accroche") or chapo), parties,
+    return (drapeau(code, 40, f"Drapeau : {imp.PAYS[code]}"), "", e(chapo), parties,
             bool(carte))
 
 
-def lien(lieu, url, publiees):
-    """Une escale : pilule vers sa fiche, ou pilule pointillée quand la fiche reste à écrire."""
+def lien(lieu, url, publiees, notes=None):
+    """Une escale : pilule vers sa fiche (avec son Portolea score, D045), ou pilule pointillée quand la fiche reste à écrire."""
     libelle = donnees.LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE[lieu["type"]])
+    note = (notes or {}).get(lieu["ext_key"])
+    if note is not None:
+        libelle += f" · {page_lieu._dec(note)}/10"
     if url in publiees:
         return f'<li><a class="h-lien" href="{url}">{e(lieu["nom"])}<span class="h-lien__n">{e(libelle)}</span></a></li>'
     return (f'<li><span class="h-lien h-lien--sans">{e(lieu["nom"])}<span class="h-lien__n">{e(libelle)} · '
             'fiche à venir</span></span></li>')
 
 
-def groupes(d, lieux, cle_de_groupe, nom_de_groupe, url_de_groupe, publiees):
+def groupes(d, lieux, cle_de_groupe, nom_de_groupe, url_de_groupe, publiees, notes=None):
     """Les escales réparties en groupes (île, archipel ou pays), chacun titré et lié à sa page."""
     par_groupe = defaultdict(list)
     for lieu in lieux:
@@ -285,7 +298,7 @@ def groupes(d, lieux, cle_de_groupe, nom_de_groupe, url_de_groupe, publiees):
     o = []
     for cle, membres in par_groupe.items():
         membres.sort(key=lambda x: -(x["lat"] if x.get("lat") is not None else -90))  # du nord au sud, comme on longe la côte
-        items = "".join(lien(x, d["chemins_lieux"][x["ext_key"]], publiees) for x in membres)
+        items = "".join(lien(x, d["chemins_lieux"][x["ext_key"]], publiees, notes) for x in membres)
         titre = ""
         if len(par_groupe) > 1 or cle is not None:
             nom = e(nom_de_groupe(cle))
@@ -294,18 +307,113 @@ def groupes(d, lieux, cle_de_groupe, nom_de_groupe, url_de_groupe, publiees):
     return f'<div class="h-regions">{"".join(o)}</div>'
 
 
-def presentation(zone, nom, medias):
+MARINAS = ("Marina", "leisure=marina")
+
+
+def bloc_iles(d, enfants, lieux, enfant, c, publiees):
+    """Zone de groupement (pays, archipel, région ; D053) : une carte par sous-zone qui a des escales, du nord au sud :
+    nom, niveau, mouillage le mieux noté, marina ou port, nombre de mouillages et de ports (liens vers la page de la sous-zone)."""
+    par_enfant = defaultdict(list)
+    for x in lieux:
+        k = enfant(x)
+        if k:
+            par_enfant[k].append(x)
+
+    def latitude(k):
+        lats = [x["lat"] for x in par_enfant[k] if x.get("lat") is not None]
+        return -(sum(lats) / len(lats)) if lats else 90
+
+    o = []
+    for k in sorted(par_enfant, key=latitude):
+        z, membres = enfants[k], par_enfant[k]
+
+        def court(lieu, ile=z["nom"]):  # « Mustique : Britannia Bay / Lovell » -> « Britannia Bay » : l'île est déjà le titre de la carte
+            return donnees.nom_court(re.sub(rf"^{re.escape(ile)} : ", "", lieu["nom"]))
+
+        lignes = ""
+        cles = classement.classes(membres, c)
+        if cles:
+            top = next(x for x in membres if x["ext_key"] == cles[0])
+            lignes += (f'<p class="h-ile__top">Mieux noté&nbsp;: <a href="{d["chemins_lieux"][cles[0]]}">{e(court(top))}</a> '
+                       f'{page_lieu._dec(c["fiches"][cles[0]]["note"])}/10</p>')
+        ports = sorted((x for x in membres if x["type"] == "port_marina"), key=lambda x: (x["sous_type"] not in MARINAS, x["nom"]))
+        if ports:
+            p, url = ports[0], d["chemins_lieux"][ports[0]["ext_key"]]
+            nom_ = f'<a href="{url}">{e(court(p))}</a>' if url in publiees else e(court(p))
+            reste = f" et {len(ports) - 1} autre{'s' if len(ports) > 2 else ''}" if len(ports) > 1 else ""
+            lignes += f'<p class="h-ile__top">{"Marina" if p["sous_type"] in MARINAS else "Port"}&nbsp;: {nom_}{reste}</p>'
+        types = ""
+        for t in ESCALES:
+            n = sum(x["type"] == t for x in membres)
+            if not n:
+                continue
+            texte = donnees.nombre(n, t)
+            texte = f'<a href="{d["chemins"][k]}#escales" aria-label="{e(z["nom"])} : {texte}">{texte}</a>'
+            types += f"<li>{icones.svg(PICTO[t])}{texte}</li>"
+        o.append(f'<li class="h-ile"><h3 class="h-ile__nom"><a href="{d["chemins"][k]}">{e(z["nom"])}</a></h3>'
+                 f'<p class="h-ile__zone">{donnees.NIVEAU[z["niveau"]]}</p>{lignes}<ul class="h-ile__types">{types}</ul></li>')
+    return f'<ul class="h-iles">{"".join(o)}</ul>' if o else ""
+
+
+CONFIANCE = {"elevee": "confiance élevée", "moyenne": "confiance moyenne"}
+
+
+def bloc_classement(d, cles, c, bassin=False):
+    """Liste classée des mouillages (D045) : rang, nom, zone, libellé et confiance, points forts, badge des tops, note.
+    Le rang est celui de la zone de référence du mouillage (`bassin` : son rang dans le bassin)."""
+    par_cle = {x["ext_key"]: x for x in d["lieux"]}
+    o = []
+    for k in cles:
+        r, f, lieu = c["rangs"][k], c["fiches"][k], par_cle[k]
+        zone = d["par_cle"][lieu["zone_key"]]
+        ou = donnees.nom_zone(zone) if zone["niveau"] == "pays" else f'{zone["nom"]}, {imp.PAYS[zone["pays"]]}'
+        forts = f'<span class="n-lieu__faits">{e(", ".join(f["forts"]))}</span>' if f["forts"] else ""
+        top = (f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else "")
+        o.append(f'<li class="z-rang"><span class="z-rang__n">{c["bassin"][k] if bassin else r["rang"]}</span>'
+                 f'<a class="n-lieu n-lieu--plat" href="{d["chemins_lieux"][k]}"><span class="z-rang__corps">'
+                 f'<span class="n-lieu__nom">{e(donnees.nom_court(lieu["nom"]))}</span>'
+                 f'<span class="n-lieu__zone">{e(ou)} · {e(f["libelle"])} · {CONFIANCE[f["confiance"]]}</span>{forts}{top}</span>'
+                 f'<span class="z-rang__note">{page_lieu._dec(f["note"])}<small>/10</small></span></a></li>')
+    return f'<ol class="z-classement">{"".join(o)}</ol>' if o else ""
+
+
+def bloc_mieux_notes(d, lieux, c, z):
+    """Pages de zone (D045, D046, D054) : dans la colonne de droite, les escales classées de la zone du mieux noté au moins bien,
+    10 au plus : rang, picto (mouillage ou port), nom, son île quand ce n'est pas la zone de la page, Portolea score, lien vers la fiche."""
+    par_cle = {x["ext_key"]: x for x in d["lieux"]}
+    o = []
+    for i, k in enumerate(classement.classes(lieux, c)[:MIEUX_NOTES], 1):
+        lieu, zone = par_cle[k], d["par_cle"][par_cle[k]["zone_key"]]
+        ile = f'<span class="z-top__ile">{e(zone["nom"])}</span>' if d["chemins"][zone["ext_key"]] != d["chemins"][z["ext_key"]] else ""
+        o.append(f'<li><span class="z-top__n">{i}</span><a href="{d["chemins_lieux"][k]}">{icones.svg(PICTO[lieu["type"]])}'
+                 f'<span class="z-top__nom">{e(donnees.nom_court(lieu["nom"]))}{ile}</span></a>'
+                 f'<span class="z-top__note">{page_lieu._dec(c["fiches"][k]["note"])}<small>/10</small></span></li>')
+    return f'<ol class="z-top">{"".join(o)}</ol><p class="l-corriger">Portolea score sur 10, du mieux noté au moins bien.</p>' if o else ""
+
+
+PHOTOS_ZONE, VIDEOS_ZONE = 6, 3  # D054 : sans média propre, une zone emprunte ceux de ses escales, les mieux notées d'abord
+
+
+def presentation(zone, nom, medias, lieux=(), c=None):
     """Ce que l'admin a saisi pour la zone (D015) : (texte et activités, galerie, vidéos).
-    Le texte : paragraphes séparés par une ligne vide. `medias` : (photos validées, vidéos validées, dimensions)."""
+    Le texte : paragraphes séparés par une ligne vide. `medias` : (photos validées, vidéos validées, dimensions).
+    Sans photo ni vidéo propre (D054), la zone montre celles de ses escales : une par escale, les mieux notées d'abord, puis du nord au sud."""
     photos_, videos_, dims = medias
     paragraphes = "".join(f"<p>{e(x.strip())}</p>" for x in (zone.get("texte") or "").split("\n\n") if x.strip())
     photos = [p for p in photos_.get(zone["ext_key"], []) if p["id"] in dims]
+    videos = videos_.get(zone["ext_key"], [])
+    if lieux and not (photos or videos):
+        classes = classement.classes(lieux, c) if c else []
+        ordre = sorted(lieux, key=lambda x: (x["ext_key"] not in classes, classes.index(x["ext_key"]) if x["ext_key"] in classes else 0,
+                                             -(x["lat"] if x.get("lat") is not None else -90)))
+        photos = [p for x in ordre for p in photos_.get(x["ext_key"], [])[:1] if p["id"] in dims][:PHOTOS_ZONE]
+        videos = [v for x in ordre for v in videos_.get(x["ext_key"], [])[:1]][:VIDEOS_ZONE]
     galerie = page_lieu.bloc_galerie(nom, photos, dims, False) if photos else ""
-    return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos_.get(zone["ext_key"], []), False)
+    return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos, False)
 
 
 def colonnes(titre_, chapo, texte, puces, galerie, videos, parties):
-    """Page de zone (D046) : la grille des fiches (D022, lieu.html). À gauche, le titre, l'accroche, le sommaire puis les
+    """Page de zone (D046) : la grille des fiches (D022, lieu.html). À gauche, le titre, le décompte des escales puis les
     parties dans l'ordre d'un équipage (escales, arrivée, saison, découverte, histoire) ; à droite, colonne collante,
     « En bref » (pavillon, monnaie, langues…), la carte d'identité, les photos et les vidéos. Sur téléphone, une colonne :
     titre, en bref, photos, sommaire, parties, vidéos, identité (site.css, l'ordre des fiches)."""
@@ -313,10 +421,10 @@ def colonnes(titre_, chapo, texte, puces, galerie, videos, parties):
     entete = f'<header class="l-titre">{titre_}<p class="t-lead s-section__chapo">{chapo}</p>{texte}</header>'
     bref = (f'<section class="l-bref" id="bref" aria-labelledby="t-bref"><h2 class="u-masque" id="t-bref">En bref</h2>{puces}</section>'
             if puces else "")
-    ordre = ("escales", "arriver", "saison", "decouvrir", "histoire")  # la carte d'identité, à côté, reste hors du sommaire
-    sommaire = page_lieu.bloc_sommaire([x for x in parties if x[0] in ordre]) if sum(bool(p[k]) for k in ordre) > 2 else ""
+    ordre = ("decouvrir", "escales", "histoire", "arriver", "saison")  # les meilleurs spots et l'identité restent à côté
+    sommaire = ""  # D054 : plus d'onglets sur les pages de zone
     principal = "".join(p[k] for k in ordre)
-    return (f'<div class="s-contenu l-corps"><div class="l-cote">{bref}{p["identite"]}{galerie}{videos}</div>'
+    return (f'<div class="s-contenu l-corps"><div class="l-cote">{bref}{p["palmares"]}{p["identite"]}{galerie}{videos}</div>'
             f'<div class="l-principal">{entete}{sommaire}{principal}</div></div>')
 
 
@@ -356,8 +464,9 @@ def compte(lieux, publiees, d):
     return f'{" et ".join(parts)} répertoriés, dont {fiches} avec leur fiche. Données vérifiées le {donnees.DATE_DONNEES}.'
 
 
-def construire(d, publiees):
-    """Toutes les pages de destination. `publiees` : chemins des fiches construites."""
+def construire(d, publiees, c=None):
+    """Toutes les pages de destination. `publiees` : chemins des fiches construites ; `c` : classement.calculer (D045)."""
+    c = c or classement.VIDE
     escales = [x for x in d["lieux"] if x["type"] in ESCALES]
     dans = defaultdict(list)  # zone -> ses escales, sous-zones comprises
     for lieu in escales:
@@ -373,7 +482,7 @@ def construire(d, publiees):
             continue
         faites.add(relatif)
         nom = donnees.nom_zone(z)
-        etapes, vus = [("Nootic", f"/{donnees.LANGUE}/"), BASSIN], set()
+        etapes, vus = [("Portolea", f"/{donnees.LANGUE}/"), BASSIN], set()
         for a in ancetres(d, cle):
             if d["chemins"][a["ext_key"]] not in vus:
                 vus.add(d["chemins"][a["ext_key"]])
@@ -392,51 +501,50 @@ def construire(d, publiees):
             return d["chemins"][k] if k else None
 
         lieux = dans[cle]
-        hubs = [h for h in (donnees.hub(d, cle, t) for t in ESCALES) if h]
-        boutons = "".join(f'<a class="h-lien" href="{h["url"]}">Les {h["texte"]}</a>' for h in hubs)
-        corps = (f'<ul class="h-liens">{"".join(f"<li>{b}</li>" for b in [boutons] if b)}</ul>' if boutons else "")
-        corps += groupes(d, lieux, enfant, nom_groupe, url_groupe, publiees) if lieux else ""
+        # Un groupement (D053) : une carte par sous-zone, ses escales hors sous-zone toujours visibles, la liste par sous-zone repliée.
+        iles = bloc_iles(d, enfants, lieux, enfant, c, publiees)
+        ouvert, par_sous_zone = "", lieux
+        if iles:
+            directs = [x for x in lieux if enfant(x) is None]
+            par_sous_zone = [x for x in lieux if enfant(x) is not None]
+            if directs:
+                ouvert = (f'<h3 class="t-h3">{e(nom_groupe(None))}</h3>'
+                          + groupes(d, directs, lambda x: None, nom_groupe, url_groupe, publiees, c["notes"]))
+        corps = groupes(d, par_sous_zone, enfant, nom_groupe, url_groupe, publiees, c["notes"]) if par_sous_zone else ""  # D046 : sans lien vers les hubs
         if not lieux and enfants:
             corps += '<ul class="h-liens">' + "".join(
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
         ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else "Antilles"
-        drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources)
+        drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources, c, iles, ouvert)
         pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, chapo, "", relatif,
-                          f"{nom} ({ou}) : mouillages et ports | Nootic",
+                          f"{nom} ({ou}) : mouillages et ports | Portolea",
                           f"Les mouillages, ports et marinas de {nom} : abri, services et formalités, fiche par fiche."[:155],
-                          presentation(z, nom, medias), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
-
-        for type_ in ESCALES:
-            h = donnees.hub(d, cle, type_)
-            if not h:
-                continue
-            pluriel = donnees.TYPES[type_][2]
-            choisis = [x for x in lieux if x["type"] == type_]
-            titre = f"{pluriel.capitalize()} : {nom}"
-            pages.append(page(etapes + [(pluriel.capitalize(), None)], donnees.NIVEAU[z["niveau"]], titre,
-                              e(compte(choisis, publiees, d)), groupes(d, choisis, enfant, nom_groupe, url_groupe, publiees),
-                              h["url"], f"{titre} | Nootic",
-                              f"Les {pluriel} de {nom} répertoriés par Nootic, avec abri, fonds et services."[:155]))
+                          presentation(z, nom, medias, lieux, c), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
 
     # L'annuaire du bassin et ses deux hubs, groupés par pays.
     racine = f"/{donnees.LANGUE}/"
-    fil = [("Nootic", racine)]
+    fil = [("Portolea", racine)]
     corps = (f'<ul class="h-liens"><li><a class="h-lien" href="{BASSIN[1]}mouillages/">Tous les mouillages</a></li>'
              f'<li><a class="h-lien" href="{BASSIN[1]}ports/">Tous les ports et marinas</a></li></ul>'
              f'<div class="h-regions">{bloc_regions(d)}</div>')
     pages.append(page(fil + [("Antilles", None)], "Bassin", "Toutes les destinations des Antilles",
                       e(compte(escales, publiees, d)), corps, BASSIN[1],
-                      "Destinations des Antilles : mouillages et ports par pays | Nootic",
+                      "Destinations des Antilles : mouillages et ports par pays | Portolea",
                       "De Miami au Venezuela : les pays, îles et archipels des Antilles, et leurs mouillages et ports."))
 
     for type_ in ESCALES:
         pluriel = donnees.TYPES[type_][2]
         choisis = sorted((x for x in escales if x["type"] == type_ and d["par_cle"][x["zone_key"]]["pays"] not in donnees.HORS_ACCUEIL),
                          key=lambda x: imp.PAYS[d["par_cle"][x["zone_key"]]["pays"]])
+        chapo_, corps_ = compte(choisis, publiees, d), groupes(d, choisis, lambda x: d["par_cle"][x["zone_key"]]["pays"], lambda k: imp.PAYS[k],
+                                                              lambda k: d["chemins"][k], publiees, c["notes"])
+        if type_ == "mouillage" and c["par_zone"].get(None):
+            n = len(c["par_zone"][None])
+            chapo_ = f"{n} mouillages classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. {chapo_}"
+            corps_ = (bloc_classement(d, c["par_zone"][None], c, bassin=True)
+                      + f'<h2 class="t-h2">Tous les mouillages, pays par pays</h2>{corps_}')
         pages.append(page(fil + [BASSIN, (pluriel.capitalize(), None)], "Bassin", f"{pluriel.capitalize()} des Antilles",
-                          e(compte(choisis, publiees, d)),
-                          groupes(d, choisis, lambda x: d["par_cle"][x["zone_key"]]["pays"], lambda k: imp.PAYS[k],
-                                  lambda k: d["chemins"][k], publiees),
-                          f"{BASSIN[1]}{donnees.TYPES[type_][0]}/", f"{pluriel.capitalize()} des Antilles | Nootic",
-                          f"Tous les {pluriel} des Antilles répertoriés par Nootic, pays par pays."))
+                          e(chapo_), corps_,
+                          f"{BASSIN[1]}{donnees.TYPES[type_][0]}/", f"{pluriel.capitalize()} des Antilles | Portolea",
+                          f"Tous les {pluriel} des Antilles répertoriés par Portolea, pays par pays."))
     return pages

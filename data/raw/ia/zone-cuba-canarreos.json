@@ -1,7 +1,7 @@
 {
- "empreinte": "3d2303871aed97682493829c6e90ee72737edcca",
+ "empreinte": "03b713345102b49febbbe6ad38aa611f10182f86",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Canarreos",
   "niveau": "archipel",
@@ -26,48 +26,49 @@
  "reponse": {
   "nom_article": "les Canarreos",
   "description": [
-   "L'archipel compte plusieurs centaines de cayes et d'îlots, au sud-ouest de Cuba, autour de l'Isla de la Juventud. Eaux claires, fonds de sable blanc et récifs attirent les plongeurs comme les navigateurs. Beaucoup de cayes restent inhabitées : on y trouve des mouillages isolés, à condition de respecter les autorisations en vigueur.",
-   "Pour un voilier, Cayo Largo del Sur est l'escale centrale, avec sa marina et son port d'entrée. Le chenal, balisé, reste étroit et alterne sable et corail ; les fonds annoncés vont de 2,5 à 5 m, et le tirant d'eau se vérifie passe par passe. Siguanea sert de mouillage sur la côte sud de l'île, mais son accès et celui d'El Colony, dont le seuil est peu profond, restent à reconfirmer. Ne comptez pas sur Nueva Gerona pour un bateau de plaisance. L'abri varie avec le vent et la houle.",
-   "À terre, Cayo Largo offre de longues plages, des hôtels et des restaurants, mais le ravitaillement y reste limité. Pour l'eau, le carburant ou le chantier, prévoyez des réserves : fournitures restreintes selon l'île, paiement à confirmer, levage non vérifié. Les déplacements sont étroitement encadrés par les autorités maritimes et les gardes-frontières ; Rosario, Rico et les autres cayes ne se visitent que sur un itinéraire autorisé."
+   "Les Canarreos forment une longue chaîne de quelque 350 îles et cayos bas, au sud-ouest de Cuba, entre le golfe de Batabanó au nord et le golfe de Cazones à l'est. Les îles, récentes et faites de calcaire, sont couvertes de mangrove. Seules deux sont aménagées : l'Isla de la Juventud, la plus grande, et Cayo Largo del Sur, seule île habitée du reste de la chaîne. On y vient pour les eaux peu profondes, les plages de sable blanc et les récifs.",
+   "Pour un voilier, l'escale principale est Cayo Largo del Sur, port d'entrée de la côte sud, avec sa marina. Les fonds y varient de 2,5 à 5 m sur sable blanc, et les chenaux de sable et de corail changent : il faut suivre le balisage à la lettre et vérifier son tirant d'eau. Du côté de l'Isla de la Juventud, le mouillage de Siguanea et la marina El Colony sont derrière un seuil peu profond ; Nueva Gerona n'est pas un port de plaisance.",
+   "À terre, Cayo Largo est un complexe hôtelier avec de longues plages et quelques restaurants, mais le ravitaillement reste limité. Les autres cayos, dont Cayo Rosario et Cayo Rico, ne se visitent que selon un itinéraire autorisé. Les mouvements de plaisance sont étroitement contrôlés par les autorités maritimes et les Guardafronteras."
   ],
   "arriver": [
    [
-    "Entrée officielle",
-    "Cayo Largo del Sur est le port d'entrée, avec marina. Annoncez-vous à la marina sur VHF 16 ou 19 avant d'entrer dans les eaux cubaines, à environ 12 milles au large. Reconfirmez les formalités avant le départ."
+    "Entrée à Cayo Largo",
+    "Marina Cayo Largo est le port d'entrée de la côte sud. Rejoignez-le directement, sans mouiller avant les formalités. Prévenez par VHF 16. Les mouillages devant la marina sont payants. Les paiements se font surtout par voie électronique : prévoyez le moyen de paiement."
    ],
    [
-    "Siguanea et El Colony",
-    "Siguanea sert de mouillage sur la côte sud de l'île. El Colony a un seuil peu profond : son accès et son service restent à confirmer. Nueva Gerona n'est pas un port de plaisance."
+    "Mouillages et ports",
+    "Siguanea et la marina El Colony, sur l'Isla de la Juventud, sont séparés de la mer par un seuil peu profond ; accès et services à reconfirmer. Marina Avaloncuba est une base de pêche à la mouche. Ailleurs, on ne mouille que sur itinéraire autorisé."
    ],
    [
-    "Services et chantier",
-    "Eau, carburant et chantier se prennent avec réserve : fournitures limitées, paiement à confirmer, levage non vérifié. Cayo Largo offre un ravitaillement restreint, à anticiper avant de partir."
+    "Services",
+    "À Cayo Largo, l'eau de la marina est saumâtre et non potable. La pêche y est interdite."
    ]
   ],
   "histoire": [
    [
-    "1494",
-    "Colomb aborde l'île et la nomme l'Évangéliste ; ses habitants autochtones l'appelaient Siguanea ou Camaraco."
+    "Il y a environ 10 000 ans",
+    "La remontée des eaux après la dernière glaciation isole les cayos du banc de Batabanó."
    ],
    [
-    "Plusieurs siècles",
-    "Longtemps peu peuplée, l'île sert de cachette aux corsaires et aux pirates."
+    "Vers 1976",
+    "Cayo Largo est rattaché à l'Isla de Pinos, aujourd'hui Isla de la Juventud, et destiné au tourisme."
    ],
    [
-    "1978",
-    "L'île de Pinos reçoit le nom d'Isla de la Juventud, ou île de la Jeunesse."
+    "1982",
+    "Le premier hôtel, Isla del Sur, ouvre à Cayo Largo, avec un début de service de marina."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.frommers.com/destinations/cayo-largo-del-sur/planning-a-trip/",
+   "https://es.wikipedia.org/wiki/Archipiélago_de_los_Canarreos",
+   "https://en.wikipedia.org/wiki/Canarreos_Archipelago",
    "https://noonsite.com/place/cuba/marina-cayo-largo/view/clearance",
-   "https://cubaplusmagazine.com/en/travel/destinations/many-names-small-island.html",
-   "https://en.wikipedia.org/wiki/Isla_de_la_Juventud",
-   "https://www.cuba.travel/en/destinations/isla-de-la-juventud/history"
+   "https://www.noonsite.com/place/cuba/marina-cayo-largo/",
+   "https://guerrillero.cu/misterios-y-relevancias-para-un-cayo-de-cuba"
   ],
-  "remarque": "Texte réécrit pour s'éloigner des formulations des sources : la phrase sur le mouillage de Siguanea a été retirée, car elle ne figurait pas dans le dossier. Les dates de 1975 et 1976 pour le changement de nom ne sont pas retenues. Les informations sur le port d'entrée et la VHF sont confirmées par les recherches, mais les formalités et les tarifs restent à vérifier auprès de la marina.",
-  "_tours": 4,
-  "_cout_usd": 0.02885147
- }
+  "_tours": 2,
+  "_cout_usd": 0.0242712,
+  "_faux": []
+ },
+ "verifie": true
 }

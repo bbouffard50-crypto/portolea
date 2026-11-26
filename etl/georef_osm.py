@@ -26,7 +26,7 @@ GUIDES = ROOT / "data/raw/caraibes/guides"
 CACHE = ROOT / "data/raw/osm"
 OUT = ROOT / "data/raw/caraibes/georef-guadeloupe-grenadines.csv"
 OUT_MQ = ROOT / "data/raw/caraibes/georef-martinique.csv"
-USER_AGENT = "nootic-etl/0.1"
+USER_AGENT = "portolea-etl/0.1"
 ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",

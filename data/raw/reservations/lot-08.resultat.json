@@ -1,0 +1,302 @@
+[
+  {
+    "lieu": "caraibes-gps/3.22/Christophe Harbour Marina",
+    "nom": "Christophe Harbour Marina",
+    "zone": "Saint-Kitts-et-Nevis · Saint-Kitts",
+    "nature": "marina",
+    "site": "https://www.christopheharbour.com/",
+    "reservation": "",
+    "via": "",
+    "note": "superyachts; renvoie vers Safe Harbor (page bloquée aux robots); aucun formulaire de réservation vu"
+  },
+  {
+    "lieu": "osm/r5972693",
+    "nom": "Dry Dock Marina",
+    "zone": "Saint-Kitts-et-Nevis · Saint-Kitts",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site ni exploitant identifié; probablement chantier de halage près de Brimstone Hill (à reprendre)"
+  },
+  {
+    "lieu": "caraibes-gps/3.20/Port Zante Marina",
+    "nom": "Port Zante Marina",
+    "zone": "Saint-Kitts-et-Nevis · Saint-Kitts",
+    "nature": "marina",
+    "site": "https://portzante.com/",
+    "reservation": "",
+    "via": "",
+    "note": "page Book a Berth = simple connexion/compte, sans formulaire; contact par téléphone ou e-mail"
+  },
+  {
+    "lieu": "osm/r9589206",
+    "nom": "Captain Oliver's Marina",
+    "zone": "Saint-Martin · Saint-Martin",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "ancien site captainolivers.com mort (domaine en vente); aucun autre site officiel trouvé"
+  },
+  {
+    "lieu": "caraibes-gps/3.05/Marina Fort Louis",
+    "nom": "Marina Fort Louis",
+    "zone": "Saint-Martin · Saint-Martin",
+    "nature": "marina",
+    "site": "https://www.marinafortlouis.com/amenities.html",
+    "reservation": "https://www.marinafortlouis.com/dockage-price.html",
+    "via": "site",
+    "note": "formulaire « Dockage Price & Reservations », bouton « Reserve My Dock Now »"
+  },
+  {
+    "lieu": "caraibes-gps/3.05/Marina Royale",
+    "nom": "Marina Royale",
+    "zone": "Saint-Martin · Saint-Martin",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "site officiel marina-port-la-royale.com inexistant (DNS); annuaires: pas de réservation possible"
+  },
+  {
+    "lieu": "caraibes-gps/3.06/Port de l’Anse Marcel",
+    "nom": "Port de l’Anse Marcel",
+    "zone": "Saint-Martin · Saint-Martin",
+    "nature": "marina",
+    "site": "https://www.ansemarcelmarina.com/",
+    "reservation": "",
+    "via": "",
+    "note": "site sans formulaire; contact capitainerie par e-mail ou téléphone; nouveau site annoncé"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-1-bequia-union.md/Bequia Marina, Occar / Hamilton",
+    "nom": "Bequia Marina",
+    "zone": "Saint-Vincent-et-les-Grenadines · Bequia",
+    "nature": "",
+    "site": "https://www.bequiamarina.org/",
+    "reservation": "",
+    "via": "",
+    "note": "site d'une page, seulement formulaire de contact; pas de réservation en ligne"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : Grand Bay / Charlestown",
+    "nom": "Canouan : Grand Bay",
+    "zone": "Saint-Vincent-et-les-Grenadines · Canouan",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun exploitant: mouillage et quai de ferry; la marina de l'île est Sandy Lane"
+  },
+  {
+    "lieu": "osm/n4001267393",
+    "nom": "Grand Bay",
+    "zone": "Saint-Vincent-et-les-Grenadines · Canouan",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun exploitant: mouillage et quai de ferry; la marina de l'île est Sandy Lane"
+  },
+  {
+    "lieu": "osm/n2356449041",
+    "nom": "Ashton Harbour",
+    "zone": "Saint-Vincent-et-les-Grenadines · Grenadines",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "lagune d'Ashton, projet de marina abandonné; pas un port de plaisance"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock",
+    "nom": "Clifton",
+    "zone": "Saint-Vincent-et-les-Grenadines · Grenadines",
+    "nature": "",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "petits quais (Anchorage Yacht Club...); téléphone ou VHF seulement; aucun site vérifié"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island",
+    "nom": "Clifton Harbour",
+    "zone": "Saint-Vincent-et-les-Grenadines · Grenadines",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "baie de mouillage (Union Island), pas d'exploitant unique; aucun site identifié"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Blue Lagoon, Saint-Vincent",
+    "nom": "Blue Lagoon",
+    "zone": "Saint-Vincent-et-les-Grenadines · Saint-Vincent",
+    "nature": "marina",
+    "site": "https://bluelagoonsvg.com/",
+    "reservation": "",
+    "via": "",
+    "note": "bouton Book Now vers moteur hôtelier RMS, quai non confirmé; sinon e-mail ou téléphone"
+  },
+  {
+    "lieu": "caraibes-gps/4.01/IGY Rodney Bay Marina",
+    "nom": "IGY Rodney Bay Marina",
+    "zone": "Sainte-Lucie · Sainte-Lucie",
+    "nature": "marina",
+    "site": "https://www.igymarinas.com/marinas/rodney-bay-marina/",
+    "reservation": "https://www.igymarinas.com/reserve-a-slip/?marina_id=1082",
+    "via": "site",
+    "note": "formulaire IGY « Reserve a Berth »; priorité aux membres Trident (yachts > 24 m)"
+  },
+  {
+    "lieu": "caraibes-gps/4.03/Marigot Bay Yacht Haven",
+    "nom": "Marigot Bay Yacht Haven",
+    "zone": "Sainte-Lucie · Sainte-Lucie",
+    "nature": "marina",
+    "site": "https://marigotbayyachthaven.com/",
+    "reservation": "https://dockwa.com/explore/destination/z4c32r-marigot-bay-yacht-haven",
+    "via": "dockwa",
+    "note": "formulaire Dockwa intégré au site de la marina; page Dockwa bloquée aux robots (403)"
+  },
+  {
+    "lieu": "osm/n3101301760",
+    "nom": "Aquamania",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "absent de l'annuaire SMMTA des marinas; aucun site trouvé (recherche web limitée, à reprendre)"
+  },
+  {
+    "lieu": "osm/w182372729",
+    "nom": "Dr. A. C. Wathey Cruise Facility",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de croisière de Philipsburg, pas de marina de plaisance"
+  },
+  {
+    "lieu": "osm/w365932286",
+    "nom": "Gateway Marina",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "absent de l'annuaire SMMTA des marinas; aucun site trouvé (recherche web limitée, à reprendre)"
+  },
+  {
+    "lieu": "osm/n6869955843",
+    "nom": "Groot Baai Marina",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "absent de l'annuaire SMMTA des marinas; aucun site trouvé (recherche web limitée, à reprendre)"
+  },
+  {
+    "lieu": "caraibes-gps/3.10/Lagoon Marina (Island Water World)",
+    "nom": "Lagoon Marina (Island Water World)",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "https://www.lagoon-marina.com/",
+    "reservation": "",
+    "via": "",
+    "note": "réservation par e-mail ou contact seulement; Island Water World a sa propre page marina"
+  },
+  {
+    "lieu": "caraibes-gps/3.10/Port de Plaisance",
+    "nom": "Port de Plaisance",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "https://www.portdeplaisancemarina.com/",
+    "reservation": "",
+    "via": "",
+    "note": "site listé par l'annuaire SMMTA mais bloqué aux robots (403); réservation non vérifiée"
+  },
+  {
+    "lieu": "osm/r9565481",
+    "nom": "Portofino Marina",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "absent de l'annuaire SMMTA des marinas; aucun site trouvé (recherche web limitée, à reprendre)"
+  },
+  {
+    "lieu": "caraibes-gps/3.10/Simpson Bay Marina",
+    "nom": "Simpson Bay Marina",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "https://www.igymarinas.com",
+    "reservation": "https://www.igymarinas.com/reserve-a-slip/?marina_id=1084",
+    "via": "site",
+    "note": "formulaire IGY « Reserve a Berth »; priorité aux membres Trident (yachts > 24 m)"
+  },
+  {
+    "lieu": "osm/w365931027",
+    "nom": "St. Maarten Ship Yard",
+    "zone": "Sint Maarten · Sint Maarten",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "chantier naval (guide), pas de marina de passage; aucun site trouvé"
+  },
+  {
+    "lieu": "caraibes-gps/4.31/Scarborough Harbour",
+    "nom": "Scarborough Harbour",
+    "zone": "Trinité-et-Tobago · Tobago",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de commerce et de clearance (autorité portuaire), pas de marina de plaisance"
+  },
+  {
+    "lieu": "caraibes-gps/4.26/Coral Cove Marina",
+    "nom": "Coral Cove Marina",
+    "zone": "Trinité-et-Tobago · Trinidad",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "coralcovemarina.com redirige vers un site sans rapport; aucun site officiel trouvé (à reprendre)"
+  },
+  {
+    "lieu": "caraibes-gps/4.26/CrewsInn Marina",
+    "nom": "CrewsInn Marina",
+    "zone": "Trinité-et-Tobago · Trinidad",
+    "nature": "marina",
+    "site": "https://www.crewsinn.com/our-marina/",
+    "reservation": "",
+    "via": "",
+    "note": "page marina sans formulaire de réservation; lien Contact Us seulement"
+  },
+  {
+    "lieu": "caraibes-gps/4.28/Port of Spain Harbour",
+    "nom": "Port of Spain Harbour",
+    "zone": "Trinité-et-Tobago · Trinidad",
+    "nature": "plaisance_public",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de commerce de Port of Spain, pas de marina de plaisance"
+  },
+  {
+    "lieu": "osm/n1411784390",
+    "nom": "Small Boats",
+    "zone": "Trinité-et-Tobago · Trinidad",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "quai nommé « Small Boats » près de Coral Cove, aucun exploitant ni site identifié"
+  }
+]

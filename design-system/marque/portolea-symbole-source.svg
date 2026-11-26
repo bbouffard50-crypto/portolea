@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Portolea — Logo pin rosace et vagues">
+  <defs>
+    
+    <clipPath id="pin-body-clip">
+      <path d="M100 18C61.34 18 30 49.34 30 88c0 51.5 70 94 70 94s70-42.5 70-94c0-38.66-31.34-70-70-70z" />
+    </clipPath>
+
+    
+    <linearGradient id="pin-navy-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#052E5E" />
+      <stop offset="65%" stop-color="#073D76" />
+      <stop offset="100%" stop-color="#0B528F" />
+    </linearGradient>
+
+    
+    <linearGradient id="wave-teal-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12B8D4" />
+      <stop offset="60%" stop-color="#0A98BA" />
+      <stop offset="100%" stop-color="#087DA1" />
+    </linearGradient>
+  </defs>
+
+  
+  <ellipse cx="100" cy="184.5" rx="16" ry="3.2" fill="#25C6DC" opacity="0.35" />
+
+  
+  <g clip-path="url(#pin-body-clip)">
+    
+    <path d="M100 18C61.34 18 30 49.34 30 88c0 51.5 70 94 70 94s70-42.5 70-94c0-38.66-31.34-70-70-70z" fill="url(#pin-navy-grad)" />
+
+    
+    <circle cx="100" cy="84" r="47" fill="#FFFFFF" />
+
+    
+    <path d="M24 123c18-11 36-11 54 0 18 11 36 11 54 0 12-7.3 24-9.5 36-6.5v32H24v-25.5z" fill="#0B5C96" />
+
+    
+    <path d="M22 132c19-10 37-9 55 1 18 10 37 9 56-1 11-5.8 22-7.2 33-4.2v24H22v-22.8z" fill="url(#wave-teal-grad)" />
+
+    
+    <path d="M124 115c9-4.5 18-5.5 27-2.5-6 3.5-14 5.5-27 2.5z" fill="#16BBD6" />
+
+    
+    <path d="M20 142c22-7 44-5 66 4 22 9 44 7 68-3 6-2.5 12-3.5 18-2.5v42H20v-41z" fill="#063569" />
+  </g>
+
+  
+  <g transform="translate(100 84)">
+    
+    <polygon points="0,-45 5.2,-7.5 0,0" fill="#063161" />
+    <polygon points="0,-45 0,0 -5.2,-7.5" fill="#0A457E" />
+
+    
+    <polygon points="0,46 5.2,7.5 0,0" fill="#063161" />
+    <polygon points="0,46 0,0 -5.2,7.5" fill="#FFFFFF" />
+
+    
+    <polygon points="44,0 7.5,-5.2 0,0" fill="#063161" />
+    <polygon points="44,0 0,0 7.5,5.2" fill="#FFFFFF" />
+
+    
+    <polygon points="-44,0 -7.5,-5.2 0,0" fill="#0A457E" />
+    <polygon points="-44,0 0,0 -7.5,5.2" fill="#063161" />
+
+    
+    <polygon points="22,-22 2.2,-8.5 0,0 8.5,-2.2" fill="#063161" />
+    <polygon points="22,22 8.5,2.2 0,0 2.2,8.5" fill="#063161" />
+    <polygon points="-22,22 -2.2,8.5 0,0 -8.5,2.2" fill="#063161" />
+    <polygon points="-22,-22 -8.5,-2.2 0,0 -2.2,-8.5" fill="#063161" />
+
+    
+    <circle cx="0" cy="0" r="2.2" fill="#063161" />
+  </g>
+</svg>

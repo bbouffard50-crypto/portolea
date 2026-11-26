@@ -12,7 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent / "design-system"))
 import build_icones as icones  # noqa: E402
 
-SITE_URL = os.environ.get("NOOTIC_URL", "https://nootic.example")  # nom de domaine à choisir
+SITE_URL = os.environ.get("PORTOLEA_URL", "https://portolea.example")  # nom de domaine à choisir
 LANGUE = "fr"
 ICONE = re.compile(r"\{\{icone:([a-z0-9-]+)\}\}")
 CHAMP = re.compile(r"\{\{([a-z_0-9]+)\}\}")
@@ -86,12 +86,12 @@ def noeuds_site():
     """L'organisation et le site, communs au JSON-LD de toutes les pages."""
     site = f"{SITE_URL}/"
     return [
-        {"@type": "Organization", "@id": f"{site}#organisation", "name": "Nootic", "url": site,
+        {"@type": "Organization", "@id": f"{site}#organisation", "name": "Portolea", "url": site,
          "description": "Guide nautique collaboratif des Antilles : mouillages, ports et marinas.",
          "logo": {"@type": "ImageObject", "url": f"{site}assets/marque/apple-touch-icon.png", "width": 180, "height": 180},
          "sameAs": ["https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036"],
          "founder": {"@type": "Person", "name": "Benoit Bouffard", "sameAs": "https://www.linkedin.com/in/benoit-bouffard-19587b1b/"}},
-        {"@type": "WebSite", "@id": f"{site}#site", "name": "Nootic", "url": site, "inLanguage": LANGUE,
+        {"@type": "WebSite", "@id": f"{site}#site", "name": "Portolea", "url": site, "inLanguage": LANGUE,
          "publisher": {"@id": f"{site}#organisation"}},
     ]
 

@@ -1,4 +1,4 @@
-/* Admin Nootic : couleurs et espacements des tokens du design system (design-system/tokens.css). */
+/* Admin Portolea : couleurs et espacements des tokens du design system (design-system/tokens.css). */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
@@ -183,3 +183,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-trace__ligne select, .a-trace__ligne input { min-height: 44px; padding: 0 var(--espace-2); border: 1px solid var(--trait-fort);
   border-radius: var(--rayon-s, 6px); background: var(--surface); min-width: 0; }
 .a-traces .a-lien { justify-self: start; }
+
+/* File de modération (D042, docs/AVIS.md §6) */
+.a-moderation { flex: 1; overflow: auto; padding: var(--espace-3) var(--espace-4) var(--espace-6); background: var(--surface); }
+.a-moderation__barre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-3); margin-bottom: var(--espace-3); }
+.a-moderation__barre .a-aide:last-child { margin-left: auto; }
+.a-cartes { display: grid; gap: var(--espace-3); margin: 0; padding: 0; list-style: none; max-width: 980px; }
+.a-carte { display: grid; gap: var(--espace-2); padding: var(--espace-3) var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-m, 10px); background: var(--surface); }
+.a-carte:focus-within, .a-carte:focus { outline: 2px solid var(--large); outline-offset: 2px; }
+.a-carte__tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espace-1) var(--espace-3); }
+.a-carte__genre { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .04em; color: var(--large-fonce); }
+.a-carte__auteur { color: var(--encre-douce); font-size: 14px; }
+.a-carte__texte { margin: 0; white-space: pre-wrap; line-height: 1.45; }
+.a-carte__texte[lang]:not([lang="fr"]) { border-left: 3px solid var(--alerte); padding-left: var(--espace-2); }
+.a-carte__faits { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--espace-1) var(--espace-3); margin: 0; font-size: 14px; }
+.a-carte__faits div { display: flex; flex-direction: column; }
+.a-carte__faits dt { color: var(--encre-douce); }
+.a-carte__faits dd { margin: 0; }
+.a-carte__fiche { color: var(--encre-douce); }
+.a-carte__photo { max-width: 100%; max-height: 360px; border-radius: var(--rayon-s, 6px); }
+.a-carte__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2); }
+.a-carte__actions select, .a-carte__actions input { min-height: 44px; padding: 0 var(--espace-2); border: 1px solid var(--trait-fort); border-radius: var(--rayon-s, 6px); font: inherit; }
+.a-carte__actions input { flex: 1 1 200px; }
+.a-carte textarea { width: 100%; min-height: 100px; padding: var(--espace-2); border: 1px solid var(--trait-fort); border-radius: var(--rayon-s, 6px); font: inherit; line-height: 1.4; resize: vertical; }
+.a-carte--fait { opacity: .5; }
+.a-carte__trad { padding: var(--espace-2) var(--espace-3); border-radius: var(--rayon-s, 6px); background: var(--surface-creux); }
+.a-etoiles { color: var(--lagon, #0a7872); letter-spacing: 2px; }

@@ -34,7 +34,7 @@ def catalogue_icons():
 
 
 def fetch(path, target):
-    subprocess.run(["curl", "-sS", "--fail", "-m", "30", "-A", "nootic-etl/0.1", "-o", str(target), f"{SOURCE}/{path}"], check=True)
+    subprocess.run(["curl", "-sS", "--fail", "-m", "30", "-A", "portolea-etl/0.1", "-o", str(target), f"{SOURCE}/{path}"], check=True)
 
 
 def ensure_files(names):

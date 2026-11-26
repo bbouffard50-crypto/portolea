@@ -1,0 +1,35 @@
+# Export nocturne des avis publiés des membres (D042, docs/AVIS.md §4) : data/review/avis-membres.csv, sans texte.
+# Secrets du dépôt : PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_CLE (clé publique). Le site se reconstruit et se met en
+# ligne ensuite depuis le poste du fondateur (docs/DEPLOIEMENT.md : photos et données hors Git), avec ce CSV à jour.
+name: Avis des membres
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 5 h UTC, 1 h aux Antilles
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exporter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Traduire les avis (DeepL, cache par hash)
+        env:
+          PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
+          PORTOLEA_SUPABASE_SERVICE: ${{ secrets.PORTOLEA_SUPABASE_SERVICE }}
+          DEEPL_CLE: ${{ secrets.DEEPL_CLE }}
+        run: python3 etl/traduire_avis.py
+      - name: Exporter les avis publiés
+        env:
+          PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
+          PORTOLEA_SUPABASE_CLE: ${{ secrets.PORTOLEA_SUPABASE_CLE }}
+        run: python3 etl/avis_membres.py
+      - name: Enregistrer le CSV s'il a changé
+        run: |
+          git config user.name "portolea-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/review/avis-membres.csv
+          git diff --cached --quiet || git commit -m "Avis des membres : export du $(date -u +%Y-%m-%d)" && git push

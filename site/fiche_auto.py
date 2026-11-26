@@ -228,8 +228,10 @@ def construire(d, lieu, voisins, photos, videos=()):
     p = textes_uniques.passage(p)  # D036 : aucun texte des guides publié tel quel
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
                     or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
-    titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Nootic", f"{nom} : {genre.lower()} | Nootic",
-                             f"{nom} | Nootic") if len(t) <= 60 or t.endswith(f"{nom} | Nootic"))
+    titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
+                             f"{nom} | Portolea") if len(t) <= 60 or t.endswith(f"{nom} | Portolea"))
+    if len(titre) > 60:  # nom trop long même seul : coupé au dernier mot entier
+        titre = f"{nom[:60 - len(' … | Portolea')].rsplit(' ', 1)[0]} … | Portolea"
     faq = [{"q": f"Où se trouve {nom} ?",
             "r": f"{nom} est {ARTICLE[genre]} de {ou}, par {degres_minutes(lieu['lat'], lieu['lon'])}. "
                  "Ce repère situe l’escale ; ce n’est pas un point d’approche."}]
@@ -243,7 +245,7 @@ def construire(d, lieu, voisins, photos, videos=()):
         bref.append(["Escale la plus proche", f"{donnees.nom_court(voisins[0][0]['nom'])}, {voisins[0][1]}"])
     return {
         "lieu": lieu["ext_key"], "nom": nom, "verifie_le": VERIFIE_LE, "etiquette": genre, "titre_page": titre,
-        "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Nootic, "
+        "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Portolea, "
                               "vérifiés en 2026.", 155), "resume": texte_resume, "photos": photos,
         "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
         "activites": lieu.get("activites") or [],

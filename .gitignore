@@ -24,3 +24,6 @@ data/raw/facebook/
 
 # traduction automatique lancée par site/build.py (D043) : journal et verrou
 data/review/traduction-auto.*
+
+# Accès à l’admin (identifiant, empreinte du mot de passe)
+data/admin/acces.json

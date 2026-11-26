@@ -9,7 +9,6 @@ Un seul domaine, un sous-dossier par langue (code ISO 639-1 : `fr`, `en`, `es`, 
 /{lg}/{bassin}/{type}/                       Hub « mouillages des Antilles »
 /{lg}/{pays}/                                Fiche pays
 /{lg}/{pays}/{zone}/                         Fiche île (ou commune, archipel, région)
-/{lg}/{pays}/{zone}/{type}/                  Hub « mouillages de Carriacou », « ports de Corse »…
 /{lg}/{pays}/{zone}/{spot}/                  Fiche spot
 ```
 
@@ -62,7 +61,7 @@ Règles :
 
 ## Fiche spot (première fiche construite : Tyrrel Bay, `site/`, D008 à D010)
 - Fiches automatiques (D011) : les 215 autres escales placées, tirées des guides ; mêmes blocs, sauf ceux qui n'ont pas de source, plus « L'escale » (passage du guide) et « Dans le secteur ».
-- Pages de destination (`site/page_zone.py`) : pays, région, archipel, île, leurs hubs mouillages et ports, annuaire `/fr/antilles/`.
+- Pages de destination (`site/page_zone.py`) : pays, région, archipel, île (sans hub de type depuis D058), annuaire `/fr/antilles/`.
 - En-tête : fil d'Ariane, galerie de photos libres (crédit sur chaque photo ; sur téléphone, en tête de page), type, nom, île et date de vérification, badges (port d'entrée, position vérifiée ou approximative), résumé, coordonnées à copier avec la mention « repère, pas un point d'approche », actions (enregistrer, partager, donner un avis). Sans photo, la carte prend la place de la galerie.
 - Sur la carte : carte interactive (fond OSM hébergé, repères par catégorie avec filtres, zoom, plein écran) ; la carte fixe reste affichée sans JavaScript.
 - Avant d'entrer : règles et formalités, parc marin, consignes d'arrivée.
@@ -72,7 +71,7 @@ Règles :
 - À voir, à faire : histoire et culture (forts, villages, chantiers traditionnels), activités (plongée, snorkeling, randonnée), avec la distance, une photo ou à défaut un extrait de carte.
 - En vidéo : trois vidéos YouTube récentes au plus, vignette et lien ; le lecteur ne se charge qu'au clic.
 - Préparer votre escale : liens affiliés de la zone (location de bateau, hébergement, activités).
-- Mouillages et ports à proximité (6 au plus, à moins de 10 M), puis liens vers le hub de type et la fiche île.
+- Mouillages et ports à proximité (6 au plus, à moins de 10 M), puis lien vers la fiche île.
 - Avis et photos des marins, questions fréquentes, lien « proposer une modification », avertissement de navigation.
 - Colonne sur ordinateur : « En bref », puis l'emplacement publicitaire 300 × 600.
 - Publicité : 300 × 250 après les services et après les voisins, 300 × 600 dans la colonne ; rien avant les règles et le mouillage.

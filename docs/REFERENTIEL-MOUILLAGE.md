@@ -1,6 +1,6 @@
 # Référentiel d'un mouillage (D029, codé le 24/11 : `site/referentiel.py`, `site/evaluation.py`)
 
-Notes de chaque valeur, règles des critères calculés et calcul du Nootik score : `docs/ALGORITHME-SCORE.md`.
+Notes de chaque valeur, règles des critères calculés et calcul du Portolea score : `docs/ALGORITHME-SCORE.md`.
 
 But : une seule façon de décrire un mouillage, prête pour la base de données, **sans jamais saisir deux fois la même information**.
 Deux familles :
@@ -108,7 +108,7 @@ trajet en annexe, montant, contacts, activités, repères ; Autour quand OSM et 
 plage, fonds marins, paysage). Tout le reste se calcule.
 
 ## 4. Affichage sur la fiche
-- **Nootik score** sur 10 : moyenne pondérée des étoiles × 2 (usage Général, docs/EVALUATION.md §4) ; « Sans objet » ne compte pas.
+- **Portolea score** sur 10 : moyenne pondérée des étoiles × 2 (usage Général, docs/EVALUATION.md §4) ; « Sans objet » ne compte pas.
 - **Cinq groupes** en barres : Sécurité, Confort, À terre, Nature, Prix.
 - **Détail dépliable** : chaque critère, sa valeur en clair, ses étoiles de mer.
 - **Avant la note** : « Mouillage interdit » remplace le score ; la pastille Nuit ; « Trou à cyclone » ; « Clearance sur place » ou le port d'entrée le plus proche.

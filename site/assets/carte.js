@@ -1,9 +1,9 @@
-/* Nootic — outils communs aux cartes interactives (accueil, fiche) : bibliothèques, données, style. site.js d'abord.
+/* Portolea — outils communs aux cartes interactives (carte des Antilles, zones, fiches) : bibliothèques, données, style. site.js d'abord.
    MapLibre GL JS, pmtiles et les styles Protomaps : versions figées, empreintes vérifiées (D010), fichiers hébergés par le site
    (etl/vendor.py les télécharge dans site/assets/vendor/ ; aucune ressource extérieure, CLAUDE.md §4). */
 (function () {
   'use strict';
-  if (!window.nootic) return;
+  if (!window.portolea) return;
   var CDN = '/assets/vendor/';
   var BIBLIOTHEQUES = [
     ['maplibre-gl@5.24.0/dist/maplibre-gl.js', 'sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs='],
@@ -67,12 +67,12 @@
       getKey: function () { return 'fond'; },
       getBytes: function (debut, longueur) { return Promise.resolve({ data: archive.slice(debut, debut + longueur) }); }
     }));
-    maplibregl.addProtocol('nootic', function (params) {
-      return police(decodeURIComponent(params.url.replace('nootic://polices/', ''))).then(function (data) { return { data: data }; });
+    maplibregl.addProtocol('portolea', function (params) {
+      return police(decodeURIComponent(params.url.replace('portolea://polices/', ''))).then(function (data) { return { data: data }; });
     });
   }
 
-  // Les couleurs du fond suivent les jetons de Nootic, de jour comme de nuit.
+  // Les couleurs du fond suivent les jetons de Portolea, de jour comme de nuit.
   function style(element) {
     var calcule = getComputedStyle(element);
     var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
@@ -90,7 +90,7 @@
       roads_label_major: c('encre-douce'), roads_label_major_halo: c('surface')
     });
     return {
-      version: 8, glyphs: 'nootic://polices/{fontstack}/{range}',
+      version: 8, glyphs: 'portolea://polices/{fontstack}/{range}',
       sources: { protomaps: { type: 'vector', url: 'pmtiles://fond', attribution:
         '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://protomaps.com">Protomaps</a>' } },
       // Les repères OpenStreetMap du fond demandent des icônes : chaque carte pose les siens.
@@ -98,5 +98,5 @@
     };
   }
 
-  window.nootic.carte = { TEXTES: TEXTES, bibliotheques: bibliotheques, fond: fond, polices: polices, protocoles: protocoles, style: style };
+  window.portolea.carte = { TEXTES: TEXTES, bibliotheques: bibliotheques, fond: fond, polices: polices, protocoles: protocoles, style: style };
 })();

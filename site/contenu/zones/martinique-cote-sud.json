@@ -1,50 +1,47 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://www.france.fr/fr/martinique/liste/martinique-que-faire-que-voir, https://fr.wikipedia.org/wiki/Sainte-Anne_(Martinique). Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "la côte sud de la Martinique",
  "description": [
-  "La côte sud de la Martinique court du Marin jusqu’à Sainte-Luce, le long d’une île volcanique située au centre de l’arc des Petites Antilles. Elle se découpe en baies, en anses et en petits îlets, bordés de plages de sable, de récifs et d’herbiers. Plusieurs mouillages y accueillent les voiliers de croisière, de l’anse abritée à la rade plus ouverte. Les bourgs offrent les services d’une vie locale, du marché à la pharmacie.",
-  "Pour un voilier, le Marin est la base la plus complète : la marina annonce plus de 800 places à quai et une centaine de bouées, avec eau, électricité, carburant, mise à sec et accastillage. Sainte-Anne, à quelques milles, offre un bourg de commerces et des mouillages sur fonds de sable. Les quatre îlets de la baie des Anglais ont un périmètre interdit au mouillage de 300 m. Dans les autres anses, l’ancre n’est permise que sur sable vérifié et hors zone de baignade."
+  "La côte sud de la Martinique est la partie la plus calme et la plus sèche de l’île. Collines basses, anses de sable blond, mangrove et cocoteraies s’y succèdent de Rivière-Pilote à Sainte-Anne. On y vient pour la plage des Salines, la baignade, la marche le long du littoral et les distilleries, comme celle de Trois-Rivières. L’ambiance est plus détendue que dans le nord.",
+  "Pour un voilier, la région tourne autour du Marin, grand port de plaisance de l’île : 830 places à quai, une centaine de bouées, une station carburant, des chantiers, des magasins d’accastillage et tous les commerces. Le Cul-de-Sac du Marin offre un vaste plan d’eau abrité, mais ses fonds de vase et d’herbiers imposent de prendre une bouée ou un quai. Devant Sainte-Anne, on mouille sur sable entre 3 et 8 m, à 2 ou 3 milles du Marin, derrière des récifs qu’il faut passer en suivant le balisage.",
+  "Plus à l’ouest, Sainte-Luce, Trois-Rivières et Rivière-Pilote n’ont pas de poste visiteur confirmé : on y trouve surtout des installations de pêche et des rades fréquentées par les baigneurs. À Sainte-Luce, mieux vaut se renseigner sur la réglementation locale avant de mouiller. Plusieurs anses plus à l’est (Caritan, Meunier, Salines) servent d’arrêts de beau temps, à condition de rester hors des zones de baignade et de bien repérer le sable."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Les arrivées venant de l’étranger se font au port du Marin : la capitainerie établit la clearance, sur place ou par internet. Contacter la marina sur le canal 9 de la VHF avant d’approcher."
+   "Entrée et formalités au Marin",
+   "Le Marin est le port d’entrée de la côte sud. La capitainerie, jointe en VHF sur le canal 9 avant l’arrivée, attribue la place et traite les formalités d’entrée et de sortie du territoire. Elle ferme à 13 h le dimanche et les jours fériés."
   ],
   [
-   "Mouillages",
-   "Anse Caritan, Anse Michel, Grande Anse des Salines et Cul-de-Sac du Marin offrent des mouillages sur sable ou en rade. Hors des zones interdites, vérifier le fond et la baignade avant toute ancre. Si l’ancre est interdite, une bouée attribuée ou un quai peut être exigé."
+   "Mouillages et bouées",
+   "Devant Sainte-Anne, le mouillage très fréquenté sur sable et herbiers demande de la vigilance : évitage, baigneurs, chenaux des annexes. Dans le Cul-de-Sac du Marin, on prend une bouée ou un quai. À Sainte-Luce, se renseigner auprès de la Direction de la Mer avant de mouiller."
   ],
   [
-   "Services à terre",
-   "Depuis Sainte-Anne, une annexe mène au bourg, où l’on peut compléter ses provisions et se faire soigner. Pour les achats lourds, la location d’une voiture se fait au Marin ou à Sainte-Anne."
+   "Services et annexe",
+   "Le Marin fournit eau, électricité, gasoil, vidange des eaux noires, chantiers, accastillage, commerces et location de voiture. Rien de tel au mouillage de Sainte-Anne : on y débarque en annexe au ponton face à l’église, près des commerces du bourg."
   ]
  ],
  "histoire": [
   [
-   "Fin du XVIIe siècle",
-   "Une chapelle dédiée à sainte Anne est construite pour les habitants, desservie par les capucins et rattachée à la paroisse du Marin."
+   "1635",
+   "Les Français s’installent à la Martinique avec Pierre Belain d’Esnambuc, à Saint-Pierre, sur la côte nord-ouest."
   ],
   [
-   "1693",
-   "Les Anglais incendient la chapelle de Sainte-Anne."
+   "1848",
+   "L’esclavage est aboli à la Martinique, en mai, après la révolte de Saint-Pierre."
   ],
   [
-   "Vers 1730",
-   "La chapelle devient une église paroissiale, sous le nom de Sainte-Anne des Salines."
-  ],
-  [
-   "1817",
-   "Un cyclone détruit l’église, qui est reconstruite en 1824."
+   "1946",
+   "La Martinique devient un département français."
   ]
  ],
  "evenements": [
   {
    "mois": [
-    7,
-    8
+    2,
+    3
    ],
-   "nom": "Tour des yoles rondes de la Martinique",
-   "texte": "Régate de yoles traditionnelles organisée depuis plus de 30 ans, sur une semaine fin juillet et début août."
+   "nom": "Carnaval de Martinique",
+   "texte": "Défilés, vidés et groupes à pied animent les communes de l’île, dont celles du sud, de l’Épiphanie jusqu’au Mercredi des Cendres."
   }
  ]
 }

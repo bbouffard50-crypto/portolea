@@ -1,0 +1,302 @@
+[
+  {
+    "lieu": "osm/w377040861",
+    "nom": "The Village Marina",
+    "zone": "Curaçao · Curaçao",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé (Jan Thiel, annuaires seulement) ; exploitant non identifié"
+  },
+  {
+    "lieu": "osm/w225635697",
+    "nom": "Marigot Port and Fisheries Complex",
+    "zone": "Dominique · Dominique",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "complexe de pêche, pas de marina ; aucun site ni réservation en ligne"
+  },
+  {
+    "lieu": "caraibes-gps/4.23/Clarkes Court Boatyard and Marina",
+    "nom": "Clarkes Court Boatyard and Marina",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "https://www.clarkescourtmarina.com",
+    "reservation": "https://www.clarkescourtmarina.com/haulout-form/",
+    "via": "site",
+    "note": "formulaire Book now (Haulout Form) avec choix Slip, Mooring ou à terre"
+  },
+  {
+    "lieu": "caraibes-gps/4.24/Le Phare Bleu Marina",
+    "nom": "Le Phare Bleu Marina",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "https://www.lepharebleu.com",
+    "reservation": "",
+    "via": "",
+    "note": "pas de formulaire ; devis et réservation par e-mail seulement"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade",
+    "nom": "Port Louis Marina",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "https://www.cnmarinas.com/plm",
+    "reservation": "https://cnmarinas.com/book-a-berth/",
+    "via": "site",
+    "note": "formulaire Book a Berth de Camper & Nicholsons, choix Port Louis Marina"
+  },
+  {
+    "lieu": "osm/n1671374887",
+    "nom": "Prickley Bay Marina",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "https://pricklybaymarina.com",
+    "reservation": "",
+    "via": "",
+    "note": "site avec réservation de restaurant seulement ; place par e-mail ou téléphone"
+  },
+  {
+    "lieu": "caraibes-gps/4.22/Secret Harbour Marina",
+    "nom": "Secret Harbour Marina",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "https://www.secretharbourgrenada.com",
+    "reservation": "",
+    "via": "",
+    "note": "Slip request renvoie à un PDF de tarifs ; réservation par e-mail ou téléphone"
+  },
+  {
+    "lieu": "osm/n288869612",
+    "nom": "The Carenage",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "bassin commercial de St George's, pas de marina ; yachts au Lagoon voisin"
+  },
+  {
+    "lieu": "caraibes-gps/4.23/Whisper Cove Marina",
+    "nom": "Whisper Cove Marina",
+    "zone": "Grenade · Grenade",
+    "nature": "marina",
+    "site": "https://www.whispercovemarina.com",
+    "reservation": "",
+    "via": "",
+    "note": "site officiel en construction (Coming Soon) ; aucun formulaire de réservation"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Village / quais principaux",
+    "nom": "Village",
+    "zone": "Grenade · Petite Martinique",
+    "nature": "",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "quais du village, pas de marina ; aucun site ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/w473381568",
+    "nom": "Marina de Baie-Mahault",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "exploitant Ville de Baie-Mahault (OSM) ; site communal sans page marina ni réservation"
+  },
+  {
+    "lieu": "osm/n1023922668",
+    "nom": "Marina de Port-Louis",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site ni réservation en ligne trouvé ; OSM la classe port de pêche"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Morne-à-l’Eau : Vieux-Bourg / port",
+    "nom": "Morne-à-l’Eau",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche de Vieux-Bourg ; site communal sans page port ni réservation"
+  },
+  {
+    "lieu": "osm/n10166376244",
+    "nom": "Port de Blachon",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche du Lamentin (Wikipédia) ; aucun site ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/n9897256591",
+    "nom": "Port de Morne-à-l'Eau",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site ni réservation en ligne trouvé ; site communal sans page port"
+  },
+  {
+    "lieu": "osm/n1023922846",
+    "nom": "Port de pêche d'Anse-Bertrand",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "osm/n1023922233",
+    "nom": "Port de pêche de Petit-Canal",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "osm/n3660700768",
+    "nom": "Port de pêche de Vieux-Bourg",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Sainte-Rose : port / Morne Rouge",
+    "nom": "Sainte-Rose",
+    "zone": "Guadeloupe",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "aucun site trouvé ; recherche limitée, pas de réservation en ligne repérée"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-Belle-Eau : port local / Sainte-Marie / plage des Roseaux",
+    "nom": "Capesterre-Belle-Eau",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "seul un port de pêche à Bananier (Wikipédia) ; aucun site ni réservation"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg",
+    "nom": "Deshaies",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "mouillage et quai du bourg ; site communal sans page port ni réservation"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec",
+    "nom": "Petit-Bourg",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port à sec communal (SOGUAMAR) ; aucune réservation de place en ligne"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe-Noire : bourg / port local",
+    "nom": "Pointe-Noire",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port local de pêche (Baille-Argent) ; aucun site ni réservation en ligne trouvé"
+  },
+  {
+    "lieu": "osm/n2973678812",
+    "nom": "Port de Bananier",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche (OSM, Wikipédia) ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "osm/n1026960317",
+    "nom": "Port de Goyave",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche (OSM) ; aucun site ni réservation en ligne"
+  },
+  {
+    "lieu": "osm/w481807869",
+    "nom": "Port de Péche Baillargent",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche de Baille-Argent ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "osm/w41423678",
+    "nom": "Port de pêche de Trois-Rivières",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage",
+    "nom": "Rivière-Sens",
+    "zone": "Guadeloupe · Basse-Terre",
+    "nature": "marina",
+    "site": "https://marina-rivieresens.com/",
+    "reservation": "https://marina-rivieresens.com/reservation/",
+    "via": "site",
+    "note": "formulaire de demande en ligne (dates, dimensions du bateau), capitainerie Sud Ancrage"
+  },
+  {
+    "lieu": "osm/n9193924972",
+    "nom": "Port de Pêche de Bergevin",
+    "zone": "Guadeloupe · Grande-Terre",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche ; aucune réservation en ligne"
+  },
+  {
+    "lieu": "osm/n9194755814",
+    "nom": "Port de Pêche de Saint Felix",
+    "zone": "Guadeloupe · Grande-Terre",
+    "nature": "marina",
+    "site": "",
+    "reservation": "",
+    "via": "",
+    "note": "port de pêche ; aucune réservation en ligne"
+  }
+]

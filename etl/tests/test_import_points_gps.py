@@ -115,10 +115,42 @@ class Georef(unittest.TestCase):
                     m.build_georef_records([row])
 
 
+class Osm(unittest.TestCase):
+    """Escales OpenStreetMap (etl/escales_osm.py, D035) et repères des guides requalifiés en mouillages."""
+
+    def test_build_osm_records(self):
+        zones = {"VG", "VG/ile:Tortola"}
+        row = {"osm_id": "n3", "nom": " Nanny Cay Marina ", "type": "port_marina", "sous_type": "leisure=marina", "lat": "18.41",
+               "lon": "-64.63", "zone_key": "VG/ile:Tortola", "pays": "VG", "note": "Rattaché à Road Harbour (1,2 km)"}
+        [r] = m.build_osm_records([row], zones)
+        self.assertEqual((r["ext_key"], r["nom"], r["type"], r["zone_key"], r["lat"], r["lon"], r["coord_status"], r["source"]),
+                         ("osm/n3", "Nanny Cay Marina", "port_marina", "VG/ile:Tortola", 18.41, -64.63, "ok", "OpenStreetMap n3"))
+        for mauvaise in ({**row, "zone_key": "VG/ile:Anegada"}, {**row, "type": "poi"}, {**row, "nom": " "}, {**row, "lat": ""}):
+            with self.assertRaises(ValueError):
+                m.build_osm_records([mauvaise], zones)
+        with self.assertRaises(ValueError):
+            m.build_osm_records([row, row], zones)
+
+    def test_repere_requalifie_en_mouillage(self):
+        p = point(type="Repère d’île / îlot", note="Îlot au nord")
+        _, [sans] = m.build_records([p], [prov()], [zone()])
+        _, [avec] = m.build_records([p], [prov()], [zone()], [{"fiche": "1.01", "spot": "Little Bay", "osm_id": "n2", "distance_m": "450",
+                                                               "lat": "16.8050", "lon": "-62.2060"}])
+        self.assertEqual((sans["type"], avec["type"], avec["sous_type"]), ("poi", "mouillage", "Repère d’île / îlot"))
+        self.assertEqual((avec["lat"], avec["lon"]), (16.805, -62.206))  # le point du mouillage OSM remplace celui du repère
+        self.assertEqual(avec["note"], "Îlot au nord · Mouillage OpenStreetMap n2 à 450 m du repère Little Bay")
+        self.assertNotEqual(sans["source_hash"], avec["source_hash"])
+        _, [baie] = m.build_records([point(type="Repère de baie / plan d’eau")], [prov()], [zone()])
+        self.assertEqual(baie["type"], "mouillage")
+
+
 class VraisFichiers(unittest.TestCase):
     def test_csv_complet(self):
         zones, recs = m.load()
-        self.assertEqual(len(recs), 661 + len(m.read_csv(m.CSV_GEOREF)))
+        import corrections
+        sources = [m.CSV_POINTS, m.CSV_GEOREF, m.CSV_GEOREF_MQ, m.CSV_OSM]  # un lieu par ligne de source, plus ceux créés dans l'admin
+        attendu = sum(len(m.read_csv(c)) for c in sources if c.exists()) + sum(1 for c in corrections.lire()["lieux"].values() if c.get("nouveau"))
+        self.assertEqual(len(recs), attendu)
         self.assertEqual(len({r["ext_key"] for r in recs}), len(recs))
         cles = {z["ext_key"] for z in zones}
         self.assertTrue(all(r["zone_key"] in cles for r in recs))
