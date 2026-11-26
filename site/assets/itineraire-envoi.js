@@ -219,6 +219,7 @@
         expire_le: jours ? new Date(Date.now() + jours * 864e5).toISOString() : null } });
     }).then(function (rows) {
       var lien = location.origin + '/' + corps.langue + '/i/' + rows[0].jeton + '/';
+      document.dispatchEvent(new CustomEvent('portolea:itineraire-enregistre'));   // signal joint à l'avis sur le programme (D065)
       f.hidden = true;
       var fait = dialogue.querySelector('[data-envoi-fait]');
       fait.hidden = false;

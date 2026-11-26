@@ -545,3 +545,28 @@ Calage du 25/11/2026 : vingt programmes publics Le Marin-Grenadines (loueurs, cr
 datés) pour les étapes, les heures de départ, les nuits sur place et la pratique de la clearance ; pages de marinas, de
 loueurs et d'offices du tourisme pour l'avitaillement de 33 ports. Seuls des faits en sont tirés (noms d'escale comptés,
 services, horaires) ; URL et détail dans les colonnes internes des tables.
+
+## 11. Avis des membres et recalage (D065, schéma validé par le fondateur le 26/11/2026)
+- **Page** : à la fin du programme, « Votre avis sur ce programme » (`blocAvis` de `itineraire-page.js`) : cinq étoiles de mer,
+  puis, facultatifs, huit raisons à cocher, les jours concernés (J1 · escale…) et un mot de 500 caractères. Envoi par l'API REST
+  de Supabase dans `itineraire_retours` (`db/migrations/012_retours_itineraires.sql`). Un visiteur est invité à se connecter
+  (saisie gardée, calcul relancé au retour) ; sans Supabase (site de test) le bloc le dit. Après l'envoi, « Merci » ; un autre
+  programme (escale changée, variante, rythme) se note à nouveau. Jamais imprimé.
+- **Ce qui part** : la note, les raisons, les jours, le mot, la demande, un résumé du programme (par jour : départ, arrivée,
+  escale de nuit, milles, heures, formalités) et les gestes de la session : escales changées par « Autres escales possibles »
+  (jour, avant, après), variante choisie, rythme de départ s'il a changé, itinéraire enregistré ou envoyé. Rien d'autre sur le membre.
+- **Raisons et réglage visé** (codes identiques dans la page et dans `etl/retours_itineraires.py`, `RAISONS`) :
+  `etapes_longues` → `REGLES.niveau`, `rythme.*.nm`, `grande`, `traversee` ; `etapes_courtes` → `rythme.*.nm`, `saut`, `etapeMin` ;
+  `escale_decevante` → critères de la fiche, `inconnue`, `sansAvis`, `paysage` ; `escale_manquante` → `escales-classiques.csv`,
+  `classique`, `classiqueVoeu` ; `trop_sur_place` → `classiqueRepos`, `repos`, `sejour`, `deja` ; `pas_assez_sur_place` →
+  `rythme.*.repos`, `repos`, `sejour` ; `formalites` → `clearance.csv`, `formalites-pays.csv`, `frontiere`, `crochet`,
+  `frontiereRetour` ; `horaires` → `depart`, `departTot`, `margeNuit`, `priseEnMain`, `margeRetour`.
+- **Lecture** : `python3 etl/retours_itineraires.py [--depuis AAAA-MM-JJ]` (clé `PORTOLEA_SUPABASE_SERVICE` dans `.env`, posée par
+  le fondateur) écrit `data/review/retours-itineraires.csv` : une ligne par port de départ, tranche de durée, niveau, escale et
+  échange d'escale ; retours, membres, note moyenne, notes de 1 ou 2, raisons comptées (pour une escale : seulement celles des
+  retours qui ont coché son jour), jours signalés, fois remplacée et par quoi, milles et heures médians des étapes signalées
+  trop longues, `piste` (réglage de la raison la plus citée), `fiable` (5 retours de 3 membres au moins). Le détail par retour,
+  avec les commentaires, va dans `data/review/retours-itineraires-detail.csv`, hors Git. `--fichier` lit des retours d'essai.
+- **Recalage** : un constat ne change rien tout seul. Le fondateur lit le CSV (et les commentaires), décide ; le réglage est
+  modifié dans `REGLES` ou dans une table `data/raw/passages/*.csv`, rejoué sur les demandes gardées des retours mal notés, daté
+  ici et dans `docs/DECISIONS.md`. Le passage suivant se lit avec `--depuis` la date du recalage.

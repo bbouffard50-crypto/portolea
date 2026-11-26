@@ -305,6 +305,17 @@
 .i-rythmes .n-btn { min-height: var(--cible-tactile); padding: 0 16px; border-radius: var(--rayon-pilule); }
 .i-rythmes .n-btn[aria-pressed="true"] { border-color: var(--large); background: var(--haut-fond); }
 .i-actions { margin-top: 0; }
+/* Avis sur le programme (D065) : étoiles et pastilles de avis.css, à la taille d'un doigt */
+.i-avis { display: grid; gap: var(--espace-3); padding-top: var(--espace-5); border-top: 1px solid var(--trait); }
+.i-avis__form, .i-avis__suite { display: grid; gap: var(--espace-4); }
+.i-avis .v-note label { width: var(--cible-tactile); height: var(--cible-tactile); }
+.i-avis .v-pastille { min-height: var(--cible-tactile); }
+.i-avis__jours summary { display: flex; align-items: center; gap: 8px; min-height: var(--cible-tactile); color: var(--large); cursor: pointer; font-weight: 600; list-style: none; }
+.i-avis__jours summary svg.lucide { width: 20px; height: 20px; transition: transform 0.15s; }
+.i-avis__jours[open] summary svg.lucide { transform: rotate(180deg); }
+.i-avis__jours .v-pastilles { padding-top: var(--espace-2); }
+.n-scope .i-avis__mot { min-height: 96px; padding-block: 10px; resize: vertical; }
+.i-avis__mention { margin: 0; color: var(--encre-douce); }
 .i-actions--tete { padding-top: var(--espace-4); border-top: 1px solid var(--trait); }  /* envoyer, imprimer : dès la couverture */
 
 @media (min-width: 600px) {
@@ -355,7 +366,7 @@
    titre, un bloc, une ligne de liste) ne se coupe pas. Essayé dans Chrome et dans WebKit (Safari, iPhone) le 26/11/2026. */
 @media print {
   @page { margin: 12mm; }
-  .i-une, .i-rappel, .i-frise, .i-cote, .i-autres, .i-variantes, .i-reglages, .i-rythmes, .i-actions, .i-bloc--videos, .i-attente, .i-allonger,
+  .i-une, .i-rappel, .i-frise, .i-cote, .i-autres, .i-avis, .i-variantes, .i-reglages, .i-rythmes, .i-actions, .i-bloc--videos, .i-attente, .i-allonger,
   .i-manque__pistes, .i-manque__titre-pistes, .l-galerie__nav, .s-entete, .s-pied { display: none !important; }
   .i-page { print-color-adjust: exact; -webkit-print-color-adjust: exact; padding: 0; }  /* les fonds teintés (clearance, réserves) restent */
   .i-page, .i-resultat, .i-corps, .i-colonne, .i-jours, .i-jour, .i-preparer, .i-jour__corps, .i-carton, .i-bloc, .i-couv, .i-feuille, .i-table, .i-fil,

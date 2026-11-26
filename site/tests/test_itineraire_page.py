@@ -197,9 +197,30 @@ class Page(unittest.TestCase):
         self.assertGreater(len(utilisees & classes), 25)
         self.assertIn('href="/assets/itineraire.css', HTML)
 
+    def test_avis_sur_le_programme(self):
+        # D065 : à la fin du programme, une note, des raisons à choix fixes, des jours ; envoi par l'API REST, membres seulement.
+        self.assertIn("data-modifier>Modifier ma demande</button></div>' + blocAvis() + '</div>'", SCRIPT)
+        self.assertIn("api('/rest/v1/itineraire_retours', { method: 'POST', corps: corps })", SCRIPT)
+        for champ in ("note:", "raisons:", "jours:", "commentaire:", "parametres: demande", "programme: resumeAvis(programme)", "signaux: gestesAvis()"):
+            self.assertIn(champ, SCRIPT[SCRIPT.index("function envoyerAvis"):SCRIPT.index("function connexionAvis")], champ)
+        self.assertIn("data-avis-connexion", SCRIPT)  # un visiteur est invité à se connecter
+        self.assertIn('maxlength="500"', SCRIPT)
+        self.assertIn("signaux.changees.push(", SCRIPT[SCRIPT.index("function choisir"):])
+        envoi = (ICI.parent / "assets/itineraire-envoi.js").read_text(encoding="utf-8")
+        self.assertIn("portolea:itineraire-enregistre", envoi)
+        self.assertIn("portolea:itineraire-enregistre", SCRIPT)
+        for selecteur in (".i-avis .v-note label", ".i-avis .v-pastille", ".i-avis__jours summary"):
+            self.assertRegex(STYLES, re.escape(selecteur) + r" \{[^}]*var\(--cible-tactile\)", selecteur)
+        self.assertRegex(STYLES[STYLES.index("@media print"):], r"\.i-avis,")
+        sql = (ICI.parent.parent / "db/migrations/012_retours_itineraires.sql").read_text(encoding="utf-8")
+        self.assertIn("REFERENCES profils(id) ON DELETE CASCADE", sql)
+        self.assertIn("ENABLE ROW LEVEL SECURITY", sql)
+        self.assertNotRegex(sql, r"TO anon|FOR UPDATE")
+        self.assertIn("'retours_itineraires'", sql)  # export RGPD
+
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):
-        for nom in ("itineraire.js", "itineraire-page.js"):
+        for nom in ("itineraire.js", "itineraire-page.js", "itineraire-envoi.js"):
             subprocess.run(["node", "--check", str(ICI.parent / "assets" / nom)], check=True, capture_output=True)
 
 

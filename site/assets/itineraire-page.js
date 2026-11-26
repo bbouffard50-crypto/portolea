@@ -26,6 +26,7 @@
   var candidats = { escales: [], destinations: [] };   // lignes des listes de suggestions : {t: libellé, n: nom, z: île ou pays, g: genre, k: clé}
   var demande = null, principal = null, programme = null, carte = null, reperes = [], navire = null, lecture = null, chargement = null;
   var agenda = null, veille = null, heureChoisie = false, guide = 0, terres = null, poids = {}, pret = null, saisis = {};
+  var signaux = { changees: [], rythme: null, enregistre: false }, noteDonnee = null;   // gestes de la session, joints à l'avis (D065)
   var LARGE = '(min-width: 1100px)';   // la carte interactive se charge d'office à côté des journées ; en dessous, à la demande
   function calme() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function annoncer(texte) { var el = racine.querySelector('[data-annonce]'); if (el) el.textContent = texte; }
@@ -568,6 +569,7 @@
   }
   function soumettre() {
     try { demande = lire(); } catch (e) { erreur(e.message); return; }
+    signaux = { changees: [], rythme: demande.rythme, enregistre: false };
     brouillon();
     if (!cfg.url) { calculer(); return; }
     if (!session()) { memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
@@ -1287,7 +1289,7 @@
       + '<h3 class="i-rubrique">Avant de partir</h3>' + preparer(p)
       + '<h3 class="i-rubrique">Le programme, jour par jour</h3><ol class="i-jours">' + p.jours.map(journee).join('') + '</ol>'
       + variantes() + reglagesVitesse(p)
-      + '<div class="v-actions i-actions">' + actions() + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div></div>'
+      + '<div class="v-actions i-actions">' + actions() + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div>' + blocAvis() + '</div>'
       + '<aside class="i-cote" aria-label="Carte du tracé"><div class="i-carte" id="i-carte"></div>'
       + '<p class="i-carte__mention">Tracé indicatif : ce n’est pas une route de navigation.</p>'
       + '<button type="button" class="n-btn n-btn--secondaire i-lire" data-carte hidden>' + ico('map') + '<span>Carte interactive</span></button>'
@@ -1486,6 +1488,83 @@
     })();
   }
 
+  /* ---- avis du membre sur le programme affiché (D065) : note, raisons à choix fixes, jours signalés, un mot ; partent avec
+     la demande, un résumé du programme et les gestes de la session. Lus par etl/retours_itineraires.py, jamais publiés.
+     Codes des raisons : les mêmes que RAISONS du script (un code changé ici l'est là-bas). ---- */
+  var RAISONS = [['etapes_longues', 'Étapes trop longues'], ['etapes_courtes', 'Étapes trop courtes'], ['escale_decevante', 'Une escale sans intérêt'],
+    ['escale_manquante', 'Il manque une escale incontournable'], ['trop_sur_place', 'Trop de nuits au même endroit'],
+    ['pas_assez_sur_place', 'Pas assez de temps sur place'], ['formalites', 'Formalités mal placées'], ['horaires', 'Heures de départ ou d’arrivée irréalistes']];
+  var NOTES_AVIS = ['', 'Pas adapté', 'Peu adapté', 'Correct', 'Bon programme', 'Je le ferais tel quel'];
+  function pastille(nom, valeur, texte) {
+    return '<label class="v-pastille v-pastille--case"><input type="checkbox" name="' + nom + '" value="' + valeur + '"><span>' + texte + '</span></label>';
+  }
+  function merciAvis() { return '<p class="v-merci">' + ico('check') + '<span>Merci : votre avis est envoyé. Il servira au prochain réglage des programmes.</span></p>'; }
+  function blocAvis() {
+    var h = '<section class="i-avis" data-avis aria-labelledby="i-avis-titre"><h3 class="i-rubrique" id="i-avis-titre">Votre avis sur ce programme</h3>';
+    if (noteDonnee === programme) return h + merciAvis() + '</section>';
+    if (!cfg.url) return h + '<p class="t-petit">Site de test : les avis sur les programmes ne s’envoient pas encore.</p></section>';
+    if (!session()) return h + '<p>Connectez-vous pour noter ce programme : vos retours servent à mieux composer les croisières.</p>'
+      + '<button class="n-btn n-btn--secondaire" type="button" data-avis-connexion>Se connecter pour donner mon avis</button></section>';
+    var etoiles = [1, 2, 3, 4, 5].map(function (n) {
+      return '<input type="radio" name="avis-note" value="' + n + '" id="i-avis-note-' + n + '" aria-label="' + n + ' étoile' + (n > 1 ? 's' : '') + ' de mer sur 5">'
+        + '<label for="i-avis-note-' + n + '"></label>';
+    }).join('');
+    var jours = programme.jours.map(function (f, x) { return pastille('avis-jour', x + 1, 'J' + (x + 1) + (f.nuit ? ' · ' + esc(court(f.nuit)) : '')); }).join('');
+    return h + '<form class="v-form i-avis__form" data-avis-form novalidate>'
+      + '<fieldset class="v-champ v-champ--note"><legend>Votre note</legend><div class="v-note" role="radiogroup">' + etoiles + '</div>'
+      + '<p class="v-note__libelle" data-avis-libelle aria-live="polite"></p></fieldset>'
+      + '<div class="i-avis__suite" data-avis-suite hidden>'
+      + '<fieldset class="v-champ"><legend>Ce qui pourrait être mieux <span class="v-facultatif">facultatif</span></legend><div class="v-pastilles" role="group">'
+      + RAISONS.map(function (r) { return pastille('avis-raison', r[0], esc(r[1])); }).join('') + '</div></fieldset>'
+      + '<details class="i-avis__jours"><summary>' + ico('chevron-down') + 'Quels jours&nbsp;? <span class="v-facultatif">facultatif</span></summary><div class="v-pastilles" role="group">' + jours + '</div></details>'
+      + '<div class="n-champ"><label class="n-champ__label" for="i-avis-mot">Un mot de plus <span class="v-facultatif">facultatif, 500 caractères</span></label>'
+      + '<textarea class="n-champ__saisie i-avis__mot" id="i-avis-mot" name="mot" maxlength="500" rows="3"></textarea></div>'
+      + '<p class="t-petit i-avis__mention">Partent avec votre note : votre demande (dates, bateau, niveau), le programme affiché et les escales que vous avez changées. Rien n’est publié.</p>'
+      + '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>'
+      + '<div class="v-actions"><button class="n-btn n-btn--primaire" type="submit">Envoyer mon avis</button></div></div></form></section>';
+  }
+  function noterAvis(choix) {
+    var f = choix.form;
+    f.querySelector('[data-avis-libelle]').textContent = NOTES_AVIS[+choix.value] || '';
+    f.querySelector('[data-avis-suite]').hidden = false;
+  }
+  /* Ce que le script agrège : par jour, d'où à où, l'escale de la nuit, milles, heures et formalités ; la demande suit à part. */
+  function resumeAvis(p) {
+    var arrondi = function (h) { return h == null ? null : Math.round(h * 10) / 10; };
+    return { v: 1, nuits: p.nuits, nm: p.total.nm, heures: arrondi(p.total.heures), rythme: p.rythme || null, jours: p.jours.map(function (f) {
+      return { type: f.type, de: f.de || null, vers: f.vers || null, nuit: f.nuit || null, nm: f.etape ? f.etape.nm : null, heures: f.etape ? arrondi(f.etape.heures) : null,
+        formalites: (f.formalites || []).map(function (fo) { return fo.type; }) };
+    }) };
+  }
+  function gestesAvis() {
+    return { changees: signaux.changees.slice(-20), variante: [principal].concat(principal.variantes || []).indexOf(programme),
+      rythme: signaux.rythme && demande.rythme !== signaux.rythme ? { de: signaux.rythme, a: demande.rythme } : null, enregistre: signaux.enregistre };
+  }
+  function envoyerAvis(f) {
+    var alerte = f.querySelector('.k-erreur'), bouton = f.querySelector('[type="submit"]'), choix = f.querySelector('input[name="avis-note"]:checked');
+    var dire_ = function (t) { alerte.textContent = t; alerte.hidden = !t; };
+    if (!choix) return dire_('Choisissez une note de 1 à 5 étoiles.');
+    var coches = function (nom) { return Array.prototype.map.call(f.querySelectorAll('input[name="' + nom + '"]:checked'), function (c) { return c.value; }); };
+    var note = programme, corps = { note: +choix.value, raisons: coches('avis-raison'), jours: coches('avis-jour').map(Number),
+      commentaire: f.mot.value.trim().slice(0, 500) || null, parametres: demande, programme: resumeAvis(programme), signaux: gestesAvis() };
+    dire_(''); bouton.disabled = true;
+    rafraichir().then(function () { return api('/rest/v1/itineraire_retours', { method: 'POST', corps: corps }); }).then(function () {
+      noteDonnee = note;
+      var bloc = racine.querySelector('[data-avis]');
+      if (bloc && programme === note) bloc.querySelector('[data-avis-form]').outerHTML = merciAvis();
+      annoncer('Merci : votre avis sur ce programme est envoyé.');
+    }, function (e) {
+      bouton.disabled = false;
+      dire_(e.message === 'anonyme' ? 'Session expirée : reconnectez-vous, votre programme vous attendra.'
+        : /quota_atteint/.test(e.message) ? 'Vous avez déjà envoyé 20 avis aujourd’hui : merci, et à demain.'
+        : 'Envoi impossible pour l’instant : réessayez dans un moment.');
+    });
+  }
+  function connexionAvis() {   // la saisie est gardée et le calcul relancé au retour, comme à la première connexion
+    brouillon(); memo(CLE_LANCER, '1'); etat('connexion');
+    racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' });
+  }
+
   /* ---- autres escales, réglages, variantes, export ---- */
   function autres(bouton) {
     var j = +bouton.getAttribute('data-autres'), liste = bouton.parentNode.querySelector('[data-autres-liste]');
@@ -1513,6 +1592,7 @@
     var essai = Object.assign({}, demande, { imposes: imposes }), p;
     try { p = moteur.programme(essai); } catch (e) { p = { erreur: 'calcul' }; }
     if (p.erreur) { dire('Avec cette escale, le retour ne tient plus dans les dates.'); return; }
+    signaux.changees.push({ jour: programme.jours.map(function (f) { return f.j; }).indexOf(j) + 1, avant: (programme.jours.filter(function (f) { return f.j === j; })[0] || {}).nuit || null, apres: cle });
     demande = essai; principal = programme = p;
     afficher();
     annoncer('Escale changée : la suite du programme est recalculée, ' + milles(p.total.nm, 0) + ' en tout.');
@@ -1678,7 +1758,11 @@
         reserves: reservesDe(programme).map(function (q) { return q.titre + ' ' + q.texte; }) });
     }
     else if (c('[data-imprimer]')) imprimer();
+    else if (c('[data-avis-connexion]')) connexionAvis();
   });
+  resultat.addEventListener('change', function (e) { if (e.target.name === 'avis-note') noterAvis(e.target); });
+  resultat.addEventListener('submit', function (e) { if (e.target.hasAttribute('data-avis-form')) { e.preventDefault(); envoyerAvis(e.target); } });
+  document.addEventListener('portolea:itineraire-enregistre', function () { signaux.enregistre = true; });   // itineraire-envoi.js
 
   /* ---- démarrage : les données (650 Ko) attendent le premier geste ou le temps mort qui suit le chargement de la page,
      sauf demande déjà en cours ; le profil préremplit alors le bateau, sans reprendre un champ déjà saisi ---- */

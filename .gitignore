@@ -27,3 +27,6 @@ data/review/traduction-auto.*
 
 # Accès à l’admin (identifiant, empreinte du mot de passe)
 data/admin/acces.json
+
+# retours des membres sur les itinéraires, avec leurs commentaires (etl/retours_itineraires.py, D065)
+data/review/retours-itineraires-detail.csv
