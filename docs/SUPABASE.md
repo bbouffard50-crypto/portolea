@@ -1,0 +1,114 @@
+# Mettre en place Supabase pour le compte membre (D038)
+
+À faire une fois par le fondateur, environ une heure en tout. Coût : 0 € (offre gratuite).
+Tout ce qui est secret reste chez Supabase ou dans `.env` (hors Git). La clé publique du site n'est pas un secret.
+
+État au 25/11/2026 : étapes 1 à 4 faites (organisation « Portolea », projet `portolea` en West EU (Paris), migration exécutée, `.env` rempli,
+Site URL provisoire `http://localhost:8000` tant que le site n'est pas en ligne). Google et Facebook faits et vérifiés (Google Cloud `nootic` en mode test ; app Meta « Portolea » 4570068816654781 en mode développement). Restent Microsoft et LinkedIn.
+Meta : vérifier après « Save Changes » que l'adresse de retour est restée dans « Valid OAuth Redirect URIs » (elle doit apparaître en pastille, Entrée après la saisie).
+Astuce secret client : cliquer soi-même l'icône de copie juste avant de coller dans Supabase, puis Save ; Google ne réaffiche jamais un secret (en créer un autre au besoin, 2 au plus par client).
+
+## 1. Créer le projet (10 min)
+1. https://supabase.com → **Start your project** → se connecter avec GitHub ou un e-mail.
+2. **New project** :
+   - Organization : celle proposée (plan Free) ; Project name : `portolea` ;
+   - Database password : **Generate a password**, le garder dans le gestionnaire de mots de passe (il ne sert qu'à l'accès direct à la base) ;
+   - Region : **West EU (Paris)** ou Central EU (Frankfurt). Les données des membres restent dans l'UE, ce qui simplifie le RGPD. Depuis les Antilles, l'écart de temps de réponse est négligeable pour une connexion.
+   - Data access : laisser « Grant API access to new tables automatically » **décoché** (la migration donne elle-même les droits utiles), cocher « Enable RLS on new tables automatically ».
+3. Attendre 1 à 2 minutes que le projet soit prêt.
+
+À savoir : un projet gratuit se met en pause après 7 jours sans activité. Les données sont gardées ; « Restore » dans le tableau de bord le relance. Une fois le site ouvert, le trafic l'empêche.
+
+## 2. Relier le site au projet (2 min)
+**Project Settings → API Keys** (ou **Connect** en haut de page) : copier **Project URL** et la **Publishable key**
+(`sb_publishable_…`, ou à défaut la clé `anon` de l'onglet « Legacy »). **Jamais** la secret / service_role key.
+Ajouter à `.env`, à la racine du dépôt :
+```
+PORTOLEA_SUPABASE_URL=https://xxxxxxxx.supabase.co
+PORTOLEA_SUPABASE_CLE=sb_publishable_xxxxxxxx
+```
+Facultatif : `PORTOLEA_FOURNISSEURS=google,azure` pour n'afficher que les fournisseurs déjà prêts (défaut : les quatre ; un fournisseur absent de la liste apparaît « bientôt »).
+
+## 3. Créer les tables (2 min)
+**SQL Editor → New query** → coller tout `db/migrations/002_comptes.sql` → **Run**.
+Puis, de la même façon, `db/migrations/004_avis.sql` (avis, photos, suggestions, signalements, D042) et enfin
+`db/seeds/valeurs_permises.sql` (valeurs permises des critères ; à rejouer à chaque changement de `site/referentiel.py`,
+après `python3 db/generer_valeurs.py`). Le bucket privé « photos » est créé par la migration 004.
+Puis `db/migrations/005_alertes.sql` (alertes de modération) : **avant** de l'exécuter, remplacer dans ses deux lignes `INSERT INTO reglages`
+l'adresse du site et le secret (une longue chaîne au hasard, la même que la variable `ALERTE_SECRET` du projet Cloudflare,
+`docs/DEPLOIEMENT.md`). Elle active pg_net et pg_cron (gratuits).
+Puis `db/migrations/006_entreprises.sql` (compte entreprise et itinéraires partagés, D048) : tables, règles, bucket public « logos ». Exécutée le 25/11/2026.
+Validation à la main d'une marque tant que l'envoi du code n'est pas configuré : `SELECT valider_marque('<id de l'entreprise>');`
+(id dans **Table Editor → entreprises**).
+Puis `db/migrations/007_flotte.sql` (flotte des entreprises, D055). Exécutée le 26/11/2026.
+Puis `db/migrations/008_parcours_pro.sql` (accord explicite, logo et couleurs proposés, bases, D055). Exécutée le 26/11/2026.
+
+**Clé de service pour l'admin local** (file « À valider ») : Settings → API → `service_role` (secret) → dans `.env` :
+`PORTOLEA_SUPABASE_SERVICE=…`. Jamais dans le site ni dans `dist/` ; elle passe outre toutes les règles de la base.
+Même clé pour `python3 etl/traduire_avis.py` (traductions), avec `DEEPL_CLE=…` dans `.env` (sinon Haiku par le CLI claude).
+Attendu : « Success. No rows returned ». En cas d'erreur, rien n'est créé (transaction) : copier le message, on corrige, on relance.
+Le conseiller de sécurité (Advisors) signalera la vue `membres_publics` (« security definer view ») : c'est voulu, elle n'expose que le pseudo, le rôle et l'avatar.
+
+## 4. Adresses autorisées (2 min)
+**Authentication → URL Configuration** :
+- Site URL : `http://localhost:8000` tant que le site n'est pas en ligne, puis `https://portolea.pages.dev`, puis le vrai domaine ;
+- Redirect URLs, **Add URL** pour chacune : `https://portolea.pages.dev/fr/compte/**`, `http://localhost:8000/fr/compte/**`, `http://localhost:8001/fr/compte/**` (serveur local de « Ouvrir Portolea.command »).
+
+**Authentication → Sign In / Providers** :
+- laisser **Allow new users to sign up** activé ;
+- activer **Allow manual linking** (onglet « Connexions » de l'espace : lier un second fournisseur) ;
+- **Email** : le désactiver (aucune connexion par e-mail sur Portolea).
+
+## 5. Les fournisseurs
+Pour chacun, la page du fournisseur dans Supabase (**Authentication → Sign In / Providers → nom**) affiche la **Callback URL**,
+de la forme `https://xxxxxxxx.supabase.co/auth/v1/callback`. C'est elle qu'on colle chez le fournisseur, jamais l'adresse du site.
+Commencer par Google (le plus simple), tester, puis les autres.
+
+### Google (15 min)
+1. https://console.cloud.google.com → créer un projet `Portolea`.
+2. **Google Auth Platform** (ex « OAuth consent screen ») → **Get started** : nom `Portolea`, e-mail d'assistance, audience **External**, e-mail de contact.
+3. **Data Access** : ajouter seulement `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` (non sensibles : pas de vérification Google).
+4. **Clients → Create client** : type **Web application** ; Authorized JavaScript origins : `https://portolea.pages.dev` ; Authorized redirect URIs : la Callback URL Supabase.
+5. Copier Client ID et Client secret dans Supabase → **Google** → Enable → Save.
+6. **Audience** : tant que l'état est « Testing », seuls les comptes ajoutés comme testeurs (100 au plus) se connectent. À l'ouverture : **Publish app**.
+
+### Microsoft (15 min)
+1. https://entra.microsoft.com (ou portal.azure.com → Microsoft Entra ID) → **App registrations → New registration**.
+   Si le portail demande un abonnement, créer le compte Azure gratuit ; l'inscription d'une application ne coûte rien.
+2. Nom `Portolea` ; Supported account types : **Accounts in any organizational directory and personal Microsoft accounts** ;
+   Redirect URI : **Web**, la Callback URL Supabase → Register.
+3. **Certificates & secrets → New client secret** (24 mois) : copier la **Value** tout de suite (elle n'est montrée qu'une fois). Noter la date d'expiration.
+4. **Token configuration → Add optional claim → ID** : cocher `email` et `xms_edov` (dit si le domaine de l'e-mail est vérifié).
+5. Supabase → **Azure** : Application (client) ID, Secret Value ; Azure Tenant URL vide (= tous les comptes) → Enable → Save.
+
+### Facebook (20 min)
+1. https://developers.facebook.com → **My Apps → Create app** ; cas d'usage **Authenticate and request data from users with Facebook Login**.
+2. **Use cases → Customize** : ajouter la permission `email` (`public_profile` est déjà là). Rien d'autre.
+3. **Facebook Login → Settings** : Valid OAuth Redirect URIs = la Callback URL Supabase → Save.
+4. **App settings → Basic** : copier App ID et App secret dans Supabase → **Facebook** → Enable → Save.
+5. Tant que l'application est en mode **Development**, seuls ses administrateurs et testeurs se connectent : suffisant pour essayer.
+   Passer en **Live** demande, dans App settings → Basic : Privacy Policy URL (`/fr/confidentialite/`), User data deletion
+   (lien vers les instructions de suppression, `/fr/confidentialite/#suppression`), Terms of Service URL (`/fr/conditions/`), catégorie et icône.
+   Ces pages ne sont pas encore en ligne : à publier d'abord. `email` et `public_profile` n'exigent pas de revue de l'application.
+
+### LinkedIn (15 min)
+1. LinkedIn exige qu'une application soit rattachée à une **page entreprise** : créer la page « Portolea » si elle n'existe pas (gratuit).
+2. https://www.linkedin.com/developers/apps → **Create app** : nom `Portolea`, page LinkedIn Portolea, logo, accepter les conditions.
+   Dans la page entreprise, approuver la demande de vérification de l'application.
+3. **Products** → **Sign In with LinkedIn using OpenID Connect** → Request access (accordé aussitôt).
+4. **Auth** : Authorized redirect URLs = la Callback URL Supabase ; copier Client ID et Primary Client Secret.
+5. Supabase → **LinkedIn (OIDC)** → Enable → coller → Save.
+
+## 6. Vérifier, construire, essayer
+```
+python3 site/verifier_supabase.py
+```
+Le script dit, avec la seule clé publique, si le projet répond, quels fournisseurs sont activés et si les tables existent.
+Puis `python3 site/build.py`, double-clic sur « Ouvrir Portolea.command », **Se connecter** → Google : on revient sur
+« Finaliser votre inscription », puis l'espace membre. Dans Supabase, **Authentication → Users** montre le compte ; **Table Editor → profils** son pseudo.
+Pour le site en ligne : même build, puis `npx wrangler@4.20.0 pages deploy dist …` (docs/DEPLOIEMENT.md).
+
+## Secrets et entretien
+- Les secrets des fournisseurs restent dans Supabase (et dans le gestionnaire de mots de passe), jamais dans le dépôt.
+- Le secret Microsoft expire (24 mois au plus) : noter la date, en créer un nouveau avant, le coller dans Supabase.
+- Avant l'ouverture au public : pages Conditions et Confidentialité en ligne, Google publié, Facebook en Live.
