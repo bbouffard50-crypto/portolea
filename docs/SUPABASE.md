@@ -45,6 +45,7 @@ Puis `db/migrations/008_parcours_pro.sql` (accord explicite, logo et couleurs pr
 Puis `db/migrations/009_photos_sans_credit.sql` (photos des membres sans nom d'auteur, D061 ; après 004). Exécutée le 26/11/2026.
 Puis `db/migrations/010_droits_service.sql` (droits de la clé de service : file « À valider », traduction et export des avis). Exécutée le 26/11/2026.
 Puis `db/migrations/011_lecture_publique_avis.sql` (avis et photos publiés lisibles sans compte : `mon_role()` en security definer). Exécutée le 26/11/2026.
+Puis `db/migrations/012_retours_itineraires.sql` (avis des membres sur les itinéraires, export RGPD complété, D065). Exécutée le 26/11/2026.
 
 **Clé de service pour l'admin local** (file « À valider ») : Settings → API → `service_role` (secret) → dans `.env` :
 `PORTOLEA_SUPABASE_SERVICE=…`. Jamais dans le site ni dans `dist/` ; elle passe outre toutes les règles de la base.
