@@ -272,7 +272,8 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
     « f » marque les lieux et les zones dont la page existe (publiees) : seuls eux sont proposés par « Chercher un lieu ».
     `zones_carte` : {clé de zone: champs de la mini-fiche de la carte de l'accueil} (page_zone.zones_carte).
     `extras` : {chemin d'une fiche: {q: Portolea score, g: usages adaptés et services}} (page_lieu.construire).
-    « a » : autres noms de la zone (toutes langues) ; « ph » : rang des îles phares, proposées au champ vide."""
+    « a » : autres noms de la zone (toutes langues) ; « ph » : rang des îles phares, proposées au champ vide ;
+    « k » : clé d'un port publié, pour ajouter une base dans l'espace membre (D066)."""
     noms = json.loads(NOMS_ZONES.read_text(encoding="utf-8")) if NOMS_ZONES.exists() else {}
     phares = {z["cle"]: i for i, z in enumerate(iles_phares(d, 5), 1)}
     items = []
@@ -300,6 +301,8 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
         if item["u"] in publiees:
             item["f"] = 1
             item.update((extras or {}).get(item["u"], {}))
+            if lieu["type"] == "port_marina":
+                item["k"] = lieu["ext_key"]  # la base d'un loueur, ajoutée à la main, est un port du générateur (D066, compte.js)
         if lieu["lat"] is not None:
             item["la"], item["lo"] = round(lieu["lat"], 5), round(lieu["lon"], 5)
         items.append(item)

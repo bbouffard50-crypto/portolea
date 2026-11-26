@@ -693,27 +693,117 @@
   }
   function chargerBases() {
     var zone = sel('[data-bases]'), proprio = monRole === 'proprietaire';
-    api('/rest/v1/entreprise_bases?select=id,nom,chemin,statut,source&order=statut,nom').then(function (rows) {
-      zone.hidden = !rows.length;
+    if (proprio) chargerPorts();
+    api('/rest/v1/entreprise_bases?select=*&order=statut,nom').then(function (rows) {
+      zone.hidden = !rows.length && !proprio;   // le propriétaire ajoute ses bases à la main (D066)
+      sel('[data-bases-non-verifiee]').hidden = !rows.length || !!entreprise.verifiee_le;
       var ul = sel('[data-bases-liste]');
       ul.innerHTML = '';
       sel('[data-valider-bases]').hidden = !rows.some(function (b) { return b.statut !== 'valide'; });
-      rows.forEach(function (b) {
-        var li = el('li'), tete = el('div', 'k-itin__tete'), nom = el(/^\/[a-z]{2}\/[a-z0-9\/-]+$/.test(b.chemin || '') ? 'a' : 'strong', null, b.nom);
-        if (nom.tagName === 'A') { nom.href = b.chemin; nom.target = '_blank'; nom.rel = 'noopener'; }
-        tete.appendChild(nom);
-        tete.appendChild(el('span', 'n-badge' + (b.statut === 'valide' ? ' n-badge--succes' : ''), b.statut === 'valide' ? 'validée' : 'à valider'));
-        if (proprio) tete.appendChild(bouton('Retirer', function () {
-          api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'DELETE' }).then(chargerBases, function (e) { dire(e.message); });
-        }));
-        li.appendChild(tete);
-        ul.appendChild(li);
-      });
+      if (!rows.length) ul.appendChild(el('li', 'k-vide', 'Aucune base pour l’instant.'));
+      rows.forEach(function (b) { ul.appendChild(ligneBase(b, proprio)); });
     }, function () { zone.hidden = true; });
   }
   function validerBases() {
     api('/rest/v1/entreprise_bases?entreprise_id=eq.' + entreprise.id + '&statut=eq.propose', { method: 'PATCH', corps: { statut: 'valide' } })
       .then(function () { dire('Bases validées.'); chargerBases(); }, function (e) { dire(e.message); });
+  }
+  /* Embarquement à la base (D066) : où et comment, repris par le générateur, le lien envoyé et son PDF. */
+  var PRISES = [30, 45, 60, 90, 120, 150, 180, 240], ports = null;
+  function heureFr(t) { var p = String(t).split(':'); return +p[0] + ' h' + (p[1] && p[1] !== '00' ? ' ' + p[1] : ''); }
+  function dureeFr(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 : ''); }
+  function resumeBase(b) {
+    var o = [];
+    if (b.ponton) o.push(b.ponton);
+    if (b.accueil_heure) o.push('accueil à ' + heureFr(b.accueil_heure));
+    if (b.prise_en_main_min) o.push('prise en main ' + dureeFr(b.prise_en_main_min));
+    if (b.retour_heure) o.push('bateau rendu avant ' + heureFr(b.retour_heure));
+    if (b.telephone) o.push(b.telephone);
+    if (b.vhf) o.push('VHF ' + b.vhf);
+    return o.join(' · ');
+  }
+  function ligneBase(b, proprio) {
+    var li = el('li'), tete = el('div', 'k-itin__tete'), nom = el(/^\/[a-z]{2}\/[a-z0-9\/-]+$/.test(b.chemin || '') ? 'a' : 'strong', null, b.nom);
+    if (nom.tagName === 'A') { nom.href = b.chemin; nom.target = '_blank'; nom.rel = 'noopener'; }
+    tete.appendChild(nom);
+    tete.appendChild(el('span', 'n-badge' + (b.statut === 'valide' ? ' n-badge--succes' : ''), b.statut === 'valide' ? 'validée' : 'à valider'));
+    if (proprio) tete.appendChild(bouton('Retirer', function () {   // une base validée demande confirmation, une proposition non
+      if (b.statut === 'valide' && !window.confirm('Retirer ' + b.nom + ' de vos bases ?')) return;
+      api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'DELETE' }).then(chargerBases, function (e) { dire(e.message); });
+    }));
+    li.appendChild(tete);
+    if (resumeBase(b)) li.appendChild(el('span', 't-petit', resumeBase(b)));
+    if (b.consignes) li.appendChild(el('p', 't-petit', b.consignes)).style.whiteSpace = 'pre-line';   // compte.css reste sous 8 Ko
+    if (!proprio) return li;
+    var fiche = el('details', 'k-corriger'), grille = el('div', 'k-grille');
+    fiche.appendChild(el('summary', null, resumeBase(b) || b.consignes ? 'Modifier l’embarquement' : 'Renseigner l’embarquement'));
+    var ajouter = function (zone, nomChamp, libelle, saisie, valeur) {
+      var lab = el('label', 'n-champ');
+      lab.appendChild(el('span', 'n-champ__label', libelle));
+      saisie.className = 'n-champ__saisie'; saisie.name = nomChamp; saisie.value = valeur == null ? '' : valeur;
+      lab.appendChild(saisie); zone.appendChild(lab);
+      return saisie;
+    };
+    var entree = function (type, max) { var i = document.createElement('input'); i.type = type; if (max) i.maxLength = max; return i; };
+    ajouter(grille, 'ponton', 'Ponton ou quai', entree('text', 80), b.ponton).placeholder = 'Ponton D, devant la capitainerie';
+    ajouter(grille, 'accueil_heure', 'Accueil des équipages à', entree('time'), (b.accueil_heure || '').slice(0, 5));
+    var prise = document.createElement('select');
+    [''].concat(PRISES.indexOf(b.prise_en_main_min) < 0 && b.prise_en_main_min ? [b.prise_en_main_min] : [], PRISES).forEach(function (m) {
+      var o = document.createElement('option'); o.value = String(m); o.textContent = m ? dureeFr(m) : 'Non précisée'; prise.appendChild(o);
+    });
+    ajouter(grille, 'prise_en_main_min', 'Durée de la prise en main', prise, b.prise_en_main_min ? String(b.prise_en_main_min) : '');
+    ajouter(grille, 'retour_heure', 'Bateau rendu avant', entree('time'), (b.retour_heure || '').slice(0, 5));
+    ajouter(grille, 'telephone', 'Téléphone de la base', entree('tel', 30), b.telephone);
+    ajouter(grille, 'vhf', 'Canal VHF', entree('text', 5), b.vhf).placeholder = '72';
+    fiche.appendChild(grille);
+    var consignes = document.createElement('textarea');
+    consignes.maxLength = 500; consignes.rows = 3;
+    ajouter(fiche, 'consignes', 'Consignes : parking, bureau, caution, avitaillement', consignes, b.consignes).className += ' k-zone';
+    fiche.appendChild(el('p', 't-petit k-legal', 'L’accueil plus la prise en main donnent l’heure de départ proposée par le générateur, '
+      + 'l’heure de restitution celle du retour. 500 caractères au plus pour les consignes.'));
+    fiche.appendChild(bouton('Enregistrer', function () { enregistrerBase(b, fiche); }, 'secondaire'));
+    li.appendChild(fiche);
+    return li;
+  }
+  function enregistrerBase(b, fiche) {
+    var zone = sel('[data-bases]'), v = function (n) { var x = fiche.querySelector('[name="' + n + '"]').value.trim(); return x === '' ? null : x; };
+    var corps = { ponton: v('ponton'), accueil_heure: v('accueil_heure'), prise_en_main_min: v('prise_en_main_min') && +v('prise_en_main_min'),
+      retour_heure: v('retour_heure'), telephone: v('telephone'), vhf: v('vhf') && v('vhf').toUpperCase(), consignes: v('consignes') };
+    if (corps.telephone && !/^[0-9 +().-]+$/.test(corps.telephone)) return erreur('Téléphone : des chiffres, des espaces et + ( ) . - seulement.', zone);
+    if (corps.vhf && !/^[0-9]{1,4}[A-Z]?$/.test(corps.vhf)) return erreur('Canal VHF : un numéro, suivi au besoin d’une lettre (72, 78A).', zone);
+    api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'PATCH', corps: corps }).then(function () {
+      erreur('', zone); dire('Embarquement enregistré pour ' + b.nom + '.'); chargerBases();
+    }, function (e) {
+      erreur(e.code === 'PGRST204' || e.code === '42703' ? 'Cette fonction n’est pas encore activée sur Portolea : sa migration n’a pas été exécutée sur la base.' : e.message, zone);
+    });
+  }
+  // Les ports de Portolea, pris dans l'index de recherche de la page (sa langue) : une base ajoutée est une escale du générateur.
+  function chargerPorts() {
+    if (ports) return Promise.resolve(ports);
+    var page = document.querySelector('[data-index]');
+    return fetch(page ? page.getAttribute('data-index') : '/assets/recherche.json').then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
+      .then(function (index) {
+        ports = index.filter(function (x) { return x.t === 'port' && x.f && x.k; }).map(function (x) {
+          var ou = String(x.s).split(' · ').pop().split(', ').filter(function (v, i, t) { return t.indexOf(v) === i; });   // « Sainte-Lucie, Sainte-Lucie » : une fois
+          return { k: x.k, n: x.n, u: x.u, libelle: x.n + ' (' + ou.join(', ') + ')' };
+        });
+        var dl = sel('#ports-portolea');
+        dl.innerHTML = '';
+        ports.forEach(function (p) { var o = document.createElement('option'); o.value = p.libelle; dl.appendChild(o); });
+        return ports;
+      });
+  }
+  function ajouterBase(f) {
+    var zone = sel('[data-bases]'), saisie = f.port.value.trim().toLowerCase();
+    chargerPorts().then(function (liste) {
+      var memeNom = liste.filter(function (p) { return p.n.toLowerCase() === saisie; });
+      var p = liste.filter(function (x) { return x.libelle.toLowerCase() === saisie; })[0] || (memeNom.length === 1 ? memeNom[0] : null);
+      if (!p) return erreur('Choisissez le port ou la marina dans la liste.', zone);
+      var corps = { entreprise_id: entreprise.id, ext_key: p.k, nom: p.n.slice(0, 120), chemin: /^\/[a-z]{2}\/[a-z0-9\/-]{1,200}$/.test(p.u) ? p.u : null, statut: 'valide' };
+      return api('/rest/v1/entreprise_bases', { method: 'POST', corps: corps }).then(function () {
+        f.reset(); erreur('', zone); dire(p.n + ' ajouté à vos bases : renseignez l’embarquement.'); chargerBases();
+      }, function (e) { erreur(e.code === '23505' ? 'Ce port est déjà dans vos bases.' : e.message, zone); });
+    });
   }
   function el(balise, classe, contenu) { var n = document.createElement(balise); if (classe) n.className = classe; if (contenu != null) n.textContent = contenu; return n; }
   function ligneBateau(b, proprio) {
@@ -860,6 +950,7 @@
       else if (e.target.hasAttribute('data-form-code-envoyer')) envoyerCode(e.target);
       else if (e.target.hasAttribute('data-form-code-verifier')) verifierCode(e.target);
       else if (e.target.hasAttribute('data-form-bateau')) ajouterBateau(e.target);
+      else if (e.target.hasAttribute('data-form-base')) ajouterBase(e.target);
       else if (e.target.hasAttribute('data-form-creer-entreprise')) {
         var f = e.target, pro = lirePro(f);
         if (pro.erreur) return erreur(pro.erreur, f);

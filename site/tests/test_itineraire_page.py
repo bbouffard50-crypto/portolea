@@ -3,6 +3,7 @@
 Page « Préparer un itinéraire » (D040) : photo de une et idées de croisière, formulaire ouvert à tous, accès membre, crochets
 que lit itineraire-page.js, icônes disponibles, règles du système de design, avertissement de navigation, branchement dans le site.
 """
+import json
 import re
 import shutil
 import subprocess
@@ -222,6 +223,75 @@ class Page(unittest.TestCase):
     def test_syntaxe_des_scripts(self):
         for nom in ("itineraire.js", "itineraire-page.js", "itineraire-envoi.js"):
             subprocess.run(["node", "--check", str(ICI.parent / "assets" / nom)], check=True, capture_output=True)
+
+
+def fonction(source, nom):
+    """Une fonction de premier niveau d'un script (deux espaces d'indentation), accolades comptées : sans accolade dans ses chaînes."""
+    debut = source.index("\n  function " + nom + "(") + 1
+    profondeur, i = 0, source.index("{", debut)
+    while True:
+        profondeur += {"{": 1, "}": -1}.get(source[i], 0)
+        if profondeur == 0:
+            return source[debut:i + 1]
+        i += 1
+
+
+class BaseDuLoueur(unittest.TestCase):
+    """Départ d'une base de mon entreprise (D066) : heures par défaut, rendez-vous, restitution, nom sur la couverture."""
+
+    def test_blocs_du_programme(self):
+        self.assertIn("document.addEventListener('portolea:bases'", SCRIPT)  # posé par itineraire-envoi.js
+        self.assertIn("e.target === form) heureParDefaut();", SCRIPT)  # un port choisi dans la liste recalcule les heures
+        self.assertIn("retourChoisi: retourChoisi", fonction(SCRIPT, "brouillon"))
+        self.assertIn("blocBase('Rendez-vous chez', demande.depart, base, quand, true)", fonction(SCRIPT, "embarquement"))
+        self.assertIn("fil(f, x) + (dernier ? restitution() : '')", SCRIPT)
+        self.assertIn("' avec ' + esc(pro.nom)", fonction(SCRIPT, "couverture"))
+        self.assertIn("embarquement: rendezVous()", SCRIPT)  # gelé dans la copie envoyée
+        bloc = fonction(SCRIPT, "blocBase")
+        for champ in ("esc(b.ponton)", "esc(b.consignes)", "esc(b.vhf)", "esc(b.telephone)", "esc(pro.nom)"):  # saisi par le loueur
+            self.assertIn(champ, bloc)
+        self.assertIn("pro && pro.verifiee && demande.loue !== false", fonction(SCRIPT, "vitrine"))  # marque vérifiée seulement (D048)
+        self.assertRegex(STYLES, r"\.i-base__consignes \{[^}]*white-space: pre-line")
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_heures_et_rendez_vous(self):
+        moteur = (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8")
+        code = "\n".join([fonction(moteur, "hhmm"), "const I = {hhmm};",
+            "let pro = null, D = null, escales = {}, heureChoisie = false, retourChoisi = false, demande = null, programme = null;",
+            "const form = {loue: {value: 'oui'}, depart: {value: 'Le Marin'}, retour: {value: ''}, heureDepart: {value: ''}, heureRetour: {value: ''}};",
+            "function trouver(s) { return ({'le marin': 'k/marin', 'rodney bay': 'k/rodney'})[s.trim().toLowerCase()] || null; }"]
+            + [fonction(SCRIPT, n) for n in ("heureParDefaut", "enMinutes", "baseSaisie", "vitrine", "rendezVous")] + [
+            "const r = [], lire = () => [form.heureDepart.value, form.heureRetour.value], marin = {accueil_heure: '17:00:00', prise_en_main_min: 120, retour_heure: '09:00:00'};",
+            "heureParDefaut(); r.push(lire());",
+            "pro = {nom: 'Alizés Location', verifiee: true, bases: {'k/marin': marin}}; heureParDefaut(); r.push(lire());",
+            "D = {}; heureParDefaut(); r.push(lire());",
+            "form.retour.value = 'Rodney Bay'; heureParDefaut(); r.push(lire());",
+            "form.retour.value = ''; form.loue.value = 'non'; heureParDefaut(); r.push(lire());",
+            "form.loue.value = 'oui'; heureChoisie = true; form.heureDepart.value = '14:00'; heureParDefaut(); r.push(lire());",
+            "heureChoisie = false; pro.bases['k/marin'] = {accueil_heure: '23:00', prise_en_main_min: 480}; heureParDefaut(); r.push(lire());",
+            "pro.bases['k/marin'] = {prise_en_main_min: 60}; heureParDefaut(); r.push(lire());",
+            "pro.bases['k/marin'] = marin; demande = {depart: 'k/marin', loue: true}; programme = {embarquement: {heure: '19:00', retour: '09:00'}}; r.push(rendezVous());",
+            "programme.embarquement.heure = '20:00'; r.push(rendezVous());",
+            "demande.retour = 'k/rodney'; r.push(rendezVous());",
+            "pro.verifiee = false; r.push(rendezVous());",
+            "pro.verifiee = true; demande.loue = false; r.push(rendezVous());",
+            "console.log(JSON.stringify(r));"])
+        sortie = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(sortie[:8], [
+            ["17:00", "10:00"],  # sans entreprise
+            ["17:00", "10:00"],  # escales pas encore chargées : on ne sait pas encore que Le Marin est une base
+            ["19:00", "09:00"],  # accueil 17 h + 2 h de prise en main ; bateau rendu à l'heure de la base
+            ["19:00", "10:00"],  # aller simple vers un port qui n'est pas une base
+            ["09:00", "10:00"],  # son propre bateau : pas de base
+            ["14:00", "09:00"],  # heure choisie par le loueur pour ce client : gardée
+            ["23:59", "10:00"],  # jamais au-delà de minuit ; sans heure de restitution, celle du générateur
+            ["17:00", "10:00"]])  # sans heure d'accueil : celle du générateur
+        self.assertEqual(sortie[8:], [
+            {"accueil": "17:00", "prise": 120, "retour": "09:00"},
+            {"accueil": "18:00", "prise": 120, "retour": "09:00"},  # client attendu plus tard : l'accueil suit
+            {"accueil": "18:00", "prise": 120, "retour": None},  # retour à un port qui n'est pas une base
+            None,  # entreprise non vérifiée : rien de la base dans le programme ni dans le lien
+            None])  # son propre bateau
 
 
 if __name__ == "__main__":

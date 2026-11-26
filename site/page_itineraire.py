@@ -17,7 +17,8 @@ SYMBOLES = ("sailboat", "anchor", "ship", "moon", "sun", "clock", "route", "stam
             "download", "play", "pause", "chevron-right", "chevron-down", "map-pin", "map", "flag", "gauge", "check", "circle-alert",
             "shopping-basket", "droplets", "fuel", "camera", "wind", "waves", "turtle", "tree-palm", "footprints", "fish", "binoculars",
             "landmark", "star", "calendar-days", "music", "party-popper", "church", "coins", "shield", "radio", "compass", "navigation",
-            "list-checks", "external-link", "x", "image", "send", "copy", "link", "ship-wheel", "shopping-cart", "octagon-alert", "file-down")
+            "list-checks", "external-link", "x", "image", "send", "copy", "link", "ship-wheel", "shopping-cart", "octagon-alert", "file-down",
+            "phone")
 BATEAUX = (("cata", "Catamaran"), ("mono", "Voilier monocoque"), ("moteur_lent", "Moteur, trawler"),
            ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide"))
 NIVEAUX = (("junior", "Junior"), ("confirme", "Confirmé"), ("expert", "Expert"))

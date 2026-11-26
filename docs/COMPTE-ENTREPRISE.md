@@ -92,5 +92,23 @@ Pas de réponse ni de commentaire du client pour l'instant.
   plaisance de », « marina de » ; une simple escale citée n'est pas une base). Le logo et les couleurs sont proposés dans
   `entreprises.marque_proposee`, les bases dans `entreprise_bases` : le propriétaire reprend, ignore, valide ou retire.
 - **Validation en une fois** : « Valider les N bateaux » après avoir retiré ceux qu'il ne propose pas ; plus de validation bateau par bateau.
-- **À décider** : l'affichage public des bases validées sur les fiches de port et les cartes (entreprises vérifiées seulement) ; ajout
-  d'une base à la main.
+- **À décider** : l'affichage public des bases validées sur les fiches de port et les cartes (entreprises vérifiées seulement).
+  L'ajout d'une base à la main est fait (D066, ci-dessous).
+
+## Bases et embarquement (D066, schéma validé par le fondateur le 26/11/2026)
+Demande du fondateur : « si je suis pro, il faut mettre dans l'itinéraire les infos de la société et indiquer dans le guide les infos
+sur la prise en main du bateau, le lieu de la base, le ponton ». Migration `db/migrations/013_bases_embarquement.sql`, **à exécuter dans
+l'éditeur SQL** (`docs/SUPABASE.md`) ; avant, rien ne casse : le générateur garde ses heures, « Mes bases » dit que la fonction n'est pas activée.
+- **Saisie** (« Mes bases » : le propriétaire modifie, l'équipe lit) : ponton ou point de rendez-vous (80 caractères), heure d'accueil,
+  durée de la prise en main (30 min à 4 h), heure limite de restitution, téléphone, canal VHF, consignes (500 caractères : parking,
+  bureau, caution, avitaillement). Sept colonnes facultatives de `entreprise_bases`, pas de nouvelle table.
+- **Ajout à la main** : « Ajouter une base », un port ou une marina publié choisi dans la liste de Portolea (l'index de recherche porte la
+  clé `k` des ports publiés, celle des escales du générateur) ; la base ajoutée est validée d'emblée. Celles trouvées sur le site restent à valider.
+- **Générateur** (bateau loué, départ d'une base validée) : l'accueil plus la prise en main donnent « À bord le premier jour à », l'heure
+  de restitution de la base du retour « Bateau rendu le dernier jour à ». Le loueur peut les changer pour un client ; l'accueil affiché suit
+  (heure à bord moins la prise en main). Ces heures servent dès la saisie, entreprise vérifiée ou non.
+- **Programme, lien partagé et PDF** (entreprise vérifiée seulement, comme la marque) : « Votre croisière avec {société} » sur la
+  couverture du programme ; le jour 1, « Rendez-vous chez {société} » (ponton et port, accueil et prise en main, première nuit au port s'il y
+  a lieu, téléphone et VHF, consignes) avant « Avant de larguer les amarres » ; le dernier jour, « Retour chez {société} » (ponton, heure
+  de restitution, contact). Sur le lien, les heures sont gelées à l'envoi (`resultat.embarquement`) ; ponton, contact et consignes sont lus
+  à jour par `itineraire_partage` : une correction du loueur arrive sur les liens déjà envoyés. Envoyé « en mon nom » : rien de l'entreprise.

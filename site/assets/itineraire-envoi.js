@@ -65,6 +65,8 @@
     return { v: 1, nuits: p.nuits, nm: p.total.nm, heures: p.total.heures, mois: p.meteo ? p.meteo.mois : null, datesSupposees: !!p.datesSupposees,
       depart: x.demande.depart, retour: x.demande.retour || x.demande.depart, bateau: { type: b.type || null, longueur: b.longueur || null },
       jours: jours, lieux: lieux, bateau: ficheBateau(bateauChoisi),
+      // Rendez-vous à la base (D066) : heures gelées ici ; ponton, contact et consignes, lus à jour par itineraire_partage (013).
+      embarquement: x.embarquement || null,
       // Zone déconseillée, traversées sans escale : le client lit les mêmes réserves que l'auteur (textes de itineraire-page.js).
       reserves: (x.reserves || []).slice(0, 8).map(function (t) { return String(t).slice(0, 600); }) };
   }
@@ -84,12 +86,21 @@
     api('/rest/v1/entreprises?select=id,nom,verifiee_le,site_web,analyse_site').then(function (rows) {
       entreprise = rows && rows[0] ? rows[0] : null;
       if (!entreprise) return null;
+      chargerBases();
       return api('/rest/v1/flotte?statut=eq.valide&select=id,modele,annee,type,longueur_m,tirant_m,fiche&order=modele,annee');
     }).then(function (rows) {
       if (!entreprise) return;
       flotte = rows || [];
       choixFlotte();
     }).catch(function () {});
+  }
+  // Bases validées de mon entreprise (D066) : le générateur (itineraire-page.js) en tire les heures et le bloc d'embarquement.
+  function chargerBases() {
+    api('/rest/v1/entreprise_bases?statut=eq.valide&select=ext_key,ponton,accueil_heure,prise_en_main_min,retour_heure,telephone,vhf,consignes').then(function (rows) {
+      var bases = {};
+      (rows || []).forEach(function (b) { bases[b.ext_key] = b; });
+      document.dispatchEvent(new CustomEvent('portolea:bases', { detail: { nom: entreprise.nom, verifiee: !!entreprise.verifiee_le, bases: bases } }));
+    }).catch(function () {});   // migration 013 pas encore exécutée : le générateur garde ses heures habituelles
   }
   function choixFlotte() {
     var form = page.querySelector('form[data-form]'), avant = form && form.querySelector('details.i-plus');

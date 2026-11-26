@@ -42,6 +42,13 @@
 .p-formalite, .p-nuit { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
 .n-scope .p-reserve { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--rayon-m); background: var(--alerte-fond); font-size: 15px; line-height: 22px; }  /* zone déconseillée, traversées sans escale */
 .p-nuit__ile { color: var(--encre-douce); }
+/* Base du loueur (D066) : rendez-vous du premier jour, restitution du dernier */
+.p-base { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-radius: var(--rayon-m); background: var(--surface-creux); }
+.n-scope .p-base__titre { display: flex; gap: 6px; align-items: center; margin: 0; font-size: 16px; line-height: 22px; }
+.p-base__faits { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.p-base__faits li { display: flex; gap: 6px; align-items: flex-start; overflow-wrap: anywhere; }
+.p-base svg.lucide { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--p-principale); }
+.p-base__consignes { margin: 0; max-width: var(--mesure); white-space: pre-line; overflow-wrap: anywhere; }
 .p-compte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-3); padding: var(--espace-5); border-radius: var(--rayon-l); background: var(--haut-fond); }
 .p-compte .t-h2, .p-compte p { margin: 0; }
 .p-avantages { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }

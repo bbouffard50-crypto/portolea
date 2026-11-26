@@ -124,13 +124,41 @@
     return f.nm ? lieu(f.de).n + ' → ' + vers : vers;
   }
 
+  // La base du loueur (D066) : ponton, contact et consignes lus à jour (itineraire_partage, migration 013, entreprise vérifiée
+  // seulement) ; heures du rendez-vous gelées à l'envoi (resultat.embarquement), contrôlées avant usage.
+  function baseDe(cle) { return it.marque && Array.isArray(it.bases) ? it.bases.filter(function (b) { return b && b.ext_key === cle; })[0] || null : null; }
+  function accueil(e, soir) {
+    var h = /^\d\d:\d\d$/.test(e.accueil || '') ? e.accueil : null, prise = typeof e.prise === 'number' && e.prise >= 15 && e.prise <= 480 ? e.prise : null;
+    var t = h ? 'Accueil à ' + heure(h) + (prise ? ', puis ' + duree(prise / 60) + ' de prise en main du bateau.' : '.') : prise ? 'Prise en main du bateau : ' + duree(prise / 60) + '.' : '';
+    return t && soir ? t + ' Première nuit à bord, au port : on appareille le lendemain matin.' : t;
+  }
+  function blocBase(titre, cle, b, quand, consignes) {
+    var bloc = el('section', 'p-base'), tete = el('h3', 'p-base__titre'), ul = el('ul', 'p-base__faits'), ou = el('span'), contact = el('span');
+    var ligne = function (icone, contenu) { var li = el('li'); li.appendChild(ico(icone)); li.appendChild(contenu); ul.appendChild(li); };
+    tete.appendChild(ico('map-pin'));
+    tete.appendChild(el('span', null, titre + ' ' + it.marque.nom));
+    bloc.appendChild(tete);
+    if (b.ponton) ou.appendChild(document.createTextNode(b.ponton + ', '));
+    ou.appendChild(lienLieu(cle));
+    ligne('anchor', ou);
+    if (quand) ligne('clock', el('span', null, quand));
+    if (b.telephone && /^[0-9 +().-]+$/.test(b.telephone)) { var t = el('a', null, b.telephone); t.href = 'tel:' + b.telephone.replace(/[^0-9+]/g, ''); contact.appendChild(t); }
+    if (b.vhf) contact.appendChild(document.createTextNode((contact.firstChild ? ' · ' : '') + 'VHF canal ' + b.vhf));
+    if (contact.firstChild) ligne(b.telephone ? 'phone' : 'radio', contact);
+    bloc.appendChild(ul);
+    if (consignes && b.consignes) bloc.appendChild(el('p', 'p-base__consignes', b.consignes));
+    return bloc;
+  }
+
   function jours() {
-    var r = it.resultat, ol = racine.querySelector('[data-jours]');
+    var r = it.resultat, ol = racine.querySelector('[data-jours]'), e = r.embarquement || {};
+    var depart = baseDe(r.depart), retour = baseDe(r.retour || r.depart);
     r.jours.forEach(function (f, x) {
       var li = el('li', 'p-jour'), tete = el('header', 'p-jour__tete'), dernier = x === r.jours.length - 1;
       tete.appendChild(el('p', 'p-jour__date', 'Jour ' + (x + 1) + (f.date ? ' · ' + capitale(date(f.date)) : '')));
       tete.appendChild(el('h2', 't-h3 p-jour__titre', titreJour(f, x, dernier)));
       li.appendChild(tete);
+      if (x === 0 && depart) li.appendChild(blocBase('Rendez-vous chez', r.depart, depart, accueil(e, !f.nm), true));
       if (f.nm) {
         var faits = el('ul', 'p-faits');
         [['route', 'Distance', nombre(f.nm, f.nm < 10 ? 1 : 0) + (f.nm < 2 ? ' mille' : ' milles')], ['clock', 'En mer', f.heures ? duree(f.heures) : null],
@@ -156,6 +184,8 @@
         if (l.i || l.p) n.appendChild(el('span', 'p-nuit__ile', ' · ' + [l.i, l.i !== l.p ? l.p : null].filter(Boolean).join(', ')));
         li.appendChild(n);
       }
+      if (dernier && retour) li.appendChild(blocBase('Retour chez', r.retour || r.depart, retour,
+        /^\d\d:\d\d$/.test(e.retour || '') ? 'Bateau rendu avant ' + heure(e.retour) + ', pour l’état des lieux.' : '', false));
       ol.appendChild(li);
     });
   }

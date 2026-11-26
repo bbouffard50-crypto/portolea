@@ -238,11 +238,20 @@ def panneau_entreprise():
         '<button class="n-btn n-btn--danger" type="button" data-supprimer-entreprise disabled>Supprimer l’entreprise</button></div>'])
     types = "".join(f'<option value="{v}">{e(n)}</option>' for v, n in (("cata", "Catamaran"), ("mono", "Voilier monocoque"),
                     ("moteur_lent", "Moteur, trawler"), ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide")))
-    bases = "".join([  # D055 : ports où le loueur est basé, proposés par l'analyse du site
+    bases = "".join([  # D055 : ports où le loueur est basé, proposés par l'analyse du site ; D066 : ajout à la main, embarquement
         '<section class="k-groupe" data-bases hidden><h2 class="t-h3">Mes bases</h2>',
-        '<p>Les ports où vos clients embarquent, reconnus sur votre site parmi les ports de Portolea.</p>',
+        '<p>Les ports où vos clients embarquent, reconnus sur votre site ou ajoutés à la main. Pour chacun, dites où et comment se passe '
+        'l’embarquement : le programme d’un itinéraire qui en part, le lien envoyé et son PDF le reprennent.</p>',
+        '<p class="t-petit k-legal" data-bases-non-verifiee hidden>Les heures servent dès maintenant de valeurs par défaut au générateur ; '
+        'la base, le ponton, le contact et les consignes s’affichent sur vos itinéraires une fois votre adresse vérifiée.</p>',
         '<div class="k-actions" data-proprio hidden>' + bouton("data-valider-bases hidden", "Valider mes bases", "primaire") + "</div>",
-        '<ul class="k-itin" data-bases-liste></ul></section>'])
+        '<ul class="k-itin" data-bases-liste></ul>',
+        '<form class="k-form" data-form-base data-proprio hidden novalidate><h3 class="t-h3">Ajouter une base</h3>',
+        champ("b-port", "Port ou marina", saisie.format("b-port", "port", "text", 160, ' list="ports-portolea" required autocomplete="off"'),
+              "Choisissez dans la liste des ports de Portolea."),
+        '<datalist id="ports-portolea"></datalist>',
+        '<div class="k-actions"><button class="n-btn n-btn--secondaire" type="submit">Ajouter à mes bases</button></div></form>',
+        '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p></section>'])
     flotte = "".join([  # D055 : bateaux trouvés sur le site du loueur ou ajoutés à la main, validés par le propriétaire
         f'<section class="k-groupe" data-flotte data-modeles="/assets/modeles-bateaux.json?v={VERSION}"><h2 class="t-h3">Ma flotte</h2>',
         '<p>Les modèles que vous proposez à vos clients. Choisissez-en un dans le générateur d’itinéraire : sa fiche part avec le programme.</p>',

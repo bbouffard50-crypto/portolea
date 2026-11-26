@@ -11,7 +11,7 @@ import page_compte
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, typo
 
 CHEMIN = f"/{donnees.LANGUE}/i/"
-SYMBOLES = ("sailboat", "anchor", "moon", "clock", "route", "stamp", "map-pin")  # dessinées par partage.js
+SYMBOLES = ("sailboat", "anchor", "moon", "clock", "route", "stamp", "map-pin", "phone", "radio")  # dessinées par partage.js
 
 
 def contenu(config):

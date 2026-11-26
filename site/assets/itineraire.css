@@ -240,6 +240,7 @@
 .n-scope .i-bloc__titre > svg.lucide { width: 20px; height: 20px; color: var(--large); }
 .i-bloc__titre > span:not(.n-badge) { font: 400 15px/22px var(--font-texte); color: var(--encre-douce); }
 .i-bloc--depart { padding: var(--espace-4); border: 0; border-radius: var(--rayon-m); background: var(--surface-creux); }
+.i-base__consignes { max-width: var(--mesure); white-space: pre-line; }  /* consignes de la base du loueur (D066) : ses retours à la ligne */
 /* Clearance du jour : où, quand, durée, à savoir ; au magenta réglementaire */
 .i-bloc--clearance { padding: var(--espace-4); border: 0; border-left: 4px solid var(--reglement); border-radius: var(--rayon-m); background: var(--reglement-fond); }
 .n-scope .i-bloc--clearance .i-bloc__titre, .n-scope .i-bloc--clearance .i-bloc__titre > svg.lucide { color: var(--reglement); }

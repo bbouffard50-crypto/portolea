@@ -25,7 +25,8 @@
   var D = null, F = VIDE, moteur = null, escales = {}, destinations = {}, noms = {}, visites = [], reglages = {};
   var candidats = { escales: [], destinations: [] };   // lignes des listes de suggestions : {t: libellé, n: nom, z: île ou pays, g: genre, k: clé}
   var demande = null, principal = null, programme = null, carte = null, reperes = [], navire = null, lecture = null, chargement = null;
-  var agenda = null, veille = null, heureChoisie = false, guide = 0, terres = null, poids = {}, pret = null, saisis = {};
+  var agenda = null, veille = null, heureChoisie = false, retourChoisi = false, guide = 0, terres = null, poids = {}, pret = null, saisis = {};
+  var pro = null;   // mon entreprise et ses bases validées, { nom, verifiee, bases: {clé du port: base} } (itineraire-envoi.js, D066)
   var signaux = { changees: [], rythme: null, enregistre: false }, noteDonnee = null;   // gestes de la session, joints à l'avis (D065)
   var LARGE = '(min-width: 1100px)';   // la carte interactive se charge d'office à côté des journées ; en dessous, à la demande
   function calme() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -444,8 +445,26 @@
       }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">Plus loin : ' + loin.map(function (z) { return esc(noms[z.zone] || z.nom) + ', ' + pluriel(z.nuits, 'nuit') + ' au moins'; }).join(' ; ') + '.</span>' : '');
     }, 350);
   }
-  /* Bateau loué : embarquement à 17 h ; son bateau : à 9 h. Tant que l'équipage n'a pas choisi son heure. */
-  function heureParDefaut() { if (!heureChoisie) form.heureDepart.value = form.loue.value === 'non' ? '09:00' : '17:00'; }
+  /* Bateau loué : embarquement à 17 h ; son bateau : à 9 h. Tant que l'équipage n'a pas choisi son heure.
+     Au départ d'une base de mon entreprise (D066) : à bord après l'accueil et la prise en main ; rendu à l'heure de la base du retour. */
+  function heureParDefaut() {
+    var loue = form.loue.value !== 'non', dep = loue ? baseSaisie(form.depart) : null, ret = loue ? (form.retour.value.trim() ? baseSaisie(form.retour) : dep) : null;
+    if (!heureChoisie) form.heureDepart.value = dep && dep.accueil_heure ? I.hhmm(Math.min(enMinutes(dep.accueil_heure) + (dep.prise_en_main_min || 0), 1439)) : loue ? '17:00' : '09:00';
+    if (!retourChoisi) form.heureRetour.value = ret && ret.retour_heure ? ret.retour_heure.slice(0, 5) : '10:00';
+  }
+  function enMinutes(hhmm) { var p = String(hhmm).split(':'); return +p[0] * 60 + (+p[1] || 0); }
+  /* La base validée de mon entreprise au port saisi, une fois les escales chargées. */
+  function baseSaisie(champ) { var cle = pro && D && champ.value.trim() ? trouver(champ.value, escales, true) : null; return cle ? pro.bases[cle] || null : null; }
+  /* Ce que le programme montre d'une base : pour un bateau loué et une entreprise vérifiée seulement, comme la marque (D048). */
+  function vitrine(cle) { return pro && pro.verifiee && demande.loue !== false && cle ? pro.bases[cle] || null : null; }
+  /* Rendez-vous à la base : l'accueil (heure à bord moins la prise en main) et la restitution, si la base les donne ;
+     gelés dans le lien envoyé (itineraire-envoi.js). */
+  function rendezVous() {
+    var d = vitrine(demande.depart), r = vitrine(demande.retour || demande.depart), e = programme.embarquement;
+    if (!d && !r) return null;
+    return { accueil: d && d.accueil_heure ? I.hhmm(Math.max(0, enMinutes(e.heure) - (d.prise_en_main_min || 0))) : null,
+      prise: d && d.prise_en_main_min || null, retour: r && r.retour_heure ? e.retour : null };
+  }
   /* Une idée de croisière : le formulaire rempli, le calcul lancé. */
   function idee(bouton) {
     var depart = bouton.getAttribute('data-depart');
@@ -461,7 +480,7 @@
   /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
   var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'loue', 'skipper', 'niveau', 'equipage', 'style', 'rythme', 'nuit', 'heureDepart', 'heureRetour'];
   function brouillon() {
-    var b = { visites: visites, reglages: reglages, derogation: form.derogation.checked, heureChoisie: heureChoisie };
+    var b = { visites: visites, reglages: reglages, derogation: form.derogation.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
     try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
   }
@@ -472,6 +491,7 @@
     CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '') form[c].value = b[c]; });
     form.derogation.checked = !!b.derogation;
     visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
+    retourChoisi = b.retourChoisi != null ? !!b.retourChoisi : !!b.heureRetour && b.heureRetour !== '10:00';   // brouillon d'avant D066
     return true;
   }
   /* Arrivée depuis l'accueil (?depart=&arrivee=&mois=) ou depuis une fiche (?arrivee=/fr/…/ : une destination à visiter).
@@ -934,7 +954,12 @@
   }
   function embarquement(f) {
     var v = vivres(f.de), premier = programme.jours.filter(function (g) { return g.etape; })[0], sortie = premier && (premier.formalites || []).filter(function (fo) { return fo.type === 'sortie' && fo.quand === 'avant'; })[0];
-    var liste = ['Inventaire et mise en main du bateau' + (programme.embarquement.soir ? ' : comptez la matinée du lendemain.' : '.')];
+    // À la base de mon entreprise (D066), son rendez-vous dit l'accueil et la prise en main ; ailleurs, la mise en main habituelle.
+    var base = vitrine(demande.depart), rdv = base && rendezVous(), soir = programme.embarquement.soir;
+    var quand = !rdv ? '' : rdv.accueil ? 'Accueil à ' + heure(rdv.accueil) + (rdv.prise ? ', puis ' + duree(rdv.prise / 60) + ' de prise en main du bateau.' : '.')
+      : rdv.prise ? 'Prise en main du bateau : ' + duree(rdv.prise / 60) + '.' : '';
+    var liste = quand ? [] : ['Inventaire et mise en main du bateau' + (soir ? ' : comptez la matinée du lendemain.' : '.')];
+    if (quand && soir) quand += ' Première nuit à bord, au port : on appareille le lendemain matin.';
     // Ne promettre que ce que la table du port dit sûr (un service « à confirmer » ne compte pas).
     var n = v.niveau || [0, 0, 0], eau = n[1] && n[2] ? 'eau et carburant sur place' : n[1] ? 'eau sur place, pas de carburant' : n[2] ? 'carburant sur place, pas d’eau' : 'ni eau ni carburant sûrs sur place';
     liste.push(n[0] >= 2 && n[1] && n[2] ? 'Le plein de vivres, d’eau et de carburant : tout se trouve ici.'
@@ -945,8 +970,23 @@
       + '. Le détail est dans « Avant de partir ».');
     if (sortie) liste.push('Clearance de sortie ' + deLe(lieu(sortie.lieu).p) + ' : ' + esc(sortie.bureau) + ', avant d’appareiller.');
     if (programme.pays.some(function (q) { return /Dollar EC/.test((F.zones[q.p] || {}).m || ''); })) liste.push('Des dollars EC en petites coupures : bouées, parcs et vendeurs en barque se paient en espèces.');
-    return '<section class="i-bloc i-bloc--depart"><h4 class="i-bloc__titre">' + ico('list-checks') + 'Avant de larguer les amarres</h4><ul class="i-liste">'
+    return (base ? blocBase('Rendez-vous chez', demande.depart, base, quand, true) : '')
+      + '<section class="i-bloc i-bloc--depart"><h4 class="i-bloc__titre">' + ico('list-checks') + 'Avant de larguer les amarres</h4><ul class="i-liste">'
       + liste.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></section>';
+  }
+  /* Le dernier jour, la base du retour (D066) : où et avant quelle heure rendre le bateau, qui prévenir. */
+  function restitution() {
+    var cle = demande.retour || demande.depart, b = vitrine(cle), r = b && rendezVous();
+    return b ? blocBase('Retour chez', cle, b, r.retour ? 'Bateau rendu avant ' + heure(r.retour) + ', pour l’état des lieux.' : '', false) : '';
+  }
+  /* La base de mon entreprise (D066) : ponton et port, heures, téléphone et VHF ; au départ, ses consignes. Saisies par le loueur : échappées. */
+  function blocBase(titre, cle, b, quand, consignes) {
+    var tel = b.telephone ? '<a href="tel:' + esc(b.telephone.replace(/[^0-9+]/g, '')) + '">' + esc(b.telephone) + '</a>' : '';
+    var faits = [['anchor', (b.ponton ? esc(b.ponton) + ', ' : '') + nomLieu(cle, true)], ['clock', quand],
+      [tel ? 'phone' : 'radio', [tel, b.vhf ? 'VHF canal ' + esc(b.vhf) : ''].filter(Boolean).join(' · ')]];
+    return '<section class="i-bloc i-bloc--base"><h4 class="i-bloc__titre">' + ico('map-pin') + titre + ' ' + esc(pro.nom) + '</h4><ul class="i-faits">'
+      + faits.filter(function (t) { return t[1]; }).map(function (t) { return '<li>' + ico(t[0]) + '<span>' + t[1] + '</span></li>'; }).join('') + '</ul>'
+      + (consignes && b.consignes ? '<p class="i-base__consignes">' + esc(b.consignes) + '</p>' : '') + '</section>';
   }
   function journee(f, x) {
     var g = genre(f), cle = f.nuit || f.vers, l = lieu(cle), dernier = x === programme.jours.length - 1;
@@ -963,7 +1003,7 @@
     if (g === 'en_mer') h += auLarge(f, x);
     if (f.nuit) h += accroche(cle, x);
     if (g === 'embarquement' || (x === 0 && f.nuit)) h += embarquement(f);
-    h += blocClearance(x) + fil(f, x);
+    h += blocClearance(x) + fil(f, x) + (dernier ? restitution() : '');
     if (f.nuit) h += blocFaire(cle, x) + blocTerre(cle) + blocVivres(f, x) + blocMouillage(cle, f.rouleuse) + blocVideos(cle);
     if (f.etape) h += '<details class="i-plus i-calcul"><summary>Le calcul de l’étape</summary><p>' + calcul(f.etape) + '</p></details>';
     if (f.nuit && !(f.apresNuitEnMer && (programme.jours[passage(x)] || {}).nuitsEnMer > 1)) h += '<div class="i-autres"><button class="n-btn n-btn--discret" type="button" data-autres="' + f.j + '">' + ico('refresh-cw') + 'Changer d’escale</button><ul class="i-autres__liste" data-autres-liste hidden></ul></div>';
@@ -1004,7 +1044,7 @@
           + '<figcaption class="l-photo__credit">' + esc(court(v.cle)) + '. ' + credit(v.photo) + '</figcaption></figure>';
       }).join('') + '</div>';
     }
-    h += '<div class="i-feuille i-couv__feuille"><p class="i-surtitre">Votre croisière · ' + pluriel(p.nuits, 'nuit') + '</p><h2 class="i-couv__titre">' + esc(titreVoyage(p)) + '</h2>'
+    h += '<div class="i-feuille i-couv__feuille"><p class="i-surtitre">Votre croisière' + (vitrine(demande.depart) ? ' avec ' + esc(pro.nom) : '') + ' · ' + pluriel(p.nuits, 'nuit') + '</p><h2 class="i-couv__titre">' + esc(titreVoyage(p)) + '</h2>'
       + '<p class="i-couv__resume">' + quand + ', au départ ' + esc(de(court(demande.depart)))
       + (demande.retour && demande.retour !== demande.depart ? ', bateau rendu ' + esc(a(court(demande.retour))) : '') + '.' + suppose + '</p>'
       + '<ul class="i-totaux"><li><strong>' + nombre(p.total.nm, 0) + '</strong> milles</li><li><strong>' + duree(p.total.heures) + '</strong> de mer</li>'
@@ -1701,9 +1741,20 @@
     saisis[e.target.name] = 1;
     if (e.target.name === 'type') reglages = {};   // les vitesses réglées valent pour un type de bateau
     if (e.target.name === 'quand') basculerQuand();
-    else if (e.target.name === 'loue') heureParDefaut();
+    else if (e.target.name === 'loue' || e.target.name === 'depart' || e.target.name === 'retour' || e.target === form) heureParDefaut();   // form : port choisi dans la liste
     else if (e.target.name === 'heureDepart') heureChoisie = true;
+    else if (e.target.name === 'heureRetour') retourChoisi = true;
     if (moteur && e.target.id !== 'i-visiter') portee();
+  });
+  // Mon entreprise et ses bases (itineraire-envoi.js, D066). Arrivées après un calcul (rare) : le programme suit leurs heures,
+  // ou montre au moins leur bloc.
+  document.addEventListener('portolea:bases', function (e) {
+    var avant = form.heureDepart.value + form.heureRetour.value;
+    pro = e.detail;
+    heureParDefaut();
+    if (!programme || resultat.hidden) return;
+    if (form.heureDepart.value + form.heureRetour.value !== avant) soumettre();
+    else if (vitrine(demande.depart) || vitrine(demande.retour || demande.depart)) afficher();
   });
   racine.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'i-visiter') { e.preventDefault(); demarrer().then(ajouterVisite, horsLigne); } });
   racine.addEventListener('click', function (e) {
@@ -1755,7 +1806,7 @@
     else if (c('[data-gpx]')) gpx();
     else if (c('[data-enregistrer]') && window.portolea.envoyerItineraire) {  // D048 : itineraire-envoi.js
       window.portolea.envoyerItineraire({ demande: demande, programme: programme, titre: titreVoyage(programme), lieu: lieu, court: court, ile: ile, pays: pays,
-        reserves: reservesDe(programme).map(function (q) { return q.titre + ' ' + q.texte; }) });
+        reserves: reservesDe(programme).map(function (q) { return q.titre + ' ' + q.texte; }), embarquement: rendezVous() });
     }
     else if (c('[data-imprimer]')) imprimer();
     else if (c('[data-avis-connexion]')) connexionAvis();
