@@ -29,6 +29,7 @@ sys.path.insert(0, str(ICI))
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
+import page_carte  # noqa: E402  (D060 lot B : carte des Antilles)
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
@@ -37,7 +38,7 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
-SCRIPTS = ["site.js", "recherche.js", "carte.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js"]
+SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js"]
 SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
 RECHERCHE_ENTETE = (
@@ -49,12 +50,12 @@ RECHERCHE_ENTETE = (
     + "</svg></form>")
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
+          (ICI / "assets/vendor", "assets/vendor", "*.js"),  # bibliothèques de carte (etl/vendor.py), chargées par carte.js
           (ICI / "assets/polices", "assets/polices", "*.woff2"),
+          (ICI / "assets/photos-fondateur", "assets/photos-fondateur", "*.webp"),  # D039 : qui sommes-nous, licence Portolea
           (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
           (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
           (RACINE / "data/frequentation", "frequentation", "*.json")]  # relevés AIS de etl/frequentation_ais.py (NOOTIC_FREQUENTATION)
-
-          (ICI / "assets/photos-fondateur", "assets/photos-fondateur", "*.webp"),  # D039 : qui sommes-nous, licence Portolea
 
 # Fiches automatiques dont on produit aussi l'aperçu (fond de carte intégré) : une par grande zone.
 ECHANTILLONS = ["guadeloupe-basse-terre-deshaies-baie-et-quai-du-bourg",
@@ -85,7 +86,8 @@ def resume_pour_ia(d, t, pages_lieux):
          f"lieu, le fond, l’abri, les règles et les services à terre. {t['lieux']} lieux dans {t['pays']} pays et "
          f"territoires, données vérifiées le {donnees.DATE_DONNEES}.", "",
          "Informations indicatives, non destinées à la navigation : les coordonnées sont des repères, pas des points "
-         "d’approche. Consultez les cartes marines et les bulletins officiels.", ""]
+         "d’approche. Consultez les cartes marines et les bulletins officiels.", "",
+         f"- [Carte des Antilles]({SITE_URL}{page_carte.CHEMIN}) : toutes les destinations sur une carte, un clic ouvre la page d’une île ou d’un pays.", ""]
     for region, texte, destinations in donnees.destinations(d):
         o += [f"## {region}", "", texte, ""]
         o += [f"- [{x['nom']}]({SITE_URL}{x['url']}) : {x['n']} {'lieu' if x['n'] == 1 else 'lieux'}" for x in destinations]
@@ -183,7 +185,8 @@ def assembler():
     index = json.dumps(donnees.index_recherche(d, {p["relatif"] for p in pages_lieux + pages_zones}, page_zone.zones_carte(d),
                                                {p["relatif"]: p["recherche"] for p in pages_lieux}),
                        ensure_ascii=False, separators=(",", ":"))
-    fichiers = {"assets/site.css": styles, "assets/recherche.json": index}
+    fichiers = {"assets/site.css": styles, "assets/recherche.json": index,
+                "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))}  # D060 lot B : zones de la carte des Antilles
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
     # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui
     # garde l'ancienne feuille en cache ne l'applique plus au nouveau HTML.
@@ -199,7 +202,8 @@ def assembler():
 
     accueil = pages[0]
     recherche = page_recherche()
-    for page in pages + [page_introuvable(), recherche]:
+    carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
+    for page in pages + carte + [page_introuvable(), recherche]:
         # D031 : recherche.js partout (l'accueil s'en sert aussi), et un champ de recherche dans l'en-tête hors accueil
         page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
         valeurs = {
@@ -209,7 +213,7 @@ def assembler():
             "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is accueil or page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
-        fichiers[page["chemin"]] = remplir(gabarit, valeurs)
+        fichiers[page["chemin"]] = remplir(gabarit, valeurs).replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"')
         if page.get("contenu_apercu", True) is None:
             continue
         # Aperçus : la page avec ses styles, ses données et ses scripts, sans dépendre d'aucun autre fichier.
@@ -229,7 +233,7 @@ def assembler():
 
     fichiers.update(hebergeur())
     fichiers["robots.txt"] = robots()
-    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages])
+    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + carte])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     return fichiers
 

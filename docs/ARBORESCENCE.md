@@ -43,6 +43,11 @@ Règles :
 - Données structurées Organization, WebSite et FAQPage (générées depuis les questions visibles) ; `robots.txt`, `sitemap.xml` et `llms.txt` produits à l'assemblage.
 - Pas d'emplacement publicitaire sur l'accueil : la publicité va sur les fiches.
 
+## Carte des Antilles (`/fr/carte/`, construite : `site/page_carte.py`, D060 lot B)
+- Une barre fine (H1 « Carte des Antilles », une phrase), puis la carte MapLibre des zones sur toute la hauteur de l'écran sous l'en-tête (`carte-zones.js`, fond `antilles.pmtiles`) : les pays nommés de loin, les îles de près, le survol allume un nom, un clic ou un toucher ouvre sa page. La page est la carte : molette et doigt la manient directement.
+- Les zones (nom, page, niveau, centre) viennent de `/assets/zones.json` (`page_zone.zones_carte`, une version par langue). Sous la carte, pour les robots et le clavier, l'annuaire des régions de `/fr/antilles/`. Liée depuis le héros de l'accueil, le menu du téléphone et le pied.
+- Bibliothèques (MapLibre GL, pmtiles, basemaps Protomaps) servies par le site depuis `/assets/vendor/` (`etl/vendor.py`) : aucune ressource extérieure.
+
 ## Pages hors hiérarchie
 `/{lg}/carte/`, `/{lg}/recherche/`, `/{lg}/itineraires/` et `/{lg}/itineraires/nouveau/`, `/{lg}/compte/` (`connexion/`, `inscription/`), `/{lg}/avertissement/`, `/{lg}/credits/`, `/{lg}/conditions/`, `/{lg}/confidentialite/`, `/{lg}/mentions-legales/`.
 

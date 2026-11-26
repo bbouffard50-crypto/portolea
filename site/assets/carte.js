@@ -1,9 +1,10 @@
 /* Nootic — outils communs aux cartes interactives (accueil, fiche) : bibliothèques, données, style. site.js d'abord.
-   MapLibre GL JS, pmtiles et les styles Protomaps : versions figées, empreintes vérifiées (D010). */
+   MapLibre GL JS, pmtiles et les styles Protomaps : versions figées, empreintes vérifiées (D010), fichiers hébergés par le site
+   (etl/vendor.py les télécharge dans site/assets/vendor/ ; aucune ressource extérieure, CLAUDE.md §4). */
 (function () {
   'use strict';
   if (!window.nootic) return;
-  var CDN = 'https://cdn.jsdelivr.net/npm/';
+  var CDN = '/assets/vendor/';
   var BIBLIOTHEQUES = [
     ['maplibre-gl@5.24.0/dist/maplibre-gl.js', 'sha256-RamwepGJzlYFTGIKlHzPQeKR5YyV6bYVM7dAqqZe5cs='],
     ['pmtiles@4.5.0/dist/pmtiles.js', 'sha256-yvmBvEb2Mn7n5l1dyWTYnTimn2DtyivUxciQwhtVTGw='],

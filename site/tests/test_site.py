@@ -6,6 +6,7 @@ les icônes et le trait de côte sont dans le dépôt.
 """
 import base64
 import gzip
+import hashlib
 import json
 import re
 import shutil
@@ -39,7 +40,7 @@ CONTENU = json.loads((ICI.parent / "contenu/lieux/tyrrel-bay.json").read_text(en
 AFFILIATION = json.loads((ICI.parent / "contenu/affiliation.json").read_text(encoding="utf-8"))
 TYRREL = next(x for x in D["lieux"] if x["ext_key"] == CONTENU["lieu"])
 # Pages prévues par D003 et D005 que l'accueil peut lier sans qu'elles viennent des données.
-PAGES_FIXES = {"/fr/", "/en/", "/fr/carte/", "/fr/recherche/", "/fr/antilles/", "/fr/antilles/mouillages/", "/fr/antilles/ports/",
+PAGES_FIXES = {"/fr/", "/en/", "/fr/carte/", "/fr/recherche/", "/fr/antilles/", "/fr/antilles/mouillages/", "/fr/antilles/ports/", "/fr/carte/",
                "/fr/itineraires/", "/fr/itineraires/nouveau/", "/fr/compte/", "/fr/compte/connexion/", "/fr/compte/inscription/",
                "/fr/avertissement/", "/fr/credits/", "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"}
 
@@ -618,9 +619,19 @@ class CarteInteractive(unittest.TestCase):
         self.assertEqual(sorted(polices), sorted(f"{p}/0-255" for p in page_lieu.POLICES_APERCU))
 
     def test_bibliotheques_figees_et_verifiees(self):
-        script = FICHIERS["assets/carte.js"]  # partagé par la fiche et l'accueil
+        """D010, D060 lot B : versions et empreintes figées dans carte.js ; les fichiers sont hébergés par le site (etl/vendor.py,
+        copiés dans /assets/vendor/) et correspondent à ces empreintes."""
+        script = FICHIERS["assets/carte.js"]  # partagé par la carte des Antilles, les pages de zone et les fiches
         for version in ("maplibre-gl@5.24.0", "pmtiles@4.5.0", "@protomaps/basemaps@5.7.2"):
             self.assertRegex(script, re.escape(version) + r"/dist/[\w.-]+', 'sha256-[A-Za-z0-9+/]{43}=")
+        self.assertIn("var CDN = '/assets/vendor/';", script)
+        copies = build.binaires()
+        libs = re.findall(r"\['([^']+)', '(sha256-[^']+)'\]", script)
+        self.assertEqual(len(libs), 3)
+        for chemin, empreinte in libs:
+            self.assertIn(f"assets/vendor/{chemin}", copies)
+            octets = copies[f"assets/vendor/{chemin}"].read_bytes()
+            self.assertEqual("sha256-" + base64.b64encode(hashlib.sha256(octets).digest()).decode("ascii"), empreinte, chemin)
 
     def test_carte_de_l_accueil(self):
         self.assertIn('data-fond="/assets/carte/antilles.pmtiles"', PAGE)
@@ -632,12 +643,64 @@ class CarteInteractive(unittest.TestCase):
 
     def test_styles_de_carte_sans_feuille_exterieure(self):
         # L'aperçu refuse les feuilles de style extérieures : sans ces règles, les repères quittent leur place au zoom.
-        for nom in ("lieu.js", "carte.js", "accueil.js"):
+        for nom in ("lieu.js", "carte.js", "carte-zones.js", "accueil.js"):
             self.assertNotIn(".css", FICHIERS[f"assets/{nom}"])
         css = re.sub(r"\s+", " ", FICHIERS["assets/site.css"])
         self.assertIn(".maplibregl-canvas, .maplibregl-marker, .maplibregl-popup, .maplibregl-boxzoom { position: absolute; top: 0; left: 0; }", css)
         for element in ("ctrl-top-right", "ctrl-zoom-in", "ctrl-attrib-button", "popup-tip", "cooperative-gesture-screen", "pseudo-fullscreen"):
             self.assertIn(".maplibregl-" + element, css)
+
+
+class Carte(unittest.TestCase):
+    """D060 lot B : la carte des Antilles sur sa page /fr/carte/, bibliothèques et données servies par le site."""
+    PAGE = FICHIERS["fr/carte/index.html"]
+
+    def test_page(self):
+        page = self.PAGE
+        self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1)
+        self.assertIn('<h1 class="m-titre">Carte des Antilles</h1>', page)
+        self.assertIn("<title>Carte des Antilles | Portolea</title>", page)
+        self.assertRegex(page, r'<div class="m-plan" data-fond="/assets/carte/antilles\.pmtiles" data-polices="/assets/carte/polices/" '
+                               r'data-zones="/assets/zones\.json\?v=[0-9a-f]{8}"')
+        self.assertIn("assets/carte/antilles.pmtiles", build.binaires())
+        for script in ("carte.js", "carte-zones.js"):
+            self.assertRegex(page, rf'<script src="/assets/{re.escape(script)}\?v=[0-9a-f]{{8}}" defer></script>')
+        self.assertEqual(page.count('<section class="h-region">'), len(donnees.destinations(D)))  # l'annuaire de /fr/antilles/ : robots, clavier
+        self.assertIn(f"{build.SITE_URL}/fr/carte/", FICHIERS.get("sitemap-fr.xml", FICHIERS["sitemap.xml"]))
+        self.assertIn("/fr/carte/", FICHIERS["llms.txt"])
+        self.assertNotIn("apercu/carte.html", FICHIERS)
+
+    def test_zones(self):
+        """zones.json : nom, page, niveau d'affichage et centre de chaque zone placée. L'île principale d'un pays « seul » n'est pas
+        nommée deux fois au même point ; celle d'un pays à plusieurs pages l'est de près. Version anglaise : noms et chemins traduits."""
+        zones = json.loads(FICHIERS["assets/zones.json"])
+        chemins = set(D["chemins"].values())
+        self.assertGreater(len(zones), 150)
+        for z in zones:
+            self.assertEqual(sorted(z), ["ce", "n", "nv", "u"])
+            self.assertIn(z["u"], chemins)
+            self.assertIn(z["nv"], {"pays", "seul", "ile", "archipel", "region"})
+            self.assertTrue(4 <= z["ce"][0] <= 32 and -92 <= z["ce"][1] <= -52, z)
+        self.assertEqual(len({(z["u"], z["nv"]) for z in zones}), len(zones))
+        self.assertEqual([z["nv"] for z in zones if z["u"] == "/fr/dominique/"], ["seul"])
+        self.assertEqual([z["nv"] for z in zones if z["u"] == "/fr/jamaique/"], ["pays", "ile"])  # même centre : de loin, puis de près
+        self.assertEqual([z["nv"] for z in zones if z["u"] == "/fr/grenade/"], ["pays", "ile"])
+        self.assertEqual([z["n"] for z in zones if z["u"] == "/fr/grenade/carriacou/"], ["Carriacou"])
+        en = json.loads(FICHIERS["assets/zones.en.json"])
+        self.assertEqual([z["u"] for z in en if z["n"] == "Grenada"], ["/en/grenada/", "/en/grenada/"])
+        self.assertNotIn("/fr/", FICHIERS["assets/zones.en.json"])
+
+    def test_scripts_sans_ressource_exterieure(self):
+        """Aucun script du site ne charge rien hors du site (CLAUDE.md §4) : ne restent que des liens et des adresses ouvertes au
+        clic (attribution OpenStreetMap et Protomaps, réseaux, licences des photos, vidéos YouTube et leurs vignettes)."""
+        autorises = {"www.openstreetmap.org", "protomaps.com", "creativecommons.org", "www.youtube.com", "www.youtube-nocookie.com", "i.ytimg.com"}
+        autorises |= {re.match(r"https://([^/]+)", u).group(1) for u in RESEAUX}
+        scripts = {nom: texte for nom, texte in FICHIERS.items() if nom.startswith("assets/") and nom.endswith(".js")}
+        self.assertIn("assets/carte-zones.js", scripts)
+        self.assertIn("assets/en/carte-zones.js", scripts)
+        for nom, texte in scripts.items():
+            self.assertNotIn("cdn.jsdelivr.net", texte, nom)
+            self.assertEqual(set(re.findall(r"https://([a-z0-9.-]+\.[a-z]{2,})", texte)) - autorises, set(), nom)
 
 
 class Monetisation(unittest.TestCase):

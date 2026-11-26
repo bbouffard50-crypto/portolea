@@ -4,7 +4,7 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
-dist/
+/dist/
 .DS_Store
 data/raw/photos/
 data/raw/videos/

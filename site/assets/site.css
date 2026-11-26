@@ -743,3 +743,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .i-cartes--trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .i-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-6); }
 }
+
+/* ---------- Carte des Antilles (/fr/carte/, D060 lot B) : barre fine, carte sur toute la hauteur, annuaire dessous ---------- */
+.m-page { display: flex; flex-direction: column; }
+.js .m-page { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); }  /* sous l'en-tête ; sans JavaScript, la note seule */
+.m-barre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--espace-3); padding-block: var(--espace-2); }
+.n-scope .m-titre { font: 650 22px/32px var(--font-display); letter-spacing: -0.01em; }
+.m-phrase { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
+.m-plan { position: relative; flex: 1; border-top: 1px solid var(--trait); background: var(--haut-fond); }
+.js .m-plan { min-height: 320px; }
+.s-page:not(.js) .m-plan { height: 96px; }
+.m-plan__vue { position: absolute; inset: 0; }
+.m-plan__attente { position: absolute; top: 50%; left: 50%; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: var(--rayon-pilule); background: var(--surface); box-shadow: var(--ombre-1); font-size: 14px; line-height: 20px; color: var(--encre-douce); text-align: center; transform: translate(-50%, -50%); }
+.m-plan--prete > .m-plan__attente, .s-page:not(.js) .m-plan > .m-plan__attente { display: none; }
+.m-annuaire .s-section__tete { max-width: none; }
+.m-annuaire .s-section__chapo { max-width: var(--mesure); }
