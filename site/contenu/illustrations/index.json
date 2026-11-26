@@ -1,13 +1,14 @@
 {
  "heros-1": {
   "alt": "Illustration : une baie des Antilles au crépuscule, voiliers au mouillage, et trois étiquettes Portolea (note, profondeur, abri, part d’avis positifs) au-dessus des mouillages",
-  "hauteur": 717,
-  "largeur": 960,
+  "hauteur": 896,
+  "largeur": 1200,
   "largeurs": [
    480,
-   960
+   960,
+   1200
   ],
-  "origine": "ia",
+  "origine": "fondateur",
   "titre": "Baie des Antilles au crépuscule, notes Portolea"
  }
 }

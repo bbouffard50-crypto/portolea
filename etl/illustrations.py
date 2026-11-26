@@ -10,7 +10,7 @@ Usage :
 
 Les demandes sont dans site/contenu/illustrations/demandes.json (un style commun, puis une entrée par image : id, format,
 titre, alt, prompt). Une image générée est gardée brute dans data/raw/illustrations/<id>.png (hors Git) avec sa provenance
-(<id>.ia.json : modèle, date, prompt), puis réduite en WebP 480, 960 et 1440 px de large (sans agrandir) dans
+(<id>.ia.json : modèle, date, prompt), puis réduite en WebP 480, 960 et 1440 px de large (sans agrandir, plus sa largeur native si elle est moindre) dans
 site/contenu/illustrations/, où index.json garde dimensions, largeurs produites, alt et origine (« ia » ou « fondateur »).
 Vos propres photos : déposez data/raw/illustrations/<id>.jpg (ou .png, .webp) avec un id de demandes.json, puis --preparer ;
 une photo présente n'est jamais remplacée par une génération. Les métadonnées (dont la position GPS de l'appareil) ne sont
@@ -80,7 +80,9 @@ def generer(image, style, modele, cle):
 def preparer(image, brut, index):
     """WebP aux largeurs voulues (jamais agrandi), sans métadonnées ; l'index garde dimensions, largeurs, alt et origine."""
     original = Image.open(brut).convert("RGB")
-    largeurs = [w for w in LARGEURS if w <= original.width] or [original.width]
+    largeurs = [w for w in LARGEURS if w <= original.width]
+    if original.width < LARGEURS[-1] and original.width not in largeurs:
+        largeurs.append(original.width)  # la largeur native en plus : le héros plein cadre reste net sans agrandir
     SORTIE.mkdir(parents=True, exist_ok=True)
     for ancien in SORTIE.glob(f"{image['id']}-*.webp"):
         ancien.unlink()

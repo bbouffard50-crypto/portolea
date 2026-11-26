@@ -24,7 +24,8 @@ ILLUSTRATIONS = ICI / "contenu/illustrations"  # etl/illustrations.py : images g
 TOPS = 5  # mouillages les mieux notés du bassin montrés en cartes
 PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}  # pictos des escales, partagés avec les pages de zone
 TAILLES = {"grande": "(min-width: 900px) 440px, 100vw", "petite": "(min-width: 900px) 216px, 50vw",
-           "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw"}
+           "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw",
+           "plein": "100vw"}  # une seule illustration : le héros en plein cadre
 
 
 def lire(chemin):
@@ -92,9 +93,8 @@ def image_illustration(ident, v, apercu, tailles, prioritaire=False):
         srcset = ", ".join(f"{base}-{w}.webp {w}w" for w in largeurs)
         src = f'src="{base}-{affichee}.webp" srcset="{srcset}" sizes="{tailles}"'
     charge = 'fetchpriority="high"' if prioritaire else 'loading="lazy"'
-    credit = "Photo Benoit" if v.get("origine") == "fondateur" else "Illustration Portolea"
-    return (f'<img {src} width="{v["largeur"]}" height="{v["hauteur"]}" alt="{e(v["alt"])}" {charge} decoding="async">',
-            f'<p class="l-photo__credit">{credit}</p>')
+    credit = "" if v.get("origine") == "fondateur" else '<p class="l-photo__credit">Illustration Portolea</p>'  # photo du fondateur : citée sur la page Crédits seulement
+    return (f'<img {src} width="{v["largeur"]}" height="{v["hauteur"]}" alt="{e(v["alt"])}" {charge} decoding="async">', credit)
 
 
 def lieux_de(d, cle_zone):
@@ -142,18 +142,20 @@ def bloc_heros(d, c, P, apercu, sauf):
     """Trois images, la première en grand : les illustrations d'etl/illustrations.py s'il y en a (dans l'ordre de accueil-photos.json
     « heros », sinon celui de l'index) ; à défaut, des photos de couverture de trois pays (celles de accueil-photos.json, complétées
     par les mouillages les mieux classés qui ont une couverture au format paysage).
-    Renvoie (html, chemin de base de la première image sans largeur, ses largeurs)."""
+    Une illustration seule occupe tout le héros (plein cadre, sizes 100vw).
+    Renvoie (html, chemin de base de la première image sans largeur, ses largeurs, son attribut sizes)."""
     ill = illustrations()
     if ill:
         ordre = ([i for i in P["choix"].get("heros", []) if i in ill] or sorted(ill))[:3]
         o = []
+        premiere_taille = TAILLES["plein" if len(ordre) == 1 else "grande"]
         for n, i in enumerate(ordre):
-            img, credit = image_illustration(i, ill[i], apercu, TAILLES["grande" if n == 0 else "petite"], prioritaire=(n == 0))
+            img, credit = image_illustration(i, ill[i], apercu, premiere_taille if n == 0 else TAILLES["petite"], prioritaire=(n == 0))
             url = d["chemins_lieux"].get(ill[i].get("lieu", ""), "")
             if url:
                 img = f'<a href="{url}">{img}</a>'
             o.append(f'<figure class="h-photo h-mosaique__photo{" h-mosaique__photo--grande" if n == 0 else ""}">{img}{credit}</figure>')
-        return "".join(o), f"/assets/illustrations/{ordre[0]}", sorted(ill[ordre[0]]["largeurs"])
+        return "".join(o), f"/assets/illustrations/{ordre[0]}", sorted(ill[ordre[0]]["largeurs"]), premiere_taille
 
     def pays(i):
         return P["lieux"][P["par_id"][i][1]]["zone_key"].split("/")[0]
@@ -174,7 +176,7 @@ def bloc_heros(d, c, P, apercu, sauf):
     sauf.update(ids)
     o = [figure(d, P, i, apercu, TAILLES["grande" if n == 0 else "petite"], prioritaire=(n == 0),
                 classe="h-photo h-mosaique__photo" + (" h-mosaique__photo--grande" if n == 0 else "")) for n, i in enumerate(ids)]
-    return "".join(o), (f"/assets/photos/{ids[0]}" if ids else None), [480, 960]
+    return "".join(o), (f"/assets/photos/{ids[0]}" if ids else None), [480, 960], TAILLES["grande"]
 
 
 def bloc_destinations(d, c, P, apercu, sauf):
@@ -256,17 +258,17 @@ def construire(d, url_exemple, c=None):
 
     def page(apercu):
         sauf = set()
-        mosaique, premiere, largeurs = bloc_heros(d, c, P, apercu, sauf)
+        mosaique, premiere, largeurs, taille = bloc_heros(d, c, P, apercu, sauf)
         destinations = bloc_destinations(d, c, P, apercu, sauf)
         tops, liste = bloc_tops(d, c, P, apercu, sauf)
         valeurs = {"n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
                    "mosaique": mosaique, "destinations": destinations, "index_regions": bloc_index(d), "tops": tops,
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "rose": rose({"NE", "E", "SE"}, "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés.")}
-        return remplir(modele, valeurs), premiere, largeurs, liste
+        return remplir(modele, valeurs), premiere, largeurs, taille, liste
 
-    contenu, premiere, largeurs, liste = page(False)
-    contenu_apercu, _, _, _ = page(True)
+    contenu, premiere, largeurs, taille, liste = page(False)
+    contenu_apercu = page(True)[0]
     page_web = {"@type": "WebPage", "@id": url, "url": url, "name": TITRE, "description": description, "inLanguage": donnees.LANGUE,
                 "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": "Antilles", "description": "De Miami au Venezuela"}}
     graphe = noeuds_site() + [page_web]
@@ -279,7 +281,7 @@ def construire(d, url_exemple, c=None):
         page_web["primaryImageOfPage"] = f"{SITE_URL}{premiere}-{partage}.webp"
         srcset = ", ".join(f"{premiere}-{w}.webp {w}w" for w in largeurs)
         meta_image = (f'<meta property="og:image" content="{SITE_URL}{premiere}-{partage}.webp">\n<meta name="twitter:card" content="summary_large_image">\n'
-                      f'<link rel="preload" as="image" href="{premiere}-{partage}.webp" imagesrcset="{srcset}" imagesizes="{TAILLES["grande"]}">')
+                      f'<link rel="preload" as="image" href="{premiere}-{partage}.webp" imagesrcset="{srcset}" imagesizes="{taille}">')
     return {
         "nom": "accueil", "chemin": f"{donnees.LANGUE}/index.html", "url": url, "relatif": relatif,
         "titre": TITRE, "titre_apercu": "Accueil Portolea", "description": description, "json_ld": json_ld(graphe),

@@ -91,6 +91,11 @@ class Chemins(unittest.TestCase):
 RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036")
 
 
+def photo_du_fondateur(img):
+    """Vrai pour une illustration de l'accueil qui est une photo du fondateur : affichée sans crédit."""
+    return any(f"/assets/illustrations/{i}-" in img for i, v in page_accueil.illustrations().items() if v.get("origine") == "fondateur")
+
+
 class Accueil(unittest.TestCase):
     def test_annuaire_couvre_tous_les_pays(self):
         couverts = {cle.split("/")[0] for _, _, cles in donnees.REGIONS for cle in cles} | donnees.HORS_ACCUEIL
@@ -129,14 +134,14 @@ class Accueil(unittest.TestCase):
         self.assertIn('fetchpriority="high"', photos[0])
         for img in photos:  # photos de couverture, ou illustrations d'etl/illustrations.py (largeurs selon la source)
             self.assertRegex(img, r'srcset="/assets/(?:photos|illustrations)/[\w-]+-480\.webp 480w, /assets/(?:photos|illustrations)/[\w-]+-960\.webp 960w')
-        self.assertEqual(hero.count('class="l-photo__credit"'), len(photos))
+        self.assertEqual(hero.count('class="l-photo__credit"'), len(photos) - sum(map(photo_du_fondateur, photos)))
         self.assertEqual(hero.count('h-mosaique__photo--grande'), 1)
         for texte in ('href="/fr/carte/"', 'href="/fr/itineraires/nouveau/"'):
             self.assertIn(texte, hero)
         for absent in ("btn-route", "h-panneau", "h-fiche", 'class="h-plan"', "data-fond", "h-outil", 'id="i-bookmark"', "Enregistrer"):
             self.assertNotIn(absent, PAGE)
         self.assertNotIn("/assets/carte.js", PAGE)  # la carte interactive a quitté l'accueil
-        self.assertRegex(PAGE, r'<meta property="og:image" content="https://[^"]+/assets/(?:photos|illustrations)/[\w-]+-960\.webp">')
+        self.assertRegex(PAGE, r'<meta property="og:image" content="https://[^"]+/assets/(?:photos|illustrations)/[\w-]+-(?:960|1200)\.webp">')
         self.assertRegex(PAGE, r'<link rel="preload" as="image" href="/assets/(?:photos|illustrations)/')
 
     def test_destinations_en_cartes_photo(self):
@@ -162,7 +167,8 @@ class Accueil(unittest.TestCase):
         images = re.findall(r'<img src="/assets/(?:photos|illustrations)/([\w-]+)-\d+\.webp"', PAGE)
         self.assertGreaterEqual(len(images), 10)
         self.assertEqual(len(images), len(set(images)))  # jamais deux fois la même image
-        self.assertEqual(len(images), PAGE.count('class="l-photo__credit"'))
+        sans_credit = sum(map(photo_du_fondateur, re.findall(r'<img [^>]+>', PAGE)))  # citées sur la page Crédits seulement
+        self.assertEqual(len(images) - sans_credit, PAGE.count('class="l-photo__credit"'))
         for credit in re.findall(r'<p class="l-photo__credit">(.*?)</p>', PAGE):
             self.assertTrue(credit.startswith(("Photo ", "Illustration ")), credit)
 
