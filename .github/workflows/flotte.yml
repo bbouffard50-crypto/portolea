@@ -1,6 +1,6 @@
 # Flotte des entreprises (D055, docs/COMPTE-ENTREPRISE.md § Flotte) : traite la file flotte_analyses de Supabase.
 # Lancé aussitôt par /api/flotte-analyse (GITHUB_JETON, GITHUB_DEPOT sur Cloudflare), et chaque nuit pour ce qui attendrait.
-# Secrets du dépôt : PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_SERVICE (clé de service).
+# Secrets du dépôt : PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_SERVICE (clé de service), RESEND_CLE et VERIFICATION_EXPEDITEUR (e-mail de fin).
 name: Flotte des entreprises
 on:
   schedule:
@@ -20,10 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Pillow (logo en PNG, couleurs du logo)
+        run: pip install --quiet pillow==11.3.0
       - name: Analyser les sites en file
         env:
           PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
           PORTOLEA_SUPABASE_SERVICE: ${{ secrets.PORTOLEA_SUPABASE_SERVICE }}
+          RESEND_CLE: ${{ secrets.RESEND_CLE }}                           # e-mail de fin d'analyse ; sans elle, pas d'e-mail
+          VERIFICATION_EXPEDITEUR: ${{ secrets.VERIFICATION_EXPEDITEUR }}
+          PORTOLEA_URL: ${{ vars.PORTOLEA_URL }}
         run: python3 etl/flotte_entreprise.py
       - name: Enregistrer les modèles ajoutés au catalogue
         run: |

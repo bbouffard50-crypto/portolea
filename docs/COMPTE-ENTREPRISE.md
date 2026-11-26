@@ -80,3 +80,17 @@ Pas de réponse ni de commentaire du client pour l'instant.
   commite ce fichier. Les entrées existantes ne sont jamais réécrites.
 - **Validation** : un bateau trouvé est « proposé » ; seul un bateau validé par le pro sert dans le générateur et le dossier envoyé.
 - **Dossier envoyé** : la page partagée et son PDF montrent la fiche du bateau choisi, puis le programme.
+
+## Parcours pro à l'inscription (D055 complété, fondateur, 26/11)
+- **Inscription** : « Vous êtes » plaisancier ou professionnel du nautisme. Le pro saisit son nom commercial et son site web, puis coche
+  ou non « J'autorise Portolea à lire les pages publiques de mon site web » (jamais cochée d'avance, jamais exigée ; preuve et retrait
+  dans `consentements`, document `analyse_site`). Même accord dans « Créer mon entreprise » et dans « Ma flotte ». Migration `008_parcours_pro.sql`.
+- **Analyse en cours** : message à l'écran ; l'e-mail de fin (Resend, `RESEND_CLE` là où tourne le script) n'est promis que si une clé
+  d'envoi existe au build (`RESEND_CLE` ou `PORTOLEA_COURRIELS=1` dans `.env`).
+- **Relevé en plus de la flotte** : logo (image « logo » de l'accueil, convertie en PNG par Pillow, jamais de SVG ni de logo de partenaire),
+  deux couleurs (couleur de thème du site, puis teintes du logo), bases (un port de Portolea cité après « notre base », « port de
+  plaisance de », « marina de » ; une simple escale citée n'est pas une base). Le logo et les couleurs sont proposés dans
+  `entreprises.marque_proposee`, les bases dans `entreprise_bases` : le propriétaire reprend, ignore, valide ou retire.
+- **Validation en une fois** : « Valider les N bateaux » après avoir retiré ceux qu'il ne propose pas ; plus de validation bateau par bateau.
+- **À décider** : l'affichage public des bases validées sur les fiches de port et les cartes (entreprises vérifiées seulement) ; ajout
+  d'une base à la main.

@@ -3,6 +3,8 @@
 Usage : python3 etl/flotte_entreprise.py                              (traite la file flotte_analyses de Supabase)
         python3 etl/flotte_entreprise.py --site https://www.exemple.com  (essai sans base : affiche ce qui serait proposé)
 Clés (.env ou environnement) : PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_SERVICE (lit la file, écrit les propositions).
+Avec l'accord du pro, relève aussi son logo (PNG, jamais de SVG), deux couleurs et ses bases parmi les ports de Portolea,
+proposés à sa validation, puis le prévient par e-mail (RESEND_CLE) à la fin de l'analyse.
 Parcours poli : robots.txt respecté, 40 pages au plus du même site, une requête par seconde, robot identifié ; les pages qui
 parlent de flotte ou de bateaux d'abord. Reconnaissance sans IA : les modèles du catalogue site/contenu/modeles-bateaux.json
 (nom et alias), l'année écrite à côté, la fiche détaillée quand la page est celle d'un seul modèle. Ne garde ni photo, ni nom
@@ -75,6 +77,13 @@ SUFFIXES = {"s2": "S2", "f": "F", "s": "S", "open": "Open", "fly": "Fly", "pc": 
 INCONNU = [(re.compile(rf"(?<![a-z0-9])({motif})[ -]?({numero})(?:[ -]?(s2|open|fly|powercat|pc|f|s))?"
                        r"(?![a-z0-9]|[.,]\d| ?(?:jours?|nuits?|days?|nights?|personnes?|pers|pax|guests?|cabines?|cabins?|m\b|ft|pieds|eur|h\b|%))"),
             affiche, constructeur, type_) for motif, affiche, constructeur, type_, numero in CHANTIERS]
+# Bases du loueur : un mot d'ancrage (« notre base du », « port de plaisance de », « based in ») puis le nom d'un port de Portolea.
+ANCRE_BASE = re.compile(r"\b(?:(?:notre|nos|la|une|our|charter) bases?(?: nautiques?)?(?: (?:est|is|are|situee?s?|located))*"
+                        r"|bases? nautiques?|based|port de plaisance|marina)"
+                        r" (?:(?:de|du|des|d'|a|au|aux|en|sur|in|at|of) )?(?:(?:le|la|les|l'|the) )?(?:(?:port de plaisance|marina) (?:de |du |d')?)?"
+                        r"([a-z0-9' -]{3,60})")
+MOTS_VIDES = {"marina", "port", "plaisance", "le", "la", "les", "l", "the", "de", "du", "des", "d", "yacht", "club", "harbour", "harbor"}
+LOGO_EXCLU = re.compile(r"partner|partenaire|footer|payment|paiement|client|sponsor|label|award|avis|review|facebook|instagram|flag|drapeau")
 MOTEURS = re.compile(r"\b([1-4])\s*[x×]\s*(\d{2,4})\s*(?:cv|hp|ch)\b")
 
 
@@ -103,12 +112,21 @@ class Page(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.morceaux, self.liens, self.titre, self.h1 = [], [], "", ""
+        self.metas, self.images, self.icones = {}, [], []   # marque : couleur de thème, logos candidats
         self._ignore, self._balise, self._lien = 0, None, None
 
     def handle_starttag(self, balise, attrs):
         if balise in ("script", "style", "noscript", "svg", "template"):
             self._ignore += 1
         self._balise = balise
+        if balise in ("meta", "img", "link"):
+            a = dict(attrs)
+            if balise == "meta" and a.get("content"):
+                self.metas.setdefault((a.get("name") or a.get("property") or "").lower(), a["content"])
+            elif balise == "img" and a.get("src"):
+                self.images.append((a["src"], " ".join(str(a.get(k) or "") for k in ("class", "id", "alt", "src")).lower()))
+            elif balise == "link" and "icon" in (a.get("rel") or "").lower() and a.get("href"):
+                self.icones.append(((a.get("rel") or "").lower(), a["href"]))
         if balise == "a":
             self._lien = [dict(attrs).get("href") or "", ""]
         if balise in ("br", "p", "li", "td", "th", "tr", "div", "h1", "h2", "h3", "h4", "dt", "dd", "section"):
@@ -209,6 +227,108 @@ def annees_construction(texte, debut, fin):
             if int(x.group(1)) <= time.gmtime().tm_year and not SAISON.search(texte[max(0, x.start() - 25):x.start()])]
 
 
+def couleur(valeur):
+    """« #abc » ou « #AABBCC » → « #aabbcc » ; rien pour le reste."""
+    v = (valeur or "").strip().lower()
+    if re.fullmatch(r"#[0-9a-f]{3}", v):
+        v = "#" + "".join(c * 2 for c in v[1:])
+    return v if re.fullmatch(r"#[0-9a-f]{6}", v) else None
+
+
+def vive(hexa):
+    """Une couleur de marque : ni blanc, ni noir, ni gris."""
+    r, g, b = (int(hexa[i:i + 2], 16) for i in (1, 3, 5))
+    return max(r, g, b) - min(r, g, b) >= 40 and 30 <= (r + g + b) / 3 <= 235
+
+
+def distance(a, b):
+    return sum(abs(int(a[i:i + 2], 16) - int(b[i:i + 2], 16)) for i in (1, 3, 5))
+
+
+def logos_candidats(page, url):
+    """Adresses des logos possibles, le plus probable d'abord : image « logo » de la page, puis icône tactile. Jamais de SVG."""
+    vus, o = set(), []
+    images = [src for src, attrs in page.images if "logo" in attrs and not LOGO_EXCLU.search(attrs)]
+    icones = [h for rel, h in page.icones if "apple-touch-icon" in rel] + [h for rel, h in page.icones if "apple-touch-icon" not in rel]
+    for src in images + icones:
+        cible = urljoin(url, src.strip())
+        if cible.startswith(("http://", "https://")) and not re.search(r"\.svg(\?|$)", cible, re.I) and cible not in vus:
+            vus.add(cible)
+            o.append(cible)
+    return o[:4]
+
+
+def preparer_logo(octets):
+    """(PNG ≤ 1 Mo, 600 × 240 au plus ; couleurs vives du logo, la plus présente d'abord) ou None : format inconnu, image illisible, Pillow absent."""
+    try:
+        from PIL import Image
+        import io
+        img = Image.open(io.BytesIO(octets))
+        if img.format not in ("PNG", "JPEG", "WEBP", "GIF") or img.width < 32 or img.height < 16:
+            return None
+        img = img.convert("RGBA")
+        img.thumbnail((600, 240))
+        sortie = io.BytesIO()
+        img.save(sortie, "PNG", optimize=True)
+        if sortie.tell() > 1048576:
+            return None
+        compte = {}
+        for r, g, b, a in img.resize((64, max(1, round(64 * img.height / img.width))), Image.NEAREST).getdata():
+            if a >= 128:
+                c = "#%02x%02x%02x" % (r // 24 * 24, g // 24 * 24, b // 24 * 24)   # teintes voisines regroupées
+                compte[c] = compte.get(c, 0) + 1
+        couleurs, seuil = [], sum(compte.values()) * 0.05
+        for c, n in sorted(compte.items(), key=lambda x: -x[1]):   # une teinte par couleur : les voisines (dégradés, JPEG) sont ignorées
+            if n >= seuil and vive(c) and all(distance(c, d) >= 90 for d in couleurs):
+                couleurs.append(c)
+        return sortie.getvalue(), couleurs[:4]
+    except Exception:
+        return None
+
+
+def couleurs_marque(theme, du_logo):
+    """(principale, accent) : la couleur de thème du site d'abord, puis les couleurs du logo ; l'accent se distingue de la principale."""
+    choix = [c for c in [couleur(theme)] if c and vive(c)] + list(du_logo or [])
+    principale = choix[0] if choix else None
+    accent = next((c for c in choix[1:] if distance(c, principale) >= 120), None) if principale else None
+    return principale, accent
+
+
+def noyau(nom):
+    """Les mots qui distinguent un port : « Le Marin, port de plaisance » → ("marin",)."""
+    mots = re.split(r"[^a-z0-9]+", normaliser(re.split(r"[,:(]", nom)[0]))
+    return tuple(m for m in mots if m and m not in MOTS_VIDES)
+
+
+def trouver_bases(texte, ports):
+    """Ports de Portolea cités après un mot d'ancrage (« notre base du Marin ») : [port]. `ports` : [{ext_key, nom, chemin}]."""
+    par_noyau = {}
+    for port in ports:
+        n = noyau(port["nom"])
+        if n and len("".join(n)) >= 4:
+            par_noyau.setdefault(n, []).append(port)
+    o, vus = [], set()
+    for x in ANCRE_BASE.finditer(texte):
+        mots = tuple(m for m in re.split(r"[^a-z0-9]+", x.group(1)) if m and m not in MOTS_VIDES)
+        for n in sorted(par_noyau, key=len, reverse=True):
+            if mots[:len(n)] == n:
+                for port in par_noyau[n][:3]:
+                    if port["ext_key"] not in vus:
+                        vus.add(port["ext_key"])
+                        o.append(port)
+                break
+    return o
+
+
+def charger_ports():
+    """Les ports et marinas de Portolea qui ont une page : [{ext_key, nom, chemin}] (site/donnees.py)."""
+    sys.path.insert(0, str(RACINE / "site"))
+    import donnees
+    d = donnees.charger()
+    return [{"ext_key": x["ext_key"], "nom": x["nom"], "chemin": d["chemins_lieux"].get(x["ext_key"])}
+            for x in d["lieux"] if x["type"] == "port_marina" and d["chemins_lieux"].get(x["ext_key"])]
+
+
 def slug(texte):
     return re.sub(r"[^a-z0-9]+", "-", normaliser(texte)).strip("-")[:60]
 
@@ -273,13 +393,18 @@ def enregistrer_catalogue(catalogue, chemin=CATALOGUE):
     return len(ajout)
 
 
-def analyser_page(url, contenu, catalogue):
+def analyser_page(url, contenu, catalogue, releve=None, ports=()):
     """Propositions d'une page : modèle, année proche, et la fiche si la page ne parle que d'un modèle (titre ou h1)."""
     p = lire_page(contenu)
     texte = normaliser(p.texte())
     entete = normaliser(p.titre + " " + p.h1)
     for m in ajouter_au_catalogue(catalogue, url, texte, entete):
         m["_nouveau"] = True
+    if releve is not None:  # marque : la première page lue (l'accueil) ; bases : toutes les pages
+        if "logos" not in releve:
+            releve["logos"], releve["theme"] = logos_candidats(p, url), p.metas.get("theme-color")
+        for port in trouver_bases(texte, ports):
+            releve.setdefault("bases", {}).setdefault(port["ext_key"], dict(port, source_url=url[:300]))
     cites = trouver(texte, catalogue)
     seul = {m["cle"] for m, _, _ in trouver(entete, catalogue)}
     fiche = fiche_detaillee(texte) if len(seul) == 1 else {}
@@ -313,8 +438,9 @@ def fusionner(propositions, catalogue):
     return sorted(gardes, key=lambda b: (b["modele"], b["annee"] or 0))
 
 
-def parcourir(site, catalogue, lire=telecharger, pause=PAUSE, pages_max=PAGES_MAX):
-    """(propositions, pages lues) : site du même hôte, robots.txt respecté, pages de flotte d'abord."""
+def parcourir(site, catalogue, lire=telecharger, pause=PAUSE, pages_max=PAGES_MAX, releve=None, ports=()):
+    """(propositions, pages lues) : site du même hôte, robots.txt respecté, pages de flotte d'abord.
+    `releve` (dictionnaire) reçoit en plus les logos candidats, la couleur de thème et les bases trouvées parmi `ports`."""
     if not re.match(r"^https?://", site or ""):
         raise ValueError("adresse du site invalide")
     regles, origine = robots(site, lire), hote(site)
@@ -329,7 +455,7 @@ def parcourir(site, catalogue, lire=telecharger, pause=PAUSE, pages_max=PAGES_MA
         lues += 1
         if code != 200 or "html" not in (type_ or "html") or hote(finale) != origine:
             continue
-        trouves, liens = analyser_page(finale, contenu, catalogue)
+        trouves, liens = analyser_page(finale, contenu, catalogue, releve, ports)
         propositions += trouves
         if profondeur >= 3:
             continue
@@ -378,8 +504,80 @@ def nouveaux(propositions, existants):
     return [b for b in propositions if (b["modele"].lower(), b["annee"] or 0) not in connus]
 
 
-def traiter_file(config, catalogue, lire=telecharger, pause=PAUSE, chemin=CATALOGUE):
-    file = appeler(config, "/rest/v1/flotte_analyses?statut=eq.a_faire&select=id,entreprise_id,entreprises(site_web,analyse_site)&order=demande_le")
+def telecharger_octets(url):
+    """Le fichier (3 Mo au plus) par curl ; vide si le serveur refuse."""
+    r = subprocess.run(["curl", "-s", "-L", "--max-redirs", "4", "-m", "20", "--max-filesize", "3000000", "-A", AGENT, "-f", url], capture_output=True)
+    return r.stdout if r.returncode == 0 else b""
+
+
+def envoyer_logo(config, chemin, png):
+    """Dépose le logo proposé dans le bucket « logos », dossier de l'entreprise (clé de service)."""
+    r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST", "-H", f"apikey: {config['service']}", "-H", f"Authorization: Bearer {config['service']}",
+                        "-H", "Content-Type: image/png", "--data-binary", "@-", "-w", "%{http_code}", "-o", os.devnull,
+                        f"{config['url']}/storage/v1/object/logos/{chemin}"], input=png, capture_output=True)
+    return r.stdout.decode().strip() == "200"
+
+
+def proposer_marque(config, entreprise_id, releve, octets=telecharger_octets):
+    """Logo et couleurs trouvés sur le site → entreprises.marque_proposee, que le propriétaire reprend ou ignore. Renvoie ce qui est proposé."""
+    marque, du_logo = {}, []
+    for adresse in releve.get("logos") or []:
+        pret = preparer_logo(octets(adresse))
+        if not pret:
+            continue
+        png, du_logo = pret
+        chemin = f"{entreprise_id}/logo-{int(time.time())}.png"
+        if envoyer_logo(config, chemin, png):
+            marque["logo_chemin"] = chemin
+        break
+    principale, accent = couleurs_marque(releve.get("theme"), du_logo)
+    if principale:
+        marque["couleur_principale"] = principale
+    if accent:
+        marque["couleur_accent"] = accent
+    if marque:
+        marque["trouve_le"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        appeler(config, f"/rest/v1/entreprises?id=eq.{entreprise_id}", "PATCH", {"marque_proposee": marque})
+    return marque
+
+
+def proposer_bases(config, entreprise_id, releve):
+    """Bases trouvées et pas encore connues de l'entreprise → entreprise_bases, « proposées ». Renvoie leur nombre."""
+    bases = list((releve.get("bases") or {}).values())
+    if not bases:
+        return 0
+    connues = {b["ext_key"] for b in appeler(config, f"/rest/v1/entreprise_bases?entreprise_id=eq.{entreprise_id}&select=ext_key") or []}
+    ajout = [{"entreprise_id": entreprise_id, "ext_key": b["ext_key"], "nom": b["nom"][:120], "chemin": b["chemin"], "source": "site",
+              "source_url": b["source_url"], "statut": "propose"} for b in bases if b["ext_key"] not in connues]
+    if ajout:
+        appeler(config, "/rest/v1/entreprise_bases", "POST", ajout)
+    return len(ajout)
+
+
+def prevenir(config, analyse, resume):
+    """E-mail de fin d'analyse au membre qui l'a demandée (Resend) ; rien sans RESEND_CLE ni demandeur. Vrai si l'e-mail est parti."""
+    cle, membre = reglage("RESEND_CLE"), analyse.get("demande_par")
+    if not cle or not membre:
+        return False
+    adresse = (appeler(config, f"/auth/v1/admin/users/{membre}") or {}).get("email")
+    if not adresse:
+        return False
+    site = reglage("PORTOLEA_URL").rstrip("/")
+    ou = f"{site}/fr/compte/#entreprise" if site else "votre espace Portolea, onglet « Mon entreprise »"
+    corps = {"from": reglage("VERIFICATION_EXPEDITEUR") or "Portolea <onboarding@resend.dev>", "to": [adresse],
+             "subject": "Portolea : l’analyse de votre site est terminée",
+             "text": f"Bonjour,\n\nL’analyse de votre site web est terminée : {resume}\n\nRien n’est publié sans vous : validez ou corrigez "
+                     f"ce que nous avons trouvé dans {ou}.\n\nVous pouvez couper cette lecture de votre site à tout moment, au même endroit.\n\n— Portolea"}
+    r = subprocess.run(["curl", "-s", "-m", "30", "-X", "POST", "-H", f"Authorization: Bearer {cle}", "-H", "Content-Type: application/json",
+                        "--data-binary", json.dumps(corps), "-w", "%{http_code}", "-o", os.devnull, "https://api.resend.com/emails"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() == "200"
+
+
+def traiter_file(config, catalogue, lire=telecharger, pause=PAUSE, chemin=CATALOGUE, ports=None, octets=telecharger_octets, courriel=prevenir):
+    file = appeler(config, "/rest/v1/flotte_analyses?statut=eq.a_faire&select=id,entreprise_id,demande_par,entreprises(site_web,analyse_site)&order=demande_le")
+    if file and ports is None:
+        ports = charger_ports()
     for a in file or []:
         filtre = f"/rest/v1/flotte_analyses?id=eq.{a['id']}"
         appeler(config, filtre, "PATCH", {"statut": "en_cours"})
@@ -389,17 +587,32 @@ def traiter_file(config, catalogue, lire=telecharger, pause=PAUSE, chemin=CATALO
             if not e.get("analyse_site") or not e.get("site_web"):
                 fin.update(pages=0, trouves=0, message="Analyse du site désactivée ou site web absent.")
             else:
-                propositions, lues = parcourir(e["site_web"], catalogue, lire, pause)
+                releve = {}
+                propositions, lues = parcourir(e["site_web"], catalogue, lire, pause, releve=releve, ports=ports)
                 existants = appeler(config, f"/rest/v1/flotte?entreprise_id=eq.{a['entreprise_id']}&select=modele,annee")
                 ajout = [dict(b, entreprise_id=a["entreprise_id"], source="site", statut="propose") for b in nouveaux(propositions, existants)]
                 if ajout:
                     appeler(config, "/rest/v1/flotte", "POST", ajout)
-                fin.update(pages=lues, trouves=len(propositions),
-                           message=f"{len(ajout)} nouveau(x) bateau(x) proposé(s)." if propositions else "Aucun modèle connu trouvé sur le site.")
+                resume = [f"{len(ajout)} nouveau(x) bateau(x) proposé(s)" if propositions else "aucun modèle de bateau reconnu"]
+                try:  # marque et bases (migration 008) : un échec ici ne retire rien à la flotte
+                    marque = proposer_marque(config, a["entreprise_id"], releve, octets)
+                    if marque:
+                        resume.append(" et ".join(n for n, k in (("logo", "logo_chemin"), ("couleurs", "couleur_principale")) if k in marque) + " trouvé(s)")
+                    bases = proposer_bases(config, a["entreprise_id"], releve)
+                    if bases:
+                        resume.append(f"{bases} base(s) proposée(s)")
+                except Exception as x:
+                    print(f"analyse {a['id']} : marque et bases non enregistrées ({str(x)[:120]})")
+                fin.update(pages=lues, trouves=len(propositions), message=(", ".join(resume) + ".").capitalize()[:300])
         except Exception as x:  # un site injoignable ne bloque pas la file
             fin.update(statut="erreur", message=str(x)[:300])
         appeler(config, filtre, "PATCH", fin)
         print(f"analyse {a['id']} : {fin['statut']}, {fin.get('message', '')}")
+        try:
+            if fin["statut"] == "fini" and courriel(config, a, fin.get("message", "")):
+                appeler(config, filtre, "PATCH", {"notifie_le": fin["fini_le"]})
+        except Exception as x:
+            print(f"analyse {a['id']} : e-mail non envoyé ({str(x)[:120]})")
     n = enregistrer_catalogue(catalogue, chemin)
     if n:
         print(f"{n} modèle(s) ajouté(s) au catalogue, à vérifier : {CATALOGUE.relative_to(RACINE)}")
@@ -411,9 +624,13 @@ def main():
     args = ap.parse_args()
     catalogue = charger_catalogue()
     if args.site:
-        propositions, lues = parcourir(args.site, catalogue)  # essai : le catalogue n'est pas réécrit
+        releve = {}
+        propositions, lues = parcourir(args.site, catalogue, releve=releve, ports=charger_ports())  # essai : rien n'est écrit
         nouveaux = [m["nom"] for m in catalogue if m.get("_nouveau")]
-        print(json.dumps({"pages": lues, "bateaux": propositions, "modeles_hors_catalogue": nouveaux}, ensure_ascii=False, indent=2))
+        du_logo = next((p[1] for p in (preparer_logo(telecharger_octets(u)) for u in releve.get("logos") or []) if p), [])
+        print(json.dumps({"pages": lues, "bateaux": propositions, "modeles_hors_catalogue": nouveaux, "logos": releve.get("logos"),
+                          "couleurs": couleurs_marque(releve.get("theme"), du_logo), "bases": [b["nom"] for b in (releve.get("bases") or {}).values()]},
+                         ensure_ascii=False, indent=2))
         return
     config = configuration()
     if not config["url"] or not config["service"]:

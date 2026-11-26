@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import flotte_entreprise as f  # noqa: E402
@@ -16,6 +17,9 @@ MODELES = [
     {"cle": "oceanis-40-1", "nom": "Oceanis 40.1", "type": "mono", "longueur_m": 12.43, "tirant_m": 2.15},
 ]
 SITE = "https://www.loueur.example/"
+PORTS = [{"ext_key": "mq/le-marin", "nom": "Le Marin, port de plaisance", "chemin": "/fr/martinique/cote-sud/le-marin-port-de-plaisance/"},
+         {"ext_key": "lc/rodney-bay", "nom": "Rodney Bay Marina", "chemin": "/fr/sainte-lucie/rodney-bay-marina/"},
+         {"ext_key": "cu/hemingway", "nom": "Marina Hemingway", "chemin": "/fr/cuba/marina-hemingway/"}]
 ACCUEIL = """<html><head><title>Loueur Antilles</title><script>var x = "Lagoon 42 2099";</script></head><body>
 <nav><a href="/notre-flotte/">Notre flotte</a> <a href="/blog/">Blog</a> <a href="https://autre.example/lagoon-42">ailleurs</a>
 <a href="/photo.jpg">photo</a> <a href="mailto:a@b.c">écrire</a></nav><p>Croisières aux Grenadines depuis Le Marin.</p></body></html>"""
@@ -144,6 +148,73 @@ class Catalogue(unittest.TestCase):
         self.assertFalse(any("motifs" in m or "_nouveau" in m for m in ecrit))
         self.assertEqual(f.enregistrer_catalogue(f.charger_catalogue(chemin), chemin), 0)  # relu : rien de nouveau, rien de réécrit
 
+    def test_marque_et_bases(self):
+        """Logo candidat (jamais SVG ni logo de partenaire), couleur de thème, base reconnue après un mot d'ancrage seulement."""
+        accueil = ("<html><head><title>Loueur</title><meta name='theme-color' content='#D81C3B'><link rel='apple-touch-icon' href='/icone.png'></head><body>"
+                   "<img class='normal-logo' alt='LOUEUR' src='/img/logo.png'><img alt='logo partenaire' src='/img/logo-partner.gif'>"
+                   "<img class='logo' src='/img/logo.svg'><img src='/img/plage.jpg' alt='plage'>"
+                   "<p>Depuis notre base nautique du Marin en Martinique, cap sur les Grenadines et Rodney Bay.</p>"
+                   "<p>Escale à la marina de Rodney Bay puis retour.</p><p>Nous rejoindre : port de plaisance du Marin, bassin Tortue.</p></body></html>")
+        releve = {}
+        f.parcourir(SITE, self.cat, lire=FauxSite({SITE: accueil}), pause=0, releve=releve, ports=PORTS)
+        self.assertEqual(releve["logos"], [SITE + "img/logo.png", SITE + "icone.png"])
+        self.assertEqual(releve["theme"], "#D81C3B")
+        self.assertEqual(sorted(b["nom"] for b in releve["bases"].values()), ["Le Marin, port de plaisance", "Rodney Bay Marina"])
+        sans = {}
+        f.parcourir(SITE, self.cat, lire=FauxSite({SITE: "<html><body><p>Croisière vers Le Marin et Rodney Bay.</p></body></html>"}), pause=0, releve=sans, ports=PORTS)
+        self.assertNotIn("bases", sans)  # une escale citée n'est pas une base
+        self.assertEqual(f.couleurs_marque("#D81C3B", ["#d81830", "#1848a8", "#ffffff"]), ("#d81c3b", "#1848a8"))  # accent distinct de la principale
+        self.assertEqual(f.couleurs_marque("#ffffff", ["#1848a8"]), ("#1848a8", None))
+        self.assertEqual(f.couleurs_marque(None, []), (None, None))
+        self.assertEqual((f.couleur("#ABC"), f.couleur("rouge"), f.noyau("Le Marin, port de plaisance")), ("#aabbcc", None, ("marin",)))
+
+    def test_logo_png(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow absent")
+        import io
+        img = Image.new("RGB", (1200, 300), (255, 255, 255))
+        for x in range(100, 700):
+            for y in range(50, 250):
+                img.putpixel((x, y), (24, 72, 168))
+        brut = io.BytesIO()
+        img.save(brut, "JPEG")
+        png, couleurs = f.preparer_logo(brut.getvalue())
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        sortie = Image.open(io.BytesIO(png))
+        self.assertLessEqual(sortie.width, 600)
+        self.assertLessEqual(sortie.height, 240)
+        self.assertEqual(len(couleurs), 1)  # le bleu ; le blanc du fond n'est pas une couleur de marque
+        self.assertLess(f.distance(couleurs[0], "#1848a8"), 60)
+        self.assertIsNone(f.preparer_logo(b"<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>"))
+        self.assertIsNone(f.preparer_logo(b""))
+
+    def test_file_marque_bases_et_courriel(self):
+        appels, courriels = [], []
+
+        def appeler(config, chemin, methode="GET", corps=None):
+            appels.append((methode, chemin, corps))
+            if chemin.startswith("/rest/v1/flotte_analyses?statut"):
+                return [{"id": 9, "entreprise_id": "e1", "demande_par": "u1", "entreprises": {"site_web": SITE, "analyse_site": True}}]
+            return []
+        page = ("<html><head><title>Loueur</title><meta name='theme-color' content='#d81c3b'></head><body>"
+                "<p>Lagoon 42 (2021)</p><p>Notre base du Marin vous accueille.</p></body></html>")
+        ancien, f.appeler = f.appeler, appeler
+        try:
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as t:
+                json.dump(MODELES, t)
+            f.traiter_file({"url": "u", "service": "s"}, self.cat, lire=FauxSite({SITE: page}), pause=0, chemin=t.name, ports=PORTS,
+                           octets=lambda url: b"", courriel=lambda config, a, resume: courriels.append((a["demande_par"], resume)) or True)
+        finally:
+            f.appeler = ancien
+        marque = next(c for m, ch, c in appels if m == "PATCH" and ch.startswith("/rest/v1/entreprises"))["marque_proposee"]
+        self.assertEqual((marque["couleur_principale"], "logo_chemin" in marque), ("#d81c3b", False))
+        bases = next(c for m, ch, c in appels if m == "POST" and ch == "/rest/v1/entreprise_bases")
+        self.assertEqual([(b["ext_key"], b["statut"], b["source"]) for b in bases], [("mq/le-marin", "propose", "site")])
+        self.assertEqual(courriels, [("u1", "1 nouveau(x) bateau(x) proposé(s), couleurs trouvé(s), 1 base(s) proposée(s).")])
+        self.assertIn({"notifie_le": mock.ANY}, [c for m, ch, c in appels if m == "PATCH"])
+
     def test_nouveaux_seulement(self):
         props = [{"modele": "Lagoon 42", "annee": 2021}, {"modele": "Bali 4.6", "annee": None}]
         self.assertEqual(f.nouveaux(props, [{"modele": "lagoon 42", "annee": 2021}]), [props[1]])
@@ -163,7 +234,8 @@ class Catalogue(unittest.TestCase):
         try:
             with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as t:
                 json.dump(MODELES, t)
-            f.traiter_file({"url": "u", "service": "s"}, self.cat, lire=site(), pause=0, chemin=t.name)  # jamais le vrai catalogue
+            f.traiter_file({"url": "u", "service": "s"}, self.cat, lire=site(), pause=0, chemin=t.name,  # jamais le vrai catalogue
+                           ports=PORTS, octets=lambda url: b"", courriel=lambda *a: False)
         finally:
             f.appeler = ancien
         ajout = next(c for m, ch, c in appels if m == "POST")
