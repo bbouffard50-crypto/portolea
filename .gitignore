@@ -21,3 +21,6 @@ data/frequentation/
 
 # groupes Facebook du fondateur (etl/completer_ia.py --facebook, D034)
 data/raw/facebook/
+
+# traduction automatique lancée par site/build.py (D043) : journal et verrou
+data/review/traduction-auto.*

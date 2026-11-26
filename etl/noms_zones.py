@@ -1,6 +1,7 @@
 """Noms des pays, archipels, îles et régions dans les langues du site (recherche multilingue).
 
-Usage : python3 etl/noms_zones.py
+Usage : python3 etl/noms_zones.py          tout : recherche des éléments puis libellés et alias
+        python3 etl/noms_zones.py langues  libellés et alias seuls, pour les éléments déjà choisis (langue ajoutée : 6 requêtes)
   Lit Wikidata (CC0) : élément connu des pays (data/raw/wikidata/pays.json), sinon recherche par le nom (fr puis en),
   gardée seulement si la position Wikidata tombe près des escales de la zone (homonymes écartés).
   Écrit data/raw/wikidata/noms-zones.json : {clé de zone: {wikidata, libelles: {langue: nom}, alias: [...]}},
@@ -22,7 +23,7 @@ from wikidata_zones import appel  # noqa: E402
 
 SORTIE = RACINE / "data/raw/wikidata/noms-zones.json"
 PAYS = RACINE / "data/raw/wikidata/pays.json"
-LANGUES = ("fr", "en", "es", "nl", "de", "it", "pap")  # langues prévues du site, plus le néerlandais et le papiamento des îles ABC
+LANGUES = ("fr", "en", "es", "nl", "de", "it", "pap", "pl")  # langues prévues du site (D043 : pl), plus le néerlandais et le papiamento des îles ABC
 RAYON_KM = {"ile": 25, "archipel": 80, "region": 50}  # écart toléré entre la position Wikidata et le centre des escales
 ALIAS_MAX = 6
 # Alias écartés : codes (« GRN », « ISO 3166-1:CW », « Mart. »), articles liés (« Culture saintoise », « History of… »).
@@ -122,5 +123,18 @@ def main():
     print(f"{len(res)} zones nommées sur {len(d['zones'])} ({len(cherchees)} cherchées par le nom) → {SORTIE.relative_to(RACINE)}")
 
 
+def rafraichir():
+    """Mode `langues` : relit libellés et alias des éléments déjà choisis dans noms-zones.json, sans nouvelle recherche."""
+    d = donnees.charger()
+    res = json.loads(SORTIE.read_text(encoding="utf-8"))
+    details = entites([z["wikidata"] for z in res.values()], "labels|aliases")
+    for cle, z in res.items():
+        if cle in d["par_cle"] and z["wikidata"] in details:
+            res[cle] = {"wikidata": z["wikidata"], **noms(details[z["wikidata"]], donnees.nom_zone(d["par_cle"][cle]))}
+    SORTIE.write_text(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"{len(res)} zones relues ; libellés par langue : "
+          + ", ".join(f"{lg} {sum(1 for z in res.values() if lg in z['libelles'])}" for lg in LANGUES))
+
+
 if __name__ == "__main__":
-    main()
+    rafraichir() if "langues" in sys.argv[1:] else main()

@@ -612,10 +612,21 @@ def trace(entree):
     return {"k": cle, "etat": etat(), "tableau": tableau()}
 
 
+def langues_actives():
+    """Les langues déjà traduites une première fois (data/traductions/<lg>.csv) : « Mettre en ligne » les tient à jour (D043).
+    Une langue s'ouvre en lançant une fois `python3 etl/traduire.py <lg>` à la main."""
+    return sorted(p.stem for p in (RACINE / "data/traductions").glob("??.csv"))
+
+
 def construire():
-    debut = time.time()
+    """Traduit les blocs nouveaux ou modifiés dans les langues actives, puis assemble le site (D043)."""
+    debut, sortie, ok = time.time(), "", True
+    langues = langues_actives()
+    if langues:
+        r = subprocess.run([sys.executable, str(RACINE / "etl/traduire.py"), *langues], cwd=RACINE, capture_output=True, text=True, timeout=600)
+        sortie, ok = r.stdout + r.stderr, r.returncode == 0
     r = subprocess.run([sys.executable, str(RACINE / "site/build.py")], cwd=RACINE, capture_output=True, text=True, timeout=900)
-    return {"ok": r.returncode == 0, "duree": round(time.time() - debut), "sortie": (r.stdout + r.stderr)[-3000:]}
+    return {"ok": ok and r.returncode == 0, "duree": round(time.time() - debut), "sortie": (sortie + r.stdout + r.stderr)[-3000:]}
 
 
 class Admin(http.server.BaseHTTPRequestHandler):

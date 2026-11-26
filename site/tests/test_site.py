@@ -174,6 +174,7 @@ class Accueil(unittest.TestCase):
         """Tout lien interne de l'accueil mène à une page construite (ou prévue : PAGES_FIXES) ; les crédits photo sortent vers Commons."""
         connus = PAGES_FIXES | set(D["chemins"].values()) | set(D["chemins_lieux"].values())
         connus |= {chemin + segment + "/" for chemin in D["chemins"].values() for segment, _, _ in donnees.TYPES.values()}
+        connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : accueils des autres langues
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
         internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
         self.assertTrue(60 < len(internes) < 130, len(internes))
@@ -272,6 +273,7 @@ class Accueil(unittest.TestCase):
         self.assertEqual(liens, ["/fr/"])
         self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
         self.assertIn('<a class="n-btn n-btn--discret" href="/fr/compte/" data-membre hidden>Mon espace</a>', entete)  # traduit avec la page
+        self.assertIn('<a class="n-btn n-btn--discret" href="/fr/compte/" data-membre hidden>Mon espace</a>', entete)  # traduit avec la page
         pied = re.search(r'<footer class="s-pied">(.*?)</footer>', PAGE, re.S).group(1)
         for chemin in ("/fr/carte/", "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/contact/", "/fr/avertissement/", "/fr/credits/"):
             self.assertIn(f'href="{chemin}"', pied)
@@ -349,6 +351,7 @@ class Fiche(unittest.TestCase):
         connus = PAGES_FIXES | set(D["chemins"].values()) | set(D["chemins_lieux"].values())
         connus |= {chemin + segment + "/" for chemin in D["chemins"].values() for segment, _, _ in donnees.TYPES.values()}
         connus |= {f"/go/{o['id']}/" for o in AFFILIATION["offres"]}
+        connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : la même page dans les autres langues
         liens = [l.split("?")[0] for l in re.findall(r'<a [^>]*href="([^"]+)"', FICHE)]
         self.assertEqual([l for l in liens if not l.startswith(("#", "tel:", "geo:", "https://")) and l not in connus], [])
         # Liens sortants : crédits des photos, licences et vidéos, rien d'autre.
@@ -410,7 +413,7 @@ class Fiche(unittest.TestCase):
                            r"|Passage «", re.I)
         fautes = []
         for chemin, texte in FICHIERS.items():
-            if not chemin.endswith(".html") or chemin.startswith(("apercu/", "fr/credits/")):
+            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/credits/", chemin):  # D043 : crédits traduits
                 continue
             t = re.sub(r"<script.*?</script>|<head>.*?</head>|<figcaption class=\"l-carte__legende\">.*?</figcaption>"
                        r"|<div class=\"s-pied__bas\">.*?</div>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"", "", texte, flags=re.S)
@@ -788,7 +791,7 @@ class Carte(unittest.TestCase):
             self.assertRegex(page, rf'<script src="/assets/{re.escape(script)}\?v=[0-9a-f]{{8}}" defer></script>')
         self.assertEqual(page.count('<section class="h-region">'), len(donnees.destinations(D)))  # l'annuaire de /fr/antilles/ : robots, clavier
         self.assertIn(f"{build.SITE_URL}/fr/carte/", FICHIERS.get("sitemap-fr.xml", FICHIERS["sitemap.xml"]))
-        self.assertIn("/fr/carte/", FICHIERS["llms.txt"])
+        self.assertIn("/fr/carte/", FICHIERS.get("fr/llms.txt", FICHIERS["llms.txt"]))
         self.assertNotIn("apercu/carte.html", FICHIERS)
 
     def test_zones(self):
@@ -879,7 +882,7 @@ class Robots(unittest.TestCase):
         self.assertIn("Disallow: /apercu/", FICHIERS["robots.txt"])
         for page in (PAGE, FICHE):
             canonique = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
-            self.assertIn(f"<loc>{canonique}</loc>", FICHIERS["sitemap.xml"])
+            self.assertIn(f"<loc>{canonique}</loc>", FICHIERS["sitemap-fr.xml"])  # D043 : un sitemap par langue
 
     def test_pages_de_destination(self):
         """Chaque pays, île, archipel et hub a sa page, et aucun lien de fil d'Ariane ne mène à une page absente."""
@@ -905,14 +908,14 @@ class Robots(unittest.TestCase):
         self.assertIn("avec leur fiche", martinique)
 
     def test_fichiers_de_l_hebergeur(self):
-        self.assertEqual(FICHIERS["_redirects"], "/ /fr/ 302\n")
+        self.assertFalse([l for l in FICHIERS["_redirects"].splitlines() if l.startswith("/ ")])  # D043 : la racine est la page x-default
         self.assertIn("X-Robots-Tag: noindex", FICHIERS["_headers"])  # domaine pas encore choisi
         self.assertIn("Cette page n’existe pas encore", FICHIERS["404.html"])
-        self.assertNotIn("404", FICHIERS["sitemap.xml"])
+        self.assertNotIn("404", FICHIERS["sitemap-fr.xml"])
         self.assertFalse(any(c.startswith("apercu/404") for c in FICHIERS))
 
     def test_resume_pour_ia(self):
-        texte = FICHIERS["llms.txt"]
+        texte = FICHIERS["fr/llms.txt"]  # D043 : la racine porte la version anglaise dès qu'elle existe
         self.assertTrue(texte.startswith("# Nootic\n\n> "))
         for _, _, destinations in donnees.destinations(D):
             for x in destinations:

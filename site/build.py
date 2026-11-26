@@ -19,7 +19,9 @@ import base64
 import hashlib
 import json
 import re
+import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,6 +34,7 @@ import page_accueil  # noqa: E402
 import page_carte  # noqa: E402  (D060 lot B : carte des Antilles)
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
+import i18n  # noqa: E402  (D043 : versions dans les autres langues)
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, questions_reponses, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 
@@ -294,6 +297,7 @@ def assembler():
     fichiers["robots.txt"] = robots()
     fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + carte + fixes])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
+    fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
     return fichiers
 
 
@@ -322,3 +326,11 @@ if __name__ == "__main__":
         print(f"{len(texte.encode('utf-8')) / 1024:7.1f} ko  dist/{chemin}")
     copies = binaires()
     print(f"{sum(p.stat().st_size for p in copies.values()) / 1024:7.1f} ko  {len(copies)} fichiers copiés (photos, carte)")
+    # D043 : des textes neufs attendent leur traduction → etl/traduire.py --auto en arrière-plan (il reconstruit ensuite dist/).
+    # PORTOLEA_TRADUCTION_AUTO=0 l'empêche (intégration continue, constructions de démonstration).
+    attente = [lg for lg, m in i18n.en_attente(i18n.RAPPORT).items() if m]
+    if attente and os.environ.get("PORTOLEA_TRADUCTION_AUTO") != "0":
+        journal = (RACINE / "data/review/traduction-auto.log").open("a")
+        subprocess.Popen([sys.executable, "-u", str(RACINE / "etl/traduire.py"), "--auto"], cwd=RACINE, stdout=journal,
+                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+        print(f"Textes neufs à traduire ({', '.join(attente)}) : traduction lancée en arrière-plan, journal data/review/traduction-auto.log")

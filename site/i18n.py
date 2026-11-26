@@ -1,0 +1,522 @@
+"""Multilingue (D043, docs/I18N.md) : le site est assemblé en français, puis chaque page est traduite bloc par bloc.
+
+Un bloc est le contenu d'un élément de bloc HTML (paragraphe, titre, cellule, bouton…), balises en ligne remplacées par des
+marqueurs ⟦n⟧. Sa traduction est rangée dans data/traductions/<lg>.csv sous l'empreinte de son texte source : un texte qui ne
+change pas n'est jamais retraduit ; un texte modifié redevient « à traduire » (etl/traduire.py). Une page dont un bloc manque
+n'est pas publiée dans cette langue (D003) : ses liens entrants mènent à la version française.
+
+Chemins : /{lg}/{pays}/{zone}/{lieu}/ ; pays, zones (Wikidata, data/raw/wikidata/noms-zones.json), bassin et segments de type
+sont traduits par table, le slug du lieu ne change pas. Les pages fixes (contact, compte…) gardent leur segment français.
+"""
+import csv
+import hashlib
+import html
+import json
+import re
+from collections import defaultdict
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parent
+DOSSIER = RACINE / "data/traductions"
+COLONNES = ["cle", "source", "texte", "date", "relu"]
+DEFAUTS = RACINE / "data/review/traductions-defauts.csv"  # traductions refusées par etl/traduire.py (à revoir à la main)
+
+LANGUES = ("fr", "en", "de", "es", "pl")
+PIVOT = "fr"
+AUTRES = tuple(lg for lg in LANGUES if lg != PIVOT)
+X_DEFAULT = "en"
+NOMS = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "pl": "Polski"}
+LOCALES = {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "pl": "pl_PL"}
+# Segments d'URL traduits (D003, D058) : bassin et ses pages mouillages / ports. Les autres segments fixes restent en français.
+SEGMENTS = {
+    "antilles": {"en": "caribbean", "de": "karibik", "es": "caribe", "pl": "karaiby"},
+    "mouillages": {"en": "anchorages", "de": "ankerplaetze", "es": "fondeaderos", "pl": "kotwicowiska"},
+    "ports": {"en": "ports", "de": "haefen", "es": "puertos", "pl": "porty"},
+}
+NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
+RAPPORT = {}  # dernier rapport de multilingue(), lu par etl/traduire.py et les tests
+
+# ---- Découpage d'une page en blocs ----
+MARQUEUR = re.compile(r"⟦(\d+)⟧")
+OPAQUE = re.compile(r"<(script|style|svg|pre|code|textarea)\b[^>]*>.*?</\1>|<!--.*?-->", re.S | re.I)
+BLOC = re.compile(
+    r"(</?(?:p|li|h[1-6]|dd|dt|td|th|tr|figcaption|summary|div|section|article|header|footer|nav|main|ul|ol|dl|table|thead|"
+    r"tbody|tfoot|blockquote|details|form|label|button|option|optgroup|legend|fieldset|figure|aside|small|title|caption|"
+    r"address|body|html|head|noscript|template|picture|video|audio|canvas|iframe|select|output|menu|hgroup|dialog|meta|link|"
+    r"input|img|hr|source)\b[^>]*>)", re.I)
+BALISE = re.compile(r"<[^>]+>")
+LETTRE = re.compile(r"[A-Za-zÀ-ÿ]")
+ATTRIBUTS = re.compile(r'\s(alt|title|aria-label|placeholder|aria-description)="([^"]*)"')
+META = re.compile(r'(<meta (?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)" '
+                  r'content=")([^"]*)(")')
+CHEMIN_FR = re.compile(r"/fr/[^\s\"'<>#?)\]]*")
+CLES_LD = {"name", "description", "text", "headline", "alternateName", "caption"}
+
+
+def empreinte(texte):
+    return hashlib.sha1(" ".join(texte.split()).encode("utf-8")).hexdigest()[:16]
+
+
+def fichier(lg):
+    return DOSSIER / f"{lg}.csv"
+
+
+@lru_cache(maxsize=None)
+def lire(lg):
+    """{empreinte : traduction} d'une langue (texte source → texte traduit, marqueurs compris, non échappé)."""
+    if lg == PIVOT or not fichier(lg).exists():
+        return {}
+    with fichier(lg).open(encoding="utf-8", newline="") as f:
+        return {r["cle"]: r["texte"] for r in csv.DictReader(f) if r.get("texte")}
+
+
+NOMBRE = re.compile(r"(?<![\d⟦,.])\d+(?![\d⟧]|[,.]\d)")  # un entier isolé, hors marqueurs et décimales
+
+
+def gabarit(texte):
+    return NOMBRE.sub("#", " ".join(texte.split()))
+
+
+@lru_cache(maxsize=None)
+def gabarits(lg):
+    """{gabarit du source : (nombres du source, traduction)} : « Martinique 67 lieux » sert pour « Martinique 68 lieux ».
+    Seules les traductions où chaque nombre du source est distinct et figure une fois tel quel sont retenues."""
+    res = {}
+    if lg == PIVOT or not fichier(lg).exists():
+        return res
+    with fichier(lg).open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            ns, dans = NOMBRE.findall(r["source"]), NOMBRE.findall(r.get("texte") or "")
+            if ns and len(set(ns)) == len(ns) and all(dans.count(n) == 1 for n in ns):
+                res.setdefault(gabarit(r["source"]), (ns, r["texte"]))
+    return res
+
+
+def ecrire(lg, traductions):
+    """Ajoute {source : traduction} au CSV de la langue (les clés déjà présentes sont remplacées, « relu » conservé)."""
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    lignes = {}
+    if fichier(lg).exists():
+        with fichier(lg).open(encoding="utf-8", newline="") as f:
+            lignes = {r["cle"]: r for r in csv.DictReader(f)}
+    for source, texte in traductions.items():
+        cle = empreinte(source)
+        lignes[cle] = {"cle": cle, "source": source, "texte": texte, "date": date.today().isoformat(),
+                       "relu": lignes.get(cle, {}).get("relu", "")}
+    with fichier(lg).open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLONNES)
+        w.writeheader()
+        w.writerows(sorted(lignes.values(), key=lambda r: r["cle"]))
+    lire.cache_clear()
+    gabarits.cache_clear()
+
+
+def en_attente(rapport):
+    """{lg : {source : info}} : les blocs manquants qu'aucun passage n'a encore refusés (la traduction automatique les prend)."""
+    refus = set()
+    if DEFAUTS.exists():
+        with DEFAUTS.open(encoding="utf-8", newline="") as f:
+            refus = {(r["langue"], r["source"]) for r in csv.DictReader(f)}
+    return {lg: {s: v for s, v in r["manquants"].items() if (lg, s) not in refus} for lg, r in rapport.items()}
+
+
+def marquer(bloc):
+    """« <a href>Carriacou</a>, île » -> (« ⟦0⟧Carriacou⟦1⟧, île », [balises]) ; entités HTML décodées."""
+    balises = BALISE.findall(bloc)
+    n = iter(range(len(balises)))
+    return html.unescape(BALISE.sub(lambda m: f"⟦{next(n)}⟧", bloc)), balises
+
+
+def demarquer(texte, balises, attribut=False):
+    texte = html.escape(texte, quote=attribut)
+    return MARQUEUR.sub(lambda m: balises[int(m.group(1))] if int(m.group(1)) < len(balises) else "", texte)
+
+
+def traduisible(texte):
+    """Un texte à traduire : il a des lettres, n'est ni un nom de langue ni un code (« English », « EN ») et ne porte pas
+    de texte déjà dans une autre langue (balise en ligne lang="…")."""
+    nu = MARQUEUR.sub("", texte).strip()
+    return bool(LETTRE.search(nu)) and nu not in NOMS.values() and not re.fullmatch(r"[A-Z]{2}", nu) and ' lang="' not in texte
+
+
+class Traducteur:
+    """Traduit des pages dans une langue en relevant les blocs manquants : manquants = {source : {n, exemple}}."""
+
+    def __init__(self, lg):
+        self.lg, self.table, self.manquants = lg, lire(lg), {}
+        self.page, self.vus, self.rates = None, 0, 0
+
+    def bloc(self, source):
+        """La traduction d'un texte marqué, ou None (alors relevé comme manquant)."""
+        if not traduisible(source):
+            return source
+        self.vus += 1
+        t = self.table.get(empreinte(source))
+        if t is None and NOMBRE.search(source):
+            ns, modele = gabarits(self.lg).get(gabarit(source), (None, None))
+            if modele is not None:
+                nouveaux = dict(zip(ns, NOMBRE.findall(source)))
+                t = NOMBRE.sub(lambda m: nouveaux.get(m.group(), m.group()), modele)
+        if t is None:
+            self.rates += 1
+            m = self.manquants.setdefault(source, {"n": 0, "exemple": self.page})
+            m["n"] += 1
+        return t
+
+    def fragment(self, fragment, attribut=False):
+        """Un contenu de bloc (balises en ligne comprises) traduit, ou None. Les espaces des bords sont conservés."""
+        gauche = fragment[:len(fragment) - len(fragment.lstrip())]
+        droite = fragment[len(fragment.rstrip()):]
+        coeur = fragment.strip()
+        if not coeur:
+            return fragment
+        if ' lang="' in coeur:
+            return fragment  # texte déjà dans une autre langue (titre de vidéo, nom de langue)
+        source, balises = marquer(coeur)
+        t = self.bloc(source)
+        return None if t is None else gauche + demarquer(t, balises, attribut) + droite
+
+    def html(self, page):
+        """La page traduite, ou None s'il manque trop de blocs (tous les manquants de la page sont relevés). Quelques blocs
+        manquants (au plus 3 et 2 % de la page) restent en français, marqués lang="fr" : une page déjà publiée ne disparaît
+        pas pour un compteur ou un libellé neuf, qui sera traduit au passage suivant."""
+        opaques, self.vus, self.rates = [], 0, 0
+
+        def garder(m):
+            opaques.append(m.group(0))
+            return f"<!--§{len(opaques) - 1}-->"
+        texte = OPAQUE.sub(garder, page)
+        morceaux, sauter = BLOC.split(texte), False
+        for i in range(0, len(morceaux), 2):
+            if i:
+                balise = morceaux[i - 1]
+                sauter = bool(re.search(r'\slang="(?!fr\b)', balise)) and not balise.startswith("</")
+            if sauter or not LETTRE.search(BALISE.sub("", morceaux[i])):
+                continue
+            t = self.initiale(morceaux[i], morceaux[i - 1] if i else "")
+            if t is None:
+                t = self.fragment(morceaux[i])
+            if t is None:
+                if i and not re.match(r"<(?:title|option|textarea)\b", morceaux[i - 1]):
+                    coeur = morceaux[i].strip()
+                    morceaux[i] = morceaux[i].replace(coeur, f'<span lang="fr">{coeur}</span>', 1)
+            else:
+                morceaux[i] = t
+        texte = "".join(morceaux)
+        texte = ATTRIBUTS.sub(self._attribut, texte)
+        texte = META.sub(self._meta, texte)
+        texte = re.sub(r"<!--§(\d+)-->", lambda m: self._opaque(opaques[int(m.group(1))]), texte)
+        if self.rates > min(3, self.vus // 50):
+            return None
+        texte = texte.replace('<html lang="fr">', f'<html lang="{self.lg}">', 1)
+        return texte.replace('<meta property="og:locale" content="fr_FR">',
+                             f'<meta property="og:locale" content="{LOCALES[self.lg]}">', 1)
+
+    def initiale(self, fragment, balise):
+        """« <th title="janvier">J</th> » : l'initiale suit le nom traduit porté par la balise (ou reste telle quelle) ;
+        None si le fragment n'est pas une initiale seule."""
+        if not re.fullmatch(r"\s*[A-Z]\s*", fragment):
+            return None
+        m = re.search(r'\stitle="([^"]+)"', balise)
+        if not m:
+            return fragment
+        t = self.bloc(html.unescape(m.group(1)))
+        if t is None:
+            return fragment
+        return fragment.replace(fragment.strip(), t.strip()[:1].upper())
+
+    def _attribut(self, m):
+        if not LETTRE.search(m.group(2)):
+            return m.group(0)
+        t = self.fragment(html.unescape(m.group(2)), attribut=True)
+        if t is None:
+            return m.group(0)
+        return f' {m.group(1)}="{t}"'
+
+    def _meta(self, m):
+        t = self.fragment(html.unescape(m.group(2)), attribut=True)
+        if t is None:
+            return m.group(0)
+        return f"{m.group(1)}{t}{m.group(3)}"
+
+    def _opaque(self, bloc):
+        """Les données structurées sont traduites champ par champ ; le reste (scripts, SVG) passe tel quel."""
+        if not bloc.startswith('<script type="application/ld+json">'):
+            return bloc
+        debut, fin = bloc.index(">") + 1, bloc.rindex("<")
+        try:
+            donnees = json.loads(bloc[debut:fin])
+        except ValueError:
+            return bloc
+        return bloc[:debut] + json.dumps(self._ld(donnees), ensure_ascii=False) + bloc[fin:]
+
+    def _ld(self, x, cle=None):
+        if isinstance(x, dict):
+            return {k: (self.lg if k == "inLanguage" else self._ld(v, k)) for k, v in x.items()}
+        if isinstance(x, list):
+            return [self._ld(v, cle) for v in x]
+        if isinstance(x, str) and cle in CLES_LD and traduisible(x):
+            t = self.bloc(x)
+            return x if t is None else t
+        return x
+
+    def valeurs_json(self, obj, cles):
+        """Traduit les valeurs textuelles des clés données d'un JSON (index de recherche, agenda) ; repli sur le français,
+        le manque est relevé."""
+        if isinstance(obj, dict):
+            return {k: ((self.bloc(v) or v) if k in cles and isinstance(v, str) else self.valeurs_json(v, cles))
+                    for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [self.valeurs_json(v, cles) for v in obj]
+        return obj
+
+
+# ---- Chemins par langue ----
+
+@lru_cache(maxsize=None)
+def noms_zones():
+    return json.loads(NOMS_ZONES.read_text(encoding="utf-8")) if NOMS_ZONES.exists() else {}
+
+
+def libelle(cle_zone, lg):
+    """Le nom d'une zone dans la langue (Wikidata), ou None."""
+    return noms_zones().get(cle_zone, {}).get("libelles", {}).get(lg)
+
+
+def chemins_zones(d, lg):
+    """{clé de zone : chemin dans la langue}, même structure que les chemins français (page partagée, homonymes) ;
+    seuls les noms changent. Deux zones qui se confondraient dans la langue gardent leur segment français."""
+    import donnees  # même dossier
+    if lg == PIVOT:
+        return dict(d["chemins"])
+    res, pris = {}, set()
+    for z in d["zones"]:
+        cle = z["ext_key"]
+        fr = d["chemins"][cle]
+        segments = fr.strip("/").split("/")[1:]  # sans la langue
+        nom_pays = libelle(z["pays"], lg)
+        traduits = [donnees.slug(nom_pays) if nom_pays else segments[0]]
+        if len(segments) > 1:
+            s_fr, propre = segments[1], donnees.slug(donnees.nom_url(z))
+            nom = libelle(cle, lg)
+            nom = donnees.slug(nom) if nom else propre
+            if s_fr == propre:
+                s = nom
+            elif s_fr.startswith(propre + "-"):
+                suffixe = s_fr[len(propre) + 1:]
+                parent = d["par_cle"].get(z.get("parent"))
+                if parent and suffixe == donnees.slug(donnees.nom_url(parent)):
+                    nom_parent = libelle(parent["ext_key"], lg)
+                    suffixe = donnees.slug(nom_parent) if nom_parent else suffixe
+                s = f"{nom}-{suffixe}"
+            else:
+                s = s_fr
+            traduits.append(s)
+        chemin = f"/{lg}/" + "/".join(traduits) + "/"
+        propre_page = len(segments) == 1 or fr != d["chemins"][z["pays"]]
+        if propre_page and chemin in pris and len(segments) > 1:
+            chemin = f"/{lg}/{traduits[0]}/{segments[1]}/"
+        if propre_page:
+            pris.add(chemin)
+        res[cle] = chemin
+    return res
+
+
+def correspondances(d, lg):
+    """{chemin français : chemin dans la langue} des zones, hubs, lieux et du bassin."""
+    import donnees
+    if lg == PIVOT:
+        return {}
+    zones = chemins_zones(d, lg)
+    corr = {d["chemins"][k]: v for k, v in zones.items()}
+    bassin = f"/{PIVOT}/{donnees.BASSIN}/"
+    corr[bassin] = f"/{lg}/{SEGMENTS[donnees.BASSIN][lg]}/"
+    for type_ in donnees.TYPES:
+        segment = donnees.TYPES[type_][0]
+        corr[f"{bassin}{segment}/"] = f"{corr[bassin]}{SEGMENTS[segment][lg]}/"
+    for cle, chemin in donnees.chemins_lieux(d["lieux"], zones, d["par_cle"]).items():
+        corr[d["chemins_lieux"][cle]] = chemin
+    return corr
+
+
+def traduire_chemin(chemin, lg, corr):
+    """Un chemin français -> le même dans la langue : par la table, sinon le préfixe seul change (pages fixes)."""
+    if lg == PIVOT or not chemin.startswith("/fr/"):
+        return chemin
+    return corr.get(chemin) or f"/{lg}/" + chemin[len("/fr/"):]
+
+
+def traduire_chemins(texte, lg, corr):
+    """Tous les chemins /fr/… d'un texte (liens relatifs ou absolus, données structurées comprises)."""
+    return CHEMIN_FR.sub(lambda m: traduire_chemin(m.group(0), lg, corr), texte)
+
+
+# ---- Site complet ----
+
+def hreflang(versions, chemin_fr, site):
+    """Les <link rel="alternate"> d'une page : ses versions publiées + x-default (anglais, sinon français ; la racine pour l'accueil)."""
+    liens = [f'<link rel="alternate" hreflang="{lg}" href="{site}{c}">' for lg, c in versions.items()]
+    defaut = "/" if chemin_fr == f"/{PIVOT}/" else versions.get(X_DEFAULT, versions[PIVOT])
+    liens.append(f'<link rel="alternate" hreflang="x-default" href="{site}{defaut}">')
+    return "\n".join(liens)
+
+
+def bascule(texte, lg, versions, publiees=None):
+    """Les liens de langue du sélecteur de l'en-tête et du pied (hreflang="xx") mènent à la même page dans cette langue, sinon
+    à son accueil ; une langue dont l'accueil n'est pas publié n'a pas de lien. La langue courante devient la mention
+    courante (et le code affiché par le sélecteur), le français redevient un lien."""
+    def lien(m):
+        xx = m.group(1)
+        if xx in versions:
+            cible = versions[xx]
+        elif publiees is None or f"/{xx}/" in publiees:
+            cible = f"/{xx}/"
+        else:
+            return ""
+        return re.sub(r'href="[^"]*"', f'href="{cible}"', m.group(0), 1)
+    texte = re.sub(r'(?:<li>)?<a [^>]*hreflang="(\w\w)"[^>]*>.*?</a>(?:</li>)?', lien, texte, flags=re.S)
+    if lg != PIVOT:
+        courant = re.compile(rf'<li><a href="[^"]*" lang="{lg}" hreflang="{lg}">([^<]*)</a></li>')
+        texte = courant.sub(r'<li><span aria-current="true">\1</span></li>', texte)
+        texte = texte.replace(f'<li><span aria-current="true">{NOMS[PIVOT]}</span></li>',
+                              f'<li><a href="{versions.get(PIVOT, "/fr/")}" lang="fr" hreflang="fr">{NOMS[PIVOT]}</a></li>')
+        texte = texte.replace('<span class="s-langues__code">FR</span>', f'<span class="s-langues__code">{lg.upper()}</span>', 1)
+    return texte
+
+
+def racine(site, publiees):
+    """La page x-default à la racine : choix de langue, en anglais, vers les accueils publiés."""
+    langues = [lg for lg in LANGUES if f"/{lg}/" in publiees]
+    return "\n".join([
+        "<!doctype html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>Portolea — nautical guide to the Caribbean</title>",
+        '<meta name="description" content="Anchorages, ports and marinas from Miami to Venezuela: seabed, shelter, rules and '
+        'services ashore. Choose your language.">',
+        f'<link rel="canonical" href="{site}/">',
+        *(f'<link rel="alternate" hreflang="{lg}" href="{site}/{lg}/">' for lg in langues),
+        f'<link rel="alternate" hreflang="x-default" href="{site}/">',
+        '<link rel="stylesheet" href="/assets/site.css">', "</head>", "<body>",
+        '<div class="n-scope s-page"><main id="contenu"><div class="s-contenu"><section class="s-section">',
+        '<h1 class="t-h1">Portolea</h1>',
+        '<p class="t-lead">Nautical guide to the Caribbean, from Miami to Venezuela: anchorages, ports and marinas, with the '
+        "seabed, the shelter, the rules and the services ashore.</p>",
+        '<h2 class="t-h2">Choose your language</h2>', '<ul class="s-pied__liens">',
+        *(f'  <li><a href="/{lg}/" lang="{lg}" hreflang="{lg}">{NOMS[lg]}</a></li>' for lg in langues),
+        "</ul>", "</section></div></main></div>", "</body>", "</html>", ""])
+
+
+def chemin_de(fichier_html):
+    """« fr/grenade/index.html » -> « /fr/grenade/ » ; « 404.html » -> « /404.html »."""
+    return "/" + (fichier_html[:-len("index.html")] if fichier_html.endswith("/index.html") else fichier_html)
+
+
+def multilingue(fichiers, d, site, scripts):
+    """Complète les fichiers du site (assemblés en français) par leurs versions dans les autres langues.
+
+    Renvoie (fichiers, rapport) ; rapport = {lg : {"publiees": n, "omises": [chemins], "manquants": {source : {n, exemple}}}}.
+    Pages omises : un bloc sans traduction. hreflang réciproque sur toutes les versions publiées ; sitemap par langue et index
+    de sitemaps ; scripts, index de recherche et agenda par langue (les chemins /fr/ y deviennent ceux de la langue) ;
+    page racine x-default ; 404 par langue ; redirections des pages omises vers le français.
+    """
+    pages_fr = {c: t for c, t in fichiers.items() if (c.startswith("fr/") or c == "404.html") and c.endswith(".html")}
+    versions = defaultdict(dict)  # chemin fr -> {lg : chemin lg}
+    for c in pages_fr:
+        versions[chemin_de(c)][PIVOT] = chemin_de(c)
+    traduites, rapport, corrs = {}, {}, {}
+    for lg in AUTRES:
+        corr = corrs[lg] = correspondances(d, lg)
+        tr, omises, partielles = Traducteur(lg), [], []
+        for c, texte in pages_fr.items():
+            tr.page = c
+            t = tr.html(texte)
+            if t is None:
+                omises.append(chemin_de(c))
+                continue
+            if tr.rates:
+                partielles.append(chemin_de(c))
+            cible = f"/{lg}/404.html" if c == "404.html" else traduire_chemin(chemin_de(c), lg, corr)
+            t = traduire_chemins(t, lg, corr)
+            t = re.sub(r'(src="/assets/)([a-z0-9_-]+\.js)', rf"\1{lg}/\2", t)
+            t = t.replace('data-index="/assets/recherche.json', f'data-index="/assets/recherche.{lg}.json')
+            t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
+            t = t.replace('data-zones="/assets/zones.json', f'data-zones="/assets/zones.{lg}.json')  # carte des Antilles (D060 lot B)
+            versions[chemin_de(c)][lg] = cible
+            traduites[(lg, c)] = (cible, t)
+        rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,
+                       "manquants": tr.manquants}
+        for nom, texte in scripts.items():
+            fichiers[f"assets/{lg}/{nom}"] = texte.replace("/fr/", f"/{lg}/")
+        for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), ("zones", set())):  # zones : noms de zones et chemins seulement
+            if f"assets/{nom}.json" in fichiers:
+                tr.page = f"assets/{nom}.json"
+                obj = tr.valeurs_json(json.loads(fichiers[f"assets/{nom}.json"]), cles)
+                if nom in ("recherche", "zones"):
+                    noms = {}  # chemin français -> nom dans la langue ; le pays prime sur l'île qui partage sa page
+                    for k, chemin in d["chemins"].items():
+                        if libelle(k, lg) and chemin not in noms:
+                            noms[chemin] = libelle(k, lg)
+                    for item in obj:
+                        if item.get("t", "zone") == "zone" and noms.get(item["u"]):
+                            item["n"] = noms[item["u"]]
+                fichiers[f"assets/{nom}.{lg}.json"] = traduire_chemins(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), lg, corr)
+        if "llms.txt" in fichiers:
+            tr.page = "llms.txt"
+            lignes = [tr.fragment(ligne) for ligne in fichiers["llms.txt"].split("\n")]
+            if all(ligne is not None for ligne in lignes):
+                fichiers[f"{lg}/llms.txt"] = traduire_chemins(html.unescape("\n".join(lignes)), lg, corr)  # texte brut, pas HTML
+    # Passe 2 : hreflang, liens de langue, liens vers une page omise -> français, écriture
+    publiees = {c for v in versions.values() for c in v.values()}
+    for c, texte in pages_fr.items():
+        v = versions[chemin_de(c)]
+        if c != "404.html":
+            texte = texte.replace('<link rel="canonical"', hreflang(v, chemin_de(c), site) + '\n<link rel="canonical"', 1)
+        fichiers[c] = bascule(texte, PIVOT, v, publiees)
+    fichiers["fr/404.html"] = fichiers["404.html"]
+    for (lg, c), (cible, t) in traduites.items():
+        v = versions[chemin_de(c)]
+        if c != "404.html":
+            t = t.replace('<link rel="canonical"', hreflang(v, chemin_de(c), site) + '\n<link rel="canonical"', 1)
+        t = bascule(t, lg, v, publiees)
+        omises = {traduire_chemin(o, lg, corrs[lg]): o for o in rapport[lg]["omises"]}
+        if omises:
+            t = re.sub(r'href="([^"]*)"', lambda m: f'href="{omises.get(m.group(1), m.group(1))}"', t)
+        fichiers[cible.lstrip("/") + ("index.html" if cible.endswith("/") else "")] = t
+    # Sitemaps : un par langue, un index
+    entrees = re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", fichiers.get("sitemap.xml", ""))
+    plans = []
+    for lg in LANGUES:
+        urls = [(site + versions[u[len(site):]][lg], m) for u, m in entrees if lg in versions.get(u[len(site):], {})]
+        if urls:
+            plans.append(lg)
+            fichiers[f"sitemap-{lg}.xml"] = "\n".join(
+                ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+                + [f"  <url><loc>{html.escape(u)}</loc><lastmod>{m}</lastmod></url>" for u, m in urls] + ["</urlset>", ""])
+    if plans:
+        fichiers["sitemap.xml"] = "\n".join(
+            ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+            + [f"  <sitemap><loc>{site}/sitemap-{lg}.xml</loc></sitemap>" for lg in plans] + ["</sitemapindex>", ""])
+    if "robots.txt" in fichiers:
+        lignes = fichiers["robots.txt"].split("\n")
+        for lg in AUTRES:
+            if rapport[lg]["publiees"] and "Disallow: /fr/recherche/" in lignes:
+                i = lignes.index("Disallow: /fr/recherche/") + 1
+                lignes[i:i] = [f"Disallow: /{lg}/compte/", f"Disallow: /{lg}/recherche/"]
+        fichiers["robots.txt"] = "\n".join(lignes)
+    fichiers["index.html"] = racine(site, publiees)
+    redirections = [ligne for ligne in fichiers.get("_redirects", "").split("\n") if ligne and not ligne.startswith("/ ")]
+    for lg in AUTRES:
+        if not rapport[lg]["publiees"]:
+            redirections.append(f"/{lg}/* /fr/:splat 302")
+            continue
+        for o in rapport[lg]["omises"][:1900 // len(AUTRES)]:
+            redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
+    fichiers["_redirects"] = "\n".join(redirections) + "\n"
+    if "llms.txt" in fichiers:
+        fichiers["fr/llms.txt"] = fichiers["llms.txt"]
+        if f"{X_DEFAULT}/llms.txt" in fichiers:
+            fichiers["llms.txt"] = fichiers[f"{X_DEFAULT}/llms.txt"]
+    return fichiers, rapport
