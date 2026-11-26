@@ -38,7 +38,7 @@ DIRECTIONS = [("NO", r"nord[- ]ouest|\bNO\b|\bNW\b"), ("NE", r"nord[- ]est|\bNE\
               ("SE", r"sud[- ]est|\bSE\b"), ("N", r"nord|\bN\b"), ("S", r"sud|\bS\b"), ("O", r"ouest|\bO\b|\bW\b"),
               ("E", r"\best\b|\bE\b|atlantique")]
 
-NEGATION = r"(pas d['’e]|pas de |pas un |aucune? |ni |sans |ne pas (utiliser|prendre|compter sur) )(\w+['’ ]){0,3}"
+NEGATION = r"(pas d['’e]|pas de |pas un |aucune? |ni |sans |ne pas (utiliser|prendre|compter sur) )(\w+['’ /]){0,3}"  # « ni passerelle/ponton »
 DOUTE = re.compile(r"éventuel|envisageable|conditionnel|évoqu|confirmer\b|à vérifier|non vérifi|non confirm|peut[- ]être|"
                    r"selon|projet|parfois|privée?s?", re.I)
 MOTS = {
@@ -47,6 +47,9 @@ MOTS = {
     "quai": r"\bà quai|\bquai (sur|et|ou|payant)|quai/ponton|pontons? visiteurs?|\bou (un )?quai\b",  # un quai proposé, pas cité
     "aussiere": r"aussi[èe]re|amarr\w* à terre|cul à (terre|quai)",
 }
+# Un fond cité pour être évité n'est pas le fond du mouillage : « hors herbiers », « pas dans les herbiers », « sans corail ».
+FOND_EVITE = re.compile(r"(\bhors(?: des| les| de la| du)?|\bpas (?:dans|sur) (?:les|des|le|la)|\bpas d['’]|\bpas de|\bni|\bsans|"
+                        r"\bévit\w*(?: les| des| le| la)?) (?:" + "|".join(FONDS.values()) + r")\w*(?:/(?:" + "|".join(FONDS.values()) + r")\w*)*", re.I)
 PAS_QUAI = re.compile(r"ponton (d['’]|pour (l['’])?)annexe|quai (de|des) pêch|quai (des|de la) (navettes?|ferr)|appontement de pêche", re.I)
 FERME = re.compile(r"fermée?s?|interdite?s?|hors service", re.I)
 NUIT_NON = re.compile(r"pas de nuit|pas (un|une|d['’]e?) ?(\w+ ){0,2}de nuit|de jour (seulement|uniquement)|(arrêt|ancre|halte|escale|"
@@ -191,7 +194,7 @@ def lecture_guides(passage):
     if directions:
         res["houle_de"] = ";".join(directions)
 
-    fonds = [f for f, motif in FONDS.items() if re.search(motif, texte, re.I)]
+    fonds = [f for f, motif in FONDS.items() if re.search(motif, FOND_EVITE.sub("", texte), re.I)]
     if fonds:
         res["fond"] = ";".join(fonds)
     for phrase in phrases(amarrage):

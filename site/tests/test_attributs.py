@@ -33,6 +33,18 @@ class Guides(unittest.TestCase):
                       "Laisser libre le quai de ferry."):
             self.assertNotIn("quai", am.lecture_guides(passage(texte)).get("amarrage", ""), texte)
         self.assertIn("quai", am.lecture_guides(passage("Bouées sous contrat ou quai sur réservation."))["amarrage"])
+        # Palm Island (25/11) : la barre oblique ne casse pas la négation
+        self.assertNotIn("quai", am.lecture_guides(passage("Ni mouillage de nuit garanti, ni passerelle/ponton visiteur confirmé.")).get("amarrage", ""))
+
+    def test_fond_a_eviter_n_est_pas_le_fond(self):
+        """« hors herbiers », « pas dans les herbiers », « éviter corail » : le fond cité pour être évité ne compte pas (25/11)."""
+        for texte in ("Rester hors herbiers.", "Ancre sur le sable balisé, pas dans les herbiers.", "Sable clair, hors herbiers/corail.",
+                      "Sable blanc de bonne tenue, éviter les herbiers."):
+            fond = am.lecture_guides(passage(texte)).get("fond", "")
+            self.assertNotIn("herbier", fond, texte)
+            self.assertNotIn("corail", fond, texte)
+        self.assertEqual(am.lecture_guides(passage("Fond de sable et herbier."))["fond"], "sable;herbier")
+
 
     def test_doute(self):
         a = am.lecture_guides(passage("Les bouées aperçues peuvent être privées."))

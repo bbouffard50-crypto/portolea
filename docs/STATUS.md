@@ -181,3 +181,9 @@
   sans texte (`etl/rediger_iles.py`, 198 zones dont 146 sans escale, contrôles anti-copie et format). Essais : IGY Rodney Bay Marina (31 valeurs), Culebra (page vérifiée).
   Fait le 26/11 : 363 ports, 6 893 valeurs acceptées sans écraser de valeur du fondateur ; 199 îles, archipels et régions écrits (refusée : Necker Island), le mot interne « dossier »
   et les noms changés (St John) refusés, 60 textes refaits ; traduction en : 324 écrites, 20 refusées. Tests : ETL OK (201), site : 6 échecs d'autres lots. Rien n'est commité.
+- 2026-11-25 (soir) : Anse Mabouyas (`nootic/9eb1bc59`, tracé Google Earth du 24/11) passée en brouillon : mouillage strictement interdit (fondateur) ; aucune source (guide, OSM, agent) ne le signalait,
+  la fiche affichait « Réglementation : non renseigné » et un score 8,5. Référence retirée de l'évènement de Sainte-Luce ; 707 fiches.
+- 2026-11-25 (soir) : Tobago Cays, Palm Island et Petit-Saint-Vincent en mouillages (fondateur) : 5 entrées du guide Grenadines calées sur le trait de côte OSM
+  restaient « point d'intérêt » ; requalifiées dans les corrections (Petit Rameau, Petit Bateau, Baradal, PSV, Palm Island), position estimée dans l'eau
+  devant la plage décrite par le guide (`approx`, à confirmer). Jamesby, Horseshoe, Catholic Rock et Petit Tabac (ancre interdite) restent des points d'intérêt.
+  Archive `tobago-cays.pmtiles`. Lecture des guides : « ni passerelle/ponton » est une négation, un fond « à éviter » (hors herbiers…) n'est plus le fond (27 fiches). 712 fiches.

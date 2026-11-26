@@ -1,5 +1,54 @@
 {
  "lieux": {
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues": {
+   "coord_status": "approx",
+   "lat": 12.6305,
+   "lon": -61.356,
+   "modifie_le": "2026-11-25",
+   "nature_repere": "mouillage",
+   "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : natural=coastline. Position estimée au sud de Baradal, hors de la zone balisée des tortues (guide), à confirmer.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island": {
+   "coord_status": "approx",
+   "lat": 12.5852,
+   "lon": -61.4012,
+   "modifie_le": "2026-11-25",
+   "nature_repere": "mouillage",
+   "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : natural=coastline. Position estimée côte ouest sous le vent, devant la plage ; nuit non garantie (guide), à confirmer.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Bateau / côté intérieur": {
+   "coord_status": "approx",
+   "lat": 12.633,
+   "lon": -61.358,
+   "modifie_le": "2026-11-25",
+   "nature_repere": "mouillage",
+   "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : natural=coastline. Position estimée côté intérieur de Petit Bateau, sable balisé hors herbiers (guide), à confirmer.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Rameau / chenal intérieur": {
+   "coord_status": "approx",
+   "lat": 12.636,
+   "lon": -61.358,
+   "modifie_le": "2026-11-25",
+   "nature_repere": "mouillage",
+   "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : natural=coastline. Position estimée dans le chenal entre Petit Rameau et Petit Bateau, sur sable, 3 à 6 m (guide), à confirmer.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit-Saint-Vincent (PSV), côte sous le vent": {
+   "lat": 12.5335,
+   "lon": -61.3865,
+   "modifie_le": "2026-11-25",
+   "nature_repere": "mouillage",
+   "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : place=islet. Position estimée devant la plage sud-ouest, 4 à 8 m (guide), à confirmer.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant": {
    "modifie_le": "2026-11-23",
    "nature_repere": "mouillage",
@@ -1165,13 +1214,13 @@
    "description": null,
    "lat": 14.4668408,
    "lon": -60.9577017,
-   "modifie_le": "2026-11-24",
+   "modifie_le": "2026-11-25",
    "nature_repere": "mouillage",
    "nom": "Anse Mabouyas",
-   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026).",
+   "note": "Fiche créée d'après le tracé du fondateur sur Google Earth (24/11/2026). Retirée du site le 25/11/2026 : mouillage strictement interdit (fondateur).",
    "nouveau": true,
    "sous_type": "Point de mouillage publié",
-   "statut_publication": "publie",
+   "statut_publication": "brouillon",
    "type": "mouillage",
    "zone": [
     [
