@@ -11,6 +11,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import avis_officiels
 import donnees
 import fiche_auto
 import page_lieu
@@ -266,7 +267,8 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, il
     paragraphes = "".join(f"<p>{e(x)}</p>" for x in c.get("description", []))
     histoire = "".join(f'<li><span class="z-frise__date">{e(a)}</span><p>{e(t)}</p></li>' for a, t in c.get("histoire", []))
     pays = z["niveau"] == "pays" or d["chemins"][z["pays"]] == relatif
-    parties = [partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", paragraphes),
+    avis = avis_officiels.encadre(z["ext_key"], d)  # D064 : avant le texte, daté, organisme cité
+    parties = [partie("decouvrir", f"Découvrir {c.get('nom_article', nom)}", avis + paragraphes),
                partie("escales", "Mouillages et ports", escales),
                partie("histoire", "Un peu d’histoire", histoire and f'<ol class="z-frise">{histoire}</ol>'),
                partie("arriver", "Arriver par la mer", bloc_arriver(z, c, dr, formalite.get(d["chemins"][z["pays"]]))),

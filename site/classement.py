@@ -1,11 +1,13 @@
 """Classement des mouillages par Portolea score (D045, docs/CLASSEMENT.md) : zone de référence, rang, badge « Top mouillage ».
-Code pur. Classés : les mouillages notés, non interdits, à confiance moyenne ou élevée ; une note estimée reste hors classement."""
+Code pur. Classés : les mouillages notés, non interdits, à confiance moyenne ou élevée ; une note estimée reste hors classement,
+comme un lieu que les avis officiels aux voyageurs déconseillent (niveau retenu 3 ou 4, D064)."""
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
+import avis_officiels  # noqa: E402
 import donnees  # noqa: E402
 
 MIN_ZONE = 10  # mouillages classés pour qu'une île, un archipel ou un pays serve de zone de référence ; sinon le bassin
@@ -17,7 +19,8 @@ VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "ports": {"notes": {}, "rangs"
 
 
 def eligible(score):
-    return bool(score) and score["note"] is not None and not score["interdit"] and score["confiance"] in ("elevee", "moyenne")
+    return (bool(score) and score["note"] is not None and not score["interdit"] and score["confiance"] in ("elevee", "moyenne")
+            and not avis_officiels.hors_classement(score))
 
 
 def _ancetres(d, cle):

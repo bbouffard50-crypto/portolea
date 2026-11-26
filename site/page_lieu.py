@@ -36,6 +36,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 import attributs_mouillage  # noqa: E402
 import attributs_port  # noqa: E402
+import avis_officiels  # noqa: E402
 import classement  # noqa: E402
 import evaluation  # noqa: E402
 import referentiel  # noqa: E402
@@ -1301,13 +1302,14 @@ def bloc_coord(lieu):
             f'<span class="l-coord__note">{e(geometrie.note_position(lieu))}</span></p>')
 
 
-def bloc_titre(fiche, zone, rang=None):
+def bloc_titre(fiche, zone, rang=None, avis=""):
     """Mouillage (D031, maquette du fondateur) : genre, nom et zone en tête de la colonne de gauche, avant le texte.
-    Un top de sa zone de référence (D045) porte le badge « Top mouillage », qui mène au classement."""
+    Un top de sa zone de référence (D045) porte le badge « Top mouillage », qui mène au classement.
+    `avis` : l'avertissement des avis officiels aux voyageurs (D064), sous le nom, avant les photos."""
     top = (f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
            f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
     return (f'<header class="l-titre"><p class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</p>'
-            f'<h1 class="t-h1" id="t-titre">{e(fiche["nom"])}</h1><p class="l-bref__zone">{e(zone)}</p>{top}</header>')
+            f'<h1 class="t-h1" id="t-titre">{e(fiche["nom"])}</h1><p class="l-bref__zone">{e(zone)}</p>{top}{avis}</header>')
 
 
 def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""):
@@ -1589,7 +1591,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
             "s_videos": "" if media else videos, "s_meteo": meteo, "pub_colonne": bloc_pub("colonne", apercu),
             "media_lieu": media,
             # D031, étendu aux ports le 25/11 : ni onglets ni rappel ; le titre ouvre la colonne de gauche, le texte suit sans intertitre visible
-            "titre_lieu": bloc_titre(fiche, zone_nom, rang),
+            "titre_lieu": bloc_titre(fiche, zone_nom, rang, avis_officiels.encadre(lieu["zone_key"])),
             "sections": colonne_principale(s, ORDRE[genre]).replace('<h2 class="t-h2" id="t-mouillage">', '<h2 class="t-h2 u-masque" id="t-mouillage">'),
         })
 

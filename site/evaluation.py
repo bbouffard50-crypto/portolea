@@ -10,6 +10,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+import avis_officiels
 import referentiel as R
 
 # Avis publiés des membres (D042, etl/avis_membres.py) : jamais de texte, seulement notes, dates et critères.
@@ -38,6 +39,7 @@ DEBUTANT = (("approche", 3, "approche délicate"), ("roulis", 3, "rouleur"), ("t
 PLAFONDS = (("tenue", 2, 5, "tenue mauvaise"), ("roulis", 1, 5, "très rouleur"), ("surete", 0, 4, "incidents graves"),
             ("approche", 1, 6, "approche technique"))
 SEUIL_ADAPTE, SEUIL_DECONSEILLE = 7.0, 4.0
+RAISON_AVIS = "avis officiels défavorables"  # D064 : remplace « incidents graves », « vols signalés » quand l'avis a baissé la sûreté
 
 
 def _liste(v):
@@ -379,6 +381,9 @@ def evaluer(a, avis=None, genre="mouillage"):
     mouillage = g is GRILLES["mouillage"]
     if avis is None:
         avis = avis_du_lieu(a["_lieu"]) if a.get("_lieu") else []
+    officiel = avis_officiels.du_lieu(a["_lieu"]) if a.get("_lieu") else None  # D064
+    plafond_surete = avis_officiels.PLAFOND_SURETE.get(officiel["niveau"]) if officiel else None
+    abaisse = False  # la sûreté vient de l'avis officiel, plus basse que celle des faits
     crit, notes = [], {}
     for cle, nom, groupe, _, _ in g["criteres"]:
         v, n, origine = critere(a, cle, genre)
@@ -388,9 +393,12 @@ def evaluer(a, avis=None, genre="mouillage"):
             n2, v2, nb = note_avec_avis(cle, n, avis)
             if nb:
                 n, v, origine = n2, v if v is not None else v2, origine or "avis"
+        if cle == "surete" and plafond_surete is not None and not sans_objet and (n is None or n > plafond_surete):
+            n, v, origine, abaisse = float(plafond_surete), "avis_officiel", "avis_officiel", True
         notes[cle] = n
         crit.append({"cle": cle, "libelle": nom, "groupe": groupe, "valeur": v, "origine": origine, "sans_objet": sans_objet, "avis": nb,
-                     "valeur_libelle": R.LIBELLE_VALEUR.get((cle, v), "Non renseigné"),
+                     "valeur_libelle": f"Avis officiels : {officiel['libelle'].lower()}" if v == "avis_officiel"
+                     else R.LIBELLE_VALEUR.get((cle, v), "Non renseigné"),
                      "note": None if n is None else round(n, 1), "etoiles": None if n is None else round(n) / 2})
     applicables = {c["cle"] for c in crit if not c["sans_objet"]}
 
@@ -415,13 +423,14 @@ def evaluer(a, avis=None, genre="mouillage"):
     else:
         for c, seuil, maximum, raison in g["plafonds"]:
             if notes.get(c) is not None and notes[c] <= seuil and note > maximum:
-                note, plafond = float(maximum), raison
+                note, plafond = float(maximum), RAISON_AVIS if c == "surete" and abaisse else raison
         note = round(note, 1)
 
     usages, adapte, deconseille = [], [], []
     for cle, (nom, exclusions, poids) in g["usages"].items():
         raison = g["raison_ferme"] if interdit else g["exclu"](a, notes, cle)
-        raison = raison or next((r for c, seuil, r in exclusions if notes.get(c) is not None and notes[c] <= seuil), None)
+        raison = raison or next((RAISON_AVIS if c == "surete" and abaisse else r for c, seuil, r in exclusions
+                                 if notes.get(c) is not None and notes[c] <= seuil), None)
         poids = {c: p for c, p in poids.items() if c in applicables}
         n, connue = _pondere(notes, poids) if poids else (None, 0.0)
         n = None if raison or n is None or connue < 0.5 else round(n, 1)
@@ -436,4 +445,5 @@ def evaluer(a, avis=None, genre="mouillage"):
     return {"genre": "mouillage" if mouillage else "port", "interdit": interdit, "note": note, "libelle": ferme if interdit else libelle(note),
             "confiance": "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee", "part_connue": round(part, 2),
             "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
-            "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis)}
+            "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis),
+            "avis_officiel": {"niveau": officiel["niveau"], "libelle": officiel["libelle"]} if officiel else None}

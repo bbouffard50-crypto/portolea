@@ -428,6 +428,7 @@ class Fiche(unittest.TestCase):
             if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/(?:credits|compte)/", chemin):  # compte : fournisseurs de connexion
                 continue
             t = re.sub(r"<script.*?</script>|<head>.*?</head>|<figcaption class=\"l-carte__legende\">.*?</figcaption>"
+                       r"|<p class=\"l-corriger n-avis-officiel\">.*?</p>|<div class=\"n-alerte[^\"]*n-avis-officiel\".*?avant de partir\.</p></div></div>"  # D064 : avis officiels datés, organisme cité
                        r"|<div class=\"s-pied__bas\">.*?</div>|<ul class=\"s-pied__reseaux[^\"]*\"[^>]*>.*?</ul>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"|data-lieu=\"[^\"]*\"", "", texte, flags=re.S)
             fautes += [(chemin, m.group(0)) for m in motif.finditer(t)]  # « Doyle » seul est la voilerie : seul le guide est visé
         self.assertEqual(fautes[:10], [])
