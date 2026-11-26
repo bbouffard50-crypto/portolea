@@ -187,3 +187,4 @@
   restaient « point d'intérêt » ; requalifiées dans les corrections (Petit Rameau, Petit Bateau, Baradal, PSV, Palm Island), position estimée dans l'eau
   devant la plage décrite par le guide (`approx`, à confirmer). Jamesby, Horseshoe, Catholic Rock et Petit Tabac (ancre interdite) restent des points d'intérêt.
   Archive `tobago-cays.pmtiles`. Lecture des guides : « ni passerelle/ponton » est une négation, un fond « à éviter » (hors herbiers…) n'est plus le fond (27 fiches). 712 fiches.
+- 2026-11-26 : sources concurrentes retirées des valeurs (D028, D036) : 45 valeurs des mouillages et des ports nommaient Noonsite, Navily, Boatcible ou Sandee (« selon Noonsite », « (Navily) ») ; réécrites sans le nom, l'information reste (Anse Chastanet affiche de nouveau « Ancre interdite »). `completer_ia.verifier` applique la même réécriture et écarte une valeur qui nomme encore une source ; consigne de l'agent précisée. 1 test.

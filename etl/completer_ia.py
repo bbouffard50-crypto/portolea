@@ -67,6 +67,23 @@ NUMERIQUES = ("prix_montant", "tirant_max", "longueur_max", "places", "places_vi
 NOMBRE = re.compile(r"^\d+([.,]\d+)?$")
 PLAGE = re.compile(r"^(\d+(?:[.,]\d+)?)(?:\s*(?:–|-|à)\s*(\d+(?:[.,]\d+)?))?\s*m?$")  # profondeur : « 3 », « 3–8 »
 INTERNE = re.compile(r"\s*[,(]?\s*(?:selon|d['’]après) le dossier\)?", re.I)  # le mot de la consigne ne s'affiche pas
+# D028, D036 : une valeur ne nomme pas sa source (« selon Noonsite », « (Navily) ») ; ce qui en reste après réécriture est écarté.
+_S = r"(?:Navily|Noonsite|Boatcible|Sandee|Imray)"
+SANS_SOURCE = [(rf"\(info {_S} (\d{{4}})\)", r"(\1)"), (rf"\({_S}, ([^)]*)\)", r"(\1)"),
+               (rf"\(fiche {_S} ancienne, ([^)]*)\)", r"(information ancienne, \1)"), (rf", selon une fiche {_S} \(ancienne\)", " (information ancienne)"),
+               (rf"\(selon {_S}\)", ""), (rf"\s*\((?:fiche )?{_S}\)", ""), (rf"\s*;\s*tarifs {_S} divergents", " ; tarifs divergents selon les sources"),
+               (rf"\({_S} : ([^)]*)\)", r"(\1 selon une autre source)"), (rf"\({_S} indique aussi ([^)]*)\)", r"(\1 aussi signalé)"),
+               (rf" sur {_S} \(", " ("), (rf",? selon (?:un blog )?{_S}", ""), (rf" décrite par un blog {_S}", ""), (rf" (?:sur|par) {_S}", ""),
+               (rf"{_S} signale des", "Signalement de")]
+SOURCE_CITEE = re.compile(referentiel.SOURCES_CITEES, re.I)
+
+
+def sans_source(valeur):
+    """La valeur sans le nom de sa source ; '' si un nom reste."""
+    for motif, par in SANS_SOURCE:
+        valeur = re.sub(motif, par, valeur)
+    valeur = re.sub(r"\s+([,.)])", r"\1", re.sub(r"\s{2,}", " ", valeur)).strip()
+    return "" if SOURCE_CITEE.search(valeur) else valeur
 LONGUEUR_TEXTE, LONGUEUR_JUSTIFICATION = 120, 160
 TOURS, TOURS_NAVIGATEUR, TOURS_FACEBOOK, PAUSE, DELAI = 20, 40, 12, 2.0, 900  # tours par appel (web, Chrome, + Facebook), pause, délai
 BUNDLE = Path.home() / "Library/Application Support/Claude/claude-code"  # le CLI livré avec l'application de bureau
@@ -78,7 +95,8 @@ bonne probabilité, d'après tes recherches sur le web (sites officiels, capitai
 OpenStreetMap, Wikipédia, forums et guides nautiques en ligne, avis de plaisanciers) et d'après tes connaissances.
 Règles :
 - Ne propose que des champs listés dans « manquants », avec exactement une valeur permise (plusieurs séparées par « ; » pour
-  un champ « multi ») ; pour un champ texte, 120 caractères au plus, des faits (chiffres, noms de lieux, règles).
+  un champ « multi ») ; pour un champ texte, 120 caractères au plus, des faits (chiffres, noms de lieux, règles), sans jamais
+  nommer le site, le guide ou l'application d'où ils viennent (l'adresse va dans « url »).
 - Ne contredis jamais « connu » ni « guide » ; sers-t'en pour situer le lieu et lever les homonymes.
 - N'invente rien : un champ dont tu ne sais rien reste absent. confiance : « haute » (source fiable trouvée ou fait notoire),
   « moyenne » (recoupement partiel ou souvenir précis), « faible » (déduction plausible).
@@ -273,7 +291,7 @@ def verifier(propositions, attendus, cibles=CIBLES):
         _, genre, valeurs = cibles[champ]
         permises = {v for v, _ in valeurs}
         if genre == "texte":
-            valeur = INTERNE.sub("", valeur).strip()
+            valeur = sans_source(INTERNE.sub("", valeur).strip())
             if not valeur or len(valeur) > LONGUEUR_TEXTE or (champ in NUMERIQUES and not NOMBRE.match(valeur)):
                 continue
             if champ == "profondeur":

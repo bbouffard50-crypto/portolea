@@ -292,6 +292,11 @@ class Formulaire(unittest.TestCase):
         r = ci.verifier([{"champ": "clearance_detail", "valeur": "English Harbour (selon le dossier)", "confiance": "haute", "source": "web",
                           "justification": ""}], {"clearance_detail"}, ci.CIBLES_PORT)
         self.assertEqual(r[0]["valeur"], "English Harbour")  # le mot interne de la consigne ne s'affiche pas
+        r = ci.verifier([{"champ": "statut_detail", "valeur": "Ancre interdite selon Navily ; bouées visiteurs", "confiance": "haute", "source": "web",
+                          "justification": ""},
+                         {"champ": "bouees", "valeur": "Voir Navionics", "confiance": "haute", "source": "web", "justification": ""}],
+                        {"statut_detail", "bouees"})
+        self.assertEqual([x["valeur"] for x in r], ["Ancre interdite ; bouées visiteurs"])  # D036 : la source n'est pas nommée, sinon écartée
         self.assertTrue(ci.commande("claude", "haiku", True, navigateur=False, genre="port")[-6:])
         self.assertIn("ports et marinas", " ".join(ci.commande("claude", "haiku", True, navigateur=False, genre="port")))
         self.assertTrue(ci.prompt({}, "port").startswith("Dossier du port :"))
