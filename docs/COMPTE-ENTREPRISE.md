@@ -97,8 +97,8 @@ Pas de réponse ni de commentaire du client pour l'instant.
 
 ## Bases et embarquement (D066, schéma validé par le fondateur le 26/11/2026)
 Demande du fondateur : « si je suis pro, il faut mettre dans l'itinéraire les infos de la société et indiquer dans le guide les infos
-sur la prise en main du bateau, le lieu de la base, le ponton ». Migration `db/migrations/013_bases_embarquement.sql`, **à exécuter dans
-l'éditeur SQL** (`docs/SUPABASE.md`) ; avant, rien ne casse : le générateur garde ses heures, « Mes bases » dit que la fonction n'est pas activée.
+sur la prise en main du bateau, le lieu de la base, le ponton ». Migration `db/migrations/013_bases_embarquement.sql`, exécutée le
+26/11/2026 (`docs/SUPABASE.md`).
 - **Saisie** (« Mes bases » : le propriétaire modifie, l'équipe lit) : ponton ou point de rendez-vous (80 caractères), heure d'accueil,
   durée de la prise en main (30 min à 4 h), heure limite de restitution, téléphone, canal VHF, consignes (500 caractères : parking,
   bureau, caution, avitaillement). Sept colonnes facultatives de `entreprise_bases`, pas de nouvelle table.
