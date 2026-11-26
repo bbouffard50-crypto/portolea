@@ -448,7 +448,7 @@ COURSES = {"livraison": ("Courses livrées", "ship"), "drive": ("Drive", "shoppi
 
 def courses_ports():
     """{lieu : [service]} : les services qui préparent les courses avant l'arrivée de l'équipage (D062), livrées au bateau ou
-    retirées au drive ; `lieu` est le port où l'on débarque. Un service non vérifié n'est pas montré."""
+    retirées au drive ; `lieu` est l'escale où l'on débarque, port ou mouillage. Un service non vérifié n'est pas montré."""
     import passages  # tables de l'itinéraire, lues ici seulement
     res = {}
     for r in passages.avitaillement():
@@ -1469,7 +1469,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     regl = reglementation(lieu)
     regl = regl if regl["features"] else None
     services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []
-    courses = courses_ports().get(lieu["ext_key"], []) if port else []  # D062 : courses livrées à bord et drives
+    courses = courses_ports().get(lieu["ext_key"], [])  # D062 : courses livrées à bord et drives, mouillages compris (fondateur, 26/11)
     documents = documents_ports().get(lieu["ext_key"], []) if port else []
     reservation = reservations_ports().get(lieu["ext_key"], "") if port else ""  # D061
     partage = port and sum(x["type"] == "port_marina" and fiche_auto.passages().get(x["ext_key"]) is fiche.get("guide_source")

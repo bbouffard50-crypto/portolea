@@ -1473,8 +1473,8 @@ class PlanEtServices(unittest.TestCase):
         self.assertIn("Pontons", page_lieu.bloc_plan(plan, {"lat": 14.1, "lon": -61.1}))
 
     def test_courses_sur_commande(self):
-        """D062 : la fiche d'un port ferme « À terre » sur les courses livrées à bord et les drives d'avitaillement.csv, avec le délai
-        de commande et le lien vers le site du service ; un service non vérifié n'y est pas ; rien sans service, ni sur un mouillage."""
+        """D062 : la fiche d'une escale, port ou mouillage, ferme « À terre » sur les courses livrées à bord et les drives d'avitaillement.csv,
+        avec le délai de commande et le lien vers le site du service ; un service non vérifié n'y est pas ; rien sans service."""
         import fiche_auto
         import passages
         port = next(x for x in FichesAuto.ESCALES if x["nom"] == "Dinner Key Marina")
@@ -1495,9 +1495,8 @@ class PlanEtServices(unittest.TestCase):
         with mock.patch.object(passages, "avitaillement", return_value=[]):
             self.assertNotIn("Courses sur commande", page_lieu.construire(D, nom, fiche, apercu=False)["contenu"])
         connus = {r["lieu"] for r in passages.avitaillement() if r["type"] in page_lieu.COURSES and r["fiabilite"] != "non_verifie"}
-        for lieu in FichesAuto.ESCALES:  # sur le site assemblé : les ports qui ont un service, eux seuls
-            self.assertEqual("Courses sur commande</h3>" in FichesAuto.page(None, lieu),
-                             lieu["type"] == "port_marina" and lieu["ext_key"] in connus, lieu["nom"])
+        for lieu in FichesAuto.ESCALES:  # sur le site assemblé : les escales qui ont un service, mouillages compris, elles seules
+            self.assertEqual("Courses sur commande</h3>" in FichesAuto.page(None, lieu), lieu["ext_key"] in connus, lieu["nom"])
 
     def test_fiches_de_port(self):
         """D052 : un port a son Portolea score et ses pictos (installation, places, bateaux, eau, sanitaires, wifi, électricité, carburant,
