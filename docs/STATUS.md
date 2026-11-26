@@ -211,3 +211,4 @@
   des autres sessions (menu, formulaire photo, fiche technique) retiraient les pages : repasser `etl/traduire.py en de es pl` après chaque lot.
 - 2026-11-26 : sélecteur des cinq langues dans l'en-tête ; « Mon espace » traduit (lien caché dans la page) ; traduction automatique
   après chaque construction (`etl/traduire.py --auto`, docs/I18N.md).
+- 2026-11-26 : image du héros de l'accueil remplacée par l'illustration fournie par le fondateur (baie au crépuscule, trois étiquettes Portolea) : déposée en `data/raw/illustrations/heros-1.jpg`, préparée par `etl/illustrations.py --preparer` (WebP 480/960, 65 ko), créditée « Illustration Portolea ». Seule, elle prend la moitié du héros sur ordinateur (au lieu de 5/12) avec une ombre douce, pour que les étiquettes restent lisibles ; vue à 375 et 1 366 px. Tests de l'accueil adaptés (une à trois images) : 16/17, l'échec restant est le poids de la fiche Tyrrel Bay (autre lot).

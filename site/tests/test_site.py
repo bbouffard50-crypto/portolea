@@ -124,19 +124,19 @@ class Accueil(unittest.TestCase):
         self.assertIn('<button class="n-btn n-btn--primaire h-pilule__btn" type="submit">Chercher</button>', hero)
         self.assertRegex(hero, r'<h1 class="h-titre" id="titre">Guide nautique des Antilles&nbsp;: <span[^>]*>où mouiller ce soir&nbsp;\?</span></h1>')
         photos = re.findall(r'<img [^>]+>', hero)
-        self.assertEqual(len(photos), 3)
+        self.assertIn(len(photos), (1, 3))  # trois photos, ou une seule illustration à étiquettes (fondateur, 26/11)
         self.assertIn('fetchpriority="high"', photos[0])
         for img in photos:  # photos de couverture, ou illustrations d'etl/illustrations.py (largeurs selon la source)
             self.assertRegex(img, r'srcset="/assets/(?:photos|illustrations)/[\w-]+-480\.webp 480w, /assets/(?:photos|illustrations)/[\w-]+-960\.webp 960w')
-        self.assertEqual(hero.count('class="l-photo__credit"'), 3)
+        self.assertEqual(hero.count('class="l-photo__credit"'), len(photos))
         self.assertEqual(hero.count('h-mosaique__photo--grande'), 1)
         for texte in ('href="/fr/carte/"', 'href="/fr/itineraires/nouveau/"'):
             self.assertIn(texte, hero)
         for absent in ("btn-route", "h-panneau", "h-fiche", 'class="h-plan"', "data-fond", "h-outil", 'id="i-bookmark"', "Enregistrer"):
             self.assertNotIn(absent, PAGE)
         self.assertNotIn("/assets/carte.js", PAGE)  # la carte interactive a quitté l'accueil
-        self.assertRegex(PAGE, r'<meta property="og:image" content="https://[^"]+/assets/photos/[\w-]+-960\.webp">')
-        self.assertIn('<link rel="preload" as="image" href="/assets/photos/', PAGE)
+        self.assertRegex(PAGE, r'<meta property="og:image" content="https://[^"]+/assets/(?:photos|illustrations)/[\w-]+-960\.webp">')
+        self.assertRegex(PAGE, r'<link rel="preload" as="image" href="/assets/(?:photos|illustrations)/')
 
     def test_destinations_en_cartes_photo(self):
         """D060 : huit destinations en cartes-photo (nom, mouillages et ports, photo créditée hors du lien), puis l'index « Par région »
@@ -159,7 +159,7 @@ class Accueil(unittest.TestCase):
 
     def test_chaque_photo_de_l_accueil_est_creditee(self):
         images = re.findall(r'<img src="/assets/(?:photos|illustrations)/([\w-]+)-\d+\.webp"', PAGE)
-        self.assertGreaterEqual(len(images), 12)
+        self.assertGreaterEqual(len(images), 10)
         self.assertEqual(len(images), len(set(images)))  # jamais deux fois la même image
         self.assertEqual(len(images), PAGE.count('class="l-photo__credit"'))
         for credit in re.findall(r'<p class="l-photo__credit">(.*?)</p>', PAGE):
