@@ -52,6 +52,7 @@ Sept champs nouveaux, tous à trois valeurs au plus, dans le même CSV de relect
 formulaire 8004 ; les listes Services et À terre sont converties en niveau par un simple comptage (0 / 1-2 / 3+ catégories).
 
 ## 3. Grille port et marina
+Revue et détaillée le 25/11 dans `docs/REFERENTIEL-PORT.md` (D052) ; le tableau ci-dessous est l'esquisse d'origine.
 | Bloc | Critère | Valeurs | Source |
 |---|---|---|---|
 | Accès | Chenal et balisage, tirant d'eau à l'entrée, arrivée de nuit, VHF/assistance | facile / delicat ; m ; possible / deconseillee | G W F |

@@ -204,12 +204,25 @@ class Serveur(unittest.TestCase):
                          {"nuit": "agreable", "relu": "oui"})
         self.assertTrue(self.requete("GET", "/api/tableau")[1]["lieux"][cle]["relu"])
 
+    def test_bref_d_un_port(self):
+        """D052 : la fenêtre En bref d'un port sert le formulaire du référentiel port et écrit dans le CSV des ports."""
+        cle = next(k for k in serveur.attributs_ports.connus() if k.endswith("Le Marin, port de plaisance"))
+        code, r = self.requete("GET", f"/api/bref?lieu={quote(cle)}")
+        self.assertEqual(code, 200)
+        self.assertIn('data-c="abri_bassin"', r["html"])
+        self.assertIn('data-c="svc_wifi_tarif"', r["html"])
+        code, _ = self.requete("POST", "/api/bref", {"k": cle, "valeurs": {"abri_bassin": "ferme", "svc_eau_quai": "absent", "relu": "oui"}})
+        self.assertEqual(code, 200)
+        self.assertEqual(serveur.attributs_port.corrections(services_port.CORRECTIONS)[cle], {"abri_bassin": "ferme", "svc_eau_quai": "absent", "relu": "oui"})
+        self.assertEqual(services_port.corrections()[cle], {"eau": "non"})  # le bandeau lit la même colonne
+        self.assertEqual(self.requete("POST", "/api/bref", {"k": cle, "valeurs": {"abri_bassin": "xx"}})[0], 400)
+
 
     # ---- Export et import ----
 
     def test_export_puis_import(self):
         code, fichier = self.requete("GET", "/api/export")
-        self.assertEqual((code, fichier["format"]), (200, "nootic-fiches"))
+        self.assertEqual((code, fichier["format"]), (200, "portolea-fiches"))
         pages = [f["fiche"] for f in fichier["lieux"] if "fiche" in f]  # le contenu des pages publiées, en lecture seule
         self.assertTrue(pages and all(f["resume"] and f["adresse"].startswith(serveur.SITE) for f in pages))
         self.assertTrue(any(p["image"].endswith("-960.webp") for f in pages for p in f["photos"]))

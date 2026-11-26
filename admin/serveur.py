@@ -27,7 +27,9 @@ ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 sys.path[:0] = [str(RACINE / "etl"), str(RACINE / "site")]
 import attributs_mouillage  # noqa: E402
+import attributs_port  # noqa: E402
 import attributs_mouillages  # noqa: E402
+import attributs_ports  # noqa: E402
 import corrections  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
@@ -221,11 +223,23 @@ def enregistrer_lignes(entree):
 
 
 def bref(cle):
-    """Le formulaire du mouillage en bref (etl/attributs_mouillages.py, D016), tel quel."""
+    """Le formulaire du mouillage en bref (etl/attributs_mouillages.py, D016) ou du port (etl/attributs_ports.py, D052), tel quel."""
     for lieu, nom, zone, chemin, passage in attributs_mouillages.mouillages():
         if lieu == cle:
             return {"html": attributs_mouillages.carte(lieu, nom, zone, chemin, passage, attributs_mouillage.corrections())}
-    raise ValueError("Ce mouillage n'a pas encore de fiche : le bref se remplit une fois le lieu publié et placé.")
+    for lieu, nom, zone, nom_fiche, passage, x in attributs_ports.ports():
+        if lieu == cle:
+            return {"html": attributs_ports.carte(lieu, nom, zone, nom_fiche, passage, x, attributs_port.corrections(services_port.CORRECTIONS),
+                                                  donnees.charger()["chemins_lieux"].get(cle, ""))}
+    raise ValueError("Ce lieu n'a pas encore de fiche : le bref se remplit une fois le lieu publié et placé.")
+
+
+def enregistrer_bref(entree):
+    """Le formulaire En bref d'un mouillage ou d'un port, selon le type du lieu."""
+    cle, valeurs = entree.get("k"), entree.get("valeurs") or {}
+    if cle_connue(cle)["type"] == "port_marina":
+        return {"relus": attributs_ports.enregistrer({cle: valeurs})}
+    return {"relus": attributs_mouillages.enregistrer({cle: valeurs})}
 
 
 def cle_connue(cle):
@@ -659,7 +673,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/lignes": enregistrer_lignes, "/api/media": media, "/api/import": importer, "/api/trace": trace,
                    "/api/export": lambda e: exporter(set(e["cles"])),  # la liste affichée ; GET /api/export : tout
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
-                   "/api/bref": lambda e: {"relus": attributs_mouillages.enregistrer({e.get("k"): e.get("valeurs") or {}})}}
+                   "/api/bref": enregistrer_bref}
         action = actions.get(urlsplit(self.path).path)
         if not action:
             return self.repondre(404, {"erreur": "Introuvable"})
@@ -698,9 +712,9 @@ def lancer():
         except OSError:
             continue
     else:
-        raise SystemExit("Ports 8003 et 8005 à 8009 occupés : fermez les fenêtres de Nootic déjà ouvertes")
+        raise SystemExit("Ports 8003 et 8005 à 8009 occupés : fermez les fenêtres de Portolea déjà ouvertes")
     adresse = f"http://localhost:{port}/"
-    print(f"Admin Nootic ouverte sur {adresse}\nFermez cette fenêtre (ou Ctrl+C) pour l'arrêter.")
+    print(f"Admin Portolea ouverte sur {adresse}\nFermez cette fenêtre (ou Ctrl+C) pour l'arrêter.")
     webbrowser.open(adresse)
     try:
         serveur.serve_forever()

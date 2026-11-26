@@ -28,7 +28,8 @@ Double-clic sur `Administrer Nootic.command` (ou `python3 admin/serveur.py`) : l
 - Onglet **Îles et zones** : nom, rattachement, texte de présentation (une ligne vide sépare deux paragraphes).
 - **Ajouter un point** puis clic sur la carte : île la plus proche proposée, créé en brouillon.
 - **Mettre à jour le site** relance `site/build.py` (une dizaine de secondes) ; le site se consulte avec `Ouvrir Nootic.command`.
-Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités), `data/review/services-ports.csv` (services),
+Fenêtre « En bref » d'un port : le formulaire du référentiel port (D052, le même que localhost:8004/ports).
+Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités), `data/review/attributs-ports.csv` (ports au référentiel, D052 ; les cinq services du bandeau y sont des colonnes `svc_*`),
 `data/review/attributs-mouillages.csv` (en bref, D016), `site/contenu/photos-escales.json` et `videos-escales.json` (médias, îles comprises).
 La fiche rédigée de Tyrrel Bay garde ses textes et photos dans `site/contenu/lieux/tyrrel-bay.json`. Changer un lieu d'île change l'adresse de sa fiche : relancer ensuite `etl/plan_port.py` et `etl/points_osm.py escales` pour retrouver son plan et ses repères OSM. Le texte d'une île qui partage la page de son pays (Dominique…) se saisit sur le pays.
 

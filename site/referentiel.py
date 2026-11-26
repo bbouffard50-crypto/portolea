@@ -120,18 +120,144 @@ LIBELLE_VALEUR = {(c, v): libelle for c, _, _, _, valeurs in CRITERES for v, lib
 NOTE_VALEUR = {(c, v): note for c, _, _, _, valeurs in CRITERES for v, _, note in valeurs}
 LIBELLE_FAIT = {(c, v): libelle for c, _, _, valeurs in FAITS for v, libelle in valeurs}
 
+# ---- Port et marina (D052, docs/REFERENTIEL-PORT.md) : mêmes principes, autre grille ----
+# Les clés communes aux deux grilles (maree, longueur_max, houle_de, approche, surete, calme, prix…) reprennent la définition
+# du mouillage telle quelle : un seul vocabulaire pour les avis et la base (valeurs_permises).
+_FAIT = {c: (c, libelle, genre, valeurs) for c, libelle, genre, valeurs in FAITS}
+TARIF_PONTON = (("compris", "Compris dans la nuitée"), ("gratuit", "Gratuit"), ("payant", "Payant"))
+FAITS_PORT = [
+    ("nature", "Type d’installation", "choix", (("marina", "Marina"), ("plaisance_public", "Port de plaisance public"),
+                                                ("quai", "Quai ou port de pêche"), ("bouees", "Champ de bouées géré"), ("commerce", "Port de commerce"))),
+    ("visiteurs", "Accueil des visiteurs", "choix", (("oui", "Oui"), ("reservation", "Sur réservation seulement"),
+                                                     ("non", "Non (club privé, pêche, commerce)"))),
+    ("tirant_entree", "Tirant d’eau à l’entrée (m)", "texte", ()),
+    ("chenal", "Chenal", "choix", (("balise", "Balisé"), ("non_balise", "Non balisé"), ("maree", "Assujetti à la marée"))),
+    ("vhf", "Canal VHF", "texte", ()),
+    _FAIT["maree"],
+    ("pont", "Pont, écluse, horaires d’entrée", "texte", ()),
+    ("poste", "Type de poste", "multi", (("catway", "Catway ou ponton flottant"), ("pendille", "Pendilles, cul au quai"), ("couple", "À couple"),
+                                         ("quai", "Le long d’un quai"), ("bouee", "Bouée du port"))),
+    ("places", "Places au total (nombre)", "texte", ()),
+    ("places_visiteurs", "Places visiteurs (nombre)", "texte", ()),
+    _FAIT["longueur_max"],
+    ("tirant_poste", "Tirant d’eau aux postes (m)", "texte", ()),
+    ("catamarans", "Catamarans", "choix", (("oui", "Acceptés"), ("limite", "Places larges limitées"), ("non", "Refusés"))),
+    ("reservation", "Réservation", "choix", (("en_ligne", "En ligne"), ("telephone", "Téléphone ou VHF"), ("arrivee", "À l’arrivée seulement"),
+                                             ("obligatoire", "Obligatoire"))),
+    _FAIT["houle_de"],
+    _FAIT["abri_cyclonique"],
+    ("politique_cyclone", "Consigne cyclonique", "choix", (("reste", "Les bateaux restent"), ("evacuation", "Évacuation imposée"),
+                                                           ("ferme", "Port fermé en saison"))),
+    ("tension", "Tension au quai", "multi", (("110", "110 V"), ("220", "220 V"), ("380", "380 V"))),
+    ("frequence", "Fréquence", "choix", (("50", "50 Hz"), ("60", "60 Hz"))),
+    ("amperage", "Ampérage (16 A, 32 A, 50 A…)", "texte", ()),
+    ("gardiennage", "Gardiennage", "choix", (("24h", "24 h sur 24"), ("jour", "De jour"), ("aucun", "Aucun"))),
+    ("acces_controle", "Accès contrôlé aux pontons", "choix", OUI_NON),
+    ("aide_amarrage", "Aide à l’amarrage", "choix", OUI_NON),
+    ("langues", "Langues parlées", "multi", (("fr", "français"), ("en", "anglais"), ("es", "espagnol"), ("nl", "néerlandais"))),
+    _FAIT["clearance"], _FAIT["clearance_detail"],
+    ("prix_montant", "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)", "texte", ()),
+    _FAIT["prix_devise"],
+    ("prix_unite", "Unité du prix", "choix", (("nuit", "Par nuit et par bateau"), ("pied", "Par pied et par nuit"), ("metre", "Par mètre et par nuit"))),
+    ("prix_inclus", "Ce que le prix comprend (eau, électricité, wifi)", "texte", ()),
+    ("aeroport_min", "Aéroport (minutes en taxi)", "texte", ()),
+    ("saison_pleine", "Période chargée", "texte", ()),
+    _FAIT["activites"], _FAIT["surete_note"], _FAIT["calme_note"],
+]
 
-def champs():
-    """[(clé, libellé, valeurs permises ou None)] de tous les champs saisissables, dans l'ordre du formulaire."""
-    o = [(c, libelle, tuple(v for v, _ in valeurs) or None) for c, libelle, _, valeurs in FAITS]
-    o += [(c, libelle, tuple(v for v, _, _ in valeurs)) for c, libelle, _, _, valeurs in CRITERES]
-    o += [("nuit", "Nuit (synthèse forcée)", tuple(v for v, _ in NUIT))]
-    o += [(f"svc_{s}", LIBELLE_SERVICE[s], tuple(v for v, _ in PRESENCE)) for s in SERVICES]
+
+def _commun(cle, groupe):
+    """Un critère du mouillage repris dans la grille port, dans le groupe du port."""
+    c = PAR_CLE[cle]
+    return (cle, c[1], groupe, c[3], c[4])
+
+
+CRITERES_PORT = [
+    ("abri_bassin", "Abri du bassin", "securite", False, [("ferme", "Bassin fermé, calme par tout temps", 10), ("calme", "Calme, clapot par vent fort", 8),
+                                                          ("ressac", "Ressac par certaines houles", 5), ("agite", "Souvent agité", 3),
+                                                          ("intenable", "Intenable par certaines houles", 1)]),
+    _commun("approche", "securite"),
+    ("installations", "État des installations", "securite", False, [("neuves", "Neuves ou excellentes", 10), ("bonnes", "Bon état", 8),
+                                                                     ("correctes", "Correctes", 6), ("vetustes", "Vétustes", 3), ("dangereuses", "Dangereuses", 0)]),
+    _commun("surete", "securite"),
+    ("services_ponton", "Services au ponton", "services", True, [("complets", "Complets : eau, électricité, carburant, douches, wifi", 10),
+                                                                 ("essentiels", "Essentiels : eau, électricité", 8), ("partiels", "Partiels", 5),
+                                                                 ("minimaux", "Minimaux", 3), ("aucun", "Aucun", 1)]),
+    ("sanitaires", "Sanitaires", "services", False, [("impeccables", "Impeccables", 10), ("corrects", "Corrects", 7), ("vetustes", "Vétustes", 4),
+                                                     ("sales", "Sales", 1), ("sans_objet", "Aucun", None)]),
+    ("technique", "Technique", "services", True, [("complet", "Complet : levage, mécanique, accastillage", 10), ("partiel", "Partiel", 7),
+                                                  ("depannage", "Dépannage", 4), ("aucun", "Aucun", 2)]),
+    ("accueil", "Accueil", "confort", False, [("chaleureux", "Chaleureux, aide à l’amarrage", 10), ("bon", "Bon", 8), ("correct", "Correct", 6),
+                                              ("indifferent", "Indifférent", 3), ("mauvais", "Mauvais", 1)]),
+    ("disponibilite", "Disponibilité des places", "confort", False, [("assuree", "Place presque assurée", 10), ("generalement", "Généralement de la place", 8),
+                                                                     ("reserver", "Réserver en saison", 6), ("complet", "Souvent complet", 3),
+                                                                     ("rarement", "Rarement de place", 1)]),
+    _commun("calme", "confort"),
+    ("proprete", "Propreté du bassin et des quais", "confort", False, [("impeccable", "Impeccable", 10), ("correcte", "Correcte", 7),
+                                                                       ("negligee", "Négligée", 4), ("polluee", "Polluée : hydrocarbures, déchets", 1)]),
+    _commun("nuisances", "confort"),
+    _commun("avitaillement", "terre"),
+    ("desserte", "Desserte", "terre", True, [("base", "Base de départ : aéroport proche, taxis, location", 10), ("bonne", "Bonne", 8),
+                                             ("limitee", "Limitée", 5), ("isolee", "Isolé", 2)]),
+    _commun("paysage", "terre"),
+    _commun("prix", "prix"),
+]
+GROUPES_PORT = [("securite", "Abri et accès", 30, {"abri_bassin": 35, "approche": 25, "installations": 25, "surete": 15}),
+                ("services", "Services", 25, {"services_ponton": 45, "sanitaires": 25, "technique": 30}),
+                ("confort", "Accueil et confort", 20, {"accueil": 30, "disponibilite": 25, "calme": 20, "proprete": 15, "nuisances": 10}),
+                ("terre", "À terre et cadre", 15, {"avitaillement": 40, "desserte": 35, "paysage": 25}),
+                ("prix", "Prix", 10, {"prix": 100})]
+
+# Au ponton (avec tarif svc_<clé>_tarif) et autour ; les clés communes gardent le libellé du mouillage.
+_AUTOUR = dict(AUTOUR)
+_NOUVEAUX_SERVICES = {"electricite_quai": "Électricité au quai", "toilettes": "Toilettes", "wifi": "Wifi", "stockage_sec": "Stockage à sec"}
+PONTON = tuple((s, LIBELLE_SERVICE.get(s) or _NOUVEAUX_SERVICES[s]) for s in
+               ("eau_quai", "electricite_quai", "gazole", "essence", "douches", "toilettes", "wifi", "laverie", "eaux_noires", "poubelles", "tri",
+                "huiles", "glace", "gaz"))
+AUTOUR_PORT = [
+    ("Au ponton", list(PONTON)),
+    ("Avitaillement", [s for s in _AUTOUR["Avitaillement"] if s[0] != "glace"]),
+    ("Restauration", _AUTOUR["Restauration"]), ("Santé", _AUTOUR["Santé"]), ("Réparation", _AUTOUR["Réparation"]),
+    ("Accastillage", _AUTOUR["Accastillage"]),
+    ("Sortie de l’eau", _AUTOUR["Sortie de l’eau"] + [("stockage_sec", _NOUVEAUX_SERVICES["stockage_sec"])]),
+    ("Transport et argent", _AUTOUR["Transport et argent"]),
+]
+SERVICES_PORT = [s for _, liste in AUTOUR_PORT for s, _ in liste]
+SERVICES_PONTON = [s for s, _ in PONTON]
+LIBELLE_SERVICE.update({s: libelle for _, liste in AUTOUR_PORT for s, libelle in liste})
+PAR_CLE_PORT = {c[0]: c for c in CRITERES_PORT}
+CALCULES_PORT = [c for c, _, _, calcule, _ in CRITERES_PORT if calcule]
+SAISIS_PORT = [c for c, _, _, calcule, _ in CRITERES_PORT if not calcule]
+LIBELLE_VALEUR.update({(c, v): libelle for c, _, _, _, valeurs in CRITERES_PORT for v, libelle, _ in valeurs})
+NOTE_VALEUR.update({(c, v): note for c, _, _, _, valeurs in CRITERES_PORT for v, _, note in valeurs})
+LIBELLE_FAIT.update({(c, v): libelle for c, _, _, valeurs in FAITS_PORT for v, libelle in valeurs})
+
+# Les deux grilles, par genre de lieu (« mouillage », « port ») : evaluation.py, l'admin et la fiche lisent celle du lieu.
+GRILLES = {"mouillage": {"faits": FAITS, "criteres": CRITERES, "groupes": GROUPES, "autour": AUTOUR, "services": SERVICES, "tarifs": ()},
+           "port": {"faits": FAITS_PORT, "criteres": CRITERES_PORT, "groupes": GROUPES_PORT, "autour": AUTOUR_PORT, "services": SERVICES_PORT,
+                    "tarifs": tuple(SERVICES_PONTON)}}
+
+
+def grille(genre):
+    return GRILLES["port" if genre in ("port", "port_marina") else "mouillage"]
+
+
+def champs(genre="mouillage"):
+    """[(clé, libellé, valeurs permises ou None)] de tous les champs saisissables du genre, dans l'ordre du formulaire."""
+    g = grille(genre)
+    o = [(c, libelle, tuple(v for v, _ in valeurs) or None) for c, libelle, _, valeurs in g["faits"]]
+    o += [(c, libelle, tuple(v for v, _, _ in valeurs)) for c, libelle, _, _, valeurs in g["criteres"]]
+    if g is GRILLES["mouillage"]:
+        o += [("nuit", "Nuit (synthèse forcée)", tuple(v for v, _ in NUIT))]
+    for s in g["services"]:
+        o.append((f"svc_{s}", LIBELLE_SERVICE[s], tuple(v for v, _ in PRESENCE)))
+        if s in g["tarifs"]:
+            o.append((f"svc_{s}_tarif", f"{LIBELLE_SERVICE[s]} : tarif", tuple(v for v, _ in TARIF_PONTON)))
     return o
 
 
-MULTIPLES = tuple(c for c, _, genre, _ in FAITS if genre == "multi")
-TEXTES = tuple(c for c, _, genre, _ in FAITS if genre == "texte")
+MULTIPLES = tuple(dict.fromkeys(c for c, _, genre, _ in FAITS + FAITS_PORT if genre == "multi"))
+TEXTES = tuple(dict.fromkeys(c for c, _, genre, _ in FAITS + FAITS_PORT if genre == "texte"))
 
 
 def _liste(valeur):
@@ -160,8 +286,11 @@ def lire_prix(texte):
     return nombre, devise
 
 
+UNITE_12M = {"pied": 39.37, "metre": 12.0}  # prix au pied ou au mètre : ramené à une nuit pour un voilier de 12 m (D052)
+
+
 def prix_euros(a):
-    """Montant d'une nuit en euros, ou None (montant inconnu ou devise sans taux)."""
+    """Montant d'une nuit en euros pour un voilier de 12 m, ou None (montant inconnu ou devise sans taux)."""
     try:
         montant = float(str(a.get("prix_montant", "")).replace(",", "."))
     except ValueError:
@@ -169,7 +298,7 @@ def prix_euros(a):
     if montant == 0:
         return 0.0
     taux = TAUX_EUR.get(a.get("prix_devise") or "EUR")
-    return None if taux is None else montant * taux
+    return None if taux is None else montant * taux * UNITE_12M.get(a.get("prix_unite") or "", 1.0)
 
 
 # ---- Conversion des anciens champs (D016, D024, D025 et D028 du 24/11) vers le référentiel ----

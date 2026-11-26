@@ -1,8 +1,8 @@
 """Services d'un port en un coup d'œil : essence, gazole, eau, douches, toilettes, gratuits ou payants.
 
 Quatre sources, de la plus sûre à la moins sûre :
-  1. data/review/services-ports.csv, colonnes sans suffixe : la connaissance du fondateur (écrite par etl/services_ports.py,
-     qui pré-remplit les colonnes « _auto ») ;
+  1. data/review/attributs-ports.csv (D052, site/attributs_port.py), colonnes svc_eau_quai, svc_gazole, svc_essence, svc_douches,
+     svc_toilettes et leurs tarifs sans suffixe : la connaissance du fondateur (écrite par etl/attributs_ports.py et etl/services_ports.py) ;
   2. data/review/services-officiels.csv : les faits publiés par l'exploitant ou l'autorité du port (source dans la ligne) ;
   3. le passage des guides qui décrit l'escale : une phrase qui cite le service le confirme, sauf si elle le nie (« pas d'eau »)
      ou demande de le vérifier (« à confirmer », « selon ») ;
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-CORRECTIONS = ICI.parent / "data/review/services-ports.csv"
+CORRECTIONS = ICI.parent / "data/review/attributs-ports.csv"  # D052 : le CSV des ports, au référentiel
 OFFICIELS = ICI.parent / "data/review/services-officiels.csv"
 PLANS = ICI.parent / "data/raw/osm"
 
@@ -103,8 +103,8 @@ def selon_osm(elements):
     return res
 
 
-def corrections(chemin=CORRECTIONS):
-    """{lieu : {colonne : valeur}} des colonnes remplies (par le fondateur, ou d'après le site officiel du port)."""
+def _colonnes(chemin):
+    """{lieu : {colonne : valeur}} des colonnes remplies d'un CSV de relecture (sans les « _auto »)."""
     if not chemin.exists():
         return {}
     with chemin.open(encoding="utf-8") as f:
@@ -112,8 +112,25 @@ def corrections(chemin=CORRECTIONS):
                 for r in csv.DictReader(f)}
 
 
+def corrections(chemin=CORRECTIONS):
+    """{lieu : {service : oui | non, service_tarif : gratuit | payant}} : les cinq services du bandeau tels que le fondateur les a
+    saisis dans le CSV des ports au référentiel (D052 : svc_eau_quai = sur_place → eau = oui ; « compris » vaut gratuit)."""
+    import attributs_port
+    res = {}
+    for lieu, ligne in _colonnes(chemin).items():
+        o = {}
+        for cle, (valeur, tarif) in attributs_port.services_legacy(ligne).items():
+            if valeur:
+                o[cle] = valeur
+            if tarif and cle in ("eau", "douches", "toilettes"):
+                o[f"{cle}_tarif"] = tarif
+        if o:
+            res[lieu] = o
+    return res
+
+
 def officiels():
-    return corrections(OFFICIELS)
+    return _colonnes(OFFICIELS)
 
 
 def automatique(passage, nom_fiche, officiel=None):

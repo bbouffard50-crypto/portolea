@@ -515,7 +515,7 @@ def page():
         o.append(carte(cle, nom, zone, chemin, passage, fondateur, notes.get(cle, {}), lieux.get(cle)))
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, '
             f'initial-scale=1"><title>Relire les mouillages</title><style>{STYLE}</style></head><body>'
-            f"<h1>Relire les mouillages</h1><p class=consigne>{len(liste)} mouillages, {relus} relus. Chaque fiche montre ce que "
+            f"<h1>Relire les mouillages</h1><p class=consigne>{len(liste)} mouillages, {relus} relus · <a href=\"/ports\">Relire les ports</a>. Chaque fiche montre ce que "
             "le site affiche, pré-rempli d’après les guides. Corrigez, complétez ce que vous savez (dix critères à saisir, "
             "faits, services autour), cochez « Relu », puis « Enregistrer ». Laisser « Non renseigné » plutôt que deviner. "
             "Sous un champ, « Agent : … » est la proposition de l’agent de complétion (D033) avec sa confiance, sa raison et sa source : "
@@ -549,8 +549,11 @@ class Formulaire(http.server.BaseHTTPRequestHandler):
         return self.headers.get("Host") in (f"localhost:{PORT}", f"127.0.0.1:{PORT}")
 
     def do_GET(self):
-        if not self.hote_connu() or self.path != "/":
+        if not self.hote_connu() or self.path not in ("/", "/ports"):
             return self.repondre(404, {"erreur": "Introuvable"})
+        if self.path == "/ports":  # D052 : la relecture des ports, même serveur
+            import attributs_ports
+            return self.repondre(200, attributs_ports.page(), "text/html")
         self.repondre(200, page(), "text/html")
 
     def do_POST(self):
@@ -563,6 +566,9 @@ class Formulaire(http.server.BaseHTTPRequestHandler):
             with VERROU:
                 if self.path == "/api/enregistrer":
                     return self.repondre(200, {"relus": enregistrer(entree)})
+                if self.path == "/api/enregistrer-ports":
+                    import attributs_ports
+                    return self.repondre(200, {"relus": attributs_ports.enregistrer(entree)})
                 if self.path == "/api/valider":
                     return self.repondre(200, valider(entree))
                 if self.path == "/api/construire":
@@ -577,7 +583,9 @@ class Formulaire(http.server.BaseHTTPRequestHandler):
 
 
 def serveur():
+    import attributs_ports
     run()
+    attributs_ports.run()
     try:
         s = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Formulaire)
     except OSError:

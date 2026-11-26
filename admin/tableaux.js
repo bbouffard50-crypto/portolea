@@ -1,4 +1,4 @@
-/* Admin Nootic : tableaux des îles et zones, des ports et marinas, des mouillages. Chargé après admin.js, dont il reprend
+/* Admin Portolea : tableaux des îles et zones, des ports et marinas, des mouillages. Chargé après admin.js, dont il reprend
    l'état (E, zones, parCle, nb) et les outils (el, api, $, norm…). Les cellules simples se modifient sur place et
    s'enregistrent ensemble ; photos, vidéos et bref s'ouvrent dans une fenêtre et s'enregistrent aussitôt. */
 'use strict';
@@ -263,30 +263,19 @@ async function envoyerPhotos() {
   $('dm-fichiers').value = '';
 }
 
-// ---- En bref : pictos du mouillage (formulaire de etl/attributs_mouillages.py) ou services du port ----
+// ---- En bref : formulaire du mouillage (etl/attributs_mouillages.py) ou du port (etl/attributs_ports.py, D052) ----
 
 let brefDe = null;
 
 async function ouvrirBref(k) {
   brefDe = k;
   const x = parCle[k], corps = $('db-corps');
-  $('db-titre').textContent = `${x.type === 'mouillage' ? 'Le mouillage en bref' : 'Services du port'} : ${x.nom}`;
+  $('db-titre').textContent = `${x.type === 'mouillage' ? 'Le mouillage en bref' : 'Le port en bref'} : ${x.nom}`;
   $('db-message').textContent = '';
   corps.replaceChildren(el('p', { class: 'a-aide' }, 'Chargement…'));
   $('d-bref').showModal();
   try {
-    if (x.type === 'mouillage') {
-      corps.innerHTML = (await api(`/api/bref?lieu=${encodeURIComponent(k)}`)).html; // HTML de notre propre serveur
-    } else {
-      const s = await api(`/api/services?lieu=${encodeURIComponent(k)}`);
-      corps.replaceChildren(el('div', { class: 'a-services' }, ...E.services.flatMap(([cle, libelle, avecTarif]) => {
-        const [valeur, tarif] = s.auto[cle] || ['', ''];
-        return [el('span', {}, libelle),
-          choix(`b-${cle}`, [['', `Auto : ${(VALEURS[valeur] || 'inconnu').toLowerCase()}`], ...Object.entries(VALEURS)], s.fondateur[cle] || '', libelle),
-          avecTarif ? choix(`b-${cle}_tarif`, [['', `Tarif auto : ${tarif || 'inconnu'}`], ['gratuit', 'Gratuit'], ['payant', 'Payant']],
-            s.fondateur[`${cle}_tarif`] || '', `${libelle} : tarif`) : null];
-      })), el('p', { class: 'a-aide' }, '« Auto » reprend le site officiel du port, le guide ou OpenStreetMap.'));
-    }
+    corps.innerHTML = (await api(`/api/bref?lieu=${encodeURIComponent(k)}`)).html; // HTML de notre propre serveur (mouillage D016, port D052)
   } catch (err) {
     corps.replaceChildren(el('p', { class: 'a-message a-message--erreur' }, err.message));
   }

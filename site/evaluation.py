@@ -145,13 +145,122 @@ CALCUL = {"tenue": tenue, "abri_vent": abri_vent, "avitaillement": avitaillement
           "prix": prix, "debarquement": debarquement}
 
 
-def critere(a, cle):
+# ---- Port et marina (D052, docs/REFERENTIEL-PORT.md §2) : critères calculés depuis « Au ponton » et « Autour » ----
+def services_ponton(a):
+    """Au ponton, « sur place » seulement : l'eau à 2 km n'est pas l'eau au quai."""
+    eau, electricite = _sur_place(a, "eau_quai"), _sur_place(a, "electricite_quai")
+    gazole, douches, wifi = _sur_place(a, "gazole"), _sur_place(a, "douches"), _sur_place(a, "wifi")
+    if eau and electricite and gazole and douches and wifi:
+        v = "complets"
+    elif eau and electricite and (douches or gazole):
+        v = "essentiels"
+    elif eau or electricite:
+        v = "partiels"
+    elif _sur_place(a, *R.SERVICES_PONTON):
+        v = "minimaux"
+    elif _renseigne(a, *R.SERVICES_PONTON):
+        v = "aucun"
+    else:
+        return None, None
+    return v, R.NOTE_VALEUR[("services_ponton", v)]
+
+
+TECHNIQUE = ("travel_lift", "grue", "mecanique", "voilerie", "electricite", "greement", "shipchandler", "cale", "carenage", "stockage_sec")
+
+
+def technique(a):
+    levage, mecanique, accastillage = _present(a, "travel_lift", "grue"), _present(a, "mecanique"), _present(a, "shipchandler")
+    if levage and mecanique and accastillage:
+        v = "complet"
+    elif levage or (mecanique and accastillage):
+        v = "partiel"
+    elif _present(a, *TECHNIQUE):
+        v = "depannage"
+    elif _renseigne(a, *TECHNIQUE):
+        v = "aucun"
+    else:
+        return None, None
+    return v, R.NOTE_VALEUR[("technique", v)]
+
+
+def desserte(a):
+    minutes = _profondeur_min(a.get("aeroport_min"))
+    aeroport = (minutes is not None and minutes <= 45) or _present(a, "aeroport")
+    taxi, location, ferry = _present(a, "taxi"), _present(a, "location_voiture"), _present(a, "ferry")
+    if aeroport and (taxi or location):
+        v = "base"
+    elif taxi and location:
+        v = "bonne"
+    elif taxi or ferry:
+        v = "limitee"
+    elif minutes is not None or _renseigne(a, "taxi", "location_voiture", "ferry", "aeroport"):
+        v = "isolee"
+    else:
+        return None, None
+    return v, R.NOTE_VALEUR[("desserte", v)]
+
+
+def prix_port(a):
+    """Nuit pour 12 m en euros (R.prix_euros ramène le pied et le mètre) : seuils d'un port, plus hauts qu'au mouillage."""
+    euros = R.prix_euros(a)
+    if euros is None:
+        return None, None
+    v = "gratuit" if euros == 0 else "modique" if euros <= 30 else "moyen" if euros <= 60 else "cher" if euros <= 100 else "tres_cher"
+    return v, R.NOTE_VALEUR[("prix", v)]
+
+
+CALCUL_PORT = {"services_ponton": services_ponton, "technique": technique, "avitaillement": avitaillement, "desserte": desserte, "prix": prix_port}
+USAGES_PORT = {
+    "escale": ("Escale d’une nuit", (("surete", 0, "incidents graves"),), {"abri_bassin": 30, "approche": 25, "disponibilite": 20, "prix": 15, "accueil": 10}),
+    "technique": ("Escale technique", (("technique", 2, "aucun service technique"),), {"technique": 45, "services_ponton": 20, "abri_bassin": 20, "avitaillement": 15}),
+    "base": ("Base de départ", (), {"desserte": 30, "avitaillement": 25, "services_ponton": 20, "accueil": 15, "disponibilite": 10}),
+    "cyclonique": ("Saison cyclonique et hivernage", (), {"abri_bassin": 30, "technique": 25, "surete": 25, "installations": 20}),
+    "budget": ("Petit budget", (("prix", 1, "très cher"),), {"prix": 55, "services_ponton": 25, "avitaillement": 20}),  # sans le prix, moins de la moitié des poids : pas affiché
+    "famille": ("Famille", (("surete", 3, "vols signalés"),), {"sanitaires": 25, "calme": 20, "surete": 20, "avitaillement": 20, "proprete": 15}),
+}
+PLAFONDS_PORT = (("abri_bassin", 1, 5, "intenable par houle"), ("installations", 0, 4, "installations dangereuses"),
+                 ("surete", 0, 4, "incidents graves"), ("approche", 1, 6, "approche technique"))
+DEBUTANT_PORT = (("approche", 3, "approche délicate"),)
+
+
+def _ferme_mouillage(a):
+    return "Interdit" if a.get("statut") == "interdit" else None
+
+
+def _ferme_port(a):
+    return "Pas de place visiteurs" if a.get("visiteurs") == "non" else None
+
+
+def _exclu_mouillage(a, notes, usage):
+    return "mouillage de jour" if usage == "nuit" and nuit(a, notes) == "jour" else None
+
+
+def _exclu_port(a, notes, usage):
+    return "à quitter en cas d’alerte" if usage == "cyclonique" and a.get("abri_cyclonique") == "non" else None
+
+
+# Par genre : critères et groupes (referentiel), critères calculés, usages, plafonds, filtre débutant, fermeture (pas de note,
+# libellé à la place), raison d'exclusion d'un usage tirée des faits, raison d'exclusion quand le lieu est fermé.
+GRILLES = {
+    "mouillage": {"criteres": R.CRITERES, "groupes": R.GROUPES, "calcul": CALCUL, "usages": USAGES, "plafonds": PLAFONDS, "debutant": DEBUTANT,
+                  "ferme": _ferme_mouillage, "exclu": _exclu_mouillage, "raison_ferme": "mouillage interdit"},
+    "port": {"criteres": R.CRITERES_PORT, "groupes": R.GROUPES_PORT, "calcul": CALCUL_PORT, "usages": USAGES_PORT, "plafonds": PLAFONDS_PORT,
+             "debutant": DEBUTANT_PORT, "ferme": _ferme_port, "exclu": _exclu_port, "raison_ferme": "pas de place visiteurs"},
+}
+
+
+def grille(genre):
+    return GRILLES["port" if genre in ("port", "port_marina") else "mouillage"]
+
+
+def critere(a, cle, genre="mouillage"):
     """(valeur, note, origine) d'un critère : « saisi » (valeur choisie : fondateur, guides, web), « calcule », ou rien."""
     v = a.get(cle)
     if (cle, v) in R.NOTE_VALEUR and cle != "debarquement":
         return v, R.NOTE_VALEUR[(cle, v)], "saisi"
-    if cle in CALCUL:
-        v, n = CALCUL[cle](a)
+    calcul = grille(genre)["calcul"]
+    if cle in calcul:
+        v, n = calcul[cle](a)
         if v is not None:
             return v, n, "saisi" if a.get(cle) == v else "calcule"
     return None, None, None
@@ -187,13 +296,16 @@ def libelle(note):
     return "Excellent" if note >= 9 else "Très bon" if note >= 8 else "Bon" if note >= 7 else "Correct" if note >= 5 else "Mitigé"
 
 
-def evaluer(a):
-    """Nootik score d'un mouillage d'après ses attributs (attributs_mouillage.attributs) :
-    {interdit, note, libelle, confiance, part_connue, plafond, groupes, criteres, nuit, usages, adapte, deconseille, debutant}."""
+def evaluer(a, genre="mouillage"):
+    """Portolea score d'un mouillage (attributs_mouillage.attributs) ou d'un port (`genre` = port, grille D052) d'après ses attributs :
+    {genre, interdit, note, libelle, confiance, part_connue, plafond, groupes, criteres, nuit, usages, adapte, deconseille, debutant}.
+    `interdit` : le lieu n'a pas de note (mouillage interdit, port sans place visiteurs) et `libelle` dit pourquoi."""
     a = a or {}
+    g = grille(genre)
+    mouillage = g is GRILLES["mouillage"]
     crit, notes = [], {}
-    for cle, nom, groupe, _, _ in R.CRITERES:
-        v, n, origine = critere(a, cle)
+    for cle, nom, groupe, _, _ in g["criteres"]:
+        v, n, origine = critere(a, cle, genre)
         sans_objet = v is not None and n is None
         notes[cle] = n
         crit.append({"cle": cle, "libelle": nom, "groupe": groupe, "valeur": v, "origine": origine, "sans_objet": sans_objet,
@@ -202,10 +314,10 @@ def evaluer(a):
     applicables = {c["cle"] for c in crit if not c["sans_objet"]}
 
     groupes, poids_global = [], {}
-    for g, nom, poids_g, poids in R.GROUPES:
+    for cle_g, nom, poids_g, poids in g["groupes"]:
         poids_a = {c: p for c, p in poids.items() if c in applicables}
         note_g = _pondere(notes, poids_a)[0] if poids_a else None
-        groupes.append({"cle": g, "libelle": nom, "note": None if note_g is None else round(note_g, 1), "poids": poids_g})
+        groupes.append({"cle": cle_g, "libelle": nom, "note": None if note_g is None else round(note_g, 1), "poids": poids_g})
         total = sum(p for c, p in poids.items() if c in applicables) or 1
         poids_global.update({c: poids_g * p / total for c, p in poids.items() if c in applicables})
     part = sum(p for c, p in poids_global.items() if notes[c] is not None) / (sum(poids_global.values()) or 1)
@@ -213,22 +325,21 @@ def evaluer(a):
     poids_g = {g["cle"]: g["poids"] for g in groupes}
     note = _pondere(notes_g, poids_g)[0]
 
-    interdit = a.get("statut") == "interdit"
-    securite_connus = sum(1 for c in R.GROUPES[0][3] if notes.get(c) is not None)
+    ferme = g["ferme"](a)
+    interdit = ferme is not None
+    securite_connus = sum(1 for c in g["groupes"][0][3] if notes.get(c) is not None)
     plafond = None
     if interdit or securite_connus < 2 or part < 0.25:  # 25 % des poids (fondateur, 25/11 ; 40 % avant)
         note = None
     else:
-        for c, seuil, maximum, raison in PLAFONDS:
+        for c, seuil, maximum, raison in g["plafonds"]:
             if notes.get(c) is not None and notes[c] <= seuil and note > maximum:
                 note, plafond = float(maximum), raison
         note = round(note, 1)
 
     usages, adapte, deconseille = [], [], []
-    for cle, (nom, exclusions, poids) in USAGES.items():
-        raison = "mouillage interdit" if interdit else None
-        if not raison and cle == "nuit" and nuit(a, notes) == "jour":
-            raison = "mouillage de jour"
+    for cle, (nom, exclusions, poids) in g["usages"].items():
+        raison = g["raison_ferme"] if interdit else g["exclu"](a, notes, cle)
         raison = raison or next((r for c, seuil, r in exclusions if notes.get(c) is not None and notes[c] <= seuil), None)
         poids = {c: p for c, p in poids.items() if c in applicables}
         n, connue = _pondere(notes, poids) if poids else (None, 0.0)
@@ -240,8 +351,8 @@ def evaluer(a):
             deconseille.append((nom, "note basse"))
         elif n is not None and n >= SEUIL_ADAPTE:
             adapte.append(nom)
-    debutant = [r for c, seuil, r in DEBUTANT if notes.get(c) is not None and notes[c] <= seuil]
-    return {"interdit": interdit, "note": note, "libelle": "Interdit" if interdit else libelle(note),
+    debutant = [r for c, seuil, r in g["debutant"] if notes.get(c) is not None and notes[c] <= seuil]
+    return {"genre": "mouillage" if mouillage else "port", "interdit": interdit, "note": note, "libelle": ferme if interdit else libelle(note),
             "confiance": "elevee" if part >= 0.75 else "moyenne" if part >= 0.5 else "estimee", "part_connue": round(part, 2),
-            "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes), "usages": usages,
+            "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
             "adapte": adapte, "deconseille": deconseille, "debutant": debutant}
