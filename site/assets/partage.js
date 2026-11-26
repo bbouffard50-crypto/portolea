@@ -95,6 +95,24 @@
     if (m.texte_accueil) racine.querySelector('.p-tete').appendChild(el('p', 'p-accueil', m.texte_accueil));
   }
 
+  // La fiche du bateau (D055) : chaque valeur contrôlée, écrite en texte.
+  var TYPES = { cata: 'Catamaran', mono: 'Voilier monocoque', moteur_lent: 'Bateau à moteur (trawler)', moteur_semi: 'Vedette', moteur_rapide: 'Bateau à moteur rapide' };
+  function bateau(b) {
+    if (!b || typeof b.modele !== 'string') return;
+    var f = b.fiche || {}, dl = racine.querySelector('[data-bateau-fiche]'), m = function (x) { return nombre(x, 2) + ' m'; };
+    racine.querySelector('[data-bateau-modele]').textContent = b.modele + (b.annee ? ', ' + b.annee : '') + (TYPES[b.type] ? ' · ' + TYPES[b.type] : '');
+    [['Longueur', b.longueur_m, m], ['Largeur', f.largeur_m, m], ['Tirant d’eau', b.tirant_m, m], ['Cabines', f.cabines], ['Couchettes', f.couchettes],
+      ['Salles d’eau', f.salles_eau], ['Moteurs', f.moteurs], ['Eau douce', f.eau_l, function (x) { return x + ' l'; }],
+      ['Gasoil', f.gasoil_l, function (x) { return x + ' l'; }]].forEach(function (c) {
+      if (c[1] == null || c[1] === '' || (typeof c[1] !== 'number' && typeof c[1] !== 'string')) return;
+      var d = el('div');
+      d.appendChild(el('dt', null, c[0]));
+      d.appendChild(el('dd', null, c[2] ? c[2](c[1]) : String(c[1])));
+      dl.appendChild(d);
+    });
+    racine.querySelector('[data-bateau]').hidden = false;
+  }
+
   function titreJour(f, x, dernier) {
     var vers = lieu(f.nuit || f.vers).n;
     if (f.type === 'nuit_en_mer') return 'Nuit en mer vers ' + vers;
@@ -156,6 +174,7 @@
       racine.querySelector('[data-message-texte]').textContent = it.message;
       racine.querySelector('[data-message-auteur]').textContent = '— ' + (it.marque ? it.marque.nom : it.auteur || 'l’auteur de l’itinéraire');
     }
+    bateau(r.bateau);
     jours();
     etat('itineraire');
   }

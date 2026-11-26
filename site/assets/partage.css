@@ -18,6 +18,14 @@
 .p-message { margin: 0; padding: var(--espace-4); border-left: 4px solid var(--p-accent); border-radius: var(--rayon-m); background: var(--surface-creux); }
 .p-message p { margin: 0 0 6px; white-space: pre-line; overflow-wrap: anywhere; }
 .p-message footer { color: var(--encre-douce); }
+.p-bateau { display: flex; flex-direction: column; gap: var(--espace-2); padding: var(--espace-4) var(--espace-5); border: 1px solid var(--trait); border-top: 4px solid var(--p-accent); border-radius: var(--rayon-l); break-inside: avoid; }
+.p-bateau .t-h2, .p-bateau p { margin: 0; }
+.p-bateau__modele { font-size: 20px; line-height: 28px; font-weight: 600; }
+.p-bateau__fiche { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--espace-2) var(--espace-4); margin: 0; }
+.p-bateau__fiche div { display: flex; flex-direction: column; }
+.p-bateau__fiche dt { color: var(--encre-douce); font-size: 14px; }
+.p-bateau__fiche dd { margin: 0; font-weight: 600; }
+.p-bateau__note { color: var(--encre-douce); }
 .p-actions { align-items: center; }
 .n-scope .p-actions .n-btn--primaire { background: var(--p-accent); border-color: var(--p-accent); color: #fff; }
 .p-carte { position: relative; height: 420px; border-radius: var(--rayon-l); overflow: hidden; border: 1px solid var(--trait); }

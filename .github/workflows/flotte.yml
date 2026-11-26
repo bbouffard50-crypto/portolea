@@ -1,0 +1,33 @@
+# Flotte des entreprises (D055, docs/COMPTE-ENTREPRISE.md § Flotte) : traite la file flotte_analyses de Supabase.
+# Lancé aussitôt par /api/flotte-analyse (GITHUB_JETON, GITHUB_DEPOT sur Cloudflare), et chaque nuit pour ce qui attendrait.
+# Secrets du dépôt : PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_SERVICE (clé de service).
+name: Flotte des entreprises
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 5 h 30 UTC, 1 h 30 aux Antilles
+  workflow_dispatch:
+concurrency:
+  group: flotte
+  cancel-in-progress: false
+permissions:
+  contents: write   # modèles hors catalogue ajoutés à site/contenu/modeles-bateaux.json
+jobs:
+  analyser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Analyser les sites en file
+        env:
+          PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
+          PORTOLEA_SUPABASE_SERVICE: ${{ secrets.PORTOLEA_SUPABASE_SERVICE }}
+        run: python3 etl/flotte_entreprise.py
+      - name: Enregistrer les modèles ajoutés au catalogue
+        run: |
+          git config user.name "portolea-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add site/contenu/modeles-bateaux.json
+          git diff --cached --quiet || git commit -m "Catalogue des bateaux : modèles trouvés sur les sites des loueurs, à vérifier" && git push

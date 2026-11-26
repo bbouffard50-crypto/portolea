@@ -10,7 +10,8 @@
   var LANGUE = document.documentElement.lang || 'fr', CLE_SESSION = 'portolea.session';
   var LANGUES = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', pl: 'Polski' };
   var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
-  var dialogue = null, courant = null, entreprise = null, membreId = null;
+  var dialogue = null, courant = null, entreprise = null, membreId = null, flotte = [], bateauChoisi = null;
+  var TYPES = { cata: 'Catamaran', mono: 'Voilier monocoque', moteur_lent: 'Moteur, trawler', moteur_semi: 'Moteur, vedette', moteur_rapide: 'Moteur rapide' };
 
   function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
   function rafraichir() {
@@ -61,7 +62,68 @@
     garder(x.demande.depart);
     return { v: 1, nuits: p.nuits, nm: p.total.nm, heures: p.total.heures, mois: p.meteo ? p.meteo.mois : null, datesSupposees: !!p.datesSupposees,
       depart: x.demande.depart, retour: x.demande.retour || x.demande.depart, bateau: { type: b.type || null, longueur: b.longueur || null },
-      jours: jours, lieux: lieux };
+      jours: jours, lieux: lieux, bateau: ficheBateau(bateauChoisi) };
+  }
+
+  // La fiche du bateau envoyée au client (D055) : faits seulement, champs choisis un par un.
+  function ficheBateau(b) {
+    if (!b) return null;
+    var f = b.fiche || {}, garde = {};
+    ['largeur_m', 'cabines', 'couchettes', 'salles_eau', 'moteurs', 'eau_l', 'gasoil_l'].forEach(function (k) { if (f[k] != null) garde[k] = f[k]; });
+    return { modele: b.modele, annee: b.annee || null, type: b.type, longueur_m: b.longueur_m || null, tirant_m: b.tirant_m || null, fiche: garde };
+  }
+  function libelleBateau(b) { return b.modele + (b.annee ? ' (' + b.annee + ')' : '') + ' · ' + (TYPES[b.type] || b.type); }
+
+  /* ---- Bateau de ma flotte (D055) : dans le formulaire du générateur, pour les membres d'une entreprise ---- */
+  function chargerFlotte() {
+    if (!URL_SB || !session()) return;
+    api('/rest/v1/entreprises?select=id,nom,verifiee_le,site_web,analyse_site').then(function (rows) {
+      entreprise = rows && rows[0] ? rows[0] : null;
+      if (!entreprise) return null;
+      return api('/rest/v1/flotte?statut=eq.valide&select=id,modele,annee,type,longueur_m,tirant_m,fiche&order=modele,annee');
+    }).then(function (rows) {
+      if (!entreprise) return;
+      flotte = rows || [];
+      choixFlotte();
+    }).catch(function () {});
+  }
+  function choixFlotte() {
+    var form = page.querySelector('form[data-form]'), avant = form && form.querySelector('details.i-plus');
+    if (!form || !avant || form.querySelector('[data-flotte-choix]')) return;
+    var bloc = document.createElement('div');
+    bloc.className = 'n-champ k-flotte-choix';
+    bloc.setAttribute('data-flotte-choix', '');
+    bloc.innerHTML = '<label class="n-champ__label" for="i-flotte">Bateau de ma flotte</label>'
+      + '<select class="n-champ__saisie" id="i-flotte"><option value="">Autre bateau</option></select>'
+      + '<p class="t-petit">Mes bateaux n’y sont pas ? <button class="n-btn n-btn--discret" type="button" data-flotte-relancer>Relancer l’analyse de mon site</button> '
+      + '<a href="/' + LANGUE + '/compte/#entreprise">Gérer ma flotte</a></p>';
+    var select = bloc.querySelector('select');
+    flotte.forEach(function (b, x) { var o = document.createElement('option'); o.value = String(x); o.textContent = libelleBateau(b); select.appendChild(o); });
+    select.addEventListener('change', function () {
+      bateauChoisi = select.value === '' ? null : flotte[+select.value];
+      if (!bateauChoisi) return;
+      form.type.value = bateauChoisi.type;  // le générateur lit ces champs au calcul
+      if (bateauChoisi.longueur_m) form.longueur.value = bateauChoisi.longueur_m;
+      if (bateauChoisi.tirant_m) form.tirant.value = bateauChoisi.tirant_m;
+      if (form.loue) form.loue.value = 'oui';
+      ['type', 'longueur', 'tirant'].forEach(function (n) { var c = form.querySelector('[name="' + n + '"]'); if (c) c.dispatchEvent(new Event('change', { bubbles: true })); });
+    });
+    bloc.querySelector('[data-flotte-relancer]').addEventListener('click', relancer);
+    avant.parentNode.insertBefore(bloc, avant);
+  }
+  function relancer() {
+    rafraichir().then(function (s) {
+      return fetch('/api/flotte-analyse', { method: 'POST', headers: { Authorization: 'Bearer ' + s.access_token } });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if ([404, 405, 501, 503].indexOf(r.status) >= 0) return api('/rest/v1/rpc/demander_analyse_flotte', { method: 'POST', corps: {} }).then(function () { return { lance: false }; });
+        if (!r.ok) throw new Error(j.message || ('Erreur ' + r.status));
+        return j;
+      });
+    }).then(function (j) {
+      dire(j.lance ? 'Analyse lancée : vos bateaux à valider apparaîtront dans « Ma flotte » dans quelques minutes.'
+        : 'Analyse demandée : elle sera faite dans la nuit. Vous pouvez aussi ajouter vos bateaux à la main dans « Ma flotte ».');
+    }).catch(function (e) { dire(e.message === 'anonyme' ? 'Session expirée : reconnectez-vous.' : e.message); });
   }
 
   function creer() {
@@ -77,6 +139,9 @@
       + '<label class="k-case"><input type="radio" name="au_nom" value="entreprise"> <span data-envoi-entreprise></span></label>'
       + '<p class="t-petit k-legal" data-envoi-non-verifiee hidden>Marque pas encore vérifiée : le lien s’affichera aux couleurs de Portolea. '
       + 'Vérifiez votre adresse dans « Mon entreprise ».</p></fieldset>'
+      + '<div class="n-champ" data-envoi-bateau hidden><label class="n-champ__label" for="envoi-bateau">Bateau du dossier</label>'
+      + '<select class="n-champ__saisie" id="envoi-bateau" name="bateau"></select>'
+      + '<p class="t-petit k-legal">Sa fiche (modèle, année, dimensions, cabines) s’affiche en tête du dossier envoyé.</p></div>'
       + '<div class="k-grille"><div class="n-champ"><label class="n-champ__label" for="envoi-langue">Langue du client</label>'
       + '<select class="n-champ__saisie" id="envoi-langue" name="langue">' + langues + '</select></div>'
       + '<div class="n-champ"><label class="n-champ__label" for="envoi-expire">Le lien expire</label><select class="n-champ__saisie" id="envoi-expire" name="expire">'
@@ -126,6 +191,12 @@
         dialogue.querySelector('[data-envoi-non-verifiee]').hidden = !!entreprise.verifiee_le;
         f.au_nom.value = 'entreprise';
       }
+      var zone = dialogue.querySelector('[data-envoi-bateau]'), choix = f.bateau;
+      zone.hidden = !flotte.length;
+      choix.innerHTML = '<option value="">Sans fiche de bateau</option>' + flotte.map(function (b, x) {
+        return '<option value="' + x + '"' + (b === bateauChoisi ? ' selected' : '') + '></option>';
+      }).join('');
+      flotte.forEach(function (b, x) { choix.options[x + 1].textContent = libelleBateau(b); });
     }, function () { entreprise = null; });
     dialogue.showModal();
   }
@@ -133,6 +204,7 @@
   function enregistrer(f) {
     var titre = f.titre.value.trim();
     if (!titre) return erreur('Donnez un titre à l’itinéraire.');
+    if (f.bateau) bateauChoisi = f.bateau.value === '' ? null : flotte[+f.bateau.value];
     var jours = parseInt(f.expire.value, 10), auNom = entreprise && f.au_nom.value === 'entreprise';
     var corps = { auteur_id: membreId, entreprise_id: auNom ? entreprise.id : null, titre: titre, langue: f.langue.value,
       message: f.message.value.trim() || null, parametres: courant.demande, resultat: copiePublique(courant) };
@@ -153,4 +225,5 @@
 
   window.portolea = window.portolea || {};
   window.portolea.envoyerItineraire = ouvrir;
+  chargerFlotte();
 })();

@@ -1,0 +1,1151 @@
+[
+ {
+  "cle": "lagoon-380",
+  "nom": "Lagoon 380",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [
+   "Lagoon 380 S2"
+  ],
+  "longueur_m": 11.55,
+  "largeur_m": 6.53,
+  "tirant_m": 1.15,
+  "tirant_court_m": null,
+  "annees": "1999–2013",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-380",
+  "doute": "Années d'après boat-specs.com : Lagoon 380 1999–2008, 380 S2 2003–2013 (chevauchement, fin de série non confirmée par Lagoon)."
+ },
+ {
+  "cle": "lagoon-40",
+  "nom": "Lagoon 40",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 12.75,
+  "largeur_m": 6.76,
+  "tirant_m": 1.35,
+  "tirant_court_m": null,
+  "annees": "2017–",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-40",
+  "doute": "12,75 m = longueur hors tout Lagoon (bout-dehors compris) ; longueur de coque 11,74 m (même page)."
+ },
+ {
+  "cle": "lagoon-400-s2",
+  "nom": "Lagoon 400 S2",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [
+   "Lagoon 400"
+  ],
+  "longueur_m": 11.97,
+  "largeur_m": 7.25,
+  "tirant_m": 1.21,
+  "tirant_court_m": null,
+  "annees": "2012–2017",
+  "source": "https://www.boat-specs.com/sailing/sailboats/lagoon/lagoon-400-s2",
+  "doute": "Plus de page constructeur ; chiffres boat-specs.com (longueur de coque)."
+ },
+ {
+  "cle": "lagoon-42",
+  "nom": "Lagoon 42",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [
+   "Sunsail Lagoon 424"
+  ],
+  "longueur_m": 12.8,
+  "largeur_m": 7.7,
+  "tirant_m": 1.25,
+  "tirant_court_m": null,
+  "annees": "2016–",
+  "source": "https://www.themultihullgroup.com/wp-content/uploads/2021/09/lagoon-42-specifications-may2021-gb-1.pdf",
+  "doute": "Fiche technique Lagoon de mai 2021 (hébergée par un concessionnaire). La page actuelle catamarans-lagoon.com/boats/lagoon-42 affiche le Lagoon 42 Millenium (2024) : coque 12,79 m, hors tout 13,22 m avec bout-dehors, largeur 7,68 m, tirant 1,26 m. Alias Sunsail déduit des dimensions identiques (42'0\" x 25'3\") sur la page Sunsail."
+ },
+ {
+  "cle": "lagoon-450-f",
+  "nom": "Lagoon 450 F",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [
+   "Lagoon 450F"
+  ],
+  "longueur_m": 13.96,
+  "largeur_m": 7.87,
+  "tirant_m": 1.3,
+  "tirant_court_m": null,
+  "annees": "2010–2019",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-450f",
+  "doute": "Années d'après boat-specs.com."
+ },
+ {
+  "cle": "lagoon-450-s",
+  "nom": "Lagoon 450 S",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [
+   "Lagoon 450S"
+  ],
+  "longueur_m": 13.96,
+  "largeur_m": 7.87,
+  "tirant_m": 1.3,
+  "tirant_court_m": null,
+  "annees": "2010–",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-450s",
+  "doute": "Ajout hors liste (fréquent en flotte). Année de début d'après boat-specs.com."
+ },
+ {
+  "cle": "lagoon-46",
+  "nom": "Lagoon 46",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 14.5,
+  "largeur_m": 7.96,
+  "tirant_m": 1.37,
+  "tirant_court_m": null,
+  "annees": "2019–",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-46",
+  "doute": "14,50 m = hors tout Lagoon ; coque 13,99 m. Tirant : 1,37 m (Lagoon) contre 1,30 m (boat-specs.com), écart 7 cm."
+ },
+ {
+  "cle": "lagoon-50",
+  "nom": "Lagoon 50",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 14.75,
+  "largeur_m": 8.1,
+  "tirant_m": 1.4,
+  "tirant_court_m": null,
+  "annees": "2017–",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-50",
+  "doute": null
+ },
+ {
+  "cle": "lagoon-51",
+  "nom": "Lagoon 51",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 15.6,
+  "largeur_m": 8.1,
+  "tirant_m": 1.4,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-51",
+  "doute": "Ajout hors liste. 15,60 m hors tout ; coque 15,35 m."
+ },
+ {
+  "cle": "lagoon-52-f",
+  "nom": "Lagoon 52 F",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [
+   "Lagoon 52F"
+  ],
+  "longueur_m": 15.84,
+  "largeur_m": 8.74,
+  "tirant_m": 1.55,
+  "tirant_court_m": null,
+  "annees": "2012–2018",
+  "source": "https://www.catamarans-lagoon.com/boats/lagoon-52-f",
+  "doute": "Années d'après boat-specs.com."
+ },
+ {
+  "cle": "bali-4-1",
+  "nom": "Bali 4.1",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 12.12,
+  "largeur_m": 6.72,
+  "tirant_m": 1.12,
+  "tirant_court_m": null,
+  "annees": "2018–",
+  "source": "https://catamaranguru.com/wp-content/uploads/2020/08/bali-4-2-specifications.pdf",
+  "doute": "Fiche Catana « Bali 4.1 Specifications A-2020 » (fichier nommé 4-2 par le concessionnaire). boat-specs.com donne 12,69 m de coque ; la brochure 2018 donne 12,35 m : longueurs discordantes. Année d'après boat-specs.com."
+ },
+ {
+  "cle": "bali-4-2",
+  "nom": "Bali 4.2",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 12.86,
+  "largeur_m": 7.07,
+  "tirant_m": 1.22,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.bali-catamarans.com/catamarans/bali-4-2",
+  "doute": "Coque 12,45 m."
+ },
+ {
+  "cle": "bali-4-3",
+  "nom": "Bali 4.3",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 13.2,
+  "largeur_m": 7.12,
+  "tirant_m": 1.2,
+  "tirant_court_m": null,
+  "annees": "2015–",
+  "source": "https://catamaranguru.com/wp-content/uploads/2015/06/Specifications_BALI_43.pdf",
+  "doute": "Bali 4.3 de première génération (fiche Catana 2015). Ne pas confondre avec le nouveau Bali 4.3 de 2027 (13,98 m, 7,42 m, 1,40 m, bali-catamarans.com). boat-specs.com : 12,70 m (= longueur flottaison)."
+ },
+ {
+  "cle": "bali-4-4",
+  "nom": "Bali 4.4",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 13.5,
+  "largeur_m": 7.4,
+  "tirant_m": 1.26,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.bali-catamarans.com/catamarans/bali-4-4",
+  "doute": "Coque 13,09 m."
+ },
+ {
+  "cle": "bali-4-5",
+  "nom": "Bali 4.5",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 13.6,
+  "largeur_m": 7.42,
+  "tirant_m": 1.22,
+  "tirant_court_m": null,
+  "annees": "2015–",
+  "source": "https://catamaranguru.com/yacht-sales/new-yachts/bali-catamarans/bali-45-specifications/",
+  "doute": "Ajout hors liste (Dream Yacht). Concessionnaire Bali ; boat-specs.com donne 13,00 m (coque). Année d'après boat-specs.com."
+ },
+ {
+  "cle": "bali-4-6",
+  "nom": "Bali 4.6",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 14.33,
+  "largeur_m": 7.66,
+  "tirant_m": 1.27,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.bali-catamarans.com/catamarans/bali-4-6",
+  "doute": "Coque 13,68 m."
+ },
+ {
+  "cle": "bali-4-8",
+  "nom": "Bali 4.8",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 14.28,
+  "largeur_m": 7.88,
+  "tirant_m": 1.35,
+  "tirant_court_m": null,
+  "annees": "2019–",
+  "source": "https://catamaranguru.com/wp-content/uploads/2015/06/bali-48-specifications-2019.pdf",
+  "doute": "14,28 m = coque ; 14,86 m avec bout-dehors optionnel (fiche Catana B1-2019). boat-specs.com : premier exemplaire 2020."
+ },
+ {
+  "cle": "bali-5-4",
+  "nom": "Bali 5.4",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 16.8,
+  "largeur_m": 8.74,
+  "tirant_m": 1.48,
+  "tirant_court_m": null,
+  "annees": "2018–",
+  "source": "https://catamaranguru.com/wp-content/uploads/2021/06/bali-54-2020-brochure.pdf",
+  "doute": "Brochure Bali 2020 : hors tout 16,80 m, coque 16,20 m. Année d'après boat-specs.com."
+ },
+ {
+  "cle": "bali-catspace",
+  "nom": "Bali Catspace",
+  "constructeur": "Bali",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 12.33,
+  "largeur_m": 6.55,
+  "tirant_m": 1.19,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.bali-catamarans.com/catamarans/bali-catspace",
+  "doute": "Coque 11,71 m."
+ },
+ {
+  "cle": "leopard-40",
+  "nom": "Leopard 40",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 4000",
+   "Sunsail 404"
+  ],
+  "longueur_m": 11.99,
+  "largeur_m": 6.72,
+  "tirant_m": 1.35,
+  "tirant_court_m": null,
+  "annees": "2014–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/robertson-and-caine/leopard-40",
+  "doute": "Plus de page Leopard. Tirant 1,35 m (boat-specs.com) contre 4'1\" = 1,25 m (boats.com, essai 2015) : écart 10 cm non résolu. Sunsail 404 : alias déduit (Robertson & Caine, 39'4\" x 22'1\" sur la page Sunsail)."
+ },
+ {
+  "cle": "leopard-42",
+  "nom": "Leopard 42",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 4200",
+   "Sunsail 424"
+  ],
+  "longueur_m": 12.67,
+  "largeur_m": 7.04,
+  "tirant_m": 1.43,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/compare-catamarans/leopard-42-vs-leopard-43",
+  "doute": "Largeur et tirant : comparatif Leopard. Longueur 41'7\" (12,67 m) lue sur moorings.com (Moorings 4200), qui donne aussi 4'7\" (1,40 m) de tirant. Sunsail 424 : Robertson & Caine, 41'7\" x 23'1\" (ne pas confondre avec Sunsail Lagoon 424)."
+ },
+ {
+  "cle": "leopard-43",
+  "nom": "Leopard 43",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 4300",
+   "Sunsail 434"
+  ],
+  "longueur_m": 12.98,
+  "largeur_m": 7.0,
+  "tirant_m": 1.57,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/catamarans/leopard-43",
+  "doute": "Ajout hors liste (successeur du 42, en flotte Moorings/Sunsail)."
+ },
+ {
+  "cle": "leopard-45",
+  "nom": "Leopard 45",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 4500",
+   "Moorings 4500L",
+   "Sunsail 454",
+   "Sunsail 454L"
+  ],
+  "longueur_m": 13.72,
+  "largeur_m": 7.36,
+  "tirant_m": 1.5,
+  "tirant_court_m": null,
+  "annees": "2017–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/robertson-and-caine/leopard-45",
+  "doute": "Plus de page Leopard. Moorings 4500 : 45'0\" x 24'2\" x 5'1\" (1,55 m), soit 5 cm de plus que boat-specs.com sur le tirant."
+ },
+ {
+  "cle": "leopard-46",
+  "nom": "Leopard 46",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 4600",
+   "Sunsail 464"
+  ],
+  "longueur_m": 13.9,
+  "largeur_m": 7.35,
+  "tirant_m": 1.65,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/catamarans/leopard-46",
+  "doute": "Ajout hors liste (2025, en flotte). 14,48 m (47'6\") avec plateforme arrière."
+ },
+ {
+  "cle": "leopard-50",
+  "nom": "Leopard 50",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 5000"
+  ],
+  "longueur_m": 15.39,
+  "largeur_m": 8.04,
+  "tirant_m": 1.61,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/compare-catamarans/leopard-50-vs-leopard-52",
+  "doute": "Largeur et tirant : comparatif Leopard. Longueur 50'6\" (15,39 m) lue sur moorings.com (Moorings 5000)."
+ },
+ {
+  "cle": "leopard-52",
+  "nom": "Leopard 52",
+  "constructeur": "Leopard",
+  "type": "cata",
+  "alias": [
+   "Moorings 5200"
+  ],
+  "longueur_m": 15.75,
+  "largeur_m": 8.16,
+  "tirant_m": 1.7,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/catamarans/leopard-52",
+  "doute": "Ajout hors liste. 15,80 m avec plateforme relevable."
+ },
+ {
+  "cle": "fountaine-pajot-lucia-40",
+  "nom": "Fountaine Pajot Lucia 40",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Lucia 40"
+  ],
+  "longueur_m": 11.73,
+  "largeur_m": 6.63,
+  "tirant_m": 1.2,
+  "tirant_court_m": null,
+  "annees": "2016–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/fountaine-pajot/lucia-40",
+  "doute": "Plus de page constructeur (remplacé par l'Isla 40) ; boat-specs.com."
+ },
+ {
+  "cle": "fountaine-pajot-isla-40",
+  "nom": "Fountaine Pajot Isla 40",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Isla 40"
+  ],
+  "longueur_m": 11.93,
+  "largeur_m": 6.63,
+  "tirant_m": 1.21,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.catamarans-fountaine-pajot.com/en/buying-an-isla-40-for-sale-complete-guide/",
+  "doute": "Longueur et largeur : article Fountaine Pajot. Tirant 1,21 m lu chez Catamaran Guru (concessionnaire FP). Page modèle redirigée vers le FP41."
+ },
+ {
+  "cle": "fountaine-pajot-astrea-42",
+  "nom": "Fountaine Pajot Astréa 42",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Astrea 42"
+  ],
+  "longueur_m": 12.58,
+  "largeur_m": 7.2,
+  "tirant_m": 1.25,
+  "tirant_court_m": null,
+  "annees": "2018–",
+  "source": "https://www.catamarans-fountaine-pajot.com/en/astrea-42-for-sale-nextsail-certified/",
+  "doute": "Longueur : article Fountaine Pajot. Largeur et tirant : boat-specs.com (fountaine-pajot/astrea-42), d'où vient aussi l'année."
+ },
+ {
+  "cle": "fountaine-pajot-elba-45",
+  "nom": "Fountaine Pajot Elba 45",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Elba 45"
+  ],
+  "longueur_m": 13.45,
+  "largeur_m": 7.55,
+  "tirant_m": 1.2,
+  "tirant_court_m": null,
+  "annees": "2020–",
+  "source": "https://www.catamarans-fountaine-pajot.com/en/elba-45-for-sale-your-guide-to-choosing-the-right-catamaran/",
+  "doute": null
+ },
+ {
+  "cle": "fountaine-pajot-saona-47",
+  "nom": "Fountaine Pajot Saona 47",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Saona 47"
+  ],
+  "longueur_m": 13.94,
+  "largeur_m": 7.7,
+  "tirant_m": 1.3,
+  "tirant_court_m": null,
+  "annees": "2017–2022",
+  "source": "https://www.boat-specs.com/sailing/sailboats/fountaine-pajot/saona-47",
+  "doute": "boat-specs.com. Fin 2022 déduite de l'article FP sur le Tanna 47 (successeur « 2021/2022 »)."
+ },
+ {
+  "cle": "fountaine-pajot-tanna-47",
+  "nom": "Fountaine Pajot Tanna 47",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Tanna 47"
+  ],
+  "longueur_m": 13.94,
+  "largeur_m": 7.7,
+  "tirant_m": 1.2,
+  "tirant_court_m": null,
+  "annees": "2022–",
+  "source": "https://www.catamarans-fountaine-pajot.com/en/tanna-47-for-sale-the-complete-picture-before-you-buy/",
+  "doute": "FP : « introduit en 2021/2022 »."
+ },
+ {
+  "cle": "nautitech-40-open",
+  "nom": "Nautitech 40 Open",
+  "constructeur": "Nautitech",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 11.98,
+  "largeur_m": 6.91,
+  "tirant_m": 1.35,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.katamarans.com/wp-content/uploads/2022/08/Nautitech_40_Open_Brochure.pdf",
+  "doute": "Brochure Nautitech (hébergée par un concessionnaire)."
+ },
+ {
+  "cle": "nautitech-46-open",
+  "nom": "Nautitech 46 Open",
+  "constructeur": "Nautitech",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 13.79,
+  "largeur_m": 7.54,
+  "tirant_m": 1.45,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.katamarans.com/wp-content/uploads/2022/02/Nautitech_46_Open_brochure.pdf",
+  "doute": "Brochure Nautitech (hébergée par un concessionnaire). Il existe un « New 46 Open » plus récent, aux dimensions différentes (multihulls-world, non vérifié)."
+ },
+ {
+  "cle": "excess-11",
+  "nom": "Excess 11",
+  "constructeur": "Excess",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 11.42,
+  "largeur_m": 6.59,
+  "tirant_m": 1.15,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.excess-catamarans.com/our-catamarans/excess-11",
+  "doute": "Coque 11,33 m."
+ },
+ {
+  "cle": "excess-12",
+  "nom": "Excess 12",
+  "constructeur": "Excess",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 11.8,
+  "largeur_m": 6.73,
+  "tirant_m": 1.35,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.excess-catamarans.com/our-catamarans/excess-12",
+  "doute": "Coque 11,74 m."
+ },
+ {
+  "cle": "excess-15",
+  "nom": "Excess 15",
+  "constructeur": "Excess",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 14.84,
+  "largeur_m": 8.03,
+  "tirant_m": 1.4,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.excess-catamarans.com/our-catamarans/excess-15",
+  "doute": "Coque 14,76 m."
+ },
+ {
+  "cle": "seawind-1260",
+  "nom": "Seawind 1260",
+  "constructeur": "Seawind",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 12.45,
+  "largeur_m": 6.8,
+  "tirant_m": 1.16,
+  "tirant_court_m": null,
+  "annees": "2018–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/seawind-catamarans/seawind-1260",
+  "doute": "Plus de page Seawind (404) ; boat-specs.com."
+ },
+ {
+  "cle": "beneteau-oceanis-38-1",
+  "nom": "Beneteau Oceanis 38.1",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 38.1"
+  ],
+  "longueur_m": 11.8,
+  "largeur_m": 3.99,
+  "tirant_m": 2.09,
+  "tirant_court_m": 1.64,
+  "annees": "2016–",
+  "source": "https://www.beneteau.com/oceanis-2005-2014/oceanis-381",
+  "doute": "11,80 m = hors tout Beneteau ; 11,50 m sans bout-dehors (brochure), 11,13 m de coque (boat-specs.com, d'où vient aussi l'année)."
+ },
+ {
+  "cle": "beneteau-oceanis-40-1",
+  "nom": "Beneteau Oceanis 40.1",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 40.1",
+   "Moorings 42.3"
+  ],
+  "longueur_m": 12.87,
+  "largeur_m": 4.18,
+  "tirant_m": 2.17,
+  "tirant_court_m": 1.68,
+  "annees": null,
+  "source": "https://www.beneteau.com/oceanis-2015-2022/oceanis-401",
+  "doute": "Beneteau ne donne que le tirant mini (1,68 m) et maxi (2,27 m, quille performance). La quille profonde standard à 2,17 m est lue chez Ancasta (concessionnaire Beneteau). Alias Moorings 42.3 déduit : Beneteau, 42'3\", largeur 4,18 m, tirant 5'6\"."
+ },
+ {
+  "cle": "beneteau-oceanis-41-1",
+  "nom": "Beneteau Oceanis 41.1",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 41.1",
+   "Sunsail 411"
+  ],
+  "longueur_m": 12.43,
+  "largeur_m": 4.2,
+  "tirant_m": 2.19,
+  "tirant_court_m": 1.68,
+  "annees": "2015–",
+  "source": "https://www.beneteau.com/oceanis-2015-2022/oceanis-411",
+  "doute": "Année d'après boat-specs.com. Sunsail 411 : alias déduit (Beneteau, 40'9\" x 13'9\")."
+ },
+ {
+  "cle": "beneteau-oceanis-45",
+  "nom": "Beneteau Oceanis 45",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 45"
+  ],
+  "longueur_m": 13.94,
+  "largeur_m": 4.5,
+  "tirant_m": 2.27,
+  "tirant_court_m": 1.75,
+  "annees": "2011–2018",
+  "source": "https://www.beneteau.com/oceanis-2005-2014/oceanis-45",
+  "doute": "Beneteau ne donne que le tirant mini (1,75 m). Quille profonde 2,27 m et années : boat-specs.com. Coque 13,50 m."
+ },
+ {
+  "cle": "beneteau-oceanis-46-1",
+  "nom": "Beneteau Oceanis 46.1",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 46.1",
+   "Sunsail 461",
+   "Sunsail 46",
+   "Moorings 46.3",
+   "Moorings 46.4"
+  ],
+  "longueur_m": 14.6,
+  "largeur_m": 4.5,
+  "tirant_m": 2.35,
+  "tirant_court_m": 1.75,
+  "annees": "2018–",
+  "source": "https://www.beneteau.com/oceanis-2015-2022/oceanis-461",
+  "doute": "Beneteau ne donne que le tirant mini (1,75 m) et maxi (2,65 m, quille performance). Quille profonde 2,35 m et année : boat-specs.com. Alias : la page Sunsail 461 cite l'Oceanis 46.1 ; Sunsail 46 et Moorings 46.3/46.4 sont déduits (Beneteau, 47'11\"). La page Moorings 46.4 indique 14'0\" de largeur, sans doute une coquille."
+ },
+ {
+  "cle": "beneteau-oceanis-48",
+  "nom": "Beneteau Oceanis 48",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 48"
+  ],
+  "longueur_m": 14.6,
+  "largeur_m": 4.74,
+  "tirant_m": 2.17,
+  "tirant_court_m": 1.83,
+  "annees": "2011–2018",
+  "source": "https://www.beneteau.com/oceanis-2005-2014/oceanis-48",
+  "doute": "Beneteau ne donne que le tirant mini (1,83 m). Quille profonde 2,17 m et années : boat-specs.com. Coque 14,27 m."
+ },
+ {
+  "cle": "beneteau-oceanis-51-1",
+  "nom": "Beneteau Oceanis 51.1",
+  "constructeur": "Beneteau",
+  "type": "mono",
+  "alias": [
+   "Oceanis 51.1",
+   "Moorings 52.4",
+   "Sunsail 524"
+  ],
+  "longueur_m": 15.94,
+  "largeur_m": 4.8,
+  "tirant_m": 2.36,
+  "tirant_court_m": 1.92,
+  "annees": "2017–",
+  "source": "https://www.beneteau.com/oceanis-2015-2022/oceanis-511",
+  "doute": "Beneteau ne donne que le tirant mini (1,92 m) et maxi (2,88 m, quille performance). Quille profonde 2,36 m et année : boat-specs.com. Alias déduits : Beneteau, 52'4\" x 15'9\", tirant 6'4\" chez Moorings."
+ },
+ {
+  "cle": "jeanneau-sun-odyssey-349",
+  "nom": "Jeanneau Sun Odyssey 349",
+  "constructeur": "Jeanneau",
+  "type": "mono",
+  "alias": [
+   "Sun Odyssey 349"
+  ],
+  "longueur_m": 10.34,
+  "largeur_m": 3.44,
+  "tirant_m": 1.98,
+  "tirant_court_m": 1.49,
+  "annees": "2013–",
+  "source": "https://www.jeanneau.com/boats/sailboat/2-sun-odyssey/37-sun-odyssey-349",
+  "doute": "Tirant court 1,49 m et année : boat-specs.com. Une version à quille relevable (2,54 m maximum) existe aussi."
+ },
+ {
+  "cle": "jeanneau-sun-odyssey-410",
+  "nom": "Jeanneau Sun Odyssey 410",
+  "constructeur": "Jeanneau",
+  "type": "mono",
+  "alias": [
+   "Sun Odyssey 410",
+   "Sunsail 41"
+  ],
+  "longueur_m": 12.35,
+  "largeur_m": 3.99,
+  "tirant_m": 2.14,
+  "tirant_court_m": 1.6,
+  "annees": "2019–",
+  "source": "https://www.jeanneau.com/boats/sailboat/2-sun-odyssey/629-sun-odyssey-410",
+  "doute": "Tirant court 1,60 m et année : boat-specs.com. Sunsail 41 : alias déduit (Jeanneau, 40'5\" x 13'1\")."
+ },
+ {
+  "cle": "jeanneau-sun-odyssey-440",
+  "nom": "Jeanneau Sun Odyssey 440",
+  "constructeur": "Jeanneau",
+  "type": "mono",
+  "alias": [
+   "Sun Odyssey 440"
+  ],
+  "longueur_m": 13.39,
+  "largeur_m": 4.29,
+  "tirant_m": 2.2,
+  "tirant_court_m": 1.6,
+  "annees": "2017–",
+  "source": "https://www.jeanneau.com/en-us/boats/sailboat/2-sun-odyssey/615-sun-odyssey-440",
+  "doute": "Hors tout 13,39 m (43'11\", bout-dehors compris) sur jeanneau.com/en-us, mais 13,00 m sur la page internationale (109-sun-odyssey-440) ; coque 12,64 m. Largeur, tirant court et année : boat-specs.com."
+ },
+ {
+  "cle": "jeanneau-sun-odyssey-449",
+  "nom": "Jeanneau Sun Odyssey 449",
+  "constructeur": "Jeanneau",
+  "type": "mono",
+  "alias": [
+   "Sun Odyssey 449"
+  ],
+  "longueur_m": 13.76,
+  "largeur_m": 4.24,
+  "tirant_m": 2.2,
+  "tirant_court_m": 1.6,
+  "annees": "2016–2019",
+  "source": "https://www.jeanneau.com/boats/sailboat/2-sun-odyssey/41-sun-odyssey-449",
+  "doute": "Jeanneau donne 1,60 m comme « standard keel draught ». La quille profonde à 2,20 m vient de boat-specs.com : à vérifier selon le bateau."
+ },
+ {
+  "cle": "jeanneau-sun-odyssey-490",
+  "nom": "Jeanneau Sun Odyssey 490",
+  "constructeur": "Jeanneau",
+  "type": "mono",
+  "alias": [
+   "Sun Odyssey 490"
+  ],
+  "longueur_m": 14.42,
+  "largeur_m": 4.49,
+  "tirant_m": 2.24,
+  "tirant_court_m": 1.65,
+  "annees": "2017–",
+  "source": "https://www.jeanneau.com/boats/sailboat/2-sun-odyssey/111-sun-odyssey-490",
+  "doute": "Largeur, tirant court et année : boat-specs.com. Coque 14,00 m."
+ },
+ {
+  "cle": "dufour-390",
+  "nom": "Dufour 390",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [
+   "Dufour 390 Grand Large"
+  ],
+  "longueur_m": 11.94,
+  "largeur_m": 3.99,
+  "tirant_m": 1.95,
+  "tirant_court_m": 1.75,
+  "annees": "2019–",
+  "source": "https://www.dufour-yachts.com/dufour-390-doccasion-le-guide-complet/",
+  "doute": "Dufour : « lancé en 2019 » ; boat-specs.com : 2018, coque 11,19 m. Ne pas confondre avec l'ancien Dufour 390 / 382 Grand Large."
+ },
+ {
+  "cle": "dufour-412",
+  "nom": "Dufour 412",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [
+   "Dufour 412 Grand Large"
+  ],
+  "longueur_m": 11.98,
+  "largeur_m": 4.2,
+  "tirant_m": 2.1,
+  "tirant_court_m": null,
+  "annees": "2016–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/dufour/dufour-412-grand-large",
+  "doute": "Plus de page Dufour ; boat-specs.com (longueur de coque). Tirant court non trouvé."
+ },
+ {
+  "cle": "dufour-430",
+  "nom": "Dufour 430",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [
+   "Dufour 430 Grand Large"
+  ],
+  "longueur_m": 13.24,
+  "largeur_m": 4.3,
+  "tirant_m": 2.1,
+  "tirant_court_m": 1.75,
+  "annees": "2019–",
+  "source": "https://www.dufour-yachts.com/dufour-430-doccasion-ce-quil-faut-savoir-avant-acheter/",
+  "doute": "Longueur de coque 12,50 m (boat-specs.com)."
+ },
+ {
+  "cle": "dufour-460",
+  "nom": "Dufour 460",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [
+   "Dufour 460 Grand Large"
+  ],
+  "longueur_m": 13.5,
+  "largeur_m": 4.5,
+  "tirant_m": 2.2,
+  "tirant_court_m": null,
+  "annees": "2016–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/dufour/dufour-460-grand-large",
+  "doute": "Plus de page Dufour ; boat-specs.com (longueur de coque). Tirant court non trouvé."
+ },
+ {
+  "cle": "dufour-470",
+  "nom": "Dufour 470",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 14.85,
+  "largeur_m": 4.74,
+  "tirant_m": 2.25,
+  "tirant_court_m": null,
+  "annees": "2020–",
+  "source": "https://boattest.com/boat/dufour-yachts/470-2021",
+  "doute": "L'article de lancement (yachtsandyachting.com, sept. 2020) donne 2,5 m de tirant contre 2,25 m (BoatTest). Tirant court seulement approximatif (~1,75 m), donc laissé vide."
+ },
+ {
+  "cle": "dufour-41",
+  "nom": "Dufour 41",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [
+   "Moorings 41.3"
+  ],
+  "longueur_m": 12.75,
+  "largeur_m": 4.3,
+  "tirant_m": 2.1,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.dufour-yachts.com/en/sailboats/dufour-41/",
+  "doute": "Ajout hors liste (flotte Moorings). Coque 11,99 m. Moorings 41.3 : alias déduit (Dufour, 41'9\" x 14'1\")."
+ },
+ {
+  "cle": "dufour-44",
+  "nom": "Dufour 44",
+  "constructeur": "Dufour",
+  "type": "mono",
+  "alias": [
+   "Moorings 44.3"
+  ],
+  "longueur_m": 13.9,
+  "largeur_m": 4.45,
+  "tirant_m": 2.2,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.dufour-yachts.com/en/sailboats/dufour-44/",
+  "doute": "Ajout hors liste (flotte Moorings). Coque 13,10 m. Moorings 44.3 : alias déduit (Dufour, 45'7\" x 14'7\")."
+ },
+ {
+  "cle": "bavaria-cruiser-41",
+  "nom": "Bavaria Cruiser 41",
+  "constructeur": "Bavaria",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 11.99,
+  "largeur_m": 3.96,
+  "tirant_m": 2.05,
+  "tirant_court_m": 1.65,
+  "annees": "2011–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/bavaria-yachts/bavaria-cruiser-41-standard",
+  "doute": "Plus de page Bavaria. 11,99 m = coque (boat-specs.com) ; la longueur hors tout de 12,35 m vient d'annonces et n'a pas été vérifiée."
+ },
+ {
+  "cle": "bavaria-cruiser-46",
+  "nom": "Bavaria Cruiser 46",
+  "constructeur": "Bavaria",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 13.9,
+  "largeur_m": 4.35,
+  "tirant_m": 2.18,
+  "tirant_court_m": 1.82,
+  "annees": "2014–",
+  "source": "https://www.bavariayachts.com/sailing-yachts/cruiser-46/data-and-options/",
+  "doute": "Bavaria : 2,18 m / 1,82 m ; boat-specs.com : 2,10 m / 1,73 m (8 à 9 cm d'écart, probablement deux millésimes). 14,52 m avec bout-dehors."
+ },
+ {
+  "cle": "bavaria-c42",
+  "nom": "Bavaria C42",
+  "constructeur": "Bavaria",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 12.4,
+  "largeur_m": 4.3,
+  "tirant_m": 2.1,
+  "tirant_court_m": 1.7,
+  "annees": null,
+  "source": "https://www.bavariayachts.com/sailing-yachts/c42/data-and-options/",
+  "doute": "12,90 m avec bout-dehors."
+ },
+ {
+  "cle": "bavaria-c45",
+  "nom": "Bavaria C45",
+  "constructeur": "Bavaria",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 13.6,
+  "largeur_m": 4.49,
+  "tirant_m": 2.2,
+  "tirant_court_m": 1.75,
+  "annees": "2018–",
+  "source": "https://www.boat-specs.com/sailing/sailboats/bavaria-yachts/bavaria-c45-standard",
+  "doute": "Plus de page Bavaria (redirigée vers le C46). 13,60 m = coque (boat-specs.com)."
+ },
+ {
+  "cle": "bavaria-c50",
+  "nom": "Bavaria C50",
+  "constructeur": "Bavaria",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 15.43,
+  "largeur_m": 5.0,
+  "tirant_m": 2.3,
+  "tirant_court_m": 1.85,
+  "annees": "2018–",
+  "source": "https://www.bavariayachts.com/sailing-yachts/c50/data-and-options/",
+  "doute": "15,98 m avec bout-dehors. Année d'après boat-specs.com."
+ },
+ {
+  "cle": "hanse-418",
+  "nom": "Hanse 418",
+  "constructeur": "Hanse",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 12.4,
+  "largeur_m": 4.17,
+  "tirant_m": null,
+  "tirant_court_m": null,
+  "annees": "2017–2026",
+  "source": "https://www.devalk.nl/en/yachtbrokerage/808225/HANSE-418.html",
+  "doute": "Années : page historique Hanse (hanseyachts.com/gb/historical-models/hanse-418). Longueur et largeur : annonce De Valk. Tirant non vérifié (fiche Hanse 2020 en 404, boat-specs.com en erreur 500) : les annonces donnent 1,74 m (quille courte ?) et 2,10 m."
+ },
+ {
+  "cle": "hanse-458",
+  "nom": "Hanse 458",
+  "constructeur": "Hanse",
+  "type": "mono",
+  "alias": [],
+  "longueur_m": 13.55,
+  "largeur_m": 4.38,
+  "tirant_m": 2.23,
+  "tirant_court_m": 1.82,
+  "annees": "2018–2026",
+  "source": "https://www.boat-specs.com/sailing/sailboats/hanse/hanse-458-medium-draft",
+  "doute": "Années : page historique Hanse. 13,55 m = coque (boat-specs.com)."
+ },
+ {
+  "cle": "leopard-40-powercat",
+  "nom": "Leopard 40 Powercat",
+  "constructeur": "Leopard",
+  "type": "moteur_semi",
+  "alias": [
+   "Moorings 403PC",
+   "Leopard 40 PC"
+  ],
+  "longueur_m": 12.19,
+  "largeur_m": 6.61,
+  "tirant_m": 1.1,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/catamarans/leopard-40-powercat",
+  "doute": "Ajout hors liste. Croisière 15 nœuds, maximum 23 (Leopard)."
+ },
+ {
+  "cle": "leopard-46-powercat",
+  "nom": "Leopard 46 Powercat",
+  "constructeur": "Leopard",
+  "type": "moteur_semi",
+  "alias": [
+   "Moorings 464PC",
+   "Leopard 46 PC"
+  ],
+  "longueur_m": 14.13,
+  "largeur_m": 7.34,
+  "tirant_m": 0.94,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/catamarans/leopard-46-powercat",
+  "doute": "Croisière 16 nœuds, maximum 23,5 (Leopard)."
+ },
+ {
+  "cle": "leopard-53-powercat",
+  "nom": "Leopard 53 Powercat",
+  "constructeur": "Leopard",
+  "type": "moteur_semi",
+  "alias": [
+   "Moorings 534PC",
+   "Leopard 53 PC"
+  ],
+  "longueur_m": 15.4,
+  "largeur_m": 7.67,
+  "tirant_m": 1.0,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://www.leopardcatamarans.com/catamarans/leopard-53-powercat",
+  "doute": "Croisière 17 nœuds, maximum 24 (Leopard). moorings.com donne 53'1\" hors tout (contre 50'6\" chez Leopard), sans doute plateforme comprise."
+ },
+ {
+  "cle": "fountaine-pajot-my-40",
+  "nom": "Fountaine Pajot MY 40",
+  "constructeur": "Fountaine Pajot",
+  "type": "moteur_semi",
+  "alias": [
+   "MY40",
+   "FP MY 40"
+  ],
+  "longueur_m": 12.2,
+  "largeur_m": 6.0,
+  "tirant_m": 1.1,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://catamaranguru.com/yacht-sales/new-yachts/fountaine-pajot-catamarans/fp-my-40/",
+  "doute": "Plus de page Fountaine Pajot ; concessionnaire FP. Type déduit de la vitesse maximale d'environ 24 nœuds (essais presse) ; vitesse de croisière constructeur non trouvée."
+ },
+ {
+  "cle": "fountaine-pajot-my-44",
+  "nom": "Fountaine Pajot MY 44",
+  "constructeur": "Fountaine Pajot",
+  "type": "moteur_semi",
+  "alias": [
+   "MY44",
+   "FP MY 44"
+  ],
+  "longueur_m": 13.4,
+  "largeur_m": 6.61,
+  "tirant_m": 1.3,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://catamaranguru.com/yacht-sales/new-yachts/fountaine-pajot-catamarans/fp-my-44/",
+  "doute": "Plus de page Fountaine Pajot ; concessionnaire FP. Type déduit de la vitesse maximale (plus de 24 nœuds selon boats.com) ; vitesse de croisière constructeur non trouvée."
+ },
+ {
+  "cle": "aquila-44",
+  "nom": "Aquila 44",
+  "constructeur": "Aquila",
+  "type": "moteur_semi",
+  "alias": [
+   "Aquila 44 Yacht"
+  ],
+  "longueur_m": 13.44,
+  "largeur_m": 6.56,
+  "tirant_m": 1.16,
+  "tirant_court_m": null,
+  "annees": null,
+  "source": "https://mdlmarinas.co.uk/south-coast-virtual-boat-show/exhibitors/aquila-44",
+  "doute": "Plus de page Aquila. Tirant 1,16 m avec skegs sacrificiels, 1,00 m sans. Vitesse maximale : 17 ou 22 nœuds selon les annonces, croisière non trouvée, d'où un type à confirmer."
+ },
+ {
+  "cle": "excess-14",
+  "nom": "Excess 14",
+  "constructeur": "Excess",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": 13.97,
+  "largeur_m": 7.87,
+  "tirant_m": 1.48,
+  "tirant_court_m": null,
+  "annees": "2023–",
+  "source": "https://multihulls-world.com/technical-specifications/excess/excess-14",
+  "doute": "Longueur hors-tout selon options, 13,97 à 15,99 m ; coque 13,34 m. Tirant 1,47 m chez boat24 et Sail-World."
+ },
+ {
+  "cle": "fountaine-pajot-saba-50",
+  "nom": "Fountaine Pajot Saba 50",
+  "constructeur": "Fountaine Pajot",
+  "type": "cata",
+  "alias": [
+   "Saba 50"
+  ],
+  "longueur_m": 14.98,
+  "largeur_m": 7.99,
+  "tirant_m": 1.25,
+  "tirant_court_m": null,
+  "annees": "2014–2020",
+  "source": "https://www.boat-specs.com/sailing/sailboats/fountaine-pajot/saba-50",
+  "doute": "Tirant 1,15 m sur la fiche de lancement de 2013 ; largeur 7,98 m sur une autre fiche. Remplacé par le FP 51 en 2021."
+ },
+ {
+  "cle": "jeanneau-sun-odyssey-409",
+  "nom": "Jeanneau Sun Odyssey 409",
+  "constructeur": "Jeanneau",
+  "type": "mono",
+  "alias": [
+   "Sun Odyssey 409"
+  ],
+  "longueur_m": null,
+  "largeur_m": null,
+  "tirant_m": null,
+  "tirant_court_m": null,
+  "annees": null,
+  "a_verifier": true,
+  "source": "https://www.starvoyage.com/location-bateau-martinique.html",
+  "doute": "Ajouté automatiquement le 26/11/2026 depuis starvoyage.com : modèle reconnu par son chantier ; chiffres du site du loueur ou absents, à vérifier chez le chantier."
+ },
+ {
+  "cle": "lagoon-450",
+  "nom": "Lagoon 450",
+  "constructeur": "Lagoon",
+  "type": "cata",
+  "alias": [],
+  "longueur_m": null,
+  "largeur_m": null,
+  "tirant_m": null,
+  "tirant_court_m": null,
+  "annees": null,
+  "a_verifier": true,
+  "source": "https://www.starvoyage.com/prix-location-catamaran-martinique/excess11-14jours-novembre2026",
+  "doute": "Ajouté automatiquement le 26/11/2026 depuis starvoyage.com : modèle reconnu par son chantier ; chiffres du site du loueur ou absents, à vérifier chez le chantier."
+ }
+]

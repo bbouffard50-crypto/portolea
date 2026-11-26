@@ -67,3 +67,16 @@ Pas de réponse ni de commentaire du client pour l'instant.
 2. Logo (PNG/WebP, pas de SVG), deux couleurs contrôlées en contraste, bloc contact : validé.
 3. Marque autorisée seulement après vérification d'un e-mail professionnel au domaine du site web (ci-dessus).
 4. Lecture, téléchargement et partage en PDF sans compte ; incitation claire à créer un compte.
+
+## Flotte (D055)
+- **Analyse du site** : case « Rechercher ma flotte sur mon site web » (active par défaut, le propriétaire la coupe). Lancée à
+  l'enregistrement du site web, relançable depuis « Ma flotte » et depuis le générateur (« Mes bateaux n'y sont pas ? »), 3 fois par jour au plus.
+- **Exécution** : `etl/flotte_entreprise.py` lit la file `flotte_analyses` (clé de service). `/api/flotte-analyse` met la demande en file et,
+  si `GITHUB_JETON` et `GITHUB_DEPOT` sont réglés sur Cloudflare, lance aussitôt le workflow `flotte.yml` ; sinon la file est traitée chaque
+  nuit par ce workflow, ou à la main (`python3 etl/flotte_entreprise.py`).
+- **Repris** : modèle (reconnu dans le catalogue), année, fiche détaillée si la page du bateau la donne. Jamais de photo, de nom de bateau ni de texte.
+- **Modèles hors catalogue** (fondateur, 26/11) : un chantier connu suivi d'un numéro plausible (« Lagoon 55 », « Tanna 47 »)
+  est ajouté seul à `site/contenu/modeles-bateaux.json`, marqué `a_verifier`, avec les chiffres de sa page s'il en a une ; le workflow
+  commite ce fichier. Les entrées existantes ne sont jamais réécrites.
+- **Validation** : un bateau trouvé est « proposé » ; seul un bateau validé par le pro sert dans le générateur et le dossier envoyé.
+- **Dossier envoyé** : la page partagée et son PDF montrent la fiche du bateau choisi, puis le programme.

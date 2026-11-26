@@ -35,6 +35,9 @@ def contenu(config):
         '<div class="p-tete"><p class="p-surtitre">Itinéraire de croisière</p><h1 class="t-h1" data-titre></h1>',
         '<p class="t-lead" data-resume></p></div>',
         '<blockquote class="p-message" data-message hidden><p data-message-texte></p><footer class="t-petit" data-message-auteur></footer></blockquote>',
+        '<section class="p-bateau" data-bateau hidden><h2 class="t-h2">Votre bateau</h2><p class="p-bateau__modele" data-bateau-modele></p>'
+        '<dl class="p-bateau__fiche" data-bateau-fiche></dl><p class="t-petit p-bateau__note">Caractéristiques du modèle, indiquées par '
+        'le loueur ou le chantier : à confirmer avec le loueur avant le départ.</p></section>',
         '<div class="k-actions p-actions">',
         f'<button class="n-btn n-btn--primaire" type="button" data-imprimer>{icones.svg("download")}Télécharger en PDF</button>',
         f'<button class="n-btn n-btn--secondaire" type="button" data-gpx>{icones.svg("map-pin")}Étapes en GPX</button>',
