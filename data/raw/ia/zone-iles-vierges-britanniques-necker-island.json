@@ -1,0 +1,68 @@
+{
+ "empreinte": "c5e13594375b548e4f3b8533c004f13ecafb7271",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Necker Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Necker Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Virgin Gorda : North Sound, Leverick Bay, Bitter End / Saba Rock ; Eustatia, Prickly Pear, Mosquito, Necker et Oil Nut Bay — Amarrage, fond et prix : Bassin abrité des alizés dans plusieurs secteurs mais accès entre récifs. Bouées ou quais à Leverick/Bitter End/Saba Rock selon opérateur, marina sur accord à Oil Nut Bay. Necker/Mosquito et autres approches privées ou sensibles : pas de débarquement libre. Entrée principale par le chenal balisé au nord-ouest, tirant d’eau profond. Fonds 4 à 12 m sur sable et vase de très bonne tenue ; protection totale contre la houle océanique, plan d’eau plat même par alizés soutenus. Zones d’ancre autour de Prickly Pear et Biras Creek.",
+   "Virgin Gorda : North Sound, Leverick Bay, Bitter End / Saba Rock ; Eustatia, Prickly Pear, Mosquito, Necker et Oil Nut Bay — Services et visite : Réserver eau/essence/gazole avant de quitter le ponton, petit avitaillement et restauration dans le Sound. Pas de portique présumé sur chacun des îlots. Leverick Bay Marina : carburant, eau douce, supérettes ; pontons à annexes et restaurants à Bitter End et Saba Rock."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Necker Island",
+  "description": [
+   "Necker Island est une île privée d'environ 30 hectares, à six kilomètres au nord de Virgin Gorda, dans l'est des Îles Vierges britanniques. Voisine de Mosquito Island, qui appartient au même propriétaire, elle présente un relief bas, bordé de plages de sable clair, de palmiers et de récifs. Le fondateur du groupe Virgin en est le propriétaire, et y reçoit des hôtes dans une grande maison et des bâtiments reconstruits après 2017. Le visiteur de passage l'aperçoit surtout depuis le plan d'eau.",
+   "Necker n'est retenue que comme point d'intérêt, et l'on n'y mouille pas. Ses approches sont privées et sensibles, et le débarquement n'y est pas libre. Les voiliers gagnent le secteur par le North Sound, en empruntant le chenal balisé du nord-ouest, avec un tirant d'eau profond. Les fonds annoncés, de 4 à 12 mètres, sont de sable et de vase, réputés tenir l'ancre. Prickly Pear et Biras Creek offrent des zones de mouillage bien à l'abri de la houle de l'océan, même quand les alizés soufflent fort."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "L'entrée officielle se fait à Road Town, à Tortola, port d'entrée principal. Spanish Town, à Virgin Gorda, est parfois cité, mais son statut varie selon les sources : à confirmer. Passeport et papiers du bateau exigés, formalités dès l'arrivée."
+   ],
+   [
+    "Mouillage",
+    "Ne pas compter mouiller ni débarquer à proximité immédiate de l'île, dont les approches sont privées. Pour un arrêt dans le secteur, préférer les zones de Prickly Pear ou le North Sound, selon le tirant d'eau et la météo."
+   ],
+   [
+    "Ravitaillement à Virgin Gorda",
+    "Faire le plein de gazole, d'essence et d'eau avant de quitter le ponton, les achats sur place restant limités. La marina de Leverick Bay vend du carburant et propose une supérette ; Bitter End et Saba Rock ont pontons et restaurants."
+   ]
+  ],
+  "histoire": [
+   [
+    "1965",
+    "Des journalistes britanniques passent quinze jours sur l'île."
+   ],
+   [
+    "1979",
+    "Le fondateur du groupe Virgin achète l'île."
+   ],
+   [
+    "22 août 2011",
+    "Un incendie détruit la grande maison, probablement allumé par la foudre pendant une tempête tropicale."
+   ],
+   [
+    "6 septembre 2017",
+    "L'ouragan Irma, de catégorie 5, touche l'île et détruit la plus grande partie des constructions."
+   ],
+   [
+    "Avril 2018",
+    "La plupart des structures endommagées ont été reconstruites."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Necker_Island_(British_Virgin_Islands)"
+  ],
+  "remarque": "À vérifier avant publication : (1) Wikipédia indique que les plages jusqu'à la laisse de haute mer relèvent de la Couronne et sont ouvertes au public, ce qui va à l'encontre de l'absence de débarquement libre retenue ici ; à trancher auprès des autorités. (2) Le statut des ports d'entrée de Virgin Gorda est contradictoire selon les sources ; confirmer auprès des douanes. (3) La page officielle de tourisme (bvitourism.com) n'a pu être lue (erreur 403). (4) Ni tarifs de location ni capacité de l'île n'ont été confirmés. (5) La date d'achat de 1979 est déduite par la source, non écrite.",
+  "_tours": 7,
+  "_cout_usd": 0.048538689999999995
+ }
+}

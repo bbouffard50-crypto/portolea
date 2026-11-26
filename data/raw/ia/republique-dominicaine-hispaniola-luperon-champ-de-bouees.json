@@ -1,6 +1,6 @@
 {
- "empreinte": "1c16634a1c8be773ed11106482fd4244dae34d64",
- "date": "2026-11-24",
+ "empreinte": "207ce3e079857b9a002911a9de8b04ed5ba55e4c",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,22 @@
    "approche": "Délicate, de jour seulement (Approche)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_taxi": "Sur place (Taxi ou bus)",
-   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "bouees": "Bouées louées auprès de 2 opérateurs locaux du port  ;  éviter les bouées non contrôlées (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "saison": "Saison cyclonique juin à novembre (pic août–octobre)  ;  suivre les alertes météo (Saison défavorable)",
+   "abri_cyclonique": "Trou à cyclone reconnu (Abri cyclonique)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Refuge faunique de la baie (co-gestion)  ;  zone de non-travaux déclarée (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "prix_detail": "Tarif privé non publié, à confirmer avec l'opérateur de bouées (Détail du prix)",
+   "surete_note": "Vols à terre et bateaux amarrés dépouillés en journée signalés (Sûreté : précision)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "svc_eau_bidons": "Sur place (Eau en bidons)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Luperón",
@@ -26,12 +41,6 @@
    "Services, déplacements et visite : Petit commerce et restaurants à terre, eau et carburant par arrangement, vérifier ponton d’annexe et bidons ; location/taxi local, pas de portique garanti. L’état du ponton rapporté en 2015–2019 n’est pas traité comme actuel. Quelques services nautiques et petites épiceries."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -53,15 +62,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -91,57 +91,6 @@
      "SO": "SO",
      "O": "O",
      "NO": "NO"
-    }
-   },
-   {
-    "champ": "vent_irregulier",
-    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -192,18 +141,6 @@
     }
    },
    {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -214,17 +151,6 @@
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
    },
    {
     "champ": "calme",
@@ -322,8 +248,6 @@
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
-    "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -346,7 +270,6 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -354,156 +277,56 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Bouées louées auprès de 2 opérateurs locaux du port ; éviter les bouées non contrôlées",
+    "champ": "capacite",
+    "valeur": "grande",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
-    "justification": "Les plaisanciers au long cours louent leurs bouées à deux opérateurs du port qui les entretiennent ; bouées douteuses déconseillées."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Côte nord d'Hispaniola en mer des Antilles : marnage faible, courants généralement négligeables au mouillage."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE;E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Alizés d'est sur la côte nord : houle surtout de NE à E. Déduction non vérifiée pour ce mouillage précis."
-   },
-   {
-    "champ": "vent_irregulier",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
-    "justification": "Rapports de croisière : par vent fort, des bateaux chassent ou se libèrent de leur mouillage ; rafales à anticiper."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin à novembre (pic août–octobre) ; suivre les alertes météo",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique standard des Grandes Antilles, du 1er juin au 30 novembre."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
-    "justification": "Décrit comme un trou à cyclone reconnu dans les rapports de croisière ; prudence tout de même par vent fort."
-   },
-   {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/luperon/25186",
-    "justification": "Mouillage présenté comme autorisé, avec bouées disponibles ; à confirmer car la baie est un refuge faunique."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Refuge faunique de la baie (co-gestion) ; zone de non-travaux déclarée, selon Noonsite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/news/dominican-republic-no-work-area-declared-for-luperon-bay-wildlife-refuge/",
-    "justification": "Noonsite signale une zone de non-travaux déclarée pour le refuge faunique de la baie de Luperón."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Luperón est une localité de formalités d'entrée en RD (capitainerie et douane). Non vérifié sur une page officielle."
+    "url": "https://portbooker.com/en/marinas/luperon-marina-yacht-club/san-felipe-de-puerto-plata/puerto-plata-province/dominican-republic",
+    "justification": "Grande baie mangrove fermée ; la marina voisine annonce 70 bouées, ce qui dépasse une dizaine de bateaux."
    },
    {
     "champ": "clearance_detail",
-    "valeur": "Luperón (capitainerie, douane) ; Puerto Plata en repli",
-    "confiance": "faible",
+    "valeur": "Luperón même : formalités d'entrée (clearance) possibles sur place, bureaux des autorités au port",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Puerto Plata, port d'entrée officiel voisin, sert de repli si les formalités ne sont pas faites à Luperón."
+    "url": "",
+    "justification": "Luperón est un port d'entrée où les autorités viennent contrôler les bateaux ; clearance signalée sur place."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "3",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le guide cite une bouée à 90 EUR/mois, soit environ 3 EUR par nuit. Tarif privé non publié, dérivé."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Devise utilisée par le guide pour le tarif de bouée relevé ; les opérateurs locaux peuvent aussi compter en DOP."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Tarif privé non publié, à confirmer avec l'opérateur de bouées",
+    "champ": "calme_note",
+    "valeur": "Bassin abrité de la houle, mais vent fort et rafales peuvent faire chasser les bateaux ; vase peu tenante",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/dominican-republic/luperon/view/docking",
-    "justification": "Pas de tarif officiel publié ; la location passe par des opérateurs privés du port."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/updates-on-cruising-the-dr/",
-    "justification": "Rapports de plaisanciers : vols à terre et vandalisme de bateaux amarrés signalés ; sécurité globale jugée correcte."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Vols à terre et bateaux amarrés dépouillés en journée signalés",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/updates-on-cruising-the-dr/",
-    "justification": "Rapports de plaisanciers sur des vols et des bateaux amarrés pillés en plein jour à Luperón."
+    "url": "https://v2.noonsite.com/?p=73314372",
+    "justification": "Noonsite : les bateaux peuvent chasser ou casser leur amarre par vent fort ; chenal non dragué, vase, mauvaise tenue."
    },
    {
     "champ": "affluence_periode",
-    "valeur": "Saison cyclonique : bateaux qui viennent s'abriter dans la baie",
+    "valeur": "Pleine en saison cyclonique (juin à novembre), nombreux bateaux venant s'y réfugier",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.diariolibre.com/actualidad/medioambiente/la-bahia-de-luperon-un-refugio-para-el-turismo-nautico-de-vela-en-la-region-BF14333763",
+    "justification": "Article Diario Libre (extrait de recherche) : la baie est un refuge pour la plaisance à voile ; nombreux bateaux pendant la saison cyclonique."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
     "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Baie recherchée comme abri en saison cyclonique ; affluence probable alors, mais non chiffrée dans les sources."
+    "source": "web",
+    "url": "https://www.diariolibre.com/actualidad/medioambiente/la-bahia-de-luperon-un-refugio-para-el-turismo-nautico-de-vela-en-la-region-BF14333763",
+    "justification": "Refuge cyclonique connu, fréquenté en saison ; fréquentation plus faible hors saison, non chiffrée dans les sources."
    },
    {
-    "champ": "svc_gazole",
-    "valeur": "sur_place",
+    "champ": "svc_ferry",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Le guide indique du carburant possible par arrangement avec les locaux ; disponibilité à vérifier."
-   },
-   {
-    "champ": "svc_eau_bidons",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique de l'eau possible par arrangement ; prévoir ses bidons et vérifier le ponton d'annexe."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "sur_place",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le guide mentionne une location ou des taxis locaux ; pas de loueur confirmé sur place."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "L'aéroport le plus proche est celui de Puerto Plata, à plusieurs dizaines de kilomètres de la baie."
+    "url": "",
+    "justification": "Aucune liaison par bac ou ferry connue au départ de Luperón."
    }
   ],
-  "remarque": "Pages Noonsite et Navily renvoyant 403 à la lecture : les affirmations tirées de Noonsite et Navily viennent des extraits de recherche, non des pages lues. Wikipédia lue : désambiguïsation, sans information nautique. Non proposés faute de source : capacite, tirant_max, longueur_max, abri_de, trajet_annexe, debarque_mouille, calme, eau, nuisances, plage, fonds_marins, paysage, et la plupart des services. Les valeurs issues du guide (90 EUR/mois, carburant et eau « par arrangement ») sont dérivées du texte fourni, pas d'une source externe.",
-  "_tours": 10,
-  "_cout_usd": 0.03431483
+  "remarque": "Recherches : 5 requêtes (français, anglais, espagnol) et 2 pages tentées ; Navily et Noonsite (pages détaillées) renvoient 403, donc non lues. Non renseignés faute de source fiable : tirant_max, longueur_max, abri_de, houle_de, trajet_annexe, debarque_mouille, prix_montant (les prix trouvés sont mensuels et anciens, 2008–2017, ou ceux d'une marina ; pas de tarif par nuit), nuisances, eau (un blog signale des déversements de carburant chroniques, non retenu faute de recoupement), et les services. Le chiffre de 70 bouées vient de la fiche d'une marina (Luperón Marina Yacht Club), pas du champ de bouées de la baie : à vérifier. Le 'connu' et le 'guide' n'ont pas été contredits. Le guide mentionne 'pas de portique garanti' ; aucune source trouvée pour un portique.",
+  "_tours": 9,
+  "_cout_usd": 0.06672842000000001
  }
 }

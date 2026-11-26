@@ -1,0 +1,526 @@
+{
+ "empreinte": "22a5be6c85a259da31ca384933c882880a1d6b85",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Scotland Bay",
+  "zone": "Trinité-et-Tobago · Trinidad",
+  "position_wgs84": "10.6989, -61.6671",
+  "connu": {
+   "fond": "sable ; vase (Nature du fond)",
+   "activites": "culture et patrimoine (Activités)",
+   "maree": "Oui, à prendre en compte (Marée ou courant)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))"
+  },
+  "guide": [
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande",
+   "Amarrage, fond et prix : Anses profondes, sable/vase selon fond, courants de marée et chenaux des Bocas. Aucun poste de nuit garanti ni bouée de chantier ; vérifier l’avis de sûreté, la circulation et les zones autorisées.",
+   "Services, chantier et visite : Pas de plein ni de levage aux îlots ; visite de grottes ou de vestiges uniquement là où un débarquement est permis."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre; bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Yachtway décrit un mouillage sur ancre dans la baie et signale des bouées de mouillage."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Bouées de mouillage signalées ; nombre et gestionnaire inconnus",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Présence de bouées signalée sans précision de nombre, de gestionnaire ni de réservation."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie encaissée avec plusieurs mouillages, très fréquentée le week-end ; taille estimée, non chiffrée."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "4–15",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Yachtway indique des fonds de 4 à 15 m dans la baie."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Yachtway indique qu'aucun permis n'est requis pour mouiller dans la baie."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Aucun permis requis ; mouillages possibles à Western Main Road, Williams Bay et Scotland Bay",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Yachtway cite plusieurs mouillages dans la même baie, sans permis ; statut à reconfirmer localement."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Aucun permis requis selon Yachtway, donc mouillage probablement gratuit ; tarif non vérifié."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=73314250",
+    "justification": "Depuis 2021, la plupart des incidents signalés à Trinidad concernent le vol de dinghys et de moteurs hors-bord."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols d'annexe et moteurs ; août 2023, un faux vendeur de poisson agressé à bord et volé",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=73314250",
+    "justification": "Août 2023 : CSSN a reçu trois signalements d'un pêcheur approchant des voiliers à Scotland Bay pour vendre du poisson."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/trinidad",
+    "justification": "Les guides décrivent la semaine comme calme ; le calme se dégrade surtout le week-end."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Calme en semaine ; week-ends animés par plaisanciers locaux et bateaux festifs",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/trinidad",
+    "justification": "No Foreign Land signale un mouillage calme en semaine et encombré par des bateaux festifs le week-end."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/trinidad",
+    "justification": "Mouillage populaire, surtout le week-end ; moins fréquenté en semaine selon les guides."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends : plaisanciers locaux et bateaux festifs ; semaine plus calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/trinidad",
+    "justification": "Encombrement signalé par les guides les week-ends, en raison des plaisanciers locaux et des bateaux festifs."
+   },
+   {
+    "champ": "eau",
+    "valeur": "trouble",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Yachtway signale une eau chargée en sédiments, peu adaptée à la baignade."
+   },
+   {
+    "champ": "plage",
+    "valeur": "sans_objet",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Baie aux flancs escarpés, sans rien à terre et peu adaptée à la baignade selon Yachtway."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/chaguaramas-scotland-bay/",
+    "justification": "Baie encaissée entourée de collines boisées, dans le parc national de Chaguaramas."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/trinidad",
+    "justification": "Baie bien protégée par les collines boisées, décrite comme un mouillage abrité."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Courants de marée forts dans le chenal des Bocas ; approche plausiblement délicate, à confirmer."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes et 1 page lue (yachtway) ; les pages noonsite (sécurité) et sailblogs ont renvoyé 403, donc les infos sûreté et calme viennent des extraits de recherche. Non renseignés faute de source : abri_de, houle_de, saison, abri_cyclonique, tirant_max, longueur_max, trajet_annexe, debarque_mouille, clearance, services (svc_*), nuisances, fonds_marins. Le décret/avis de 2011 (Legal Notice 186) limite la navigation dans une zone de 3 milles autour de Monos/Huevos/Chacachacare, sans détails lus : statut à confirmer. Une alerte d'état d'urgence (déc. 2024) est ancienne et doit être vérifiée. Position donnée par le dossier : 10,6989 / -61,6671, non recoupée. Le guide dit « pas de plein ni de levage aux îlots » : Scotland Bay est sur la côte de Trinidad, pas sur un îlot, donc les services n'ont pas été renseignés.",
+  "_tours": 8,
+  "_cout_usd": 0.043482179999999995
+ }
+}

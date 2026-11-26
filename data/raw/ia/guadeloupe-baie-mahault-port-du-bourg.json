@@ -1,6 +1,6 @@
 {
- "empreinte": "669347b15ed0646369d4aae564b09de6c7e58eef",
- "date": "2026-11-24",
+ "empreinte": "d5cb8e1079d35570ddf97109361e652e6c0286e4",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -17,7 +17,12 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_pharmacie": "Sur place (Pharmacie)"
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "calme": "Calme (Calme)",
+   "eau": "Correcte (Qualité de l’eau)",
+   "relu": "oui"
   },
   "guide": [
    "Baie-Mahault / port du bourg",
@@ -25,17 +30,6 @@
    "Services et visites : Commerces au bourg, accastillage par la route à Jarry ; eau/plein à flot non confirmés."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -226,18 +220,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
     "champ": "approche",
     "libelle": "Approche",
     "genre": "choix",
@@ -261,18 +243,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
     "champ": "affluence",
     "libelle": "Affluence",
     "genre": "choix",
@@ -282,18 +252,6 @@
      "frequente": "Fréquenté",
      "plein": "Souvent plein",
      "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
     }
    },
    {
@@ -386,56 +344,73 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
+    "champ": "statut",
+    "valeur": "autorise",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://www.navily.com/mouillage/baie-mahault/18364",
-    "justification": "Navily référence un mouillage à Baie-Mahault où l'ancrage est autorisé, près des commerces et restaurants du bourg."
+    "justification": "Navily indique le mouillage autorisé ; position et place restent à confirmer, selon le guide."
    },
    {
-    "champ": "roulis",
-    "valeur": "calme",
-    "confiance": "moyenne",
+    "champ": "statut_detail",
+    "valeur": "Mouillage signalé autorisé (Navily) ; place et position à confirmer auprès des autorités",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.navily.com/en/mouillage/baie-mahault/18364",
-    "justification": "Mouillage décrit comme stable et protégé dans les résumés consultés ; aucune houle ni rouleur signalés."
+    "url": "https://www.navily.com/mouillage/baie-mahault/18364",
+    "justification": "Précision de statut tirée de la fiche Navily ; aucun arrêté local trouvé pour ce point précis."
    },
    {
-    "champ": "calme",
-    "valeur": "calme",
+    "champ": "maree",
+    "valeur": "non",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/en/mouillage/baie-mahault/18364",
-    "justification": "Mouillage réputé tranquille, avec le bourg voisin commode pour les commerces."
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Antilles (quelques dizaines de cm) ; courants négligeables au mouillage."
    },
    {
-    "champ": "eau",
-    "valeur": "correcte",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.boatnews.com/story/47834/guadeloupe-where-to-stop-around-the-island-of-a-thousand-faces",
-    "justification": "Boatnews signale une eau légèrement trouble à cause de la vase, avec une visibilité sous-marine limitée."
+    "champ": "clearance_detail",
+    "valeur": "Pointe-à-Pitre",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port d'entrée le plus proche probablement Pointe-à-Pitre ; à vérifier sur la liste douanière."
    },
    {
     "champ": "fonds_marins",
     "valeur": "pauvres",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Fond vaseux vers 5 m, peu propice à une vie sous-marine variée ; déduction à partir du fond signalé dans le guide."
+    "justification": "Fond vaseux de baie portuaire, peu d'intérêt subaquatique attendu."
    },
    {
     "champ": "paysage",
     "valeur": "urbain",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage au bourg de Baie-Mahault, dans l'agglomération de Pointe-à-Pitre, voisin de la zone industrielle de Jarry."
+    "justification": "Mouillage au bourg, dans une commune urbanisée proche de la zone portuaire de Jarry."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide signale des commerces au bourg ; boulangerie probable mais non vérifiée."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Commerces au bourg ; distributeur bancaire probable mais non vérifié."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Bourg d'une commune de plusieurs dizaines de milliers d'habitants ; médecin probable, non vérifié."
    }
   ],
-  "remarque": "Pages lues : les pages Navily (mouillage et blog) et CruisersWiki renvoient une erreur 403 ; sail-the-net ne traite pas du lieu. Les faits viennent donc des résumés des résultats de recherche, pas de lectures complètes. Sans source fiable, je n'ai pas proposé abri_de ni houle_de (les résumés se contredisent sur l'abri), ni statut, bouées, capacité, tirant, prix, ni les services : le guide ne permet pas de les situer avec certitude. Aucun arrêté récent sur les mouillages de Baie-Mahault n'a été trouvé ; la zone du Jarry Sud et une concession dans le Grand Cul-de-Sac Marin apparaissent dans les recherches, mais sans règle de mouillage. Le port de plaisance de Baie-Mahault, distinct du mouillage, est signalé par Navily mais ne sert pas à renseigner ces champs.",
-  "_tours": 9,
-  "_cout_usd": 0.04286729
+  "remarque": "Les pages Navily (fr, en, blog) et le PDF de la DM (annexe II zone 1) ont renvoyé HTTP 403 : je n'ai lu que les extraits des résultats de recherche. Aucune source ne confirme bouées, capacité, tirant, longueur, abri, houle, sûreté, prix ni plage ; ces champs restent vides. Le guide précise que la position réglementaire est à vérifier : les propositions « statut » et « statut_detail » sont à confirmer. Pour la DM : un arrêté préfectoral de juillet 2023 accorde une AOT pour un mouillage commercial à Baie-Mahault (GCSM), sources RAA Guadeloupe et DM non lues en détail.",
+  "_tours": 10,
+  "_cout_usd": 0.04229808
  }
 }

@@ -1,6 +1,6 @@
 {
- "empreinte": "95fc60be3c963af22985ce30e1dc8f0f2d82b7a4",
- "date": "2026-11-24",
+ "empreinte": "f2fac2641d2bf4cac176ebcc7d2d77081b7d4237",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,8 @@
    "fond": "roche (Nature du fond)",
    "activites": "randonnée (Activités)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "profondeur": "2–6 (Profondeur (m, ex. 3–8))"
+   "profondeur": "2–6 (Profondeur (m, ex. 3–8))",
+   "relu": "oui"
   },
   "guide": [
    "Anse des Galets / Pointe des Colibris",
@@ -376,24 +377,22 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "paysage",
-    "valeur": "agreable",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.komoot.com/highlight/4692192",
-    "justification": "Pointe des Colibris : falaises battues par la houle, iguanes, paysage alternant vert et aride. Source lue en extrait de recherche seulement."
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Antilles (quelques dizaines de cm) ; les courants locaux de cette anse ne sont pas documentés ici."
    },
    {
-    "champ": "plage",
-    "valeur": "sans_objet",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.komoot.com/highlight/4692192",
-    "justification": "Anse décrite comme une crique rocheuse près de la pointe ; les guides recommandent d'autres plages pour la baignade (Souffleur, Fifi)."
+    "champ": "saison",
+    "valeur": "Saison cyclonique : juin à novembre (régional, non vérifié pour l'anse)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison cyclonique des Antilles françaises, de juin à novembre ; valeur régionale, pas spécifique à cette anse."
    }
   ],
-  "remarque": "Peu de données exploitables. Quatre pages (Navily Désirade, sea-seek guide, PDF DEAL annexe II zone 3, blog Navily) ont renvoyé 403 ou dépassé la taille maximale : bouées, statut réglementaire, fond de mouillage et houle n'ont pas pu être vérifiés. La fiche Navily « Anse Galet » (36327, 15°51.92' N, 61°35.50' W) est située près des Saintes, pas à La Désirade (16.2990, -61.0973) : je ne l'ai pas utilisée. Les champs amarrage, bouées, capacité, tirant, longueur, abris, statut, services et les autres champs sont laissés vides faute de source fiable. La 'plage' repose sur une déduction (roche, pas de plage citée), d'où la confiance faible.",
+  "remarque": "Peu de champs remplis, volontairement. La fiche Navily « Anse Galet » (n° 36327, 15°51.92′N 61°35.50′W) désigne en fait l'Anse Galet de Terre-de-Haut (Les Saintes), un homonyme : je l'ai écartée, ce qui retire son « ancrage autorisé ». Komoot ne donne qu'une randonnée sur La Désirade. Les pages Navily Désirade (403), le PDF Sea-Seek (trop volumineux) et anchorages.co (anse absente) n'ont rien apporté. Les textes réglementaires trouvés (arrêté 2018-116, réserve de Petite-Terre, arrêté de mouillages de 2020) ne disent rien de précis sur cette anse : statut, bouées, abri et services restent vides. Pistes : groupes Facebook de plaisanciers de Guadeloupe (recherche « Désirade mouillage »), mairie de La Désirade, Direction de la mer Guadeloupe.",
   "_tours": 9,
-  "_cout_usd": 0.040500589999999996
+  "_cout_usd": 0.04260803999999999
  }
 }

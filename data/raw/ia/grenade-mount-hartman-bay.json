@@ -1,0 +1,508 @@
+{
+ "empreinte": "ed092497e5651ba44355ba2eed06b83d6c55cd55",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Mount Hartman Bay",
+  "zone": "Grenade · Grenade",
+  "position_wgs84": "11.9994, -61.7505",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "fond": "sable ; herbier ; vase (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Mount Hartman / Secret Harbour et Hog Island",
+   "Amarrage, fond et prix : Baies sous le vent avec récifs et passes, ancre sur fond sable/vase local hors herbiers ou bouée/quai attribué. Pas de refuge cyclonique déduit de la seule forme des baies, ni de prix uniforme. Débarquement en annexe sur la plage de Hog Island ou aux pontons des chantiers ; shipchandlers, supermarchés et formalités à Prickly Bay.",
+   "Services, chantier et excursions : Repas et ponton annexe selon opérateur ; eau/gazole/essence à confirmer. Autonomie à Hog Island, taxi ou véhicule côté grande île."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées privées ; env. 30 ouvertes aux visiteurs (guide non daté) ; demander à la marina",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.sail-the-net.com/marinas/caribbean/grenada/st-georges/Mt-Hartman-Bay-anchorage.html",
+    "justification": "Guide non daté : bouées toutes privées, une trentaine pour visiteurs ; opérateurs à demander via la marina. Page non lue, extrait de recherche."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.sail-the-net.com/marinas/caribbean/grenada/st-georges/Mt-Hartman-Bay-anchorage.html",
+    "justification": "Champ de bouées d'une trentaine de corps en plus de l'ancrage dans le bras nord-est ; chiffre d'un guide non daté."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "Article 2013 : les courants font tourner les bateaux sur l'ancre dans des directions inattendues ; prévoir de la place."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "L'article ne cite pas la baie comme trou à cyclone ; il désigne Port Egmont comme trou à mangrove de référence."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, bateaux qui descendent vers le sud",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle dans les Petites Antilles, de juin à novembre ; fait notoire."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "Le guide renvoie les formalités à Prickly Bay ; l'article ne cite aucune douane dans cette baie."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Prickly Bay (douane et formalités, marina de Prickly Bay)",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "L'article cite la douane à Prickly Bay Marina ; le guide du dossier indique aussi Prickly Bay pour les formalités."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/report/grenada-mt-hartman-bay-multiple-break-ins-and-burglaries-july-2016/",
+    "justification": "Rapport de cambriolages multiples en juillet 2016 ; tentative de vol d'annexe signalée en 2018. Page non lue, extrait de recherche."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Cambriolages (2016) et tentative de vol d'annexe sur ponton privé (2018)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/report/grenada-mt-hartman-bay-multiple-break-ins-and-burglaries-july-2016/",
+    "justification": "Rapports de cambriolages en 2016 et de tentative de vol d'annexe en 2018, relevés dans les résultats de recherche."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "L'article décrit la baie comme plus sereine que les mouillages voisins, sans bruit nocturne signalé."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Bras nord-est près des mangroves, calme et protégé ; souvent peu fréquenté",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.sail-the-net.com/marinas/caribbean/grenada/st-georges/Mt-Hartman-Bay-anchorage.html",
+    "justification": "Extrait de recherche : bras nord-est calme, protégé, près des mangroves ; souvent peu fréquenté. Page non lue."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "Article 2013 : baie plus sereine que d'autres, avec peu de bateaux par rapport aux mouillages voisins très fréquentés."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Été, quand les bateaux descendent vers le sud pour la saison cyclonique",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.sail-the-net.com/marinas/caribbean/grenada/st-georges/Mt-Hartman-Bay-anchorage.html",
+    "justification": "Extrait de recherche : la baie se remplit en saison cyclonique, quand les bateaux descendent vers le sud."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "leger",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "Baie dite « mostly protected » ; aucun avis direct sur le roulis trouvé, d'où une confiance faible."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "L'article signale un bar et un restaurant à terre, près de Secret Harbour Marina."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "L'article signale un bar à terre, près de Secret Harbour Marina."
+   }
+  ],
+  "remarque": "Profondeur, tirant, longueur max, abris par secteur, houle, prix et trajet en annexe n'ont pas été trouvés dans les sources lues : laissés vides. Pages lues : allatsea.net (lue) ; sail-the-net.com (page non pertinente renvoyée) et noonsite.com (HTTP 403) : leurs faits viennent des extraits de recherche et sont marqués « Page non lue ». Le guide de 2013 peut être daté. 3 recherches et 3 pages tentées.",
+  "_tours": 8,
+  "_cout_usd": 0.04684261000000001
+ }
+}

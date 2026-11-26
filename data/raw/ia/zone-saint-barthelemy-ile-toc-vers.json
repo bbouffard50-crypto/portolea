@@ -1,0 +1,57 @@
+{
+ "empreinte": "1925da62becdc9b5deedebc773a1f9dd517c78ca",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Île Toc Vers",
+  "niveau": "île",
+  "pays": "Saint-Barthélemy",
+  "dans": "Saint-Barthélemy",
+  "escales": [
+   "Île Toc Vers (point d’intérêt)"
+  ],
+  "guide": [
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Amarrage, fond et prix : À Fourchue, bouées/possibilités selon zonage et gabarit ; ancre non présumée. Les autres rochers de réserve n’offrent pas un poste par simple analogie.",
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Services et déplacements : Autonomie complète, randonnée à Fourchue si accès autorisé et débarquement sûr."
+  ]
+ },
+ "reponse": {
+  "nom_article": "l'île Toc Vers",
+  "description": [
+   "L'île Toc Vers est en réalité un petit groupe de trois îlots rocheux, alignés du nord au sud, au large de la côte nord de Saint-Barthélemy, aux Antilles françaises. Leurs sommets culminent entre 15 et 43 mètres, le plus grand se trouvant au milieu. Le groupe est le plus au nord-est d'une chaîne qui comprend aussi Chevreau et Frégate. Il fait partie de la Réserve naturelle nationale de Saint-Barthélemy, créée en 1996, où les récifs coralliens, les herbiers et les oiseaux marins sont protégés. Le décor est sauvage : on vient surtout pour le cadre naturel, pas pour un séjour à terre.",
+   "Pour un voilier, Toc Vers n'est pas une escale publiée : aucun poste de mouillage n'y est annoncé, et il ne faut pas en présumer un. Selon le dépliant officiel de 2023, le mouillage sur bouée n'est prévu que dans les baies de Colombier et de Fourchue ; ailleurs dans la réserve, tout ancrage est interdit. À Fourchue, la randonnée est possible si l'accès est autorisé, mais aucun débarquement n'est publié à Toc Vers. Il faut donc être autonome : aucun service à terre n'est annoncé sur ces îlots."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Toc Vers n'est pas un port d'entrée. Pour les formalités, le port de référence est Gustavia, la capitale de l'île."
+   ],
+   [
+    "Mouillage et bouées",
+    "Aucun poste publié à Toc Vers : ne pas présumer de mouillage. Sur bouée, le mouillage n'est prévu que dans les baies de Colombier et Fourchue (25 m maximum, 96 heures consécutives annoncés, à confirmer auprès de la réserve)."
+   ],
+   [
+    "Approche",
+    "Îlots rocheux de 15 à 43 mètres, sans abri publié. Mieux vaut une approche de jour, par temps calme, en respectant les limites de la réserve."
+   ]
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Création de la réserve naturelle de Saint-Barthélemy, qui inclut les eaux autour de Toc Vers."
+   ],
+   [
+    "10 octobre 1996",
+    "Le décret n° 96-885 classe cinq zones du domaine public maritime et des eaux de l'île en réserve naturelle."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/%C3%8Ele_Toc_Vers",
+   "https://en.wikipedia.org/wiki/Nature_Reserve_of_Saint_Barth%C3%A9lemy"
+  ],
+  "remarque": "Le dossier ne donne Toc Vers que comme point d'intérêt, pas comme escale : le texte reste donc sans promesse de mouillage. Les chiffres de bouée (25 m, 96 h) viennent d'un extrait de résultat de recherche du dépliant officiel de 2023 ; le PDF n'a pas pu être lu, d'où son absence de la liste des sources et le « à confirmer » dans arriver. Pas de Bonhomme dans les secteurs décrits par la page de la réserve ; rien d'utilisable pour Bonhomme ni Gros Îlets hors réserve. Gustavia comme port de référence n'est pas vérifié sur une page lue.",
+  "_tours": 9,
+  "_cout_usd": 0.06649136
+ }
+}

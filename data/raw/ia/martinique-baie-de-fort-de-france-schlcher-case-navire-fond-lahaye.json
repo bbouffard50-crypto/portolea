@@ -1,6 +1,6 @@
 {
- "empreinte": "c1fde66d69714fb989f64e548fd64c48e1f765d1",
- "date": "2026-11-24",
+ "empreinte": "4ebba42917937cf1107b5283baffd99892cca35b",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -22,7 +22,14 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_laverie": "Sur place (Laverie)"
+   "svc_laverie": "Sur place (Laverie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, suivre les alertes (Saison défavorable)",
+   "prix_devise": "€ (Devise)",
+   "svc_marche": "À proximité (1 à 3 km) (Marché)",
+   "svc_medecin": "Sur place (Médecin)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "relu": "oui"
   },
   "guide": [
    "Schœlcher : Case-Navire / Fond Lahayé",
@@ -68,7 +75,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -81,15 +88,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -129,12 +127,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -195,22 +187,6 @@
     "valeurs": {
      "oui": "Oui",
      "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
     }
    },
    {
@@ -363,7 +339,6 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
@@ -371,7 +346,6 @@
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
@@ -385,7 +359,6 @@
     "svc_douches": "Douches",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry"
    }
   }
@@ -393,58 +366,80 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, suivre les alertes",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique des Antilles françaises, de début juin à fin novembre ; fait général et notoire."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage très faible aux Antilles (quelques dizaines de cm) ; courant au mouillage généralement négligeable."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "La Martinique est un département français ; la monnaie courante est l'euro."
-   },
-   {
-    "champ": "svc_marche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Dispositif de mouillage autorisé par AOT en 2024 (arrêtés préfectoraux) ; nombre et gestionnaire non précisés",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-sous-le-vent/schoelcher",
-    "justification": "Le guide Routard cite un marché polyvalent du bourg, ouvert du mardi au dimanche ; distance exacte au mouillage non précisée."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Commune de l'agglomération de Fort-de-France bien desservie en taxis et bus ; présence sur la commune très probable."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Commune de près de 20 000 habitants ; médecins généralistes présents dans le bourg, à distance très courte."
+    "url": "https://martinique.gouv.fr/contenu/telechargement/22131/173845/file/RAA-02-2024-105.pdf",
+    "justification": "Recueil des actes préfectoraux de 2024 : deux AOT pour un dispositif de mouillage sur le littoral de Schœlcher ; détails absents de l'extrait lu."
    },
    {
     "champ": "fond",
     "valeur": "sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://beachsearcher.frfr/beach/474201003/plage-de-case-navire",
+    "justification": "Fiches de la plage de Case-Navire : fond de sable, pente douce. Fond du mouillage au large non vérifié."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://beachsearcher.fr/fr/beach/474201003/plage-de-case-navire",
+    "justification": "Plage de sable avec parasols, toilettes et bar-restaurant ; appréciation qualitative issue de fiches touristiques."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://beachsearcher.fr/fr/beach/474201003/plage-de-case-navire",
+    "justification": "Plage de sable à pente douce : débarquement les pieds dans l'eau probable depuis un mouillage en bordure. Non vérifié."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Plage de sable au bourg de Case-Navire, probablement fond sableux près de la côte ; à vérifier, le guide signale le fond non vérifié."
+    "url": "",
+    "justification": "Mouillage en bordure de plage urbaine, peu de place probable ; déduction sans chiffre trouvé."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide demande de contrôler le plan communal avant d'ancrer ; aucun arrêté spécifique à l'ancrage trouvé."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage seulement après contrôle du plan communal ; hors zone de baignade",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Reprend la consigne du guide ; aucun texte réglementaire consulté ne le confirme directement."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les formalités d'entrée se font à Fort-de-France, port de commerce, et non à Schœlcher."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fort-de-France (port de commerce, bureau des douanes)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port d'entrée officiel de la baie, à quelques kilomètres vers le sud-ouest."
    }
   ],
-  "remarque": "Peu de champs renseignables avec une bonne probabilité. Recherches faites : 3 recherches web et 4 pages tentées (2 refusées en 403 : fiche APIT de Fond Lahaye sur dm.martinique et article Figaro Nautisme ; 2 lues : martinique.org sans info utile sur le mouillage, Routard Schœlcher qui ne mentionne ni mouillage ni services près de la plage). Trouvé : un arrêté préfectoral n° 201708-0001 du 4 août 2017 accordant une concession du domaine public maritime à Fond Lahaye (page APIT, non lue en entier), sans détail sur le mouillage. Rien trouvé sur des bouées à Case-Navire ni sur le tirant, la profondeur, la longueur max ou le statut réglementaire : ces champs restent vides. Pour les compléter : l'arrêté 2017-0001 et le plan de mouillage de la baie auprès de la DEAL / Direction de la mer, et la mairie de Schœlcher. Les champs abri_de, houle_de, abri_cyclonique et clearance ont été laissés vides faute de source fiable sur la géographie exacte du site.",
-  "_tours": 9,
-  "_cout_usd": 0.04926335
+  "remarque": "Recherches : 6 requêtes web. Les pages du RAA 2024 (404), de la DM sur l'APIT de Fond Lahaye (403), de Figaro Nautisme (403) et de Portbooker (injoignable) n'ont pas pu être lues : les appuis web viennent des extraits de recherche et de fiches de plage. Aucune profondeur, tirant, longueur, abri ni information sur les bouées précises n'a été trouvée : ces champs restent vides. Les champs de services (svc_*) ne sont pas renseignés faute de source fiable. L'URL de la fiche plage contient une coquille possible (« beachsearcher.frfr ») pour le champ fond, à corriger avant publication : le bon lien est https://beachsearcher.fr/fr/beach/474201003/plage-de-case-navire.",
+  "_tours": 11,
+  "_cout_usd": 0.06741603000000002
  }
 }

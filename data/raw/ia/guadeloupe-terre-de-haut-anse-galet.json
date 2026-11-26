@@ -1,6 +1,6 @@
 {
- "empreinte": "afa456b893db31679a1323d27f45a15a77104202",
- "date": "2026-11-24",
+ "empreinte": "9e34b77cbce44b084dcfd9c1d6414ff3443499d6",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,12 +15,15 @@
    "houle_de": "NE (Houle venant de)",
    "fond": "sable (Nature du fond)",
    "profondeur": "10 (Profondeur (m, ex. 3–8))",
-   "statut_detail": "périmètre autorisé à confirmer localement (Détail du statut (texte court))",
+   "statut_detail": "Périmètre autorisé à confirmer localement (Détail du statut (texte court))",
    "plage": "Petite plage (Plage)",
    "activites": "culture et patrimoine (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre (cyclones)  ;  alizés et houle de NE soutenus en hiver (Saison défavorable)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Galet",
@@ -57,15 +60,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
     "genre": "multi",
@@ -88,12 +82,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -325,22 +313,72 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "maree",
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/anse-galet/36327",
+    "justification": "Navily signale un snack-bar à terre dans l'anse ; présence confirmée par une seule fiche, non revérifiée sur place."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "SO;O",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sud-ouest sous le vent des alizés de NE ; houle de NE pénible signalée. Déduction, non vérifiée par une source."
+   },
+   {
+    "champ": "clearance",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Marnage très faible en Guadeloupe (de l'ordre de quelques dizaines de cm) ; courants peu marqués au mouillage, d'après la connaissance générale de la zone."
+    "url": "",
+    "justification": "Mouillage ouvert sans bureau de formalités signalé ; les formalités se font au bourg de Terre-de-Haut."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre (cyclones) ; alizés et houle de NE soutenus en hiver",
-    "confiance": "moyenne",
+    "champ": "clearance_detail",
+    "valeur": "Bourg de Terre-de-Haut (Les Saintes), même île",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Saison cyclonique caribéenne de juin à novembre ; houle de NE déjà signalée par le guide. Déduction générale, non vérifiée sur ce site précis."
+    "url": "",
+    "justification": "Formalités d'entrée/sortie au bourg de Terre-de-Haut ; distance et point exact non vérifiés."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite plage de sable : débarquement en annexe probable sur la grève. Non confirmé par une page consultée."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage à l'ancre sans bouée ni redevance connue. Aucun tarif trouvé dans les pages consultées."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Devise de référence en Guadeloupe (France) ; utile seulement si un tarif était établi."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Pas de redevance connue pour l'ancre ; à confirmer localement",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune redevance trouvée pour le mouillage à l'ancre ; statut restreint à confirmer auprès de la capitainerie."
    }
   ],
-  "remarque": "Peu de champs renseignés : les sources web consultées n'apportent pas de faits fiables pour les autres champs. Navily (fiche 36327) et les PDF de la DEAL/DM Guadeloupe renvoient 403, donc leur contenu n'a pas pu être lu ; seules des extraits de recherche ont été vus. Ces extraits indiquent « ancre autorisée » (déjà connu), mais ne donnent ni bouées, ni arrêté, ni capacité. Le Figaro Nautisme (janvier 2026) décrit un mouillage sur corps-morts obligatoires dans la baie des Saintes sans citer Anse Galet ; Noonsite ne liste pas Anse Galet parmi ses champs de bouées. Un avis de la DM Guadeloupe mentionne un ponton fixe et une cale à Anse Galet (titre d'occupation du domaine public), sans réglementation de mouillage. La zone « Zone 3 : Anse à Galets à l'Anse à Sable » apparaît dans une annexe de la DEAL, sans détail lisible. Incohérences à lever localement : Wikipédia place Anse Galet au sud-ouest de Terre-de-Haut, Navily au nord ; les coordonnées Navily (15°51.92′N, 61°35.50′W) ne correspondent pas à la position du guide (15.8590, -61.6470). Un homonyme « Anse à Galets » existe à Bouillante (Basse-Terre) : à ne pas confondre. Champs à confirmer auprès de la capitainerie ou de LSM (VHF 08) : bouées, arrêté, prix, sûreté, abri cyclonique, clearance.\"",
-  "_tours": 10,
-  "_cout_usd": 0.054184550000000005
+  "remarque": "Peu de pages utiles : la plupart des sites (Navily FR, Noonsite, Figaro Nautisme, PDF DEAL) ont renvoyé 403 et n'ont pas pu être lues ; seules une fiche Navily (via résultats de recherche) et une stub Wikipédia ont été exploitées. Champs laissés vides faute de source : bouees (rien de confirmé pour Anse Galet ; Noonsite indique que les bouées de la baie sont gérées par LSM, à vérifier), capacite, tirant_max, longueur_max, vent_irregulier, abri_cyclonique, trajet_annexe, sûreté, calme, affluence, eau, nuisances, fonds_marins, paysage et la plupart des services. Points de désaccord à trancher : Navily situe l'anse au nord de l'île, Wikipédia au sud-ouest, et Wikipédia donne 61.59 °W contre 61.647 °W dans le dossier. Pour le VHF de la capitainerie, Noonsite indique le canal 08 et un guide le canal 12 ; non retenu. Un guide cité par une recherche décrit une zone de mouillage réglementée d'environ 80 bouées entre le bourg et l'îlet à Cabrit ; ce n'est pas Anse Galet et n'a pas été reporté. Le statut « Restreint » et la question d'un périmètre autorisé restent à confirmer auprès de la capitainerie ou de la préfecture.\"}",
+  "_tours": 14,
+  "_cout_usd": 0.04472459
  }
 }

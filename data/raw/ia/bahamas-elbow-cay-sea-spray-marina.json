@@ -1,0 +1,948 @@
+{
+ "empreinte": "8c67c04bd3faf486655ad90616356f66d3851695",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Sea Spray Marina",
+  "zone": "Bahamas · Elbow Cay",
+  "position_wgs84": "26.5097, -76.9749",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Fiche marinas.com qui publie des tarifs de escale (transient) pour les bateaux de passage."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/6wtl1_White_Sound_Harbor_Elbow_Cay_AB_Bahamas",
+    "justification": "Feu blanc à éclats à l'entrée et petites bouées le long du chenal ; le chenal reste étroit et peu profond."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Entrée peu profonde aux Abacos : certaines sources disent qu'il faut la marée haute, donc marée à prendre en compte."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "16",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://waterwayguide.com/marina/sea-spray-resort-and-marina",
+    "justification": "Waterway Guide et Noonsite indiquent le canal 16 pour la VHF de la marina."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "1.8",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/6wtl1_White_Sound_Harbor_Elbow_Cay_AB_Bahamas",
+    "justification": "Une source cite environ six pieds d'eau à l'entrée à marée basse ; source unique, à vérifier."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Marina à pontons, annoncée avec une soixantaine d'emplacements (pontons sur pieux ou flottants non précisés)."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "39",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Une fiche annonce des postes de 20 à 130 pieds, soit environ 39 m ; chiffre isolé."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "2.1",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Fiche marinas.com : les pontons acceptent un tirant d'eau allant jusqu'à 7 pieds, même à marée basse."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "en_ligne",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://dockwa.com/explore/destination/sea-spray-resort-marina",
+    "justification": "Fiche Dockwa qui permet une réservation en ligne ; vérifier que la marina l'accepte toujours."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/6wtl1_White_Sound_Harbor_Elbow_Cay_AB_Bahamas",
+    "justification": "Banc rocheux à garder à l'ouest du feu d'entrée ; chenal étroit, mieux abordé de jour et à marée favorable."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-22/sea-spray-resort-and-marina",
+    "justification": "Des avis saluent la protection contre le vent dans la baie ; un clapot peut se former par vent fort."
+   },
+   {
+    "champ": "installations",
+    "valeur": "bonnes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-22/sea-spray-resort-and-marina",
+    "justification": "Avis récents : installations neuves ou en bon état, mais site encore en travaux selon certaines fiches."
+   },
+   {
+    "champ": "accueil",
+    "valeur": "bon",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-22/sea-spray-resort-and-marina",
+    "justification": "Plusieurs avis louent le personnel de la marina, accueil jugé agréable."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Langue officielle des Bahamas, anglais parlé couramment dans les marinas."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les formalités d'entrée se font à Marsh Harbour (Great Abaco), pas dans la marina d'Elbow Cay, à ma connaissance."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marsh Harbour (Great Abaco), port d'entrée le plus proche",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marsh Harbour est le port d'entrée des Abacos, à une vingtaine de minutes de ferry de Hope Town."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "144",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "3,65 $/pied/nuit (grille sept.–févr.) × 39,4 pieds ≈ 144 $ ; autre grille 5,65 $/pied ; dates incertaines."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwa.com/explore/destination/sea-spray-resort-marina",
+    "justification": "Les tarifs publiés sont en dollars US, devise courante dans les Abacos."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Montant calculé pour un bateau de 12 m, donc un prix total par nuit et par bateau, pas au pied."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Électricité facturée en sus (≈0,80 $/kWh, minimum journalier)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwa.com/explore/destination/sea-spray-resort-marina",
+    "justification": "Fiche Dockwa : électricité à environ 0,80 $ le kWh avec minimum journalier ; eau facturée à part."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (hiver et printemps)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison fréquentée des Abacos entre décembre et avril, hors saison cyclonique."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110; 220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bahamas en 120 V monophasé, 240 V sur les prises 50 A ; fiche marina en 30, 50 et 100 A."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Bahamas utilisent le 60 Hz, comme les États-Unis."
+   },
+   {
+    "champ": "amperage",
+    "valeur": "30 A, 50 A, 100 A",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://waterwayguide.com/marina/sea-spray-resort-and-marina",
+    "justification": "Waterway Guide : service électrique en 30, 50 et 100 A."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; peche; visite; excursion",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Récifs et pêche au bonefish réputés aux Abacos ; village de Hope Town et phare pour la visite."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Village pittoresque de Hope Town et eaux turquoise autour de White Sound."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/business/sea-spray-resort-and-marina/",
+    "justification": "Noonsite liste l'eau parmi les services de la marina."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Une fiche facture l'eau au gallon (environ 0,40 $) ; tarif possiblement ancien (2023-2024)."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://waterwayguide.com/marina/sea-spray-resort-and-marina",
+    "justification": "Waterway Guide indique une alimentation électrique au quai en 30, 50 et 100 A."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://dockwa.com/explore/destination/sea-spray-resort-marina",
+    "justification": "Fiche Dockwa : électricité facturée au kWh avec minimum journalier."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Une fiche affiche un prix du gazole en 2026 ; Wanderlog annonce le carburant prochainement, donc incertain."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/g9c5rg_Sea_Spray_Resort_Villas_and_Marina_Elbow_Cay_AB_Bahamas",
+    "justification": "Le gazole est vendu au prix du marché (environ 8,80 $/gal selon une fiche 2026) ; disponibilité à confirmer."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/business/sea-spray-resort-and-marina/",
+    "justification": "Noonsite signale des douches et des sanitaires à la marina."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/business/sea-spray-resort-and-marina/",
+    "justification": "Noonsite signale des sanitaires (restrooms) à la marina."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/business/sea-spray-resort-and-marina/",
+    "justification": "Wifi signalé au bureau de la marina par Noonsite et dans les services de Cruisers Wiki."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Elbow_Cay",
+    "justification": "Cruisers Wiki cite l'évacuation des déchets parmi les services de la marina."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Elbow_Cay",
+    "justification": "Glace disponible à la marina, selon Cruisers Wiki et des avis plaisanciers."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/marina/sea-spray-resort-and-marina",
+    "justification": "Hope Town, à environ 0,7 km, a des restaurants ; pas de restaurant confirmé sur le site de la marina."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.frommers.com/destinations/elbow-cay/planning-a-trip",
+    "justification": "Le ferry Marsh Harbour–Hope Town accoste à Hope Town, à quelques centaines de mètres de la marina."
+   }
+  ],
+  "remarque": "Statut incertain : une fiche indique que la marina a été détruite par l'ouragan Dorian et fermée, d'autres la donnent rouverte après reconstruction. Vérifier avant de publier. Les sites marinas.com, Waterway Guide, Noonsite et Dockwa ont répondu 403 à la lecture directe : les valeurs viennent des extraits de recherche. Les tarifs publiés se contredisent (2023-2024, puis 2025-2026), d'où les confiances faibles sur prix_montant et prix_unite. Nombre de places (62 ou 60 selon les sources) non renseigné. Aucun champ de la liste n'a été rempli sur accès direct aux pages officielles de la marina.",
+  "_tours": 12,
+  "_cout_usd": 0.08612731000000001
+ }
+}

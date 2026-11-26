@@ -1,0 +1,932 @@
+{
+ "empreinte": "d859c7ee8d173601d4b7800f53e26375cd47417e",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Nassau Harbour Club Marina",
+  "zone": "Bahamas · Paradise Island",
+  "position_wgs84": "25.0749, -77.3130",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/nassau-harbour-club-marina",
+    "justification": "Fiche Waterway Guide : marina d'escale ouverte aux plaisanciers de passage, tarifs et disponibilités à demander par téléphone."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "3.7",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Profondeur minimale d'approche annoncée de 12 pieds, soit environ 3,7 m. Chiffre de fiche, non daté par la source."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le chenal dragué de Nassau Harbour est balisé ; l'accès direct à la marina n'est pas détaillé dans les sources lues."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "Écoute 16, travail 12",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/nassau-harbour-club-marina",
+    "justification": "Fiche Waterway Guide : veille sur le canal 16 et travail sur le canal 12."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/anchorage/2-1052/nassau-harbour-eastern-anchorage",
+    "justification": "Mouillage voisin côté est : fort courant de marée qui s'inverse, à prendre en compte pour l'approche du quai."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marina à 67 places, généralement en pontons flottants ; le type exact de poste n'est pas confirmé par une source."
+   },
+   {
+    "champ": "places",
+    "valeur": "67",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/nassau-harbour-club-marina",
+    "justification": "Fiche Waterway Guide et marinas.com : 67 places, chiffre non daté par les sources."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "54.9",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/nassau-harbour-club-marina",
+    "justification": "Fiche Waterway Guide : plus grand navire accepté de 180 pieds, soit environ 54,9 m."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "4.6",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Profondeur au quai annoncée de 15 pieds, soit environ 4,6 m. Chiffre de fiche, non vérifié sur place."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/nassau-harbour-club-marina",
+    "justification": "Fiche Waterway Guide : tarifs et disponibilités à vérifier par téléphone auprès de la marina."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110 ; 220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Bahamas sont en 120 V / 240 V nominal ; les prises de quai courantes sont en 110 V et 220 V monophasé."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique des Bahamas en 60 Hz, fait notoire."
+   },
+   {
+    "champ": "aide_amarrage",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Avis sur marinas.com : le personnel du ponton aide aux arrivées et aux départs."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anglais, langue officielle des Bahamas."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Nassau (New Providence), port d'entrée officiel",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Nassau est le port d'entrée officiel de New Providence, à une quinzaine de minutes du quai par la côte est."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "20",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Environ 20 minutes de taxi entre l'aéroport international Lynden Pindling et East Bay Street, hors heures de pointe."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison hivernale aux Bahamas, avec davantage de bateaux en escale et plus de demandes de places."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; peche; visite; gastronomie; excursion",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plongée et pêche autour de New Providence, fort, marché de Straw Market et excursions vers les îles voisines."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Un avis de marinas.com signale une bonne sécurité ; pas de vol ou d'incident grave trouvé dans les sources."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Avis de plaisanciers : sécurité jugée bonne ; pas d'incident grave relevé",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Quelques avis positifs sur la sécurité ; avis peu nombreux et non datés, vigilance habituelle en ville."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bassin à l'intérieur de Nassau Harbour, abrité ; clapot possible par vent fort de secteur est."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boattest.com/article/nassau-harbor-cornerstone-bahamas-port-city",
+    "justification": "Chenal de croisière dragué et balisé ; haut-fond le long de la côte est de la rade, à surveiller près de la marina."
+   },
+   {
+    "champ": "installations",
+    "valeur": "correctes",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-2064/nassau-harbour-club-hotel-marina",
+    "justification": "Avis partagés : entretien critiqué sur Waterway Guide, mais un avis de 2024 évoque une rénovation récente."
+   },
+   {
+    "champ": "accueil",
+    "valeur": "chaleureux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Avis positifs sur marinas.com : personnel de ponton serviable, qui aide aux arrivées et aux départs."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marina de 67 places en centre-ville ; en haute saison hivernale, mieux vaut réserver."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-2064/nassau-harbour-club-hotel-marina",
+    "justification": "Avis récents : eau potable disponible au quai, facturée au pied."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-2064/nassau-harbour-club-hotel-marina",
+    "justification": "Avis de 2024 : eau potable facturée 2,50 $ par pied, hors taxes, pour un catamaran de 45 pieds."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-2064/nassau-harbour-club-hotel-marina",
+    "justification": "Électricité fournie aux postes ; compteurs jugés en bon état dans un avis de 2024."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-2064/nassau-harbour-club-hotel-marina",
+    "justification": "Avis de 2024 : électricité facturée 0,75 $ le kWh, hors taxes, auxquelles s'ajoutent 10 % de taxe."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/nassau-harbour-club-marina",
+    "justification": "Station gazole signalée sur les pontons ; un avis ancien dit qu'elle était en panne, état actuel incertain."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-2064/nassau-harbour-club-hotel-marina",
+    "justification": "Avis de 2024 : gazole à environ 5,25 $ le gallon en bout de pontons."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Avis de marinas.com : proximité pratique des commerces d'alimentation et de l'avitaillement."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/5938_Nassau_Harbour_Club_Hotel_&_Marina_NP_Bahamas",
+    "justification": "Avis de marinas.com : magasins de fournitures marines accessibles à pied ou en courte distance."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Straw Market de Nassau, sur Bay Street, à environ 1 à 2 km de la marina."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Princess Margaret Hospital, principal hôpital de Nassau, à environ 2 km du quai."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Restaurants de Bay Street et du centre de Nassau accessibles à pied, à moins de 3 km."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aéroport à plus de 3 km ; le temps de trajet en taxi est donné dans aeroport_min."
+   }
+  ],
+  "remarque": "Pages Waterway Guide et Marinas.com en 403 à la lecture directe ; ces valeurs viennent des extraits de recherche (URL citées). Une seule page a été lue entièrement (nassauparadiseisland.com), qui ne parle pas de cette marina. Le Paradise Harbour Club & Marina est un établissement distinct sur Paradise Island Drive, et la grille tarifaire de Paradise Yacht Club ne concerne pas cette marina ; aucun prix pour un voilier de 12 m n'a donc été proposé. Champs laissés vides faute de source : prix, places visiteurs, pont, catamarans, cyclone, ampérage, fréquence hors 60 Hz, services de carénage et de mécanique. Les profondeurs et la capacité datent de fiches non datées ; à confirmer auprès de la marina au +1 242 393 0771 avant l'arrivée.",
+  "_tours": 10,
+  "_cout_usd": 0.05956207
+ }
+}

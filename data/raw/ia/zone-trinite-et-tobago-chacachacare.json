@@ -1,0 +1,68 @@
+{
+ "empreinte": "bcb4771649aa1de873f160a223366d8730fa55d7",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Chacachacare",
+  "niveau": "île",
+  "pays": "Trinité-et-Tobago",
+  "dans": "Trinité-et-Tobago",
+  "escales": [
+   "Chacachacare (point d’intérêt)"
+  ],
+  "guide": [
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande — Amarrage, fond et prix : Anses profondes, sable/vase selon fond, courants de marée et chenaux des Bocas. Aucun poste de nuit garanti ni bouée de chantier ; vérifier l’avis de sûreté, la circulation et les zones autorisées.",
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande — Services, chantier et visite : Pas de plein ni de levage aux îlots ; visite de grottes ou de vestiges uniquement là où un débarquement est permis."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Chacachacare",
+  "description": [
+   "Chacachacare est l'île la plus occidentale de Trinidad-et-Tobago dans les Bocas del Dragón, ce passage entre la péninsule nord-ouest de Trinidad et les côtes vénézuéliennes. Elle couvre 360 hectares et ne compte aujourd'hui d'autre occupant que le personnel qui entretient le phare, au sommet. Plantation de coton, station baleinière puis léproserie s'y sont succédé, et il reste des ruines de cette dernière. Les visiteurs viennent surtout pour le site, ses sentiers et le phare.",
+   "Pour un voilier, Chacachacare est un point d'intérêt plutôt qu'une escale publiée : il n'y a ni plein, ni levage, ni chantier. Les anses profondes offrent un fond de sable ou de vase selon l'endroit, et les courants de marée peuvent être forts dans les chenaux des Bocas. Aucun poste de nuit ni bouée n'est garanti. Avant de vous y rendre, vérifiez l'avis de sûreté, la circulation et les zones où le débarquement est autorisé."
+  ],
+  "arriver": [
+   [
+    "Entrée au pays",
+    "Chaguaramas, côte nord-ouest de Trinidad, est le port d'entrée. Mouillage ou bouée si libre, pavillon Q hissé, puis visite sanitaire, douane et immigration, équipage présent. Quai de la douane possible s'il est libre. Horaires à confirmer."
+   ],
+   [
+    "Mouillage",
+    "Pas d'escale de mouillage publiée pour l'île. Les anses profondes offrent un fond de sable ou de vase, et des courants de marée forts peuvent porter dans les chenaux des Bocas. Aucun poste de nuit ni bouée n'est garanti. Vérifiez l'avis de sûreté avant de mouiller."
+   ],
+   [
+    "Terre et visite",
+    "Ni plein, ni levage, ni chantier aux îlots. Les ruines de l'ancienne léproserie et le phare se trouvent sur l'île. La visite de grottes et de vestiges n'est possible que là où le débarquement est permis."
+   ]
+  ],
+  "histoire": [
+   [
+    "12 août 1498",
+    "Christophe Colomb aperçoit l'île lors de son troisième voyage."
+   ],
+   [
+    "1813",
+    "Le révolutionnaire vénézuélien Santiago Mariño y installe une base pour son expédition contre le Venezuela."
+   ],
+   [
+    "1896 à 1897",
+    "Un phare d'environ 15 mètres est construit dans le nord de l'île, sur une hauteur."
+   ],
+   [
+    "1942",
+    "Environ 1 000 marines américains y sont stationnés et font construire des casernes."
+   ],
+   [
+    "1984",
+    "La léproserie ferme, et ses derniers patients quittent l'île."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chacachacare"
+  ],
+  "remarque": "Corrections : la phrase de mouillage « calme en semaine » est retirée, l'île étant un point d'intérêt sans escale publiée ; la distance de 7 milles et les témoignages anciens sont retirés faute de source fiable. Les formalités de Chaguaramas proviennent de résultats de recherche non ouverts (les pages des guides nautiques étaient inaccessibles) et sont à vérifier auprès des autorités ; les horaires des sources divergent (24 h/24 ou heures de bureau). Dates de la léproserie et du phare contradictoires selon les sources ; statut actif du phare incertain. Aucune fête ni régate sûre trouvée ; aucun tarif donné.",
+  "_tours": 10,
+  "_cout_usd": 0.05871054
+ }
+}

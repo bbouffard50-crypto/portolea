@@ -1,0 +1,924 @@
+{
+ "empreinte": "51dedb46473227a4072135daaeedcf690c369c6d",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "The Careenage",
+  "zone": "Barbade · Barbade",
+  "position_wgs84": "13.0960, -59.6159",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Places visiteurs dans le bassin intérieur ; l'accostage se fait sur autorisation du bureau des services marins."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "VHF 12 (signal, arrivée) ; VHF 16 (accostage)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Appel d'arrivée à la station de signalisation sur VHF 12 ; instructions d'accostage demandées sur VHF 16 ou 12."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbadosport.com/marine-services/",
+    "justification": "Courants signalés de 0,5 à 1 nœud ; les navires peuvent entrer et sortir à tout moment de la marée."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Pont d'accès au bassin ; ouverture vers midi (avis ancien, à vérifier)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Un avis de plaisancier, de date inconnue, indique que le pont ouvre vers midi ; horaires actuels non confirmés."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "La demande d'accostage passe par le bureau des services marins, par VHF 16 ou par téléphone, avant l'entrée."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110;220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique de Barbade en 115/230 V ; tension précise au quai non confirmée."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "50",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau électrique de Barbade fonctionne à 50 Hz."
+   },
+   {
+    "champ": "aide_amarrage",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbadosport.com/marine-services/",
+    "justification": "Barbados Port Inc. gère l'accostage et le désaccostage des navires dans le port de Bridgetown."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'anglais est la langue officielle de Barbade."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Les formalités d'entrée et de sortie se font au terminal passagers de Bridgetown, dans la ville même."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Bridgetown (terminal passagers)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Les formalités de sortie passent par le terminal passagers de Bridgetown et plusieurs bureaux."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "25",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Avis de plaisancier, date inconnue : 25 par nuit, 3 nuits minimum ; un autre avis parle de B$25."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Le tarif cité en US$ par un plaisancier ; un autre avis, plus ancien, parle de dollars barbadiens."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Tarif forfaitaire par nuit cité par un plaisancier, sans lien avec la longueur du bateau."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité incluses",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Les avis de plaisanciers indiquent que l'eau et l'électricité sont comprises dans le tarif journalier."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "25",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aéroport Grantley Adams à environ 25 minutes de taxi de Bridgetown (estimation)."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (saison sèche)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique et saison sèche de décembre à avril."
+   },
+   {
+    "champ": "activites",
+    "valeur": "visite;gastronomie;excursion",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bridgetown offre un patrimoine historique, un marché et des excursions vers le reste de l'île."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Des plaisanciers signalent des vols d'annexe au Careenage ; annexe à sécuriser."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols d'annexe signalés par des plaisanciers (avis anciens)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Plusieurs avis de plaisanciers rapportent des vols d'annexe ; date des signalements non précisée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Bassin au centre-ville : circulation et activité de jour, avec bruit de rue signalé par les plaisanciers."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Bruit de circulation en centre-ville, pont et route proches",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Des plaisanciers signalent le bruit de la circulation routière en plein centre de Bridgetown."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "ferme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le bassin intérieur du Careenage est abrité par les quais et le pont ; peu de houle à l'intérieur."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://barbadosport.com/marine-services/",
+    "justification": "Chenal d'accès dragué à 13,5 m (ZH) ; l'entrée au bassin par le pont se fait de préférence de jour."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Les places d'accostage du Careenage sont limitées ; demander l'accès à l'avance auprès du bureau des services marins."
+   },
+   {
+    "champ": "proprete",
+    "valeur": "negligee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/",
+    "justification": "Plusieurs plaisanciers décrivent le Careenage comme sale ; l'eau et les quais sont peu entretenus."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "urbain",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bassin au cœur de Bridgetown, entouré de bâtiments et de la circulation urbaine."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Eau disponible au quai pour les visiteurs, comprise dans le tarif journalier selon les avis."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Électricité disponible au quai pour les visiteurs, comprise dans le tarif journalier selon les avis."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Les avis de plaisanciers indiquent que l'eau est comprise dans le tarif de la nuitée."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Les avis de plaisanciers indiquent que l'électricité est comprise dans le tarif de la nuitée."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Un café (Waterfront Café) se trouve dans le bassin, à côté du bureau des services marins."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le marché public de Cheapside est situé à quelques minutes à pied du bassin."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Supermarchés et épiceries au centre de Bridgetown, à moins de 3 km du bassin."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pharmacies présentes dans le centre de Bridgetown, à proximité du bassin."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis disponibles en permanence dans le centre de Bridgetown."
+   }
+  ],
+  "remarque": "Recherches : 4 (dont 2 en français, 2 en anglais), 2 pages lues avec succès. Noonsite (docking) et CruisersWiki ont renvoyé HTTP 403 ; les éléments marqués « web » sur ces deux sites viennent des extraits des résultats de recherche, pas d'une lecture directe. Berthfinder : le port « Barbados Shallow Draft Marina » est non revendiqué, sans tarifs ni caractéristiques : ignoré. Un site de courtiers affiche 40 places, 45 m et 4 m de tirant : non utilisé (non vérifié). Les tarifs (25 US$ ou B$25 par nuit) sont anciens et contradictoires ; à confirmer auprès du bureau des services marins. Champs laissés vides faute de source : tirant d'entrée, longueur max, tirant aux postes, nombre de places, type de poste, catamarans, gardiennage, sanitaires, installations, accueil, calme et abri cyclonique. Les estimations (aéroport, saison, tension, fréquence) sont des connaissances générales.",
+  "_tours": 9,
+  "_cout_usd": 0.049915400000000006
+ }
+}

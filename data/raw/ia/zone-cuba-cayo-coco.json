@@ -1,0 +1,71 @@
+{
+ "empreinte": "0a7a6e8b19c2d9ebfc66599ac12710698003fc6e",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayo Coco",
+  "niveau": "île",
+  "pays": "Cuba",
+  "dans": "Sabana-Camagüey",
+  "escales": [
+   "Marina Gaviota Bautista (port ou marina)",
+   "Cayo Coco (point d’intérêt)"
+  ],
+  "guide": [
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Poste, fond et restrictions : Récifs, barrages de sable et herbiers ; seules les zones expressément approuvées sont à retenir. Cayo Guillermo : état des guichets et informations contradictoires sur entrée/sortie ; ne pas en faire un premier port sans accord.",
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Eau, carburant, chantier, courses et visite : Services surtout hôteliers et routiers ; plein, accastillage et sortie d’eau non vérifiés pour les cayos. Plages par la terre plutôt qu’approche de nuit sur le récif."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cayo Coco",
+  "description": [
+   "Cayo Coco est une île de la côte nord de Cuba, dans la province de Ciego de Ávila, rattachée à la municipalité de Morón et à l'archipel des Jardines del Rey. Basse, avec une altitude de 4 m, elle couvre environ 370 km². Ses longues plages de sable blanc bordent un récif corallien qui attire les plongeurs. L'île reste en grande partie sauvage, avec des marécages, des broussailles et quelques flamants roses dans la baie. Une chaussée de 27 km la relie au continent.",
+   "Pour un voilier, le point d'accueil est la marina Gaviota, dans la baie de Bautista, sur la côte nord-est, à quelques kilomètres au sud-est des hôtels de la plage Las Coloradas. C'est une petite marina de charter : fond annoncé de 2 à 3 m à basse mer, postes jusqu'à 20 m, places pour catamarans, électricité et eau annoncées. Le carburant et la sortie d'eau ne sont pas renseignés. À terre, on trouve les hôtels et les services routiers.",
+   "Aucune autre escale n'est publiée ici. Le reste de la côte, avec ses récifs et ses bancs de sable, n'est pas à aborder sans information locale précise. Les plages se gagnent par la terre, pas par une approche de nuit sur le récif. Tarifs et horaires ne sont pas connus ici : tout est annoncé, sans garantie."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Cayo Coco n'est pas un port d'entrée : la fiche de la marina Gaviota l'indique clairement. Confirmez à l'avance votre entrée officielle dans un port d'entrée agréé, avant toute arrivée."
+   ],
+   [
+    "Marina Gaviota Cayo Coco",
+    "Marina de charter dans la baie de Bautista, côte nord-est. Fond annoncé de 2 à 3 m à basse mer, postes jusqu'à 20 m, places pour catamarans. Électricité et eau annoncées ; carburant et sortie d'eau non renseignés. Tél. +53 33 30 7211."
+   ],
+   [
+    "Cayo Guillermo",
+    "Autre marina voisine, à l'ouest, réputée plus grande. Son statut d'entrée et de sortie est contradictoire : ne pas en faire une première escale sans accord préalable avec les autorités."
+   ]
+  ],
+  "histoire": [
+   [
+    "Époque coloniale",
+    "L'île sert de refuge aux flibustiers, puis n'abrite qu'une petite population de pêcheurs et de charbonniers."
+   ],
+   [
+    "1955",
+    "Les pêcheurs et charbonniers quittent l'île, l'eau douce y étant épuisée."
+   ],
+   [
+    "26 juillet 1988",
+    "Ouverture de la chaussée de 27 km qui relie l'île au continent à travers la baie de Perros."
+   ],
+   [
+    "1993",
+    "Ouverture du premier hôtel, point de départ du développement touristique."
+   ],
+   [
+    "9 septembre 2017",
+    "L'ouragan Irma cause de lourds dégâts sur la bande hôtelière et l'aéroport."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cayo_Coco",
+   "https://www.predictwind.com/marinas/cuba/ciego-de-vila-province/marina-gaviota-cayo-coco"
+  ],
+  "remarque": "Page de formalités Cayo Guillermo et guide touristique inaccessibles (erreur 403) : statut d'entrée de Cayo Guillermo non vérifié, à confirmer avant publication. Coordonnées de la marina divergentes selon les sources : non reprises. Fond, postes et services de la marina viennent d'une seule fiche tierce, à vérifier. Aucun événement annuel sûr trouvé : liste vide. Date de la première hôtellerie : une source de recherche donne 1992 sur Cayo Guillermo, non retenue.",
+  "_tours": 10,
+  "_cout_usd": 0.057635410000000005
+ }
+}

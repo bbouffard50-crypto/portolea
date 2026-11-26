@@ -1,6 +1,6 @@
 {
- "empreinte": "3435a4c17ca67a740c6189565230094b227a48fd",
- "date": "2026-11-24",
+ "empreinte": "0755f2e74e5570bb800e0227c594402e30d63efc",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,7 +21,20 @@
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_laverie": "Sur place (Laverie)",
    "svc_taxi": "Sur place (Taxi ou bus)",
-   "svc_cale": "Sur place (Cale de halage)"
+   "svc_cale": "Sur place (Cale de halage)",
+   "bouees": "Pas de bouées proposées par la marina  ;  accueil à quai sur réservation (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "profondeur": "5–6 (Profondeur (m, ex. 3–8))",
+   "tirant_max": "4,5 (Tirant d’eau maximal (m))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Saison cyclonique de juin à novembre (Saison défavorable)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Quai sur réservation auprès de la marina, VHF 16/10 ou +1 784 431 4500 (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Sur l'île : Glossy Bay, douane et immigration à la capitainerie (Port d’entrée le plus proche)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "relu": "oui"
   },
   "guide": [
    "Canouan : Glossy Bay / Sandy Lane Yacht Club",
@@ -29,22 +42,6 @@
    "Eau, carburant, technique et vie à terre : Eau dessalée et électricité 110V/220V/380V sur tous les pontons. Gasoil détaxé et essence SP au quai d’accueil à haut débit ; prévenir 24 h avant pour gros volumes. Douches et WC réservés aux plaisanciers de la marina ; pompage des eaux noires à quai sur demande. Supérette, restaurants, bar, laverie, Wi-Fi fibre, conciergerie ; demander taxi, golf-cart ou voiture. Services techniques légers, pas de portique lourd : ne pas confondre service technique et chantier."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "fond",
     "libelle": "Nature du fond",
@@ -61,27 +58,6 @@
      "corail": "corail",
      "roche": "roche",
      "dalle": "dalle rocheuse"
-    }
-   },
-   {
-    "champ": "profondeur",
-    "libelle": "Profondeur (m, ex. 3–8)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "tirant_max",
-    "libelle": "Tirant d’eau maximal (m)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
     }
    },
    {
@@ -124,12 +100,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -138,38 +108,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -380,7 +318,6 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -393,7 +330,6 @@
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
     "svc_carenage": "Aire de carénage",
     "svc_gaz": "Recharge de gaz",
@@ -407,98 +343,64 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Pas de bouées proposées par la marina ; accueil à quai sur réservation",
-    "confiance": "moyenne",
+    "champ": "abri_de",
+    "valeur": "E; SE; S",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://api.dockwa.com/explore/destination/n8c5j18-sandy-lane-yacht-club-residences-formerly-glossy-bay-marina",
-    "justification": "Fiche Dockwa de la marina : mouillage sur bouée indiqué comme non proposé. Fiche non relue en entier, à confirmer."
+    "url": "https://marinas.com/view/harbor/25t88n_Charlestown_Bay_Canouan_Saint_Vincent_and_the_Grenadines",
+    "justification": "Charlestown Bay, sur la même côte, est abritée sauf du NO et de l'O ; Glossy Bay, côte sud-ouest, serait donc abritée des alizés de l'est."
    },
    {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://marinas.com/view/marina/n8c5j18",
-    "justification": "Marina d'environ 120 places à quai, ce qui correspond à un plan d'eau important."
-   },
-   {
-    "champ": "profondeur",
-    "valeur": "5–6",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://marinas.com/view/marina/n8c5j18",
-    "justification": "Fiche marinas.com : chenal dragué à 17 pieds (environ 5,2 m), approche à 20 pieds (environ 6,1 m)."
-   },
-   {
-    "champ": "tirant_max",
-    "valeur": "4,5",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://marinas.com/view/marina/n8c5j18",
-    "justification": "Aligné sur le guide (4,50 m). Une fiche indique 5,5 m : écart à confirmer auprès de la marina."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Mer des Caraïbes à marnage très faible ; l'effet de marée reste négligeable au quai."
-   },
-   {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://api.dockwa.com/explore/destination/n8c5j18-sandy-lane-yacht-club-residences-formerly-glossy-bay-marina",
-    "justification": "Marina commerciale ouverte aux plaisanciers, accueil sur réservation ; aucune restriction de zone relevée."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Quai sur réservation auprès de la marina, VHF 16/10 ou +1 784 431 4500",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://api.dockwa.com/explore/destination/n8c5j18-sandy-lane-yacht-club-residences-formerly-glossy-bay-marina",
-    "justification": "Accès au quai par réservation ; coordonnées de la marina déjà présentes dans le guide."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Saison cyclonique de juin à novembre",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique régionale des Antilles, de juin à novembre ; fait notoire."
-   },
-   {
-    "champ": "clearance",
+    "champ": "vent_irregulier",
     "valeur": "oui",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Immigration et douane logées dans le bâtiment de la capitainerie, selon le guide."
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Un commentaire de 2016 sur Charlestown Bay, voisine, décrit des rafales très fortes ; les rafales sont signalées sur la côte ouest."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Sur l'île : Glossy Bay, douane et immigration à la capitainerie",
+    "champ": "surete",
+    "valeur": "vols",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Formalités d'entrée faites à la capitainerie de la marina, selon le guide ; à demander sur place."
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Noonsite signale abordages et vols fréquents à Canouan, surtout en été ; des intrusions sont relatées de 2015 à 2018."
    },
    {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Eau dessalée disponible sur tous les pontons, selon le guide."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
+    "champ": "surete_note",
+    "valeur": "Abordages et vols fréquents en été ; intrusions signalées à Charlestown Bay (2015-2018), voisine",
     "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Abordages et vols relevés en été à Canouan ; plusieurs commentaires de 2015 à 2018 pour la baie voisine de Charlestown."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Bruit de l'aéroport juste derrière la marina ; aéroport fermé à 19 h",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Un commentaire de 2020 signale le bruit de l'aéroport derrière la marina ; la page indique une fermeture de l'aéroport à 19 h."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Noonsite décrit la marina de Glossy Bay comme située à côté de la piste de l'aéroport, côté sud-ouest de l'île."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "Absent",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le guide signale l'absence de portique lourd ; pas de travel-lift relevé."
+    "url": "",
+    "justification": "Le guide signale qu'il n'y a pas de portique lourd à Glossy Bay ; aucune grue n'a été trouvée dans mes recherches."
    }
   ],
-  "remarque": "Recherches : 3 (FR et EN) ; pages lues : 0. Noonsite, marinas.com et Dockwa ont répondu 403 à la lecture ; les valeurs « web » reposent donc sur les extraits de résultats de recherche, pas sur la page complète. Divergence : tirant d'eau 4,5 m (guide) contre 5,5 m (extrait marinas). Champs non proposés faute de source : abri, houle, vent, fond, prix, activités, sûreté, calme, affluence, eau, roulis, approche, plage, paysage. Bouées : l'extrait Dockwa indique « Mooring Not Offered », ce qui va à l'encontre d'une bouée de mouillage à la marina.",
-  "_tours": 8,
-  "_cout_usd": 0.04308842
+  "remarque": "Recherches faites : 3 requêtes web et 2 pages lues (Noonsite Canouan ; la page docking Noonsite a renvoyé 403). Rien trouvé sur le fond, la houle, le roulis, le trou à cyclone, les prix, les activités ni les services de proximité : ces champs restent vides. Deux écarts avec « connu » que je n'ai pas repris : marinas.com indique un tirant max de 5,5 m (connu : 4,5 m) et la VHF 68 (guide : VHF 16/10). Pas de source officielle sur un arrêté de mouillage à Glossy Bay. Les valeurs « abri_de » et « vent_irregulier » viennent surtout de Charlestown Bay, baie voisine ; à vérifier pour Glossy Bay.",
+  "_tours": 7,
+  "_cout_usd": 0.04826827
  }
 }

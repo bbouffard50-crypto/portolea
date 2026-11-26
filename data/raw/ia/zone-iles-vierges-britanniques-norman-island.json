@@ -1,0 +1,63 @@
+{
+ "empreinte": "5f3694b883b4237b6e9b97e613d678d7708edd83",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Norman Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "The Bight (Norman Island) (mouillage)",
+   "Benures Bay (mouillage)",
+   "The Caves (Norman Island) (mouillage)"
+  ],
+  "guide": [
+   "Norman : The Bight, Benures, The Caves et The Indians / Pelican — Amarrage, fond et prix : The Bight : bouées de nuit commerciales. Benures : ancre sur sable seulement là où elle est admise. Caves/Indians : bouées de jour, pas de règle transposable depuis The Bight. The Bight : entrée large et profonde, fonds 5 à 15 m ; excellent abri par presque tous les temps. Bouées payantes des BVI ou d’opérateurs privés.",
+   "Norman : The Bight, Benures, The Caves et The Indians / Pelican — Services et visite : Repas possibles à The Bight selon ouverture ; aucun plein/chantier aux sites de snorkeling. Restaurants de plage et bar flottant *Willy T* ; grottes de *The Caves* et *The Indians* pour le snorkeling."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Norman Island",
+  "description": [
+   "Norman Island occupe la pointe sud de l'archipel des Îles Vierges britanniques. Longue d'environ 2,5 miles pour 240 hectares, elle est inhabitée, à part quelques chèvres sauvages, et appartient à un propriétaire privé. Basse et aride comme ses voisines des « Little Sisters », elle se distingue par ses falaises, ses grottes et ses criques aux eaux claires, qui attirent plongeurs et plaisanciers. Son passé de repaire de pirates et ses trésors enfouis, réels ou légendaires, nourrissent encore sa réputation.",
+   "Pour un voilier, l'escale phare est The Bight, une grande baie abritée où le fond descend de 5 à 15 mètres. Son entrée est large et profonde, et elle protège par presque tous les temps. On y prend une bouée payante, exploitée par des opérateurs des BVI ou privés ; la nuit, ce sont des bouées commerciales. Benures permet de mouiller sur sable là où c'est admis, et The Caves n'a que des bouées de jour. Les tarifs et profondeurs sont annoncés, sans garantie : vérifiez-les sur place.",
+   "À terre, les restaurants de plage et le bar flottant Willy T offrent une pause après la baignade. À The Bight, les repas dépendent des horaires d'ouverture. Les grottes de The Caves et de The Indians sont le principal attrait pour le snorkeling, mais ces sites n'ont ni plein ni chantier : prévoyez votre carburant et vos réparations ailleurs."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Norman Island n'a pas de port d'entrée. Les formalités se font à Road Town (Tortola) ou à Soper's Hole (West End), avant de rejoindre l'île. Vérifiez les horaires des bureaux avant le départ."
+   ],
+   [
+    "Mouillages et bouées",
+    "The Bight : grande baie abritée, fond de 5 à 15 m, bouées payantes. Benures : mouillage sur sable là où il est admis. The Caves : bouées de jour uniquement. Tarifs annoncés, sans garantie."
+   ],
+   [
+    "Services et approche",
+    "Approche de The Bight large et profonde. Repas possibles selon l'ouverture, bar flottant Willy T. Aucun plein ni chantier aux sites de snorkeling."
+   ]
+  ],
+  "histoire": [
+   [
+    "Août 1750",
+    "Une partie du trésor d'argent du galion espagnol Nuestra Señora de Guadalupe est enterrée sur l'île après la mutinerie de son équipage."
+   ],
+   [
+    "Peu après 1750",
+    "Des habitants de Tortola déterrent une partie du trésor, et les autorités récupèrent une part du butin."
+   ],
+   [
+    "Septembre 2017",
+    "L'ouragan Irma détruit le bar flottant Willy T, dont une réplique prend ensuite la relève."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Norman_Island"
+  ],
+  "remarque": "Pages lues : seule la page Wikipédia a pu être ouverte ; les pages Noonsite et BVI Tourism ont renvoyé une erreur 403. Les détails d'entrée (Road Town, Soper's Hole) ne viennent pas des pages lues et sont à confirmer. Benures et The Caves : les sources divergent (nombre de bouées à Benures, position des grottes). Position actuelle du Willy T également contradictoire selon les sources : à vérifier. Aucune fête ou régate sûre trouvée.",
+  "_tours": 9,
+  "_cout_usd": 0.06009972000000001
+ }
+}

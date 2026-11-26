@@ -1,0 +1,53 @@
+{
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Stocking_Island, https://en.wikipedia.org/wiki/George_Town,_Bahamas. Publié sans relecture (D057).",
+ "nom_article": "Stocking Island",
+ "description": [
+  "Stocking Island est une longue île étroite, d’environ cinq kilomètres, qui s’étend en travers d’Elizabeth Harbour, face à George Town, à Great Exuma. Elle protège la ville de la houle océanique et forme un plan d’eau naturel. Très peu peuplée, elle compte une dizaine d’habitants. On y trouve des plages de sable blanc, des sentiers, la colline du Beacon et Hurricane Hole, une échancrure avec un trou bleu. Venir ici, c’est jouir d’un mouillage calme à deux pas d’une ville bien équipée.",
+  "Pour un voilier, les mouillages se font sur le sable, de part et d’autre de l’île, sur 2 à 6 mètres de fond. Choisissez le côté selon le vent et la houle. Hurricane Hole sert d’abri lors des coups de vent. Des bouées sont proposées à l’est de l’île, aux tarifs annoncés de 27,27 à 45,45 BSD par jour selon la longueur. À George Town, on fait ses provisions, on trouve banques, laveries et pièces. La marina Emerald Bay propose gasoil, essence, eau, électricité et pompage des eaux noires. Sur l’île, plages, bars et sentiers, mais aucun chantier."
+ ],
+ "arriver": [
+  [
+   "Entrée et formalités",
+   "Le port d’entrée est George Town, dans Elizabeth Harbour. On entre par le nord ou par le sud, par des chenaux balisés et entre des bancs : surveillez le tirant d’eau. Les approches et le chenal entre George Town et Stocking Island doivent rester libres."
+  ],
+  [
+   "Mouillage sur sable",
+   "Plusieurs zones de mouillage sur sable blanc, par 2 à 6 mètres de fond, entre George Town et l’île. Évitez les herbiers. Choisissez le côté selon le vent et la houle : l’île abrite de la houle océanique, mais le plan d’eau est vaste et clapote par vent d’est ou de nord-est."
+  ],
+  [
+   "Bouées et marina",
+   "Des bouées à l’est de Stocking Island, une par bateau, pour les unités de 60 pieds au plus. Tarifs annoncés, à confirmer auprès du parc, départ avant midi. La marina Emerald Bay, à George Town, compte 150 places pour un tirant d’eau allant jusqu’à 3,50 m."
+  ]
+ ],
+ "histoire": [
+  [
+   "XVIIe siècle",
+   "Des pirates fréquentent le port d’Elizabeth Harbour, à George Town."
+  ],
+  [
+   "XVIIIe siècle",
+   "Des planteurs venus de Virginie s’installent à George Town."
+  ],
+  [
+   "Seconde Guerre mondiale",
+   "La marine américaine utilise le port de George Town."
+  ],
+  [
+   "2015",
+   "Le marché aux paniers de George Town brûle après un défaut électrique, faute de camion de pompiers disponible."
+  ],
+  [
+   "2020",
+   "La régate nationale des îles est annulée pour la première fois en 67 ans, en raison de la Covid-19."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    4
+   ],
+   "nom": "Régate nationale des îles (Family Island Regatta)",
+   "texte": "Course de voiliers traditionnels bahamiens, disputée chaque année à George Town, dans Elizabeth Harbour."
+  }
+ ]
+}

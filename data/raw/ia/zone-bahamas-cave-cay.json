@@ -1,0 +1,56 @@
+{
+ "empreinte": "abc1a25a5d5d867c380f7a371c61c61ff2edab84",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cave Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Cave Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Black Point / Great Guana, Little Farmer’s et Cave Cay — Mouillage et prix : Ancre par météo favorable dans les secteurs sableux reconnus, passes avec courant, bouées ou quai seulement sur accord. Ne pas compter sur un ponton privé ou sur les très faibles fonds côté banc.",
+   "Black Point / Great Guana, Little Farmer’s et Cave Cay — Services et visite : Black Point pour appoint, repas et laverie à confirmer ; aux petits cays, autonomie en eau et gazole/essence. Les îlots ne sont pas des escales de levage."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cave Cay",
+  "description": [
+   "Cave Cay est une petite île des Exumas, chapelet de cays et de bancs de sable qui s'étire au sud-est de Nassau, aux Bahamas. Son eau claire et peu profonde, aux teintes turquoise, fait le charme des lieux. L'île est une propriété privée : les plages sont signalées comme telles, et mieux vaut demander avant de débarquer. On y vient pour le calme des mouillages et la navigation entre les cays, plus que pour la vie à terre.",
+   "Le mouillage le plus cité se trouve au sud de l'entrée de la marina, sur un plateau de sable devant une petite plage, avec des fonds annoncés de 2,4 à 3 mètres. L'ancre doit bien tenir : quelques dizaines de mètres peuvent séparer un bon accrochage d'une dérive vers les eaux profondes. La marina, vendue fin 2022, n'a pas de réouverture confirmée ; ne comptez donc pas sur son ponton. Aux petits cays voisins, prévoyez votre eau et votre carburant."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Cave Cay n'est pas un port d'entrée confirmé. Faites les formalités à George Town ou à Norman's Cay, et prévenez la douane et l'immigration dès l'arrivée, même en dehors des heures d'ouverture."
+   ],
+   [
+    "Mouillage",
+    "Ancrez par météo favorable, sur les fonds de sable reconnus. Les passes ont du courant : prévoyez de les franchir à mi-marée haute si votre tirant dépasse 1,8 m. Bouée ou quai seulement sur accord."
+   ],
+   [
+    "Services",
+    "Black Point peut servir d'appoint pour les vivres, les repas et la laverie, à confirmer sur place. Aux petits cays, comptez sur votre propre eau, votre gazole et votre essence. Il n'y a pas de levage à Cave Cay."
+   ]
+  ],
+  "histoire": [
+   [
+    "XVIe siècle",
+    "Les Lucayens, peuple autochtone des Bahamas, sont réduits en esclavage après l'arrivée des Européens."
+   ],
+   [
+    "1958",
+    "Un parc marin et terrestre des Exumas, parmi les premiers au monde, est créé dans l'archipel."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.bahamasmarinas.com/safe-harbour-marina-at-cave-cay"
+  ],
+  "remarque": "Pages lues : seule la page de la marina Safe Harbour a pu être consultée. La fiche Waterway Guide a renvoyé une erreur 403 ; ses informations (mouillage sud, fonds de 8 à 10 pieds, passe, accès privé) viennent des extraits de recherche, sans vérification directe. Entrée en douane : aucune source ne confirme Cave Cay comme port d'entrée ; George Town et Norman's Cay sont les options citées, à vérifier auprès de la douane bahamienne. L'histoire est régionale (Exumas), faute de source propre à Cave Cay. Aucun événement annuel sûr trouvé.",
+  "_tours": 8,
+  "_cout_usd": 0.05288345
+ }
+}

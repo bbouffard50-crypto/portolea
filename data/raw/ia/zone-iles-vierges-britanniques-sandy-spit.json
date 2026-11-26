@@ -1,0 +1,57 @@
+{
+ "empreinte": "aab9c60f92f4ac15f734cb9a81075e7739f3cb52",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Sandy Spit",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Sandy Spit (point d’intérêt)"
+  ],
+  "guide": [
+   "Jost Van Dyke : Great Harbour, White Bay, Little Harbour ; Little Jost, Sandy Cay / Spit — Amarrage, fond et prix : Bouées de nuit selon exploitant dans les ports principaux ; White Bay : récif, baignade et virage serré, très mauvais pari par houle. Sandy Cay/Spit : bouées de jour et accès du parc, pas de nuit présumée. Great Harbour : bien plus profond et accessible que White Bay, abrité des alizés mais sensible à la houle de sud. White Bay : passe étroite à travers la barrière de corail, tirant d’eau limité, entrée déconseillée par houle. Bouées parfois réservables via l’application *BoatyBall*.",
+   "Jost Van Dyke : Great Harbour, White Bay, Little Harbour ; Little Jost, Sandy Cay / Spit — Services et visite : Bars, restaurants, taxi local, promenade au Bubbly Pool selon mer. Plein et accastillage NC, rien sur les îlots. Great Harbour : petites épiceries, laverie et bureau des douanes et de l’immigration sur le quai."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Sandy Spit",
+  "description": [
+   "Sandy Spit est un très petit îlot inhabité des Îles Vierges britanniques, dans le secteur de Jost Van Dyke, entre Sandy Cay et Green Cay. Il mesure moins d'un demi-acre et se réduit à une bande de sable autour de quelques arbustes et palmiers. On vient surtout y faire une courte baignade ou du snorkeling dans l'eau claire, lors d'une sortie depuis Tortola, Saint-Thomas ou Saint-Jean. L'îlot abrite aussi des anolis et des geckos. L'ouragan Irma, en 2017, en a emporté une bonne partie de la plage.",
+   "Pour un voilier, c'est une escale de jour. Le fond de sable se prête au mouillage, avec des profondeurs annoncées de 3 à 10 m, et des bouées de jour sont signalées, sans garantie de disponibilité. Aucun abri pour la nuit : un courant porte entre l'îlot et Jost Van Dyke, et le récif à l'est de Green Cay déferle par forte houle. Rien à terre sur l'îlot ; à Jost Van Dyke, on trouve bars, restaurants et taxi local, et à Great Harbour de petites épiceries et une laverie."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Sandy Spit n'a pas de port d'entrée. Pour les formalités douanières et d'immigration, il faut passer à Jost Van Dyke, au bureau installé sur le quai de Great Harbour."
+   ],
+   [
+    "Mouillage de jour",
+    "Mouillage sur fond de sable, en journée seulement, profondeurs annoncées de 3 à 10 m. Des bouées de jour sont signalées ; vérifier leur présence et leurs tarifs annoncés sur place."
+   ],
+   [
+    "Abri et courant",
+    "Aucun abri pour la nuit. Un courant porte entre l'îlot et Jost Van Dyke, et le récif à l'est de Green Cay déferle par forte houle : éviter ce secteur par grosse houle."
+   ]
+  ],
+  "histoire": [
+   [
+    "2017",
+    "L'ouragan Irma emporte une grande partie de la plage ; au 12 septembre 2017, la moitié du sable avait disparu."
+   ],
+   [
+    "Aujourd'hui",
+    "L'îlot est inhabité et rattaché aux Îles Vierges britanniques, territoire d'outre-mer du Royaume-Uni."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sandy_Spit",
+   "https://yachtway.com/places-to-go/sandy-spit-green-cay/"
+  ],
+  "remarque": "Les sources divergent sur les bouées : le dossier et une fiche de mouillage en annoncent de jour, Wikipedia indique qu'il n'y a pas de bouées de mouillage (le fond sableux permet alors de jeter l'ancre). Ne pas confondre avec Sandy Cay, plus grand et plus au sud. Les tarifs et règles du parc national sont à confirmer auprès du BVI National Parks Trust. Aucune coordonnée n'est donnée, la position exacte reste approximative.",
+  "_tours": 7,
+  "_cout_usd": 0.043713829999999995
+ }
+}

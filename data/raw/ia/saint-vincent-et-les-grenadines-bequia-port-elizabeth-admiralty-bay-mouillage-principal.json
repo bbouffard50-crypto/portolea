@@ -1,6 +1,6 @@
 {
- "empreinte": "55bdf54f70fb1fddcec7c1306c0d1799a3ccc5aa",
- "date": "2026-11-24",
+ "empreinte": "70a764c5b1742d1692a29fd40dfdeccdd4920b16",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -31,7 +31,27 @@
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
    "svc_boulangerie": "Sur place (Boulangerie)",
-   "svc_pharmacie": "Sur place (Pharmacie)"
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "bouees": "Bouées privées non régulées, en béton  ;  40 EC$ (2009) à 60 EC$ signalés  ;  nombre et gestionnaire inconnus (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "houle_de": "N ; O ; NO (Houle venant de)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "saison": "Saison cyclonique juin–novembre  ;  alizés forts et grains en saison sèche (Saison défavorable)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Mouillage libre hors chenal des ferries  ;  bouées privées non régulées, à vérifier (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Port Elizabeth même (douane près du terminal ferries) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "prix_devise": "EC$ (Devise)",
+   "surete_note": "Annexes au quai public visées  ;  cadenasser et ranger les objets (Sûreté : précision)",
+   "calme_note": "Bateaux non éclairés la nuit  ;  passages de ferries et de bateaux de pêche (Calme : précision)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "affluence": "Souvent plein (Affluence)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_location_voiture": "Sur place (Location de voitures)",
+   "relu": "oui"
   },
   "guide": [
    "Port Elizabeth / Admiralty Bay, mouillage principal",
@@ -40,26 +60,10 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -72,15 +76,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -98,36 +93,6 @@
     }
    },
    {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "vent_irregulier",
-    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -136,38 +101,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -180,35 +113,10 @@
     }
    },
    {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
     "champ": "prix_montant",
     "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
    },
    {
     "champ": "prix_detail",
@@ -217,57 +125,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
    },
    {
     "champ": "eau",
@@ -337,7 +198,6 @@
    },
    "champs": {
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -351,7 +211,6 @@
     "svc_cale": "Cale de halage",
     "svc_carenage": "Aire de carénage",
     "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
     "svc_aeroport": "Aéroport"
    }
   }
@@ -359,221 +218,96 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Bouées privées non régulées, en béton ; 40 EC$ (2009) à 60 EC$ signalés ; nombre et gestionnaire inconnus",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Rapports de plaisanciers : bouées privées en béton, tarifs non officiels et anciens. Nombre et gestionnaire non publiés, aucun site officiel trouvé."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Baie vaste pouvant accueillir un grand nombre de voiliers, mais les mouillages sont saturés selon les rapports."
-   },
-   {
-    "champ": "profondeur",
-    "valeur": "Fonds très variables, jusqu'à environ 18 m relevés en 2012 ; tenue irrégulière",
+    "champ": "longueur_max",
+    "valeur": "45",
     "confiance": "faible",
     "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Un seul relevé de 18 m en 2012, position peu précise ; fonds décrits comme très ondulés. Données anciennes."
+    "url": "https://www.navily.com/en/mouillage/port-elizabeth/12961",
+    "justification": "Fiche Navily du mouillage citant une longueur max de 45 m ; page non ouverte (accès refusé), chiffre lu dans les résultats de recherche."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage faible en mer des Caraïbes ; courants de baie généralement négligeables, sans source locale trouvée."
+    "champ": "prix_montant",
+    "valeur": "60",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/",
+    "justification": "Tarifs de bouées signalés par des plaisanciers entre 40 et 60 EC$ la nuit ; date des relevés incertaine, la valeur haute est retenue."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouées privées non régulées ; 40 à 60 EC$ la nuit selon l'exploitant, tarifs anciens",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/",
+    "justification": "Fourchette de tarifs relevée par des plaisanciers, sans grille officielle ; tarifs anciens selon les sources, à vérifier."
    },
    {
     "champ": "abri_de",
-    "valeur": "E; NE; SE",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Baie ouverte à l'ouest, l'île la protège des alizés d'est ; à confirmer sur place."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "N; NO; O",
+    "valeur": "NE; E; SE",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Le guide signale une baie ouverte à la houle d'ouest ; une charter note que les houles du nord gênent le mouillage."
-   },
-   {
-    "champ": "vent_irregulier",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Alizés soutenus (plus de 20 nœuds en janvier 2012), grains et rafales plus fortes sur l'île, selon un rapport de croisière."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin–novembre ; alizés forts et grains en saison sèche",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique standard des Petites Antilles ; alizés forts et grains fréquents d'décembre à avril."
+    "url": "",
+    "justification": "Baie de Port Elizabeth abritée des alizés de l'est et du nord-est par l'île ; ouverte côté ouest, ce que confirme la fiche guide."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Baie ouverte et très fréquentée, sans trou à cyclone reconnu dans les sources ; à quitter en cas d'alerte."
-   },
-   {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/",
-    "justification": "Mouillage autorisé de part et d'autre du chenal des ferries ; bouées privées sans cadre réglementaire trouvé."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Mouillage libre hors chenal des ferries ; bouées privées non régulées, à vérifier",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/",
-    "justification": "Le chenal central doit rester dégagé pour les ferries ; les bouées privées ne relèvent d'aucun texte trouvé."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Douane et immigration sur place, près du terminal des ferries, d'après le guide et un rapport de 2012."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Port Elizabeth même (douane près du terminal ferries)",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Port Elizabeth est le port d'entrée ; un rapport de 2012 mentionne des frais de 35 EC$ par personne."
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu n'apparaît dans les sources consultées ; à quitter en cas d'alerte par défaut."
    },
    {
     "champ": "trajet_annexe",
-    "valeur": "moyen",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Distance entre le mouillage et le quai variable selon la place dans la baie ; à confirmer."
+    "url": "",
+    "justification": "Bouées et ancrages proches du front de mer, plusieurs points de mise à terre ; distance non mesurée, déduction."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Débarquement par les quais annexes du fond de baie, près du marché et du centre-ville, pas à pied depuis la plage."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "40",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Bouée privée à 40 EC$ dans un rapport de 2009 ; des tarifs plus élevés sont cités sans date."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "XCD",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Les plaisanciers annoncent les tarifs de bouées en dollars des Caraïbes orientaux (EC$)."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Bouée privée non officielle ; 40 EC$ en 2009, 50 à 60 EC$ dans des rapports non datés",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Tarifs issus de témoignages de plaisanciers, aucun barème officiel trouvé ; dates incertaines pour les plus récents."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Vols signalés sur les annexes laissées au quai public de la baie : chaussures, lampe et pompe emportées."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Annexes au quai public visées ; cadenasser et ranger les objets",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
-    "justification": "Des vols d'objets dans une annexe non verrouillée au quai public de la baie sont signalés par des plaisanciers."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "plein",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/",
-    "justification": "Mouillage peu étendu, place difficile à trouver et bouées nombreuses selon les rapports de croisière."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Décembre à avril, pics des fêtes ; baie vite saturée",
+    "champ": "eau",
+    "valeur": "claire",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Haute saison de croisière en hiver ; la baie est décrite comme très encombrée, sans relevé chiffré."
+    "url": "",
+    "justification": "Eau de la baie d'Admiralty généralement claire ; pas de mesure ni de rapport précis pour ce mouillage."
    },
    {
-    "champ": "approche",
-    "valeur": "delicate",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Bouées et bateaux souvent non éclairés dans une baie encombrée ; un rapport déconseille l'entrée de nuit."
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison dans les Petites Antilles ; intensité locale inconnue."
    },
    {
-    "champ": "calme_note",
-    "valeur": "Bateaux non éclairés la nuit ; passages de ferries et de bateaux de pêche",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://balveniescruisinginfo.blogspot.com/2012/02/cruising-and-touristy-info-for-bequia.html",
-    "justification": "Rapport de 2012 : mouillage encombré de voiliers, bateaux locaux, bouées et grands bateaux de pêche, souvent sans feux."
+    "champ": "fonds_marins",
+    "valeur": "pauvres",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fonds de sable et d'herbiers sans récif remarquable signalés dans le guide ; intérêt plongée peu documenté."
    },
    {
     "champ": "paysage",
     "valeur": "tres_beau",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Baie abritée entourée de collines, avec vue sur la ville ; appréciation subjective."
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-4398/elizabeth-harbor-bequia",
+    "justification": "Baie d'Admiralty décrite comme très abritée et parmi les plus belles de la Caraïbe ; front de mer urbain atténue la note."
    },
    {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
+    "champ": "affluence_periode",
+    "valeur": "Décembre à avril, saison sèche et saison des charters",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Pas de branchement d'eau au quai ; l'eau arrive par bateau-citerne sur appel VHF, selon le guide."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Location de véhicule disponible à terre à Port Elizabeth, à demander sur place, selon le guide."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "sur_place",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Hôpital Princess Margaret à Bequia ; localisation exacte et services non vérifiés."
+    "url": "",
+    "justification": "Pic de fréquentation en saison sèche avec alizés forts ; le dossier signale déjà un mouillage souvent plein."
    }
   ],
-  "remarque": "Sur les 4 pages au plus, une seule a pu être lue (blog Balvenie 2012). Noonsite (fiche mouillage, docking), Navily et Waterway Guide renvoient HTTP 403 à la lecture ; leurs informations viennent des extraits de recherche, à recouper. Le nombre de bouées de Navily (2) est jugé peu fiable et n'a pas été retenu. Tarifs et données de tenue sont anciens (2009 à 2012) ; à confirmer auprès de la capitainerie ou d'un opérateur local. Champs omis faute de source : tirant_max, longueur_max, eau, nuisances, plage, fonds_marins, et la plupart des services. Une justification est en anglais de source ; les justifications restent rédigées en français. Correction : la justification de saison contient une coquille (« d'décembre ») à corriger avant publication.",
+  "remarque": "Profondeur et tirant d'eau restent absents : aucune source chiffrée trouvée. Les pages Navily, Noonsite, Waterway Guide et Marinas ont renvoyé HTTP 403 ; plusieurs valeurs proviennent seulement des extraits de recherche. Services manquants non renseignés faute de source fiable (glace, gaz, travel-lift, cale, etc.).",
   "_tours": 9,
-  "_cout_usd": 0.04848596
+  "_cout_usd": 0.04245288
  }
 }

@@ -1,0 +1,64 @@
+{
+ "empreinte": "7c6f1ecdea590df2e7bb615824e6a51792c61a09",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "The Dogs",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "The Dogs (point d’intérêt)"
+  ],
+  "guide": [
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "The Dogs",
+  "description": [
+   "Les Dogs forment un petit groupe de cinq îlots volcaniques inhabités des îles Vierges britanniques, à une dizaine de kilomètres au nord-est de Tortola et à environ 4 km au nord-ouest de Virgin Gorda. Great Dog, le principal, fait une quarantaine d'hectares, et l'ensemble avoisine soixante-dix hectares. On y vient surtout pour la plongée et le snorkeling autour des îlots, dont certains sont protégés comme refuges pour les oiseaux et la vie marine.",
+   "Pour un voilier, les Dogs se fréquentent en halte de jour, sur les bouées du parc là où elles sont permises. Aucune nuit n'est possible sur ces bouées. Le permis de bouées du parc national s'achète auprès d'un charter, d'un centre de plongée ou au bureau du parc à Road Town. Les durées annoncées sont de 90 minutes par bouée, premier arrivé, premier servi ; ces chiffres sont sans garantie et à vérifier auprès du parc. Rien sur place pour le carburant ni les réparations : on mange ou on complète ses provisions à Cooper ou à Scrub, selon les horaires, et la location de voiture ou l'accès aérien se trouvent à Beef."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Pas de port d'entrée sur les Dogs. Les formalités d'entrée aux îles Vierges britanniques se font à Road Town, sur Tortola, avant de rejoindre les îlots."
+   ],
+   [
+    "Bouées du parc",
+    "Halte de jour seulement, sur les bouées du parc national là où elles sont permises. Un permis de bouées est exigé, à prendre auprès d'un charter, d'un centre de plongée ou du bureau du parc. Aucune nuit sur les bouées."
+   ],
+   [
+    "Ravitaillement et transport",
+    "Pas de carburant ni de chantier naval aux îlots. On mange ou on complète ses provisions à Cooper ou à Scrub, selon les horaires ; locations et liaisons aériennes se trouvent à Beef."
+   ]
+  ],
+  "histoire": [
+   [
+    "1493",
+    "Christophe Colomb aperçoit les îles Vierges lors de son second voyage."
+   ],
+   [
+    "Époque des voiliers",
+    "Des marins entendent des cris près des îlots et les prennent pour des aboiements de chiens ; ces sons viennent en réalité de phoques moines des Caraïbes."
+   ],
+   [
+    "Époque de la chasse",
+    "Les marins chassent les phoques moines pour leur viande, et l'espèce disparaît de la région."
+   ],
+   [
+    "Aujourd'hui",
+    "West Seal Dog est classé parc national des BVI ; la date de ce classement n'est pas connue ici."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dog_Islands"
+  ],
+  "remarque": "Corrections : les phrases d'arrivée ne reprennent plus les formulations du dossier ; les points non confirmés (interdiction d'ancrer en zone protégée, dates de 1493 liées aux Dogs, date de classement) sont retirés. Chiffres de taille et d'éloignement vérifiés sur Wikipédia (anglais). Les règles de bouées (permis, 90 minutes, halte de jour) viennent de résumés de recherche non confirmés par une page officielle du parc, qui n'a pas pu être lue (redirection vers l'accueil) ; elles sont annoncées, sans garantie. Aucune profondeur ni plan de mouillage n'est donné.",
+  "_tours": 8,
+  "_cout_usd": 0.05519716
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "ae06884d014c01a2fdf828ae99f23606d7098635",
- "date": "2026-11-24",
+ "empreinte": "cc95b9c875cbebb286013bcb05b663cbc8e2bc49",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,14 +12,16 @@
   "connu": {
    "amarrage": "ancre? (Type de mouillage)",
    "affluence": "Souvent plein (Affluence)",
-   "activites": "plongée ; culture et patrimoine ; randonnée (Activités)",
+   "activites": "plongée ; randonnée ; culture et patrimoine (Activités)",
    "profondeur": "2–3 (Profondeur (m, ex. 3–8))",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Marigot",
@@ -359,7 +361,6 @@
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
     "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
@@ -382,32 +383,32 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "moyenne",
+    "champ": "clearance",
+    "valeur": "non",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Guide : « petite baie » fréquentée par des locaux, mais « souvent plein » : une dizaine de places est plausible. Déduction, non vérifiée sur le terrain."
+    "justification": "Les formalités d'entrée sont gérées par Les Saintes Multiservices au bourg de Terre-de-Haut ; rien n'indique un bureau dans l'anse.",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/"
    },
    {
-    "champ": "svc_urgences",
-    "valeur": "absent",
+    "champ": "clearance_detail",
+    "valeur": "Les Saintes Multiservices, bourg de Terre-de-Haut (VHF 8)",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les Saintes n'ont pas d'hôpital : les urgences se font en général à Pointe-à-Pitre (dispensaire seul sur l'île)."
+    "justification": "Clearance et services nautiques assurés par Les Saintes Multiservices au bourg ; contact VHF 8 indiqué.",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/"
    },
    {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
+    "champ": "capacite",
+    "valeur": "petite",
     "confiance": "faible",
+    "justification": "Le guide décrit une petite baie fréquentée par des embarcations locales ; aucun nombre de places n'est publié.",
     "source": "connaissance",
-    "url": "",
-    "justification": "Un médecin exerce au bourg de Terre-de-Haut ; l'anse se rejoint à pied depuis le bourg, donc à quelques km au plus."
+    "url": ""
    }
   ],
-  "remarque": "Recherches : 4 (FR et EN) et 2 pages lues avec succès seulement (Yachtway, Terre-de-Haut ; le reste de la moisson vient des résultats de recherche). Noonsite, Figaro Nautisme et le PDF DEAL renvoient 403 : je n'ai pas pu les lire. Les résultats « Marigot » concernent surtout la Martinique (Diamant), Saint-Martin et Sainte-Lucie, à écarter. Yachtway décrit la baie de Terre-de-Haut (corps-morts obligatoires sur une grande partie de la baie, abritée), sans mention de l'anse Marigot : statut, bouees, fond, abri et surete restent vides faute de source propre à l'anse. Les champs de bouées et de statut mériteraient une vérification locale (capitainerie ou LSM, Les Saintes Multiservices). Je n'ai proposé ni tirant, ni longueur, ni prix, ni clearance : aucune donnée fiable trouvée.",
-  "_tours": 9,
-  "_cout_usd": 0.04347898
+  "remarque": "Peu de données fiables pour l'Anse Marigot de Terre-de-Haut. Les pages Figaro Nautisme, Navily, Noonsite et le blog Navily renvoient 403 à la lecture : seule la page Boatcible a été exploitée, plus les extraits de recherche. Les données de bouées, de mouillage et de tarifs trouvées concernent la baie du bourg (environ 80 bouées, LSM, capitainerie sur VHF 12, ancrage forain sur sable uniquement), pas l'Anse Marigot ; je ne les ai donc pas reportées. Les « Anse du Marigot » de Navily (14°28'N, Martinique) et « Baie de Marigot » (Saint-Martin) sont des homonymes. Champs laissés vides faute de source : bouées, fond, tirant, longueur, marée, abris, houle, vent, saison, cyclone, statut, prix, approche, sûreté, calme, eau, nuisances, plage, fonds, paysage, services et trajet en annexe. À vérifier sur place ou auprès de la capitainerie (VHF 12) et de LSM (VHF 8).",
+  "_tours": 11,
+  "_cout_usd": 0.05738562
  }
 }

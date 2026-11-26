@@ -1,6 +1,6 @@
 {
- "empreinte": "7771b87b5b9142e987f15655542e11ec205a88b9",
- "date": "2026-11-24",
+ "empreinte": "bf460ba1291842994a184283b684e39b34a3f870",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,19 @@
    "fond": "sable ; herbier (Nature du fond)",
    "activites": "excursions (Activités)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Cyclones : juin à novembre (Saison défavorable)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Ancrage hors récifs, herbiers et chenal, dans les secteurs libres seulement (Détail du statut (texte court))",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
+   "prix_detail": "Mouillage libre hors bouées  ;  pas de tarif connu (Détail du prix)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Havre du François / Dostaly",
@@ -42,7 +54,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -55,15 +67,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -105,12 +108,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -119,23 +116,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -172,34 +152,6 @@
     }
    },
    {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -216,18 +168,6 @@
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
    },
    {
     "champ": "surete",
@@ -336,7 +276,6 @@
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
@@ -361,8 +300,6 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -370,144 +307,72 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "profondeur",
-    "valeur": "Rarement plus de 10 m (baie peu profonde)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Marina-du-Francois-Martinique-",
-    "justification": "La fiche décrit la baie du François comme peu profonde, rarement au-delà de 10 m, avec des zones sableuses. Sondes précises non vérifiées."
+    "champ": "bouees",
+    "valeur": "Aucune bouée visiteur signalée ; mouillage libre",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier indique un mouillage libre hors bouées ; aucune source trouvée ne signale de bouée visiteur à Le François."
    },
    {
     "champ": "capacite",
     "valeur": "grande",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://www.sea-seek.com/en/Marina-du-Francois-Martinique-",
-    "justification": "Baie vaste et peu profonde, mais zones libres limitées par récifs et herbiers. Effectif d'ancrage déduit, non chiffré."
+    "justification": "La baie du François est décrite comme un vaste plan d'eau peu profond, fermé par un récif corallien."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "profondeur",
+    "valeur": "10",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marées de faible amplitude aux Antilles ; courants locaux généralement faibles dans ce type de baie."
+    "source": "web",
+    "url": "https://www.sea-seek.com/en/Marina-du-Francois-Martinique-",
+    "justification": "Baie peu profonde, rarement plus de 10 m selon sea-seek ; valeur maximale, pas une profondeur au mouillage précise."
    },
    {
     "champ": "houle_de",
-    "valeur": "NE; E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Houle d'alizé de l'est et nord-est sur la côte atlantique de Martinique ; le récif réduit son effet dans la baie."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Cyclones : juin à novembre",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique des Antilles françaises, de juin à novembre."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
+    "valeur": "E ; N",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide limite l'ancrage aux secteurs libres, hors récifs, herbiers et chenal : l'accès au mouillage est donc restreint."
+    "source": "web",
+    "url": "https://www.everand.com/book/386801758/Marinas-and-Anchorages-of-the-Windward-Islands-Martinique-St-Lucia-St-Vincent-and-the-Genadines-Grenada",
+    "justification": "Guide des Windward Islands : houle d'est fréquente mais faible en saison ; houle du nord parfois forte, rendant certains mouillages inconfortables."
    },
    {
-    "champ": "statut_detail",
-    "valeur": "Ancrage hors récifs, herbiers et chenal, dans les secteurs libres seulement",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Reprend la restriction de zone indiquée par le guide, sans arrêté spécifique identifié pour le havre."
-   },
-   {
-    "champ": "clearance",
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Formalités de sortie généralement faites dans un port de plaisance ou une capitainerie, pas au mouillage."
+    "justification": "Mouillage ouvert en baie peu profonde, sans trou à cyclone reconnu ; à quitter en cas d'alerte."
    },
    {
     "champ": "clearance_detail",
-    "valeur": "Marina du François (Le François), à confirmer",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Marina-du-Francois-Martinique-",
-    "justification": "Marina du François, dans la baie, est le point d'appui le plus proche. Procédure de clearance à confirmer auprès de la marina."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage libre sur sable hors bouées payantes ; aucune redevance d'ancrage connue sur ce secteur."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Martinique, département français : la devise de référence est l'euro."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Mouillage libre hors bouées ; pas de tarif connu",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de tarif de mouillage identifié ; le prix de 0 vaut pour l'ancrage libre hors bouées."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Marina-du-Francois-Martinique-",
-    "justification": "Le récif de la baie bloque la houle du large ; la baie peu profonde est décrite comme abritée des vagues."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
+    "valeur": "Fort-de-France",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Herbiers et récifs coralliens signalés dans le havre ; intérêt des fonds non documenté, valeur déduite."
+    "justification": "Port d'entrée usuel de Martinique ; à vérifier auprès de la capitainerie de la marina du François."
    },
    {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
+    "champ": "svc_supermarche",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Courses au bourg du François selon le guide du dossier ; distance non vérifiée."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "Sur place",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de poste visiteur confirmé à l'appontement de Dostaly (guide) ; eau au quai non signalée."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plusieurs dizaines de km de la baie du François."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de liaison par bac signalée depuis la côte est au niveau du François ; les ferries partent de Fort-de-France."
+    "source": "web",
+    "url": "https://www.sea-seek.com/en/Marina-du-Francois-Martinique-",
+    "justification": "La marina du François est petite et la plupart des bateaux y sont tirés à terre, ce qui suppose une cale ou un moyen de halage."
    }
   ],
-  "remarque": "Recherches : 2 requêtes web (FR et EN) et 3 pages lues, dont la fiche sea-seek de la marina du François (source principale). La fiche figaronautisme a renvoyé une erreur 403 et le PDF d'observatoire n'a pas été lisible. Aucune source ne parle de Dostaly ni du mouillage du havre. Champs laissés vides faute de source fiable : bouées, tirant d'eau, longueur max, abris, vent irrégulier, trajet annexe, débarquement, sûreté, calme, affluence, eau, nuisances, plage, paysage et la plupart des services. Les valeurs « connaissance » sont des déductions à vérifier sur place ou auprès de la capitainerie.",
-  "_tours": 7,
-  "_cout_usd": 0.04140491
+  "remarque": "Recherches : 4 requêtes web (français et anglais), 1 page lue (sea-seek, marina du François) ; une page figaronautisme a renvoyé 403 et une page everand n'a été lue que via l'extrait de recherche. Aucune source trouvée sur les bouées, les tirants, les longueurs, la sûreté, l'eau ou le calme du Havre du François. Les champs tirant_max, longueur_max, abri_de, vent_irregulier, clearance, trajet_annexe, débarquement, sûreté, calme, affluence, eau, nuisances, plage, fonds_marins et paysage restent vides faute de source fiable. La profondeur 10 est un maximum de baie, pas une valeur au mouillage ; à vérifier. Les services de la marina (Pointe Bateau) sont à confirmer auprès de la capitainerie (05 96 54 15 15, selon sea-seek).",
+  "_tours": 8,
+  "_cout_usd": 0.05506911000000001
  }
 }

@@ -1,0 +1,879 @@
+{
+ "empreinte": "503a5992af1579174df8555833b1ba0eed809476",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Deshaies",
+  "zone": "Guadeloupe · Basse-Terre",
+  "position_wgs84": "16.3062, -61.7939",
+  "connu": {
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_eau_quai_tarif": "Payant (Plein d’eau au quai : tarif)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "45 (Places au total (nombre))",
+   "vhf": "16 / 68 (Canal VHF)",
+   "svc_toilettes_tarif": "Gratuit (Toilettes : tarif)",
+   "clearance": "Oui (Clearance sur place)"
+  },
+  "guide": [
+   "Deshaies : baie et quai du bourg",
+   "Type, fonds, prix et approche : Côte nord-ouest de Basse-Terre ; pas de marina, port-abri et champ d’environ 45 bouées payantes ; ancre autorisée dans les zones dédiées, hors chenal et herbiers. Sable par endroits, roches et rafales sous le relief. Attention à la houle de nord. 22 à 25 € relevés fin 2026 selon le bateau, à confirmer. Gestionnaire du mouillage sur VHF 16 / 68 ou agents en annexe, en journée ; service portuaire 06 90 25 37 80 d’après la Douane. Clearance : borne au restaurant Le Pélican, front de mer.",
+   "Eau, carburant, technique et vie à terre : Ponton réservé aux annexes. Pas de branchement sur bouée ; eau au ponton des annexes ou via les commerces, 4,50 €/m³ indiqués par la commune en 2025. Pas de pompe sur l’eau : jerricans à la station routière à l’entrée nord du bourg. Douches et WC chez certains restaurants/prestataires, petite participation. Aucune installation pour les eaux noires. Aucun chantier ni accastillage ; pas de levage quillard. Restaurants créoles, supérettes, boulangeries, laverie, Wi-Fi, loueurs ; jardin botanique, plongée et Grande Anse."
+  ],
+  "manquants": [
+   {
+    "champ": "nature",
+    "libelle": "Type d’installation",
+    "genre": "choix",
+    "valeurs": {
+     "marina": "Marina",
+     "plaisance_public": "Port de plaisance public",
+     "quai": "Quai ou port de pêche",
+     "bouees": "Champ de bouées géré",
+     "commerce": "Port de commerce"
+    }
+   },
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_wifi": "Wifi",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_marche": "Marché",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "nature",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-08-20/80682-guadeloupe-deshaies-mouillage-incontournable-sur-la-route-du-nord",
+    "justification": "La commune a délimité une zone de mouillage sur ancre avec des bouées payantes (32 à l'interview de 2025), sans marina ni port de plaisance."
+   },
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Port d'entrée et de sortie fréquenté par les bateaux de passage ; mouillage et bouées ouverts aux visiteurs."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Aucun pont ni écluse ; entrée libre par la mer, de jour conseillée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Entrée par la mer décrite comme simple, mais plus prudente de jour, zone souvent fréquentée ; aucun ouvrage d'accès signalé."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée peu marquée en Guadeloupe ; courant négligeable dans la baie, le vent et la houle comptant davantage."
+   },
+   {
+    "champ": "poste",
+    "valeur": "bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Mouillage sur bouées du champ ; l'article ne mentionne qu'un ponton d'annexes, pas de quai ni de ponton pour les bateaux."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "15",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/fr/port/port-de-deshaies/32085",
+    "justification": "La fiche Navily indique une longueur maximale de 15 m pour les bouées ; la grille de prix du guide suit la même échelle."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Gestionnaire joignable sur VHF 16/68 ou par téléphone, d'après le dossier ; pas de réservation en ligne connue."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide signale la houle de nord comme la principale houle à surveiller à Deshaies."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Gestionnaire et agents en annexe présents en journée seulement, d'après le dossier ; pas de gardiennage de nuit."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun ponton réservé aux bateaux, donc pas de contrôle d'accès ; le ponton des annexes reste ouvert."
+   },
+   {
+    "champ": "langues",
+    "valeur": "fr;en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Français officiel ; anglais courant dans les restaurants et loueurs touristiques du bourg."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Deshaies même : formalités en libre-service au restaurant Le Pélican",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Deshaies est port d'entrée et de sortie ; l'article décrit un ordinateur en libre-service au Pélican pour les formalités."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "22",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/guadeloupe/deshaies/view/docking",
+    "justification": "Noonsite : 22 € la nuit jusqu'à 12 m (tarifs de 2021) ; le guide donne 22 à 25 € fin 2026, à confirmer."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bouées payantes gérées par la commune de Deshaies, en France : tarifs en euros."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Tarif de bouée facturé par nuit et par bateau, selon les sources et le dossier."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Bouée seule : ni eau ni électricité sur la bouée, d'après le dossier",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier indique qu'il n'y a pas de branchement sur bouée ; l'eau se prend au ponton des annexes ou chez les commerces."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "70",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aéroport de Pointe-à-Pitre à environ une heure de route par le nord de Basse-Terre ; estimation de trajet en taxi."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (saison sèche, fêtes de fin d'année)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique aux Antilles de décembre à avril, avec pic pendant les fêtes de fin d'année."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;visite;observation;gastronomie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier cite la plongée, le jardin botanique et les restaurants créoles du bourg."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Vent très canalisé dans la baie ; prévoir beaucoup de chaîne au mouillage",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Yachting Monthly signale un vent fortement canalisé par le relief ; l'auteur conseille beaucoup de chaîne."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-08-20/80682-guadeloupe-deshaies-mouillage-incontournable-sur-la-route-du-nord",
+    "justification": "Baie encadrée de hautes falaises et village coloré ; Figaro Nautisme la présente comme un mouillage incontournable."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "ressac",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier signale houle de nord et rafales sous le relief ; ressac possible par certaines houles, sans bassin fermé."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Entrée par la mer simple mais à faire de jour ; surveiller les casiers de pêche signalés par de petites bouées."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/guadeloupe/deshaies/view/docking",
+    "justification": "La plupart des bouées sont occupées par des bateaux locaux ; le mouillage est très fréquenté, donc réserver en saison."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Cafés et restaurants au bord de l'eau, dans le bourg, à quelques pas du dinghy dock."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
+    "justification": "Yachting Monthly signale un Wi-Fi payant couvrant la baie et plusieurs cafés ; le guide mentionne aussi le Wi-Fi."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de branchement électrique sur bouée ni au quai, d'après le dossier."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune liaison maritime régulière au départ de Deshaies ; les ferries partent d'autres ports de Basse-Terre."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aéroport à proximité de Deshaies ; l'aéroport le plus proche est celui de Pointe-à-Pitre."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun chantier ni levage à Deshaies, pas de levage quillard, d'après le dossier."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun chantier à Deshaies, donc pas de cale de halage, d'après le dossier."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun chantier ni aire de carénage à Deshaies, d'après le dossier."
+   },
+   {
+    "champ": "svc_stockage_sec",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun chantier ni stockage à sec signalé à Deshaies, d'après le dossier."
+   }
+  ],
+  "remarque": "Pages lues avec succès : seul Yachting Monthly (lecture directe). Figaro Nautisme, Noonsite (docking) et Navily ont répondu 403 ; ces sources ne sont citées que d'après les extraits de recherche, à vérifier. Sources en désaccord : Figaro (32 bouées payantes, 50 prévues) contre le guide (environ 45 bouées) ; Yachting Monthly évoque des bouées gratuites alors que le guide et les autres sources parlent de bouées payantes ; les tarifs Noonsite datent de 2021. Champs non renseignés faute de source fiable : places_visiteurs (45 au total, nombre visiteurs inconnu), tirant_entree, tirant_poste, chenal, catamarans, abri_cyclonique, politique_cyclone, tension, frequence (pas de branchement sur bouée), svc_gazole, svc_essence, svc_pharmacie et les autres services non documentés. Les VHF et le numéro de capitainerie ne sont pas confirmés par le web.",
+  "_tours": 12,
+  "_cout_usd": 0.07367645999999999
+ }
+}

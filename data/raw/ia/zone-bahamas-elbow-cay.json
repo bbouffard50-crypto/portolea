@@ -1,0 +1,67 @@
+{
+ "empreinte": "391dde3d0a672b5fb7e1dba0c4117f1f968683d8",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Elbow Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Abacos",
+  "escales": [
+   "Crystal Waters (port ou marina)",
+   "Hope Town Harbour (mouillage)",
+   "Lubbers Marina (port ou marina)",
+   "North End Boat Basin (port ou marina)",
+   "Sea Horse Marina (port ou marina)",
+   "Sea Spray Marina (port ou marina)",
+   "Tilloo Public Dock (port ou marina)"
+  ],
+  "guide": [
+   "Elbow Cay : Hope Town — Mouillage et prix : Champ de bouées et petits quais, plus ancre extérieure seulement si carte, houle et baignade le permettent. Peu de place à l’intérieur ; pas de bouée sans confirmation du gestionnaire.",
+   "Elbow Cay : Hope Town — Services et visite : Eau et carburant à organiser selon établissement ; restaurants, golf-cart et phare. Pour levage/stock lourd, préparer Marsh Harbour ou un chantier en amont."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Elbow Cay",
+  "description": [
+   "Elbow Cay est une petite île d'environ huit kilomètres de long, dans l'archipel des Abaco, à l'est de Marsh Harbour, face à Great Abaco. Son village, Hope Town, se parcourt à pied : voitures et voiturettes s'arrêtent à ses abords. Un phare historique domine le secteur, et les boutiques et restaurants se regroupent dans les ruelles. On vient ici pour le calme, la promenade et l'histoire des loyalistes, installés sur l'île à partir de 1785.",
+   "Pour un voilier, Hope Town sert de point d'attache central. Le plan d'eau est exigu et l'accès demande de l'attention : mieux vaut entrer et sortir à marée haute ou montante. Les bouées se prennent dans l'ordre d'arrivée, et il peut être utile de réserver. Le débarcadère au pied du phare sert à l'annexe, mais le bateau ne doit pas y stationner. À terre, restaurants, boutiques et phare se rejoignent à pied. Le secteur compte aussi des marinas et des quais que Portolea recense."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Marsh Harbour, sur Great Abaco, figure parmi les ports d'entrée. Déclarez et payez en ligne avant l'arrivée, ou présentez-vous aux douanes. Gardez les originaux des papiers d'identité et de l'immatriculation. Les montants annoncés varient selon la longueur et la durée : à confirmer."
+   ],
+   [
+    "Mouillage à Hope Town",
+    "Les bouées se prennent dans l'ordre d'arrivée et l'espace est vite compté. Mouiller hors du port exige un temps calme et un fond adapté ; un secteur à l'ouest du phare est cité par des plaisanciers. Contactez les loueurs de bouées sur le canal 16 VHF."
+   ],
+   [
+    "Services à terre",
+    "Eau et carburant se règlent directement avec chaque établissement du port. Les douches sont payantes. Restaurants et voiturettes se trouvent hors du centre. Pour un levage ou un gros entretien, Marsh Harbour est l'option la plus proche, à préparer en amont."
+   ]
+  ],
+  "histoire": [
+   [
+    "1785",
+    "Des loyalistes britanniques, dont Wyannie Malone, s'installent sur l'île après la guerre d'indépendance américaine."
+   ],
+   [
+    "1863",
+    "Le phare d'Elbow Reef est achevé à Hope Town ; les habitants, qui vivaient en partie des épaves, s'y étaient d'abord opposés."
+   ],
+   [
+    "1959",
+    "L'aéroport de Marsh Harbour, sur Great Abaco, est construit."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Elbow_Cay",
+   "https://www.bahamascustoms.gov.bs/VISITOR-INFO/MARINE-VESSEL-%20DECLARATIONS-CRUISING-PERMITS/"
+  ],
+  "remarque": "Reformulé pour s'écarter du guide : description et mouillage réécrits. Corrections : la phrase sur les rues interdites aux voitures est remplacée (voitures et voiturettes arrivent aux abords du village) ; l'affirmation sur l'isolement levé par l'aéroport et les dégâts de Dorian ont été retirés faute de source lue. Statut d'ouverture du phare aux visiteurs non confirmé. Date du phare : 1863 retenue, les sources divergent parfois. Tarifs de permis et conditions de clearance non datés sur la page officielle, à confirmer auprès des douanes avant l'arrivée. Les règles de mouillage et de bouées relèvent de témoignages et de guides de charter, à vérifier auprès du gestionnaire sur le canal 16 VHF.",
+  "_tours": 7,
+  "_cout_usd": 0.04905978999999999
+ }
+}

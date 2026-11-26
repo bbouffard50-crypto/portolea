@@ -1,6 +1,6 @@
 {
- "empreinte": "c93b71976cb1085e317cfbdfd1b930ee90b15e11",
- "date": "2026-11-24",
+ "empreinte": "46d76670d9b0c6d27e41ad56aafff232d8a1e270",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,13 @@
    "activites": "randonnée (Activités)",
    "fonds_marins": "Intéressants (Fonds marins)",
    "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Aucun coffre signalé à Fidelin  ;  mouillage sur ancre (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, orages et alertes possibles (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Terre-de-Haut (Bourg des Saintes) (Port d’entrée le plus proche)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Fidelin / Fideling, Terre-de-Bas",
@@ -24,12 +30,6 @@
    "Débarquement, commodités et balade : Pas de ponton annexe ni de services nautiques confirmés. Palmes-masque-tuba par mer calme ; Grande-Anse et sentiers à terre. Marcher ou s’organiser depuis les bourgs plutôt que compter sur une voiture de location au mouillage."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -44,7 +44,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -57,15 +57,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -98,12 +89,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -127,21 +112,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -351,88 +321,137 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Aucun coffre signalé à Fidelin (Noonsite, date inconnue) ; mouillage sur ancre",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite indique aucun coffre à Anse Fideling ; le guide ne documente pas non plus de bouée visiteurs."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Petite crique peu profonde mouillée à l'ancre : déduction, capacité d'un à trois bateaux probable."
+    "justification": "Petite crique sans bouée ni ponton, mouillage sur ancre : la place pour plusieurs bateaux est limitée."
    },
    {
-    "champ": "profondeur",
-    "valeur": "2,5 à 5",
+    "champ": "statut",
+    "valeur": "restreint",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/iles-de-saintes-crowded-unwelcoming-update-february-2014/",
-    "justification": "2,5 m relevés au guide ; un rapport de 2014 cite un mouillage vers 4-5 m. Non vérifié à la lecture."
+    "source": "connaissance",
+    "justification": "Le guide ne mouiller que « là où elle est autorisée » : l'ancrage semble soumis à une zone ou à des règles locales."
    },
    {
-    "champ": "maree",
+    "champ": "statut_detail",
+    "valeur": "Ancre seulement là où c'est autorisé ; zone exacte et règles locales non vérifiées",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Précision de prudence : aucune délimitation réglementaire trouvée dans mes recherches pour Fidelin."
+   },
+   {
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; courants négligeables au mouillage d'une petite crique."
+    "justification": "Crique peu profonde, ouverte à la houle et aux rafales : pas un trou à cyclone reconnu, à quitter en alerte."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, orages et alertes possibles",
-    "confiance": "moyenne",
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique habituelle en Guadeloupe, de juin à novembre."
+    "justification": "Petite anse sans ponton : le trajet annexe vers la plage reste probablement court."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucun service ni poste de douane signalé au mouillage ; formalités à faire ailleurs."
+    "justification": "Absence de ponton annexe et fond de sable peu profond : un débarquement à pied dans l'eau est probable."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Terre-de-Haut (Bourg des Saintes)",
+    "champ": "prix_montant",
+    "valeur": "0",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Les formalités d'entrée de l'archipel se font au bourg des Saintes, à Terre-de-Haut."
+    "justification": "Pas de bouée ni de service de mouillage documenté : l'ancrage libre ne fait pas l'objet d'un tarif connu."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Devise par défaut pour la Guadeloupe (département français) ; sans objet tant que le prix est nul."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Ancrage libre, sans bouée ni tarif connu",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de bouée visiteurs documentée ; un tarif de mouillage n'est donc pas attendu à Fidelin."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Crique peu profonde (2,50 m relevés en un point), sans sondage d'entrée : approche prudente, de jour seulement."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage isolé sans surveillance connue : vigilance habituelle recommandée pour l'annexe et les effets à bord."
    },
    {
     "champ": "calme",
     "valeur": "calme",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/guadeloupe/les-saintes/terre-de-bas",
-    "justification": "Un guide de voyage décrit Terre-de-Bas comme plus calme et tournée vers la nature que Terre-de-Haut."
+    "justification": "Terre-de-Bas décrite comme plus sauvage et moins fréquentée que Terre-de-Haut, ce qui suggère un mouillage calme.",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles"
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Site isolé et peu fréquenté, à l'écart du bourg de Terre-de-Bas",
+    "confiance": "faible",
+    "source": "web",
+    "justification": "Terre-de-Bas est présentée comme plus sauvage et moins fréquentée que Terre-de-Haut, d'après un article de 2026.",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles"
    },
    {
     "champ": "affluence",
     "valeur": "quelques",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/guadeloupe/les-saintes/terre-de-bas",
-    "justification": "Terre-de-Bas est décrite comme moins fréquentée que Terre-de-Haut ; affluence supposée modeste."
+    "justification": "Terre-de-Bas, moins fréquentée que Terre-de-Haut et sans bouée : quelques bateaux plutôt que foule au mouillage.",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles"
    },
    {
-    "champ": "approche",
-    "valeur": "jour",
+    "champ": "eau",
+    "valeur": "claire",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Crique peu profonde avec rafales et houle traversière : entrée de jour conseillée (déduction)."
+    "justification": "Fond de sable en eau peu profonde des Saintes : eau généralement claire, sans source de pollution signalée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "aucune",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune nuisance récurrente (odeurs, sargasses, moustiques) documentée pour ce site dans mes recherches."
+   },
+   {
+    "champ": "plage",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Crique à fond de sable avec une petite plage ; Grande-Anse, plus large, se trouve à terre à distance de marche."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Cadre de crique sauvage de l'archipel des Saintes, classé parmi les plus beaux sites de la région."
    }
   ],
-  "remarque": "Recherches : 6 requêtes, 2 pages lues ; les deux autres (Noonsite, blog Navily) renvoient 403, donc Noonsite et Navily ne sont connus que par les extraits de recherche. Non proposés faute de source fiable : tirant, longueur, abris et houle, statut réglementaire (le guide dit « là où elle est autorisée », sans précision), prix, sûreté, eau, nuisances, plage, paysage, abri cyclonique, et tous les svc_* (aucune source ne les situe par rapport au mouillage). Le rapport 2014 et le guide routard n'ont été vus qu'en extrait de recherche, à vérifier.",
+  "remarque": "Recherches : 4 requêtes web et 4 pages tentées, dont 3 ont renvoyé 403 (Noonsite, Navily, Figaro) et une dépassait la taille maximale (sea-seek PDF) : je n'ai lu aucune page en entier, seulement des extraits de résultats de recherche. Les champs issus du web (calme, calme_note, affluence) reposent donc sur ces extraits et restent faibles. Non renseignés faute de source : profondeur (le seul relevé de 2,50 m du guide ne suffit pas à définir une plage), tirant_max, longueur_max, abri_de, houle_de, statut_detail sûr, surete_note, affluence_periode, et tout le bloc services (svc_*), que je n'ai pas recherché. Aucune bouée ni arrêté spécifique à Terre-de-Bas n'a été trouvé ; les textes généraux (herbiers, ZMEL) concernent d'autres secteurs ou les eaux intérieures.",
   "_tours": 10,
-  "_cout_usd": 0.08016092000000001
+  "_cout_usd": 0.055143080000000004
  }
 }

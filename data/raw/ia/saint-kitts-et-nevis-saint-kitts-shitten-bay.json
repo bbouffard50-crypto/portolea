@@ -1,0 +1,561 @@
+{
+ "empreinte": "e336b411736e7a26f99ae74bbeb7948697cbe169",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Shitten Bay",
+  "zone": "Saint-Kitts-et-Nevis · Saint-Kitts",
+  "position_wgs84": "17.2258, -62.6616",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "paysage": "Agréable (Paysage)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Saint-Kitts : South Friars, Frigate, White House / Shitten Bay",
+   "Amarrage, fond et prix : Haltes de beau temps sur sable identifié, congestion, bouées non garanties, houle et fond récifal en bordure. Pas de prix ou de poste de nuit garanti.",
+   "Services et visite : Plages, restos selon baie, voiture à Saint-Kitts ; pas de plein ou chantier présumés."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Quelques bouées utilisées par les excursions ; non garanties, gestion inconnue",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.getexperience.com/st-kitts-southwest-anchorages-tips",
+    "justification": "Résultats de recherche : bouées utilisées par les tour-opérateurs, à éviter pour s'ancrer. Nombre et gestionnaire non trouvés."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie prisée des excursions, congestion signalée par le guide ; petit plan d'eau, une dizaine de bateaux probable."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "2–6",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.getexperience.com/st-kitts-southwest-anchorages-tips",
+    "justification": "Tableau de blog : 6 à 20 ft (≈2 à 6 m) sur fond de sable à Shitten Bay et Majors Bay. Page non lue (accès refusé)."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marées faibles en mer des Caraïbes ; courant négligeable dans une baie abritée de la côte sous le vent."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE;E",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sous le vent de Saint-Kitts, à l'abri des alizés de nord-est et d'est. Déduction, non vérifiée sur une page."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique des Antilles, de juin à novembre ; mouillage ouvert, à éviter en alerte."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte sans trou à cyclone reconnu ; partir en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage de baie, pas un port d'entrée ; les formalités se font à Basseterre ou à Christophe Harbour."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Basseterre (Port Zante) ; Christophe Harbour en saison (nov.–mai)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-kitts-nevis/st-kitts/basseterre/view/clearance",
+    "justification": "Résultats de recherche : Basseterre seul port d'entrée ; Christophe Harbour accepte les yachts en saison. Page non lue."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Épave à portée de snorkel juste au large de la plage ; trajet d'annexe probablement court. Distance non précisée."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Plage accessible depuis le mouillage, près des épaves ; débarquement sur la plage signalé dans les résultats."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;excursion",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Snorkeling réputé sur épaves et récif ; excursions en catamaran s'y arrêtent, selon la page lue."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Nuits décrites très calmes ; bateaux d'excursion présents le jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.getexperience.com/st-kitts-southwest-anchorages-tips",
+    "justification": "Résultats de recherche : nuits très calmes pour le mouillage, mais bateaux d'excursion de jour. Page non lue."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Journée, pendant les excursions en catamaran",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Page lue : site très fréquenté pour le snorkeling, avec arrêts de catamarans. Pics signalés en journée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Très fréquentée de jour pour le snorkeling ; calme la nuit selon les guides consultés."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Page lue : très fréquentée pour le snorkeling ; le guide signale aussi de la congestion."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Site de snorkeling réputé, eau attendue claire ; aucune mesure consultée."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wanderlog.com/place/details/5350423/shitten-bay",
+    "justification": "Page lue : récifs et épaves près du rivage ; avis mitigés sur la vie du récif."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : pas de plein présumé dans la baie."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : pas de plein présumé dans la baie."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : pas de chantier présumé ; mouillage de baie sans aire de carénage."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : pas de chantier présumé ; aucune cale de halage attendue."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : pas de chantier présumé ; aucun travel-lift attendu sur la baie."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : pas de chantier présumé ; aucune grue attendue sur la baie."
+   }
+  ],
+  "remarque": "Pages lues : seule Wanderlog (fiche Shitten Bay) a été lue ; getexperience, getboat, cruiserswiki, noonsite et bateaux.com ont renvoyé 403/410 ou ne mentionnent pas Shitten Bay, donc les valeurs « web » issues de ces URLs viennent de résultats de recherche non lus. Aucune source en français ni officielle trouvée pour bouées, prix, statut ou sûreté : ces champs restent absents. tirant_max, longueur_max, abri/houle et plage non renseignés faute de source fiable. Les services « absent » reposent sur le dossier (pas de plein ni de chantier présumés).",
+  "_tours": 12,
+  "_cout_usd": 0.06154015
+ }
+}

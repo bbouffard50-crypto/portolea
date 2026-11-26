@@ -1,0 +1,70 @@
+{
+ "empreinte": "34f53826ec4e9d04e0310f639703fd6417cb3a07",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Jumentos Cays",
+  "niveau": "archipel",
+  "pays": "Bahamas",
+  "dans": "Bahamas",
+  "escales": [
+   "Jumentos Cays (point d’intérêt)"
+  ],
+  "guide": [
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town — Escale, fond et limites : Série de mouillages de beau temps sur sable selon côté ; très peu d’abris sûrs et aucun poste automatique par front d’ouest. Duncan Town n’est pas une escale facile de plein pour un bateau profond.",
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town — Services et accès à terre : Autonomie complète et marge de repli ; achats et transport uniquement si arrangeables à Duncan Town, pas de chantier."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Jumentos",
+  "description": [
+   "Les Jumentos forment une chaîne d'îles et de cayes en arc, longue de plus de 180 km, au sud des Bahamas et au-delà de Long Island. La plus méridionale n'est qu'à une soixantaine de milles au nord de Cuba. Peu de ces îles sont habitées. Ragged Island, qui couvre 23 km², est la principale : elle compte 44 habitants en 2022 et abrite la seule localité de la chaîne, Duncan Town. Le lieu est isolé et peu équipé. On y vient pour la nature sauvage et le calme, loin des routes de plaisance habituelles.",
+   "Aucune escale n'est publiée pour cette zone : ce qui suit sont des repères, à vérifier. Pour un voilier, le mouillage se fait surtout sur sable, à l'abri des alizés d'est. Hog Cay et House Bay sont protégés de ces vents. Between the Raggeds offre environ 3 m de fond annoncé. Les fronts froids d'hiver font tourner le vent et exposent plusieurs mouillages. Duncan Town, dans une baie peu profonde, n'est pas une escale facile pour un bateau à fort tirant d'eau. À terre, les ressources sont très limitées : il faut être autonome."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Duncan Town ne figure pas dans la liste des ports d'entrée désignés que nous avons consultée. Les plus proches cités sont Long Island et Inagua. Vérifier auprès des douanes avant de partir."
+   ],
+   [
+    "Permis et formalités",
+    "Un permis de navigation est requis pour les bateaux de plaisance étrangers. La pré-inscription en ligne reste possible, mais il faut se présenter aux douanes et à l'immigration du port d'entrée. Pavillon jaune hissé, seul le capitaine descend avant le dédouanement."
+   ],
+   [
+    "Mouillages",
+    "Hog Cay et House Bay : sable, abri des alizés d'est. Between the Raggeds : environ 3 m de fond annoncé. Flamingo Cay, côté North Bight : bon abri par vent du sud. Les fronts d'hiver font tourner le vent."
+   ]
+  ],
+  "histoire": [
+   [
+    "Époque lucayane",
+    "Les Autochtones lucayens appelaient la région Utiaquia, « terre de l'hutia de l'ouest »."
+   ],
+   [
+    "Exploration espagnole",
+    "Les Espagnols les nomment Islas de Arena, « îles de sable »."
+   ],
+   [
+    "XIXe siècle",
+    "Duncan Taylor aménage les salines de Ragged Island ; Duncan Town porte son nom."
+   ],
+   [
+    "Années 1930",
+    "L'industrie du sel atteint son pic, puis décline."
+   ],
+   [
+    "8 septembre 2017",
+    "L'ouragan Irma frappe directement Duncan Town ; l'évacuation obligatoire est ordonnée."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas",
+   "https://www.noforeignland.com/guides/countries/bs/areas/raggeds-jumentos",
+   "https://www.bahamas.com/boating-faqs"
+  ],
+  "remarque": "Une page de guide nautique sur les Jumentos était inaccessible (erreur 403) et n'a pas été lue. Duncan Town n'est pas mentionnée dans la liste des ports d'entrée consultée, et cette liste peut être ancienne : statut d'entrée non confirmé. Les profondeurs proviennent d'une seule source, sans garantie. Le dossier ne donne qu'un point d'intérêt, sans escale publiée. Aucun événement annuel sûr n'a été trouvé.",
+  "_tours": 9,
+  "_cout_usd": 0.04880683
+ }
+}

@@ -12,6 +12,8 @@ Usage : python3 etl/completer_ia.py                    Martinique (MQ), champs v
         python3 etl/completer_ia.py --essai            affiche le dossier du premier mouillage sans rien appeler
         python3 etl/completer_ia.py --relancer         ignore le cache
         python3 etl/completer_ia.py --modele sonnet    modèle (défaut : haiku, aussi bon que sonnet sur l'essai, 3 fois moins de jetons)
+        python3 etl/completer_ia.py tous --ports       les ports et marinas (grille D052) : data/review/attributs-ports-ia.csv,
+                                                       acceptées dans data/review/attributs-ports.csv (colonnes du fondateur, D057)
 
 Pour chaque mouillage : un dossier (nom, zone, position, faits connus, passage des guides, champs vides avec leurs valeurs
 permises) est soumis à Claude Code en ligne de commande (`claude -p`, abonnement du fondateur, aucune clé API), qui cherche
@@ -24,7 +26,8 @@ La fiche les lit après les faits du web (attributs_mouillage.ia, attributs) : e
 (source ouverte) passe avant elles, elles s'affichent « à confirmer » tant que le fondateur ne les a pas relues, et une proposition
 « faible » attend la relecture (relu = oui pour la montrer, non pour l'écarter).
 Cache : data/raw/ia/<fiche>.json (empreinte du dossier → réponse) ; le script est idempotent (il remplace ses lignes par lieu
-et garde la colonne relu). Rien n'est publié sans relecture ; aucune phrase ni photo d'un site n'est conservée.
+et garde la colonne relu). Depuis le 25/11/2026 (décision du fondateur), chaque passage accepte ses propositions sans
+relecture (attributs_mouillages.accepter_tout) ; une ligne écartée (relu = non) le reste. Aucune phrase ni photo d'un site n'est conservée.
 --facebook (D034, décision du fondateur, qui porte le risque : accès automatisé contraire aux conditions de Facebook, compte
 suspendable) : l'agent cherche aussi le nom du mouillage dans les groupes dont le fondateur est membre, listés une URL par ligne
 dans data/raw/facebook/groupes.txt (hors Git), par le Chrome connecté ; valeurs de critères seulement, jamais un texte, un nom
@@ -47,25 +50,28 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
 import attributs_mouillage as am  # noqa: E402
+import attributs_port as ap  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import referentiel  # noqa: E402
 
 CACHE = RACINE / "data/raw/ia"
 SORTIE = am.IA
+SORTIE_PORT = RACINE / "data/review/attributs-ports-ia.csv"  # même format ; acceptées dans attributs-ports.csv (D057)
 COLONNES = ["lieu", "champ", "valeur", "confiance", "source", "url", "justification", "date", "relu"]
 CONFIANCES = ("haute", "moyenne", "faible")
 SOURCES = ("web", "facebook", "connaissance")
 GROUPES = RACINE / "data/raw/facebook/groupes.txt"  # une URL de groupe par ligne, # pour un commentaire (hors Git)
 EXCLUS = {"tenue_experience", "nuit"} | set(referentiel.CALCULES)  # constaté sur place, ou calculé depuis les faits
-NUMERIQUES = ("prix_montant", "tirant_max", "longueur_max")
+NUMERIQUES = ("prix_montant", "tirant_max", "longueur_max", "places", "places_visiteurs", "tirant_entree", "tirant_poste", "aeroport_min")
 NOMBRE = re.compile(r"^\d+([.,]\d+)?$")
 PLAGE = re.compile(r"^(\d+(?:[.,]\d+)?)(?:\s*(?:–|-|à)\s*(\d+(?:[.,]\d+)?))?\s*m?$")  # profondeur : « 3 », « 3–8 »
+INTERNE = re.compile(r"\s*[,(]?\s*(?:selon|d['’]après) le dossier\)?", re.I)  # le mot de la consigne ne s'affiche pas
 LONGUEUR_TEXTE, LONGUEUR_JUSTIFICATION = 120, 160
 TOURS, TOURS_NAVIGATEUR, TOURS_FACEBOOK, PAUSE, DELAI = 20, 40, 12, 2.0, 900  # tours par appel (web, Chrome, + Facebook), pause, délai
 BUNDLE = Path.home() / "Library/Application Support/Claude/claude-code"  # le CLI livré avec l'application de bureau
 
-SYSTEME = """Tu es le documentaliste nautique de Nootic, guide collaboratif des mouillages des Antilles.
+SYSTEME = """Tu es le documentaliste nautique de Portolea, guide collaboratif des mouillages des Antilles.
 On te donne le dossier d'un mouillage : ce que les guides en disent déjà (« connu », « guide ») et la liste des champs vides
 (« manquants »), chacun avec ses valeurs permises. Propose une valeur pour chaque champ vide que tu peux renseigner avec une
 bonne probabilité, d'après tes recherches sur le web (sites officiels, capitaineries et gestionnaires de bouées, arrêtés,
@@ -82,10 +88,15 @@ Règles :
   d'un site, jamais un nom de personne ni de pseudonyme ; un prix sans date connue le dit.
 - Cherche en français et en anglais ; 6 recherches au plus, 4 pages lues au plus.
 Réponds uniquement par le JSON demandé."""
+SYSTEME_PORT = (SYSTEME.replace("des mouillages des Antilles", "des mouillages, ports et marinas des Antilles")
+                .replace("le dossier d'un mouillage", "le dossier d'un port ou d'une marina")
+                .replace("capitaineries et gestionnaires de bouées, arrêtés", "capitainerie, tarifs publiés, plans du port, autorités portuaires"))
 RECHERCHE = """
 Avant de répondre, cherche sur le web : au moins deux recherches (le nom du mouillage avec son île, en français puis en anglais ;
 « anchorage », « mouillage », « bouées », « arrêté » selon les champs vides), et lis les pages utiles. Préfère une valeur appuyée
 par une page (source « web ») à un souvenir."""
+RECHERCHE_PORT = (RECHERCHE.replace("le nom du mouillage avec son île", "le nom du port avec son île")
+                  .replace("« anchorage », « mouillage », « bouées », « arrêté »", "« marina », « port », « tarifs », « capitainerie », « dockage »"))
 NAVIGATEUR = """
 Tu cherches avec le navigateur Chrome du fondateur (outils claude-in-chrome) : ouvre un onglet (tabs_create_mcp), va sur un
 moteur de recherche (navigate), lis les résultats et les pages avec get_page_text ou find, jamais de capture d'écran ni de
@@ -123,31 +134,43 @@ def champs_cibles():
     return o
 
 
+def champs_cibles_port():
+    """Les mêmes, pour la grille du port (D052) : faits, critères à saisir, services et leur tarif au ponton."""
+    o = [(c, libelle, genre, list(valeurs)) for c, libelle, genre, valeurs in referentiel.FAITS_PORT]
+    o += [(c, libelle, "choix", [(v, t) for v, t, _ in valeurs]) for c, libelle, _, calcule, valeurs in referentiel.CRITERES_PORT if not calcule]
+    for s in referentiel.SERVICES_PORT:
+        o.append((f"svc_{s}", referentiel.LIBELLE_SERVICE[s], "choix", list(referentiel.PRESENCE)))
+        if s in referentiel.SERVICES_PONTON:
+            o.append((f"svc_{s}_tarif", f"{referentiel.LIBELLE_SERVICE[s]} : tarif", "choix", list(referentiel.TARIF_PONTON)))
+    return o
+
+
 CIBLES = {c: (libelle, genre, valeurs) for c, libelle, genre, valeurs in champs_cibles()}
+CIBLES_PORT = {c: (libelle, genre, valeurs) for c, libelle, genre, valeurs in champs_cibles_port()}
 
 
-def libelle(champ, valeur):
+def libelle(champ, valeur, cibles=CIBLES):
     """La valeur d'un champ connu, lisible : « sable ; herbier (Nature du fond) »."""
-    if champ not in CIBLES:
+    if champ not in cibles:
         return valeur
-    titre, _, valeurs = CIBLES[champ]
+    titre, _, valeurs = cibles[champ]
     noms = dict(valeurs)
     texte = " ; ".join(noms.get(v, v) for v in str(valeur).split(";") if v)
     return f"{texte} ({titre})"
 
 
-def dossier(nom, zone, lieu, passage, a):
+def dossier(nom, zone, lieu, passage, a, cibles=CIBLES):
     """Ce que l'agent reçoit : position, faits connus, passage des guides, champs vides avec leurs valeurs permises."""
-    connu = {k: libelle(k, v) for k, v in a.items() if not k.startswith("_") and v}
+    connu = {k: libelle(k, v, cibles) for k, v in a.items() if not k.startswith("_") and v}
     guide = []
     if passage:
         guide.append(passage.get("titre", ""))
         guide += [f"{titre} : {am.nettoyer(texte)}" for titre, texte in passage.get("colonnes", []) if texte]
     manquants, services = [], {}
-    for champ, (titre, genre, valeurs) in CIBLES.items():
+    for champ, (titre, genre, valeurs) in cibles.items():
         if champ in a:
             continue
-        if champ.startswith("svc_"):
+        if champ.startswith("svc_") and not champ.endswith("_tarif"):
             services[champ] = titre
             continue
         m = {"champ": champ, "libelle": titre, "genre": genre}
@@ -169,8 +192,8 @@ def champs_vides(doss):
     return {m["champ"] for m in doss["manquants"]} | set(doss.get("services_manquants", {}).get("champs", ()))
 
 
-def prompt(doss):
-    return "Dossier du mouillage :\n" + json.dumps(doss, ensure_ascii=False)
+def prompt(doss, genre="mouillage"):
+    return f"Dossier du {genre} :\n" + json.dumps(doss, ensure_ascii=False)
 
 
 # ---- Appel de l'agent ----
@@ -192,12 +215,13 @@ def trouver_cli():
     return str(candidats[-1]) if candidats else None
 
 
-def commande(cli, modele, reseau, navigateur=True, groupes=()):
+def commande(cli, modele, reseau, navigateur=True, groupes=(), genre="mouillage"):
     """La ligne de commande : sortie JSON contrainte, sans réglages du projet ; si `reseau`, recherche par le Chrome du fondateur
     (`navigateur`, extension Claude in Chrome : une vraie session de navigation, que les sites ne prennent pas pour un robot)
     ou, sinon, par les outils WebSearch et WebFetch ; `groupes` : URL de groupes Facebook à consulter aussi (Chrome seulement)."""
     facebook = navigateur and reseau and groupes
-    consigne = SYSTEME + ((RECHERCHE + NAVIGATEUR if navigateur else RECHERCHE) if reseau else "")
+    systeme, recherche = (SYSTEME_PORT, RECHERCHE_PORT) if genre == "port" else (SYSTEME, RECHERCHE)
+    consigne = systeme + ((recherche + NAVIGATEUR if navigateur else recherche) if reseau else "")
     if facebook:
         consigne += FACEBOOK + "\n".join(f"- {g}" for g in groupes)
     tours = ((TOURS_NAVIGATEUR + (TOURS_FACEBOOK if facebook else 0)) if navigateur else TOURS) if reseau else 2
@@ -227,9 +251,9 @@ def lire_reponse(sortie):
     return so
 
 
-def appeler(cli, doss, modele, reseau, cwd, navigateur=True, groupes=()):
+def appeler(cli, doss, modele, reseau, cwd, navigateur=True, groupes=(), genre="mouillage"):
     env = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT")}
-    r = subprocess.run(commande(cli, modele, reseau, navigateur, groupes), input=prompt(doss), capture_output=True, text=True, env=env, cwd=cwd, timeout=DELAI)
+    r = subprocess.run(commande(cli, modele, reseau, navigateur, groupes, genre), input=prompt(doss, genre), capture_output=True, text=True, env=env, cwd=cwd, timeout=DELAI)
     if r.returncode != 0 and not r.stdout.strip():
         raise RuntimeError((r.stderr or "").strip()[-400:] or f"code {r.returncode}")
     return lire_reponse(r.stdout)
@@ -237,19 +261,20 @@ def appeler(cli, doss, modele, reseau, cwd, navigateur=True, groupes=()):
 
 # ---- Vérification et écriture ----
 
-def verifier(propositions, attendus):
+def verifier(propositions, attendus, cibles=CIBLES):
     """Les propositions recevables : champ attendu (parmi `attendus`), valeur permise (ou texte court, nombre pour un montant),
     confiance et source connues ; justification tronquée. Renvoie [{champ, valeur, confiance, source, url, justification}]."""
     attendus = set(attendus)
     o, vus = [], set()
     for p in propositions or []:
         champ, valeur = str(p.get("champ", "")).strip(), str(p.get("valeur", "")).strip()
-        if champ not in attendus or champ in vus or not valeur or champ not in CIBLES:
+        if champ not in attendus or champ in vus or not valeur or champ not in cibles:
             continue
-        _, genre, valeurs = CIBLES[champ]
+        _, genre, valeurs = cibles[champ]
         permises = {v for v, _ in valeurs}
         if genre == "texte":
-            if len(valeur) > LONGUEUR_TEXTE or (champ in NUMERIQUES and not NOMBRE.match(valeur)):
+            valeur = INTERNE.sub("", valeur).strip()
+            if not valeur or len(valeur) > LONGUEUR_TEXTE or (champ in NUMERIQUES and not NOMBRE.match(valeur)):
                 continue
             if champ == "profondeur":
                 plage = PLAGE.match(valeur)
@@ -313,6 +338,26 @@ def empreinte(doss, modele, reseau):
 
 # ---- Parcours ----
 
+def accepter_ports(chemin=SORTIE_PORT, ecrire_csv=None):
+    """Comme attributs_mouillages.accepter_tout, pour les ports (D057) : chaque proposition en attente passe dans la colonne du
+    fondateur de attributs-ports.csv, sauf si le fondateur a déjà rempli ce champ ; « relu = non » reste écartée.
+    Les valeurs ont déjà été vérifiées contre le référentiel (verifier). Renvoie (acceptées, laissées en attente)."""
+    lignes = lire(chemin)
+    fondateur, acceptees = ap.corrections(), 0
+    for ligne in lignes:
+        if ligne.get("relu", "").strip():
+            continue
+        ligne["relu"] = "oui"
+        acceptees += 1
+        fondateur.setdefault(ligne["lieu"], {}).setdefault(ligne["champ"], ligne["valeur"])
+    ecrire(lignes, chemin)
+    if ecrire_csv is None:
+        import attributs_ports
+        ecrire_csv = attributs_ports.ecrire
+    ecrire_csv(fondateur)
+    return acceptees, 0
+
+
 def redigees():
     res = {}
     for chemin in sorted((RACINE / "site/contenu/lieux").glob("*.json")):
@@ -321,10 +366,11 @@ def redigees():
     return res
 
 
-def mouillages(d, pays, lieu=None):
-    """Les mouillages placés des pays demandés (« tous » = tous), ou ceux dont la clé ou le nom contient `lieu`."""
+def mouillages(d, pays, lieu=None, type_="mouillage"):
+    """Les mouillages (ou les ports : `type_` = port_marina) placés des pays demandés (« tous » = tous), ou ceux dont la clé ou le
+    nom contient `lieu`."""
     for l in fiche_auto.escales(d, set()):
-        if l["type"] != "mouillage":
+        if l["type"] != type_:
             continue
         if lieu:
             if lieu.lower() in l["ext_key"].lower() or lieu.lower() in l["nom"].lower():
@@ -334,19 +380,25 @@ def mouillages(d, pays, lieu=None):
 
 
 def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer=False, modele="haiku", appel=None, navigateur=True,
-        facebook=False, pauvres=None):
+        facebook=False, pauvres=None, genre="mouillage"):
+    """`genre` : « mouillage » (grille D029, attributs-ia.csv) ou « port » (grille D052, attributs-ports-ia.csv)."""
+    port = genre == "port"
+    sortie, cibles_ = (SORTIE_PORT, CIBLES_PORT) if port else (SORTIE, CIBLES)
     d = donnees.charger()
-    deja = appuyees(lire()) if pauvres is not None else None
+    deja = appuyees(lire(sortie)) if pauvres is not None else None
     groupes = lire_groupes() if facebook else []
     if facebook and not groupes:
         sys.exit(f"--facebook : aucun groupe dans {GROUPES.relative_to(RACINE)} (une URL facebook.com/groups/… par ligne).")
-    fiches, fondateur, passages = redigees(), am.corrections(), fiche_auto.passages()
+    fiches, fondateur, passages = redigees(), (ap.corrections() if port else am.corrections()), fiche_auto.passages()
+    if port:
+        import services_port
+        officiels = services_port.officiels()
     cli = trouver_cli() if appel is None else "test"
     if not cli and not essai:
         sys.exit("Claude Code introuvable : installer le CLI `claude` (ou l'application de bureau Claude) et s'y connecter.")
-    cwd = tempfile.mkdtemp(prefix="nootic-ia-")  # hors du projet : aucun CLAUDE.md ni réglage n'est chargé
+    cwd = tempfile.mkdtemp(prefix="portolea-ia-")  # hors du projet : aucun CLAUDE.md ni réglage n'est chargé
     aujourdhui = date.today().isoformat()
-    cibles = list(mouillages(d, set(pays), lieu))
+    cibles = list(mouillages(d, set(pays), lieu, "port_marina" if port else "mouillage"))
     nouvelles, traites, compte, confiances, sans, interroges = [], set(), Counter(), Counter(), [], 0
     for i, l in enumerate(cibles, 1):
         cle = l["ext_key"]
@@ -354,12 +406,16 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
             continue  # déjà assez de faits appuyés par une page
         z = d["par_cle"][l["zone_key"]]
         zone = donnees.imp.PAYS[z["pays"]] if z["niveau"] == "pays" else f'{donnees.imp.PAYS[z["pays"]]} · {z["nom"]}'
-        a = am.attributs(cle, passages.get(cle), fondateur, redige=(fiches.get(cle) or {}).get("criteres"),
-                         faits_ia={})  # sans ses propres propositions : il redit ce qu'il a déjà proposé, ou mieux
-        doss = dossier(fiche_auto.nom_affiche(d, l), zone, l, passages.get(cle), a)
-        slug = fiche_auto.nom_fiche(d, l)
+        slug, nom = fiche_auto.nom_fiche(d, l), fiche_auto.nom_affiche(d, l)
+        if port:
+            auto = ap.automatique(l, passages.get(cle), slug, officiels.get(cle), nom=nom)
+            a = ap.attributs(cle, passages.get(cle), l, slug, fondateur, auto=auto, nom=nom)
+        else:
+            a = am.attributs(cle, passages.get(cle), fondateur, redige=(fiches.get(cle) or {}).get("criteres"),
+                             faits_ia={})  # sans ses propres propositions : il redit ce qu'il a déjà proposé, ou mieux
+        doss = dossier(nom, zone, l, passages.get(cle), a, cibles_)
         if essai:
-            print(prompt(doss))
+            print(prompt(doss, genre))
             print(f"\n{len(champs_vides(doss))} champs vides, {len(doss['connu'])} connus — {slug}")
             return []
         if not champs_vides(doss):
@@ -376,7 +432,7 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
                 break
             interroges += 1
             try:
-                reponse = appeler(cli, doss, modele, reseau, cwd, navigateur, groupes) if appel is None else appel(doss)
+                reponse = appeler(cli, doss, modele, reseau, cwd, navigateur, groupes, genre) if appel is None else appel(doss)
             except Exception as e:  # noqa: BLE001 — on passe au mouillage suivant, l'erreur est dite
                 print(f"[{i}/{len(cibles)}] {slug} : échec ({str(e)[:200]})")
                 if "logged in" in str(e).lower():
@@ -387,7 +443,7 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
                                            "dossier": doss, "reponse": reponse}, ensure_ascii=False, indent=1), encoding="utf-8")
             time.sleep(PAUSE if appel is None else 0)
         vides = champs_vides(doss)
-        retenues = verifier(reponse.get("propositions"), vides)
+        retenues = verifier(reponse.get("propositions"), vides, cibles_)
         traites.add(cle)
         for r in retenues:
             compte[r["champ"]] += 1
@@ -401,8 +457,14 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
               + (f" ({detail})" if detail else "") + (f", {du_web} appuyées par une page" if retenues else "")
               + (f" · {tours} tours" if tours else ""))
     if not essai:
-        ecrire(fusionner(lire(), nouvelles, traites))
-        print(f"\n{len(nouvelles)} propositions pour {len(traites)} mouillages ({interroges} interrogés) → {SORTIE.relative_to(RACINE)}")
+        ecrire(fusionner(lire(sortie), nouvelles, traites), sortie)
+        if port:
+            acceptees, attente = accepter_ports(sortie)
+        else:
+            import attributs_mouillages  # acceptées sans relecture (décision du fondateur, 25/11/2026)
+            acceptees, attente = attributs_mouillages.accepter_tout(sortie)
+        print(f"{acceptees} propositions acceptées" + (f", {attente} hors référentiel laissées en attente" if attente else ""))
+        print(f"\n{len(nouvelles)} propositions pour {len(traites)} {genre}s ({interroges} interrogés) → {sortie.relative_to(RACINE)}")
         print("  confiance : " + ", ".join(f"{c} {n}" for c, n in confiances.most_common()))
         for champ, n in compte.most_common(15):
             print(f"  {champ:18} {n}")
@@ -431,4 +493,4 @@ if __name__ == "__main__":
     pays_ = tuple(a for a in args if not a.startswith("--")) or ("MQ",)
     run(pays_, lieu=lieu_, limite=int(limite_) if limite_ else None, reseau="--sans-reseau" not in drapeaux,
         essai="--essai" in drapeaux, relancer="--relancer" in drapeaux, modele=modele_, navigateur="--sans-navigateur" not in drapeaux,
-        facebook="--facebook" in drapeaux, pauvres=int(pauvres_) if pauvres_ else None)
+        facebook="--facebook" in drapeaux, pauvres=int(pauvres_) if pauvres_ else None, genre="port" if "--ports" in drapeaux else "mouillage")

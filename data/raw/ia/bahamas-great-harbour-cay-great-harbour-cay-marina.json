@@ -1,0 +1,831 @@
+{
+ "empreinte": "7f868205eab9b4547395bbdce9a2951d6913c6c3",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Great Harbour Cay Marina",
+  "zone": "Bahamas · Great Harbour Cay",
+  "position_wgs84": "25.7475, -77.8600",
+  "connu": {
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_eau_quai_tarif": "Payant (Plein d’eau au quai : tarif)",
+   "svc_douches": "Sur place (Douches)",
+   "clearance": "Oui (Clearance sur place)",
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [
+   "Great Harbour Cay / Bullock’s Harbour, Berry Islands",
+   "Mouillage et prix : Quai dans bassin protégé ; tarif chambres distinct du tarif bateau. Clearance publiée à la marina ou au quai désigné. Ancre extérieure à sélectionner suivant houle et sable.",
+   "Services et visite : Eau à confirmer ; fiche de pompe mise à jour 18 novembre 2026 : diesel 7,64 et essence ordinaire 6,49 USD/gal américain, à reconfirmer, pas un tarif national. Petits achats, plages et golf-cart sur arrangement, chantier lourd NC."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://greatharbourcay.com/index.html",
+    "justification": "Site officiel : marina de 65 postes, douane et immigration au quai pour les arrivées par mer, donc accueil des bateaux de passage."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "2,5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/bahamas/berry-islands/great-harbour-cay/view/docking",
+    "justification": "Noonsite (guide de 2017) : environ 2,5 m à marée basse moyenne dans le chenal. Autre source : 8 à 9 pieds dans le port."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/bahamas/berry-islands/great-harbour-cay/view/docking",
+    "justification": "Noonsite : chenal bien balisé de l'entrée jusqu'à la darse extérieure, rouge à tribord. Un plaisancier signale un balisage manquant."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "16 (écoute), 14 (travail)",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://waterwayguide-data.com/marina/great-harbour-cay-marina",
+    "justification": "Waterway Guide et Marinas.com : écoute sur le canal 16, travail sur le 14 ; le personnel répond sur ces canaux."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/bahamas/berry-islands/great-harbour-cay/view/docking",
+    "justification": "Profondeur de la passe donnée à marée basse moyenne : le niveau de marée compte pour entrer."
+   },
+   {
+    "champ": "places",
+    "valeur": "65",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://greatharbourcay.com/index.html",
+    "justification": "Site officiel : « 65-slip marina », soit 65 postes au total."
+   },
+   {
+    "champ": "poste",
+    "valeur": "",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": ""
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide-data.com/marina/great-harbour-cay-marina",
+    "justification": "Marinas.com et Waterway Guide : on appelle la marina par téléphone ou on hèle sur VHF 16/14 en approche."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sailingclick.com/marina/great-harbour-cay-yacht-club-and-marina",
+    "justification": "SailingClick : marina décrite comme « Hurricane Hole » pour sa protection naturelle en cas de tempête."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bahamas : réseau en 120 V, la valeur 110 V est la plus proche de la liste ; à confirmer au quai."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Bahamas distribuent le courant en 60 Hz, comme les États-Unis."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Bahamas sont anglophones ; le personnel de la marina parle anglais."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marina elle-même : douane et immigration au quai",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://greatharbourcay.com/index.html",
+    "justification": "Site officiel : la douane et l'immigration sont au quai de la marina, pas besoin d'un autre port d'entrée."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Hiver, de décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison touristique et de plaisance des Bahamas, de l'hiver au printemps ; date approximative."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; peche",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les Berry Islands sont connues pour la plongée et la pêche ; plages et golf-cart cités dans le dossier."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "ferme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://greatharbourcay.com/index.html",
+    "justification": "Site officiel : marina décrite comme protégée, bassin intérieur calme ; le dossier parle aussi de bassin protégé."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sailingclick.com/marina/great-harbour-cay-yacht-club-and-marina",
+    "justification": "SailingClick : entrée étroite, peu visible, à aborder de jour ; un plaisancier signale aussi une balise disparue."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier publie un prix au gallon (7,64 USD) ; le gazole est vendu, donc payant."
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier publie un prix d'essence au gallon (6,49 USD) ; service vendu, donc payant."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marina à postes sur pontons : branchement électrique au quai attendu, à confirmer."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Douches sur place d'après le dossier ; les sanitaires de la marina sont probablement accessibles aussi."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier mentionne de petits achats sur place ; commerces de l'île à quelques kilomètres, à confirmer."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'île dispose d'un aérodrome desservi en vol régional ; distance exacte non vérifiée."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Dossier : « chantier lourd NC », pas de chantier lourd, donc pas de travel-lift."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Dossier : « chantier lourd NC », donc pas de grue de manutention lourde."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Dossier : « chantier lourd NC », donc pas de cale de halage."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web (nom du port et île, tarifs/VHF, entrée/chenal) et 4 pages tentées. Noonsite, Marinas.com et Dockwa ont répondu 403 ; la page Waterway Guide 404 ; seul greatharbourcay.com (site officiel, après redirection) a été lu. Les valeurs VHF, réservation et chenal viennent donc des extraits de recherche, pas de la lecture complète. Longueur max non renseignée : Dockwa dit 130 ft, Fodor's et Marinas.com 150 ft. Tarifs non publiés, sauf le prix au gallon du dossier. Une entrée « poste » vide a été retirée faute de valeur. Champs laissés absents : tirant aux postes, longueur max, places visiteurs, prix, sûreté, calme, paysage, Wi-Fi, laveries, gardiennage. Vérifier le chenal (balise manquante signalée) et la hauteur d'eau à jour avant l'entrée.",
+  "_tours": 11,
+  "_cout_usd": 0.04555156
+ }
+}

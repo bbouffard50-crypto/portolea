@@ -1,0 +1,309 @@
+{
+ "empreinte": "7b68430fc75fee0dc46de59c72f2ed95406d5140",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Isla Palominos",
+  "zone": "Porto Rico · Isla Palominos",
+  "position_wgs84": "18.3519, -65.5834",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "fond": "sable (Nature du fond)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "bouees": "Bouées publiques, de jour  ;  gratuites  ;  nombre et gestionnaire non vérifiés (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, orages et houle plus forte (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Réserve naturelle La Cordillera (DRNA)  ;  bouées publiques de jour, halte sur sable là où autorisée (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Fajardo (marina, douane américaine) (Port d’entrée le plus proche)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_detail": "Bouées gratuites  ;  droit de 4 $ par personne pour les sorties snorkel commerciales (Détail du prix)",
+   "activites": "plongée ; nature ; excursions (Activités)",
+   "affluence": "Fréquenté (Affluence)",
+   "plage": "Belle plage (Plage)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "paysage": "Très beau (Paysage)",
+   "svc_supermarche": "Absent (Supermarché ou épicerie)",
+   "svc_boulangerie": "Absent (Boulangerie)",
+   "svc_marche": "Absent (Marché)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_eau_bidons": "Absent (Eau en bidons)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_poubelles": "Absent (Poubelles)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_douches": "Absent (Douches)",
+   "relu": "oui"
+  },
+  "guide": [
+   "La Cordillera : Icacos, Palominos, Cayo Lobos et Cayo Diablo",
+   "Amarrage, fond et prix : Haltes sur sable là où autorisées, récif et baignade. Bouées publiques de jour ; au côté ouest de Palomino, des zones extérieures sont bien plus profondes que les bouées, ne pas extrapoler les sondes.",
+   "Services et visite : Aucun plein, chantier ou quai de passage vérifié aux cayes ; emmener eau, nourriture et annexe."
+  ],
+  "manquants": [
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_grue": "Grue",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "abri_de",
+    "valeur": "SO; O",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Alizés d'est-nord-est : le côté ouest-sud-ouest de l'île est probablement sous le vent. Non vérifié sur ce mouillage."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houle d'alizé venant du large, secteur est à nord-est, typique de la côte nord-est de Porto Rico. Non vérifié."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Halte sur sable près de l'île, trajet en annexe probablement court. Non vérifié par une source."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide signale des haltes sur sable en bordure de plage, ce qui suggère un débarquement à pied dans l'eau."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Porto Rico est un territoire américain, monnaie USD. Le prix actuel est 0 : la devise ne sert qu'à titre indicatif."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage fréquenté de jour (bateaux, sorties snorkel commerciales). Ambiance du soir non vérifiée."
+   }
+  ],
+  "remarque": "Recherches peu fructueuses : 5 recherches et 2 pages lues. Aucune page ne donne de données propres à Palominos (bouées, nombre, profondeur, tirant d'eau, longueur max, services). marinas.com renvoie 403 et la page Wikipédia de La Cordillera n'a rien sur les bouées ni les fonds. Les chiffres trouvés (270 à 290 bouées pour toute la réserve, 10 000 bateaux par an) ne concernent pas ce mouillage précisément. Les champs capacite, profondeur, tirant_max, longueur_max, surete, eau, nuisances, roulis et les services restent donc absents : rien de fiable à proposer. Propositions basées sur la connaissance uniquement, à confirmer avant publication. Homonymes possibles : Palominos / Palominito (île voisine), et les coordonnées de marinas.com (18°20'53.88\" N, 65°34'31.09\" W) diffèrent d'environ 1 km de la position du dossier. Pour compléter : carte NOAA et guide Coast Pilot (chapitre 13), DRNA, ou un plaisancier local sur un groupe Facebook.\"}]",
+  "_tours": 9,
+  "_cout_usd": 0.06792869
+ }
+}

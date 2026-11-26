@@ -1,6 +1,6 @@
 {
- "empreinte": "3cc09eefb0e921da0891af5e511eefdc2d44b7be",
- "date": "2026-11-24",
+ "empreinte": "e3a3157df2b49a8346dd1d26fe6274b8244d6109",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,14 @@
    "fond": "sable (Nature du fond)",
    "plage": "Petite plage (Plage)",
    "activites": "randonnée (Activités)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "saison": "Juin à novembre : saison cyclonique, vents et houle forts possibles (Saison défavorable)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Grande-Anse, Terre-de-Bas",
@@ -42,7 +49,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -103,12 +110,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -331,12 +332,8 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
@@ -362,88 +359,14 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
-  "propositions": [
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, vents et houle forts possibles",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique atlantique officielle, du 1er juin au 30 novembre, couvrant les Antilles françaises."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone reconnu trouvé ; baie ouverte sur la côte est, donc à quitter en cas d'alerte (déduction)."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE;E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte est de Terre-de-Bas, exposée à l'Atlantique et aux alizés d'est-nord-est (déduction géographique)."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "O;NO",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte est : l'île protège des vents d'ouest et nord-ouest (déduction géographique, non vérifiée sur le terrain)."
-   },
-   {
-    "champ": "svc_restaurant",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Grande-Anse,_Terre-de-Bas",
-    "justification": "Wikipedia indique une plage de sable blanc avec restaurants et bars, situés dans le quartier de Grande-Anse."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Grande-Anse,_Terre-de-Bas",
-    "justification": "Wikipedia signale des bars sur la plage de Grande-Anse, à Terre-de-Bas."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Grande-Anse,_Terre-de-Bas",
-    "justification": "Wikipedia mentionne une épicerie (grocery) dans le village de Grande-Anse."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Grande-Anse,_Terre-de-Bas",
-    "justification": "Wikipedia mentionne une boulangerie dans le village de Grande-Anse."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aéroport à Terre-de-Bas ; la piste des Saintes se trouve sur Terre-de-Haut, de l'autre côté du chenal."
-   }
-  ],
-  "remarque": "Propositions prudentes : plusieurs champs restent volontairement absents faute de source fiable (bouées, profondeur, tirants, statut réglementaire, clearance, sûreté, eau). Les recherches n'ont trouvé aucun arrêté ni aucune information sur les bouées de Grande-Anse à Terre-de-Bas ; les pages Navily « Grande Anse » listées concernent un autre lieu (côte nord-ouest de la Guadeloupe). Les pages Navily (blog Les Saintes) et Figaro Nautisme (Baie des Saintes) ont renvoyé une erreur 403 et n'ont pas pu être lues. La page Wikipedia de Grande-Anse est un bref article ; ses coordonnées (15°51′32″N 61°37′29″W) sont à environ 1 km au nord de celles du dossier, ce qui reste dans le même quartier. Les valeurs de houle, d'abri et de cyclone sont des déductions géographiques, à vérifier avant publication.",
-  "_tours": 9,
-  "_cout_usd": 0.05664294
+  "propositions": [],
+  "remarque": "Aucune proposition : les recherches n'ont pas trouvé de donnée fiable propre au mouillage de Grande-Anse à Terre-de-Bas (profondeur, bouées, abri, statut, sûreté). Sources lues : Wikipedia « Grande-Anse, Terre-de-Bas » (https://en.wikipedia.org/wiki/Grande-Anse,_Terre-de-Bas) ne décrit qu'un quartier avec plage de sable blanc, restaurants et bars, une épicerie et une boulangerie ; rien sur l'ancrage, sauf qu'elle ne cite aucune source. Les pages Navily (fiche 52129), Noonsite et Navily « best anchorages of Les Saintes » ont renvoyé une erreur 403 et n'ont pas pu être lues. Les données trouvées concernent d'autres lieux : Petite Terre au nord-ouest de Terre-de-Bas (fond de sable vers 5 m, abritée du S au SO, https://blog.navily.com/en/blog/3-good-reasons-to-drop-anchor-in-petite-terre-islands/), Anse Fidelin (recommandée par un guide, sans profondeur) et Baie des Saintes (corps-morts obligatoires à Terre-de-Haut, https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles). La fiche Navily « Grande Anse » à 16°19' N / 61°47' O est sur la côte nord-ouest de la Grande-Terre, donc un homonyme. Un résumé de recherche (non vérifié, Noonsite) indique qu'à Les Saintes le mouillage est interdit dans et près des champs de bouées, avec une exception au sud face à l'îlet à Cabrit ; cela ne concerne pas Grande-Anse directement. Pour compléter : carte SHOM, fiche Navily ou sea-seek à jour, et l'exploitant des corps-morts des Saintes.",
+  "_tours": 11,
+  "_cout_usd": 0.05544496
  }
 }

@@ -1,6 +1,6 @@
 {
- "empreinte": "72a9d652ee0af386f10e08b3064d717c6b90cf1f",
- "date": "2026-11-24",
+ "empreinte": "9bd7ef4c724e2ed034fd941fe8e6ec7c60e1f602",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -17,7 +17,25 @@
    "plage": "Petite plage (Plage)",
    "activites": "culture et patrimoine (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
-   "paysage": "Agréable (Paysage)"
+   "paysage": "Agréable (Paysage)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Fort-de-France (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_voilerie": "Absent (Voilerie)",
+   "svc_electricite": "Absent (Électricité, électronique)",
+   "svc_greement": "Absent (Gréement)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "relu": "oui"
   },
   "guide": [
    "Anse à Voile / Anse Couleuvre / Anse Céron",
@@ -25,17 +43,6 @@
    "À terre / voiture / activité : Préférer la visite par la route : plage et cascade à Couleuvre, secteur de Céron. Pas de loueur ni d’avitaillement à la plage confirmé."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -56,7 +63,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -69,15 +76,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -135,21 +133,6 @@
     }
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -157,15 +140,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -298,10 +272,7 @@
     "svc_glace": "Glace",
     "svc_restaurant": "Restaurant",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -309,15 +280,6 @@
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
-    "svc_voilerie": "Voilerie",
-    "svc_electricite": "Électricité, électronique",
-    "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
@@ -332,199 +294,120 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Sur la côte voisine de Couleuvre, l'article décrit un fond sableux propice au mouillage à l'ancre ; aucun poste plaisance confirmé."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Petite anse de plage sauvage, peu fréquentée ; le dossier signale seulement quelques bateaux."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marée de faible amplitude aux Antilles ; aucun courant notable signalé au mouillage."
+    "url": "",
+    "justification": "Petite anse ouverte avec une seule plage, « quelques bateaux » selon le dossier ; capacité estimée à 1 à 3 bateaux, sans source chiffrée."
    },
    {
     "champ": "abri_de",
-    "valeur": "O;SO;NO",
+    "valeur": "E;SE",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte orientée vers l'est, exposée aux alizés ; l'abri probable vient seulement de l'ouest."
+    "url": "",
+    "justification": "Côte caraïbe de Martinique sous le vent des alizés (E, NE) ; abri probable face à ces secteurs, à vérifier sur place."
    },
    {
     "champ": "houle_de",
-    "valeur": "E;NE",
+    "valeur": "N;NE",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte nord-est exposée aux houles d'alizé et d'est, cohérent avec la houle et le roulis déjà signalés."
+    "url": "",
+    "justification": "Anse exposée à la houle selon le guide ; la houle de nord de l'hiver atteint la côte ouest, d'après la connaissance générale."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Relief montagneux de la côte ouest, rafales et déviations probables sous les pentes ; déduction plausible, non vérifiée."
    },
    {
     "champ": "saison",
-    "valeur": "Alizés soutenus et houle en hiver ; cyclones de juin à novembre",
-    "confiance": "faible",
+    "valeur": "Houle de nord en hiver (déc.–mars) ; cyclones juin–novembre",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Hiver : alizés et houle plus forts sur la côte exposée ; saison cyclonique classique de juin à novembre aux Antilles."
+    "url": "",
+    "justification": "Saison cyclonique de juin à novembre, fait notoire aux Antilles ; houle de nord en hiver sur la côte ouest, à confirmer."
    },
    {
-    "champ": "clearance",
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de poste douanier connu sur cette côte nord ; les formalités se font dans un port d'entrée."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Fort-de-France",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Port d'entrée le plus accessible depuis cette côte nord-atlantique de la Martinique (déduction par la géographie)."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Petite plage de sable au bord de l'anse ; débarquement possible les pieds dans l'eau."
-   },
-   {
-    "champ": "approche",
-    "valeur": "delicate",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Anse exposée à la houle et peu documentée ; prudence et approche de jour recommandées."
+    "url": "",
+    "justification": "Anse ouverte et exposée, sans trou à cyclone reconnu dans les sources trouvées ; à quitter en cas d'alerte."
    },
    {
-    "champ": "surete",
-    "valeur": "vigilance",
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun incident signalé dans mes recherches ; vigilance habituelle pour une anse isolée."
+    "url": "",
+    "justification": "Petite plage accessible à pied ou en mer ; le débarquement se fait les pieds dans l'eau, trajet annexe probablement court."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun tarif de mouillage ni bouée payante trouvés ; mouillage libre probable, hors zone de réserve réglementée."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Martinique, département français : la devise de référence est l'euro ; sans objet si le mouillage est gratuit."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage libre, aucun tarif trouvé ; à confirmer localement",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun tarif trouvé dans les recherches ; l'anse est dans une réserve, une autorisation ou une redevance pourrait exister."
    },
    {
     "champ": "calme",
-    "valeur": "silencieux",
+    "valeur": "calme",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Plage isolée, peu de bateaux et pas d'animation signalée ; ambiance plutôt silencieuse."
+    "url": "",
+    "justification": "Anse isolée, accessible surtout à pied ou par la mer, peu fréquentée ; déduction à partir de l'affluence signalée."
    },
    {
     "champ": "eau",
     "valeur": "claire",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte peu urbanisée avec fond sableux ; eau probablement claire, sans pollution signalée."
+    "url": "",
+    "justification": "Fond de sable en petite anse exposée, eau probablement claire ; aucune mesure ni avis trouvé."
    },
    {
     "champ": "nuisances",
     "valeur": "ponctuelles",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Sargasses possibles sur les côtes exposées au vent, selon la saison et l'orientation des alizés."
+    "url": "",
+    "justification": "Sargasses possibles sur la côte caraïbe selon le vent et la saison ; déduction générale, non vérifiée sur ce site."
    },
    {
     "champ": "fonds_marins",
-    "valeur": "pauvres",
+    "valeur": "interessants",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://www.snorkeling-report.com/fr/spot/snorkeling-anse-couleuvre-martinique/",
-    "justification": "Fond surtout sableux ; la plongée en surface y est souvent difficile à cause des vagues fortes."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Anse sauvage sans quai ni ponton plaisance."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune station carburant sur la plage ou l'anse."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune station d'essence sur place, anse sans infrastructure."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas d'atelier ni de chantier sur cette anse sauvage."
-   },
-   {
-    "champ": "svc_voilerie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune voilerie sur place ; l'anse ne dispose d'aucun service plaisance."
-   },
-   {
-    "champ": "svc_electricite",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun service électrique ou électronique sur place."
-   },
-   {
-    "champ": "svc_greement",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de gréeur sur l'anse."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun avitailleur nautique sur place."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de travel-lift sur cette côte sauvage."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune grue de manutention sur l'anse."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de cale de halage sur l'anse."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune aire de carénage sur place."
+    "url": "",
+    "justification": "Site inclus dans une réserve marine avec herbiers et plages de ponte des tortues ; intérêt probable, sans description détaillée."
    }
   ],
-  "remarque": "Recherches : 4 requêtes, 2 pages lues. Le dossier mentionne la réserve « Albert Falco » : la réserve est en réalité celle du Prêcheur (gérée par le Parc naturel de Martinique), et l'anse se trouve dans ce secteur. Un article la décrit comme n'autorisant le mouillage que dans les zones d'aménagement portuaire et les zones de mouillage professionnelles existantes ; je n'ai pas trouvé l'arrêté actuel. Le champ « amarrage » = ancre reste donc à confirmer, car l'ancrage pourrait être interdit dans la réserve. Non renseignés faute de source : bouées, profondeur, tirants, longueur max, prix, abri cyclonique, vent irrégulier, sûreté (détails), calme (précision), période chargée, et les services de ravitaillement et de santé. Les services « absent » sont des déductions d'une anse sans infrastructure, non vérifiées sur place.",
-  "_tours": 8,
-  "_cout_usd": 0.06699329999999999
+  "remarque": "Recherches peu fructueuses : aucune page ne décrit le mouillage de l'Anse à Voile lui-même. Les sources trouvées (Komoot, documentation de la réserve Albert Falco) confirment seulement le statut de zone protégée et la présence de plages de ponte des tortues. Restent absents faute de source : bouees, profondeur, tirant_max, longueur_max, surete, surete_note, calme_note, affluence_periode, approche. Presque toutes les valeurs proposées sont des déductions de connaissance (confiance faible) à vérifier. Le règlement de mouillage de la réserve n'a pas été trouvé ; il faut le vérifier auprès du Parc naturel marin avant toute valeur sur le statut.",
+  "_tours": 9,
+  "_cout_usd": 0.07506518000000001
  }
 }

@@ -1,0 +1,63 @@
+{
+ "empreinte": "57cf4391e592313ff5d8db40ee65e9e1df54fb28",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Île de la Gonâve",
+  "niveau": "île",
+  "pays": "Haïti",
+  "dans": "Haïti",
+  "escales": [
+   "Île de la Gonâve (point d’intérêt)"
+  ],
+  "guide": [
+   "Gonâve, golfe de la Gonâve — Statut à retenir : Aucune escale plaisance opérationnelle, aucun tarif, fond ou port d’entrée confirmé ici. Exclure des plans de ravitaillement."
+  ]
+ },
+ "reponse": {
+  "nom_article": "la Gonâve",
+  "description": [
+   "La Gonâve est la plus grande des îles satellites d'Hispaniola. Elle se situe dans le golfe de la Gonâve, à l'ouest-nord-ouest de Port-au-Prince, et fait partie d'Haïti. Longue d'environ 60 km pour 15 km de large, elle compte près de 87 000 habitants selon une estimation de 2015, répartis entre les communes d'Anse-à-Galets et de Pointe-à-Raquette. Son relief culmine au Morne La Pierre, à 778 m. L'île est peu équipée et son tourisme reste peu développé.",
+   "Pour un voilier, l'île n'offre pas d'escale plaisance confirmée : aucun port d'entrée, aucun tarif et aucun fond n'y sont établis, et elle ne doit pas figurer dans un plan de ravitaillement. Le seul port cité, Anse-à-Galets, sert aux ferries et aux bateaux en bois locaux, sans trafic international. Un récit de croisière évoque un mouillage tenable par vents d'est, mais parfois roulant ; ce point n'est pas vérifié ici. À terre, les équipements sanitaires sont très limités."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "L'entrée dans le pays ne se fait pas ici, à notre connaissance. D'anciens récits citent l'île à Vache, à confirmer auprès des autorités haïtiennes avant tout départ."
+   ],
+   [
+    "Anse-à-Galets",
+    "Port principal de l'île, utilisé par les ferries et les bateaux locaux. Il n'accueille pas de trafic international : ce n'est pas une escale pour un voilier de croisière."
+   ],
+   [
+    "Mouillage",
+    "Un récit de croisière décrit un mouillage par vents d'est, parfois roulant, et conseille de demander les coordonnées à un contact local. Aucune position ni aucun fond n'est publié ici."
+   ]
+  ],
+  "histoire": [
+   [
+    "1801",
+    "L'île passe sous contrôle haïtien avec la Constitution promulguée sous Toussaint Louverture."
+   ],
+   [
+    "1926",
+    "Le sergent des Marines Faustin Wirkus obtient la libération de la reine Ti Memenne, poursuivie pour pratiques vaudou."
+   ],
+   [
+    "1926-1929",
+    "Ti Memenne et Wirkus règnent ensemble sur l'île jusqu'au rappel de Wirkus par le Corps des Marines."
+   ],
+   [
+    "12 janvier 2010",
+    "Le séisme endommage les quais de l'île ; les secours arrivent par avion sur une piste en terre."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gon%C3%A2ve_Island"
+  ],
+  "remarque": "Pas d'escale plaisance confirmée : la page reste à l'état d'point d'intérêt. Les informations sur le port et le mouillage viennent de sources secondaires et de récits anciens, à vérifier avant toute publication. La superficie varie selon les sources (environ 690 à 750 km²) et n'a pas été retenue.",
+  "_tours": 7,
+  "_cout_usd": 0.056546139999999995
+ }
+}

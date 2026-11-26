@@ -1,6 +1,6 @@
 {
- "empreinte": "56aa0627e7fe3f56a0495c5ffb269ac3444e79fb",
- "date": "2026-11-24",
+ "empreinte": "913a75b41c4a819ef8b63e074b7dc91154e3fb89",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -13,7 +13,19 @@
    "activites": "culture et patrimoine ; excursions (Activités)",
    "svc_taxi": "Sur place (Taxi ou bus)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "amarrage": "Quai (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin, principal port de plaisance du sud (douane) (Port d’entrée le plus proche)",
+   "svc_voilerie": "Absent (Voilerie)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Trois-Rivières, Sainte-Luce",
@@ -21,17 +33,6 @@
    "À terre / voiture / activité : Excursion à la distillerie de Trois-Rivières et liaison routière vers Sainte-Luce ; voiture ou taxi à organiser."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -70,7 +71,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -83,15 +84,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -162,21 +154,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -387,20 +364,13 @@
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
-    "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -408,121 +378,96 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "quai",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/rapport_apit_peche_2017_-_tr26062017-2.pdf",
-    "justification": "Port de pêche « APIT Trois-Rivières – Sainte-Luce » recensé par la DM en 2017 ; le guide signale un quai pour usages locaux."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
+    "justification": "Petit quai de pêche ; le guide ne signale aucun poste visiteur, donc peu de places probables.",
     "source": "connaissance",
-    "justification": "Petit aménagement de pêche sans poste visiteur signalé : une petite capacité (1 à 3 bateaux) est plausible."
+    "url": ""
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "saison",
+    "valeur": "Cyclones : juin à novembre (saison cyclonique atlantique).",
+    "confiance": "haute",
+    "justification": "Saison cyclonique atlantique officielle des Antilles : du 1er juin au 30 novembre.",
     "source": "connaissance",
-    "justification": "Marnage très faible en Martinique ; les courants de marée sont généralement négligeables sur la côte sud."
+    "url": ""
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Trois-Rivières n'est pas un port d'entrée ; les formalités se font dans un port équipé, notamment au Marin."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin, principal port de plaisance du sud (douane)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le Marin est le grand centre de plaisance de Martinique, où se font les formalités de douane pour les yachts."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "sur_place",
+    "champ": "abri_de",
+    "valeur": "NE;E",
     "confiance": "faible",
+    "justification": "Côte sud, en partie sous le vent des alizés de NE et E ; abri relatif, à confirmer localement.",
     "source": "connaissance",
-    "justification": "Bourg de la commune de Trois-Rivières : une pharmacie y est plausible, à confirmer."
+    "url": ""
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E;SE",
+    "confiance": "faible",
+    "justification": "Houle de l'Atlantique arrivant par l'est et le sud-est sur la côte sud de la Martinique.",
+    "source": "connaissance",
+    "url": ""
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "justification": "Relief proche de la côte : vents variables et rafales possibles près du mouillage, à confirmer.",
+    "source": "connaissance",
+    "url": ""
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "justification": "Petit port de pêche sans trou à cyclone connu ; un bateau de plaisance doit quitter le site en cas d'alerte.",
+    "source": "connaissance",
+    "url": ""
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "justification": "Port de pêche peu fréquenté par la plaisance, selon le guide qui déconseille ses installations pour les pleins.",
+    "source": "connaissance",
+    "url": ""
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "justification": "Port de pêche de village, en général peu animé la nuit ; ambiance à confirmer sur place.",
+    "source": "connaissance",
+    "url": ""
    },
    {
     "champ": "svc_boulangerie",
-    "valeur": "sur_place",
+    "valeur": "proximite",
     "confiance": "faible",
+    "justification": "Le bourg de Trois-Rivières dispose probablement d'une boulangerie à 1 à 3 km du port.",
     "source": "connaissance",
-    "justification": "Bourg avec commerces de proximité : une boulangerie y est plausible, à confirmer."
+    "url": ""
    },
    {
-    "champ": "svc_distributeur",
-    "valeur": "sur_place",
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
     "confiance": "faible",
+    "justification": "Une pharmacie probable dans le bourg de Trois-Rivières, à 1 à 3 km du port.",
     "source": "connaissance",
-    "justification": "Bourg avec commerces et restaurant sur place : un distributeur de billets y est plausible, à confirmer."
+    "url": ""
    },
    {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de chantier avec travel-lift connu à Trois-Rivières ; les grands chantiers sont au Marin."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune grue de chantier connue au mouillage ; les services techniques lourds sont au Marin."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune aire de carénage connue à Trois-Rivières ; le carénage se fait au Marin."
-   },
-   {
-    "champ": "svc_voilerie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de voilerie connue à Trois-Rivières ; les voileries sont concentrées au Marin."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de shipchandler connu à Trois-Rivières ; l'approvisionnement nautique se fait au Marin."
-   },
-   {
-    "champ": "svc_gréement",
-    "valeur": "absent",
+    "champ": "svc_medecin",
+    "valeur": "proximite",
     "confiance": "faible",
+    "justification": "Médecin probable dans le bourg de Trois-Rivières, à 1 à 3 km du port.",
     "source": "connaissance",
-    "justification": "Pas de gréementier connu sur la côte sud hors du Marin : absence plausible."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune liaison maritime régulière connue depuis Trois-Rivières."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "L'aéroport Martinique Aimé-Césaire est au Lamentin, à plus d'une heure de route de Trois-Rivières."
+    "url": ""
    }
   ],
-  "remarque": "Recherches : 3 requêtes web et 2 pages lues (une seule utile, sans mention de Trois-Rivières). Aucun arrêté ni aucune bouée de mouillage spécifique à Trois-Rivières trouvé ; le rapport DM 2017 (partie plaisance) renvoie une erreur 403, non lu. Les champs de statut, bouées, fond, profondeur, tirant, sûreté, calme, plage et prix restent vides faute de source fiable. Attention aux homonymes : une commune Trois-Rivières existe aussi en Guadeloupe ; le dossier (Martinique, Sainte-Luce) a été retenu. Le champ « amarrage » s'appuie aussi sur un résumé de recherche (APIT 2017) non ouvert en entier.",
+  "remarque": "Peu de champs renseignés avec confiance : aucune source web ne parle de Trois-Rivières elle-même. L'arrêté trouvé sur bateaux.com (interdiction totale de mouillage entre la pointe Borgnèse et la pointe Philippeaux, avec amarrage sur bouées en bordure) concerne Sainte-Luce ; je ne sais pas s'il s'étend à Trois-Rivières, donc statut et statut_detail restent vides. Les recherches sur l'arrêté préfectoral du 29 mai 2026 et sur les bouées n'ont rien donné pour ce site ; la capitainerie ou la Direction de la Mer devraient trancher. Les pages du PDF de la DEAL (20260529_decision) ont renvoyé une erreur 403. Les champs proximite sont des probabilités, pas des faits vérifiés.",
   "_tours": 7,
-  "_cout_usd": 0.04452722
+  "_cout_usd": 0.044996070000000006
  }
 }

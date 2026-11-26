@@ -189,6 +189,38 @@ def valider(entree):
     return {"valeur": am.attributs(lieu, connus[lieu], fondateur).get(champ, ""), "relu": relu}
 
 
+def accepter_tout(chemin=None):
+    """Accepte d'un coup toutes les propositions de l'agent encore en attente (relu vide), comme un clic « oui » sur chacune
+    (décision du fondateur, 25/11/2026) : une ligne écartée (relu = non) le reste ; une valeur hors référentiel reste en attente.
+    Renvoie (acceptées, laissées en attente)."""
+    chemin = chemin or am.IA
+    with chemin.open(encoding="utf-8") as f:
+        lecteur = csv.DictReader(f)
+        colonnes, lignes = lecteur.fieldnames, list(lecteur)
+    connus = {cle: passage for cle, *_, passage in mouillages()}
+    fondateur, autos = am.corrections(), {}
+    acceptees = refusees = 0
+    for ligne in lignes:
+        lieu, champ = ligne["lieu"], ligne["champ"]
+        if ligne.get("relu", "").strip() or lieu not in connus:
+            continue
+        auto = autos.setdefault(lieu, am.automatique(connus[lieu]))
+        try:
+            proposee = colonne_fondateur(champ, ligne["valeur"], auto.get(champ, ""))
+        except ValueError:
+            refusees += 1
+            continue
+        ligne["relu"] = "oui"
+        acceptees += 1
+        if proposee and champ not in fondateur.get(lieu, {}):  # ce que le fondateur a saisi lui-même reste
+            fondateur.setdefault(lieu, {})[champ] = proposee
+    with chemin.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, colonnes)
+        w.writeheader()
+        w.writerows(lignes)
+    ecrire(fondateur)
+    return acceptees, refusees
+
 def enregistrer(entree):
     """`entree` : {lieu : {champ : valeur affichée}} ; renvoie le nombre de mouillages relus."""
     connus = {cle: passage for cle, *_, passage in mouillages()}
@@ -322,7 +354,7 @@ def formulaire_referentiel(a, notes_ia=None):
                      + "</div></div>" for cat, liste in referentiel.AUTOUR)
     o.append(f'<details class="bloc"><summary>Autour : services à terre (sur place, à proximité, absent)</summary>{autour}</details>')
     note = "Pas encore de note" if s["note"] is None else f'{str(s["note"]).replace(".", ",")}/10 {s["libelle"]}'
-    o.append(f'<p class="score">Nootik score : <strong>{note}</strong> · confiance {s["confiance"]}'
+    o.append(f'<p class="score">Portolea score : <strong>{note}</strong> · confiance {s["confiance"]}'
              + (f' · plafonné : {s["plafond"]}' if s["plafond"] else "") + "</p>")
     return "".join(o)
 

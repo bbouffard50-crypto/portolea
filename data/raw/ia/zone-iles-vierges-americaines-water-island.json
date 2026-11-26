@@ -1,0 +1,67 @@
+{
+ "empreinte": "c869d6bb976f5cb0ed7cfe2ae7892669f4e1da80",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Water Island",
+  "niveau": "île",
+  "pays": "Îles Vierges américaines",
+  "dans": "Îles Vierges américaines",
+  "escales": [
+   "Water Island (point d’intérêt)",
+   "Honeymoon Beach (Water Island) (point d’intérêt)"
+  ],
+  "guide": [
+   "Water Island / Honeymoon Beach ; Hassel Island ; Buck Island de St Thomas — Amarrage, fond et prix : Water Island : rade de beau temps sur sable là où DPNR autorise. Hassel et Buck de St Thomas : accès/réserve et fonds à vérifier, ce Buck n’est pas celui de St Croix.",
+   "Water Island / Honeymoon Beach ; Hassel Island ; Buck Island de St Thomas — Services et visite : Plage et visites ; ni chantier, ni plein d’eau ou de carburant présumés, retour facile vers St Thomas pour courses."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Water Island",
+  "description": [
+   "Water Island est une petite île volcanique de 1,99 km² située au sud de Saint-Thomas, dans la rade de Charlotte Amalie, aux Îles Vierges américaines. C'est la plus petite des îles principales du territoire. Elle compte environ 160 à 180 habitants, dans une ambiance résidentielle et calme, sans commerces importants. On y vient pour le calme, les plages et la visite du fort souterrain Segarra, commencé pendant la Seconde Guerre mondiale et resté inachevé. La partie orientale de l'île est occupée par une communauté fermée, Sprat Bay Estates.",
+   "Pour un voilier, le mouillage utile est la baie de Druif, à l'ouest, où se trouve Honeymoon Beach : une rade de beau temps sur sable, à utiliser là où le DPNR l'autorise. Aucune profondeur ni information sur la tenue du fond n'est publiée ici, il faut donc vérifier avant de jeter l'ancre. La plage a été dégagée de ses rochers et plantée de palmiers. On y trouve des restaurants de plage et de colline, et la location de chaises, parasols et matériel de snorkeling. Pour les courses, Saint-Thomas n'est qu'à quelques minutes de ferry."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Water Island n'a pas de port d'entrée. Les formalités se font à Saint-Thomas, port d'entrée du territoire ; vérifiez les démarches en vigueur auprès des autorités avant d'arriver."
+   ],
+   [
+    "Mouillage à Honeymoon Beach",
+    "Rade de beau temps sur sable dans la baie de Druif, à l'ouest de l'île, là où le DPNR autorise le mouillage. Aucune profondeur n'est publiée ici : à vérifier sur place."
+   ],
+   [
+    "Services à terre",
+    "Pas de chantier, d'eau ni de carburant signalés. Restaurants de plage, location de chaises et de matériel de snorkeling, voiturettes de golf. Ferry depuis Crown Bay, toutes les heures, environ dix minutes ; dernier retour annoncé vers 18 h 15."
+   ]
+  ],
+  "histoire": [
+   [
+    "15e siècle",
+    "Les premiers habitants connus de l'île sont des Taïnos."
+   ],
+   [
+    "1944",
+    "Les États-Unis achètent l'île pour protéger la base de sous-marins de Saint-Thomas pendant la Seconde Guerre mondiale."
+   ],
+   [
+    "1944-1950",
+    "L'île est administrée par le ministère de la Défense, et le fort souterrain Segarra est commencé mais reste inachevé."
+   ],
+   [
+    "12 décembre 1996",
+    "L'île passe du gouvernement fédéral au gouvernement territorial des Îles Vierges américaines."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Water_Island,_U.S._Virgin_Islands",
+   "https://www.visitusvi.com/st-thomas/water-island/",
+   "https://www.wica.vi/?p=1533"
+  ],
+  "remarque": "Le dossier cite Hassel Island et Buck Island de Saint-Thomas ; ces points ne sont pas décrits ici, faute de source vérifiée sur leur accès et leurs fonds. Les horaires de ferry et les démarches d'entrée sont annoncés sans garantie et sont à confirmer auprès des autorités.",
+  "_tours": 8,
+  "_cout_usd": 0.04758153
+ }
+}

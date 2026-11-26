@@ -1,0 +1,66 @@
+{
+ "empreinte": "7c30d50654f0418d5a507e7238a24beacb462455",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Goat Island",
+  "niveau": "île",
+  "pays": "Trinité-et-Tobago",
+  "dans": "Trinité-et-Tobago",
+  "escales": [
+   "Goat Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Tobago : Speyside / Little Tobago / Goat Island / St Giles et côtes au vent — Amarrage, fond et prix : Courant, récifs et accès d’excursion ; pas de bouée de nuit vérifiée. Autorisation avant de sortir du secteur de clearance, pas de coupe entre récifs par mer ouverte.",
+   "Tobago : Speyside / Little Tobago / Goat Island / St Giles et côtes au vent — Services, chantier et visite : Excursion ornithologique ou plongée avec opérateur local, pas de service yacht aux îlots."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Goat Island",
+  "description": [
+   "Goat Island est un petit îlot inhabité, au large de la côte nord-est de Tobago, entre Speyside et Little Tobago, la réserve d'oiseaux voisine. Il mesure environ 650 m sur 350 et abrite quelques espèces de lézards. Il fait partie de Trinité-et-Tobago. On y vient surtout pour la plongée sur les récifs qui l'entourent et pour la vue sur la côte.",
+   "Pour un voilier, l'îlot demande de la prudence : aucune bouée de nuit n'est vérifiée et aucun mouillage pour la nuit n'est confirmé. Le courant et les récifs réclament de la vigilance à l'approche. Il faut l'accord des douanes avant de quitter la zone de formalités d'entrée, et il ne faut pas couper entre les récifs en mer ouverte. Les îlots n'offrent aucun service yacht ; la visite passe par un opérateur local."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Depuis octobre 2022, un voilier peut entrer directement à Tobago, à Scarborough ou à Charlotteville, sans passer par Trinité. Il faut voir le port de santé, puis l'immigration et les douanes, dans cet ordre. Toute sortie de la zone demande l'accord des douanes."
+   ],
+   [
+    "Mouillage et approche",
+    "Aucune bouée de nuit n'est vérifiée autour de Goat Island. Le courant et les récifs demandent de la prudence. Ne coupez pas entre les récifs en mer ouverte et restez attentif aux accès d'excursion, qui peuvent être chargés."
+   ],
+   [
+    "Services et visite",
+    "Les îlots n'ont pas de service yacht, ni chantier. Une excursion ornithologique ou une plongée se fait avec un opérateur local, depuis la côte de Speyside."
+   ]
+  ],
+  "histoire": [
+   [
+    "2011",
+    "La Tobago House of Assembly annonce un parc marin à Speyside, qui couvrirait le récif et les îles Little Tobago et Goat Island."
+   ],
+   [
+    "2011",
+    "L'administration annonce l'achat des deux îles, pour un montant de 19 millions de dollars ; les textes restent alors au Parlement."
+   ],
+   [
+    "Aujourd'hui",
+    "Goat Island est inhabitée et compte au moins quatre espèces de lézards, dont l'iguane vert."
+   ],
+   [
+    "27 octobre 2022",
+    "Les yachts peuvent à nouveau accoster directement à Tobago, sans passer d'abord par Trinité."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Goat_Island_(Trinidad_and_Tobago)",
+   "https://www.tha.gov.tt/?p=371",
+   "https://www.tha.gov.tt/office-of-the-chief-secretary/tobago-welcomes-back-direct-berthing-of-yachts-after-pandemic-pause/"
+  ],
+  "remarque": "Le statut du parc marin annoncé en 2011 n'a pas été confirmé ; la source date de 2011. La page sur les formalités date de 2022 et n'a pas été vérifiée auprès des services de Scarborough ou de Charlotteville. La page Noonsite sur la clearance n'a pas pu être lue (accès refusé). La légende Ian Fleming a été retirée : elle est contestée et n'a pas de place dans les faits établis. Le champ histoire est donc limité à trois ou quatre faits sûrs.",
+  "_tours": 9,
+  "_cout_usd": 0.04396166
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "empreinte": "1edeff9ee14b4ab1dc66a9b60aba70c681a355b0",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Mangrove Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Andros",
+  "escales": [
+   "Mangrove Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Andros central, Mangrove Cay et South Andros — Mouillage et prix : Bights et chenaux souvent très bas et soumis à courant. Ports de localité et haltes conditionnelles, pas de raccourci fiable pour quillard ni de place de nuit vérifiée ici.",
+   "Andros central, Mangrove Cay et South Andros — Services et visite : Autonomie, transport/ravitaillement à terre à organiser ; récif et mangrove avec opérateur local, pas de service nautique garanti."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Mangrove Cay",
+  "description": [
+   "Mangrove Cay est un district de l'île d'Andros, la plus grande des Bahamas. Son territoire forme un réseau d'îlots reliés par des estuaires de mangrove et des marais salés. Le chef-lieu, Moxey Town, se trouve dans l'angle nord-est. Le district comptait 892 habitants au recensement de 2010, et la pêche y tient une place importante. On vient ici pour un cadre peu fréquenté, la mangrove, les récifs et les oiseaux.",
+   "Pour un bateau, l'arrivée demande de la prudence. Les accès passent par des chenaux peu profonds où le courant porte fort, et la marée conditionne beaucoup de passages. Le lieu est inscrit comme point d'intérêt, non comme escale publiée, et les sources ne donnent ni chenal balisé ni abri vérifié pour la nuit. Le carburant, l'eau et le ravitaillement sont à prévoir avant l'arrivée, et les sorties sur le récif ou dans la mangrove se font avec des opérateurs locaux."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Mangrove Cay ne figure pas dans les listes récentes de ports d'entrée d'Andros. Fresh Creek et Congo Town reviennent dans les sources ; une ancienne liste citait Mangrove Cay. Appelez la douane avant de partir, car les points d'entrée changent."
+   ],
+   [
+    "Mouillage et approche",
+    "Aucun mouillage ni abri n'est vérifié pour ce district. Les accès sont peu profonds et sensibles au courant : prévoyez une marée suffisante et une carte à jour. Aucune profondeur n'a été trouvée pour ce secteur."
+   ],
+   [
+    "À terre",
+    "Le carburant, l'eau et le ravitaillement sont à organiser à l'avance, et la liaison avec Moxey Town demande un transport. Un lodge de pêche accueille des visiteurs ; les sorties sur le récif et dans la mangrove passent par des opérateurs locaux, sans service nautique garanti."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mangrove_Cay",
+   "https://www.noforeignland.com/guides/countries/bs/areas/andros",
+   "https://www.waterwayguide.com/reviews/2-965/mangrove-cay",
+   "https://waterwayguide-data.com/knowledge-center/news-post/12214/official-ports-of-entry-in-the-bahamas"
+  ],
+  "remarque": "Corrections : les deux champs refusés ont été réécrits avec d'autres formulations. La date 1989 a été retirée : aucune source lue ne la confirme, donc histoire est vide. Les sources citées ont été lues par extraits de recherche, pas en entier. Les listes de ports d'entrée divergent selon les sources : à confirmer par la douane. Ne pas confondre avec le cay homonyme près d'Abaco (banc de Little Bahama), hors de ce texte. Aucune profondeur ni balisage trouvé ; aucune évenement annuel sûr.",
+  "_tours": 6,
+  "_cout_usd": 0.052460990000000006
+ }
+}

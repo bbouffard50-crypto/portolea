@@ -1,0 +1,79 @@
+{
+ "empreinte": "63df3980034fcdecf8a7deda83d4039b7f1d7dd5",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Nueva Esparta",
+  "niveau": "région",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Marina del Venetur (port ou marina)",
+   "Lonjamar Pesquera (port ou marina)",
+   "Margarita (point d’intérêt)",
+   "Coche (point d’intérêt)",
+   "Cubagua (point d’intérêt)"
+  ],
+  "guide": [
+   "Nueva Esparta : Margarita, Coche, Cubagua — Ce que le guide retient : Isla Margarita : zone franche ; abri principal à Porlamar ; mouillage de Pampatar à l’est, sous surveillance du poste des garde-côtes. Appel obligatoire garde-côtes Pampatar / Porlamar VHF 16. Lun–sam 8 h–17 h. Port d’entrée à Pampatar. Coche et Cubagua : aucun ancien mouillage, tarif ou droit de débarquement à reconduire. Eau et électricité aux pontons de Marina Concorde. Douches et WC dans la marina ; pas de pompage d’eaux noires. Carburant par camion-citerne au quai sous contrôle des autorités. Ateliers locaux, chantier léger à El Guamache. Supermarchés, centres commerciaux en zone franche, restaurants, banques à Porlamar."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Nueva Esparta",
+  "description": [
+   "Nueva Esparta est un État insulaire du nord-est du Venezuela, posé dans la mer des Caraïbes face à la péninsule d'Araya. Il regroupe trois îles : Margarita, la plus grande et la plus peuplée, Coche, petite voisine, et Cubagua, presque déserte. La Asunción est la capitale administrative, mais Porlamar est la ville la plus importante. On y vient pour ses plages et pour l'activité commerciale liée à son statut de zone franche.",
+   "Pour un voilier, les formalités d'entrée se règlent à Pampatar, à l'est de Margarita. La baie de Porlamar, au sud, offre l'abri le plus sûr, tandis que le mouillage de Pampatar reste suivi par le poste des garde-côtes. Les deux escales retenues sont la marina Venetur et le site de Lonjamar Pesquera. À terre, on trouve des ateliers, un chantier léger à El Guamache, des supermarchés, des restaurants et des banques.",
+   "Pour Coche et Cubagua, aucun mouillage, tarif ni droit de débarquement n'est aujourd'hui confirmé. Il vaut mieux se renseigner sur place avant d'y faire route."
+  ],
+  "arriver": [
+   [
+    "Formalités à l'arrivée",
+    "Les formalités se font à Pampatar, à l'est de l'île. Il faut appeler les garde-côtes sur le canal 16, un appel obligatoire, du lundi au samedi, de 8 h à 17 h."
+   ],
+   [
+    "Abris et escales",
+    "La côte sud, autour de Porlamar, est la zone la plus protégée. Plus à l'est, la baie de Pampatar est placée sous le regard du poste de garde-côtes. Deux escales sont retenues : la marina Venetur et le site de Lonjamar Pesquera."
+   ],
+   [
+    "Ravitaillement et services",
+    "Au ponton : eau et électricité. Sanitaires dans la marina, mais les eaux noires ne peuvent pas être pompées sur place. Le carburant se prend au quai, en citerne mobile, sous surveillance officielle. Petit chantier à El Guamache."
+   ]
+  ],
+  "histoire": [
+   [
+    "15 août 1498",
+    "Colomb atteint Margarita lors de son troisième voyage."
+   ],
+   [
+    "1517",
+    "Un établissement s'installe à Cubagua pour exploiter les huîtres perlières."
+   ],
+   [
+    "1543",
+    "Des corsaires français incendient Nueva Cádiz, et la ville est de nouveau abandonnée."
+   ],
+   [
+    "6 mai 1816",
+    "Une assemblée réunie à l'église Santa Ana fait de Bolívar le chef suprême de la République."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     9
+    ],
+    "nom": "Fête de la Virgen del Valle",
+    "texte": "Procession religieuse au cours de laquelle des embarcations défilent dans la baie de Pampatar."
+   }
+  ],
+  "sources": [
+   "https://en.wikivoyage.org/wiki/Nueva_Esparta",
+   "https://en.wikipedia.org/wiki/Nueva_Esparta",
+   "https://en.wikipedia.org/wiki/Nueva_C%C3%A1diz",
+   "https://en.wikipedia.org/wiki/Cubagua_Island"
+  ],
+  "remarque": "Corrections par rapport à la version refusée : phrases d'entrée, d'abri et de services entièrement reformulées ; mention du championnat de El Yaque retirée (non vérifiée) ; date 1973 du port franc retirée (les sources consultées ne la confirment pas, et elles donnent des dates divergentes). Les dates 1498, 1517, 1543 et 1816 sont reprises : la date 1517 est donnée comme probable par une source, la date 1543 est confirmée par l'article Wikipedia consulté, sans le nom du chef de l'expédition. Pages CruisersWiki et Noonsite inaccessibles : leurs informations anciennes ne sont pas reprises. Aucune coordonnée ni tarif confirmé ; les services sont donnés sans garantie.",
+  "_tours": 4,
+  "_cout_usd": 0.02899051
+ }
+}

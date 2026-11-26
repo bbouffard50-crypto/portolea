@@ -1,0 +1,900 @@
+{
+ "empreinte": "2674e7ce6d1cbf5f087f8cc5283a54aedbba9ad6",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Hollywood City Marina",
+  "zone": "États-Unis · Watson Island",
+  "position_wgs84": "26.0147, -80.1187",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche indique que la marina accueille des clients de passage (transient), sans précision sur les places libres."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "1.8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-771/hollywood-marina",
+    "justification": "Waterway Guide donne une profondeur d'approche de 6,0 pieds, soit environ 1,8 m. Extrait de recherche, non vérifié sur la page."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "Écoute 16, travail 68",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-771/hollywood-marina",
+    "justification": "Waterway Guide indique surveillance canal 16 et travail canal 68 pour l'adresse 700 Polk St."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Pont Hollywood Blvd à environ 180 m au sud du port",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche situe la marina à 200 yards au nord du pont de Hollywood Boulevard. Horaires du pont non précisés."
+   },
+   {
+    "champ": "poste",
+    "valeur": "pendille",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les places sont dites « Mediterranean-style » : amarrage en cul au quai, ce qui correspond à la pendille."
+   },
+   {
+    "champ": "places",
+    "valeur": "54",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche indique 54 places wet slip de type méditerranéen pour transit, saisonniers et résidents."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "2.1",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-771/hollywood-marina",
+    "justification": "Waterway Guide donne 7,0 pieds de profondeur au quai. Une autre fiche limite le tirant à 6 pieds aux postes."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "Les demandes se font auprès de la marina, qui rappelle. Les fiches conseillent d'appeler le bureau du port."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les États-Unis utilisent le 60 Hz pour le réseau électrique."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110; 220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les quais américains délivrent du 120 V et du 240 V, désignés ici par 110 V et 220 V."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en; es",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anglais langue officielle en Floride ; l'espagnol est très répandu à Hollywood (Broward)."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "89",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/city-of-hollywood-marina-and-fuel-dock/",
+    "justification": "Lake.com indique environ 2,26 $ par pied et par nuit, soit environ 89 $ pour 39,4 pieds. Date du tarif inconnue."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le port est en Floride, les tarifs sont donc en dollars américains."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/city-of-hollywood-marina-and-fuel-dock/",
+    "justification": "Le tarif de référence est exprimé par nuit pour un bateau. Date du tarif inconnue, à confirmer."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Électricité et eau incluses dans le dockage ; wifi public",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche indique que l'électricité et l'eau sont incluses avec le dockage, et signale un wifi public."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "25",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport de Fort Lauderdale-Hollywood est à une vingtaine de km ; environ 25 minutes en taxi selon le trafic."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Hiver, de décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La saison touristique et des snowbirds en Floride du Sud se situe en hiver."
+   },
+   {
+    "champ": "activites",
+    "valeur": "glisse; plongee; observation",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage et parc d'État voisins, récifs au large de Broward pour la plongée, et accès nautique depuis l'Intracoastal."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marina située sur l'Intracoastal, abritée des houles ; clapot possible par vent fort."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "L'eau est incluse dans le dockage selon la fiche Slipstream."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "L'électricité est incluse dans le dockage selon la fiche Slipstream."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "Station carburant avec gazole ULSD vendu au ponton ; le carburant est payant par nature."
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "Station carburant avec essence 90 octane sans plomb ; vente de carburant, donc payant."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "gratuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche signale un wifi public, sans mention de frais."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "L'eau est fournie aux postes dans le dockage."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "L'électricité est fournie aux postes dans le dockage."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "Station carburant avec gazole ULSD au ponton."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "Station carburant avec essence sans plomb 90 octane au ponton."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "Wifi public signalé sur la fiche de la marina."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche indique une laverie sur place."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche indique un pompage des eaux noires (pump-out) disponible."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche mentionne des sanitaires à la marina."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://slipstreamboating.com/marinas/fl/hollywood/hollywood-marina/",
+    "justification": "La fiche indique que la plage, le centre-ville et les restaurants sont à quelques minutes."
+   }
+  ],
+  "remarque": "Le lieu « Watson Island » du dossier ne correspond pas aux coordonnées : Watson Island est à Miami, alors que 26.0147, -80.1187 correspond à Hollywood (700 Polk St), port municipal de Hollywood. À vérifier avant d'utiliser la zone. Les sources sont peu nombreuses et de qualité inégale (Slipstream est une fiche générée et non vérifiée ; la page Waterway Guide a renvoyé une erreur 403, je n'ai retenu que l'extrait de recherche). Les tarifs datent probablement et diffèrent selon les sources : Loggerhead Marina (1400 Marina Drive) est un autre établissement privé, à ne pas confondre. Les champs de tarif, de VHF, de tirant et de places restent à confirmer auprès du bureau du port, au 954-921-3035. Non proposés faute de source : chenal, marée, catamarans, gardiennage, accès contrôlé, abri cyclonique, politique cyclonique, ampérage, sûreté, accueil, disponibilité, douches, poubelles et autres services.",
+  "_tours": 8,
+  "_cout_usd": 0.0588692
+ }
+}

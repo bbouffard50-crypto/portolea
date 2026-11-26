@@ -1,6 +1,6 @@
 {
- "empreinte": "db2a1306059eb7c6cdda565696fbbb5ac795574c",
- "date": "2026-11-24",
+ "empreinte": "fc055cd307eeac32241852891432a8479bebe54d",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -17,7 +17,25 @@
    "activites": "nature (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_taxi": "Sur place (Taxi ou bus)"
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "bouees": "Plan 2016 : 17 sites yachts et 11 petites embarcations (AMP Sandy Island)  ;  état actuel à vérifier (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "NE ; E ; SE (Secteurs abrités du vent)",
+   "saison": "Saison cyclonique de juin à novembre  ;  grains et orages fréquents en été (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Hillsborough, Carriacou (douane et immigration) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "approche": "Facile de jour (Approche)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "calme": "Calme (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "eau": "Claire (Qualité de l’eau)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "L’Esterre Bay / Paradise Beach / Lauriston Point",
@@ -26,26 +44,10 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -58,30 +60,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
    },
    {
     "champ": "houle_de",
@@ -108,12 +86,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -124,21 +96,6 @@
     }
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -146,15 +103,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -202,111 +150,6 @@
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -355,144 +198,48 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Plan 2016 : 17 sites yachts et 11 petites embarcations (AMP Sandy Island) ; état actuel à vérifier",
+    "champ": "prix_montant",
+    "valeur": "25",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://caribbeanprotectedareasgateway.com/node/413",
-    "justification": "Le plan de gestion adaptatif 2016 de l'AMP prévoit 17 bouées yachts et 11 pour petites embarcations à L'Esterre ; installation non confirmée."
+    "url": "https://www.noonsite.com/?p=73344570",
+    "justification": "Noonsite (fiche SIOBMPA, non datée) : EC$25 par nuit sur les bouées, perçus par le ranger du parc. Tarif à confirmer."
    },
    {
-    "champ": "capacite",
-    "valeur": "grande",
+    "champ": "prix_devise",
+    "valeur": "XCD",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://caribbeanprotectedareasgateway.com/node/413",
-    "justification": "Le plan 2016 prévoit 28 sites de bouées à L'Esterre, plus le mouillage à l'ancre sur sable : bien plus d'une dizaine de bateaux."
+    "url": "https://www.noonsite.com/?p=73344570",
+    "justification": "Le tarif de la fiche Noonsite est exprimé en dollars est-caribéens (EC$), devise de la zone."
    },
    {
-    "champ": "saison",
-    "valeur": "Saison cyclonique de juin à novembre ; grains et orages fréquents en été",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique officielle dans les Petites Antilles de juin à novembre ; orages et grains fréquents en été."
+    "champ": "prix_detail",
+    "valeur": "Bouée SIOBMPA, perçue par le ranger ; tarif non daté, à confirmer auprès du gestionnaire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=73344570",
+    "justification": "Redevance de bouée collectée par le ranger du parc marin ; montant non daté, à vérifier auprès du SIOBMPA."
    },
    {
-    "champ": "clearance",
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les formalités douane et immigration de Carriacou se font à Hillsborough, pas sur place à L'Esterre."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Hillsborough, Carriacou (douane et immigration)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Port d'entrée de Carriacou à Hillsborough, à quelques kilomètres de L'Esterre, par taxi ou bus."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible dans les Petites Antilles ; courants négligeables dans la baie, sauf passages entre les îles."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E ; NE ; SE",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Côte ouest de Carriacou, abritée des alizés d'est par l'île ; déduction plausible, sans relevé local."
+    "justification": "Mouillage ouvert sans trou à cyclone reconnu ; en cas d'alerte il faut quitter la zone (déduction, non vérifiée)."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
+    "champ": "affluence_periode",
+    "valeur": "Décembre à avril, pendant la saison des charters",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Plage de sable à Paradise Beach ; débarquement d'annexe possible, à confirmer sur place."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Vigilance habituelle sur les mouillages de Carriacou : annexe à sécuriser ; aucun incident grave relevé dans mes sources."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fonds de sable et herbiers, récifs proches de Sandy Island dans l'AMP ; intérêt snorkeling probable, sans relevé précis."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fonds de sable et herbiers sur côte ouest, peu d'apports de rivière ; eau probablement claire, sans analyse."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mangrove vers Lauriston : moustiques possibles selon le vent et la saison ; nuisances ponctuelles plausibles."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "calme",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie abritée des alizés et de la houle de large ; sillages de bateaux possibles mais rares."
-   },
-   {
-    "champ": "approche",
-    "valeur": "jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Haut-fonds et récifs près de la côte ouest ; approche facile de jour, délicate de nuit."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Bouées souvent complètes selon le guide ; fréquentation élevée probable en saison, sans comptage."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage abrité et plage à restaurants : ambiance calme la nuit, animée à la plage de jour."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie entourée de collines, plage de sable et vue sur Sandy Island ; paysage typique de l'ouest de Carriacou."
+    "justification": "Pic de fréquentation des Grenadines en hiver, saison des charters ; déduction générale, non vérifiée sur ce site."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web (français et anglais) et 2 pages lues. Pages inaccessibles : pdf.usaid.gov (DNS) et Noonsite Tyrell Bay (HTTP 403). Page sail-the-net hors sujet (site sportif). Les chiffres de bouées viennent d'un plan de 2016 : ce sont des sites prévus, leur installation et leur état actuel ne sont pas confirmés. Champs laissés vides faute de source fiable : profondeur, tirant, longueur, prix, abri cyclonique, trajet annexe, houle, vent irrégulier, services (les sources ne couvrent pas L'Esterre ; la profondeur citée pour Tyrrel Bay ne s'applique pas à L'Esterre). Les champs « connaissance » à confiance faible sont à vérifier sur place ou avec un rapport de plaisancier récent.",
-  "_tours": 10,
-  "_cout_usd": 0.05956902000000001
+  "remarque": "Peu de sources propres à L'Esterre Bay : les recherches ont surtout trouvé Tyrell Bay et Sandy Island. La fiche Noonsite (sur laquelle repose le prix) a renvoyé une erreur 403 à la lecture ; le montant vient donc de l'extrait de recherche, non daté. Le barème national 2025 de Grenade (US$10 ou EC$27 l'heure) n'indique ni date d'entrée en vigueur ni application aux parcs marins : je ne l'ai pas retenu. Aucune source fiable sur profondeur, tirant d'eau, longueur max, houle, vent irrégulier ni trajet en annexe : ces champs restent vides. Les services (eau, carburant, commerces) n'ont pas été renseignés : le guide indique qu'ils ne sont pas vérifiés à L'Esterre. Pour les bouées, l'état actuel et le tarif restent à confirmer auprès du SIOBMPA.",
+  "_tours": 9,
+  "_cout_usd": 0.05643793
  }
 }

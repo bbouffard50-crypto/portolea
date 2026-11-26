@@ -1,0 +1,64 @@
+{
+ "empreinte": "f9068c27106e4c8ea5907b724fd16180a26c4fcc",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Pedro Cays",
+  "niveau": "archipel",
+  "pays": "Jamaïque",
+  "dans": "Jamaïque",
+  "escales": [
+   "Pedro Cays (point d’intérêt)"
+  ],
+  "guide": [
+   "Kingston / Port Royal ; Lime Cay et Pedro Cays — Amarrage, prix et fond : Royal Jamaica Yacht Club : visiteur sur accord, jusqu’à 9 pi de tirant d’eau à basse mer selon annuaire, différent d’un poste commercial. Lime Cay : excursion de jour selon météo et autorisation ; Pedro Cays : récifs éloignés, aucun poste yacht confirmé. Port Royal : entrée à surveiller. Fonds 4 à 10 m sur vase et sable ; abri des vents et houles du nord, mais brises thermiques et houle de sud/sud-est. Ancre hors chenaux commerciaux et zones interdites.",
+   "Kingston / Port Royal ; Lime Cay et Pedro Cays — Services et visite : Kingston pour eau, carburant et pièces après arrangement, location de voiture et musées. Aucun service attribué aux cays ; pas de levage confirmé au club. Vigilance sur la sécurité à terre ; privilégier marinas et mouillages établis pour formalités et ravitaillement."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Pedro Cays",
+  "description": [
+   "Les Pedro Cays sont quatre petites cayes basses, hautes de deux à cinq mètres, posées sur un banc au large du sud de la Jamaïque. Plates et presque désertes, elles abritent un campement de pêcheurs et une station des gardes-côtes. Les oiseaux de mer et les tortues y nichent, et le banc reste le principal lieu de pêche du lambi dans les Caraïbes.",
+   "Pour un voilier, les cayes ne figurent pas parmi les escales de ce guide. Elles n'ont ni quai ni service signalé pour les plaisanciers, et le banc est éloigné de la côte. Pour l'eau, le carburant et les formalités, visez Kingston ou Port Royal, où l'entrée demande de la vigilance. Les fonds annoncés, de 4 à 10 m sur vase et sable, concernent ce secteur de Kingston et non les cayes."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Entrez à Kingston, au Royal Jamaica Yacht Club, ou à Port Royal, où la douane et l'immigration reçoivent les voiliers. Prévenez le club à l'avance, préparez la liste d'équipage et les papiers du bateau, et attendez l'autorisation avant d'accoster."
+   ],
+   [
+    "Les cayes",
+    "Les cayes n'ont ni quai ni service signalé pour les plaisanciers. Un poste des gardes-côtes jamaïcains se trouve sur l'une d'elles. Pour l'eau, le carburant ou une pièce, revenez à Kingston."
+   ],
+   [
+    "Abords et oiseaux",
+    "Le sud-ouest de l'archipel est une réserve d'oiseaux de mer : évitez d'y débarquer pendant la nidification. Le banc est exposé au large ; partez avec une fenêtre météo stable et un retour prévu vers Kingston."
+   ]
+  ],
+  "histoire": [
+   [
+    "1863",
+    "Le Royaume-Uni annexe le banc."
+   ],
+   [
+    "1882",
+    "Le banc est rattaché à la Jamaïque."
+   ],
+   [
+    "Années 1920",
+    "Des pêcheurs jamaïcains travaillent le banc et utilisent les cayes comme base."
+   ],
+   [
+    "2012",
+    "Le gouvernement jamaïcain annonce vouloir faire des cayes une aire protégée."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pedro_Cays"
+  ],
+  "remarque": "Une seule page a pu être lue (Wikipedia) ; la page de formalités d'un guide nautique en ligne a renvoyé une erreur 403, et les précisions sur l'entrée viennent des résultats de recherche, à confirmer auprès de la douane ou du club. Les sources divergent sur le statut de protection : le texte ne l'affirme pas. La loi de 1907 est omise.",
+  "_tours": 8,
+  "_cout_usd": 0.04664141000000001
+ }
+}

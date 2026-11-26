@@ -1,0 +1,63 @@
+{
+ "empreinte": "74fa3bbc5bd261c1072e658867a1f49a7b31e249",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla Beata",
+  "niveau": "île",
+  "pays": "République dominicaine",
+  "dans": "République dominicaine",
+  "escales": [
+   "Isla Beata (point d’intérêt)"
+  ],
+  "guide": [
+   "Las Salinas / Bahía de las Calderas, Ocoa–Barahona, Isla Beata et Alto Velo — Amarrage, fond et prix : Las Salinas : vérifier qu’on peut faire le mouvement voulu, elle est surtout recommandée pour la sortie. Beata et Alto Velo : réserve et sites éloignés, aucun poste nuit ni dédouanement confirmé. Ne pas confondre une anse utilisable en météo favorable et un port habilité.",
+   "Las Salinas / Bahía de las Calderas, Ocoa–Barahona, Isla Beata et Alto Velo — Services, déplacements et visite : Ravitaillement et transport à terre sur arrangement ; pas de pompe à flot ni de chantier vérifiés dans les îles. Visite de la région de Jaragua par opérateur."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Isla Beata",
+  "description": [
+   "Isla Beata est une petite île de la République dominicaine, au sud-ouest de l'Hispaniola. Elle se trouve à environ 7 km au sud-ouest du cap Beata, la pointe la plus méridionale de l'île, dans la province de Pedernales. Elle fait partie du parc national Jaragua, une réserve peu fréquentée où l'on trouve des palétuviers sur la côte nord, des criques de sable à l'ouest et une avifaune riche. Venir ici, c'est chercher une escale sauvage, loin des routes touristiques.",
+   "Pour un voilier, Isla Beata n'offre ni poste de nuit ni dédouanement confirmés : c'est une réserve et un site éloigné. Une anse peut servir de halte par météo favorable, sans valoir port habilité. Las Salinas, sur la côte de Barahona, est surtout indiquée pour la sortie du pays ; il faut vérifier que la manœuvre prévue est possible. À terre, rien n'est vérifié côté chantier ni pompe à flot. Le ravitaillement et le transport se règlent sur arrangement, et la région de Jaragua se visite avec un opérateur."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Isla Beata n'est pas un port d'entrée confirmé. Les formalités se règlent dans un port habilité de la côte, à confirmer auprès des autorités avant le départ."
+   ],
+   [
+    "Mouillage à Isla Beata",
+    "Une anse peut servir de halte par beau temps, mais ce n'est ni un port ni un poste de nuit confirmé. Pas de dédouanement sur place. Site de réserve : respecter les consignes du parc."
+   ],
+   [
+    "Las Salinas",
+    "Mouillage surtout indiqué pour la sortie du pays. Vérifier que la manœuvre voulue est possible. Profondeurs et tarifs sont annoncés, sans garantie : à confirmer sur place."
+   ]
+  ],
+  "histoire": [
+   [
+    "1494",
+    "Christophe Colomb aborde l'île lors de son deuxième voyage."
+   ],
+   [
+    "Époque coloniale espagnole",
+    "Les Espagnols entretiennent du bétail sur l'île pour ravitailler leurs expéditions vers le Nouveau Monde."
+   ],
+   [
+    "XIXe siècle – début du XXe siècle",
+    "Des concessionnaires exploitent le guano de l'île, jusqu'à l'essor des engrais de synthèse."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Beata_Island",
+   "https://en.wikipedia.org/wiki/Jaragua_National_Park",
+   "https://sailmagazine.com/cruising/isla-beata/",
+   "https://www.wikiwand.com/en/articles/Isla_Beata"
+  ],
+  "remarque": "Les sources divergent sur la superficie, la population et la taille du parc ; je n'ai pas repris ces chiffres. Aucune source lue ne confirme un poste d'entrée ou de dédouanement à Isla Beata, ni de fond ou de tarif précis. Aucun événement annuel sûr n'a été trouvé. Les sources ont été lues par recherche seulement, sans lecture complète de chaque page.",
+  "_tours": 6,
+  "_cout_usd": 0.05184532
+ }
+}

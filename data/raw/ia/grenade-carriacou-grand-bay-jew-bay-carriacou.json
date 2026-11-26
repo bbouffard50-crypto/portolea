@@ -1,6 +1,6 @@
 {
- "empreinte": "4cacadfe8106bccbdc0898a9e649f1dcce670ec8",
- "date": "2026-11-24",
+ "empreinte": "d83a5461947714b30208e05e52f1fb921b8f43ce",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -13,7 +13,15 @@
    "amarrage": "Bouée (Type de mouillage)",
    "fond": "sable ; corail (Nature du fond)",
    "activites": "culture et patrimoine ; excursions (Activités)",
-   "approche": "Délicate, de jour seulement (Approche)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Oui, à prendre en compte (Marée ou courant)",
+   "abri_de": "SO ; O ; NO (Secteurs abrités du vent)",
+   "houle_de": "NE ; E (Houle venant de)",
+   "saison": "Juin à novembre : saison cyclonique  ;  ouragan Beryl (juillet 2024) a touché Carriacou (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Tyrell Bay (Carriacou) : immigration et douane  ;  le bureau de Hillsborough ne fonctionne plus (Port d’entrée le plus proche)",
+   "relu": "oui"
   },
   "guide": [
    "Grand Bay / Jew Bay, Carriacou",
@@ -28,20 +36,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -56,45 +54,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "vent_irregulier",
     "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
     "genre": "choix",
@@ -102,12 +61,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -133,21 +86,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -370,59 +308,24 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique ; ouragan Beryl (juillet 2024) a touché Carriacou",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique atlantique de juin à novembre ; Beryl a frappé Carriacou en juillet 2024, fait notoire."
-   },
-   {
-    "champ": "maree",
-    "valeur": "oui",
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide signale un débit près du récif et des hauts-fonds ; le courant est à prendre en compte."
+    "source": "web",
+    "url": "https://www.cruisingworld.com/why-you-should-sail-grenadines/",
+    "justification": "Plongée décrite comme excellente, à pratiquer derrière la barrière de corail de Grand Bay (Cruising World)."
    },
    {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le guide décrit un ensemble de baies derrière un récif de 4 milles ; plan d'eau étendu, sans comptage de bateaux."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE;E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Côte au vent exposée aux alizés ; la houle arrive en général de l'est et du nord-est."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "O;SO;NO",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Côte est de Carriacou : l'île et ses reliefs couvrent les anses des vents d'ouest. Déduction géographique, non vérifiée."
-   },
-   {
-    "champ": "clearance",
+    "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique",
-    "justification": "Aucune formalité signalée à Grand Bay ; les pages ne le mentionnent pas. Immigration et douane se font à Tyrell Bay."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Tyrell Bay (Carriacou) : immigration et douane ; le bureau de Hillsborough ne fonctionne plus",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique",
-    "justification": "Le guide indique que le bureau d'immigration de Hillsborough n'assure plus l'entrée ou la sortie ; il faut aller à Tyrell Bay."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone signalé pour Grand Bay ; le refuge connu de Carriacou est Tyrell Bay. Déduction, à vérifier."
    }
   ],
-  "remarque": "Recherches : 3 requêtes web et 2 pages lues. Grand Bay (Carriacou) n'apparaît dans aucune source trouvée : bouées, arrêté, profondeurs, tirant, longueur, prix, sûreté et services restent donc absents. Les données sur les bouées de Tyrell Bay et de Sandy Island ne concernent pas Grand Bay et n'ont pas été reportées. Les champs de services sont laissés vides : les services de Carriacou sont à Hillsborough et Tyrell Bay, éloignés du mouillage. Le guide de Grand Bay signale l'absence d'eau et de carburant confirmée, et la source la plus proche (noforeignland) ne donne rien sur ce point. Le seul élément que j'ai trouvé sur le récif de Grand Bay vient d'un extrait de moteur de recherche dont je n'ai pas pu identifier la page source, donc je ne l'ai pas utilisé. Les champs faibles (capacité, houle, abri) sont des déductions géographiques à faire vérifier par un plaisancier local.",
-  "_tours": 7,
-  "_cout_usd": 0.0452123
+  "remarque": "Deux propositions seulement. Les sources lues ne donnent ni profondeur, ni tirant, ni longueur, ni bouées, ni prix, ni statut réglementaire pour Grand Bay à Carriacou. Le « 2 ft spot » et le « 4 ft bottleneck » cités par Cruising World concernent Watering Bay et Tyrell Bay, pas Grand Bay : je ne les ai pas utilisés. Les pages lues (Cruising World, « Best anchorages in the Windward Islands » et « Why you should sail the Grenadines ») mentionnent l’anomalie de marée interne à la barrière lors de marées de vives-eaux proches des équinoxes (jusqu’à environ 3 ft) ; aucun champ de ce dossier ne la couvre. Les services (svc_*) restent vides faute de source sur Grand Bay même. Un guide papier (Doyle, Imray B31) reste la meilleure source à compléter.",
+  "_tours": 8,
+  "_cout_usd": 0.05552957
  }
 }

@@ -1,0 +1,880 @@
+{
+ "empreinte": "b02e21bea1b4994de72b58dc865bb79c6e3356a3",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Browns Marina",
+  "zone": "Bahamas · North Bimini",
+  "position_wgs84": "25.7222, -79.2991",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/3gcd1l2_Browns_Marina_Bimini_Bahamas",
+    "justification": "Marina de passage : avis de plaisanciers évoquant des escales et un accueil du personnel, 19 places signalées."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "16",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Canal 16 indiqué pour joindre le dockmaster ; annuaires concordants, mais un avis signale une VHF gênée par une enceinte."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Un avis met en garde contre un courant fort dans la marina : arriver près de l'étale est conseillé."
+   },
+   {
+    "champ": "places",
+    "valeur": "19",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/3gcd1l2_Browns_Marina_Bimini_Bahamas",
+    "justification": "Nombre de places (slips) indiqué par la fiche marinas.com ; non recoupé par le site officiel."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Les annuaires orientent vers le dockmaster sur VHF 16 ou par téléphone avant l'arrivée ; pas de système en ligne relevé."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110;220",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Site du marina : service électrique triphasé 100/50/30 A ; prise monophasée 120 V usuelle aux Bahamas."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Réseau électrique des Bahamas en 60 Hz, comme en Amérique du Nord."
+   },
+   {
+    "champ": "amperage",
+    "valeur": "100 A triphasé ; 50 A ; 30 A",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Service électrique annoncé par le site du marina : 3 phases 100/50/30 A."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "24h",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Le site annonce une sécurité 24 h sur 24 ; le gardiennage des bateaux n'est pas explicitement précisé."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Le site indique un accès par portail codé et des caméras de sécurité."
+   },
+   {
+    "champ": "aide_amarrage",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Le dockmaster guide le bateau jusqu'à son poste, selon les annuaires consultés."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Langue de service usuelle sur les îles Bimini (Bahamas anglophones)."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Alice Town, North Bimini : douane et immigration à pied ; pré-enregistrement C2C",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/bahamas/bimini-islands/alice-town-north-bimini/",
+    "justification": "Douane et immigration à Alice Town, accessibles à pied ; formalités désormais électroniques (C2C) selon le guide 2025."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "79",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Avis 2026 : le meilleur tarif de Bimini à environ 2 US$/pied ; calcul pour 39 pieds, sans grille tarifaire publiée."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Tarifs exprimés en dollars américains dans les avis consultés."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Tarif journalier par pied rapporté par un avis ; montant converti pour un bateau de 12 m, par nuit."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité facturées en sus au compteur (électricité 0,50 $ le kWh)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/3gcd1l2_Browns_Marina_Bimini_Bahamas",
+    "justification": "Fiche marinas.com : eau et électricité comptées au compteur, en sus du poste ; unité d'eau à confirmer."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (hiver nord-américain)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Haute saison des Bahamas et des Bimini, liée aux plaisanciers américains d'hiver."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Portail codé, sécurité 24 h et caméras, surveillance des bateaux par webcam",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Le site du marina annonce un accès codé, une sécurité 24 h sur 24, des caméras et une webcam pour les propriétaires."
+   },
+   {
+    "champ": "activites",
+    "valeur": "peche;plongee",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Bimini est réputée pour la pêche sportive et la plongée sur ses récifs et épaves."
+   },
+   {
+    "champ": "installations",
+    "valeur": "correctes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Un avis juge les pontons datés sans signaler de défaut majeur ; état correct."
+   },
+   {
+    "champ": "accueil",
+    "valeur": "bon",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/reviews/1-263/browns-marina",
+    "justification": "Avis positifs sur le personnel ; tarifs jugés raisonnables."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/browns-%26-big-johns",
+    "justification": "Le bar-restaurant Big John's, très fréquenté, partage le front de mer et anime le soir."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/3gcd1l2_Browns_Marina_Bimini_Bahamas",
+    "justification": "L'eau est comptée au compteur à la marina, ce qui suppose un point d'eau au quai."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Service électrique à quai annoncé sur le site du marina."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Le site annonce des douches et sanitaires climatisés."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Le site annonce des sanitaires (bathroom facilities)."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://brownsmarinabimini.com",
+    "justification": "Le site mentionne un bar tiki ; le bar Big John's est aussi sur le front de mer."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/browns-%26-big-johns",
+    "justification": "Un avis décrit Big John's comme un restaurant présent sur le site, en partage avec la marina."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/3gcd1l2_Browns_Marina_Bimini_Bahamas",
+    "justification": "Électricité facturée au compteur selon la fiche marinas.com."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/3gcd1l2_Browns_Marina_Bimini_Bahamas",
+    "justification": "Eau facturée au compteur selon la fiche marinas.com."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web (en anglais) et 4 tentatives de lecture de pages. Trois pages (waterwayguide, marinas.com, noonsite) ont renvoyé HTTP 403 ; le guide PDF Bimini 2025 était illisible. Seule brownsmarinabimini.com a été lue : elle ne donne ni le nombre de places, ni la profondeur, ni la tension, et son contenu (pontons jusqu'à 150 pieds, « Tiki Hut Bar ») est à vérifier comme étant bien celui de Browns Marina. Aucune grille tarifaire publiée n'a été trouvée ; les prix sont des avis isolés et contradictoires (2 US$/pi en 2026 contre 1,25 US$/pi en 2023), donc à confirmer au dockmaster sur VHF 16. Champs laissés vides faute de source : tirant d'eau, chenal, longueur max, postes, approche, abri, catamarans, gaz, carburants, etc.",
+  "_tours": 10,
+  "_cout_usd": 0.05400712
+ }
+}

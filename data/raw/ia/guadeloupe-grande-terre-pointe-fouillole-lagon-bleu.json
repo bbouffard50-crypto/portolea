@@ -1,6 +1,6 @@
 {
- "empreinte": "d0f1b78f60a8987c07376bc821f6cb997410082a",
- "date": "2026-11-24",
+ "empreinte": "35e48dcd9069efe69285be4ec6324f3685644e5a",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -22,7 +22,11 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_laverie": "Sur place (Laverie)"
+   "svc_laverie": "Sur place (Laverie)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "calme_note": "Calme la nuit  ;  boîte de nuit voisine, bruyante le week-end (Calme : précision)",
+   "paysage": "Ordinaire (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Pointe Fouillole / Lagon Bleu",
@@ -31,17 +35,6 @@
    "À terre : Commerces, réparateurs et location à rechercher côté Bas-du-Fort ou en ville."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -80,7 +73,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "longueur_max",
@@ -238,12 +231,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
@@ -353,18 +340,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -404,40 +379,104 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
+    "champ": "bouees",
+    "valeur": "Bouées jaunes de la marina au nord de l'Îlet à Cochon, à demander à la capitainerie (VHF 9)",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://12knots.com/fr/itineraries/guadeloupe/bas-du-fort-7-days/",
-    "justification": "Un guide de route décrit Pointe Fouillole comme un mouillage (anchorage) près de Bas-du-Fort ; aucune bouée n'y est signalée."
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9275-informations-port-marina-bas-du-fort",
+    "justification": "Fiche port : mouillage en rade réglementé, bouées sur corps morts ; secteur nord de l'Îlet à Cochon relevé dans une autre source (recoupement partiel)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9275-informations-port-marina-bas-du-fort",
+    "justification": "Environ 70 places visiteurs et 40 sur mouillage selon la fiche port ; les chiffres diffèrent selon les sources."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "4,5–10",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9275-informations-port-marina-bas-du-fort",
+    "justification": "Fiche port : 4,5 m aux jetées extérieures et bassins, 10 m dans l'avant-port ; profondeur propre au mouillage non précisée."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9275-informations-port-marina-bas-du-fort",
+    "justification": "Fiche port : mouillage en rade réglementé, avec bouées posées sur corps morts et ancres."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Mouillage en rade réglementé, sur bouées de la marina Bas-du-Fort (VHF 9)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9275-informations-port-marina-bas-du-fort",
+    "justification": "Fiche port : mouillage en rade réglementé, géré depuis la marina Bas-du-Fort."
    },
    {
     "champ": "approche",
     "valeur": "balise",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9275-informations-port-marina-bas-du-fort",
-    "justification": "Chenal d'accès au port Bas-du-Fort balisé ; haut-fond signalé au large de Pointe Fouillole. Page non lue directement (403), extrait de recherche."
+    "justification": "Chenal de 100 m, bien balisé ; haut-fond sud de Pointe Fouillole signalé par une cardinale lumineuse, à éviter."
    },
    {
-    "champ": "calme_note",
-    "valeur": "Calme la nuit selon des avis ; boîte de nuit voisine, bruyante le week-end",
+    "champ": "surete_note",
+    "valeur": "Caméras de sécurité et conciergerie à la marina Bas-du-Fort",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://12knots.com/fr/itineraries/guadeloupe/bas-du-fort-7-days/",
-    "justification": "Avis de plaisanciers : mouillage calme la nuit, mais le bruit d'une boîte de nuit proche gêne le sommeil le week-end."
+    "url": "https://www.dockwalk.com/superports/marina-bas-du-fort--437",
+    "justification": "Fiche Dockwalk : caméras de sécurité et service de conciergerie signalés à la marina Bas-du-Fort."
    },
    {
-    "champ": "paysage",
-    "valeur": "ordinaire",
+    "champ": "clearance_detail",
+    "valeur": "Pointe-à-Pitre (voisine de Bas-du-Fort)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pointe-à-Pitre est le port d'entrée de référence de Grande-Terre, tout proche de Bas-du-Fort ; non vérifié sur une page."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "Sur place",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://12knots.com/fr/itineraries/guadeloupe/bas-du-fort-7-days/",
-    "justification": "Avis de plaisanciers jugeant le site visuellement peu attrayant ; proximité de la ville et de la zone portuaire."
+    "url": "https://www.dockwalk.com/superports/marina-bas-du-fort--437",
+    "justification": "Fiche Dockwalk : eau douce listée parmi les équipements de la marina Bas-du-Fort."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.dockwalk.com/superports/marina-bas-du-fort--437",
+    "justification": "Fiche Dockwalk : taxis listés parmi les services de la marina Bas-du-Fort."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.dockwalk.com/superports/marina-bas-du-fort--437",
+    "justification": "Fiche Dockwalk : location de voiture listée parmi les services de la marina Bas-du-Fort."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "Sur place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.dockwalk.com/superports/marina-bas-du-fort--437",
+    "justification": "Fiche Dockwalk : réparation listée à la marina ; nature (mécanique ou autre) non précisée."
    }
   ],
-  "remarque": "Peu de sources exploitables : trois pages (DEAL annexe III, noonsite, figaronautisme fiche-port) ont renvoyé 403 et n'ont pas pu être lues ; l'approche repose sur un extrait de recherche. Non renseignés faute de source : profondeur, fond, capacité, longueur max, marée, abris, houle, statut réglementaire, prix, sûreté, affluence, eau, services de proximité. Le guide ancien signale une ancre au nord de Fouillole, à vérifier. Le champ « amarrage » reste à confirmer sur place ; à vérifier avant publication.",
-  "_tours": 10,
-  "_cout_usd": 0.05770591
+  "remarque": "Pages lues : une seule (fiche Dockwalk de la marina Bas-du-Fort). Les autres (Figaro Nautisme info-port, Navily, Noonsite, Lonely Planet, Sailingclick) renvoient 403 ou échec DNS ; les extraits de recherche ont servi de recoupement, d'où les confiances moyennes ou faibles. Les données Navily de l'Îlet du Gosier n'ont pas été utilisées : autre mouillage. Aucun fond, prix, abri, houle, marée ni ambiance n'a été trouvé de façon fiable pour Pointe Fouillole : ces champs restent vides. Rien ne contredit « connu » ni « guide ». Le Lagon Bleu (pas d'ancre, 2 m) n'est pas traité : les bouées proposées sont au nord de l'Îlet à Cochon, secteur distinct. Vérifier sur place auprès de la marina (VHF 9, 05 90 93 66 20).",
+  "_tours": 14,
+  "_cout_usd": 0.05915399999999999
  }
 }

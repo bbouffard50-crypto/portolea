@@ -1,0 +1,557 @@
+{
+ "empreinte": "c9fad0c7f15e7db8be00aa8fb3d46a5363d8f834",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Grand Anse Bay",
+  "zone": "Grenade · Grenade",
+  "position_wgs84": "12.0263, -61.7622",
+  "connu": {
+   "amarrage": "Ancre ; quai? (Type de mouillage)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_distributeur": "Sur place (Distributeur)"
+  },
+  "guide": [
+   "Grand Anse / Morne Rouge / True Blue",
+   "Amarrage, fond et prix : Grand Anse et Morne Rouge : ancre seulement dans les secteurs autorisés, eau plate non garantie, sable/herbiers et nageurs. True Blue : quai ou mouillage selon gestionnaire, pas de prix uniforme. Grand Anse : débarquement en annexe sur la plage ; à pied, supermarchés, banques, pharmacies et nombreux restaurants.",
+   "Services, chantier et excursions : Courses, restauration, voiture et plage ; eau et fuel à demander au quai désigné, aucun portique lourd ici."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Champ Gren-Moor, Pandy Beach ; gestionnaire Gren-Moor Ltd ; réservation en ligne ou VHF 16",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://v2.noonsite.com/place/grenada/st-georges/view/docking",
+    "justification": "Champ de bouées récent au nord de la plage, exploité par Gren-Moor Ltd. Nombre de bouées et longueur max non trouvés."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "5–15",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://issuu.com/landmarine/docs/grenada/40",
+    "justification": "Guide de l'Autorité portuaire : ancrage permis dans la baie par 5 à 15 m, fond de sable ou vase. Source de seconde main."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://v2.noonsite.com/place/grenada/st-georges/view/docking",
+    "justification": "Ancrage interdit au sud de 12°02,05′N et au nord des feux d’entrée de St George’s ; mouillage dans une aire marine protégée."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage interdit au sud de 12°02,05′N et au nord des feux de St George’s",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://v2.noonsite.com/place/grenada/st-georges/view/docking",
+    "justification": "Limites relevées sur Noonsite ; amende ou prison possibles en cas de non-respect, selon la même source."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://issuu.com/landmarine/docs/grenada/40",
+    "justification": "Ancrage à moins de 200 m de la plage côté nord selon le guide de l’Autorité portuaire ; trajet annexe court."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique juin à novembre, surtout août à octobre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique officielle de l’Atlantique nord, du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie ouverte sans trou à cyclone reconnu à ma connaissance ; à quitter en cas d’alerte."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte sud-ouest de l’île, baie ouverte vers l’ouest ; les alizés d’est et de nord-est sont coupés par la côte."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible en mer des Caraïbes ; courants négligeables dans la baie, à confirmer localement."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Formalités d’entrée faites au port officiel de St George’s, non sur la plage de Grand Anse."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "St George’s (Carenage), port d’entrée officiel",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Port d’entrée le plus proche situé à St George’s, à quelques kilomètres au nord-est de Grand Anse."
+   },
+   {
+    "champ": "activites",
+    "valeur": "gastronomie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Nombreux restaurants et supermarchés accessibles à pied depuis la plage de Grand Anse, selon le guide."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d’incident grave relevé dans mes sources ; vigilance habituelle sur une plage très fréquentée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage très fréquentée le jour ; le champ de bouées est réduit et peu de bateaux restent en mouillage."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plage animée en journée avec restaurants et baigneurs ; plus calme après la tombée de la nuit."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Longue plage de sable clair bordée de collines vertes, parmi les plus réputées de la Grenade."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Fond de sable et herbiers visibles ; eau généralement claire, sans mesure chiffrée trouvée."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "leger",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie abritée des alizés ; léger roulis possible avec la houle résiduelle ou les sillages des bateaux."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Entrée par le sud-ouest de l’île ; approche de jour recommandée, à vérifier sur carte marine récente."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plusieurs bars et restaurants sur la plage de Grand Anse, accessibles depuis le mouillage."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis disponibles près de la plage de Grand Anse, selon les usages courants."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Location de voitures possible à Grand Anse, comme l’indique le guide nautique fourni."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eau et fuel à demander au quai désigné, selon le guide ; emplacement exact du quai non précisé."
+   }
+  ],
+  "remarque": "Les 4 pages web demandées (Waterway Guide, Noonsite, Navily, Marinas) ont renvoyé HTTP 403 : je n'ai exploité que les extraits des résultats de recherche, pas le texte complet. La valeur de profondeur 5–15 m vient d'un extrait du guide de l'Autorité portuaire ; Waterway Guide indique « 6+ » pour le champ de bouées, ce qui ne contredit pas la plage. Tarifs des bouées discordants (10 US$ selon Noonsite, 15–25 US$ selon Marinas) : non renseignés faute de certitude. Champs non proposés faute de source : tirant_max, longueur_max, houle_de, vent_irregulier, prix, debarque_mouille, et les services non mentionnés. Les justifications « connaissance » sont des souvenirs à vérifier ; surete, affluence, eau, roulis, approche restent faibles.",
+  "_tours": 10,
+  "_cout_usd": 0.05651238
+ }
+}

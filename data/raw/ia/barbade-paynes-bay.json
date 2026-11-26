@@ -1,0 +1,514 @@
+{
+ "empreinte": "0d5faa78ea918de33af7f47420da8b90270f2ab4",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Paynes Bay",
+  "zone": "Barbade · Barbade",
+  "position_wgs84": "13.1662, -59.6381",
+  "connu": {
+   "amarrage": "Quai ; ancre? ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "statut_detail": "Folkestone : réserve, bouées/ancres selon gestionnaire (Détail du statut (texte court))",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Port Ferdinand, Holetown / Folkestone, Paynes Bay et côte atlantique",
+   "Amarrage, fond et prix : Quai sur accord à Port Ferdinand, pas de clearance par défaut ; Folkestone : réserve, bouées/ancres selon gestionnaire. Paynes : halte dans le sable où permise. Côte est : houle de l’Atlantique, aucun abri plaisance de repli retenu. Débarquement en annexe sur la plage ou au quai de Speightstown ; Massy Stores à Holetown et Speightstown, banques et restaurants à pied ; formalités douanières à faire d’abord à Bridgetown ou Port St Charles. Débarquement en annexe sur la plage ou au quai de Speightstown ; Massy Stores à Holetown et Speightstown, banques et restaurants à pied ; formalités douanières à faire d’abord à Bridgetown ou Port St Charles.",
+   "Services, déplacements et sorties : Pour interventions et manutention, demander devis par longueur et largeur avant de venir. Côté ouest : courses, taxi, location, plages et snorkeling selon accès ; côte est à visiter par la route."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Couloirs de bouées CZMU (Payne's Bay N et S, avis 2022) ; pas de bouée de mouillage connue",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "http://barbadostoday.bb/2022/03/17/public-notice-avoid-going-between-buoys/",
+    "justification": "Avis de 2022 : bouées délimitant des couloirs d'entrée et de sortie pour les sports nautiques, baignade interdite dans ces couloirs. Pas de mouillage."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage de faible amplitude à la Barbade ; pas de courant de marée notable signalé à Paynes Bay."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE; E; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte ouest sous le vent de l'île : les alizés d'est et nord-est y sont bloqués. Secteur à confirmer sur place."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique atlantique",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique officielle du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone reconnu dans la baie ; à quitter en cas d'alerte cyclonique."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide renvoie les formalités douanières vers Bridgetown ou Port St Charles, pas vers la côte ouest."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Bridgetown (Carlisle Bay) ou Port St Charles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Formalités d'entrée à faire à Bridgetown ou à Port St Charles, selon le guide du dossier."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Plage de sable doux et mer calme décrite ; récifs peu profonds au large, à vérifier sur place avant d'approcher."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de droit de mouillage connu sur la côte ouest de la Barbade ; à confirmer."
+   },
+   {
+    "champ": "activites",
+    "valeur": "glisse; gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Marché aux poissons et restaurants dans un rayon de 0,5 mile ; couloirs de jet-ski et paddle signalés en 2022."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Eaux calmes, baignade jugée sûre par les sites touristiques",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "La fiche décrit une baie aux eaux calmes, présentée comme sûre pour la baignade."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Baie décrite comme calme, avec eaux calmes et quelques restaurants et bars à proximité."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Récifs peu profonds signalés au large de la baie : approche délicate, à faire de jour."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Sable doux et eaux calmes décrits sur la fiche ; plage de la côte ouest."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte ouest de la Barbade généralement claire ; sargasses possibles selon la saison."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sargasses possibles selon le vent et la saison sur la côte ouest ; pas de nuisance permanente signalée."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide cite Massy Stores à Holetown et Speightstown, accessibles à pied depuis la côte ouest."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Le Paynes Bay Fish Market est cité à moins de 0,5 mile de la baie."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbados.org/bcpaynesbay.htm",
+    "justification": "Mr Vic's Bar and Restaurant cité à moins de 0,5 mile de la baie."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide signale la location de véhicules côté ouest de l'île, à proximité de la baie."
+   }
+  ],
+  "remarque": "Pas de profondeur, tirant d'eau ni longueur maximale trouvés : ces champs restent vides. Pas d'arrêté précis sur le mouillage à Paynes Bay ; l'avis sur les couloirs de bouées date de 2022 et est à vérifier auprès de la CZMU. Les champs de sûreté, d'affluence, de paysage, de houle et de vent irrégulier restent vides faute de source fiable. Le champ calme_note est à relire car il ne vient que d'une fiche touristique.",
+  "_tours": 7,
+  "_cout_usd": 0.03603934
+ }
+}

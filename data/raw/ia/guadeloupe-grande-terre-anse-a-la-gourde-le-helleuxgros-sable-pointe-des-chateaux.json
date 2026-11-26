@@ -1,6 +1,6 @@
 {
- "empreinte": "b7af250b1c3020a97fbb56067c1b8d23722745c3",
- "date": "2026-11-24",
+ "empreinte": "a11269baddee731a2fce0c5ae0b4487e657fa29f",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,23 @@
    "activites": "glisse ; excursions (Activités)",
    "approche": "Délicate, de jour seulement (Approche)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "fond": "sable ; corail (Nature du fond)",
+   "houle_de": "NE ; E (Houle venant de)",
+   "clearance": "Non (Clearance sur place)",
+   "surete_note": "Courant fort signalé vers les récifs  ;  aucun poste de surveillance (Sûreté : précision)",
+   "calme_note": "Lagon généralement calme derrière la barrière de corail  ;  houle et déferlante au large (Calme : précision)",
+   "eau": "Claire (Qualité de l’eau)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "paysage": "Très beau (Paysage)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux",
@@ -51,28 +67,10 @@
     }
    },
    {
-    "champ": "fond",
-    "libelle": "Nature du fond",
-    "genre": "multi",
-    "valeurs": {
-     "sable": "sable",
-     "sable_vaseux": "sable vaseux",
-     "vase_compacte": "vase compacte",
-     "vase": "vase",
-     "vase_molle": "vase molle",
-     "gravier": "gravier",
-     "galets": "galets",
-     "herbier": "herbier",
-     "corail": "corail",
-     "roche": "roche",
-     "dalle": "dalle rocheuse"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -98,21 +96,6 @@
    {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
     "genre": "multi",
     "valeurs": {
      "N": "N",
@@ -168,15 +151,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
     "champ": "clearance_detail",
     "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
@@ -226,18 +200,6 @@
    {
     "champ": "prix_detail",
     "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -295,18 +257,6 @@
     }
    },
    {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -314,30 +264,6 @@
      "aucune": "Aucune",
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
     }
    }
   ],
@@ -353,7 +279,6 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
@@ -364,22 +289,16 @@
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -387,136 +306,64 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "fond",
-    "valeur": "sable; corail",
+    "champ": "surete",
+    "valeur": "vigilance",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://www.avygeo.com/fr/guide/lieux-interet/46897-anse-a-la-gourde",
-    "justification": "Sable blanc sur environ 1,2 km, barrière de corail protectrice et rochers coralliens près de la côte, selon Avygeo et Routard."
+    "justification": "Aucun poste de surveillance signalé ; rochers et courant fort possibles. Pas d'incident grave relevé dans la page, donc vigilance habituelle."
    },
    {
-    "champ": "houle_de",
-    "valeur": "NE; E",
+    "champ": "maree",
+    "valeur": "oui",
     "confiance": "moyenne",
+    "source": "web",
+    "url": "https://vvanat.fr/blog/anse-a-la-gourde-snorkeling/",
+    "justification": "Le courant peut être fort, surtout par vent fort, et porter vers les récifs ; à prendre en compte au mouillage comme à la baignade."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://vvanat.fr/blog/anse-a-la-gourde-snorkeling/",
+    "justification": "Lagon décrit comme calme grâce à la barrière de corail ; la houle et les vagues restent au large."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://wildopenwater.com/swimspot/anse-a-la-gourde-canton-de-saint-fran%C3%A7ois-grande-terre-guadeloupe",
+    "justification": "Site de baignade fréquenté en journée, avec un trafic de bateaux d'excursion ; plus calme le soir."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, houle et risques accrus",
+    "confiance": "haute",
     "source": "connaissance",
     "url": "",
-    "justification": "Côte est exposée aux alizés : houle d'est-nord-est qui déferle sur les récifs, cohérent avec la fiche « côte au vent » du guide."
+    "justification": "Saison cyclonique des Antilles, de juin à novembre ; fait notoire pour toute la Guadeloupe."
    },
    {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/guadeloupe/grande-terre/pointe-des-chateaux/anse-a-la-gourde",
-    "justification": "Eau décrite comme turquoise et généralement calme dans le lagon ; ni température ni visibilité chiffrées sur la page."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/guadeloupe/grande-terre/pointe-des-chateaux/anse-a-la-gourde",
-    "justification": "Snorkeling jugé bon près des rochers et du récif coralien, d'après Routard ; aucune précision chiffrée sur la faune."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.avygeo.com/fr/guide/lieux-interet/46897-anse-a-la-gourde",
-    "justification": "Sable blanc, mer turquoise, carbets ombragés et proximité de la pointe des Châteaux ; avis plutôt favorables (4/5)."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Courant fort signalé vers les récifs ; aucun poste de surveillance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.avygeo.com/fr/guide/lieux-interet/46897-anse-a-la-gourde",
-    "justification": "Un avis signale un courant fort pouvant entraîner les baigneurs vers les récifs ; la page note l'absence de poste de surveillance."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Lagon généralement calme derrière la barrière de corail ; houle et déferlante au large",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/guadeloupe/grande-terre/pointe-des-chateaux/anse-a-la-gourde",
-    "justification": "Lagon généralement calme derrière le récif ; les vagues déferlent au large, d'après Routard et le guide."
-   },
-   {
-    "champ": "clearance",
+    "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Plage sans installation portuaire : aucune formalité de douane ou d'immigration possible sur place."
+    "justification": "Plage ouverte sur l'Atlantique sans trou à cyclone connu ; le guide ne signale aucun repli sûr, donc quitter en alerte."
    },
    {
     "champ": "clearance_detail",
-    "valeur": "Port de plaisance de Saint-François (Grande-Terre)",
+    "valeur": "Marina de Saint-François (Grande-Terre), port de plaisance le plus proche",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Port de Saint-François, commune où se situe le site, vraisemblablement le plus proche port d'entrée ; à vérifier."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Site de plage sans quai ni ponton ; aucun plein d'eau au quai signalé."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Plage ouverte sur la côte atlantique, sans chantier ni infrastructure de manutention de bateaux."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune grue ni engin de levage sur un site de plage sans quai."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage sur une plage ouverte sans port ni chantier."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage : site de plage sans chantier nautique."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun atelier mécanique signalé ; les services marins se trouvent dans les ports de Saint-François."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport de Pointe-à-Pitre (Le Raizet) est à plusieurs dizaines de kilomètres, bien au-delà de 3 km."
+    "justification": "Port de plaisance de la commune voisine ; statut de port d'entrée non vérifié, à confirmer auprès des autorités."
    }
   ],
-  "remarque": "Le site est une plage de la côte au vent (Pointe des Châteaux), pas un mouillage : aucune source ne décrit un mouillage visiteur, de bouées, de profondeur, de tirant, de statut réglementaire ni de prix. Ces champs restent donc absents, et amarrage / bouees / capacite / profondeur / tirant_max / longueur_max / statut ne sont pas renseignés, conformément au guide qui déconseille d'y improviser un repli. Les champs « svc_* » non listés (supermarché, pharmacie, gazole, etc.) ne sont pas renseignés faute de distance vérifiée. Les sources web lues : Routard et Avygeo (fiches Anse à la Gourde) ; les autres résultats de recherche concernaient des plages voisines ou n'avaient pas de détail de mouillage.",
+  "remarque": "Fiche partiellement renseignée. Pas de valeur proposée pour amarrage, bouées, capacité, profondeur, tirant, longueur, statut réglementaire, prix, affluence, nuisances et services de bord : aucune source trouvée et le guide indique qu'aucun mouillage visiteur sûr n'est confirmé. Sources lues : avygeo (fiche Anse à la Gourde) et vvanat (blog snorkeling) ; la page wildopenwater n'a été vue que dans les résultats de recherche, non lue. Les recherches n'ont pas trouvé de sources sur le statut réglementaire ni sur les mouillages. Le champ clearance_detail est faible et doit être vérifié.",
   "_tours": 6,
-  "_cout_usd": 0.03394839
+  "_cout_usd": 0.03133118
  }
 }

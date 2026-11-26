@@ -1,0 +1,56 @@
+{
+ "empreinte": "af41a0c6c58d96e46d1e085ceea8be2a9560de5b",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayo Lobos",
+  "niveau": "île",
+  "pays": "Porto Rico",
+  "dans": "La Cordillera",
+  "escales": [
+   "Cayo Lobos (point d’intérêt)"
+  ],
+  "guide": [
+   "La Cordillera : Icacos, Palominos, Cayo Lobos et Cayo Diablo — Amarrage, fond et prix : Haltes sur sable là où autorisées, récif et baignade. Bouées publiques de jour ; au côté ouest de Palomino, des zones extérieures sont bien plus profondes que les bouées, ne pas extrapoler les sondes.",
+   "La Cordillera : Icacos, Palominos, Cayo Lobos et Cayo Diablo — Services et visite : Aucun plein, chantier ou quai de passage vérifié aux cayes ; emmener eau, nourriture et annexe."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cayo Lobos",
+  "description": [
+   "Cayo Lobos est un petit îlot inhabité de la chaîne de La Cordillera, au nord-est de Porto Rico, à environ sept milles au nord-est de Fajardo. Ses plages de sable et ses fonds peu profonds, bordés de récifs coralliens, en font une halte prisée pour la baignade et l'exploration des coraux à la nage. L'îlot est une propriété privée : il ne fait pas partie de la réserve naturelle voisine, mais les récifs alentour sont protégés.",
+   "Pour un voilier, l'intérêt tient au mouillage de jour. On peut s'arrêter sur le sable là où c'est autorisé, et des bouées publiques sont disponibles en journée. Le côté ouest de l'île offre, selon les descriptions consultées, une crique plus abritée, avec des fonds annoncés d'environ 2 à 3 mètres, sans garantie. Il n'existe ni plein, ni chantier, ni quai de passage vérifié : il faut emporter eau, nourriture et annexe, car rien ne se trouve à terre."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'entrée se fait sur l'île principale de Porto Rico, territoire américain. Fajardo, la ville la plus proche, se trouve à environ sept milles au sud-ouest de l'îlot. Formalités à confirmer auprès des autorités avant la traversée."
+   ],
+   [
+    "Mouillage et bouées",
+    "Haltes sur sable là où elles sont autorisées. Bouées publiques de jour seulement. Le côté ouest offre l'abri le plus net ; profondeurs annoncées, sans garantie."
+   ],
+   [
+    "Services",
+    "Aucun plein, chantier ni quai de passage vérifié aux cayes voisines. Emporter eau, nourriture et annexe ; aucune ressource à terre."
+   ]
+  ],
+  "histoire": [
+   [
+    "1980",
+    "Le littoral de La Cordillera est désigné zone de conservation dans le cadre du plan de gestion côtière."
+   ],
+   [
+    "1991",
+    "L'administration de la réserve est transférée au département des ressources naturelles de Porto Rico (DRNA)."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/La_Cordillera_Reef_Nature_Reserve"
+  ],
+  "remarque": "Cayo Lobos n'est pas une escale publiée dans le dossier (point d'intérêt seulement) ; le texte décrit donc le mouillage sans le promettre. Points à vérifier : les sources divergent sur la date de création de la réserve (1978 ou 1980), et sur les coordonnées du mouillage ; une source commerciale signale une jetée en béton à l'ouest, que le dossier ne confirme pas, donc non reprise. Les pages de Marinas et de Sailblogs ont refusé l'accès (403) et le Coast Pilot NOAA n'était pas lisible ; l'abri et les sondes viennent donc de sources secondaires non vérifiées. Pas de port d'entrée identifié dans les sources lues.",
+  "_tours": 9,
+  "_cout_usd": 0.050982900000000005
+ }
+}

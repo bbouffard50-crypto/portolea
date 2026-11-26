@@ -1,6 +1,6 @@
 {
- "empreinte": "fac62699a98ec654c8f1fefccf25e7dbaa3c939a",
- "date": "2026-11-24",
+ "empreinte": "71ae1549cb9c5ffdd3b57b6bfdc59bca9d9a808d",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,12 +14,19 @@
    "houle_de": "E (Houle venant de)",
    "plage": "Petite plage (Plage)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "amarrage": "Quai (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Houle d'Atlantique renforcée en hiver  ;  saison cyclonique de juin à novembre. (Saison défavorable)",
+   "calme": "Calme (Calme)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Tartane / La Crique",
@@ -27,17 +34,6 @@
    "À terre / voiture / activité : Restaurants et plages ; Caravelle par la route. Pour voiture et grosses courses, La Trinité."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -76,7 +72,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -89,15 +85,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -122,12 +109,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -260,18 +241,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
     "champ": "affluence",
     "libelle": "Affluence",
     "genre": "choix",
@@ -363,21 +332,19 @@
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_taxi": "Taxi ou bus"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "quai",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Pas de bouée visiteur signalée ; petit ponton à faible tirant (avis 2020, non vérifié)",
+    "confiance": "faible",
     "source": "web",
     "url": "https://sea-seek.com/en/Tartane",
-    "justification": "Un commentaire daté de 2020 signale un petit ponton, réservé aux bateaux à faible tirant d'eau ; c'est l'appontement de pêche du guide."
+    "justification": "Un seul avis anonyme de 2020 mentionne un petit ponton pour bateaux à faible tirant ; aucune bouée ni gestionnaire trouvés."
    },
    {
     "champ": "capacite",
@@ -385,51 +352,27 @@
     "confiance": "faible",
     "source": "web",
     "url": "https://sea-seek.com/en/Tartane",
-    "justification": "Déduit du « petit ponton » signalé ; aucun mouillage organisé ni bouée connus, donc capacité réduite."
+    "justification": "Village de pêche avec un petit ponton signalé et aucun plan d'eau décrit ; capacité limitée à quelques bateaux, déduction."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; la marée est négligeable en pratique au mouillage."
+    "champ": "svc_marche",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://sea-seek.com/en/Tartane",
+    "justification": "Un marché au poisson se tient sur la plage du bourg, d'après la description de sea-seek ; pas de marché alimentaire général noté."
    },
    {
-    "champ": "saison",
-    "valeur": "Houle d'Atlantique renforcée en hiver ; saison cyclonique de juin à novembre.",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte Atlantique exposée à la houle d'alizé en hiver, et cyclones possibles de juin à novembre."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
     "source": "web",
     "url": "https://www.routard.com/guide_voyage_lieu/15950-tartane.htm",
-    "justification": "Le Routard décrit un village de pêcheurs paisible, qui vit de la mer et garde un caractère authentique."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Martinique-Aimé Césaire est au Lamentin, à environ une heure de route de Tartane."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune liaison maritime de passagers connue depuis Tartane."
+    "justification": "Village de pêcheurs avec plages de la Brèche et de l'anse l'Étang décrites comme calmes, eaux peu profondes ; appréciation qualitative."
    }
   ],
-  "remarque": "Tartane relève de la commune de La Trinité (Caravelle). Aucun arrêté en vigueur visant Tartane n'a été trouvé : le plus récent (préfectoral, 29 mai 2026) concerne la base Autre Bord à La Trinité, pas ce mouillage, et sa validité n'a pas été vérifiée. Les champs bouees, fond, profondeur, tirant_max, longueur_max, abri_de, statut, prix et approche restent vides faute de source fiable ; le guide indique déjà l'absence de poste visiteur, ce qui est cohérent avec « quai » (appontement de pêche). La page Routard ne mentionne ni mouillage ni port. Sources web : sea-seek.com/en/Tartane, routard.com (fiche Tartane).",
-  "_tours": 8,
-  "_cout_usd": 0.05662012
+  "remarque": "Peu de sources fiables sur Tartane : les recherches ont surtout remonté des pages sur d'autres mouillages. Aucune donnée vérifiée sur fond, profondeur, tirant, bouées, réglementation, sûreté, approche ou abri ; ces champs restent vides. Le seul appui opérationnel est un avis anonyme de 2020 (sea-seek), à confirmer auprès de la capitainerie de La Trinité. Les autres sources (guides, Routard) sont peu détaillées sur le mouillage.",
+  "_tours": 6,
+  "_cout_usd": 0.03030805
  }
 }

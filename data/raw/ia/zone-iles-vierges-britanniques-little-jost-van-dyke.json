@@ -1,0 +1,71 @@
+{
+ "empreinte": "f28691108cb47d03e3365db74463e2a2aa6c60a0",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Little Jost Van Dyke",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Little Jost Van Dyke (point d’intérêt)"
+  ],
+  "guide": [
+   "Jost Van Dyke : Great Harbour, White Bay, Little Harbour ; Little Jost, Sandy Cay / Spit — Amarrage, fond et prix : Bouées de nuit selon exploitant dans les ports principaux ; White Bay : récif, baignade et virage serré, très mauvais pari par houle. Sandy Cay/Spit : bouées de jour et accès du parc, pas de nuit présumée. Great Harbour : bien plus profond et accessible que White Bay, abrité des alizés mais sensible à la houle de sud. White Bay : passe étroite à travers la barrière de corail, tirant d’eau limité, entrée déconseillée par houle. Bouées parfois réservables via l’application *BoatyBall*.",
+   "Jost Van Dyke : Great Harbour, White Bay, Little Harbour ; Little Jost, Sandy Cay / Spit — Services et visite : Bars, restaurants, taxi local, promenade au Bubbly Pool selon mer. Plein et accastillage NC, rien sur les îlots. Great Harbour : petites épiceries, laverie et bureau des douanes et de l’immigration sur le quai."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Little Jost Van Dyke",
+  "description": [
+   "Little Jost Van Dyke est une petite île des Îles Vierges britanniques, tout près de Jost Van Dyke, à son extrémité est. Elle est inhabitée. Son relief dépasse 90 mètres, et ses pentes portent encore des cactus et des mancenilliers, arbre à éviter. Une partie de l'île appartient à des propriétaires privés, le reste est terre domaniale. Le caractère est calme : on y vient pour une promenade, une baignade ou un arrêt court, plutôt que pour un séjour à terre.",
+   "Pour un voilier, l'île se visite surtout en journée. Les bouées annoncées pour Sandy Cay et Sandy Spit, deux îlots voisins, sont de jour et donnent accès au parc national ; on ne suppose pas de bouée de nuit. Le mouillage de nuit se fait plutôt à Great Harbour, à Jost Van Dyke, plus profond et plus accessible que White Bay. Les profondeurs annoncées ne sont pas garanties, et la houle de sud rend le mouillage inconfortable."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Entrée à Great Harbour, à Jost Van Dyke : le bureau des douanes et de l'immigration se trouve sur le quai, ouvert tous les jours de 8 h 30 à 16 h 30, horaires annoncés. Remplir le formulaire d'entrée en ligne 72 heures avant l'arrivée. Un numéro est prévu hors horaires."
+   ],
+   [
+    "Mouillages et bouées",
+    "Pas de mouillage de nuit signalé ici. Les bouées annoncées pour Sandy Cay et Sandy Spit sont de jour, à l'accès du parc national. Pour la nuit, Great Harbour, à Jost Van Dyke, est plus profond et plus accessible que White Bay ; abrité des alizés, il reste sensible à la houle de sud."
+   ],
+   [
+    "Services à terre",
+    "Sur les îlots, aucun service n'est signalé : ni plein, ni accastillage. Sur Jost Van Dyke, bars, restaurants et taxi local ; à Great Harbour, petites épiceries et laverie. Le Bubbly Pool se visite à pied, selon l'état de la mer."
+   ]
+  ],
+  "histoire": [
+   [
+    "Avant les années 1720",
+    "L'île est inhabitée."
+   ],
+   [
+    "1739",
+    "La concession de l'île à John Lettsom est enregistrée officiellement."
+   ],
+   [
+    "Années 1720 à 1780",
+    "La famille Lettsom vit sur l'île, avec des personnes réduites en esclavage."
+   ],
+   [
+    "1874",
+    "L'île est vendue à trois acquéreurs, dont Edward Vanterpool."
+   ],
+   [
+    "2008 à 2010",
+    "Des travaux archéologiques sont menés sur l'île."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Little_Jost_Van_Dyke",
+   "https://www.bvitourism.com/travel/arriving-by-sea",
+   "https://www.noonsite.com/place/british-virgin-islands/jost-van-dyke/great-harbour/view/clearance",
+   "https://www.bvinationalparkstrust.org/diamond-cay-national-park-info"
+  ],
+  "remarque": "Sources contradictoires : une source indique que Great Harbour n'a pas de bouées, une autre en liste à partir de 40 USD la nuit ; à vérifier sur place. Sandy Spit et Sandy Cay sont souvent confondus, et l'emplacement exact du parc national varie selon les sources. Le permis de mouillage du parc national se prend à la douane à l'entrée (information de l'office des parcs nationaux, non vérifiée localement). Les réservations de bouées en ligne n'ont pas été mentionnées dans le texte. Le sigle « NC » de la fiche de services a été lu comme « non communiqué ».",
+  "_tours": 7,
+  "_cout_usd": 0.05769764000000001
+ }
+}

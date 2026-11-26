@@ -1,0 +1,568 @@
+{
+ "empreinte": "b33fe1f5160abafd798fe8a1c2c64ae9bdb1c0af",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Francis Bay",
+  "zone": "Îles Vierges américaines · St John",
+  "position_wgs84": "18.3647, -64.7496",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "activites": "randonnée (Activités)",
+   "fonds_marins": "Intéressants (Fonds marins)"
+  },
+  "guide": [
+   "St John : Trunk / Cinnamon / Maho / Francis / Leinster",
+   "Amarrage, fond et prix : Vérifier couleur, longueur, carte et jour/nuit ; aucune ancre dans les herbiers. À Francis/Maho, l’ancre est réservée aux conditions précises du NPS, notamment en débordement pour les bateaux ≤60 pi. Fonds 4 à 10 m sur sable blanc et herbiers ; abri des alizés d’est/sud-est, exposé aux houles de nord hivernales.",
+   "Services et visite : Randonnées et snorkeling ; ne pas compter sur eau, carburant ou courses. Paie le NPS avant de quitter ses eaux."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Env. 29 à 31 bouées NPS (selon les sources) ; pas de réservation, paiement NPS par auto-enregistrement",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/quick-mooring-information.htm",
+    "justification": "Décomptes de bouées divergents selon les sources NPS ; bouées gérées par le parc, paiement via l'enveloppe ou l'auto-enregistrement."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/francis-bay-st-john/",
+    "justification": "Guide commercial : champ de bouées très étendu, bien plus qu'une dizaine de bateaux."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "30.5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Bouées NPS jusqu'à 100 pi LOA (grandes bouées 61–100 pi) ; au-delà, ancrage interdit au-dessus de 210 pi."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage négligeable en mer des Caraïbes ; aucun courant notable signalé dans le dossier."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Abri des alizés d'est et sud-est, comme indiqué dans le guide ; exposé aux houles du nord."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Relief de St John : rafales et sautes de vent fréquentes près des collines, déduction plausible."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houles de nord hivernales (déc.–mars) ; saison cyclonique de juin à novembre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Houles de nord hivernales signalées dans le guide ; saison cyclonique standard aux Antilles."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "reglemente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/quick-mooring-information.htm",
+    "justification": "NPS : bouées à libérer dès alerte tempête tropicale ; un article sur un trou à cyclone local est contradictoire."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "NPS : bateaux de 60 pi ou moins doivent utiliser une bouée NPS si elle est libre ; ancrage au large seulement en débordement."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "≤60 pi : bouée NPS obligatoire si libre ; ancre au large sur sable seulement si champ plein",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Règles NPS : bouées prioritaires, ancrage sur sable hors champ, interdit de jeter l'ancre sur une bouée."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Francis Bay n'est pas un port d'entrée ; formalités de douane et d'immigration faites à Cruz Bay."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Cruz Bay, St John (douane et immigration à Cruz Bay)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Port d'entrée officiel de St John : Cruz Bay, siège des formalités douanières et d'immigration."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Bouées proches de la plage dans une baie abritée ; trajet annexe a priori inférieur à 200 m."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plage de sable accessible en annexe ; débarquement possible les pieds dans l'eau."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "26",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Page NPS : 26 $ par nuit pour bouée ou mouillage de 17 h à 7 h ; date de mise à jour non précisée."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Tarif NPS libellé en dollars américains, monnaie des Îles Vierges américaines."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouée ou mouillage NPS de 17 h à 7 h, payé avant la nuit ; enveloppe à la station flottante",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Station flottante de Francis Bay : paiement dans l'enveloppe fournie ; maximum 7 nuits consécutives par baie."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Baie abritée, plus calme que Maho selon un guide commercial",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/francis-bay-st-john/",
+    "justification": "Guide commercial décrivant Francis Bay comme abritée, sableuse et plus calme que la baie voisine de Maho."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie sableuse ouverte et sans récif majeur signalé ; approche facile de jour, prudence sur les herbiers."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vigilance habituelle conseillée contre les vols d'annexe, comme dans la plupart des mouillages de St John."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/francis-bay-st-john/",
+    "justification": "Guide commercial : baie plus calme que Maho ; ambiance paisible en journée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Grand champ de bouées très fréquenté en haute saison, sans être bondé en permanence."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eau claire typique du nord de St John sur sable et herbiers peu profonds ; à confirmer sur place."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Sargasses et moustiques possibles selon le vent et la saison, sans nuisance chronique connue."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Longue plage de sable blanc, accessible à pied depuis le champ de bouées."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie sableuse encadrée de collines, avec un marais salé et un sentier en boucle."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide précise qu'on ne doit pas compter sur les courses sur place ; épiceries à Cruz Bay."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il ne faut pas compter sur l'eau sur place ; aucun quai d'eau signalé."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il ne faut pas compter sur le carburant ; pas de station à Francis Bay."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il ne faut pas compter sur le carburant ; pas de station à Francis Bay."
+   }
+  ],
+  "remarque": "Sources web consultées : pages NPS (quick-mooring-information, virgin-islands-marine-visitor-use-information) et guide commercial Yachtway ; la page NPS de mouillage date de 2016 et les décomptes de bouées divergent. Un article ancien place Hurricane Hole en zone interdite, un forum le cite comme abri de jour : d'où la confiance moyenne sur abri_cyclonique. Aucune page en français ni arrêté trouvé pour Francis Bay. Champs laissés absents faute de source : tirant_max, surete_note, affluence_periode, restaurant/bar/eau, distributeurs, poubelles (un forum évoque des poubelles sur place, URL non vérifiée). Les services absents sont déduits du guide du dossier, non vérifiés sur le terrain.",
+  "_tours": 7,
+  "_cout_usd": 0.046138130000000006
+ }
+}

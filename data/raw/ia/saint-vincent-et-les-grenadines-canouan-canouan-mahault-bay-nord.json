@@ -1,6 +1,6 @@
 {
- "empreinte": "69d3f94ae199947e9c5fbcfb81a1bcd74f091245",
- "date": "2026-11-24",
+ "empreinte": "789d74309d1fe41d03351435f884df7eb63566cb",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -11,7 +11,16 @@
   "position_wgs84": "12.7339, -61.3224",
   "connu": {
    "profondeur": "3–4 (Profondeur (m, ex. 3–8))",
-   "approche": "Délicate, de jour seulement (Approche)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre, saison cyclonique (Saison défavorable)",
+   "statut_detail": "Côte est : mouillage interdit. Nord de l'île privé, accès à pied interdit. (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Aéroport de Canouan  ;  douane à Charlestown (Port d’entrée le plus proche)",
+   "surete_note": "Abordages et vols signalés à Canouan, surtout l'été  ;  annexe à verrouiller (Sûreté : précision)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "relu": "oui"
   },
   "guide": [
    "Canouan : Mahault Bay, nord",
@@ -19,17 +28,6 @@
    "Eau, carburant, technique et vie à terre : Pas de plein, quai visiteurs ou chantier vérifiés."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -77,15 +75,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
     "genre": "multi",
@@ -125,12 +114,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -150,27 +133,6 @@
      "restreint": "Restreint (zone, période)",
      "interdit": "Interdit"
     }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -235,12 +197,6 @@
     }
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -262,17 +218,6 @@
      "certaines": "Rouleur par certaines houles ou sillages",
      "souvent": "Souvent rouleur",
      "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -406,104 +351,64 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée à Mahault ; le champ de corps morts est à Charlestown Bay",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Mouillage à l'ancre la norme à Canouan ; bouées signalées seulement à Charlestown, rien de confirmé à Mahault."
+    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
+    "justification": "Le guide de Bill Dietrich décrit un champ de bouées au nord de Charlestown Bay, sans mention de bouées à Mahault."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; aucun courant local documenté pour cette baie."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre, saison cyclonique",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique atlantique officielle de juin à novembre, pics d'août à octobre."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
+    "champ": "capacite",
+    "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun trou à cyclone reconnu signalé à Canouan ; à quitter en cas d'alerte par prudence."
+    "justification": "Petite baie isolée sur la côte nord, sans bouées ni mouillage connus ; place présumée pour 1 à 3 bateaux."
    },
    {
     "champ": "statut",
     "valeur": "restreint",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Mouillage interdit côté est de Canouan (avis 2016) ; zone exacte par rapport à Mahault non confirmée."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Côte est : mouillage interdit (avis 2016). Nord de l'île privé, accès à pied interdit.",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Noonsite : nord de Canouan (environ 1200 acres) privé, promenade interdite ; restriction est de 2016 possiblement dépassée."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Formalités faites à l'aéroport ou en ville selon les avis récents ; aucun bureau signalé sur place à Mahault."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Aéroport de Canouan ; douane à Charlestown selon les avis",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Avis 2020 : formalités à l'aéroport avec navette marina ; avis 2023 : douane en ville, horaires du dimanche variables."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Abordages et vols signalés à Canouan (plus de 30 cas, pic avril-mai 2025) ; mouillages à Mahault non documentés."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Abordages et vols signalés à Canouan, surtout l'été ; annexe à verrouiller",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Noonsite (page Canouan) : abordages fréquents en été, conseil de ne pas laisser l'annexe à l'eau, de la verrouiller à bord."
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/view/water",
+    "justification": "Le nord de l'île est privé et l'accès à pied y est signalé comme interdit ; restriction d'accès, pas de statut de mouillage publié."
    },
    {
     "champ": "plage",
     "valeur": "belle plage",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.afar.com/places/mahaut-bay-beach-canouan-grenadines",
-    "justification": "Plage de Mahaut Bay décrite comme belle et isolée sur la pointe nord de Canouan, prisée pour la baignade."
+    "url": "https://ahoyclub.com/charter-destinations/caribbean/canouan",
+    "justification": "Plage isolée de la côte nord, citée pour la baignade, le bronzage et le snorkeling par un loueur de charters."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ahoyclub.com/charter-destinations/caribbean/canouan",
+    "justification": "Plage décrite comme isolée et retirée ; fréquentation par les plaisanciers vraisemblablement faible."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
+    "justification": "Aucun repli évident ici ; la seule crique citée comme possible trou à cyclone est près de Charlestown, à vérifier."
    },
    {
     "champ": "houle_de",
-    "valeur": "E;NE",
+    "valeur": "NE;E",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Houle d'alizé de l'est et nord-est, dominante aux Grenadines ; déduction non vérifiée pour cette baie."
+    "justification": "Houle d'alizé habituelle aux Grenadines ; déduction non vérifiée pour cette côte nord."
    }
   ],
-  "remarque": "Recherches : 2 requêtes web + 2 pages lues (Noonsite Canouan lu ; page docking Noonsite en erreur 403). Rien trouvé de précis sur Mahault Bay : pas de fond, de capacité, de tirant, de longueur max ni de sécurité locale vérifiés, donc ces champs restent vides. Les restrictions Noonsite datent de 2016 et ne mentionnent pas Mahault ; à confirmer auprès des autorités de SVG. Charlestown (mouillage et bouées payantes, anciens avis) n'est pas le lieu. Le champ « abri_de » est laissé vide : pas de donnée fiable sur la protection de cette baie.",
-  "_tours": 6,
-  "_cout_usd": 0.036418019999999995
+  "remarque": "Recherches : 5 requêtes et 1 page lue (billdietrich.me) ; les pages Noonsite ont renvoyé 403 et n'ont pas été lues, seuls leurs extraits de recherche ont servi. Non renseignés faute de source : profondeur, fond, tirant, longueur, prix, services à terre, vent irrégulier, roulis, calme, eau, nuisances, débarquement, trajet en annexe. Le « Jupiter Head » du dossier n'apparaît dans aucune source trouvée. Les sources divergent sur l'accès à Mahault (« secluded beach » contre « nord privé ») : à vérifier avant toute décision. La « Baie Mahault » de Navily est une autre baie (coordonnées de la Guadeloupe) et n'a pas été utilisée.",
+  "_tours": 9,
+  "_cout_usd": 0.05580013
  }
 }

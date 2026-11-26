@@ -1,0 +1,595 @@
+{
+ "empreinte": "14212c9eea3a65d0bd543a6af94c731a57f872a8",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Wickham’s Cay",
+  "zone": "Îles Vierges britanniques · Tortola",
+  "position_wgs84": "18.4266, -64.6156",
+  "connu": {
+   "amarrage": "Ancre ; Quai (Type de mouillage)",
+   "fond": "sable (Nature du fond)",
+   "longueur_max": "3,50 (Longueur maximale (m))",
+   "activites": "randonnée (Activités)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_distributeur": "Sur place (Distributeur)"
+  },
+  "guide": [
+   "Tortola : Road Town / Wickham’s Cay / Nanny Cay",
+   "Amarrage, fond et prix : Marinas à quai, devis ; réservation indispensable en haute saison. Nanny Cay : environ 180 places, tirant d’eau jusqu’à 3,50 m, VHF 16 / 68, +1 284 494 2512. Village Cay : 100 places, VHF 16 / 71, +1 284 494 2771. Tous les jours 8 h–17 h. Port d’entrée BVI : immigration et douane à Road Town et Soper’s Hole ; conditions d’accès différentes entre bases. Ancre seulement hors chenaux et champs réglementés.",
+   "Services et visite : Eau et électricité à quai ; douches, WC et piscine pour plaisanciers enregistrés ; eaux noires pompées à quai sur demande. Gasoil et essence au quai extérieur de Nanny Cay et à Road Reef Marina. Nanny Cay : chantier avec portiques jusqu’à 70 t et stockage à sec, largeur/poids à communiquer ; Budget Marine, Island Water World, Doyle, Quantum. Courses : RiteWay, restos, bars, laverie, Wi-Fi à Nanny Cay ; supermarchés et banques à Road Town. Voiture à Tortola, jardins et sentiers par la route."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Village Cay compte une centaine de places et la rade de Road Town est vaste : bien plus qu'une dizaine de bateaux."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marées de faible amplitude aux îles Vierges britanniques et courants faibles dans la rade de Road Town."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/british-virgin-islands/tortola/road-harbour/view/docking",
+    "justification": "Noonsite signale des zones de mouillage dans la rade, dont près de Wickham's Cay ; l'ancrage reste limité hors chenaux."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancre hors chenaux et champs réglementés ; zones de mouillage dans la rade",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/british-virgin-islands/tortola/road-harbour/view/docking",
+    "justification": "Zones de mouillage dans la rade signalées ; ancrage interdit dans les chenaux et les champs réglementés."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "La douane et l'immigration des BVI sont à Road Town, dans le même secteur que Wickham's Cay."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Road Town : douane et immigration",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Port d'entrée officiel des BVI à Road Town, à proximité immédiate de Wickham's Cay."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage dans la rade : trajets d'annexe brefs entre les quais et les zones d'ancrage voisines."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Accès à terre par les quais et pontons, sans débarquement sur plage ou berge."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : saison cyclonique de l'Atlantique",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "La saison cyclonique de l'Atlantique court de début juin à fin novembre."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison d'hiver, environ décembre à avril ; réservation conseillée",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison des BVI habituellement de mi-décembre à mi-avril, avec marinas très demandées."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Approche de Road Harbour par chenal balisé ; à surveiller à cause du trafic de ferries et de charters."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Port urbain de Road Town : vigilance habituelle, surtout sur les annexes laissées sans surveillance."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Activité de marina et de ville en journée ; plus calme la nuit."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marinas et mouillage de la rade très fréquentés, surtout en haute saison."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "urbain",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Cadre urbain et portuaire de Road Town, avec quais, bâtiments et trafic."
+   },
+   {
+    "champ": "plage",
+    "valeur": "sans_objet",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de plage utilisable au niveau des quais de Wickham's Cay."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plan d'eau abrité par la côte et les quais ; peu de houle dans la rade."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de trou à cyclone reconnu ici ; les bateaux sont à quitter en cas d'alerte."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Eau et électricité disponibles à quai, selon la fiche du guide fourni."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pharmacies dans Road Town, à moins de 3 km de Wickham's Cay."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Médecins et cliniques dans Road Town, à quelques kilomètres."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Hôpital Peebles à Road Town, à quelques kilomètres de Wickham's Cay."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis et minibus disponibles en permanence dans Road Town."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Agences de location de voitures installées dans Road Town."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Liaisons par ferry depuis Road Town vers les îles voisines, à proximité."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'aéroport est sur Beef Island, à une vingtaine de kilomètres de Road Town : absent du site."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Chandleries marine à Nanny Cay et dans Road Town, à quelques kilomètres."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Chantier de Nanny Cay avec portiques, à quelques kilomètres ; distance à confirmer."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Services mécaniques marine concentrés à Nanny Cay, à quelques kilomètres."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Voileries installées à Nanny Cay, à quelques kilomètres de Wickham's Cay."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web (français et anglais). Une seule page lue utilement (site du National Parks Trust, sans information sur ce mouillage). Noonsite et Navily renvoient 403 et v2.noonsite.com est injoignable, donc la seule source web retenue est la page Noonsite de Road Harbour, vue seulement en extrait de recherche. Non renseignés faute de source : bouées, profondeur, tirant d'eau, prix, abris, houle, eau, nuisances, fonds marins. La profondeur de 11 m trouvée sur Marinas.com concerne l'approche de Village Cay, pas le mouillage : elle n'a pas été retenue. Les distances Nanny Cay et aéroport sont estimées de mémoire et restent à confirmer.",
+  "_tours": 10,
+  "_cout_usd": 0.046517300000000004
+ }
+}

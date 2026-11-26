@@ -1,0 +1,471 @@
+{
+ "empreinte": "19e3638db90dd1429f20a0c5e548bcd87bb263e1",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Flamenco",
+  "zone": "Porto Rico · Culebra",
+  "position_wgs84": "18.3313, -65.3163",
+  "connu": {
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier ; vase ; corail (Nature du fond)",
+   "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
+   "calme": "Animé en journée (Calme)",
+   "statut_detail": "Respecter réserves naturelles, zones de protection des tortues et coraux, chenaux de ferries (Détail du statut (texte court))",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_ferry": "Sur place (Ferry)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_location_voiture": "Sur place (Location de voitures)"
+  },
+  "guide": [
+   "Culebra : Ensenada Honda / Dewey, Dakity, Tamarindo et Flamenco",
+   "Amarrage, fond et prix : Honda : ancre dans les secteurs permis, fonds variables vase/sable/herbiers ; Dakity et côte ouest : bouées selon gestionnaire. Flamenco n’est pas une nuit de repli par houle du nord. Honda : chenal d’entrée à suivre avec attention, plan d’eau abrité de 3 à 7 m sur vase et sable ; bonne protection contre la houle et les vents d’est/nord-est. Respecter réserves naturelles, zones de protection des tortues et coraux, chenaux de ferries.",
+   "Services et visite : À Dewey, épiceries, restaurants, véhicules et carbu à organiser ; pas de plein direct ni de levage confirmé à chaque site. Plage et snorkeling selon conditions. Débarquement en annexe aux pontons et plages du village de Dewey ; boulangeries, bars, location de voiturettes et vélos. Prévoir plein et formalités américaines à Fajardo / Puerto del Rey ou Saint Thomas."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_taxi": "Taxi ou bus",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées DNER à Culebra, nombre et tarif non confirmés pour Flamenco ; souvent réservées au jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Le DNER a posé des bouées à Culebra ; l'article ne donne ni nombre ni tarif pour Flamenco, et la plupart sont marquées jour seulement."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte où plusieurs bateaux peuvent se poser ; aucun chiffre trouvé, déduction à partir de la taille de la baie."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; courant négligeable dans cette baie, d'après mes connaissances."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "S;SO",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Mouillage exposé au nord, à éviter avec une composante nord ; abri au sud déduit, non vérifié sur une page."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Hiver : houle et vents de nord, mouillage exposé à éviter",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "L'article déconseille ce mouillage dès qu'il y a une composante nord ; les houles du nord arrivent surtout l'hiver."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de trou à cyclone reconnu à Flamenco ; en alerte, le bateau doit quitter la zone, d'après mes connaissances."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide renvoie les formalités américaines vers Fajardo, Puerto del Rey ou Saint-Thomas, donc pas de clearance sur place."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fajardo, Porto Rico (ou Puerto del Rey, ou Saint-Thomas)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Ports d'entrée cités dans le guide fourni pour les formalités ; Fajardo est le plus proche de Culebra."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Débarquement en annexe directement sur la plage ; l'article signale une difficulté à accoster par vent fort."
+   },
+   {
+    "champ": "activites",
+    "valeur": "observation",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Snorkeling le long des récifs, selon le guide fourni et les conditions du jour."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Mouillage exposé au nord ; à éviter si le vent a une composante nord",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "L'article ne tient que par temps très calme et conseille un usage de jour seulement."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Plage très visitée en journée, surtout les week-ends et jours fériés",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage très connue de Culebra, avec un afflux de visiteurs en journée, d'après mes connaissances."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Récifs proches et échouage signalé ; l'article recommande un usage de jour seulement."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage très connue de Culebra, fréquentée en journée par les plaisanciers et les visiteurs."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau claire et fond de sable visibles près de la plage, d'après mes connaissances de la baie."
+   },
+   {
+    "champ": "plage",
+    "valeur": "remarquable",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Une des plages les plus connues de Culebra, bordée de cocotiers et de récifs."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Baie entourée de collines avec récifs et cocotiers, décor que l'article compare à un paysage du Pacifique Sud."
+   }
+  ],
+  "remarque": "Recherches : 2 requêtes web (Flamenco Culebra mouillage et bouées, en anglais puis en français) et 1 page lue avec succès (yachtwarriors) ; CruisersWiki a renvoyé 403, non lu. Les 6 recherches et 4 pages autorisées n'ont pas été épuisées. Non proposés faute de source : tirant_max, longueur_max, prix_* (le prix des bouées reste inconnu), abri_cyclonique confirmé seulement par souvenir, surete, surete_note, nuisances, calme_note détaillé, vent_irregulier, trajet_annexe et tous les services svc_* (ni Dewey ni Flamenco n'ont été vérifiés pour carburant, eau, levage ou santé). Les valeurs sans url viennent de connaissances générales, à relire avant publication.",
+  "_tours": 6,
+  "_cout_usd": 0.03352066
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "f2bf7faa334dce3593508f6c2d4773851923b6f9",
- "date": "2026-11-24",
+ "empreinte": "dbeeb914338bb1d2749192e81ad5e247471ee18e",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,33 @@
    "roulis": "Souvent rouleur (Houle et roulis)",
    "fond": "sable (Nature du fond)",
    "activites": "culture et patrimoine (Activités)",
-   "approche": "Délicate, de jour seulement (Approche)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "houle_de": "NE ; E (Houle venant de)",
+   "saison": "Cyclones de juin à novembre  ;  houle et alizé renforcés en hiver (Saison défavorable)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Thierry privé  ;  abords balisés interdits au mouillage (arrêté 050110, 17/01/2005) (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
+   "prix_detail": "Mouillage libre  ;  visites en bateau payantes au départ du port du François (Détail du prix)",
+   "affluence_periode": "Haute saison de mi-novembre à avril  ;  pics à Pâques, Pentecôte et l'été (Période chargée)",
+   "calme": "Animé en journée (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "eau": "Claire (Qualité de l’eau)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "plage": "Plage remarquable (Plage)",
+   "paysage": "Très beau (Paysage)",
+   "svc_supermarche": "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+   "svc_boulangerie": "À proximité (1 à 3 km) (Boulangerie)",
+   "svc_restaurant": "À proximité (1 à 3 km) (Restaurant)",
+   "svc_bar": "À proximité (1 à 3 km) (Bar ou snack)",
+   "svc_poubelles": "Absent (Poubelles)",
+   "svc_pharmacie": "À proximité (1 à 3 km) (Pharmacie)",
+   "svc_douches": "Absent (Douches)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Îlets Oscar et Thierry / Baignoire de Joséphine",
@@ -43,7 +69,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -58,32 +84,8 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
     "genre": "multi",
     "valeurs": {
      "N": "N",
@@ -106,12 +108,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -119,32 +115,6 @@
      "oui": "Trou à cyclone reconnu",
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -164,43 +134,6 @@
     }
    },
    {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -209,12 +142,6 @@
    {
     "champ": "calme_note",
     "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -230,64 +157,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
-    }
-   },
-   {
     "champ": "fonds_marins",
     "libelle": "Fonds marins",
     "genre": "choix",
@@ -297,18 +166,6 @@
      "interessants": "Intéressants",
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
     }
    }
   ],
@@ -320,21 +177,15 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
-    "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
@@ -346,13 +197,11 @@
     "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
     "svc_carenage": "Aire de carénage",
-    "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -360,132 +209,12 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "petite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Zone de sable étroite entre deux petits îlets, avec peu de place pour mouiller plusieurs bateaux."
-   },
-   {
-    "champ": "profondeur",
-    "valeur": "Haut-fond très peu profond, sans cote précise connue",
+    "champ": "calme_note",
+    "valeur": "Très fréquenté en journée ; plus calme tôt le matin et en fin d'après-midi",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.sea-seek.com/en/Baignoire-de-Josephine",
-    "justification": "La page sea-seek classe la Baignoire en « peu de fonds » ; le guide la décrit comme un haut-fond, sans cote chiffrée."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible en Martinique ; courants négligeables dans la baie, à confirmer sur place."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "NE; E",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Baignoire-de-Josephine",
-    "justification": "La page sea-seek indique que la baie du François est fermée par un récif contre la houle du large ; secteurs est déduits."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE; E",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "La côte atlantique reçoit la houle d'alizé de nord-est à est ; le récif tamise une partie de cette houle."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Cyclones de juin à novembre ; houle et alizé renforcés en hiver",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique classique des Antilles ; alizés et houle d'est plus soutenus de décembre à mars."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone signalé ; le guide précise que la Baignoire n'est pas un abri pour quillard."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.observatoire-eau-martinique.fr/app/uploads/2025/02/2022-Livret-Memento-Regl-Mer.pdf",
-    "justification": "Îlets du François protégés par arrêtés de 2003 et 2005 ; zone de l'îlet Thierry réglementée, à vérifier en préfecture."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Thierry privé ; abords balisés interdits au mouillage (arrêté 050110, 17/01/2005)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.observatoire-eau-martinique.fr/app/uploads/2025/02/2022-Livret-Memento-Regl-Mer.pdf",
-    "justification": "Arrêté n°050110 du 17/01/2005 cité pour Thierry ; le guide indique l'îlet Thierry comme privé. Balisage non vérifié sur page lue."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de douane sur les îlets ; la formalité se fait dans un port d'entrée de Martinique."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Fort-de-France (douane) ; Le Marin pour les formalités plaisance",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Ports d'entrée de Martinique les plus proches de la côte du François, à vérifier auprès des douanes."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "court",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les plages de sable sont à quelques dizaines de mètres de la zone de mouillage, dans le lagon entre les îlets."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Baignoire-de-Josephine",
-    "justification": "Fonds de sable blanc très peu profonds entre les deux îlets ; débarquement à pied possible sur les bancs."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage libre, aucune redevance connue ; seules les excursions en bateau au départ du François sont payantes."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Martinique est un département français : la monnaie est l'euro."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Mouillage libre ; visites en bateau payantes au départ du port du François",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide indique des visites en petit bateau au départ du François ; aucun tarif de mouillage trouvé."
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-au-vent/ilet-oscar",
+    "justification": "Le guide Routard conseille d'éviter la foule en venant tôt le matin ou en fin d'après-midi, en semaine."
    },
    {
     "champ": "surete",
@@ -493,163 +222,59 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun incident signalé dans mes recherches ; vigilance habituelle sur les annexes laissées sans surveillance."
+    "justification": "Aucun incident signalé dans les sources lues ; site très fréquenté, vigilance habituelle conseillée."
    },
    {
     "champ": "surete_note",
-    "valeur": "Aucun incident signalé trouvé ; surveiller l'annexe, lieu très fréquenté en journée",
+    "valeur": "Aucun incident signalé dans les sources consultées ; vigilance habituelle sur site fréquenté",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas d'incident relevé dans les sources consultées ; fréquentation touristique en journée."
+    "justification": "Absence d'incident relevé dans les pages lues ; ce n'est pas une garantie, seulement une absence de signalement."
    },
    {
-    "champ": "calme",
-    "valeur": "anime_jour",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/ilet-oscar",
-    "justification": "L'îlet Oscar reçoit des centaines de visiteurs par jour en saison et des bateaux d'excursion ; calme le soir."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Excursions en journée ; calme la nuit une fois les bateaux repartis",
+    "champ": "abri_cyclonique",
+    "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Les bateaux d'excursion repartent en fin de journée ; pas de donnée sur le bruit nocturne."
+    "justification": "Îlets sableux ouverts sans trou à cyclone reconnu ; le guide dit que la Baignoire n'est pas un abri, donc à quitter en alerte."
    },
    {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/ilet-oscar",
-    "justification": "Environ 100 à 200 visiteurs par jour sur l'îlet Oscar en haute saison, 300 à 350 l'été ; site très fréquenté."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Haute saison de mi-novembre à avril ; pics à Pâques, Pentecôte et l'été",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/ilet-oscar",
-    "justification": "Pics de fréquentation selon la page sur l'îlet Oscar : haute saison hivernale, vacances d'été, Pâques et Pentecôte."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fonds de sable blanc et eaux peu profondes du lagon, sans pollution signalée dans les sources."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Sargasses et odeurs possibles sur la côte atlantique selon les vents et la saison."
-   },
-   {
-    "champ": "plage",
-    "valeur": "remarquable",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Baignoire-de-Josephine",
-    "justification": "La Baignoire de Joséphine, sable blanc entre les deux îlets, est présentée comme la plage la plus célèbre de la région."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Fonds de sable et de récifs ; intérêt correct pour la plongée-tuba, sans données détaillées."
+    "justification": "Mouillage sur le haut-fond de sable, plages à quelques centaines de mètres ; trajet en annexe probablement court, à confirmer."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Deux îlets boisés entourés d'un lagon de sable blanc, sur la côte atlantique de la Martinique."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "La ville du François, à environ 1 à 3 km de la baie, dispose de commerces d'alimentation."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Boulangeries présentes dans la ville du François, à quelques kilomètres de la baie."
-   },
-   {
-    "champ": "svc_marche",
-    "valeur": "proximite",
+    "champ": "clearance_detail",
+    "valeur": "Marina du Marin (sud de la Martinique) ; Fort-de-France en alternative",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "La commune du François accueille un marché, à vérifier sur les jours d'ouverture."
+    "justification": "Port d'entrée officiel le plus proche du côté sud ; Le François n'est pas un port d'entrée. À vérifier auprès des douanes."
    },
    {
-    "champ": "svc_restaurant",
+    "champ": "svc_medecin",
     "valeur": "proximite",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Restaurants dans la ville du François, à proximité de la zone de mouillage."
+    "justification": "Le François, ville voisine à environ 2 km du site, dispose de médecins."
    },
    {
-    "champ": "svc_bar",
+    "champ": "svc_distributeur",
     "valeur": "proximite",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Bars et snacks dans la ville du François, à quelques kilomètres du mouillage."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pharmacie dans la ville du François, à environ 1 à 3 km de la baie."
-   },
-   {
-    "champ": "svc_poubelles",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-au-vent/ilet-oscar",
-    "justification": "Le guide précise qu'aucun service n'existe sur les îlets, donc pas de poubelles."
-   },
-   {
-    "champ": "svc_douches",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun service sur les îlets, donc pas de douches ni de sanitaires."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Aimé-Césaire, au Lamentin, se trouve à plusieurs dizaines de kilomètres du François."
+    "justification": "Le centre du François, à environ 2 km, compte des banques avec distributeurs."
    }
   ],
-  "remarque": "Recherches : 3 requêtes web et 3 pages lues au total (sea-seek Baignoire de Joséphine, azmartinique Îlet Oscar ; les brochures du ministère sont en erreur 403). Les arrêtés (2003, 050110 de 2005) viennent d'un extrait du Livret Memento, non lu en entier. La mention des balises jaunes autour de Thierry vient d'extraits de recherche non vérifiés sur page. Aucune cote de profondeur chiffrée, ni tirant, ni longueur max, ni bouées trouvés : ces champs restent absents. Les services de proximité (commerces du François, distances 1 à 3 km) et les valeurs de houle, saison, sûreté et fonds sont des déductions de connaissance à faible ou moyenne confiance : à vérifier avant publication.",
-  "_tours": 9,
-  "_cout_usd": 0.04788883
+  "remarque": "Aucune source lue ne donne profondeur, bouées, capacité, tirant ou longueur max : ces champs restent absents faute de donnée fiable. Le champ abri_de et vent_irregulier restent vides (rien de sourcé). Les pages web signalent une surface contradictoire pour Thierry (15 ha dans le texte, 10,3 ha dans l'en-tête d'AZ Martinique) ; non utilisée ici. L'arrêté 050110 du 17/01/2005 n'est confirmé que par un mémento, pas par son texte : à vérifier auprès de la préfecture avant de l'inscrire au guide.",
+  "_tours": 8,
+  "_cout_usd": 0.045328940000000005
  }
 }

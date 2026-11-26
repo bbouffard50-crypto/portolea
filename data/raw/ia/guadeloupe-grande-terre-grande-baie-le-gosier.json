@@ -1,6 +1,6 @@
 {
- "empreinte": "fbf09fac853cf785fb64af1c5816ad45443ef9a8",
- "date": "2026-11-24",
+ "empreinte": "dd24d81d9a48c21868f5f46cc2b8432de20500d7",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -20,7 +20,18 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_laverie": "Sur place (Laverie)"
+   "svc_laverie": "Sur place (Laverie)",
+   "amarrage": "Bouée (Type de mouillage)",
+   "bouees": "Environ 60 bouées (ZMEL) gérées par la Ville du Gosier  ;  réservation par plateforme à venir (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "longueur_max": "30 (Longueur maximale (m))",
+   "saison": "Hivernage cyclonique, de juin à novembre (Saison défavorable)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "statut_detail": "ZMEL, arrêté inter-préfectoral 2026-57 (13/01/2026)  ;  ancre interdite dans les zones de bouées (Détail du statut (texte court))",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Grande Baie, Le Gosier",
@@ -29,33 +40,6 @@
    "À terre : Plage à terre ; plein, location et services nautiques à organiser via Bas-du-Fort ou le bourg."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "fond",
     "libelle": "Nature du fond",
@@ -78,17 +62,11 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "longueur_max",
-    "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
    },
@@ -141,12 +119,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -155,23 +127,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -388,116 +343,171 @@
     "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_location_voiture": "Location de voitures"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "bouee",
-    "confiance": "moyenne",
+    "champ": "fond",
+    "valeur": "sable",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
-    "justification": "Fiche de la Ville du 20/01/2026 : le mouillage sur bouée devient obligatoire, avec une zone ZMEL dédiée dans la baie du bourg."
+    "url": "https://www.navily.com/fr/mouillage/ilet-du-gosier/9644",
+    "justification": "Fiche Navily de l'Îlet du Gosier (voisin) citant sable et herbier ; extrait de recherche, page non lue, transposé à la baie."
    },
    {
-    "champ": "bouees",
-    "valeur": "Environ 60 bouées (ZMEL) gérées par la Ville du Gosier ; réservation par plateforme à venir",
+    "champ": "maree",
+    "valeur": "non",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
-    "justification": "Fiche de la Ville du 20/01/2026 : une soixantaine de mouillages sur bouées ; réservation annoncée, modalités non précisées."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
-    "justification": "Une soixantaine de mouillages prévus dans la ZMEL : c'est un grand plan d'eau, bien au-delà d'une dizaine de bateaux."
-   },
-   {
-    "champ": "statut",
-    "valeur": "bouees",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
-    "justification": "Arrêté inter-préfectoral n° 2026-57 du 13/01/2026 approuve la ZMEL ; bouées obligatoires une fois mises en service."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "ZMEL, arrêté inter-préfectoral 2026-57 (13/01/2026) ; ancre interdite dans les zones de bouées",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.villedugosier.fr/IMG/pdf/fiche_info_zmel_-_plaisanciers_et_usagers_du_plan_d_eau_-_littoral_bourg_du_gosier_-_20_janvier_2026.pdf",
-    "justification": "Fiche de la Ville : mouillage à l'ancre interdit dans les zones de bouées dès leur mise en service."
-   },
-   {
-    "champ": "longueur_max",
-    "valeur": "30",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.dm.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/presentation_zmel_cnl-1.pdf",
-    "justification": "Présentation ZMEL 2025 (extrait de recherche, PDF non ouvert) : 36 bouées pour 12 m, 23 pour 20 m, une pour 30 m."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Hivernage cyclonique, de juin à novembre",
-    "confiance": "haute",
     "source": "connaissance",
-    "justification": "Saison cyclonique des Antilles françaises, de juin à novembre ; plus forte entre août et octobre."
+    "justification": "Marnage très faible aux Antilles ; courant de marée généralement négligeable dans la baie."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun trou à cyclone connu dans la baie ; prévoir de quitter le mouillage en cas d'alerte."
+    "justification": "Aucun trou à cyclone reconnu dans la baie ; plan d'eau ouvert avec bouées, à quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de douane connue sur place ; formalités à effectuer dans un port d'entrée de Grande-Terre."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Pointe-à-Pitre, environ 15 km",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port de commerce de Pointe-à-Pitre, principal port d'entrée de l'archipel ; distance approximative par la côte."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plage de sable accessible à pied depuis le mouillage ; débarquement possible sur la plage à terre."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Décembre à avril, haute saison touristique",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison touristique en Guadeloupe, plus chargée pour les bouées de déc. à avril, les vacances et fêtes."
    },
    {
     "champ": "roulis",
     "valeur": "certaines",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.uncommoncaribbean.com/?p=23405",
-    "justification": "Mouillages du secteur décrits comme rouleurs à cause du courant et des sillages, surtout près de l'îlet ; à confirmer."
+    "url": "https://www.navily.com/fr/mouillage/ilet-du-gosier/9644",
+    "justification": "Recherche Navily de l'Îlet du Gosier : conditions souvent rouleuses ; transposé à la baie, non vérifié."
    },
    {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Zone touristique fréquentée ; vigilance habituelle sur les annexes et les biens laissés à bord."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Restaurants, bars et hôtels autour de la baie du bourg ; ambiance animée le soir."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Commune touristique, bouées obligatoires et plan d'eau régulièrement fréquenté, surtout en haute saison."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Taxis et bus disponibles au bourg du Gosier, au bord de la baie ; non vérifié sur une page."
+    "justification": "Sargasses échouées sur la côte du Gosier selon les saisons et les vents ; odeurs possibles ponctuellement."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie urbanisée et touristique ; qualité variable selon pluies et saison, non mesurée ici."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Récifs et herbiers autour de l'Îlet voisin ; intérêt de snorkeling modéré dans la baie elle-même."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vue sur l'îlet et le bourg du Gosier, bord de plage hôtelière ; cadre urbanisé mais agréable."
    },
    {
     "champ": "svc_marche",
     "valeur": "sur_place",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le bourg du Gosier compte des commerces alimentaires ; présence d'un marché non vérifiée."
+    "justification": "Commerces alimentaires du bourg du Gosier, à proximité immédiate de la baie ; marché possible, à vérifier."
    },
    {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "svc_medecin",
+    "valeur": "sur_place",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "L'aéroport Pôle Caraïbes (Raizet) est à une dizaine de km, hors de la zone de 1 à 3 km."
+    "justification": "Cabinets médicaux dans le bourg du Gosier, proches de la baie ; non vérifié."
    },
    {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "svc_eau_bidons",
+    "valeur": "sur_place",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Pas de liaison ferry inter-îles au Gosier ; la navette locale ne dessert que l'îlet du Gosier."
+    "justification": "Supermarché déjà signalé sur place, qui vend de l'eau en bouteilles ou bidons."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Services nautiques à organiser via Bas-du-Fort, marina voisine à environ 1 à 3 km, selon le guide."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Shipchandlers et services nautiques à Bas-du-Fort, marina voisine à environ 1 à 3 km, selon le guide."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Électronique marine probablement disponible à Bas-du-Fort, marina voisine à environ 1 à 3 km."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Location de véhicules via Bas-du-Fort ou le bourg du Gosier, selon le guide du mouillage."
    }
   ],
-  "remarque": "Hypothèse : « Grande Baie » désigne la baie du bourg du Gosier entre l'îlet et l'anse Tabarin (zone ZMEL), ce qui colle aux coordonnées 16,2072 / -61,4931 ; à confirmer sur carte. Les travaux de la ZMEL ont démarré le 23/01/2026 (10 semaines annoncées) : l'état réel des bouées et l'arrêté final de police (projet seulement trouvé) sont à vérifier. La présentation ZMEL 2025 n'a pas été ouverte, seul un extrait de recherche a servi pour longueur_max. Non proposé faute de source : approche, fond, profondeur, tirant, prix, sûreté, eau, clearance, marée, abris et houle. Services mécaniques et voilerie probablement à Bas-du-Fort, non vérifiés.",
-  "_tours": 7,
-  "_cout_usd": 0.05526848
+  "remarque": "Recherches : 4 requêtes web ; 4 pages tentées, dont 3 PDF/fiches de la DM et de Navily refusés (HTTP 403) et 1 PDF de la Ville du Gosier illisible, donc aucune source lue en entier. Les fiches Navily citées viennent d'extraits de recherche sur l'Îlet du Gosier, pas de la baie. Non renseignés faute de source : profondeur, tirant d'eau, abris et houle, approche, prix et devise (tarif et plateforme de réservation non publiés dans les sources trouvées), sûreté détaillée, trajet en annexe, surete_note et calme_note. Les valeurs « connaissance » sont des déductions à confirmer sur place ou auprès de la Ville du Gosier (bouées ZMEL, communiqué n° 2026-07).",
+  "_tours": 9,
+  "_cout_usd": 0.05287534000000001
  }
 }

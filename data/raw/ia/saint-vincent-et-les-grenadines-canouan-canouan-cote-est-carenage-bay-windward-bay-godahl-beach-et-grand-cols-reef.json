@@ -1,6 +1,6 @@
 {
- "empreinte": "7ef94b6f3d6fb82f56129b6e872ba6d2b2f9a829",
- "date": "2026-11-24",
+ "empreinte": "268011c48ca8840ab828c3fde3a88b6d6ce439fd",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -11,10 +11,14 @@
   "position_wgs84": "12.7171, -61.3212",
   "connu": {
    "amarrage": "Ancre (Type de mouillage)",
-   "statut_detail": "Récif de conservation, passes étroites et ancrage interdit dans le périmètre reporté par Imray (Détail du statut (texte court))",
    "activites": "excursions (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
-   "approche": "Délicate, de jour seulement (Approche)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Cyclones de juin à novembre (saison des ouragans) (Saison défavorable)",
+   "surete_note": "Vols à bord et d'annexe signalés à Canouan  ;  relever et verrouiller l'annexe la nuit (Sûreté : précision)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "relu": "oui"
   },
   "guide": [
    "Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef",
@@ -60,7 +64,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -73,15 +77,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -123,12 +118,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -137,6 +126,12 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -201,12 +196,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -228,17 +217,6 @@
      "certaines": "Rouleur par certaines houles ou sillages",
      "souvent": "Souvent rouleur",
      "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -372,45 +350,72 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "maree",
+    "champ": "statut_detail",
+    "valeur": "Mouillage interdit sur la côte est de Canouan ; kitesurf aussi (règle de 2016 citée, à vérifier)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Noonsite indique un mouillage interdit sur la côte est, avec kitesurf interdit ; l'avis cité date de 2016, à confirmer."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "2.4",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruisingworld.com/why-you-should-sail-grenadines/",
+    "justification": "Un seul récit de voilier : environ 8 pieds (2,4 m) de fond à Carenage Bay, plus que la carte ; à confirmer sur place."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://photos.mandarinoriental.com/is/content/MandarinOriental/canouan-resort-map",
+    "justification": "Carenage Bay est présentée comme la plage signature de Canouan, au sein du Mandarin Oriental ; qualité non détaillée."
+   },
+   {
+    "champ": "clearance",
     "valeur": "non",
     "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Canouan a un port d'entrée officiel, mais pas sur cette côte ; aucun dédouanement sur place n'est signalé."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Canouan, port d'entrée officiel (Charlestown) ; formalités parfois à l'aéroport",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
+    "justification": "Noonsite liste un port d'entrée à Canouan ; les formalités à l'aéroport ne viennent que de commentaires anecdotiques."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marnage très faible en Petites Antilles (quelques dizaines de cm) ; courants locaux négligeables au mouillage, d'après le contexte général des Grenadines."
+    "url": "",
+    "justification": "Côte au vent ouverte, aucun trou à cyclone signalé dans les sources ; à quitter en cas d'alerte, par déduction."
    },
    {
     "champ": "houle_de",
-    "valeur": "E; NE",
+    "valeur": "NE; E",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte est de Canouan exposée aux alizés : houle de secteur est à nord-est, sans vérification spécifique à Carenage Bay."
+    "url": "",
+    "justification": "Les alizés de nord-est à est font habituellement arriver la houle de ces secteurs sur la côte est des Grenadines ; déduction régionale."
    },
    {
-    "champ": "surete",
-    "valeur": "vols",
+    "champ": "restaurant",
+    "valeur": "sur_place",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Noonsite signale des abordages et vols fréquents à Canouan, surtout en été, et recommande de relever les annexes."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Vols à bord et d'annexe signalés à Canouan ; relever et verrouiller l'annexe la nuit",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Vols et abordages signalés à Canouan (série en avril-mai 2025 selon Noonsite) ; conseil de relever les annexes sur le pont."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Cyclones de juin à novembre (saison des ouragans)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique atlantique officielle de juin à novembre, applicable à toutes les Grenadines."
+    "url": "https://photos.mandarinoriental.com/is/content/MandarinOriental/canouan-resort-map",
+    "justification": "Le complexe du Mandarin Oriental à Carenage Bay comporte des restaurants ; l'accès aux non-clients reste à vérifier."
    }
   ],
-  "remarque": "Propositions limitées aux champs pour lesquels j'ai une base. Non renseignés faute de source fiable : bouées, capacité, fond, profondeur, tirant, longueur, abris, vent irrégulier, abri cyclonique, clearance, trajet annexe, débarquement, prix, roulis, calme, affluence, eau, nuisances, plage, fonds marins, paysage, et tous les services (svc_*). Le site Noonsite (page docking) a répondu 403 : pas d'info bouées ni services vérifiée. Les sources sur la côte est datent de 2016 (avis SVG 001/16) et 2020 (Imray) ; le récit de sonde de 8 pieds à Carenage Bay (Cruising World) n'a pas été retenu, comme le demande le guide. Le texte Noonsite sur la sûreté vaut pour Canouan en général, pas spécifiquement pour Carenage Bay. Recherche faite : 4 recherches, 2 pages lues (Noonsite général ; page docking en échec).",
-  "_tours": 7,
-  "_cout_usd": 0.046577450000000006
+  "remarque": "Peu de matière locale : la page Noonsite du port de Canouan renvoie 403, donc je n'ai lu que les pages accessibles (Noonsite Canouan, article Searchlight du 23 mai 2025) et des extraits de recherche (Cruising World, carte du Mandarin Oriental). Aucune source ne parle de bouées, de capacité, de trajet en annexe ni de prix pour Carenage Bay ; ces champs restent vides. Points à trancher : le dossier écrit « Grand Cols Reef » alors que les sources disent « Grand Cois » ; la règle d'interdiction de mouillage citée (SVG NtM 001/16) n'est pas confirmée comme encore en vigueur ; le dragage proposé en 2025 à Windward, Godahl et Carenage Bay pourrait changer le fond et la profondeur. Champs non proposés faute de source : supermarché, bar, eau, carburant, sûreté, calme, affluence, paysage, fonds marins.",
+  "_tours": 8,
+  "_cout_usd": 0.04943604000000001
  }
 }

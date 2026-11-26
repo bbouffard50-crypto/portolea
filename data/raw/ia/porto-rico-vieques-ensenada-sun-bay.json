@@ -1,0 +1,486 @@
+{
+ "empreinte": "d80bab4ef502201694c96a64ca1c540c8718f474",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Ensenada Sun Bay",
+  "zone": "Porto Rico · Vieques",
+  "position_wgs84": "18.0930, -65.4616",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "S (Houle venant de)",
+   "fond": "sable ; herbier ; corail (Nature du fond)",
+   "profondeur": "3–8 (Profondeur (m, ex. 3–8))",
+   "calme": "Animé en journée (Calme)",
+   "statut_detail": "Respecter réserves naturelles, zones tortues/coraux et chenaux de ferries (Détail du statut (texte court))",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_ferry": "Sur place (Ferry)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_location_voiture": "Sur place (Location de voitures)"
+  },
+  "guide": [
+   "Vieques : Esperanza, Ensenada Sun Bay, Puerto Real et Green Beach",
+   "Amarrage, fond et prix : Ancre sur sable là où autorisée, évitement baignade/herbiers ; Green Beach et côte ouest selon houle. Dans l’est, ne pas utiliser une ancienne position de mouillage dans une zone réglementée. Côte sud : fonds 3 à 8 m sur sable ; abri des vents du nord, mais exposition à la houle de sud/sud-est. Respecter réserves naturelles, zones tortues/coraux et chenaux de ferries.",
+   "Services et visite : Achats/voiture dans les bourgs ; eau et carburant par arrangement à terre, pas de levage identifié. Baie bioluminescente avec sortie à terre autorisée. Débarquement en annexe à Esperanza et Sun Bay ; supérettes, boulangeries, restaurants, bars, location de voiturettes et vélos ; plein et formalités américaines à Fajardo ou Saint Thomas."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_taxi": "Taxi ou bus",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée dans la baie de Sun Bay ; mouillages payants à Esperanza (non vérifié à jour)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/posts/117967.html",
+    "justification": "Témoignage de plaisancier (2017) : pas de bouée de mouillage dans la baie ; le guide Allatsea signale des mouillages payants à Esperanza."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie ouverte d'environ un kilomètre de large, plusieurs bateaux peuvent s'y mettre à l'ancre ; déduction plausible."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible en mer des Antilles ; courants côtiers généralement négligeables dans cette baie."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Côte sud de Vieques abritée des vents du nord, comme indiqué dans le guide du dossier."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; houle de sud-est fréquente, mouillage pollué de vase",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison cyclonique standard aux Antilles ; la houle de sud-est remue la vase sur la côte sud selon un témoignage."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/cruising-guide-to-the-spanish-virgin-islands/",
+    "justification": "Le guide Allatsea indique que l'obligation de formalités Dewey concerne Culebra, non Vieques ; pas de clearance sur place."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fajardo (Porto Rico) ; Saint-Thomas (Charlotte Amalie)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Formalités américaines à Fajardo ou Saint-Thomas, d'après le guide du dossier ; Vieques n'est pas un port d'entrée."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Débarquement en annexe possible près de la plage de Sun Bay ; trajet court, à confirmer sur place."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Fond de sable et herbiers sans récifs signalés à l'entrée ; approche facile de jour, en évitant les herbiers."
+   },
+   {
+    "champ": "activites",
+    "valeur": "observation;visite;gastronomie;excursion",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/cruising-guide-to-the-spanish-virgin-islands/",
+    "justification": "Tours nocturnes de la baie bioluminescente, visite d'Esperanza et restaurants du front de mer, selon le guide Allatsea."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et jours fériés, plage très fréquentée l'après-midi",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sun Bay est une des plages les plus visitées de Vieques ; forte fréquentation des visiteurs en fin de semaine."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/posts/117967.html",
+    "justification": "Témoignage : côte sud de Vieques trouble après une houle de sud-est, visibilité limitée sous l'eau."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison sur la côte sud de Porto Rico."
+   },
+   {
+    "champ": "plage",
+    "valeur": "remarquable",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Grande plage de sable blanc de Sun Bay, réputée et très prisée sur l'île."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie ouverte de la côte sud de Vieques, cadre apprécié des plaisanciers ; paysage typique des Antilles espagnoles."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eau et carburant seulement par arrangement à terre, sans plein au quai, selon le guide du dossier."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun levage identifié à Vieques, selon le guide du dossier."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun levage identifié à Vieques, selon le guide du dossier."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de cale de halage identifiée dans la baie, selon le guide du dossier."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas d'aire de carénage identifiée à Vieques, selon le guide du dossier."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sun Bay dispose d'installations de plage avec sanitaires et douches extérieures, selon mes connaissances."
+   }
+  ],
+  "remarque": "Recherches : 2 requêtes web (français, anglais) et 4 pages lues (Noonsite refusé en 403, non lu). Les sources web sont des blogs et forums datant de 2017 à 2020 : à reconfirmer. Aucune source trouvée pour tirant, longueur, prix, sûreté, abri cyclonique, vent irrégulier, ni pour les services de proximité (carburant, pharmacie, distributeur). Un arrêté sur les bouées à Sun Bay n'a pas été trouvé ; l'article El Nuevo Día de 2020 ne cite aucune règle d'ancrage. Plusieurs valeurs (plage, paysage, affluence, approche, trajet_annexe, services de plage) reposent sur mes connaissances générales : confiance moyenne ou faible.",
+  "_tours": 8,
+  "_cout_usd": 0.04371453
+ }
+}

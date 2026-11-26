@@ -1,0 +1,55 @@
+{
+ "empreinte": "7172fb7fbdb6ebe6a89cc596ed486127da1aa29b",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Gun Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Bimini",
+  "escales": [
+   "Gun Cay (point d’intérêt)",
+   "Honeymoon Harbour (point d’intérêt)"
+  ],
+  "guide": [
+   "South Bimini / Bimini Cove (Bimini Sands) et North Cat Cay — Mouillage et prix : Marinas, accès peu profond et mobilité de la barre à vérifier ; pas d’ancrage dans le chenal. North Cat Cay est une option à confirmer avec le club privé ; ne pas compter sur un lit d’attente dans les chenaux du banc.",
+   "South Bimini / Bimini Cove (Bimini Sands) et North Cat Cay — Services et visite : Eau et carburant sur demande, achats limités selon île. Balades et plages ; aucun levage de passage vérifié. Gun Cay / Honeymoon Harbour : halte de jour seulement si fonds, météo et accès le permettent ; apporter tout."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Gun Cay",
+  "description": [
+   "Gun Cay est un petit cay des Bahamas, à environ 14 km au sud de Bimini, à l'extrémité occidentale de l'archipel. L'île est sans village et sans activité à terre. Son phare, établi en 1836, se repère de loin. On y vient pour le calme, loin de l'agitation de Bimini, et comme première halte sauvage en descendant du sud de la Floride vers les Bahamas.",
+   "Pour un voilier, l'escale utile est Honeymoon Harbour, à la pointe nord de l'île : une petite zone d'eau abritée entre un gros rocher et l'extrémité de l'île, avec des fonds annoncés de 2,4 à 3,7 m, sans garantie. Le mouillage est confortable par temps établi, mais reste agité même par beau temps. Le fond est de sable et d'herbier. Par vent de sud-ouest à nord-ouest, la côte est signalée comme plus tenable. Ce n'est qu'une halte de jour : il faut tout apporter, car à terre il n'y a qu'une plage où l'on nourrit des raies."
+  ],
+  "arriver": [
+   [
+    "Entrée aux Bahamas",
+    "Entrée à Bimini, dans une marina port d'entrée. Déclaration en ligne sur Click2Clear avant l'arrivée, pavillon jaune hissé, seul le capitaine descend à terre pour les formalités. Chaque personne reçoit une carte d'immigration à rendre au départ."
+   ],
+   [
+    "Mouillage à Gun Cay",
+    "Pour les formalités, passez par Bimini : aucun service de douane vérifié à Gun Cay. Accès par la Gun Cay Cut ou au nord de North Rock, à éviter avec vent d'ouest et mer formée. Honeymoon Harbour est abritée, mais moins sûre dès que le vent refuse."
+   ],
+   [
+    "Services à Bimini",
+    "Bimini Cove, à South Bimini, propose eau et carburant sur demande et des achats limités. Le chenal est peu profond et se déplace : demandez l'état de la barre au resort. North Cat Cay, club privé, reste à confirmer avant de compter sur un mouillage."
+   ]
+  ],
+  "histoire": [
+   [
+    "1836",
+    "Un phare est établi sur Gun Cay."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gun_Cay",
+   "https://rwbimini.com/customs-immigration/",
+   "https://boattest.com/article/cruising-north-south-bimini"
+  ],
+  "remarque": "La page de mouillage Waterway Guide a renvoyé une erreur 404 et n'a pas été lue ; les avis sur Honeymoon Harbour viennent des résultats de recherche. Les sources divergent sur la distance (9 ou 10 milles) : le texte retient 14 km. Profondeurs et accès sont annoncés sans garantie et changent avec les dragages ; le dossier ne mentionne pas de port d'entrée à Gun Cay. Les formalités de Bimini (Click2Clear, cartes d'immigration) sont celles d'une marina et doivent être confirmées avant l'arrivée. Aucun événement annuel sûr trouvé.",
+  "_tours": 10,
+  "_cout_usd": 0.05757242
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "empreinte": "c1642f2362b20047027e1579ca50a9f6ffe1eafe",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Los Frailes",
+  "niveau": "archipel",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Los Frailes (point d’intérêt)"
+  ],
+  "guide": [
+   "Los Testigos, Los Frailes, La Sola et Isla de Patos — Ce que le guide retient : Repères de l’est, pas d’escale retenue. Los Testigos est nommé dans l’alerte ; Patos est du côté de Paria. Ni assistance nautique ni approvisionnement à intégrer au plan."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Frailes",
+  "description": [
+   "Les Frailes forment un archipel d'îlots rocheux de la mer des Caraïbes, situé à l'est de l'île de Margarita, au Venezuela. Il fait partie des dépendances fédérales du pays et n'a pas d'habitants permanents. La plus grande île, Fraile Grande, aussi appelée Puerto Real, mesure environ deux kilomètres de long. La végétation est clairsemée, faite de broussailles. Le lieu attire surtout les plongeurs et les amateurs de snorkeling, pour ses eaux claires, le plus souvent lors d'une excursion d'une journée.",
+   "Pour un voilier, les Frailes ne constituent pas une escale retenue : on n'y prévoit ni assistance nautique ni ravitaillement. Les excursions partent de la côte est de Margarita, depuis El Tirano, en bateau. Les sources consultées ne décrivent ni mouillage, ni abri, ni fonds, ni passe ; n'y comptez donc pas sans carte à jour et sans information récente sur place. Dans le plan de route, l'archipel sert de repère à l'est de Margarita, à contourner avec prudence."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Pas de port d'entrée aux Frailes. Les formalités d'entrée au Venezuela se font dans un port d'entrée officiel, à confirmer auprès des autorités avant le départ."
+   ],
+   [
+    "Mouillage et services",
+    "Aucun mouillage ni service n'est retenu ici. Pas d'assistance nautique ni de ravitaillement à prévoir dans le plan. Les excursions partent d'El Tirano, sur la côte est de Margarita."
+   ],
+   [
+    "Approche",
+    "Îlots rocheux sans aménagement à terre. Les sources ne donnent ni fonds ni passe. Vérifiez la carte à grande échelle et la situation en cours avant de naviguer près de l'archipel."
+   ]
+  ],
+  "histoire": [
+   [
+    "1499",
+    "L'expédition d'Alonso de Ojeda aperçoit l'archipel."
+   ],
+   [
+    "20 juillet 1938",
+    "L'archipel est intégré aux dépendances fédérales du Venezuela."
+   ],
+   [
+    "2 mai 1816",
+    "Pendant la guerre d'indépendance, une escadrille républicaine menée par Luis Brión remporte une victoire navale près de l'archipel."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Los_Frailes_Archipelago",
+   "https://es.wikipedia.org/wiki/Archipiélago_de_Los_Frailes"
+  ],
+  "remarque": "Les sources divergent sur la distance à Margarita (environ 30 km ou 13 km) et sur le nombre d'îlots (9 ou 10) ; ces chiffres ne sont pas repris. La date de 1498 (Colomb) ne figure pas dans les pages lues et n'est pas reprise. La page venezuelatuya.com n'a pas pu être lue (erreur 404). Les données fournies rangent les Frailes parmi les points d'intérêt, sans escale retenue : la page décrit donc l'archipel sans recommander de mouillage. Entrée au Venezuela et règles d'accès à vérifier avant tout départ.",
+  "_tours": 8,
+  "_cout_usd": 0.04587249
+ }
+}

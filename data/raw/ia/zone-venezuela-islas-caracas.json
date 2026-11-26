@@ -1,0 +1,46 @@
+{
+ "empreinte": "3dfd8cf84ee17523e56b64bfa975ea335a4685e7",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Islas Caracas",
+  "niveau": "archipel",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Islas Caracas (point d’intérêt)"
+  ],
+  "guide": [
+   "Las Aves de Barlovento / Sotavento, Isla de Aves et Los Monjes — Ce que le guide retient : Isla de Aves est distincte de l’archipel Las Aves entre Los Roques et Bonaire. Aucun poste, plein, sortie d’eau ou accès public retenu. Los Monjes et les îlots littoraux tels que San Bernardo/Chimanas ou Islas Caracas ne sont pas des replis de plaisance établis dans ce guide."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Islas Caracas",
+  "description": [
+   "Les Islas Caracas forment un petit archipel de la mer des Caraïbes, sur la côte orientale du Venezuela. Deux îles principales, Caracas del Este et Caracas del Oeste, en composent l'essentiel, bordées de formations coralliennes. La végétation est xérophile, typique des côtes sèches de cette partie du pays. Les îles sont inhabitées et appartiennent au Venezuela. Ce sont surtout des repères de navigation sur la route de la côte, plus que des destinations en elles-mêmes.",
+   "Aucun mouillage de plaisance n'est établi ici d'après nos sources : les notices consultées ne décrivent ni abri, ni fond, ni profondeur. Il ne faut donc pas compter sur un point d'ancrage sûr sans information récente. Aucun service à terre, ni poste ou plein, n'est signalé sur les îles. Une escale ne peut être envisagée qu'après vérification sur place et avec des cartes à jour."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Les Islas Caracas ne sont pas un port d'entrée. Les formalités d'entrée au Venezuela se font dans un port désigné par les autorités ; vérifiez la liste à jour avant de partir."
+   ],
+   [
+    "Mouillage",
+    "Aucun mouillage de plaisance n'est établi dans les sources consultées. Aucun poste, plein ni sortie d'eau n'est signalé. Ne vous fiez pas à un ancrage sans information récente sur le fond et le temps."
+   ],
+   [
+    "Approche et sécurité",
+    "Les fonds, balisage et courants autour des récifs ne sont pas décrits ici : prévoyez une carte à grande échelle. Des attaques armées contre des voiliers au mouillage ont été signalées dans les îles voisines ; consultez les avis de sécurité récents."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Caracas_Islands"
+  ],
+  "remarque": "Peu de sources fiables. La notice Wikipédia est un bref stub qui repose sur un seul site de voyage et se contredit : elle place les îles dans l'État de Sucre dans le texte, mais dans celui d'Anzoátegui dans l'encadré. Elle cite un décret de 1973 les rattachant au parc national de Mochima, non confirmé par une seconde source : l'histoire est donc laissée vide. Le dossier et le guide ne retiennent aucune escale de plaisance. La notice Noonsite sur les ports du Venezuela n'a pas pu être lue (erreur 403), donc aucun port d'entrée précis n'est cité. Les recherches de sécurité viennent de résumés, non de la source originale. À vérifier avant tout usage.",
+  "_tours": 7,
+  "_cout_usd": 0.04144234
+ }
+}

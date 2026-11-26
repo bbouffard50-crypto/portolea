@@ -1,6 +1,6 @@
 {
- "empreinte": "083caf063defa3baee058c087e0cfbb18e29a166",
- "date": "2026-11-24",
+ "empreinte": "22adbc4092953054a7ca0982e0da1ead2df4ce85",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,7 +21,19 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_boulangerie": "Sur place (Boulangerie)"
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "capacite": "1 à 3 bateaux (Capacité)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
+   "prix_detail": "Partie publique de la plage libre d'accès  ;  aucun tarif de mouillage trouvé (Détail du prix)",
+   "svc_marche": "À proximité (1 à 3 km) (Marché)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Accul / plage de la Caravelle",
@@ -37,20 +49,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -180,34 +182,6 @@
     }
    },
    {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -315,9 +289,7 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -331,17 +303,12 @@
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -349,124 +316,151 @@
  "reponse": {
   "propositions": [
    {
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/plage-de-la-caravelle/",
+    "justification": "Fiche web : plage protégée des vagues par endroits. Abri probable face aux alizés E-NE, à cause de la presqu'île de la Caravelle (déduction)."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marée de faible amplitude aux Antilles (quelques dizaines de cm) ; courants négligeables au mouillage."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, houle et orages",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique officielle du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone connu sur ce site ; mouillage ouvert, à quitter en cas d'alerte (déduction, non vérifiée)."
+   },
+   {
     "champ": "statut",
     "valeur": "restreint",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le guide signale un accès à la plage réglementé et une zone de nage où l'approche est interdite. Aucun arrêté trouvé."
+    "justification": "Approche interdite dans la zone de baignade et accès plage réglementé ; aucun arrêté local trouvé."
    },
    {
     "champ": "statut_detail",
-    "valeur": "Pas d'approche dans la zone de nage ; accès à la plage réglementé",
+    "valeur": "Pas d'approche des bateaux dans la zone de nage ; arrêté local non trouvé, à vérifier",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Reprend les restrictions décrites dans le guide ; aucun texte officiel retrouvé pour confirmer."
+    "justification": "Restriction tirée de la consigne de zone de nage ; aucun texte réglementaire spécifique à Anse Accul trouvé."
    },
    {
-    "champ": "capacite",
-    "valeur": "petite",
+    "champ": "clearance",
+    "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Le guide décrit un abri de récif avec peu de place, ce qui correspond à une capacité de 1 à 3 bateaux."
+    "justification": "Pas de douane ni de formalités d'entrée sur place à Anse Accul ; formalités à faire dans un port d'entrée."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://rci.fm/guadeloupe/infos/Informations-pratiques/Plage-de-la-Caravelle-lune-des-plus-belles-plages-de-Sainte-Anne",
-    "justification": "La partie publique de la plage de la Caravelle est indiquée comme gratuite ; aucun tarif de mouillage trouvé."
+    "champ": "clearance_detail",
+    "valeur": "Pointe-à-Pitre (port d'entrée douanier, à vérifier)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port d'entrée douanier principal de Grande-Terre ; distance et formalités non vérifiées."
    },
    {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://rci.fm/guadeloupe/infos/Informations-pratiques/Plage-de-la-Caravelle-lune-des-plus-belles-plages-de-Sainte-Anne",
-    "justification": "Site en Guadeloupe (France) ; la devise est l'euro, le prix retenu étant nul."
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petite plage à proximité immédiate du mouillage ; distance non mesurée, déduction à partir de la taille de l'anse."
    },
    {
-    "champ": "prix_detail",
-    "valeur": "Partie publique de la plage libre d'accès ; aucun tarif de mouillage trouvé",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://rci.fm/guadeloupe/infos/Informations-pratiques/Plage-de-la-Caravelle-lune-des-plus-belles-plages-de-Sainte-Anne",
-    "justification": "Article sur la plage de la Caravelle indiquant un tarif gratuit et un accès public libre toute l'année."
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petite plage de sable accessible à pied depuis le mouillage ; débarquement à vérifier selon le guide."
    },
    {
-    "champ": "svc_marche",
-    "valeur": "proximite",
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://rci.fm/guadeloupe/infos/Informations-pratiques/Plage-de-la-Caravelle-lune-des-plus-belles-plages-de-Sainte-Anne",
-    "justification": "L'article place le marché de Sainte-Anne à proximité de la plage de la Caravelle, sans distance précise."
+    "url": "https://bord-de-mer.com/annuaire/fiche/plage-de-la-caravelle/",
+    "justification": "Fiche web : sargasses ayant envahi la plage à certaines périodes ; nuisance liée au vent et à la saison."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/plage-de-la-caravelle/",
+    "justification": "Fiche web : zones protégées des vagues ; abri de récif signalé dans le guide. Pas de houle de fond connue."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Site touristique très fréquenté ; vigilance habituelle recommandée pour l'annexe. Aucun incident grave trouvé."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage publique très fréquentée en journée, voisine d'un club de vacances ; calme la nuit."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison (décembre à avril) et week-ends : site très fréquenté",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pointe touristique de Sainte-Anne très fréquentée en haute saison et le week-end ; non chiffré."
    },
    {
     "champ": "svc_pharmacie",
-    "valeur": "proximite",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pharmacies dans le bourg de Sainte-Anne, à quelques centaines de mètres à 1 km."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Médecins généralistes installés dans le bourg de Sainte-Anne, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis disponibles dans le bourg de Sainte-Anne, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "À proximité (1 à 3 km)",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le bourg de Sainte-Anne, à environ 2 km, dispose de pharmacies ; distance estimée, non vérifiée."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Pas d'hôpital à Sainte-Anne ; les urgences se trouvent à Pointe-à-Pitre, à environ 25 km."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique qu'aucun service de plein n'est confirmé sur le site."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique qu'aucun chantier n'est confirmé sur le site."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique qu'aucun chantier n'est confirmé sur le site."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique qu'aucun chantier n'est confirmé sur le site."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique qu'aucun chantier n'est confirmé sur le site."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le principal aéroport de Guadeloupe, Pointe-à-Pitre (Le Raizet), est à plus de 20 km de Sainte-Anne."
+    "justification": "Distributeurs de billets probablement présents dans le bourg de Sainte-Anne ; non vérifié."
    },
    {
     "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "faible",
+    "valeur": "Absent",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Pas de liaison maritime régulière connue depuis Sainte-Anne ; non vérifié."
+    "justification": "Pas de liaison maritime depuis Sainte-Anne ; les ferries partent de Trois-Rivières, Saint-François ou Pointe-à-Pitre."
    }
   ],
-  "remarque": "Recherches peu concluantes sur Anse Accul elle-même : aucune page ne mentionne ses bouées, profondeurs, tirants, abris ou arrêté. La fiche annexe des mouillages DEAL est inaccessible (HTTP 403) et la page Lonely Planet aussi. Aucune référence trouvée à « Anse Accul » à Sainte-Anne ; les résultats concernent d'autres anses (y compris Sainte-Anne en Martinique, à écarter). Champs laissés vides faute de source : bouees, profondeur, tirant_max, longueur_max, maree, abri_de, houle_de, vent_irregulier, saison, abri_cyclonique, clearance, clearance_detail, trajet_annexe, debarque_mouille, affluence_periode, surete, calme, eau, nuisances, fonds_marins, paysage, roulis, surete_note, calme_note, et la plupart des services. Pour les lever : arrêté de la préfecture (RAA Guadeloupe), capitainerie de Sainte-Anne, Navily ou un guide de Grande-Terre.",
+  "remarque": "Recherches : 6 requêtes web, 0 page lue en entier. Les 3 tentatives de lecture (sea-seek PDF trop volumineux, Navily et annexe III DEAL en erreur 403) ont échoué ; les faits web viennent des extraits de recherche. Aucun arrêté, aucune bouée et aucune profondeur trouvés pour Anse Accul : profondeur, bouées, tirant d'eau, longueur max et statut réglementaire restent vides. Attention : la « Réserve de la Presqu'île de la Caravelle » est en Martinique, sans lien avec ce mouillage. Les valeurs « faible » sont des déductions à vérifier sur place ou auprès de la capitainerie.",
   "_tours": 11,
-  "_cout_usd": 0.08148626
+  "_cout_usd": 0.08113753
  }
 }

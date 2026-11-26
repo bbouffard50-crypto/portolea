@@ -1,0 +1,46 @@
+{
+ "empreinte": "ef232615693d508d36922046e16e5cb93c2a8f1b",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Islas Chimanas",
+  "niveau": "archipel",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Islas Chimanas (point d’intérêt)"
+  ],
+  "guide": [
+   "Las Aves de Barlovento / Sotavento, Isla de Aves et Los Monjes — Ce que le guide retient : Isla de Aves est distincte de l’archipel Las Aves entre Los Roques et Bonaire. Aucun poste, plein, sortie d’eau ou accès public retenu. Los Monjes et les îlots littoraux tels que San Bernardo/Chimanas ou Islas Caracas ne sont pas des replis de plaisance établis dans ce guide."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Chimanas",
+  "description": [
+   "L'archipel des Chimanas compte sept îles au large de l'État d'Anzoátegui, dans le nord-est du Venezuela, sur la mer des Caraïbes. Il se trouve à l'est des îles Borrachas, au nord de la baie de Guanta, à quelques kilomètres seulement de Puerto La Cruz. Ses plages et ses baies font son attrait, et les îles sont rattachées au parc national de Mochima depuis un décret de 1973.",
+   "Pour un voilier, aucun mouillage n'est retenu aux Chimanas : ni poste d'amarrage, ni plein de carburant, ni sortie d'eau, ni accès public à terre n'y sont établis. Les îlots du littoral voisin ne sont pas non plus reconnus comme abris pour la plaisance. Avant toute approche, il faut vérifier des cartes récentes, les règles du parc et la situation de sécurité auprès des autorités locales."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'archipel n'a pas de port d'entrée. Les formalités d'arrivée se font sur le continent, près de Puerto La Cruz ; le lieu exact est à confirmer auprès des autorités avant de partir."
+   ],
+   [
+    "Mouillage",
+    "Aucun mouillage n'est retenu aux Chimanas pour la plaisance. Les plages visibles sur la côte ne constituent pas un abri établi, et l'accès public à terre n'est pas établi non plus."
+   ],
+   [
+    "Approche et services",
+    "Rien n'est établi sur place : ni poste, ni plein, ni sortie d'eau. La ville la plus proche est Puerto La Cruz, à quelques kilomètres, où se trouvent les services."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Islas_Chimanas"
+  ],
+  "remarque": "Histoire laissée vide : la seule date établie par la source lue est le décret de 1973 (parc de Mochima), insuffisante pour atteindre deux paires. La page de référence est un court article d'ébauche qui ne parle ni de navigation ni de services ; la source de navigation consultée (rapport de ports) a répondu 403 et n'a pas pu être lue. Les pages en espagnol et le rapport de mouillages n'ont pas été lus en détail. Aucune escale n'est établie dans le dossier : seul un point d'intérêt figure. Les données sur les services de Puerto La Cruz ne viennent pas d'une source lue ici : à vérifier.",
+  "_tours": 8,
+  "_cout_usd": 0.053382080000000005
+ }
+}

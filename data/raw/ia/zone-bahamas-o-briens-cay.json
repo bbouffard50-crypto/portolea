@@ -1,0 +1,47 @@
+{
+ "empreinte": "391993d5b6a983c437aedf65e4040920d7cc6687",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "O’Brien’s Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "O’Brien’s Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay — Mouillage et prix : Bouée dans champs aménagés ; ancre payante seulement dans une zone où elle est autorisée. 40 à 49 pi 11 : 36,36 BSD + 10 % = ~40 BSD/jour la bouée ; ancre 0,45 BSD/pi + TVA sous 90 pi, soit 19,80 BSD à 40 pi. À Warderick Wells, appeler VHF 09 ; payer ne réserve pas. Navigation à vue impérative : têtes de corail et hauts-fonds. Fonds 2,5 à 6 m sur sable blanc. Abri des alizés d’est derrière les cayes, mais coups de vent de nord-ouest / ouest hivernaux rendent certains mouillages inconfortables. Shroud Cay : ancre seulement sur larges taches de sable dégagées.",
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay — Services et visite : Pas de courses, carburant, eau ou levage à compter dans le parc. Mangroves, snorkeling et sentier de Boo Boo Hill ; respecter les zones, ne rien prélever. Plusieurs champs, dont North Mooring Field, Emerald Rock et Pirate’s Lair, ne sont pas interchangeables. Labyrinthe de criques et ruisseaux de mangrove à Shroud Cay. Pêche interdite."
+  ]
+ },
+ "reponse": {
+  "nom_article": "O’Brien’s Cay",
+  "description": [
+   "O’Brien’s Cay est une île d’environ 5,5 km de long, dans le district d’Exuma, aux Bahamas. Elle appartient à l’archipel des Lucayes et se trouve près de Bell Island et de Soldier Cay, dans l’océan Atlantique. Peu de choses sont publiées sur elle. Ce qui attire les plongeurs, c’est surtout ce qui se trouve au large : un petit récif corallien et l’épave d’un hydravion.",
+   "Pour un voilier, l’île se fréquente au mouillage, sur les bouées des champs aménagés du parc national marin des Exumas. Le parc ne prend pas de réservation : on paie après avoir obtenu une bouée. Les tarifs annoncés sont d’environ 40 BSD par jour pour un bateau de 40 à 49 pieds, sans garantie. Les champs ne sont pas interchangeables, donc vérifiez celui où vous allez. Il n’y a ni carburant, ni eau, ni levage dans le parc, et la pêche y est interdite. Il faut avancer en repérant soi-même les dangers, car les patates de corail et les fonds peu profonds ne manquent pas."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L’île n’a pas de port d’entrée. Les formalités se font dans un port d’entrée des Bahamas, par exemple à Georgetown, sur Grand Exuma, avant de gagner le parc des Exumas."
+   ],
+   [
+    "Mouillage",
+    "Bouées des champs aménagés du parc, sans réservation : on paie après avoir obtenu une bouée. Tarif annoncé pour 40 à 49 pieds : environ 40 BSD par jour, TVA comprise. Ancre permise seulement dans une zone autorisée."
+   ],
+   [
+    "Approche",
+    "Fonds de 2,5 à 6 m, sur sable clair. Les vents d’est sont adoucis par les cayes ; le nord-ouest et l’ouest, en hiver, rendent certains mouillages inconfortables. Vérifiez la météo avant de partir."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/O%27Brien_Cay"
+  ],
+  "remarque": "Corrections : la phrase sur la navigation à vue et les têtes de corail a été reformulée ; les faits sur la taille, les îles voisines, le récif et l’épave viennent de la page Wikipédia lue (et non plus de mon texte précédent qui les présentait sans source). Le canal VHF 09 du dossier a été retiré : il concerne Warderick Wells, non O’Brien’s Cay. Tarifs annoncés, sans garantie ; la page tarifaire officielle n’a pas été lue. Aucun fait historique ni événement propre à l’île n’a été trouvé, d’où les listes vides.",
+  "_tours": 4,
+  "_cout_usd": 0.01694812
+ }
+}

@@ -1,0 +1,583 @@
+{
+ "empreinte": "0e869f15d6ff0f3beca56563754a4d12e1591945",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Keartons Bay",
+  "zone": "Saint-Vincent-et-les-Grenadines · Saint-Vincent",
+  "position_wgs84": "13.2443, -61.2754",
+  "connu": {
+   "amarrage": "ancre? ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+  },
+  "guide": [
+   "Keartons / Buccament Bay / Questelles",
+   "Amarrage, fond et coût : Haltes sous le vent si houle faible, fond sableux ou mixte selon secteur, activités de plage/zone hôtelière. Ancre et bouées à confirmer localement, pas de prix ni accès de nuit présumés.",
+   "Services et visite : Accès plages et vallées sur accord, épiceries par route ; aucun plein ou levage vérifié dans ces anses."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "2 bouées privées du Rock Side Café ; gratuites pour les clients du restaurant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Deux bouées vues en 2013 ; un récit de 2011 indique un mouillage gratuit en échange d'un repas. Données anciennes."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Petite zone d'ancrage au nord de la baie, deux bouées seulement ; peu fréquentée selon les récits 2011 et 2013."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "4,5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "15 pieds (environ 4,6 m) relevés au point de mouillage sur bouée, d'après un plaisancier en 2011."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée peu marquée en mer des Caraïbes ; aucune source locale trouvée pour ce mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N; NE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Baie très bien protégée d'une forte houle du nord (récit 2011) ; côte sous le vent de l'île, abritée des alizés."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Le vent tombe brusquement sous le vent de l'île (récit 2013) ; rafales probables près des reliefs, déduction."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique de l'Atlantique ; aucune source spécifique au lieu trouvée."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte sur la côte ouest ; aucun trou à cyclone signalé dans les sources trouvées, à confirmer."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Kingstown, principal port d'entrée au sud de l'île",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Kingstown est le port officiel d'entrée de Saint-Vincent ; distance non vérifiée depuis Keartons."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Les bateaux amarrent au fond de la baie et débarquent sur la plage voisine du restaurant (récit 2011)."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Les clients débarquent en annexe sur la plage et ont les pieds dans l'eau (récit 2011)."
+   },
+   {
+    "champ": "activites",
+    "valeur": "observation; gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Snorkeling corallien décrit en 2011 et repas au Rock Side Café, au fond de la baie."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Mouillage occupé par le seul voilier de l'auteur jusqu'au milieu de l'après-midi (récit 2013)."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Peu fréquenté ; un seul autre voilier arrivé l'après-midi (récit 2013)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Un seul autre voilier est arrivé en milieu d'après-midi lors du passage décrit en 2013."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Deux récits (2011, 2013) décrivent une baie peu utilisée, avec un ou deux bateaux présents."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Arrivées de voiliers en fin de journée (récit isolé de 2013)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Un seul récit décrit une arrivée en milieu d'après-midi ; généralisation non vérifiée."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/windcharger/posts/2013/1/21/113-13-14n-061-16w-keartons-bay-st-vincent-",
+    "justification": "Mer décrite comme propre et claire par un plaisancier en 2013."
+   },
+   {
+    "champ": "plage",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Plage étroite au pied du restaurant où débarquent les annexes ; taille non mesurée dans les récits."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Coraux cerveau, éventail et tuyau, oursins et poissons ; snorkeling jugé bon en 2011."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Colline rocheuse abrupte au fond de la baie et pelouse du restaurant ; pas de qualificatif officiel."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Petit secteur au nord de la baie, près d'une colline rocheuse ; aucun danger signalé dans les récits."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/st-vincent/wallilabou-bay/view/fees/",
+    "justification": "Une page Noonsite sur la baie voisine de Wallilabou signale des vols depuis Beryl ; rien de précis pour Keartons."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols signalés à Wallilabou voisine après Beryl ; rien de précis à Keartons",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/st-vincent/wallilabou-bay/view/fees/",
+    "justification": "Extrait de recherche seulement, la page n'a pas pu être lue (accès refusé)."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilenetheboat.blogspot.com/2011/12/rock-side-cafe-kearston-bay-st-vincents.html",
+    "justification": "Rock Side Café au fond de la baie, cité en 2011 et 2013 ; ouverture actuelle non vérifiée."
+   }
+  ],
+  "remarque": "Propositions fondées sur deux récits de plaisanciers (2011 et 2013) et un extrait Noonsite, Noonsite ayant refusé l'accès (HTTP 403) ; les informations sont donc anciennes et à confirmer localement. Aucun prix proposé : les sources de 2011-2013 ne donnent pas de tarif actuel et le dossier indique qu'aucun prix ne doit être présumé. Non renseignés faute de source : tirant_max, longueur_max, houle_de, statut, statut_detail, clearance, prix_*, nuisances, et les autres services. Le restaurant Rock Side Café et ses bouées pourraient avoir changé de gestion depuis 2013. Propositions compatibles avec « connu » et « guide ».",
+  "_tours": 11,
+  "_cout_usd": 0.07429736999999999
+ }
+}

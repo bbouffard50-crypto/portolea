@@ -1,0 +1,73 @@
+{
+ "empreinte": "3d2303871aed97682493829c6e90ee72737edcca",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Canarreos",
+  "niveau": "archipel",
+  "pays": "Cuba",
+  "dans": "Cuba",
+  "escales": [
+   "Siguanea (mouillage)",
+   "Marina El Colony (port ou marina)",
+   "Marina Cayo Largo (port ou marina)",
+   "Base Náutica Pesca Fly Avaloncuba (port ou marina)",
+   "Isla de la Juventud (point d’intérêt)",
+   "Archipiélago de los Canarreos (point d’intérêt)",
+   "Cayo Largo del Sur (point d’intérêt)",
+   "Cayo Rosario (point d’intérêt)",
+   "Cayo Rico (point d’intérêt)"
+  ],
+  "guide": [
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo — Poste, fond et restrictions : Siguanea / El Colony : seuil peu profond, accès et service à reconfirmer ; ne pas prévoir Nueva Gerona comme port de plaisance. Cayo Largo : marina/port d’entrée cité, chenaux sable/corail changeants ; à l’écart, Cayo Rosario, Cayo Rico et autres cayos uniquement selon itinéraire autorisé. Cayo Largo : fonds 2,5 à 5 m sur sable blanc ; suivre rigoureusement chenaux et balisage, tirant d’eau à vérifier selon les passes. Abri variable selon la position par rapport à l’île et aux récifs, exposition possible à la houle ou aux vents soutenus. Mouvements de plaisance étroitement encadrés par les autorités maritimes et les *Guardafronteras*.",
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo — Eau, carburant, chantier, courses et visite : Prendre toutes les réserves et confirmer paiement accepté ; fournitures limitées selon île, levage non vérifié. Plages et excursions de récif si autorisées. Cayo Largo : complexe hôtelier, longues plages, restaurants ; ravitaillement limité."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Canarreos",
+  "description": [
+   "L'archipel compte plusieurs centaines de cayes et d'îlots, au sud-ouest de Cuba, autour de l'Isla de la Juventud. Eaux claires, fonds de sable blanc et récifs attirent les plongeurs comme les navigateurs. Beaucoup de cayes restent inhabitées : on y trouve des mouillages isolés, à condition de respecter les autorisations en vigueur.",
+   "Pour un voilier, Cayo Largo del Sur est l'escale centrale, avec sa marina et son port d'entrée. Le chenal, balisé, reste étroit et alterne sable et corail ; les fonds annoncés vont de 2,5 à 5 m, et le tirant d'eau se vérifie passe par passe. Siguanea sert de mouillage sur la côte sud de l'île, mais son accès et celui d'El Colony, dont le seuil est peu profond, restent à reconfirmer. Ne comptez pas sur Nueva Gerona pour un bateau de plaisance. L'abri varie avec le vent et la houle.",
+   "À terre, Cayo Largo offre de longues plages, des hôtels et des restaurants, mais le ravitaillement y reste limité. Pour l'eau, le carburant ou le chantier, prévoyez des réserves : fournitures restreintes selon l'île, paiement à confirmer, levage non vérifié. Les déplacements sont étroitement encadrés par les autorités maritimes et les gardes-frontières ; Rosario, Rico et les autres cayes ne se visitent que sur un itinéraire autorisé."
+  ],
+  "arriver": [
+   [
+    "Entrée officielle",
+    "Cayo Largo del Sur est le port d'entrée, avec marina. Annoncez-vous à la marina sur VHF 16 ou 19 avant d'entrer dans les eaux cubaines, à environ 12 milles au large. Reconfirmez les formalités avant le départ."
+   ],
+   [
+    "Siguanea et El Colony",
+    "Siguanea sert de mouillage sur la côte sud de l'île. El Colony a un seuil peu profond : son accès et son service restent à confirmer. Nueva Gerona n'est pas un port de plaisance."
+   ],
+   [
+    "Services et chantier",
+    "Eau, carburant et chantier se prennent avec réserve : fournitures limitées, paiement à confirmer, levage non vérifié. Cayo Largo offre un ravitaillement restreint, à anticiper avant de partir."
+   ]
+  ],
+  "histoire": [
+   [
+    "1494",
+    "Colomb aborde l'île et la nomme l'Évangéliste ; ses habitants autochtones l'appelaient Siguanea ou Camaraco."
+   ],
+   [
+    "Plusieurs siècles",
+    "Longtemps peu peuplée, l'île sert de cachette aux corsaires et aux pirates."
+   ],
+   [
+    "1978",
+    "L'île de Pinos reçoit le nom d'Isla de la Juventud, ou île de la Jeunesse."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.frommers.com/destinations/cayo-largo-del-sur/planning-a-trip/",
+   "https://noonsite.com/place/cuba/marina-cayo-largo/view/clearance",
+   "https://cubaplusmagazine.com/en/travel/destinations/many-names-small-island.html",
+   "https://en.wikipedia.org/wiki/Isla_de_la_Juventud",
+   "https://www.cuba.travel/en/destinations/isla-de-la-juventud/history"
+  ],
+  "remarque": "Texte réécrit pour s'éloigner des formulations des sources : la phrase sur le mouillage de Siguanea a été retirée, car elle ne figurait pas dans le dossier. Les dates de 1975 et 1976 pour le changement de nom ne sont pas retenues. Les informations sur le port d'entrée et la VHF sont confirmées par les recherches, mais les formalités et les tarifs restent à vérifier auprès de la marina.",
+  "_tours": 4,
+  "_cout_usd": 0.02885147
+ }
+}

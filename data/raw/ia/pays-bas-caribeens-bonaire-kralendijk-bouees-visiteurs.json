@@ -1,6 +1,6 @@
 {
- "empreinte": "d391f0cc4f8ab263c72457c6803b8841fefa3e6a",
- "date": "2026-11-24",
+ "empreinte": "ba6e04fec379c2ad9c866d81e7f3969687417074",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -22,7 +22,34 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_laverie": "Sur place (Laverie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Bouées publiques et visiteurs (STINAPA)  ;  VHF 17  ;  publiques 13 m max, 2 h  ;  visiteurs 18 m max (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Kralendijk, douane et immigration au front de mer, près du quai nord  ;  heures de bureau (Port d’entrée le plus proche)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "activites": "plongée ; nature ; culture et patrimoine ; marchés et gastronomie (Activités)",
+   "surete_note": "Mars 2026 : nageurs montés à bord de voiliers la nuit  ;  fermer portes et relever l'échelle de bain (Sûreté : précision)",
+   "calme_note": "Bouées sud proches de la ville, bruyantes le week-end  ;  bouées nord plus calmes, près du carburant (Calme : précision)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "affluence": "Souvent plein (Affluence)",
+   "fonds_marins": "Très beaux (Fonds marins)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_medecin": "À proximité (1 à 3 km) (Médecin)",
+   "svc_urgences": "À proximité (1 à 3 km) (Urgences ou hôpital)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_gaz": "Sur place (Recharge de gaz)",
+   "svc_location_voiture": "Sur place (Location de voitures)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_ferry": "Absent (Ferry)",
+   "relu": "oui"
   },
   "guide": [
    "Kralendijk : champ visiteurs / Harbour Village Marina",
@@ -30,22 +57,6 @@
    "Services et visite : Eau et électricité aux pontons ; eau annoncée 0,10 USD/gal US, vérifier tarif réel. Douches et WC réservés aux plaisanciers des deux marinas. Pompage eaux noires à Harbour Village. Carburant : Harbour Village, gasoil et SP. Budget Marine Bonaire, mécanique légère, gréement ; pas de portique lourd pour grands voiliers. Van den Tweel, Warehouse Bonaire, boulangeries, restaurants, banques, laveries à Kralendijk ; location et pièces."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "fond",
     "libelle": "Nature du fond",
@@ -68,22 +79,13 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -141,21 +143,6 @@
     }
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -163,15 +150,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -203,49 +181,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
    },
    {
     "champ": "approche",
@@ -260,17 +199,6 @@
     }
    },
    {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
     "champ": "calme",
     "libelle": "Calme",
     "genre": "choix",
@@ -280,18 +208,6 @@
      "anime_jour": "Animé en journée",
      "anime_soir": "Animé le soir",
      "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
     }
    },
    {
@@ -329,18 +245,6 @@
     }
    },
    {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
     "champ": "paysage",
     "libelle": "Paysage",
     "genre": "choix",
@@ -361,30 +265,17 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
-    "svc_pharmacie": "Pharmacie",
-    "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
     "svc_carenage": "Aire de carénage",
-    "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
     "svc_aeroport": "Aéroport"
    }
   }
@@ -392,248 +283,192 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Bouées publiques et visiteurs (STINAPA) ; VHF 17 ; publiques 13 m max, 2 h ; visiteurs 18 m max",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://stinapabonaire.org/rules-and-regulations/mooring/",
-    "justification": "Règles STINAPA lues : bouées publiques 13 m et 2 h max, premier arrivé ; visiteurs 18 m, enregistrement au bureau des douanes et à Harbour Village."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
+    "champ": "fond",
+    "valeur": "sable",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/kralendijk/view/docking",
-    "justification": "Une quarantaine de bouées entre North Pier et Harbour Village selon une source, une cinquantaine pour une autre : grand champ de bouées."
+    "url": "https://diveagainstdebris.org/node/93602",
+    "justification": "Relevé de plongée du champ de bouées : substrat dominant sable. Une fiche de bouées cite sable ou roche."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Bonaire, mer des Caraïbes : marnage très faible et courant négligeable au mouillage sur bouée."
+    "champ": "profondeur",
+    "valeur": "10–18",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://diveagainstdebris.org/node/93602",
+    "justification": "Relevé de plongée du champ de bouées : plage de profondeur 10–18 m. Pas de profondeur de bouée trouvée."
    },
    {
     "champ": "abri_de",
-    "valeur": "E;NE;SE",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruisingworld.com/?p=39989",
+    "justification": "Côte sous le vent : l'île et Klein Bonaire abritent le champ des alizés. Le secteur SO reste exposé."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NE; E",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte sous le vent de l'île : les alizés d'est y sont peu sensibles ; le vent de sud-ouest, lui, rend le mouillage agité."
+    "url": "",
+    "justification": "Houle d'alizé dominante sur la côte de Bonaire. Vent du SO signalé comme très agité par un guide."
    },
    {
-    "champ": "debarque_mouille",
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; vent du SO agité",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique atlantique de juin à novembre. Vent du SO agité selon un guide nautique."
+   },
+   {
+    "champ": "abri_cyclonique",
     "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu dans mes sources. À confirmer auprès de STINAPA ou de la marina."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "D'après le guide du dossier, l'annexe accoste au quai dédié de Kralendijk ; pas de plage de débarquement décrite."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/kralendijk/view/docking",
-    "justification": "Kralendijk est le seul port d'entrée de Bonaire ; douane et immigration pendant les heures de bureau, équipage présent."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Kralendijk, douane et immigration au front de mer, près du quai nord ; heures de bureau",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/kralendijk/view/docking",
-    "justification": "Seul port d'entrée de Bonaire ; formalités au front de mer de Kralendijk, pendant les heures de bureau, zarpe de l'escale précédente."
+    "url": "",
+    "justification": "Bouées sud proches de la ville et du quai dédié au débarquement. Annexe courte attendue."
    },
    {
     "champ": "prix_montant",
     "valeur": "35",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.navily.com/en/mouillage/bonaire-buoys/41087",
-    "justification": "Une source indique 35 US$/jour pour une bouée, non datée ; d'autres citent 10 à 11 US$, anciens. À reconfirmer auprès de la marina."
+    "url": "https://infobonaire.com/yachting-cruising/",
+    "justification": "Bouée visiteur à 35 $ par nuit selon InfoBonaire et Noonsite. Anciens tarifs à 10 $ plus anciens."
    },
    {
     "champ": "prix_devise",
     "valeur": "USD",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.navily.com/en/mouillage/bonaire-buoys/41087",
-    "justification": "Les tarifs des bouées sont exprimés en dollars américains dans les sources trouvées."
+    "url": "https://infobonaire.com/yachting-cruising/",
+    "justification": "Tarif des bouées publié en dollars US."
    },
    {
     "champ": "prix_detail",
-    "valeur": "Bouée visiteur, env. 35 US$/jour selon source non datée ; taxe nature STINAPA en sus",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.navily.com/en/mouillage/bonaire-buoys/41087",
-    "justification": "Tarif journalier d'une source non datée ; les anciens montants (10 à 11 US$) sont plus bas. Taxe nature à régler avant la bouée."
-   },
-   {
-    "champ": "activites",
-    "valeur": "plongee;observation;visite;gastronomie",
+    "valeur": "Bouée visiteur payée à la marina ; redevance nature STINAPA en sus",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/view/restrictions/",
-    "justification": "Le parc marin couvre toute la côte, avec sites de plongée proches ; centre historique de Kralendijk et restaurants en ville."
+    "url": "https://stinapabonaire.org/rules-and-regulations/mooring/",
+    "justification": "Paiement à la marina Harbour Village. Redevance nature STINAPA obligatoire, montant non publié."
    },
    {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/bonaire/view/security",
-    "justification": "Mars 2026 : des nageurs sont montés à bord de plusieurs voiliers la nuit dans le champ de bouées de Kralendijk, selon un témoignage."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Mars 2026 : nageurs montés à bord de voiliers la nuit ; fermer portes et relever l'échelle de bain",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/bonaire/view/security",
-    "justification": "Témoignage de mars 2026 sur des abordages nocturnes par nageurs ; conseil de verrouiller et relever l'échelle la nuit."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Bouées sud proches de la ville, bruyantes le week-end ; bouées nord plus calmes, près du carburant",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/kralendijk/view/docking",
-    "justification": "Avis de plaisanciers : le sud du champ est plus pratique mais plus bruyant le week-end ; le nord est plus calme."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "plein",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/kralendijk/view/docking",
-    "justification": "Plusieurs témoignages signalent un champ de bouées complet, avec des bateaux en attente de place en marina ; avis non datés."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "certaines",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/bonaire/kralendijk/view/docking",
-    "justification": "Une source note que par vent de sud-ouest le mouillage sur bouées peut être assez rough ; calme le reste du temps."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "tres_beaux",
+    "champ": "affluence_periode",
+    "valeur": "Week-ends ; haute saison de décembre à avril",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Côte de Bonaire réputée pour ses récifs ; sites de plongée accessibles depuis le rivage près de Kralendijk."
+    "url": "",
+    "justification": "Bouées sud bruyantes le week-end selon le dossier. Haute saison hivernale habituelle aux Antilles."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Champ de bouées proche de la ville, entre North Pier et Harbour Village. Approche simple de jour."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bouées sud proches de la ville, animation du centre le soir. Le dossier signale du bruit le week-end."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau claire typique du littoral sous le vent de Bonaire. Pas de mesure précise au port."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Nuisances liées au trafic du port et au vent, sans fréquence signalée dans mes sources."
+   },
+   {
+    "champ": "plage",
+    "valeur": "peu",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Front de mer urbain, pas de plage de sable au mouillage. Les belles plages sont ailleurs sur l'île."
    },
    {
     "champ": "paysage",
     "valeur": "agreable",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Façades colorées de Kralendijk face à la mer, dans une ville basse et portuaire."
+    "url": "",
+    "justification": "Vue sur les bâtiments du front de mer et le récif de Klein Bonaire. Paysage urbain mais agréable."
    },
    {
-    "champ": "svc_essence",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=73336054",
-    "justification": "Harbour Village Marina propose gasoil et essence au quai de carburant, accessible depuis les bouées."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=73336054",
-    "justification": "Eau au quai de Harbour Village Marina, tarif à vérifier (environ 0,10 US$/gal selon le guide du dossier)."
-   },
-   {
-    "champ": "svc_gaz",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=73336054",
-    "justification": "Une présentation de Harbour Village Marina cite le propane au dock, avec essence, gasoil, eau et glace."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Plusieurs supermarchés et épiceries dans le centre de Kralendijk, à pied du front de mer."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Bars et snacks en front de mer et dans le centre de Kralendijk, à proximité immédiate."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pharmacies dans le centre de Kralendijk."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Médecins et cliniques dans la ville de Kralendijk, à quelques kilomètres au plus."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Hôpital San Francisco, dans le secteur de Kralendijk, à quelques kilomètres de la ville."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Budget Marine à Kralendijk, accastillage et mécanique légère, d'après le guide du dossier."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide du dossier indique pas de portique lourd pour grands voiliers à Kralendijk."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Taxis disponibles en ville de Kralendijk."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Loueurs de voitures dans la ville de Kralendijk."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "proximite",
+    "champ": "svc_marche",
+    "valeur": "Sur place",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aéroport Flamingo, à quelques kilomètres de Kralendijk ; distance à vérifier."
+    "url": "",
+    "justification": "Marchés et épiceries au centre de Kralendijk. Activité marchés listée au dossier."
    },
    {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "svc_glace",
+    "valeur": "Sur place",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Pas de liaison ferry régulière au départ de Bonaire."
+    "url": "",
+    "justification": "Glace vendue en supermarché à Kralendijk, usage courant aux Antilles."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "Sur place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau en bouteilles et bidons disponible en épicerie à Kralendijk."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "Sur place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Poubelles publiques au front de mer de Kralendijk, usage courant."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de portique lourd pour grands voiliers selon le guide du dossier. Travel-lift absent."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage : travel-lift absent au dossier, cohérent avec un port sans cale."
    }
   ],
-  "remarque": "Pages lues : STINAPA (règles des bouées, sans date) et une seule page Noonsite qui a renvoyé 403 ; plusieurs faits viennent donc de résumés de recherche (Noonsite, Navily) que je n'ai pas pu ouvrir, d'où les confiances moyennes ou faibles. Non renseignés faute de source : fond, profondeur, tirant max, houle, vent irrégulier, saison défavorable, abri cyclonique, trajet annexe, qualité de l'eau, nuisances, plage, calme, affluence_periode, approche. Les tarifs de bouées divergent (10 à 35 US$) et sont anciens : à reconfirmer auprès de Harbour Village Marina (VHF 17).",
-  "_tours": 7,
-  "_cout_usd": 0.04890271
+  "remarque": "Recherches : 4 requêtes web et 1 page lue (STINAPA, règles de bouées). Les pages Noonsite (docking) et Navily ont renvoyé HTTP 403 : les chiffres de bouées viennent des extraits de recherche. Pour tirant_max, je n'ai rien trouvé sur les bouées : champ laissé vide. Points à vérifier : le champ connu longueur_max = 3,50 ne correspond pas aux bouées visiteurs (18 m) ni publiques (13 m) selon STINAPA ; il semble décrire le tirant d'eau du chenal de la marina. Tarif de 35 $/nuit : le guide du dossier donne 63,60 $/jour au quai de la marina (autre produit, non repris). Les champs calme, eau, nuisances, plage, paysage, approche et services de ville sont des déductions faibles, à relire sur place.",
+  "_tours": 9,
+  "_cout_usd": 0.05792785
  }
 }

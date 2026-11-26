@@ -317,7 +317,7 @@ class Fiche(unittest.TestCase):
         self.assertIn('<span class="l-crit__nom">Tenue</span><span class="l-crit__valeur">Excellente</span>'
                       '<span class="n-etoiles" role="img" aria-label="4,5 étoiles de mer sur 5"><span style="--n:90%"></span></span>', score)
         self.assertIn('<p class="l-crit__groupe">Sécurité</p>', score)
-        self.assertRegex(score, r'<p class="l-score__manque">Non renseigné&nbsp;: [^<]*paysage[^<]*\. <a href="/fr/compte/connexion/">Compléter</a></p>')
+        self.assertRegex(score, r'<p class="l-score__manque">Non renseigné&nbsp;: [^<]*fonds marins[^<]*\. <a href="/fr/compte/connexion/">Compléter</a></p>')
         self.assertRegex(score, r'<details class="l-score__detail"><summary><svg [^>]*>.*?</svg>Détail des \d+ critères</summary>'
                                 r'<ul class="l-crits">')  # D056 : le détail replié, le manque avec lui
         self.assertLess(score.index("<details"), score.index("l-score__manque"))
@@ -353,14 +353,14 @@ class Fiche(unittest.TestCase):
 
     def test_pictos_connus_seulement(self):
         """Les critères non renseignés ne font pas de pictos : une ligne les nomme, à compléter (D022)."""
-        schoelcher = FICHIERS["fr/martinique/baie-de-fort-de-france/schlcher-case-navire-fond-lahaye/index.html"]
-        pictos = re.search(r'<ul class="l-pictos".*?</ul>', schoelcher, re.S).group(0)
+        chastanet = FICHIERS["fr/sainte-lucie/anse-chastanet/index.html"]  # Schœlcher complété par l'agent (25/11/2026)
+        pictos = re.search(r'<ul class="l-pictos".*?</ul>', chastanet, re.S).group(0)
         self.assertEqual(pictos.count("<li"), 3)  # D029 : des faits seulement (amarrage, fond, bateaux, capacité, prix) ; marée négligeable, pas de « Bateaux »
         self.assertNotIn("Non renseigné", pictos)
         self.assertNotIn("Marée", pictos)  # marée ou courant négligeable : pas affiché (fondateur, 25/11)
         self.assertIn('<p class="l-pictos__manque">Non renseigné&nbsp;: bateaux, capacité. '
-                      '<a href="/fr/compte/connexion/">Compléter</a></p>', schoelcher)
-        self.assertNotIn("l-pictos--long", schoelcher)
+                      '<a href="/fr/compte/connexion/">Compléter</a></p>', chastanet)
+        self.assertNotIn("l-pictos--long", chastanet)
         pictos = re.search(r'<ul class="l-pictos.*?</ul>', FICHE, re.S).group(0)  # Tyrrel Bay : critères du bloc « criteres » (D024)
         self.assertIn('<span class="l-picto__valeur">Ancre · Bouée · Quai</span>', pictos)
         self.assertNotIn("Non renseigné", pictos)  # bateaux et capacité proposés par l'agent (D033)
@@ -411,8 +411,8 @@ class Fiche(unittest.TestCase):
         self.assertIn("<dt>Accès</dt>", carbet)
         self.assertIn("<dt>Plage et annexe</dt><dd>Petite plage", carbet)  # D029 : « plage accessible » des guides → Petite plage
         self.assertIn("<h3 class=\"t-h3\">Activités</h3>", section(carbet, "t-voir"))
-        dublanc = FICHIERS["fr/dominique/dublanc/index.html"]
-        self.assertIn("<dt>Activités</dt><dd class=\"n-attributs__vide\">Non renseigné</dd>", section(dublanc, "t-voir"))
+        choc = FICHIERS["fr/sainte-lucie/choc-bay/index.html"]  # Dublanc complété par l'agent (25/11/2026)
+        self.assertIn("<dt>Activités</dt><dd class=\"n-attributs__vide\">Non renseigné</dd>", section(choc, "t-voir"))
         for page in (carbet, schoelcher, rupert, FICHE):
             self.assertNotIn("Position approximative", page)
             self.assertNotIn("Vérifié le", page)

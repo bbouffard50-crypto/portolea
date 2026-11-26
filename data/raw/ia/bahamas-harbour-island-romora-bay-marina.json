@@ -1,0 +1,898 @@
+{
+ "empreinte": "033b4005c56f4ea109175aa764e78cd2355a15d7",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Romora Bay Marina",
+  "zone": "Bahamas · Harbour Island",
+  "position_wgs84": "25.4924, -76.6366",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [
+   "Harbour Island / Dunmore Town et nord Eleuthera",
+   "Mouillage et prix : Marinas dont Valentines et Romora Bay ; Devil’s Backbone est une zone de récifs et hauts-fonds à traiter avec carte récente et pilote local si nécessaire. Ne pas y planifier d’ancre de nuit par défaut.",
+   "Services et visite : Eau/carburant et prix selon marina ; commerces, golf-cart et Pink Sands Beach. Chantiers spécialisés à organiser ailleurs."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Marina référencée pour les plaisanciers de passage, avec tarifs journaliers et hebdomadaires publiés par Waterway Guide."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "3",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Profondeur d'approche indiquée à 10 pieds (environ 3 m) par Waterway Guide ; marge à confirmer, la fiche n'est pas datée."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Marnage d'environ 2 pieds indiqué, et profondeur de 10 pieds à marée basse : la marée compte pour l'accès."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "Canal 16 (écoute), canal 9 (travail)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Fiche Waterway Guide : canal 16 surveillé, canal 9 de travail, marina tenue 24 h/24 selon la même source."
+   },
+   {
+    "champ": "places",
+    "valeur": "40",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bahamas.com/hotels/romora-bay-resort-marina",
+    "justification": "Nombre de postes (slips) cité par une page touristique ; chiffre unique, non recoupé par une capitainerie."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "58",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bahamas.com/hotels/romora-bay-resort-marina",
+    "justification": "Capacité annoncée jusqu'à 190 pieds (environ 58 m) pour les navires accueillis, selon une page touristique."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "3",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Profondeur au quai (dockside) de 10 pieds, soit environ 3 m, selon la fiche Waterway Guide."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marina à emplacements (slips) : pontons flottants probables, sans confirmation de la disposition exacte."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Fiche Waterway Guide : tarifs à demander par téléphone, la marina est joignable au +1 242 333 2325."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110 ; 220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Les Bahamas distribuent en 120 V et 240 V monophasé ; prises à quai usuelles en 110 et 220 V."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Réseau électrique des Bahamas en 60 Hz, fait notoire."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "24h",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Fiche Waterway Guide indiquant une présence du personnel 24 h/24 à la marina."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'anglais est la langue officielle des Bahamas, donc parlé dans la marina."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Tarif journalier publié à 5 $ par pied, date inconnue ; une taxe de 2 % de l'association des marinas s'ajoute."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Tarifs publiés en dollars US sur la fiche Waterway Guide ; date des tarifs inconnue."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "pied",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-3649/romora-bay-resort-marina",
+    "justification": "Le dockage est affiché par pied et par nuit (tarif journalier) sur la fiche Waterway Guide."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Dockage seul ; eau et électricité au compteur, en sus (élec. 1 $/kW)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snagaslip.com/caribbean-marinas/romora-bay-resort-and-marina/",
+    "justification": "Eau et électricité relevées au compteur et facturées à la fin du séjour, électricité à 1 $ le kW, selon SnagASlip."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril ; pic à Pâques",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison touristique des Bahamas, chargée de l'hiver au printemps, avec un pic autour de Pâques."
+   },
+   {
+    "champ": "activites",
+    "valeur": "peche ; visite ; gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bahamas.com/hotels/romora-bay-resort-marina",
+    "justification": "Marina connue pour la pêche sportive ; Dunmore Town offre visites du patrimoine et restaurants à proximité."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/inlet/rqi1vm_Harbour_Mouth_Inlet_EL_Bahamas",
+    "justification": "Entrée par Harbour Mouth : bancs de sable mouvants et profondeurs variables, navigation à surveiller, de jour de préférence."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie côté port abritée par l'île de l'Atlantique ; clapot possible par vent fort, déduction non vérifiée."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Cadre de Dunmore Town et des plages de sable rose de Harbour Island, reconnu pour sa beauté."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snagaslip.com/caribbean-marinas/romora-bay-resort-and-marina/",
+    "justification": "Eau comptée au compteur et facturée à la fin de la réservation, selon SnagASlip."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snagaslip.com/caribbean-marinas/romora-bay-resort-and-marina/",
+    "justification": "Électricité comptée au compteur à 1 $ le kW et facturée à part, selon SnagASlip."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Carburant proposé par la marina d'après le guide ; la vente de gazole est payante par nature."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snagaslip.com/caribbean-marinas/romora-bay-resort-and-marina/",
+    "justification": "Eau et électricité fournies au quai, relevées au compteur, selon SnagASlip."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snagaslip.com/caribbean-marinas/romora-bay-resort-and-marina/",
+    "justification": "Électricité fournie aux postes et facturée au compteur, selon SnagASlip."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide cite un service carburant à la marina ; présence du gazole non vérifiée."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-3649/romora-bay-club-and-resort",
+    "justification": "Avis de plaisanciers saluant la restauration du resort, qui fait partie de l'établissement."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique que les chantiers spécialisés sont à organiser ailleurs sur l'île."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique que les chantiers spécialisés sont à organiser ailleurs sur l'île."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique que les chantiers spécialisés sont à organiser ailleurs sur l'île."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique que les chantiers spécialisés sont à organiser ailleurs sur l'île."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique que les chantiers spécialisés sont à organiser ailleurs sur l'île."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes web (dont anglais et français) et 4 pages tentées, toutes refusées (HTTP 403 : Waterway Guide, SnagASlip, Noonsite, Dockwa). Les faits web viennent donc des extraits de résultats de recherche, non des pages lues en entier. Risque de confusion avec Valentines Resort & Marina (autre marina de Harbour Island) : les tarifs et la VHF sont à recouper avec la marina au +1 242 333 2325. Tarifs sans date connue. Non renseignés faute de source : chenal (balisage non confirmé), houle, abri cyclonique et politique cyclonique, pont, aéroport, catamarans, accès contrôlé, sûreté, accueil, et la plupart des services. Les champs « places » et « longueur_max » reposent sur des annuaires touristiques, non sur la marina.",
+  "_tours": 10,
+  "_cout_usd": 0.0588397
+ }
+}

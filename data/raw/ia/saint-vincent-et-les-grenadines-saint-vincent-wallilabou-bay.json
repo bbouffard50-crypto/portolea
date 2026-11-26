@@ -1,6 +1,6 @@
 {
- "empreinte": "ef35f40912e3a284130ee309074ef85246c35c42",
- "date": "2026-11-24",
+ "empreinte": "11eefa379d2c7aba9f0830ca65587b39c5cd880e",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,32 @@
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_gazole": "Absent (Gazole)",
-   "svc_essence": "Sur place (Essence)"
+   "svc_essence": "Sur place (Essence)",
+   "bouees": "Bouées de location signalées  ;  nombre, longueur et tonnage non confirmés (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "NE ; E ; SE (Secteurs abrités du vent)",
+   "saison": "Juin à novembre (cyclones)  ;  orages et rafales fréquents (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Kingstown, port d'entrée officiel de Saint-Vincent (Port d’entrée le plus proche)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "surete_note": "Vols de yachts signalés près du vieux quai du film et de l'hôtel  ;  hausse après Beryl (2024) (Sûreté : précision)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "paysage": "Très beau (Paysage)",
+   "svc_eau_bidons": "Sur place (Eau en bidons)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_voilerie": "Absent (Voilerie)",
+   "svc_electricite": "Absent (Électricité, électronique)",
+   "svc_greement": "Absent (Gréement)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Wallilabou / Barrouallie",
@@ -26,12 +51,6 @@
    "Services et visite : Eau et restauration signalées, vérifier que l’eau est potable et peut remplir les réservoirs. Pas de gazole/essence au quai ou de levage confirmé. Décors du film, randonnée et baignade selon conditions."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -46,7 +65,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -61,30 +80,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "houle_de",
     "libelle": "Houle venant de",
     "genre": "multi",
@@ -97,22 +92,6 @@
      "SO": "SO",
      "O": "O",
      "NO": "NO"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
     }
    },
    {
@@ -133,21 +112,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -155,15 +119,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -191,12 +146,6 @@
    {
     "champ": "prix_detail",
     "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -234,17 +183,6 @@
      "balise": "Dangers balisés, attention",
      "delicate": "Délicate, de jour seulement",
      "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -304,18 +242,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -331,30 +257,17 @@
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
-    "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
-    "svc_voilerie": "Voilerie",
-    "svc_electricite": "Électricité, électronique",
-    "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -362,264 +275,112 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Bouées de location signalées ; nombre, longueur et tonnage non confirmés",
-    "confiance": "moyenne",
+    "champ": "profondeur",
+    "valeur": "4–5",
+    "confiance": "faible",
     "source": "web",
     "url": "https://www.noforeignland.com/guides/countries/vc/areas/st-vincent",
-    "justification": "Le guide noforeignland indique des bouées à louer ; aide de boat boys payante. Aucun nombre ni gabarit trouvé."
+    "justification": "Tenue sur sable signalée à 4–5 m dans un aperçu général de Saint-Vincent ; non vérifié pour Wallilabou."
    },
    {
-    "champ": "capacite",
-    "valeur": "petite",
+    "champ": "tirant_max",
+    "valeur": "1",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://portbooker.com/en/marinas/wallilabou/kingstown/saint-patrick-parish/saint-vincent-and-the-grenadines",
+    "justification": "Fiche Portbooker indiquant 1,00 m de tirant max ; fiche probablement ancienne, à confirmer sur place."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N ; NO",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Petite baie sous le vent, peu de place ; estimation sans source chiffrée, à confirmer."
+    "justification": "Baie ouverte à l'ouest, à l'abri des alizés NE-E déjà connus ; houles de N/NO déduites, non sourcées."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marée très faible aux Antilles (quelques dizaines de cm) ; courants négligeables au mouillage."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E; NE; SE",
+    "champ": "statut",
+    "valeur": "autorise",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Côte ouest de Saint-Vincent, sous le vent des alizés d'est ; rafales irrégulières dues au relief."
+    "justification": "Mouillage sur ancre et bouées de location pratiqué ; port d'entrée. Aucune interdiction ou arrêté relevé dans les recherches."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre (cyclones) ; orages et rafales fréquents",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique des Antilles de juin à novembre ; orages fréquents en fin de saison des pluies."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de trou à cyclone connu dans la baie ; à quitter en cas d'alerte, à confirmer localement."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
+    "champ": "statut_detail",
+    "valeur": "Bouées de location, souvent via un boat boy ; aucun arrêté de mouillage trouvé",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noforeignland.com/guides/countries/vc/areas/st-vincent",
-    "justification": "Le guide noforeignland décrit une section douane et immigration pour Wallilabou ; formalités sur place possibles."
+    "url": "https://www.noonsite.com/?p=54476",
+    "justification": "Bouées louées, souvent par l'intermédiaire de boat boys ; aucun arrêté de mouillage trouvé dans les recherches."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Kingstown, port d'entrée officiel de Saint-Vincent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Kingstown est le port d'entrée officiel de l'île ; la distance exacte depuis la baie reste à vérifier."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "court",
+    "champ": "prix_detail",
+    "valeur": "Bouée via boat boy : environ 20 EC$ signalés (date inconnue)",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Débarquement aux petits pontons locaux, proches du mouillage ; distance exacte non mesurée."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Débarquement en annexe aux petits pontons, pas à pied dans l'eau, selon le guide du dossier."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
     "source": "web",
     "url": "https://www.noonsite.com/?p=54476",
-    "justification": "Noonsite signale des vols de yachts et tentatives depuis Beryl ; le guide ne parle pas de vols d'annexe précis."
+    "justification": "Un plaisancier a payé 20 EC$ pour l'amarrage via un boat boy ; pas de barème officiel, date inconnue."
    },
    {
-    "champ": "surete_note",
-    "valeur": "Vols de yachts signalés près du vieux quai du film et de l'hôtel ; hausse après Beryl (2024)",
-    "confiance": "moyenne",
+    "champ": "calme_note",
+    "valeur": "Houle parfois forte dans la baie ; annexe malmenée au ponton (récit 2013)",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.noonsite.com/?p=54476",
-    "justification": "Noonsite cite des vols depuis des yachts mouillés au vieux quai et hausse des vols après l'ouragan Beryl."
+    "url": "https://blog.mailasail.com/ocean-gem/posts/2013/3/11/72-wallilabou",
+    "justification": "Récit de 2013 : houle croissante et annexe secouée au vieux ponton ; pas de récit récent sur ce point."
    },
    {
     "champ": "roulis",
-    "valeur": "calme",
+    "valeur": "certaines",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie abritée sous le vent ; aucune houle signalée dans les sources trouvées, à confirmer."
-   },
-   {
-    "champ": "approche",
-    "valeur": "jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie ouverte côté ouest ; dangers côtiers habituels, à vérifier sur carte avant l'approche."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noforeignland.com/guides/countries/vc/areas/st-vincent",
-    "justification": "Le guide noforeignland décrit un cadre pittoresque ; la baie a servi de décor de film."
+    "url": "https://blog.mailasail.com/ocean-gem/posts/2013/3/11/72-wallilabou",
+    "justification": "Houle qui se forme parfois dans la baie selon un récit de 2013 ; pas de donnée plus récente."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Activité de boat boys et restaurants surtout en journée ; déduction, calme probable le soir."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/fr/spot/snorkeling-wallilabou-bay/",
+    "justification": "Spot de plongée-snorkeling le long de la falaise, 1 à 8 m ; qualité du fond non notée."
    },
    {
     "champ": "svc_bar",
-    "valeur": "sur_place",
+    "valeur": "Sur place",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Restaurants de plage et petits débits sur la plage, selon le guide du dossier ; bar ou snack non vérifié."
-   },
-   {
-    "champ": "svc_eau_bidons",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les petites épiceries du village vendent de l'eau en bouteille ; pas de source précise."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Village isolé ; les pharmacies sont à Kingstown, à plusieurs dizaines de minutes."
+    "justification": "Restaurant et hôtel de plage sur place d'après le dossier ; bar ou snack probable, non vérifié."
    },
    {
     "champ": "svc_medecin",
-    "valeur": "absent",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de médecin signalé dans le village ; consultations à Kingstown."
+    "justification": "Pas d'urgences ni d'hôpital sur place d'après le dossier ; médecin probablement absent du mouillage."
    },
    {
-    "champ": "svc_urgences",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'hôpital principal est à Kingstown, loin de la baie ; aucun service d'urgence local connu."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'atelier de mécanique marine signalé à Wallilabou ; ces services sont à Kingstown."
-   },
-   {
-    "champ": "svc_voilerie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de voilerie signalée dans la baie ; les services nautiques se trouvent à Kingstown."
-   },
-   {
-    "champ": "svc_electricite",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'électricien ou électronicien marin signalé à Wallilabou ; services à Kingstown."
-   },
-   {
-    "champ": "svc_greement",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de gréeur signalé à Wallilabou ; ces services se trouvent à Kingstown."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de shipchandler signalé à Wallilabou ; l'avitaillement nautique se fait à Kingstown."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide du dossier ne signale ni levage ni travel-lift ; pas de chantier connu sur place."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de grue ni de levage signalé au quai de Wallilabou, selon le guide du dossier."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage signalée à Wallilabou ; aucun chantier connu dans la baie."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage signalée à Wallilabou ; les travaux de carène se font ailleurs."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "proximite",
+    "champ": "svc_pharmacie",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Des taxis desservent les villages de la côte ouest ; présence exacte à Wallilabou non vérifiée."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le ferry inter-îles part de Kingstown, loin de la baie ; aucune liaison à Wallilabou."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport international E.T. Joshua est à Argyle, à plus de 20 km de la baie."
+    "justification": "Pas d'urgences ni d'hôpital sur place d'après le dossier ; pharmacie probablement absente du mouillage."
    }
   ],
-  "remarque": "Recherches : 3 requêtes web et 1 page lue avec succès (noforeignland). Les pages Noonsite (docking, fees, general info) renvoient 403 et le site portbooker est injoignable ; les infos Noonsite ci-dessus viennent des extraits de recherche, pas de la lecture complète. Non renseignés faute de source fiable : profondeur, tirant_max, longueur_max, prix_montant/prix_devise/prix_detail (le seul chiffre trouvé, 20 à 50 EC$, est un pourboire de boat boy et non un tarif de nuit), statut et statut_detail, houle_de, calme, calme_note, affluence, affluence_periode, nuisances, eau, fonds_marins, surete_note hors vols, et les services non cités dans les sources. Un extrait portbooker (1 m, 30 m, 315 bouées) n'a pas été utilisé : il est incohérent pour une petite baie et sa page n'a pas pu être lue. Les services de la liste « services_manquants » sont traités comme des champs manquants, conformément à la consigne.",
-  "_tours": 10,
-  "_cout_usd": 0.046828230000000005
+  "remarque": "Plusieurs pages ont échoué à la lecture (Noonsite « docking », « fees » et page générale en 403 ; Portbooker en erreur de connexion ; bateaux.com en 404) : plusieurs propositions reposent donc sur des extraits de résultats de recherche, pas sur la page complète. Contradiction non résolue : une fiche Portbooker annonce 315 bouées, alors qu'un récit de 2013 en compte 3 ou 4 ; capacité, longueur max, prix par nuit, devise, affluence, qualité de l'eau et approche sont laissés vides faute de source fiable. Les valeurs de profondeur et de tirant sont à confirmer sur place ou par une carte récente.",
+  "_tours": 11,
+  "_cout_usd": 0.05616091
  }
 }

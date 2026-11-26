@@ -1,0 +1,570 @@
+{
+ "empreinte": "cafe3c88809fe350e5c802efa5f87d99307290c8",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Salt Whistle Bay",
+  "zone": "Saint-Vincent-et-les-Grenadines · Mayreau",
+  "position_wgs84": "12.6475, -61.3906",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "statut_detail": "Petit bassin derrière le cordon de sable, bouées 60 XCD/24 h selon le parc (Détail du statut (texte court))",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_eaux_noires": "Absent (Pompage des eaux noires)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_douches": "Sur place (Douches)"
+  },
+  "guide": [
+   "Salt Whistle Bay, nord-ouest",
+   "Type, fonds, prix et approche : Petit bassin derrière le cordon de sable, bouées 60 XCD/24 h selon le parc. Bancs de sable et herbiers ; pas d’ancrage improvisé entre les bouées ou près de la plage. Par vent fort, manque d’évitage et clapot possibles. Si la baie est pleine, examiner Saline Bay plutôt que s’entasser.",
+   "Services et balades : Annexe selon la plage, bars et barbecues, marche jusqu’au village et au belvédère. Petites épiceries dans les hauteurs ; aucun dépannage. Aucun carburant, aucune eau, pas de rejet des eaux noires ; douches et WC chez les restaurants de plage ; pain sur commande, langoustes grillées. Pas de douane : clearance préalable à Bequia, Canouan ou Union."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Environ 9 bouées du parc (Tobago Cays Marine Park) ; VHF 16",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/salt-whistle-bay/12943",
+    "justification": "Fiche Navily (extrait de recherche, page non lue) : 9 bouées ; une autre fiche dit « No mooring buoys ». À vérifier."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/salt-whistle-bay/12943",
+    "justification": "Une fiche cite 9 bouées ; la baie en croissant est étroite et la place y est limitée, d'après Yachtway."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "3–8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Fiche Yachtway : profondeur de 3 à 8 m dans la baie."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible dans les Grenadines ; le courant au mouillage de la baie est négligeable en général."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE; E",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Yachtway : bien protégée des alizés, la langue de sable couvre le croissant face aux vents d'est et nord-est."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Yachtway signale du ressac atlantique de l'autre côté de la langue de sable ; direction de houle non précisée."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique de la région du 1er juin au 30 novembre, valable pour toutes les Petites Antilles."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie ouverte sur plusieurs secteurs, sans trou à cyclone connu ; à quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Pas de douane sur place : le guide indique une clearance préalable à Bequia, Canouan ou Union."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Bequia, Canouan ou Union (Union Island)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Ports d'entrée voisins cités par le guide ; Union Island est le plus proche des Tobago Cays."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le mouillage est sur le croissant de sable ; le trajet annexe jusqu'à la plage est court."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Débarquement sur plage de sable, pieds dans l'eau possible, comme dans la plupart des baies des Grenadines."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "60",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.mailasail.com/bluenote/posts/2013/1/2/57-at-a-moor-on-saltwhistle-bay-on-mayreau",
+    "justification": "Blog de 2013 : 60 EC$ la bouée ; un guide 2023 cite 45 EC$ pour 24 h. Tarif à vérifier auprès du parc."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "EC$ (dollar des Caraïbes orientales) : code XCD, devise de Saint-Vincent-et-les-Grenadines."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouée du parc, 24 h ; forfait 3 jours 90 EC$ (2023)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://millerpublishing.net/publications/IO-NS-BGI/InsOuts/2023/SVG/92",
+    "justification": "Guide 2023 : forfait de 3 jours à 90 EC$ pour une bouée du parc ; le tarif 24 h cité y diffère (45 EC$)."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident grave trouvé ; vigilance habituelle, avec des plaintes sur les « boat boys » pour les bouées."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Bar de plage servant les bateaux depuis les années 1970 ; ambiance animée le jour, bar parfois bruyant."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "plein",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Baie étroite : il faut arriver tôt pour trouver une place, ce qui suggère qu'elle est souvent pleine."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison d'hiver, de décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Affluence de charters surtout pendant la saison sèche, de décembre à avril."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Plage de sable en croissant bordée de palmiers, décrite comme courbe et sablonneuse."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Croissant de sable, église sur la colline et belle vue depuis le village de Mayreau."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Snorkeling possible ; fonds de sable avec herbiers, sans récif signalé dans la fiche."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Approche dans le lagon peu profond des Tobago Cays ; de jour, le repérage des patates de corail est plus sûr."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide précise qu'il n'y a aucune eau disponible sur place."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide précise qu'il n'y a aucune eau disponible sur place."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide précise qu'il n'y a aucun carburant sur place."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide précise qu'il n'y a aucun carburant sur place."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide signale qu'aucun dépannage n'est disponible."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/salt-whistle-bay-tobago-cays-approaches/",
+    "justification": "Pas d'aéroport à Mayreau, d'après Yachtway ; l'aéroport le plus proche est à Union Island."
+   }
+  ],
+  "remarque": "Sources contradictoires sur les bouées : la fiche Yachtway dit « No mooring buoys », une fiche Navily (non lue, 403) et des avis parlent de 9 bouées du parc ; le dossier et le guide indiquent des bouées à 60 XCD/24 h. Tarif : 60 EC$ (blog 2013) contre 45 EC$ (guide 2023) ; à vérifier auprès du Tobago Cays Marine Park. Non lues : Navily (403) et Noonsite (401). Les champs tirant, longueur, eau, sûreté (précision), nuisances, services de ravitaillement et de réparation n'ont pas été renseignés faute de source fiable. Plusieurs valeurs (abri, houle, approche, saison d'affluence) reposent sur des fiches courtes ou sur des connaissances générales.",
+  "_tours": 8,
+  "_cout_usd": 0.046714410000000005
+ }
+}

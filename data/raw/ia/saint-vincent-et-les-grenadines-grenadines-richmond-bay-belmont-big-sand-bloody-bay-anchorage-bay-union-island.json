@@ -1,6 +1,6 @@
 {
- "empreinte": "9cdb6639b0821e5b9905d5353fdd064f5d7276f6",
- "date": "2026-11-24",
+ "empreinte": "08babf81da210fbadaa588aa1e66d3d6ead19fe7",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,12 @@
    "plage": "Petite plage (Plage)",
    "activites": "randonnée ; glisse (Activités)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Clifton Harbour, Union Island : bureau des douanes (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island",
@@ -61,7 +66,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -157,21 +162,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -179,15 +169,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -316,18 +297,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -377,96 +346,114 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique)",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://fodors.fodors.com/world/caribbean/st-vincent-and-the-grenadines/things-to-do/sights/reviews/big-sands-beach-450264",
-    "justification": "Big Sands, sur Richmond Bay, est décrit comme une crique de sable blanc abritée par le récif, avec vue sur Mayreau et les Tobago Cays."
+    "source": "connaissance",
+    "justification": "Saison cyclonique habituelle des Antilles du Sud, de juin à novembre ; non vérifiée pour cette baie précise."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible aux Petites Antilles ; aucun courant notable signalé dans les sources consultées."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone connu sur cette plage ouverte ; à quitter en cas d’alerte, à confirmer localement."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune restriction ni bouée obligatoire trouvée pour cette baie ; hors du parc marin des Tobago Cays."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Aucune restriction ni bouée obligatoire trouvée ; pas de bouée visiteur signalée",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Déduit de l’absence de restriction dans les sources et du dossier ; à vérifier auprès des plaisanciers locaux."
    },
    {
     "champ": "fond",
     "valeur": "sable",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.kitesurfgrenadines.com/?p=4024",
-    "justification": "La plage de Richmond Bay est une plage de sable blanc ; le fond exact au mouillage n'est pas confirmé par les sources."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.kitesurfgrenadines.com/?p=4024",
-    "justification": "Plage de sable blanc à eau calme, adaptée à la baignade ; débarquement sur la plage plausible depuis l'annexe."
+    "url": "https://mailasail.com/anastasia/posts/2014/8/11/417-chatham-bay-union-island",
+    "justification": "Blog de 2014 décrit une plage de sable blanc à Richmond Bay ; le fond sous-marin n’est pas décrit."
    },
    {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Petite baie à plage, sans bouée ni mouillage organisé connu ; quelques bateaux au plus à l'ancre."
+    "justification": "Petite baie de plage sans bouée visiteur signalée ; capacité d’accueil limitée à quelques bateaux."
    },
    {
-    "champ": "bouees",
-    "valeur": "Aucune bouée visiteur confirmée ; mouillage à l'ancre sur fond de sable",
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucune source trouvée ne mentionne de bouée visiteur à Richmond Bay ; le dossier indique aussi qu'il n'y en a pas."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.anchor.yt/article/the-best-anchorages-in-the-grenadines",
-    "justification": "Les formalités d'entrée et de sortie se font au bureau des douanes de Clifton, pas sur place à Richmond Bay."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Clifton Harbour, Union Island : bureau des douanes",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.anchor.yt/article/the-best-anchorages-in-the-grenadines",
-    "justification": "Le bureau des douanes des Grenadines se trouve à Clifton Harbour, à environ un demi-mille au sud de Richmond Bay."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://theculturetrip.com/caribbean/st-vincent/articles/the-best-beaches-in-saint-vincent-and-the-grenadines",
-    "justification": "Sparrow's Beach Club, sur la baie, est cité comme arrêt fréquent de l'après-midi ; un service de bar est probable mais non vérifié."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le dossier indique qu'aucun poste carburant n'est confirmé dans ces baies ; aucune source ne le signale à Richmond Bay."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le dossier indique qu'aucun poste carburant n'est confirmé dans ces baies ; aucune source ne le signale à Richmond Bay."
+    "justification": "Débarquement à pied dans l’eau sur petite plage : trajet d’annexe probablement court."
    },
    {
     "champ": "svc_eau_quai",
     "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le dossier indique qu'aucun poste d'eau n'est confirmé dans ces baies ; pas de quai d'avitaillement connu à Richmond Bay."
+    "justification": "Aucun poste d’eau confirmé dans ces baies d’après le dossier du guide."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun carburant confirmé dans ces baies d’après le dossier du guide."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun carburant confirmé dans ces baies d’après le dossier du guide."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun chantier confirmé dans ces baies d’après le dossier du guide."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun chantier confirmé dans ces baies d’après le dossier du guide."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun chantier confirmé dans ces baies d’après le dossier du guide."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun chantier confirmé dans ces baies d’après le dossier du guide."
    }
   ],
-  "remarque": "Richmond Bay (Union Island) est très peu documentée : les recherches renvoient surtout à une Richmond Bay de Nouvelle-Zélande et à Clifton Harbour. Noonsite et Fodor's ont répondu 403 à la lecture ; seule la page anchor.yt a été lue, et elle ne parle que de Clifton. Rien trouvé sur les fonds, les profondeurs, les tirants, l'abri cyclonique, le statut réglementaire ni la sûreté de cette baie : ces champs restent vides. Les valeurs « faible » sont des déductions à vérifier avant publication. Limite de l'outil : 6 recherches et 1 page lue sur 4 autorisées.",
-  "_tours": 11,
-  "_cout_usd": 0.06733083000000001
+  "remarque": "Recherches peu concluantes : aucune page ne décrit Richmond Bay en détail (profondeur, fond, bouées, prix). Les pages Noonsite et Marinas.com ont renvoyé 403 et le site anchor.yt ne parle pas de Richmond Bay. La plupart des champs restent vides faute de source ; les valeurs « faible » reposent surtout sur le dossier du guide et sur des connaissances générales, à vérifier sur le terrain.",
+  "_tours": 9,
+  "_cout_usd": 0.04226459
  }
 }

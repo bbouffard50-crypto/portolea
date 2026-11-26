@@ -1,0 +1,458 @@
+{
+ "empreinte": "89528bc09b69aeaa9ba318d1872d9e7ab5cdb066",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Puerto Real (Cabo Rojo)",
+  "zone": "Porto Rico · Porto Rico",
+  "position_wgs84": "18.0697, -67.1910",
+  "connu": {
+   "amarrage": "ancre? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "herbier (Nature du fond)",
+   "activites": "glisse (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)"
+  },
+  "guide": [
+   "Sud-ouest/ouest : Guánica, La Parguera, Boquerón, Puerto Real, Mayagüez et Rincón",
+   "Amarrage, fond et prix : Marinas, rade ou ancre selon site ; Guánica et La Parguera : récifs, herbiers et faibles fonds ; Rincón peut être inconfortable par houle. Mayagüez commercial : poste et formalités sur instruction.",
+   "Services et visite : Puerto Real : eau et gazole rapportés, prix ancien non repris ; appeler quai de Puerto Real avant approche. Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/92t7yv_Puerto_Real_Harbor_Cabo_Rojo_Puerto_Rico",
+    "justification": "Baie décrite comme large par des croisiéristes ; marina de 93 à 97 places selon deux listings (chiffres divergents)."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "1.5–3",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/92t7yv_Puerto_Real_Harbor_Cabo_Rojo_Puerto_Rico",
+    "justification": "Entrée à 5–6 ft (≈1,5–1,8 m) selon Marinas.com ; mouillage SW du quai vers 3 m sur vase, d'après un avis de croisiériste."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "1.5",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/92t7yv_Puerto_Real_Harbor_Cabo_Rojo_Puerto_Rico",
+    "justification": "Entrée annoncée à 5–6 ft (≈1,5–1,8 m) ; un croisiériste signale un haut-fond à 8,5 ft hors dragage, à vérifier."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage très faible en mer des Caraïbes ; courants négligeables au mouillage à Puerto Real."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/92t7yv_Puerto_Real_Harbor_Cabo_Rojo_Puerto_Rico",
+    "justification": "Baie décrite comme bien abritée ; côte ouest protégée des alizés d'est, nord-est et sud-est par l'île (déduction)."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N; NO",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Houle d'Atlantique du nord et nord-ouest sur la côte ouest de Porto Rico ; déduction, sans source directe sur ce mouillage."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, pic août–octobre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique officielle du 1er juin au 30 novembre, pic en août–octobre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone reconnu dans les sources consultées ; mouillage ouvert, à quitter en cas d'alerte (déduction)."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-locations/pr-us-vi",
+    "justification": "Quai municipal de Puerto Real devant la douane listé par CBP comme site désigné pour bateaux privés (rattaché à Fajardo)."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fajardo (site Puerto Real) ; Mayagüez selon un guide ancien",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-locations/pr-us-vi",
+    "justification": "CBP rattache le quai de Puerto Real à Fajardo ; un guide ancien cite Mayagüez et dit que Puerto Real n'est pas un port d'entrée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/92t7yv_Puerto_Real_Harbor_Cabo_Rojo_Puerto_Rico",
+    "justification": "Un croisiériste décrit une baie très bien abritée ; aucun avis trouvé sur le bruit nocturne."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/92t7yv_Puerto_Real_Harbor_Cabo_Rojo_Puerto_Rico",
+    "justification": "Un croisiériste juge la baie très agréable ; avis isolé, pas de description détaillée du paysage."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes (français et anglais). Pages lues : 1 tentative réussie seulement côté PDF NOAA illisible ; Noonsite et Marinas.com ont renvoyé 403, donc la plupart des valeurs s'appuient sur les résumés de recherche et non sur les pages elles-mêmes (à vérifier). Non proposé faute de source fiable : bouees (aucune bouée de mouillage trouvée, seules des balises de chenal), prix_* (le guide dit que l'ancien prix n'est pas repris), statut (réglementation non trouvée), services (eau et gazole : le guide les mentionne mais sans source web lue), longueur_max, trajet_annexe, surete, affluence, eau, plage, fonds_marins. Points de conflit : nombre de places de la marina (93 ou 97), entrée du chenal (balises pouvant mener à un haut-fond), statut douanier (Noonsite ancien contre CBP).",
+  "_tours": 11,
+  "_cout_usd": 0.06578057
+ }
+}

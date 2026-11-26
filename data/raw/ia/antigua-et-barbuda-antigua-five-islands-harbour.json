@@ -1,0 +1,479 @@
+{
+ "empreinte": "4d6b43ed993b2040dbc71533c60739076a173e49",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Five Islands Harbour",
+  "zone": "Antigua-et-Barbuda · Antigua",
+  "position_wgs84": "17.0955, -61.8925",
+  "connu": {
+   "amarrage": "Bouée ; Quai (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "houle_de": "NO ; O (Houle venant de)",
+   "fond": "sable ; vase ; corail (Nature du fond)",
+   "profondeur": "3–6 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "plongée ; culture et patrimoine (Activités)",
+   "tenue_experience": "bonne",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_voilerie": "Sur place (Voilerie)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_distributeur": "Sur place (Distributeur)"
+  },
+  "guide": [
+   "Antigua : Jolly Harbour, Five Islands, Deep Bay et Hermitage Bay",
+   "Amarrage, fond et prix : Jolly Harbour Marina : environ 150 places, quai et bouées de court séjour, devis. VHF 16 ou 68 avant le chenal dragué, +1 268 462 6042, 8 h–17 h tous les jours. Port d’entrée : immigration et douane sur le quai. Anses extérieures : sable ou fonds mixtes, éviter corail et passe ; Deep Bay sensible à la houle d’ouest. Deep Bay : contourner la pointe nord et l’épave centrale de l’*Andes* ; fonds 3–6 m sable et vase, bonne tenue ; excellent abri des alizés d’est/nord-est, ressac par houle de nord-ouest en hiver ; Fort Barrington en surplomb.",
+   "Approvisionnement, chantier, déplacements et visite : Électricité 110 V / 220 V, 60 Hz. Douches et WC pour plaisanciers de la marina, pompage des eaux noires à quai sur demande. Quai carburant à l’entrée, propane. Jolly Harbour Boatyard : portique jusqu’à 75 t, stockage cyclonique, largeur catamaran jusqu’à 34 pi selon installation ; Budget Marine, voilerie, mécanique. Supermarché Epicurean dans le complexe, pharmacie, banques, restaurants, bars, laverie, golf ; voiture et plages. Deep Bay : annexe sur la plage, quelques bars de plage en saison ; courses, carburant et formalités à Jolly Harbour et St John’s."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Five_Island_Harbour",
+    "justification": "Wikipédia décrit Five Island Harbour comme une grande baie de la côte ouest d'Antigua, à environ 5 km au sud-ouest de St John's."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible aux Antilles ; les courants locaux sont en général négligeables dans cette baie, sans source vérifiée."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE ; E ; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte ouest d'Antigua, sous le vent de l'île par rapport aux alizés d'est et nord-est ; déduction plausible, non vérifiée."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique : 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone signalé dans la baie ; la marina voisine de Jolly Harbour est seule citée comme abri possible."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/maiden-island-five-islands-harbour/43484",
+    "justification": "Fiche Navily du mouillage de Maiden Island (Five Islands Harbour) qui indique le mouillage autorisé ; page non lue directement."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Mouillage signalé autorisé à Maiden Island (Navily) ; règles locales non vérifiées",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/maiden-island-five-islands-harbour/43484",
+    "justification": "Fiche Navily : mouillage autorisé à Maiden Island ; les règles de la capitainerie locale n'ont pas pu être vérifiées."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Les formalités d'entrée se font à Jolly Harbour (immigration et douane au quai), pas à Five Islands."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Jolly Harbour : immigration et douane au quai, VHF 16 ou 68",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Port d'entrée de Jolly Harbour, d'après le guide fourni : immigration et douane sur le quai de la marina."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/watergaw/posts/2012/3/21/60-sat-to-tues-17-20-3-12-five-island-bay-antigua-17-0-5-2n-61-53-7w",
+    "justification": "Récit de 2012 : plage de sable accessible à pied depuis le mouillage, atteinte à la nage par l'équipage."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/watergaw/posts/2012/3/21/60-sat-to-tues-17-20-3-12-five-island-bay-antigua-17-0-5-2n-61-53-7w",
+    "justification": "Récit de 2012 : baie d'anses abritées, peu fréquentée à l'arrivée, sans animation signalée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.mailasail.com/watergaw/posts/2012/3/21/60-sat-to-tues-17-20-3-12-five-island-bay-antigua-17-0-5-2n-61-53-7w",
+    "justification": "Un seul récit (2012) : presque vide à l'arrivée, quatre ou cinq bateaux seulement le soir ; données anciennes."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vigilance habituelle pour les annexes et les effets à bord, comme dans la plupart des mouillages des Antilles ; aucun incident vérifié."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "Sur place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Électricité 110 V / 220 V, 60 Hz à la marina de Jolly Harbour, d'après le guide fourni."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "Sur place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Propane disponible à Jolly Harbour, d'après le guide fourni."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Quai carburant à l'entrée de la marina de Jolly Harbour, d'après le guide fourni ; Five Islands même non vérifié."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Budget Marine signalé à Jolly Harbour dans le guide fourni (matériel nautique)."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Chantier Jolly Harbour Boatyard avec stockage cyclonique, d'après le guide fourni ; carénage présumé."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Jolly Harbour Boatyard : portique jusqu'à 75 t, d'après le guide fourni (type de levage non précisé)."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "L'aéroport international V.C. Bird se trouve à plus de 3 km, à l'est de St John's."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le ferry vers Barbuda part de St John's, à plus de 3 km ; non vérifié sur une page web."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web et 4 pages tentées ; CruisersWiki, Noonsite et Navily ont renvoyé HTTP 403 ; seules Wikipédia (EN) et le blog mailasail (2012) ont été lues, la fiche Navily via le résumé de recherche. Le dossier mêle sans doute Jolly Harbour (services, formalités, marina) et Five Islands (mouillage) : les services et formalités ont été attribués à Five Islands seulement lorsque le guide les décrit à Jolly Harbour, ce qui reste à vérifier. Non proposés faute de sources : bouées (nombre, gestionnaire), tirant et longueur max, vent irrégulier, trajet annexe, prix, eau, nuisances, paysage, et la plupart des services listés en « manquants ». Les champs de sûreté, d'affluence et de calme reposent sur un seul récit de 2012.",
+  "_tours": 10,
+  "_cout_usd": 0.047274109999999994
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "072a8d6a77f87ee092141bdb8e9251c7dbbefaac",
- "date": "2026-11-24",
+ "empreinte": "41aa0b31d6bfe38d81b96601228b56fc5b17636d",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -9,20 +9,13 @@
   "nom": "Baie de Saint-Pée",
   "zone": "Martinique · Côte Atlantique",
   "position_wgs84": "14.6605, -60.8929",
-  "connu": {},
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "relu": "oui"
+  },
   "guide": [],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -61,7 +54,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -74,15 +67,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -417,32 +401,120 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
+    "champ": "bouees",
+    "valeur": "Quelques bateaux sur coffres ; nombre et gestionnaire non précisés",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.sea-seek.com/en/Baie-de-Saintpee",
-    "justification": "Fiche Sea-Seek « Baie de Saintpée » : pictogramme de mouillage et avis « Jolie mouillage » ; aucune bouée signalée."
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier (forum OCC) signale quelques bateaux sur coffres dans la baie ; ni chiffre ni gestionnaire donnés."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "affluence",
+    "valeur": "quelques",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marée de faible amplitude aux Antilles françaises ; pas de courant de marée signalé pour cette baie."
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier ne décrit que quelques bateaux, certains sur coffres, sans mention de foule."
    },
    {
-    "champ": "houle_de",
-    "valeur": "E; NE",
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier qualifie le mouillage de paisible (« peaceful »), avec une tenue d'ancrage jugée bonne."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Paisible selon un plaisancier ; aucune nuisance sonore signalée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Seul avis trouvé : mouillage paisible, sans bruit ni animation signalés. Source unique, ancienne."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.observatoire-eau-martinique.fr/app/uploads/1/2025/09/livret_martinique_w2.pdf",
-    "justification": "Côte est exposée aux alizés et à la houle selon l'observatoire ; direction E/NE déduite, non précisée pour cette baie."
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx",
+    "justification": "Un plaisancier indique qu'il n'y a aucune installation dans la baie ; les installations sont seulement au Robert."
    }
   ],
-  "remarque": "Peu de sources fiables pour cette baie : une seule fiche Sea-Seek (« Jolie mouillage », 2020, sans coordonnées ni description) et aucun arrêté trouvé. Position sur la côte atlantique est, près de Le François (Pointe Hyacinthe à 0,4 nm, Baie du François à 2,4 nm selon Sea-Seek). Le livret de l'observatoire n'a été lu que via un extrait de recherche. Non renseignés faute de source : profondeur, fond, tirant, capacité, abris, statut réglementaire, prix, services, sûreté, ambiance et approche. Une vérification sur carte SHOM et auprès de la capitainerie du François est recommandée.",
-  "_tours": 8,
-  "_cout_usd": 0.07805245
+  "remarque": "Peu de matière pour la baie de Saint-Pée. Les recherches ramènent surtout Saint-Pierre (Martinique ouest) et la Baie des Anglais ; leurs données (fond vaseux, mangroves, abri, mouillage organisé) ne sont pas attribuées ici. Une seule source spécifique : un forum OCC qui parle de « Santpée » (14°39.67'N, 60°53.59'W, proche des coordonnées du dossier), disant qu'il y a une meilleure tenue, une ambiance paisible, quelques bateaux sur coffres et aucune installation hors du Robert. La fiche Sea-Seek « Baie de Saintpée » ne donne que « jolie mouillage » (2020). Les marinas du Robert (≈3,4 km d'après les coordonnées Ti'Ponton) ne sont pas à considérer comme « proximité » sans vérification. Restent vides faute de source : profondeur, fond, tirant, longueur, abri vent et houle, sûreté, statut réglementaire, prix, activités, plage, fonds marins, paysage, approche, roulis, clearance. À vérifier avec la carte SHOM et l'arrêté de mouillage de la commune du Robert.",
+  "_tours": 10,
+  "_cout_usd": 0.07053591
  }
 }

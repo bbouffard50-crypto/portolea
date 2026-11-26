@@ -1,6 +1,6 @@
 {
- "empreinte": "9370bd0d527ea2632ef16c668a9c20f7d6800520",
- "date": "2026-11-24",
+ "empreinte": "80677f851631e028f4e2bd37cd88163b07c0282c",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -11,7 +11,7 @@
   "position_wgs84": "16.1320, -61.7700",
   "connu": {
    "longueur_max": "15 (Longueur maximale (m))",
-   "activites": "plongée ; culture et patrimoine ; randonnée (Activités)",
+   "activites": "plongée ; randonnée ; culture et patrimoine (Activités)",
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
    "svc_restaurant": "Sur place (Restaurant)",
@@ -19,7 +19,13 @@
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "amarrage": "Bouée (Type de mouillage)",
+   "bouees": "ZMEL 71 postes (Malendure et Le Bourg), 63 posés en juillet 2026  ;  zone gérée par la commune (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "statut_detail": "ZMEL approuvée par arrêté inter-préfectoral du 17/06/2025  ;  postes gérés par la commune (Détail du statut (texte court))",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse du Bourg de Bouillante / Source chaude du Curé",
@@ -27,23 +33,6 @@
    "Eau, carburant, technique et vie à terre : Commerces du bourg, restauration et sources chaudes selon accès ; prix et services nautiques à demander à la commune."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -76,7 +65,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -147,23 +136,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -395,64 +367,175 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "bouee",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://info.fr/bouillante-63-mouillages-eco-concus-coquilles-lambis-deployes-guadeloupe-2026-07/",
-    "justification": "Mouillages éco-récifs : 63 bouées posées en juillet 2026 dans la ZMEL de Bouillante, sur 71 prévus."
-   },
-   {
-    "champ": "bouees",
-    "valeur": "ZMEL 71 postes (Malendure et Le Bourg), 63 posés en juillet 2026 ; zone gérée par la commune",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://info.fr/bouillante-63-mouillages-eco-concus-coquilles-lambis-deployes-guadeloupe-2026-07/",
-    "justification": "Article de juillet 2026 : 63 postes en place sur 71 ; gestion communale d'après le projet de règlement de la zone."
-   },
-   {
-    "champ": "statut",
-    "valeur": "bouees",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.dm.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/projet_reglement_de_police_zmel_bouillante.pdf",
-    "justification": "Projet d'arrêté de police de la ZMEL : règles d'utilisation des installations de mouillage ; version finale non vérifiée."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "ZMEL approuvée par arrêté inter-préfectoral du 17/06/2025 ; postes gérés par la commune",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://info.fr/bouillante-63-mouillages-eco-concus-coquilles-lambis-deployes-guadeloupe-2026-07/",
-    "justification": "Arrêté inter-préfectoral du 17 juin 2025 validant la zone, selon la Direction de la Mer, relayé par la presse."
-   },
-   {
     "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "faible",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://info.fr/bouillante-63-mouillages-eco-concus-coquilles-lambis-deployes-guadeloupe-2026-07/",
-    "justification": "Déduction : la zone compte 71 postes sur plusieurs secteurs, soit plus qu'une dizaine de bateaux."
+    "url": "https://info.fr/bouillante-installe-63-mouillages-ecologiques-coquilles-lambis/",
+    "justification": "ZMEL de 71 postes à Malendure et au Bourg, 63 posés en juillet 2026 ; une vingtaine de postes annoncés au Bourg."
    },
    {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
+    "champ": "fond",
+    "valeur": "sable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond sableux relevé au large du bourg (épave à 30 m) ; le fond exact sous les bouées n'est pas vérifié."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marées de faible amplitude aux Antilles ; courants locaux peu marqués dans la baie."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE;E;SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sous le vent de la Basse-Terre : l'alizé d'est est en partie masqué ; déduction non vérifiée."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "SO",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Une description de mouillage signale une ouverture au sud-ouest pouvant apporter de la houle."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, grains et fortes houles possibles",
     "confiance": "haute",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas d'aéroport à Bouillante ; le plus proche est Pointe-à-Pitre, à plus d'une heure de route."
+    "justification": "Saison cyclonique habituelle aux Antilles françaises, de juin à novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu trouvé pour l'anse ; à quitter en cas d'alerte par défaut."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Vigilance habituelle sur les annexes en zone touristique ; aucun incident grave connu."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bourg animé par les sorties de plongée et le trafic touristique en journée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Malendure, voisin, est décrit comme un mouillage prisé ; le Bourg est fréquenté en saison."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison de décembre à avril, week-ends et jours fériés",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pic de fréquentation habituel des Antilles entre décembre et avril."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Une description du mouillage le dit rouleur en houle ; pas de précision sur les directions."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Accès décrit comme simple, mais présence de récifs près de la pointe ; mieux vaut arriver de jour."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau claire attendue près de la réserve Cousteau voisine ; non mesurée au bourg."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison, comme sur la côte ouest."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réserve Cousteau à environ 1 km, site de plongée réputé ; fonds très beaux près du bourg."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bourg au pied des pitons et des reliefs de la Basse-Terre ; cadre jugé très beau."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Commerces du bourg (supermarché sur place) : eau en bouteilles ou bidons disponible."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'hôpital au bourg ; les urgences sont à Basse-Terre, à plusieurs dizaines de km."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Médecins libéraux probables dans le bourg voisin ; non vérifié sur une source."
    }
   ],
-  "remarque": "Pages PDF de la DM Guadeloupe (projet de règlement, addendum HLP, arrêté ZMEL) renvoyées en 403 : leur contenu n'a pas pu être lu, seuls les extraits de recherche ont servi. Le Navily « Anse du Bourg » (fiche 19750) concerne Terre-de-Haut (Les Saintes), pas Bouillante : rejeté. Les 71 postes couvrent Malendure et Le Bourg ; le « second secteur » de 20 postes du guide n'est pas contredit. Champs non renseignés faute de source : profondeur, tirant, fond, abris, houle, prix, sûreté, services de santé, marché, etc. Aucun prix ni durée de stationnement trouvé ; la commune reste la référence pour les tarifs.",
-  "_tours": 10,
-  "_cout_usd": 0.05694238000000001
+  "remarque": "Recherches : 4 (français et anglais) ; 1 page lue avec succès (info.fr). Navily, l'addendum HLP et le projet de convention ZMEL renvoient 403 ; le PDF sea-seek est trop lourd. Non trouvé, donc laissé vide : profondeur, tirant d'eau max, prix et devise, trajet annexe, débarquement, clearance, sûreté précisée, plage, et la plupart des services nautiques. Le « Bourg » des recherches en anglais est souvent Bourg des Saintes, homonyme écarté. La fiche Navily « Anse du Bourg » (31 bouées, coordonnées douteuses) n'a pas été utilisée. Les valeurs de fond, houle, abri, ambiance et roulis sont des déductions faibles à vérifier sur le terrain ou sur la carte SHOM.",
+  "_tours": 11,
+  "_cout_usd": 0.0587664
  }
 }

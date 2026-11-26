@@ -1,6 +1,6 @@
 {
- "empreinte": "fe0a5d112b5c3336dc33797dc3b304e382713879",
- "date": "2026-11-24",
+ "empreinte": "ee4c39d5db79f2b955d2a78e8095499d2aab27c4",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,7 +12,10 @@
   "connu": {
    "amarrage": "bouee? (Type de mouillage)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "activites": "randonnée (Activités)"
+   "activites": "randonnée (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Arrêté de protection de biotope sur tout l'îlet depuis 2002  ;  site inscrit depuis le 28/07/2007 (Détail du statut (texte court))",
+   "relu": "oui"
   },
   "guide": [
    "Îlet La Grotte / fond blanc Trapèze",
@@ -58,7 +61,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -135,23 +138,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -387,40 +373,88 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://crabitoo.azmartinique.com/en/where-to-go/islets/ilet-la-grotte",
-    "justification": "Tout l'îlet est sous arrêté de protection de biotope depuis 2002 ; les restrictions précises de mouillage n'ont pas été trouvées."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Arrêté de protection de biotope sur tout l'îlet depuis 2002 ; site inscrit depuis le 28/07/2007",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://crabitoo.azmartinique.com/en/where-to-go/islets/ilet-la-grotte",
-    "justification": "Dates tirées de la page Crabitoo ; les règles de mouillage et de débarquement restent à confirmer auprès des autorités."
-   },
-   {
     "champ": "fond",
     "valeur": "sable",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le « fond blanc » décrit par le guide correspond en général à un fond de sable clair ; non vérifié sur carte."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée de faible amplitude aux Antilles françaises ; courants en mouillage généralement négligeables."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E;NE",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Le guide signale un fond blanc peu profond ; le sable clair est la déduction la plus plausible, non vérifiée sur une source."
+    "justification": "Côte Atlantique de la Martinique exposée aux houles d'alizé de secteur est à nord-est ; non vérifié pour cette baie."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "prix_montant",
+    "valeur": "0",
     "confiance": "faible",
     "source": "web",
-    "url": "https://serenitrip.fr/?p=24523",
-    "justification": "Îlet volcanique à falaises abruptes et formations géologiques, selon les pages consultées ; appréciation subjective."
+    "url": "https://crabitoo.azmartinique.com/en/where-to-go/islets/ilet-la-grotte",
+    "justification": "Le site indique que l'îlet peut être visité ; aucun droit de mouillage ni tarif trouvé dans les pages lues."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petit îlet à fond peu profond et plan d'eau réduit ; quelques bateaux seulement sont plausibles."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Îlet sans quai ni infrastructure, cohérent avec « aucun service d'escale » indiqué dans le guide."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Îlet sans installation de chantier ni de manutention, cohérent avec « aucun service d'escale » du guide."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Îlet sans installation de chantier ni de manutention, cohérent avec « aucun service d'escale » du guide."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Îlet sans cale ni accès de halage, cohérent avec « aucun service d'escale » du guide."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Îlet sans aire de carénage, cohérent avec « aucun service d'escale » du guide."
    }
   ],
-  "remarque": "Peu de matière exploitable : les pages consultées parlent de l'îlet mais pas du mouillage. Pas trouvé : bouée opérationnelle (le projet Alliance Bleue n'est attesté par aucune page), profondeur, tirant d'eau, port d'entrée, sûreté, abri cyclonique, plage, services. Deux documents officiels n'ont pas pu être lus (brochure du ministère de l'Écologie : 403 ; arrêté d'accès temporaire de 2020 : 404). À vérifier auprès de la préfecture (recueil des actes), du Parc naturel marin de Martinique et de la capitainerie du Robert avant de publier le statut.",
+  "remarque": "Recherches : 3 requêtes (français et anglais), 2 pages lues avec succès sur 4 tentées. Les pages de la DEAL (brochure, 403) et du communiqué préfectoral de 2020 (404) sont inaccessibles, donc non lues. Les pages lues (Crabitoo, Martinique-Tour) ne donnent ni profondeur, ni nature du fond, ni règles de mouillage, ni état des bouées : profondeur, abris, houle précise, sûreté, eau, plage, fonds et services de proximité restent absents faute de source. Les valeurs « connaissance » sont des déductions à vérifier (carte SHOM, guide de croisière récent, skippers locaux). Aucune bouée n'est vérifiée en service, comme indiqué dans le guide ; je n'ai rien ajouté sur ce champ.",
   "_tours": 9,
-  "_cout_usd": 0.04373474000000001
+  "_cout_usd": 0.043469179999999996
  }
 }

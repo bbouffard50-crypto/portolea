@@ -1,0 +1,69 @@
+{
+ "empreinte": "8811093c82ac531deec42e9329b5fa1ed49e1cd5",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Russell Island",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Eleuthera",
+  "escales": [
+   "Russell Island (point d’intérêt)"
+  ],
+  "guide": [
+   "St George’s Cay : Spanish Wells / Russell Island — Mouillage et prix : Quai visiteur ou mouillage dans les secteurs attribués, tenir compte du fort courant dans certains passages. Point d’entrée publié à Spanish Wells.",
+   "St George’s Cay : Spanish Wells / Russell Island — Services et visite : Demander pompe, eau et poste au yacht haven, commerces et restauration. Golf-cart, ferry ou excursion vers Eleuthera ; pas de portique quillard confirmé dans cette fiche."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Russell Island",
+  "description": [
+   "Russell Island est une île des Bahamas, rattachée au district d'Eleuthera et voisine de la pointe nord de cette grande île. Un pont la relie à Spanish Wells, village bâti sur le cay de St. George's. Le lieu reste calme et tourné vers la mer, et la pêche, longtemps première activité, a façonné la vie locale. Il intéresse surtout ceux qui veulent voir de près une communauté de pêcheurs.",
+   "Pour un voilier, l'escale se fait à Spanish Wells, qui est un port d'entrée publié. On peut accoster au quai réservé aux visiteurs ou mouiller dans une zone attribuée. Certains passages ont un courant fort, à franchir de préférence à l'étale. À terre, le yacht haven fournit pompe, eau et poste, et l'on trouve commerces et restaurants. Tarifs et profondeurs sont annoncés, sans garantie."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Spanish Wells est un port d'entrée publié. Le capitaine se présente aux douanes ; lui seul débarque avant dédouanement. La déclaration en ligne est possible avant l'arrivée. Un permis de 30 jours est annoncé de 150 $ à 600 $ selon la longueur. Horaires à confirmer."
+   ],
+   [
+    "Mouillage et quai",
+    "Deux options selon la fiche : un quai réservé aux visiteurs, ou un mouillage dans une zone attribuée. Certains passages ont un courant fort ; mieux vaut les franchir à l'étale. Profondeurs et tarifs sont annoncés, sans garantie."
+   ],
+   [
+    "Services et déplacements",
+    "Le yacht haven peut fournir pompe, eau et poste. Commerces et restaurants sont sur place. Pour rejoindre Eleuthera : golf-cart, ferry ou excursion. Un portique pour quillard n'est pas confirmé."
+   ]
+  ],
+  "histoire": [
+   [
+    "1647",
+    "Des colons venus de Bermudes font naufrage sur un récif près d'Eleuthera ; ils s'installent plus tard à Spanish Wells."
+   ],
+   [
+    "1853",
+    "Le district de Spanish Wells est établi."
+   ],
+   [
+    "Années 1980",
+    "La pêche à la langouste (crawfish) se développe et prend une place majeure."
+   ],
+   [
+    "1992",
+    "L'ouragan Andrew cause d'importants dégâts au village."
+   ],
+   [
+    "1999",
+    "L'ouragan Floyd frappe aussi le village et provoque d'importants dégâts."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Spanish_Wells",
+   "https://www.bahamascustoms.gov.bs/VISITOR-INFO/MARINE-VESSEL-%20DECLARATIONS-CRUISING-PERMITS/"
+  ],
+  "remarque": "Russell Island n'a pas d'escale propre dans le dossier : mouillage et entrée sont ceux de Spanish Wells. Le statut de port d'entrée vient du dossier et d'extraits de recherche (liste de 2018, non relue en entier). La page officielle des Douanes lue traite des plaisanciers en général et ne cite ni Spanish Wells ni Eleuthera : la procédure reste à confirmer auprès de la marina avant l'arrivée. Les frais de permis sont ceux annoncés sur cette page. La page Noonsite n'a pas pu être lue (erreur 401). Pas de fête ni de régate datée et fiable : evenements est vide. La longueur de l'île et du pont est donnée différemment selon les sources, donc non reprise.",
+  "_tours": 8,
+  "_cout_usd": 0.059832340000000005
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "empreinte": "1f9d5052ab0625833e0b92a03bd841b945606635",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Hoffman’s Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Berry Islands",
+  "escales": [
+   "Hoffman’s Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Chub Cay / Frazer’s Hog Cay — Mouillage et prix : Quai à Chub Cay, port d’entrée ; approches à marée et fonds sable/herbiers selon le côté. Frazer’s Hog : halte sur ancre sous réserve des conditions et d’un sable net, pas de prix privé vérifié.",
+   "Chub Cay / Frazer’s Hog Cay — Services et visite : Demander le stock d’eau, d’essence et de gazole au club, commerces limités. Aux cayes isolées telles que Hoffman’s Cay et Little Harbour Cay, ne compter ni sur pompe ni sur transport ; excursions de jour plutôt qu’un abri par front."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Hoffman's Cay",
+  "description": [
+   "Hoffman's Cay est une petite île du sud des Berry Islands, dans l'archipel des Bahamas, à environ 11 km de Great Harbour Cay et de son aéroport. Son attrait principal est un trou bleu d'environ 180 mètres de large, bordé d'une falaise haute d'une demi-douzaine de mètres. On y accède par une plage en fer à cheval, derrière une rangée de pins d'Australie. C'est le trou bleu le plus fréquenté de l'archipel. Hors de ce site, l'île est peu aménagée, et on y vient surtout pour une excursion de journée.",
+   "Pour un voilier, Hoffman's Cay est d'abord une halte d'approche et de visite. Des mouillages sont signalés au nord et à l'ouest de l'île, près du trou bleu, sur des fonds annoncés d'environ 2 à 4 mètres. Les approches sont peu profondes et dépendent de la marée. L'abri reste limité face au vent et à la houle, donc mieux vaut ne pas s'y attarder à l'arrivée d'un front. À terre, rien n'est fourni : ni pompe à carburant, ni transport. Pour l'eau, l'essence ou le gazole, il faut passer par Chub Cay."
+  ],
+  "arriver": [
+   [
+    "Entrée aux Bahamas",
+    "Chub Cay est le port d'entrée le plus proche, avec douane au ponton flottant. Appeler le VHF 68 pour être conduit à la douane. Vérifier les formalités auprès des autorités avant l'arrivée."
+   ],
+   [
+    "Mouillage",
+    "Mouiller au nord ou à l'ouest de l'île, près du trou bleu, sur des fonds annoncés de 2 à 4 mètres, sans garantie. Les approches dépendent de la marée. Ne pas compter sur un abri par mauvais temps."
+   ],
+   [
+    "Services",
+    "Pas de pompe ni de transport à Hoffman's Cay. Eau, essence et gazole se demandent au club de Chub Cay, avec des commerces très limités. Horaires du carburant à confirmer."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://bahamas.com/vendor/hoffmanns-cay-blue-hole",
+   "https://chubcay.com/getting-here"
+  ],
+  "remarque": "Pages de mouillage inaccessibles (accès refusé) : les profondeurs viennent d'extraits de recherche et ne sont pas vérifiées. Horaires du carburant à Chub Cay divergents (7 h–17 h ou 7 h–19 h selon les pages) ; à confirmer. Aucune source fiable sur l'histoire de l'île ni sur une fête annuelle : rubriques laissées vides.",
+  "_tours": 10,
+  "_cout_usd": 0.054613669999999996
+ }
+}

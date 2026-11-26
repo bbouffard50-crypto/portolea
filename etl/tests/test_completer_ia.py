@@ -260,6 +260,56 @@ class Formulaire(unittest.TestCase):
                 form.valider({"lieu": "inconnu", "champ": "roulis", "relu": "oui"})
         self.assertEqual(len(ecrits), 3)
 
+    def test_accepter_tout_sans_relecture(self):
+        from unittest import mock
+        import attributs_mouillages as form
+        a, b, c, d = [m[0] for m in form.mouillages() if m[4]][:4]
+        fondateur, ecrits = {d: {"roulis": "calme"}}, []
+        ligne = {"champ": "roulis", "confiance": "faible", "source": "web", "url": "", "justification": "", "date": ""}
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = Path(tmp) / "ia.csv"
+            ci.ecrire([{**ligne, "lieu": a, "valeur": "leger", "relu": ""}, {**ligne, "lieu": b, "valeur": "tempête", "relu": ""},
+                       {**ligne, "lieu": c, "valeur": "leger", "relu": "non"}, {**ligne, "lieu": d, "valeur": "leger", "relu": ""},
+                       {**ligne, "lieu": "fiche-retiree", "valeur": "leger", "relu": ""}], chemin)
+            with mock.patch.object(form.am, "corrections", lambda: fondateur), mock.patch.object(form, "ecrire", ecrits.append):
+                self.assertEqual(form.accepter_tout(chemin), (2, 1))
+            self.assertEqual([r["relu"] for r in ci.lire(chemin)], ["oui", "", "non", "oui", ""])  # hors référentiel et écartée : intactes
+        self.assertEqual(fondateur[a]["roulis"], "leger")
+        self.assertEqual(fondateur[d]["roulis"], "calme")  # la saisie du fondateur passe avant la proposition
+        self.assertNotIn(c, fondateur)
+        self.assertEqual(len(ecrits), 1)
+
+    def test_grille_du_port(self):
+        self.assertIn("svc_gazole_tarif", ci.CIBLES_PORT)  # services au ponton et leur tarif (D052)
+        self.assertIn("places_visiteurs", ci.CIBLES_PORT)
+        self.assertNotIn("services_ponton", ci.CIBLES_PORT)  # critère calculé
+        self.assertNotIn("roulis", ci.CIBLES_PORT)
+        r = ci.verifier([{"champ": "places", "valeur": "253", "confiance": "haute", "source": "web", "url": "https://x", "justification": ""},
+                         {"champ": "places_visiteurs", "valeur": "une trentaine", "confiance": "haute", "source": "web", "justification": ""},
+                         {"champ": "svc_gazole_tarif", "valeur": "payant", "confiance": "haute", "source": "connaissance", "justification": ""}],
+                        {"places", "places_visiteurs", "svc_gazole_tarif"}, ci.CIBLES_PORT)
+        self.assertEqual([x["champ"] for x in r], ["places", "svc_gazole_tarif"])  # un nombre de places est un nombre
+        r = ci.verifier([{"champ": "clearance_detail", "valeur": "English Harbour (selon le dossier)", "confiance": "haute", "source": "web",
+                          "justification": ""}], {"clearance_detail"}, ci.CIBLES_PORT)
+        self.assertEqual(r[0]["valeur"], "English Harbour")  # le mot interne de la consigne ne s'affiche pas
+        self.assertTrue(ci.commande("claude", "haiku", True, navigateur=False, genre="port")[-6:])
+        self.assertIn("ports et marinas", " ".join(ci.commande("claude", "haiku", True, navigateur=False, genre="port")))
+        self.assertTrue(ci.prompt({}, "port").startswith("Dossier du port :"))
+
+    def test_accepter_ports(self):
+        from unittest import mock
+        ligne = {"confiance": "moyenne", "source": "web", "url": "", "justification": "", "date": ""}
+        ecrits = []
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = Path(tmp) / "ports-ia.csv"
+            ci.ecrire([{**ligne, "lieu": "p1", "champ": "places", "valeur": "253", "relu": ""},
+                       {**ligne, "lieu": "p1", "champ": "vhf", "valeur": "16", "relu": ""},
+                       {**ligne, "lieu": "p2", "champ": "places", "valeur": "40", "relu": "non"}], chemin)
+            with mock.patch.object(ci.ap, "corrections", lambda: {"p1": {"vhf": "68"}}):
+                self.assertEqual(ci.accepter_ports(chemin, ecrits.append), (2, 0))
+            self.assertEqual([r["relu"] for r in ci.lire(chemin)], ["oui", "oui", "non"])
+        self.assertEqual(ecrits, [{"p1": {"vhf": "68", "places": "253"}}])  # la saisie du fondateur reste ; l'écartée n'entre pas
+
     def test_description_position_zone(self):
         import attributs_mouillages as form
         zone = [[[-61.04, 14.54], [-61.03, 14.54], [-61.03, 14.55], [-61.04, 14.54]]]

@@ -1,6 +1,6 @@
 {
- "empreinte": "ede62c1a83de9f6054e1a74c34a139255a8bd4cb",
- "date": "2026-11-24",
+ "empreinte": "ff85607d5af35e3416efc3e2628873bce1b6dc1a",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -13,7 +13,11 @@
    "statut_detail": "Ne pas confondre avec le périmètre réglementé de la baie du Trésor (Détail du statut (texte court))",
    "activites": "excursions (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
-   "profondeur": "9–10 (Profondeur (m, ex. 3–8))"
+   "profondeur": "9–10 (Profondeur (m, ex. 3–8))",
+   "amarrage": "Ancre (Type de mouillage)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "relu": "oui"
   },
   "guide": [
    "Baie du Galion / Spoutourne",
@@ -22,31 +26,10 @@
   ],
   "manquants": [
    {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
-   {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
    },
    {
     "champ": "fond",
@@ -77,15 +60,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -386,42 +360,9 @@
   }
  },
  "reponse": {
-  "propositions": [
-   {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Baie-du-Galion",
-    "justification": "Le guide sea-seek classe la baie du Galion comme mouillage (anchorage) ; aucune bouée signalée dans les sources trouvées."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.sea-seek.com/en/Baie-du-Galion",
-    "justification": "Le guide sea-seek décrit une « large bay » bien abritée offrant de nombreuses possibilités de mouillage (mise à jour 2020)."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles françaises ; courants de marée généralement négligeables dans une baie abritée comme celle-ci."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide mentionne des courses à La Trinité ; distance estimée d'après les coordonnées, environ 3 km."
-   }
-  ],
-  "remarque": "Peu de sources spécifiques à la baie du Galion : sea-seek ne donne ni profondeur, ni fond, ni bouées, ni restrictions. Les champs fond, profondeur, bouées, abris, sûreté, calme et plage restent vides faute de source fiable. Les informations sur la baie du Trésor (mouillage de jour seulement, herbiers, abri des alizés) ne s'appliquent pas à la baie du Galion et n'ont pas été reprises. Aucun arrêté de mouillage spécifique au Galion n'a été trouvé ; à vérifier auprès de la capitainerie de La Trinité ou de la Préfecture (DM).\"}]",
-  "_tours": 6,
-  "_cout_usd": 0.030004100000000002
+  "propositions": [],
+  "remarque": "Aucune proposition retenue : les recherches n'ont donné que des descriptions générales de la Baie du Galion. Sea-Seek la décrit comme « large bay but well sheltered » (abritée, sans direction de vent ni de houle précisée), ce qui est trop vague pour renseigner abri_de. La fiche masse d'eau FRJC014 (Observatoire de l'eau, seulement vue dans un extrait de recherche, la page n'a pas pu être lue) mentionne des herbiers et des mangroves dans la baie, mais ne dit rien du fond au mouillage : je n'ai pas proposé de fond pour ne pas orienter vers un herbier. Rien trouvé sur les bouées, le tirant d'eau, la sûreté, le calme, les prix, le port d'entrée ni les services. Une lecture de la carte SHOM et des avis de plaisanciers locaux (Navily, Noonsite) serait nécessaire pour compléter. Sources consultées : sea-seek.com/en/Baie-du-Galion (lue) ; fiche masse d'eau FRJC014 (404 à la lecture, extrait de recherche seulement) ; rapport Impact Mer 2014 (trop volumineux pour être lu).",
+  "_tours": 8,
+  "_cout_usd": 0.04078553
  }
 }

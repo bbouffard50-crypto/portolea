@@ -1,0 +1,59 @@
+{
+ "empreinte": "b7d9138f6bc126b9579bac473a546786fa4a3808",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayos Siete Hermanos",
+  "niveau": "archipel",
+  "pays": "République dominicaine",
+  "dans": "République dominicaine",
+  "escales": [
+   "Cayos Siete Hermanos (point d’intérêt)"
+  ],
+  "guide": [
+   "Manzanillo / Monte Cristi / Cayos Siete Hermanos — Amarrage, fond et prix : Manzanillo : port habilité sur instruction. Monte Cristi ne remplace pas le guichet d’immigration ; eaux de récif aux cayos, ancre de jour seulement si autorisée et sur sable. Aucun prix de nuit confirmé.",
+   "Manzanillo / Monte Cristi / Cayos Siete Hermanos — Services, déplacements et visite : Achats limités, eau et carburant à organiser à terre ; pas de levage aux îlots. Visiter El Morro par voie routière ou excursion."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Cayos Siete Hermanos",
+  "description": [
+   "Les Cayos Siete Hermanos forment un petit archipel d'îlots de sable, à environ 10 km au nord-ouest de la baie de Montecristi, sur la côte nord-ouest de la République dominicaine. Les sept cayos sont bas, bordés de plages et de fonds de sable, avec des zones de forêts submergées et des rochers. C'est un refuge d'oiseaux de mer : les fous et les sternes y nichent en grand nombre, ce qui attire les observateurs. On y vient aussi pour la plongée et le snorkeling, qui restent possibles par vent fort.",
+   "Pour un voilier, l'enjeu principal est la formalité d'entrée. Manzanillo est un port habilité, à condition d'avoir fait la demande au préalable, tandis que Monte Cristi ne tient pas lieu de guichet d'immigration. Autour des cayos, les récifs imposent la prudence. Un mouillage de jour n'est envisageable qu'avec une autorisation, sur fond sableux, et aucun tarif nocturne n'est confirmé. À terre, les ressources sont modestes : il faut anticiper l'eau et le carburant, et les îlots ne disposent d'aucun levage. La visite du site d'El Morro se fait en voiture ou en excursion."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Manzanillo accueille les bateaux seulement après une demande faite à l'avance. Les formalités ne se règlent pas à Monte Cristi, qui ne tient pas lieu de bureau d'immigration."
+   ],
+   [
+    "Mouillage aux cayos",
+    "Les cayos sont bordés de récifs. Une ancre de jour peut être tolérée si les autorités la permettent, et uniquement sur sable. Aucun tarif de nuit n'est confirmé ; profondeurs annoncées non vérifiées, à contrôler avant l'approche."
+   ],
+   [
+    "Ravitaillement et levage",
+    "Les courses sont restreintes : prévoir eau et carburant avant de quitter la terre ferme. Les îlots n'ont aucune installation de mise à sec pour le bateau."
+   ]
+  ],
+  "histoire": [
+   [
+    "1950",
+    "Le port de Manzanillo, dans la province de Monte Cristi, est construit dans les années 1950."
+   ],
+   [
+    "1983",
+    "Les cayos reçoivent un statut de protection comme refuge de faune, selon les sources consultées."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.godominicanrepublic.com/things-to-do/cayos-siete-hermanos",
+   "https://www.internationalparks.org/dominican-republic/Cayos%20Siete%20Hermanos",
+   "https://es.hispanopedia.com/wiki/Cayos_Siete_Hermanos",
+   "https://portuaria.gob.do/puertos/puerto-de-manzanillo"
+  ],
+  "remarque": "Texte rédigé d'après le dossier et quatre recherches; une seule page complète a été lue (godominicanrepublic), les autres d'après extraits de recherche. La page Noonsite de Monte Cristi n'était pas accessible (erreur 403). Aucune information fiable trouvée sur le contrôle d'immigration à Manzanillo ou Monte Cristi. Les sources divergent sur la superficie (de 15 à environ 134 km²) et sur le statut exact (refuge ou sanctuaire) ; la date de 1983 vient d'une seule source. Aucune fête ni régate annuelle sûre trouvée. Profondeurs et tarifs annoncés sans garantie : ce texte n'est pas un guide de navigation officiel. Correction : les champs arriver et description ont été réécrits avec des formulations propres, sans reprendre les tournures du guide.",
+  "_tours": 2,
+  "_cout_usd": 0.0028531700000000004
+ }
+}

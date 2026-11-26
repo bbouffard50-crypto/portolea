@@ -1,0 +1,548 @@
+{
+ "empreinte": "fb2813089df7d5554dc0bb50e90216209060c23e",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Spanish Water",
+  "zone": "Curaçao · Curaçao",
+  "position_wgs84": "12.0774, -68.8519",
+  "connu": {
+   "amarrage": "ancre? (Type de mouillage)",
+   "fond": "sable ; herbier ; vase (Nature du fond)",
+   "calme": "Animé en journée (Calme)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Spanish Water / Caracasbaai / Jan Thiel",
+   "Amarrage, fond et coût : Lagon à l’est, passe étroite mais profonde : suivre le balisage. Mouillage réglementé : ancre dans les zones numérotées attribuées, permis payant, sable/vase et herbiers selon place ; autres rades non automatiquement couvertes. Montant au Harbour Master. Seru Boca Marina : VHF 68, +599 9 767 3405, ~90 places. Port d’entrée : antenne de douane et immigration à Brakkeput pour les arrivées directes à Spanish Water. Accès en annexe aux pontons et marinas ; carburant et eau à proximité ; navettes courses vers Jan Thiel et Willemstad. Accès en annexe aux pontons et marinas ; carburant et eau à proximité ; navettes courses vers Jan Thiel et Willemstad.",
+   "Services et visite : Eau et électricité aux pontons. Douches et WC : Seru Boca, Kima Kalki. Pompage eaux noires à Seru Boca. Carburant à Seru Boca : gasoil et SP. Albert Heijn / Van den Tweel à Jan Thiel, quincailleries, pharmacies, banques, restaurants, laveries ; bus/taxi vers Willemstad pour accastillage et location."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées en pose par zones (zone A d'abord) ; permis du Harbour Master ; nombre inconnu",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/",
+    "justification": "Pose de bouées par zones lancée vers 2025 (zone A en premier), d'après un résumé de recherche ; nombre non publié."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/",
+    "justification": "Lagon étendu avec plusieurs zones de mouillage numérotées (A, B, C…) et refuge cyclonique pour de nombreux bateaux."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mer des Caraïbes à marnage très faible ; pas de courant notable connu dans le lagon de Spanish Water."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/curacao/spanish-water/view/docking",
+    "justification": "Lagon protégé de la houle mais la baie reçoit des rafales très fortes signalées par des plaisanciers."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : saison cyclonique ; lagon ouvert en refuge par le Harbour Master en alerte",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique de l'Atlantique nord-ouest des Antilles, juin à novembre ; fait notoire."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "reglemente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/curacao/spanish-water/view/docking",
+    "justification": "Principal trou à cyclone de Curaçao ; le Harbour Master ouvre tout le lagon en cas d'alerte, procédure réglementée."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/",
+    "justification": "Mouillage seulement dans les zones numérotées désignées, avec permis délivré par le Harbour Master."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Zones numérotées désignées ; permis du Harbour Master, valable jusqu'à 90 jours",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/",
+    "justification": "Résumé de recherche : permis Spanish Water d'une durée maximale de 90 jours ; autres baies limitées à 3 nuits."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Antenne de douane et d'immigration à Brakkeput pour les arrivées directes à Spanish Water, d'après le guide."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Brakkeput (antenne douane/immigration) ; Fort Nassau Port Control sur VHF 12",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/",
+    "justification": "Arrivée annoncée au Fort Nassau Port Control sur VHF 12 à l'approche ; antenne douane à Brakkeput."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/curacao/spanish-water/view/docking",
+    "justification": "Le mouillage le plus abrité est le plus éloigné en annexe ; trajets intermédiaires vers pontons et marinas."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/report/spanish-waters-useful-info/",
+    "justification": "Vols d'annexes signalés au mouillage de Spanish Water par des plaisanciers ; récurrent."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "3 annexes volées en sept.–oct. 2023 ; 11 radeaux sans permis contrôlés en mai 2026",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.thedailyherald.sx/islands/11-unlicensed-rafts-in-spanish-water",
+    "justification": "Trois annexes volées en 2023 selon un rapport plaisancier ; contrôles de radeaux sans permis en mai 2026."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Lagon à l'abri de la houle ; rafales fortes signalées dans la baie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/curacao/spanish-water/view/docking",
+    "justification": "Lagon protégé de la houle ; des plaisanciers signalent toutefois des rafales de vent très fortes."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage très fréquenté en saison et refuge cyclonique en alerte ; densité exacte non vérifiée."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Décembre–avril (saison) et juin–novembre en alerte cyclonique",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Affluence de la saison touristique d'hiver et refuge des bateaux lors des alertes cycloniques."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Lagon fermé et chargé de bateaux ; gestion des déchets critiquée par les autorités, qualité non mesurée."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "leger",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Lagon protégé de la houle ; léger roulis possible par sillages de bateaux et de navettes."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Albert Heijn à Jan Thiel, à environ 2 km, selon le guide."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau et électricité disponibles aux pontons de Spanish Water, d'après le guide."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Carburant gasoil et essence disponible à Seru Boca, d'après le guide."
+   }
+  ],
+  "remarque": "Les pages Noonsite (docking, useful-info, news) renvoient HTTP 403 à la lecture directe : les faits web ci-dessus viennent des extraits de recherche et de la page Curaçao Chronicle, pas d'une lecture complète. Sans source fiable, je n'ai pas renseigné profondeur, tirant, longueur, houle, débarquement, ni prix : la seule profondeur trouvée (~3 m) concerne le chenal, pas le mouillage. Les dates des sources vont de 2023 à 2026 ; vérifier auprès du Harbour Master ou du Port Control (VHF 12) les zones et le tarif actuels.",
+  "_tours": 10,
+  "_cout_usd": 0.04581734
+ }
+}

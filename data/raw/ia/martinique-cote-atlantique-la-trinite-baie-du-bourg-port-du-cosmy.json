@@ -1,6 +1,6 @@
 {
- "empreinte": "8997de6fb317a2615ca51d7ad7cd5242d57bb723",
- "date": "2026-11-24",
+ "empreinte": "283128c155b2f2b9ddb6c7c112ade7e9bcf5b552",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -19,7 +19,11 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_laverie": "Sur place (Laverie)"
+   "svc_laverie": "Sur place (Laverie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Alizés NE soutenus de déc. à avril  ;  saison cyclonique de juin à novembre (Saison défavorable)",
+   "approche": "Dangers balisés, attention (Approche)",
+   "relu": "oui"
   },
   "guide": [
    "La Trinité, baie du bourg / port du Cosmy",
@@ -65,7 +69,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -78,15 +82,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -126,12 +121,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -250,18 +239,6 @@
      "certaines": "Rouleur par certaines houles ou sillages",
      "souvent": "Souvent rouleur",
      "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
     }
    },
    {
@@ -398,56 +375,64 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "grande",
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.rci.fm/martinique/infos/Environnement/Un-filet-anti-sargasses-de-fabrication-locale-installe-Cosmy",
+    "justification": "Un filet anti-sargasses a été installé au port de Cosmy en avril 2023 : les échouements y sont un sujet, mais ponctuels."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.sea-seek.com/en/Baie-du-Galion",
-    "justification": "Baie du Galion décrite comme une grande baie bien abritée, avec de nombreuses possibilités de mouillage."
+    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20260529_decision_ap-am_plan_bal_autre_bord_ocr_compressed.pdf",
+    "justification": "Aucune interdiction trouvée pour le Cosmy ; l'arrêté 2026 vise la base Autre Bord. À confirmer auprès de la mairie ou de la DM."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles françaises ; courants de marée généralement négligeables au mouillage."
-   },
-   {
-    "champ": "approche",
-    "valeur": "balise",
+    "champ": "statut_detail",
+    "valeur": "Arrêté préf. 29/05/2026 : zones de l'Autre Bord (3 nds, mouillage forain interdit), pas le Cosmy.",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.sea-seek.com/en/Baie-du-Galion",
-    "justification": "Accès à la jetée de La Trinité par un chenal ; le guide demande de contrôler le balisage avant l'approche."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Alizés NE soutenus de déc. à avril ; saison cyclonique de juin à novembre",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Alizés NE de 15 à 25 nœuds, surtout constants de déc. à avril (bateaux.com) ; saison cyclonique : connaissance générale."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone reconnu à La Trinité dans mes sources ; mouillage à quitter en cas d'alerte, à confirmer."
+    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20260529_decision_ap-am_plan_bal_autre_bord_ocr_compressed.pdf",
+    "justification": "Arrêté préfectoral R02-2026-05-29-00011 : vitesse 3 nds et mouillage forain interdits dans ses zones, qui ne couvrent pas le port de Cosmy."
    },
    {
     "champ": "houle_de",
-    "valeur": "NE; E",
+    "valeur": "NE ; E",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Houle d'alizé dominante sur la côte atlantique de Martinique ; aucune donnée locale précise trouvée."
+    "justification": "La côte atlantique est exposée à la houle d'alizé NE à E ; déduction plausible, non vérifiée pour cette baie."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plus de 3 km de La Trinité (environ une heure de route)."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de liaison ferry connue depuis La Trinité ; les liaisons inter-îles partent de Fort-de-France."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Location au bourg sur réservation, selon le guide ; le bourg est tout proche du Cosmy. Distance non vérifiée."
    }
   ],
-  "remarque": "Propositions prudentes : plusieurs champs restent vides faute de source fiable. Non renseignés : bouées, fond, profondeur, tirants, abris, statut réglementaire, clearance, prix, sûreté, eau, plage, calme et roulis. (1) L'arrêté préfectoral R02-2026-05-29-00011 (zones de l'Autre Bord, mouillage forain interdit) n'a pas pu être lu (HTTP 403) et concerne le large de l'Autre Bord, pas la baie du Cosmy : statut non renseigné. (2) Une fiche DEAL 2017 mentionne 100 postes sur bouées à La Trinité, mais je ne l'ai pas ouverte et elle vise la plaisance, pas le Cosmy : non retenue. (3) Les pages sur Cosmy (martinique.org) ne donnent aucune information de mouillage. Sources web non vérifiées sur le terrain : sea-seek et bateaux.com. Le guide précise déjà que tarif, carburant et eau du port du Cosmy ne sont pas vérifiés ; rien de ce qui précède ne les contredit.",
-  "_tours": 10,
-  "_cout_usd": 0.06239171
+  "remarque": "Recherches : 3 requêtes web (français et anglais), 1 page lue avec succès (sea-seek, Baie du Galion : Baie des Raisiniers en bordure du chenal d'accès, cap 284° vers la jetée). Les PDF de la DM (arrêté du 29/05/2026, rapport ports territoriaux 2017) et noonsite renvoient 403 : les valeurs statut et statut_detail reposent sur l'extrait du moteur de recherche, pas sur la lecture du texte intégral. Aucune source trouvée sur bouées, fond, profondeur, tirant, capacité, prix, eau ou sûreté au Cosmy : ces champs restent vides. Houle, aéroport, ferry et location sont des déductions de connaissance à faire confirmer.",
+  "_tours": 9,
+  "_cout_usd": 0.042795400000000004
  }
 }

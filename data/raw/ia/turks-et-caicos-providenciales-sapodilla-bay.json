@@ -1,0 +1,539 @@
+{
+ "empreinte": "e2d0f78f0eb7fd210dffb69111146f4b740775c5",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Sapodilla Bay",
+  "zone": "Turks-et-Caïcos · Providenciales",
+  "position_wgs84": "21.7437, -72.2886",
+  "connu": {
+   "amarrage": "Ancre ; Quai (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "S (Houle venant de)",
+   "fond": "sable ; roche (Nature du fond)",
+   "profondeur": "2,5–6 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "tenue_experience": "bonne",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Providenciales : South Bank / South Side / Sapodilla Bay",
+   "Mouillage et prix : South Bank et South Side Marina : quai sur accord, environ 40 places, tirant d’eau limité à 1,80–2 m, VHF 16, +1 649 946 4200, tous les jours 8 h–17 h. Sapodilla, port d’entrée listé, ancre sur sable hors chenal ; bonne tenue signalée dans environ 3 m, pas de commerces accessibles à pied. Fonds 2,5 à 6 m sur sable blanc ; approche attentive des récifs et hauts-fonds. Abrité des vents d’est/nord-est, exposé au clapot et à la houle par vent ou houle de sud/sud-ouest.",
+   "Services, accès et visite : South Bank : chantier jusqu’à 75 t annoncé, diesel et essence sans éthanol ; préciser largeur et dispositif de levage, demander devis. South Side : gasoil et SP, eau et électricité à quai. À Sapodilla, taxi ou voiture réservée, pas de plein à flot par défaut. À Sapodilla : plage, quelques cabanes et activités nautiques ; Chalk Sound voisin."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée installée signalée ; mouillage à l'ancre sur sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Yachtway indique « No mooring buoys » et un ancrage sur sable à 3–6 m, avec bonne tenue."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/turks-caicos/providenciales/view/clearance",
+    "justification": "Mouillage principal de Providenciales ; la plupart des bateaux de croisière y mouillent (extrait Noonsite)."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "2",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Déduit du fond minimal de 2,5 m au mouillage ; non vérifié pour un bateau précis."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible aux Turks-et-Caïcos ; courants de marée peu marqués au mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE;E",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1294/sapodilla-bay-provo",
+    "justification": "Avis de plaisanciers : protection nord et est ; côté sud exposé, selon les extraits Noonsite."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Les guides citent des mouillages de secours à utiliser quand le vent tourne."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; houle et clapot de sud/sud-ouest par mauvais temps",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique standard de l'Atlantique Nord ; houle de sud plus forte par vent de sud-ouest."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Aucun trou à cyclone signalé ; seuls mouillages de secours cités : Cooper Jack Bay et Bay Cay."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Ancrage autorisé seulement sur sable, coraux et herbiers protégés ; « Permit needed » indiqué."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage sur sable seulement ; coraux et herbiers protégés ; permis indiqué",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Yachtway précise l'ancrage sur sable uniquement et la protection des coraux et herbiers."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/turks-caicos/providenciales/view/clearance",
+    "justification": "Mouillage traditionnel de clearance pour les bateaux de passage, selon les pages Noonsite consultées."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Sapodilla Bay elle-même : mouillage traditionnel de clearance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/turks-caicos/providenciales/view/clearance",
+    "justification": "Le port d'entrée est le mouillage de Sapodilla Bay, d'après les extraits Noonsite."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Yachtway indique une bonne tenue jusqu'au pied de la plage, donc un trajet d'annexe très court."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage de sable accessible depuis le mouillage ; débarquement à pied probable, non vérifié sur place."
+   },
+   {
+    "champ": "activites",
+    "valeur": "observation;visite;excursion",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Snorkeling, dalles gravées par d'anciens marins et cayes voisines accessibles en excursion (Yachtway)."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident grave dans mes sources ; vigilance habituelle conseillée pour l'annexe."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage animée le jour ; mouillage sans nuisance nocturne signalée dans mes sources."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/turks-caicos/providenciales/view/clearance",
+    "justification": "La plupart des bateaux de croisière y mouillent ; mouillage fréquenté (extrait Noonsite)."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Hiver et vacances de fin d'année, pendant la saison touristique",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Saison touristique et de croisière à Providenciales ; fréquentation plus forte en hiver."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eaux peu profondes sur sable blanc, typiques des Turks-et-Caïcos ; aucune pollution signalée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sargasses possibles selon la saison et le vent ; pas de nuisance permanente signalée."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/sapodilla-bay-taylor-bay/",
+    "justification": "Snorkeling possible sur fonds de sable et dalles rocheuses, avec récifs proches ; pas de site exceptionnel cité."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage de sable blanc et proximité de Chalk Sound ; cadre tropical agréable."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de plein d'eau à flot par défaut au mouillage ; l'eau se prend aux quais des marinas voisines."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Quelques cabanes sur la plage, selon le guide ; restauration non vérifiée."
+   }
+  ],
+  "remarque": "Pages Navily, Waterway Guide et Noonsite (fiches principales) renvoient une erreur 403 à la lecture ; seule la fiche Yachtway a pu être lue. Plusieurs valeurs reposent donc sur les extraits de recherche (Noonsite, Waterway Guide) et non sur une lecture complète. Sources contradictoires : profondeur (3–6 m, 6–7 pieds, 10 pieds) et abri (Waterway Guide le dit « open » vers le sud-est, les avis disent protégé du nord et de l'est). Aucun arrêté trouvé sur les bouées ; le statut « restreint » est une interprétation des règles de protection du fond, à confirmer. Champs laissés vides faute de source : longueur_max, prix_*, surete_note, calme_note, et les services non vérifiés (marché, supermarché, eau en bidons, etc.).",
+  "_tours": 10,
+  "_cout_usd": 0.05797817
+ }
+}

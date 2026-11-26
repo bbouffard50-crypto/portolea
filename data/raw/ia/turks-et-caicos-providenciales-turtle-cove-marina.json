@@ -1,0 +1,801 @@
+{
+ "empreinte": "a5da02165d4d769a977cffaf3da518de5f2025e3",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Turtle Cove Marina",
+  "zone": "Turks-et-Caïcos · Providenciales",
+  "position_wgs84": "21.7852, -72.2287",
+  "connu": {
+   "svc_aeroport": "Sur place (Aéroport)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "100 (Places au total (nombre))",
+   "tirant_poste": "2.50 (Tirant d’eau aux postes (m))",
+   "vhf": "16 (Canal VHF)",
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [
+   "Providenciales : Grace Bay / Long Bay / Turtle Cove",
+   "Mouillage et prix : Récifs du parc Princess Alexandra et fonds sensibles ; bouée autorisée selon zone et gabarit, pas de présomption de nuit. Long Bay côté banc, souvent très peu d’eau. Turtle Cove Marina : environ 100 places, tirant d’eau jusqu’à 2,50 m, VHF 16, +1 649 941 3781 ; suivre les bouées de Sellar’s Cut, déconseillé par forte houle de nord. Tous les jours 8 h–17 h. Port d’entrée : immigration et douane à South Dock et à l’aéroport de Providenciales.",
+   "Services, accès et visite : Turtle Cove : gasoil et SP, eau et électricité à quai, douches et WC pour plaisanciers enregistrés, eaux noires pompées. Restos et bars sur place ; Graceway IGA, banques, pharmacies à 5–10 min en taxi. Provo pour locations et excursion récif."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "reservation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Réservation conseillée par l'annuaire (site ou téléphone) ; douches et WC réservés aux plaisanciers enregistrés (guide)."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Places décrites en « slips » sur pontons pour petits et grands bateaux ; type exact de ponton non précisé."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Entrée par la passe de Sellar's Cut, suivie de bouées selon le guide du dossier."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://visittci.com/getting-here/marinas-and-harbors",
+    "justification": "Les passes du nord de l'île sont touchées par la forte houle ; le guide déconseille la houle de nord."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique de Providenciales de type américain, 110 V."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique de Turks-et-Caïcos à 60 Hz, comme aux États-Unis."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "24h",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Surveillance 24 h sur 24, avec patrouilles de sécurité selon l'annuaire."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Accès par portail contrôlé indiqué par l'annuaire Marinelink."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'anglais est la langue officielle et courante de Providenciales."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "15",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Trajet en taxi d'environ 15 minutes entre l'aéroport de Providenciales et Turtle Cove, estimation."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (haute saison touristique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique hivernale ; réservation souvent conseillée plusieurs semaines à l'avance."
+   },
+   {
+    "champ": "activites",
+    "valeur": "peche; excursion; plongee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://visittci.com/turtle-cove-marina",
+    "justification": "Bateaux de pêche sportive amarrés à la marina ; excursions vers les récifs depuis Providenciales."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Surveillance 24 h, patrouilles et accès par portail sécurisé",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Surveillance permanente, patrouilles et portail d'accès selon l'annuaire Marinelink."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://visittci.com/getting-here/marinas-and-harbors",
+    "justification": "Itinéraire jugé plus complexe, passant par Sellar's Cut dans la barrière de récif ; passe balisée."
+   },
+   {
+    "champ": "installations",
+    "valeur": "correctes",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://visittci.com/getting-here/marinas-and-harbors",
+    "justification": "Présentée comme la plus ancienne marina de Providenciales ; état des installations non documenté."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Surveillance 24 h et accès contrôlé ; aucun incident grave signalé dans les sources consultées."
+   },
+   {
+    "champ": "sanitaires",
+    "valeur": "correctes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Douches et WC décrits comme propres et bien entretenus par l'annuaire ; formulation générale."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "L'annuaire recommande de réserver à l'avance, surtout en haute saison."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Chaque emplacement dispose d'électricité et d'eau selon l'annuaire ; plusieurs sources le confirment."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Wi-Fi proposé aux plaisanciers selon l'annuaire Marinelink."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "gratuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Wi-Fi décrit comme gratuit pour les plaisanciers ; pas de tarif publié trouvé."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "Sur place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/turtle-cove-marina-19",
+    "justification": "Laverie sur place mentionnée par un seul annuaire ; d'autres sources ne la citent pas."
+   }
+  ],
+  "remarque": "Sources web peu nombreuses : 3 pages lues, 2 pages (noonsite, onboardonline) renvoyant 403. Aucun tarif publié trouvé, donc aucun champ prix proposé. Les sources se contredisent sur le nombre de places (60, 65 ou 100), le téléphone et les coordonnées (l'annuaire Marinelink donne deux positions différentes) : rien proposé sur ces points. Le statut de port d'entrée de Turtle Cove n'est pas confirmé par visittci. Champs laissés vides faute de source : tirant d'entrée, marée, pont, places visiteurs, longueur max, catamarans, abri cyclonique et politique cyclonique, amperage, prix, sanitaires autres que douches/WC, services de proximité sauf avis.",
+  "_tours": 9,
+  "_cout_usd": 0.04726492000000001
+ }
+}

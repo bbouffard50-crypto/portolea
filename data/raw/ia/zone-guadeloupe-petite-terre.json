@@ -1,0 +1,65 @@
+{
+ "empreinte": "889818519088510be2ad9534e673e1a3ebcc0f12",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Petite-Terre",
+  "niveau": "île",
+  "pays": "Guadeloupe",
+  "dans": "Guadeloupe",
+  "escales": [
+   "Îlets de Petite-Terre (point d’intérêt)"
+  ],
+  "guide": []
+ },
+ "reponse": {
+  "nom_article": "la Petite-Terre",
+  "description": [
+   "La Petite-Terre est une réserve naturelle nationale, créée en 1998, formée de deux îles basses, Terre-de-Haut et Terre-de-Bas, séparées par un chenal d'environ 150 mètres qui forme un lagon. Elle se trouve à une douzaine de kilomètres au sud de La Désirade, dépendance de la Guadeloupe. Le lieu est sec et calcaire, couvert de gaïac et de végétation basse. On y vient pour la faune : environ 9 500 iguanes des Petites Antilles, des tortues marines, des oiseaux et des juvéniles de poissons dans le lagon. Le paysage reste sauvage et peu habité.",
+   "Pour un voilier, le mouillage se fait sur corps-morts plutôt qu'à l'ancre : un arrêté préfectoral d'avril 2020 autorise 27 corps-morts dans la réserve, et des bouées balisent les limites de la zone. L'ancrage libre y est en principe interdit, à vérifier. Une autorisation préalable est annoncée, et les places sont limitées : il faut donc réserver avant d'arriver. Les sources consultées ne décrivent pas la passe ni les profondeurs, et aucune profondeur n'est garantie. À terre, seul le phare est signalé, sans service d'accueil."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'entrée se fait en Guadeloupe, dans un port d'entrée de Grande-Terre, à Pointe-à-Pitre notamment. Les formalités douanières et de police sont à accomplir avant de gagner La Désirade puis les îlets."
+   ],
+   [
+    "Mouillage sur corps-morts",
+    "Un arrêté préfectoral d'avril 2020 autorise 27 corps-morts dans la réserve. Une autorisation préalable est annoncée ; les places sont limitées, à demander auprès de la gestion de la réserve avant de partir."
+   ],
+   [
+    "Approche et services",
+    "La passe et les profondeurs ne sont pas garanties ; vérifiez cartes à jour et houle, surtout par mer du nord. Aucun service à terre n'est signalé, hormis le phare."
+   ]
+  ],
+  "histoire": [
+   [
+    "600 à 1500 apr. J.-C.",
+    "Des vestiges attestent une occupation ancienne des îlets."
+   ],
+   [
+    "Fin du XVIIIe siècle",
+    "Des planteurs de coton y font travailler des esclaves."
+   ],
+   [
+    "1947",
+    "Les habitants quittent les îlets, qui sont abandonnés."
+   ],
+   [
+    "1974",
+    "Le gardien du phare, dernier habitant, quitte l'île."
+   ],
+   [
+    "1998",
+    "Création de la réserve naturelle nationale, le 3 septembre."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Petite_Terre_Islands_National_Nature_Reserve"
+  ],
+  "remarque": "Une seule page a pu être lue en entier (Wikipédia en anglais). Les pages Navily, Figaro Nautisme et la DEAL ont renvoyé une erreur 403 ; les informations sur le mouillage (arrêté d'avril 2020, 27 corps-morts, ancrage interdit, autorisation préalable) viennent d'extraits de recherche, non vérifiés sur le texte intégral. Le guide du dossier est vide. L'entrée par Pointe-à-Pitre vient de connaissances générales, non d'une source lue ici. Les profondeurs et la passe ne sont pas sourcées. Aucune coordonnée ni date de mise à jour n'est donnée. Le point d'intérêt du dossier n'est pas une escale publiée : la page décrit le lieu sans promettre de mouillage.",
+  "_tours": 9,
+  "_cout_usd": 0.045326460000000006
+ }
+}

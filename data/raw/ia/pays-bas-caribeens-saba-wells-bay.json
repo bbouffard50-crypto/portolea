@@ -1,0 +1,584 @@
+{
+ "empreinte": "bd789089305e752e11a8763d7b92513c1713105c",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Wells Bay",
+  "zone": "Pays-Bas caribéens · Saba",
+  "position_wgs84": "17.6414, -63.2526",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "fond": "sable ; roche (Nature du fond)",
+   "activites": "plongée ; randonnée (Activités)",
+   "fonds_marins": "Intéressants (Fonds marins)"
+  },
+  "guide": [
+   "Saba : Ladder Bay / Wells Bay, côte ouest ; Green Island et Diamond Rock",
+   "Amarrage, fond et prix : Bouées jaunes attribuées, premier arrivé ; ne pas employer les bouées de plongée rouges/blanches. Ancre uniquement dans un secteur officiellement ouvert et sur sable, jamais par défaut sur relief rocheux. Les rochers ne sont pas des postes autonomes.",
+   "Eau, carburant, levage, commerces et visite : Aucun avitaillement. Randonnée Mount Scenery via la terre ; débarquer uniquement si permis et praticable, pas par défaut à Ladder Bay."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées jaunes du parc : 20 m ou 50 t max, premier arrivé, 7 jours max, non réservables",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/",
+    "justification": "Page du parc marin : les bouées jaunes sont pour les yachts de passage, attribuées au premier arrivé, occupation limitée à 7 jours."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Une quinzaine de corps morts lettrés le long de la côte, dont une partie seulement jaune et certains manquants ; effectif exact inconnu."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "20",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.sabapark.org/marine_park/yachting/",
+    "justification": "Le parc indique 20 m maximum pour les bouées jaunes, avec une limite de 50 tonnes."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible en mer des Caraïbes ; aucun courant de marée notable signalé pour cette baie."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest sous le vent des alizés d'est ; un plaisancier cite un abri par vent de sud-est, à confirmer."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Relief volcanique élevé et côte sous le vent : rafales et variations de vent fréquentes près du mouillage."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (cyclones) ; alizés soutenus et houle de décembre à mai",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique classique des Antilles néerlandaises ; alizés plus forts en hiver, à mettre en regard des sites ouverts."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu à Wells Bay ; mouillage ouvert, à quitter en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/saba/view/restrictions",
+    "justification": "Résumé de recherche : ancrage limité aux zones sableuses du parc marin national, bouées du parc recommandées."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage sur sable seulement ; bouées du parc ; enregistrement au bureau du parc à Fort Bay",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/",
+    "justification": "Le parc exige un enregistrement des yachts et limite l'ancrage aux fonds sableux pour protéger le corail."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/",
+    "justification": "Les formalités d'entrée se font à Fort Bay, port d'entrée de Saba, et non au mouillage de Wells Bay."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fort Bay (port de Saba) : bureau du parc et capitainerie, VHF 16",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/",
+    "justification": "Le parc recommande d'entrer par Fort Bay ; capitainerie joignable sur VHF 16 et bureau du parc à Fort Bay."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les bouées sont posées le long de la côte, donc le trajet en annexe vers la rive est probablement bref."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "1",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/cost-of-mooring/",
+    "justification": "Taxe nature obligatoire de 1 $ par visiteur et par nuit, en plus des frais de bouée de 3 $ par personne."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/cost-of-mooring/",
+    "justification": "Les tarifs du parc sont affichés en dollars US."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Taxe nature 1 US$/pers./nuit ; frais de bouée 3 US$/pers. (base de durée à confirmer)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/cost-of-mooring/",
+    "justification": "Le tarif de 3 $ par personne n'indique pas de durée claire ; à confirmer auprès du parc avant paiement."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "souvent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/saba/wells-and-ladder-bays/view/docking",
+    "justification": "Un plaisancier signale du roulis fort même par temps calme, car le mouillage est peu abrité."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabapark.org/yachting-mooring/",
+    "justification": "Le parc déconseille Wells Bay par mer forte et conseille d'entrer par Fort Bay ; approche de jour seulement."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eaux de Saba réputées très claires, bien connues des plongeurs ; visibilité généralement excellente."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et moustiques possibles selon le vent et la saison, sans nuisance permanente connue à Wells Bay."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Peu de bouées jaunes et mouillage isolé ; surtout des plongeurs et quelques yachts de passage."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie isolée sur la côte ouest, peu fréquentée et sans animation nocturne connue."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte volcanique de Saba avec le Mount Scenery en toile de fond ; paysage sous-marin et terrestre appréciés."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun avitaillement au mouillage selon le dossier ; pas de plein d'eau au quai à Wells Bay."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun carburant disponible au mouillage selon le dossier."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune station d'essence à proximité du mouillage, selon le dossier."
+   }
+  ],
+  "_tours": 12,
+  "_cout_usd": 0.07376300000000001
+ }
+}

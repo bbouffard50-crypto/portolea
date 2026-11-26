@@ -1,0 +1,512 @@
+{
+ "empreinte": "119a6b7dedc788e90ba98b18ce1681edd437db42",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Carlisle Bay",
+  "zone": "Barbade · Barbade",
+  "position_wgs84": "13.0879, -59.6148",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "statut_detail": "Après clearance : ancre sur sable dans la zone autorisée, hors parc récifal, épaves et baignade (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "activites": "plongée (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_douches": "Sur place (Douches)"
+  },
+  "guide": [
+   "Carlisle Bay / Pebbles Beach",
+   "Amarrage, fond et prix : Après clearance : ancre sur sable dans la zone autorisée, hors parc récifal, épaves et baignade ; baie parfois roulante, houle résiduelle. Autorité portuaire de Bridgetown VHF 16 / 12, appel obligatoire avant de mouiller. Forfait portuaire publié 110 BBD sous 50 m ; ne pas le lire comme un prix par nuit.",
+   "Services, déplacements et sorties : Services en ville et plage, bateau ou annexe à tenir hors baigneurs ; douches payantes au Barbados Cruising Club ; eau, fuel et levage non prévus au mouillage."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Nombreuses, souvent privées ; location parfois possible ; certaines non éclairées la nuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/barbados/bridgetown/view/docking",
+    "justification": "Corps-morts nombreux, souvent privés, location possible selon disponibilité ; plusieurs non éclairés de nuit (avis de plaisanciers)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Grande baie, principal mouillage des visiteurs à Bridgetown, avec de nombreux bateaux et corps-morts."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "5–10",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/carlisle-bay/",
+    "justification": "Mouillage au nord du kiosque, près du Boat Yard : 5 à 10 m sur sable, après clearance (yachtway)."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marée faible en mer des Antilles ; courants négligeables au mouillage de la baie."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte ouest, sous le vent de l'île : alizés et houle atlantique d'est coupés. Houle résiduelle possible par d'autres secteurs."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : saison cyclonique ; meilleure période décembre à juillet",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/carlisle-bay/",
+    "justification": "Meilleure période décembre à juillet selon yachtway ; saison cyclonique juin à novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie ouverte, pas de trou à cyclone reconnu : à quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/carlisle-bay/",
+    "justification": "Clearance obtenue sur place auprès de l'autorité portuaire ; interdit de mouiller avant les formalités d'entrée."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Bridgetown (Carlisle Bay) ; alternative Port St Charles, côte nord-ouest",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/carlisle-bay/",
+    "justification": "Bridgetown est le port d'entrée ; Port St Charles, côte nord-ouest, est cité comme alternative (yachtway)."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Bridgetown",
+    "justification": "Annexe vers le ponton du Boatyard au milieu de la baie ; le Careenage est à environ 1 mile (avis de plaisanciers)."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Bridgetown",
+    "justification": "Vols d'annexe signalés, dont une tentative récente au Careenage ; un avis Noonsite jugé le risque peu présent."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols d'annexe signalés ; verrouiller l'annexe, y compris au Careenage",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Bridgetown",
+    "justification": "Le CruisersWiki recommande de verrouiller l'annexe dès qu'elle est laissée sans surveillance."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Jet-skis et bateaux touristes animent la baie en journée ; calme relatif la nuit."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Jet-skis et bateaux touristes le jour ; musique des bars à terre ; houle parfois gênante",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Bruit de la baie touristique le jour et houle résiduelle parfois gênante, selon les retours de plaisanciers."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Mouillage très fréquenté par les visiteurs de Bridgetown, avec beaucoup de corps-morts."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eau de baie ouverte, plutôt claire ; pas de donnée précise sur la qualité près du port de Bridgetown."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage et ville au fond de baie, sans le cadre naturel des mouillages les plus réputés."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Bar du Boatyard au milieu de la baie, avec ponton privé cité par les plaisanciers."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Restaurants du centre de Bridgetown et de la plage, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Supermarchés et épiceries du centre de Bridgetown, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marché public de Bridgetown (Cheapside), proche du Careenage, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pharmacies du centre de Bridgetown, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Queen Elizabeth Hospital, à Bridgetown, à quelques kilomètres du mouillage."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis disponibles depuis la plage et le centre de Bridgetown, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Distributeurs bancaires dans le centre de Bridgetown, à 1 à 3 km."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes web, 2 pages lues (yachtway ; noonsite et barbadostoday en erreur 403 et 504), le reste repose sur des extraits de recherche et des connaissances. Non proposés, faute de source : tirant_max, longueur_max, prix_montant et prix_detail (le forfait de 110 BBD est sans date et n'est pas un prix par nuit), debarque_mouille, nuisances et la plupart des services techniques. Une homonyme (Carlisle Bay à Antigua) a été écartée. Les champs surete, calme et bouees reposent surtout sur des avis de plaisanciers et sont à vérifier.",
+  "_tours": 8,
+  "_cout_usd": 0.04638304
+ }
+}

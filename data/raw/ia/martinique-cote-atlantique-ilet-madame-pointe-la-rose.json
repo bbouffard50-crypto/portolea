@@ -1,6 +1,6 @@
 {
- "empreinte": "a02c7d970acb58f842f8bf5e0863d92573faa8a7",
- "date": "2026-11-24",
+ "empreinte": "868c9c75aa73c7749450a1f7f1e5fcded5e4d857",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,7 +12,26 @@
   "connu": {
    "amarrage": "Ancre (Type de mouillage)",
    "fond": "sable (Nature du fond)",
-   "approche": "Délicate, de jour seulement (Approche)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "capacite": "Une dizaine de bateaux (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Biotope protégé  ;  nuitée et camping interdits, visite de jour seulement (Détail du statut (texte court))",
+   "trajet_annexe": "Moyen (Trajet en annexe)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "activites": "randonnée ; nature ; excursions (Activités)",
+   "affluence_periode": "Mercredis, week-ends, jours fériés  ;  Pâques et Pentecôte (Période chargée)",
+   "calme": "Animé en journée (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "eau": "Claire (Qualité de l’eau)",
+   "plage": "Belle plage (Plage)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_restaurant": "Absent (Restaurant)",
+   "svc_bar": "Absent (Bar ou snack)",
+   "svc_poubelles": "Absent (Poubelles)",
+   "relu": "oui"
   },
   "guide": [
    "Îlet Madame / Pointe La Rose",
@@ -27,20 +46,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -53,15 +62,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -103,39 +103,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "clearance",
     "libelle": "Clearance sur place",
     "genre": "choix",
@@ -149,25 +116,6 @@
     "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "trajet_annexe",
-    "libelle": "Trajet en annexe",
-    "genre": "choix",
-    "valeurs": {
-     "court": "Court (moins de 200 m)",
-     "moyen": "Moyen",
-     "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
    },
    {
     "champ": "prix_montant",
@@ -198,21 +146,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -221,12 +154,6 @@
    {
     "champ": "calme_note",
     "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -254,42 +181,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -297,30 +188,6 @@
      "aucune": "Aucune",
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
     }
    },
    {
@@ -348,13 +215,10 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
-    "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
@@ -384,154 +248,40 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "moyenne",
+    "champ": "bouees",
+    "valeur": "Pas de bouée signalée ; ponton d'accostage (2009), géré par le Conservatoire du littoral et l'ONF",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Une fiche touristique relève plus de 10 bateaux amarrés au ponton ou autour de l'îlet."
+    "justification": "Ponton ajouté en 2009 selon AZ Martinique ; aucune bouée mentionnée ; gestion Conservatoire du littoral/ONF selon Routard."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "roulis",
+    "valeur": "calme",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage très faible aux Antilles ; aucun courant de marée documenté pour ce site."
+    "source": "web",
+    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
+    "justification": "Récifs coralliens qui entourent l'îlet et protègent la lagune de la houle et des courants, selon AZ Martinique."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Près de 150 visiteurs par jour ; 250 à 300 les jours fériés (Pâques, Pentecôte)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
+    "justification": "Chiffres de fréquentation moyens donnés par AZ Martinique, sans date précise."
    },
    {
     "champ": "houle_de",
     "valeur": "NE; E",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte Atlantique exposée aux houles d'alizé ; direction précise non vérifiée sur une source."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Fait notoire : la saison cyclonique aux Antilles court de juin à novembre."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Îlet inhabité, sans port ni abri reconnu ; il faut quitter le secteur en cas d'alerte."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.routard.com/guide_voyage_lieu/3503-ilet_madame.htm",
-    "justification": "Îlet protégé : visite de jour seulement, avec interdiction de passer la nuit ou de camper."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Biotope protégé ; nuitée et camping interdits, visite de jour seulement",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.routard.com/guide_voyage_lieu/3503-ilet_madame.htm",
-    "justification": "Le Conservatoire du littoral et l'ONF gèrent l'îlet ; bivouac et nuitée y sont interdits."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "moyen",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Environ 375 m séparent l'îlet de la côte, soit une distance d'annexe supérieure à 200 m."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/guide_voyage_lieu/3503-ilet_madame.htm",
-    "justification": "Plage de sable clair et fonds blancs peu profonds, accessibles à pied depuis l'annexe."
-   },
-   {
-    "champ": "activites",
-    "valeur": "excursion; observation; randonnee",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Sorties guidées en bateau, sentier balisé autour de l'îlet et observation des fonds lors de la baignade."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Mercredis, week-ends, jours fériés ; Pâques et Pentecôte",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Pics de fréquentation les mercredis et week-ends, jusqu'à 250-300 visiteurs à Pâques et Pentecôte."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_jour",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Îlet visité chaque jour en journée ; aucune animation nocturne n'est signalée."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Environ 150 visiteurs par jour en moyenne ; l'îlet est le plus fréquenté de la commune du Robert."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/guide_voyage_lieu/3503-ilet_madame.htm",
-    "justification": "Lagon peu profond à eau turquoise et transparente, décrit comme calme et chaud par les guides."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Seule crique sableuse de la périphérie accessible à la nage, avec sable fin et eau turquoise."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/guide_voyage_lieu/3503-ilet_madame.htm",
-    "justification": "Fonds blancs sableux et récifs coralliens visibles au masque ; pas de fiche de plongée précise."
-   },
-   {
-    "champ": "svc_restaurant",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Îlet inhabité et protégé, sans restauration ; seuls des carbets d'ombrage y sont installés."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Îlet inhabité et protégé, sans bar ni snack sur place."
-   },
-   {
-    "champ": "svc_poubelles",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/islets/ilet-madame",
-    "justification": "Pas de collecte sur l'îlet : les visiteurs doivent repartir avec leurs déchets."
+    "url": "",
+    "justification": "Côte atlantique exposée aux alizés ; houle d'est-nord-est typique, en partie atténuée par les récifs qui entourent l'îlet."
    }
   ],
-  "remarque": "Non trouvé dans les sources : bouées (nombre, gestionnaire, réservation), profondeur, tirant d'eau maximal, longueur maximale, prix, sûreté, roulis, vent irrégulier, abri de/secteurs abrités, port d'entrée des douanes. Un arrêté de protection n° 023046 (22/10/2002) est mentionné dans un extrait de l'Observatoire de l'eau, mais son texte n'a pas été lu : il n'a pas servi à remplir les champs. Les champs statut et statut_detail s'appuient sur le guide Routard. La distance de 375 m et les « plus de 10 bateaux » viennent d'AZ Martinique ; les 19 m mentionnés sur cette page sont une altitude, pas une profondeur. Aucun champ de services de proximité (supermarché, boulangerie, etc.) n'a été renseigné, la distance à Le Robert n'étant pas vérifiée.",
-  "_tours": 6,
-  "_cout_usd": 0.03519847
+  "remarque": "Champs laissés vides faute de source fiable : profondeur, tirant_max, longueur_max (les pages lues ne donnent aucun chiffre ; AZ Martinique ne donne que « lagune peu profonde »), abri_de, vent_irregulier, clearance et clearance_detail, prix_*, surete, surete_note, nuisances, paysage, et les services (le guide du dossier indique qu'il n'y a ni avitaillement ni voiture sur l'îlet, mais je n'ai pas vérifié la distance aux commerces de Le Robert). Point à vérifier : un mémento réglementaire cite un arrêté d'interdiction de mouiller (n°023046) qui pourrait concerner Madame ; le texte est ambigu, donc je n'ai rien proposé sur le statut de mouillage. Recherches : 3 requêtes web et 3 pages lues. Routard indique aussi l'absence de toilettes, de restauration et d'eau potable, mais la page ne dit pas que ces services sont absents ; je ne les ai donc pas reportés.",
+  "_tours": 8,
+  "_cout_usd": 0.046727250000000005
  }
 }

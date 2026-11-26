@@ -1,0 +1,57 @@
+{
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Anegada. Publié sans relecture (D057).",
+ "nom_article": "Anegada",
+ "description": [
+  "Anegada est l’île la plus septentrionale des îles Vierges britanniques, à environ 24 km au nord-est de Virgin Gorda. Contrairement aux autres îles de l’archipel, elle n’est pas volcanique : elle est formée de corail et de calcaire. Plate, elle culmine à environ 8,5 m. Son nom vient de l’espagnol et signifie « terre inondée ». Le récif de Horseshoe Reef, long d’environ 29 km, a causé de nombreux naufrages. On y vient pour ses longues plages, son calme, ses étangs salés fréquentés par les oiseaux et son iguane, espèce rare.",
+  "Pour un voilier, l’approche se fait par un chenal balisé, peu profond et sinueux, entre bancs et récifs : il faut naviguer à vue. Setting Point accueille les bateaux, avec des bouées ou un mouillage sur sable là où c’est permis. Les restaurants de plage disposent de pontons de débarquement. Le mouillage est abrité de la houle du nord par l’île, mais exposé aux alizés d’est et sud-est. Fonds et tirants annoncés sont à vérifier sur place.",
+  "À terre, on trouve courses, restaurants et taxis. Voiture et scooter se louent sur réservation. Eau et carburant sont limités, et il n’y a pas de levage. Les plages du nord se rejoignent par la terre, et Loblolly Bay, sur la côte nord, est accessible par la route."
+ ],
+ "arriver": [
+  [
+   "Formalités d’entrée",
+   "Anegada n’est pas confirmée comme port d’entrée. Les arrivées internationales passent par la douane et l’immigration de l’aéroport Auguste George, à Tortola. Vérifier la procédure pour un voilier avant le départ."
+  ],
+  [
+   "Setting Point",
+   "Principal lieu d’amarrage de l’île, où des bouées sont installées. Sinon, ancrage sur sable lorsqu’il est autorisé. Le chenal est sinueux : naviguer à vue. Tirant d’eau conseillé jusqu’à 2,20 à 2,50 m, annoncé."
+  ],
+  [
+   "Pomato Point et côte ouest",
+   "Pointe de sable blanc sur la côte ouest. Fonds annoncés de 2,5 à 4 m sur sable. Les abords sont récifaux : s’approcher avec prudence, en tenant compte de la mer et de la marée."
+  ]
+ ],
+ "histoire": [
+  [
+   "1808",
+   "Le HMS Astraea fait partie des naufrages recensés sur les récifs de l’île."
+  ],
+  [
+   "1819",
+   "Le Donna Paula se perd sur les récifs d’Anegada."
+  ],
+  [
+   "1999",
+   "Les étangs salés de l’ouest deviennent site Ramsar, le 11 mai."
+  ],
+  [
+   "2017",
+   "L’ouragan Irma passe au nord de l’île le 6 septembre, avec d’importants dégâts."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Festival du homard d’Anegada",
+   "texte": "Fête annuelle autour du homard, prévue fin novembre."
+  },
+  {
+   "mois": [
+    6
+   ],
+   "nom": "Lowell Wheatley Anegada Pursuit Race",
+   "texte": "Course annuelle du Royal BVI Yacht Club vers Anegada, pendant la saison de régates des îles Vierges."
+  }
+ ]
+}

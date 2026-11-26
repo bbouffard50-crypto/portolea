@@ -1,0 +1,58 @@
+{
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Fort-de-France_Bay, https://www.martinique.org/en/water-sports-and-activities/port-de-plaisance-de-letang-zabricots, https://www.aircaraibes.com/destinations/martinique/regate-tour-yoles. Publié sans relecture (D057).",
+ "nom_article": "la baie de Fort-de-France",
+ "description": [
+  "La baie de Fort-de-France ouvre la côte ouest de la Martinique sur la mer des Caraïbes. C’est un petit golfe : moins de 4 km séparent la capitale de la Pointe du Bout. Encadrée de reliefs volcaniques, elle finit en mangrove au fond de l’anse et reste abritée des alizés, ce qui la rend calme presque toute l’année. Fort-de-France offre à terre marché, patrimoine colonial et services. La baie fait partie du réseau des Plus Belles Baies du Monde depuis 2011.",
+  "Pour un voilier, la baie offre plusieurs options. L’Étang Z’Abricots, près de l’aéroport, est la grande marina : environ 330 places sur pontons flottants, avec eau et électricité partout, douches sécurisées, laverie et Wi-Fi, et un chantier voisin. Les Tourelles, centre de carénage technique, accueillent réparations et stockage sur accord. Du côté de la Pointe du Bout, le mouillage sur sable se fait à l’écart des navettes et des zones de baignade. Anse à l’Âne offre à terre une supérette, une boulangerie et des restaurants."
+ ],
+ "arriver": [
+  [
+   "Entrée et formalités",
+   "L’Étang Z’Abricots n’a pas de guichet douanier : le dédouanement se fait au Marin ou à Fort-de-France, à la gare maritime. Prévenir la capitainerie sur le canal 09 de la VHF avant d’entrer dans le chenal balisé."
+  ],
+  [
+   "Mouillages et ports",
+   "Devant le fort Saint-Louis, ancre seulement dans le périmètre réglementaire, sur fond vaseux, en dehors des chenaux et loin du domaine militaire. Séjour sous régime d’essai : à vérifier avant d’arriver. Pointe du Bout : ancre si permise, loin du port. Le quai du bourg des Trois-Îlets ne convient pas pour la nuit."
+  ],
+  [
+   "Services et approche",
+   "Port Cohé, au Lamentin, est un ancien site en réhabilitation : accueil visiteur, carburant et tarifs n’y sont pas confirmés. À l’Étang Z’Abricots, pas de pompe sur les pontons : du carburant en jerricans à la station proche, ou transporté depuis les Tourelles."
+  ]
+ ],
+ "histoire": [
+  [
+   "1640",
+   "Jacques Dyel du Parquet fait fortifier le promontoire qui avance dans le Cul-de-Sac Royal, origine du fort Saint-Louis."
+  ],
+  [
+   "1839",
+   "Un séisme détruit en partie la ville de Fort-de-France."
+  ],
+  [
+   "1890",
+   "Un incendie frappe à son tour la ville."
+  ],
+  [
+   "2011",
+   "La baie rejoint le réseau international des Plus Belles Baies du Monde."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    7,
+    8
+   ],
+   "nom": "Tour des Yoles",
+   "texte": "Régate traditionnelle de yoles rondes, dont l’étape finale rallie Fort-de-France."
+  },
+  {
+   "mois": [
+    2,
+    3
+   ],
+   "nom": "Carnaval de Fort-de-France",
+   "texte": "Défilés et parades pendant la période précédant le Carême, aux dates variables d’une année à l’autre."
+  }
+ ]
+}

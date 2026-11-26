@@ -1,0 +1,534 @@
+{
+ "empreinte": "aec895c16db2c8cd0d6ce60467eba0ab86b497a9",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Freeman Bay",
+  "zone": "Antigua-et-Barbuda · Antigua",
+  "position_wgs84": "17.0042, -61.7605",
+  "connu": {
+   "amarrage": "Quai ; ancre? (Type de mouillage)",
+   "fond": "sable ; vase (Nature du fond)",
+   "statut_detail": "Tarifs de parc, quai et chantier distincts (Détail du statut (texte court))",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_cale": "Sur place (Cale de halage)",
+   "svc_electricite": "Sur place (Électricité, électronique)",
+   "svc_greement": "Sur place (Gréement)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Antigua : English Harbour / Nelson’s Dockyard / Freeman Bay",
+   "Amarrage, fond et prix : Quai affecté, ancre dans secteurs autorisés de la baie, sable/vase selon lieu. Nelson’s Dockyard VHF 16 / 68, +1 268 460 1053. Plus de 250 places cumulées avec Falmouth, 8 h–17 h tous les jours. Port d’entrée : bureau combiné douane, immigration et autorité portuaire dans Nelson’s Dockyard, déclaration eSeaClear préalable obligatoire. Tarifs de parc, quai et chantier distincts.",
+   "Approvisionnement, chantier, déplacements et visite : Eau et électricité à tous les pontons. Douches et WC dans la marina. Pompage des eaux noires mobile ou à quai sur demande. Fuel au bon quai. Pièces et réparations ; Antigua Slipway et Bailey’s Boatyard, demander rail, largeur et créneau ; Budget Marine, Island Water World, North Sails, Doyle, gréeurs, motoristes, électroniciens. Bailey’s, Covent Garden, boulangeries, restaurants, bars, laveries, Wi-Fi ; taxis et voitures ; Dockyard et Shirley Heights."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_carenage": "Aire de carénage",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/english-harbour/view/docking",
+    "justification": "Baie d'accueil large et abritée, très fréquentée par les voiliers ; 250 places cumulées avec Falmouth (guide)."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "60",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://portbooker.com/us/slips/antigua-and-barbuda/parish-of-saint-paul/falmouth/nelson-s-dockyard-marina",
+    "justification": "Longueur max 60 m citée pour la marina de Nelson's Dockyard ; chiffres divergents selon les annuaires, à vérifier."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/english-harbour/view/docking",
+    "justification": "Courants de marée dans la baie pouvant faire tourner les bateaux au mouillage, selon Noonsite."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique juin à novembre ; coups de vent et tempêtes tropicales possibles",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique officielle du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Bureau combiné douane, immigration et autorité portuaire dans Nelson's Dockyard, selon le guide."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Nelson's Dockyard (English Harbour) : douane, immigration et port, bureau commun",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Port d'entrée situé dans Nelson's Dockyard, à quelques minutes de Freeman Bay, d'après le guide."
+   },
+   {
+    "champ": "activites",
+    "valeur": "visite;randonnee;gastronomie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Nelson's Dockyard et Shirley Heights (randonnée, patrimoine), restaurants et boulangeries à proximité, cités par le guide."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtwarriors.com/destinations/antigua-and-barbuda/islands/english-harbour",
+    "justification": "Mouillage décrit comme bien protégé et spacieux, plan d'eau abrité des houles du large."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "plein",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/english-harbour/view/docking",
+    "justification": "La plupart des voiliers mouillent à Freeman Bay, où la baie est souvent pleine selon Noonsite."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.moorings.com/uk/destinations/caribbean/antigua-yacht-charters/itinerary/7-day-antigua-itinerary",
+    "justification": "Bonne plongée en apnée signalée à Freeman's Bay, ce qui suggère une eau claire ; non précisé."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.moorings.com/uk/destinations/caribbean/antigua-yacht-charters/itinerary/7-day-antigua-itinerary",
+    "justification": "Baie citée pour son bon snorkeling, sans précision sur la nature des fonds."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Cadre historique de Nelson's Dockyard, avec vues sur la baie depuis les hauteurs de Shirley Heights."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Entrée d'English Harbour étroite et bordée de hauts-fonds : approche conseillée de jour."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Eau et électricité à tous les pontons de la marina, selon le guide."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Fuel disponible au bon quai de la marina, selon le guide."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Motoristes et réparations sur place dans la zone du chantier, selon le guide."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "North Sails est installé à Antigua, à quelques kilomètres de Freeman Bay, selon le guide."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Budget Marine et Island Water World, shipchandlers situés à Falmouth Harbour, cités par le guide."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Taxis et voitures disponibles depuis Nelson's Dockyard, agences de location à Falmouth ou St John's."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'aéroport international V.C. Bird est à environ 15 km de Freeman Bay, bien au-delà de 3 km."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web et 2 pages lues (yachtwarriors, Berthfinder) ; Noonsite, Marinas.com et Portbooker-marina ont renvoyé 403 ou une fiche vide, et leurs extraits de recherche ont servi. Non renseignés faute de source fiable : bouees (aucune bouée trouvée à Freeman Bay, sources contradictoires sur les corps-morts de Dockyard), profondeur, tirant_max (4,26 à 6 m selon les annuaires), prix (aucun tarif publié trouvé), abri_de, houle_de, vent_irregulier, abri_cyclonique, trajet_annexe, debarque_mouille, surete, calme, nuisances, plage, et la plupart des services. Champs de longueur et tirant à confirmer auprès de la marina (VHF 16/68).",
+  "_tours": 9,
+  "_cout_usd": 0.05706289999999999
+ }
+}

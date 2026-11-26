@@ -1,0 +1,64 @@
+{
+ "empreinte": "8867bddef5efdb4f4a6298e40f3f78538eb67c8b",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Beef Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Trellis Bay (mouillage)",
+   "James Young Marina (port ou marina)",
+   "Beef Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Tortola : Soper’s Hole / Frenchman’s Cay, Cane Garden, Brewers et Trellis — Amarrage, fond et prix : Quais et bouées à Soper’s ; Cane Garden et Brewers sensibles à la houle du nord ; Trellis : bouées attribuées, pas de prix général. Ne pas confondre le côté de l’aéroport et les secteurs de baignade.",
+   "Tortola : Soper’s Hole / Frenchman’s Cay, Cane Garden, Brewers et Trellis — Services et visite : Courses, taxi et plage selon baie ; plein à confirmer à la marina et non sur une bouée. Pas de sortie d’eau annoncée dans ces anses.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Beef Island",
+  "description": [
+   "Beef Island est une petite île située à l'est de Tortola, dans le groupe des Îles Vierges britanniques. Elle est reliée à Tortola par le pont Queen Elizabeth II et accueille l'aéroport international Terrance-B.-Lettsome, principale porte d'entrée aérienne du territoire. Pour beaucoup de visiteurs, c'est donc le premier contact avec les îles, avant de rejoindre les autres îles par bateau.",
+   "Pour un voilier, l'escale publiée est Trellis Bay, un mouillage où les bouées sont attribuées sur place ; aucun tarif général n'est fixé. La marina James Young est une option de port à confirmer avant l'arrivée : places, horaires et tarifs ne sont pas connus ici. À terre, Trellis Bay offre à pied un petit marché, un restaurant, un café, des artisans et une plage. Le secteur de l'aéroport n'est pas celui des plages de baignade."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "Entrée dans le pays à Road Town, Tortola, à faire dès l'arrivée. Formulaire en ligne douane et immigration 72 h avant, identifiant SailClear, appel sur le canal 16 pour le permis d'entrée. Liste des ports ouverts variable : à confirmer."
+   ],
+   [
+    "Trellis Bay",
+    "Mouillage sur bouées attribuées, à demander sur place. Aucun tarif général annoncé. Le village, à pied depuis l'aéroport, offre un petit marché, un restaurant, un café, des artisanats et une plage."
+   ],
+   [
+    "James Young Marina",
+    "Port ou marina : réserver ou confirmer une place avant d'arriver. Places, horaires et tarifs ne sont pas connus ici ; les demander directement à la marina."
+   ]
+  ],
+  "histoire": [
+   [
+    "2007",
+    "En janvier, le gouvernement local approuve un projet hôtelier de luxe à Hans Creek, un site que les règlements de pêche avaient désigné comme protégé."
+   ],
+   [
+    "2009",
+    "En septembre, la Haute Cour juge ce permis illégal."
+   ],
+   [
+    "2011",
+    "La cour d'appel des Caraïbes orientales annule ce jugement et maintient le permis initial, l'aire n'ayant pas été régulièrement désignée protégée."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Beef_Island"
+  ],
+  "remarque": "Le site officiel bvitourism.com n'a pas pu être lu (erreur 403) ; les formalités d'entrée et la liste des ports ouverts restent à confirmer auprès des autorités douanières. Les données sur James Young Marina n'ont pas pu être vérifiées en ligne. Aucune fête ou régate sûre trouvée, donc la liste d'événements est vide.",
+  "_tours": 8,
+  "_cout_usd": 0.05506987
+ }
+}

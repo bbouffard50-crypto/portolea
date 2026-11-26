@@ -1,0 +1,889 @@
+{
+ "empreinte": "cc30c589e77f8488ddf14389f96e1980ccb86254",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Schottegat",
+  "zone": "Curaçao · Curaçao",
+  "position_wgs84": "12.1184, -68.9270",
+  "connu": {
+   "svc_ferry": "Sur place (Ferry)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_cale": "Sur place (Cale de halage)",
+   "svc_voilerie": "Sur place (Voilerie)",
+   "svc_greement": "Sur place (Gréement)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "svc_essence": "Sur place (Essence)",
+   "places": "45 (Places au total (nombre))",
+   "vhf": "12 (Canal VHF)",
+   "nature": "Marina (Type d’installation)",
+   "svc_carenage": "Sur place (Aire de carénage)"
+  },
+  "guide": [
+   "Willemstad / Schottegat / Curaçao Marine Zone",
+   "Amarrage, fond et coût : Appeler Fort Nassau Port Control VHF 12 avant le chenal de Willemstad. Curaçao Marine : VHF 67, +599 9 465 8936, ~45 places, stockage cyclonique ; bureaux lun–sam 8 h–17 h. Port d’entrée : douane et immigration à Willemstad. Le chantier affiche un barème 2026 en USD et 25 USD/semaine de frais de port pour ses clients, distinct du permis d’ancre.",
+   "Services et visite : Eau et électricité aux pontons. Douches et WC, pompage eaux noires à Curaçao Marine. Carburant : quai pétrolier / Curaçao Marine, gasoil et SP. Portique 60 t, préciser type de coque, largeur et tirant ; Budget Marine, Island Water World, voileries, gréeurs, motoristes, réparation de coque. Mangusa à Willemstad, centre historique, véhicules."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_electricite": "Électricité, électronique",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki indique qu'on peut accoster dans la petite marina de Curaçao Marine (tarifs non datés)."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/curacao/willemstad",
+    "justification": "Entrée par un chenal fermé par un pont ponton ; une zone très peu profonde à l'approche est marquée par des bouées."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Pont ponton ouvert sur demande VHF 12, environ 10 à 20 min d'attente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/curacao/willemstad",
+    "justification": "Le pont ponton s'ouvre sur demande sur VHF 12 ; CruisersWiki compte 10 à 20 min pour l'ouverture."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible en mer des Caraïbes ; courants négligeables dans la baie de Schottegat."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide signale eau et électricité « aux pontons », ce qui suggère des pontons flottants."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110; 220",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=68220",
+    "justification": "Noonsite signale des raccordements à quai en 110 V et 220 V pour Curaçao Marine."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Curaçao alimente en 60 Hz, avec prises de type américain."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en; es; nl",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Anglais et espagnol très courants à Curaçao, néerlandais langue officielle ; papiamento aussi parlé."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Willemstad : douane et immigration au port d'entrée",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide situe la douane et l'immigration à Willemstad, port d'entrée de Curaçao."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://cruiserswiki.org/wiki/Curacao",
+    "justification": "Barème 2026 du chantier affiché en USD (guide) ; tarif CruisersWiki en US$ sans date."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "pied",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki cite 0,40 US$ par pied et par jour au ponton de Curaçao Marine ; tarif ancien, sans date."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "16",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "0,40 US$ × environ 39 pieds (12 m) ≈ 16 US$ par nuit, d'après un tarif ancien non daté."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Électricité et eau en sus ; caution de clé 10 US$ (tarif non daté)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki présente électricité et eau comme des suppléments à la place, plus une caution de clé."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "20",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aéroport Hato à environ 15 km de Willemstad ; trajet en taxi estimé à une vingtaine de minutes."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "De décembre à avril (saison sèche et haute saison touristique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison de plaisance et touristique à Curaçao pendant la saison sèche, de décembre à avril."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; visite; gastronomie; excursion; observation",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plongée réputée à Curaçao, patrimoine de Willemstad, marchés, excursions et nature des îles."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "ferme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Schottegat est une grande baie intérieure protégée par le pont ponton, calme par tout temps."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/curacao/willemstad",
+    "justification": "Approche par un chenal balisé ; zone très peu profonde à laisser à tribord, pont ponton à l'entrée."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide indique un contact par VHF 67 ou téléphone, sans réservation en ligne connue."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide précise que l'électricité est disponible aux pontons."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki mentionne un accès internet proposé par Curaçao Marine aux plaisanciers, à facturer."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Épiceries et supermarchés dans le centre de Willemstad, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marché flottant de Punda, dans le centre de Willemstad, à moins de 3 km."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Restaurants nombreux dans le centre de Willemstad, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Snacks et bars dans le centre de Willemstad, à proximité."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pharmacies dans le centre de Willemstad, à 1 à 3 km."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Hôpital St. Elisabeth à Willemstad, à quelques kilomètres du centre."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis disponibles dans le centre de Willemstad, à proximité."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Distributeurs automatiques dans le centre de Willemstad, à proximité."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aéroport Hato à environ 15 km, hors de la zone de 1 à 3 km."
+   },
+   {
+    "champ": "svc_stockage_sec",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=68220",
+    "justification": "Noonsite annonce plus de 140 places à sec sur le chantier de Schottegat."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide mentionne un portique de 60 t pour la manutention des bateaux."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki facture l'eau en plus de la place (tarif non daté)."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki facture l'électricité en plus de la place (tarif non daté)."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "payant",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Curacao",
+    "justification": "CruisersWiki cite un forfait internet payant chez Curaçao Marine, tarif non daté."
+   }
+  ],
+  "remarque": "Recherches : 3 (FR et EN, dont une sur le chenal et le VHF 12). Pages lues : 0 utile. Noonsite (2 pages), CruisersWiki et marinas.com renvoient 403 ; curacaomarine.com a une erreur de certificat. Les valeurs reposent donc sur les extraits de recherche et sur mes connaissances ; la plupart sont en confiance moyenne ou faible. Les tarifs viennent de CruisersWiki, sans date : à vérifier auprès de Curaçao Marine, qui affiche un barème 2026 que je n'ai pas pu lire. Un extrait mentionne VHF 16 et 69 pour Curaçao Marine, alors que le guide dit VHF 67 : je n'ai rien proposé sur ce point, à vérifier. Champs laissés vides faute d'information fiable : tirant d'entrée, places visiteurs, longueur max, tirant aux postes, catamarans, gardiennage, sûreté, calme, état des installations, accueil, disponibilité, clearance sur place, et la plupart des tarifs de services.",
+  "_tours": 10,
+  "_cout_usd": 0.047031840000000005
+ }
+}

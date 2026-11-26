@@ -1,6 +1,6 @@
 {
- "empreinte": "e4a05ef7007de27ed0cbfb099b7811ddf39d6993",
- "date": "2026-11-24",
+ "empreinte": "b3b73f99cbd1f16e6b9ee107b1e640e7daa3682e",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -11,7 +11,8 @@
   "position_wgs84": "15.8375, -61.5913",
   "connu": {
    "fond": "sable (Nature du fond)",
-   "activites": "excursions (Activités)"
+   "activites": "excursions (Activités)",
+   "relu": "oui"
   },
   "guide": [
    "Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet",
@@ -50,7 +51,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -389,9 +390,98 @@
   }
  },
  "reponse": {
-  "propositions": [],
-  "remarque": "Aucune proposition : je n'ai trouvé aucune source fiable sur un mouillage « Figuier » à Terre-de-Bas. Mes recherches (2 en français, 1 en anglais, 1 réglementaire, 1 page lue sur Wikipédia) ne donnent que l'Anse Figuier de Terre-de-Haut, dans la partie sud de l'île, décrite comme bordée d'une plage de sable doré. Cette page Wikipédia s'appuie sur une seule source, et sa référence concerne une autre plage (Martinique), donc elle ne suffit pas. Elle ne peut pas non plus être transposée à Terre-de-Bas, et le dossier demande justement de ne pas extrapoler le sable. Pour la baie des Saintes, les sources parlent de corps-morts obligatoires (environ 80 bouées) entre le bourg, l'îlet à Cabrit et le Pain de Sucre, mais rien ne prouve que cela s'applique à Figuier. La page Figaro Nautisme (2026-01-07) n'a pas pu être lue (erreur 403). Pour remplir ces champs, il faut une source locale : capitainerie des Saintes (VHF 12), DEAL Guadeloupe (annexes des mouillages), ou SHOM pour les fonds et profondeurs.",
-  "_tours": 7,
-  "_cout_usd": 0.05261271
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de sable connu : mouillage à l'ancre plausible hors corps-morts ; aucune bouée trouvée pour Figuier."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée à Figuier ; ~80 corps-morts dans la baie, gérés par LSM (VHF 08)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
+    "justification": "Corps-morts trouvés pour la baie des Saintes (bourg, Cabrit, Pain de Sucre), pas pour Figuier ; horaires LSM à vérifier."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible aux Antilles, courants locaux non signalés pour ce secteur."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E ; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houle d'alizé le plus souvent du secteur E à NE aux Antilles ; non vérifiée à Figuier."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique de l'Atlantique nord, juin à novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone trouvé dans les sources ; à quitter en alerte, à confirmer localement."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
+    "justification": "Vols d'annexe signalés au débarcadère du bourg en 2023-2024 ; rien trouvé pour Figuier."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols d'annexe au débarcadère du bourg (2023-2024) ; Figuier non signalé",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
+    "justification": "Signalement lu dans un résumé de Noonsite ; la page n'a pas pu être ouverte directement."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Anse_Figuier,_Terre-de-Haut",
+    "justification": "Wikipédia décrit une plage de sable doré ; le qualificatif « belle » reste un jugement."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage à l'ancre généralement libre hors corps-morts ; aucun tarif trouvé pour Figuier."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Territoire français : devise de référence en euros."
+   }
+  ],
+  "remarque": "Zone à vérifier : les sources (Wikipédia, guide existant) situent Anse Figuier sur Terre-de-Haut, côté sud, et non sur Terre-de-Bas ; les coordonnées 15.8375, -61.5913 n'ont pas été recoupées. Les pages Figaro Nautisme et Noonsite ont répondu 403 ; les infos Noonsite viennent de résumés de recherche. La page Wikipédia cite un article sur l'Anse-Figuier de Martinique, donc son appui est faible. Champs non renseignés faute de source fiable : capacité, profondeur, tirants, abri, statut, services (le guide indique qu'ils ne sont pas vérifiés ici), affluence, eau, fonds, approche, roulis.",
+  "_tours": 9,
+  "_cout_usd": 0.057495130000000005
  }
 }

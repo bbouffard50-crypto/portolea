@@ -1,6 +1,6 @@
 {
- "empreinte": "e195bc1ebc5423f46959d06ea1c64af921c9dfe4",
- "date": "2026-11-24",
+ "empreinte": "805ff2f617d4c559fe4dc229c7b4fd80ee703000",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,29 @@
    "statut_detail": "Ancre ou bouée selon la réglementation de la réserve, hors baignade et zones protégées (Détail du statut (texte court))",
    "plage": "Petite plage (Plage)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
-   "svc_shipchandler": "Sur place (Shipchandler)"
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "E (Secteurs abrités du vent)",
+   "saison": "Juin à novembre : saison cyclonique (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Gustavia : capitainerie, VHF 12 avant l'arrivée (Port d’entrée le plus proche)",
+   "prix_devise": "€ (Devise)",
+   "activites": "glisse ; nature ; culture et patrimoine (Activités)",
+   "surete_note": "Plage sans sauveteurs, prudence à la nage  ;  aucun incident signalé dans les sources (Sûreté : précision)",
+   "calme_note": "Passage des yachts et petits bateaux entrant et sortant du port de Gustavia (Calme : précision)",
+   "affluence_periode": "Décembre à avril, pics à Noël et au Nouvel An (Période chargée)",
+   "eau": "Claire (Qualité de l’eau)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_supermarche": "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+   "svc_restaurant": "À proximité (1 à 3 km) (Restaurant)",
+   "svc_bar": "À proximité (1 à 3 km) (Bar ou snack)",
+   "svc_gazole": "À proximité (1 à 3 km) (Gazole)",
+   "svc_pharmacie": "À proximité (1 à 3 km) (Pharmacie)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_location_voiture": "À proximité (1 à 3 km) (Location de voitures)",
+   "svc_taxi": "À proximité (1 à 3 km) (Taxi ou bus)",
+   "svc_distributeur": "À proximité (1 à 3 km) (Distributeur)",
+   "relu": "oui"
   },
   "guide": [
    "Anse de Public",
@@ -55,30 +77,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "vent_irregulier",
     "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
     "genre": "choix",
@@ -86,12 +84,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -102,21 +94,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -144,57 +121,8 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
     "champ": "prix_detail",
     "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -246,18 +174,6 @@
     }
    },
    {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -265,18 +181,6 @@
      "aucune": "Aucune",
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
     }
    },
    {
@@ -300,24 +204,18 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
@@ -328,11 +226,8 @@
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
-    "svc_distributeur": "Distributeur"
+    "svc_aeroport": "Aéroport"
    }
   }
  },
@@ -340,67 +235,35 @@
   "propositions": [
    {
     "champ": "bouees",
-    "valeur": "Bouées privées hors baie de Gustavia, sauf dôme rouge (capitainerie)",
-    "confiance": "faible",
+    "valeur": "Autour de Gustavia : bouées privées sauf celles à dôme rouge (capitainerie) ; bouées écologiques dans la réserve",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
-    "justification": "Règle générale de la baie de Gustavia selon bateaux.com ; aucune source ne décrit les bouées de Public en particulier."
+    "justification": "Bateaux.com : hors de la baie de Gustavia, bouées privées sauf dôme rouge géré par la capitainerie. Pas de détail propre à Public."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
+    "justification": "Bateaux.com : l'ancrage reste sans contrainte dans la baie de Gustavia. Aucun tarif propre à Public trouvé."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Ancrage sans contrainte dans la baie de Gustavia ; bouées privées hors baie, tarif non trouvé",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
+    "justification": "Bateaux.com décrit l'ancrage libre dans la baie et des bouées privées hors baie ; aucun montant publié."
    },
    {
     "champ": "capacite",
-    "valeur": "petite",
+    "valeur": "moyenne",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Petite crique devant la zone portuaire, fonds de 4 à 10 m ; déduction, pas de comptage trouvé."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible aux Antilles ; aucun courant de marée signalé pour ce mouillage dans les sources."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Abri des vents d'est, comme indiqué dans le dossier existant ; houle d'ouest exposée."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique atlantique ; période à risque pour un mouillage ouvert à la houle."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone reconnu à Public ; déduction à partir de la nature du mouillage ouvert en zone portuaire."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-barts/gustavia/view/clearance",
-    "justification": "Gustavia est le seul port d'entrée de l'île ; les formalités se font à la capitainerie, pas au mouillage."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Gustavia : capitainerie, VHF 12 avant l'arrivée",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-barts/gustavia/view/clearance",
-    "justification": "Noonsite : contacter la capitainerie sur VHF 12 deux heures avant l'arrivée ; formalités en ligne possibles avant."
+    "justification": "Petite anse devant la zone portuaire de Public ; estimation déduite de sa taille, aucun chiffre trouvé."
    },
    {
     "champ": "trajet_annexe",
@@ -408,87 +271,15 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Débarquement en annexe sur une petite plage proche de la zone portuaire ; distance non mesurée."
+    "justification": "Débarquement en annexe sur une petite plage voisine du mouillage ; trajet probablement inférieur à 200 m."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
-    "justification": "bateaux.com : l'ancrage est libre dans la baie ; le périmètre exact de Public reste à confirmer."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saint-Barthélemy est une collectivité française et utilise l'euro."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Ancrage libre dans la baie ; bouées privées hors baie sauf dôme rouge",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite",
-    "justification": "Règle générale de la baie selon bateaux.com ; à confirmer pour Public auprès de la capitainerie."
-   },
-   {
-    "champ": "activites",
-    "valeur": "glisse;observation;visite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Planche à voile et paddle sur place, snorkeling sur coraux et poissons, et proximité du centre de Gustavia."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
+    "champ": "debarque_mouille",
+    "valeur": "oui",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Zone portuaire très fréquentée ; vigilance habituelle sans incident grave connu dans les sources."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Plage sans sauveteurs, prudence à la nage ; aucun incident signalé dans les sources",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Sandee indique que la plage n'a pas de sauveteurs et conseille la prudence en nageant."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Anse peu fréquentée par rapport à Gustavia ; bruit lié surtout au trafic du port en journée."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Passage des yachts et petits bateaux entrant et sortant du port de Gustavia",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Sandee décrit le passage des yachts et petits bateaux qui entrent et sortent du port, à proximité de la plage."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Décembre à avril, pics à Noël et au Nouvel An",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Haute saison hivernale de Saint-Barthélemy, avec les fréquentations les plus fortes autour de Noël et du Nouvel An."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Sandee décrit la plage comme moins fréquentée malgré sa proximité avec Gustavia."
+    "justification": "Annexe posée sur une plage de sable : débarquement habituel à pied dans l'eau peu profonde, non vérifié."
    },
    {
     "champ": "approche",
@@ -496,155 +287,99 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Roches et herbiers en bordure selon le dossier existant ; mieux vaut arriver de jour, sans balisage connu."
+    "justification": "Côte ouest près de l'entrée de Gustavia, avec roches et herbiers en bordure et trafic de yachts ; de jour conseillé."
    },
    {
-    "champ": "eau",
-    "valeur": "claire",
+    "champ": "surete",
+    "valeur": "aucun",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
+    "justification": "Sandee décrit une anse abritée sans incident signalé ; plage sans surveillance, donc prudence à la nage."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Sandee décrit des eaux claires de la mer des Caraïbes, sans mention de pollution."
+    "justification": "Sandee qualifie le port de Gustavia d'animé, avec yachts entrant et sortant, surtout en journée."
    },
    {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "moyenne",
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
     "source": "web",
     "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Coraux, poissons tropicaux et gros animaux marins observables au snorkeling selon Sandee."
+    "justification": "Sandee indique que la plage est moins fréquentée malgré sa proximité avec Gustavia ; estimation pour le mouillage."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://cdnc.heyzine.com/flip-book/pdf/786faa986d5eae4d4869aff844b6d90663861330.pdf",
+    "justification": "Un plaisancier signale des fumées d'incinération gênantes par vent d'est, donc des nuisances selon le vent."
    },
    {
     "champ": "paysage",
-    "valeur": "agreable",
-    "confiance": "faible",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Petite plage de sable doré dans une crique abritée, proche du port de Gustavia, selon Sandee."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Supermarchés et épiceries dans le centre de Gustavia, à environ 1 km."
+    "justification": "Sandee décrit une végétation luxuriante, des collines de part et d'autre et le port de Gustavia plein de yachts."
    },
    {
     "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Boulangeries présentes dans le centre de Gustavia, à quelques minutes à pied."
-   },
-   {
-    "champ": "svc_glace",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Glaciers et salons de thé présents dans le centre de Gustavia."
-   },
-   {
-    "champ": "svc_restaurant",
-    "valeur": "proximite",
+    "valeur": "À proximité (1 à 3 km)",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Nombreux restaurants dans le centre de Gustavia, à proximité de la zone portuaire."
+    "justification": "Boulangeries installées à Gustavia, à quelques kilomètres du mouillage."
    },
    {
-    "champ": "svc_bar",
-    "valeur": "proximite",
+    "champ": "svc_essence",
+    "valeur": "À proximité (1 à 3 km)",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Bars et snacks dans le centre de Gustavia, à moins de 2 km."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le dossier existant indique le carburant à Gustavia, accessible depuis la zone portuaire de Public."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pharmacie dans le centre de Gustavia, à quelques minutes du mouillage."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Médecins et centre de santé à Gustavia, accessibles en voiture ou à pied."
+    "justification": "Le guide place le carburant à Gustavia, à la même distance que le gazole déjà renseigné."
    },
    {
     "champ": "svc_urgences",
-    "valeur": "proximite",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le centre hospitalier de Gustavia est situé dans la ville, à moins de 3 km de Public."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Médecins installés à Gustavia, à proximité du mouillage."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "Sur place",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Structure de soins d'urgence à Gustavia ; distance indicative, à vérifier."
+    "justification": "Le guide mentionne des ateliers dans la zone portuaire de Public ; spécialité électronique non précisée."
    },
    {
-    "champ": "svc_mecanique",
-    "valeur": "sur_place",
+    "champ": "svc_aeroport",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Le dossier existant signale des ateliers dans la zone portuaire de Public."
-   },
-   {
-    "champ": "svc_douches",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://sandee.com/saint-barthelemy/saint-barthelemy/gustavia/anse-de-public",
-    "justification": "Sandee indique l'absence de toilettes et de services à proximité de la plage."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Loueurs de voitures présents à Gustavia, accessibles depuis le mouillage."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Taxis disponibles à Gustavia, à proximité immédiate du port."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Liaisons maritimes depuis le port de Gustavia ; à vérifier auprès des compagnies."
-   },
-   {
-    "champ": "svc_distributeur",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Distributeurs automatiques dans le centre de Gustavia, à environ 1 km."
+    "justification": "L'aéroport de Saint-Jean est à plusieurs kilomètres de Gustavia, hors de la proximité de 1 à 3 km."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web et 4 pages lues (Sandee, bateaux.com, Noonsite via recherche, et une page 401 non lue). Peu de sources parlent de l'Anse de Public en particulier : bouées, prix, capacité et sûreté restent à confirmer auprès de la capitainerie de Gustavia. Non renseignés faute de source : tirant_max, longueur_max, vent_irregulier, debarque_mouille, nuisances (un forum évoque odeurs et fumées de l'incinérateur, mais sans URL exploitable), svc_marche, svc_eau_quai, svc_eau_bidons, svc_essence, svc_poubelles, svc_tri, svc_huiles, svc_eaux_noires, svc_voilerie, svc_electricite, svc_greement, svc_travel_lift, svc_grue, svc_cale, svc_carenage, svc_laverie, svc_gaz, svc_aeroport. Un groupe Facebook n'a pas été consulté.",
-  "_tours": 9,
-  "_cout_usd": 0.06345357
+  "remarque": "Recherches : 4 requêtes web et 2 pages lues (bateaux.com, Sandee). Les sources restent indigentes sur l'Anse de Public précisément : aucune page n'indique le nombre ni le gestionnaire des bouées de Public, ni tirant d'eau ou longueur max, ni tarif propre au site. Les champs vent_irregulier, abri_cyclonique, tirant_max, longueur_max, sûreté détaillée et la plupart des services (marché, eau, poubelles, carénage, grue, etc.) sont laissés vides faute de source fiable. Le retour de plaisancier sur les fumées d'incinération (heyzine) n'a été lu qu'à travers le résumé du moteur de recherche. Les valeurs de bouées et de tarif sont à confirmer auprès de la capitainerie de Gustavia.",
+  "_tours": 8,
+  "_cout_usd": 0.0606835
  }
 }

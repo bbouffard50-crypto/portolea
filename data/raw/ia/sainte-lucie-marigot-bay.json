@@ -1,6 +1,6 @@
 {
- "empreinte": "7f447d6ce86518413be4b696e501714b50627f23",
- "date": "2026-11-24",
+ "empreinte": "86e908bc2d2f0a78d9ca92bc3630c6bd13a64bd6",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -23,7 +23,20 @@
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_laverie": "Sur place (Laverie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_taxi": "Sur place (Taxi ou bus)"
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "bouees": "Bouées de la marina, réservables en ligne  ;  bouées de boys non officielles à l'entrée (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, risque de houle et de rafales fortes (Saison défavorable)",
+   "abri_cyclonique": "Trou à cyclone reconnu (Abri cyclonique)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Marigot Bay même (douane sur quai)  ;  Castries à environ 6 km (Port d’entrée le plus proche)",
+   "surete_note": "4 vols ou tentatives signalés au CSSN, dans et hors du lagon (Sûreté : précision)",
+   "affluence_periode": "Journée (excursions, bateaux touristiques)  ;  haute saison d'hiver (Période chargée)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "affluence": "Fréquenté (Affluence)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Marigot Bay / Yacht Haven",
@@ -31,12 +44,6 @@
    "Eau, carburant, chantier, commerces et excursions : Eau et électricité à quai. Douches et WC modernes, plus installations de l’hôtel. Pompage eaux noires sur demande. Carburant à l’entrée de la marina : gasoil et SP. Pas de chantier. Supérette, boulangerie, restaurants, bars, laverie, banques ; taxi/véhicule vers Castries, balade le long de la baie."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -51,7 +58,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -64,15 +71,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -114,22 +112,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
     "champ": "statut",
     "libelle": "Statut réglementaire",
     "genre": "choix",
@@ -143,21 +125,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -209,45 +176,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
    },
    {
     "champ": "calme",
@@ -259,18 +191,6 @@
      "anime_jour": "Animé en journée",
      "anime_soir": "Animé le soir",
      "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
     }
    },
    {
@@ -318,18 +238,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -370,117 +278,136 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Bouées de la marina, réservables en ligne ; bouées de boys non officielles à l'entrée",
+    "champ": "capacite",
+    "valeur": "grande",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://dockwa.com/explore/destination/z4c32r-marigot-bay-yacht-haven",
-    "justification": "Réservation de bouée possible en ligne ; plusieurs sources mettent en garde contre les bouées non officielles proposées à l'entrée."
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9269-informations-port-marigot-bay---marina",
+    "justification": "Fiche Figaro Nautisme : environ 42 places au port ; avec les bouées du lagon (~45 selon le guide), c'est un grand plan d'eau."
    },
    {
     "champ": "profondeur",
-    "valeur": "3,7 à 6",
-    "confiance": "faible",
+    "valeur": "4–7",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://marinas.com/view/marina/z4c32r_Marigot_Bay_Marina_Castries_Saint_Lucia",
-    "justification": "Profondeur d'approche minimale de 20 pi (≈6 m) sur une fiche ; MarineLink donne 12 à 15 pi (3,7 à 4,6 m). Sources en désaccord."
+    "url": "https://marinas.com/view/marina/z4c32r",
+    "justification": "Extraits de recherche : 12 à 25 pi selon les listings, 18 à 24 pi au mouillage ouest du beach club, soit environ 4 à 7 m."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "longueur_max",
+    "valeur": "85",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marée microtidale en mer des Caraïbes ; courant négligeable dans le lagon, d'après les descriptions de la baie."
+    "source": "web",
+    "url": "https://marinas.com/view/marina/z4c32r",
+    "justification": "Plusieurs listings indiquent 280 pi (≈ 85 m) comme longueur limite des places ; PortBooker donne 75 m, donc chiffre à confirmer."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/z4c32r",
+    "justification": "Mouillage interdit entre le Marigot Beach Club et la rive sud (traversée de câble) ; bouées de la marina recommandées dans le lagon."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Pas de mouillage entre le beach club et la rive sud (câble) ; grand mouillage à l'ouest du club",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/z4c32r",
+    "justification": "Interdiction de mouiller entre le beach club et la rive sud à cause d'un câble ; mouillage libre plus large à l'ouest."
    },
    {
     "champ": "abri_de",
-    "valeur": "E;NE;SE",
+    "valeur": "E; NE; SE",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte ouest de l'île : le relief abrite des alizés d'est à sud-est. Déduction géographique, non vérifiée."
+    "url": "",
+    "justification": "Baie du côté sous le vent de l'île : les alizés de l'est et du nord-est sont masqués par les collines, déduction plausible."
    },
    {
     "champ": "vent_irregulier",
     "valeur": "oui",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Baie encaissée entre collines : rafales et sautes de vent probables. Déduction, non vérifiée sur place."
+    "url": "",
+    "justification": "Rafales et vents tournants fréquents dans la baie, dus aux collines qui entourent le lagon ; cohérent avec les « rafales » du dossier."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, risque de houle et de rafales fortes",
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie étroite et abritée : le trajet annexe entre les bouées et le quai ou la plage ne dépasse guère quelques centaines de mètres."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Animé en journée (excursions, bateaux touristiques) et calme la nuit, d'après le profil du dossier et la fréquentation connue."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "Sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau à quai indiquée par le guide du mouillage."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "Sur place",
     "confiance": "haute",
     "source": "connaissance",
-    "justification": "Saison cyclonique des Antilles, de juin à novembre."
+    "url": "",
+    "justification": "Carburant (gasoil et essence) distribué à l'entrée de la marina, d'après le guide."
    },
    {
-    "champ": "abri_cyclonique",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Refuge cyclonique réputé, très utilisé par les gros yachts en saison cyclonique."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
+    "champ": "svc_travel_lift",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Douane et immigration sur le quai selon le guide du dossier ; les sites web divergent sur le statut de port d'entrée."
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier sur place."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Marigot Bay même (douane sur quai) ; Castries à environ 6 km",
+    "champ": "svc_grue",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Formalités sur le quai selon le guide ; Castries, port d'entrée principal de l'île, à environ 6 km au nord."
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier sur place, donc pas de grue de manutention."
    },
    {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-lucia/marigot-bay/",
-    "justification": "Plusieurs vols ou tentatives signalés au CSSN, dans et hors du lagon, d'après Noonsite : vigilance plutôt qu'incident isolé."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "4 vols ou tentatives signalés au CSSN, dans et hors du lagon (Noonsite)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-lucia/marigot-bay/",
-    "justification": "Quatre vols ou tentatives signalés au CSSN, dans et hors du lagon, selon Noonsite ; année non précisée."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-lucia/marigot-bay/",
-    "justification": "Mouillage extérieur fréquenté par bateaux touristiques et clients d'hôtel, d'après les descriptions de Noonsite."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Journée (excursions, bateaux touristiques) ; haute saison d'hiver",
+    "champ": "svc_cale",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Bateaux touristiques et excursions en journée ; la fréquentation monte pendant la haute saison d'hiver."
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier sur place, donc pas de cale de halage."
    },
    {
-    "champ": "roulis",
-    "valeur": "calme",
+    "champ": "svc_carenage",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Lagon abrité par le relief ; houle faible à l'intérieur, sillages de vedettes possibles."
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier sur place, donc pas d'aire de carénage."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "svc_aeroport",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Baie encaissée entre collines boisées, cadre très prisé des plaisanciers et des touristes."
+    "url": "",
+    "justification": "Aucun aéroport à moins de 3 km ; l'aéroport international le plus proche est à plusieurs dizaines de kilomètres."
    }
   ],
-  "_tours": 11,
-  "_cout_usd": 0.05869274999999999
+  "remarque": "Pages lues : marinas.com (z4c32r) et Figaro Nautisme n'ont donné que des extraits de recherche ; CruisersWiki, Navily, marinas.com (jqt11j) et Sail-the-Net renvoient 403 ou une page hors sujet, donc rien n'a été vérifié directement. Sources contradictoires sur la profondeur (12 à 25 pi) et les bouées : le champ « prix_montant » n'est pas renseigné (le guide donne 40 à 52 USD, un extrait Figaro indique 20 US$ pour les bouées officielles, sans date) ; « tirant_max » non renseigné (6,5 m sur PortBooker, incohérent avec 6 m de fond). « houle_de », « plage », « eau », « fonds_marins », « nuisances » et les autres services non trouvés restent vides. Le document guadeloupe.developpement-durable.gouv.fr concerne Marigot à Saint-Martin, ignoré. Les 6 recherches ont été faites (2 lots) ; ne jamais supposer que la question de la douane est tranchée : CruisersWiki dit que ce n'est pas un port d'entrée, le guide dit que oui.",
+  "_tours": 9,
+  "_cout_usd": 0.03206513
  }
 }

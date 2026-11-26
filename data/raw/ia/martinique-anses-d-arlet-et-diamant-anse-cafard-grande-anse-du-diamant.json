@@ -1,6 +1,6 @@
 {
- "empreinte": "e8aa68d7f009193b2f3abd184eb33421fae2b8bb",
- "date": "2026-11-24",
+ "empreinte": "834156409360a86f94df69afae751e70de0b8b84",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -17,8 +17,16 @@
    "paysage": "Agréable (Paysage)",
    "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
    "svc_restaurant": "Sur place (Restaurant)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
-   "profondeur": "3–6 (Profondeur (m, ex. 3–8))"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "profondeur": "3–6 (Profondeur (m, ex. 3–8))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Hivernage cyclonique, juin à novembre  ;  ancre de beau temps seulement (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin, port d'entrée le plus proche pour les formalités (Port d’entrée le plus proche)",
+   "eau": "Claire (Qualité de l’eau)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Cafard / Grande Anse du Diamant",
@@ -53,15 +61,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -103,22 +102,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
     "champ": "statut",
     "libelle": "Statut réglementaire",
     "genre": "choix",
@@ -132,21 +115,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -257,18 +225,6 @@
     }
    },
    {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -303,7 +259,6 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
@@ -338,80 +293,104 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "eau",
-    "valeur": "claire",
+    "champ": "trajet_annexe",
+    "valeur": "long ou exposé au clapot",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://azmartinique.com/en/where-to-go/beaches/anse-caffard",
-    "justification": "La fiche de la plage indique une qualité de baignade excellente. Elle ne porte pas sur le plan d'eau du mouillage lui-même."
+    "justification": "La page locale signale de fortes vagues et des courants à la baignade, et le guide décrit un débarquement difficile : trajet exposé."
    },
    {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://azmartinique.com/en/where-to-go/beaches/anse-caffard",
+    "justification": "Baie au pied du morne Larcher : rafales de relief possibles. Déduction non vérifiée par une source nautique."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
     "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La Martinique utilise l'euro ; le mouillage est noté gratuit (0 par nuit)."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage libre, aucune redevance signalée ; pas de bouée payante connue",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune source trouvée sur un droit de mouillage ici ; à confirmer sur place."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
     "source": "web",
     "url": "https://azmartinique.com/en/where-to-go/beaches/anse-caffard",
-    "justification": "Plusieurs bars et restaurants sont installés directement sur le sable de la plage, selon la fiche de la plage."
+    "justification": "Plage touristique avec bars et restaurants installés sur le sable, donc fréquentée. Pas de chiffre de fréquentation trouvé."
    },
    {
-    "champ": "fonds_marins",
-    "valeur": "tres_beaux",
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et vacances, en journée",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fréquentation surtout de jour, les week-ends et en vacances, par les visiteurs de la plage et du Diamant."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
     "confiance": "faible",
     "source": "web",
-    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-loisirs/2025-12-28/32660-la-perle-et-le-diamant-deux-joyaux-pour-plonger-en-martinique",
-    "justification": "Le Rocher du Diamant, tout proche, est reconnu pour la plongée. Le fond devant Anse Cafard n'est pas décrit précisément."
+    "url": "https://azmartinique.com/en/where-to-go/beaches/anse-caffard",
+    "justification": "Bars et restaurants sur le sable : l'animation se concentre le jour. Pas de précision sur la nuit."
    },
    {
-    "champ": "abri_de",
-    "valeur": "E;NE",
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Côte sous le vent des alizés de secteur est-nord-est, que les mornes protègent en partie. Déduction, non vérifiée sur place."
+    "justification": "Sargasses ou moustiques possibles selon le vent et la saison ; aucune source spécifique à cette baie."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Marnage très faible aux Antilles françaises ; le courant local reste à prendre en compte pour le mouillage."
+    "justification": "Aucun incident signalé trouvé dans les sources ; vigilance habituelle pour une baie ouverte et une annexe laissée à l'eau."
    },
    {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Baie ouverte sans trou à cyclone reconnu ; il faut quitter le mouillage en cas d'alerte."
+    "justification": "Entrée depuis la rade du Diamant, à vue ; à vérifier sur carte, les abords du rocher ont des fonds rocheux."
    },
    {
-    "champ": "saison",
-    "valeur": "Hivernage cyclonique, juin à novembre ; ancre de beau temps seulement",
-    "confiance": "moyenne",
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Saison cyclonique des Antilles, de juin à novembre. Le dossier du guide demande une ancre de beau temps seulement."
+    "justification": "Commerces du bourg du Diamant, à quelques kilomètres ou moins à pied ; distance non vérifiée sur une source."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "svc_boulangerie",
+    "valeur": "proximite",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de formalités de sortie ou d'entrée sur place ; elles se font dans un port d'entrée."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin, port d'entrée le plus proche pour les formalités",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le Marin, au sud de la Martinique, est le principal port d'entrée pour les plaisanciers. Vérifier auprès des autorités."
+    "justification": "Boulangerie probable au bourg du Diamant, tout proche de la plage ; non vérifiée sur une source."
    }
   ],
-  "remarque": "Pour Anse Cafard, les recherches n'ont trouvé ni arrêté, ni bouées, ni fond, ni profondeur, ni tirant ou longueur, ni données de houle. Ces champs restent absents. L'arrêté d'ancrage et d'amarrage des Anses-d'Arlet (Bourg et Grand Anse, fermés depuis le 26 décembre 2025, rci.fm) concerne une autre baie et n'a pas été reporté ici. Les bouées réservées du Rocher du Diamant ne sont pas non plus transposées. Le statut réglementaire reste à vérifier auprès de la Direction de la Mer ou de la capitainerie. La page bateaux.com a renvoyé une erreur 404, et la source Figaro (fonds_marins) n'a été lue que dans les extraits de recherche. Les valeurs « abri_de », « maree », « abri_cyclonique », « saison », « clearance » et « clearance_detail » viennent de connaissances générales, non de pages consultées.",
-  "_tours": 8,
-  "_cout_usd": 0.04542074
+  "remarque": "Recherches : 4 requêtes web, 3 pages lues (rci.fm, azmartinique.com ; figaronautisme renvoyé en 403, non lu). Champs non renseignés faute de preuve : bouees, capacite, tirant_max, longueur_max, abri_de, houle_de, statut, statut_detail, debarque_mouille, surete_note, calme_note, fonds_marins, autres services. Le projet de zone de mouillage autour du Rocher du Diamant (ZMEL, six mouillages) n'est pas confirmé comme en vigueur, et l'interdiction d'ancrage trouvée concerne les Anses-d'Arlet, pas Anse Cafard. Les propositions faibles sont des déductions à relire.",
+  "_tours": 9,
+  "_cout_usd": 0.057349260000000006
  }
 }

@@ -1,0 +1,55 @@
+{
+ "empreinte": "846556405ae5d28f1ba1a5893439b5c158a49f6e",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Aves de Sotavento",
+  "niveau": "île",
+  "pays": "Venezuela",
+  "dans": "Las Aves",
+  "escales": [
+   "Aves de Sotavento (point d’intérêt)"
+  ],
+  "guide": [
+   "Las Aves de Barlovento / Sotavento, Isla de Aves et Los Monjes — Ce que le guide retient : Isla de Aves est distincte de l’archipel Las Aves entre Los Roques et Bonaire. Aucun poste, plein, sortie d’eau ou accès public retenu. Los Monjes et les îlots littoraux tels que San Bernardo/Chimanas ou Islas Caracas ne sont pas des replis de plaisance établis dans ce guide."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Aves de Sotavento",
+  "description": [
+   "Les Aves de Sotavento forment la partie ouest de l'archipel de Las Aves, au Venezuela, en mer des Caraïbes, entre Bonaire à l'ouest et Los Roques à l'est. L'archipel compte 21 îlots et cayos répartis en deux ensembles de récifs de type atoll ; les îlots sont inhabités, et la mangrove couvre notamment Isla Maceta, au sud. Le territoire fait partie des dépendances fédérales vénézuéliennes, et son intérêt tient surtout à la nature : oiseaux de mer et récifs.",
+   "Pour un voilier, la zone demande avant tout de la prudence. Aucun poste d'amarrage, plein d'eau ou de carburant, sortie d'eau ni accès public à terre n'est retenu ici, donc aucun mouillage n'est établi. Les récifs nombreux exigent une navigation attentive, des cartes à jour et une bonne visibilité. Les formalités vénézuéliennes se règlent avant la traversée, auprès d'un agent local."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Aucun port d'entrée n'est établi sur l'archipel. Les sources consultées ne s'accordent pas sur le port où effectuer les formalités vénézuéliennes ; à confirmer auprès d'un agent local avant la traversée."
+   ],
+   [
+    "Mouillage",
+    "Aucun poste, aucun plein d'eau ou de carburant et aucune sortie d'eau ne sont retenus pour ces îlots, et l'accès public à terre n'est pas établi. Les mouillages éventuels ne sont pas garantis."
+   ],
+   [
+    "Approche",
+    "Les récifs sont nombreux autour des îlots. Naviguer de jour, avec des cartes récentes et une veille attentive ; les profondeurs sont annoncées, sans garantie."
+   ]
+  ],
+  "histoire": [
+   [
+    "1678",
+    "Une force néerlandaise attire une flotte française sur les récifs de l'archipel, où treize navires sont perdus."
+   ],
+   [
+    "1978",
+    "Le Venezuela et les Pays-Bas fixent les limites maritimes entre les dépendances fédérales vénézuéliennes et les Antilles néerlandaises."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Las_Aves_Archipelago"
+  ],
+  "remarque": "Ne pas confondre avec l'île d'Aves, isolée bien plus au nord, qui n'appartient pas à cet ensemble de récifs. Les sources ne s'accordent pas sur le port d'entrée au Venezuela ; rien de ce qui concerne les formalités ou le mouillage ne doit être tenu pour acquis sans confirmation locale.",
+  "_tours": 7,
+  "_cout_usd": 0.04565487
+ }
+}

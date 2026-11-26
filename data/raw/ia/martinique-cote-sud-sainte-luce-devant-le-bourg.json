@@ -1,6 +1,6 @@
 {
- "empreinte": "9562f4d1dc95b77a587030126315432f81d441e6",
- "date": "2026-11-24",
+ "empreinte": "c8797e248e396748f52b281d58f895ee3ad49a52",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -9,20 +9,16 @@
   "nom": "Sainte-Luce, devant le bourg",
   "zone": "Martinique · Côte sud",
   "position_wgs84": "14.4668, -60.9219",
-  "connu": {},
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "statut_detail": "Mouillage interdit en zone marine protégée  ;  amarrage sur bouées seulement (arrêté, périmètre à vérifier) (Détail du statut (texte court))",
+   "activites": "randonnée (Activités)",
+   "relu": "oui"
+  },
   "guide": [],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -61,7 +57,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -74,15 +70,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -138,23 +125,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -217,21 +187,6 @@
     "libelle": "Détail du prix",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
    },
    {
     "champ": "surete_note",
@@ -417,72 +372,16 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "bouees",
+    "champ": "bouees",
+    "valeur": "Bouées en bordure de la zone interdite, de la pointe Borgnèse à la pointe Philippeaux ; nombre inconnu",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Article : mouillage interdit dans la zone marine protégée de Sainte-Luce, amarrage autorisé seulement sur bouées en bordure. Aucune date d'arrêté."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Mouillage interdit en zone marine protégée ; amarrage sur bouées seulement (arrêté, périmètre à vérifier)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Zone allant du sud de la pointe Borgnèse à la pointe Philippeaux ; un Mémento cite aussi un décret de 2000 sur le « Trou du diable »."
-   },
-   {
-    "champ": "amarrage",
-    "valeur": "bouee",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Amarrage des bateaux autorisé uniquement sur les bouées installées en bordure de la zone interdite au mouillage."
-   },
-   {
-    "champ": "approche",
-    "valeur": "technique",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://charter-compass-pro.lovable.app/journal/sainte-luce-yacht-charter-cruising-guide",
-    "justification": "Ligne discontinue de récifs (caye de Sainte-Luce) à 0,2–0,6 mille au large, selon un guide de charter en ligne, non recoupé."
-   },
-   {
-    "champ": "activites",
-    "valeur": "randonnee",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sitytrail.com/en/trails/2725292-Sainte-Luce--",
-    "justification": "Un sentier relie le bourg de Sainte-Luce à l'anse Mabouya (tracé de randonnée répertorié, extrait de recherche)."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible en Martinique ; les courants côtiers restent négligeables au mouillage devant le bourg."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE; E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte sud-est exposée aux alizés et à la houle d'est-nord-est ; déduction non vérifiée sur une page."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "SO; O",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Déduction : abri probable depuis l'ouest et le sud-ouest, à l'opposé des alizés ; non vérifiée sur une page."
+    "justification": "Un article bateaux.com décrit des bouées placées en bordure de la zone protégée ; nombre, gestionnaire et charge non précisés."
    }
   ],
-  "remarque": "Sources : bateaux.com (lue) ; Mémento réglementation mer de l'Observatoire de l'eau (PDF illisible, « Trou du diable », décret n°00-435 du 18/02/2000 seulement vu dans un extrait de recherche) ; guide charter et sentier sitytrail (extraits de recherche, non lus). Le périmètre exact (pointes Borgnèse et Philippeaux, Trou du diable) et sa position par rapport au bourg restent à confirmer auprès de la préfecture, de la DEAL ou du Parc naturel marin. La fiche IFRECOR 2007 renvoie une erreur 404. Non renseignés faute de source : bouées (nombre, gestionnaire), profondeur, fond, capacité, prix, sûreté, calme, affluence, eau, plage. 6 recherches et 4 lectures de page effectuées.",
-  "_tours": 11,
-  "_cout_usd": 0.07999041999999999
+  "remarque": "Seul champ proposé : les autres champs manquants n'ont pas de source fiable trouvée. Le guide travel lovable.app (fonds et profondeurs) est exclu : ses chiffres contredisent l'arrêté et il n'est pas vérifiable. L'arrêté 00-435 du 18/02/2000 (cité dans le mémento DEAL 2022) n'a pas pu être lu ni confirmé en vigueur ; le PDF du mémento était illisible à la lecture. Le texte réglementaire actuel reste à vérifier auprès de la préfecture (RAA) ou de la DEAL avant de publier le statut.",
+  "_tours": 7,
+  "_cout_usd": 0.05003787000000001
  }
 }

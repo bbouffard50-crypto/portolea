@@ -1,0 +1,51 @@
+{
+ "empreinte": "b428e2cee9ced756a941c8ebddcee1fd230182a9",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Allan’s Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Allan’s Cay (mouillage)"
+  ],
+  "guide": [
+   "Nord Exumas : Highborne Cay / Allan’s–Leaf Cay / Norman’s Cay — Mouillage et prix : Marina à Highborne et Norman’s selon poste ; ancre sur plaque de sable hors herbiers, récifs et chenaux. Les zones peu profondes et courants de passe limitent les fenêtres ; pas de prix d’ancre privée général.",
+   "Nord Exumas : Highborne Cay / Allan’s–Leaf Cay / Norman’s Cay — Services et visite : Eau et carburant à réserver aux marinas, autonomie pour les cays sans quai. Iguanes à ne pas nourrir, snorkeling seulement par faible courant ; pas de portique vérifié."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Allan’s Cay",
+  "description": [
+   "Allan’s Cay désigne un petit groupe de cayes inhabitées, entourées de récifs, à l’extrême nord des Exumas, au centre de l’archipel des Bahamas. Il se trouve à une trentaine de milles au sud-est de Nassau. Avec Leaf Cay et U Cay, il forme l’aire naturelle de l’iguane d’Allan, un iguane rocheux qu’on ne rencontre nulle part ailleurs. Ces animaux s’approchent volontiers des visiteurs sur les plages, et la Bahamas National Trust veille à leur protection.",
+   "Côté navigation, c’est une halte qu’on intègre au parcours des Exumas, plutôt qu’un but en soi. Les fonds peu profonds et les courants aux passes limitent les fenêtres favorables, d’où l’intérêt de vérifier la météo avant de mouiller. Eau et carburant se prennent dans les marinas de Highborne Cay et de Norman’s Cay, selon les postes disponibles. Les cayes voisines n’ont pas de quai : il faut donc partir avec des réserves complètes. Sur place, on ne nourrit pas les iguanes, et la plongée au masque n’est praticable que lorsque le courant est faible."
+  ],
+  "arriver": [
+   [
+    "Formalités d’entrée",
+    "Allan’s Cay n’est pas un port d’entrée. Les sources citent le dock public de Black Point (Grand Exuma), au statut discuté, et George Town. Appelez la douane de George Town avant d’arriver pour confirmer. Pavillon jaune à l’arrivée."
+   ],
+   [
+    "Mouillage",
+    "Cherchez un fond sableux pour l’ancre, en restant loin des herbiers et des passes où le courant porte. Les fonds annoncés, d’environ 2,5 à 3,5 m, restent sans garantie. Le côté ouest est le plus proche des plages. Vent fort ou houle rendent le lieu vite inconfortable."
+   ],
+   [
+    "Ravitaillement",
+    "Pour le ravitaillement, comptez sur les marinas de Highborne Cay et de Norman’s Cay, selon les postes disponibles. Sans quai sur place, il faut arriver avec des réserves pleines d’eau et de carburant."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://www.bahamas.com/plan-your-trip/things-to-do/allen-cay-iguanas",
+   "https://www.iguanafoundation.org/what-we-support/rock-iguanas/allen-cays-rock-iguana/",
+   "https://www.bahamascustoms.gov.bs/wp-content/uploads/2016/04/PortsofEntryOrder_1.pdf",
+   "https://waterwayguide.com/link/bahamas-ports-of-entry-2018",
+   "https://www.myoutislands.com/bahamas-sailing/bahamas-ports-of-entry"
+  ],
+  "remarque": "Corrections : la description et l’arrivée ont été réécrites à partir des faits seulement, avec d’autres tournures. Histoire laissée vide : les dates du dossier (colonisation depuis les années 1990, puffins d’Audubon) n’ont pas été confirmées par mes recherches. Événements vides : aucune fête ou régate annuelle sûre trouvée. Recherches faites sur quatre requêtes ; une seule page a été lue, les autres sont des extraits de résultats, donc les sources listées sont à vérifier. Black Point est une entrée officielle selon la liste des ports d’entrée, mais la douane y clare rarement les bateaux : il faut appeler George Town. Le nombre d’iguanes varie selon les sources (de quelques centaines à environ 1 000). Les profondeurs viennent d’une fiche de mouillage voisin et peuvent être anciennes. Le dossier indique « pas de portique vérifié » : rien n’est écrit à ce sujet.",
+  "_tours": 4,
+  "_cout_usd": 0.02936078
+ }
+}

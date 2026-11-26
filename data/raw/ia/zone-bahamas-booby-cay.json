@@ -1,0 +1,60 @@
+{
+ "empreinte": "ad43b783296121123ca1715c680ce2d55e1c8d42",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Booby Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Bahamas",
+  "escales": [
+   "Booby Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Conception Island / Booby Cay — Escale, fond et limites : Parc, récifs, sable discontinu et aucun port aménagé ; halte de beau temps là où le parc l’autorise. Aucun mouillage de repli par front.",
+   "Conception Island / Booby Cay — Services et accès à terre : Pas d’eau, pompe, commerces ou location ; visite naturelle sans rien prélever."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Booby Cay",
+  "description": [
+   "Booby Cay est un petit îlot voisin de Conception Island, dans l'archipel des Bahamas. Il est rattaché au milieu naturel de cette île, où se mêlent oiseaux nicheurs, tortues marines et récifs. On vient ici pour observer la nature, sans village ni infrastructure à terre.",
+   "Pour un voilier, il ne s'agit pas d'une escale d'accueil : aucune installation ne permet d'y recevoir un bateau, et l'on ne peut pas s'y réfugier quand un front approche. Une halte reste possible par temps calme, dans les zones autorisées par le parc, sur un fond mêlant sable et récifs. Rien ne se procure à terre, ni ravitaillement ni eau douce, et l'on ne prélève rien sur place."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Il n'y a pas de port d'entrée sur l'île. Les formalités se font dans un port d'entrée officiel des Bahamas avant de rejoindre Conception Island, par exemple à George Town, sur Great Exuma."
+   ],
+   [
+    "Mouillage",
+    "Halte de beau temps seulement, sur sable et récifs, dans les zones autorisées par le parc. Quand une dépression approche, il faut appareiller à temps, car l'on ne peut pas s'abriter sur place."
+   ],
+   [
+    "Approche",
+    "Le chenal intérieur comporte des bancs de sable mouvants, et la vitesse annoncée y est limitée à 4 nœuds. Les bancs bougent et les récifs sont proches : avancer à vue, de préférence avec le soleil haut."
+   ]
+  ],
+  "histoire": [
+   [
+    "Début du XXe siècle (probable)",
+    "Cinq bâtiments en pierre et mortier témoignent d'une petite communauté de pêcheurs et d'agriculteurs."
+   ],
+   [
+    "1971",
+    "Le Bahamas National Trust obtient un bail de deux ans sur l'île."
+   ],
+   [
+    "Aujourd'hui",
+    "L'île est gérée comme parc national par le Bahamas National Trust et reste inhabitée."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://bnt.bs/national-parks/san-salvador/conception/"
+  ],
+  "remarque": "Corrections apportées : description réécrite sans reprendre les tournures du guide ; suppression des affirmations non vérifiées (nombre de colonies, rôle de Colomb, « certains historiens »). Points à vérifier avant publication : (1) le statut de Booby Cay dans le parc est contesté : la page du BNT le groupe avec l'île principale, une autre source le dit hors aire protégée ; (2) la page du BNT signale trois mouillages installés pour les gros bateaux et un puits cimenté en 1969, ce qui contredit « pas d'eau » et « aucun mouillage » du dossier, mais ces éléments concernent l'île principale ; le texte ne promet ni l'un ni l'autre ; (3) date de création du parc : 1964 ou 1978 selon les pages, non retenue ; (4) le nom Booby Cay désigne aussi un îlot près de Mayaguana, non traité ; (5) une source de navigation signale un mouillage à Booby Cay, au coin de Conception Island : non repris, faute de confirmation. Seule la page du BNT a été lue en entier ; les autres résultats de recherche n'ont été utilisés que pour orienter la vérification. George Town comme port d'entrée : à confirmer auprès des autorités avant publication.",
+  "_tours": 6,
+  "_cout_usd": 0.04375769
+ }
+}

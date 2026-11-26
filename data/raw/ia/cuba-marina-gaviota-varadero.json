@@ -1,0 +1,873 @@
+{
+ "empreinte": "fbcdd9d387e93d4beb46ac40bce9c5ebfddf7c9c",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Marina Gaviota Varadero",
+  "zone": "Cuba · Cuba",
+  "position_wgs84": "23.1908, -81.1292",
+  "connu": {
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "1000 (Places au total (nombre))",
+   "tirant_poste": "3.50 (Tirant d’eau aux postes (m))",
+   "vhf": "16 (Canal VHF)",
+   "clearance": "Oui (Clearance sur place)",
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [
+   "Varadero : Gaviota / Dársena",
+   "Poste, fond et restrictions : Deux installations distinctes, ne pas confondre leurs guichets. Marina Gaviota : plus de 1 000 places, tirant d’eau jusqu’à 3,50 m. Appel obligatoire des Guardafronteras et de la capitainerie VHF 16 à 12 milles de la côte ; permanence 24 h/24 pour les arrivées internationales. Port d’entrée : inspection complète à bord au quai de quarantaine. Pas d’ancre libre à l’arrivée. Tarifs au devis, devise réelle à demander.",
+   "Eau, carburant, chantier, courses et visite : Gaviota : eau et électricité aux pontons, douches et WC, eaux noires pompées. Carburant à l’entrée. Travelift et ateliers de base. Courses et accès routier sur la péninsule ; plage et Matanzas selon situation."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : places pour visiteurs étrangers et statut de port d'entrée officiel."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-4522/marina-gaviota-varadero",
+    "justification": "Avis récent : entrée bien balisée jusqu'au dernier virage ; les marques du canal ne sont pas toujours suivies au départ."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mer des Caraïbes à marnage très faible ; courant au quai jugé négligeable, non vérifié pour ce site."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway;pendille",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Pontons flottants ; amarrage cul au quai (med-moor) ; accostage le long du quai restreint selon la fiche."
+   },
+   {
+    "champ": "catamarans",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : places pour catamarans indiquées, sans précision sur la largeur des places."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Lignes de réservation et de ventes par téléphone listées ; pas de réservation en ligne trouvée."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110;220",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau cubain en 110 V et 220 V ; tension effectivement disponible au quai non vérifiée."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau électrique cubain fonctionne en 60 Hz."
+   },
+   {
+    "champ": "langues",
+    "valeur": "es;en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Espagnol langue officielle ; anglais courant dans le personnel touristique de Varadero."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marina Gaviota Varadero elle-même : port d'entrée officiel, dédouanement sur place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : la marina est un port d'entrée officiel avec service de dédouanement sur place."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité au ponton (mention ancienne, à confirmer)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : amarrage annoncé avec eau et électricité ; la date de cette mention n'est pas précisée."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "25",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aéroport de Varadero à une vingtaine de km du centre ; durée de taxi estimée, non vérifiée."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Hiver (déc. à avr.) et juillet-août",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique de Varadero : hiver nord-américain et vacances d'été ; dates indicatives."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;gastronomie;excursion",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Centre de plongée, restaurant de fruits de mer et marché cités ; excursions possibles vers Matanzas."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plan d'eau de marina supposé abrité ; clapot possible par vent fort, aucune source trouvée."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-4522/marina-gaviota-varadero",
+    "justification": "Entrée annoncée bien balisée jusqu'au dernier virage ; des plaisanciers conseillent une connaissance locale."
+   },
+   {
+    "champ": "installations",
+    "valeur": "bonnes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Marina reconstruite et agrandie depuis 2014 ; état général récent, pas de détail sur l'entretien des pontons."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : l'eau est incluse dans l'amarrage ; tarif non daté, à confirmer."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : l'électricité est incluse dans l'amarrage ; tarif non daté, à confirmer."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Fiche PredictWind : wifi payant à l'heure par carte ; le tarif indiqué est ancien, en CUC."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Électricité listée parmi les services de la marina sur la fiche PredictWind."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Wifi listé parmi les services de la marina sur la fiche PredictWind."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Laverie listée parmi les installations de la marina sur la fiche PredictWind."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Recyclage listé parmi les installations de la marina ; modalités de tri non détaillées."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Supermarché cité sur la fiche ; site étendu où le vélo est conseillé, donc pas forcément dans l'enceinte."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Restaurant de fruits de mer sur place ; le homard peut être cuisiné à la demande."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Bar listé parmi les services de la marina sur la fiche PredictWind."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Voilier (sailmaker) listé parmi les services de la marina sur la fiche PredictWind."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "La fiche mentionne un élévateur de mise à terre (haulout) ; le type d'appareil reste à confirmer."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Mise à terre (haulout) listée sur la fiche PredictWind ; dimensions de la cale non précisées."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Chantier avec aire de stockage pavée ; travaux possibles en autonomie, matériel à apporter."
+   },
+   {
+    "champ": "svc_stockage_sec",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/matanzas-province/marina-gaviota-varadero",
+    "justification": "Aire de stockage pavée décrite sur la fiche PredictWind ; tarifs de stockage non publiés."
+   }
+  ],
+  "remarque": "Les pages Noonsite et Waterway Guide ont renvoyé une erreur 403 : leurs informations ne viennent que des extraits de recherche, sans lecture complète. La fiche PredictWind mélange des données anciennes (tarifs de 2016, wifi en CUC, nombre de places contradictoire : 187 ou 1400) ; aucun tarif actuel n'a été trouvé, donc les champs de prix de nuitée, de devise et d'unité restent vides. Les champs sur les courants, la houle, la cyclone et la sûreté n'ont pas de source fiable et sont laissés vides. Les coordonnées diffèrent selon les sources (écart d'environ 1 à 2 km), ce qui n'a pas été corrigé. Un bon point de contact à vérifier : le téléphone de la marina, ou un message VHF 68 ou 16.",
+  "_tours": 8,
+  "_cout_usd": 0.048390209999999996
+ }
+}

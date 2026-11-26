@@ -1,6 +1,6 @@
 {
- "empreinte": "37a702898eca12ff6638463052e367c465fcd4cb",
- "date": "2026-11-24",
+ "empreinte": "ae5ca15bf402760cc25be31972854af2efcd2442",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -10,7 +10,13 @@
   "zone": "Jamaïque · Jamaïque",
   "position_wgs84": "17.8867, -76.3233",
   "connu": {
-   "activites": "excursions (Activités)"
+   "activites": "excursions (Activités)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Port d'entrée officiel  ;  officiers parfois venus de Kingston, environ US$65 (Port d’entrée le plus proche)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "affluence": "Souvent seul (Affluence)",
+   "relu": "oui"
   },
   "guide": [
    "Ocho Rios / Oracabessa et Bowden–Port Morant",
@@ -18,17 +24,6 @@
    "Services et visite : Des achats et transports à Ocho Rios, excursion Dunn’s River ; plus limités ailleurs. Eau, pompe et levage NC."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -67,7 +62,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -163,21 +158,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -255,18 +235,6 @@
     }
    },
    {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
     "champ": "surete",
     "libelle": "Sûreté",
     "genre": "choix",
@@ -287,18 +255,6 @@
      "anime_jour": "Animé en journée",
      "anime_soir": "Animé le soir",
      "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
     }
    },
    {
@@ -408,12 +364,12 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée ; ancrage devant la station des garde-côtes",
+    "confiance": "faible",
     "source": "web",
     "url": "https://www.CruisersWiki.org/wiki/Port_Morant",
-    "justification": "Mouillage décrit devant le poste des garde-côtes ; aucun port de plaisance ni club listé. Pas de bouées trouvées."
+    "justification": "CruisersWiki indique un mouillage devant la station des garde-côtes et ne mentionne aucune bouée ; absence de preuve, pas de confirmation."
    },
    {
     "champ": "capacite",
@@ -421,31 +377,23 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Déduit : petit site, peu utilisé commercialement, seul le poste garde-côtes y est installé ; pas de chiffre trouvé."
+    "justification": "Petit havre peu fréquenté, sans activité commerciale, base des garde-côtes seule ; le guide signale souvent un bateau seul."
    },
    {
-    "champ": "approche",
-    "valeur": "delicate",
+    "champ": "maree",
+    "valeur": "non",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/jamaica/bowden-harbour-port-morant/view/clearance",
-    "justification": "Approche très peu profonde sur les derniers 100 m environ, selon l'extrait Noonsite consulté (page non lue, 403)."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible sur les côtes jamaïcaines (de l'ordre de quelques dizaines de cm) ; courants négligeables en rade."
    },
    {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/jamaica/bowden-harbour-port-morant/view/clearance",
-    "justification": "Port d'entrée officiel ; un plaisancier signale un dédouanement sans problème, mais les services viennent parfois de Kingston."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Port d'entrée officiel ; officiers parfois venus de Kingston, environ US$65 (info Noonsite 2016)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/jamaica/bowden-harbour-port-morant/view/clearance",
-    "justification": "Noonsite (dernière mise à jour janvier 2016) signale un coût d'environ US$65 pour faire venir les officiels ; à confirmer."
+    "champ": "saison",
+    "valeur": "Cyclones de juin à novembre (Atlantique Nord)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle de l'Atlantique Nord : 1er juin au 30 novembre."
    },
    {
     "champ": "statut",
@@ -453,19 +401,27 @@
     "confiance": "faible",
     "source": "web",
     "url": "https://www.CruisersWiki.org/wiki/Port_Morant",
-    "justification": "Mouillage devant le poste garde-côtes indiqué sans restriction trouvée ; statut réglementaire non vérifié."
+    "justification": "Mouillage signalé devant la station des garde-côtes, port d'entrée ; aucune interdiction relevée, mais règles locales non vérifiées."
    },
    {
-    "champ": "affluence",
-    "valeur": "seul",
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://www.CruisersWiki.org/wiki/Port_Morant",
-    "justification": "Port plus utilisé commercialement ; seul le poste garde-côtes y est installé, sans marina listée."
+    "justification": "CruisersWiki signale de l'eau disponible au Bowden Wharf ; information ancienne, à confirmer auprès de la station."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/explore/jamaica/bowden-harbour-port-morant/",
+    "justification": "Noonsite mentionne un petit restaurant à Bowden Harbour ; emplacement précis non indiqué, d'où la proximité plutôt que sur place."
    }
   ],
-  "remarque": "Les deux pages principales (Noonsite clearance, CruisersWiki Port Morant) ont renvoyé HTTP 403 à la lecture ; les faits viennent des extraits de recherche, à vérifier. Rien trouvé sur les bouées, la profondeur, le fond, les abris ou la marée : ces champs restent vides. Les coordonnées Noonsite du quai garde-côtes (17°53.11'N, 76°19.06'W) correspondent au point du dossier. Pas de statut de sûreté ni de tarif de mouillage trouvé. Recherches : 4 ; pages lues : 0.",
-  "_tours": 8,
-  "_cout_usd": 0.05298059
+  "remarque": "Pages consultées (CruisersWiki, Noonsite docking, marinas.com, Yachting Monthly) renvoyant 403 ou inaccessibles : les valeurs reposent sur les extraits des résultats de recherche, donc moins solides. Aucune source trouvée pour profondeur, fond, tirants, longueurs, prix, sûreté, eau, plage, paysage, abri cyclonique ni abri vent : laissés vides. Le guide remarque aussi que le levage et l'eau sont NC. Pas d'arrêté jamaïcain trouvé sur les bouées. Pour vérifier, consulter le Port Authority of Jamaica ou un pilote à jour.",
+  "_tours": 10,
+  "_cout_usd": 0.04226483
  }
 }

@@ -1,6 +1,6 @@
 {
- "empreinte": "b00e497a2019e6f60ba99a260c81f17d6032a66a",
- "date": "2026-11-24",
+ "empreinte": "f5bbeaceec2840a1194e2e98c3ed65e52a1c4e4a",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -11,8 +11,16 @@
   "position_wgs84": "15.8463, -61.6329",
   "connu": {
    "plage": "Petite plage (Plage)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_medecin": "Sur place (Médecin)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Petite-Anse / Bord de Mer, Terre-de-Bas",
@@ -69,7 +77,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -358,12 +366,7 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
-    "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
@@ -373,7 +376,6 @@
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
     "svc_pharmacie": "Pharmacie",
-    "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
@@ -389,80 +391,92 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "svc_supermarche",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Petite-Anse,_les_Saintes",
-    "justification": "La page Wikipédia décrit Petite-Anse comme le centre commercial de Terre-de-Bas, avec épiceries et commerces dans le bourg."
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Alizés d'E/NE ; le bourg, sur la côte ouest de Terre-de-Bas, serait abrité. Déduction non vérifiée sur une source."
    },
    {
-    "champ": "svc_boulangerie",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Petite-Anse,_les_Saintes",
-    "justification": "La page Wikipédia cite des boulangeries dans le bourg de Petite-Anse, à Terre-de-Bas."
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone connu dans le port du bourg de Terre-de-Bas ; à quitter en cas d'alerte (non vérifié)."
    },
    {
-    "champ": "svc_marche",
-    "valeur": "sur_place",
+    "champ": "saison",
+    "valeur": "Juillet–octobre : pic cyclonique et orages ; suivre les alertes",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Petite-Anse,_les_Saintes",
-    "justification": "La page Wikipédia mentionne un marché dans le bourg de Petite-Anse ; jours et horaires non précisés."
+    "source": "connaissance",
+    "justification": "Saison cyclonique des Antilles françaises, de juin à novembre, avec un pic en août–octobre."
    },
    {
-    "champ": "svc_restaurant",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Petite-Anse,_les_Saintes",
-    "justification": "La page Wikipédia signale des restaurants dans le bourg de Petite-Anse, à Terre-de-Bas."
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Les formalités d'entrée des Saintes se font à Terre-de-Haut, pas au bourg de Terre-de-Bas (non vérifié)."
    },
    {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Petite-Anse,_les_Saintes",
-    "justification": "La page Wikipédia signale des bars dans le bourg de Petite-Anse, à Terre-de-Bas."
+    "champ": "clearance_detail",
+    "valeur": "Terre-de-Haut, bourg des Saintes (douane, gendarmerie)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Formalités d'entrée sur l'archipel traitées à Terre-de-Haut ; à confirmer auprès de la gendarmerie ou de la douane."
    },
    {
-    "champ": "svc_medecin",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Petite-Anse,_les_Saintes",
-    "justification": "La page Wikipédia cite une clinique communautaire dans le bourg ; il s'agit d'un dispensaire, pas forcément d'un médecin permanent."
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petit bourg de Terre-de-Bas, réputé plus calme que Terre-de-Haut ; ambiance animée surtout en journée."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petit port local sans place visiteurs à quai ; quelques bateaux seulement, selon mon souvenir."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'incident connu trouvé ; vigilance habituelle, comme dans tout bourg ouvert de l'archipel."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Bourg avec cases créoles et vue sur la mer ; paysage agréable, sans être un site exceptionnel."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le bourg de Terre-de-Bas accueille les ferries ; sillages possibles selon les passages, rouleur par certaines houles."
    },
    {
     "champ": "svc_ferry",
     "valeur": "sur_place",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les liaisons maritimes vers Terre-de-Bas accostent au bourg de Petite-Anse, d'après mon souvenir ; à vérifier auprès des compagnies."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Terre-de-Bas n'a pas d'aéroport ; la piste des Saintes est sur Terre-de-Haut, à une traversée en mer de Petite-Anse."
+    "justification": "Liaisons maritimes régulières des Saintes accostant au bourg de Terre-de-Bas."
    }
   ],
-  "remarque": "Les champs de mouillage (amarrage, bouées, fond, profondeur, tirants, abris, sûreté, calme, prix, etc.) ne sont pas renseignés : aucune source exploitable. Les fiches Navily (y compris 13314, « Petite Anse - Pain de sucre », qui concerne un autre site) et le blog Navily ont renvoyé 403 à la lecture. Le guide indique qu'il n'y a pas de place à quai visiteurs et que l'eau, le carburant et le chantier sont non confirmés : je n'ai donc rien proposé pour ces champs. Attention aux homonymes : la Petite Anse de Terre-de-Haut est un autre mouillage.",
-  "_tours": 7,
-  "_cout_usd": 0.030463180000000003
+  "remarque": "Recherches peu concluantes pour ce mouillage précis : aucune page ne décrit le port de Petite-Anse à Terre-de-Bas (fond, profondeur, bouées, tarif). La seule source trouvée, Wikipédia (en), confirme que Petite-Anse est un quartier de Terre-de-Bas et y situe la mairie, la poste et le dispensaire, sans données de mouillage ; je ne la cite pas comme source de champ car elle n'apporte aucune valeur retenue. Les fiches Navily « Petite Anse » (12 bouées, fond sable à 10 m) concernent Terre-de-Haut ou le Pain de Sucre et ont été écartées, conformément à la consigne « ne pas confondre ». Navily et Noonsite étaient inaccessibles (403). L'arrêté préfectoral 2020-140 trouvé concerne l'accès aux plages du Bord de Mer, pas le mouillage, et n'a pas été utilisé pour le statut. Champs laissés vides faute de source : amarrage, bouees, capacite, fond, profondeur, tirant_max, longueur_max, maree, houle_de, vent_irregulier, statut, statut_detail, trajet_annexe, debarque_mouille, prix_*, surete_note, calme_note, affluence_periode, approche, eau, nuisances, fonds_marins, et la plupart des services. Plusieurs propositions sont de simples déductions (faible) à vérifier localement.\"}",
+  "_tours": 10,
+  "_cout_usd": 0.04357189
  }
 }

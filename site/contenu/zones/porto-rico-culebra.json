@@ -1,0 +1,67 @@
+{
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-locations/pr-us-vi, https://welcome.topuertorico.org/thingstodo/culebra-events.shtml, https://en.wikipedia.org/wiki/Culebra,_Puerto_Rico, https://www.fws.gov/refuge/culebra/about-us. Publié sans relecture (D057).",
+ "nom_article": "Culebra",
+ "description": [
+  "Culebra est une petite île de Porto Rico, située à l’est de la grande île, entre Vieques et Saint-Thomas. Elle compte moins de 2 000 habitants, et son village principal, Dewey, sert de centre. Le paysage mêle collines sèches, baies, récifs et îlots, dont Culebrita et les cayos voisins, dont une partie est protégée en refuge. Les eaux claires attirent les plongeurs et les amateurs de snorkeling. Son caractère calme et peu construit en fait une escale agréable pour un équipage de croisière.",
+  "Pour un voilier, Ensenada Honda est le mouillage le plus abrité : une passe balisée y mène, qu’il faut aborder avec prudence, puis la baie intérieure protège de la houle et des vents d’est et nord-est. Dakity, Tamarindo et Flamenco offrent d’autres options selon le vent et la houle ; Flamenco ne sert pas de refuge quand la houle vient du nord. À Dewey, on trouve épiceries, restaurants, boulangeries et bars, ainsi que des voiturettes et des vélos à louer. Le carburant et le levage ne sont pas garantis partout, il faut donc les préparer à l’avance. Débarquez en annexe aux pontons et aux plages du village, et respectez les zones de protection des tortues et des coraux ainsi que les chenaux des ferries."
+ ],
+ "arriver": [
+  [
+   "Entrée et formalités",
+   "Dès l’arrivée, signalez-vous à la CBP : la station de Dewey Dock, à Ensenada Honda, figure sur la liste officielle, mais ses horaires sont à confirmer. Le port d’entrée le plus proche reste Fajardo. Le téléphone ou une application agréée permettent aussi de déclarer votre arrivée."
+  ],
+  [
+   "Mouillages",
+   "Dans la baie d’Honda, l’ancrage n’est permis que dans les secteurs autorisés ; le fond peut être boueux, sableux ou couvert d’herbiers. À Dakity et sur la côte ouest, on prend plutôt une bouée, gérée localement. Flamenco n’offre aucun abri face à une houle du nord."
+  ],
+  [
+   "Accès à Honda",
+   "Une fois la passe franchie, la cuvette intérieure se trouve à l’abri de la houle et des vents d’est à nord-est. Le balisage est net, mais toutes les bouées ne sont pas éclairées la nuit. Les sondes sont à vérifier sur une carte officielle récente ; aucune garantie n’est donnée ici."
+  ]
+ ],
+ "histoire": [
+  [
+   "1880",
+   "L’Espagne engage officiellement le peuplement de l’île."
+  ],
+  [
+   "26 juin 1903",
+   "Le président Theodore Roosevelt réserve les terres publiques de l’île et des cayos voisins à la Marine."
+  ],
+  [
+   "27 février 1909",
+   "Une partie de l’archipel est désignée comme réserve d’oiseaux ; certains îlots restent protégés aujourd’hui."
+  ],
+  [
+   "1917",
+   "Culebra obtient le statut de municipalité autonome."
+  ],
+  [
+   "1975",
+   "La Marine quitte l’île après des années de protestations, et les tirs cessent."
+  ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    3
+   ],
+   "nom": "Tournoi de pêche de Culebra",
+   "texte": "Compétition de pêche hauturière ouverte aux pêcheurs locaux et aux visiteurs, avec remise de prix."
+  },
+  {
+   "mois": [
+    7
+   ],
+   "nom": "Fêtes patronales de Nuestra Señora del Carmen",
+   "texte": "Fête du saint patron à Dewey, avec procession, musique, artisanat et cuisine traditionnelle."
+  },
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Fiesta de Artesanía de Culebra",
+   "texte": "Salon annuel de l’artisanat local, avec musique et cuisine portoricaine."
+  }
+ ]
+}

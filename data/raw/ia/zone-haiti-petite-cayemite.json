@@ -1,0 +1,61 @@
+{
+ "empreinte": "7a710aad5d4a25faf1aef29020ee82222a42972a",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Petite Cayemite",
+  "niveau": "île",
+  "pays": "Haïti",
+  "dans": "Haïti",
+  "escales": [
+   "Libertalia (port ou marina)",
+   "Petite Cayemite (point d’intérêt)"
+  ],
+  "guide": [
+   "Île à Vache, Cayemites, Tortue et îlots du nord — Statut à retenir : Les anciens récits d’ancre et de débarquement ne valent pas feu vert actuel, même hors de la capitale. Pas d’escale de loisir conseillée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Petite Cayemite",
+  "description": [
+   "Petite Cayemite est une des deux grandes îles des Cayemites, archipel du golfe de la Gonâve, au large de la côte sud-ouest d'Haïti. Elle se trouve juste à l'ouest de la Grande Cayemite, à une trentaine de kilomètres à l'est de Jérémie, dans le département de la Grand'Anse. Les deux îles couvrent ensemble entre 45 et 51 km², selon les chiffres disponibles. Autrefois couvertes de forêts de bois précieux, elles abritent encore une faune rare, dont un rapace en danger critique d'extinction.",
+   "Pour un voilier, l'île n'est pas une escale conseillée. Aucune source consultée ne décrit de mouillage ni d'abri à Petite Cayemite, et les anciens récits de mouillage ne valent pas autorisation aujourd'hui. Libertalia figure parmi les escales du secteur, mais aucune description vérifiée ne la décrit encore. Avant tout projet de route, il faut vérifier la situation sécuritaire et les formalités auprès des autorités haïtiennes."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "Haïti n'a pas de port d'entrée officiel réservé aux voiliers. La formalité peut se faire dans un port de commerce, à confirmer auprès des autorités avant le départ."
+   ],
+   [
+    "Libertalia",
+    "Port ou marina cité comme escale, sans description vérifiée. Les conditions d'accès, de profondeur et de services ne sont pas connues ici : à confirmer avant de la retenir."
+   ],
+   [
+    "Petite Cayemite",
+    "Aucun mouillage décrit, approche et abris inconnus, et la zone est déconseillée à la plaisance. Les sources citent l'île à Vache comme secteur de mouillage, ce qui ne vaut pas pour les Cayemites."
+   ]
+  ],
+  "histoire": [
+   [
+    "Autrefois",
+    "Les îles étaient couvertes de forêts de bois précieux, dont le gaïac."
+   ],
+   [
+    "2009",
+    "La population de l'archipel est estimée à 5 022 habitants."
+   ],
+   [
+    "Janvier 2020",
+    "Un faucon de Ridgway, espèce en danger critique, est photographié à Petite Cayemite : première observation documentée de l'espèce aux Cayemites depuis plus d'un siècle."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Les_Cayemites",
+   "https://wikimonde.com/article/Les_Cayemites"
+  ],
+  "remarque": "Libertalia n'apparaît dans aucune source lue : son statut (port ou marina) reste à vérifier. Superficie : 45 km² selon la version anglaise, 51,29 km² selon la version française. Formalités d'entrée : tirées d'un extrait de recherche d'une page de plaisance spécialisée, non lue en entier (accès refusé). Avertissement de sécurité : repris du dossier. Aucune coordonnée ni date de mise à jour dans les textes.",
+  "_tours": 9,
+  "_cout_usd": 0.053426930000000004
+ }
+}

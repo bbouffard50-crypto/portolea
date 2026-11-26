@@ -1,0 +1,56 @@
+{
+ "empreinte": "da74a88d631bcc174428db90da5acc2312155372",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "The Indians",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "The Indians (point d’intérêt)"
+  ],
+  "guide": [
+   "Norman : The Bight, Benures, The Caves et The Indians / Pelican — Amarrage, fond et prix : The Bight : bouées de nuit commerciales. Benures : ancre sur sable seulement là où elle est admise. Caves/Indians : bouées de jour, pas de règle transposable depuis The Bight. The Bight : entrée large et profonde, fonds 5 à 15 m ; excellent abri par presque tous les temps. Bouées payantes des BVI ou d’opérateurs privés.",
+   "Norman : The Bight, Benures, The Caves et The Indians / Pelican — Services et visite : Repas possibles à The Bight selon ouverture ; aucun plein/chantier aux sites de snorkeling. Restaurants de plage et bar flottant *Willy T* ; grottes de *The Caves* et *The Indians* pour le snorkeling."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Indians",
+  "description": [
+   "Les Indians forment un petit groupe d'îlots rocheux et inhabités des Îles Vierges britanniques, au cœur de la mer des Caraïbes. Ils se trouvent près de Norman Island, entre Pelican Island à l'est et une petite île américaine à l'ouest. Leur nom vient de leur silhouette, qui évoque, vue de loin, une coiffe amérindienne. Ce sont surtout des pinacles de roche escarpés, entourés d'eaux peu profondes. On y vient pour le snorkeling et la plongée : c'est l'un des sites les plus fréquentés des BVI, juste après l'épave du RMS Rhone.",
+   "Pour un voilier, ce sont des bouées de jour, et non un mouillage à l'ancre : l'ancrage y est interdit pour protéger les récifs. Il faut un permis du parc national, à acheter aux douanes après l'entrée ou à l'office du Trust à Road Town. Ces bouées ne se prennent pas pour la nuit, et les places sont disputées : arriver tôt le matin aide à en trouver une. Les tarifs, annoncés selon le nombre de personnes à bord, sont à confirmer. Sur les sites de snorkeling, il n'y a ni plein ni chantier ; les restaurants de plage et le bar flottant Willy T se trouvent dans le secteur de Norman Island."
+  ],
+  "arriver": [
+   [
+    "Entrée et permis",
+    "Entrée dans le pays à Road Town, à Tortola. Le permis de parc national s'achète aux douanes après l'entrée ou à l'office du Trust à Road Town. Tarifs annoncés, sans garantie."
+   ],
+   [
+    "Bouées de jour",
+    "Bouées du parc national, réservées au jour : pas de nuit sur ces bouées. Limite de temps annoncée de 90 minutes selon des sources anciennes, premier arrivé premier servi. Ne jamais laisser le bateau sans surveillance."
+   ],
+   [
+    "Abri et ancrage",
+    "Pas de mouillage de nuit ici et ancrage interdit dans le secteur pour protéger les récifs. Pour passer la nuit, il faut chercher un autre mouillage, par exemple à The Bight, à Norman Island."
+   ]
+  ],
+  "histoire": [
+   [
+    "Sans date",
+    "Les îlots tiennent leur nom de leur ressemblance, vue de loin, avec une coiffe amérindienne."
+   ],
+   [
+    "1883",
+    "Robert Louis Stevenson publie Treasure Island ; ses carnets indiquent qu'il n'est jamais venu aux BVI, et le lien avec Norman Island reste discuté."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/The_Indians"
+  ],
+  "remarque": "Seule la page Wikipédia sur The Indians a été lue en entier. Les règles de permis, la limite de temps et les tarifs viennent d'extraits de recherche et de sources anciennes : à vérifier auprès du BVI National Parks Trust. La position exacte des îlots varie selon les sources. La date de 1883 et le fait sur Stevenson concernent Norman Island, pas les Indians, et sont donnés comme contexte du secteur.",
+  "_tours": 7,
+  "_cout_usd": 0.05519524
+ }
+}

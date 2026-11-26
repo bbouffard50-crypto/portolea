@@ -1,0 +1,57 @@
+{
+ "empreinte": "54e0e72b803e5367ae86c129dcf115390c5773eb",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Flamingo Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Ragged Islands",
+  "escales": [
+   "Flamingo Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town — Escale, fond et limites : Série de mouillages de beau temps sur sable selon côté ; très peu d’abris sûrs et aucun poste automatique par front d’ouest. Duncan Town n’est pas une escale facile de plein pour un bateau profond.",
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town — Services et accès à terre : Autonomie complète et marge de repli ; achats et transport uniquement si arrangeables à Duncan Town, pas de chantier."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Flamingo Cay",
+  "description": [
+   "Flamingo Cay est une petite île des Ragged Islands, dans la chaîne des Jumentos, à l'extrême sud de l'archipel des Bahamas. Elle se trouve au sud de Water Cay et au nord de Ragged Island, où se situe le village de Duncan Town. Ce qui frappe ici, c'est le vide : pas de services, très peu de monde et une nuit noire, sans lumière visible sur une quarantaine de milles. Plages abritées sur le côté sous le vent, grotte accessible en annexe au nord, sentiers de randonnée et bon snorkeling attirent les navigateurs qui cherchent le calme loin des routes touristiques.",
+   "Pour un voilier, Flamingo Cay n'est pas une escale publiée : son intérêt est le mouillage de beau temps. Deux mouillages sur le côté ouest, sur sable, avec des profondeurs annoncées de 3 à 8 m, sans permis ni bouée. Le fond tient bien, mais l'abri reste partiel : un vent d'ouest soufflé fort expose la côte, et les fronts froids peuvent faire tourner le vent. La baie au nord protège bien des vents du sud, mais reste roulante avec une brise de nord-est modérée. Aucun service à terre : il faut être autonome en eau, en vivres et en carburant."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Aucun port d'entrée n'est signalé à Flamingo Cay ni dans les Raggeds, et les pages consultées ne décrivent pas la procédure de douane pour cette zone. Aucun permis de mouillage n'est exigé, d'après les informations disponibles. Renseignez-vous auprès des autorités bahamiennes avant de partir."
+   ],
+   [
+    "Mouillages",
+    "Deux mouillages sur le côté ouest, sur sable, fond qui tient bien, profondeurs annoncées de 3 à 8 m. Le mouillage nord offre un bon abri contre les vents du sud. Pas de bouées. Avec un front venu de l'ouest, la place n'est pas sûre : partez-la tant que la météo est stable."
+   ],
+   [
+    "Services et autonomie",
+    "Aucun service à terre à Flamingo Cay. Duncan Town, sur Ragged Island, est le seul village de la chaîne ; les achats et le transport y sont à arranger sur place. Duncan Town n'est pas facile pour faire le plein avec un bateau à fort tirant d'eau. Prévoyez vivres, eau et carburant."
+   ]
+  ],
+  "histoire": [
+   [
+    "2017",
+    "L'ouragan Irma vide presque toute la population de Ragged Island."
+   ],
+   [
+    "1973",
+    "Les Bahamas accèdent à l'indépendance le 10 juillet 1973."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://yachtway.com/places-to-go/flamingo-cay/",
+   "https://www.noforeignland.com/guides/countries/bs/areas/raggeds-jumentos"
+  ],
+  "remarque": "Escale non publiée : le dossier ne donne que le point d'intérêt, donc la page décrit l'approche et les abris sans rien promettre. La page du guide sur Ragged Island (services, Duncan Town) a répondu 403 et n'a pas pu être lue ; les informations sur Duncan Town et l'entrée viennent de pages secondaires et de la recherche. Profondeurs annoncées, sans garantie : ce n'est pas un guide de navigation officiel.",
+  "_tours": 9,
+  "_cout_usd": 0.055897100000000005
+ }
+}

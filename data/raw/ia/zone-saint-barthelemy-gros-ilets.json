@@ -1,0 +1,57 @@
+{
+ "empreinte": "1160c8298c3b7889ca5d5ab6345da9a9624acc4b",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Gros Îlets",
+  "niveau": "île",
+  "pays": "Saint-Barthélemy",
+  "dans": "Saint-Barthélemy",
+  "escales": [
+   "Gros Îlets (point d’intérêt)"
+  ],
+  "guide": [
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Amarrage, fond et prix : À Fourchue, bouées/possibilités selon zonage et gabarit ; ancre non présumée. Les autres rochers de réserve n’offrent pas un poste par simple analogie.",
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Services et déplacements : Autonomie complète, randonnée à Fourchue si accès autorisé et débarquement sûr."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Gros Îlets",
+  "description": [
+   "Gros Îlets est un rocher situé au large de Saint-Barthélemy, parmi les îlots qui entourent l'île. Il fait partie de la réserve naturelle nationale créée en 1996, qui protège les herbiers, les récifs coralliens et les oiseaux de mer nichant sur les îlots. Le site se remarque surtout pour son paysage et sa vie marine, qu'on découvre le plus souvent depuis le bateau.",
+   "Pour un voilier, le rocher n'a pas de poste de mouillage établi : il ne faut pas compter s'y amarrer. Les mouillages permis se trouvent seulement dans certaines parties des baies voisines de Fourchue et de Colombier, où des bouées écologiques sont proposées. L'entrée dans le pays se fait à Gustavia, où la capitainerie répond sur le VHF 12. À terre, rien n'est signalé sur les îlots : le bateau doit se suffire à lui-même."
+  ],
+  "arriver": [
+   [
+    "Entrée à Gustavia",
+    "Entrez par Gustavia : appelez la capitainerie sur le VHF 12 avant de manœuvrer ou d'engager le chenal, à 5 nœuds au plus. Les formalités se font en ligne avant l'arrivée ; le document imprimé est visé par un point agréé, dont la capitainerie de Gustavia."
+   ],
+   [
+    "Mouillage et bouées",
+    "Aucun poste n'est établi au rocher Gros Îlets. Le mouillage n'est permis que dans certaines parties des baies de Fourchue et de Colombier. Des bouées écologiques y sont proposées, pour 20 tonnes et 25 mètres au plus, 96 heures consécutives au plus."
+   ],
+   [
+    "Approche et vitesse",
+    "Près des îlots, la vitesse est limitée à 5 nœuds, à moins de 100 mètres. Ne ramassez ni coraux, ni plantes, ni coquillages ni crustacés. Les mammifères marins doivent rester à plus de 300 mètres."
+   ]
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Le décret n° 96-885 du 10 octobre 1996 crée la réserve naturelle de Saint-Barthélemy autour de cinq zones maritimes."
+   ],
+   [
+    "1996",
+    "Le même décret interdit la pêche au filet, à la nasse et la chasse sous-marine sur toute la réserve marine."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
+   "https://www.agencedelenvironnement.fr/en/page/on-the-water"
+  ],
+  "remarque": "Les pages lues ne citent pas Gros Îlets de la même façon : l'une le range en zone de protection simple, l'autre ne le nomme pas. Le mouillage au rocher n'est pas établi. La brochure 2023 de la réserve n'a pu être lue ; bouées, débarquement et formalités sont à confirmer auprès de l'autorité de la réserve et de la capitainerie. Aucune coordonnée ni date de mise à jour. Les profondeurs et tarifs ne sont pas renseignés.",
+  "_tours": 8,
+  "_cout_usd": 0.05842104000000001
+ }
+}

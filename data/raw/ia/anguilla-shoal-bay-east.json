@@ -1,0 +1,563 @@
+{
+ "empreinte": "c848593bcc5b10a2af382de57f499ed1ec0e3480",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Shoal Bay East",
+  "zone": "Anguilla · Anguilla",
+  "position_wgs84": "18.2526, -63.0381",
+  "connu": {
+   "nuit": "jour",
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "calme": "Animé en journée (Calme)",
+   "plage": "Petite plage (Plage)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_ferry": "Sur place (Ferry)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Shoal Bay East, Rendezvous Bay, Meads Bay et Blowing Point",
+   "Amarrage, fond et prix : Shoal Bay East : bouées de jour et récif. Baies ouest/sud : ancre seulement en zone et météo adaptées, ne pas utiliser un chenal de ferry ou une zone balisée de baignade.",
+   "Eau, carburant, réparations, commerce et sorties : Restaurants, plages et véhicules à terre, pas de portique ou quai carburant confirmé. Sombrero au large : îlot isolé, aucun poste yacht ou service vérifié."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées du Marine Park (Department of Fisheries and Marine Resources), nombre non précisé ; jour 6h–19h, bateaux de 55 pieds max, permis et redevance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf",
+    "justification": "Brochure du gouvernement : champ de bouées à Shoal Bay East, usage de jour seulement, interdit au-delà de 55 pieds, permis de mouillage requis. Nombre de bouées non trouvé."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de plus de deux miles avec champ de bouées ; déduction plausible, aucun nombre de bouées trouvé."
+   },
+   {
+    "champ": "fond",
+    "valeur": "sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zentacle.com/Beach/9419/shoal-bay-reef",
+    "justification": "Plage de sable clair et fin ; le fond au droit des bouées est présumé sableux, près du récif. Recoupement partiel seulement."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "16.7",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/anguilla/view/restrictions",
+    "justification": "Utilisation des bouées interdite au-delà de 55 pieds (environ 16,8 m), selon Noonsite et la brochure du Marine Park."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible aux Antilles ; courant de marée négligeable dans cette baie abritée par le récif."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, houle et orages possibles",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique des Petites Antilles, du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte sur la mer, sans trou à cyclone reconnu ; à quitter en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf",
+    "justification": "La brochure du Marine Park interdit l'ancrage à Shoal Bay East et impose les bouées, dans une zone de mouillage désignée."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage interdit à Shoal Bay East ; bouées du Marine Park, de jour (6h–19h)",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf",
+    "justification": "Brochure du gouvernement : pas d'ancrage à Shoal Bay East, bouées de jour uniquement, de 6h à 19h tous les jours."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/anguilla/view/restrictions",
+    "justification": "Noonsite indique que Shoal Bay n'est pas un port d'entrée ; les formalités se font ailleurs."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Sandy Ground (Road Bay), côte ouest, port d'entrée le plus proche",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sandy Ground est le principal port d'entrée pour la plaisance à Anguilla ; non vérifié sur une page officielle."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable accessible à pied depuis le mouillage aux bouées, débarquement habituel les pieds dans l'eau."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; observation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.divebuddy.com/divesite/6380/shoal-bay-reef/",
+    "justification": "Le récif de Shoal Bay est proposé pour la plongée et le snorkeling ; la nature sous-marine est l'attrait principal."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://anguillafocus.com/safety-fears-spark-prosecution-warning-for-anguillas-reckless-boat-operators/",
+    "justification": "Des baigneurs signalent des bateaux passant très près à Shoal Bay ; pas de vols signalés dans les sources trouvées."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Bateaux rapides signalés près des baigneurs ; la police prévient les contrevenants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://anguillafocus.com/safety-fears-spark-prosecution-warning-for-anguillas-reckless-boat-operators/",
+    "justification": "Article Anguilla Focus : la police menace de poursuites les opérateurs imprudents près des baigneurs de Shoal Bay."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage très fréquentée par les excursions en journée ; guide indique une animation en journée."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison de décembre à avril, week-ends et journées d'excursions",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fréquentation maximale en haute saison hivernale et les week-ends, quand les bateaux d'excursion arrivent."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eaux turquoise et claires typiques du nord d'Anguilla ; pas de rejet connu."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses parfois présentes selon le vent et la saison, sur les plages au vent de l'île."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.divebuddy.com/divesite/6380/shoal-bay-reef/",
+    "justification": "Récif de Shoal Bay référencé pour la plongée et le snorkeling ; intérêt réel mais pas un site d'exception."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.zentacle.com/Beach/9419/shoal-bay-reef",
+    "justification": "Long croissant de sable rose-blanc bordé de turquoise, souvent cité comme l'une des plus belles plages d'Anguilla."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bars et snacks de plage sur Shoal Bay East, dans la continuité des restaurants signalés par le guide."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes web, 2 pages lues. La brochure du Marine Park (PDF) n'a pas été lisible, et Noonsite renvoie 403 : plusieurs justifications s'appuient sur les extraits des résultats de recherche. Non renseignés faute de source : prix (montant, devise, détail), profondeur, tirant d'eau, houle, vent, abri, trajet en annexe, services d'approvisionnement, carburant, eau et réparations. Les frais et le nombre de bouées restent à vérifier auprès du Department of Fisheries and Marine Resources.",
+  "_tours": 8,
+  "_cout_usd": 0.06287440000000001
+ }
+}

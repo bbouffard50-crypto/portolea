@@ -1,0 +1,516 @@
+{
+ "empreinte": "d3acaadc1c6205f25305f42093a0667f80df7f2e",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Hatchet Bay",
+  "zone": "Bahamas · Eleuthera",
+  "position_wgs84": "25.3492, -76.4935",
+  "connu": {
+   "amarrage": "ancre? ; quai? (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "fond": "sable ; vase (Nature du fond)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Eleuthera : Governor’s Harbour / Hatchet Bay / Rock Sound",
+   "Mouillage et prix : Governor’s Harbour : ancre selon mer, ou quai public selon usage ; Hatchet Bay : accès resserré, bassins/places à vérifier ; Rock Sound : ancre sur sable ou vase selon point, baie ouverte selon secteur.",
+   "Services et visite : Villages, boutiques et livraison/achat à terre selon disponibilité ; eau et carburant direct non garantis à chaque arrêt. Voiture/taxi sur arrangement, cavernes et Ocean Hole à Rock Sound."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "2 bouées à Farrington's Boaters Haven (est) ; les autres pourries (2017)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/anchorage/2-1088/hatchet-bay",
+    "justification": "Waterway Guide : 2 bouées seulement, à Farrington's ; blog de 2017 : les bouées de la baie sont pourries. Statut actuel non vérifié."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtwhitepepper.blogspot.com/2015/04/mooring-balls-at-hatchet-bay.html",
+    "justification": "Un blog (2015) estime la place pour plus de 200 bouées dans la baie ; aujourd'hui, mouillage libre sans bouées fiables."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "3–6",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/anchorage/2-1088/hatchet-bay",
+    "justification": "Waterway Guide : 10 à 20 pieds dans le mouillage, soit 3 à 6 m ; Marinas.com indique 7 à 25 pieds (2 à 8 m)."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marnage et courants généralement faibles aux Bahamas ; aucun courant documenté dans la baie, à confirmer près du chenal."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N; NE; E; SE; S; SO; O; NO",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtwhitepepper.blogspot.com/2015/04/mooring-balls-at-hatchet-bay.html",
+    "justification": "Baie fermée sur toute sa longueur ; un blog (2015) parle de « 360 degrés de protection », Waterway Guide la dit très abritée."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Cyclones de juin à novembre (saison cyclonique atlantique)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique officielle : du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/anchorage/2-1088/hatchet-bay",
+    "justification": "Waterway Guide : l'une des meilleures protections d'Eleuthera, à privilégier en cas de coup de vent ; bouées de cyclone hors service."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Governor's Harbour (Eleuthera), à confirmer ; Hatchet Bay sur liste ancienne",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Governor's Harbour est un port d'entrée connu d'Eleuthera ; la présence de Hatchet Bay sur la liste douanière reste à confirmer."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.boatnews.com/story/43434/an-original-method-of-escaping-water-spotted-in-the-bahamas",
+    "justification": "Accès unique par un chenal creusé dans la roche, d'environ 30 m de large et 3 m de fond ; prudence, de jour de préférence."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtwhitepepper.blogspot.com/2015/04/mooring-balls-at-hatchet-bay.html",
+    "justification": "Ancrage libre sans frais connus ; les bouées étaient payantes en 2015, tarif actuel non vérifié."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouées louées par un restaurant en 2015 ; ancrage libre, tarif actuel inconnu",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtwhitepepper.blogspot.com/2015/04/mooring-balls-at-hatchet-bay.html",
+    "justification": "Un blog (2015) indique que le restaurant voisin facturait les bouées ; aucun tarif récent trouvé."
+   },
+   {
+    "champ": "activites",
+    "valeur": "visite",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.showcaves.com/english/bs/caves/HatchetBay.html",
+    "justification": "La Hatchet Bay Cave, grotte ouverte à la visite, est répertoriée sur showcaves.com."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/anchorage/jwfpl_Hatchet_Bay_Anchorage_Alice_Town_EL_Bahamas",
+    "justification": "Une épicerie à terre vendant aussi bières et spiritueux, selon une description ancienne de guide nautique, non datée."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/anchorage/jwfpl_Hatchet_Bay_Anchorage_Alice_Town_EL_Bahamas",
+    "justification": "Un point d'achat d'eau à terre, selon la même description ancienne de guide nautique, à vérifier."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/anchorage/jwfpl_Hatchet_Bay_Anchorage_Alice_Town_EL_Bahamas",
+    "justification": "Deux restaurants à terre, selon la même description ancienne de guide nautique, non datée."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/anchorage/jwfpl_Hatchet_Bay_Anchorage_Alice_Town_EL_Bahamas",
+    "justification": "Un atelier de réparation électrique marine à terre, selon la même description ancienne de guide nautique."
+   }
+  ],
+  "remarque": "Sources en conflit ou anciennes : la situation des bouées (Waterway Guide actuel contre blogs 2015-2017), la profondeur (Marinas.com en pieds, converti en mètres) et l'approche (largeur du chenal rapportée entre 25 et 30 m). Les pages Waterway Guide ont renvoyé une erreur 403 : je n'ai lu que le blog (2015, mis à jour 2017) et ne me suis appuyé sur les résultats de recherche Waterway que pour les chiffres cités. Les services (épicerie, restaurants, électricité) viennent d'une description ancienne et non datée ; à vérifier. Statut réglementaire, tirant, longueur, sûreté, calme, eau, plage et paysage : rien de fiable trouvé, champs laissés vides. Les coordonnées de l'approche diffèrent selon les sources ; je n'en ai pas proposé.",
+  "_tours": 9,
+  "_cout_usd": 0.05859742999999999
+ }
+}

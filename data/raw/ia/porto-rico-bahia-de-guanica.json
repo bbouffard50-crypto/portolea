@@ -1,0 +1,494 @@
+{
+ "empreinte": "28138768e729caee1bb961260f7cf2e474420a2f",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Bahía de Guánica",
+  "zone": "Porto Rico · Porto Rico",
+  "position_wgs84": "17.9598, -66.9106",
+  "connu": {
+   "amarrage": "ancre? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "herbier (Nature du fond)",
+   "activites": "glisse (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)"
+  },
+  "guide": [
+   "Sud-ouest/ouest : Guánica, La Parguera, Boquerón, Puerto Real, Mayagüez et Rincón",
+   "Amarrage, fond et prix : Marinas, rade ou ancre selon site ; Guánica et La Parguera : récifs, herbiers et faibles fonds ; Rincón peut être inconfortable par houle. Mayagüez commercial : poste et formalités sur instruction.",
+   "Services et visite : Puerto Real : eau et gazole rapportés, prix ancien non repris ; appeler quai de Puerto Real avant approche. Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "DRNA : bouées de mouillage installées, Guánica inclus ; nombre et gestion à vérifier",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://repository.library.noaa.gov/view/noaa/30649/noaa_30649_DS1.pdf",
+    "justification": "Programme de bouées du DRNA (plus de 270 à l'échelle de l'île) ; un document NOAA cité en extrait mentionne Guánica. Non lu en entier."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "6–8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf",
+    "justification": "Mouillage à environ 7,9 m dans une base de données ; sondes cartographiées de 21 à 25 pieds (6,4–7,6 m) près de la rade. Chiffres non vérifiés."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.primerahora.com/noticias/puerto-rico/notas/denuncian-poca-vigilancia-en-la-bahia-de-guanica/",
+    "justification": "L'article de 2020 parle d'une zone de réserve avec demande d'application permanente par l'État ; le statut exact n'est pas vérifié."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Zone de réserve naturelle (DRNA) ; réglementation locale à vérifier avant mouillage",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.primerahora.com/noticias/puerto-rico/notas/denuncian-poca-vigilancia-en-la-bahia-de-guanica/",
+    "justification": "Article de 2020 : la baie est décrite comme une zone de réserve, avec un suivi de la faune marine (lamantins) par le DRNA."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf",
+    "justification": "Le Coast Pilot NOAA classe Bahía de Guánica parmi les meilleures rades refuges cycloniques de la côte sud ; extrait de recherche, non lu en entier."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique atlantique classique, valable pour toute la côte sud de Porto Rico."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible en mer des Caraïbes ; le courant de marée est négligeable dans la baie."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.primerahora.com/noticias/puerto-rico/notas/denuncian-poca-vigilancia-en-la-bahia-de-guanica/",
+    "justification": "Article de 2020 : pas de police marine à Guánica le week-end ; aucun vol d'annexe signalé dans l'article. Source ancienne."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Article 2020 : peu de surveillance marine à Guánica, surtout le week-end",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.primerahora.com/noticias/puerto-rico/notas/denuncian-poca-vigilancia-en-la-bahia-de-guanica/",
+    "justification": "Le responsable local dit que l'unité marine des Vigilantes est absente de Guánica le week-end ; données de 2020."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.primerahora.com/noticias/puerto-rico/notas/denuncian-poca-vigilancia-en-la-bahia-de-guanica/",
+    "justification": "Jet-skis et vedettes rapides signalés dans la zone en 2020 ; pas d'information sur la nuit."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Jet-skis et vedettes rapides signalés dans la zone en 2020",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.primerahora.com/noticias/puerto-rico/notas/denuncian-poca-vigilancia-en-la-bahia-de-guanica/",
+    "justification": "Plaintes de riverains sur des embarcations rapides ; rapporté par un article de presse de 2020."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide décrit récifs, herbiers et faibles fonds ; intérêt plausible, sans observation précise."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie bordée de forêt sèche protégée, cadre naturel reconnu sur la côte sud de Porto Rico."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N; NO",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte au sud, protégée des vents du nord par les reliefs ; déduction géographique non vérifiée."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de douane sur place à ma connaissance ; les formalités se font dans un port d'entrée voisin."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Ponce ou Mayagüez (à confirmer)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Ports d'entrée des US sur la côte sud-ouest ; choix plausible, non vérifié auprès des autorités."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes, 4 pages tentées. Le PDF du Coast Pilot (CPB5 chapitre 13) n'a pas pu être lu (contenu binaire) : les valeurs sourcées par lui viennent seulement d'extraits de recherche. Marinas.com renvoie 403 ; magicport ne donne ni profondeurs ni services. Les profondeurs divergent selon les bases (7,9 m contre 6,4–7,6 m) ; à vérifier sur carte. La source sur les bouées date de snippets, sans chiffre de bouées pour Guánica. Rien trouvé sur tirant d'eau, longueur max, prix, capacité, débarquement, trajet en annexe, ni sur les services : laissés vides. L'article Primera Hora date de 2020 : les champs sûreté et calme sont à reconsidérer. Le champ capacite n'a pas été proposé faute de source.",
+  "_tours": 9,
+  "_cout_usd": 0.05471952
+ }
+}

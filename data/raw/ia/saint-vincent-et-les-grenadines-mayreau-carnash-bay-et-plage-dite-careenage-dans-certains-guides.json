@@ -1,6 +1,6 @@
 {
- "empreinte": "c5d32bd591ebf5d8b5c0e85ef47d7ec969ccfb27",
- "date": "2026-11-24",
+ "empreinte": "083dfa7ffd559cd04dded3ca907094748b0d8bbc",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -13,11 +13,12 @@
    "plage": "Petite plage (Plage)",
    "svc_carenage": "Sur place (Aire de carénage)",
    "amarrage": "ancre? (Type de mouillage)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_boulangerie": "Sur place (Boulangerie)"
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "relu": "oui"
   },
   "guide": [
    "Carnash Bay et plage dite Careenage dans certains guides",
@@ -63,7 +64,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -387,22 +388,22 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "fond",
-    "valeur": "sable",
-    "confiance": "faible",
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Carnash Bay n'est décrite nulle part ; les baies voisines de Mayreau (Saline, Salt Whistle) ont un fond de sable. Déduction par proximité."
+    "justification": "Mayreau n'a pas de bureau de douane ni d'immigration ; les formalités se font à Union Island (à confirmer sur place)."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "faible",
+    "champ": "clearance_detail",
+    "valeur": "Clifton, Union Island",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Plage de sable accessible en annexe ; débarquement habituel pieds dans l'eau. Non vérifié pour ce mouillage précis."
+    "justification": "Port d'entrée le plus proche de Mayreau : Clifton, sur Union Island, à vérifier avant l'escale."
    }
   ],
-  "remarque": "Peu de matière : aucune de mes recherches (6 requêtes, 1 page lue, 403 sur noonsite) ne décrit Carnash Bay comme mouillage. Les sources trouvées concernent Saline Bay et Salt Whistle Bay ; leurs bouées, prix (EC$45/24 h à Salt Whistle selon un guide 2023) et fonds ne sont pas transférables à Carnash. Un annuaire de plages situe Carnash à environ 440 m de Salt Whistle Bay, ce qui confirme qu'il s'agit de deux endroits distincts à lever sur la carte. Restent à vérifier sur le terrain ou par les plaisanciers : bouées, profondeur, tenue, statut TCMP, abri cyclonique, approche. Source à consulter : noonsite.com (Mayreau, mouillages) et Navily.",
+  "remarque": "Peu de matière sur Carnash Bay en tant que mouillage : les recherches ne citent Carnash Bay que comme plage (listing beach-searcher, Mayreau), sans fond, profondeur, bouées ni statut. Les sources trouvées sur les profondeurs et le fond (Salt Whistle Bay, Saline Bay) concernent d'autres baies et n'ont pas été reportées. Deux pages ont répondu 403 (Noonsite docking, beach-searcher), la page helm.yt redirige vers anchor.yt (non suivie, budget de lecture atteint), et un PDF n'était pas lisible. Les deux propositions sont des connaissances générales sur Mayreau, pas une vérification sur Carnash Bay. Homonymie à lever : le nom « Careenage » désigne peut-être un autre point de la côte ; la position 12.6478, -61.3921 n'a pas été recoupée avec une carte. Champs à vérifier en priorité : bouees, statut, fond, profondeur, approche.",
   "_tours": 9,
-  "_cout_usd": 0.07681772
+  "_cout_usd": 0.048265060000000005
  }
 }

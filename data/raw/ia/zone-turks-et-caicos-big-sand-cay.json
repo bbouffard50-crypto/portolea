@@ -1,0 +1,47 @@
+{
+ "empreinte": "6af65b0273fa7ee211626f06afbc151e3bd6f524",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Big Sand Cay",
+  "niveau": "île",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Turks",
+  "escales": [
+   "Big Sand Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "West Caicos / French Cay / Big Sand Cay — Mouillage et prix : Haltes de récif exposées, par beau temps et si carte/règles le permettent, pas de nuit fiable ni de quai public vérifié ; ne pas utiliser les bouées de plongée comme bouées yacht.",
+   "West Caicos / French Cay / Big Sand Cay — Services, accès et visite : Excursions plongée avec opérateur ; zéro eau, station, chantier ou courses à compter."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Big Sand Cay",
+  "description": [
+   "Big Sand Cay est une petite île inhabitée de l'archipel des Turks, à une dizaine de kilomètres au sud de Salt Cay. Elle attire surtout pour ses longues plages de sable blanc, ses dunes couvertes de végétation côtière et ses colonies d'oiseaux de mer, en particulier les sternes et les noddis. Le site est protégé comme sanctuaire. On y vient pour un cadre sauvage, loin de toute infrastructure, et pour observer les oiseaux dans une eau claire.",
+   "Pour un voilier, l'île ne se prête qu'à une halte de jour, par beau temps. Le côté ouest, sous le vent, est le plus fréquenté ; son fond et ses profondeurs ne sont pas documentés, et aucun mouillage de nuit n'est fiable. Le côté est est irrégulier, avec des rochers au large. Il n'existe ni quai public vérifié ni installation à terre, et les bouées de plongée ne doivent pas servir de bouées pour yachts."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "Aucun port d'entrée sur l'île. Il faut passer par Providenciales ou Grand Turk ; les sources ne donnent pas la même liste, à confirmer avant de partir. Déclaration en ligne SailClear au moins 24 h avant l'arrivée. Les passagers restent à bord jusqu'à la visite des douanes."
+   ],
+   [
+    "Mouillage sous le vent",
+    "Côté ouest, à l'abri du vent dominant, halte de jour par beau temps seulement. Profondeurs et nature du fond non précisées. Pas de nuit fiable ici. Ne pas utiliser les bouées de plongée."
+   ],
+   [
+    "Services à terre",
+    "Île inhabitée : aucune eau, aucun carburant, aucun chantier ni commerce. Pour s'y rendre, il faut affréter un bateau sur mesure depuis Salt Cay ou Grand Turk, ou faire une sortie avec un opérateur de plongée."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://www.visittci.com/other-islands/big-sand-cay"
+  ],
+  "remarque": "Les sources consultées divergent sur la superficie, sur la présence de tortues en nidification (une source la mentionne, une autre non), et sur la liste des ports d'entrée. Aucun fait historique daté et sûr n'a été trouvé, donc la rubrique histoire reste vide. Aucun événement annuel n'a été vérifié. Les profondeurs et tarifs ne sont pas renseignés ici ; toute information de mouillage reste à vérifier sur place.",
+  "_tours": 6,
+  "_cout_usd": 0.0410834
+ }
+}

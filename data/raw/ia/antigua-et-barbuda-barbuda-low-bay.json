@@ -1,0 +1,601 @@
+{
+ "empreinte": "d03540f706037e994ff54ba35caaaffd67f90e85",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Low Bay",
+  "zone": "Antigua-et-Barbuda · Barbuda",
+  "position_wgs84": "17.6566, -61.8585",
+  "connu": {
+   "amarrage": "ancre? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; roche (Nature du fond)",
+   "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
+   "calme": "Animé en journée (Calme)",
+   "plage": "Petite plage (Plage)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Barbuda : Low Bay / Cocoa Point, Pink Sand Beach / Codrington",
+   "Amarrage, fond et prix : Ancre sur le sable selon mer ; certaines sections sont roulières malgré la tenue. Ni le bord du cordon ni le chenal de lagune ne sont stables : organiser une navette locale plutôt que remonter la lagune en voilier. Aucun tarif national de nuit établi. Côte sud et ouest : récifs et hauts-fonds non balisés, approche de jour soleil haut ; fonds 3–7 m sable blanc ; abrités d’est mais totalement exposés dès que la houle tourne au sud ou à l’ouest.",
+   "Approvisionnement, chantier, déplacements et visite : Pas de plein ni chantier vérifiés sur Low Bay ; courses limitées, taxi/voiture avec contact local. Sanctuaire des frégates en embarcation guidée autorisée. Annexe sur la plage ; quelques restaurants de plage isolés ; Codrington en taxi ; ni carburant ni eau."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée : mouillage sur ancre, fond de sable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway indique « No mooring buoys » et un mouillage sans permis à Low Bay. Page possiblement ancienne (avant Irma)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Baie ouverte longue d'environ 11 miles de plage, où l'on peut ancrer en plusieurs points sans bouées."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible en Petites Antilles ; aucun courant de marée documenté pour Low Bay."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage abrité de l'est, cohérent avec la fiche guide et les alizés d'est ; pas d'autre secteur abrité confirmé."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique) ; exposé à la houle de S ou O",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique standard des Antilles ; l'exposition aux houles du sud ou de l'ouest vient du guide."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de trou à cyclone connu ; l'ouragan Irma (2017) a détruit presque toutes les structures de l'île."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway indique « No permit » ; le règlement de zonage 2014 prévoit une zone de mouillage à Low Bay."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Pas de permis ni bouée ; ancrage libre sur sable (Yachtway)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : aucun permis requis, aucune bouée. Ne pas traîner l'ancre sur la barre lagune-plage (règlement 2014)."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Low Bay n'est pas un port d'entrée ; aucun service de formalités relevé sur le site."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Codrington (Barbuda) ; à défaut St John's (Antigua)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Formalités d'entrée généralement à Codrington ou à St John's ; à vérifier auprès des autorités avant arrivée."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Mouillage au large de la plage ; annexe posée directement sur le sable. La traversée de lagune vers le village est plus longue."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway décrit l'annexe posée sur la plage ; débarquement sur le sable depuis le mouillage."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : « No permit » et aucune bouée. Pas de tarif de nuit établi selon le guide (date du tarif non connue)."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Monnaie officielle d'Antigua-et-Barbuda : dollar des Caraïbes orientales (EC$)."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage libre, sans permis ni bouée ; pas de tarif de nuit établi",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : aucun permis, aucune bouée. Le guide note l'absence de tarif national de nuit."
+   },
+   {
+    "champ": "activites",
+    "valeur": "observation;excursion",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbudaful.net/visiting/your-journey/anchorages",
+    "justification": "Sanctuaire des frégates visitable en bateau guidé local ; environ 50 USD par bateau jusqu'à 4 pers. (date non précisée)."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Chiens de garde du Lighthouse Hotel signalés ; prévenir la police",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbudaful.net/visiting/your-journey/anchorages",
+    "justification": "Le conseil et la police de Barbuda ont demandé au Lighthouse Hotel de contrôler ses chiens ; date du signalement non précisée."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://barbudaful.net/visiting/your-journey/anchorages",
+    "justification": "Problème de chiens de garde près du Lighthouse Hotel signalé ; aucun vol ni incident grave trouvé dans mes recherches."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison de décembre à avril, hors période cyclonique",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fréquentation habituelle des Antilles en hiver ; pas de donnée chiffrée pour Low Bay."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage connu des plaisanciers, mais peu de bateaux recensés ; pas de données d'affluence chiffrées."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://barbudaful.net/visiting/your-journey/anchorages",
+    "justification": "Courses courantes au village de l'autre côté de la lagune ; distance non chiffrée, possiblement 1 à 3 km."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : « no services of any kind » sur le site ; le guide indique aussi l'absence de carburant."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : aucun service sur le site ; le guide indique l'absence de carburant à Low Bay."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : aucun service sur le site ; le guide indique qu'il n'y a pas d'eau à Low Bay."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : aucun service sur le site ; le guide indique l'absence d'eau à Low Bay, à apporter depuis le village."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/low-bay-codrington-lagoon/",
+    "justification": "Yachtway : aucun service sur le site, donc pas de collecte de déchets relevée."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne relève aucun chantier vérifié à Low Bay ; absence probable, à confirmer."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne relève aucun chantier vérifié à Low Bay ; absence probable."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne relève aucun chantier vérifié à Low Bay ; absence probable."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne relève aucun chantier vérifié à Low Bay ; absence probable."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide signale quelques restaurants de plage isolés ; bar ou snack non détaillé, à confirmer."
+   }
+  ],
+  "remarque": "Recherches : 2 requêtes (FR et EN) et 2 pages lues (Yachtway, Barbudaful). Les sources sont peu nombreuses et parfois anciennes : Yachtway date d'avant le passage d'Irma (2017) et Barbudaful ne donne pas de dates. Les coordonnées de Yachtway (17°37′48″N 61°49′48″W, soit environ 17,630 ; -61,830) ne correspondent pas à celles du dossier (17,6566 ; -61,8585) : écart d'environ 3 km, à vérifier. Champs laissés vides faute de source : tirant_max, longueur_max, houle_de, vent_irregulier, eau, nuisances, fonds_marins, paysage, calme_note et la plupart des services (boulangerie, marché, pharmacie, médecin, mécanique, etc.). Les champs « connaissance » (maree, abri_cyclonique, saison, clearance, affluence_periode, svc_travel_lift et suivants) sont à confirmer localement. Le règlement de zonage 2014 mentionne une zone de mouillage à Low Bay ; je ne l'ai pas lu, seulement vu dans les résultats de recherche.",
+  "_tours": 6,
+  "_cout_usd": 0.037464170000000005
+ }
+}

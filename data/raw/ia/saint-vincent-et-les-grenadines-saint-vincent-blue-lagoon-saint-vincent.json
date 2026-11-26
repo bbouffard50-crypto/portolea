@@ -1,0 +1,852 @@
+{
+ "empreinte": "bee10d1274cdd13bda3238fcd0cfb6e1a2b58298",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Blue Lagoon",
+  "zone": "Saint-Vincent-et-les-Grenadines · Saint-Vincent",
+  "position_wgs84": "13.1265, -61.1915",
+  "connu": {
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Absent (Pompage des eaux noires)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_voilerie": "Sur place (Voilerie)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "45 (Places au total (nombre))",
+   "tirant_poste": "3 (Tirant d’eau aux postes (m))",
+   "vhf": "16 ou 68 (Canal VHF)",
+   "nature": "Marina (Type d’installation)",
+   "clearance": "Oui (Clearance sur place)",
+   "svc_glace": "Sur place (Glace)",
+   "svc_laverie": "Sur place (Laverie)"
+  },
+  "guide": [
+   "Blue Lagoon, Saint-Vincent",
+   "Utilité pour la croisière des Grenadines : Port d’entrée et marina protégée par une barrière de corail face à Young Island ; VHF 16 ou 68 avant le chenal balisé, +1 784 458 4308, 8 h–17 h tous les jours. Environ 45 places à quai et une trentaine de bouées dans le lagon, tirant d’eau max 3 m. Eau et électricité à quai ; gasoil et essence SP au quai, 8 h–17 h ; douches et WC réservés aux plaisanciers de la marina ; pas de pompage des eaux noires, rejet interdit dans le lagon. Base technique Sunsail/Moorings, petit accastillage, mécaniciens, voilerie. Restaurants, bar, hôtel, petite supérette, Wi-Fi ; supermarchés à Kingstown. Immigration et douane sur le site de la marina. Sans prix visiteurs publié sur la page citée."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_gaz": "Recharge de gaz",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Fiche Marinelink : port ouvert aux plaisanciers de passage, réservation avancée conseillée en haute saison."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "2",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite : à marée basse, les bateaux de 6,5 pieds (environ 2 m) et plus ne peuvent pas entrer dans le chenal balisé."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Chenal balisé selon Noonsite, profondeur signalée de 2,5 à 2,8 m sur fond de sable mou."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Le passage dans le chenal dépend de la marée : restriction de tirant signalée à marée basse."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Douane sur place ; horaires indiqués en conflit selon les sources (semaine 9 h–17 h ou 13 h–18 h)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/clearance",
+    "justification": "Les listes de formalités donnent des horaires de douane divergents ; vérifier auprès de la marina avant l'arrivée."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway; quai; bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Marinelink : pontons fixes et flottants ; le guide signale aussi une trentaine de bouées dans le lagon."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "18",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/pwcrn9_Blue_Lagoon_Hotel_and_Marina_South_Shore_St_Vincent_Saint_Vincent_and_the_Grenadines",
+    "justification": "Fiche Marinelink : postes prévus jusqu'à 60 pieds (environ 18 m) ; au-delà, contacter la marina."
+   },
+   {
+    "champ": "catamarans",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite publie un tarif catamaran au pied, donc les catamarans sont accueillis ; largeur des places non précisée."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Réservation avancée recommandée en haute saison ; contact par téléphone ou VHF, comme indiqué dans le dossier."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110; 220",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Fiche Marinelink : prises 220 V/110 V à chaque poste."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Réseau caribéen d'inspiration nord-américaine, généralement 60 Hz ; non vérifié pour ce port."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "24h",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Fiche Marinelink : sécurité décrite comme assurée 24 h sur 24."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'anglais est la langue officielle de Saint-Vincent-et-les-Grenadines."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Blue Lagoon lui-même (douane et immigration sur place)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/clearance",
+    "justification": "Les listes de formalités indiquent un bureau de douane et d'immigration sur le site de la marina."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "91",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite : 2,32 $ par pied et par nuit pour un monocoque, ancien et de date inconnue ; soit environ 91 $ pour 12 m."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Les tarifs Noonsite sont exprimés en dollars américains, sans date connue."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Tarif journalier par pied sur Noonsite, converti en montant par bateau et par nuit ; date du tarif inconnue."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Ni eau ni électricité : facturées à part (selon Noonsite)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite précise que les frais de quai ne comprennent pas l'eau ni l'électricité, facturées séparément."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "30",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Estimation de route depuis l'aéroport d'Argyle, sans source vérifiée ; à confirmer."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (haute saison d'hiver)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison de navigation dans les Antilles, période où Marinelink conseille de réserver."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Vols d'annexes et d'accessoires ; écoutilles fermées à clé (cas récent signalé)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite signale des vols d'annexe et de petit matériel, dont un vol à bord d'un catamaran par écoutille ouverte."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite indique que les vols d'annexe et d'accessoires continuent dans la zone."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=54454",
+    "justification": "Un guide en ligne décrit un bon abri et de la place pour mouiller, la baie étant protégée par la barrière de corail."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Entrée par chenal balisé ; tirant limité à marée basse, donc vigilance sur les bancs à l'entrée."
+   },
+   {
+    "champ": "installations",
+    "valeur": "bonnes",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Marina rénovée en 2014 selon Noonsite ; état actuel non vérifié."
+   },
+   {
+    "champ": "sanitaires",
+    "valeur": "corrects",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Fiche Marinelink évoquant des sanitaires et douches modernes ; pas d'avis détaillé récent trouvé."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/blue-lagoon-marina-97",
+    "justification": "Marinelink : réservation avancée recommandée, surtout en haute saison."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite : eau facturée au compteur, en plus des frais de quai."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite : électricité facturée à un tarif journalier, hors frais de quai."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/st-vincent/blue-lagoon/view/docking",
+    "justification": "Noonsite : électricité disponible sur la plupart des postes."
+   }
+  ],
+  "remarque": "Les pages Noonsite (docking, clearance) renvoient 403 à la lecture directe ; je me suis appuyé sur les extraits de recherche. La fiche Marinelink contient des placeholders et des coordonnées contradictoires. Les tarifs (2,32 $/pied/nuit) datent d'un fil ancien et ne sont pas datés. Les horaires de douane divergent selon les sources. Sans source, je n'ai pas renseigné : places_visiteurs, houle_de, abri_cyclonique, politique_cyclone, amperage, accueil, calme, proprete, nuisances, paysage, activites, la plupart des tarifs de services et les services manquants (boulangerie, pharmacie, carénage, grue, etc.). Le guide mentionne le Wi-Fi sans tarif ; svc_wifi non proposé faute de source indépendante.",
+  "_tours": 8,
+  "_cout_usd": 0.035059019999999996
+ }
+}

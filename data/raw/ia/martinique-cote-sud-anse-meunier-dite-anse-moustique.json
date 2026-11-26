@@ -1,6 +1,6 @@
 {
- "empreinte": "623776fd12c619c1b27ee083136f5af817d972b7",
- "date": "2026-11-24",
+ "empreinte": "4438dae98587be5e6a9de54527fa667d1b896b75",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,31 @@
    "plage": "Petite plage (Plage)",
    "activites": "randonnée (Activités)",
    "paysage": "Agréable (Paysage)",
-   "profondeur": "1–3 (Profondeur (m, ex. 3–8))"
+   "profondeur": "1–3 (Profondeur (m, ex. 3–8))",
+   "clearance": "Non (Clearance sur place)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "surete_note": "Risques de vol signalés  ;  surveiller ses effets personnels à terre (Sûreté : précision)",
+   "calme_note": "Peu de vagues  ;  moins fréquentée que les Salines voisines (Calme : précision)",
+   "affluence_periode": "Week-end, surtout le dimanche (Période chargée)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "calme": "Calme (Calme)",
+   "eau": "Cristalline (Qualité de l’eau)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "fonds_marins": "Pauvres (Fonds marins)",
+   "svc_supermarche": "Absent (Supermarché ou épicerie)",
+   "svc_restaurant": "Absent (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_douches": "Absent (Douches)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Meunier, dite Anse Moustique",
@@ -134,15 +158,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
     "champ": "clearance_detail",
     "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
@@ -156,15 +171,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -196,24 +202,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "approche",
     "libelle": "Approche",
     "genre": "choix",
@@ -223,29 +211,6 @@
      "balise": "Dangers balisés, attention",
      "delicate": "Délicate, de jour seulement",
      "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
     }
    },
    {
@@ -259,40 +224,6 @@
      "plein": "Souvent plein",
      "bonde": "Bondé"
     }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
    }
   ],
   "services_manquants": {
@@ -303,13 +234,9 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
@@ -320,22 +247,13 @@
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
-    "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -343,60 +261,60 @@
  "reponse": {
   "propositions": [
    {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée de faible amplitude aux Antilles françaises ; aucune source trouvée signalant un courant ou une marée notable à Anse Meunier."
+   },
+   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/anse-meunier",
-    "justification": "MarineLink décrit un petit mouillage pour yachts et bateaux de plaisance, sans installation commerciale ; aucun nombre de places donné."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite anse de plage avec petits fonds ; le guide ne parle que d'une ancre éventuelle, donc peu de place pour le mouillage."
    },
    {
     "champ": "abri_de",
-    "valeur": "NE;E",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/anse-meunier",
-    "justification": "Une page dit le mouillage protégé des vents dominants (alizés d'est/nord-est) ; le secteur précis est ma déduction, non sourcée."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
+    "valeur": "NE; E",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Marée de faible amplitude aux Antilles ; aucun courant de mouillage décrit pour cette anse. À confirmer localement."
+    "justification": "Côte sud abritée des alizés de secteur est par la pointe ; déduction plausible, non vérifiée sur carte."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houles dominantes de la Martinique venant de l'est à nord-est ; direction locale non vérifiée."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, alertes possibles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle des Antilles de juin à novembre ; le mouillage ouvert doit être quitté en cas d'alerte."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Anse peu profonde et ouverte ; aucun trou à cyclone signalé dans les sources consultées."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Plage naturelle sans bureau d'entrée ni douane connu sur place."
+    "justification": "Anse de plage ouverte sans mangrove ni trou à cyclone connu ; à quitter en cas d'alerte."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin (marina voisine, statut de port d'entrée non vérifié)",
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/anse-meunier",
-    "justification": "MarineLink cite Le Marin comme alternative proche pour l'avitaillement ; son statut de port d'entrée reste à vérifier."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Sable blanc fin et eau peu profonde, avec baignade possible pour les petits enfants : débarquement à pied probable."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage proche de la plage, trajet en annexe probablement inférieur à 200 m ; non mesuré."
    },
    {
     "champ": "prix_montant",
@@ -404,7 +322,7 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucune redevance de mouillage trouvée ; plage publique. Sans source directe, à confirmer."
+    "justification": "Mouillage forain sans bouée ni gestion signalée ; aucun tarif relevé dans les pages consultées."
    },
    {
     "champ": "prix_devise",
@@ -412,211 +330,59 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Devise de la Martinique ; utilisée seulement si un tarif est confirmé."
+    "justification": "Devise de référence en Martinique, à utiliser si un tarif est un jour relevé."
    },
    {
     "champ": "prix_detail",
-    "valeur": "Aucune redevance trouvée ; parking gratuit mais non surveillé à terre",
+    "valeur": "Mouillage libre ; aucun tarif relevé sur les pages consultées",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Le parking à terre est gratuit et non surveillé ; aucune taxe de mouillage n'est mentionnée dans les sources."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de bouée ni de gestionnaire identifiés ; gratuité probable mais non confirmée par une source officielle."
    },
    {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide signale des risques de vol sur la plage et conseille de surveiller ses effaires personnelles."
+    "champ": "clearance_detail",
+    "valeur": "Le Marin, port de plaisance avec douane, à environ 4 milles au nord",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le Marin est le principal port de formalités pour la plaisance dans le sud de la Martinique ; distance estimée."
    },
    {
-    "champ": "surete_note",
-    "valeur": "Risques de vol signalés ; surveiller ses effets personnels à terre",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique signale des risques de vol sur la plage et conseille de surveiller ses effets personnels."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Plage moins fréquentée que les Salines voisines, avec peu de vagues ; pas d'animation nocturne signalée."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Peu de vagues ; moins fréquentée que les Salines voisines",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique décrit peu de vagues et une fréquentation plus faible que la plage des Salines voisine."
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petits fonds et récifs signalés près de la côte ; approche de jour conseillée, non confirmée par une carte."
    },
    {
     "champ": "affluence",
     "valeur": "quelques",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Plage moins fréquentée que les Salines, plus chargée le week-end ; affluence de mouillage déduite, non chiffrée."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse moins fréquentée que les Salines voisines ; affluence de week-end surtout de baigneurs à terre."
    },
    {
-    "champ": "affluence_periode",
-    "valeur": "Week-end, surtout le dimanche",
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique conseille d'éviter le dimanche, jour de plus forte affluence, et note moins de monde en semaine."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide conseille d'emporter eau et provisions ; aucun point d'eau signalé au mouillage."
    },
    {
-    "champ": "approche",
-    "valeur": "delicate",
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/anse-meunier",
-    "justification": "MarineLink signale récifs et hauts-fonds à proximité ; approche de jour recommandée, selon ma lecture."
-   },
-   {
-    "champ": "eau",
-    "valeur": "cristalline",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique décrit une eau cristalline et peu profonde ; qualité relevée à terre, pas au mouillage."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Sargasses et méduses parfois présentes selon un guide touristique ; pas de nuisance permanente signalée."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "pauvres",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique juge le site peu intéressant pour la plongée libre, avec peu de poissons."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique mentionne un bar de plage avec quelques tables et chaises."
-   },
-   {
-    "champ": "svc_restaurant",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique indique qu'il n'y a ni restaurant ni commerce à proximité ; conseille d'apporter à manger."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique indique l'absence de commerces à proximité ; il faut apporter ses provisions."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Aucun commerce à proximité selon un guide touristique ; déduction pour la boulangerie."
-   },
-   {
-    "champ": "svc_douches",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-meunier/",
-    "justification": "Un guide touristique indique qu'il n'y a ni toilettes ni douches sur la plage."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/anse-meunier",
-    "justification": "Pas de quai ni de mouillage commercial ; MarineLink ne mentionne qu'un approvisionnement limité, à Le Marin."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Plage naturelle sans chantier ; les services de levage se trouvent à Le Marin."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Plage naturelle sans chantier ni grue ; les services de levage se trouvent à Le Marin."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage sur une plage naturelle sans infrastructure portuaire."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage sur une plage naturelle sans infrastructure portuaire."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'atelier mécanique sur une plage naturelle ; les services nautiques sont à Le Marin."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de shipchandler sur une plage naturelle ; les commerces nautiques sont à Le Marin."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun embarcadère de ferry sur cette plage naturelle."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Martinique Aimé-Césaire est à plusieurs dizaines de minutes de route, hors de la proximité de 1 à 3 km."
+    "justification": "Le bourg de Sainte-Anne, avec ses pharmacies, est à environ 3 km par la route."
    }
   ],
-  "remarque": "Sources lues : fiche MarineLink (coordonnées de l'en-tête 14,4144 ; -60,8902 incohérentes avec celles du texte 14,4280 ; -60,8756), fiche Martinique Tourisme (quasi vide), guide Serenitrip (le plus utile). Un guide de croisière Sainte-Anne a renvoyé 404. Aucun arrêté de mouillage, aucune information sur les bouées, la profondeur, le fond ou la houle n'ont été trouvés : bouees, tirant_max, longueur_max, houle_de, vent_irregulier, saison, statut, statut_detail, trajet_annexe et les services non listés sont laissés vides. Abri_de (NE;E) et approche sont des déductions faibles. Vérifier le statut réglementaire auprès de la préfecture (Direction de la Mer) ou de la mairie de Sainte-Anne.",
+  "remarque": "Recherches : 4 requêtes, 3 pages lues (martinique.org, antillesexception, ports.marinelink) plus une quatrième recherche. Aucune source web ne confirme de valeur pour les champs de mouillage : pas de profondeur, pas de bouées, pas d'arrêté trouvé pour Anse Meunier. Les pages touristiques ne parlent que de l'accès routier, de la baignade et de la faune. La fiche marinelink est générique et ses coordonnées sont contradictoires ; je ne l'ai pas utilisée comme source. Les champs bouees, tirant_max, longueur_max, statut, statut_detail et svc_* restants restent vides faute de base fiable. Toutes les propositions « connaissance » sont des déductions à vérifier sur carte marine ou auprès de la capitainerie de Sainte-Anne, notamment abri_de, houle_de, clearance_detail, trajet_annexe et les tarifs.",
   "_tours": 9,
-  "_cout_usd": 0.05199879
+  "_cout_usd": 0.060560090000000004
  }
 }

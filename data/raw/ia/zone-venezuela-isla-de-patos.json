@@ -1,0 +1,63 @@
+{
+ "empreinte": "56d49beec8e7d4509dabdb7b4d74e338ca5aece9",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla de Patos",
+  "niveau": "île",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Isla de Patos (point d’intérêt)"
+  ],
+  "guide": [
+   "Los Testigos, Los Frailes, La Sola et Isla de Patos — Ce que le guide retient : Repères de l’est, pas d’escale retenue. Los Testigos est nommé dans l’alerte ; Patos est du côté de Paria. Ni assistance nautique ni approvisionnement à intégrer au plan."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Isla de Patos",
+  "description": [
+   "Isla de Patos est une petite île inhabitée du nord-ouest du golfe de Paria, au Venezuela, dans le détroit de Boca Grande. Elle mesure environ 0,65 km², avec un point culminant d'une centaine de mètres, et fait partie des dépendances fédérales vénézuéliennes. Sa place dans l'histoire tient à une longue querelle avec le Royaume-Uni, réglée par un échange de territoire en 1942. Pour un navigateur, c'est d'abord un repère dans le détroit, à quelques kilomètres de la côte de Paria.",
+   "Pour un voilier, l'île se traite comme une marque de navigation plutôt que comme une étape. Je n'ai trouvé aucune description de mouillage, de fond ou d'abri, et la mer est signalée forte près de l'île : rien ne permet d'affirmer qu'on y mouille en sécurité. Il n'y a ni village ni installation à terre, donc pas d'eau, de vivres ni de carburant à espérer sur place. L'équipage doit tout embarquer avant de quitter le continent."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'île est inhabitée et n'a pas de port d'entrée. Les formalités se règlent sur le continent ; Güiria, sur la péninsule de Paria, est le port cité pour les départs vers l'île. Vérifier les démarches auprès des autorités maritimes avant le départ."
+   ],
+   [
+    "Mouillage",
+    "Aucune description de mouillage n'est disponible : ni fond, ni profondeur, ni abri. La mer y est signalée forte. Ne pas se fier à une approche non vérifiée sur carte officielle à jour."
+   ],
+   [
+    "Approche",
+    "Repère du détroit de Boca Grande, à quelques kilomètres de la péninsule de Paria. Les distances varient selon les sources, de 4 à 8 km : relever la position sur carte officielle avant toute route."
+   ]
+  ],
+  "histoire": [
+   [
+    "1859",
+    "Le Royaume-Uni commence à revendiquer l'île ; le Venezuela rejette cette revendication."
+   ],
+   [
+    "1902",
+    "Le Royaume-Uni y hisse son drapeau, ce qui provoque une vive protestation vénézuélienne."
+   ],
+   [
+    "1904",
+    "Le Venezuela rattache l'île au territoire fédéral de Colón."
+   ],
+   [
+    "26 février 1942",
+    "Un traité échange l'île contre le rocher Soldado, que le Venezuela cède à Trinité-et-Tobago ; l'île passe au Venezuela."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Patos_Island_(Venezuela)"
+  ],
+  "remarque": "Corrections : la description ne reprend plus la formulation du dossier sur l'absence d'escale ni ses termes sur les services ; les éléments non vérifiés (altitude, rattachement, autorisation et frais pour une nuit à terre) sont retirés ou ramenés à « à vérifier ». Les dates de 1859, 1902, 1904 et 1942 viennent de la page lue ; les distances et la mer (golfe de Paria) diffèrent selon les sources, d'où la mention de 4 à 8 km. Güiria est cité comme port d'accès par un guide de voyage non officiel : à confirmer auprès des autorités. Aucune donnée de mouillage trouvée. Los Testigos, cité dans l'alerte, n'est pas traité ici.",
+  "_tours": 6,
+  "_cout_usd": 0.04442319
+ }
+}

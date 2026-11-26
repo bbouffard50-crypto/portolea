@@ -1,6 +1,6 @@
 {
- "empreinte": "37605a5542daf4d9d0c4acf8d74e541fabf278d8",
- "date": "2026-11-24",
+ "empreinte": "da17848a9425ddc8758aacc2bbf1628a335c058b",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,11 @@
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "svc_location_voiture": "Absent (Location de voitures)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Sainte-Marie / Marigot / Basse-Pointe",
@@ -75,7 +79,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -88,15 +92,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -387,10 +382,8 @@
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
@@ -400,69 +393,53 @@
     "champ": "amarrage",
     "valeur": "ancre",
     "confiance": "faible",
-    "justification": "Aucun poste plaisance confirmé sur cette côte exposée ; le mouillage à l'ancre au large est la pratique la plus probable.",
     "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Aucun poste visiteur confirmé ; sur une côte exposée sans escale plaisance connue, le mouillage se fait probablement à l'ancre."
    },
    {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
-    "justification": "Site de débarquement de pêche sans aménagement plaisance : quelques bateaux au plus, déduction plausible.",
     "source": "connaissance",
-    "url": ""
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "justification": "Marnage faible aux Antilles françaises ; les courants côtiers sont en général négligeables pour un mouillage.",
-    "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Côte atlantique exposée, quai de pêche et peu de plaisance connue : tout au plus quelques bateaux à la fois."
    },
    {
     "champ": "houle_de",
-    "valeur": "NE; E",
+    "valeur": "NE",
     "confiance": "faible",
-    "justification": "Côte atlantique exposée aux alizés de secteur est à nord-est, qui y font remonter la houle ; déduction plausible.",
     "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Houle de l'océan Atlantique sur la côte est ; direction NE déduite des alizés, non vérifiée sur une source précise."
    },
    {
-    "champ": "abri_de",
-    "valeur": "O; SO",
+    "champ": "plage",
+    "valeur": "belle",
     "confiance": "faible",
-    "justification": "Côte au vent : le relief de l'île couvre le secteur ouest, déduction plausible à vérifier sur place.",
-    "source": "connaissance",
-    "url": ""
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/plage-du-bourg-sainte-marie-sainte-marie-en-1399529/",
+    "justification": "Plage du bourg avec tombolo vers l'îlet Sainte-Marie, accessible en saison sèche ; qualité jugée d'après une fiche touristique."
    },
    {
-    "champ": "svc_location_voiture",
-    "valeur": "absent",
+    "champ": "svc_glace",
+    "valeur": "sur_place",
     "confiance": "moyenne",
-    "justification": "Le guide renvoie la location de voiture vers La Trinité ou ailleurs, ce qui indique qu'il n'y en a pas sur place.",
-    "source": "connaissance",
-    "url": ""
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plus de 30 km ; ce n'est pas à proximité de Sainte-Marie.",
-    "source": "connaissance",
-    "url": ""
+    "source": "web",
+    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/rapport_apit_peche_2017_-_tr26062017-2.pdf",
+    "justification": "Rapport 2017 des affaires maritimes : silo à glace communal à Sainte-Marie, géré par une association de pêcheurs (PDF non relu en entier)."
    },
    {
     "champ": "svc_ferry",
     "valeur": "absent",
-    "confiance": "faible",
-    "justification": "Les liaisons maritimes régulières de Martinique partent de Fort-de-France ou du Marin, pas de cette côte ; déduction plausible.",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Pas de liaison ferry connue vers ou depuis Sainte-Marie ; les liaisons inter-îles partent de Fort-de-France ou du sud de l'île."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web en français et en anglais, aucune page lue en détail. Aucune source ne documente directement le mouillage de Sainte-Marie (les résultats portent sur Sainte-Anne et le Marin, et le nom « Sainte-Marie » renvoie surtout à une localité de Nouvelle-Calédonie). Toutes les propositions viennent donc de mes connaissances, avec une confiance faible ou moyenne sauf l'aéroport. Non proposés faute d'information fiable : fond, profondeur, tirant, longueur, statut réglementaire, sûreté, calme, eau, plage, fonds marins, paysage, bouées, saison, abri cyclonique, approche, trajet annexe, débarquement, prix, et la plupart des services (marché, bar, médecin, urgences, mécanique, etc.). À vérifier auprès de la mairie de Sainte-Marie, de la Direction de la Mer ou du Parc naturel marin.",
-  "_tours": 6,
-  "_cout_usd": 0.05370967
+  "remarque": "Recherches : 5 requêtes et 1 page lue (routard, Marigot) ; les deux PDF officiels (rapports 2017) ont renvoyé 403, donc seul le résumé de recherche a été utilisé pour la glace. Très peu de sources spécifiques à Sainte-Marie : la plupart des champs restent vides (fond, profondeur, statut, prix, sûreté, calme, eau, abris, services de carénage, etc.) faute de données fiables. Les valeurs « faible » (amarrage, capacité, houle, plage) sont des déductions à vérifier par un plaisancier local avant publication.",
+  "_tours": 10,
+  "_cout_usd": 0.0684658
  }
 }

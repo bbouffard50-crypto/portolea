@@ -1,0 +1,513 @@
+{
+ "empreinte": "18b3fdcfa2cdf664fe6be682c38e9a92bab3bf66",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Runaway Bay",
+  "zone": "Antigua-et-Barbuda · Antigua",
+  "position_wgs84": "17.1454, -61.8590",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "activites": "culture et patrimoine (Activités)"
+  },
+  "guide": [
+   "Antigua : St John’s / Heritage Quay, Dickenson Bay et Runaway Bay",
+   "Amarrage, fond et prix : St John’s : port actif, pas de quai croisière sans instruction. Dickenson/Runaway : ancre sous le vent si sable libre et réglementation compatible ; houle de nord à ouest pénalisante.",
+   "Approvisionnement, chantier, déplacements et visite : Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Marnage très faible en mer des Caraïbes : courant et marée sont négligeables au mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte ouest sous le vent des alizés d'est, donc abritée de l'est au sud-est ; le guide signale la houle de nord à ouest."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Rafales et effets de côte possibles près des reliefs de l'île ; à confirmer sur place."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre (saison cyclonique)",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique officielle de l'Atlantique, de juin à novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone connu à Runaway Bay ; Jolly Harbour, plus au sud, est cité comme refuge possible par des plaisanciers."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage à l'ancre toléré hors chenaux et zones balisées, sous réserve des règles de la Port Authority."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Hors chenaux et zones balisées ; droits à la Port Authority",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Règle générale d'Antigua : mouillage interdit dans les chenaux balisés, droits de mouillage dus à la Port Authority."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Formalités d'entrée faites dans les ports d'entrée (St John's, Jolly Harbour, English/Falmouth), pas à Runaway Bay."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "St John's (Heritage Quay), environ 3 à 4 km",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Port d'entrée officiel de St John's, à environ 3 à 4 km au sud-est de la baie."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage de sable proche du point de mouillage ; trajet en annexe probablement court."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage de sable proche ; débarquement les pieds dans l'eau probable, à confirmer selon la houle."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "web",
+    "justification": "Récif corallien d'environ 1 mile au large de la baie : approche de jour conseillée, bonne visibilité requise."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vigilance habituelle ; aucun incident grave signalé dans les sources consultées."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "justification": "Wikipédia décrit des mers tranquilles ; ambiance plutôt calme hors des zones hôtelières."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "justification": "Plages blanches, mers calmes et îlots inhabités au large, selon Wikipédia (Dickenson Bay)."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "web",
+    "justification": "Récif corallien d'environ 1 mile signalé au large de la côte, selon Wikipédia (Dickenson Bay)."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eau claire typique de la côte ouest sur fond de sable ; non vérifiée sur place."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Sargasses possibles sur la côte nord-ouest selon le vent et la saison."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie ouverte et spacieuse ; le nombre de mouillages n'est pas documenté."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Décembre à avril (haute saison touristique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison hivernale des hôtels de la baie, plus chargée de décembre à avril."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "web",
+    "justification": "Restaurants en front de plage à Dickenson Bay, voisine de Runaway Bay, selon Wikipédia."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "web",
+    "justification": "Bars de plage et concessions nautiques sur la plage de Dickenson Bay, selon Wikipédia."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Taxis présents près des hôtels de Dickenson Bay ; disponibilité non vérifiée."
+   }
+  ],
+  "remarque": "Dossier peu documenté : les recherches n'ont trouvé aucune source spécifique à Runaway Bay sur la profondeur, les bouées, la réglementation, les prix ou la sûreté. Je n'ai donc pas renseigné profondeur, tirant_max, longueur_max, bouees, prix_montant, prix_devise, prix_detail, statut confirmé, sûreté et affluence. La page Wikipédia Dickenson Bay est sans sources et date de 2021 ; la lecture du guide Culture Trip a expiré. Plusieurs valeurs (abri_de, vent_irregulier, abri_cyclonique, eau, nuisances, approche, trajet_annexe) sont des déductions de confiance faible à vérifier. Les services de proximité sont approximatifs. Les pages de Boat International, Noonsite et Culture Trip ont été vues en résultats de recherche seulement, sans être lues.",
+  "_tours": 8,
+  "_cout_usd": 0.057404680000000013
+ }
+}

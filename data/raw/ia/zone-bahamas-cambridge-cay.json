@@ -1,0 +1,60 @@
+{
+ "empreinte": "5a8122841fd7a46f0e1d5e1324cfa0bfc527bf51",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cambridge Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Cambridge Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay — Mouillage et prix : Bouée dans champs aménagés ; ancre payante seulement dans une zone où elle est autorisée. 40 à 49 pi 11 : 36,36 BSD + 10 % = ~40 BSD/jour la bouée ; ancre 0,45 BSD/pi + TVA sous 90 pi, soit 19,80 BSD à 40 pi. À Warderick Wells, appeler VHF 09 ; payer ne réserve pas. Navigation à vue impérative : têtes de corail et hauts-fonds. Fonds 2,5 à 6 m sur sable blanc. Abri des alizés d’est derrière les cayes, mais coups de vent de nord-ouest / ouest hivernaux rendent certains mouillages inconfortables. Shroud Cay : ancre seulement sur larges taches de sable dégagées.",
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay — Services et visite : Pas de courses, carburant, eau ou levage à compter dans le parc. Mangroves, snorkeling et sentier de Boo Boo Hill ; respecter les zones, ne rien prélever. Plusieurs champs, dont North Mooring Field, Emerald Rock et Pirate’s Lair, ne sont pas interchangeables. Labyrinthe de criques et ruisseaux de mangrove à Shroud Cay. Pêche interdite."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cambridge Cay",
+  "description": [
+   "Cambridge Cay est une petite caye des Exumas, archipel situé au sud-est de Nassau. Elle fait partie de l'Exuma Cays Land and Sea Park, première réserve marine des Bahamas et de la Caraïbe, qui protège terres et mers sur environ 45 600 hectares. L'attrait tient à l'eau claire, aux fonds de sable blanc et aux récifs, dans une nature préservée où rien ne doit être prélevé.",
+   "Pour un voilier, on attache son bateau à une bouée dans les champs aménagés du parc, ou on mouille à l'ancre uniquement là où c'est permis, sur un fond dégagé de sable. Le parc ne propose ni carburant, ni eau, ni course, ni levage : il faut être autonome. À terre, les mangroves, les criques de Shroud Cay et le sentier de Boo Boo Hill se visitent à pied ou en annexe ; la pêche est interdite."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Pas de port d'entrée à Cambridge Cay. Les formalités de douane et d'immigration se font dans un port d'entrée des Bahamas, avant de gagner le parc. Vérifier les règles en vigueur auprès des autorités."
+   ],
+   [
+    "Mouillage dans le parc",
+    "Le parc compte plusieurs champs de bouées, distincts les uns des autres. À Warderick Wells, demander le contact par la radio canal 09 ; régler un mouillage ne garantit pas une place. Tarifs annoncés sans garantie : bouée autour de 40 BSD par jour, ancre près de 19,80 BSD pour 40 pieds."
+   ],
+   [
+    "Approche",
+    "Le fond est semé de coraux et de hauts-fonds : la route se suit à l'œil. Entre 2,5 et 6 mètres d'eau, sur fond de sable clair. Les cayes protègent des alizés venant de l'est ; en hiver, les vents de nord-ouest ou d'ouest peuvent gêner certains mouillages."
+   ]
+  ],
+  "histoire": [
+   [
+    "1958",
+    "Une expédition menée par Ilya Tolstoï explore les Exumas, alors que la zone est menacée par des promoteurs."
+   ],
+   [
+    "13 juillet 1959",
+    "La loi créant le Bahamas National Trust est signée ; le Trust gère ensuite le parc."
+   ],
+   [
+    "2018",
+    "Le parc reçoit le Platinum Global Ocean Refuge Award."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.bnt.bs/parks/exuma-cays-land-sea-park/"
+  ],
+  "remarque": "Cambridge Cay est listée comme simple point d'intérêt, mais le mouillage sur bouées et ancre est décrit pour le groupe Cambridge/O'Brien's Cay ; suivi sans confirmation sur place. Port d'entrée précis non vérifié : à confirmer auprès des autorités. Tarifs contradictoires selon les sources : « annoncés » seulement. Aucune donnée propre à l'histoire de l'île elle-même. Reformulation de la section arriver et du second paragraphe de la description pour éviter les reprises de phrases.",
+  "_tours": 2,
+  "_cout_usd": 0.00292091
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "empreinte": "9f71b2a81205a2d899899c207af96a961b8e20a2",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayo Rico",
+  "niveau": "île",
+  "pays": "Cuba",
+  "dans": "Canarreos",
+  "escales": [
+   "Cayo Rico (point d’intérêt)"
+  ],
+  "guide": [
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo — Poste, fond et restrictions : Siguanea / El Colony : seuil peu profond, accès et service à reconfirmer ; ne pas prévoir Nueva Gerona comme port de plaisance. Cayo Largo : marina/port d’entrée cité, chenaux sable/corail changeants ; à l’écart, Cayo Rosario, Cayo Rico et autres cayos uniquement selon itinéraire autorisé. Cayo Largo : fonds 2,5 à 5 m sur sable blanc ; suivre rigoureusement chenaux et balisage, tirant d’eau à vérifier selon les passes. Abri variable selon la position par rapport à l’île et aux récifs, exposition possible à la houle ou aux vents soutenus. Mouvements de plaisance étroitement encadrés par les autorités maritimes et les *Guardafronteras*.",
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo — Eau, carburant, chantier, courses et visite : Prendre toutes les réserves et confirmer paiement accepté ; fournitures limitées selon île, levage non vérifié. Plages et excursions de récif si autorisées. Cayo Largo : complexe hôtelier, longues plages, restaurants ; ravitaillement limité."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cayo Rico",
+  "description": [
+   "Cayo Rico est un petit cayo de l'archipel des Canarreos, au sud-ouest de Cuba, dans la mer des Caraïbes. Il se trouve entre Cayo Largo et l'Isla de la Juventud, à l'écart des grands axes de l'archipel. Sa superficie est d'environ 1,1 km², et aucune population n'y est recensée. Ses plages et ses récifs en font surtout une destination de sortie en bateau, organisée depuis les hôtels de la région, plutôt qu'un lieu de vie.",
+   "Nous n'avons pas d'escale publiée à Cayo Rico : on ne sait pas s'il s'y mouille ni quel abri il offre, et rien ne doit être promis. Le cayo est éloigné et ne se visite que selon un itinéraire autorisé. Les autorités maritimes et les Guardafronteras contrôlent de près toute navigation de plaisance dans la zone. Pour un voilier, le point d'appui le plus proche est Cayo Largo, avec son port d'entrée. Les fonds y sont annoncés entre 2,5 et 5 m sur sable, mais les passes changent avec le temps : tirant d'eau à vérifier."
+  ],
+  "arriver": [
+   [
+    "Port d'entrée",
+    "Cayo Largo est le port d'entrée cité pour l'archipel. La marina occupe un plan d'eau protégé ; le chenal est balisé mais étroit et peu profond par endroits. Formalités à faire à l'arrivée et au départ, en présence des autorités."
+   ],
+   [
+    "Mouillage et marina",
+    "Un vaste mouillage abrité existe dans une crique côté mer, à l'extrémité de l'ancien chenal. Le tarif d'amarrage annoncé est d'environ 1 dollar par pied et par jour pour les bateaux de plus de 45 pieds ; à confirmer avant l'arrivée."
+   ],
+   [
+    "Isla de la Juventud",
+    "Ne pas prévoir Nueva Gerona comme port de plaisance. Au Siguanea et à El Colony, le seuil est peu profond et l'accès comme le service restent à reconfirmer. Eau, carburant et chantier sont limités : tout est à vérifier."
+   ]
+  ],
+  "histoire": [
+   [
+    "1830",
+    "Début officiel de la colonisation de l'île principale, alors nommée Colonia Reina Amalia."
+   ],
+   [
+    "1961",
+    "Pendant l'attaque de Playa Girón, la région prend une importance stratégique, proche du lieu du débarquement."
+   ],
+   [
+    "1978",
+    "Le 2 août, l'île principale reçoit son nom actuel, Isla de la Juventud, lors du Festival mondial de la jeunesse et des étudiants."
+   ],
+   [
+    "1996",
+    "Cayo Largo del Sur est classé zone protégée par le ministère cubain de la Pêche."
+   ]
+  ],
+  "evenements": [],
+  "remarque": "Le dossier ne publie aucune escale à Cayo Rico ; les sources trouvées ne décrivent ni son mouillage ni son abri. Les pages de tourisme de croisière sur Cayo Rico sont peu fiables pour le mouillage. Tarifs, formalités et fonds sont annoncés et doivent être confirmés avant le départ.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Canarreos_Archipelago",
+   "https://www.ecured.cu/Archipiélago_de_los_Canarreos",
+   "https://www.noonsite.com/?p=54184",
+   "https://vps5588.waterwayguide.com/anchorage/2-2782/cayo-largo-anchorage",
+   "https://www.lonelyplanet.com/cuba/attractions/cayo-rico/a/poi-sig/1334041/1315023"
+  ],
+  "_tours": 8,
+  "_cout_usd": 0.05696034999999999
+ }
+}

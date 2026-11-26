@@ -1,0 +1,607 @@
+{
+ "empreinte": "b19fb0f095534c5b8b8f58c7673ed3cf60d36da5",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Îlet Pinel",
+  "zone": "Saint-Martin · Îlet Pinel",
+  "position_wgs84": "18.1046, -63.0166",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "E (Houle venant de)",
+   "fond": "herbier ; roche (Nature du fond)",
+   "statut_detail": "Réserve : vérifier carte, autorisation, usage et gabarit exact (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "activites": "excursions (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Tintamarre / Pinel / Petite Clef / Rocher Créole / Baie Orientale",
+   "Amarrage, fond et prix : Réserve : vérifier carte, autorisation, usage et gabarit exact. L’autorisation administrative d’une zone de 65 bouées n’atteste pas que toutes soient en service ou ouvertes à la nuit. Ne pas ancrer sur récif, dans les herbiers ou dans les champs interdits. Tintamarre : approche côte ouest/sud-ouest, récifs et patates ; abri partiel, sensible à la houle d’est/nord-est. Pinel : chenal peu profond et balisé, plus abrité de la houle du large, brises thermiques.",
+   "Services, sortie d’eau et sorties : Eau/carburant inexistants sur les bouées, petit resto seulement là où ouvert. Plages et récif en excursion ; pas de chantier. Débarquement en annexe sur les plages ; restaurants de plage à Pinel en saison, rien à Tintamarre."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "10 à 15 bouées jaunes, gérées par la Réserve (AGRNSM) ; max 12 m / 10 t ; réservation non précisée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "Page de la Réserve : 10 bouées (la fiche FR en annonce 15), 12 m / 40 ft et 10 t max. Chiffres contradictoires, à confirmer."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "Une dizaine de bouées selon la Réserve, donc une capacité d'environ une dizaine de bateaux."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "12",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "La page de la Réserve indique 12 m (40 ft) max pour les bouées de Pinel."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marée de faible amplitude aux Antilles ; courants généralement négligeables autour de Pinel."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, houle de tempête possible",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique officielle de l'Atlantique nord, du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone reconnu trouvé pour Pinel ; à quitter en cas d'alerte, à confirmer."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de bureau de douane ni d'immigration sur les îlets de la réserve."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marigot (côté français) ; Simpson Bay (côté néerlandais)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Ports d'entrée usuels de Saint-Martin, côté français et côté néerlandais."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Débarquement en annexe sur les plages de Pinel selon le guide ; distance non mesurée."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Journée avec les excursions ; plus calme après le dernier ferry (16 h 30)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "La page de la Réserve indique que le dernier ferry part à 16 h 30, puis l'îlet est plus calme."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "Îlet fréquenté par les excursions en journée, plus calme après le départ des ferries."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Îlet très fréquenté par les excursions en journée, surtout en haute saison."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eau généralement claire autour des îlets de la réserve ; pas de mesure trouvée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sargasses et moustiques possibles selon le vent et la saison, sans récurrence documentée."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "Sentier de snorkeling balisé depuis la plage, dans le parc marin ; fonds d'herbiers et de roches."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Îlet de la réserve naturelle, plage et vue sur Tintamarre, réputé pour son cadre."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide signale des brises thermiques à Pinel ; rafales non documentées."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "La page de la Réserve signale des restaurants à Pinel pour le déjeuner."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/pinel-island",
+    "justification": "Des ferries desservent Pinel (dernier départ 16 h 30) ; le ponton fixe n'est qu'en projet."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a ni eau ni carburant sur les bouées."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a ni eau ni carburant sur les bouées."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a ni eau ni carburant sur les bouées."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Îlet de réserve naturelle sans collecte de déchets signalée ; à confirmer."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun point de tri signalé sur l'îlet de la réserve."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun point de collecte d'huiles usagées signalé sur l'îlet."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun pompage d'eaux noires signalé sur les bouées ou à Pinel."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun distributeur de billets sur l'îlet ; à confirmer."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Pinel ni à Tintamarre."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Pinel ni à Tintamarre."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Pinel ni à Tintamarre."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Pinel ni à Tintamarre."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Pinel ni à Tintamarre."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun service nautique sur l'îlet ; les services se trouvent à Marigot ou Simpson Bay."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun service nautique sur l'îlet ; les services se trouvent à Marigot ou Simpson Bay."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun service nautique sur l'îlet ; les services se trouvent à Marigot ou Simpson Bay."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun service nautique sur l'îlet ; les services se trouvent à Marigot ou Simpson Bay."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucune recharge de gaz sur l'îlet ; à confirmer."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucune laverie sur l'îlet de la réserve."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucune douche publique signalée sur l'îlet ; à confirmer."
+   }
+  ],
+  "remarque": "Sources contradictoires ou incomplètes : la Réserve annonce 10 bouées sur sa page anglaise et 15 sur sa fiche PDF (que je n'ai pas pu lire) ; le formulaire de mouillage nocturne et la fiche Navily n'ont pas pu être consultés (404 et 403). Aucune profondeur, aucun tirant d'eau, aucun prix ni aucune règle de sûreté n'ont été trouvés : ces champs restent absents. Les champs marqués « connaissance » n'ont pas été vérifiés sur une page ; les services marqués « absent » reposent sur le guide ou sur des déductions. Les données de la Réserve datent de plusieurs années, à confirmer auprès de l'AGRNSM avant publication.",
+  "_tours": 9,
+  "_cout_usd": 0.05455300000000001
+ }
+}

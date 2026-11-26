@@ -1,6 +1,6 @@
 {
- "empreinte": "c80894364ad90aea9896fdc02e64ba91d6bc47c5",
- "date": "2026-11-24",
+ "empreinte": "230d5d0cd29eef7495cc6aaef577499f466ffd5b",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -9,7 +9,9 @@
   "nom": "Cul-de-sac de Paquemar",
   "zone": "Martinique · Côte Atlantique",
   "position_wgs84": "14.5119, -60.8349",
-  "connu": {},
+  "connu": {
+   "relu": "oui"
+  },
   "guide": [],
   "manquants": [
    {
@@ -61,7 +63,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -415,9 +417,18 @@
   }
  },
  "reponse": {
-  "propositions": [],
-  "remarque": "Aucune proposition : les recherches n'ont pas trouvé de donnée de mouillage propre à « Cul-de-sac de Paquemar ». Ce que j'ai pu établir : Paquemar est un lieu-dit de Martinique, associé à la zone humide n° 140 et à une zone inondable (observatoire de l'eau Martinique, https://www.observatoire-eau-martinique.fr/images/zoneshumides/etat/etatZH140.pdf), et le nom apparaît dans l'Annuaire de la vie martiniquaise de 1936 (https://www.manioc.org/images/MMC16033-0031i1). Sa commune n'est pas confirmée (Le Marin ou Sainte-Anne, à vérifier). Les pages CruisersWiki sur le Cul-de-Sac du Marin sont bloquées (HTTP 403) ; les résultats sur le Marin concernent une autre baie et ne s'appliquent pas à Paquemar. Pour compléter : carte SHOM du secteur, capitainerie ou Direction de la Mer de Martinique (réglementation et bouées), et une recherche d'avis de plaisanciers sur un groupe Facebook de plaisance martiniquaise. Les champs de sûreté, de fond, de profondeur et de statut restent à vérifier sur place.",
-  "_tours": 8,
-  "_cout_usd": 0.06531615000000002
+  "propositions": [
+   {
+    "champ": "houle_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte atlantique de la Martinique exposée à la houle d'est et nord-est portée par les alizés ; non vérifié pour ce site précis."
+   }
+  ],
+  "remarque": "Recherches peu concluantes : aucune page ne décrit le cul-de-sac de Paquemar lui-même (fond, profondeur, bouées, abri, statut). Seule trace trouvée : une entrée cartographique de 1936 (Manioc) et, d'après un extrait de recherche, une fiche de zone humide n°140 de l'Observatoire de l'eau (zone inondable, eau douce non stagnante) ; les deux fiches tentées (etatZH140, Fiche_Zone_140) renvoient 404, donc cette information n'est pas vérifiée. Le lieu se situe près de Le Vauclin (côte atlantique sud-est) selon une page locale. Les champs restants sont laissés vides faute de source fiable. À vérifier avec la capitainerie du Marin ou la Direction de la Mer avant de publier un statut réglementaire ou une nature de fond.",
+  "_tours": 10,
+  "_cout_usd": 0.06589016
  }
 }

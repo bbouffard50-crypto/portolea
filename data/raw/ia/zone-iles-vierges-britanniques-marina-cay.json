@@ -1,0 +1,70 @@
+{
+ "empreinte": "cda4f1e6378e94392522dbc7c5e14b3c2ad4fa06",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Marina Cay",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Marina Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Marina Cay",
+  "description": [
+   "Marina Cay est une petite île d'environ huit acres, soit un peu plus de trois hectares, située à l'est de Tortola, au large de Beef Island. Son intérêt tient à sa taille modeste et à son histoire : avant 1937, elle est inhabitée ; cette année-là, un écrivain et sa femme s'y installent et y vivent plusieurs années, racontées ensuite dans des livres puis dans un film. Aujourd'hui, on y vient surtout pour un bar-grill et pour le cadre, en halte plutôt que pour un long séjour.",
+   "Pour un voilier, Marina Cay est une halte plutôt qu'une base. Les passages et la houle sont à vérifier avant d'approcher. Le mouillage est fréquenté par les bateaux de location, et des bouées sont signalées sur place, à confirmer. Le plein, les réparations et les services plus lourds se trouvent ailleurs, à Scrub Island ou à Beef Island. Les profondeurs et les tarifs éventuels restent annoncés, sans garantie."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Entrée par Road Town (Tortola) selon les autorités ; Spanish Town et West End sont cités selon les époques, à confirmer. Formulaire en ligne jusqu'à 72 h avant, puis appel sur le canal 16 pour le permis d'entrée."
+   ],
+   [
+    "Mouillage et bouées",
+    "Mouillage fréquenté par les charters. Des bouées sont signalées, à confirmer sur place ; l'accès au ponton se fait en annexe. Passages et houle à vérifier avant d'approcher ; profondeurs annoncées, sans garantie."
+   ],
+   [
+    "Services à terre",
+    "Bar-grill sur l'île, selon ouverture. Plein, appoint et réparations se font ailleurs : Scrub Island a une station-service signalée ; Beef Island donne accès à l'aéroport et aux locations de voiture."
+   ]
+  ],
+  "histoire": [
+   [
+    "1937",
+    "Un écrivain et sa femme s'installent sur l'île, où ils vivent environ trois ans et font construire une maison en béton."
+   ],
+   [
+    "Début de la Seconde Guerre mondiale",
+    "Le couple perd l'île après que le gouvernement britannique lui refuse la licence de propriété."
+   ],
+   [
+    "Après la guerre",
+    "L'île passe à d'autres propriétaires et devient une retraite privée, puis un établissement touristique avec restaurant et hébergement."
+   ],
+   [
+    "2017",
+    "L'ouragan Irma détruit l'île, qui reste fermée plusieurs années."
+   ],
+   [
+    "2023",
+    "L'île rouvre avec un bar-grill, géré depuis le complexe voisin de Scrub Island."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Marina_Cay",
+   "https://caribjournal.com/2023/07/19/tiny-caribbean-private-island-is-back-marina-cay",
+   "https://www.bvitourism.com/travel/arriving-by-sea"
+  ],
+  "remarque": "Dossier : Marina Cay n'est qu'un point d'intérêt sans fiche d'escale détaillée ; la partie mouillage vient d'extraits de recherche non vérifiés sur place. La page de l'office du tourisme n'a pas pu être lue (erreur 403) : les ports d'entrée et leurs horaires viennent d'extraits de recherche et se contredisent selon les sources, à confirmer auprès des autorités. Une source plus ancienne dit que l'île ne garde qu'une station-service et un ponton, alors que la réouverture de 2023 est signalée ailleurs ; à vérifier. Aucune fête ni régate sûre trouvée pour l'île.",
+  "_tours": 8,
+  "_cout_usd": 0.056455820000000004
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "empreinte": "7b29819df6f2e4e85bb6bf76b5dc9421f9e96ceb",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Buck Island (St Thomas)",
+  "niveau": "île",
+  "pays": "Îles Vierges américaines",
+  "dans": "Îles Vierges américaines",
+  "escales": [
+   "Buck Island (St Thomas) (point d’intérêt)"
+  ],
+  "guide": [
+   "Water Island / Honeymoon Beach ; Hassel Island ; Buck Island de St Thomas — Amarrage, fond et prix : Water Island : rade de beau temps sur sable là où DPNR autorise. Hassel et Buck de St Thomas : accès/réserve et fonds à vérifier, ce Buck n’est pas celui de St Croix.",
+   "Water Island / Honeymoon Beach ; Hassel Island ; Buck Island de St Thomas — Services et visite : Plage et visites ; ni chantier, ni plein d’eau ou de carburant présumés, retour facile vers St Thomas pour courses."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Buck Island (Saint-Thomas)",
+  "description": [
+   "Buck Island est un petit îlot inhabité, situé à environ 4 km au sud de la côte de Saint-Thomas, aux Îles Vierges américaines. Ses rivages rocheux sont bordés de récifs et couverts d'une végétation sèche d'épineux. L'île fait partie d'un refuge faunistique géré par le service fédéral américain de la faune, et elle est fermée au public. On la voit surtout depuis le large, en naviguant entre Saint-Thomas et les îles voisines. Il ne faut pas la confondre avec la Buck Island de Saint-Croix, dont le parc sous-marin est bien plus connu.",
+   "Pour un voilier, l'île n'est pas une escale publiée : elle figure seulement comme point d'intérêt. Les sources consultées ne s'accordent pas sur le mouillage. L'une annonce une interdiction de mouiller et de débarquer, une autre évoque un bateau dans une crique de l'île. Sans autorisation claire, mieux vaut la considérer comme un point d'observation. Pour mouiller dans le secteur, Water Island offre une rade sablonneuse, à retenir là où les autorités l'autorisent. À terre, il n'y a ni chantier, ni eau, ni carburant : pour les courses, on revient à Saint-Thomas. Profondeurs et fonds ne sont pas décrits ici."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Buck Island n'a pas de port d'entrée. Les formalités se font à Charlotte Amalie, sur Saint-Thomas, port d'entrée des Îles Vierges américaines, avant de rejoindre l'îlot."
+   ],
+   [
+    "Mouillage",
+    "Aucun mouillage publié ici. Les sources annoncent une interdiction de mouiller et de débarquer : à confirmer auprès du gestionnaire avant toute approche. Water Island reste l'option sur sable, là où les autorités l'autorisent."
+   ],
+   [
+    "Services",
+    "Aucun service à terre : ni chantier, ni point d'eau, ni carburant. Pour les courses, revenir à Saint-Thomas, à environ 4 km."
+   ]
+  ],
+  "histoire": [
+   [
+    "1493",
+    "Christophe Colomb aperçoit les îles Vierges lors de son second voyage."
+   ],
+   [
+    "1672",
+    "Des colons danois s'installent à Saint-Thomas."
+   ],
+   [
+    "1917",
+    "Le Danemark cède ses îles des Antilles aux États-Unis, qui en font les Îles Vierges américaines."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.fws.gov/refuge/buck-island",
+   "https://mobileapps.wikiwand.com/en/Buck_Island_National_Wildlife_Refuge"
+  ],
+  "remarque": "Dossier pauvre : aucun mouillage vérifié, aucun tarif ni histoire propre à l'îlot n'ont été trouvés. Les sources sur le mouillage se contredisent ; la page du refuge décrit parfois Saint-Croix (phare, Christiansted), elle n'a pas servi pour Saint-Thomas. Les faits d'histoire sont généraux à l'archipel, aucune source lue ne traite de l'îlot. Les textes sur l'entrée et le mouillage sont à vérifier avant tout usage.",
+  "_tours": 6,
+  "_cout_usd": 0.04144772000000001
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "empreinte": "8e6a197f00520d0df7f344149e0353df0ba21510",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla Culebrita",
+  "niveau": "île",
+  "pays": "Porto Rico",
+  "dans": "Porto Rico",
+  "escales": [
+   "Isla Culebrita (point d’intérêt)"
+  ],
+  "guide": [
+   "Culebrita, Cayo Luis Peña, Cayo Norte et petits îlots — Amarrage, fond et prix : Mouillage de beau temps seulement là où autorisé, sable discontinu, récif, chenaux profonds et changement rapide des fonds. Confirmer la limite de durée et le droit de nuit. Un mouillage cartographié n’autorise pas un débarquement sur un îlot privé ou de refuge.",
+   "Culebrita, Cayo Luis Peña, Cayo Norte et petits îlots — Services et visite : Autonomie totale, phare de Culebrita et randonnée si accès ouvert. Pas d’eau, carburant, magasin ou chantier."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Isla Culebrita",
+  "description": [
+   "Culebrita est une petite île de corail située au large de la côte est de Culebra, dans l'archipel de Porto Rico. Elle mesure environ 1,7 km sur 1,5 km et culmine à 185 m sur la colline du phare. Inhabitée, elle fait partie de la réserve naturelle de Culebra et abrite des tortues vertes, des pélicans bruns et le scinque de Culebra, espèce en danger. C'est la plus orientale de l'archipel. Ses plages, ses lagunes et son phare attirent surtout ceux qui cherchent un lieu calme et sauvage.",
+   "Pour un voilier, Culebrita reste un point d'intérêt plutôt qu'une escale publiée. L'ancrage se tente par bonne météo, dans les secteurs permis : le fond varie entre sable, récif et passes profondes, sans transition. La durée du séjour et la possibilité de passer la nuit restent à vérifier. Un récif longe la côte sud, et deux lagunes se trouvent à l'ouest. Aucun service n'existe sur place.",
+   "À terre, le phare, construit sous la domination espagnole, est fermé au public selon les sources consultées. Les autres parties de la réserve demandent une autorisation, et certaines zones peuvent contenir des munitions non explosées. Les horaires de visite de jour sont à vérifier auprès de la réserve avant tout débarquement. Pour la visite, mieux vaut ne pas compter sur un appui à terre : tout doit être emporté depuis le bateau."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'île n'accueille aucun bureau d'entrée. Pour entrer dans le pays, il faut passer par Porto Rico, où les services américains de douane et d'immigration reçoivent les navires avant qu'ils rejoignent l'archipel. Les règles changent, donc à confirmer avant de lever l'ancre."
+   ],
+   [
+    "Mouillage",
+    "Un ancrage n'est envisageable que par temps calme et dans les zones où la réglementation l'autorise. Le fond alterne sable, récif et passes profondes, avec des changements brutaux. Vérifiez la durée permise et s'il est possible de passer la nuit. Une zone d'ancrage tracée sur carte ne vaut pas autorisation de descendre à terre sur les îlots privés ou servant de refuge."
+   ],
+   [
+    "Services et accès à terre",
+    "Aucune ressource sur place : il faut embarquer eau, carburant et provisions avant d'arriver. Le phare reste fermé au public selon les sources, et la marche dépend d'un accès de jour ouvert, à faire confirmer auprès de la réserve."
+   ]
+  ],
+  "histoire": [
+   [
+    "1882–1886",
+    "Construction du phare de Culebrita, en pierre, sous l'autorité espagnole."
+   ],
+   [
+    "1975",
+    "Le phare cesse de fonctionner et un feu solaire prend le relais."
+   ],
+   [
+    "1981",
+    "Le phare entre au Registre national des lieux historiques des États-Unis."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Culebrita_Island",
+   "https://en.wikipedia.org/wiki/Culebrita_Lighthouse",
+   "https://legacy.fws.gov/office/culebra-national-wildlife-refuge/about-us",
+   "https://www.fws.gov/refuge/culebra/about-us"
+  ],
+  "remarque": "Recherches : 3 requêtes et 1 page lue en entier (Wikipédia anglais, Isla Culebrita). La page cruiserswiki a renvoyé une erreur 403, donc aucun avis de voilier n'a été lu. Sources contradictoires sur l'accès : taxi-bateau depuis Culebra selon certaines, bateau privé seulement selon d'autres ; horaires de sentier divergents (6h–18h contre lever-coucher). Fermeture du phare à confirmer. Dates de dommages dus aux ouragans (1989, 1995) non retenues faute de confirmation. Pas de date de mise à jour ni de coordonnées dans le texte. Correction : la rubrique arriver et le deuxième paragraphe de la description ont été réécrits dans nos propres mots, sans reprendre les tournures du dossier.",
+  "_tours": 2,
+  "_cout_usd": 0.00269077
+ }
+}

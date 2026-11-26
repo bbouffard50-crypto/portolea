@@ -1,6 +1,6 @@
 {
- "empreinte": "d12530ab3278fc6895c714423c9bed9acac825b1",
- "date": "2026-11-24",
+ "empreinte": "9e1d04e0a662112d0585758c9480ed8161782635",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,24 @@
    "plage": "Petite plage (Plage)",
    "activites": "culture et patrimoine (Activités)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Hivernage cyclonique, juin à novembre (pic août–octobre) (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin (Marina du Marin), bureau de douane (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "calme_note": "Ambiance sereine et tranquille  ;  fréquentation locale et touristique (Calme : précision)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "calme": "Calme (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "eau": "Claire (Qualité de l’eau)",
+   "svc_boulangerie": "À proximité (1 à 3 km) (Boulangerie)",
+   "svc_pharmacie": "À proximité (1 à 3 km) (Pharmacie)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_gaz": "À proximité (1 à 3 km) (Recharge de gaz)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Figuier / rade de Rivière-Pilote",
@@ -43,7 +60,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -56,15 +73,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -106,12 +114,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -139,21 +141,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -161,15 +148,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -207,28 +185,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
    },
    {
     "champ": "approche",
@@ -251,42 +211,6 @@
      "vigilance": "Vigilance habituelle",
      "vols": "Vols d’annexe signalés",
      "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
     }
    },
    {
@@ -332,7 +256,6 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
@@ -344,9 +267,7 @@
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
@@ -358,11 +279,8 @@
     "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
-    "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -370,224 +288,95 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible aux Antilles (quelques dizaines de cm) : courant de marée généralement négligeable au mouillage."
+    "justification": "Petite plage d'environ 200 m en rade ouverte ; la capacité d'un plan d'eau de cette taille est probablement limitée à quelques bateaux."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "1–4",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/fr/spot/snorkeling-anse-figuier/",
+    "justification": "Fiche snorkeling : profondeur max 4 m, fonds sableux devant la plage à 0,5–2 m. Localisation annoncée différente, donc à vérifier."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/fr/spot/snorkeling-anse-figuier/",
+    "justification": "Fiche snorkeling : rochers de part et d'autre de la plage avec éponges, coraux et oursins ; sable devant peu poissonneux."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et vacances scolaires : grand parking du bord de plage vite plein",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/fr/spot/snorkeling-anse-figuier/",
+    "justification": "La fiche snorkeling signale que le grand parking longeant la plage se remplit vite le week-end et pendant les vacances scolaires."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide demande de vérifier que l'ancre reste hors zone de protection et de baignade, ce qui suppose des limites locales."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage hors zone de baignade et de protection ; aucun arrêté trouvé en ligne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun arrêté précis trouvé en ligne pour Anse Figuier ; le détail reprend la vigilance indiquée dans le guide existant."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "S; SO",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte sud sous les alizés d'est : l'anse est probablement abritée des vents de secteur sud à sud-ouest."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Houle de secteur est à sud-est attendue sur la côte sud de la Martinique sous alizés ; à confirmer sur place."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone connu sur cette anse de plage ; prévoir de quitter le site en cas d'alerte cyclonique."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Hivernage cyclonique, juin à novembre (pic août–octobre)",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique de juin à novembre, pic en août–octobre, comme pour toute la Martinique."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/france/martinique/riviere-pilote/anse-figueir",
-    "justification": "Plage de sable accessible depuis l'eau ; Sandee signale un accès bateau et une baignade populaire."
+    "justification": "Anse ouverte sans trou à cyclone connu ; à quitter en cas d'alerte, à confirmer auprès des plaisanciers locaux."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage probablement proche de la plage ; distance exacte de l'annexe à confirmer sur place."
+    "justification": "Plage d'environ 200 m de long avec débarquement à pied possible ; le trajet annexe depuis un mouillage devant la plage est court."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Formalités d'entrée à effectuer dans un port d'entrée ; pas de bureau de douane connu à Rivière-Pilote."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin (Marina du Marin), bureau de douane",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Port de plaisance du Marin, avec bureau de douane ; à vérifier avant de s'y présenter."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Plage publique ; aucun droit de mouillage connu, à confirmer auprès de la mairie."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Commune française : l'euro serait la devise d'un éventuel droit, à titre indicatif."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Gratuit à ma connaissance, plage publique",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun droit de mouillage ni de plage connu pour cette plage publique ; non vérifié récemment."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/france/martinique/riviere-pilote/anse-figueir",
-    "justification": "Sandee décrit une ambiance sereine et tranquille, avec des eaux calmes."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Ambiance sereine et tranquille selon Sandee ; fréquentation locale et touristique",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/france/martinique/riviere-pilote/anse-figueir",
-    "justification": "Ambiance décrite comme sereine par Sandee, sans précision sur les soirs ni les week-ends."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/france/martinique/riviere-pilote/anse-figueir",
-    "justification": "Sandee signale une eau claire et des vagues douces ; l'ARS n'a pas de résultat 2026 pour ce site."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/france/martinique/riviere-pilote/anse-figueir",
-    "justification": "Eaux calmes décrites par Sandee ; aucune donnée sur la houle au mouillage."
-   },
-   {
-    "champ": "approche",
-    "valeur": "jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Rochers de la pointe Figuier à proximité ; approche de jour conseillée, balisage non vérifié."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://sandee.com/france/martinique/riviere-pilote/anse-figueir",
-    "justification": "Plage populaire auprès des locaux et des touristes, sans chiffres (Sandee)."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://serenitrip.fr/guide/voyage/amerique/antilles/martinique/plage/anse-figuier/",
-    "justification": "Spot de snorkeling sur un côté de la plage et rochers de la pointe Figuier pour l'apnée, selon un guide en ligne."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "agreable",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Plage de sable en anse, avec pointe rocheuse et proximité du bourg ; appréciation subjective."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://fr.mappy.com/poi/5a27a3550351d15bb63e5d08",
-    "justification": "Boulangerie-pâtisserie listée rue du Marché, au bourg de Rivière-Pilote, à quelques kilomètres."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://acceslibre.beta.gouv.fr/app/972-riviere-pilote/a/pharmacie/erp/pharmacie-adelaide/",
-    "justification": "Pharmacie Adélaide référencée place du 22 Mai, au bourg de Rivière-Pilote."
-   },
-   {
-    "champ": "svc_marche",
+    "champ": "svc_distributeur",
     "valeur": "proximite",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://fr.mappy.com/plan/97211-riviere-pilote",
-    "justification": "Place du marché au bourg ; jours et horaires du marché non vérifiés."
+    "source": "connaissance",
+    "justification": "Le guide indique que les courses complètes se font au bourg de Rivière-Pilote, qui devrait offrir distributeurs à 1–3 km."
    },
    {
-    "champ": "svc_gazole",
+    "champ": "svc_medecin",
     "valeur": "proximite",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://www.pagesjaunes.fr/pros/08861419",
-    "justification": "Station TotalEnergies à Rivière-Pilote (quartier Rollin) ; carburants proposés non détaillés."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.pagesjaunes.fr/pros/08861419",
-    "justification": "Station TotalEnergies à Rivière-Pilote (quartier Rollin) ; type d'essence non vérifié."
-   },
-   {
-    "champ": "svc_gaz",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.pagesjaunes.fr/pros/08861419",
-    "justification": "La station TotalEnergies de Rivière-Pilote indique un dépôt de bouteilles de gaz."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
     "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plusieurs dizaines de kilomètres de Rivière-Pilote."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de liaison maritime connue depuis Rivière-Pilote ; les ferries partent de Fort-de-France."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'hôpital à Rivière-Pilote ; les urgences sont au CHU de Fort-de-France."
+    "justification": "Le bourg de Rivière-Pilote, à 1–3 km, dispose probablement de médecins ; la pharmacie proche est déjà signalée dans le dossier."
    }
   ],
-  "remarque": "Champs laissés vides faute de source fiable : profondeur, tirant d'eau, longueur max, capacité, bouées, abris et houle (secteurs), vent irrégulier, statut réglementaire et détail, sûreté, nuisances, affluence par période, et l'ensemble des services non cités. Pas de bouée visiteur confirmée : rien ajouté. Statut non renseigné : aucun arrêté trouvé pour cette plage (le maire réglemente la bande des 300 m, la préfecture les mouillages) ; à vérifier auprès de la mairie de Rivière-Pilote et de la Direction de la mer. La fiche Martinique Tourisme et le PDF ac-martinique n'ont pas pu être lus ; Sandee est un agrégateur, à recouper. Les lignes « faible » et « connaissance » sont à valider sur place.",
-  "_tours": 11,
-  "_cout_usd": 0.08757067000000002
+  "remarque": "Recherches : 5 requêtes web et 1 page lue (fiche snorkeling). Limites : la fiche snorkeling place l'Anse Figuier entre Sainte-Luce et Le Marin, alors que le guide la situe à Rivière-Pilote ; les valeurs de profondeur et de fonds sont donc à confirmer. Aucun arrêté, aucune bouée visiteur, aucun tirant d'eau ni longueur maximale n'ont été trouvés : ces champs restent absents. Les valeurs de abri_de, houle_de, abri_cyclonique, trajet_annexe et les services de proximité relèvent de la connaissance générale et sont à vérifier. Sources lues : https://www.snorkeling-report.com/fr/spot/snorkeling-anse-figuier/ ; et https://www.martinique.org/en/things-to-do/nature-environment/anse-figuier (résultat de recherche, non lu en détail).",
+  "_tours": 7,
+  "_cout_usd": 0.05972738000000001
  }
 }

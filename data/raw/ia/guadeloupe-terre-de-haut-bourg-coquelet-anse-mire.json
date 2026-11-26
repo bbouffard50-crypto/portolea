@@ -1,6 +1,6 @@
 {
- "empreinte": "39fd95e8dac40a4ed47f253a2b024b9f4d93a438",
- "date": "2026-11-24",
+ "empreinte": "2e6fbfc30eb77f5466c1175ee2da334690c14d36",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -26,7 +26,31 @@
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Environ 80 bouées en zone réglementée, gérées par Les Saintes Multiservices  ;  réservation possible à l'avance (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "E ; SE (Secteurs abrités du vent)",
+   "saison": "Saison cyclonique (juin–novembre)  ;  clapot possible par houle de S/SO (Saison défavorable)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "statut_detail": "Corps-morts obligatoires dans la zone de mouillage  ;  mouillage à l'ancre interdit à proximité du bourg (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Sur place : Les Saintes Multiservices (VHF 08), lun.–sam. 9h–12h et 14h–19h (horaires à confirmer) (Port d’entrée le plus proche)",
+   "prix_devise": "€ (Devise)",
+   "calme_note": "Très agité par le trafic des ferries et navettes, surtout en journée (Calme : précision)",
+   "affluence_periode": "Bouées souvent complètes dès midi  ;  arriver le matin (Période chargée)",
+   "affluence": "Souvent plein (Affluence)",
+   "paysage": "Très beau (Paysage)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_eau_bidons": "Sur place (Eau en bidons)",
+   "svc_medecin": "Sur place (Médecin)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "relu": "oui"
   },
   "guide": [
    "Bourg / Coquelet / Anse Mire",
@@ -34,22 +58,6 @@
    "Débarquement, commodités et balade : Ponton annexe à droite du quai principal ; eau, courses, locations et LSM au bourg. Fort Napoléon et montée vers le Chameau ; tenir compte du trafic des navettes. Boulangeries réputées."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
@@ -63,36 +71,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -101,38 +79,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -160,22 +106,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
     "champ": "prix_detail",
     "libelle": "Détail du prix",
     "genre": "texte",
@@ -184,18 +114,6 @@
    {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -220,18 +138,6 @@
      "vigilance": "Vigilance habituelle",
      "vols": "Vols d’annexe signalés",
      "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
     }
    },
    {
@@ -269,18 +175,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -293,29 +187,20 @@
    "champs": {
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
-    "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
-    "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
     "svc_aeroport": "Aéroport"
    }
   }
@@ -323,87 +208,12 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Environ 80 bouées en zone réglementée, gérées par Les Saintes Multiservices ; réservation possible à l'avance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Boatcible indique environ 80 bouées entre le bourg et l'îlet à Cabrit ; Noonsite : gérées par LSM, réservables à l'avance."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Environ 80 bouées dans la baie, soit un grand plan d'eau (catalogue Boatcible, 2026)."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage très faible aux Antilles, courants rarement sensibles au mouillage ; non vérifié sur une source locale."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E; SE",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Cohérent avec la description du guide : abri des alizés d'est et sud-est grâce au relief et aux îlets."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Saison cyclonique (juin–novembre) ; clapot possible par houle de S/SO",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique régionale classique ; le clapot de sud/sud-ouest figure déjà dans le guide."
-   },
-   {
-    "champ": "statut",
-    "valeur": "bouees",
-    "confiance": "moyenne",
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
     "source": "web",
     "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
-    "justification": "Article Figaro Nautisme (2026) : mouillage principal sur corps-morts obligatoires ; pas de mouillage à l'ancre près du bourg."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Corps-morts obligatoires dans la zone de mouillage ; mouillage à l'ancre interdit à proximité du bourg",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite : mouillage interdit dans et près des champs de bouées, sauf zone signalée au sud face à l'îlet à Cabrit."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf",
-    "justification": "Les Saintes (Terre-de-Haut) figure sur la liste douanière officielle des points de clearance agréés."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Sur place : Les Saintes Multiservices (VHF 08), lun.–sam. 9h–12h et 14h–19h (horaires à confirmer)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/clearance",
-    "justification": "Horaires indiqués par la liste douanière et Noonsite, mis à jour en 2023 ; à reconfirmer auprès de LSM."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "moyen",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Champ de bouées étendu entre le bourg et l'îlet à Cabrit ; distance exacte au ponton non vérifiée."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Accès par ponton annexe au quai du bourg (guide) ; pas de débarquement sur plage signalé. Déduction."
+    "justification": "Bouées entre le bourg et l'îlet à Cabrit, débarquement aux pontons du bourg tout proche. Distance estimée, non mesurée."
    },
    {
     "champ": "prix_montant",
@@ -411,134 +221,67 @@
     "confiance": "faible",
     "source": "web",
     "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/fees/",
-    "justification": "Témoignages de plaisanciers vers 2019 : environ 15 € par nuit, selon la taille du bateau. Tarif daté."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/fees/",
-    "justification": "Les tarifs cités dans les sources consultées sont en euros ; pas de grille officielle récente trouvée."
+    "justification": "Ordre de grandeur tiré de témoignages anciens de plaisanciers ; aucune grille tarifaire publique trouvée."
    },
    {
     "champ": "prix_detail",
-    "valeur": "Selon la taille du bateau ; environ 70 € la semaine pour 12 m (témoignage ancien) ; dégressif à la semaine",
+    "valeur": "Témoignages anciens ~15 €/nuit, dégressif à la semaine ; à confirmer auprès de LSM (VHF 8)",
     "confiance": "faible",
     "source": "web",
     "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/fees/",
-    "justification": "Témoignages de plaisanciers (vers 2019) et remise hebdomadaire mentionnée par Noonsite ; grille actuelle non trouvée."
+    "justification": "Tarif indicatif ancien, pas de grille publique ; les redevances se règlent auprès des services locaux."
    },
    {
-    "champ": "calme_note",
-    "valeur": "Très agité par le trafic des ferries et navettes, surtout en journée",
+    "champ": "surete",
+    "valeur": "vols",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Plaisanciers cités par Noonsite : mouillage principal peu confortable à cause du trafic important des ferries."
+    "url": "https://www.noonsite.com/report/guadeloupe-ile-des-saintes-dinghy-stolen-from-dinghy-dock/",
+    "justification": "Annexes volées au ponton annexe de Terre-de-Haut signalées par des plaisanciers en 2023 et 2024."
    },
    {
-    "champ": "affluence_periode",
-    "valeur": "Bouées souvent complètes dès midi ; arriver le matin",
+    "champ": "surete_note",
+    "valeur": "Vols d'annexes au ponton de Terre-de-Haut signalés en 2023 et 2024 (rapports de plaisanciers)",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite conseille d'arriver tôt, les bouées étant généralement occupées vers midi."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "plein",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Champ de bouées souvent occupé dès le milieu de journée selon Noonsite."
+    "url": "https://www.noonsite.com/report/guadeloupe-ile-des-saintes-dinghy-stolen-from-dinghy-dock/",
+    "justification": "Plusieurs rapports de vols ou tentatives au ponton annexe ; plus récent trouvé daté de janvier 2024."
    },
    {
     "champ": "approche",
     "valeur": "jour",
     "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Baie ouverte et dégagée, dangers à surveiller près des îlets et des ferries. Déduction non vérifiée sur carte."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Cadre du bourg entre Fort Napoléon, îlets et baie des Saintes ; appréciation générale sans source directe."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
     "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Les Saintes Multiservices assure l'eau, les déchets et la laverie, selon Boatcible."
+    "url": "https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Aucun danger particulier signalé ; trafic des ferries à surveiller, arrivée de jour conseillée (déduction)."
    },
    {
-    "champ": "svc_eau_bidons",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Eau disponible au bourg auprès de Les Saintes Multiservices, selon Boatcible."
-   },
-   {
-    "champ": "svc_laverie",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Laverie proposée par Les Saintes Multiservices, selon le catalogue Boatcible 2026."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Boatcible précise qu'il n'y a ni grue ni aire de carénage à Terre-de-Haut."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Boatcible précise qu'il n'y a ni grue ni aire de carénage à Terre-de-Haut."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-les-saintes-ports/",
-    "justification": "Sans aire de carénage ni grue signalées, pas de travel-lift ; déduction à partir de Boatcible."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "sur_place",
+    "champ": "eau",
+    "valeur": "claire",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Terre-de-Haut dispose d'un médecin et d'un dispensaire ; pas de source consultée pour les horaires."
+    "url": "",
+    "justification": "Eaux réputées claires aux Saintes ; sargasses et odeurs signalées au bourg, ce qui limite le classement."
    },
    {
-    "champ": "svc_urgences",
-    "valeur": "absent",
+    "champ": "fonds_marins",
+    "valeur": "interessants",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas d'hôpital sur Terre-de-Haut ; les urgences se trouvent sur la Guadeloupe continentale."
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Snorkeling possible au pied du Pain de Sucre, tortues vertes présentes ; herbiers à protéger, bouées obligatoires."
    },
    {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
+    "champ": "svc_cale",
+    "valeur": "Absent",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Taxis et véhicules de transport circulent sur l'île, près du bourg ; non vérifié sur une source récente."
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
+    "justification": "Terre-de-Haut n'a pas de marina à quai ; aucune cale de halage connue, cohérent avec le travel-lift absent."
    }
   ],
-  "remarque": "Trois pages ont renvoyé HTTP 403 (Noonsite fees, Figaro Nautisme, Navily) : leurs contenus ne viennent que des extraits des résultats de recherche, pas d'une lecture complète. La page Wikipédia lue n'apporte aucun élément sur le mouillage. Les tarifs (environ 15 € la nuit, 70 € la semaine) sont des témoignages vers 2019, donc à vérifier auprès de Les Saintes Multiservices ou de la capitainerie (VHF 12 / 08). Les horaires de clearance datent de 2023. Aucune donnée trouvée pour tirant d'eau max, longueur max, sûreté, eau, plage, fonds marins, abri cyclonique ; ces champs restent absents. Les champs « connaissance » (saison, marée, abri, approche, paysage, services de santé et taxi) sont à relire avant publication.",
+  "remarque": "Pages Noonsite (tarifs), Figaro Nautisme et Navily renvoient 403 à la lecture ; les informations tirées de ces sources viennent des résumés de recherche, donc confiance réduite. Seule la page Yachtway a été lue. Champs laissés vides faute de source fiable : tirant_max, longueur_max (un résumé de recherche indique 20 m sur une fiche Navily « Anse du Bourg », non vérifié), abri_cyclonique, debarque_mouille, plage, et les services svc_marche, svc_glace, svc_gazole, svc_essence, svc_tri, svc_huiles, svc_eaux_noires, svc_mecanique, svc_voilerie, svc_electricite, svc_greement, svc_shipchandler, svc_douches, svc_gaz, svc_location_voiture, svc_aeroport. Sources : Noonsite (tarifs) https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/fees/ ; Figaro Nautisme https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles ; Yachtway https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/ ; Noonsite (vols) https://www.noonsite.com/report/guadeloupe-ile-des-saintes-dinghy-stolen-from-dinghy-dock/. Les tarifs et la sûreté sont à vérifier auprès de Les Saintes Multiservices (VHF 8) avant publication.\"}]",
   "_tours": 10,
-  "_cout_usd": 0.05980322000000001
+  "_cout_usd": 0.05707646
  }
 }

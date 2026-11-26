@@ -1,0 +1,56 @@
+{
+ "empreinte": "77452455efe624f755dafbf188dcde84f114a0b3",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Petite Clef",
+  "niveau": "île",
+  "pays": "Saint-Martin",
+  "dans": "Saint-Martin",
+  "escales": [
+   "Petite Clef (mouillage)"
+  ],
+  "guide": [
+   "Tintamarre / Pinel / Petite Clef / Rocher Créole / Baie Orientale — Amarrage, fond et prix : Réserve : vérifier carte, autorisation, usage et gabarit exact. L’autorisation administrative d’une zone de 65 bouées n’atteste pas que toutes soient en service ou ouvertes à la nuit. Ne pas ancrer sur récif, dans les herbiers ou dans les champs interdits. Tintamarre : approche côte ouest/sud-ouest, récifs et patates ; abri partiel, sensible à la houle d’est/nord-est. Pinel : chenal peu profond et balisé, plus abrité de la houle du large, brises thermiques.",
+   "Tintamarre / Pinel / Petite Clef / Rocher Créole / Baie Orientale — Services, sortie d’eau et sorties : Eau/carburant inexistants sur les bouées, petit resto seulement là où ouvert. Plages et récif en excursion ; pas de chantier. Débarquement en annexe sur les plages ; restaurants de plage à Pinel en saison, rien à Tintamarre."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Petite Clef",
+  "description": [
+   "Petite Clef est un petit îlet de Saint-Martin, situé dans le périmètre de la Réserve naturelle nationale, au nord-est de l'île. Il fait partie d'un groupe d'îlets et de cayes que fréquentent les plaisanciers, avec Tintamarre, Pinel et le Rocher Créole. On s'y arrête surtout à la journée, pour une baignade ou une pause.",
+   "Pour un voilier, Petite Clef est avant tout un mouillage de passage. La Réserve délivre des autorisations pour la zone de bouées voisine, mais le nombre annoncé ne dit pas si chaque bouée est en service ni si elle est ouverte la nuit. À terre, rien n'est prévu : pas d'eau, pas de carburant, pas de chantier, et les restaurants de plage de Pinel n'ouvrent qu'en saison."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "L'entrée se fait côté français de Saint-Martin, au port de Marigot, où se trouvent la capitainerie et les services de douane. Faites vos formalités avant de chercher un mouillage dans la réserve."
+   ],
+   [
+    "Mouillage et bouées",
+    "Mouillez à l'écart des récifs, des herbiers et des champs interdits, et vérifiez la carte avant d'arriver. La Réserve a posé des bouées près de Tintamarre, Pinel et Petite Clef ; leur nombre varie selon les sources et leur gabarit est limité. Demandez à la Réserve les règles exactes, y compris pour la nuit."
+   ],
+   [
+    "Services et ravitaillement",
+    "Aucun service à terre n'est signalé à Petite Clef. Pour l'eau, le carburant ou un repas, revenez vers Marigot ou vers les plages de Pinel, où les restaurants ouvrent en saison."
+   ]
+  ],
+  "histoire": [
+   [
+    "1998",
+    "La réserve naturelle de Saint-Martin est créée par décret, et son périmètre comprend l'îlet Petite Clef."
+   ],
+   [
+    "Aujourd'hui",
+    "Petite Clef reste dans le périmètre de la réserve, où les activités sont réglementées : vérifiez la carte, l'autorisation, l'usage et le gabarit avant de mouiller."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/tintamare"
+  ],
+  "remarque": "Corrections : arriver ramené à 3 paires. La mention d'interdiction du débarquement a été retirée, car le dossier indique un débarquement en annexe sur les plages. La phrase sur le mouillage de nuit ne donne plus d'interdiction : c'est une question à poser à la Réserve. Recherches limitées : 3 recherches et 2 pages lues, dont une page de la Réserve (fiche Tintamarre). Le nombre de bouées diffère selon les sources (3 ou 17 pour Tintamarre). Les formalités d'entrée à Marigot viennent de connaissances générales, non sourcées. Aucun événement sûr trouvé, donc liste vide.",
+  "_tours": 2,
+  "_cout_usd": 0.00231453
+ }
+}

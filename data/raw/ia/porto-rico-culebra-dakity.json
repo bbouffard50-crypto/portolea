@@ -1,0 +1,473 @@
+{
+ "empreinte": "42cb602ff5a346712e42248dc390f1e20fbe7368",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Dakity",
+  "zone": "Porto Rico · Culebra",
+  "position_wgs84": "18.2940, -65.2850",
+  "connu": {
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier ; vase ; corail (Nature du fond)",
+   "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
+   "calme": "Animé en journée (Calme)",
+   "statut_detail": "Respecter réserves naturelles, zones de protection des tortues et coraux, chenaux de ferries (Détail du statut (texte court))",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_ferry": "Sur place (Ferry)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_location_voiture": "Sur place (Location de voitures)"
+  },
+  "guide": [
+   "Culebra : Ensenada Honda / Dewey, Dakity, Tamarindo et Flamenco",
+   "Amarrage, fond et prix : Honda : ancre dans les secteurs permis, fonds variables vase/sable/herbiers ; Dakity et côte ouest : bouées selon gestionnaire. Flamenco n’est pas une nuit de repli par houle du nord. Honda : chenal d’entrée à suivre avec attention, plan d’eau abrité de 3 à 7 m sur vase et sable ; bonne protection contre la houle et les vents d’est/nord-est. Respecter réserves naturelles, zones de protection des tortues et coraux, chenaux de ferries.",
+   "Services et visite : À Dewey, épiceries, restaurants, véhicules et carbu à organiser ; pas de plein direct ni de levage confirmé à chaque site. Plage et snorkeling selon conditions. Débarquement en annexe aux pontons et plages du village de Dewey ; boulangeries, bars, location de voiturettes et vélos. Prévoir plein et formalités américaines à Fajardo / Puerto del Rey ou Saint Thomas."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_taxi": "Taxi ou bus",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Plus de 20 bouées ; gestionnaire DNER (non vérifié) ; réservation non précisée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Guide de mouillage en ligne : 20 bouées ou plus à Dakity, devant le récif d'entrée d'Ensenada Honda. Gestionnaire non confirmé par une page officielle."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Vingt bouées ou plus, donc plus qu'une petite zone, mais pas un grand plan d'eau ouvert. Lecture approximative du nombre annoncé."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marée microtidale à Porto Rico (amplitude de l'ordre de 0,3 m) ; courant négligeable dans la baie d'Ensenada Honda."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E ; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Cohérent avec le guide (Honda protégé des vents d'est et nord-est). Pas de précision propre à Dakity ; nord exclu car exposé."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/posts/117969.html",
+    "justification": "Un plaisancier signale des rafales de SE dans Ensenada Honda, avec un mouillage très 'lumpy' ; vent irrégulier à Dakity."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houle de nord en hiver ; cyclones de juin à novembre ; coups de vent fréquents",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Houles de nord en saison fraîche, saison cyclonique de juin à novembre aux Antilles ; cohérent avec la remarque du guide sur la houle du nord."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf",
+    "justification": "Le NOAA Coast Pilot classe Ensenada Honda parmi les meilleurs abris cycloniques de la côte de Porto Rico ; Dakity est dans cette baie."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/puerto-rico/spanish-virgin-islands/culebra/view/docking",
+    "justification": "Des forums de plaisanciers citent Ensenada Honda comme port d'entrée ; page non relue, procédure parfois appliquée de façon variable."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Ensenada Honda (Culebra), port d'entrée cité par des forums ; à confirmer",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/puerto-rico/spanish-virgin-islands/culebra/view/docking",
+    "justification": "Port d'entrée d'Ensenada Honda cité par des forums de plaisanciers ; à vérifier auprès des douanes américaines avant arrivée."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Un guide parle d'un court trajet en annexe jusqu'à Dewey ; un autre d'un trajet long et mouillé. Compromis entre les deux."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide cite les pontons et plages du village de Dewey pour débarquer ; pas de plage de débarquement pieds dans l'eau signalée à Dakity."
+   },
+   {
+    "champ": "activites",
+    "valeur": "randonnee ; observation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/es/destinos/islas-virgenes-espanolas/islas/ensenada-dakity",
+    "justification": "Randonnée vers Flamenco Beach et observation de la faune et des oiseaux du refuge national, indiquées par un guide de mouillage."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Peu de houle grâce au récif ; clapot possible avec vent de SE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/es/destinos/islas-virgenes-espanolas/islas/ensenada-dakity",
+    "justification": "Guide : peu de houle grâce au récif. Plaisancier : clapot marqué quand le vent rafale du SE dans Ensenada Honda."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/es/destinos/islas-virgenes-espanolas/islas/ensenada-dakity",
+    "justification": "Guide décrit une eau claire et une vie marine abondante ; pas de mesure de qualité d'eau fournie."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Culebra",
+    "justification": "CruisersWiki signale quelques insectes en faible quantité sur le mouillage ; nuisances ponctuelles selon le vent."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Chenal d'entrée d'Ensenada Honda à suivre avec attention, récif et haut-fond devant la rangée de bouées ; dangers à repérer."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Mouillage de passage fréquenté sans incident grave connu ; vigilance habituelle recommandée pour l'annexe, sans vol signalé à ma connaissance."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/posts/117969.html",
+    "justification": "Un plaisancier indique que Dakity accueille bien plus de bateaux la nuit que Bahía de Almodovar ; mouillage fréquenté."
+   }
+  ],
+  "remarque": "Recherches : 4 requêtes web (français et anglais) et 3 pages lues (fiche yachtwarriors Dakity, page yachtwarriors de Dakity côté Espagnol et forum traveltalk). Le NOAA Coast Pilot est un PDF illisible à la lecture (texte non décodé), donc son abri cyclonique repose sur l'extrait de recherche ; la fiche CruisersWiki et la fiche noonsite n'ont pas pu être lues (403 ou non ouvertes), leurs URL ne servent qu'à des extraits de recherche. Non renseignés faute de source fiable : tirant_max, longueur_max, prix (aucun tarif Dakity trouvé ; un plaisancier évoque des bouées gratuites près du récif ouest, pas à Dakity), surete_note, calme_note détaillé, affluence_periode, plage, paysage, et tous les champs services (pas de source directe sur marché, carburant, eau ou santé à Dakity). Le champ « bouees » mentionne le gestionnaire DNER sans preuve officielle : à vérifier.",
+  "_tours": 10,
+  "_cout_usd": 0.06833399
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "7da3fe464b30223e7eece0669e0356aeb28b134b",
- "date": "2026-11-24",
+ "empreinte": "9a76a04c41ec41ad27abbe1a66e82f19426b7f46",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,12 @@
    "statut_detail": "Côte continentale entre Puerto La Cruz et Cumaná : parc national aux baies profondes et encaissées (Détail du statut (texte court))",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))"
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "clearance_detail": "Puerto La Cruz ou Cumaná selon le trajet (Port d’entrée le plus proche)",
+   "activites": "plongée ; randonnée ; nature ; excursions (Activités)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Mochima (parc national)",
@@ -61,7 +66,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -74,15 +79,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -140,12 +136,6 @@
     }
    },
    {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -191,21 +181,6 @@
     "libelle": "Détail du prix",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
    },
    {
     "champ": "surete_note",
@@ -293,18 +268,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -355,82 +318,144 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "activites",
-    "valeur": "plongee;randonnee;observation;excursion",
+    "champ": "fonds_marins",
+    "valeur": "interessants",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Mochima_National_Park",
-    "justification": "Wikipédia : 32 îles, plages, dauphins signalés près d'Isla de Plata, débarcadère de bateaux. Plongée et randonnée par connaissance du parc."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Mochima_National_Park",
-    "justification": "Falaises, zones de forêt tropicale, plages de sable et 32 îles au large, sur le littoral entre Puerto La Cruz et Cumaná."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Mochima_National_Park",
-    "justification": "Wikipédia cite les plages de sable Blanca et Manzanilla dans le parc ; qualité jugée d'après ces mentions seulement."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE;E",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Mochima_National_Park",
-    "justification": "Alizés constants de novembre à mai (Wikipédia) ; la houle de ce secteur vient donc probablement de l'est à nord-est."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage très faible sur la côte caribéenne vénézuélienne ; les courants et le roulis dépendent surtout du vent et de la houle."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Puerto La Cruz ou Cumaná selon le trajet",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Ports d'entrée officiels les plus proches du parc ; à confirmer auprès de la capitainerie avant l'arrivée."
+    "url": "https://es.wikipedia.org/wiki/Parque_nacional_Mochima",
+    "justification": "La fiche du parc cite les arrecifes de coral et le buceo ; l'intérêt sous-marin est réel, sans qualificatif d'exception."
    },
    {
     "champ": "capacite",
     "valeur": "moyenne",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Parc aux nombreuses baies et criques ; le dossier signale un mouillage isolé et peu de bateaux, d'où une capacité modeste."
+    "url": "",
+    "justification": "Affluence connue « quelques bateaux » ; une baie du parc peut accueillir une dizaine de bateaux, sans chiffre vérifié."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NE ; E",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sur cette côte caribéenne, la houle dominante vient en général des secteurs NE à E, portée par les alizés."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les formalités se font aux ports d'entrée de Puerto La Cruz ou Cumaná, donc pas de clearance sur place."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage isolé, le guide demande de ne pas mouiller seul et de suivre les Guardacostas : vigilance habituelle."
    },
    {
     "champ": "calme",
-    "valeur": "calme",
+    "valeur": "silencieux",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Mouillage isolé et peu fréquenté selon le dossier ; ambiance de parc national sans animation nocturne signalée."
+    "url": "",
+    "justification": "Mouillage isolé de la côte, peu de bateaux connus : ambiance probablement silencieuse, hors excursions de jour."
    },
    {
     "champ": "eau",
     "valeur": "claire",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Eaux caribéennes de baies entourées d'îles, généralement claires ; pollution signalée près des zones urbaines voisines."
+    "url": "",
+    "justification": "Eaux caribéennes de parc national, peu de rejets urbains sur ce secteur ; clarté probable, non vérifiée."
    },
    {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
+    "champ": "nuisances",
+    "valeur": "aucune",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Îles et récifs coralliens dans le parc ; pas de données précises sur les sites de plongée, d'où une note prudente."
+    "url": "",
+    "justification": "Zone de parc peu habitée, pas de nuisance signalée dans les sources consultées ; à confirmer."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Alizés soutenus et rafales fréquentes de décembre à avril",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les alizés sont en général les plus soutenus de décembre à avril sur la côte nord-est vénézuélienne."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage de parc national éloigné des stations-service ; aucun point de carburant signalé dans les sources."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage de parc national éloigné des stations-service ; aucun point d'essence signalé dans les sources."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni de travel-lift dans le parc ; les infrastructures nautiques sont à Puerto La Cruz."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage sur ce mouillage du parc ; les installations nautiques sont à Puerto La Cruz."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage sur ce mouillage du parc ; les installations nautiques sont à Puerto La Cruz."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de grue sur ce mouillage du parc ; les installations nautiques sont à Puerto La Cruz."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun atelier mécanique connu dans le parc ; les ressources techniques sont à Puerto La Cruz ou Cumaná."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun aéroport à proximité du mouillage ; les liaisons aériennes passent par Barcelona ou Cumaná."
    }
   ],
-  "remarque": "Les recherches (4 requêtes, 1 page lue utilement : Wikipédia EN) n'ont trouvé aucune source sur les bouées (nombre, gestionnaire, tarif), les profondeurs, la nature du fond, les tarifs, la sûreté ou les services. Ces champs sont laissés vides. Les pages wikivoyage et venezuelatuya ont renvoyé 401 et 404. Recommandé : vérifier auprès d'INPARQUES ou de la capitainerie de Puerto La Cruz avant de valider les champs « faible ».",
-  "_tours": 10,
-  "_cout_usd": 0.06832813
+  "remarque": "Recherches peu concluantes : deux pages seulement lues (fiche Wikipédia ES, qui donne le parc, ses 38 îles et ses accès, mais rien sur le mouillage, les fonds, les boyas ni les tarifs). Les recherches en anglais et en espagnol ne remontent aucun guide de mouillage spécifique à Mochima ; le Doyle Cruising Guide est cité comme référence mais n'a pas été consulté. Champs laissés vides faute de source : bouées, profondeur, tirant, longueur, abris, prix, sûreté détaillée, plage, débarquement, trajet en annexe, abri cyclonique, et la plupart des services. Un rapport Noonsite trouvé en recherche met en garde contre le mouillage de nuit, mais son texte est illisible : non retenu. Valeurs faibles à relire avant publication.",
+  "_tours": 8,
+  "_cout_usd": 0.05752567000000001
  }
 }

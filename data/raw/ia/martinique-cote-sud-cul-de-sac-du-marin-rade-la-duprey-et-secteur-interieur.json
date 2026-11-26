@@ -1,6 +1,6 @@
 {
- "empreinte": "3da9e63ca93cbafa33e17f04c9ed53abe62cefde",
- "date": "2026-11-24",
+ "empreinte": "d3f158e3d22311e3e79c329216594b29d993bc43",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -19,20 +19,42 @@
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "profondeur": "3–12 (Profondeur (m, ex. 3–8))",
    "svc_eau_bidons": "Sur place (Eau en bidons)",
-   "nuit": "oui",
-   "houle": "abrite",
+   "bouees": "100 à 250 bouées dans la baie, payantes, réservables auprès de la marina du Marin (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
    "houle_de": "SO ; O (Houle venant de)",
+   "saison": "Juin à novembre : saison cyclonique  ;  trous à cyclone interdits hors alerte (Saison défavorable)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Le Marin même (marina, capitainerie, douane) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
    "prix_detail": "Gratuit au mouillage  ;  bouées et places à quai payantes auprès de la Marina du Marin. (Détail du prix)",
-   "securite": "vigilance",
-   "securite_note": "Cadenasser l'annexe et le moteur la nuit, verrouiller le bateau lors des descentes à terre.",
-   "ambiance": "anime",
-   "ambiance_note": "Hub nautique international et convivial (bars, restos), très fréquenté, peu sauvage (eau trouble, clapot d'annexes).",
-   "affluence": "forte (Affluence)",
+   "surete_note": "Cadenasser annexe et moteur la nuit  ;  verrouiller le bateau pendant les descentes à terre. (Sûreté : précision)",
+   "calme_note": "Très fréquenté, animé par les bars et restos du Marin  ;  clapot des annexes. (Calme : précision)",
    "affluence_periode": "Haute saison (décembre à avril) et tous les samedis (rotations de charters). (Période chargée)",
-   "annexe": "oui",
-   "reglemente_detail": "Rejet d'eaux noires interdit ; arrêtés préfectoraux pour les trous à cyclone (à privilégier par rapport au texte actuel qui bloque l'ancre)",
-   "acces": "facile",
-   "plage": "non (Plage)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "calme": "Animé le soir (Calme)",
+   "eau": "Trouble (Qualité de l’eau)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_voilerie": "Sur place (Voilerie)",
+   "svc_electricite": "Sur place (Électricité, électronique)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_location_voiture": "À proximité (1 à 3 km) (Location de voitures)",
+   "svc_taxi": "À proximité (1 à 3 km) (Taxi ou bus)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "relu": "oui"
   },
   "guide": [
    "Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",
@@ -40,22 +62,6 @@
    "À terre / voiture / activité : Pour eau, station, pièces, supermarché, louer une voiture et débarquer, se reporter à la marina du Marin."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
@@ -67,15 +73,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -102,27 +99,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -131,49 +107,6 @@
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
     }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "roulis",
@@ -188,60 +121,27 @@
     }
    },
    {
-    "champ": "approche",
-    "libelle": "Approche",
+    "champ": "affluence",
+    "libelle": "Affluence",
     "genre": "choix",
     "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
     }
    },
    {
-    "champ": "surete",
-    "libelle": "Sûreté",
+    "champ": "plage",
+    "libelle": "Plage",
     "genre": "choix",
     "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
     }
    },
    {
@@ -277,322 +177,86 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
-    "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
-    "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
-    "svc_voilerie": "Voilerie",
-    "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
     "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
     "svc_carenage": "Aire de carénage",
-    "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
-    "svc_distributeur": "Distributeur"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "100 à 250 bouées dans la baie, payantes, réservables auprès de la marina du Marin",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
-    "justification": "Résultat de recherche Boatcible (2026) : 100 à 250 bouées. Anciens articles parlent de 100 ; le nombre varie, à confirmer."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
-    "justification": "Baie étendue avec 100 à 250 bouées et une marina de plus de 800 places : bien plus qu'une dizaine de bateaux."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "abri_de",
+    "valeur": "E ; NE",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marnage très faible aux Antilles ; courants négligeables dans la baie abritée du Marin."
+    "justification": "Baie intérieure derrière les terres et récifs, censée être abritée des alizés de secteur est à nord-est ; non vérifié par une source."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique ; trous à cyclone interdits hors alerte",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique officielle des Antilles, de juin à novembre ; restriction des trous à cyclone signalée dans le dossier."
-   },
-   {
-    "champ": "clearance",
+    "champ": "vent_irregulier",
     "valeur": "oui",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le Marin est un port d'entrée avec capitainerie et services de douane ; à confirmer auprès de la marina."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin même (marina, capitainerie, douane)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Formalités faisables à la marina du Marin ; Fort-de-France est l'autre port d'entrée proche de l'île."
+    "justification": "Baie entourée de reliefs et de mangrove, avec des rafales possibles et une bouée à l'évitage ; déduction, sans source lue."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "moyen",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Débarquement vers les pontons de la marina ; le dossier signale un clapot d'annexes, distance non vérifiée."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de plage au mouillage ; l'accès à terre se fait par annexe vers la marina ou les pontons."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Mouillage gratuit selon le dossier ; les bouées et places à quai sont payantes."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Martinique, département français : la monnaie est l'euro."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Cadenasser annexe et moteur la nuit ; verrouiller le bateau pendant les descentes à terre.",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Reprend la consigne de sécurité déjà présente dans le dossier."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Très fréquenté, animé par les bars et restos du Marin ; clapot des annexes.",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Reprend l'ambiance décrite dans le dossier : la marina et les bars sont au cœur du mouillage."
+    "justification": "Le dossier signale un clapot des annexes et des bouées dispersées ; la distance réelle aux quais n'a pas été vérifiée."
    },
    {
     "champ": "roulis",
-    "valeur": "certaines",
+    "valeur": "leger",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Houle abritée des secteurs SO et O ; le roulis vient surtout des sillages des charters et des bateaux à moteur."
+    "justification": "Plan d'eau abrité : le dossier signale du clapot des annexes plutôt que du roulis ; déduction."
    },
    {
-    "champ": "approche",
-    "valeur": "delicate",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.cruiserswiki.org/wiki/Cul-de-Sac_du_Marin",
-    "justification": "Résumé de recherche CruisersWiki : approche jugée délicate, chenal longeant récifs et bancs de sable peu profonds."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Cohérent avec la consigne de cadenassage et l'avis de sécurité déjà renseigné dans le dossier."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_soir",
+    "champ": "affluence",
+    "valeur": "frequente",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Bars et restaurants animés le soir ; affluence forte surtout en haute saison et le samedi."
-   },
-   {
-    "champ": "eau",
-    "valeur": "trouble",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Repris du dossier (eau trouble) ; fond vaseux et trafic de bateaux remuent l'eau."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Sargasses et odeurs possibles selon le vent et la saison sur la côte sud ; pas de données précises."
+    "justification": "Le dossier décrit un lieu très fréquenté, avec rotations de charters le samedi et affluence en haute saison."
    },
    {
     "champ": "fonds_marins",
     "valeur": "pauvres",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Fond surtout vaseux et herbiers à l'intérieur de la baie (dossier) ; intérêt plongée limité, à vérifier."
+    "justification": "Fond de vase et herbiers à l'intérieur de la baie, sans site de plongée signalé ; déduction."
    },
    {
     "champ": "paysage",
     "valeur": "agreable",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Baie entourée de mangroves et de collines, mais cadre portuaire dense autour de la marina."
+    "justification": "Baie bordée de mangrove et de collines, avec le bourg et la marina en lisière ; appréciation générale, non sourcée."
    },
    {
-    "champ": "svc_restaurant",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Restaurants présents au Marin, signalés dans l'ambiance décrite par le dossier."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Bars et snacks présents au Marin, signalés dans l'ambiance décrite par le dossier."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Boulangeries dans le bourg du Marin, proche de la marina ; à confirmer."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pharmacie dans le bourg du Marin, à proximité de la marina ; à confirmer."
-   },
-   {
-    "champ": "svc_distributeur",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Banques et distributeurs dans le bourg du Marin, à proximité de la marina."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Station carburant rattachée à la marina du Marin, pôle de plaisance majeur ; à confirmer."
-   },
-   {
-    "champ": "svc_essence",
+    "champ": "svc_urgences",
     "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Carburant essence peu documenté pour la marina ; à vérifier auprès de la capitainerie."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Points d'eau aux pontons de la marina, usage courant dans ce type de port ; à vérifier."
-   },
-   {
-    "champ": "svc_eaux_noires",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Rejet d'eaux noires interdit dans la zone (dossier) : une station de pompage est attendue à la marina."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pôle nautique du Marin avec mécaniciens et chantiers ; présence attendue, à confirmer."
-   },
-   {
-    "champ": "svc_voilerie",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pôle nautique du Marin avec voileries ; présence attendue, à confirmer."
-   },
-   {
-    "champ": "svc_electricite",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pôle nautique du Marin : électriciens et électroniciens marins fréquents ; à confirmer."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Shipchandlers présents dans le pôle nautique du Marin, selon connaissance générale."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "sur_place",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le Marin est un pôle de chantiers en Martinique ; aire de carénage présumée, à vérifier."
-   },
-   {
-    "champ": "svc_douches",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Sanitaires et douches à la marina, usage courant dans les marinas ; à confirmer."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Médecins dans le bourg du Marin, à quelques kilomètres de la baie ; à vérifier."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le dossier renvoie vers la marina pour louer une voiture ; agences au Marin ou à proximité."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Taxis disponibles au Marin, bourg proche de la marina."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "L'aéroport Aimé-Césaire est situé à plus de 30 km, près de Fort-de-France."
+    "justification": "Pas d'hôpital connu au Marin ; le centre hospitalier de référence est à Fort-de-France, à plus de 3 km."
    }
   ],
-  "remarque": "Recherches : 3 requêtes (FR et EN) ; 4 pages tentées (cruiserswiki, RAA 2023, Figaro, noonsite, réglementation DM) : 403 ou 404 sur 4 sur 4, aucune page n'a été lue. Les sources « web » reposent donc sur les extraits des résultats de recherche, non vérifiés en page entière. Le nombre de bouées diverge (100 contre 250). L'arrêté 2023 sur les trous à cyclone n'a pas été lu : sa portée exacte reste à vérifier. tirant_max et longueur_max ne sont pas renseignés faute de source. Beaucoup de champs services et annexes relèvent de la connaissance (confiance moyenne ou faible) : à valider auprès de la capitainerie du Marin avant publication.",
-  "_tours": 10,
-  "_cout_usd": 0.0479976
+  "remarque": "Recherches : 3 requêtes et 2 pages lues (Boatnews, Yachtway). Cruiserswiki et Noonsite ont répondu 403, donc non lus. Aucune source n'indique le tirant d'eau ni la longueur maximale admis sur les bouées de la baie ; ces champs restent vides. Le « 2–15 m » du résultat Yachtway concerne le Grand Cul-de-Sac Marin de Guadeloupe (Rivière Salée), un homonyme : je l'ai écarté. Le 14,6 m trouvé sur Portbooker est le tirant de la marina, pas du mouillage. Un arrêté de 2023 sur les trous à cyclone (réf. R02-2023-10-12-00018) existe, mais je ne l'ai pas lu en entier. Les valeurs de la section « connaissance » sont des déductions à vérifier.",
+  "_tours": 9,
+  "_cout_usd": 0.044848070000000004
  }
 }

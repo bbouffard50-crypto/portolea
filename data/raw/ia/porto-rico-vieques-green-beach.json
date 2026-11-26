@@ -1,6 +1,6 @@
 {
- "empreinte": "245598ed96f352513c9644deff111677d02a1c88",
- "date": "2026-11-24",
+ "empreinte": "33f11661bf7776bf817879b4bb5a34a70bdc2eac",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -24,7 +24,20 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
-   "svc_location_voiture": "Sur place (Location de voitures)"
+   "svc_location_voiture": "Sur place (Location de voitures)",
+   "bouees": "Aucune bouée publique signalée  ;  mouillage à l'ancre seulement (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Cyclones juin–novembre  ;  houle de sud/sud-est à surveiller (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Fajardo (Porto Rico) ou Saint-Thomas (Îles Vierges américaines) (Port d’entrée le plus proche)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "US$ (Devise)",
+   "prix_detail": "Pas de redevance connue  ;  zone militaire restreinte à vérifier (33 CFR 334.1480) (Détail du prix)",
+   "activites": "nature ; culture et patrimoine (Activités)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "plage": "Belle plage (Plage)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Vieques : Esperanza, Ensenada Sun Bay, Puerto Real et Green Beach",
@@ -32,12 +45,6 @@
    "Services et visite : Achats/voiture dans les bourgs ; eau et carburant par arrangement à terre, pas de levage identifié. Baie bioluminescente avec sortie à terre autorisée. Débarquement en annexe à Esperanza et Sun Bay ; supérettes, boulangeries, restaurants, bars, location de voiturettes et vélos ; plein et formalités américaines à Fajardo ou Saint Thomas."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -59,15 +66,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -94,12 +92,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -108,21 +100,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -141,49 +118,6 @@
     "valeurs": {
      "oui": "Oui",
      "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
     }
    },
    {
@@ -250,40 +184,6 @@
      "trouble": "Trouble",
      "polluee": "Polluée"
     }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -328,112 +228,252 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Aucune bouée publique signalée ; mouillage à l'ancre seulement",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/puerto-rico/spanish-virgin-islands/vieques/view/docking",
-    "justification": "Noonsite indique pour Vieques qu'il n'y a pas de bouées publiques, seulement l'ancrage. Page non lue (403) : extrait de recherche, à Vieques en général."
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte ouverte sur le passage de Vieques, sans mouillage délimité connu ; plan d'eau large."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "abri_de",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marnage très faible en mer des Caraïbes ; courants locaux faibles hors passes et chenaux."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Cyclones juin–novembre ; houle de sud/sud-est à surveiller",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Saison cyclonique officielle de juin à novembre ; le guide signale la houle de sud/sud-est."
+    "justification": "Côte ouest protégée des alizés de l'est par l'île ; déduction à vérifier, la houle venant du sud."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Pas de trou à cyclone reconnu dans ce secteur ouvert ; quitter le mouillage en cas d'alerte."
+    "justification": "Pas de trou à cyclone connu à Green Beach ; côte ouverte, à quitter en cas d'alerte."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "haute",
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le guide indique que les formalités américaines se font à Fajardo ou Saint-Thomas, donc pas de clearance sur place."
+    "justification": "Plage proche du rivage, accessible en annexe ; distance exacte du mouillage non connue."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Fajardo (Porto Rico) ou Saint-Thomas (Îles Vierges américaines)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Formalités d'entrée américaines à Fajardo ou Saint-Thomas, d'après le guide ; port exact non vérifié."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de redevance de mouillage connue sur ce littoral public ; tarif non vérifié par une source datée."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "USD",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Porto Rico utilise le dollar américain."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Pas de redevance connue ; zone militaire restreinte à vérifier (33 CFR 334.1480)",
+    "champ": "approche",
+    "valeur": "delicate",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.law.cornell.edu/cfr/text/33/334.1480",
-    "justification": "Le règlement fédéral restreint l'entrée de la pointe ouest de Vieques ; pas de tarif relevé. Texte possiblement ancien."
-   },
-   {
-    "champ": "activites",
-    "valeur": "visite;observation",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.frommers.com/destinations/vieques/things-to-do/",
-    "justification": "Anciens bunkers, jetée et radar militaires, réserve naturelle voisine. Baignade et plongée interdites en zone restreinte."
+    "url": "https://vieques.com/?p=258374",
+    "justification": "La page signale coraux et rochers près du rivage ; approche de jour recommandée, carte à grande échelle à consulter."
    },
    {
     "champ": "surete",
     "valeur": "vigilance",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://noonsite.com/place/puerto-rico/spanish-virgin-islands/vieques/view/docking",
-    "justification": "Vols d'annexe signalés à Esperanza (extrait Noonsite) ; rien de connu à Green Beach, zone isolée."
+    "source": "connaissance",
+    "justification": "Aucun incident signalé dans les sources lues ; site isolé, vigilance habituelle."
    },
    {
-    "champ": "plage",
-    "valeur": "belle",
+    "champ": "affluence",
+    "valeur": "quelques",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.frommers.com/destinations/vieques/things-to-do/",
-    "justification": "Frommers décrit les plages de l'extrémité ouest comme belles, à côté d'une réserve naturelle au nord-ouest."
+    "url": "https://vieques.com/?p=258374",
+    "justification": "Peu de bateaux en semaine ; la page note davantage de bateaux mouillés et de visiteurs les week-ends et jours fériés."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et jours fériés",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.frommers.com/destinations/vieques/things-to-do/",
-    "justification": "Côte nord-ouest de Vieques, plage décrite comme belle, avec réserve naturelle voisine et ruines militaires."
+    "url": "https://vieques.com/?p=258374",
+    "justification": "La page signale bateaux mouillés et visiteurs plus nombreux les week-ends et jours fériés."
    },
    {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtwarriors.com/destinations/spanish-virgin-islands/islands/green-beach",
+    "justification": "La fiche décrit des eaux cristallines, favorables au snorkeling ; à confirmer sur place."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Plus agité en journée, avec sillages des bateaux de visite les week-ends et jours fériés",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://vieques.com/?p=258374",
+    "justification": "Animé en journée, selon le dossier ; la page signale aussi bateaux et visiteurs en nombre les week-ends."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage isolée, loin des bourgs ; les achats se font dans les bourgs, pas sur place."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage isolée à l'écart des bourgs ; aucun point de glace identifié."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Sargasses possibles de façon saisonnière sur les côtes des Antilles, selon le vent ; pas de nuisance permanente connue."
+    "justification": "Le guide dit eau et carburant par arrangement à terre ; aucun quai d'eau identifié."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eau à obtenir à terre par arrangement, dans les bourgs ; rien sur place."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique carburant par arrangement à terre ; aucun point de gazole identifié."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique carburant par arrangement à terre ; aucun point d'essence identifié."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun pompage des eaux noires identifié dans la zone."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage isolée, loin des bourgs ; aucun service de santé sur place."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage isolée, loin des bourgs ; aucun médecin identifié à proximité."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Hôpital et urgences dans les bourgs, à plus de 3 km ; rien sur place."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun service mécanique identifié dans la zone, qui est isolée."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune voilerie identifiée dans la zone, qui est isolée."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun service électrique ou électronique identifié à proximité."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun service de gréement identifié à proximité."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun shipchandler identifié à proximité ; achats nautiques dans les bourgs."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'aucun levage n'est identifié dans la zone."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'aucun levage n'est identifié dans la zone."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'aucun levage n'est identifié dans la zone ; pas de cale."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'aucun levage n'est identifié dans la zone ; pas d'aire de carénage."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://vieques.com/?p=258374",
+    "justification": "La page indique qu'il n'y a pas de douches fiables ni de sanitaires sur la plage."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune laverie identifiée dans la zone, qui est isolée."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune recharge de gaz identifiée à proximité ; services dans les bourgs."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Taxis et bus concentrés dans les bourgs ; rien sur place ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Distributeurs dans les bourgs ; aucun identifié sur place."
    }
   ],
-  "remarque": "Pages lues : Frommers (plages, bunkers, réserve) et 33 CFR 334.1480 (Cornell) ; Noonsite, CruisersWiki, marinas.com et FWS renvoient 403/404, donc Noonsite n'est cité que par extrait de recherche. Le règlement fédéral vise la pointe ouest de Vieques (« Point Arenas ») : entrée ou séjour interdits sans mission officielle, baignade et plongée interdites ; je n'ai donc pas proposé « plongée » et « statut » reste à vérifier. Frommers ne signale aucun service à Green Beach ; je n'ai pas proposé de champs svc_* faute de source. Tirant, longueur, capacité, abri de vent et approche n'ont pas de source fiable : laissés vides.",
-  "_tours": 13,
-  "_cout_usd": 0.06091183
+  "remarque": "Propositions faites sur une base incomplète : les pages lues (vieques.com, yachtwarriors) ne donnent ni profondeur, ni fond, ni balisage pour le mouillage de Green Beach. Non proposés faute d'information : tirant_max, longueur_max, vent_irregulier, debarque_mouille, surete_note. Le lieu est appelé « Green Beach » ou « Punta Arenas », sur la côte ouest ou nord-ouest selon les sources ; zone de refuge national : à vérifier. Les services « absent » sont des déductions d'éloignement des bourgs, sauf quand une source le dit.",
+  "_tours": 7,
+  "_cout_usd": 0.04513828000000001
  }
 }

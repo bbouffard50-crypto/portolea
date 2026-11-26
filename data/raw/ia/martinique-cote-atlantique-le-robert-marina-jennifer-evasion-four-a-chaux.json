@@ -1,0 +1,857 @@
+{
+ "empreinte": "1d1e0317ed6f0daeb09221e5b1e10079dc70eea2",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Le Robert, marina Jennifer Évasion",
+  "zone": "Martinique · Côte Atlantique",
+  "position_wgs84": "14.6529, -60.9285",
+  "connu": {
+   "svc_essence": "Sur place (Essence)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_carenage": "Sur place (Aire de carénage)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_marche": "Sur place (Marché)",
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [
+   "Le Robert, marina Jennifer Évasion / Four à Chaux",
+   "Amarrage, accès et coût : Quai/ponton sur accord ; environ 40 pieds et 1,50 m de tirant d’eau annoncés, à confirmer selon l’approche. +596 596 65 38 74. Tarif sur demande.",
+   "Eau, carburant, mise à sec et accastillage : Station essence signalée ; confirmer gazole et eau potable au quai. Stockage à sec, carénage et réparation ; demander poids/largeur de levage et stock de pièces avant déplacement.",
+   "Courses, voiture et sorties : Restaurant et mini-supérette sur place ; marché et boulangerie au bourg ; voiture à organiser, remise au quai non vérifiée. Excursions vers les îlets Madame et Chancel."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-le-robert/",
+    "justification": "Fiche Boatcible : « 30 places à quai dont 5 visiteurs ». Le contenu de la page n'a pas confirmé l'identité du port, à recouper."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "1.5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/marina-du-robert-jennifer-evasion-le-robert-en-1518977/",
+    "justification": "Fiche Martinique-Tour : tirant d'eau de 1,50 m. Même valeur sur Boatcible (1,5 m)."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "9",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-le-robert/",
+    "justification": "Fiche Boatcible : la capitainerie veille sur le canal 9. Une autre recherche rattache le canal 9 à Marin : à vérifier."
+   },
+   {
+    "champ": "places",
+    "valeur": "30",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/marina-du-robert-jennifer-evasion-le-robert-en-1518977/",
+    "justification": "30 bateaux jusqu'à 40 pieds, selon Martinique-Tour et Boatcible (30 places à quai)."
+   },
+   {
+    "champ": "places_visiteurs",
+    "valeur": "5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-le-robert/",
+    "justification": "Fiche Boatcible : « 30 places à quai dont 5 visiteurs »."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "12.19",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-le-robert/",
+    "justification": "Boatcible : longueur maximale 12,19 m. Martinique-Tour indique 40 pieds, soit la même valeur."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "1.5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-le-robert/",
+    "justification": "Boatcible : tirant d'eau de 1,5 m ; Martinique-Tour indique 1,50 m."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink décrit des pontons flottants pour différents tirants d'eau ; le mouillage sur coffres est aussi mentionné."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "en_ligne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/marina-du-robert-jennifer-evasion-le-robert-en-1518977/",
+    "justification": "Martinique-Tour propose une réservation en ligne via la page de réservation du port."
+   },
+   {
+    "champ": "tension",
+    "valeur": "220",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink : prises électriques aux normes européennes (220 V) à la plupart des postes."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "50",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau électrique de la Martinique, département français, est en 50 Hz."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink : accès aux pontons contrôlé, avec sécurité annoncée 24 h/24."
+   },
+   {
+    "champ": "langues",
+    "valeur": "fr",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port situé en Martinique : le français est la langue usuelle du personnel."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "30",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink situe l'aéroport Aimé-Césaire à environ 20 km ; durée de taxi estimée à partir de cette distance."
+   },
+   {
+    "champ": "activites",
+    "valeur": "excursion;gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "Îlets Chancel et Madame proches (MarineLink) ; restaurants et marchés à proximité."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Accès ponton contrôlé ; sécurité annoncée 24 h/24 (MarineLink, à confirmer)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "Accès ponton contrôlé et sécurité 24 h/24 annoncés par MarineLink ; source non officielle."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/marina-du-robert-jennifer-evasion-le-robert-en-1518977/",
+    "justification": "Bassin abrité des vents dominants par une mangrove dense (Martinique-Tour). Pas d'indication sur la houle."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink : eau disponible à la plupart des postes."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink : électricité disponible à la plupart des postes."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink mentionne des sanitaires et des douches sur place."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink mentionne des sanitaires sur place."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink annonce le Wi-Fi dans toute la marina ; tarif non précisé."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink mentionne des postes de pompage des eaux usées (bilge et eaux noires)."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink mentionne l'élimination des déchets sur place."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink mentionne le recyclage sur place."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/marina-du-robert-jennifer-evasion-le-robert-en-1518977/",
+    "justification": "Martinique-Tour : zone de carénage, rénovation et réparation de bateaux sur place."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
+    "justification": "MarineLink : shipchandler sur place ou à proximité immédiate."
+   }
+  ],
+  "remarque": "Recherches : 2 (FR puis EN, incluant les recherches « tarifs/capitainerie » et « VHF/dockage ») ; pages lues : 3 (Martinique-Tour, Boatcible, MarineLink). Aucune donnée tarifaire publiée n'a été trouvée : les champs prix et tarifs restent vides. Points à vérifier : la fiche Boatcible ne mentionne pas explicitement Jennifer Evasion, et une autre recherche attribue le canal 9 à Marin ; les horaires Martinique-Tour sont signalés comme non sécurisés (non renseignés car il n'existe pas de champ horaires) ; les données MarineLink sont génériques (sécurité, eau, électricité). Champs non renseignés faute de source fiable : chenal, marée, pont, houle, cyclone, gardiennage, catamarans, clearance, sûreté, calme, propreté, nuisances, paysage, approche, installations, accueil, disponibilité, et la plupart des services (pharmacie, grue, travel-lift, etc.).",
+  "_tours": 7,
+  "_cout_usd": 0.03483005
+ }
+}

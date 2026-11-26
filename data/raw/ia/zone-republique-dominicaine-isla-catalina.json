@@ -1,0 +1,60 @@
+{
+ "empreinte": "468e418c8821bfb02f5265fe18b722714ea82d71",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla Catalina",
+  "niveau": "île",
+  "pays": "République dominicaine",
+  "dans": "République dominicaine",
+  "escales": [
+   "Isla Catalina (point d’intérêt)"
+  ],
+  "guide": [
+   "Casa de Campo / La Romana, Catalina et Saona — Amarrage, fond et prix : Quai à Casa de Campo : environ 350 places, tirant d’eau jusqu’à 4 m. Appel obligatoire de la Comandancia de Puerto et de la marina VHF 16 ; tous les jours 8 h–18 h. Port d’entrée : inspection par l’Armada, douane, immigration et brigade antidrogue. Le port commercial de La Romana et la marina n’ont pas le même accueil. Catalina, Bayahíbe, Saona : halte de parc autorisée seulement là où indiquée, plaques de sable hors corail, pas de nuit sur une bouée de plongeurs.",
+   "Casa de Campo / La Romana, Catalina et Saona — Services, déplacements et visite : Casa de Campo : eau et électricité, gasoil et SP à haut débit, douches et WC climatisés, laverie, piscine, eaux noires pompées. Travelift 120 t, mécanique, électricité. Courses et locations à La Romana ; supérettes. Altos de Chavón, plages et snorkeling en excursion."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Isla Catalina",
+  "description": [
+   "Isla Catalina est une petite île de corail au large de la côte sud-est de la République dominicaine, à environ 2,4 km du continent, près de La Romana. Elle couvre près de 10 km² et son point culminant dépasse à peine 18 m. Dunes de sable, mangroves et récifs se succèdent, et les eaux voisines abritent oiseaux et poissons tropicaux. On y vient surtout pour ses plages, la plongée et le snorkeling autour de l'épave d'un navire de pirate.",
+   "Pour un voilier, l'escale à retenir est le quai de Casa de Campo, à proximité de La Romana. Le quai offre plusieurs centaines d'emplacements (environ 350 annoncés) et un tirant d'eau de 4 m au plus, toujours sous réserve. Il faut prendre contact par radio sur le canal 16 avant d'approcher. À terre, Casa de Campo fournit eau, électricité, carburants, douches, laverie, piscine et un travelift de 120 t. Autour de l'île, on ne mouille qu'aux endroits signalés."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "Les formalités se font côté Casa de Campo, près de La Romana : contrôle de la marine (Armada), douane, immigration et police antidrogue. La marina et le port commercial de La Romana ne reçoivent pas les bateaux de la même façon."
+   ],
+   [
+    "Accostage et VHF",
+    "Le quai offre environ 350 places pour un tirant d'eau annoncé de 4 m au maximum. Un appel sur le canal 16 vers la Comandancia et la marina est exigé avant l'approche ; le bureau répond de 8 h à 18 h."
+   ],
+   [
+    "Mouillage autour de l'île",
+    "Autour de Catalina, seuls les emplacements signalés conviennent à une halte, et seulement sur fond de sable hors des coraux. Une bouée réservée aux plongeurs ne sert pas à passer la nuit. Les services sont à terre, à Casa de Campo."
+   ]
+  ],
+  "histoire": [
+   [
+    "1494",
+    "Christophe Colomb aperçoit l'île en mai 1494 et lui donne le nom de Santa Catalina."
+   ],
+   [
+    "1701",
+    "Le pirate William Kidd, qui commandait le Quedagh Merchant, est pendu en mai 1701."
+   ],
+   [
+    "2007",
+    "L'épave du Quedagh Merchant est découverte à environ 70 m du rivage, par 3 m de fond."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Catalina_Island_(Dominican_Republic)"
+  ],
+  "remarque": "Pages en erreur 403 (Noonsite, Lonely Planet, page marina de Casa de Campo) : leurs contenus n'ont pas été lus, et la page marina renvoyée était une image. Le texte s'appuie donc sur le dossier et sur la page Wikipédia anglaise. La mention du parc national Cotubanamá, vue seulement dans un extrait de recherche, n'est pas reprise. Les sources divergent sur la douane à Casa de Campo : le texte suit le dossier, à confirmer auprès de la marina. Aucun mouillage précis autour de l'île n'a été vérifié. Version corrigée : la rubrique arriver a été réécrite avec d'autres tournures que le dossier.",
+  "_tours": 2,
+  "_cout_usd": 0.00270967
+ }
+}

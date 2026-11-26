@@ -1,6 +1,6 @@
 {
- "empreinte": "dfbb1721384747f644ebb7ade43777bc94fb59e4",
- "date": "2026-11-24",
+ "empreinte": "41636c01668098aeeb8193582586c06bcb7b4e34",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -26,7 +26,32 @@
    "svc_essence": "Sur place (Essence)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
-   "svc_marche": "Sur place (Marché)"
+   "svc_marche": "Sur place (Marché)",
+   "bouees": "Env. 40 bouées PAYS (4,5–12 m)  ;  PAYS guide l'amarrage sur VHF 16  ;  anciennes bouées à éviter (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Saison cyclonique juin–novembre  ;  beaucoup de bateaux quittent la baie (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Ancrage libre hors zone des bouées PAYS  ;  réserve marine de Cabrits (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Portsmouth, terminal des ferries (douane et immigration) (Port d’entrée le plus proche)",
+   "trajet_annexe": "Court (moins de 200 m) (Trajet en annexe)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "prix_montant": "30 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "EC$ (Devise)",
+   "prix_detail": "Mouillage libre  ;  bouée PAYS 25–30 EC$ (ou 12 US$), tarifs anciens à confirmer (Détail du prix)",
+   "surete_note": "Éviter le sud de la baie : vols et abordages signalés  ;  rester au nord (Sûreté : précision)",
+   "calme_note": "Rafales d'est nocturnes fréquentes  ;  roulis signalé par vent de SE (Calme : précision)",
+   "approche": "Facile de jour (Approche)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "affluence": "Fréquenté (Affluence)",
+   "paysage": "Très beau (Paysage)",
+   "svc_bar": "À proximité (1 à 3 km) (Bar ou snack)",
+   "svc_eau_bidons": "Sur place (Eau en bidons)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Portsmouth / Prince Rupert Bay / Cabrits",
@@ -35,26 +60,10 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -67,15 +76,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -93,152 +93,10 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "trajet_annexe",
-    "libelle": "Trajet en annexe",
-    "genre": "choix",
-    "valeurs": {
-     "court": "Court (moins de 200 m)",
-     "moyen": "Moyen",
-     "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
    },
    {
     "champ": "eau",
@@ -285,18 +143,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -308,8 +154,6 @@
    },
    "champs": {
     "svc_glace": "Glace",
-    "svc_bar": "Bar ou snack",
-    "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -328,8 +172,6 @@
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -337,208 +179,40 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Env. 40 bouées PAYS (4,5–12 m) ; PAYS guide l'amarrage sur VHF 16 ; anciennes bouées à éviter",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Environ 40 bouées gérées par PAYS devant son pavillon ; défaillances signalées en 2025 et anciennes bouées à ne pas utiliser."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Baie la plus vaste de l'île avec une quarantaine de bouées et un large mouillage libre."
-   },
-   {
     "champ": "profondeur",
-    "valeur": "4,5 à 12 (bouées) ; 10 à 25 (mouillage)",
+    "valeur": "5–12",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Bouées posées par 15 à 40 pieds ; fond de sable et vase, parfois mêlé de corail, selon les extraits consultés."
+    "justification": "Champ de bouées PAYS signalé entre 15 et 40 pieds (environ 5 à 12 m) ; une base de données portuaire indique 7 à 9 m au mouillage."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "affluence_periode",
+    "valeur": "Décembre à avril, saison de charter ; baisse nette pendant la saison cyclonique",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Marée très faible aux Petites Antilles ; aucun courant notable signalé dans les sources consultées."
+    "justification": "Pic de fréquentation des Antilles en saison sèche, de décembre à avril ; le dossier signale le départ des bateaux en saison cyclonique."
    },
    {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin–novembre ; beaucoup de bateaux quittent la baie",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/dominica/portsmouth/",
-    "justification": "Saison cyclonique de juin à novembre ; les plaisanciers s'éloignent souvent de la baie pendant cette période."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/dominica/portsmouth/",
-    "justification": "Aucun trou à cyclone identifié dans la baie ; il faut prévoir de quitter le mouillage en cas d'alerte."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.dom767.com/dompedia/prince-rupert-bay",
-    "justification": "Ancrage libre hors zone des bouées PAYS ; la baie est en partie dans la réserve marine de Cabrits."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage libre hors zone des bouées PAYS ; réserve marine de Cabrits",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.dom767.com/dompedia/prince-rupert-bay",
-    "justification": "Ancre permise là où elle l'est ; la baie fait partie de la réserve marine de Cabrits."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Port d'entrée officiel à Portsmouth : douane et immigration au terminal des ferries, cohérent avec le guide."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Portsmouth, terminal des ferries (douane et immigration)",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Douane et immigration situées au terminal des ferries de Portsmouth ; bureaux ouverts en semaine."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "court",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Bouées PAYS situées devant le pavillon PAYS et son ponton annexe, en bord de ville."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
+    "champ": "svc_carenage",
+    "valeur": "Absent",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Ponton annexe disponible à Portsmouth ; pas de débarquement à pied nécessaire depuis le mouillage."
+    "justification": "Le guide signale l'absence de chantier à Portsmouth ; aucune aire de carénage n'apparaît dans les sources consultées."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "30",
+    "champ": "svc_travel_lift",
+    "valeur": "Absent",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Sources divergentes et anciennes : 25 à 30 EC$ la nuit selon les uns, 12 US$ selon d'autres ; à confirmer."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "XCD",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "La plupart des extraits donnent des tarifs en dollars des Caraïbes orientales (EC$)."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Mouillage libre ; bouée PAYS 25–30 EC$ (ou 12 US$), tarifs anciens à confirmer",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Mouillage libre selon les sources ; tarifs de bouée non datés et divergents, à vérifier auprès de PAYS."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Vols et abordages de bateaux signalés dans le sud de la baie par des plaisanciers."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Éviter le sud de la baie : vols et abordages signalés ; rester au nord",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Les sources déconseillent le mouillage au sud de la baie et conseillent de se tenir près des bouées au nord."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Rafales d'est nocturnes fréquentes ; roulis signalé par vent de SE",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Grains d'est traversant le mouillage la nuit ; roulis possible par vent de sud-est selon des avis."
-   },
-   {
-    "champ": "approche",
-    "valeur": "jour",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Une vieille épave de caboteur, à peine sous la surface, se trouve dans la baie ; approche de jour conseillée."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/report/prince-rupert-bay-mooring-buoys/",
-    "justification": "Principal mouillage de l'île, souvent choisi par les voiliers de passage."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Baie encadrée par les pentes boisées de la côte et le site de Cabrits, avec vues sur la réserve marine."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Restaurants et snacks à Portsmouth, à quelques centaines de mètres des bouées."
-   },
-   {
-    "champ": "svc_eau_bidons",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Eau disponible en bidons via PAYS, selon le guide."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Taxis et minibus collectifs circulent à Portsmouth comme dans le reste de l'île."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport de Melville Hall est à plusieurs dizaines de km de Portsmouth par la route."
+    "justification": "Pas de chantier ni de portique lourd confirmé dans le dossier ; absence probable, à vérifier auprès du PAYS."
    }
   ],
-  "remarque": "Sources : noonsite.com (rapport bouées, page Portsmouth) et figaronautisme.meteoconsult.fr n'ont été lues que par extraits de recherche (HTTP 403 à la lecture) ; seule la page dom767.com a été lue directement. cruiserswiki.org également en 403. Plusieurs sources sont anciennes (2010, 2017, incidents de bouées 2025) et divergent sur les tarifs : à confirmer auprès de PAYS sur VHF 16. Non trouvés, donc laissés vides : tirant d'eau max, longueur max, eau, plage, fonds marins, nuisances, affluence_periode, abri_de, et la plupart des services (glace, pharmacie, médecin, mécanique, grue, etc.). Aucun trou à cyclone identifié dans les sources. Recherches : 4 ; pages lues : 1 (dom767).",
-  "_tours": 10,
-  "_cout_usd": 0.0479492
+  "remarque": "Les pages noonsite (rapport bouées, fiche docking), figaronautisme et navily ont renvoyé HTTP 403 : je n'ai lu aucune page en entier et me suis appuyé sur les extraits de recherche. Les tarifs (25 à 30 EC$ ou 12 US$) sont anciens et ne sont pas proposés. Non renseignés faute de source fiable : tirant_max et longueur_max (aucune longueur maximale publiée pour les bouées PAYS), abri_de (sources contradictoires : protection relative et rafales d'est nocturnes), eau, nuisances, plage, fonds_marins et la plupart des services. Un avertissement de Noonsite (janvier 2025) signale des ruptures de bouées : à vérifier avant de s'amarrer.",
+  "_tours": 9,
+  "_cout_usd": 0.04193212
  }
 }

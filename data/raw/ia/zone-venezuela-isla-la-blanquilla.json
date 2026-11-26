@@ -1,0 +1,48 @@
+{
+ "empreinte": "fee8fe657fd0c29e07d8e4b55ead999b673fc9d4",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla La Blanquilla",
+  "niveau": "île",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Isla La Blanquilla (point d’intérêt)"
+  ],
+  "guide": [
+   "La Blanquilla, Los Hermanos, La Tortuga / Tortuguillos et La Orchila — Ce que le guide retient : Îles et dépendances du large, aucun statut d’accès yacht, prix ou service actuel vérifié. Ne pas déduire un droit d’escale de vidéos ou de guides anciens ; contrôles et restrictions à demander à l’INEA."
+  ]
+ },
+ "reponse": {
+  "nom_article": "la Blanquilla",
+  "description": [
+   "La Blanquilla est une île plate et aride du sud-est de la mer des Caraïbes, à environ 80 milles au large du continent vénézuélien et à 293 km au nord-est de Caracas. Elle fait partie des dépendances fédérales du Venezuela et n'a aucun habitant permanent. Sa superficie est d'environ 64 km². Ses plages de sable blanc lui ont donné son nom. Les récifs autour de l'île, qui abritent du corail noir, attirent les plongeurs et les amateurs de palmes, et les eaux voisines accueillent d'importantes populations d'oiseaux de mer.",
+   "Pour un voilier, l'île n'est retenue ici qu'en point d'intérêt, sans escale publiée. Un équipage qui l'a visitée a mouillé au sud de la pointe ouest ; les fonds sont décrits comme assez profonds au large, avec des rochers dans le ressac. Aucun service à terre : ni boutique, ni restauration, ni hébergement. Le droit d'accès et les restrictions de mouillage ne sont pas vérifiés : il faut les demander à l'INEA avant d'y aller."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "L'île n'a pas de port d'entrée et aucun service douanier connu. Le statut d'accès des yachts n'est pas vérifié : demander à l'INEA les contrôles et restrictions avant toute escale. Les formalités d'entrée dans le pays se font sur le continent ou à Margarita, à confirmer."
+   ],
+   [
+    "Mouillage",
+    "Le mouillage observé se trouve au sud de la pointe ouest de l'île. Les profondeurs ne sont pas chiffrées dans les sources, et l'abri face au vent n'est pas décrit. La plage d'El Yaque est citée comme lieu de débarquement en annexe. Des rochers affleurent dans le ressac."
+   ],
+   [
+    "À terre",
+    "Aucun service : pas de boutique, de restauration ni d'hébergement. Le cactus raquette porte des épines qui se détachent et s'enfoncent dans la peau : des chaussures fermées sont conseillées. Seuls des pêcheurs et des militaires de la garde côtière stationnent sur l'île, par relèves d'un mois."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/La_Blanquilla_Island",
+   "https://hackingfamily.com/Landfalls/Venezuela/blanquilla.htm",
+   "https://www.whatsinport.com/Blanquilla.htm"
+  ],
+  "remarque": "Histoire et événements laissés vides : les pages lues ne donnent aucun fait daté établi. Une date de 1938 et un épisode de 1680 ne viennent que d'une seule source secondaire non corroborée, donc non retenus. Aucune page officielle de l'INEA n'a été trouvée, et la page NASA n'a pas pu être lue : statut d'accès, contrôles, tarifs et profondeurs restent à vérifier. Le nom de la Blanquilla est repris d'une source citée (NASA), non lue directement.",
+  "_tours": 10,
+  "_cout_usd": 0.05741443
+ }
+}

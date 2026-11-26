@@ -1,0 +1,862 @@
+{
+ "empreinte": "70ae501d2f5c616217d28a4124ceec854093f6e0",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Le Marin",
+  "zone": "Martinique · Côte sud",
+  "position_wgs84": "14.4682, -60.8666",
+  "connu": {
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_voilerie": "Sur place (Voilerie)",
+   "svc_greement": "Sur place (Gréement)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_carenage": "Sur place (Aire de carénage)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_glace": "Sur place (Glace)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_gaz": "Sur place (Recharge de gaz)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "830 (Places au total (nombre))",
+   "vhf": "09 (Canal VHF)",
+   "svc_toilettes_tarif": "Gratuit (Toilettes : tarif)",
+   "nature": "Marina (Type d’installation)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "clearance": "Oui (Clearance sur place)"
+  },
+  "guide": [
+   "Le Marin, port de plaisance",
+   "Amarrage, accès et coût : Bassin Tortue, boulevard Allègre, 97290 Le Marin. 830 places à quai et 100 bouées. Appeler la capitainerie sur VHF 09 à l’approche pour les consignes d’amarrage, +596 596 74 83 83. Bureau : lun–sam 8 h–13 h, puis 14 h–17 h en haute saison ou 14 h–16 h 30 en basse saison ; dim. et fériés 8 h–13 h. Dates fixes : demande de réservation en ligne avec longueur, largeur et tirant d’eau. Clearance proposée par la capitainerie pour les arrivées et départs à l’international, démarche aussi accessible en ligne. Tarifs ci-dessous. Si grand bateau, demander validation écrite : la présentation et le règlement intérieur ne donnent pas la même longueur maximale.",
+   "Eau, carburant, mise à sec et accastillage : Eau potable et électricité à quai, tarifs à demander à la réservation. Douches et WC avec carte d’accès remise par la capitainerie. Pompage eaux noires et grises au ponton, sur rendez-vous. Station au ponton 3, 8 h–17 h 15 tous les jours affichés : gasoil et gasoil détaxé selon éligibilité ; pour essence SP, faire confirmer produit et disponibilité au ponton avant de compter dessus. Collecte des huiles usagées et batteries. Accastillage, gréement, mécanique, voilerie et sellerie dans le secteur marina–Artimer–carénage ; exemples : Caraïbe Shipchandler, Le Ship, Maximarine.",
+   "Courses, voiture et sorties : Supermarché, marché, boulangerie, restaurants, laverie, Wi-Fi, gaz, glace et loueurs à proximité ; plongée ou sortie en catamaran depuis le port."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_electricite": "Électricité, électronique",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Escale de passage proposée avec réservation et clearance à la capitainerie, selon un article Boatcible de 2026."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Environ 4 m d'eau dans l'avant-port, selon Boatcible ; 3 m dans les bassins."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=54376",
+    "justification": "Entrée par un chenal sinueux entre récifs, avec balisage IALA-B selon les guides de croisière consultés."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; aucun courant de marée notable signalé au port."
+   },
+   {
+    "champ": "poste",
+    "valeur": "quai;bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "830 places à quai et 100 à 250 postes sur bouées selon Boatcible (2026)."
+   },
+   {
+    "champ": "places_visiteurs",
+    "valeur": "200",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=54376",
+    "justification": "Noonsite cite 200 visitor's berths, sans date ; les autres sites donnent des capacités totales discordantes."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "60",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Unités de 6 à 60 m acceptées selon Boatcible ; à confirmer par écrit pour les grands bateaux."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "3",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "3 m d'eau dans les bassins selon Boatcible ; 4 m dans l'avant-port."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "en_ligne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Réservation possible en ligne, par téléphone ou par courriel, selon Boatcible (2026)."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://martinique.org/en/things-to-do/water-sports-and-activities/la-marina-du-marin",
+    "justification": "Bassin présenté comme abri cyclonique par une source touristique ; statut officiel non vérifié."
+   },
+   {
+    "champ": "tension",
+    "valeur": "220",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9270-informations-port-le-marin",
+    "justification": "Prises 220 V à quai annoncées par la fiche Figaro Nautisme, avec plusieurs calibres d'ampérage."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "50",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau électrique de Martinique, français, fonctionne en 50 Hz."
+   },
+   {
+    "champ": "aide_amarrage",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtbooker.com/marina-profiles/martinique-port-marin",
+    "justification": "Un agent vient en annexe guider les bateaux à l'entrée, selon plusieurs guides de croisière."
+   },
+   {
+    "champ": "langues",
+    "valeur": "fr;en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port de plaisance international : français et anglais attendus ; autres langues non vérifiées."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Clearance à la capitainerie du Marin même, pour arrivées et départs internationaux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "La capitainerie assure la clearance des arrivées de l'étranger, contre une petite somme selon Boatcible."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "28",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "0,72 €/pied/jour (Boatcible, non daté) × 39 pieds ≈ 28 € la nuit ; eau et électricité en sus."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Tarifs publiés en euros, comme le confirment les fiches consultées."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Tarif publié au pied et par jour, ramené ici à une nuit pour un voilier de 12 m."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité en sus, tarifs non publiés",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Boatcible indique que l'eau et l'électricité sont facturées en supplément du mouillage."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "50",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Environ 40 km jusqu'à l'aéroport Aimé-Césaire par la N2 ; trajet estimé à 50 minutes en taxi."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril : saison sèche et haute saison de charter",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison sèche aux Antilles, avec la plus forte affluence de plaisanciers en fin d'année et au printemps."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;excursion;gastronomie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plongée et sorties en catamaran depuis le port ; marché et restaurants à proximité."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/2026/11/13/acheter-bateau-le-marin-ports/",
+    "justification": "Fond de baie bien abrité selon Boatcible ; clapot possible quand le vent se renforce."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtbooker.com/marina-profiles/martinique-port-marin",
+    "justification": "Chenal sinueux entre récifs et hauts-fonds, balisé ; prudence et appel VHF 09 avant l'entrée."
+   },
+   {
+    "champ": "installations",
+    "valeur": "bonnes",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/46180/marina-du-marin-des-installations-modernes-pour-une-plaisance-plus-propre",
+    "justification": "Un article de presse décrit des installations modernes ; l'état réel des pontons n'est pas vérifié."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie abritée avec voiliers et mouillages, bord de mer urbanisé sans être industriel."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Électricité à quai indiquée par le guide du port, tarifs à demander."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Collecte des huiles usagées et des batteries signalée sur place par le guide du port."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Loueurs de voitures signalés à proximité par le guide du port."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Aimé-Césaire est à environ 40 km, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Distributeurs bancaires courants dans le bourg du Marin, à moins de 3 km."
+   }
+  ],
+  "remarque": "Recherches : 6 (limite atteinte). Une seule page lue (Boatcible) ; CruisersWiki, Noonsite et la fiche Figaro ont renvoyé 403, donc plusieurs valeurs reposent sur les seuls extraits de recherche. Chiffres discordants : capacité totale (650 à 830 places), places visiteurs (200, source non datée), longueur max (6 à 60 m, des sites donnent 76 m, jugé erroné). Tarif 0,72 €/pied/jour non daté ; eau, électricité, gazole, essence et douches non tarifés trouvés. Horaires du bureau, tirant d'entrée et politique cyclonique non confirmés. Le guide du port demande une validation écrite pour les grands bateaux : la valeur 60 m doit être confirmée. Champs laissés vides faute de source : catamarans, houle_de, gardiennage, acces_controle, amperage, pont, politique_cyclone, disponibilite, sanitaires, accueil, surete, calme, proprete, nuisances et la plupart des tarifs de services.",
+  "_tours": 11,
+  "_cout_usd": 0.07413236999999999
+ }
+}

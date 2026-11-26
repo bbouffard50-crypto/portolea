@@ -1,0 +1,611 @@
+{
+ "empreinte": "e5340eac7276cffaa84b3b93c28e4b7eeb0daa03",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Parlatuvier Bay",
+  "zone": "Trinité-et-Tobago · Tobago",
+  "position_wgs84": "11.2995, -60.6543",
+  "connu": {
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "fond": "sable ; roche (Nature du fond)",
+   "activites": "randonnée (Activités)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Tobago : Castara, Englishman’s Bay, Parlatuvier et Bloody Bay",
+   "Amarrage, fond et prix : Côte généralement sous le vent des alizés mais exposée à la houle océanique selon anse ; sable/roche, débarquement dans le ressac. Ne pas entrer sans baie couverte par le permis ; pas de bouée de nuit vérifiée.",
+   "Services, chantier et visite : Petits achats et taxis selon village, eau et carburant via terre, pas de chantier. Randonnées et réserve de forêt via guide."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/tobago",
+    "justification": "Le guide indique un espace de mouillage très limité à Parlatuvier, baie encombrée de bateaux de pêche et de corps morts."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/tobago",
+    "justification": "Espace d'ancrage très limité, occupé par les bateaux de pêche : un petit nombre de bateaux seulement."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Corps morts signalés dans la baie, surtout pour la pêche ; nombre et gestionnaire inconnus",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/tobago",
+    "justification": "Le guide mentionne des corps morts dans la baie ; leur nombre, leur gestionnaire et leur usage visiteur restent inconnus."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Petites Antilles, courants de marée négligeables dans une baie de ce type."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sous le vent des alizés selon le guide ; secteurs déduits des alizés de l'est, sans mesure locale."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NE;E",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide signale une exposition à la houle océanique ; secteurs NE à E déduits de la houle d'alizé régionale."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique et pluies, houle plus forte",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique régionale de juin à novembre ; la houle et les pluies augmentent sur cette côte pendant ces mois."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/tobago",
+    "justification": "Le guide cite la douane de Charlotteville, sans citer Parlatuvier comme port d'entrée."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Scarborough (Tobago), port d'entrée principal de l'île",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Scarborough, capitale de Tobago, est le principal port d'entrée de l'île ; Parlatuvier est à une vingtaine de km."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie étroite avec plage au fond ; trajet en annexe probablement court, à vérifier sur place."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique un débarquement dans le ressac sur sable, donc souvent les pieds dans l'eau."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://onlybeaches.com/trinidad-and-tobago/tobago/parlatuvier/parlatuvier-bay-parlatuvier",
+    "justification": "Plage de sable doré d'environ 500 m, décrite comme belle par une fiche de plage locale."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://onlybeaches.com/trinidad-and-tobago/tobago/parlatuvier/parlatuvier-bay-parlatuvier",
+    "justification": "Baie bordée de rochers et de plage de sable doré, cadre décrit comme très agréable par les visiteurs."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://onlybeaches.com/trinidad-and-tobago/tobago/parlatuvier/parlatuvier-bay-parlatuvier",
+    "justification": "Rochers escarpés fermant la baie côté mer et jetée de pêche : entrée à faire de jour, prudemment."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eau décrite en teintes vertes à bleues en approche de la côte ; qualité claire attendue, sans analyse."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/tt/areas/tobago",
+    "justification": "Espace d'ancrage très limité et bateaux de pêche dominants : peu de plaisanciers signalés."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide cite de petits achats selon le village ; épicerie probablement à proximité, sans précision."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique que l'eau arrive par voie terrestre ; bidons disponibles au village, sans précision."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique que le carburant arrive par voie terrestre ; pas de station connue sur le site."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique que le carburant arrive par voie terrestre ; station à proximité probable, à vérifier."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de quai de plaisance : l'eau est acheminée par voie terrestre selon le guide."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Parlatuvier."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Parlatuvier, donc pas de cale de halage."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Parlatuvier, donc pas d'aire de carénage."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique qu'il n'y a pas de chantier à Parlatuvier, donc pas de grue."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport de Tobago est à plusieurs dizaines de minutes de route de la côte sud-ouest, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'hôpital régional est à Scarborough, à une vingtaine de km ; rien à moins de 3 km."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le terminal de ferry est à Scarborough, à plus de 3 km de Parlatuvier."
+   }
+  ],
+  "remarque": "Dossier: Parlatuvier Bay (Tobago), position 11.2995, -60.6543 cohérente avec le village. Recherches : 5 requêtes web et 1 page lue (noforeignland, pages Tobago). Pas de bathymétrie ni de tirant d'eau trouvés pour Parlatuvier : profondeur, tirant_max et longueur_max restent absents. Pas d'arrêté ni de statut réglementaire trouvé pour cette baie (les arrêtés trouvés concernent Buccoo Reef, Tobago Cays et Charlotteville) : statut et statut_detail restent absents ; la mention du guide « baie couverte par le permis » n'a pas pu être vérifiée. Pas de prix trouvé : prix_* absents. Abri cyclonique, surete, calme, nuisances, fonds_marins, affluence_periode absents faute de source. Les services « via terre » du guide ont été traduits en « proximite » (faible) et les chantiers en « absent » (guide : pas de chantier). Les sources « connaissance » n'ont pas d'URL. Pour renforcer, consulter le groupe Facebook des plaisanciers de Tobago ou une carte marine pour les profondeurs.",
+  "_tours": 7,
+  "_cout_usd": 0.057733219999999995
+ }
+}

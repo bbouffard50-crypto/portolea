@@ -1,6 +1,6 @@
 {
- "empreinte": "cc34f2bf3791d99611dc77b181977071a5fd65d8",
- "date": "2026-11-24",
+ "empreinte": "ccbb145e59d74e17d96457e6f6c43eef496d35c1",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -9,7 +9,12 @@
   "nom": "Îlet Lavigne",
   "zone": "Martinique · Côte Atlantique",
   "position_wgs84": "14.6321, -60.8891",
-  "connu": {},
+  "connu": {
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Biotope protégé depuis 2003  ;  site classé par arrêté ministériel du 28/07/2007 (Détail du statut (texte court))",
+   "activites": "excursions (Activités)",
+   "relu": "oui"
+  },
   "guide": [],
   "manquants": [
    {
@@ -61,7 +66,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -140,23 +145,6 @@
     }
    },
    {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "clearance",
     "libelle": "Clearance sur place",
     "genre": "choix",
@@ -217,21 +205,6 @@
     "libelle": "Détail du prix",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
    },
    {
     "champ": "surete_note",
@@ -417,40 +390,64 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.martinique-tour.com/offres/ilet-lavigne-gros-ilet-le-francois-en-2449741/",
-    "justification": "Îlet classé en biotope protégé depuis 2003 puis site classé en 2007 ; règles précises de mouillage non trouvées."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Biotope protégé depuis 2003 ; site classé par arrêté ministériel du 28/07/2007",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.martinique-tour.com/offres/ilet-lavigne-gros-ilet-le-francois-en-2449741/",
-    "justification": "Dates données par une page de présentation touristique ; non recoupées avec le texte officiel, que je n'ai pas pu lire."
-   },
-   {
-    "champ": "activites",
-    "valeur": "excursion",
+    "champ": "affluence_periode",
+    "valeur": "Surtout pendant les vacances scolaires et jours fériés",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://crabitoo.azmartinique.com/en/taxonomy/term/226",
-    "justification": "Îlet inhabité visitable lors d'excursions vers les îlets du François, selon la page Crabitoo consultée."
+    "justification": "La page Crabitoo indique que l'îlet est surtout visité pendant les vacances scolaires et les jours fériés."
    },
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
+    "champ": "svc_eau_quai",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://crabitoo.azmartinique.com/en/taxonomy/term/226",
+    "justification": "Îlet inhabité ; la page Crabitoo ne signale aucune installation (eau, commerces, sanitaires) sur place."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://crabitoo.azmartinique.com/en/taxonomy/term/226",
+    "justification": "Îlet inhabité ; la page Crabitoo ne signale aucune installation d'approvisionnement en eau sur place."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://crabitoo.azmartinique.com/en/taxonomy/term/226",
+    "justification": "Îlet inhabité ; la page Crabitoo ne signale aucune installation de collecte des déchets sur place."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles ; les courants de marée sont généralement négligeables autour de la Martinique."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NE; E",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Mouillage à l'ancre probable près de l'îlet ; aucune bouée ni règle de mouillage trouvée dans les sources."
+    "justification": "Côte atlantique exposée à la houle d'alizés, surtout de nord-est à est ; déduction à partir de l'exposition de la côte."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, houle et rafales fortes possibles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle aux Antilles du 1er juin au 30 novembre ; fait connu, applicable à toute la Martinique."
    }
   ],
-  "remarque": "Recherches : 3 requêtes web et 3 pages lues (crabitoo, martinique-tour, et un PDF de la DEAL 2021 refusé en 403 puis un mémento 2022 illisible en binaire). Îlet Lavigne = Gros Îlet, baie du François, coordonnées cohérentes (14.632, -60.888). Non trouvé : bouées, fond, profondeur, abris, houle, sûreté, affluence. Le guide Crabitoo évoque à la fois un îlet inhabité et quelques résidences secondaires (contradiction). À vérifier avant publication : l'arrêté préfectoral du 04/05/2021 sur les îlets du François et l'arrêté du 04/04/2003 pourraient fixer des règles de mouillage ou de bouées pour Lavigne ; je n'ai pas pu les lire. Le champ statut est donc incertain.",
+  "remarque": "Peu d'informations publiques trouvées : pas de règle de mouillage ni de bouée spécifique à l'îlet Lavigne (l'arrêté de biotope de 2003 n'a pas pu être lu : le PDF du mémento était illisible). Champs laissés vides faute de source : amarrage, bouées, fond, profondeur, tirants, abris, prix, approche, sûreté, calme, eau, paysage, fonds marins, etc. Un ou plusieurs services (carburant, pharmacie, commerces) situés à Le François ne peuvent pas être renseignés sans vérification sur place. Le champ clearance_detail n'a pas été proposé faute de source sur le port d'entrée. Recommandation : consulter le texte de l'arrêté de 2003 et un opérateur d'excursions du François pour les règles de mouillage et le fond.",
   "_tours": 9,
-  "_cout_usd": 0.05217193000000001
+  "_cout_usd": 0.06620262000000002
  }
 }

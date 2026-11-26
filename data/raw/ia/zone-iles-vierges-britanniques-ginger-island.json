@@ -1,0 +1,57 @@
+{
+ "empreinte": "997f8ed95fbc1df5acdcbf4d0a88017717539f81",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Ginger Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Ginger Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Ginger Island",
+  "description": [
+   "Ginger Island est une petite île des Îles Vierges britanniques, sans habitant et couverte d'une végétation dense. Elle s'étend sur environ 104 hectares et appartient à un propriétaire privé, ce qui la place parmi les rares îles de l'archipel restées non aménagées. On y vient surtout pour la plongée autour de ses récifs et pour le paysage vu depuis la mer. Un phare privé signale sa pointe nord-est.",
+   "Portolea ne publie pas d'escale à Ginger Island : aucun mouillage ni quai n'y est décrit. Les abris sont rares sur cette côte, et l'île n'a ni ponton ni point de ravitaillement. Pour jeter l'ancre dans le secteur, les équipages se tournent vers Cooper, dont la baie de Manchioneel dispose de bouées commerciales, ou vers Scrub. Rien ne se trouve à terre à Ginger ; il vaut mieux ne pas compter sur un mouillage sans carte récente et sans règle locale."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Les formalités d'entrée se font à Road Town, sur Tortola, port d'entrée de l'archipel. Ginger Island n'est pas un port d'entrée ; prévoir les démarches avant de gagner les îlots."
+   ],
+   [
+    "Approche et abris",
+    "Pas de quai ni de mouillage publié à Ginger Island. L'approche se fait uniquement par la mer ; l'île est couverte de végétation et les abris y sont rares, d'après les sources consultées."
+   ],
+   [
+    "Services proches",
+    "Rien à terre à Ginger Island. Restauration et petit appoint à Cooper ou à Scrub selon l'ouverture ; liaisons aériennes et location accessibles depuis Beef."
+   ]
+  ],
+  "histoire": [
+   [
+    "Fin du XVe siècle",
+    "Christophe Colomb découvre les îles lors de son second voyage."
+   ],
+   [
+    "Aujourd'hui",
+    "L'île est inhabitée et appartient à un propriétaire privé."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ginger_Island",
+   "https://en.wikipedia.org/wiki/Cooper_Island_(British_Virgin_Islands)"
+  ],
+  "remarque": "Aucune fête ou régate annuelle sûre n'est liée à Ginger Island. L'histoire de l'île est peu documentée dans les sources lues ; seule la découverte de l'archipel par Colomb est retenue. Les mouillages décrits dans la description concernent Cooper et Scrub, d'après le dossier de la zone ; aucune profondeur ni tarif n'est indiqué.",
+  "_tours": 7,
+  "_cout_usd": 0.04517459
+ }
+}

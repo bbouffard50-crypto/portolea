@@ -1,6 +1,6 @@
 {
- "empreinte": "e840e15d8677e479bc79108374155741e28383d8",
- "date": "2026-11-24",
+ "empreinte": "1249c474fb32c4815729adaea78af90627bdcb75",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,8 +14,23 @@
    "plage": "Petite plage (Plage)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "amarrage": "Bouée (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "svc_boulangerie": "À proximité (1 à 3 km) (Boulangerie)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_eaux_noires": "Absent (Pompage des eaux noires)",
+   "svc_pharmacie": "À proximité (1 à 3 km) (Pharmacie)",
+   "svc_medecin": "À proximité (1 à 3 km) (Médecin)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "relu": "oui"
   },
   "guide": [
    "Baie de Pompierre",
@@ -23,17 +38,6 @@
    "Débarquement, commodités et balade : Plage et cocoteraie accessibles à pied depuis le bourg ; laisser le bateau sur une bouée autorisée."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -72,7 +76,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -85,15 +89,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -333,30 +328,18 @@
    },
    "champs": {
     "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
-    "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
-    "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
@@ -371,192 +354,132 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "bouee",
+    "champ": "bouees",
+    "valeur": "Bouées obligatoires dans une grande partie de la baie ; nombre et gestionnaire non précisés",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/",
-    "justification": "Le mouillage des Saintes se fait sur corps-morts obligatoires dans une grande partie de la baie ; le guide indique aussi une bouée autorisée."
-   },
-   {
-    "champ": "bouees",
-    "valeur": "Corps-morts obligatoires dans une grande partie de la baie, pour protéger l’herbier ; nombre non relevé",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/",
-    "justification": "La source parle de la baie de Terre-de-Haut en général ; pas de nombre, gestionnaire ni tonnage pour Pompierre."
+    "url": "https://yachtway.com/fr/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Yachtway : bouées obligatoires dans une grande partie du mouillage de Terre-de-Haut, pour protéger l'herbier. Aucun chiffre donné."
    },
    {
     "champ": "fond",
-    "valeur": "sable",
+    "valeur": "herbier",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "La plage de Pompierre est sableuse ; le fond exact de la baie n’est pas documenté dans mes sources."
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Herbier marin signalé dans le mouillage de Terre-de-Haut ; le fond propre à Pompierre n'est pas décrit."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "profondeur",
+    "valeur": "5–15",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Mouillage de Terre-de-Haut indiqué de 5 à 15 m ; aucun sondage propre à la baie de Pompierre trouvé."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NE;E",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pompierre est sur la côte nord-est de l'île, exposée aux alizés d'est-nord-est (déduction, non vérifiée sur une page)."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique de juin à novembre ; alizés plus soutenus de décembre à avril",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles françaises, marée et courant négligeables au mouillage."
+    "justification": "Repères climatiques généraux des Petites Antilles, non propres à la baie."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison de décembre à avril, plus de visiteurs",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison touristique habituelle aux Antilles françaises ; non chiffrée pour Pompierre."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Yachtway décrit le mouillage de Terre-de-Haut comme bien abrité, l'une des meilleures baies des Leeward."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Plage visitée à terre dans la journée ; peu de bateaux dans la baie, l'entrée leur étant interdite (déduction)."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Site classé dont l'entrée est interdite aux bateaux à moteur ou à voile : peu de bateaux (déduction)."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eaux réputées claires autour des Saintes, sur fond sableux et récifal ; non mesuré pour cette baie."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Tortues vertes signalées dans le mouillage de Terre-de-Haut ; récif classé autour de Pompierre."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plage de sable et cocoteraie accessible à pied depuis le bourg ; cadre apprécié, appréciation générale."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Sargasses ou moustiques possibles selon le vent et la saison ; rien de précis trouvé pour Pompierre."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Épiceries et petit supermarché dans le bourg de Terre-de-Haut, à environ 1 à 3 km à pied."
    },
    {
     "champ": "svc_bar",
     "valeur": "sur_place",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Snack et buvette de plage à Pompierre, à compléter ; le guide signale déjà un restaurant sur place."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Épiceries du bourg de Terre-de-Haut, à environ 1 à 2 km à pied de la plage de Pompierre."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Boulangerie du bourg de Terre-de-Haut, accessible à pied depuis la plage de Pompierre."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pharmacie dans le bourg de Terre-de-Haut, à quelques kilomètres à pied de Pompierre."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Centre de santé et médecin dans le bourg de Terre-de-Haut, à distance de marche de la baie."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d’hôpital sur Terre-de-Haut ; les urgences se trouvent en Guadeloupe continentale ou à Pointe-à-Pitre."
+    "justification": "Restauration sur place signalée dans la fiche ; snack ou bar de plage probable, non vérifié."
    },
    {
     "champ": "svc_ferry",
     "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Quai des navettes maritimes dans le bourg de Terre-de-Haut, à 1 à 3 km à pied de la baie."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Embarcadère des navettes inter-îles dans le bourg de Terre-de-Haut, à distance de marche de Pompierre."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de quai ni de point d’eau au mouillage de Pompierre : baie de plage sans infrastructure portuaire."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune station de carburant à la baie de Pompierre ; le mouillage ne dispose d’aucun quai."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune station-service à Pompierre ; le mouillage ne dispose d’aucun quai."
-   },
-   {
-    "champ": "svc_eaux_noires",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de pompage des eaux noires à la baie de Pompierre."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de travel-lift ni de chantier de levage sur la plage de Pompierre."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de grue ni de moyen de levage à la baie de Pompierre."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage à la baie de Pompierre."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d’aire de carénage à la baie de Pompierre, zone protégée et plage."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d’atelier mécanique à la plage de Pompierre ; services techniques limités à Terre-de-Haut."
-   },
-   {
-    "champ": "svc_voilerie",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de voilerie à la baie de Pompierre."
-   },
-   {
-    "champ": "svc_greement",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de gréement à la baie de Pompierre."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de shipchandler à la baie de Pompierre ; l’avitaillement nautique est limité au bourg."
+    "justification": "Taxis et taxis-bus circulent sur l'île, avec un point de départ dans le bourg (connaissance générale)."
    }
   ],
-  "remarque": "Propositions prudentes. Les pages lues (Yachtway, Wikipédia EN) parlent surtout de la baie de Terre-de-Haut en général ; aucune ne décrit précisément Pompierre. Non proposés, faute de source fiable : tirant_max et longueur_max (Portbooker donne 15,20 m et 20 m pour « Baie de Pompierre », mais ses coordonnées ne correspondent pas à la plage), profondeur (la fourchette 5–15 m vaut pour la zone des corps-morts), abri_de, houle_de, abri_cyclonique, clearance, surete, eau, affluence, calme, roulis. Le guide dit que l’entrée de la baie est interdite aux moteurs et voiles : je n’ai pas proposé de débarquement en annexe ni de trajet_annexe. Les services marins « absent » reposent sur ma connaissance et sont à vérifier sur place. Une recherche sur les arrêtés n’a trouvé aucun texte visant Pompierre (l’interdiction de baignade concerne Fond Curé). Sources : https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/ ; https://en.wikipedia.org/wiki/Pompierre,_Terre-de-Haut.\"}",
-  "_tours": 7,
-  "_cout_usd": 0.045097120000000004
+  "remarque": "Pages lues : Yachtway (mouillage de Terre-de-Haut) et Wikipédia EN (quartier de Pompierre). Navily et Lonely Planet ont renvoyé 403. Rien de précis trouvé sur Pompierre seul : bouées, fond, profondeur et abri sont extrapolés du mouillage général de Terre-de-Haut, d'où les confiances faibles. Le portail Portbooker donne 15,20 m de tirant et 20 m de longueur pour « Baie de Pompierre », mais ses coordonnées sont fausses pour Les Saintes : ces valeurs ne sont pas proposées. Aucun arrêté de mouillage propre à Pompierre trouvé ; la fiche « connu » est respectée. Champs non proposés faute de source : capacité, tirant, longueur, abri, vent irrégulier, clearance, trajet annexe, débarquement, prix, sûreté, aéroport, distributeurs, services de réparation.",
+  "_tours": 9,
+  "_cout_usd": 0.04650844
  }
 }

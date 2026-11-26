@@ -1,0 +1,60 @@
+{
+ "empreinte": "69470d084526bf80058fb994028bfa5230c7732f",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Île de la Tortue",
+  "niveau": "île",
+  "pays": "Haïti",
+  "dans": "Haïti",
+  "escales": [
+   "Île de la Tortue (point d’intérêt)"
+  ],
+  "guide": [
+   "Île à Vache, Cayemites, Tortue et îlots du nord — Statut à retenir : Les anciens récits d’ancre et de débarquement ne valent pas feu vert actuel, même hors de la capitale. Pas d’escale de loisir conseillée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "l'île de la Tortue",
+  "description": [
+   "L'île de la Tortue est une île de la mer des Caraïbes, au large de la côte nord-ouest d'Haïti, dont elle est séparée par un canal d'environ 9 à 15 km. Longue d'une quarantaine de kilomètres pour une superficie d'environ 180 km², elle forme une commune du département du Nord-Ouest, peuplée de plus de 25 000 habitants selon le recensement de 2003. Elle est surtout connue pour son passé de repaire de boucaniers et de flibustiers au XVIIe siècle.",
+   "Pour un voilier, l'île n'est pas une escale publiée : elle n'apparaît que comme point d'intérêt. La rade de Basse-Terre est cartographiée, et des bateaux relient l'île à Port-de-Paix, sur la côte haïtienne. Les récits anciens évoquent des mouillages sur fond de sable et de roche, mais rien de cela ne garantit un abri aujourd'hui. Le guide déconseille toute escale de loisir ici, et une source récente déconseille la navigation de plaisance en Haïti."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Haïti ne compte pas de port d'entrée officiel pour les voiliers. Le dégagement peut se faire dans la plupart des ports de commerce, et des récits citent Cap-Haïtien, où un agent gère l'immigration. Les frais annoncés varient selon les ports."
+   ],
+   [
+    "Mouillage",
+    "La rade de Basse-Terre est cartographiée et sert de repère pour mouiller. Les profondeurs et la tenue du fond sont annoncées sans garantie ; vérifiez-les sur une carte à jour avant d'y jeter l'ancre."
+   ],
+   [
+    "Approche et services",
+    "Des bateaux relient l'île à Port-de-Paix, sur la côte haïtienne. Les services à terre sont limités : selon une source de 2024, le carburant, l'eau et les vivres manquent fortement dans le pays."
+   ]
+  ],
+  "histoire": [
+   [
+    "1492",
+    "Christophe Colomb aperçoit l'île lors de son premier voyage."
+   ],
+   [
+    "XVIIe siècle",
+    "Les Français colonisent l'île, qui devient un grand repaire de boucaniers et de flibustiers."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Tortuga_(Haiti)",
+   "https://www.techno-science.net/fr/definitions/ile-de-la-tortue",
+   "https://guides.travel.sygic.com/production/en/Tortuga_(Haiti)",
+   "https://www.noonsite.com/place/haiti/",
+   "https://v2.noonsite.com/place/haiti/view/clearance",
+   "https://www.noonsite.com/place/haiti/port-morgan-ile-a-vache/view/clearance"
+  ],
+  "remarque": "Je n'ai lu aucune page en entier : le texte s'appuie sur les extraits de quatre recherches. Superficie et population divergent selon les sources (environ 178 à 193 km² ; 25 936 habitants en 2003). L'avis de sécurité de Noonsite date de mai 2024 et n'a pas pu être vérifié pour novembre 2026 : à confirmer avant toute décision. La date de 1826 (restitution à Haïti) et une date de 1697 ne sont mentionnées que par une source unique ou un commentaire de page de discussion ; je les ai écartées.",
+  "_tours": 6,
+  "_cout_usd": 0.05264163
+ }
+}

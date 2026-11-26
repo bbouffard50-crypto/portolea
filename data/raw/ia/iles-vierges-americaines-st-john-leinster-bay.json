@@ -1,0 +1,723 @@
+{
+ "empreinte": "dac02e353fa332b0b79e1890cc0209b865b3053b",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Leinster Bay",
+  "zone": "Îles Vierges américaines · St John",
+  "position_wgs84": "18.3675, -64.7285",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "activites": "randonnée (Activités)",
+   "fonds_marins": "Intéressants (Fonds marins)"
+  },
+  "guide": [
+   "St John : Trunk / Cinnamon / Maho / Francis / Leinster",
+   "Amarrage, fond et prix : Vérifier couleur, longueur, carte et jour/nuit ; aucune ancre dans les herbiers. À Francis/Maho, l’ancre est réservée aux conditions précises du NPS, notamment en débordement pour les bateaux ≤60 pi. Fonds 4 à 10 m sur sable blanc et herbiers ; abri des alizés d’est/sud-est, exposé aux houles de nord hivernales.",
+   "Services et visite : Randonnées et snorkeling ; ne pas compter sur eau, carburant ou courses. Paie le NPS avant de quitter ses eaux."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "19 à 20 bouées NPS (sources divergentes) ; 26 $ la nuit ; à prendre tôt, vite complet",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Une source compte 19 bouées, une autre 20 ; le tarif NPS de 26 $ s'applique. Gestionnaire : NPS (Virgin Islands National Park)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "19 à 20 bouées pour un mouillage à l'ancre interdit : une dizaine de bateaux ou un peu plus."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "18",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Les bouées blanches NPS standard acceptent jusqu'à 60 ft (≈18 m) ; les grosses bouées 61–100 ft ne sont pas précisées ici."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Le courant passe dans le passage entre le cay et la rive (Narrows), signalé comme un danger à l'entrée."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "D'après le guide du dossier : abri des alizés d'est et sud-est ; houles de nord hivernales exposées."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rafales et vents de colline fréquents sur la côte est de St John ; déduction, pas de source précise."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houles de nord en hiver ; alerte cyclonique juin–novembre, bouées à quitter",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Houle de nord hivernale (guide) et saison cyclonique standard dans les Antilles américaines."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Le NPS demande de quitter les bouées dès qu'un avis de tempête tropicale est prévu."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Le mouillage à l'ancre est interdit pour protéger l'herbier ; seules les bouées NPS sont utilisables."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancre interdite (herbier) ; bouées NPS, payantes la nuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Le guide nautique indique l'interdiction d'ancrer pour protéger l'herbier ; le paiement NPS vaut de 17 h à 7 h."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de douane sur ce mouillage ; les formalités se font au port d'entrée de Cruz Bay."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Cruz Bay (Saint-Jean), même île",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le port d'entrée le plus proche est à Cruz Bay, côte ouest de St John, à environ une demi-heure de route."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "26",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Le NPS fixe 26,00 $ par nuit pour un mouillage ou une bouée entre 17 h et 7 h."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Tarifs NPS libellés en dollars américains."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Tarif NPS 17h–7h ; demi-tarif Golden Age/Access ; à payer avant la nuit",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Demi-tarif pour les détenteurs Golden Age ou Access ; paiement obligatoire avant de passer la nuit."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Accès unique par l'ouest du cay ; le courant traverse le passage étroit entre le cay et la rive."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Site de snorkeling réputé, tortues et raies sur l'herbier : eau considérée comme claire."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/waterlemon-cay-leinster-bay/",
+    "justification": "Ruines de la sucrerie Annaberg sur la colline au-dessus de la baie ; cadre de collines, site très visité."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de courses sur la baie (guide) ; l'épicerie la plus proche est à Cruz Bay, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie de parc national sans commerce ; boulangerie absente, la plus proche est à Cruz Bay."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de marché sur la baie ; le marché le plus proche est à Cruz Bay."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun commerce sur la baie ; pas de glace disponible sur place."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun restaurant sur la baie ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun bar ni snack sur la baie ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'eau au quai : le guide indique de ne pas compter sur l'eau sur place."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'eau en bidons : le guide indique de ne pas compter sur l'eau sur place."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de gazole : le guide indique de ne pas compter sur le carburant sur place."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'essence : le guide indique de ne pas compter sur le carburant sur place."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune pharmacie sur la baie ; la plus proche est à Cruz Bay."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun médecin sur la baie ; les soins sont à Cruz Bay."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'urgences sur la baie ; le centre médical le plus proche est à Cruz Bay."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun service mécanique sur un mouillage de parc national."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune voilerie sur la baie ni à proximité."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun service électrique ou électronique sur la baie."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun service de gréement sur la baie ni à proximité."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun shipchandler sur la baie ni à proximité."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de travel-lift sur un mouillage de parc national."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de grue sur la baie."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage sur la baie."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage sur la baie."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de laverie sur la baie ni à proximité."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de recharge de gaz sur la baie ni à proximité."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de location de voitures sur la baie ; elles se louent à Cruz Bay."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de taxi ni de bus sur la baie ; le transport se fait depuis Cruz Bay."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de ferry sur la baie ; les liaisons partent de Cruz Bay."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aéroport à St John ; l'aéroport le plus proche est à Saint-Thomas."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun distributeur sur la baie ni à proximité immédiate."
+   }
+  ],
+  "remarque": "Propositions fondées sur deux recherches web (NPS, guide nautique Yachtway) et sur le guide du dossier ; les champs sans source fiable (tirant_max, trajet_annexe, debarque_mouille, surete, calme, nuisances, plage, affluence, affluence_periode, poubelles, tri, eaux noires, douches, etc.) sont laissés vides. Désaccord entre sources sur le nombre de bouées (19 ou 20) : la valeur retenue est une fourchette. La page NPS ne donne aucune règle propre à Leinster Bay (seulement le tarif et la liste des stations de paiement) ; la règle des 60 ft et l'interdiction d'ancrer viennent de sources générales. Aucun champ « connu » ou « guide » n'a été modifié, y compris amarrage « Ancre » que je n'ai pas contesté. Les services sont renseignés « absent » par déduction (baie de parc national sans infrastructure), confiance moyenne ; à vérifier si des installations existent récemment.",
+  "_tours": 6,
+  "_cout_usd": 0.03682581
+ }
+}

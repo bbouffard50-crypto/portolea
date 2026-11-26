@@ -1,6 +1,6 @@
 {
- "empreinte": "74c84b4f1994e2185dfd58c2065b15286c860b35",
- "date": "2026-11-24",
+ "empreinte": "152792609b93491d66b4322510d95696991be64a",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,7 +12,13 @@
   "connu": {
    "roulis": "Souvent rouleur (Houle et roulis)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "activites": "culture et patrimoine ; randonnée (Activités)"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "houle_de": "NE ; E (Houle venant de)",
+   "saison": "Saison cyclonique juin–novembre  ;  houle de nord plus forte en hiver (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie",
@@ -70,7 +76,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -85,32 +91,8 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
     "genre": "multi",
     "valeurs": {
      "N": "N",
@@ -131,12 +113,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -164,15 +140,6 @@
     "libelle": "Détail du statut (texte court)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
    },
    {
     "champ": "clearance_detail",
@@ -325,18 +292,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -387,164 +342,87 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage de l'ordre de 0,3 m aux Antilles : effet de marée négligeable pour un mouillage."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "S; SO",
+    "champ": "amarrage",
+    "valeur": "ancre",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte nord ouverte aux alizés de NE à E ; la Grande-Terre masque les vents du sud (déduction)."
+    "justification": "Pas de bouée, quai ni aussière documentés ; le mouillage se fait au large de la côte, l'ancre est le mode probable."
    },
    {
-    "champ": "houle_de",
-    "valeur": "NE; E",
-    "confiance": "moyenne",
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Houle atlantique d'alizé, dominante de NE à E sur la côte nord de la Grande-Terre."
+    "justification": "Côte exposée à la houle atlantique et aucun mouillage de croisière validé : peu de place pour quelques bateaux."
    },
    {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin–novembre ; houle de nord plus forte en hiver",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique officielle de juin à novembre ; houle atlantique plus marquée en hiver."
+    "champ": "fond",
+    "valeur": "sable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/plage-de-la-porte-denfer/",
+    "justification": "Fiche de la plage de la Porte d'Enfer (vue en résultat de recherche) : fond de sable, pente progressive. Concerne la plage."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun trou à cyclone signalé dans les pages lues ; côte ouverte, à quitter en cas d'alerte (déduction)."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun point de formalités d'entrée signalé sur cette côte ; les formalités se font dans les ports principaux."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Pointe-à-Pitre (Bas-du-Fort, Gosier)",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Formalités douane et police aux ports de Pointe-à-Pitre ou Bas-du-Fort ; à confirmer localement."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "long",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Côte ouverte sans plan d'eau abrité ni quai : annexe probablement exposée au clapot (déduction)."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Côte de falaises et de ressac : débarquement à pied sec probable, à confirmer (déduction)."
+    "justification": "Aucun trou à cyclone documenté ; côte ouverte à la houle, à quitter en cas d'alerte (déduction)."
    },
    {
     "champ": "prix_montant",
     "valeur": "0",
     "confiance": "faible",
-    "source": "web",
-    "justification": "Accès libre toute l'année selon RCI ; aucun droit de mouillage ni bouée payante trouvé (date inconnue).",
-    "url": "https://rci.fm/guadeloupe/infos/Informations-pratiques/Porte-dEnfer-une-activite-gratuite-incontournable-decouvrir-en"
+    "source": "connaissance",
+    "justification": "Mouillage non aménagé : aucun tarif ni bouée payante trouvé dans les sources consultées."
    },
    {
     "champ": "prix_devise",
     "valeur": "EUR",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Devise de la Guadeloupe, département français ; sans objet si le mouillage est gratuit."
+    "justification": "Devise de la Guadeloupe (euro), utilisée si un tarif existait."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Aucun tarif documenté ; mouillage forain sans bouée ni service",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune source trouvée sur un tarif ; le mouillage ne semble pas géré par une capitainerie."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://bord-de-mer.com/annuaire/fiche/plage-de-la-porte-denfer/",
+    "justification": "Plage de sable de la Porte d'Enfer, décrite à l'abri de la houle dans une fiche de plage (résultat de recherche, non lue en entier)."
    },
    {
     "champ": "surete",
     "valeur": "vigilance",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun incident signalé dans les pages lues ; vigilance habituelle sur un mouillage isolé (déduction)."
+    "justification": "Aucun incident trouvé dans les recherches ; vigilance habituelle, sans signalement précis pour ce mouillage."
    },
    {
     "champ": "affluence",
     "valeur": "seul",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Pas de mouillage de croisière ni de bouée connus : peu de bateaux attendus (déduction)."
+    "justification": "Peu de mouillages validés sur cette côte exposée : fréquentation probablement faible (déduction)."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "clearance_detail",
+    "valeur": "Pointe-à-Pitre (port d'entrée officiel de la Guadeloupe)",
     "confiance": "moyenne",
-    "source": "web",
-    "justification": "RCI présente la Porte d'Enfer et ses falaises comme un site incontournable de la côte.",
-    "url": "https://rci.fm/guadeloupe/infos/Informations-pratiques/Porte-dEnfer-une-activite-gratuite-incontournable-decouvrir-en"
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun port ni quai signalé sur cette côte ouverte ; guide sans service de bord documenté."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucun port ni quai signalé sur cette côte ; guide sans service carburant documenté."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucun port ni quai signalé sur cette côte ; guide sans service carburant documenté."
-   },
-   {
-    "champ": "svc_eaux_noires",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucun port ni quai signalé ; pas de pompage des eaux noires documenté."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucun chantier ni aire de levage signalé sur cette côte ouverte."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucun chantier ni aire de levage signalé sur cette côte ouverte."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucune cale de halage signalée ; côte sans port ni plan d'eau abrité."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Aucune aire de carénage signalée ; côte sans port ni plan d'eau abrité."
+    "justification": "Pointe-à-Pitre est le port d'entrée officiel principal de l'archipel ; à vérifier pour le port le plus proche."
    }
   ],
-  "remarque": "Dossier très peu documenté : 3 recherches et 2 pages lues (RCI, guide-tourisme.com pour la Porte d'Enfer). Le guide Sea-Seek, qui contient une section « Lagon de la Porte d'Enfer », n'a pas pu être lu (fichier trop lourd, 10 Mo) ; il faudrait le consulter pour fond, profondeur et abri. Champs laissés vides faute de source : amarrage (le guide ne valide aucun mouillage de croisière ; aucune bouée trouvée), bouees, capacite, fond, profondeur, tirant_max, longueur_max, vent_irregulier, statut et statut_detail (les arrêtés DEAL consultés ne couvrent pas Anse-Bertrand), eau, nuisances, plage, fonds_marins, calme, affluence_periode, surete_note, calme_note, et les services de bourg (supermarché, pharmacie, etc.). Les valeurs « connaissance » (marée, saison, formalités, houle, services absents) sont à vérifier sur place avant toute publication.",
+  "remarque": "Recherches thin : 4 recherches, 1 page lue (guide-tourisme.com, sans info sur le fond ni la houle), 1 fetch échoué (navily, 403), 1 PDF trop lourd (sea-seek). Aucun arrêté trouvé pour Anse-Bertrand ; un arrêté préfectoral (329-2023) interdit le mouillage sur herbiers dans les eaux intérieures, non lu directement. Non renseignés faute de source : profondeurs, tirants, longueur, bouées, statut réglementaire, abris de vent, vent irrégulier, trajet en annexe, débarquement, calme, eau, nuisances, fonds marins, et tous les services (svc_*). Pistes à lire : section « Lagon de la Porte d'Enfer (Anse Bertrand) » du guide Sea-Seek, et les annexes de mouillages de la DM Guadeloupe.",
   "_tours": 8,
-  "_cout_usd": 0.04842382
+  "_cout_usd": 0.04278492
  }
 }

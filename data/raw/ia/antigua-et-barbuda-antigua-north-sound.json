@@ -1,0 +1,468 @@
+{
+ "empreinte": "100d4ec6c73a3260c9852ace67f60b26e2480698",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "North Sound",
+  "zone": "Antigua-et-Barbuda · Antigua",
+  "position_wgs84": "17.1435, -61.7501",
+  "connu": {
+   "amarrage": "bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "E (Houle venant de)",
+   "fond": "sable ; corail (Nature du fond)",
+   "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "tenue_experience": "bonne",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Antigua : North Sound / Jumby Bay–Long Island / Great Bird, Green et Nonsuch Bay",
+   "Amarrage, fond et prix : Bancs de récif et zones de conservation ; plats sableux discontinus. Les passages est/nord exigent lumière et lecture de l’eau ; pas de boucle raccourcie pour grand tirant d’eau. Bouées/accès de jour à vérifier. Green Island / Nonsuch Bay : passe sud-est entre York Island et Green Island, alignements et cartes indispensables ; fonds 3–7 m sable blanc de bonne tenue ; très abrité de la grande houle d’est par la barrière de corail, plan d’eau calme malgré le vent ; éviter les patates près des rives.",
+   "Approvisionnement, chantier, déplacements et visite : Aux îlots, autonomie ; restaurants/transport sur arrangement, pas de portique ni plein. Birding, snorkeling et plages si débarquement permis. Sentiers sur Green Island ; annexe aux pontons des hôtels-restaurants de Nonsuch Bay ; ni ravitaillement ni carburant."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Quelques bouées au NE de Green Island (non vérifiées) ; projet ancien de bouées (2011)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.moorings.com/destinations/caribbean/antigua-yacht-charters/itinerary/7-day-antigua-itinerary",
+    "justification": "Un guide de charter signale quelques bouées au nord-est de Green Island ; un rapport de 2011 évoquait un projet non confirmé depuis."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Plan d'eau étendu entre la côte nord-est d'Antigua, Green Island et Nonsuch Bay."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marnage très faible en mer des Caraïbes ; aucun courant de marée notable signalé pour ce secteur."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, risque de houle et d'orages",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison cyclonique habituelle des Petites Antilles, juin à novembre."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774",
+    "justification": "Mouillage pratiqué sans interdiction signalée ; seule règle relevée concerne la vitesse dans le chenal."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Vitesse max 5 nœuds dans le chenal ; aucune règle de mouillage trouvée pour North Sound",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774",
+    "justification": "Un guide de plaisance indique une limite de 5 nœuds dans le chenal de Nonsuch Bay."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Nonsuch_Bay",
+    "justification": "Pas de douane ni d'immigration à Nonsuch Bay ; les formalités se font dans un port d'entrée de l'île."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Antigua : St John's, Falmouth, English Harbour ou Jolly Harbour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Nonsuch_Bay",
+    "justification": "Ports d'entrée officiels d'Antigua, à rejoindre par la mer ou la route depuis North Sound."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774",
+    "justification": "Présenté par un guide comme un refuge protégé et calme, à l'écart des zones touristiques."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Baie abritée par le récif, calme malgré le vent ; hôtels et restaurants en bord de baie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774",
+    "justification": "Plan d'eau protégé par une grande barrière de corail ; quelques établissements touristiques sur les rives."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774",
+    "justification": "Décrit comme un refuge loin des foules ; fréquentation probablement limitée à quelques bateaux."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774",
+    "justification": "Eau décrite comme très claire autour de Green Island."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Îlots, eaux claires et barrière de corail : paysage très apprécié des plaisanciers."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun supermarché sur les îlots ; les courses se font à terre, en ville."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucune station de carburant sur les îlots ni à proximité immédiate du mouillage."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucune station d'essence sur les îlots ni à proximité immédiate du mouillage."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de quai d'avitaillement en eau dans le secteur de North Sound."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'aéroport international V.C. Bird est à plus de 10 km de North Sound."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Hôpital principal situé à St John's, à plus de 10 km de North Sound."
+   }
+  ],
+  "remarque": "Pages consultées : Yachting Monthly (lue, source des précisions sur le chenal, l'eau et l'ambiance) et des extraits de recherche pour Cruisers Wiki, Moorings et Noonsite, dont les pages complètes ont renvoyé 403 ; les infos tirées de ces extraits sont donc moins vérifiées. Non renseignés faute de source fiable : tirant_max, longueur_max, prix (aucun tarif North Sound trouvé ; les tarifs trouvés concernent English/Falmouth Harbour et sont contradictoires), abri_de, vent_irregulier, abri_cyclonique, trajet_annexe, debarque_mouille, surete, nuisances, et la plupart des services. Une profondeur dans la passe n'a pas pu être vérifiée ; utiliser une carte marine récente avant de naviguer.",
+  "_tours": 10,
+  "_cout_usd": 0.05864362
+ }
+}

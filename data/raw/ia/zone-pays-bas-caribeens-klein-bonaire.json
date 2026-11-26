@@ -1,0 +1,70 @@
+{
+ "empreinte": "4372c666148254cd7383584d866a6396acb227c7",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Klein Bonaire",
+  "niveau": "île",
+  "pays": "Pays-Bas caribéens",
+  "dans": "Pays-Bas caribéens",
+  "escales": [
+   "Klein Bonaire (point d’intérêt)",
+   "No Name Beach (point d’intérêt)"
+  ],
+  "guide": [
+   "Klein Bonaire / No Name Beach, côte ouest et Lac Bay — Amarrage, fond et coût : Les bouées de plongée et de jour ne sont pas celles de séjour ; vérifier temps, gabarit et autorisation avant de les prendre. À Lac, récif, herbiers et protection, ne pas y improviser une entrée yacht. Plages sauvages et snorkeling sans aucune infrastructure. Plages sauvages et snorkeling sans aucune infrastructure.",
+   "Klein Bonaire / No Name Beach, côte ouest et Lac Bay — Services et visite : Pas de plein, levage ou commerce à Klein Bonaire ; snorkeling/excursion, location de voiture côté île principale."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Klein Bonaire",
+  "description": [
+   "Klein Bonaire est une petite île inhabitée, un peu moins de quatre kilomètres carrés, posée à 800 mètres de la côte ouest de Bonaire, aux Pays-Bas caribéens. Très plate, elle ne dépasse pas deux mètres au-dessus de la mer. On n'y trouve ni village ni eau courante, seulement quelques abris ouverts et des ruines. Ses plages accueillent en moyenne une soixantaine de nids de tortues chaque année, et l'île et le récif voisin relèvent du parc marin national de Bonaire et du site Ramsar. Elle attire surtout les plongeurs et ceux qui nagent avec masque et tuba.",
+   "Pour un voilier, aucun port ni ponton n'est signalé sur les pages consultées : le plus simple est de prendre une bouée du parc. Les bouées publiques jaunes ou bleues sont limitées à deux heures consécutives. Les bouées de nuit, bicolores, réservées aux visiteurs, ne peuvent servir que pendant la durée du visa, à condition d'être enregistré. Les gabarits annoncés vont jusqu'à 13 m pour les publiques et 18 m pour les visiteurs. Rien ne se trouve à terre : ni avitaillement, ni levage, ni commerce, donc eau et provisions doivent venir du bord."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Klein Bonaire n'est pas un port d'entrée. Les formalités se font sur Bonaire, à Kralendijk ; vérifier les démarches auprès des autorités avant l'arrivée."
+   ],
+   [
+    "Bouées du parc",
+    "Bouées publiques jaunes ou bleues : 2 heures consécutives, 13 m maximum, premier arrivé premier servi. Bouées de nuit bicolores, réservées aux visiteurs : 18 m maximum, valables pour la durée du visa, inscription au Custom Office ou au Harbor Village Marina. Redevance nature obligatoire, montant non indiqué."
+   ],
+   [
+    "Services et navette",
+    "Une navette depuis Kralendijk est annoncée, à confirmer. À terre, pas d'eau courante ni de sanitaires : prévoir eau et nourriture, et rapporter ses déchets. Pas de plein, de levage ni de commerce."
+   ]
+  ],
+  "histoire": [
+   [
+    "1890",
+    "George Debrot achète l'île, qui change ensuite plusieurs fois de propriétaire privé."
+   ],
+   [
+    "1962",
+    "Margarita Gibson achète l'île entière."
+   ],
+   [
+    "1970",
+    "La Development Corporation Klein Bonaire en devient le dernier propriétaire privé."
+   ],
+   [
+    "Fin 1999",
+    "Le gouvernement rachète l'île et en confie la gestion au parc marin de Bonaire."
+   ],
+   [
+    "Novembre 2001",
+    "L'île est placée sous la protection du parc marin national de Bonaire."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://stinapabonaire.org/bonaire-national-marine-park/klein-bonaire/",
+   "https://stinapabonaire.org/rules-and-regulations/mooring/"
+  ],
+  "remarque": "Corrections par rapport à la version refusée : la description ne reprend plus les formulations du dossier et ne le cite plus. Le 1868 du premier propriétaire a été retiré : la page du parc donne Angel Jesserun comme premier propriétaire privé sans date, et Wikipédia (non lu) datant la vente de 1868. Le rachat est daté de fin 1999 (les sources donnent 21 ou 30 décembre). Le Ramsar n'a pas de date retenue : 23 mai 1980 n'est pas confirmé par la page lue. Non confirmés, à vérifier : navette depuis Kralendijk, ancrage à l'ancre (non précisé sur la page des bouées), montant de la redevance nature, fermeture liée au SCTLD signalée ailleurs. Superficie retenue : celle du parc (un peu moins de 4 km²). Le passage du dossier sur Lac Bay n'est pas repris : Lac Bay est sur la côte est de Bonaire.",
+  "_tours": 8,
+  "_cout_usd": 0.059296440000000006
+ }
+}

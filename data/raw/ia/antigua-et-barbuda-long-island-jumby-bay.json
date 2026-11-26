@@ -1,0 +1,454 @@
+{
+ "empreinte": "5986e481b7ec87705bc33efdb39d844c6e06d77f",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Jumby Bay",
+  "zone": "Antigua-et-Barbuda · Long Island",
+  "position_wgs84": "17.1556, -61.7611",
+  "connu": {
+   "amarrage": "bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "E (Houle venant de)",
+   "fond": "sable ; corail (Nature du fond)",
+   "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "tenue_experience": "bonne",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Antigua : North Sound / Jumby Bay–Long Island / Great Bird, Green et Nonsuch Bay",
+   "Amarrage, fond et prix : Bancs de récif et zones de conservation ; plats sableux discontinus. Les passages est/nord exigent lumière et lecture de l’eau ; pas de boucle raccourcie pour grand tirant d’eau. Bouées/accès de jour à vérifier. Green Island / Nonsuch Bay : passe sud-est entre York Island et Green Island, alignements et cartes indispensables ; fonds 3–7 m sable blanc de bonne tenue ; très abrité de la grande houle d’est par la barrière de corail, plan d’eau calme malgré le vent ; éviter les patates près des rives.",
+   "Approvisionnement, chantier, déplacements et visite : Aux îlots, autonomie ; restaurants/transport sur arrangement, pas de portique ni plein. Birding, snorkeling et plages si débarquement permis. Sentiers sur Green Island ; annexe aux pontons des hôtels-restaurants de Nonsuch Bay ; ni ravitaillement ni carburant."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée dans les sources consultées ; mouillage à l'ancre",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/ag/areas/antigua",
+    "justification": "La page ne signale aucune bouée pour Jumby Bay ni Green Island ; c'est un avis d'utilisateurs, pas une source officielle."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île privée de resort ; le guide demande de vérifier l'accès et le débarquement de jour. Aucun arrêté de mouillage trouvé."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Île privée (resort) ; accès et débarquement à vérifier de jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Résume la mise en garde du guide sur l'accès de jour ; aucune règle écrite trouvée pour ce mouillage."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/ag/areas/antigua",
+    "justification": "Les formalités se font au bureau North Sound Marine Officials, pas sur le mouillage ; aucun bureau signalé à Jumby Bay."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "North Sound Marine Officials (North Sound, Antigua)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/ag/areas/antigua",
+    "justification": "Seul bureau de formalités cité pour North Sound ; la page indique des sorties payées 20 EC en espèces."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible aux Petites Antilles et courants en général négligeables dans la North Sound ; déduction non vérifiée sur place."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtwarriors.com/destinations/antigua-and-barbuda/islands/long-island",
+    "justification": "Mouillage côté ouest de Long Island, abrité du vent et de la houle selon un résumé de guide ; secteurs déduits de la côte."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : cyclones ; houle d'est soutenue en hiver",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle juin–novembre ; alizés et houle d'est plus soutenus en hiver (connaissance générale)."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/ag/areas/antigua",
+    "justification": "Côte nord de Jumby Bay décrite comme bien abritée, avec des conditions « généralement sereines » (avis d'utilisateurs)."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fonds de sable et eaux peu profondes ; visibilité généralement bonne, mais variable selon le vent (déduction)."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique aux îlots une autonomie complète : ni ravitaillement ni carburant sur place."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique aux îlots une autonomie complète : ni ravitaillement ni carburant sur place."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique aux îlots une autonomie complète : ni ravitaillement ni carburant sur place."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide précise qu'il n'y a ni ravitaillement ni carburant aux îlots."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide précise qu'il n'y a ni ravitaillement ni carburant aux îlots."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide décrit une autonomie aux îlots, sans point d'eau au quai ; pas de ponton public signalé."
+   }
+  ],
+  "remarque": "Les sources trouvées parlent surtout de Nonsuch Bay et Green Island ; peu de choses sont spécifiques à Jumby Bay. L'article Yachting Monthly donne 10 m de fond et du vase à Nonsuch Bay : je ne l'ai pas utilisé, car il ne concerne pas Jumby Bay et le guide donne 3–7 m. CruisersWiki et Sailblogs ont répondu 403, donc non lus. Non proposés faute de source fiable : capacité, tirant_max, longueur_max, abri_cyclonique, prix, sûreté, affluence, nuisances, paysage, débarquement, trajet_annexe et les autres services. Le guide donne « ni ravitaillement ni carburant » aux îlots ; je l'ai appliqué à Jumby Bay, à confirmer.",
+  "_tours": 9,
+  "_cout_usd": 0.04926616
+ }
+}

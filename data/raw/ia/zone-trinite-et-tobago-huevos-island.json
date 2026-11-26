@@ -1,0 +1,58 @@
+{
+ "empreinte": "8b85d28e6895ef2018209939cd8e12a94b99d97d",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Huevos Island",
+  "niveau": "île",
+  "pays": "Trinité-et-Tobago",
+  "dans": "Trinité-et-Tobago",
+  "escales": [
+   "Huevos Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande — Amarrage, fond et prix : Anses profondes, sable/vase selon fond, courants de marée et chenaux des Bocas. Aucun poste de nuit garanti ni bouée de chantier ; vérifier l’avis de sûreté, la circulation et les zones autorisées.",
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande — Services, chantier et visite : Pas de plein ni de levage aux îlots ; visite de grottes ou de vestiges uniquement là où un débarquement est permis."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Huevos",
+  "description": [
+   "Huevos est une petite île d'environ un kilomètre carré, dans les Bocas del Dragón, le passage qui sépare Trinidad du Venezuela. Son nom espagnol signifie « œufs » : des tortues imbriquées viennent y pondre sur la plage de Tortue Bay, et des oiseaux, dont certains nichent sur place, la fréquentent. Ce n'est pas une destination en soi, mais une halte pour une courte visite à terre, dans la mesure où elle est autorisée.",
+   "Côté voilier, aucun mouillage n'est publié ici : l'île ne compte qu'un point d'intérêt dans les escales connues. L'approche passe par les Bocas, où le courant est fort, et le rivage rocheux offre peu d'abris pour accoster. Les rochers Parasol bordent la côte est à moins de 50 mètres de l'île. Avant de débarquer, il faut vérifier que la visite à terre est permise, et prévoir d'emporter à bord tout ce dont l'équipage aura besoin."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'entrée se fait à Trinidad, au port d'entrée de Chaguaramas, au nord-ouest de l'île. Les yachts doivent obtenir l'accord des douanes avant tout déplacement entre ports ou le long des côtes."
+   ],
+   [
+    "Approche et abris",
+    "On rejoint l'île depuis le nord-ouest de Trinidad, par les Bocas, passage où le courant est fort. Le rivage est rocheux et peu abrité ; aucun mouillage précis n'est publié pour l'île."
+   ],
+   [
+    "À terre",
+    "Aucun service n'existe sur l'île : ni eau, ni ravitaillement, ni transport. Un débarquement n'est permis que sur les lieux autorisés, et les sites de ponte des oiseaux et des tortues doivent être respectés."
+   ]
+  ],
+  "histoire": [
+   [
+    "10 août 1800",
+    "Le HMS Dromedary, vaisseau de la Royal Navy, se perd sur les Parasol Rocks, à moins de 50 mètres à l'est de l'île ; son équipage est sauvé."
+   ],
+   [
+    "Origine du nom",
+    "« Huevos » signifie « œufs » en espagnol ; la plage de Tortue Bay accueille des pontes de tortues imbriquées."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Huevos_(island)",
+   "https://wikipedia.com/wiki/HMS_Dromedary",
+   "https://www.traveldojo.com/huevos-island"
+  ],
+  "remarque": "Aucune fête ni régate annuelle sûre trouvée : liste vide. Le naufrage du HMS Dromedary ne repose que sur une source trouvée dans les résultats, et les règles de débarquement et de mouillage sur l'île n'ont pas pu être confirmées. Le nom d'article « Huevos » suit la forme courante ; à valider si « Huevos Island » est préféré. Une page contenait des instructions adressées à une IA ; elles ont été ignorées.",
+  "_tours": 5,
+  "_cout_usd": 0.04073238
+ }
+}

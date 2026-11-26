@@ -1,0 +1,62 @@
+{
+ "empreinte": "ed34a62dc3a64edd0caefef57bb9f9ff8bdb27db",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "East Caicos",
+  "niveau": "île",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Caïcos",
+  "escales": [
+   "East Caicos (point d’intérêt)"
+  ],
+  "guide": [
+   "Middle Caicos / East Caicos / Joe Grant et cays voisins — Mouillage et prix : Bords de banc, passes et récif exposés. Pas de poste quillard, service ni port d’entrée vérifiés ; protéger l’ancre et la chaîne des herbiers et coraux.",
+   "Middle Caicos / East Caicos / Joe Grant et cays voisins — Services, accès et visite : À Middle Caicos, visiter par la route ou excursion ; à East Caicos et aux cays, autonomie complète, pas de débarquement assuré."
+  ]
+ },
+ "reponse": {
+  "nom_article": "East Caicos",
+  "description": [
+   "East Caicos est la quatrième plus grande île des Turks-et-Caïcos. Inhabitée, elle s'étend sur environ 90 km² jusqu'à la laisse de haute mer. Son point culminant, Flamingo Hill, atteint 48 m. Un passage étroit, Lorimer Creek, ne laisse filer que les petites embarcations entre elle et Middle Caicos. Terre plate couverte d'étangs, de marais et de mangroves, elle accueille flamants, canards sauvages et oiseaux d'eau. Ses grottes du nord-ouest gardent la trace d'une ancienne exploitation du guano.",
+   "Côté navigation, l'île ne figure pas parmi les escales retenues ici : aucun mouillage, aucun service et aucun port d'entrée n'y sont établis. Ses côtes tournées vers l'alizé sont bordées de récifs, de bancs et de passes où le vent et la houle prennent de la force. Un mouillage au large du récif a été évoqué par temps stable, mais rien n'est vérifié. Prévoyez donc une autonomie complète en eau, en vivres et en matériel de secours, et naviguez avec une carte récente."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "L'île n'a pas de port d'entrée. Déposez une déclaration SailClear au moins 24 h avant l'arrivée, puis présentez-vous en personne à un port d'entrée de l'archipel, comme Cockburn Harbour à South Caicos ou Providenciales. Les tarifs annoncés varient selon les sources."
+   ],
+   [
+    "Mouillage",
+    "Aucun mouillage n'est retenu ici. Les côtes sont bordées de récifs et de bancs, et le vent y porte fort : n'approchez qu'avec une météo stable et une carte récente. Évitez les fonds d'herbiers et de coraux, fragiles."
+   ],
+   [
+    "Ravitaillement",
+    "Rien à terre : aucun service sur l'île. Emportez eau, vivres et matériel de secours. Pour ravitailler ou réparer, gagnez une île habitée voisine."
+   ]
+  ],
+  "histoire": [
+   [
+    "Il y a environ 500 ans",
+    "Des Lucayens et des Taïnos peuplent l'île, qu'ils appellent Wana."
+   ],
+   [
+    "XIXe siècle",
+    "Une plantation de sisal et un élevage bovin y prospèrent."
+   ],
+   [
+    "1841",
+    "Le Trouvadore, négrier espagnol illégal, fait naufrage dans la zone ; 192 captifs africains survivent."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/East_Caicos",
+   "https://borderforce.gov.tc/vessel-clearance",
+   "https://www.noonsite.com/place/turks-caicos/formalities"
+  ],
+  "remarque": "Texte réécrit pour s'écarter des formulations du guide. Superficie reprise de Wikipédia, sans source précise. Retirés faute de confirmation : le boa nain, l'épave de 2004 et la date du guano. Les tarifs de formalités et le statut de Cockburn Harbour comme port d'entrée varient selon les sources : à confirmer auprès des autorités avant départ. Aucun mouillage ni service n'a été vérifié.",
+  "_tours": 5,
+  "_cout_usd": 0.03177453
+ }
+}

@@ -1,0 +1,512 @@
+{
+ "empreinte": "a22b1eb56f69fd345bb80b6076388fa9ec175c50",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Siguanea",
+  "zone": "Cuba · Isla de la Juventud",
+  "position_wgs84": "21.6215, -83.0543",
+  "connu": {
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; corail (Nature du fond)",
+   "profondeur": "2,5–5 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "nature ; excursions (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo",
+   "Poste, fond et restrictions : Siguanea / El Colony : seuil peu profond, accès et service à reconfirmer ; ne pas prévoir Nueva Gerona comme port de plaisance. Cayo Largo : marina/port d’entrée cité, chenaux sable/corail changeants ; à l’écart, Cayo Rosario, Cayo Rico et autres cayos uniquement selon itinéraire autorisé. Cayo Largo : fonds 2,5 à 5 m sur sable blanc ; suivre rigoureusement chenaux et balisage, tirant d’eau à vérifier selon les passes. Abri variable selon la position par rapport à l’île et aux récifs, exposition possible à la houle ou aux vents soutenus. Mouvements de plaisance étroitement encadrés par les autorités maritimes et les *Guardafronteras*.",
+   "Eau, carburant, chantier, courses et visite : Prendre toutes les réserves et confirmer paiement accepté ; fournitures limitées selon île, levage non vérifié. Plages et excursions de récif si autorisées. Cayo Largo : complexe hôtelier, longues plages, restaurants ; ravitaillement limité."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre; quai",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/isla-de-la-juventud/view/docking",
+    "justification": "Mouillage à environ 800 m au NO du chenal de la marina ; annexe possible vers le ponton de la marina (récits de plaisanciers)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.ecured.cu/Ensenada_de_la_Siguanea",
+    "justification": "Ensenada de la Siguanea, environ 225 km² ; le nombre de bateaux au mouillage n'est pas chiffré dans les sources."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible en mer des Caraïbes ; effet de marée peu sensible au mouillage (connaissance générale)."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Cyclones de juin à novembre, pic août–octobre ; vents forts possibles",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle dans la mer des Caraïbes, de juin à novembre (fait notoire)."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "reglemente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouvements de plaisance étroitement encadrés par les autorités ; conduite en alerte à confirmer sur place (déduction)."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/cuba/isla-de-la-juventud/view/clearance",
+    "justification": "Un rapport Noonsite (2018) décrit un refus de formalités à l'île ; les mouvements de plaisance sont encadrés."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Plaisance encadrée par les autorités et Guardafronteras ; fouille du bateau possible ; à reconfirmer",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/cuba/isla-de-la-juventud/view/clearance",
+    "justification": "Un rapport décrit une fouille de bateau par un agent Guardafronteras avant tampon du permis de navigation."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "long",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/isla-de-la-juventud/view/docking",
+    "justification": "Mouillage à environ 800 m du chenal de la marina, parfois exposé au clapot par brise de NE (récits de plaisanciers)."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marina Cayo Largo (listée entrée, CruisersWiki) ; à confirmer VHF 16",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.CruisersWiki.org/wiki/Marina_Puertosol_Cayo_Largo_del_Sur",
+    "justification": "Sources contradictoires : CruisersWiki liste Cayo Largo, Noonsite cite Hemingway (La Havane) ; informations anciennes."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident relevé dans les sources lues ; vigilance habituelle recommandée (déduction)."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Aucun incident relevé dans les sources lues ; fouille de bateau par les autorités rapportée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/cuba/isla-de-la-juventud/view/clearance",
+    "justification": "Aucun vol signalé dans les sources ; un rapport évoque une fouille officielle du bateau à l'arrivée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Site de marina et hôtel isolés sur la côte sud-ouest ; pas d'animation nocturne signalée (déduction)."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Roulis au mouillage avec brise de NE rapporté par un plaisancier",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/isla-de-la-juventud/view/docking",
+    "justification": "Un plaisancier décrit un roulis au mouillage près de la marina avec une brise de nord-est qui se lève."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite marina et mouillage peu fréquenté hors saison touristique ; pas de chiffre trouvé (déduction)."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.ecured.cu/Ensenada_de_la_Siguanea",
+    "justification": "Eau probablement claire près des récifs ; les apports fluviaux de la baie peuvent la troubler (déduction)."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Moustiques possibles près des mangroves de la baie ; aucune source spécifique au mouillage (connaissance générale)."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.ecured.cu/Ensenada_de_la_Siguanea",
+    "justification": "Plaques d'herbier de Thalassia sur sable ; récifs de corail de la chaîne des Cayos Los Indios (Noonsite, EcuRed)."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.ecured.cu/Ensenada_de_la_Siguanea",
+    "justification": "Rivages de mangroves et côte karstique au sud-ouest ; pas de site remarquable signalé dans les sources."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Hôpital et services de santé principaux à Nueva Gerona, à plusieurs dizaines de km de Siguanea (connaissance, approximatif)."
+   }
+  ],
+  "remarque": "Le site Noonsite (fiches docking et clearance) a répondu 403 et le PDF du guide de navigation est trop lourd pour être lu ; les faits de Noonsite viennent donc des extraits de recherche, pas de pages lues en entier. Les sources se contredisent sur le statut d'entrée (Siguanea/Cayo Largo) : les champs clearance et statut restent à confirmer. Champs laissés vides faute de donnée fiable : bouees, tirant_max, longueur_max, abri_de, houle_de, vent_irregulier, clearance, debarque_mouille, prix_* et la plupart des services (eau, carburant, levage, etc.). Les données de Cayo Largo (carburant, eau) n'ont pas été reportées sur Siguanea.",
+  "_tours": 9,
+  "_cout_usd": 0.046065230000000006
+ }
+}

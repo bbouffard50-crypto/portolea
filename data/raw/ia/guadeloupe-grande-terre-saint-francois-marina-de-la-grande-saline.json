@@ -1,0 +1,786 @@
+{
+ "empreinte": "19ba1bfe5507c8beb58887e5b045d4d679a2f87e",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Saint-François : marina de la Grande Saline",
+  "zone": "Guadeloupe · Grande-Terre",
+  "position_wgs84": "16.2532, -61.2751",
+  "connu": {
+   "svc_douches": "Sur place (Douches)",
+   "svc_poubelles": "Sur place (Poubelles)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_carenage": "Sur place (Aire de carénage)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "220 (Places au total (nombre))",
+   "tirant_poste": "2.20–2.50 (Tirant d’eau aux postes (m))",
+   "vhf": "9 (Canal VHF)",
+   "nature": "Marina (Type d’installation)",
+   "clearance": "Oui (Clearance sur place)"
+  },
+  "guide": [
+   "Saint-François : marina de la Grande Saline",
+   "Type, fonds, prix et approche : Extrémité sud-est de Grande-Terre, protégée par une barrière de corail ; départ vers La Désirade, Petite-Terre, Marie-Galante. Environ 220 places, à quai/catway. Appeler sur VHF 9, 05 90 88 47 28 ; chenal étroit et peu profond, tirant d’eau recommandé max 2,20–2,50 m selon la marée ; entrée déconseillée de nuit ou par forte houle d’est. Bureau : lun–sam 8 h–12 h et 14 h–17 h ; dim. 8 h–12 h. Clearance : pas de poste douanier permanent, à Pointe-à-Pitre. La capitainerie indique 16 m max pour la plaisance dans le texte, mais 60 m dans une autre rubrique : demander la limite réelle du poste. Prix sur demande.",
+   "Eau, carburant et technique : Eau et électricité à quai. Douches et WC via la capitainerie. Collecte des déchets et huiles, pas de pompe fixe pour les eaux noires. Station au quai d’accueil : gasoil et sans-plomb, fermée 12 h–14 h et dim. après-midi. Petit chantier de carénage, rampe et aire technique, accastillage, mécaniciens et voiliers.",
+   "À terre : Nombreux restaurants autour du bassin, supermarché, marché, laverie, pharmacie et banques à pied ; loueurs, plongée, golf ; navette de La Désirade et excursions Petite-Terre. Pour la Pointe des Châteaux, continuer à terre."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_boulangerie": "Boulangerie",
+    "svc_bar": "Bar ou snack",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/info-port/2265-informations-port-saint-francoismarina-de-la-grande-saline",
+    "justification": "Pas de réservation en ligne ; il faut appeler pour connaître les disponibilités, ce qui indique un accueil de plaisanciers de passage."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/info-port/2265-informations-port-saint-francoismarina-de-la-grande-saline",
+    "justification": "Disponibilités à demander par téléphone ; arrivée à annoncer sur VHF 9. Pas de réservation en ligne."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "maree",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9274-informations-port-saint-francois---marina-de-la-grande-saline",
+    "justification": "Chenal d'accès à faible tirant ; le tirant utilisable varie avec la marée, comme le confirme le guide existant."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9274-informations-port-saint-francois---marina-de-la-grande-saline",
+    "justification": "Le tirant d'eau réduit du chenal dépend du niveau de la marée : à prendre en compte à l'entrée."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway; quai",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sailingclick.com/marina/marina-saint-francois",
+    "justification": "Pontons annoncés avec eau et électricité ; le dossier mentionne aussi un accostage à quai."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "16",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/business/marina-de-saint-francois/",
+    "justification": "Longueur max de 16 m annoncée par Noonsite ; le dossier signale une autre valeur (60 m), à confirmer."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9274-informations-port-saint-francois---marina-de-la-grande-saline",
+    "justification": "Chenal étroit et peu profond, barrière de corail ; entrée déconseillée de nuit ou par forte houle d'est."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/fiche-port/9274-informations-port-saint-francois---marina-de-la-grande-saline",
+    "justification": "Port abrité derrière la barrière de récifs, donc bon abri ; clapot possible par vent fort."
+   },
+   {
+    "champ": "installations",
+    "valeur": "bonnes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sailingclick.com/marina/marina-saint-francois",
+    "justification": "Quais annoncés comme récemment rénovés, avec pontons, bloc sanitaire et rampe de mise à l'eau."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.lonelyplanet.com/points-of-interest/marina-de-st-francois/1395710",
+    "justification": "Marina au centre de Saint-François, entourée de bars et restaurants ; ambiance animée le soir."
+   },
+   {
+    "champ": "langues",
+    "valeur": "fr; en",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Français en territoire français ; anglais courant chez les prestataires touristiques de la zone."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Pointe-à-Pitre",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de poste douanier permanent à Saint-François ; formalités d'entrée à effectuer à Pointe-à-Pitre, selon le guide."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique caribéenne : fêtes de fin d'année jusqu'au printemps, avec plus de monde au port."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; gastronomie; excursion",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plongée, marché et excursions vers Petite-Terre et La Désirade, d'après le dossier existant."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sailingclick.com/marina/marina-saint-francois",
+    "justification": "Pontons annoncés avec eau et électricité ; le dossier existant le confirme à quai."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Collecte des huiles usagées signalée par le dossier existant au port."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sailingclick.com/marina/marina-saint-francois",
+    "justification": "Rampe de mise à l'eau et aire de carénage signalées pour la marina."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.lonelyplanet.com/points-of-interest/marina-de-st-francois/1395710",
+    "justification": "Bars et restaurants autour du bassin, selon Lonely Planet."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.lonelyplanet.com/points-of-interest/marina-de-st-francois/1395710",
+    "justification": "Marina en centre-ville de Saint-François ; loueurs signalés à terre dans le dossier existant."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Navette vers La Désirade depuis Saint-François, signalée dans le dossier existant ; embarcadère proche du port."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Pôle Caraïbes de Pointe-à-Pitre est à plusieurs dizaines de kilomètres, bien au-delà de 3 km."
+   }
+  ],
+  "remarque": "Les pages Figaro Nautisme, Noonsite (fiche) et Navily ont renvoyé une erreur 403 : les valeurs web proviennent des extraits de recherche, pas de la lecture complète des pages. Divergences à trancher avant publication : capacité 210 ou 220 places ; tirant max 3 m (Noonsite) contre 2,20–2,50 m (dossier) ; longueur max 16 m contre 60 m (dossier) ; Noonsite évoque des postes de douane informatiques à la capitainerie, alors que le dossier dit qu'il n'y a pas de poste permanent ; horaires de bureau différents selon les sources. Aucun tarif publié trouvé : les champs prix et tarifs restent vides. Champs laissés vides faute de source : tirant_entree, pont, catamarans, houle_de, abri_cyclonique, politique_cyclone, tension, frequence, amperage, gardiennage, acces_controle, aide_amarrage, prix_*, aeroport_min, surete, sanitaires, accueil, disponibilite, proprete, nuisances, paysage, svc_wifi, svc_tri, svc_gaz, svc_glace, svc_boulangerie, svc_medecin, svc_urgences, svc_voilerie, svc_electricite, svc_greement, svc_travel_lift, svc_grue, svc_stockage_sec, svc_taxi, places_visiteurs.",
+  "_tours": 11,
+  "_cout_usd": 0.07103926999999999
+ }
+}

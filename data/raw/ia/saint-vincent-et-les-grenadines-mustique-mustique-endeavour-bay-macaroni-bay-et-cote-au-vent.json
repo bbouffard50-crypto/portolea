@@ -1,6 +1,6 @@
 {
- "empreinte": "f2552761d5af38d48c981da5790c2df0fa28c5b8",
- "date": "2026-11-24",
+ "empreinte": "94207a51945b5517914a9f45d8d5ddb85abbd53c",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -20,7 +20,10 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_boulangerie": "Sur place (Boulangerie)"
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Ancrage interdit hors Britannia Bay sans accord de la Mustique Company (Détail du statut (texte court))",
+   "relu": "oui"
   },
   "guide": [
    "Mustique : Endeavour Bay, Macaroni Bay et côte au vent",
@@ -66,7 +69,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -143,23 +146,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -376,53 +362,24 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/mustique/britannia-bay-lovell/view/docking",
-    "justification": "Mouillage à bouées seulement à Britannia Bay (Mustique Company) ; ancrage interdit ailleurs sans accord. Extrait de recherche, page non lue."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage interdit hors Britannia Bay sans accord de la Mustique Company",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/st-vincent-the-grenadines/mustique/britannia-bay-lovell/view/docking",
-    "justification": "Selon Noonsite (extrait de recherche), ancrage interdit hors Britannia Bay sans autorisation de la Mustique Company."
-   },
-   {
     "champ": "bouees",
-    "valeur": "Pas de bouée visiteur vérifiée hors Britannia Bay ; bouées de Britannia gérées par la Mustique Company",
-    "confiance": "faible",
+    "valeur": "Bouées visiteurs à Britannia Bay seulement (Mustique Company) ; réservation moorings@mustique.vc, VHF 16",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://noonsite.com/place/st-vincent-the-grenadines/mustique/britannia-bay-lovell/view/docking",
-    "justification": "Aucune bouée visiteur confirmée à Endeavour ou Macaroni ; seules les bouées de Britannia Bay sont signalées comme gérées par la Mustique Company."
+    "justification": "Noonsite (extrait de recherche) : seules bouées autorisées à Britannia Bay, gérées par la Mustique Company. Date de la mise à jour non vérifiée."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "faible",
+    "champ": "svc_aeroport",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Plages de Mustique réputées ; Macaroni Bay souvent citée comme l'une des plus belles de l'île, d'après des guides de charter."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le dossier indique qu'aucune eau n'est confirmée pour une escale en bateau à cet endroit."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le dossier indique qu'aucun chantier n'est confirmé pour une escale en bateau à cet endroit."
+    "url": "",
+    "justification": "L'aéroport de Mustique est sur l'île ; distance exacte au mouillage non vérifiée."
    }
   ],
-  "remarque": "Aucune page n'a pu être lue en entier : Noonsite, Navily et v3.noonsite.com renvoient 403/401, et les PDF (Moorings 2018, Blue Foot) sont illisibles. Les faits viennent donc des extraits de recherche, d'où des confiances moyennes ou faibles. Cinq recherches effectuées. Les tarifs 2018 (EC$200 à 300/jour) et le trajet en annexe ne sont pas proposés : ils concernent Britannia Bay ou restent inconnus pour ce secteur. Le dossier décrit Endeavour comme une plage sans mouillage visiteur, donc les tarifs de Britannia ne s'appliquent pas ici. Les restrictions d'accès aux plages (Macaroni, Lagoon, Dolly) sont contradictoires selon les sources ; elles n'ont pas été reportées dans surete ou debarque_mouille. Champs laissés vides faute de source fiable : profondeur, tirant, fond, abri, houle, marée, capacité, sûreté, calme, affluence, eau, nuisances, prix, clearance, abri cyclonique et la plupart des services.",
-  "_tours": 13,
-  "_cout_usd": 0.07253669
+  "remarque": "Peu de données fiables pour Endeavour Bay et Macaroni Bay : aucune source trouvée ne décrit un mouillage ou des bouées visiteurs à Endeavour ou Macaroni. Les sources consultées indiquent Britannia Bay comme seule zone de mouillage autorisée ; l'ancrage ailleurs est interdit sans accord de la Mustique Company (Noonsite, extrait de recherche). Les pages Noonsite (docking, général) et le PDF Basil's Bar ont renvoyé une erreur 403 ou un PDF illisible, donc non lues. Un article français de 2022 cite des bouées à Endeavour Bay, ce qui contredit les autres sources : non retenu. Profondeur, fond, abri, sûreté, ambiance et tarifs restent vides faute de source fiable pour ce site. Confirmer auprès de la Mustique Company avant toute escale.",
+  "_tours": 8,
+  "_cout_usd": 0.049526280000000006
  }
 }

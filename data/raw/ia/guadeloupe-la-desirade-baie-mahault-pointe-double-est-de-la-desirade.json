@@ -1,6 +1,6 @@
 {
- "empreinte": "5d2d8e3da3cc52156d92168f4085b04041748318",
- "date": "2026-11-24",
+ "empreinte": "71f7519428c1ae38d3c5aebe545a7cd38f77b735",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,16 @@
    "fond": "roche (Nature du fond)",
    "activites": "excursions (Activités)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "houle_de": "NE ; E (Houle venant de)",
+   "saison": "Juin à novembre : saison cyclonique, houle et grains plus forts (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Baie-Mahault / Pointe Doublé, est de La Désirade",
@@ -22,17 +31,6 @@
    "Services et visites : Excursion terrestre vers le secteur de l’ancienne station météo et des points de vue ; organiser le transport depuis Beauséjour."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -53,7 +51,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -68,32 +66,8 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
     "genre": "multi",
     "valeurs": {
      "N": "N",
@@ -113,22 +87,6 @@
     "valeurs": {
      "oui": "Oui",
      "non": "Non"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
     }
    },
    {
@@ -180,28 +138,6 @@
     "valeurs": {
      "oui": "Oui",
      "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
     }
    },
    {
@@ -308,18 +244,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -369,116 +293,172 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucune bouée ni poste de nuit confirmé dans le dossier ; mouillage sur ancre sur une côte exposée et rocheuse."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage faible aux Antilles ; aucun courant de marée signalé pour ce secteur dans les sources consultées."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "NE; E",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pointe orientale exposée à l’Atlantique ; houle attendue d’est à nord-est, à confirmer sur place."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, houle et grains plus forts",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique antillaise habituelle ; le site exposé y est plus vulnérable."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Côte exposée sans trou à cyclone connu ; prévoir de quitter le mouillage en cas d’alerte."
-   },
-   {
     "champ": "statut",
     "valeur": "restreint",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://routard.com/fr/mag/reportage/a/la-desirade-l-ile-naturelle-de-la-guadeloupe",
-    "justification": "Le Routard situe la réserve géologique de la Désirade à Baie-Mahault ; ses règles de mouillage n’ont pas été trouvées."
+    "url": "https://en.wikipedia.org/wiki/La_D%C3%A9sirade_National_Nature_Reserve",
+    "justification": "La réserve naturelle nationale de La Désirade (62 ha, décret 2011-853) occupe la partie est de l'île, près de la Pointe Doublé."
    },
    {
     "champ": "statut_detail",
-    "valeur": "Réserve géologique de la Désirade (Baie-Mahault) : règles de mouillage non vérifiées",
+    "valeur": "Réserve naturelle nationale de La Désirade (partie est, décret 2011-853) : règles de mouillage à vérifier",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/La_D%C3%A9sirade_National_Nature_Reserve",
+    "justification": "La page décrit la réserve dans la partie est de l'île ; elle ne détaille aucune règle de mouillage ni de corps-morts."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
     "confiance": "faible",
     "source": "web",
-    "url": "https://routard.com/fr/mag/reportage/a/la-desirade-l-ile-naturelle-de-la-guadeloupe",
-    "justification": "Protection naturelle signalée par le Routard ; le détail réglementaire reste à confirmer auprès de la DM Guadeloupe."
+    "url": "https://en.wikipedia.org/wiki/La_D%C3%A9sirade_National_Nature_Reserve",
+    "justification": "La réserve vise à conserver des affleurements marins et géologiques ; intérêt des fonds rocheux et récifs à confirmer sur place."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
+    "champ": "abri_de",
+    "valeur": "O ; NO",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Pas de bureau de douane connu à La Désirade ; formalités à effectuer sur Grande-Terre."
+    "justification": "Côte est exposée aux alizés et à la houle NE-E : l'abri ne peut venir que de l'ouest, déduction géographique."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Saint-François (Grande-Terre)",
+    "champ": "trajet_annexe",
+    "valeur": "long",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Port d’entrée généralement utilisé par les plaisanciers venant de La Désirade ; à vérifier auprès des autorités."
+    "justification": "Approche délicate et côte exposée au clapot, selon le dossier ; trajet en annexe probablement long."
    },
    {
     "champ": "debarque_mouille",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte de roches et de récifs d’après le dossier : débarquement directement dans l’eau peu probable."
+    "justification": "Côte rocheuse avec roches et récifs signalés : débarquement à pied sec peu probable."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Mouillage forain libre par principe en France ; aucun tarif visiteur établi dans le dossier."
+    "justification": "Aucun bureau de douane connu à La Désirade ; les formalités se font sur Grande-Terre."
    },
    {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "moyenne",
+    "champ": "clearance_detail",
+    "valeur": "Saint-François ou Pointe-à-Pitre (Grande-Terre)",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Monnaie officielle de la Guadeloupe, département français."
+    "justification": "Ports de Grande-Terre reliés à La Désirade par bateau ; liaison de Saint-François vers Beauséjour."
    },
    {
     "champ": "prix_detail",
-    "valeur": "Mouillage forain gratuit ; pas de tarif visiteur connu",
+    "valeur": "Mouillage forain : aucun tarif visiteur établi ni poste payant connu",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Déduit du régime du mouillage forain ; aucun gestionnaire ni redevance identifié pour ce secteur."
+    "justification": "Pas de poste payant connu sur ce secteur ; cohérent avec la gratuité indiquée dans le dossier."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "calme_note",
+    "valeur": "Houle NE-E et roulis fréquents ; calme seulement par petit temps",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://routard.com/fr/mag/reportage/a/la-desirade-l-ile-naturelle-de-la-guadeloupe",
-    "justification": "Le Routard décrit le phare de Pointe-Doublé, la station météo abandonnée et une île naturelle : cadre remarquable."
+    "source": "connaissance",
+    "justification": "Côte exposée à la houle d'est-nord-est ; le roulis est déjà signalé dans le dossier."
    },
    {
-    "champ": "capacite",
-    "valeur": "petite",
+    "champ": "calme",
+    "valeur": "silencieux",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Peu de place sur une côte rocheuse et exposée ; déduction à partir des caractéristiques du site."
+    "justification": "Site isolé, loin de Beauséjour, sans animation signalée ; le roulis reste la principale gêne."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage isolé de la côte est, peu fréquenté ; aucune affluence signalée dans les sources consultées."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eaux de côte peu urbanisée, sans source de pollution connue sur ce secteur de l'île."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Sargasses possibles sur les côtes est des Antilles selon la saison et le vent."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'infrastructure nautique connue à La Désirade ; services de chantier en Grande-Terre."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'infrastructure nautique connue à La Désirade ; services de chantier en Grande-Terre."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'infrastructure nautique connue à La Désirade ; services de chantier en Grande-Terre."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'infrastructure nautique connue à La Désirade ; services de chantier en Grande-Terre."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'atelier mécanique nautique connu à La Désirade."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de voilerie connue à La Désirade."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de gréeur connu à La Désirade."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'avitailleur nautique connu à La Désirade."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas d'électronicien marin connu à La Désirade."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web (français et anglais). Pages lues avec succès : 2 (anchorages.co, Routard). Les pages Navily, Lonely Planet, Les Deux Pieds Dehors, la liste des mouillages de la DM Guadeloupe et le guide sea-seek ont renvoyé 403 ou une erreur de taille ; le guide sea-seek contient une section « Pointe Doublé (Désirade) » non consultée. Aucune source n'a donné profondeur, tirant d'eau, longueur max, bouées, abri, ni statut réglementaire précis du mouillage : ces champs restent vides. Les champs de services (svc_*) n'ont pas été renseignés faute de source fiable hors « restaurant », déjà connu. Les valeurs « connaissance » sont des déductions à vérifier sur place ou dans le guide sea-seek.",
+  "remarque": "Recherches : 3 requêtes web (français et anglais) et 2 pages lues avec succès (anchorages.co, Wikipédia). Navily, Sea-Seek (PDF trop volumineux), Lonely Planet et lesdeuxpiedsdehors ont renvoyé 403 ou une erreur : les données de profondeur, fond, bouées et tirant d'eau pour la Pointe Doublé restent introuvables, donc absentes. Les propositions « connaissance » (abri, annexe, services, eau, affluence) sont des déductions faibles à vérifier. Le statut de réserve est déduit d'une page Wikipédia qui ne traite pas des règles de mouillage. Les fiches anchorages.co listent 2 mouillages et 1 marina à La Désirade, sans profondeur ni avis.",
   "_tours": 13,
-  "_cout_usd": 0.06310139
+  "_cout_usd": 0.04862971
  }
 }

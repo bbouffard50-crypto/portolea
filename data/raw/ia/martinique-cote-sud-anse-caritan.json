@@ -1,6 +1,6 @@
 {
- "empreinte": "42fc291d5be2f873fcb0cd90af1a54f6cb5b0e67",
- "date": "2026-11-24",
+ "empreinte": "3f94375a80e6793034b38dbc7065e044afdb0413",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,7 +21,31 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_laverie": "Sur place (Laverie)"
+   "svc_laverie": "Sur place (Laverie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Bande de baignade de 300 m balisée (bouées jaunes)  ;  mouillage encadré par arrêtés municipaux de Sainte-Anne. (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin (formalités, VHF canal 9) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "calme_note": "Eau très calme, adaptée aux baignades d'enfants  ;  plus fréquentée le week-end (Calme : précision)",
+   "affluence_periode": "Haute saison de novembre à mars, avec plus de 400 bateaux dans la rade (Période chargée)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "calme": "Calme (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "plage": "Belle plage (Plage)",
+   "paysage": "Très beau (Paysage)",
+   "svc_marche": "À proximité (1 à 3 km) (Marché)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_eau_bidons": "À proximité (1 à 3 km) (Eau en bidons)",
+   "svc_medecin": "À proximité (1 à 3 km) (Médecin)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_taxi": "À proximité (1 à 3 km) (Taxi ou bus)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Caritan",
@@ -49,7 +73,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -62,15 +86,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -128,38 +143,6 @@
     }
    },
    {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -167,15 +150,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -207,30 +181,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
     "champ": "approche",
     "libelle": "Approche",
     "genre": "choix",
@@ -251,30 +201,6 @@
      "vigilance": "Vigilance habituelle",
      "vols": "Vols d’annexe signalés",
      "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
     }
    },
    {
@@ -300,18 +226,6 @@
     }
    },
    {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
-    }
-   },
-   {
     "champ": "fonds_marins",
     "libelle": "Fonds marins",
     "genre": "choix",
@@ -321,18 +235,6 @@
      "interessants": "Intéressants",
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
     }
    }
   ],
@@ -344,264 +246,150 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
-    "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "moyenne",
-    "confiance": "faible",
+    "champ": "bouees",
+    "valeur": "Bouées jaunes : bande de baignade de 300 m ; aucun corps mort mentionné",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Petite baie en poche ; le chiffre de plus de 400 bateaux concerne toute la rade, de Pointe Marin à Caritan."
+    "justification": "Les bouées jaunes balisent la bande de baignade des 300 m de la rade ; aucune bouée de mouillage n'est mentionnée."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite anse en poche, mouillage limité à une zone de sable nu contrôlée (guide) ; capacité non chiffrée dans les sources."
    },
    {
     "champ": "profondeur",
-    "valeur": "3 à 6",
+    "valeur": "3–6",
     "confiance": "faible",
     "source": "web",
     "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Boatcible indique 3 à 4 m dans la rade ; un guide de 2026 cite 4 à 6 m à Caritan, source peu fiable. À vérifier sur carte."
+    "justification": "Rade de Sainte-Anne à 3–4 m selon les zones (Boatcible) ; un autre guide indique 4–6 m à Caritan, à vérifier."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
+    "justification": "La rade est « bien protégée de la houle d'alizé » (Boatcible) ; les secteurs sont déduits, non précisés par la source."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E; NE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
+    "justification": "La houle d'alizé vient de l'est à nord-est ; la rade de Sainte-Anne est décrite comme protégée de cette houle."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Marnage très faible aux Antilles ; courants généralement négligeables au mouillage."
+    "url": "",
+    "justification": "Saison cyclonique officielle aux Antilles, de juin à novembre ; à surveiller pour un mouillage ouvert comme celui-ci."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun trou à cyclone reconnu dans les sources ; en alerte, les bateaux rejoignent généralement un abri plus sûr."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Bande de baignade de 300 m balisée à Sainte-Anne, jusqu'à Caritan ; le mouillage y est encadré par arrêtés municipaux."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Bande de baignade de 300 m balisée (bouées jaunes) ; mouillage encadré par arrêtés municipaux de Sainte-Anne.",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Balisage de baignade signalé par Boatcible ; texte des arrêtés non consulté, zones et horaires exacts à vérifier."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Sainte-Anne n'a ni capitainerie ni ponton fixe ; les formalités se font généralement au Marin."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin (formalités, VHF canal 9)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Boatcible indique que les formalités se font généralement au Marin, sur le canal 9."
+    "url": "",
+    "justification": "Rade ouverte, pas reconnue comme trou à cyclone ; l'abri de référence du secteur est la baie du Marin."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Baie abritée et petite : trajet en annexe probablement court, distance exacte non vérifiée."
+    "url": "",
+    "justification": "Débarquement à pied dans l'eau sur la plage (connu) ; trajet d'annexe probablement court depuis le mouillage."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La Martinique est un département français : la monnaie est l'euro."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage gratuit ; aucune redevance signalée",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Plage de sable en fond de baie, débarquement possible sur le sable."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Haute saison de novembre à mars, avec plus de 400 bateaux dans la rade",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Boatcible situe la forte affluence en haute saison, de novembre à mars, sur la rade incluant Caritan."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Eau très calme, adaptée aux baignades d'enfants ; plus fréquentée le week-end",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-caritan",
-    "justification": "Office de tourisme : eau très calme, adaptée aux enfants ; plage plus fréquentée le week-end par les familles."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/beaches/anse-caritan",
-    "justification": "Plage tranquille, plus animée les week-ends avec des familles locales."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Plus de 400 bateaux en haute saison dans la rade qui inclut Caritan ; fréquentation hors saison plus faible."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-caritan",
-    "justification": "Plage de sable calme, appréciée des familles ; qualité de l'eau à vérifier avant baignade."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-caritan",
-    "justification": "Petite baie encadrée de végétation dense et de falaises basses, cadre sauvage et agréable."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Rade relativement protégée de la houle d'alizé, plus calme que le Marin voisin ; aucune mesure directe."
+    "url": "",
+    "justification": "Prix 0 déjà renseigné ; aucune redevance de mouillage ni corps mort payant n'apparaît dans les sources consultées."
    },
    {
     "champ": "approche",
-    "valeur": "jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Approche simple de jour ; aucun danger particulier signalé dans les sources consultées."
-   },
-   {
-    "champ": "svc_marche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marché dans le bourg de Sainte-Anne, à environ 2 km de Caritan."
-   },
-   {
-    "champ": "svc_glace",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Glace disponible dans les commerces du bourg de Sainte-Anne, à quelques kilomètres."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
+    "valeur": "balise",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Pas de quai ni de ponton fixe à Sainte-Anne selon Boatcible ; pas de point d'eau au quai."
+    "justification": "Balisage renforcé jusqu'à l'Anse Caritan et bande de baignade balisée de bouées jaunes : dangers signalés, à respecter."
    },
    {
-    "champ": "svc_eau_bidons",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Eau en bouteilles ou bidons vendue dans les épiceries du bourg de Sainte-Anne."
-   },
-   {
-    "champ": "svc_eaux_noires",
-    "valeur": "absent",
+    "champ": "surete",
+    "valeur": "vigilance",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun point de pompage des eaux noires recensé dans les sources consultées ; à confirmer."
+    "url": "",
+    "justification": "Aucun incident signalé dans les sources ; mouillage très fréquenté en haute saison, vigilance habituelle conseillée."
    },
    {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://rci.fm/martinique/infos/Environnement/Plusieurs-plages-de-Sainte-Anne-interdites-la-baignade",
+    "justification": "Baignade interdite à Caritan en 2020 pour la qualité de l'eau ; statut actuel non vérifié, d'où une valeur prudente."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "Ponctuelles, selon le vent ou la saison",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Médecins installés dans le bourg de Sainte-Anne, à quelques kilomètres de Caritan."
+    "url": "",
+    "justification": "Sargasses et moustiques surviennent selon le vent et la saison en Martinique ; pas de nuisance chronique signalée."
    },
    {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Services mécaniques nautiques concentrés au Marin, à plus de 3 km de Caritan."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de travel-lift à Sainte-Anne ; les levages se font au Marin."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas d'aire de carénage à Sainte-Anne ; les installations sont au Marin."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de grue de manutention à Sainte-Anne ; les moyens de levage sont au Marin."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Taxis et bus desservent le bourg de Sainte-Anne, à environ 2 km de Caritan."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "L'aéroport Martinique Aimé-Césaire, au Lamentin, est à plus de 40 km de Sainte-Anne."
+    "champ": "fonds_marins",
+    "valeur": "pauvres",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/en/mouillage/anse-caritan/21762",
+    "justification": "Fond de sable et herbiers (Navily, via recherche) ; aucun récif ni intérêt sous-marin particulier signalé dans les sources."
    }
   ],
-  "remarque": "Recherches : 5 requêtes web et 2 pages lues (Boatcible lu ; Navily FR et EN renvoient 403 et n'ont pas été lus, malgré la recherche). Les PDF des arrêtés de Sainte-Anne n'ont pas été ouverts : le statut « restreint » repose sur le balisage de baignade signalé par Boatcible, pas sur le texte réglementaire. Champs laissés vides faute de source : bouees, tirant_max, longueur_max, houle_de, abri_de, vent_irregulier, saison, surete, surete_note, eau, nuisances, fonds_marins, prix_devise, prix_detail, et les services non renseignés (gazole, essence, poubelles, tri, huiles, urgences, voilerie, électricité, gréement, shipchandler, douches, gaz, location de voitures, ferry). Profondeur et capacité sont à confirmer par un observateur sur place ou par une carte à jour.",
-  "_tours": 9,
-  "_cout_usd": 0.07096722000000001
+  "remarque": "Sources partielles : la page Navily (FR) a renvoyé une erreur 403 et la page Martinique Tourisme ne décrit pas le mouillage ; seules la page Boatcible a été lue en détail, les autres informations proviennent des résumés de recherche. Points à vérifier : un arrêté préfectoral de 2022 et un arrêté municipal n°156/2023 encadrent la navigation, le mouillage et la baignade dans la bande des 300 m de Sainte-Anne, sans que je puisse confirmer si Anse Caritan y est soumise ; la baignade y a été interdite en 2020 pour la qualité de l'eau. Les champs services (glace, carburant, poubelles, etc.) et les dimensions max n'ont pas été renseignés faute de source fiable.",
+  "_tours": 8,
+  "_cout_usd": 0.049456570000000005
  }
 }

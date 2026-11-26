@@ -1,6 +1,6 @@
 {
- "empreinte": "3b2673743d606f7316009c12769b4165cab59d84",
- "date": "2026-11-24",
+ "empreinte": "3868fd3231c000be6e515c88902dd81b16a4d8e3",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,14 @@
    "fond": "sable ; roche (Nature du fond)",
    "approche": "Délicate, de jour seulement (Approche)",
    "svc_taxi": "Sur place (Taxi ou bus)",
-   "activites": "culture et patrimoine ; randonnée (Activités)"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Saison cyclonique juin à novembre  ;  Beryl a touché Carriacou en juillet 2024 (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Tyrell Bay, Carriacou Marine (VHF 16 et 68) (Port d’entrée le plus proche)",
+   "relu": "oui"
   },
   "guide": [
    "Windward / Watering Bay",
@@ -22,17 +29,6 @@
    "Services et sorties : Quai de Windward rouvert en septembre 2026 selon la presse locale ; pas de plein confirmé au quai. Construction traditionnelle des voiliers, village, bus ou taxi ; voir aussi le documentaire *Vanishing Sail*."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -53,7 +49,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -66,15 +62,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -116,22 +103,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
     "champ": "statut",
     "libelle": "Statut réglementaire",
     "genre": "choix",
@@ -145,21 +116,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -369,64 +325,29 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "haute",
-    "justification": "Mouillage à l'ancre sur sable et roche derrière récif ; la fiche signale qu'aucun quai visiteurs n'est accordé.",
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": ""
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "justification": "Marnage faible aux Petites Antilles ; aucun courant de marée signalé pour Windward dans les pages lues.",
-    "source": "connaissance",
-    "url": ""
+    "justification": "Petite baie abritée par un récif, sans bouées signalées. Déduction non confirmée par une source chiffrée."
    },
    {
     "champ": "houle_de",
     "valeur": "E;NE",
     "confiance": "faible",
-    "justification": "Côte est de Carriacou exposée aux alizés ; la fiche dit déjà que le mouillage est exposé à la houle.",
     "source": "connaissance",
-    "url": ""
+    "justification": "Baie sur la côte est de Carriacou, exposée à la houle d'alizé ; le récif n'arrête qu'une partie de la houle."
    },
    {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin à novembre ; Beryl a touché Carriacou en juillet 2024",
-    "confiance": "haute",
-    "justification": "Saison cyclonique atlantique de juin à novembre ; l'ouragan Beryl a frappé Carriacou en juillet 2024.",
+    "champ": "abri_de",
+    "valeur": "O;NO;SO",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": ""
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "justification": "Aucun trou à cyclone connu à Windward ; le lagon abrité de Tyrell Bay n'est accessible qu'en cas de menace de tempête nommée.",
-    "source": "web",
-    "url": "https://www.cruisingworld.com/destinations/best-anchorages-in-the-windward-islands/"
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "justification": "Formalités d'entrée faites à Tyrell Bay (Carriacou Marine), pas à Windward ; le bureau de Hillsborough est signalé comme incertain.",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/tyrell-bay-hillsborough-carriacou/view/clearance"
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Tyrell Bay, Carriacou Marine (VHF 16 et 68)",
-    "confiance": "moyenne",
-    "justification": "Carriacou Marine à Tyrell Bay reçoit les yachts pour la douane ; horaires en semaine et VHF 16/68 selon le site du chantier.",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/tyrell-bay-hillsborough-carriacou/view/clearance"
+    "justification": "Baie ouverte vers l'est, donc abritée des vents d'ouest ; direction non vérifiée sur les pages lues."
    }
   ],
-  "remarque": "Dossier partiellement renseigné : beaucoup de champs restent vides faute de source fiable sur Windward (pas de page dédiée au mouillage). Non proposés : profondeur, tirant_max, longueur_max, bouees, capacite, abri_de, les services et les champs de sûreté, calme, affluence, eau, plage, paysage. Les 8 pieds (2,4 m) de Windward Bay et le « 1 mile, récif » viennent de Canouan (Saint-Vincent-et-les-Grenadines), pas de Carriacou : écartés. Le 0,6 m signalé au sud de Watering Bay est un point de sonde à éviter, pas une profondeur de mouillage : non retenu pour profondeur. Quai : la réouverture de septembre 2026 n'a pas pu être confirmée (aucune source trouvée) ; aucun champ quai ajouté. Clearance : la page Noonsite a répondu 403, les informations viennent des extraits de recherche, à vérifier. Recherches : 6 ; pages lues : 3 (cruisingworld best anchorages, noforeignland Carriacou, cruisingworld p=39362), une lecture en échec (noonsite, 403).",
-  "_tours": 12,
-  "_cout_usd": 0.08986113
+  "remarque": "Peu de sources exploitables : les recherches ramènent surtout Windward Bay de Mayreau ou Canouan. La page Cruising World (https://www.cruisingworld.com/?p=39362) décrit Watering Bay, protégée par une barrière de récif de 4 miles, avec un haut-fond de 2 pieds (0,6 m) au sud de la baie, un fond de sable et une anomalie de marée d'environ 1 m à l'équinoxe. Ces éléments ne correspondent à aucun champ vide proprement dit (profondeur, tirant), donc rien n'a été proposé. Le guide noforeignland (https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique) ne traite pas de Windward. Les champs bouées, profondeur, tirant, longueur, prix, sûreté, calme, services et fonds restent vides faute de source fiable. Les trois propositions sont des déductions de connaissance à faible confiance.",
+  "_tours": 7,
+  "_cout_usd": 0.04424455000000001
  }
 }

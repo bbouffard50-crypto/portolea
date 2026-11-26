@@ -1,6 +1,6 @@
 {
- "empreinte": "0c99df4cb4b3b178da1f4e4777e43ee2a0fa9223",
- "date": "2026-11-24",
+ "empreinte": "bafe2733b5ae92ffdf6f6238b8d1b9c8d636f7ae",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -19,7 +19,18 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_taxi": "Sur place (Taxi ou bus)",
    "activites": "randonnée (Activités)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "houle_de": "N (Houle venant de)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Port Elizabeth (Admiralty Bay), Bequia (Port d’entrée le plus proche)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_ferry": "Absent (Ferry)",
+   "relu": "oui"
   },
   "guide": [
    "Lower Bay",
@@ -47,7 +58,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -73,21 +84,6 @@
    {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
     "genre": "multi",
     "valeurs": {
      "N": "N",
@@ -130,21 +126,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -307,10 +288,7 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -318,12 +296,9 @@
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
     "svc_carenage": "Aire de carénage",
@@ -331,7 +306,6 @@
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_ferry": "Ferry",
     "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
@@ -340,160 +314,37 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "houle_de",
-    "valeur": "N",
+    "champ": "abri_cyclonique",
+    "valeur": "non",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.cruisingworld.com/destinations/why-boaters-love-bequia/",
-    "justification": "La plage de Lower Bay est fréquentée en bodyboard quand une houle de nord est présente ; la houle y arrive donc du nord."
+    "url": "https://nbcsvg.com/2023/06/22/svg-coast-guard-releases-important-message-for-all-boat-owners",
+    "justification": "Le garde-côtes de SVG indique qu'il n'y a pas de trou à cyclone à Saint-Vincent ; les plus proches sont à Sainte-Lucie ou Grenade."
    },
    {
-    "champ": "abri_de",
-    "valeur": "E",
-    "confiance": "faible",
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, à surveiller de près",
+    "confiance": "haute",
     "source": "connaissance",
-    "url": "",
-    "justification": "Déduction : la côte sous le relief de Bequia est abritée des alizés d'est ; à confirmer, les rafales y sont irrégulières."
+    "justification": "Saison cyclonique atlantique du 1er juin au 30 novembre."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les annexes accostent la petite plage, et les water-taxis déposent les passagers sur le sable ; déduction non vérifiée."
-   },
-   {
-    "champ": "clearance",
+    "champ": "maree",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Les formalités d'entrée de Bequia se font à Port Elizabeth (Admiralty Bay), pas à Lower Bay."
+    "justification": "Marnage très faible aux Petites Antilles ; courants au mouillage généralement négligeables."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Port Elizabeth (Admiralty Bay), Bequia",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Port d'entrée le plus proche : Port Elizabeth, à Admiralty Bay, de l'autre côté de la colline."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
+    "champ": "abri_de",
+    "valeur": "E;NE;SE",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Plage la plus aménagée de l'île, avec restaurants, bar et water-taxis ; fréquentation probable en journée, non mesurée."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide indique que l'eau est à organiser depuis Admiralty Bay ; aucun plein d'eau au quai de Lower Bay."
-   },
-   {
-    "champ": "svc_eau_bidons",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie l'approvisionnement en eau vers Admiralty Bay ; pas d'eau en bidons connue sur place."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie le carburant vers Admiralty Bay ; pas de station ni de livraison connue à Lower Bay."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie le carburant vers Admiralty Bay ; pas de station connue à Lower Bay."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie les pièces et services techniques vers Admiralty Bay."
-   },
-   {
-    "champ": "svc_electricite",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie les pièces et services techniques vers Admiralty Bay ; pas de service électronique connu à Lower Bay."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie les pièces détachées vers Admiralty Bay ; pas de shipchandler connu à Lower Bay."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de chantier ni de travel-lift connu à Lower Bay ; les services de carénage sont à Admiralty Bay."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de grue connue à Lower Bay ; les services de manutention sont à Admiralty Bay."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage connue à Lower Bay ; les chantiers sont à Admiralty Bay."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage connue à Lower Bay ; les chantiers sont à Admiralty Bay."
-   },
-   {
-    "champ": "svc_gaz",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de recharge de gaz connue à Lower Bay ; à organiser à Port Elizabeth."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les ferries partent de Port Elizabeth, à Admiralty Bay, et non de Lower Bay."
+    "justification": "Côte ouest de Bequia, sous le vent des alizés : abri probable d'est, à confirmer sur place."
    }
   ],
-  "remarque": "Peu de sources précises sur Lower Bay : aucune profondeur, aucun nombre de bouées, aucun prix ni statut réglementaire trouvé, donc ces champs restent vides. La fiche Navily 12°59.55'N 61°16.55'W est à environ 2 km à l'ouest de la position du dossier ; je l'ai écartée. Une règle de 200 yards (≈180 m) de recul de la baignade, rapportée par un seul guide, n'est pas assez recoupée pour être retenue dans statut. Pages lues : Cruising World (OK) ; Noonsite (HTTP 403, non lue). Recherches : 5 ; les champs services absents sont tirés du guide du dossier, non de sources web.",
+  "remarque": "Peu de données spécifiques à Lower Bay trouvées. La page Navily du mouillage (12°59.55' N, 61°16.55' W) a renvoyé une erreur 403, donc profondeur, bouées, capacité et tirant d'eau restent absents faute de source. Le garde-côtes de SVG ne cite pas Lower Bay nommément ; la valeur « non » pour abri_cyclonique est donc une extrapolation. Pour l'abri_de, la position côté ouest est déduite des coordonnées et des guides, non vérifiée. Éléments vus mais non proposés (source trop vague) : eau claire, plage de sable, surf avec houle de nord.",
   "_tours": 9,
-  "_cout_usd": 0.06917656000000001
+  "_cout_usd": 0.057193959999999995
  }
 }

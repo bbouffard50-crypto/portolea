@@ -1,0 +1,61 @@
+{
+ "empreinte": "f61ad89c749bb4e00da244abfe552298de9e5744",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayo Rosario",
+  "niveau": "île",
+  "pays": "Cuba",
+  "dans": "Canarreos",
+  "escales": [
+   "Cayo Rosario (point d’intérêt)"
+  ],
+  "guide": [
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo — Poste, fond et restrictions : Siguanea / El Colony : seuil peu profond, accès et service à reconfirmer ; ne pas prévoir Nueva Gerona comme port de plaisance. Cayo Largo : marina/port d’entrée cité, chenaux sable/corail changeants ; à l’écart, Cayo Rosario, Cayo Rico et autres cayos uniquement selon itinéraire autorisé. Cayo Largo : fonds 2,5 à 5 m sur sable blanc ; suivre rigoureusement chenaux et balisage, tirant d’eau à vérifier selon les passes. Abri variable selon la position par rapport à l’île et aux récifs, exposition possible à la houle ou aux vents soutenus. Mouvements de plaisance étroitement encadrés par les autorités maritimes et les *Guardafronteras*.",
+   "Isla de la Juventud / Siguanea, Los Canarreos et Cayo Largo — Eau, carburant, chantier, courses et visite : Prendre toutes les réserves et confirmer paiement accepté ; fournitures limitées selon île, levage non vérifié. Plages et excursions de récif si autorisées. Cayo Largo : complexe hôtelier, longues plages, restaurants ; ravitaillement limité."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cayo Rosario",
+  "description": [
+   "Cayo Rosario est un petit cayo calcaire de l'archipel des Canarreos, au sud-ouest de Cuba. Bas, bordé de mangroves par endroits, il est entouré de récifs et d'eaux peu profondes. Il se situe à environ 18 milles à l'ouest de Cayo Largo et est administrativement rattaché à la municipalité spéciale de l'Isla de la Juventud. Inhabité, il est surtout fréquenté pour la plongée et l'observation des poissons sur un fond de récif riche en vie. Il fait partie d'un secteur protégé voisin de Cayo Campos.",
+   "Pour un voilier, Cayo Rosario n'est pas une escale publiée, seulement un point d'intérêt. Des plaisanciers y ont mouillé : ils décrivent un abri médiocre hors des vents d'est dominants, au large d'un rivage de mangroves, et une passe étroite à travers le récif. Il faut franchir des bas-fonds, surtout à marée basse. Les déplacements sont étroitement encadrés par les autorités maritimes ; la formalité d'entrée se fait à Cayo Largo et la visite des cayos voisins doit suivre un itinéraire autorisé. Profondeurs et balisage sont annoncés, sans garantie."
+  ],
+  "arriver": [
+   [
+    "Entrée à Cayo Largo",
+    "Cayo Largo del Sur est le port d'entrée cité pour les voiliers de l'archipel. Présentez-vous aux autorités avant toute exploration des Canarreos. Le nom exact de l'installation, ses tarifs et ses conditions d'accueil sont à confirmer."
+   ],
+   [
+    "Mouillage et approche",
+    "Pas de port à Cayo Rosario. Un mouillage, quand l'itinéraire le permet, se prend côté sous le vent de l'îlot, près des mangroves. L'approche passe par une brèche du récif et des bas-fonds : à marée basse, la prudence s'impose, et il faut suivre le balisage."
+   ],
+   [
+    "Services à terre",
+    "Cayo Largo offre hôtels, restaurants et longues plages, mais un ravitaillement limité. Eau, carburant et levage sont à confirmer et peuvent manquer. À Isla de la Juventud, Nueva Gerona n'est pas un port de plaisance."
+   ]
+  ],
+  "histoire": [
+   [
+    "2001",
+    "Création d'un refuge faunique couvrant Cayo Campos et Cayo Rosario, deux petits cayos inhabités au sud de l'Isla de la Juventud."
+   ],
+   [
+    "Époque actuelle",
+    "Le cayo fait partie de la municipalité spéciale de l'Isla de la Juventud, dans l'archipel des Canarreos."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://es.hispanopedia.com/wiki/Cayo_del_Rosario",
+   "https://www.internationalparks.org/cuba/Cayo%20Campos-Cayo%20Rosario",
+   "https://vps5588.waterwayguide.com/anchorage/2-2778/cayo-del-rosario",
+   "https://blog.mailasail.com/macushla/posts/2013/4/10/292-cayo-del-rosario-archipielago-de-los-canarreos-cuba",
+   "https://www.predictwind.com/es/marinas/cuba/municipio-especial-isla-de-la-juventud/marina-marlin-cayo-largo",
+   "https://www.CruisersWiki.org/wiki/Marina_Puertosol_Cayo_Largo_del_Sur"
+  ],
+  "remarque": "Recherches faites sur extraits de résultats, sans lecture complète des pages. Les sources divergent sur le nom de la marina d'entrée à Cayo Largo (Marlin ou Puertosol) : à confirmer. Accès, permis et restrictions actuels non vérifiés. Aucun point d'intérêt de Cayo Rosario n'est confirmé comme mouillage autorisé.",
+  "_tours": 6,
+  "_cout_usd": 0.0527
+ }
+}

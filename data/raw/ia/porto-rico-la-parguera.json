@@ -1,0 +1,518 @@
+{
+ "empreinte": "32b3e78265fdb366b2fab971b3b75c81b84ca93e",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "La Parguera",
+  "zone": "Porto Rico · Porto Rico",
+  "position_wgs84": "17.9672, -67.0674",
+  "connu": {
+   "amarrage": "ancre? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "herbier (Nature du fond)",
+   "activites": "glisse (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)"
+  },
+  "guide": [
+   "Sud-ouest/ouest : Guánica, La Parguera, Boquerón, Puerto Real, Mayagüez et Rincón",
+   "Amarrage, fond et prix : Marinas, rade ou ancre selon site ; Guánica et La Parguera : récifs, herbiers et faibles fonds ; Rincón peut être inconfortable par houle. Mayagüez commercial : poste et formalités sur instruction.",
+   "Services et visite : Puerto Real : eau et gazole rapportés, prix ancien non repris ; appeler quai de Puerto Real avant approche. Courses, voitures et pièces surtout dans l’ouest urbain ; kayak au départ de La Parguera avec opérateur local."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées libres à Caracoles et Enrique (2021) ; programme DRNA de corps morts ; gestionnaire DRNA",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/news/caribbean-consider-southern-puerto-rico-for-your-hurricane-season-migration/",
+    "justification": "Guide Noonsite (2021) : bouées libres de part et d'autre de la passe, à Caracoles et Enrique. Programme DRNA de 270 mouillages signalé. À revérifier."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.researchsquare.com/article/rs-3628663/latest",
+    "justification": "Plusieurs dizaines de bateaux les week-ends : 80 relevés à Caracoles en 2010 (préprint). Baie et cayos étendus."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "2–4",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/la-parguera",
+    "justification": "Baie et herbiers peu profonds ; la marina est donnée à moins de 2 m aux plus basses mers. Plage estimée, sans sondage de mouillage."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage de quelques dizaines de centimètres aux Antilles ; courants faibles dans cette baie abritée."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "S",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.allatsea.net/puerto-rico-south-coast-anchorages/",
+    "justification": "Les cayos de Caña Gorda protègent la baie côté mer des Caraïbes, au sud. Abri contre la houle plutôt que le vent."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique atlantique",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La saison cyclonique atlantique court du 1er juin au 30 novembre, fait connu."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.metro.pr/noticias/2025/09/03/drna-expide-mas-de-12-mil-en-multas-durante-operativos-el-pasado-fin-de-semana/",
+    "justification": "Réserve naturelle de La Parguera : le DRNA contrôle les bateaux au mouillage et verbalise (opérations 2025)."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Réserve naturelle DRNA : mouillage contrôlé, zones de bouées et chenaux balisés",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.metro.pr/noticias/2025/09/03/drna-expide-mas-de-12-mil-en-multas-durante-operativos-el-pasado-fin-de-semana/",
+    "justification": "Contrôles DRNA dans la réserve, et installation de bouées pour baignade et accès bateau signalée en 2023 (ENDI)."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de douane sur place à La Parguera ; les formalités se font dans un port d'entrée de l'île."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Mayagüez (port d'entrée, formalités à faire)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mayagüez est le port d'entrée le plus proche à l'ouest ; la douane s'y trouve, selon le guide."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/puerto-rico-south-coast-anchorages/",
+    "justification": "Petite ville balnéaire animée : bars, restaurants et place au bord de l'eau, avec une baie bioluminescente proche."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.researchsquare.com/article/rs-3628663/latest",
+    "justification": "Fréquentation élevée des cayos les week-ends : 80 bateaux relevés à Caracoles en un week-end de 2010."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends, jours fériés et fêtes de fin d'année",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pics de fréquentation les week-ends prolongés, ex. Caracoles bondé en fin d'année ; à confirmer sur place."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.metro.pr/noticias/2023/02/22/preocupante-el-deterioro-acelerado-de-la-calidad-ambiental-en-la-parguera/",
+    "justification": "Article de 2023 sur la dégradation environnementale accélérée de La Parguera. Pas de mesure de qualité d'eau trouvée."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.uprm.edu/cimarum/wp-content/uploads/sites/143/2023/03/ENDI-Ambiente-Hoy-La-Parguera-5-de-marzo-2023.pdf",
+    "justification": "Réserve qui abrite le plus important système récifal de Porto Rico, selon un article ENDI de 2023."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.allatsea.net/puerto-rico-south-coast-anchorages/",
+    "justification": "Maisons colorées du front de mer, récifs-mangroves protecteurs et baie bioluminescente accessible, selon AllAtSea."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/puerto-rico-south-coast-anchorages/",
+    "justification": "Le village compte bars et restaurants sur place, selon AllAtSea."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/puerto-rico-south-coast-anchorages/",
+    "justification": "Bars et snacks au village de La Parguera, selon AllAtSea."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.allatsea.net/puerto-rico-south-coast-anchorages/",
+    "justification": "Une petite épicerie au village ; pas de supermarché connu. Courses plus complètes à l'ouest, selon le guide."
+   }
+  ],
+  "remarque": "Recherches : 5 (fr/en, bouées, fond, arrêtés). Pages lues : 1 utile (AllAtSea) ; Noonsite (HTTP 403), DRNA (connexion refusée) et PDF ENDI (illisible) n'ont pas été lus, leurs extraits viennent des résultats de recherche. Beaucoup de champs restent vides faute de source : tirant, longueur, prix, plage, sûreté, abri cyclonique, trajet annexe, débarquement. La valeur de profondeur est une estimation faible à vérifier sur carte. Le champ « statut » reste à confirmer auprès du DRNA (règlements 6979 et 8013 non lus).",
+  "_tours": 11,
+  "_cout_usd": 0.07990626
+ }
+}

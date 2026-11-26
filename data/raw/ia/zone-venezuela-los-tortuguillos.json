@@ -1,0 +1,46 @@
+{
+ "empreinte": "9f2b0a9ed0a1988bf31dc4e372b6657136cab7cf",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Los Tortuguillos",
+  "niveau": "archipel",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Islas Los Tortuguillos (point d’intérêt)"
+  ],
+  "guide": [
+   "La Blanquilla, Los Hermanos, La Tortuga / Tortuguillos et La Orchila — Ce que le guide retient : Îles et dépendances du large, aucun statut d’accès yacht, prix ou service actuel vérifié. Ne pas déduire un droit d’escale de vidéos ou de guides anciens ; contrôles et restrictions à demander à l’INEA."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Tortuguillos",
+  "description": [
+   "Les Tortuguillos sont deux petits îlots plats aux sables blancs, dans la mer des Caraïbes, au large du Venezuela. Ils font partie des Dépendances fédérales vénézuéliennes et tirent leur nom de La Tortuga, dont ils sont les voisins immédiats. Très peu de visiteurs s'y rendent, à une centaine de milles de Caracas. Ce sont surtout des îlots à découvrir pour la baignade et la nage avec masque et tuba.",
+   "Pour un voilier, les sources consultées ne décrivent ni mouillage, ni profondeurs, ni approche, ni abri. On n'y trouve ni restaurant ni club nautique, donc il faut tout prévoir à bord. L'escale publiée ici n'est qu'un point d'intérêt : l'accès des yachts n'est pas vérifié. Les contrôles et restrictions en vigueur sont à demander à l'INEA avant toute visite, et les conditions de sécurité de la zone sont à confirmer auprès de sources récentes."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Aucun port d'entrée n'est publié pour les îlots. Les formalités d'entrée au Venezuela sont à confirmer auprès des autorités avant le départ. Higuerote, dans l'État de Miranda, est le point de départ cité pour se rendre aux îlots."
+   ],
+   [
+    "Mouillage",
+    "Aucun mouillage n'est décrit dans les sources consultées, et les profondeurs et les abris ne sont pas renseignés. Ne pas compter sur un point d'ancrage précis : vérifier auprès de l'INEA si les yachts peuvent y jeter l'ancre et dans quelles conditions."
+   ],
+   [
+    "Services à terre",
+    "Il n'y a ni restaurant ni club nautique sur les îlots. L'eau, le carburant et les vivres ne sont pas à attendre sur place. Prévoir l'avitaillement avant de partir."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://www.multihulls-world.com/articles-catamaran-trimaran/los-tortuguillos-tortuga-s-little-sisters"
+  ],
+  "remarque": "Choix : nom_article « les Tortuguillos » (article français avec article défini, comme « les Exumas »). Histoire vide : la date de 1938 d'intégration aux Dépendances fédérales ne vient que d'un miroir de Wikipédia espagnole, non vérifié ; à confirmer avant publication. Événements vides : aucune fête ou régate sûre trouvée. Sources : seule la page lue est listée. Le guide Passagemaker renvoie une erreur 410 et la brochure officielle de l'INE est un PDF illisible en lecture directe ; les informations sur Higuerote, la superficie et le statut administratif proviennent d'extraits de recherche, non de pages lues. Le passage sur la sécurité reste volontairement général : une source trouvée est ancienne et sans date, et ne doit pas servir de base. Le dossier indique aucun statut d'accès yacht vérifié ; le texte le dit donc sans promettre de mouillage.",
+  "_tours": 8,
+  "_cout_usd": 0.050085569999999996
+ }
+}

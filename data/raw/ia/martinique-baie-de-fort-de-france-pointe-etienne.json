@@ -1,6 +1,6 @@
 {
- "empreinte": "31d392b4ff75a5766e106868b554395526e14e57",
- "date": "2026-11-24",
+ "empreinte": "15084fe7018901f89c8ea0d5acb14a5fdf5d1892",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -9,7 +9,9 @@
   "nom": "Pointe Étienne",
   "zone": "Martinique · Baie de Fort-de-France",
   "position_wgs84": "14.5544, -61.0485",
-  "connu": {},
+  "connu": {
+   "relu": "oui"
+  },
   "guide": [],
   "manquants": [
    {
@@ -61,7 +63,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -415,9 +417,18 @@
   }
  },
  "reponse": {
-  "propositions": [],
-  "remarque": "Aucune proposition : je n'ai trouvé aucune source sur « Pointe Étienne » (baie de Fort-de-France, 14.5544, -61.0485), ni en français ni en anglais, et je ne peux pas confirmer le lieu ni lever un éventuel homonyme. Les deux recherches ciblées et les pages lues (dont un article de bateaux.com, https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception, sur les mouillages martiniquais) ne mentionnent pas ce mouillage. Deux pages Noonsite et un article Figaro Nautisme ont renvoyé une erreur 403. Pour remplir ces champs, il faudrait une source locale : arrêtés préfectoraux sur le mouillage dans la baie de Fort-de-France, ou capitainerie et gestionnaire des bouées.",
-  "_tours": 9,
-  "_cout_usd": 0.05540692000000001
+  "propositions": [
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-12-17/83736-baie-de-fort-de-france-navigation-abritee-entre-reliefs-volcaniques-mouillages-surs-et-coeur-creole",
+    "justification": "Article (résumé de recherche, page non lue) : baie abritée des alizés. Secteur exact de Pointe Étienne non vérifié."
+   }
+  ],
+  "remarque": "Aucune proposition sûre. Les 7 tentatives de lecture de pages (Figaro Nautisme, Noonsite, PDF de la DEAL/arrêté baie des Flamands, CruisersWiki, martinique.org) ont toutes renvoyé HTTP 403 ; je n'ai donc lu aucune page, seulement les extraits des résultats de recherche. Aucune source trouvée ne mentionne « Pointe Étienne » : impossible de confirmer que le lieu existe sous ce nom, ni de lever un éventuel homonyme. Points à vérifier avant renseignement : l'arrêté préfectoral sur le mouillage de la baie des Flamands (le résumé de recherche indique une limite de 48 h et une règle de fréquence depuis le 1er décembre 2025, à confirmer) ; si la position 14.5544, -61.0485 tombe dans une zone réglementée ; les bouées éventuelles et leur gestionnaire (DM Martinique, Grand Port Maritime). Le lieu se trouve dans la baie de Fort-de-France : ne pas renseigner statut ni bouées sans source directe. Les champs surete et plage ne sont pas renseignés, faute de source propre au lieu.",
+  "_tours": 12,
+  "_cout_usd": 0.05389052
  }
 }

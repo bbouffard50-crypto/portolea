@@ -1,0 +1,550 @@
+{
+ "empreinte": "eb5c2d4df75168ec3ccafe562393423d3e105915",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "North Sound (Virgin Gorda)",
+  "zone": "Îles Vierges britanniques · Virgin Gorda",
+  "position_wgs84": "18.5008, -64.3745",
+  "connu": {
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; vase ; roche (Nature du fond)",
+   "profondeur": "4–12 (Profondeur (m, ex. 3–8))",
+   "debarquement": "difficile",
+   "plage": "Pas de plage (Plage)",
+   "tenue_experience": "bonne",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Virgin Gorda : North Sound, Leverick Bay, Bitter End / Saba Rock ; Eustatia, Prickly Pear, Mosquito, Necker et Oil Nut Bay",
+   "Amarrage, fond et prix : Bassin abrité des alizés dans plusieurs secteurs mais accès entre récifs. Bouées ou quais à Leverick/Bitter End/Saba Rock selon opérateur, marina sur accord à Oil Nut Bay. Necker/Mosquito et autres approches privées ou sensibles : pas de débarquement libre. Entrée principale par le chenal balisé au nord-ouest, tirant d’eau profond. Fonds 4 à 12 m sur sable et vase de très bonne tenue ; protection totale contre la houle océanique, plan d’eau plat même par alizés soutenus. Zones d’ancre autour de Prickly Pear et Biras Creek.",
+   "Services et visite : Réserver eau/essence/gazole avant de quitter le ponton, petit avitaillement et restauration dans le Sound. Pas de portique présumé sur chacun des îlots. Leverick Bay Marina : carburant, eau douce, supérettes ; pontons à annexes et restaurants à Bitter End et Saba Rock."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Leverick : 36 bouées, réservation BoatyBall ; Saba Rock : bouées premier arrivé ou BoatyBall",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilovevirgingorda.squarespace.com/virgin-gorda-marinas",
+    "justification": "Guide local : 36 bouées à Leverick, et bouées de Saba Rock en premier arrivé ou via BoatyBall ; le nombre peut être ancien."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Grand plan d'eau avec plusieurs champs de bouées et mouillages (Leverick, Bitter End, Saba Rock)."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée de faible amplitude aux Îles Vierges britanniques ; effet négligeable sur le mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide : plan d'eau plat et protégé de la houle océanique ; l'entrée se fait par le nord-ouest."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide décrit un plan d'eau plat même par alizés soutenus ; pas de rafales signalées dans mes sources."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Cyclones : 1er juin au 30 novembre, pic août-octobre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique de l'Atlantique nord, de juin à novembre, avec un risque plus élevé d'août à octobre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone signalé dans la North Sound par mes sources ; à confirmer localement."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilovevirgingorda.squarespace.com/virgin-gorda-marinas",
+    "justification": "Pas de restriction de mouillage relevée ; seules les bouées du Parc national sont soumises à permis."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Permis National Parks obligatoire pour utiliser les bouées du Trust",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilovevirgingorda.squarespace.com/virgin-gorda-marinas",
+    "justification": "Le guide indique que le permis du National Parks Trust est obligatoire pour les plaisanciers."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les formalités d'entrée se font au port d'entrée de Virgin Gorda, pas dans la North Sound."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Spanish Town (Virgin Gorda)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port d'entrée de Virgin Gorda, le plus proche de la North Sound."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de plage et débarquement difficile selon le guide ; pas de mise à pied dans l'eau praticable."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "30",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilovevirgingorda.squarespace.com/virgin-gorda-marinas",
+    "justification": "Bouées de Saba Rock et Oil Nut Bay à 30 $ par nuit ; Leverick affiche 50 $ sur sa page tarifs."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://leverickbay.com/the-marina/",
+    "justification": "Tarifs affichés en US$ sur la page de Leverick Bay ; Oil Nut Bay indique seulement « $ »."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Saba Rock 30 $ (1er arrivé) ; Leverick 50 $ ; Oil Nut Bay 30 $ (≤60 ft) ; tarifs à confirmer",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://oilnutbay.com/marina-village",
+    "justification": "Tarifs relevés sur les sites de Leverick et Oil Nut Bay ; Saba Rock d'après une annonce ancienne de 2021."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee; gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilovevirgingorda.squarespace.com/virgin-gorda-marinas",
+    "justification": "Bouées blanches réservées à la plongée diurne ; restaurants et bars sur place."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.gov.vg/sites/default/files/2026-02/vigilance_as_north_sound_sees_rising_marine_activity.pdf",
+    "justification": "Bulletin du gouvernement (2026) : trafic nautique en hausse dans la North Sound. Je n'ai lu que le titre."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.gov.vg/sites/default/files/2026-02/vigilance_as_north_sound_sees_rising_marine_activity.pdf",
+    "justification": "Même bulletin appelant à la vigilance face au trafic ; je n'ai pas trouvé de bilan d'incidents."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://leverickbay.com/the-marina/",
+    "justification": "Leverick Bay Marina vend de la glace en sacs de 10 lb."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://leverickbay.com/the-marina/",
+    "justification": "Deux bars à Leverick Bay (The Cove, Jumbies Beach), ouverts en journée."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://leverickbay.com/the-marina/",
+    "justification": "Eau douce vendue au quai de Leverick Bay, au gallon."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://leverickbay.com/the-marina/",
+    "justification": "Douches d'eau douce chaude et sanitaires à Leverick Bay Marina."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://oilnutbay.com/marina-village",
+    "justification": "Enlèvement des déchets proposé à Oil Nut Bay, en sacs payants."
+   }
+  ],
+  "remarque": "Champs non proposés faute de source fiable pour North Sound : tirant_max et longueur_max (seul chiffre trouvé : Oil Nut Bay, bouées jusqu'à 60 ft et 120 ft, non généralisable), houle_de, trajet_annexe, calme, eau, nuisances, fonds_marins, paysage, et la plupart des services (médecine, mécanique, etc.). Écarts entre sources : Leverick affiche 50 $ sur sa page actuelle (un extrait de recherche disait 40 $) ; j'ai retenu 50 $. Saba Rock 30 $ vient d'une annonce ancienne (2021). Le bulletin gouvernemental (gov.vg, 2026) n'a pas pu être lu : seul son titre est utilisé pour affluence et surete. Oil Nut Bay : services Nova, Market, Luna et Deep Bay fermés du 21 août au 15 octobre 2026, ce qui concerne la saison et les services. Recherches : 3 ; pages lues : 3 (une page non lue, une en 401, une redirigée).",
+  "_tours": 11,
+  "_cout_usd": 0.06215552
+ }
+}

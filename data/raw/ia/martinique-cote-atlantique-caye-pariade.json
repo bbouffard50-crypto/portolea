@@ -1,6 +1,6 @@
 {
- "empreinte": "408f30ea3c2709142a5dac853b26df4da6dad185",
- "date": "2026-11-24",
+ "empreinte": "75983e21b0ac9e8e379de3fe52bcde664b59c6e8",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -9,7 +9,9 @@
   "nom": "Caye Pariade",
   "zone": "Martinique · Côte Atlantique",
   "position_wgs84": "14.5415, -60.8056",
-  "connu": {},
+  "connu": {
+   "relu": "oui"
+  },
   "guide": [],
   "manquants": [
    {
@@ -61,7 +63,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -415,9 +417,42 @@
   }
  },
  "reponse": {
-  "propositions": [],
-  "remarque": "Aucune proposition : je n'ai trouvé aucune source qui mentionne « Caye Pariade », et je n'ai pas de connaissance fiable de ce lieu. Les 6 recherches (français et anglais, mouillage, anchorage, bouées, arrêté) n'ont donné aucune page le concernant. Les seuls résultats proches sont l'îlet Petite Grenade, au Vauclin (baie du Sans Souci, environ 14,568 ; -60,837 selon https://www.azmartinique.com/en/where-to-go/islets/ilet-petite-grenade), à environ 4 km au nord-ouest de la position donnée. Les arrêtés de Sainte-Anne trouvés concernent une autre commune et ne s'appliquent pas ici. Pour compléter la fiche, il faudrait une carte marine à jour, la mairie du Vauclin ou le Parc naturel marin de Martinique, ou un plaisancier local qui connaît le site.",
-  "_tours": 9,
-  "_cout_usd": 0.06585326000000001
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage sur ancre par défaut ; aucune bouée ni quai signalés pour ce point dans les sources trouvées."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.multihulls-world.com/news-catamaran-trimaran/the-most-beautiful-anchorages-petite-grenade",
+    "justification": "Mouillage voisin (Petite Grenade, Le Vauclin) décrit comme désert ; transposé à Caye Pariade, non vérifié."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.multihulls-world.com/news-catamaran-trimaran/the-most-beautiful-anchorages-petite-grenade",
+    "justification": "Site voisin décrit comme totalement désert ; Caye Pariade n'est pas nommée dans cette source, à vérifier."
+   },
+   {
+    "champ": "fond",
+    "valeur": "sable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.azmartinique.com/en/where-to-go/islets/ilet-petite-grenade",
+    "justification": "Îlet voisin de Petite Grenade : petite plage de sable blanc et fond clair devant la plage ; transposition non confirmée."
+   }
+  ],
+  "remarque": "Aucune source ne mentionne « Caye Pariade » (4 recherches en français et en anglais, 2 pages lues). Les propositions de faible confiance viennent de l'îlet voisin Petite Grenade (Le Vauclin, baie du Sans Souci), que je n'ai pas pu relier à la position 14.5415, -60.8056. Rien n'a été proposé pour les autres champs : bouées, profondeur, statut réglementaire, sûreté, approche, etc. Une vérification sur place ou auprès d'un plaisancier local est nécessaire avant publication.",
+  "_tours": 8,
+  "_cout_usd": 0.05391063
  }
 }

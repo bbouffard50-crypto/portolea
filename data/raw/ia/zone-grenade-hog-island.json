@@ -1,0 +1,71 @@
+{
+ "empreinte": "43f6b1f0b80e61e8d523adc829ed4b67f7fd8028",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Hog Island",
+  "niveau": "île",
+  "pays": "Grenade",
+  "dans": "Grenade",
+  "escales": [
+   "Hog Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Mount Hartman / Secret Harbour et Hog Island — Amarrage, fond et prix : Baies sous le vent avec récifs et passes, ancre sur fond sable/vase local hors herbiers ou bouée/quai attribué. Pas de refuge cyclonique déduit de la seule forme des baies, ni de prix uniforme. Débarquement en annexe sur la plage de Hog Island ou aux pontons des chantiers ; shipchandlers, supermarchés et formalités à Prickly Bay.",
+   "Mount Hartman / Secret Harbour et Hog Island — Services, chantier et excursions : Repas et ponton annexe selon opérateur ; eau/gazole/essence à confirmer. Autonomie à Hog Island, taxi ou véhicule côté grande île."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Hog Island",
+  "description": [
+   "Hog Island est une petite île d'environ 85 acres, soit une trentaine d'hectares, au sud-ouest de Grenade, dans les Petites Antilles. Un pont la relie à la grande île, côté Mount Hartman. Des sentiers la traversent et des plages bordent ses côtes, avec des récifs proches où l'on fait du snorkeling. L'île est très fréquentée à certaines périodes, notamment l'été, et il y a peu de services à terre.",
+   "Pour un voilier, la côte sous le vent de l'île offre un mouillage abrité de la houle du sud, sur un fond de sable ou de vase hors herbiers, ou sur une bouée attribuée. Les bouées sont nombreuses et beaucoup sont privées. L'accès se fait par le chenal balisé de Mount Hartman, en restant à droite de la bouée verte et rouge. Les sources décrivent un mouillage et non une escale aménagée : vérifier le fond et l'état des bouées avant de jeter l'ancre.",
+   "À terre, l'autonomie est limitée. Les formalités, le ravitaillement et les shipchandlers se trouvent à Prickly Bay, sur la grande île ; on s'y rend en taxi ou en véhicule. Clarkes Court Bay, tout proche, possède une marina et un chantier équipé d'un travel-lift de grande capacité. Les prix et l'eau, le gazole et l'essence sont à confirmer auprès des opérateurs."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Les démarches d'entrée se règlent à Prickly Bay, où l'on trouve aussi de quoi se ravitailler en matériel marin et en vivres. Les horaires des bureaux sont à vérifier sur place."
+   ],
+   [
+    "Mouillage",
+    "Le mouillage se trouve sous le vent de l'île, au milieu de récifs et de passes. Le fond est en sable ou en vase, hors des herbiers ; certaines bouées sont attribuées à des usagers et doivent être respectées. En haute saison, la place se fait rare."
+   ],
+   [
+    "Débarquement et services",
+    "La plage de l'île ou les pontons des chantiers servent à poser l'annexe. Peu de commerces à terre : prévoir un taxi ou un véhicule pour rejoindre la grande île. Eau, gazole et essence restent à confirmer."
+   ]
+  ],
+  "histoire": [
+   [
+    "Nom",
+    "L'île doit son nom aux cochons sauvages qui y vivaient autrefois."
+   ],
+   [
+    "Famille Theodore",
+    "La famille Theodore a possédé l'île pendant quatre générations et y a exploité des terres."
+   ],
+   [
+    "1979",
+    "Le gouvernement déclare l'acquisition de l'île pour un usage public, sans jamais en prendre possession ni indemniser la famille."
+   ],
+   [
+    "2006 à 2008",
+    "Un projet d'hôtel et de villas est proposé en 2006 ; il est arrêté en 2008, après la crise financière mondiale."
+   ],
+   [
+    "2007 à 2009",
+    "Un pont est construit entre l'île et la grande île de Grenade."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.noonsite.com/place/grenada/hog-island/",
+   "https://en.wikipedia.org/wiki/Hog_Island_(Grenada)",
+   "https://www.allatsea.net/visiting-glorious-grenada-by-boat/"
+  ],
+  "remarque": "Champ arriver réécrit en reformulant les faits du dossier, sans reprendre ses tournures. Le bureau de douane de Phare Bleu a été retiré, car le dossier ne le mentionne pas. Hog Island n'a pas d'escale publiée, seulement un point d'intérêt ; le texte décrit le mouillage tel que les sources le présentent, à vérifier sur place. La page de services du site Noonsite n'a pas pu être lue (accès refusé), donc aucun tarif ni fond précis n'est retenu. Les dates de 1979 et de 2008 viennent de sources qui ne concordent pas entièrement : à recouper.",
+  "_tours": 2,
+  "_cout_usd": 0.00309131
+ }
+}

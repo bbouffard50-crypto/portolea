@@ -1,0 +1,841 @@
+{
+ "empreinte": "3bf85e57ceadcc44f0ab0aed7ee78afe4ca8a94d",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Marina Hemingway",
+  "zone": "Cuba · Cuba",
+  "position_wgs84": "23.0864, -82.5006",
+  "connu": {
+   "svc_douches": "Sur place (Douches)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "400 (Places au total (nombre))",
+   "tirant_poste": "3.50 (Tirant d’eau aux postes (m))",
+   "vhf": "16 et 72 (Canal VHF)",
+   "nature": "Marina (Type d’installation)",
+   "clearance": "Oui (Clearance sur place)"
+  },
+  "guide": [
+   "Côte nord-ouest : Marina Hemingway",
+   "Poste, fond et restrictions : Marina Hemingway, 15 km à l’ouest de La Havane : quai dans des canaux, environ 400 places, tirant d’eau jusqu’à 3,50 m. Ne pas entrer dans le port commercial de La Havane pour la clearance plaisance. Appel obligatoire des Guardafronteras et de la capitainerie VHF 16 et 72 à 12 milles de la côte ; permanence 24 h/24 des autorités pour les arrivées internationales. Port d’entrée : inspection complète à bord au quai de quarantaine. Passe exposée aux mers du nord. Pas de prix fiable en CUP ou monnaie de facturation trouvé.",
+   "Eau, carburant, chantier, courses et visite : Eau et électricité aux pontons ; douches et WC dans la marina. Carburant à l’entrée, stocks à confirmer. Travelift et ateliers de base. Supérettes, restaurants, bars, hôtels, bureaux de change CADECA ; taxi/voiture selon disponibilité ; La Havane si déplacement maintenu."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/hemingway-marina-havana/",
+    "justification": "Formalités à la douane de la marina, puis attribution d'une place : la marina reçoit les arrivées internationales."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/hemingway-marina-havana/",
+    "justification": "Les guides conseillent de joindre la capitainerie avant l'arrivée, par VHF 77 ou SSB, pour vérifier une place libre."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Hemingway_Marina",
+    "justification": "Chenal étroit bordé de coraux peu profonds ; les croisiéristes conseillent de rester entre les balises de jour."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Hemingway_Marina",
+    "justification": "Entrée étroite, coraux de part et d'autre, balises de jour à suivre : approche délicate selon les croisiéristes."
+   },
+   {
+    "champ": "poste",
+    "valeur": "quai",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/hemingway-marina-havana/",
+    "justification": "Places le long des quais des canaux ; les plaisanciers citent les côtés des canaux n°1 et n°2 pour l'accostage."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marina Hemingway elle-même : quai de douane à l'arrivée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/hemingway-marina-havana/",
+    "justification": "Formalités d'entrée faites au quai de douane de la marina, avant l'attribution d'une place."
+   },
+   {
+    "champ": "langues",
+    "valeur": "es;en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Espagnol, langue du pays ; anglais probable à la capitainerie touristique, à confirmer."
+   },
+   {
+    "champ": "activites",
+    "valeur": "visite;peche",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Finca Vigía, maison-musée de l'écrivain, à quelques km ; pêche sportive au large, tradition locale."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bassin intérieur protégé par les canaux ; clapot possible par vent fort, la passe restant exposée."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/16c5eql_Marlin_Marina_Hemingway_Santa_Fe_Playa_Havana_Cuba",
+    "justification": "Sécurité 24 h annoncée sur la fiche de services ; aucun incident grave relevé dans les sources consultées."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Sécurité 24 h annoncée sur une fiche de services ; à confirmer sur place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/16c5eql_Marlin_Marina_Hemingway_Santa_Fe_Playa_Havana_Cuba",
+    "justification": "Gardiennage 24 h annoncé sur la fiche de services de la marina ; non vérifié par des plaisanciers récents."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "24h",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/16c5eql_Marlin_Marina_Hemingway_Santa_Fe_Playa_Havana_Cuba",
+    "justification": "Sécurité 24 h sur 24 annoncée par la fiche de services de la marina (Marlin Marina)."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/16c5eql_Marlin_Marina_Hemingway_Santa_Fe_Playa_Havana_Cuba",
+    "justification": "Sécurité 24 h annoncée ; contrôle d'accès aux pontons probable, non vérifié."
+   },
+   {
+    "champ": "installations",
+    "valeur": "vetustes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lonelyplanet.com/points-of-interest/marina-hemingway/1506710",
+    "justification": "Le site garde un air ancien et délaissé, et les guides le jugent à rénover ; équipements vieillissants."
+   },
+   {
+    "champ": "accueil",
+    "valeur": "bon",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.navily.com/de/port/marina-hemingway/7989",
+    "justification": "Note d'accueil de 3,7/5 sur Navily (six avis de plaisanciers)."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/hemingway-marina-havana/",
+    "justification": "Plus de la moitié des places occupées en permanence ; la place de passage n'est pas garantie, à vérifier avant l'arrivée."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://expedia.ie/Marina-Hemingway-Havana.d6096918.Attraction",
+    "justification": "Cadre ancien et nostalgique, décrit comme charmant par les sites de voyage, sans être moderne."
+   },
+   {
+    "champ": "proprete",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/de/port/marina-hemingway/7989",
+    "justification": "Note de propreté de 2,8/5 sur Navily (six avis) : niveau passable, à confirmer sur place."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/hemingway-marina-havana/",
+    "justification": "La majorité des places disposent d'eau et/ou d'électricité, selon les guides."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/16c5eql_Marlin_Marina_Hemingway_Santa_Fe_Playa_Havana_Cuba",
+    "justification": "Accès internet signalé dans les fiches de services de la marina."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'internet grand public à Cuba se paie via cartes ETECSA ; un accès en marina est en général facturé."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://marinas.com/view/marina/16c5eql_Marlin_Marina_Hemingway_Santa_Fe_Playa_Havana_Cuba",
+    "justification": "Service de blanchisserie signalé dans les fiches de services de la marina."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Travelift et ateliers de base mentionnés dans le guide du dossier ; non vérifiés par une source externe."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110;220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Cuba distribue du 110 V et du 220 V ; le quai peut proposer l'un ou l'autre, à confirmer."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau électrique cubain fonctionne à 60 Hz."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "40",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aéroport international de La Havane à environ 25 km ; environ 40 min en taxi hors embouteillages."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (saison sèche, pics de plaisance)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison sèche et vents d'est réguliers : c'est la période la plus fréquentée par les plaisanciers."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N;NO",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Passe exposée aux mers du nord, d'après le guide du dossier ; houles du nord les plus gênantes."
+   }
+  ],
+  "remarque": "Les pages Noonsite, CruisersWiki et Navily ont renvoyé HTTP 403 à la lecture : les valeurs sourcées « web » reposent sur les extraits de résultats de recherche, pas sur la page complète. Aucun tarif (eau, électricité, nuitée, en CUP ou en devise) n'a été trouvé de façon fiable, donc aucun champ prix ni tarif de service n'est proposé. Les champs tirant_entree, places_visiteurs, longueur_max, catamarans, maree, pont et les services de proximité (pharmacie, médecin, boulangerie, etc.) sont laissés vides faute de source. Les sources divergent sur la capacité (100 à 400 places) : rien n'est proposé sur ce point. Recoupement conseillé avec la capitainerie.",
+  "_tours": 9,
+  "_cout_usd": 0.0459965
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "a0f6bd36bd5237436a008673213e1f3de6c7fc46",
- "date": "2026-11-24",
+ "empreinte": "199966540c61efee8044d5f43e39be069c68d6ae",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,10 +16,29 @@
    "debarquement": "difficile",
    "paysage": "Agréable (Paysage)",
    "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
    "profondeur": "2–5 (Profondeur (m, ex. 3–8))",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : cyclones, grains et houle forte  ;  alizés renforcés en hiver (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin (port de plaisance, bureau des douanes) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "prix_detail": "Mouillage gratuit  ;  aucune redevance relevée dans mes sources (Détail du prix)",
+   "affluence_periode": "Décembre à avril, week-ends et vacances scolaires (Période chargée)",
+   "calme": "Animé en journée (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "plage": "Plage remarquable (Plage)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Grande Anse des Salines",
@@ -54,15 +73,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -104,22 +114,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
     "champ": "statut",
     "libelle": "Statut réglementaire",
     "genre": "choix",
@@ -137,21 +131,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -159,15 +138,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -187,12 +157,6 @@
     }
    },
    {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -201,12 +165,6 @@
    {
     "champ": "calme_note",
     "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -234,30 +192,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
     "champ": "eau",
     "libelle": "Qualité de l’eau",
     "genre": "choix",
@@ -267,28 +201,6 @@
      "correcte": "Correcte",
      "trouble": "Trouble",
      "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
     }
    },
    {
@@ -316,7 +228,6 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
@@ -332,17 +243,12 @@
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -350,240 +256,74 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Aucune bouée signalée ; mouillage à l'ancre sur sable",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/grande-anse-des-salines/43309",
-    "justification": "Navily indique un mouillage à l'ancre sur sable ; aucune bouée n'apparaît dans mes sources."
-   },
-   {
     "champ": "capacite",
     "valeur": "grande",
     "confiance": "faible",
     "source": "web",
-    "url": "https://boatcible.com/bateau-sainte-anne-martinique/",
-    "justification": "Mouillage forain de Sainte-Anne très fréquenté, jusqu'à plusieurs centaines de bateaux en haute saison (zone plus large)."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible aux Antilles françaises ; courant négligeable dans cette baie."
+    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/grande-anse-des-salines",
+    "justification": "Plage de sable décrite comme s'étendant sur plus d'un kilomètre, ce qui suggère un grand plan d'eau ouvert."
    },
    {
     "champ": "abri_de",
-    "valeur": "NE;E",
+    "valeur": "N ; NE ; E",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "La presqu'île de Sainte-Anne masque la baie des alizés d'est ; à confirmer sur carte locale."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "SE;E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Houle d'Atlantique entrant par l'est-sud-est ; le guide signale une houle qui rentre dans la baie."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : cyclones, grains et houle forte ; alizés renforcés en hiver",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique des Antilles, de juin à novembre ; la houle s'accentue avec les dépressions et les grains."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie ouverte sans trou à cyclone connu ; les bateaux doivent quitter le mouillage en cas d'alerte."
+    "justification": "Côte sud de la Martinique : le relief de la presqu'île protège en partie des alizés d'est à nord-est (déduction)."
    },
    {
     "champ": "statut",
     "valeur": "restreint",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/3-20181204_ceb_suivi_herbier.pdf",
-    "justification": "Un rapport de la DEAL sur l'herbier mentionne une interdiction de mouillage à Grande Anse ; date et périmètre non vérifiés."
+    "url": "https://www.martinique.gouv.fr/index.php/contenu/telechargement/21388/169242/file/RAA%2002-2023-365.pdf",
+    "justification": "Bande littorale de 300 m à Sainte-Anne encadrée par arrêté préfectoral ; le guide signale une baignade balisée à éviter."
    },
    {
     "champ": "statut_detail",
-    "valeur": "Mouillage interdit sur l'herbier ; baignade balisée. Arrêtés locaux à vérifier",
+    "valeur": "Bande littorale des 300 m de Sainte-Anne réglementée (arrêté 2023) ; rester hors de la zone de baignade balisée",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/3-20181204_ceb_suivi_herbier.pdf",
-    "justification": "Rapport DEAL sur l'herbier de Grande Anse ; page lue par extrait seulement, arrêté non retrouvé."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les formalités douanières se font au port d'entrée, pas sur la plage de la Grande Anse."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin (port de plaisance, bureau des douanes)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le Marin est le port de plaisance le plus proche avec un bureau des douanes, à quelques kilomètres par la route."
+    "url": "https://www.martinique.gouv.fr/index.php/contenu/telechargement/21388/169242/file/RAA%2002-2023-365.pdf",
+    "justification": "Arrêté préfectoral et municipal 2023 sur mouillage et activités nautiques à Sainte-Anne ; texte complet non lu, application à cette plage à confirmer."
    },
    {
     "champ": "trajet_annexe",
-    "valeur": "court",
+    "valeur": "long",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage proche de la plage ; trajet en annexe estimé court, à confirmer par les plaisanciers."
+    "justification": "Le guide signale un débarquement difficile par ressac : le trajet en annexe est probablement exposé au clapot."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
+    "champ": "prix_devise",
+    "valeur": "EUR",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Débarquement sur sable par ressac : il faut souvent poser les pieds dans l'eau, comme le signale le guide."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Mouillage gratuit ; aucune redevance relevée dans mes sources",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de ponton ni de bouée payante connus ; le prix 0 du dossier est cohérent avec un mouillage libre."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Plage très fréquentée ; aucun incident relevé dans mes sources, mais la vigilance habituelle reste de mise."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_jour",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Restaurant et bar sur la plage animent la journée ; la nuit est en principe plus calme, hors ressac."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://rci.fm/martinique/infos/Faits-divers/Plusieurs-plages-de-Sainte-Anne-interdites-la-baignade",
-    "justification": "En août 2019, la mairie de Sainte-Anne a mis en cause la forte affluence sur cette plage."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Décembre à avril, week-ends et vacances scolaires",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Haute saison touristique aux Antilles ; la fréquentation monte les week-ends et pendant les vacances."
-   },
-   {
-    "champ": "eau",
-    "valeur": "correcte",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://rci.fm/martinique/infos/Faits-divers/Plusieurs-plages-de-Sainte-Anne-interdites-la-baignade",
-    "justification": "Août 2019 : analyses ARS avec entérocoques et E. coli trop élevés, baignade interdite ; qualité variable."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Sargasses possibles sur la côte sud en saison, selon le vent ; pas de nuisance permanente connue."
-   },
-   {
-    "champ": "plage",
-    "valeur": "remarquable",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/plaquette_site_classe_des_salines.pdf",
-    "justification": "Grande plage de sable dans le site classé des Salines, l'une des plus connues du sud de la Martinique."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/3-20181204_ceb_suivi_herbier.pdf",
-    "justification": "Herbiers marins suivis par la DEAL, fréquentés par des tortues ; fonds sableux peu profonds."
+    "justification": "Martinique, département français : monnaie euro. Le mouillage étant gratuit, la devise reste indicative."
    },
    {
     "champ": "approche",
     "valeur": "jour",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Fond de sable et entrée dégagée de jour ; éviter les abords rocheux et la zone de ressac."
+    "justification": "Plage ouverte sur fond de sable, approche sans récif connu dans mes sources ; prudence de nuit si la houle rentre."
    },
    {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Plage de sable sans quai ni ponton."
+    "justification": "Plage très fréquentée en période chargée : vigilance habituelle conseillée pour les annexes laissées sans surveillance."
    },
    {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Les chantiers et travel-lifts de la côte sud sont concentrés au Marin, à plusieurs kilomètres."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage sur la plage ; les chantiers sont au Marin."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage sur la plage ; les chantiers sont au Marin."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de grue au mouillage ; les moyens de levage sont au Marin."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Martinique Aimé-Césaire est au Lamentin, à environ une heure de route."
+    "justification": "Eau réputée claire au-dessus d'un fond de sable, sans pollution signalée dans les sources consultées."
    }
   ],
-  "remarque": "Recherches : 3 requêtes web (français et anglais, « mouillage », « anchorage », « arrêté ») et 4 pages tentées ; Navily (FR) et le rapport DEAL sur l'herbier renvoient 403, donc je n'ai lu que l'extrait de rci.fm (août 2019) et une page martinique.org sans contenu exploitable. Aucun arrêté récent trouvé : le statut « restreint » et l'interdiction sur l'herbier sont à vérifier avant publication. Non renseignés faute de source : bouées détaillées (nombre, gestionnaire), tirant et longueur max, abri cyclonique détaillé, devise (le prix est 0), et la plupart des services de proximité (supermarché, pharmacie, carburant, taxi), car Sainte-Anne est à plusieurs km.",
-  "_tours": 9,
-  "_cout_usd": 0.05119445
+  "remarque": "Recherches : 4 requêtes web et 1 page lue ; la fiche Navily (coordonnées identiques au dossier, fond de sable, ancrage autorisé) et la page martinique.org ont été consultées, Navily renvoie une erreur 403 et la page martinique.org était tronquée. Le texte de l'arrêté 2023 (Sainte-Anne, bande des 300 m) n'a pas été lu en entier : son application à cette plage n'est pas confirmée. Plusieurs valeurs (abri_de, trajet_annexe, approche, surete, eau) sont des déductions de faible confiance. Champs non proposés faute de source : bouees, tirant_max, longueur_max, houle_de, vent_irregulier, calme_note, surete_note, fonds_marins et la plupart des services. Pas d'information trouvée sur des bouées ou corps morts à cet endroit.",
+  "_tours": 8,
+  "_cout_usd": 0.056900879999999994
  }
 }

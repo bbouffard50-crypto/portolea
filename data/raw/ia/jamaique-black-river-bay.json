@@ -1,6 +1,6 @@
 {
- "empreinte": "20babc27ac9b0748e68eaa1e416d9d02e7ac1dd7",
- "date": "2026-11-24",
+ "empreinte": "d38b79862dc3e881fdd88ba24fca20552af62eb4",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,16 @@
    "fond": "sable ; vase (Nature du fond)",
    "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
    "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Saison cyclonique juin–novembre  ;  houle de sud à sud-est (Saison défavorable)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Ancrage seulement en zones autorisées, hors chenaux (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Montego Bay (env. 50 km au nord) (Port d’entrée le plus proche)",
+   "activites": "nature ; culture et patrimoine ; excursions (Activités)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "relu": "oui"
   },
   "guide": [
    "Black River (côte sud-ouest)",
@@ -53,15 +62,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
     "genre": "multi",
@@ -77,12 +77,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -91,38 +85,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -172,21 +134,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -214,17 +161,6 @@
      "balise": "Dangers balisés, attention",
      "delicate": "Délicate, de jour seulement",
      "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -357,90 +293,88 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "bouees",
+    "valeur": "Bouée de balisage signalée au WNW du récif Ravient Reef ; aucune bouée de corps mort mentionnée",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage très faible en mer des Caraïbes ; aucun courant de marée signalé pour ce mouillage."
+    "source": "web",
+    "url": "https://blog.mailasail.com/dawnbreaker/posts/2022/4/30/2053-about-black-river",
+    "justification": "Un blog de croisière (2022) donne une bouée près de Ravient Reef, sans préciser de rôle ; aucun corps mort n'y est signalé."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "2,4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/dawnbreaker/posts/2022/4/30/2053-about-black-river",
+    "justification": "Le quai de l'embouchure accepte jusqu'à 8 pieds (≈2,4 m) ; les bateaux plus profonds mouillent dehors (blog 2022)."
    },
    {
     "champ": "abri_de",
     "valeur": "N",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le guide dit l'ancrage à l'abri de la houle du nord ; côte tournée vers le sud, abri probable face au nord."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin–novembre ; houle de sud à sud-est",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique caribéenne de juin à novembre ; houle de sud à sud-est signalée par le guide."
+    "url": "",
+    "justification": "Déduit de l'abri contre la houle du nord signalé par le guide ; l'abri face au vent n'est documenté nulle part."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Black_River,_Jamaica",
-    "justification": "Bourg très endommagé par Melissa (oct. 2025) ; aucun trou à cyclone reconnu trouvé, à quitter en alerte."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Le guide impose un ancrage seulement dans les zones autorisées, hors chenaux : statut restreint par zone."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage seulement en zones autorisées, hors chenaux",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Restriction de zone reprise du guide ; les limites exactes des zones autorisées ne sont pas connues."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.jamaicaexperiences.com/blogs/details/article/important-information-about-boating-into-jamaican-waters",
-    "justification": "Liste officielle des ports d'entrée (Montego Bay, Port Royal, Ocho Rios, etc.) ; Black River n'y figure pas."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Montego Bay (env. 50 km au nord)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.jamaicaexperiences.com/blogs/details/article/important-information-about-boating-into-jamaican-waters",
-    "justification": "Port d'entrée officiel le plus proche par la côte ; distance estimée d'après les coordonnées du mouillage."
-   },
-   {
-    "champ": "activites",
-    "valeur": "excursion;observation;visite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Black_River,_Jamaica",
-    "justification": "Excursions écotouristiques sur la rivière, port historique avec quai Farquharson Wharf ; activité nature et patrimoine."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide signale une vigilance sur la sécurité à terre ; aucun incident grave documenté trouvé."
+    "url": "",
+    "justification": "Aucun trou à cyclone signalé dans les sources trouvées ; à considérer comme un mouillage à quitter en cas d'alerte."
    },
    {
     "champ": "approche",
-    "valeur": "delicate",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.mailasail.com/dawnbreaker/posts/2022/4/30/2053-about-black-river",
+    "justification": "Le blog repère l'accès par une bouée au nord-ouest du récif Ravient Reef, donc des dangers balisés à surveiller."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
     "confiance": "faible",
     "source": "web",
-    "url": "https://move.noonsite.com/?p=57620",
-    "justification": "Noonsite : la côte sud a davantage de récifs et demande de l'attention ; approche délicate, de jour seulement."
+    "url": "https://yatmo.com/world/en/jm/saint-elizabeth",
+    "justification": "Annuaire automatisé : une trentaine de supermarchés listés à Black River ; distance et état réels à vérifier."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.jamaicaobserver.com/2026/10/29/300-m-black-river-hospital-reopened/",
+    "justification": "L'hôpital de Black River (High Street) a rouvert fin octobre 2026 après reconstruction ; la distance au mouillage est déduite."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.jamaicaobserver.com/2023/12/15/st-bess-pharmacy-pushing-redevelopment-of-black-river/",
+    "justification": "Un article de 2023 évoque une pharmacie active à Black River ; sa distance au mouillage n'est pas précisée."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yatmo.com/world/en/jm/saint-elizabeth",
+    "justification": "Annuaire automatisé : une quatorzaine de stations-service listées localement ; données à vérifier avant usage."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yatmo.com/world/en/jm/saint-elizabeth",
+    "justification": "Mêmes stations-service listées par un annuaire automatisé ; présence du gazole non vérifiée."
    }
   ],
-  "remarque": "Recherches peu fructueuses : aucune source spécifique au mouillage de Black River (bouées, tirant, longueur, prix, capacité) n'a été trouvée. Le PDF tpdco n'a pas pu être lu (contenu compressé) et CruisersWiki renvoie 403. Ces champs sont laissés vides : bouees, capacite, tirant_max, longueur_max, saison détaillée, prix_*, trajet_annexe, debarque_mouille, calme, affluence, eau, nuisances, plage, fonds_marins, paysage et les services svc_*. Après Hurricane Melissa (oct. 2025), la situation réelle peut avoir changé : à vérifier auprès de la Port Authority of Jamaica. Les champs « statut » et « abri_de » reposent surtout sur le texte du guide et restent à confirmer.",
-  "_tours": 10,
-  "_cout_usd": 0.06857262
+  "remarque": "Recherches : 5 (anglais et français) et 2 pages lues ; une lecture du PDF de tpdco a échoué (fichier binaire sans texte). Le blog mailasail (2022) donne une position 18°00,40' N / 77°54,00' O, soit environ 6 km à l'ouest de la position du dossier (18.0103, -77.8450) : à vérifier, la position du dossier pourrait être décalée. Le guide dit « à l'abri de la houle du nord » alors que « connu » indique une houle venant du N et du S : je n'ai pas touché à ces champs. Aucune source trouvée sur la capacité, la longueur max, les prix, la qualité de l'eau, le fond, le calme, l'affluence ni les paysages : ces champs restent vides. Les services sont listés dans services_manquants ; je les ai traités comme des champs manquants de même genre (choix), et leurs propositions restent faibles car elles reposent sur des annuaires automatisés et des articles de presse sans distance vérifiée.",
+  "_tours": 9,
+  "_cout_usd": 0.08121423
  }
 }

@@ -1,0 +1,57 @@
+{
+ "empreinte": "cb8c9c19f1f9029851ff4fbb06e1ca9ade1f846f",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Pelican Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Pelican Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Norman : The Bight, Benures, The Caves et The Indians / Pelican — Amarrage, fond et prix : The Bight : bouées de nuit commerciales. Benures : ancre sur sable seulement là où elle est admise. Caves/Indians : bouées de jour, pas de règle transposable depuis The Bight. The Bight : entrée large et profonde, fonds 5 à 15 m ; excellent abri par presque tous les temps. Bouées payantes des BVI ou d’opérateurs privés.",
+   "Norman : The Bight, Benures, The Caves et The Indians / Pelican — Services et visite : Repas possibles à The Bight selon ouverture ; aucun plein/chantier aux sites de snorkeling. Restaurants de plage et bar flottant *Willy T* ; grottes de *The Caves* et *The Indians* pour le snorkeling."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Pelican Island",
+  "description": [
+   "Pelican Island est une petite île inhabitée à l'extrême sud-ouest des Îles Vierges britanniques, juste au nord de Norman Island. Son versant sud-ouest est bordé de falaises rocheuses qui tombent directement dans la mer. Il n'y a ni village ni service : on y vient surtout pour le snorkeling et la plongée. Ses abords sont protégés par le National Parks Trust, dans un paysage sec et sauvage typique du petit groupe des « Little Sisters ».",
+   "Pour un voilier, Pelican Island n'est pas une escale publiée : c'est un point d'intérêt. Les sites voisins, The Indians et les grottes de The Caves, ont des bouées de jour, réservées à la journée, et les règles de The Bight ne s'y appliquent pas. Pour passer la nuit à l'abri, le mouillage de référence reste The Bight, à Norman Island, aux fonds annoncés de 5 à 15 m. Là-bas, les bouées de nuit sont commerciales et les repas dépendent de l'ouverture des restaurants, dont le bar flottant Willy T. Aucun plein ni chantier aux sites de snorkeling."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Pelican Island n'a pas de port d'entrée. Pour les BVI, les formalités d'entrée se font à Road Town, sur Tortola, avant de gagner les mouillages du sud."
+   ],
+   [
+    "Mouillages et bouées",
+    "Autour de l'île, les bouées des sites de snorkeling sont de jour seulement. The Bight, à Norman Island, propose des bouées de nuit payantes, gérées par des opérateurs privés, et un abri par presque tous les temps."
+   ],
+   [
+    "Services à terre",
+    "Aucun plein ni chantier aux sites de snorkeling. À The Bight, les restaurants de plage et le bar flottant Willy T servent des repas selon leurs horaires d'ouverture."
+   ]
+  ],
+  "histoire": [
+   [
+    "Aujourd'hui",
+    "Île inhabitée, elle fait partie du groupe des « Little Sisters » avec Norman Island et plusieurs autres îles du sud des BVI."
+   ],
+   [
+    "Anciennes cartes",
+    "Certaines cartes anciennes la désignent sous le nom de Witch Island."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pelican_Island_(British_Virgin_Islands)",
+   "https://en.wikipedia.org/wiki/Norman_Island"
+  ],
+  "remarque": "Pelican Island n'a pas d'escale publiée dans le dossier : seules les bouées de jour des sites voisins et le mouillage de The Bight sont décrits. Les sources divergent sur la position exacte des rochers de The Indians et sur leur profondeur ; les règles de bouées du National Parks Trust peuvent changer, à vérifier sur place. Les tarifs des bouées ne sont pas connus ici.",
+  "_tours": 8,
+  "_cout_usd": 0.060168280000000005
+ }
+}

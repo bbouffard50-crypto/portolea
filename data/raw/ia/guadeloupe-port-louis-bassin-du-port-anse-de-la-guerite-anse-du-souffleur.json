@@ -1,6 +1,6 @@
 {
- "empreinte": "e77020093d05926a1295300ca23ab9c68aedd1f9",
- "date": "2026-11-24",
+ "empreinte": "a31303f77721d37ed618ffab82a58b90e8865777",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -22,7 +22,13 @@
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
    "svc_distributeur": "Sur place (Distributeur)",
-   "svc_laverie": "Sur place (Laverie)"
+   "svc_laverie": "Sur place (Laverie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Mouillage autorisé à l'anse de la Guérite  ;  accès en annexe. (Détail du statut (texte court))",
+   "approche": "Dangers balisés, attention (Approche)",
+   "calme": "Calme (Calme)",
+   "relu": "oui"
   },
   "guide": [
    "Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur",
@@ -50,7 +56,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -63,15 +69,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -127,23 +124,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -238,18 +218,6 @@
     }
    },
    {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
     "champ": "surete",
     "libelle": "Sûreté",
     "genre": "choix",
@@ -258,18 +226,6 @@
      "vigilance": "Vigilance habituelle",
      "vols": "Vols d’annexe signalés",
      "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
     }
    },
    {
@@ -370,64 +326,144 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Bouées blanches numérotées signalées près de Port-Louis ; gestionnaire et réservation à vérifier",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-de-la-guerite/13128",
-    "justification": "Fiche Navily : mouillage autorisé à l'anse de la Guérite, fond de sable et de roche, accès possible en annexe."
+    "url": "https://www.dm.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/annexe_iii_coordonnees_et_caracteristiques_des_mouillages-2.pdf",
+    "justification": "Extrait de l'annexe DEAL (lu via recherche, page non ouverte) : bouées numérotées à Port-Louis, à environ 1 km du Guérite. Gabarit non donné."
    },
    {
-    "champ": "statut_detail",
-    "valeur": "Mouillage autorisé à l'anse de la Guérite (fiche Navily) ; accès en annexe.",
+    "champ": "tirant_max",
+    "valeur": "1.5",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-de-la-guerite/13128",
-    "justification": "Fiche Navily : le mouillage forain est autorisé à la Guérite et l'anse est accessible en annexe depuis le bourg."
+    "url": "https://noonsite.com/?p=53921",
+    "justification": "Fiche Noonsite : tirant d'eau maximal de 1,5 m, entrée balisée à tenir près de la bouée rouge (hauts-fonds à tribord)."
    },
    {
-    "champ": "approche",
-    "valeur": "balise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=53921",
-    "justification": "Noonsite (commentaire de plaisancier ancien) : à l'entrée du port, laisser la bouée rouge du bon côté, l'autre côté est peu profond."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blog.navily.com/en/blog/the-best-anchorages-of-guadeloupe/",
-    "justification": "Blog Navily : mouillage décrit comme calme, face à la marina de Port-Louis, à proximité des restaurants et commerces du bourg."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "saison",
+    "valeur": "Saison cyclonique de juin à novembre",
+    "confiance": "haute",
     "source": "connaissance",
     "url": "",
-    "justification": "Marées de faible amplitude aux Antilles ; courants généralement négligeables au mouillage de Port-Louis."
+    "justification": "Saison cyclonique standard des Antilles françaises, de juin à novembre."
    },
    {
     "champ": "abri_de",
-    "valeur": "E;NE",
+    "valeur": "NE; E; SE",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Côte ouest de la Grande-Terre, abritée des alizés d'est à nord-est (déduction géographique, non vérifiée sur une page)."
+    "justification": "Côte nord-ouest de Grande-Terre, sous le vent des alizés d'est ; déduction, les secteurs ne sont pas confirmés par une source."
    },
    {
-    "champ": "trajet_annexe",
-    "valeur": "court",
+    "champ": "abri_cyclonique",
+    "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Anse proche du bourg, accessible en annexe ; distance exacte non vérifiée."
+    "justification": "Port de pêche et marina sans trou à cyclone connu ; à quitter en cas d'alerte, à confirmer localement."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage en zone touristique de Grande-Terre ; vigilance habituelle pour l'annexe, aucun incident grave connu."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petit port et anse distincte ; quelques bateaux attendus, sans source sur la fréquentation."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/anse-de-la-guerite/13128",
+    "justification": "Fiche Navily (résultat de recherche) : eaux bleues à turquoise le long d'une côte rocheuse ; clarté non mesurée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "Ponctuelles, selon le vent ou la saison",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et moustiques possibles en Guadeloupe, plutôt selon le vent et la saison ; pas de signalement précis ici."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "Intéressants",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte rocheuse fréquentée pour la plongée, indiquée dans les activités ; intérêt probable sans donnée précise."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "Agréable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/fr/mouillage/anse-de-la-guerite/13128",
+    "justification": "Fiche Navily (résultat de recherche) : vue sur la marina de Port-Louis depuis le mouillage ; cadre de bourg ordinaire."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse abritée et fiche du guide qui indique « Calme » ; roulis faible attendu, sans mesure."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "Sur place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bourg de Port-Louis avec commerces de proximité ; marché probablement sur place, non vérifié."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "Sur place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bourg de Port-Louis, pharmacie déjà signalée sur place ; médecin probablement dans le bourg, non vérifié."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'hôpital à Port-Louis ; les urgences sont à Pointe-à-Pitre ou Abymes, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les liaisons maritimes passagers de Guadeloupe partent de Pointe-à-Pitre, Saint-François ou Trois-Rivières, pas de Port-Louis."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Pôle Caraïbes est à Baie-Mahault, à plus de 20 km de Port-Louis."
    }
   ],
-  "remarque": "Quatre pages (Navily Guérite, annexe III des mouillages de la DM, Noonsite, blog Navily) ont renvoyé HTTP 403 à la lecture ; les propositions s'appuient donc sur les extraits des résultats de recherche, pas sur le texte intégral. Non renseignés faute de source fiable ou par conflit : bouees, profondeur, capacite, tirant_max, longueur_max, saison, abri_cyclonique, prix_*, clearance, surete, affluence, eau, services manquants. Profondeur : la DM donne 16 m pour des bouées mais un document semble viser Les Saintes, une autre fiche 11 m, et des commentaires 2,5 m à marée basse ; à vérifier sur carte SHOM. Réglementation : arrêté 329-2023 sur les herbiers et arrêté municipal 2021 non confirmés pour Port-Louis, non saisis.",
-  "_tours": 9,
-  "_cout_usd": 0.04272566
+  "remarque": "Pages web bloquées (HTTP 403) pour Navily, Noonsite (place et clearance), CruisersWiki et le PDF DEAL : les valeurs s'appuient sur les extraits des résultats de recherche, non sur une lecture complète. Les champs sans source fiable sont laissés vides : profondeur (l'annexe DEAL donne 16 m à une bouée située à environ 1 km, pas le mouillage du Guérite), capacité, longueur max, houle, clearance, prix, sûreté détaillée. Le champ bouees est une valeur faible, à revérifier auprès de la capitainerie ou de la DEAL.",
+  "_tours": 12,
+  "_cout_usd": 0.05667546000000001
  }
 }

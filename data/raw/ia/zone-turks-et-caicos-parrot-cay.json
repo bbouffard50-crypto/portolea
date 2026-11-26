@@ -1,0 +1,61 @@
+{
+ "empreinte": "a9d3a97a44b974709abdef06ca135dec75958f90",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Parrot Cay",
+  "niveau": "île",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Caïcos",
+  "escales": [
+   "Parrot Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "North Caicos / Bellefield Landing, Parrot Cay / Pine Cay / Little Water Cay — Mouillage et prix : Le tourisme cite Bellefield Landing et Parrot Cay Channel comme les secteurs de mouillage les plus intéressants pour North/Middle Caicos. Chenaux, réserve et installations privées : mouiller sur sable seulement, pas de tarif ou de bouée visiteur vérifiés aux petits cays.",
+   "North Caicos / Bellefield Landing, Parrot Cay / Pine Cay / Little Water Cay — Services, accès et visite : Plages et île aux iguanes avec opérateur ; pas de réapprovisionnement garanti aux cayes. À North Caicos, transport/voiture en amont via le village."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Parrot Cay",
+  "description": [
+   "Parrot Cay est une petite île privée des Turks-et-Caïcos, entre Providenciales et North Caicos. Avec environ 405 hectares, c'est la plus grande des petites îles de ce secteur. Sa côte nord est presque partout bordée d'une plage de sable blanc, tandis que le sud est couvert de mangroves et de zones humides. Peu construite, l'île compte surtout des villas privées et un seul complexe hôtelier. Elle convient à qui cherche le calme, mais les moustiques sont nombreux au coucher du soleil.",
+   "Pour un voilier, Parrot Cay se visite surtout au mouillage, sur sable, dans la baie face à l'île ou dans les secteurs proches de North Caicos. Il n'y a ni marina ni port d'entrée sur l'île : les yachts passent d'abord par une marina de Providenciales, la plus proche étant Blue Haven. Le chenal qui sépare l'île de North Caicos s'ensable, donc les tirants sont à vérifier avant d'y passer. À terre, le resort propose restaurants, beach club et vélos, mais pas de location de voiture."
+  ],
+  "arriver": [
+   [
+    "Formalités et entrée",
+    "Parrot Cay n'a ni port d'entrée ni marina en eau profonde. Les yachts doivent d'abord s'arrêter dans une marina de Providenciales, Blue Haven étant la plus proche."
+   ],
+   [
+    "Mouillage",
+    "Mouillage sur sable dans la baie face à l'île. Aucun tarif ni bouée visiteur n'est vérifié. Le chenal avec North Caicos est ensablé : tirant d'eau à contrôler avant de s'y engager."
+   ],
+   [
+    "Bellefield Landing",
+    "Port de la côte ouest de North Caicos, relié à Middle Caicos par une chaussée. Tous les ferries depuis Providenciales y accostent. Centre d'accueil avec toilettes, petites boutiques, restaurant et parking gratuit. Mouillage non documenté ici."
+   ]
+  ],
+  "histoire": [
+   [
+    "XVIIe–XVIIIe siècles",
+    "L'île est connue sous le nom de Pirate Cay, nom ensuite adouci en Parrot Cay."
+   ],
+   [
+    "2007",
+    "Un chenal de 2 miles est dragué de la passe entre Dellis Cay et Parrot Cay jusqu'à Bellefield Landing, pour les navires plus grands."
+   ],
+   [
+    "Aujourd'hui",
+    "L'île est privée et peu développée ; son unique complexe hôtelier appartient au groupe singapourien COMO Hotels and Resorts."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.visittci.com/parrot-cay",
+   "https://www.visittci.com/bellefield-landing"
+  ],
+  "remarque": "Le dossier cite le chenal Parrot Cay comme secteur de mouillage ; les pages lues signalent son ensablement, à vérifier sur place. Ni profondeurs ni tarifs ne sont confirmés : tout reste annoncé, sans garantie, et ce texte ne remplace pas un guide de navigation.",
+  "_tours": 8,
+  "_cout_usd": 0.04516614
+ }
+}

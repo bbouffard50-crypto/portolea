@@ -1,6 +1,6 @@
 {
- "empreinte": "64cb71f34375aefc10cc002f5220ada8bda61807",
- "date": "2026-11-24",
+ "empreinte": "09be9604df4154226ca50d7c42ff7b6b8a0c7958",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -22,7 +22,26 @@
    "approche": "Délicate, de jour seulement (Approche)",
    "svc_taxi": "Sur place (Taxi ou bus)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "NE ; E (Secteurs abrités du vent)",
+   "saison": "Cyclones juin–novembre  ;  houle forte signalée à Noël (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Port Elizabeth (Admiralty Bay), Bequia (Port d’entrée le plus proche)",
+   "activites": "nature (Activités)",
+   "calme_note": "Eau décrite comme calme et claire  ;  baie endormie, peu de bateaux signalés (Calme : précision)",
+   "calme": "Calme (Calme)",
+   "eau": "Claire (Qualité de l’eau)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "relu": "oui"
   },
   "guide": [
    "Friendship Bay, sud",
@@ -59,30 +78,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "vent_irregulier",
     "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
     "genre": "choix",
@@ -90,12 +85,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -121,21 +110,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -187,29 +161,8 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -231,18 +184,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
     "champ": "affluence",
     "libelle": "Affluence",
     "genre": "choix",
@@ -252,28 +193,6 @@
      "frequente": "Fréquenté",
      "plein": "Souvent plein",
      "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
     }
    }
   ],
@@ -289,10 +208,7 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -300,15 +216,10 @@
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
@@ -322,200 +233,83 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "moyenne",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Baie ouverte où mouillent quelques bateaux ; aucun décompte de places ou de bouées trouvé."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage de quelques dizaines de cm en mer des Caraïbes ; aucun courant de marée signalé dans la baie."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "NE;E",
+    "champ": "affluence",
+    "valeur": "quelques",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
-    "justification": "Abri du NE à l'E selon le guide ; un récit signale du roulis par vent et houle de nord."
+    "justification": "Décrite comme pittoresque mais plutôt calme et peu animée ; cohérent avec « peu de bateaux » déjà signalé."
    },
    {
-    "champ": "saison",
-    "valeur": "Cyclones juin–novembre ; houle forte signalée à Noël",
+    "champ": "affluence_periode",
+    "valeur": "Régates de Pâques, dans la baie",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.issuu.com/millerpublishing/docs/svgebook2017.compressed/79",
-    "justification": "Un rapport de 2017 signale une forte houle à Noël ; saison cyclonique juin–novembre dans la région."
+    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
+    "justification": "La baie accueille les régates de Pâques, seul pic d'affluence signalé dans les pages lues."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtcharterfleet.com/bestof/10-of-the-best-anchorages-in-the-caribbean-34/friendship-bay-bequia-271.htm",
+    "justification": "Plage de sable blanc en arc, avec débarquement en annexe sur la plage, d'après la description du lieu."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
+    "justification": "Arnaques de « boat boys » liées aux bouées signalées dans la région ; aucun incident grave relevé."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Arnaques « boat boys » aux bouées : photographier la personne qui encaisse",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
+    "justification": "Conseil d'un plaisancier : photographier la personne qui perçoit le paiement d'une bouée, pour éviter les arnaques."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun trou à cyclone reconnu trouvé pour la baie ; à quitter en cas d'alerte par défaut."
+    "justification": "Aucun trou à cyclone signalé à Friendship Bay ; l'abri cité en recherche est une crique de Port Elizabeth."
    },
    {
     "champ": "statut",
     "valeur": "autorise",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucune restriction trouvée pour le mouillage ; les bouées jaunes signalées sont réservées à la plongée."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Aucun arrêté trouvé pour la baie ; vérifier auprès des autorités portuaires de Bequia",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Recherche d'arrêté sans résultat pour Friendship Bay ; les bouées jaunes sont pour la plongée, non la nuit."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Les formalités d'entrée et de sortie se font à Port Elizabeth, pas dans la baie."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Port Elizabeth (Admiralty Bay), Bequia",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/clearance",
-    "justification": "Port d'entrée de Bequia à Admiralty Bay, relié à Friendship Bay par taxi selon le guide."
+    "justification": "Aucune restriction ni obligation de bouée relevée dans les pages lues ; mouillage courant à l'ancre."
    },
    {
     "champ": "trajet_annexe",
-    "valeur": "moyen",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Débarquement en annexe sur la plage ; distance du mouillage au sable non mesurée, à confirmer."
+    "justification": "Plage au fond de la baie, annexe courte depuis un mouillage central ; à confirmer sur place."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie assez vaste pouvant accueillir une dizaine de bateaux, même si peu sont signalés."
    },
    {
     "champ": "prix_montant",
     "valeur": "0",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Mouillage libre à ma connaissance ; aucun tarif de mouillage trouvé pour la baie."
-   },
-   {
-    "champ": "activites",
-    "valeur": "observation",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://yachtcharterfleet.com/bestof/10-of-the-best-anchorages-in-the-caribbean-34/friendship-bay-bequia-271.htm",
-    "justification": "Plage de nidification de tortues marines ; elles viennent à terre vers le crépuscule selon un guide."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Eau décrite comme calme et claire ; baie endormie, peu de bateaux signalés",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://yachtcharterfleet.com/bestof/10-of-the-best-anchorages-in-the-caribbean-34/friendship-bay-bequia-271.htm",
-    "justification": "Un guide décrit une eau calme et claire et une baie endormie, sans animation signalée."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Régates de Pâques organisées dans la baie",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
-    "justification": "Un récit signale des régates de Pâques dans la baie ; pas de chiffres de fréquentation trouvés."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://yachtcharterfleet.com/bestof/10-of-the-best-anchorages-in-the-caribbean-34/friendship-bay-bequia-271.htm",
-    "justification": "Décrite comme une baie endormie, calme et claire ; peu d'animation signalée à terre comme sur l'eau."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://yachtcharterfleet.com/bestof/10-of-the-best-anchorages-in-the-caribbean-34/friendship-bay-bequia-271.htm",
-    "justification": "Baie décrite comme un refuge peu fréquenté ; aucun décompte de bateaux trouvé."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://yachtcharterfleet.com/bestof/10-of-the-best-anchorages-in-the-caribbean-34/friendship-bay-bequia-271.htm",
-    "justification": "Eau décrite comme claire par un guide de mouillage ; aucune analyse de qualité trouvée."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://billdietrich.me/PlacesSTVGrenadines.html",
-    "justification": "Roulis signalé avec vent et houle de nord ; pas de nuisance fréquente (odeurs, moustiques) relevée."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun quai ni plein d'eau établi dans la baie selon le guide du mouillage."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun ravitaillement technique dans la baie selon le guide du mouillage."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun ravitaillement technique dans la baie selon le guide du mouillage."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de service mécanique dans la baie ; les chantiers sont à Port Elizabeth."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de cale ni de chantier de halage dans la baie selon le guide."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas d'aire de carénage dans la baie ; les chantiers sont à Port Elizabeth."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de travel-lift ni de levage établi dans la baie selon le guide."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Pas de grue ni de levage établi dans la baie selon le guide du mouillage."
+    "justification": "Mouillage à l'ancre sans redevance connue ; aucune tarification relevée dans les pages lues."
    }
   ],
-  "remarque": "Recherches peu productives : les pages trouvées sont des guides de voyage et des récits anciens (rapport de 2017), et aucune ne cite de bouées, de tirant d'eau, de longueur maximale, d'arrêté ni de sûreté pour Friendship Bay. Les champs bouees, tirant_max, longueur_max, surete, surete_note, statut (confirmé), abri_cyclonique (confirmé) et les services de supermarché, boulangerie, pharmacie, distributeur restent absents faute de source. Source aussi discordante : un guide signale que la baie est « sheltered » et un autre qu'elle est rolly. Les champs « connaissance » sont à vérifier avant publication. Les pages lues n'ont pas été consultées en entier et plusieurs résultats de recherche sont des extraits.",
+  "remarque": "Recherches : 2 recherches web et 3 pages tentées, 2 lues (billdietrich, yachtcharterfleet) ; navily renvoie HTTP 403. Un guide évoque de petites bouées côté est de la baie, sans nombre ni gestionnaire : champ « bouees » laissé vide. Le passage « rolly » de billdietrich concerne Canouan dans une partie de la page, donc houle/roulis non retenus comme champs. Tirant, longueur, vent irrégulier, services et devise non renseignés faute de source. Le champ « statut » et « capacite » reposent surtout sur des déductions : à vérifier.",
   "_tours": 7,
-  "_cout_usd": 0.04655234
+  "_cout_usd": 0.030534360000000003
  }
 }

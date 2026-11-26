@@ -1,6 +1,6 @@
 {
- "empreinte": "a3ee7d28ab95f5f575d1972288b1d016f6139519",
- "date": "2026-11-24",
+ "empreinte": "9348032076e5523df942341411b07f1897a5abdf",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,11 @@
    "svc_cale": "Sur place (Cale de halage)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
-   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "prix_devise": "€ (Devise)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort",
@@ -121,15 +125,6 @@
     }
    },
    {
-    "champ": "vent_irregulier",
-    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
     "champ": "saison",
     "libelle": "Saison défavorable",
     "genre": "texte",
@@ -201,22 +196,6 @@
     "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
    },
    {
     "champ": "prix_detail",
@@ -346,18 +325,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -404,99 +371,32 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Petit abri sans poste voilier confirmé : le mouillage se fait à l'ancre. Aucune bouée signalée dans mes recherches."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
+    "justification": "Le guide décrit un « petit abri local » ; capacité déduite de sa taille, sans chiffre confirmé.",
     "source": "connaissance",
-    "justification": "Le guide décrit un petit abri local, ce qui correspond à 1 à 3 bateaux."
+    "url": ""
    },
    {
-    "champ": "fond",
-    "valeur": "roche",
+    "champ": "affluence",
+    "valeur": "quelques",
     "confiance": "faible",
-    "source": "web",
-    "justification": "Roches volcaniques au pied du phare, à proximité de la pointe ; nature exacte du fond à Anse Dupuy non vérifiée."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "faible",
+    "justification": "Petit abri peu équipé, sans poste voilier confirmé : affluence probablement faible, pas de mesure trouvée.",
     "source": "connaissance",
-    "justification": "Marnage très faible aux Antilles ; courant de marée négligeable dans un petit abri de ce type."
+    "url": ""
    },
    {
-    "champ": "vent_irregulier",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "justification": "Site du phare décrit comme plutôt venté et exposé au vent fort, sur la pointe sud de Basse-Terre."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
+    "champ": "amarrage",
+    "valeur": "ancre",
     "confiance": "faible",
+    "justification": "Aucune bouée ni quai signalés pour ce lieu ; le mouillage se fait vraisemblablement à l'ancre.",
     "source": "connaissance",
-    "justification": "Aucun trou à cyclone connu ; il faut prévoir de quitter le mouillage en cas d'alerte."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Pas de service de formalités douanières connu sur place."
-   },
-   {
-    "champ": "approche",
-    "valeur": "delicate",
-    "confiance": "faible",
-    "source": "web",
-    "justification": "Récif entre le phare et la plage, zone très agitée à gauche du phare : approche délicate, de jour seulement."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "faible",
-    "source": "web",
-    "justification": "Spot de snorkeling protégé des vagues près du phare, sur le récif ; qualité des fonds non détaillée."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "justification": "Phare de Vieux-Fort présenté comme le panorama gratuit le plus spectaculaire du sud de la Guadeloupe."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Mouillage libre hors zones réglementées en Guadeloupe ; aucun tarif connu pour ce site."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Guadeloupe française : monnaie de référence l'euro."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Alizés soutenus de décembre à mai ; saison cyclonique de juin à novembre",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Régime général des Petites Antilles, à vérifier pour la pointe sud de Basse-Terre."
+    "url": ""
    }
   ],
-  "remarque": "Anse Dupuy n'a pas de fiche mouillage dans les sources trouvées (Navily, Noonsite, sea-seek : rien de spécifique). Les pages du phare et du snorkeling décrivent le secteur du Vieux-Fort, pas forcément l'anse elle-même. Le guide, les tarifs et les fonds restent non confirmés. Champs laissés vides faute de source : tirant, longueur, abri_de, houle_de, statut, bouées, services. Rappel : dans la bande des 300 m, le mouillage et la plongée dépendent d'un plan de balisage préfectoral (Direction de la Mer). Pages web non lues : navily (403), beachsearcher (404), sea-seek (trop volumineux).",
-  "_tours": 10,
-  "_cout_usd": 0.056132150000000006
+  "remarque": "Recherches faites : 4 recherches web (français et anglais, Navily, DEAL, carte) et 3 pages tentées. Aucune page ne mentionne Anse Dupuy comme mouillage : la carte du Vieux-Fort n'a pas pu être lue (404), et les annexes DEAL et l'article Figaro renvoient 403. Les trois propositions reposent donc sur le guide et sur une déduction, d'où la confiance faible. Aucun statut réglementaire, bouée, tirant, sûreté, fond ni service n'a pu être vérifié : ces champs restent vides. Pour les compléter, il faudrait la carte marine SHOM ou la liste des bouées de la DEAL.",
+  "_tours": 8,
+  "_cout_usd": 0.03976802
  }
 }

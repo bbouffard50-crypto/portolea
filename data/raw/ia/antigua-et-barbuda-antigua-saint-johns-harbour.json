@@ -1,0 +1,496 @@
+{
+ "empreinte": "7284122a4681b0d43882ea4a5afc3e4a0eb3b80d",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Saint John’s Harbour",
+  "zone": "Antigua-et-Barbuda · Antigua",
+  "position_wgs84": "17.1257, -61.8634",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable (Nature du fond)",
+   "plage": "Petite plage (Plage)",
+   "activites": "culture et patrimoine (Activités)"
+  },
+  "guide": [
+   "Antigua : St John’s / Heritage Quay, Dickenson Bay et Runaway Bay",
+   "Amarrage, fond et prix : St John’s : port actif, pas de quai croisière sans instruction. Dickenson/Runaway : ancre sous le vent si sable libre et réglementation compatible ; houle de nord à ouest pénalisante.",
+   "Approvisionnement, chantier, déplacements et visite : Acheter et louer une voiture à St John’s, plages et musée ; plein/levage à orienter vers un chantier ou marina dédiée."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "profondeur",
+    "valeur": "3–4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/view/docking",
+    "justification": "Noonsite : mouiller sur le plateau de 12 ft (≈3,7 m), pas dans le cercle d'évitage dragué des paquebots."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "2.7",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/view/docking",
+    "justification": "Noonsite : mouillage décrit pour des bateaux tirant moins de 9 ft (≈2,7 m). Date de la page inconnue."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Petites Antilles ; les courants de marée au mouillage sont en pratique négligeables."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte ouest de l'île, alizés d'est abrités ; le guide signale une houle de N à O pénalisante, d'où l'incertitude."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/view/docking",
+    "justification": "Port commercial actif, cercle d'évitage des paquebots réservé ; une autre page dit la baie fermée aux yachts depuis 2021."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Éviter le cercle d'évitage des paquebots ; fermeture aux yachts (2021) à vérifier",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/view/docking",
+    "justification": "Deux sources se contredisent sur l'accès des plaisanciers ; à confirmer auprès de l'Antigua Port Authority."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "St John's est un port d'entrée officiel, avec douane et immigration sur place."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "St John's, port d'entrée sur place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le port de St John's sert de port d'entrée pour les formalités de sortie et d'entrée."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage dans l'anse intérieure, près du front de mer ; trajet en annexe vers les quais, probablement court."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/view/docking",
+    "justification": "Noonsite indique qu'aucun droit n'est perçu pour le mouillage. Date de la page inconnue."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Monnaie locale, dollar des Caraïbes orientales ; sans objet si le mouillage est gratuit."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage gratuit selon Noonsite ; droits de port et formalités à part",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/antigua-barbuda/antigua/st-johns-antigua/view/docking",
+    "justification": "Gratuité du mouillage signalée par Noonsite ; les formalités d'entrée et de sortie restent payantes."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtbooker.com/marina-profiles/antigua-und-barbuda-marina-st-johns",
+    "justification": "Chenal balisé de bouées rouges et vertes, bouée de chenal (fairway) à l'entrée de la baie de St John's."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port urbain fréquenté ; aucun incident grave trouvé dans les sources, vigilance habituelle sur l'annexe."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Activité portuaire, paquebots et water taxis de jour ; le mouillage est plus calme la nuit."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Trafic de paquebots, water taxis et manutention ; odeurs ou déchets possibles selon le vent."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "rien",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de sable et de vase d'un port commercial dragué ; intérêt faible pour la plongée."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "urbain",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage dans le port de St John's, au pied de la ville, des quais et des installations portuaires."
+   }
+  ],
+  "remarque": "Sources : Noonsite (St John's, docking) et Antigua News (règles water taxis, 28/12/2025) ; les pages Noonsite renvoient 403 à la lecture directe, donc les chiffres viennent de l'extrait de recherche, à recouper. Aucun document ne donne de bouée de mouillage plaisancier : le champ « bouees » est laissé vide (les 5 bouées citées sur Scribd relèvent d'un terminal pétrolier). Les champs svc_* (services_manquants) ne sont pas renseignés car ils sont hors de la liste « manquants » ; longueur_max, capacite, affluence, eau, vent_irregulier et debarque_mouille n'ont pas de source fiable. Le statut d'accès des plaisanciers est contradictoire (fermeture 2021 signalée) : à vérifier auprès de l'Antigua Port Authority avant publication.",
+  "_tours": 9,
+  "_cout_usd": 0.047749
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "89fdb256c3a36ff71413d2ab797c3235a2cd265d",
- "date": "2026-11-24",
+ "empreinte": "4481a3f0d6303f0593a15d1e6d14eb4ed07ba852",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,7 +12,7 @@
   "connu": {
    "amarrage": "Bouée (Type de mouillage)",
    "fond": "sable (Nature du fond)",
-   "statut_detail": "ancre strictement interdite (Détail du statut (texte court))",
+   "statut_detail": "Ancre strictement interdite (Détail du statut (texte court))",
    "statut": "Bouées obligatoires (Statut réglementaire)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
@@ -24,7 +24,23 @@
    "activites": "culture et patrimoine (Activités)",
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "bouees": "20 à 25 bouées  ;  réservation moorings@mustique.vc ou VHF 16/68 (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "profondeur": "5–6 (Profondeur (m, ex. 3–8))",
+   "tirant_max": "4 (Tirant d’eau maximal (m))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "NE ; E (Secteurs abrités du vent)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Immigration et douane près de l'aéroport, environ 10 min à pied (Port d’entrée le plus proche)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "affluence_periode": "Haute saison : réserver les bouées à l'avance (Période chargée)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "eau": "Claire (Qualité de l’eau)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "relu": "oui"
   },
   "guide": [
    "Mustique : Britannia Bay / Lovell",
@@ -33,62 +49,10 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
-    "champ": "profondeur",
-    "libelle": "Profondeur (m, ex. 3–8)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "tirant_max",
-    "libelle": "Tirant d’eau maximal (m)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
     "champ": "longueur_max",
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
    },
    {
     "champ": "houle_de",
@@ -131,21 +95,6 @@
     }
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -153,15 +102,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -203,24 +143,6 @@
     "libelle": "Calme : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
    },
    {
     "champ": "approche",
@@ -267,18 +189,6 @@
      "frequente": "Fréquenté",
      "plein": "Souvent plein",
      "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
     }
    },
    {
@@ -337,15 +247,12 @@
    },
    "champs": {
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
@@ -366,232 +273,123 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "20 à 25 bouées ; réservation moorings@mustique.vc ou VHF 16/68",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blueoceanclub.com/charter/destinations/mustique-yacht-charter",
-    "justification": "Blue Ocean Club : 25 bouées, réservation conseillée à l'avance ; un extrait de recherche donne 20. Contact moorings@mustique.vc."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blueoceanclub.com/charter/destinations/mustique-yacht-charter",
-    "justification": "Champ de 20 à 25 bouées, bien au-delà d'une dizaine de bateaux."
-   },
-   {
-    "champ": "profondeur",
-    "valeur": "5–6",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://anchorages.co/go/saint-vincent-and-the-grenadines/britania-bay/",
-    "justification": "Avis de plaisancier d'août 2024 : 5 à 6 m d'eau claire et calme. Pas de sonde officielle trouvée."
-   },
-   {
-    "champ": "tirant_max",
-    "valeur": "4",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blueoceanclub.com/charter/destinations/mustique-yacht-charter",
-    "justification": "Fiche du port : tirant d'eau maximal indicatif de 4 m pour Britannia Bay."
-   },
-   {
     "champ": "longueur_max",
-    "valeur": "50",
-    "confiance": "faible",
+    "valeur": "21",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://blueoceanclub.com/charter/destinations/mustique-yacht-charter",
-    "justification": "Fiche Blue Ocean Club : longueur hors tout indicative 50 m. Une recherche indique 70 m pour le champ de bouées : à vérifier."
+    "url": "https://www.superyachtservicesguide.com/20/14955/slick-berris",
+    "justification": "Un guide services superyacht cite des bouées pour navires jusqu'à environ 70 ft (≈21 m). Navily indique 70, sans unité claire."
    },
    {
-    "champ": "maree",
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, risque de tempête tropicale",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique de l'Atlantique nord, du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Marée très faible en Petites Antilles ; courant négligeable au mouillage, sans source précise trouvée."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E ; NE",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://anchorages.co/go/saint-vincent-and-the-grenadines/britania-bay/",
-    "justification": "Avis de 2024 : abri surtout à l'est et au nord-est. Aucune donnée de houle sur cette page."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie les formalités à l'aéroport ; la bouée ne tient pas lieu d'entrée, donc pas de clearance au mouillage."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Immigration et douane près de l'aéroport, environ 10 min à pied",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Repris du guide de la fiche : port d'entrée au voisinage de l'aéroport de Mustique, à pied depuis la baie."
+    "justification": "Baie ouverte à la houle, avec bouées du gestionnaire ; pas de trou à cyclone reconnu. À confirmer."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Bouées proches du quai et du bureau de Britannia Bay ; distance non mesurée, donc à confirmer."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://anchorages.co/go/saint-vincent-and-the-grenadines/britania-bay/",
-    "justification": "Débarquement au petit ponton près du village, non sur une plage ; pas de mouillage pieds dans l'eau signalé."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "300",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://basilsbar.com/wp-content/uploads/2018/06/Moorings-general-info-2018.pdf",
-    "justification": "Document 2018 relevé par extrait de recherche : tarif journalier de 300 EC$. Tarif ancien, à confirmer."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "XCD",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://basilsbar.com/wp-content/uploads/2018/06/Moorings-general-info-2018.pdf",
-    "justification": "Tarif exprimé en dollars des Caraïbes orientales (EC$) dans le document 2018 relevé par extrait de recherche."
+    "justification": "Quai de débarquement désigné proche des bouées dans la baie ; distance non chiffrée par les sources."
    },
    {
     "champ": "prix_detail",
-    "valeur": "Tarif 2018 à confirmer ; jusqu'à 70 pieds : 200 EC$ pour 3 nuits",
+    "valeur": "EC$200 pour 3 nuits (guide 2017) ; tarif actuel à confirmer",
     "confiance": "faible",
     "source": "web",
-    "url": "https://basilsbar.com/wp-content/uploads/2018/06/Moorings-general-info-2018.pdf",
-    "justification": "Document 2018 : 200 EC$ (75 US$) jusqu'à 70 pieds pour trois nuits. Non lu directement, PDF illisible ici."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun incident signalé dans les sources lues ; vigilance habituelle par défaut faute d'information."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Bar, boutiques et quai du village proches de la baie : animation surtout le jour, selon le guide."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "plein",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://blueoceanclub.com/charter/destinations/mustique-yacht-charter",
-    "justification": "Réservation des bouées conseillée à l'avance pour un champ limité : bouées souvent prises en haute saison."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Haute saison : réserver les bouées à l'avance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blueoceanclub.com/charter/destinations/mustique-yacht-charter",
-    "justification": "Fiche Blue Ocean Club : réserver bien à l'avance, surtout en haute saison."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "certaines",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide signale une baie parfois roulante ; l'avis de 2024 ne parle que d'eau calme, sans détail sur la houle."
+    "url": "https://www.issuu.com/millerpublishing/docs/svgebook2017.compressed/114",
+    "justification": "Un guide de 2017 donne EC$200 pour trois nuits ; un article récent cite environ 220 XCD. Tarif daté, non vérifié."
    },
    {
     "champ": "approche",
     "valeur": "jour",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Approche guidée par un agent vers la bouée ; dangers non précisés, arrivée de jour conseillée par prudence."
+    "justification": "Un agent guide vers la bouée ; approche de jour conseillée, aucun balisage particulier signalé."
    },
    {
-    "champ": "eau",
-    "valeur": "claire",
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident grave connu dans les sources ; vigilance habituelle sur une baie touristique ouverte."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Basil's Bar, boutiques et marché sur le quai animent la journée ; la nuit reste plutôt calme."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "plein",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://anchorages.co/go/saint-vincent-and-the-grenadines/britania-bay/",
-    "justification": "Avis de 2024 : eau claire et calme au mouillage, sans analyse de qualité."
+    "url": "https://www.navily.com/mouillage/britannia-bay/12958",
+    "justification": "Une vingtaine de bouées réservables pour visiteurs ; réservation conseillée en haute saison, la baie se remplit."
    },
    {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le guide indique de l'eau au ponton d'accueil sur demande, en quantité limitée."
+    "justification": "Houle ou sillages parfois gênants selon le vent ; sargasses possibles en saison, sans nuisance durable signalée."
    },
    {
-    "champ": "svc_urgences",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'hôpital sur Mustique ; les urgences se trouvent à Saint-Vincent, par voie aérienne ou maritime."
+    "justification": "Plage de sable près de Basil's Bar ; à vérifier, les sources ne la décrivent pas."
    },
    {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
+    "champ": "paysage",
+    "valeur": "tres_beau",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le guide indique qu'il n'y a aucun dépannage sur place."
+    "justification": "Baie bordée de collines végétalisées et de villas, caractéristique de Mustique ; paysage typique des Grenadines."
    },
    {
     "champ": "svc_travel_lift",
     "valeur": "absent",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le guide ne confirme ni portique ni plein à flot ; absence probable."
+    "justification": "Pas de chantier naval ni de travel-lift connu à Mustique ; le guide signale aucun dépannage sur place."
    },
    {
     "champ": "svc_grue",
     "valeur": "absent",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le guide ne mentionne aucun portique confirmé ; absence probable."
+    "justification": "Aucune grue de chantier connue à Britannia Bay ; le guide signale aucun dépannage sur place."
    },
    {
     "champ": "svc_cale",
     "valeur": "absent",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Pas de plein à flot signalé dans le guide ; cale de halage peu probable."
+    "justification": "Aucune cale de halage connue à Mustique ; le guide signale aucun dépannage sur place."
    },
    {
     "champ": "svc_carenage",
     "valeur": "absent",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucune aire de carénage signalée dans le guide ; absence probable."
+    "justification": "Aucune aire de carénage connue à Mustique ; le guide signale aucun dépannage sur place."
    }
   ],
-  "remarque": "Sources : noonsite.com et navily.com renvoient 403 à la lecture directe, et le PDF Basil's Bar (tarifs 2018) est illisible ici : les chiffres de bouées, longueur et tarifs viennent d'extraits de recherche, d'où les confiances faibles. Pages réellement lues : anchorages.co et blueoceanclub.com. Conflits signalés : 20 ou 25 bouées, 50 m ou 70 m. Non proposés faute de source : houle_de, vent_irregulier, abri_cyclonique, surete_note, calme_note, nuisances, plage, fonds_marins, paysage, et la plupart des services (glace, poubelles, pharmacie, médecin, shipchandler, voilerie, électricité, gréement, douches, laverie, gaz, location, ferry, distributeur). Note : la fiche connue indique du gazole et de l'essence sur place, alors que le guide dit qu'il n'y a pas de station publique ; je n'ai rien touché à ces champs.",
-  "_tours": 11,
-  "_cout_usd": 0.07262637000000001
+  "remarque": "Les pages Noonsite et Navily ont renvoyé une erreur 403 et la page charter-compass une erreur 404 : les propositions reposent donc surtout sur les extraits des résultats de recherche, et sur le guide fourni. Non renseignés faute de source fiable : houle_de, vent_irregulier, prix_montant, prix_devise (le tarif par nuit n'est pas établi), surete_note, calme_note, fonds_marins, et les services absents de mes sources. Les données « 70 » de Navily et les tarifs divergent selon les sources : à confirmer auprès de Mustique Moorings (VHF 16/68).",
+  "_tours": 10,
+  "_cout_usd": 0.05098234
  }
 }

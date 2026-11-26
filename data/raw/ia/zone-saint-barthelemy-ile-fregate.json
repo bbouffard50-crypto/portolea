@@ -1,0 +1,57 @@
+{
+ "empreinte": "aeea2d269b8debeaad4800dc7dad7e9fe3dddfe4",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Île Frégate",
+  "niveau": "île",
+  "pays": "Saint-Barthélemy",
+  "dans": "Saint-Barthélemy",
+  "escales": [
+   "Île Frégate (point d’intérêt)"
+  ],
+  "guide": [
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Amarrage, fond et prix : À Fourchue, bouées/possibilités selon zonage et gabarit ; ancre non présumée. Les autres rochers de réserve n’offrent pas un poste par simple analogie.",
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Services et déplacements : Autonomie complète, randonnée à Fourchue si accès autorisé et débarquement sûr."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Île Frégate",
+  "description": [
+   "L'île Frégate est un petit îlot inhabité, situé au nord de Saint-Barthélemy, dans les Petites Antilles. D'une superficie d'environ 0,29 km², elle se compose de deux îlots dont le plus élevé est couvert d'herbes et d'arbustes. Elle se trouve dans la réserve naturelle nationale de Saint-Barthélemy, créée en 1996 pour protéger les coraux, les herbiers et la vie marine. La côte au vent est réputée pour sa vie marine, visible au masque et au tuba. Des iguanes y ont été observés.",
+   "Frégate n'est pas une escale publiée par Portolea, mais un point d'intérêt. Aucun poste de mouillage n'est publié pour l'île. Le chenal entre Frégate et Toc Vers est déconseillé à la navigation. Située dans la réserve, l'île est soumise à une réglementation du mouillage : avant de jeter l'ancre, renseignez-vous auprès de l'association gestionnaire, car les bouées et les zones d'ancrage ne sont pas décrites ici. Rien n'est aménagé à terre ; prévoyez une autonomie complète à bord."
+  ],
+  "arriver": [
+   [
+    "Approche",
+    "Au nord de Saint-Barthélemy, à environ 1,1 km à l'ouest de Toc Vers. Le chenal entre Frégate et Toc Vers est déconseillé à la navigation."
+   ],
+   [
+    "Mouillage",
+    "Aucun poste de mouillage n'est publié pour Frégate. L'îlot est dans la réserve, où l'ancrage est réglementé : demandez l'état actuel à l'association gestionnaire avant de jeter l'ancre. Profondeurs non annoncées."
+   ],
+   [
+    "Entrée et services",
+    "Formalités d'entrée à Gustavia, port principal de l'île. Rien n'est aménagé ni habité à Frégate : prévoyez une autonomie complète en eau, vivres et carburant."
+   ]
+  ],
+  "histoire": [
+   [
+    "1996",
+    "Création de la réserve naturelle nationale de Saint-Barthélemy, qui englobe les eaux autour de l'île Frégate."
+   ],
+   [
+    "Époque non datée",
+    "La colonie de frégates de l'îlot a fortement diminué, notamment à cause de la collecte des œufs."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/%C3%8Ele_Fr%C3%A9gate",
+   "https://en.wikipedia.org/wiki/Nature_Reserve_of_Saint_Barth%C3%A9lemy"
+  ],
+  "remarque": "Le dossier ne donne aucune information propre à Frégate : les deux lignes de guide concernent Fourchue et les autres rochers de réserve, et ne peuvent pas être transposées à Frégate. Le document PDF de l'agence de l'environnement n'a pas pu être lu (texte illisible), donc les règles de bouées et de durée de stationnement ne sont pas vérifiées. Les fonds, les accès à terre et l'histoire détaillée restent à confirmer.",
+  "_tours": 8,
+  "_cout_usd": 0.05241112
+ }
+}

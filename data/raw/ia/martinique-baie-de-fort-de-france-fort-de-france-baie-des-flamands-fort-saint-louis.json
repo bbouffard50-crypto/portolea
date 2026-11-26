@@ -1,6 +1,6 @@
 {
- "empreinte": "c382e1cd9e3499844cc3d47f94cf56646f3eea5c",
- "date": "2026-11-24",
+ "empreinte": "9c046e03301367a5c30e66af06d1bebf2d637ae5",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,7 @@
    "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
    "svc_marche": "Sur place (Marché)",
    "svc_shipchandler": "Sur place (Shipchandler)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
    "profondeur": "12–20 (Profondeur (m, ex. 3–8))",
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
@@ -25,7 +25,31 @@
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Bouées latérales tribord SL1 et SL3 bornant la zone  ;  nombre et réservation des corps morts non précisés (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique et orages (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "48 h max, 8 jours/mois, 24 h avant retour  ;  régime expérimental d'un an dès le 1er décembre 2025 (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Fort-de-France, port de commerce (douane et police aux frontières) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "calme_note": "Remous des navettes et ferries, surtout en journée (Calme : précision)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "approche": "Dangers balisés, attention (Approche)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "fonds_marins": "Pauvres (Fonds marins)",
+   "paysage": "Urbain ou industriel (Paysage)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_medecin": "À proximité (1 à 3 km) (Médecin)",
+   "svc_urgences": "À proximité (1 à 3 km) (Urgences ou hôpital)",
+   "svc_location_voiture": "À proximité (1 à 3 km) (Location de voitures)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_ferry": "À proximité (1 à 3 km) (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Fort-de-France, baie des Flamands / Fort Saint-Louis",
@@ -33,22 +57,6 @@
    "À terre / voiture / activité : Centre accessible en annexe ; demander le point autorisé pour l’amarrer, sans utiliser les débarcadères de navettes. Marché, accastillage Sea Services, loueurs et patrimoine à terre."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
@@ -60,15 +68,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -110,54 +109,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -165,15 +116,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -205,40 +147,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
    },
    {
     "champ": "surete",
@@ -276,16 +188,6 @@
     }
    },
    {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
     "champ": "plage",
     "libelle": "Plage",
     "genre": "choix",
@@ -295,30 +197,6 @@
      "petite": "Petite plage",
      "peu": "Plage peu engageante",
      "sans_objet": "Pas de plage"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
     }
    }
   ],
@@ -331,14 +209,11 @@
    },
    "champs": {
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
@@ -349,151 +224,67 @@
     "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
-    "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_gaz": "Recharge de gaz"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20250919_ap_mouillage_baiedesflamands_fdf_vconsolidee.pdf",
-    "justification": "Arrêté préfectoral 2025 : mouillage limité à une zone définie par coordonnées et à une durée maximale, en régime expérimental."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "48 h max, 8 jours/mois, 24 h avant retour ; régime expérimental d'un an dès le 1er décembre 2025",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20250919_ap_mouillage_baiedesflamands_fdf_vconsolidee.pdf",
-    "justification": "Arrêté consolidé : 48 h consécutives, 8 jours par mois, pas de retour dans les 24 h ; l'autorité peut réduire la durée."
-   },
-   {
-    "champ": "bouees",
-    "valeur": "Bouées latérales tribord SL1 et SL3 bornant la zone ; nombre et réservation des corps morts non précisés",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20250919_ap_mouillage_baiedesflamands_fdf_vconsolidee.pdf",
-    "justification": "L'arrêté cite les bouées SL1 et SL3 comme limites de zone ; aucun chiffre ni gestionnaire de corps morts trouvé."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie urbaine étendue ; la zone autorisée occupe un espace large plutôt que quelques postes."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; les courants de marée sont négligeables dans la baie."
-   },
-   {
     "champ": "abri_de",
-    "valeur": "NE; E; SE",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le relief de l'île bloque les alizés de NE à SE ; la baie est abritée des vents dominants."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique et orages",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique aux Antilles du 1er juin au 30 novembre."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de trou à cyclone reconnu dans la baie ; prévoir de quitter le mouillage en cas d'alerte."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fort-de-France est un port d'entrée où douane et police peuvent effectuer les formalités."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Fort-de-France, port de commerce (douane et police aux frontières)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Formalités d'entrée à accomplir au port de Fort-de-France, à quelques kilomètres du mouillage."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "moyen",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Quelques centaines de mètres d'annexe jusqu'au centre, selon le point d'accostage choisi."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de plage au mouillage ; débarquement sur quai ou ponton, sans les pieds dans l'eau."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Remous des navettes et ferries, surtout en journée",
+    "valeur": "E; NE; SE",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://vps5588.waterwayguide.com/anchorage/2-4450/forte-de-france",
-    "justification": "Waterway Guide signale la voie des ferries à éviter près du mouillage, avec le trafic des navettes en journée."
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-12-17/83736-baie-de-fort-de-france-navigation-abritee-entre-reliefs-volcaniques-mouillages-surs-et-coeur-creole",
+    "justification": "Article Figaro Nautisme : baie décrite comme abritée des alizés, mouillage côté est sous Fort Saint-Louis. Secteurs est déduits."
    },
    {
-    "champ": "roulis",
-    "valeur": "certaines",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Les sillages des navettes et ferries font rouler par moments ; plan d'eau peu protégé de ce trafic."
-   },
-   {
-    "champ": "approche",
-    "valeur": "balise",
+    "champ": "prix_detail",
+    "valeur": "Mouillage à l'ancre sans redevance signalée ; corps morts et tarifs non précisés",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20250919_ap_mouillage_baiedesflamands_fdf_vconsolidee.pdf",
-    "justification": "Limites de zone repérées par les bouées SL1 et SL3 et par la voie de navettes ; approche balisée à respecter."
+    "url": "https://www.noonsite.com/place/martinique/fort-de-france/",
+    "justification": "Noonsite évoque un mouillage visiteur possiblement gratuit ; aucun tarif trouvé dans les sources consultées."
    },
    {
     "champ": "surete",
-    "valeur": "vigilance",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/martinique/fort-de-france/view/docking",
+    "justification": "Plaisanciers signalent des vols d'annexe au débarcadère de Fort-de-France, zone citée parmi les points à risque de la Martinique."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Annexes volées au débarcadère ; agression au couteau signalée sur le quai en juin 2022",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/martinique/fort-de-france/view/docking",
+    "justification": "Témoignages de plaisanciers sur le débarcadère de navettes ; un incident armé y est rapporté en juin 2022."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun incident grave trouvé dans les sources ; vigilance usuelle en zone portuaire urbaine."
+    "justification": "Mouillage situé à proximité immédiate du front de mer et du débarcadère, à quelques centaines de mètres ; distance non mesurée."
    },
    {
     "champ": "affluence",
-    "valeur": "quelques",
+    "valeur": "frequente",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Zone réglementée et limitée en durée ; quelques bateaux en général, sans saturation connue."
+    "justification": "Baie très fréquentée par les navettes et les plaisanciers de passage ; aucun comptage trouvé, estimation qualitative."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Décembre à mai, haute saison des plaisanciers",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Hors saison cyclonique (juin à novembre), la baie accueille davantage de plaisanciers de passage."
    },
    {
     "champ": "eau",
@@ -501,91 +292,27 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Baie urbaine et portuaire, eau souvent trouble près de la ville ; à vérifier sur place."
+    "justification": "Baie urbaine et portuaire recevant apports fluviaux et eaux de ville ; eau généralement peu claire. Non vérifié."
    },
    {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
+    "champ": "plage",
+    "valeur": "sans_objet",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Sargasses et odeurs possibles selon le vent et la saison, plutôt ponctuelles que permanentes."
+    "justification": "Pas de plage au mouillage : rive urbaine, port de commerce et quais à Fort-de-France."
    },
    {
-    "champ": "fonds_marins",
-    "valeur": "pauvres",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fond vaseux en baie urbaine ; peu d'intérêt pour la plongée."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "urbain",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Vue sur la ville, le fort Saint-Louis et les mornes ; cadre urbain et portuaire."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de borne d'eau au mouillage, d'après le texte du guide consulté."
-   },
-   {
-    "champ": "svc_medecin",
+    "champ": "svc_mecanique",
     "valeur": "proximite",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Médecins et cliniques dans le centre de Fort-de-France, à quelques kilomètres du mouillage."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Centres hospitaliers universitaires situés dans Fort-de-France, à moins de 3 km."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Taxis et bus disponibles au centre de Fort-de-France, à proximité immédiate de la baie."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Gare maritime de Fort-de-France proche ; navettes et ferries vers les communes de la baie."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Loueurs installés en ville de Fort-de-France ; le guide les situe à terre, à quelques kilomètres."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aéroport Aimé-Césaire au Lamentin, à une vingtaine de kilomètres de la baie."
+    "justification": "Mécaniciens marins probables dans l'agglomération de Fort-de-France, à 1 à 3 km ; non vérifié sur une source."
    }
   ],
-  "remarque": "Pages du DEAL Martinique, Noonsite et Figaro Nautisme renvoyant 403 à la lecture : les faits sur l'arrêté viennent des extraits de recherche (texte consolidé de l'arrêté n°R02-2025-09-19-00008), non d'une lecture complète. Le régime de 48 h court jusqu'à environ fin novembre 2026 ; la date du jour (24 nov. 2026) est donc proche de l'échéance : vérifier la prolongation avant publication. Le Waterway Guide indique une profondeur de 8 sans unité, en contradiction avec les 12–20 m du dossier : non proposé. Champs laissés vides faute de source fiable : tirant_max, longueur_max, houle_de, vent_irregulier, prix_devise, prix_detail, svc_glace, svc_eau_bidons, svc_mecanique et les autres services.",
+  "remarque": "Recherches : 4 requêtes web (françaises et anglaises) et 3 pages tentées ; l'arrêté préfectoral (DM Martinique), Figaro Nautisme et Noonsite (page docking) ont renvoyé HTTP 403, donc les faits viennent des extraits de recherche, non des pages complètes. Sources contradictoires : d'anciennes notes disaient le mouillage interdit, alors que l'arrêté du 19 septembre 2025 (version consolidée) encadre désormais le mouillage (48 h, 8 jours par mois, régime expérimental). Cohérent avec « connu » et « guide ». Non proposés faute de source : tirant_max, longueur_max, houle_de, vent_irregulier (rien de fiable trouvé), prix_devise (prix à 0 connu, devise sans objet). Les autres services manquants restent absents faute de source. Valeurs à relire en priorité : abri_de, surete, eau, affluence.",
   "_tours": 9,
-  "_cout_usd": 0.04655956000000001
+  "_cout_usd": 0.055821810000000006
  }
 }

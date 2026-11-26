@@ -1,6 +1,6 @@
 {
- "empreinte": "e7f2839bbc3555e75b46996cba61cf84ab355ba6",
- "date": "2026-11-24",
+ "empreinte": "b45df7fe8534d46be0d942efa26a6b9fd7d7c967",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -20,7 +20,19 @@
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "bouees": "Aucune bouée signalée  ;  mouillage sur ancre uniquement (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Site de ponte de tortues sous arrêté de biotope  ;  mouillage à confirmer en mairie (Détail du statut (texte court))",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "paysage": "Très beau (Paysage)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_ferry": "À proximité (1 à 3 km) (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Grande Anse de Trois-Rivières",
@@ -28,23 +40,6 @@
    "Eau, carburant, technique et vie à terre : Plage et balade à terre ; pas de services à flot."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -59,7 +54,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -128,33 +123,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "clearance",
     "libelle": "Clearance sur place",
     "genre": "choix",
@@ -177,15 +145,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -233,18 +192,6 @@
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
    },
    {
     "champ": "approche",
@@ -326,18 +273,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -350,7 +285,6 @@
    "champs": {
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -371,29 +305,19 @@
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_taxi": "Taxi ou bus"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
+    "champ": "calme_note",
+    "valeur": "Mer parfois agitée : courants et rouleaux signalés sur la plage",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide décrit un point de mouillage sur fonds de sable et NC ; aucune bouée ni quai n'est signalé dans mes recherches."
-   },
-   {
-    "champ": "bouees",
-    "valeur": "Aucune bouée signalée ; mouillage sur ancre uniquement",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide ne mentionne aucun poste ; pas de bouée trouvée dans mes recherches. À confirmer auprès de la mairie."
+    "source": "web",
+    "url": "https://www.antillesexception.com/en/Caribbean-destination/guadeloupe-holidays/guadeloupe-beaches/Grande-Anse-beach-2",
+    "justification": "Page de présentation de la plage : courants et rouleaux peuvent rendre la mer forte, prudence conseillée."
    },
    {
     "champ": "capacite",
@@ -401,63 +325,47 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Petit plan d'eau devant une plage ouverte ; estimation sans chiffre sourcé."
+    "justification": "Plage ouverte, sans bouée ni abri, sans poste de nuit garanti : peu de bateaux peuvent mouiller à la fois."
    },
    {
-    "champ": "abri_de",
-    "valeur": "O; NO",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte sous le vent de Basse-Terre ; le guide dit la plage exposée par conditions de sud, donc S non abrité."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "E; NE",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte ouverte vers l'Atlantique, alizés de secteur est ; houles fortes signalées par des baigneurs. Direction estimée."
-   },
-   {
-    "champ": "vent_irregulier",
-    "valeur": "oui",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Site sous le relief de Basse-Terre, où rafales et variations sont fréquentes. Estimation, sans source chiffrée."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre (cyclones) ; alizés forts de décembre à avril",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique habituelle des Antilles ; période de vents forts en hiver. Règle générale, non spécifique au site."
-   },
-   {
-    "champ": "abri_cyclonique",
+    "champ": "maree",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun trou à cyclone connu sur cette plage ouverte ; à quitter en cas d'alerte."
+    "justification": "Marées de faible amplitude aux Antilles ; aucun courant de marée gênant signalé pour ce mouillage."
    },
    {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/Demande_cc_GdeAnse_V3.pdf",
-    "justification": "Document DEAL (résumé de recherche, page non relue) : plage de ponte de tortues sous arrêté de protection de biotope."
+    "champ": "abri_de",
+    "valeur": "N",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide dit la plage exposée aux conditions de sud : le secteur nord est donc le plus probablement abrité."
    },
    {
-    "champ": "statut_detail",
-    "valeur": "Site de ponte de tortues sous arrêté de biotope ; mouillage à confirmer en mairie",
+    "champ": "houle_de",
+    "valeur": "S",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide signale une exposition aux conditions de sud ; la houle la plus gênante vient donc du sud."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique, quitter le mouillage en cas d'alerte",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique des Antilles du 1er juin au 30 novembre ; le dossier indique déjà de quitter le site en alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/Demande_cc_GdeAnse_V3.pdf",
-    "justification": "Document DEAL (résumé de recherche) : protection de biotope pouvant limiter le mouillage et les activités sur la plage."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun bureau de douane ni port d'entrée signalé à Trois-Rivières ; formalités à faire dans un port officiel."
    },
    {
     "champ": "trajet_annexe",
@@ -465,15 +373,7 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Débarquement depuis le mouillage sur une plage exposée au ressac ; estimation sans mesure de distance."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide indique qu'aucun débarquement en annexe n'est garanti ; ressac sur la plage."
+    "justification": "Pas de débarquement annexe garanti sur plage exposée au ressac ; trajet non mesuré, à confirmer."
    },
    {
     "champ": "prix_montant",
@@ -481,123 +381,75 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Mouillage libre sur une plage publique ; aucune redevance trouvée dans mes recherches. Pas de date de référence."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Guadeloupe, département français : devise en euros."
+    "justification": "Mouillage libre sur ancre, sans bouée ni tarif connu ; à vérifier auprès de la mairie."
    },
    {
     "champ": "prix_detail",
-    "valeur": "Mouillage libre ; aucune redevance signalée",
+    "valeur": "Mouillage libre sur ancre, sans bouée ni tarif connu",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de bouée ni de poste payant connu ; à confirmer localement."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "certaines",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide signale une plage exposée ; rouleur par certaines houles ou sillages."
+    "justification": "Pas de bouée gérée ni de droit de mouillage signalé ; le statut de site protégé peut restreindre le mouillage."
    },
    {
     "champ": "approche",
-    "valeur": "delicate",
+    "valeur": "jour",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Ressac et surf le long de la plage ; le guide ne prévoit pas de poste de nuit. Approche de jour seulement."
+    "justification": "Plage ouverte sans balisage signalé ; à aborder de jour en surveillant le ressac sur la plage."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.antillesexception.com/en/Caribbean-destination/guadeloupe-holidays/guadeloupe-beaches/Grande-Anse-beach-2",
-    "justification": "Sable noir volcanique avec vue sur l'archipel des Saintes et la Dominique, décrite comme un site très beau."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Le guide dit qu'il n'y a pas de services à flot ; aucun plein d'eau au quai."
+    "justification": "Plage fréquentée de jour par visiteurs et surfeurs ; pas de poste de nuit, donc calme la nuit."
    },
    {
     "champ": "svc_travel_lift",
-    "valeur": "absent",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de chantier ni d'engin de levage signalé ; cohérent avec l'absence de services à flot."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage signalée à proximité de la plage ; cohérent avec le guide."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage signalée à proximité de la plage ; cohérent avec le guide."
+    "justification": "Le guide indique pas de services à flot ; aucun travel-lift signalé à Trois-Rivières."
    },
    {
     "champ": "svc_grue",
-    "valeur": "absent",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de grue signalée à proximité de la plage ; cohérent avec l'absence de services à flot."
+    "justification": "Pas de services à flot selon le guide ; aucune grue de chantier signalée sur ce site."
    },
    {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
+    "champ": "svc_cale",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Le bourg de Trois-Rivières, proche, dispose de professionnels de santé. Distance estimée, non vérifiée."
+    "justification": "Pas de services à flot selon le guide ; aucune cale de halage signalée à Trois-Rivières."
    },
    {
-    "champ": "svc_eau_bidons",
-    "valeur": "proximite",
+    "champ": "svc_carenage",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Eau en bidons disponible dans les commerces du bourg ; pas de point d'eau à flot."
+    "justification": "Pas de services à flot selon le guide ; aucune aire de carénage signalée sur ce site."
    },
    {
-    "champ": "svc_ferry",
-    "valeur": "proximite",
-    "confiance": "moyenne",
+    "champ": "svc_mecanique",
+    "valeur": "Absent",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Le port de Trois-Rivières accueille des navettes vers Les Saintes ; port proche du mouillage. Distance estimée."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Pôle Caraïbes est à plus de 3 km, sur la côte est de la Grande-Terre ; absent dans le rayon de 3 km."
+    "justification": "Le guide ne signale aucun service technique à flot ; aucune mécanique nautique connue sur le site."
    }
   ],
-  "remarque": "Deux pages sources n'ont pas pu être lues (Navily et le PDF DEAL renvoient 403) ; leurs informations viennent des extraits de recherche. La fiche Navily « Grande Anse » (n° 52129) a des coordonnées vers 16°19' N, soit Deshaies et non Trois-Rivières : je ne l'ai pas utilisée, il y a une confusion d'homonyme. Profondeur, tirant, longueur, marée, sûreté, calme, affluence, eau, nuisances et fonds marins n'ont pas de source fiable : laissés vides. Les valeurs « connaissance » et « faible » (abri, houle, vent, saison, services) sont des estimations à vérifier sur le terrain ou auprès de la mairie.",
-  "_tours": 11,
-  "_cout_usd": 0.05980681
+  "remarque": "Non renseigné faute de source fiable : profondeur, tirant d'eau max, longueur max, secteurs de houle précis, qualité de l'eau, sûreté, affluence, nuisances, fonds marins. Le site est signalé comme site de ponte de tortues marines sous arrêté de protection de biotope (résultat de recherche, texte non lu) : à confirmer en mairie avant de mouiller. La coordonnée Navily 16°19.28'N 61°47.55'W correspond à une autre Grande Anse (côté Deshaies), ne pas l'utiliser. Les champs de services nautiques restent faibles : ils se fondent surtout sur la mention « pas de services à flot » du guide.",
+  "_tours": 8,
+  "_cout_usd": 0.055798730000000005
  }
 }

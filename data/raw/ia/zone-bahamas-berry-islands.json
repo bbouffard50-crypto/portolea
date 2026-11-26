@@ -1,0 +1,60 @@
+{
+ "empreinte": "b340624c745ab3c0f3064efbc1865f93ed485f60",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Berry Islands",
+  "niveau": "archipel",
+  "pays": "Bahamas",
+  "dans": "Bahamas",
+  "escales": [
+   "Chub Cay Marina (port ou marina)",
+   "Great Harbour Cay Marina (port ou marina)"
+  ],
+  "guide": [
+   "Chub Cay / Frazer’s Hog Cay — Mouillage et prix : Quai à Chub Cay, port d’entrée ; approches à marée et fonds sable/herbiers selon le côté. Frazer’s Hog : halte sur ancre sous réserve des conditions et d’un sable net, pas de prix privé vérifié.",
+   "Chub Cay / Frazer’s Hog Cay — Services et visite : Demander le stock d’eau, d’essence et de gazole au club, commerces limités. Aux cayes isolées telles que Hoffman’s Cay et Little Harbour Cay, ne compter ni sur pompe ni sur transport ; excursions de jour plutôt qu’un abri par front.",
+   "Great Harbour Cay / Bullock’s Harbour, Berry Islands — Mouillage et prix : Quai dans bassin protégé ; tarif chambres distinct du tarif bateau. Clearance publiée à la marina ou au quai désigné. Ancre extérieure à sélectionner suivant houle et sable.",
+   "Great Harbour Cay / Bullock’s Harbour, Berry Islands — Services et visite : Eau à confirmer ; fiche de pompe mise à jour 18 novembre 2026 : diesel 7,64 et essence ordinaire 6,49 USD/gal américain, à reconfirmer, pas un tarif national. Petits achats, plages et golf-cart sur arrangement, chantier lourd NC."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Berry Islands",
+  "description": [
+   "Les Berry Islands forment un archipel d'une trentaine d'îles principales et de plus d'une centaine de petits cayes, dans le nord-ouest des Bahamas, à environ 35 milles de Nassau. Les îles sont basses, bordées de mangroves et de palmiers, posées sur des eaux peu profondes. Réputé pour la pêche sportive, l'archipel attire surtout les amateurs de grand large et de calme, loin de l'agitation de New Providence.",
+   "Pour un voilier, Chub Cay est le port d'entrée : le quai reçoit les navires à fort tirant d'eau, avec carburant, eau et glace de jour, et le dédouanement s'y fait sur place. Frazer's Hog Cay se fréquente sur ancre, par bonne météo et sur fond de sable net. Aux cayes isolées de Hoffman's Cay et Little Harbour Cay, aucun carburant ni transport n'est assuré : mieux vaut une sortie à la journée que chercher refuge là-bas. Great Harbour Cay, la plus grande île, offre un bassin abrité à Bullock's Harbour, avec de petits commerces, des plages et une voiturette de golf sur demande."
+  ],
+  "arriver": [
+   [
+    "Entrée à Chub Cay",
+    "Port d'entrée du pays. Autorisation écrite exigée avant l'arrivée, avec contact radio sur le canal 68 ou par courriel. Dédouanement de 7 h à 17 h pour les non-membres, frais de services en sus ; une déclaration en ligne à l'avance les réduit. Sans autorisation : 5 000 USD de frais."
+   ],
+   [
+    "Carburant et quai à Chub Cay",
+    "Le quai reçoit les navires à fort tirant d'eau. Interdit d'amarrer ou de rester à quai de 17 h à 7 h. Pour passer du quai carburant à la marina, il faut une place réservée. Gazole, essence, eau et glace se prennent de 7 h à 17 h ; les prix changent chaque jour, affichés sur place."
+   ],
+   [
+    "Great Harbour Cay, Bullock's Harbour",
+    "Accueil dans un bassin abrité, près du quai. Le prix de la chambre n'est pas celui du bateau. Pour les formalités, demander à la marina le point de passage désigné. Diesel et essence annoncés vers 7,64 et 6,49 USD le gallon US, à reconfirmer. Eau à demander sur place."
+   ]
+  ],
+  "histoire": [
+   [
+    "1836",
+    "Le gouverneur Colebrooke et un groupe d'anciens esclaves affranchis peuplent les îles."
+   ],
+   [
+    "Années 1960",
+    "Great Harbour Cay se développe comme destination touristique, notamment pour la grande pêche."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Berry_Islands",
+   "https://www.chubcay.com/fuel-customs"
+  ],
+  "remarque": "Sources contradictoires sur la population de Great Harbour Cay et les horaires de Chub Cay (7 h-17 h selon la page officielle). Tarifs carburant et frais de dédouanement annoncés, sans garantie, à reconfirmer sur place. Ce texte n'est pas un guide de navigation officiel.",
+  "_tours": 3,
+  "_cout_usd": 0.00541598
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "empreinte": "d994de4628c28ff8957dade3abf3a2d6a11feef4",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Las Aves",
+  "niveau": "archipel",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Aves de Barlovento (point d’intérêt)",
+   "Aves de Sotavento (point d’intérêt)"
+  ],
+  "guide": [
+   "Las Aves de Barlovento / Sotavento, Isla de Aves et Los Monjes — Ce que le guide retient : Isla de Aves est distincte de l’archipel Las Aves entre Los Roques et Bonaire. Aucun poste, plein, sortie d’eau ou accès public retenu. Los Monjes et les îlots littoraux tels que San Bernardo/Chimanas ou Islas Caracas ne sont pas des replis de plaisance établis dans ce guide."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Las Aves",
+  "description": [
+   "L'archipel Las Aves s'étend en mer des Caraïbes, entre Bonaire à l'ouest et Los Roques à l'est, au large du Venezuela. Il compte une vingtaine d'îlots et de cayes, dont plusieurs sont couverts de mangroves, et ses points hauts atteignent à peine 16 m. C'est un site de nature sauvage, sans village, qui attire surtout les amateurs d'oiseaux et de plongée.",
+   "Pour un voilier, les deux groupes se visitent à part. À Barlovento, on mouille au sud de la grande île du récif principal, pour plusieurs nuits. À Sotavento, on passe une nuit au sud de l'île principale, puis deux nuits sur un petit îlot au nord, près de la pointe ouest ; la traversée entre les deux dure une quinzaine de milles. Il n'y a ni port, ni plein d'eau ou de carburant, ni service à terre : il faut tout emporter. Profondeurs annoncées, sans garantie.",
+   "L'approche demande de la prudence. Les barrières sont battues par la houle du large, et celle de Sotavento est très déchiquetée, avec peu de coraux vivants. À l'intérieur des récifs, la mer est plus calme, et c'est là qu'on s'abrite. Des bancs de corail peu profonds limitent aussi la baignade au centre de Sotavento. Une cartographie précise et une veille météo sont indispensables."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Pas de port d'entrée sur l'archipel. Les formalités se font à terre, sur le continent vénézuélien. Des récits de croisière mentionnent une autorisation de l'INEA pour s'arrêter ici ; à vérifier avant le départ."
+   ],
+   [
+    "Barlovento",
+    "Mouillage au sud de la grande île du récif principal, pour plusieurs nuits. Une autre île se trouve sur le récif situé plus à l'ouest. Aucun service à terre."
+   ],
+   [
+    "Sotavento",
+    "Une nuit au sud de l'île principale, puis deux nuits sur un petit îlot au nord, près de la pointe ouest. Coraux peu profonds au centre, plus profonds au nord-est. Aucun service à terre."
+   ]
+  ],
+  "histoire": [
+   [
+    "1678",
+    "Une flotte française de treize navires, destinée à prendre Curaçao, s'échoue sur les récifs de Sotavento ; les survivants manquent d'eau douce."
+   ],
+   [
+    "1836",
+    "Un auteur néerlandais décrit les îlots comme inhabités et rattachés au gouvernement de Curaçao."
+   ],
+   [
+    "1978",
+    "Le Venezuela et le Royaume des Pays-Bas fixent les limites maritimes entre leurs zones ; le traité, signé en mars, entre en vigueur en décembre."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Las_Aves_Archipelago",
+   "https://hackingfamily.com/Landfalls/Venezuela/las_aves.htm"
+  ],
+  "remarque": "Le dossier décrit Las Aves comme deux points d'intérêt, sans escale publiée au sens strict : les mouillages ci-dessus viennent de récits de croisière, non d'une source officielle, et leurs profondeurs sont annoncées. Une page de croisière (noonsite) n'a pas pu être lue (erreur 403) ; un extrait de recherche la date mal et signale un risque de sécurité lié à des opérations militaires américaines près des limites territoriales vénézuéliennes, avis contredit par des récits plus anciens : à vérifier auprès des conseils aux voyageurs en vigueur avant toute route vers la zone. Les sources divergent sur le nombre de cayes de Barlovento (trois ou quatre). Isla de Aves est un autre territoire, distinct de cet archipel. Los Monjes et les îlots voisins ne sont pas décrits, faute d'escale établie.",
+  "_tours": 8,
+  "_cout_usd": 0.04590136
+ }
+}

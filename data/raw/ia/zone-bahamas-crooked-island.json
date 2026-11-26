@@ -1,0 +1,75 @@
+{
+ "empreinte": "f2bd83dc90b6845049fce7e0f37d75931421efe9",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Crooked Island",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Crooked-Acklins",
+  "escales": [
+   "Majors Cay Harbour (port ou marina)",
+   "Portland Harbour (port ou marina)",
+   "Crooked Island (point d’intérêt)",
+   "Pittstown (point d’intérêt)",
+   "Landrail Point (point d’intérêt)",
+   "French Wells (point d’intérêt)"
+  ],
+  "guide": [
+   "Crooked Island, Acklins, Long Cay et Samana Cay — Escale, fond et limites : Secteurs de Pittstown/Landrail Point, French Wells ou Albert Town à reconnaître ; courants, récifs et faibles profondeurs sur les bancs. Samana Cay : pas de nuit, bouée ou services confirmés.",
+   "Crooked Island, Acklins, Long Cay et Samana Cay — Services et accès à terre : Villages à ravitaillement variable, pas de station à flot ou de chantier sur lesquels compter ; taxi sur arrangement local."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Crooked Island",
+  "description": [
+   "Crooked Island est la plus grande île du district de Crooked-Acklins, dans le sud des Bahamas. Avec Acklins et quelques cayes voisines, elle borde le Bight of Acklins, une vaste lagune peu profonde. L'île couvre environ 148 km² pour un peu plus de 300 habitants, surtout à Colonel Hill, la localité principale. Peu aménagée, elle convient à ceux qui cherchent le calme, la pêche et les fonds de corail plutôt que la vie nocturne ou le confort hôtelier.",
+   "Pour un voilier, Landrail Point est le mouillage le mieux décrit : profondeurs annoncées de 3 à 15 pieds sur sable, tenue généralement bonne, mais le secteur roule dès que le vent dépasse 15 nœuds, surtout d'est. French Wells offre un bon abri contre le vent, sur un fond mêlé de sable et de corail. Majors Cay Harbour et Portland Harbour figurent parmi les escales, sans détails fiables sur leur abri ou leurs fonds : vérifiez sur carte. Pittstown, Landrail Point, French Wells et Albert Town sont des repères à identifier avant d'approcher, car les bancs bougent et les têtes de corail sont nombreuses. À terre, le ravitaillement est variable ; ni station à flot ni chantier ne sont à compter, et le taxi se prend sur arrangement local."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Les listes officielles mentionnent l'aéroport de Colonel Hill et un quai public pour les formalités douanières. Pittstown et Albert Town n'y figurent pas. Les guides signalent que ces listes ne sont pas toujours à jour : confirmez avant d'arriver."
+   ],
+   [
+    "Mouillages",
+    "Landrail Point : fond de 3 à 15 pieds sur sable, bonne tenue, mais houle au vent de plus de 15 nœuds, surtout d'est. French Wells : bon abri contre le vent, fond mêlé de sable et de corail. Majors Cay Harbour et Portland Harbour : je n'ai pas trouvé de détails fiables."
+   ],
+   [
+    "Approche et services",
+    "Repérez les côtes et les têtes de corail avant d'entrer ; les bancs de sable bougent. Les villages ont un ravitaillement variable, sans station à flot ni chantier. Un taxi se prend sur arrangement local."
+   ]
+  ],
+  "histoire": [
+   [
+    "Époque lucayenne",
+    "Les Lucayens nomment l'île Jumento."
+   ],
+   [
+    "Premières explorations européennes",
+    "Les Espagnols la baptisent Isabella."
+   ],
+   [
+    "Fin des années 1780",
+    "Des loyalistes américains s'installent et lancent des plantations de coton qui emploient plus de 1 000 esclaves."
+   ],
+   [
+    "1833–1838",
+    "L'abolition de l'esclavage dans l'Empire britannique rend ces plantations peu rentables."
+   ],
+   [
+    "Après le coton",
+    "La pêche aux éponges prend le relais avant de décliner ; aujourd'hui, la population vit surtout de la pêche et d'une petite agriculture."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Crooked_Island,_Bahamas",
+   "https://www.noforeignland.com/guides/countries/bs/areas/acklins-crooked-island",
+   "https://www.bahamascustoms.gov.bs/about-us/"
+  ],
+  "remarque": "Lacunes : la page Waterway Guide de Landrail Point n'a pas pu être lue (erreur 403), donc les détails de mouillage viennent d'une seule source. Majors Cay Harbour et Portland Harbour n'ont aucune information fiable dans les sources lues ; il faut les vérifier sur carte et dans un guide à jour. Les chiffres de population sont préliminaires (2022). L'époque de l'arrivée des loyalistes varie selon les sources ; j'ai retenu la fin des années 1780. Le premier bureau de poste à Pitts Town n'est pas daté, donc il n'est pas repris.",
+  "_tours": 10,
+  "_cout_usd": 0.060629470000000005
+ }
+}

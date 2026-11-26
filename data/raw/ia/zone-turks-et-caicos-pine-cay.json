@@ -1,0 +1,57 @@
+{
+ "empreinte": "d2cc8f9829e2867f75990f405835cf7c8545f0f0",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Pine Cay",
+  "niveau": "île",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Caïcos",
+  "escales": [
+   "Pine Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "North Caicos / Bellefield Landing, Parrot Cay / Pine Cay / Little Water Cay — Mouillage et prix : Le tourisme cite Bellefield Landing et Parrot Cay Channel comme les secteurs de mouillage les plus intéressants pour North/Middle Caicos. Chenaux, réserve et installations privées : mouiller sur sable seulement, pas de tarif ou de bouée visiteur vérifiés aux petits cays.",
+   "North Caicos / Bellefield Landing, Parrot Cay / Pine Cay / Little Water Cay — Services, accès et visite : Plages et île aux iguanes avec opérateur ; pas de réapprovisionnement garanti aux cayes. À North Caicos, transport/voiture en amont via le village."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Pine Cay",
+  "description": [
+   "Pine Cay est une petite île privée des Caïcos, située entre Providenciales et North Caicos, dans la chaîne de cayes qui borde le banc des Caïcos. Elle couvre environ 800 acres, soit 3,2 km², et n'est occupée que par une trentaine de propriétaires et un petit complexe hôtelier. Son nom vient des petits pins des Caraïbes qui poussent à l'intérieur, autour d'étangs d'eau saumâtre. On y vient pour le calme, une plage de sable blanc longue de plus de 3 km sur la côte nord, et des sentiers à pied ou à vélo, car l'île interdit les voitures.",
+   "Pour un voilier, Pine Cay est surtout une halte pour la journée ou une nuit par beau temps. Le mouillage sur fond de sable se tient au sud d'un banc de sable, par 8 à 9 pieds annoncés, avec un filet de baignade signalé à environ 75 pieds de la plage. Par vent établi ou fort, il devient inconfortable, et mieux vaut chercher un autre abri. Les cayes voisines se visitent avec un opérateur. À terre, il n'y a ni carburant ni douane, et le réapprovisionnement n'est pas garanti : il faut s'avitailler à Providenciales."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Pine Cay n'a ni carburant, ni douane, ni immigration : les formalités se font à Providenciales, South Caicos ou Grand Turk. Déclaration SailClear obligatoire au moins 24 h avant l'arrivée ou le départ."
+   ],
+   [
+    "Mouillage",
+    "Mouillage sur fond de sable au sud d'un banc de sable, par 8 à 9 pieds annoncés, avec un filet de baignade à environ 75 pieds de la plage. Tenable seulement par temps stable ; pas de bouée visiteur vérifiée."
+   ],
+   [
+    "Accès",
+    "Environ 20 minutes de bateau depuis la zone de Leeward à Providenciales. Pas de quai ni de tarif visiteur vérifiés ; l'avitaillement se fait à Providenciales."
+   ]
+  ],
+  "histoire": [
+   [
+    "Années 1950",
+    "Le premier développement touristique des Turks-et-Caïques est planifié sur Pine Cay."
+   ],
+   [
+    "Début des années 1970",
+    "Le Meridian Club, complexe hôtelier privé, est fondé sur l'île."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pine_Cay",
+   "https://www.visittci.com/pine-cay"
+  ],
+  "remarque": "Les informations de mouillage (profondeur, filet, conditions) viennent d'extraits de recherche d'un guide de mouillage dont la page n'a pas pu être ouverte ; à vérifier sur une carte récente avant toute approche. Le nombre de propriétaires (36 à 38) et la date de fondation du complexe (1970 à 1973) varient selon les sources. Aucune fête ni régate annuelle sûre n'a été trouvée.",
+  "_tours": 9,
+  "_cout_usd": 0.05682628000000001
+ }
+}

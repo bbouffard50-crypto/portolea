@@ -1,6 +1,6 @@
 {
- "empreinte": "98e488716f0f180bb39580c57cac5766337e9957",
- "date": "2026-11-24",
+ "empreinte": "9a56b7a42e66c400ccc89b22c250853c06b54969",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,14 @@
    "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
    "activites": "glisse ; culture et patrimoine (Activités)",
    "approche": "Délicate, de jour seulement (Approche)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, risque de grains et de houle (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Port Elizabeth (Admiralty Bay), Bequia (Port d’entrée le plus proche)",
+   "calme_note": "Côte peu habitée : quelques villas et anciennes plantations (Calme : précision)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Spring Bay / Industry Bay–Crescent Beach / Hope Bay",
@@ -61,7 +68,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -74,15 +81,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -124,12 +122,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -153,21 +145,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -221,12 +198,6 @@
    {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -316,18 +287,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -377,145 +336,216 @@
  "reponse": {
   "propositions": [
    {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.issuu.com/millerpublishing/docs/svgebook2017.compressed/79",
+    "justification": "Guide de croisière SVG : côte est peu aménagée, plages abritées par le récif, dont Spring Bay. Page lue via extrait de recherche."
+   },
+   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Petite baie ouverte sur la côte Atlantique, peu d'habitations ; mouillage de jour, peu de bateaux attendus. Déduction, non vérifiée."
+    "url": "",
+    "justification": "Côte ouverte au vent, peu habitée, à récif : peu de bateaux au mouillage, pas de plan d'eau abrité."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
+    "champ": "fond",
+    "valeur": "sable ; corail",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marnage très faible aux Petites Antilles ; les courants signalés à Hope Bay concernent la baignade, pas le mouillage."
+    "url": "",
+    "justification": "Plage de sable devant un récif corallien sur la côte au vent de Bequia ; déduction, non vérifiée sur carte."
    },
    {
     "champ": "abri_de",
-    "valeur": "O; SO",
+    "valeur": "O ; SO ; NO",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Côte est exposée aux alizés : l'abri ne peut venir que de l'ouest, peu fréquent. Déduction géographique, non vérifiée sur place."
+    "url": "",
+    "justification": "Alizés d'est-nord-est : l'île protège le mouillage des vents d'ouest ; déduction depuis la position côté au vent."
    },
    {
     "champ": "houle_de",
-    "valeur": "NE; E",
+    "valeur": "E ; NE",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Houle d'alizé de l'Atlantique, qui frappe la côte est de Bequia ; le récif atténue sans supprimer le clapot. Non vérifié sur place."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, risque de grains et de houle",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique de juin à novembre dans les Antilles ; baie ouverte, donc défavorable pendant cette période."
+    "url": "",
+    "justification": "Houle d'est fréquente sur la côte au vent des Grenadines, cohérente avec la note « rouleur par houle » du guide."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Baie ouverte sans trou à cyclone connu ; il faut quitter le mouillage en cas d'alerte. Déduction, non vérifiée."
+    "url": "",
+    "justification": "Côte ouverte sans trou à cyclone connu ; le mouillage est à quitter en cas d'alerte (déduction)."
    },
    {
-    "champ": "clearance",
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune interdiction ni bouée obligatoire connue sur la côte au vent ; le parc marin concerne le côté sous le vent."
+   },
+   {
+    "champ": "debarque_mouille",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Les formalités d'entrée et de sortie se font au port d'entrée de Bequia, pas à Spring Bay."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Port Elizabeth (Admiralty Bay), Bequia",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Port Elizabeth est le port d'entrée officiel de Bequia, dans Admiralty Bay ; fait connu des plaisanciers, non revérifié."
+    "url": "",
+    "justification": "Le guide prévoit un débarquement en annexe, donc pas les pieds dans l'eau."
    },
    {
     "champ": "surete",
     "valeur": "vigilance",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Site isolé et peu fréquenté ; vigilance habituelle pour les annexes laissées sans surveillance. Aucun incident trouvé."
+    "url": "",
+    "justification": "Vigilance habituelle sur les annexes laissées sans surveillance dans les Grenadines ; aucun incident précis trouvé."
    },
    {
     "champ": "calme",
-    "valeur": "calme",
+    "valeur": "silencieux",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://paradise-islands.org/grenadines/bequia-beaches.htm",
-    "justification": "Le côté est de Bequia est décrit comme plus calme et plus isolé que la côte sous le vent ; peu de bruit attendu."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Côte peu habitée : quelques villas et anciennes plantations",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://paradise-islands.org/grenadines/bequia-beaches.htm",
-    "justification": "Le guide décrit quelques villas de location et d'anciennes plantations, sans grande activité autour de la baie."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte peu habitée, quelques villas seulement, peu de trafic ; déduction du guide."
    },
    {
     "champ": "affluence",
-    "valeur": "quelques",
+    "valeur": "seul",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Site de jour fréquenté par quelques bateaux et par les kitesurfeurs ; pas de flux important connu. Non vérifié."
+    "url": "",
+    "justification": "Peu de fréquentation sur cette côte peu habitée, sans bouées ni services ; déduction."
    },
    {
     "champ": "eau",
     "valeur": "claire",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Plage et récif sur côte Atlantique : eau généralement claire pour la baignade et le snorkeling. Non vérifié."
+    "url": "",
+    "justification": "Eau claire attendue au vent d'un récif corallien ; non vérifiée par un témoignage précis."
    },
    {
     "champ": "nuisances",
     "valeur": "ponctuelles",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Sargasses ponctuelles fréquentes sur les côtes Atlantiques des Petites Antilles selon la saison et le vent."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle plage",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://paradise-islands.org/grenadines/bequia-beaches.htm",
-    "justification": "Plages de Spring et Industry Bay décrites comme vierges et protégées par le récif, avec un cadre boisé et des cocotiers."
+    "url": "",
+    "justification": "Sargasses possibles sur les côtes au vent en période de vents d'est ; déduction régionale."
    },
    {
     "champ": "fonds_marins",
     "valeur": "interessants",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le récif protège la côte, ce qui laisse des fonds propices au snorkeling ; pas de description détaillée trouvée."
+    "url": "",
+    "justification": "Récif corallien côté au vent ; intérêt plausible pour la plongée et le snorkeling, sans fiche précise."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://paradise-islands.org/grenadines/bequia-beaches.htm",
-    "justification": "Le guide qualifie le paysage de spectaculaire, avec collines boisées et côte peu bâtie."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Mouillage libre hors champ de bouées ; aucun tarif trouvé pour ce site. Déduction, à confirmer."
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
    },
    {
-    "champ": "prix_detail",
-    "valeur": "Mouillage libre hors bouées, sans tarif connu",
+    "champ": "svc_gazole",
+    "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun tarif trouvé pour Spring Bay ; le mouillage à l'ancre ne semble pas soumis à redevance. Non vérifié."
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide ne signale aucun service nautique confirmé à Spring Bay."
    }
   ],
-  "remarque": "Sources faibles : les pages Navily Spring Bay concernent Virgin Gorda (BVI), pas Bequia ; la fiche Navily de Bequia (12°59.55'N, 61°16.55'W) est à un autre endroit, et la page Navily de Spring Bay Bequia a renvoyé une erreur 403. La page du parc national a renvoyé une erreur 404. Aucune source ne parle des fonds, de la profondeur, des bouées ou de la houle précise à Spring Bay : ces champs sont laissés vides. Les champs de services n'ont pas été proposés, car ils ne figurent pas dans « manquants » ; l'aucun service n'est confirmé sur place (le guide dit « pas de services nautiques confirmés »).",
-  "_tours": 10,
-  "_cout_usd": 0.06803041
+  "remarque": "Recherches limitées : 6 recherches utilisées, la lecture de la fiche Navily a échoué (HTTP 403) et aucune page n'a été lue en entier. Les fiches Navily « Spring Bay » trouvées (id 12996) ont des coordonnées de 18°25′N, 64°26′O : elles désignent une autre Spring Bay (îles Vierges américaines), je ne les ai pas utilisées. Les bouées jaunes d'Action Bequia concernent six sites de plongée, sans lien avec Spring Bay : rien proposé pour bouees, profondeur, tirant, longueur, prix ni trajet d'annexe. Les valeurs « connaissance » sont des déductions à vérifier ; seule « plage » s'appuie sur une source web (extrait, non lu en entier).",
+  "_tours": 8,
+  "_cout_usd": 0.06771019
  }
 }

@@ -1,0 +1,849 @@
+{
+ "empreinte": "f9f13a1e91e58491fdea1c3b62942cbf8b8d3127",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Elizabeth Harbour",
+  "zone": "Bahamas · Great Exuma",
+  "position_wgs84": "23.5080, -75.7301",
+  "connu": {
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "places": "150 (Places au total (nombre))",
+   "tirant_poste": "3.50 (Tirant d’eau aux postes (m))",
+   "vhf": "16 / 11 (Canal VHF)",
+   "clearance": "Oui (Clearance sur place)",
+   "nature": "Port de plaisance public (Type d’installation)"
+  },
+  "guide": [
+   "Great Exuma : George Town / Elizabeth Harbour ; Stocking Island",
+   "Mouillage et prix : Plusieurs zones d’ancre sur sable, herbiers à épargner ; choisir le côté selon front et houle. Mouillage prisé devant George Town. Bouées ou marinas selon opérateur, aucun tarif général. Tenir approches et chenal entre George Town et Stocking Island libres. Emerald Bay Marina : 150 places, tirant d’eau jusqu’à 3,50 m, VHF 16 / 11, +1 242 336 6100, tous les jours 8 h–17 h. Port d’entrée à George Town. Entrées par le nord ou le sud via chenaux balisés et bancs ; surveiller le tirant d’eau. Fonds 2 à 6 m sur sable blanc et herbiers. Abri de la houle océanique par Stocking Island, mais vaste plan d’eau : clapot par vent d’est/nord-est, choisir son abri lors des coups de vent d’ouest/nord-ouest.",
+   "Services et visite : Avitaillement important à George Town : Exuma Markets, banques, laveries, pièces et location en ville. Emerald Bay : gasoil et SP, eau et électricité, eaux noires pompées, dépannage léger ; ailleurs, eau et carburant au quai ou par bidons selon opérateur. Stocking Island pour plage et sentiers, pas de chantier. Plages et bars de Stocking Island."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Marina publique de 150 places avec dockage à la nuitée publié, pour des bateaux de 40 à 240 pieds (guide de 2019)."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide du port indique des entrées nord et sud par chenaux balisés et bancs, le chenal entre George Town et Stocking Island restant libre."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Entrées par chenaux balisés avec bancs et fonds de 2 à 6 m ; le guide recommande de surveiller le tirant d'eau."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible aux Bahamas ; le guide ne signale pas d'effet de marée ou de courant notable sur l'accès au port."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Aucun pont ni écluse ; accès libre par le chenal balisé",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de pont ni d'écluse sur les accès à George Town ; l'entrée dépend du chenal et du tirant d'eau."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "73",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Longueur hors tout acceptée jusqu'à 240 pieds, soit environ 73 m, selon la fiche publiée par la marina."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau bahaméen fonctionne en 120 V ; 110 V est la valeur la plus proche parmi les choix proposés."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le réseau électrique des Bahamas fonctionne en 60 Hz, comme aux États-Unis."
+   },
+   {
+    "champ": "gardiennage",
+    "valeur": "24h",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "La marina annonce une sécurité 24 h sur 24 ; le gardiennage n'est pas détaillé dans la fiche."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'anglais est la langue officielle des Bahamas."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "George Town (Great Exuma), port d'entrée ; douane et immigration sur place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Le guide indique George Town comme port d'entrée ; la fiche de la marina signale douane et immigration sur place."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "89",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Calcul : 2,25 $/pied la nuit (tarif publié en 2019) pour environ 39 pieds. Tarif ancien, à confirmer."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Les tarifs publiés par la marina sont exprimés en dollars américains."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Le montant estimé est ramené à une nuitée pour un bateau, à partir d'un tarif publié au pied et par nuit."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Dockage seul ; eau, électricité et pump-out facturés à part",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "La fiche publiée facture séparément l'électricité, l'eau et le pump-out, en plus du dockage (tarifs de 2019)."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Eau facturée 0,40 $ le gallon selon la fiche de la marina (tarif de 2019, peut avoir changé)."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Électricité facturée 0,85 $ le kWh selon la fiche de la marina (tarif de 2019, peut avoir changé)."
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Pump-out des eaux usées facturé 25 $ selon la fiche de la marina (tarif de 2019)."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "gratuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "La fiche de la marina annonce le Wi-Fi gratuit (publication de 2015, mise à jour en 2019)."
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "valeur": "gratuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "La fiche de la marina décrit une laverie gratuite pour les plaisanciers (publication de 2015, mise à jour en 2019)."
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "valeur": "gratuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "La fiche de la marina mentionne des douches gratuites avec la laverie (publication de 2015, mise à jour en 2019)."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "La marina facture l'électricité au quai selon sa fiche publiée, donc le service est disponible à la marina même."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Douches mentionnées dans la fiche de la marina, à côté de la laverie."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://southernboating.com/destinations/bahamas/the-marina-at-emerald-bay-great-exuma-bahamas",
+    "justification": "Wi-Fi gratuit annoncé par la marina dans sa fiche publiée."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril, avec des pics à Noël et à Pâques",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison de plaisance aux Bahamas, de l'hiver au printemps, avec afflux pendant les fêtes de fin d'année."
+   },
+   {
+    "champ": "activites",
+    "valeur": "randonnee; plongee; excursion",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide cite plages et sentiers de Stocking Island ; l'archipel des Exuma est connu pour la plongée et les excursions."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide précise un vaste plan d'eau avec clapot par vent d'est ou nord-est, mais un abri réel de la houle océanique par Stocking Island."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La houle océanique vient de l'est ; Stocking Island la coupe, ce qui protège le plan d'eau de George Town."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eaux turquoise sur fonds de sable blanc et herbiers, avec les plages de Stocking Island à proximité."
+   }
+  ],
+  "remarque": "Recherches : 3 sur le web, dont une fiche lue en entier (southernboating.com, publiée en 2015 et mise à jour en 2019). La page Waterway Guide n'a pas pu être lue (erreur 403). Les tarifs ont donc plus de cinq ans : à confirmer auprès de la marina (+1 242 336 6100, VHF 16/11). Les fiches parlent de « The Marina at Emerald Bay » à Rokers Point ; je n'ai pas vérifié cette localisation face à la mention « port d'entrée à George Town » du guide, que je n'ai pas contredite. Pour les champs sans source web, la justification se fonde sur le dossier ou sur mes connaissances générales ; les champs de tirant d'entrée, de catamarans, de réservation et de carburant restent vides faute de source fiable.",
+  "_tours": 7,
+  "_cout_usd": 0.050993619999999996
+ }
+}

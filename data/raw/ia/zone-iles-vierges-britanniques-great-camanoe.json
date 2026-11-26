@@ -1,0 +1,56 @@
+{
+ "empreinte": "bb333aefe65e83d580a9798abc08133312068b47",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Great Camanoe",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Great Camanoe (point d’intérêt)"
+  ],
+  "guide": [
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Great Camanoe",
+  "description": [
+   "Great Camanoe est une petite île des Îles Vierges britanniques, située juste au nord de Beef Island et au nord-est de Tortola. On n'y accède que par bateau. L'île est surtout résidentielle : deux petites communautés, Indigo Plantation et The Privateers, occupent sa moitié sud. La partie nord reste inhabitée et non aménagée, et l'on y trouve une bromélia endémique du territoire, rare, qui pousse le long de la côte. Ce qui attire surtout, ce sont cette nature préservée et le snorkeling autour des récifs.",
+   "Pour un voilier, les mouillages cités sont Lee Bay, sur la côte ouest, et Cam Bay, sur la côte est, où se trouve un parc national avec un vaste récif et une lagune peu profonde. Les passages et la houle autour de l'île sont à vérifier avant d'approcher. Les règles de mouillage à Cam Bay ne sont pas connues ici : à confirmer avant d'ancrer. Il n'y a ni plein ni chantier sur place ; la restauration et le petit appoint se trouvent à Cooper ou à Scrub selon l'ouverture, et la location de voiture et l'avion sont accessibles depuis Beef Island."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Road Town, à Tortola, est le port d'entrée cité par l'office du tourisme : ouvert de 8 h 30 à 20 h tous les jours. Formulaire en ligne à remplir 72 h avant l'arrivée. Hors horaires, l'arrivée doit être arrangée à l'avance, avec des frais possibles."
+   ],
+   [
+    "Formalités à confirmer",
+    "Un avis de l'autorité portuaire indique que les plaisanciers ne sont dédouanés qu'au terminal de West End, jusqu'à nouvel ordre. Cet avis n'est pas daté : vérifier le port avant de partir."
+   ],
+   [
+    "Mouillage et services",
+    "Pas de port d'entrée sur l'île. Le mouillage se fait à Lee Bay ou à Cam Bay. La marina de Scrub fonctionne sur réservation. Restauration et petit appoint à Cooper ou à Scrub selon l'ouverture."
+   ]
+  ],
+  "histoire": [
+   [
+    "1672",
+    "Début du contrôle britannique sur les Îles Vierges, dont fait partie Great Camanoe."
+   ],
+   [
+    "1793",
+    "Une carte espagnole de cette année-là nomme l'île « Cayman Grande »."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Great_Camanoe"
+  ],
+  "remarque": "Manchioneel Bay n'apparaît pas à Great Camanoe dans les sources lues ; le dossier la place à Cooper, à vérifier. Les pages de l'office du tourisme et de l'autorité portuaire étaient inaccessibles (403 et 404) : les informations sur les ports d'entrée viennent d'extraits de recherche, parfois contradictoires, et la douane doit confirmer. Les tessons de poterie signalés à Cam Bay n'ont pas été vérifiés directement et ne sont pas retenus. Les règles de mouillage du parc national de Cam Bay n'ont pas pu être vérifiées.",
+  "_tours": 10,
+  "_cout_usd": 0.05584193
+ }
+}

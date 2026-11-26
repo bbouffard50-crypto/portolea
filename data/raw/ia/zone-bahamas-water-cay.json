@@ -1,0 +1,67 @@
+{
+ "empreinte": "16a746aa79a7576a992a9cf2cf0a7bb72435e2b0",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Water Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Ragged Islands",
+  "escales": [
+   "Water Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town — Escale, fond et limites : Série de mouillages de beau temps sur sable selon côté ; très peu d’abris sûrs et aucun poste automatique par front d’ouest. Duncan Town n’est pas une escale facile de plein pour un bateau profond.",
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town — Services et accès à terre : Autonomie complète et marge de repli ; achats et transport uniquement si arrangeables à Duncan Town, pas de chantier."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Water Cay",
+  "description": [
+   "Water Cay est un petit cayo isolé des Ragged Islands, dans le sud-est des Bahamas, à l'extrémité de la chaîne des Jumentos. Il n'y a ni village ni infrastructure sur place. Le paysage tient à une plage de sable blanc et une eau turquoise, et l'on vient surtout pour la solitude et la beauté des fonds. C'est un lieu pour qui veut naviguer loin des routes touristiques.",
+   "Pour un voilier, Water Cay est une escale de beau temps. Le fond de sable permet de mouiller par 8 à 12 pieds annoncés, et l'on choisit le côté de l'île selon le vent. Le mouillage reste roulant, même au calme, et n'offre aucun abri sûr devant un front. Il n'y a rien à terre : il faut arriver autonome en eau et en vivres. Duncan Town, sur Ragged Island, ravitaille très peu et n'est pas une escale simple pour un bateau au tirant d'eau important."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Duncan Town, sur Ragged Island, n'est pas confirmé comme port d'entrée d'après mes recherches. Vérifiez la liste officielle des ports d'entrée des Bahamas avant de partir, et prévoyez un port de repli. Les ports marqués « sur demande » exigent un arrangement préalable."
+   ],
+   [
+    "Mouillage",
+    "Water Cay se mouille sur fond de sable, par 8 à 12 pieds annoncés. Le côté sud-ouest est le plus protégé des alizés d'est, mais le mouillage reste très roulant. Aucun abri sûr devant un front."
+   ],
+   [
+    "Services",
+    "Pas de marina ni de chantier. Il faut emporter eau et vivres pour toute la croisière. Les achats à Duncan Town ne sont possibles que s'ils sont arrangés à l'avance. Le réseau est faible : prévoyez une source météo fiable, idéalement une radio BLU."
+   ]
+  ],
+  "histoire": [
+   [
+    "XIXe siècle",
+    "Duncan Taylor exploite les marais salants de l'île, et Duncan Town, seule localité, porte son nom."
+   ],
+   [
+    "Années 1930",
+    "Le commerce du sel atteint son apogée sur Ragged Island, puis décline et la population émigre peu à peu."
+   ],
+   [
+    "8 septembre 2017",
+    "L'ouragan Irma frappe Duncan Town de plein fouet."
+   ],
+   [
+    "Février 2020",
+    "Une centrale solaire est mise en service sur Ragged Island à la fin du mois."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas",
+   "https://waterwayguide.com/anchorage/2-4100/water-cay",
+   "https://waterwayguide.com/knowledge-center/news-post/12472/discovering-the-ragged-islands-of-the-bahamas",
+   "https://waterwayguide.com/knowledge-center/news-post/12214/official-ports-of-entry-in-the-bahamas"
+  ],
+  "remarque": "Water Cay n'a pas d'histoire documentée trouvée dans les sources ; l'histoire donnée concerne Ragged Island. La page du guide sur Water Cay a renvoyé une erreur 403 à la lecture directe : les informations sur le mouillage proviennent de l'extrait affiché par la recherche, à recouper. Les profondeurs sont annoncées, sans garantie. Pas de port d'entrée confirmé à Duncan Town dans les sources : la liste officielle des Bahamas reste à vérifier. Aucune date de mise à jour ni coordonnée n'est donnée.",
+  "_tours": 7,
+  "_cout_usd": 0.04194995
+ }
+}

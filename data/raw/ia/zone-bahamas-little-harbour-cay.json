@@ -1,0 +1,57 @@
+{
+ "empreinte": "5a071460c36dff843b2e8d355eb5257daac31bb9",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Little Harbour Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Berry Islands",
+  "escales": [
+   "Little Harbour Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Chub Cay / Frazer’s Hog Cay — Mouillage et prix : Quai à Chub Cay, port d’entrée ; approches à marée et fonds sable/herbiers selon le côté. Frazer’s Hog : halte sur ancre sous réserve des conditions et d’un sable net, pas de prix privé vérifié.",
+   "Chub Cay / Frazer’s Hog Cay — Services et visite : Demander le stock d’eau, d’essence et de gazole au club, commerces limités. Aux cayes isolées telles que Hoffman’s Cay et Little Harbour Cay, ne compter ni sur pompe ni sur transport ; excursions de jour plutôt qu’un abri par front."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Little Harbour Cay",
+  "description": [
+   "Little Harbour Cay est une petite île habitée, au centre de la chaîne des Berry Islands, aux Bahamas. La chaîne compte une trentaine d'îles principales et plus d'une centaine de cayes, dont la plupart ne sont pas peuplées. Little Harbour Cay est un ancien port de pêche tranquille, loin des grandes stations : on y vient pour une pause calme, sur des fonds de sable clair, et pour le bar-restaurant du village, très connu des plaisanciers.",
+   "Pour un voilier, Little Harbour Cay n'est pour l'instant qu'un point d'intérêt, sans escale publiée. Le mouillage entre l'île et Cabbage Cay, gros rocher qui marque l'entrée de la baie intérieure, tient sur sable et offre un abri partiel contre les vents d'est, mais le bateau peut rouler. Deux mouillages sont posés au nord par le bar-restaurant du village : il faut les réserver sur VHF 68 avant de les prendre. Trois balises blanches signalent le passage le plus profond du haut-fond ; ses profondeurs sont annoncées, sans garantie.",
+   "À terre, les ressources sont minces : ni pompe à carburant ni transport, comme sur les autres cayes isolées de la zone. Pour l'eau, le carburant ou les courses, Chub Cay, port d'entrée de la zone, reste la base la plus sûre. Little Harbour Cay se prête donc à une visite de jour depuis un autre mouillage, plutôt qu'à un abri pour passer un front."
+  ],
+  "arriver": [
+   [
+    "Port d'entrée",
+    "Chub Cay est le port d'entrée de la zone, avec douane à la marina et carburant aux horaires annoncés. Aller directement au port d'entrée, pavillon jaune de quarantaine hissé, et ne pas débarquer avant la fin des formalités."
+   ],
+   [
+    "Mouillages",
+    "Deux mouillages sont posés au nord de l'île par le bar-restaurant du village ; il faut le contacter sur VHF 68 avant d'en prendre un. Sinon, mouillage sur sable entre l'île et Cabbage Cay, avec roulis."
+   ],
+   [
+    "Services à terre",
+    "Ni pompe à carburant ni transport à Little Harbour Cay. Pour l'eau, le carburant et les courses limitées, prévoir Chub Cay et demander le stock à l'avance. Pas d'abri contre un front : prévoir une visite de jour."
+   ]
+  ],
+  "histoire": [
+   [
+    "1836",
+    "Le gouverneur William Colebrooke installe sur les Berry Islands un groupe d'anciens esclaves affranchis."
+   ],
+   [
+    "2022",
+    "Le recensement compte environ 1 000 habitants sur l'ensemble de l'archipel, surtout à Great Harbour Cay."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Berry_Islands"
+  ],
+  "remarque": "Les pages du Waterway Guide et de CruisersWiki ont renvoyé une erreur 403 et n'ont pas pu être lues ; les détails de mouillage (balises, mouillages, tarif) viennent uniquement des résumés de recherche et sont à vérifier. Aucun tarif ni profondeur n'est retenu comme fiable. Les formalités de Chub Cay sont tirées de résumés de recherche, non de la page officielle des douanes.",
+  "_tours": 10,
+  "_cout_usd": 0.05647999
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "82b5eda4d8d7d7ee1b504c5ef296ac52a5e5af2e",
- "date": "2026-11-24",
+ "empreinte": "57e39829c222879f1a26617b546723c29d99af7c",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,7 +12,27 @@
   "connu": {
    "roulis": "Souvent rouleur (Houle et roulis)",
    "fond": "sable (Nature du fond)",
-   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))"
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "amarrage": "Ancre (Type de mouillage)",
+   "capacite": "1 à 3 bateaux (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "NE ; E (Secteurs abrités du vent)",
+   "saison": "Juin à novembre : saison cyclonique, vents et houles forts (Saison défavorable)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Roseau, à environ 5 km au sud : douanes et immigration (Port d’entrée le plus proche)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "EC$ (Devise)",
+   "surete_note": "Abordages signalés au sud de Roseau  ;  aucun incident trouvé pour Massacre dans mes recherches (Sûreté : précision)",
+   "surete": "Vigilance habituelle (Sûreté)",
+   "svc_supermarche": "Absent (Supermarché ou épicerie)",
+   "svc_boulangerie": "Absent (Boulangerie)",
+   "svc_marche": "Absent (Marché)",
+   "svc_glace": "Absent (Glace)",
+   "svc_restaurant": "Absent (Restaurant)",
+   "svc_bar": "Absent (Bar ou snack)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "relu": "oui"
   },
   "guide": [
    "Massacre / Mahaut",
@@ -21,37 +41,16 @@
   ],
   "manquants": [
    {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
-   {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -64,30 +63,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
    },
    {
     "champ": "houle_de",
@@ -105,12 +80,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -121,34 +90,8 @@
     }
    },
    {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -169,28 +112,6 @@
     "valeurs": {
      "oui": "Oui",
      "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
     }
    },
    {
@@ -215,12 +136,6 @@
     }
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -242,17 +157,6 @@
      "balise": "Dangers balisés, attention",
      "delicate": "Délicate, de jour seulement",
      "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -346,13 +250,6 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
-    "svc_marche": "Marché",
-    "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
@@ -386,160 +283,224 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "haute",
+    "champ": "bouees",
+    "valeur": "Aucune bouée dédiée connue à Massacre ; bouées privées à Roseau (Markus au nord, Seacat au sud)",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Fond de sable et aucune bouée ni quai signalés à Massacre : le mouillage se fait sur ancre."
+    "url": "https://www.noonsite.com/place/dominica/roseau/view/docking",
+    "justification": "Extrait de recherche noonsite (page non lue, 403) sur les bouées de Roseau ; rien trouvé pour Massacre même, guide sans infrastructure."
    },
    {
-    "champ": "capacite",
-    "valeur": "petite",
+    "champ": "houle_de",
+    "valeur": "O ; N",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Petite baie sans infrastructure ; le guide dit que les rafales gênent surtout quand plusieurs bateaux sont là."
+    "justification": "Le guide signale un ressac d'ouest ; un plaisancier a noté une houle du nord à Roseau, voisin. Déduction plausible."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "statut_detail",
+    "valeur": "Autorisé ; pas de clearance sur place, formalités à Roseau (douane, immigration)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Reprend le statut autorisé et l'absence de clearance sur place déjà notés ; formalités à Roseau, à environ 5 km au sud."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Gratuit ; aucune bouée ni service payant signalé à Massacre",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Prix nul déjà renseigné ; aucun service payant signalé pour ce mouillage."
+   },
+   {
+    "champ": "activites",
+    "valeur": "visite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://massacre.omeka.net/exhibits/show/places-where-kalinago-massacre/massacre",
+    "justification": "Le village de Massacre est une étape d'une exposition en ligne sur les lieux liés à un massacre kalinago."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Abrité des alizés d'est ; rafales catabatiques, plus gênantes à plusieurs bateaux",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Reprend la note du guide sur l'abri est et les rafales ; fond sableux, évitage à surveiller."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petit village sans animation nocturne signalée ; la houle et les rafales gênent davantage le repos."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Capacité de 1 à 3 bateaux et peu de visites signalées ; mouillage peu fréquenté."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; Roseau, à environ 5 km, est hors de la portée de 1 à 3 km."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; stations à Roseau, à environ 5 km, hors portée de 1 à 3 km."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; stations à Roseau, à environ 5 km, hors portée de 1 à 3 km."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucune collecte signalée sur le site."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun point de tri signalé sur le site."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun point de collecte d'huiles signalé."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun pompage signalé au mouillage."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; ateliers éventuels à Roseau, à environ 5 km."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun service nautique signalé à proximité."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun service nautique signalé à proximité."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun gréeur signalé à proximité."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; avitaillement nautique à Roseau, à environ 5 km."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucun travel-lift signalé à proximité."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucune grue signalée à proximité."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucune cale de halage signalée à proximité."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucune aire de carénage signalée à proximité."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; aucune douche publique signalée au mouillage."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'infrastructure dédiée à Massacre (guide) ; recharge de gaz éventuelle à Roseau, à environ 5 km."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
     "confiance": "haute",
     "source": "connaissance",
     "url": "",
-    "justification": "Marnage très faible aux Antilles ; les courants au mouillage sont négligeables."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E;NE",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Bonne protection contre les vents dominants, c'est-à-dire les alizés d'est à nord-est, selon l'article."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, vents et houles forts",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique officielle dans les Antilles, du 1er juin au 30 novembre."
-   },
-   {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune restriction ni bouée obligatoire connue à Massacre ; non vérifié auprès des autorités."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de bureau de douane à Massacre ; les formalités se font à Roseau."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Roseau, à environ 5 km au sud : douanes et immigration",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Roseau, port d'entrée à environ 5 km au sud (distance estimée d'après les coordonnées), avec facilités douanières signalées."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage libre sur le sable, sans bouée ni redevance signalée ; aucun tarif trouvé, prix non documenté."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "XCD",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "La Dominique utilise le dollar des Caraïbes orientales (EC$)."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=73347748",
-    "justification": "Abordages signalés au sud de Roseau (Noonsite) ; rien trouvé pour Massacre, donc vigilance habituelle."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Abordages signalés au sud de Roseau ; aucun incident trouvé pour Massacre dans mes recherches",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=73347748",
-    "justification": "Rapports d'abordages au sud de Roseau (Noonsite) ; aucun incident à Massacre dans les pages consultées."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Aucun commerce signalé à Massacre ; les courses se font à Roseau, à environ 5 km au sud."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Aucun commerce signalé à Massacre ; le ravitaillement se fait à Roseau, à environ 5 km au sud."
-   },
-   {
-    "champ": "svc_marche",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Le marché et le ravitaillement sont à Roseau, à environ 5 km au sud, pas à Massacre."
-   },
-   {
-    "champ": "svc_glace",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Aucun commerce signalé à Massacre ; rien de tel n'est mentionné sur place."
-   },
-   {
-    "champ": "svc_restaurant",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Aucun commerce ni restauration signalés à Massacre ; pas de plage ni de snack relevés."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "L'article ne signale ni snack ni bar à Massacre."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47833/la-dominique-une-escale-entre-nature-et-simplicite",
-    "justification": "Pas de quai ni de ponton à Massacre, donc pas de plein d'eau au quai."
+    "justification": "L'aéroport Douglas-Charles est dans le nord-est de l'île, à des dizaines de kilomètres du mouillage."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web et 2 pages lues avec succès (bateaux.com ; Noonsite Roseau et Navily ont refusé ou n'ont pas été trouvés). La seule source spécifique à Massacre est l'article bateaux.com (fond de sable, abri, pas de commerce, catabatiques quand plusieurs bateaux). Les champs profondeur, tirant, longueur, bouées, saison-détail, houle, calme, eau, nuisances, plage, fonds, paysage, approche et trajet annexe restent vides faute de source fiable. Les distances (Roseau ~5 km au sud) sont estimées d'après les coordonnées. Les valeurs de statut et de capacité sont des déductions à vérifier.",
-  "_tours": 9,
-  "_cout_usd": 0.06021154999999999
+  "remarque": "Recherches peu concluantes : les pages Navily (Newtown–Roseau) et noonsite (Roseau) renvoient 403 et n'ont pas été lues, seuls les extraits de recherche ont servi. Aucune source ne donne de profondeur, de tirant, de longueur ni de bouées pour Massacre lui-même ; ces champs restent absents. Roseau est à environ 5 km, donc hors de la portée « à proximité (1 à 3 km) » : les services à Roseau sont marqués « absent ». Les champs calme, affluence, activites, houle_de et les services sont surtout des déductions (confiance faible ou moyenne), à relire.",
+  "_tours": 8,
+  "_cout_usd": 0.04404356
  }
 }

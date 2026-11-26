@@ -1,0 +1,932 @@
+{
+ "empreinte": "4091ec51a984f4ccfa38e11bf7e764474c7401a5",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Muelle",
+  "zone": "République dominicaine · Hispaniola",
+  "position_wgs84": "18.3973, -68.8952",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "reservation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Postes visiteurs d'outre-mer indiqués (Predictwind, Dockwalk) ; Noonsite signale peu de places pour les transitoires."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : balisage du chenal « excellent », manœuvrabilité « bonne »."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "68",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Canal 68 sur Dockwalk, Noonsite et Marinas.com ; Predictwind indique le 64. À confirmer sur place."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : courant de marée « négligeable »."
+   },
+   {
+    "champ": "poste",
+    "valeur": "quai ; pendille",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind indique accostage à couple et à l'arrière (side-to et stern-to) sur pontons fixes ; type exact non précisé."
+   },
+   {
+    "champ": "places",
+    "valeur": "350",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk : 350 postes pour yachts jusqu'à 76 m. Noonsite annonce 370 places, d'où une confiance moyenne."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "76",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk : longueur maximale 76 m, maître-bau 13,7 m, tirant d'eau maximal 4 m."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk indique un tirant d'eau maximal de 4 m ; la profondeur au MLW est de 2 à 3 m (Predictwind)."
+   },
+   {
+    "champ": "catamarans",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : postes pour catamarans disponibles."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "en_ligne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.casadecampo.com.do/experiences/marina/",
+    "justification": "Le site officiel propose une page « Book a Slip » pour réserver un poste ; le processus n'est pas détaillé."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110 ; 220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La République dominicaine distribue en 110 et 220 V ; aucune source n'a précisé la tension au quai."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique dominicain à 60 Hz ; aucune source n'a précisé la fréquence au quai."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : port d'entrée « oui » ; le site officiel mentionne aussi douane et immigration sur place."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marina Casa de Campo elle-même (port d'entrée)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Le port est lui-même port d'entrée (Predictwind) ; pas d'autre port d'entrée proche identifié."
+   },
+   {
+    "champ": "langues",
+    "valeur": "es ; en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port touristique en République dominicaine ; espagnol langue locale, anglais usuel pour les plaisanciers."
+   },
+   {
+    "champ": "activites",
+    "valeur": "peche ; gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.casadecampo.com.do/experiences/marina/",
+    "justification": "Le site officiel cite la pêche sportive et la restauration au bord du port ; Predictwind liste marchés et restaurants."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Caméras de surveillance sur le site",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk signale des caméras de sécurité ; des sources tierces évoquent une sécurité 24 h, non lue en source primaire."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "rarement",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/?p=54259",
+    "justification": "Noonsite : peu de places pour les transitoires ; page inaccessible (403), information issue d'un extrait de recherche."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "37",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/?p=54259",
+    "justification": "Témoignage de plaisancier : 36,76 US$/nuit pour un 38 pieds ; date du témoignage inconnue, probablement ancienne."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/?p=54259",
+    "justification": "Même témoignage récent en dollars US ; les tarifs officiels publiés n'ont pas été trouvés."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/?p=54259",
+    "justification": "Le témoignage donne un tarif par nuit ; à vérifier auprès de la capitainerie."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "30",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://expedia.ie/Casa-De-Campo-Marina-La-Romana.d6249018.Attraction",
+    "justification": "Expedia : 30 min en voiture depuis l'aéroport de La Romana ; une autre source avance 10 min. Conflit."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk : eau douce disponible au port."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk : électricité disponible au port ; ampérage non précisé."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : gazole disponible au port."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : essence disponible au port."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : douches disponibles au port."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : toilettes disponibles au port."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk : wifi disponible au port."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : laverie disponible au port."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://dockwalk.com/superports/marina-casa-de-campo--415",
+    "justification": "Dockwalk : évacuation des eaux usées (sewage removal) proposée."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : recyclage (Recycling) listé parmi les équipements du port."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind liste un supermarché parmi les équipements ; distance réelle non précisée."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.casadecampo.com.do/experiences/marina/",
+    "justification": "Le site officiel mentionne la restauration au bord de l'eau à la marina."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : bar listé parmi les équipements du port."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : voilier (Sailmaker) listé parmi les services du port."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.predictwind.com/marinas/dominican-republic/provincia-de-la-altagracia/marina-casa-de-campo",
+    "justification": "Predictwind : possibilité de mise à sec (Haulout) listée au port."
+   }
+  ],
+  "remarque": "Le lieu est identifié comme Marina Casa de Campo (La Romana) : les coordonnées de la page officielle (18°23.9' N, 68°54.2' W) correspondent au dossier. Le guide ne renseigne aucun champ, donc aucun conflit avec « connu » ou « guide ». Points non résolus : canal VHF 68 contre 64 selon Predictwind ; 370 places (Noonsite) contre 350 ; 30 contre 10 min d'aéroport. Noonsite a renvoyé 403 à la lecture, ses informations viennent d'extraits de recherche. Aucun tarif officiel publié n'a été trouvé : le prix est un témoignage daté, à vérifier. Champs laissés vides faute de source : tirant d'entrée, gardiennage, aide à l'amarrage, abris cycloniques, houle, sanitaires, installations, accueil, calme, paysage, ampérage, et tarifs des services. Les champs svc_* ont été renseignés à partir d'une fiche générique (Predictwind) ; à valider.",
+  "_tours": 9,
+  "_cout_usd": 0.050618390000000006
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "empreinte": "a2d257bf0ab6d51ddffb9a4cfb7e1218fc341371",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Little Farmer’s Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Little Farmer’s Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Black Point / Great Guana, Little Farmer’s et Cave Cay — Mouillage et prix : Ancre par météo favorable dans les secteurs sableux reconnus, passes avec courant, bouées ou quai seulement sur accord. Ne pas compter sur un ponton privé ou sur les très faibles fonds côté banc.",
+   "Black Point / Great Guana, Little Farmer’s et Cave Cay — Services et visite : Black Point pour appoint, repas et laverie à confirmer ; aux petits cays, autonomie en eau et gazole/essence. Les îlots ne sont pas des escales de levage."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Little Farmer’s Cay",
+  "description": [
+   "Little Farmer’s Cay est une petite île des Exumas, aux Bahamas, rattachée au district de Black Point. Elle compte peu d’habitants, qui vivent en grande partie de la mer, et son village reste très petit. On y vient surtout pour une pause calme au bord du grand banc sableux, à l’écart des îles les plus fréquentées, et pour découvrir un mode de vie insulaire très simple.",
+   "Pour un voilier, le mouillage principal est une zone de sable, à 3 à 8 m de fond annoncés, sans permis, face au village ou dans la poche au nord de la passe. Des bouées y sont signalées, mais leur usage se fait sur accord. L’accès passe par la passe de Farmers Cut, où le courant porte plusieurs nœuds : on la franchit à l’étale ou dans le sens du courant. À terre, on trouve quelques bars et restaurants et peu de vivres frais. Carburant et eau sont à prévoir avant l’arrivée, et aucun quai n’est annoncé."
+  ],
+  "arriver": [
+   [
+    "Mouillage principal",
+    "Fond de sable, 3 à 8 m annoncés, sans permis. Face au village ou dans la poche au nord de la passe. Bouées signalées, à utiliser sur accord. Tenue au mouillage non précisée."
+   ],
+   [
+    "Passe de Farmers Cut",
+    "Passe étroite à fort courant de marée, parfois plusieurs nœuds. À franchir à l’étale ou dans le sens du courant, jamais le vent contre la marée. Sortie au jusant pour quitter l’île."
+   ],
+   [
+    "Services et approche",
+    "Peu de ressources à terre : quelques bars et restaurants, vivres frais rares. Carburant et eau à prévoir avant l’arrivée. Pas de quai ni de ponton annoncé. Piste d’aviation proche du village."
+   ]
+  ],
+  "histoire": [
+   [
+    "2010",
+    "Le recensement de la population indique 66 habitants sur l’île."
+   ],
+   [
+    "2015",
+    "Un reportage décrit la régate de février, où des voiliers de classe C arrivent par le bateau postal."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     2
+    ],
+    "nom": "Farmer’s Cay First Friday in February Festival",
+    "texte": "Fête et régate annuelles en février, avec des voiliers de classe C ; la date précise de chaque année n’est pas confirmée."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Little_Farmer%27s_Cay",
+   "https://yachtway.com/places-to-go/little-farmer-s-cay/",
+   "https://sailmagazine.com/cruising/windshifts-the-many-fs-of-little-farmers-cay/"
+  ],
+  "remarque": "Date exacte de la régate non confirmée. Port d’entrée et formalités d’entrée non renseignés dans les sources lues. Une page de référence sur l’accostage n’a pas pu être consultée (accès refusé) ; les informations de quai reposent sur les autres pages. Profondeurs annoncées, sans garantie. Les chiffres de population varient selon les sources, d’où l’absence de chiffre actuel.",
+  "_tours": 9,
+  "_cout_usd": 0.03570734
+ }
+}

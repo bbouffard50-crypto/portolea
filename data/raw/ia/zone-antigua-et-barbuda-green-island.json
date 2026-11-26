@@ -1,0 +1,64 @@
+{
+ "empreinte": "543a0bbe26d71ac6b9bfe0a543e779bdc2d494ea",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Green Island",
+  "niveau": "île",
+  "pays": "Antigua-et-Barbuda",
+  "dans": "Antigua-et-Barbuda",
+  "escales": [
+   "Green Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Antigua : North Sound / Jumby Bay–Long Island / Great Bird, Green et Nonsuch Bay — Amarrage, fond et prix : Bancs de récif et zones de conservation ; plats sableux discontinus. Les passages est/nord exigent lumière et lecture de l’eau ; pas de boucle raccourcie pour grand tirant d’eau. Bouées/accès de jour à vérifier. Green Island / Nonsuch Bay : passe sud-est entre York Island et Green Island, alignements et cartes indispensables ; fonds 3–7 m sable blanc de bonne tenue ; très abrité de la grande houle d’est par la barrière de corail, plan d’eau calme malgré le vent ; éviter les patates près des rives.",
+   "Antigua : North Sound / Jumby Bay–Long Island / Great Bird, Green et Nonsuch Bay — Approvisionnement, chantier, déplacements et visite : Aux îlots, autonomie ; restaurants/transport sur arrangement, pas de portique ni plein. Birding, snorkeling et plages si débarquement permis. Sentiers sur Green Island ; annexe aux pontons des hôtels-restaurants de Nonsuch Bay ; ni ravitaillement ni carburant."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Green Island",
+  "description": [
+   "Green Island est une petite île privée de la côte est d'Antigua, à l'entrée sud de Nonsuch Bay. Elle n'est séparée de la grande île que par un bras de mer d'environ 350 mètres. Basse, elle dépasse à peine quelques mètres au-dessus de la mer et se couvre de broussailles tropicales, avec des rivages rocheux et quelques plages de sable blanc. Son intérêt tient surtout à ses oiseaux, qui en font une zone importante pour l'avifaune des îles au large d'Antigua.",
+   "Pour un voilier, c'est une escale de mouillage dans Nonsuch Bay, protégée de la grande houle d'est par la barrière de corail ; l'eau reste calme même quand le vent souffle. La passe sud-est, entre York Island et Green Island, demande des alignements et des cartes à jour. Les fonds de 3 à 7 mètres, en sable blanc, sont annoncés sans garantie. Évitez les zones de patates près des rives. Par forte houle, mieux vaut ne pas venir : la traversée du banc de York peut devenir dangereuse. Le débarquement sur l'île dépend des règles du propriétaire."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Nonsuch Bay n'a ni douane ni immigration. Il faut d'abord passer par un port d'entrée d'Antigua, English Harbour ou Jolly Harbour. Seul le capitaine descend au bureau ; l'équipage reste à bord. Pavillon Q et pré-enregistrement possibles. Horaires annoncés : 8 h à 15 h 45, à confirmer."
+   ],
+   [
+    "Mouillages",
+    "Dans Nonsuch Bay, on mouille sur sable près de Green Island, au sud de l'île et à Tenpound Bay. Fonds de 3 à 7 mètres annoncés. Évitez les bancs de récif et vérifiez les règles d'accès de jour, qui peuvent changer."
+   ],
+   [
+    "Services à terre",
+    "Pas de ravitaillement ni de carburant sur place. Les restaurants et hôtels de Nonsuch Bay ont des pontons où l'annexe peut accoster, sur arrangement. Des sentiers sont tracés sur Green Island, à parcourir si le débarquement est permis. Prévoyez l'autonomie."
+   ]
+  ],
+  "histoire": [
+   [
+    "1673",
+    "Le colonel Richard Ayres obtient la concession de Green Island."
+   ],
+   [
+    "1731",
+    "L'île appartient alors à Stephen Blizard."
+   ],
+   [
+    "1947",
+    "Green Island devient propriété du Mill Reef Club."
+   ],
+   [
+    "1981",
+    "Antigua-et-Barbuda accède à l'indépendance le 1er novembre."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Green_Island_(Antigua_and_Barbuda)"
+  ],
+  "remarque": "Sur les quatre pages tentées, une seule a pu être lue (Wikipédia anglais). Les autres (Cruisers' Wiki, Noonsite, Antigua Nice) ont répondu 403 ; leurs informations sur Nonsuch Bay, les formalités et Tenpound Bay viennent des extraits de recherche, non vérifiés sur la page. Pour la date d'indépendance, l'extrait cité est issu d'une recherche, non d'une page lue. Points à vérifier : le statut de Green Island (propriété privée du Mill Reef Club selon Wikipédia, accès nord décrit comme possible par une autre source) ; le statut de Barbuda comme port d'entrée (contradictoire, non mentionné dans le texte) ; les horaires de bureau. Aucun événement annuel sûr n'a été trouvé. Le champ « arriver » ne contient pas de coordonnées.",
+  "_tours": 10,
+  "_cout_usd": 0.056539120000000005
+ }
+}

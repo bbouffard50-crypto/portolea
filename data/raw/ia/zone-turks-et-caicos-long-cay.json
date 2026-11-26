@@ -1,0 +1,48 @@
+{
+ "empreinte": "18ae034cf1b8fb705dcb7bd0831c74d098569aed",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Long Cay",
+  "niveau": "île",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Caïcos",
+  "escales": [
+   "Ambergris Cay Marina (port ou marina)",
+   "Long Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "South Caicos : Cockburn Harbour et Long Cay — Mouillage et prix : Port d’entrée ; ancre dans le sable, environ 2,4 à 4,6 m rapportés derrière le récif selon secteur. Garder la passe et les bateaux de pêche libres, ne pas prendre des fonds clairs pour de l’eau profonde.",
+   "South Caicos : Cockburn Harbour et Long Cay — Services, accès et visite : Port de pêche, achats modestes et taxi ; plein à flot et levage à confirmer. Long Cay sans services, snorkeling uniquement selon courant et météo."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Long Cay",
+  "description": [
+   "Long Cay est une île inhabitée, longue d'environ 4,8 km et large souvent de moins de 30 m, posée juste au sud de South Caicos. Ses falaises de calcaire la rendent facile à repérer. Elle fait partie du parc national Admiral Cockburn, avec Middleton Cay et les Six Hills Cays. On y vient pour ses criques abritées, ses eaux peu profondes et turquoise côté ouest, et pour les iguanes des Turks-et-Caïcos qui vivent sur ses pentes.",
+   "Pour un voilier, Long Cay ne se visite pas pour ses services : il n'y en a aucun sur l'île, et la baignade ou le snorkeling dépendent du courant et de la météo. Le mouillage se fait sur fond de sable derrière le récif, dans le secteur de Cockburn Harbour ; les profondeurs annoncées vont d'environ 2,4 à 4,6 m selon l'endroit, sans garantie. Laissez la passe libre pour les bateaux de pêche, et ne prenez pas les fonds clairs pour de l'eau profonde : vérifiez à la sonde."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Cockburn Harbour, sur South Caicos, est un port d'entrée. Présentez-vous au port de pêche, auprès du Port Captain, où douane et immigration viennent en principe à la rencontre des bateaux. Appelez sur le canal 16 avant d'arriver : les horaires sont limités et les frais se règlent en espèces."
+   ],
+   [
+    "Mouillage",
+    "Mouillage sur sable à Cockburn Harbour, derrière le récif, en gardant la passe et les bateaux de pêche dégagés. Les fonds annoncés vont de 2,4 à 4,6 m selon le secteur, sans garantie. Les grands bateaux ne peuvent pas approcher les quais locaux, trop peu profonds."
+   ],
+   [
+    "Services à terre",
+    "South Caicos a un port de pêche, de petits commerces et des taxis. Le plein et le levage sont à confirmer à l'avance, et les réparations restent limitées. Long Cay n'a aucun service : c'est une courte traversée en bateau depuis Cockburn Harbour."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://www.visittci.com/other-islands/long-cay"
+  ],
+  "remarque": "Le nom « Long Cay » désigne aussi deux autres cays, près de Grand Turk et à Providenciales ; cette fiche ne traite que celui de South Caicos. Les informations sur l'entrée à Cockburn Harbour et sur les services de South Caicos viennent de résumés de recherche, sans lecture complète des pages officielles (une source a refusé l'accès) : à confirmer auprès de la douane avant l'arrivée. Aucun fait établi sur l'histoire propre de l'île ni sur une fête annuelle n'a été trouvé, d'où les champs vides.",
+  "_tours": 8,
+  "_cout_usd": 0.05506932000000001
+ }
+}

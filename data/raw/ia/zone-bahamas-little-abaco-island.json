@@ -1,0 +1,70 @@
+{
+ "empreinte": "2ba852468c8c3ff4dcc3dda065e49cf4c93e791c",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Little Abaco Island",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Abacos",
+  "escales": [
+   "Fox Town (point d’intérêt)",
+   "Little Abaco Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Spanish Cay, Little Abaco / Fox Town, Walker’s Cay et Grand Cay — Mouillage et prix : Spanish Cay : marina/point d’entrée dans la liste officielle. Autres ports ou anses du nord : approche sur carte récente et bassins de faible profondeur, état du quai et droit d’entrée à confirmer ; pas de tarif général.",
+   "Spanish Cay, Little Abaco / Fox Town, Walker’s Cay et Grand Cay — Services et visite : Appeler pour eau et carburant, peu de secours logistiques. Birding, pêche et plages ; autres cays du nord à traiter comme autonomes, pas de levage vérifié."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Little Abaco",
+  "description": [
+   "Little Abaco est l'une des deux grandes îles de l'archipel des Abacos, dans le nord des Bahamas. Elle s'étend juste à l'ouest de la pointe nord de Great Abaco. Son sol est calcaire, et la côte atlantique de l'archipel est protégée par une barrière de récifs. L'île est peu peuplée : on y vient surtout pour la vie tranquille, l'observation des oiseaux, la pêche et les plages, loin des grandes stations de l'archipel.",
+   "Pour un voilier, l'entrée officielle se fait à la marina de Spanish Cay, île privée proche du nord de Little Abaco, qui dispose d'un bureau de douane et d'immigration. Les frais de dédouanement sont annoncés entre 50 et 125 dollars selon la nuitée, à confirmer avant l'arrivée. À Fox Town, à la pointe nord-ouest de l'île, on trouve un mouillage, des provisions, du carburant, une clinique et quelques restaurants. Les autres cays du nord se traitent en autonomie, sans levage vérifié."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Spanish Cay a une marina et un bureau de douane et d'immigration : c'est le point d'entrée officiel de la zone. Demander le permis de navigation en ligne avant d'arriver, sinon à l'arrivée. Pavillon jaune, et seul le capitaine descend à terre avant le visa."
+   ],
+   [
+    "Frais et mouillage",
+    "Frais de dédouanement annoncés entre 50 et 125 dollars selon qu'on passe la nuit à la marina ; à confirmer avant l'arrivée. Fox Town, à la pointe nord-ouest de l'île, offre un mouillage annoncé comme bien abrité des vents de sud-est à sud-ouest au-delà de 15 nœuds."
+   ],
+   [
+    "Services à terre",
+    "Fox Town dispose de provisions, de carburant sur le quai, d'une clinique et de restaurants ; le débarquement se fait au quai du gouvernement. À Spanish Cay, demander l'eau et le carburant à l'avance : les ressources de secours sur place sont rares."
+   ]
+  ],
+  "histoire": [
+   [
+    "Avant 1500",
+    "Les Lucayens sont les premiers habitants connus des Abacos, qu'ils appelaient Lucayoneque."
+   ],
+   [
+    "1513",
+    "Juan Ponce de León aborde les Abacos."
+   ],
+   [
+    "Août 1783",
+    "Environ 1 500 loyalistes quittent New York pour s'installer sur Abaco."
+   ],
+   [
+    "Août 1973",
+    "Le mouvement pour l'indépendance d'Abaco est fondé pour réclamer l'autonomie dans une Bahamas fédérale."
+   ],
+   [
+    "1er septembre 2019",
+    "L'ouragan Dorian touche terre sur les Abacos et y cause de lourds dégâts."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Abaco_Islands",
+   "https://www.bahamas.com/boating-faqs"
+  ],
+  "remarque": "Pages lues : Wikipédia (Abaco Islands) et bahamas.com (formalités). Les pages Noonsite (clearance de Spanish Cay) et Waterway Guide (Fox Town) ont renvoyé une erreur 403 ; les frais, le mouillage de Fox Town et les services ne viennent donc que des extraits de recherche, à vérifier. Les sources divergent sur la position exacte de Spanish Cay par rapport à Little Abaco ; le texte suit le dossier. Aucune fête ou régate annuelle sûre trouvée, donc evenements vide. L'histoire est celle de l'archipel, faute de faits établis propres à Little Abaco.",
+  "_tours": 10,
+  "_cout_usd": 0.06030159000000001
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "empreinte": "d55d33de5d9ef105f15ae4b89c839cd89021e4b8",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Leaf Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Leaf Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Nord Exumas : Highborne Cay / Allan’s–Leaf Cay / Norman’s Cay — Mouillage et prix : Marina à Highborne et Norman’s selon poste ; ancre sur plaque de sable hors herbiers, récifs et chenaux. Les zones peu profondes et courants de passe limitent les fenêtres ; pas de prix d’ancre privée général.",
+   "Nord Exumas : Highborne Cay / Allan’s–Leaf Cay / Norman’s Cay — Services et visite : Eau et carburant à réserver aux marinas, autonomie pour les cays sans quai. Iguanes à ne pas nourrir, snorkeling seulement par faible courant ; pas de portique vérifié."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Leaf Cay",
+  "description": [
+   "Leaf Cay est un petit cay du groupe des Allen's Cays, dans le nord des Exumas, en Bahamas. Ses plages de sable clair et ses eaux peu profondes en font une halte de quelques heures pour les voiliers qui descendent ou remontent la chaîne. Ce qui retient surtout l'attention, ce sont les iguanes de roche qui vivent en liberté entre les raisiniers de mer et les mangroves. Il s'agit d'une sous-espèce des iguanes des Bahamas, considérée comme menacée.",
+   "Pour un voilier, le mouillage se tient sur fond de sable clair, à distance des herbiers marins et des coraux, avec un abri qui dépend du vent. Des retours de croisière indiquent que le côté est de l'île est plus confortable quand le vent fraîchit d'ouest ou du nord. L'eau et le carburant s'obtiennent dans les marinas de Highborne Cay ou de Norman's Cay, selon le poste. Hors des quais, l'autonomie doit être complète. Le snorkeling demande un courant faible, et il vaut mieux ne pas nourrir les iguanes."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Leaf Cay n'a pas de port d'entrée. Les formalités se font dans un port officiel des Exumas, George Town étant le principal point de référence ; un préenregistrement en ligne peut alléger la démarche. Vérifier les frais auprès de la douane."
+   ],
+   [
+    "Mouillage et ravitaillement",
+    "Mouillage possible sur fond de sable clair, à distance des herbiers marins et des coraux. Pour l'eau et le carburant, il faut passer par les marinas de Highborne ou de Norman's, selon le poste. Hors des quais, l'autonomie doit être complète."
+   ],
+   [
+    "Approche et prudence",
+    "Tirant d'eau faible par endroits et courant soutenu dans les passes : mieux vaut arriver à marée et lumière favorables. Profondeurs annoncées, sans garantie ; vérifier sur une carte récente. Aucun tarif d'ancrage privé n'est établi."
+   ]
+  ],
+  "histoire": [
+   [
+    "1958",
+    "Le parc terre-mer des Exuma Cays est créé ; il est présenté comme la première aire marine protégée des Bahamas."
+   ],
+   [
+    "1959",
+    "La loi qui crée le Bahamas National Trust est signée ; cet organisme gère ensuite le parc."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://sailmagazine.com/?p=14415",
+   "https://waterwayguide.com/anchorage/2-3347/allen-leaf-cay-central",
+   "https://bnt.bs/who-we-are/how-we-began/",
+   "https://bnt.bs/explore/exuma/exuma-cays-land-sea-park/"
+  ],
+  "remarque": "Les entrées d'histoire concernent le parc terre-mer des Exuma et l'organisme qui le gère : aucune date propre à Leaf Cay n'a été trouvée. Le dossier ne dit pas si le mouillage est dans le périmètre du parc, je ne l'affirme pas. Les sources ont été lues par extraits de recherche, pas en entier. Le statut de la population d'iguanes reste incertain, et le transfert de 2002 n'a pas pu être confirmé : il n'est pas repris. Les formalités douanières et les frais sont à vérifier auprès de la douane.",
+  "_tours": 4,
+  "_cout_usd": 0.02892483
+ }
+}

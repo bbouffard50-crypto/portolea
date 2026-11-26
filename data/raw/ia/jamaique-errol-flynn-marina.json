@@ -1,0 +1,889 @@
+{
+ "empreinte": "db9d8bd290c9aec08b7270f2d51de07534b3fc96",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Errol Flynn Marina",
+  "zone": "Jamaïque · Jamaïque",
+  "position_wgs84": "18.1806, -76.4533",
+  "connu": {
+   "svc_douches": "Sur place (Douches)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "svc_essence": "Sur place (Essence)",
+   "places": "32 (Places au total (nombre))",
+   "tirant_poste": "4 (Tirant d’eau aux postes (m))",
+   "vhf": "16 / 68 (Canal VHF)",
+   "nature": "Marina (Type d’installation)",
+   "clearance": "Oui (Clearance sur place)"
+  },
+  "guide": [
+   "Port Antonio : Errol Flynn Marina, West Harbour",
+   "Amarrage, prix et fond : Quai dans le port ouest : environ 32 places, tirant d’eau jusqu’à 4 m. VHF 16 / 68, +1 876 715 6044, tous les jours 8 h–17 h. Port d’entrée : immigration, douane et santé se déplacent à la marina sur appel VHF ; demander où attendre sous pavillon Q et où mouiller hors chenal. Port abrité, pas de prix 2026 confirmé ici.",
+   "Services et visite : Eau et électricité à tous les pontons ; douches et WC modernes, laverie. Gasoil et SP ; eaux noires pompées. Chantier : portique 100 t, largeur annoncée 24 pi / 7,3 m, à valider. Supermarchés, marchés, banques, restos à pied à Port Antonio ; transport, rafting sur le Rio Grande et excursions."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_boulangerie": "Boulangerie",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Marina commerciale ouverte aux plaisanciers de passage ; le wifi est inclus pour les clients de la marina (fiche Moon Jamaica, non datée)."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/PrintTopic3002.aspx",
+    "justification": "Chenal décrit comme bouéyé et éclairé dans un compte rendu de croisière (extrait de recherche, 2008) ; profondeur non mesurée."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible en mer des Caraïbes ; courant négligeable dans le port abrité de West Harbour, à vérifier localement."
+   },
+   {
+    "champ": "poste",
+    "valeur": "quai",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "32 postes au quai avec pompe à eaux noires à chaque poste, selon un article de 2007 (configuration probablement inchangée)."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "106",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "Postes prévus jusqu'à 350 pieds de longueur hors tout selon un article de 2007, soit environ 106 m."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "Aucune réservation en ligne trouvée ; contact par téléphone (+1 876 715 6044) ou VHF, selon les fiches consultées."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Port Antonio même : douane, immigration et santé à la marina, sur appel VHF 16/68",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "Services de douane et d'immigration sur place à la marina, 24 h, selon un article de 2007 ; à reconfirmer."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "30",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Déduit d'un tarif non daté de 0,75 US$ par pied et par nuit (environ 39 pieds) ; tarif 2026 non confirmé."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Tarifs publiés en dollars US, sans date connue."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Tarif journalier par pied, donc montant par nuit et par bateau pour un 12 m ; date du tarif inconnue."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité au compteur (0,09 US$/gal, 0,24 US$/kWh, tarifs non datés) ; wifi inclus pour les clients",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Eau et électricité facturées au compteur, wifi compris pour les clients, selon une fiche sans date ; à confirmer."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anglais, langue officielle de la Jamaïque."
+   },
+   {
+    "champ": "activites",
+    "valeur": "excursion; gastronomie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rafting sur le Rio Grande et excursions depuis Port Antonio ; marché et commerces proches du port."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Complexe clos ; piscine et pontons réservés aux clients de la marina, selon une fiche sans date."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110; 220",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique jamaïcain en 110 et 220 V ; tension exacte au quai non vérifiée."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "50",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Réseau électrique jamaïcain en 50 Hz, selon mes connaissances ; à confirmer à la marina."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident grave trouvé ; complexe clos avec sécurité annoncée, valeur par défaut prudente."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Complexe clos, sécurité 24 h annoncée dans un article de 2007, à confirmer",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "Sécurité 24 h annoncée dans un article de 2007 ; pas d'information récente sur les incidents."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://theculturetrip.com/north-america/caribbean/jamaica/articles/exploring-jamaicas-errol-flynn-marina-through-17-instagrams",
+    "justification": "Cadre montagneux et baie abritée décrits dans un article de voyage ; beauté du site largement citée."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://theculturetrip.com/north-america/caribbean/jamaica/articles/exploring-jamaicas-errol-flynn-marina-through-17-instagrams",
+    "justification": "Port abrité décrit par un article de voyage ; clapot possible par vent fort d'est."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/PrintTopic3002.aspx",
+    "justification": "Entrée étroite et chenal balisé et éclairé selon des comptes rendus ; prudence sur la profondeur au passage."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril, haute saison touristique",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison touristique jamaïcaine d'hiver, selon mes connaissances générales."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Électricité facturée au compteur à la marina, donc disponible sur place."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Wifi proposé aux clients de la marina, selon une fiche Moon Jamaica."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "Bar pour les équipages sur place, et restaurant à l'intérieur du complexe, selon un article de 2007."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/",
+    "justification": "Chantier avec travel-lift de 100 t annoncé, dit le seul de ce type dans le nord des Caraïbes (article de 2007)."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pharmacies dans le centre de Port Antonio, à moins de 3 km du port."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Hôpital de Port Antonio dans la ville, à quelques kilomètres de la marina ; à vérifier."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis disponibles dans Port Antonio, à quelques kilomètres du port."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Eau facturée au compteur (0,09 US$/gal), selon une fiche non datée."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Électricité facturée au compteur (0,24 US$/kWh), selon une fiche non datée."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Gazole vendu à la pompe du chantier ; carburant payant."
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Essence vendue sur place ; carburant payant."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moonjamaica.com/node/728",
+    "justification": "Wifi inclus pour les clients de la marina ; un café Internet reste payant pour les non-clients."
+   }
+  ],
+  "remarque": "Recherches : 3 (FR et EN), 2 pages lues avec succès (powerandmotoryacht, moonjamaica). Noonsite a répondu 403 aux deux tentatives de lecture ; je n'ai utilisé que les extraits de recherche pour l'OCC et le fil Culture Trip. Plusieurs sources datent de 2007 à 2023 ; les tarifs sont non datés et non confirmés pour 2026, ce que le dossier signale déjà. Laissés vides faute de source fiable : tirant_entree (profondeurs contradictoires : 7,38 m, 8 m, pas de mesure du chenal), catamarans, houle, cyclone, places_visiteurs, sanitaires, installations, accueil, disponibilite, gardiennage, amperage, aide_amarrage, aeroport_min, et la plupart des services. Champs connaissance à confirmer sur place : tension, fréquence, saison, marée, urgences, taxi.",
+  "_tours": 9,
+  "_cout_usd": 0.05091926
+ }
+}

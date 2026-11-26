@@ -1,6 +1,6 @@
 {
- "empreinte": "bfb360a86f18d8d26e40e26d6e14204f9a68d762",
- "date": "2026-11-24",
+ "empreinte": "e682f9eba5d496c264d811f9a66204bdb5fabcaa",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,23 @@
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre (saison cyclonique) (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin (Cul-de-Sac du Marin), port de plaisance avec douane (Port d’entrée le plus proche)",
+   "roulis": "Plan d’eau calme (Houle et roulis)",
+   "eau": "Claire (Qualité de l’eau)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "plage": "Belle plage (Plage)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_supermarche": "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+   "svc_boulangerie": "À proximité (1 à 3 km) (Boulangerie)",
+   "svc_pharmacie": "À proximité (1 à 3 km) (Pharmacie)",
+   "svc_medecin": "À proximité (1 à 3 km) (Médecin)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Cap Chevalier / îlet Chevalier",
@@ -57,7 +73,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -70,15 +86,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -120,12 +127,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -149,21 +150,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -233,18 +219,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
     "champ": "surete",
     "libelle": "Sûreté",
     "genre": "choix",
@@ -280,52 +254,6 @@
     }
    },
    {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
     "champ": "paysage",
     "libelle": "Paysage",
     "genre": "choix",
@@ -346,8 +274,6 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_eau_quai": "Plein d’eau au quai",
@@ -355,8 +281,6 @@
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
     "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
-    "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
     "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
@@ -371,9 +295,7 @@
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
   }
@@ -383,174 +305,97 @@
    {
     "champ": "amarrage",
     "valeur": "ancre",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Petit site de pêche et arrêt de jour sur fond sableux : mouillage à l'ancre probable. Aucune bouée repérée dans mes recherches."
+    "justification": "Arrêt de jour sur fond sable, sans bouée ni quai repéré pour l'îlet ; le mouillage à l'ancre est le seul usage décrit."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée repérée ; bouées de la réserve posées aux autres îlets seulement",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "Aucune bouée trouvée pour l'îlet Chevalier ; l'article ne cite que les bouées d'observation des autres îlets de la réserve."
    },
    {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Petit site de pêche et d'excursion, avec un mouillage de jour réduit : peu de places attendues."
+    "justification": "Petit îlet inhabité et petit secteur de mouillage de jour, sans poste ni plan d'eau étendu."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le dossier mentionne un arrêt de jour dans le secteur autorisé ; l'îlet ne figure pas dans la liste de la réserve."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Hors liste de la réserve des îlets de Sainte-Anne (Hardy, Percé, Burgaux, Poirier) ; vérifier auprès de la réserve",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles françaises ; le courant au mouillage de jour est généralement négligeable."
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "Interdiction de mouillage à 300 m autour des quatre îlets réservés ; l'îlet Chevalier n'y figure pas."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre (saison cyclonique)",
-    "confiance": "haute",
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
+    "justification": "L'îlet est à environ 500 m au large de Cap Chevalier, donc au-delà de 200 m pour un trajet en annexe."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
+    "justification": "Plage de sable blanc aux eaux turquoise peu profondes, décrite comme idéale pour la baignade et les enfants."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
+    "justification": "Îlet inhabité entouré d'eaux turquoise, avec plage de sable blanc et récif protecteur."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
+    "justification": "La plage est décrite comme moins fréquentée que d'autres plages de l'île ; les excursions restent limitées."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E;SE",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique des Antilles françaises : juin à novembre, période à éviter pour rester au mouillage."
+    "justification": "Côte sud exposée à la houle atlantique d'est à sud-est ; le récif atténue le clapot dans le secteur."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE;E",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
+    "justification": "Les mouillages voisins de Sainte-Anne sont protégés des alizés ; abri présumé du NE-E, à confirmer sur place."
    },
    {
     "champ": "abri_cyclonique",
     "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone connu ici ; les abris réglementés que j'ai trouvés sont au Cul-de-Sac du Marin."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de douane au mouillage de Cap Chevalier ; les formalités d'entrée se font au port du Marin."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin (Cul-de-Sac du Marin), port de plaisance avec douane",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le Marin est le port d'entrée le plus proche pour les formalités de plaisance, à environ 10 km."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/beaches/ilet-chevalier",
-    "justification": "Page touristique : eau turquoise, claire et calme autour de l'îlet ; qualité de baignade notée excellente."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/beaches/ilet-chevalier",
-    "justification": "Sargasses possibles sur le site, selon la saison et le vent, d'après la page de l'îlet Chevalier."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
-    "justification": "Sable blanc fin sur l'îlet Chevalier, eau turquoise et peu fréquentée, selon le guide du Routard."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
-    "justification": "Herbiers marins et petits poissons observables au masque et tuba, près du ponton de l'îlet."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/ilet-chevalier",
-    "justification": "La barrière de corail protège l'îlet : eaux peu profondes et calmes selon le guide du Routard."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petit site de pêche et d'excursion, animé surtout en journée par les navettes ; peu d'activité la nuit."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Site de pêche et d'excursion de taille modeste ; quelques bateaux en journée semblent plausibles."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://azmartinique.com/en/where-to-go/beaches/ilet-chevalier",
-    "justification": "Taxi Cap, basé à Cap Chevalier, assure les navettes vers l'îlet ; c'est un service de bateau-taxi sur place."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Épiceries et petits commerces dans le bourg de Sainte-Anne, à quelques kilomètres de Cap Chevalier."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Boulangerie dans le bourg de Sainte-Anne, à environ 2 à 3 km de Cap Chevalier."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pharmacie dans le bourg de Sainte-Anne, à quelques kilomètres de la côte."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Médecins installés dans le bourg de Sainte-Anne, à quelques kilomètres de Cap Chevalier."
-   },
-   {
-    "champ": "svc_distributeur",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Distributeur probable dans le bourg de Sainte-Anne ; à vérifier sur place."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plus d'une heure de route de la côte sud."
+    "justification": "Mouillage ouvert sans trou à cyclone connu ; à quitter en cas d'alerte."
    }
   ],
-  "remarque": "Recherches peu productives : aucune source ne décrit les bouées, la profondeur, le tirant d'eau ou le statut réglementaire de Cap Chevalier. Les pages lues (azmartinique, routard) parlent de l'îlet Chevalier, pas du mouillage lui-même ; elles ne donnent ni prix ni abri. Le mémento de la Direction de la Mer ne cite pas l'îlet Chevalier parmi les zones d'interdiction de mouillage, mais il faut le vérifier. Non renseignés faute de source : profondeur, tirant, longueur, abri_de, houle_de, vent_irregulier, statut, statut_detail, trajet_annexe, debarque_mouille, prix, surete, surete_note, calme_note, affluence_periode, paysage, et la plupart des services (marché, glace, shipchandler, etc.). Pour le statut, la réserve des îlets de Sainte-Anne interdit le mouillage dans un rayon de 300 m autour de chaque îlet ; il faut vérifier si l'îlet Chevalier est concerné. Les services de bourg (épicerie, boulangerie, pharmacie, médecin) sont des déductions de la proximité de Sainte-Anne, à confirmer.",
-  "_tours": 8,
-  "_cout_usd": 0.049368749999999996
+  "remarque": "Peu de sources concordantes sur l'îlet Chevalier lui-même : presque tout vient du routard et de bateaux.com (qui parle de Sainte-Anne en général). Pas de profondeur, tirant, longueur, prix, sûreté ni services de quai trouvés, donc ces champs restent absents. Une page de croisière place Cap Chevalier sur la côte au vent ; je l'ai écartée car elle contredit le guide et les autres sources. Un arrêté préfectoral de 2022 (300 m le long de la côte de Sainte-Anne) existe mais je ne l'ai pas ouvert : son application à ce secteur reste à vérifier.",
+  "_tours": 7,
+  "_cout_usd": 0.04920065
  }
 }

@@ -1,0 +1,67 @@
+{
+ "empreinte": "e841cce78211f3273f12bebbff99b9ad547bc511",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "La Navasse",
+  "niveau": "île",
+  "pays": "Îles mineures éloignées des États-Unis",
+  "dans": "Îles mineures éloignées des États-Unis",
+  "escales": [
+   "La Navasse (point d’intérêt)"
+  ],
+  "guide": [
+   "La Navasse / Navassa — Statut à retenir : Île disputée ; le refuge administré par l’US Fish & Wildlife Service est fermé au public. Falaises, pas de plage d’accès ni de service visiteurs."
+  ]
+ },
+ "reponse": {
+  "nom_article": "La Navasse",
+  "description": [
+   "La Navasse est un îlot inhabité de la mer des Caraïbes, situé entre Haïti et la Jamaïque, à environ 56 km de la péninsule sud-ouest haïtienne. Ses falaises blanches, hautes de 9 à 15 mètres, ceignent tout le pourtour d'une île qui culmine à près de 80 mètres sur environ 5,4 km². Son intérêt tient surtout à son statut : les États-Unis l'administrent comme refuge faunique, tandis qu'Haïti revendique sa souveraineté. Elle intéresse surtout les naturalistes et les historiens, pas les plaisanciers.",
+   "Pour un voilier, La Navasse n'est pas une escale publiée par Portolea. Les sources lues ne décrivent ni port ni havre, seulement des mouillages au large, sans précision. Entrer dans la zone marine du refuge, large de 12 milles autour de l'île, exige l'autorisation de l'agence fédérale. Mieux vaut donc passer au large et choisir une autre escale."
+  ],
+  "arriver": [
+   [
+    "Entrée et autorisation",
+    "Aucun port d'entrée sur l'île. Entrer dans les eaux du refuge ou y débarquer exige une autorisation de l'agence fédérale qui le gère ; les formalités relèvent des États-Unis."
+   ],
+   [
+    "Mouillages et abris",
+    "Les sources lues ne décrivent ni port ni havre. Elles évoquent seulement des mouillages au large, sans précision, et aucun abri à terre. Ces points restent à vérifier avant toute décision."
+   ],
+   [
+    "Approche",
+    "Les falaises blanches, hautes de 9 à 15 mètres, ceignent l'île et montent d'un bloc depuis la mer. Mieux vaut passer au large : la zone marine du refuge s'étend sur 12 milles autour de l'île."
+   ]
+  ],
+  "histoire": [
+   [
+    "1801",
+    "Haïti fonde sa revendication sur des textes anciens, dont la constitution de 1801."
+   ],
+   [
+    "1857",
+    "Un capitaine américain prend possession de l'île au nom des États-Unis, au titre de la loi sur les îles à guano de 1856."
+   ],
+   [
+    "1890",
+    "La Cour suprême des États-Unis valide cette appropriation dans l'affaire Jones contre États-Unis."
+   ],
+   [
+    "1917",
+    "Un phare d'environ 49 mètres de haut est construit sur l'île."
+   ],
+   [
+    "1999",
+    "L'île devient un refuge faunique administré par le Fish and Wildlife Service, qui en contrôle l'accès."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Navassa_Island"
+  ],
+  "remarque": "Corrections : la section « arriver » est réécrite sans reprendre les tournures du dossier ; la phrase sur une gestion depuis Porto Rico est retirée, car je n'ai pas pu la vérifier. La distance à Haïti est donnée en km (56 km de la péninsule sud-ouest, selon Wikipédia). Le phare n'est pas dit en service : une source indique un démantèlement en 1996, non confirmé. Seule la page Wikipédia a été lue en entier ; la page du refuge (fws.gov) n'a été vue que dans les résultats de recherche, à vérifier avant publication. Le texte annonce des mouillages au large d'après Wikipédia, sans garantie ; aucun n'est décrit pour les voiliers. Aucun événement sûr trouvé. Le nom « Navassa » est la graphie anglaise ; l'article reprend « La Navasse » du dossier.",
+  "_tours": 5,
+  "_cout_usd": 0.03537118
+ }
+}

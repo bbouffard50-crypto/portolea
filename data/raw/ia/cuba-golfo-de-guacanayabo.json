@@ -1,0 +1,482 @@
+{
+ "empreinte": "d51f96da3f109db2a102d7deabbffd6a8483c429",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Golfo de Guacanayabo",
+  "zone": "Cuba · Cuba",
+  "position_wgs84": "20.4657, -77.4718",
+  "connu": {
+   "statut_detail": "Archipel, récifs et réserve (Détail du statut (texte court))",
+   "activites": "plongée ; culture et patrimoine (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)"
+  },
+  "guide": [
+   "Jardines de la Reina / Golfe de Guacanayabo",
+   "Poste, fond et restrictions : Archipel, récifs et réserve. En 2019, la visite a été refusée à un voilier ; aucune permission privée actuelle n’est établie ici. Ne pas planifier de nuit ni d’avitaillement.",
+   "Eau, carburant, chantier, courses et visite : Pas de service yacht confirmé dans les cayos ; plongée uniquement avec option officiellement ouverte et autorisée."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "fond",
+    "libelle": "Nature du fond",
+    "genre": "multi",
+    "valeurs": {
+     "sable": "sable",
+     "sable_vaseux": "sable vaseux",
+     "vase_compacte": "vase compacte",
+     "vase": "vase",
+     "vase_molle": "vase molle",
+     "gravier": "gravier",
+     "galets": "galets",
+     "herbier": "herbier",
+     "corail": "corail",
+     "roche": "roche",
+     "dalle": "dalle rocheuse"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/anchorage/2-2789/cayo-ingles",
+    "justification": "Mouillages en lagon signalés (Cayo Inglés, Cayo Media Luna) par Waterway Guide ; pas de bouées d'amarrage relevées."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "3–5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/anchorage/2-2789/cayo-ingles",
+    "justification": "Waterway Guide (résumé de recherche) : environ 5 m au Cayo Inglés, environ 3 m au Cayo Media Luna sur le transit du golfe."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée d'amarrage signalée ; mouillage à l'ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/jardines-de-la-reina/",
+    "justification": "Fiche Yachtway des Jardines de la Reina : « Pas de bouées d'amarrage » ; aucun gestionnaire ni réservation mentionnés."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/jardines-de-la-reina/",
+    "justification": "Fiche Yachtway : nombre de bateaux autorisés strictement limité aux croisiéristes licenciés ; déduction d'une petite capacité."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "seul",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/jardines-de-la-reina/",
+    "justification": "Fiche Yachtway : tourisme plafonné à environ 1 000 plongeurs par an ; fréquentation probablement très faible."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : saison cyclonique ; meilleure période novembre–avril",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/jardines-de-la-reina/",
+    "justification": "Saison cyclonique atlantique de juin à novembre (fait notoire) ; la fiche Yachtway indique novembre–avril comme meilleure période."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : aucun service yacht confirmé dans les cayos ; pas de plein d'eau au quai connu."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : carburant non disponible pour les yachts dans les cayos ; déduction plausible."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : carburant non disponible pour les yachts dans les cayos ; déduction plausible."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : pas de courses sur les cayos ; déduction plausible pour un archipel isolé."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : pas de chantier ni de service yacht confirmé dans les cayos ; déduction plausible."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : pas de chantier confirmé dans les cayos ; aucun travel-lift connu."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Guide existant : pas de chantier confirmé dans les cayos ; aire de carénage non connue."
+   }
+  ],
+  "remarque": "Pages Waterway Guide (Cayo Media Luna, Cayo Inglés) renvoient 403 ; seules les descriptions des résultats de recherche ont été exploitées. Le PDF Cruising Guide est trop volumineux et le Wikipédia anglais ne donne ni profondeurs ni fonds. Non renseigné faute de source fiable : fond, tirant, longueur, marée, abris (directions de vent et de houle), cyclone, clearance et port d'entrée, prix, sûreté, calme, paysage, plage, qualité de l'eau, nuisances, roulis, et les autres services. Un arrêté ou une règle d'accès n'a pas été retrouvé ; la visite des cayos reste soumise à autorisation, comme le signale le dossier.",
+  "_tours": 9,
+  "_cout_usd": 0.03360049
+ }
+}

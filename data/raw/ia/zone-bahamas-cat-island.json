@@ -1,0 +1,61 @@
+{
+ "empreinte": "19389edf871f6ae98736fd8968e70bb6658e0be1",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cat Island",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Bahamas",
+  "escales": [
+   "Fernández Bay (mouillage)",
+   "Hawks Nest Marina (port ou marina)"
+  ],
+  "guide": [
+   "Cat Island : New Bight / Fernández Bay / Arthur’s Town — Escale, fond et limites : Anses de la côte ouest sous le vent des alizés mais exposées à certains fronts. Ancre si sable et ressac compatibles ; pas de bouée ou de prix vérifiés.",
+   "Cat Island : New Bight / Fernández Bay / Arthur’s Town — Services et accès à terre : Achats et véhicule sur demande, pas de levage ou de plein au quai présumés. Mont Alvernia et randonnée à terre."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cat Island",
+  "description": [
+   "Cat Island est une île longue et étroite de l'archipel des Bahamas, d'environ 389 km². Peu touristique, elle garde un caractère rural : villages dispersés, collines boisées et côtes calmes. Son point culminant, le mont Alvernia, est le plus haut sommet des Bahamas, à 63 m ; un monastère, The Hermitage, a été bâti à son sommet par le père Jerome. L'île attire surtout ceux qui cherchent la randonnée, les grottes et des plages désertes, loin des routes de croisière habituelles.",
+   "Pour un voilier, la côte ouest offre des mouillages à l'abri des alizés. Fernández Bay reçoit quelques bateaux sur sable, mais ouverte à l'ouest, elle devient inconfortable quand le vent y souffle fort. Plus au sud, Hawks Nest Creek donne accès à une marina par un chenal abrité, avec un courant soutenu. Pour les provisions, il faut anticiper : les courses et une voiture se commandent à l'avance, et l'équipage doit compter sur ses réserves. Les profondeurs annoncées et les places disponibles restent à vérifier sur place."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Pas de port d'entrée confirmé sur l'île dans nos sources. Les formalités se font dans un port d'entrée des Bahamas ; une déclaration en ligne est à faire avant d'arriver, puis appel à la douane. À confirmer avant le départ."
+   ],
+   [
+    "Fernández Bay",
+    "Mouillage sur sable pour quelques bateaux seulement. Abri des vents de nord-est à sud-est ; à éviter par vent d'ouest soutenu, la baie étant ouverte à l'ouest. Aucun coffre signalé : fonds à contrôler au sondeur."
+   ],
+   [
+    "Hawks Nest",
+    "Chenal de Hawks Nest Creek, sur la côte ouest de la pointe sud. La marina est abritée une fois le chenal franchi, mais le courant y est fort. Au-delà, le mouillage protège bien, mais la tenue du fond y est médiocre."
+   ]
+  ],
+  "histoire": [
+   [
+    "Avant 1783",
+    "Les Lucayens, peuples autochtones, nomment l'île Guanima."
+   ],
+   [
+    "1783",
+    "Des loyalistes fuyant la Révolution américaine s'installent sur l'île ; le colonel Andrew Deveaux reçoit des terres en récompense."
+   ],
+   [
+    "1926",
+    "Une loi renomme l'île Cat Island ; Watling Island prend alors le nom de San Salvador."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cat_Island,_Bahamas"
+  ],
+  "remarque": "Corrections : arriver limité à 3 paires ; le texte « À terre » a été retiré de arriver et son contenu reformulé dans la description. Les points d'entrée et les formalités de la première paire ne sont pas confirmés par les sources lues ; à vérifier.",
+  "_tours": 2,
+  "_cout_usd": 0.0028103299999999998
+ }
+}

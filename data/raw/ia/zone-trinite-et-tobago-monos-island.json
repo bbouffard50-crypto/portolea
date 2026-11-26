@@ -1,0 +1,47 @@
+{
+ "empreinte": "2dde4e16cd779e93351c65922023779137d7a0b3",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Monos Island",
+  "niveau": "île",
+  "pays": "Trinité-et-Tobago",
+  "dans": "Trinité-et-Tobago",
+  "escales": [
+   "Monos Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande — Amarrage, fond et prix : Anses profondes, sable/vase selon fond, courants de marée et chenaux des Bocas. Aucun poste de nuit garanti ni bouée de chantier ; vérifier l’avis de sûreté, la circulation et les zones autorisées.",
+   "Trinidad : Scotland Bay / Monos / Huevos / Chacachacare / Gaspar Grande — Services, chantier et visite : Pas de plein ni de levage aux îlots ; visite de grottes ou de vestiges uniquement là où un débarquement est permis."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Monos",
+  "description": [
+   "Monos est l'une des îles Bocas, dans le Bocas del Dragón, le détroit qui sépare Trinité du Venezuela, au large de la pointe nord-ouest de Trinité. Elle fait partie de l'archipel du golfe de Paria et couvre environ 458 hectares, avec un point culminant à 355 mètres. Son nom vient des singes hurleurs rouges qui y vivaient autrefois. Pour un équipage, elle se découvre au passage de l'exploration des Bocas, depuis la mer.",
+   "Monos figure ici comme point d'intérêt, sans escale publiée. Les anses profondes de ce groupe d'îlots offrent un fond de sable ou de vase, selon l'endroit, mais les courants de marée et les chenaux des Bocas sont forts. Aucun poste de nuit ni bouée de chantier n'est garanti, et l'on ne trouve ni plein ni levage aux îlots. Le choix d'un abri se fait au cas par cas, selon la météo et la sûreté."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Le port d'entrée est Chaguaramas, sur Trinité, où se font les formalités de santé, d'immigration et de douane. Le passeport doit être valide six mois. Il semble qu'il faille rallier Chaguaramas sans mouiller en route. À confirmer auprès des autorités."
+   ],
+   [
+    "Mouillage à Monos",
+    "Monos n'a pas de liaison publique ; on s'y rend en bateau privé ou en annexe. Les anses profondes offrent un fond de sable ou de vase, mais les courants de marée des Bocas sont forts. Aucun poste de nuit n'est garanti."
+   ],
+   [
+    "Services et sûreté",
+    "Aucun plein ni levage aux îlots. Avant de mouiller, vérifier l'avis de sûreté et les zones autorisées. Grottes et vestiges ne se visitent que là où le débarquement est permis."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Monos"
+  ],
+  "remarque": "Les pages Noonsite et CruisersWiki consultées ont renvoyé une erreur 403 : les horaires, tarifs et contacts de Chaguaramas ne sont pas vérifiés, et les sources trouvées divergent sur les horaires de Scarborough (Tobago). Aucune page française sur Monos n'a été trouvée. Le détail des mouillages vient du dossier et n'a pas été recoupé en ligne. Aucune fête ni régate sûre n'a été trouvée.",
+  "_tours": 8,
+  "_cout_usd": 0.04202493
+ }
+}

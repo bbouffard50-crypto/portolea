@@ -1,6 +1,6 @@
 {
- "empreinte": "3d03592b6288b479d308117b6f9ca1ab2c5d96a9",
- "date": "2026-11-24",
+ "empreinte": "fbb02bf7ef6217e1a44c7473b68fec5d6a07d661",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -14,7 +14,24 @@
    "fond": "sable (Nature du fond)",
    "calme": "Calme (Calme)",
    "plage": "Petite plage (Plage)",
-   "activites": "culture et patrimoine ; randonnée (Activités)"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "bouees": "Gérées par LSM (Les Saintes Multiservices), réservables à l'avance  ;  environ 10 bouées dans l'anse (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Une dizaine de bateaux (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin–novembre : saison cyclonique  ;  coups de vent et houles fortes plus fréquents (Saison défavorable)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "statut_detail": "Corps-morts obligatoires  ;  ancre interdite près des bouées, sauf zone sud derrière les bouées jaunes (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Bourg de Terre-de-Haut (Les Saintes), douane et police sur place (Port d’entrée le plus proche)",
+   "surete_note": "Vol d'annexe signalé en janvier 2024 dans la baie des Saintes (Sûreté : précision)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "paysage": "Très beau (Paysage)",
+   "svc_supermarche": "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+   "svc_boulangerie": "À proximité (1 à 3 km) (Boulangerie)",
+   "svc_restaurant": "À proximité (1 à 3 km) (Restaurant)",
+   "svc_bar": "À proximité (1 à 3 km) (Bar ou snack)",
+   "svc_ferry": "À proximité (1 à 3 km) (Ferry)",
+   "relu": "oui"
   },
   "guide": [
    "Îlet à Cabrit / Anse Sous-le-Vent",
@@ -23,26 +40,10 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -55,15 +56,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -105,12 +97,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -119,38 +105,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -200,12 +154,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -239,17 +187,6 @@
      "balise": "Dangers balisés, attention",
      "delicate": "Délicate, de jour seulement",
      "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -297,18 +234,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -319,12 +244,8 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
@@ -350,7 +271,6 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
     "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
@@ -359,184 +279,64 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Gérées par LSM (Les Saintes Multiservices), réservables à l'avance ; environ 10 bouées dans l'anse",
-    "confiance": "moyenne",
+    "champ": "profondeur",
+    "valeur": "5–15",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite : LSM gère les bouées, réservables. Navily : 10 bouées visiteurs. Boatcible parle d'environ 80 bouées dans la baie (chiffres divergents)."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "moyenne",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-sous-le-vent/19602",
-    "justification": "Navily indique une dizaine de bouées visiteurs pour ce mouillage ; la baie entière en compte bien davantage."
+    "url": "https://yachtway.com/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Fiche de la baie de Terre-de-Haut : fond de 5 à 15 m. Coordonnées proches du bourg, pas de l'îlet ; à confirmer."
    },
    {
     "champ": "abri_de",
-    "valeur": "E; NE; SE",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Anse sous le vent, abritée des alizés par le relief de Terre-de-Haut. Déduction non vérifiée par une source lue."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; courants de marée négligeables au mouillage."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin–novembre : saison cyclonique ; coups de vent et houles fortes plus fréquents",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique des Antilles, de juin à novembre ; période défavorable pour le mouillage en bouées."
-   },
-   {
-    "champ": "statut",
-    "valeur": "bouees",
+    "valeur": "E",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
-    "justification": "Le Figaro Nautisme indique que le mouillage principal de la baie se fait sur corps-morts obligatoires."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Corps-morts obligatoires ; ancre interdite près des bouées, sauf zone sud derrière les bouées jaunes",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite : ancrage interdit dans ou près des champs de bouées, sauf une zone au sud, face à l'îlet, derrière les bouées jaunes."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Formalités douane et police possibles au bourg de Terre-de-Haut ; non vérifié sur une source lue."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Bourg de Terre-de-Haut (Les Saintes), douane et police sur place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le bourg de Terre-de-Haut est le port d'entrée le plus proche ; à confirmer auprès de la capitainerie."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "moyen",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'îlet est à environ un kilomètre du bourg ; trajet en annexe estimé, non mesuré."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite signale un vol d'annexe au mouillage des Saintes en janvier 2024."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Vol d'annexe signalé en janvier 2024 dans la baie des Saintes (Noonsite)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Un vol d'annexe est signalé par Noonsite pour janvier 2024 ; le secteur précis n'est pas indiqué."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Gêné par le trafic des ferries dans la baie ; mouillage principal jugé inconfortable",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Noonsite juge le mouillage principal inconfortable à cause du trafic des ferries ; le secteur de l'îlet n'est pas précisé."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "certaines",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Les sillages des ferries sont signalés dans la baie ; pas de mesure propre à l'anse de l'îlet."
+    "justification": "Article 2026 : la baie des Saintes est très bien abritée des vents d'est. Secteur précis de l'îlet non détaillé."
    },
    {
     "champ": "approche",
     "valeur": "jour",
-    "confiance": "faible",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
+    "justification": "Article 2026 : approche de la baie jugée simple, eau profonde près de l'entrée. Pas de danger signalé sur la fiche."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Abritée des vents d'est, peu de houle à l'intérieur de la baie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
+    "justification": "Article 2026 sur la baie des Saintes : peu de houle à l'intérieur, grâce à l'abri contre les alizés d'est."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "plein",
+    "confiance": "moyenne",
     "source": "web",
     "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
-    "justification": "Zone de mouillage balisée de bouées jaunes au sud de l'îlet (Noonsite) ; approche de jour plus sûre."
+    "justification": "Noonsite : la plupart des bouées sont occupées vers midi. Rapport de 2014 aussi : bouées complètes dès le matin."
    },
    {
     "champ": "affluence_periode",
-    "valeur": "Décembre à avril et vacances scolaires, week-ends de forte fréquentation",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Haute saison touristique de l'hiver caribéen ; déduction générale, non chiffrée pour ce mouillage."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "valeur": "Bouées souvent prises dès le matin, complètes vers midi ; arriver tôt",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "La baie des Saintes est réputée pour ses paysages, avec vue sur le bourg et les collines de Terre-de-Haut."
+    "source": "web",
+    "url": "https://www.noonsite.com/place/guadeloupe/iles-des-saintes/view/docking/",
+    "justification": "Noonsite conseille d'arriver tôt : la plupart des bouées sont occupées vers midi. Source ancienne par endroits."
    },
    {
-    "champ": "svc_restaurant",
+    "champ": "svc_pharmacie",
     "valeur": "proximite",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Restaurants dans le bourg de Terre-de-Haut, à environ un kilomètre de l'îlet ; distance estimée."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Bars et snacks dans le bourg de Terre-de-Haut, à environ un kilomètre de l'îlet ; distance estimée."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Boulangerie dans le bourg de Terre-de-Haut, à environ un kilomètre de l'îlet ; distance estimée."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Épiceries dans le bourg de Terre-de-Haut ; l'îlet lui-même n'a aucun ravitaillement (guide)."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le quai des ferries est au bourg de Terre-de-Haut, à environ un kilomètre de l'îlet."
+    "justification": "Pharmacie dans le bourg de Terre-de-Haut, à 1 à 3 km par la mer ou la route. Distance estimée."
    }
   ],
-  "remarque": "Les pages Navily, Noonsite, Figaro Nautisme et les PDF de la DEAL ont renvoyé HTTP 403 : je n'ai lu aucune page en entier, seulement les extraits des résultats de recherche. Les valeurs « web » reposent donc sur ces extraits, à vérifier. Position Navily (15°52,43' N, 61°35,85' W) cohérente avec le dossier. Non renseignés faute de source : profondeur, tirant d'eau, longueur max (à demander à LSM ou à la capitainerie, VHF 12 ou VHF 8), prix (grille non publiée selon Boatcible), houle, abri cyclonique, eau, nuisances, fonds marins, sûreté détaillée hors vol d'annexe. Les distances au bourg (environ 1 km) sont des estimations. Recherches : 4 sur 6 ; pages lues : 0 sur 4.",
-  "_tours": 11,
-  "_cout_usd": 0.05920214
+  "remarque": "Sources partielles : les pages Navily, Noonsite et Figaro ont renvoyé une erreur 403 à la lecture directe ; les faits viennent des extraits de recherche et de la fiche Yachtway. Aucune profondeur ni règle propre à l'îlet n'a été trouvée. Les sources se contredisent sur l'ancre (Navily interdit l'ancre près des bouées, une autre fiche Navily la déclare permise, le rapport Noonsite de 2014 la déconseille). Champs laissés vides faute de source fiable : tirant, longueur, prix, trajet en annexe, débarquement, houle, vent irrégulier, abri cyclonique, roulis, eau, nuisances, fonds, et la plupart des services. À vérifier auprès de LSM (VHF 08) ou de la capitainerie avant publication.",
+  "_tours": 10,
+  "_cout_usd": 0.04352163
  }
 }

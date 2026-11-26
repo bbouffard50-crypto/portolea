@@ -1,6 +1,6 @@
 {
- "empreinte": "68fdeccae2a9fea208852309fb924e48d11c46ae",
- "date": "2026-11-24",
+ "empreinte": "853f3ea4b2db89748db4b3ebe391930b10ca3bbd",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,7 +21,20 @@
    "approche": "Facile de jour (Approche)",
    "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
    "svc_bar": "Sur place (Bar ou snack)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "capacite": "1 à 3 bateaux (Capacité)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "E (Secteurs abrités du vent)",
+   "saison": "Houle de N et NO en hiver, mouillage rouleur  ;  août à octobre : saison cyclonique (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Carriacou Marine, fond de Tyrell Bay (Carriacou), seul port d'entrée de l'île (Port d’entrée le plus proche)",
+   "activites": "plongée ; randonnée ; nature (Activités)",
+   "affluence_periode": "Pleine saison de décembre à avril, plus de charters et de voiliers (Période chargée)",
+   "eau": "Claire (Qualité de l’eau)",
+   "plage": "Belle plage (Plage)",
+   "relu": "oui"
   },
   "guide": [
    "Anse La Roche",
@@ -36,16 +49,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
     "genre": "texte",
@@ -58,74 +61,8 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -177,21 +114,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -200,12 +122,6 @@
    {
     "champ": "calme_note",
     "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -233,18 +149,6 @@
     }
    },
    {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -252,18 +156,6 @@
      "aucune": "Aucune",
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
     }
    }
   ],
@@ -313,97 +205,128 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "clearance",
-    "valeur": "non",
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée ; mouillage à l'ancre",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique",
+    "justification": "Le guide ne cite aucune bouée à Anse La Roche ; les bouées payantes signalées sont à Tyrell Bay, Sandy Island et Jack A Dan."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillage à l'ancre sans bouée ; aucun droit de mouillage signalé pour cette anse. À confirmer sur place."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Grenade utilise le dollar des Caraïbes orientales (EC$) ; sans objet si le montant reste à 0."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Ancre sans bouée : aucun droit signalé ici. Bouées de Tyrell Bay : 80 EC/nuit (guide, janv. 2026).",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique",
+    "justification": "Tarif de 80 EC par nuit cité pour Tyrell Bay Moorings seulement ; les autres sources rapportent des montants différents."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Anse à fond de sable avec belle plage ; débarquement sur la plage le plus probable, sans source précise."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/tyrell-bay-hillsborough-carriacou/view/clearance",
-    "justification": "Les formalités d'entrée se font à Tyrell Bay, seul port d'entrée de Carriacou selon Noonsite ; pas à Anse La Roche."
+    "url": "https://www.noonsite.com/?p=73349647",
+    "justification": "Vols d'annexe signalés à Tyrell Bay (2017 à 2024) ; aucun signalement trouvé pour Anse La Roche. Vigilance habituelle."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Carriacou Marine, fond de Tyrell Bay (Carriacou), seul port d'entrée de l'île",
+    "champ": "surete_note",
+    "valeur": "Vols d'annexe signalés à Tyrell Bay et Sandy Island ; aucun signalement trouvé pour Anse La Roche.",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/tyrell-bay-hillsborough-carriacou/view/clearance",
-    "justification": "Bureaux de douane et d'immigration à Carriacou Marine ; mouillage possible avec pavillon Q en attendant les formalités."
+    "url": "https://www.noonsite.com/?p=73349647",
+    "justification": "Rapports de vols d'annexe répétés à Tyrell Bay (dont novembre 2020) ; rien trouvé pour cette anse précisément."
    },
    {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/en/mouillage/anse-la-roche/12936",
-    "justification": "Navily indique le mouillage autorisé sur fond de sable, accès en annexe ; aucune bouée obligatoire ni arrêté trouvé."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide dit la crique abritée des alizés d'est ; la houle de N et NO, elle, y entre en hiver."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "petite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide décrit une petite aire d'évitage avec quelques bateaux seulement, donc 1 à 3 bateaux à la fois."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Aucun trou à cyclone signalé ici ; les mangroves nord de Tyrell Bay sont la référence locale, à quitter en alerte."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
+    "champ": "calme",
+    "valeur": "calme",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://www.puregrenada.com/anse-la-roche",
-    "justification": "PureGrenada décrit une baie calme à fond de sable, avec un récif proche pour le snorkeling."
+    "justification": "Page de plongée qui décrit une baie calme au fond sableux ; le guide signale toutefois un mouillage rouleur."
    },
    {
-    "champ": "activites",
-    "valeur": "plongee;randonnee;observation",
+    "champ": "calme_note",
+    "valeur": "Baie calme au fond sableux ; peut devenir rouleuse avec la houle, surtout en hiver.",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.puregrenada.com/anse-la-roche",
-    "justification": "Sites de plongée faciles à proximité, snorkeling sur le récif, raies et langoustes ; sentier de randonnée depuis la plage."
+    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique",
+    "justification": "Le guide indique que l'anse peut devenir rouleuse, surtout en houle ; la page de plongée décrit une baie calme."
    },
    {
-    "champ": "saison",
-    "valeur": "Houle de N et NO en hiver, mouillage rouleur ; août à octobre : saison cyclonique",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide signale houle de N et NO en hiver ; la saison cyclonique régionale court d'août à octobre."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Pleine saison de décembre à avril, plus de charters et de voiliers",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Affluence maximale pendant la haute saison touristique des Antilles, de décembre à avril."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "nuisances",
+    "valeur": "Ponctuelles, selon le vent ou la saison",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marnage très faible aux Petites Antilles ; aucun courant notable signalé dans le dossier ni le guide."
+    "url": "",
+    "justification": "Houle et renverses signalées par le guide ; sargasses possibles selon la saison, sans source propre à cette anse."
    },
    {
-    "champ": "eau",
-    "valeur": "claire",
+    "champ": "svc_eau_quai",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier indique qu'il n'y a pas de plein sur place et aucun quai signalé."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "Absent",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Fond de sable et récif fréquenté pour le snorkeling ; eau claire plausible, sans signalement de pollution."
+    "url": "",
+    "justification": "Le dossier indique qu'il n'y a pas de plein sur place ; le carburant se trouve à Hillsborough ou Tyrell Bay."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier indique qu'il n'y a pas de plein sur place ; pas de station signalée à l'anse."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier indique qu'il n'y a ni chantier ni service de carénage sur place."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le dossier indique qu'il n'y a pas de chantier sur place ; pas de travel-lift signalé à l'anse."
    }
   ],
-  "remarque": "Pages Navily et Noonsite renvoyées en 403 à la lecture ; leurs valeurs viennent des extraits de recherche (confiance moyenne). Seul PureGrenada a été lu. Non trouvés, donc laissés vides : bouees, tirant_max, longueur_max, trajet_annexe, debarque_mouille, prix_montant, prix_devise, prix_detail, surete, surete_note, calme, calme_note, nuisances, statut_detail, et les services. Le guide dit « Pas de plein, chantier ou location » : je ne l'ai pas converti en services absents, car il reste ambigu (plein d'eau ou de carburant ?). Recherches : 5 ; pages lues : 1.",
+  "remarque": "Sources : puregrenada.com (page de plongée, lue), noforeignland.com (guide Carriacou, mise à jour 22 janv. 2026, lue), noonsite.com (rapports de vols d'annexe à Tyrell Bay ; page snippet, non lue en détail). navily.com et noonsite.com/…/docking renvoient 403 : non lus. Les tarifs de Tyrell Bay divergent selon les sources (25 EC, 80 EC, environ 20 US$) : à vérifier. Non proposés faute de source : tirant_max, longueur_max, statut_detail, trajet_annexe, la plupart des services (supermarché, boulangerie, eau, pharmacie, etc.). Champs prix et carénage/carburant : valeurs de faible confiance, à confirmer sur place.",
   "_tours": 9,
-  "_cout_usd": 0.05875719
+  "_cout_usd": 0.05835419
  }
 }

@@ -1,0 +1,67 @@
+{
+ "empreinte": "2dacce186d10ebbeae61c8e69aa294cdc6556e01",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla de Aves",
+  "niveau": "île",
+  "pays": "Venezuela",
+  "dans": "Venezuela",
+  "escales": [
+   "Isla de Aves (point d’intérêt)"
+  ],
+  "guide": [
+   "Las Aves de Barlovento / Sotavento, Isla de Aves et Los Monjes — Ce que le guide retient : Isla de Aves est distincte de l’archipel Las Aves entre Los Roques et Bonaire. Aucun poste, plein, sortie d’eau ou accès public retenu. Los Monjes et les îlots littoraux tels que San Bernardo/Chimanas ou Islas Caracas ne sont pas des replis de plaisance établis dans ce guide."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Isla de Aves",
+  "description": [
+   "Isla de Aves est un îlot inhabité de la mer des Caraïbes, à l'ouest des îles du Vent, sur la dorsale des Aves. Il dépend du Venezuela, à environ 547 km au nord de la côte continentale. Long d'environ 375 mètres pour 50 mètres de large au plus, il culmine à 4 mètres au-dessus de la mer. Sable et rares broussailles : l'île sert de repos et de nid aux oiseaux de mer et aux tortues vertes. On y vient pour son isolement et sa faune, pas pour ses services. Elle n'a rien à voir avec l'archipel des Aves, plus au sud, entre Los Roques et Bonaire.",
+   "Pour un voilier, il n'y a rien à attendre sur place : aucun mouillage ni service n'est connu, et aucun accès public n'est établi. Une base scientifique de la marine vénézuélienne, posée sur pilotis, occupe la pointe sud-ouest. Les îlots du voisinage ne sont pas connus comme abris pour la plaisance. Profondeurs et abris restent inconnus ; l'île, basse, est parfois submergée en ouragan et a vu de nombreux naufrages. Toute approche doit être préparée avec prudence et vérifiée auprès des autorités vénézuéliennes."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "Pas de port d'entrée sur l'île. Le Venezuela se franchit sur le continent, dans un port officiel dont les sources ne précisent pas le nom. Réglez les formalités à terre avant de cingler vers l'île."
+   ],
+   [
+    "Abri et installations",
+    "Rien d'aménagé pour la plaisance ici : pas d'appontement, d'eau douce ni de gasoil connus. Les bateaux doivent emporter tout le nécessaire et ne compter sur aucun ravitaillement."
+   ],
+   [
+    "Approche",
+    "Île basse, quatre mètres au plus au-dessus de la mer, parfois submergée en ouragan. Les naufrages y sont nombreux. Balisage et profondeurs inconnus : approche prudente, avec des cartes récentes et une route vérifiée."
+   ]
+  ],
+  "histoire": [
+   [
+    "1584",
+    "Découverte probable par un navigateur, sans peuplement durable."
+   ],
+   [
+    "1865",
+    "L'arbitrage de la reine Isabelle II d'Espagne attribue l'île au Venezuela ; les pêcheurs des îles néerlandaises gardent leur droit de pêche."
+   ],
+   [
+    "1878-1912",
+    "Des exploitants américains extraient le guano de l'île jusqu'à épuisement des gisements."
+   ],
+   [
+    "1978",
+    "La marine vénézuélienne met en service une base scientifique, construite sur pilotis."
+   ],
+   [
+    "2006",
+    "Le Premier ministre dominiquais reconnaît publiquement l'appartenance de l'île au Venezuela."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Isla_de_Aves"
+  ],
+  "remarque": "Superficie variable selon l'érosion (0,65 à 4,5 ha). Aucune profondeur, aucun abri ni coordonnée publié. Base militaire : toute approche à vérifier auprès des autorités vénézuéliennes avant de partir.",
+  "_tours": 3,
+  "_cout_usd": 0.00766733
+ }
+}

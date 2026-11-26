@@ -1,6 +1,6 @@
 {
- "empreinte": "663d49e12df7b417a05d9b9b19c63a27d94499a7",
- "date": "2026-11-24",
+ "empreinte": "25433dcebf2ea0349fc3b4e762e7cc55768aa6c9",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -24,7 +24,24 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Zone fermée depuis déc. 2025  ;  2 bouées signalées, état inconnu (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre (saison cyclonique) (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin ou Fort-de-France (Port d’entrée le plus proche)",
+   "approche": "Dangers balisés, attention (Approche)",
+   "nuisances": "Ponctuelles, selon le vent ou la saison (Nuisances)",
+   "paysage": "Très beau (Paysage)",
+   "svc_eau_bidons": "Sur place (Eau en bidons)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_location_voiture": "À proximité (1 à 3 km) (Location de voitures)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Anse du Bourg des Anses-d’Arlet",
@@ -32,12 +49,6 @@
    "À terre / voiture / activité : Église, marché, boulangerie, pharmacie, restauration ; loueur dans la commune ; visite à terre et plongée libre depuis la plage."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -52,7 +63,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -65,15 +76,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -115,12 +117,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -129,21 +125,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -223,18 +204,6 @@
     }
    },
    {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
     "champ": "surete",
     "libelle": "Sûreté",
     "genre": "choix",
@@ -280,28 +249,6 @@
      "trouble": "Trouble",
      "polluee": "Polluée"
     }
-   },
-   {
-    "champ": "nuisances",
-    "libelle": "Nuisances",
-    "genre": "choix",
-    "valeurs": {
-     "aucune": "Aucune",
-     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
-     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -314,7 +261,6 @@
    "champs": {
     "svc_glace": "Glace",
     "svc_eau_quai": "Plein d’eau au quai",
-    "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
@@ -328,61 +274,54 @@
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_taxi": "Taxi ou bus"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Zone fermée depuis déc. 2025 ; 2 bouées signalées (Navily), état inconnu",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://rci.fm/martinique/infos/Societe/Lancrage-et-lamarrage-interdits-aux-Anses-dArlet",
-    "justification": "Communiqué de l'Espace Sud (déc. 2025) : plans d'eau fermés, amarrage et ancrage interdits. Deux bouées vues sur Navily, non vérifiées."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-darlet-anse-du-bourg/13091",
-    "justification": "Navily ne liste que 2 bouées pour l'Anse du Bourg, soit 1 à 3 bateaux. Zone fermée depuis déc. 2025."
+    "url": "https://www.navily.com/mouillage/anse-darlet-anse-du-bourg/13091",
+    "justification": "La fiche Navily signale 2 bouées seulement dans l'Anse du Bourg, soit une capacité de 1 à 3 bateaux."
    },
    {
     "champ": "longueur_max",
     "valeur": "14.99",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-darlet-anse-du-bourg/13091",
-    "justification": "Longueur maximale indiquée par la fiche Navily (extrait de recherche, page non lue). Valeur à confirmer."
+    "url": "https://www.navily.com/mouillage/anse-darlet-anse-du-bourg/13091",
+    "justification": "Longueur maximale de 14,99 m relevée dans un extrait de la fiche Navily ; page non lue en entier, à confirmer."
    },
    {
-    "champ": "maree",
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie du sud-ouest de la Martinique, couverte des alizés d'est et nord-est ; déduction géographique non vérifiée sur une page."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite baie avec ponton et plage proches du mouillage ; trajet probablement sous 200 m, distance non mesurée."
+   },
+   {
+    "champ": "debarque_mouille",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Marée très faible aux Antilles françaises (quelques dizaines de centimètres), courants négligeables au mouillage."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre (saison cyclonique)",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique atlantique officielle du 1er juin au 30 novembre."
+    "justification": "Débarquement signalé sur ponton public, et non à pied dans l'eau depuis la plage."
    },
    {
     "champ": "abri_cyclonique",
@@ -390,139 +329,19 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun trou à cyclone connu dans la baie du Bourg ; déduction, à quitter en cas d'alerte."
+    "justification": "Aucun trou à cyclone reconnu dans cette baie ; en cas d'alerte, il faut quitter le mouillage."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
+    "champ": "svc_taxi",
+    "valeur": "Sur place",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.noonsite.com/place/martinique/les-anses-darlet/view/docking",
-    "justification": "Noonsite indique qu'il n'y a pas de clearance aux Anses-d'Arlet ; les formalités se font au Marin ou à Fort-de-France."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin ou Fort-de-France",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/martinique/les-anses-darlet/view/docking",
-    "justification": "Entrée et sortie des formalités au Marin ou à Fort-de-France, selon Noonsite (extrait de recherche)."
-   },
-   {
-    "champ": "approche",
-    "valeur": "balise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/martinique/les-anses-darlet/view/docking",
-    "justification": "Nombreuses bouées de pêche, certaines en bouteilles transparentes, difficiles à voir la nuit ou de jour."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noforeignland.com/guides/countries/mq",
-    "justification": "Guide en ligne : vols à l'annexe signalés dans le secteur des Anses-d'Arlet ; non confirmé pour le Bourg."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Eaux claires typiques de la côte sud-ouest de Martinique, baie fréquentée pour la plongée ; déduction."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Sargasses saisonnières sur les côtes caraïbes de Martinique, selon le vent et la saison."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie du Bourg réputée, bordée de maisons créoles et de l'église ; décor très apprécié des plaisanciers."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aéroport Aimé-Césaire au Lamentin, à plus de 3 km, en dehors du rayon de proximité."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de liaison de ferry à l'Anse du Bourg ; les ferries partent de Fort-de-France ou du Marin."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de chantier naval à l'Anse du Bourg ; les travel-lifts se trouvent au Marin ou à Fort-de-France."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage à l'Anse du Bourg ; les cales sont au Marin ou à Fort-de-France."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage à l'Anse du Bourg ; les aires de carénage sont au Marin ou à Fort-de-France."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de grue de manutention à l'Anse du Bourg ; le matériel de levage est au Marin ou à Fort-de-France."
-   },
-   {
-    "champ": "svc_eau_bidons",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Supermarché et épicerie sur place (guide), où l'eau en bouteilles est disponible."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide signale un loueur dans la commune ; distance exacte non précisée, placé à proximité."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pharmacie sur place (guide) ; médecin probablement dans la commune, déduction non vérifiée."
+    "url": "https://www.pagesjaunes.fr/pros/62935477",
+    "justification": "Taxi conventionné et VTC/taxi listés à Anses-d'Arlet (quartier du Palmiste), service 7j/7 selon les annuaires ; réserver conseillé."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web et 1 page lue (RCI, communiqué de l'Espace Sud du 26 déc. 2025). Les pages Navily et Noonsite renvoient HTTP 403 : les valeurs qui s'en réclament viennent des extraits de recherche, non lus en entier. Navily affiche le mouillage comme autorisé, ce qui contredit la fermeture signalée par RCI ; j'ai retenu la fermeture. Profondeur, tirant d'eau, abris, houle, roulis, sûreté détaillée et prix n'ont pas de source fiable : laissés vides. Les champs de services absents des données du guide (eau de quai, gazole, poubelles, etc.) sont également laissés vides.",
-  "_tours": 9,
-  "_cout_usd": 0.057912040000000005
+  "remarque": "Proposition volontairement réduite. Fermeture du mouillage (communiqué Espace Sud, 26 décembre 2025) : aucune date de fin trouvée, donc le statut actuel reste à vérifier auprès de l'Espace Sud ou de la mairie. Le site RCI signale aussi une interdiction de baignade au Bourg en 2026. Les données de profondeur 3–15 m, de fond et d'abri concernent Grande Anse (Yachtway), pas l'Anse du Bourg : elles ne sont pas retenues. Pas de prix, d'eau ni de sûreté trouvés pour ce mouillage. La fiche Navily et Navily/Yachtway ont renvoyé une erreur 403 à la lecture ; la longueur max vient d'un extrait de recherche. Les services (carburant, médecin, poubelles, laverie) n'ont pas été trouvés ; ils restent absents.",
+  "_tours": 11,
+  "_cout_usd": 0.070271
  }
 }

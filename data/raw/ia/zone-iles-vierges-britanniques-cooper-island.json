@@ -1,0 +1,50 @@
+{
+ "empreinte": "cc19d47593c7e6318d0fd74c2034c20035b52060",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cooper Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Manchioneel Bay (mouillage)",
+   "Cooper Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cooper Island",
+  "description": [
+   "Cooper Island est un petit caye vallonné des Îles Vierges britanniques, à environ 4 milles au sud de Tortola. Hormis un hôtel-club de plage et quelques maisons privées, l'île est peu construite et très calme. Elle comptait 26 habitants au recensement de 2010. Tout près, la zone de plongée sur épaves, populaire auprès des plongeurs, en fait une escale appréciée pour ceux qui aiment les fonds.",
+   "Pour un voilier, l'escale est Manchioneel Bay, sur la côte nord-ouest, où un champ de bouées gérées par un opérateur commercial accueille les bateaux jusqu'à 60 pieds. L'ancrage est interdit dans le champ, et la tenue sur fond d'herbiers est jugée médiocre à l'extérieur. Arriver tôt : les bouées vont au premier arrivé. À terre, le beach club propose restaurant, rhum bar, café, une petite brasserie solaire et une boutique."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Cooper n'a ni douane ni immigration : il faut faire les formalités à l'arrivée à Road Town (Tortola), port d'entrée le plus souvent cité. Spanish Town (Virgin Gorda) : statut et horaires incertains, à confirmer auprès des douanes avant d'y aller."
+   ],
+   [
+    "Mouillage à Manchioneel Bay",
+    "Champ de bouées d'environ 30 selon les sources, les chiffres varient. Attribution au premier arrivé, champ souvent complet en milieu de journée. Tarif à demander sur place. Ancrage interdit dans le champ ; hors du champ, au-delà des herbiers, tenue médiocre."
+   ],
+   [
+    "Annexe et déchets",
+    "Accoster l'annexe aux deux pontons de part et d'autre du beach club, sans l'attacher au ponton, qui peut être dégagé pour les opérations ou les secours. Pas de collecte des déchets sur l'île : les rapporter à bord."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cooper_Island_(British_Virgin_Islands)",
+   "https://cooperislandbeachclub.com/yachtsmen/",
+   "https://www.bvitourism.com/travel/arriving-by-sea"
+  ],
+  "remarque": "Histoire et événements laissés vides : les pages lues ne donnent pas de dates ou faits d'histoire établis, et aucune fête ou régate sûre n'a été trouvée. Nombre de bouées, statut des ports d'entrée et horaires de Spanish Town sont contradictoires entre sources : à vérifier avant la traversée. Les profondeurs et tarifs ne sont pas publiés ici.",
+  "_tours": 8,
+  "_cout_usd": 0.05453132
+ }
+}

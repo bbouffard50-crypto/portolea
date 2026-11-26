@@ -1,0 +1,59 @@
+{
+ "empreinte": "5951808f2808d3ef845ce82906c4138a13fd01ba",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Los Colorados",
+  "niveau": "archipel",
+  "pays": "Cuba",
+  "dans": "Cuba",
+  "escales": [
+   "Puerto Santa Lucía (port ou marina)",
+   "Archipiélago de los Colorados (point d’intérêt)"
+  ],
+  "guide": [
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Poste, fond et restrictions : Récifs, barrages de sable et herbiers ; seules les zones expressément approuvées sont à retenir. Cayo Guillermo : état des guichets et informations contradictoires sur entrée/sortie ; ne pas en faire un premier port sans accord.",
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Eau, carburant, chantier, courses et visite : Services surtout hôteliers et routiers ; plein, accastillage et sortie d’eau non vérifiés pour les cayos. Plages par la terre plutôt qu’approche de nuit sur le récif."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Colorados",
+  "description": [
+   "Les Colorados forment un archipel d'environ 160 petits cayos, étiré sur une centaine de kilomètres au large de la côte nord de la province de Pinar del Río, au nord-ouest de Cuba. Une barrière de récifs d'environ 190 km la borde au nord, et des mangroves et des herbiers complètent ce milieu. La partie est de l'archipel a été classée aire marine protégée en 2022 ; on y trouve des tortues imbriquées, espèce en danger, et des sites de frai de mérous et de vivaneaux. Le tourisme se développe surtout à Cayo Levisa, pour la plongée et le snorkeling.",
+   "Pour un voilier, l'escale la plus concrète est Puerto Santa Lucía, sur la côte nord de Camagüey : c'est un port de commerce peu habitué aux yachts. Son mouillage, annoncé bien abrité avec 3 à 4 m de fond, sert surtout à attendre un front froid. Plus à l'ouest, les cayos Coco, Guillermo et Santa María relèvent d'un autre ensemble, Sabana-Camagüey, aux récifs, bancs de sable et prairies marines nombreux ; mieux vaut s'en tenir aux passes et mouillages dont l'usage est confirmé.",
+   "À terre, l'offre relève surtout des établissements touristiques. Pour les cayos, le carburant, les pièces d'accastillage et la sortie d'eau n'ont pas pu être confirmés, et les tarifs annoncés peuvent changer. Pour atteindre une plage, mieux vaut le faire depuis la terre et éviter les approches nocturnes sur le récif."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Les listes consultées citent Hemingway, Varadero, Cienfuegos, Cayo Largo et Santiago de Cuba pour les yachts ; Santa Lucía n'y figure pas. Cayo Guillermo est aussi cité, mais ses informations se contredisent : pas de première entrée là-bas sans accord. Prévenez le port à l'avance."
+   ],
+   [
+    "Puerto Santa Lucía",
+    "Port de commerce peu habitué aux yachts. Mouillage annoncé bien abrité, par 3 à 4 m de fond, utile pour attendre un front froid. Une base nautique sur la plage est signalée ; ses prestations et l'approche restent à confirmer sur place."
+   ],
+   [
+    "Archipel des Colorados",
+    "Pas de port d'entrée dans l'archipel. La partie est, aire marine protégée depuis 2022, a des règles de mouillage inconnues ici : renseignez-vous auprès des autorités avant de jeter l'ancre."
+   ]
+  ],
+  "histoire": [
+   [
+    "2022",
+    "Cuba déclare la partie est de l'archipel des Colorados aire marine protégée, d'une superficie de 728 à 750 km selon les sources."
+   ],
+   [
+    "Époque actuelle",
+    "La pêche commerciale de langoustes, d'éponges, d'huîtres, de vivaneaux et de thons s'exerce dans les eaux de l'archipel."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Colorados_Archipelago",
+   "https://es.wikipedia.org/wiki/Archipiélago_de_los_Colorados"
+  ],
+  "remarque": "Corrections par rapport à la première version : la description ne reprend plus les tournures du guide (paragraphe « à terre » réécrit, « Plus à l'ouest » au lieu de « à l'est », Cayo Coco et les autres cayos traités à part). Points à vérifier avant publication : (1) les coordonnées Waterway de Santa Lucía (22°40' N, 83°58' W) situent un autre Santa Lucía, près de Pinar del Río, alors que la base nautique de Nuevitas et la fiche marinas.com (21°34' N, 77°2' W) situent Santa Lucía sur la côte de Camagüey : le texte suit Camagüey, à confirmer. (2) Noonsite décrit Santa Lucía comme un port de commerce peu fréquenté par les yachts, « probablement à éviter » ; la phrase sur le mouillage vient d'un extrait Waterway non lu en entier. (3) Les listes de ports d'entrée viennent d'extraits de recherche Noonsite, non lus en entier ; elles ne sont pas confirmées par une source officielle cubaine. (4) La surface de l'aire protégée varie : 728 km² (communiqué Re:wild, extrait seulement) contre 750 km² (Wikipédia anglais). Le texte donne la fourchette. (5) Les sources listées sont les deux pages Wikipédia réellement lues ; Noonsite et Waterway ont répondu 403 ou n'ont été vus qu'en extrait.",
+  "_tours": 7,
+  "_cout_usd": 0.04925133
+ }
+}

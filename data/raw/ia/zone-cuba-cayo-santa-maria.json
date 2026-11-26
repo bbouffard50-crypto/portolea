@@ -1,0 +1,59 @@
+{
+ "empreinte": "38ab1b4881ff6d10b918381b891f54a511b0ca15",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayo Santa María",
+  "niveau": "île",
+  "pays": "Cuba",
+  "dans": "Sabana-Camagüey",
+  "escales": [
+   "Marina Las Brujas (port ou marina)",
+   "Cayo Santa María (point d’intérêt)"
+  ],
+  "guide": [
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Poste, fond et restrictions : Récifs, barrages de sable et herbiers ; seules les zones expressément approuvées sont à retenir. Cayo Guillermo : état des guichets et informations contradictoires sur entrée/sortie ; ne pas en faire un premier port sans accord.",
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Eau, carburant, chantier, courses et visite : Services surtout hôteliers et routiers ; plein, accastillage et sortie d’eau non vérifiés pour les cayos. Plages par la terre plutôt qu’approche de nuit sur le récif."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cayo Santa María",
+  "description": [
+   "Cayo Santa María est une île du centre-nord de Cuba, dans l'archipel des Jardines del Rey, rattachée administrativement à la municipalité de Caibarién, province de Villa Clara. Une chaussée de 48 km la relie à la grande île, ce qui permet d'y accéder facilement par la terre. On y vient pour ses plages de sable blanc, ses eaux claires et les récifs coralliens voisins, qui attirent plongeurs et amateurs de snorkeling. Le tourisme y est surtout hôtelier.",
+   "Pour un voilier, l'île se fréquente surtout au mouillage, côté ouest, par vent dominant : les fonds sont annoncés entre 2,5 et 5 m, sans garantie. Récifs, barrages de sable et herbiers imposent de ne jeter l'ancre que dans les zones expressément approuvées. La marina de Cayo Las Brujas dispose d'un ponton d'environ 48 m, mais les bateaux de passage n'y sont pas admis d'après les sources consultées : à confirmer avant de faire route. Les plages se rejoignent mieux par la terre que par une approche de nuit sur le récif. Le plein, l'accastillage et la sortie d'eau ne sont pas vérifiés."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Cayo Santa María n'est pas un port d'entrée connu. Les informations trouvées ne décrivent aucune formalité pour voiliers sur l'île. Entrez par un port désigné de Cuba et confirmez la procédure auprès des autorités maritimes avant la route."
+   ],
+   [
+    "Marina Las Brujas",
+    "Marina Gaviota Las Brujas, sur Cayo Las Brujas, accueille surtout des bateaux de location et de plongée ; les bateaux de passage n'y sont pas admis d'après les sources consultées. Horaires annoncés : 9 h à 17 h, tous les jours."
+   ],
+   [
+    "Mouillage côté ouest",
+    "Côté ouest, par vent dominant, un mouillage est possible, fonds annoncés de 2,5 à 5 m, sans garantie. Récifs, barrages de sable et herbiers : ne jetez l'ancre que dans les zones expressément approuvées."
+   ]
+  ],
+  "histoire": [
+   [
+    "1989–1999",
+    "La chaussée de 48 km reliant l'île à la grande île est construite par la Campaña de Las Villas."
+   ],
+   [
+    "2002",
+    "La marina de Cayo Las Brujas est construite."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cayo_Santa_Mar%C3%ADa",
+   "https://www.cuba.travel/en/wheretogo/villaclara/whattodo/nautical",
+   "https://marinas.com/view/marina/3gcd4xd_Marina_Gaviota_Las_Brujas_Cuba"
+  ],
+  "remarque": "Les pages de la marina (cayosantamaria.info) et du guide de mouillage n'ont pu être lues (erreur de connexion et accès refusé). Le ponton de 48 m, l'horaire et la date de 2002 viennent d'une fiche de marina vue seulement dans les résultats de recherche. Les fonds et l'accès des bateaux de passage restent à vérifier auprès de la marina et des autorités cubaines.",
+  "_tours": 9,
+  "_cout_usd": 0.044366609999999994
+ }
+}

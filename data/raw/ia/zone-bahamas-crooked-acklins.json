@@ -1,0 +1,77 @@
+{
+ "empreinte": "70e55f7070ab295ee07b102180643ac0a164ab86",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Crooked-Acklins",
+  "niveau": "archipel",
+  "pays": "Bahamas",
+  "dans": "Bahamas",
+  "escales": [
+   "Majors Cay Harbour (port ou marina)",
+   "Portland Harbour (port ou marina)",
+   "Crooked Island (point d’intérêt)",
+   "Acklins Island (point d’intérêt)",
+   "Long Cay (point d’intérêt)",
+   "Samana Cay (point d’intérêt)",
+   "Pittstown (point d’intérêt)",
+   "Landrail Point (point d’intérêt)",
+   "French Wells (point d’intérêt)",
+   "Albert Town (point d’intérêt)"
+  ],
+  "guide": [
+   "Crooked Island, Acklins, Long Cay et Samana Cay — Escale, fond et limites : Secteurs de Pittstown/Landrail Point, French Wells ou Albert Town à reconnaître ; courants, récifs et faibles profondeurs sur les bancs. Samana Cay : pas de nuit, bouée ou services confirmés.",
+   "Crooked Island, Acklins, Long Cay et Samana Cay — Services et accès à terre : Villages à ravitaillement variable, pas de station à flot ou de chantier sur lesquels compter ; taxi sur arrangement local."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Acklins et Crooked Island",
+  "description": [
+   "Acklins et Crooked Island forment un archipel des Out Islands, au sud-est des Bahamas. Les deux îles entourent en partie un vaste lagon peu profond, le Bight of Acklins. Crooked Island se trouve au nord, Acklins au sud-est et Long Cay au nord-ouest. Peu peuplées et peu développées, elles offrent une navigation isolée, loin des îles touristiques. Il faut compter avec des bancs de sable mouvants, des récifs et de faibles profondeurs. Le caractère sauvage et la solitude des mouillages attirent les équipages qui cherchent du calme.",
+   "Pour un voilier, le mouillage décrit en premier est celui de Landrail Point, sur Crooked Island : au nord de la pointe, à mi-chemin de Pittstown Point, par 20 à 30 pieds de fond annoncés, avec des coraux épars à repérer. French Wells offre un fond de sable peu profond, un chenal plus profond et un bon mouillage, mais il peut devenir inconfortable avec du vent d'est. Albert Town, sur Long Cay, est un village presque désert. Samana Cay n'offre ni mouillage de nuit ni service confirmé.",
+   "À terre, le ravitaillement varie d'un village à l'autre, et il n'y a ni station à flot ni chantier sur lesquels compter. Pour se déplacer, il faut s'entendre sur un taxi avec un habitant. Il est prudent de faire ses provisions d'eau, de carburant et de vivres avant de quitter les villages les plus importants, et de prévoir une marge de sécurité pour les courants et les bancs."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Les sources consultées ne confirment aucun port d'entrée officiel à Crooked Island ni à Acklins. Avant d'arriver, vérifier auprès de la douane bahamienne quel port d'entrée s'applique à ces îles."
+   ],
+   [
+    "Mouillage de Landrail Point",
+    "Mouiller au nord de la pointe, à mi-chemin de Pittstown Point, par 20 à 30 pieds de fond annoncés. Le fond de marne au sud de la pointe ne tient pas toujours l'ancre. Repérer les coraux épars en entrant."
+   ],
+   [
+    "Mouillage de French Wells",
+    "Fond de sable peu profond avec un chenal plus profond. Mouillage correct par beau temps, mais il peut rouler avec du vent d'est. Les annexes peuvent être difficiles à mettre à l'eau."
+   ]
+  ],
+  "histoire": [
+   [
+    "Époque précolombienne",
+    "Les Lucayens, peuple autochtone, habitent Acklins avant l'arrivée des Européens."
+   ],
+   [
+    "Fin des années 1780",
+    "Des loyalistes américains s'installent sur les îles et y créent des plantations de coton."
+   ],
+   [
+    "1834",
+    "L'abolition de l'esclavage dans l'Empire britannique rend ces plantations peu rentables."
+   ],
+   [
+    "1999",
+    "Acklins et Crooked Island deviennent deux districts distincts des Bahamas."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://waterwayguide.com/anchorage/2-1237/crooked-island-landrail-point",
+   "https://www.noforeignland.com/guides/countries/bs/areas/acklins-crooked-island",
+   "https://www.allatsea.net/secrets-acklins-island-group/",
+   "https://en.wikipedia.org/wiki/Acklins_and_Crooked_Islands"
+  ],
+  "remarque": "Majors Cay Harbour et Portland Harbour figurent parmi les escales du dossier, mais aucune source consultée ne les décrit : le texte ne les traite pas. Samana Cay : position exacte à vérifier (une source la place au nord-est de Spring Point, une autre au nord d'Acklins). Le premier bureau de poste des Bahamas à Pitt's Town n'a pas été retenu, faute de source fiable. Les profondeurs et les tarifs sont annoncés, sans garantie.",
+  "_tours": 6,
+  "_cout_usd": 0.04293438000000001
+ }
+}

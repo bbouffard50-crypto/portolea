@@ -1,0 +1,987 @@
+{
+ "empreinte": "3a114ea2877aa4598b1fa6bdf005c6a12386cc09",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Delray Harbor Club Marina",
+  "zone": "États-Unis · Watson Island",
+  "position_wgs84": "26.4457, -80.0660",
+  "connu": {
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "La fiche indique que la marina est accessible au public pour l’accostage et la location ; 7 places de passage selon Waterway Guide."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "en_ligne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Réservations par le site de la marina ou par téléphone ; la fiche ne précise pas de réservation obligatoire."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "2.4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-799/delray-harbor-club-marina",
+    "justification": "Profondeur d’approche de 8 pieds (≈2,4 m) relevée dans un extrait de la fiche Waterway Guide ; page non lue directement."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Accès par l’Intracoastal, au mille 1040, près d’une bouée de jour (n°53) ; le chenal est donc balisé."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Le courant est indiqué comme faible sur la fiche ; l’effet de la marée est donc négligeable."
+   },
+   {
+    "champ": "pont",
+    "valeur": "Pont Atlantic : ouverture au quart et aux trois-quarts d’heure ; pont Linton : à l’heure et à la demie",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Horaires d’ouverture des deux ponts relevés sur la fiche de la marina."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "16 ; 8 ; 07A",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Canaux 16, 8 et 07A selon la fiche ; le canal 16 est surveillé par les dockers. Un autre annuaire cite le 9."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Pontons flottants en béton, en té, pour les places : c’est un ponton flottant."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "42.7",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Longueur maximale de 140 pieds, soit environ 42,7 m, selon la fiche."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "2.4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Profondeur de 8 pieds au ponton (≈2,4 m) selon la fiche ; valeur de quai, pas forcément au plus près du poste."
+   },
+   {
+    "champ": "places_visiteurs",
+    "valeur": "7",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-799/delray-harbor-club-marina",
+    "justification": "Sept places de passage (transient) selon un extrait de la fiche Waterway Guide ; le total de places reste incertain."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110; 220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Prises de 30 A en 120 V et de 50 A ou 100 A en 240 V, usuelles aux États-Unis ; tension non précisée par la fiche."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le réseau électrique américain fonctionne en 60 Hz."
+   },
+   {
+    "champ": "amperage",
+    "valeur": "30 A, 50 A, 100 A",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Alimentations en 30 A, 50 A et 100 A annoncées sur la fiche de la marina."
+   },
+   {
+    "champ": "acces_controle",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "La fiche annonce un accès sécurisé aux installations et une patrouille de sécurité."
+   },
+   {
+    "champ": "aide_amarrage",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Les dockers écoutent le canal 16 et aident à l’amarrage et au largage, selon la fiche."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marina de Floride : l’anglais est la langue de service ; aucune autre langue n’est documentée."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucune mention de service de formalités sur la fiche ; les formalités se font dans un port d’entrée américain."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Palm Beach (Riviera Beach)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Port d’entrée CBP le plus proche de Delray Beach, à une vingtaine de milles au nord."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "108",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "2,75 $ par pied et par nuit (page datée de 2021), soit ~108 $ pour 39 pieds, hors taxes et frais de 25 $ en sus."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Tarifs publiés en dollars américains."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Montant converti à partir du tarif au pied et par jour, ramené au bateau de 12 m par nuit."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Électricité, eau, wifi (frais de service de 25 $ en sus, hors taxes)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Les frais de service de 25 $ couvrent électricité, eau et wifi selon la fiche."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "25",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aéroport international de Palm Beach, à environ 25 minutes en taxi selon mon estimation du trajet."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Hiver, de décembre à avril",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison touristique et de plaisance en Floride du sud, avec afflux d’hivernants entre décembre et avril."
+   },
+   {
+    "champ": "activites",
+    "valeur": "gastronomie",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Atlantic Avenue, restaurants et commerces, accessibles à pied depuis la marina selon la fiche."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Accès sécurisé et patrouille de sécurité annoncés ; aucun incident signalé dans les sources consultées."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Accès sécurisé et patrouille de sécurité ; caméras annoncées",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Accès sécurisé et patrouille annoncés sur la fiche ; caméras évoquées dans la description de la page."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marina sur l’Intracoastal, à courant faible ; le vent de NE à E rend l’accostage difficile, ce qui suggère un clapot."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Marina sur l’Intracoastal, au cœur de Delray Beach ; aucun élément de la fiche ne qualifie le paysage."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Les frais de service de 25 $ incluent l’eau selon la fiche ; tarif daté de 2021."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Les frais de service de 25 $ incluent l’électricité selon la fiche ; tarif daté de 2021."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "compris",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Les frais de service de 25 $ incluent le wifi selon la fiche ; tarif daté de 2021."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/1-799/delray-harbor-club-marina",
+    "justification": "Gazole vendu au quai de carburant, à 5,96 $ le gallon selon un extrait de Waterway Guide (prix à vérifier)."
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Essence sans éthanol vendue au quai de carburant selon la fiche."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Eau incluse dans les frais de service de la marina, donc disponible aux postes."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Alimentation 30 A, 50 A et 100 A aux postes selon la fiche."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Quai de carburant avec gazole selon la fiche."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Quai de carburant avec essence selon la fiche."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Douches et sanitaires listés parmi les équipements de la marina."
+   },
+   {
+    "champ": "svc_toilettes",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Sanitaires listés parmi les équipements de la marina."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Wifi listé parmi les équipements et inclus dans les frais de service."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Laverie listée parmi les équipements de la marina."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Snack-bar et bar-pub sur le site selon la fiche."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.lake.com/marinas/delray-harbor-club-marina/",
+    "justification": "Réparation de moteurs listée parmi les services de la marina ; à confirmer sur place."
+   }
+  ],
+  "remarque": "Le champ « zone » indique Watson Island, mais les coordonnées (26,4457 ; -80,0660) et les sources situent la marina à Delray Beach (1035 S. Federal Highway, Intracoastal mile 1040). Watson Island est à Miami : à vérifier avant publication. Les sources se contredisent sur le nombre de places (44 ou 55) ; je n’ai donc pas renseigné « places ». Le tarif de 2,75 $ par pied date de 2021 ; le prix_montant est calculé pour 39 pieds, hors taxes. La fiche Waterway Guide a répondu en 403 : les valeurs qui en viennent sont tirées d’extraits de recherche. Champs non renseignés faute de source : réservation obligatoire, abri cyclonique, consigne cyclonique, gardiennage, calme, propreté, nuisances, sanitaires, accueil, disponibilité, installations, catamarans, svc_eaux_noires, svc_poubelles, svc_tri, svc_huiles, svc_glace, svc_gaz, supermarché, marché et services de santé ou de transport.",
+  "_tours": 6,
+  "_cout_usd": 0.03584539
+ }
+}

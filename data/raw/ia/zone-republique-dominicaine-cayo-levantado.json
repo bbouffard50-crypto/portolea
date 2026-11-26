@@ -1,0 +1,59 @@
+{
+ "empreinte": "ce9745e707f8d85bd26eeadabc66ebff4e127631",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Cayo Levantado",
+  "niveau": "île",
+  "pays": "République dominicaine",
+  "dans": "République dominicaine",
+  "escales": [
+   "Cayo Levantado (point d’intérêt)"
+  ],
+  "guide": [
+   "Samaná : Santa Bárbara, Puerto Bahía, Cayo Levantado, Los Haitises — Amarrage, fond et prix : Quai et services à Puerto Bahía : environ 100 places, tirant d’eau jusqu’à 4 m, +1 809 538 3233. Appel obligatoire de la Comandancia de Puerto et de la marina VHF 16 ; tous les jours 8 h–18 h. Port d’entrée : inspection par l’Armada, douane, immigration et brigade antidrogue. Rade aux zones autorisées. À Cayo Levantado et Los Haitises, demander les conditions de parc, d’accès et de nuit ; éviter de gêner les navettes. Vaste baie, fonds de 4 à 12 m ; abri des vents du nord et de l’est par la péninsule.",
+   "Samaná : Santa Bárbara, Puerto Bahía, Cayo Levantado, Los Haitises — Services, déplacements et visite : Puerto Bahía : eau et électricité, gasoil et SP, douches et WC climatisés, laverie, piscine, eaux noires pompées. Courses, voiture à Samaná, excursion baleines en saison ou mangroves avec opérateur. Pas de levage confirmé au parc. Commerces, banques et marchés à Santa Bárbara de Samaná."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Cayo Levantado",
+  "description": [
+   "Cayo Levantado est un petit îlot de la baie de Samaná, dans l'est de la République dominicaine. Il mesure moins d'un kilomètre sur sa plus grande longueur et culmine à 26 m, couvert d'une végétation de forêt tropicale humide. Il est surtout connu pour ses plages et pour son surnom de « Bacardi Island », né d'une publicité pour le rhum. On y vient surtout pour une journée de visite.",
+   "Pour un voilier, on entre dans la baie de Samaná par Puerto Bahía, après avoir prévenu la capitainerie par radio. La grande baie offre un mouillage sur des fonds annoncés de 4 à 12 m, protégé du nord et de l'est grâce à la presqu'île. À Cayo Levantado, il faut d'abord se renseigner sur les règles du parc et sur la nuit, et tenir compte des navettes qui vont et viennent."
+  ],
+  "arriver": [
+   [
+    "Entrée à Puerto Bahía",
+    "Le port d'entrée de la zone est Puerto Bahía. Il faut annoncer son arrivée à la capitainerie sur VHF 16 avant d'approcher, tous les jours de 8 h à 18 h. La marine dominicaine inspecte ensuite le bateau, suivie de la douane, de l'immigration et de la brigade antidrogue."
+   ],
+   [
+    "Quai et mouillage",
+    "Le quai de Puerto Bahía offre une centaine de places, pour des tirants d'eau annoncés jusqu'à 4 m. Dans la baie, on mouille dans les zones autorisées, sur des fonds de 4 à 12 m. Pour Los Haitises et Cayo Levantado, demandez les conditions de nuit et d'accès."
+   ],
+   [
+    "À terre",
+    "Sur place : carburant, branchement électrique, sanitaires climatisés et laverie. Achats et banques à Santa Bárbara de Samaná ; voiture de location à Samaná. Aucun levage confirmé."
+   ]
+  ],
+  "histoire": [
+   [
+    "Années 1970 à 1980",
+    "Des publicités pour le rhum Bacardi y sont tournées, et l'île prend le surnom de « Bacardi Island »."
+   ],
+   [
+    "Époque contemporaine",
+    "Un hôtel cinq étoiles occupe l'essentiel de l'île, et seule une partie reste ouverte au public."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cayo_Levantado",
+   "https://www.aaa.com/tripcanvas/attraction/cayo-levantado-bacardi-island-VA14638",
+   "https://www.noonsite.com/place/dominican-republic/samana/view/clearance",
+   "https://www.godominicanrepublic.com/marinas"
+  ],
+  "remarque": "Frais non repris : le dossier n'en donne aucun et la source consultée n'est pas fiable. Le site Noonsite a refusé l'accès (erreur 403) ; aucun site officiel dominicain n'a pu être consulté, donc formalités et horaires sont à confirmer auprès de la marina. La date du tournage des publicités Bacardi est contestée (1970 ou 1980). Aucune date historique établie avant le XXe siècle n'a été trouvée. Le dossier ne mentionne pas de mouillage précis à Cayo Levantado : la fiche le traite comme point d'intérêt.",
+  "_tours": 2,
+  "_cout_usd": 0.00362477
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "0e0a9269ab9bf782ae908bf3dea3c7907fb0826b",
- "date": "2026-11-24",
+ "empreinte": "92ee71f47d6119bfe009582bae7f701e72047663",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,14 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_boulangerie": "Sur place (Boulangerie)"
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "saison": "Juin à novembre : cyclones  ;  houle de nord en hiver (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Deshaies, environ 3 km au nord (formalités en libre-service au Le Pelican) (Port d’entrée le plus proche)",
+   "prix_devise": "€ (Devise)",
+   "relu": "oui"
   },
   "guide": [
    "Ferry / Leroux / Petite Anse de Deshaies",
@@ -62,7 +69,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -75,15 +82,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -116,21 +114,6 @@
     }
    },
    {
-    "champ": "vent_irregulier",
-    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -158,21 +141,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -196,22 +164,6 @@
     "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
    },
    {
     "champ": "prix_detail",
@@ -401,152 +353,63 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "petite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petite anse de côte ouest, peu de place pour l'ancrage ; aucune bouée connue pour ce site."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; la marée est négligeable pour l'ancrage."
-   },
-   {
     "champ": "fond",
-    "valeur": "sable; roche",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-deshaies/13136",
-    "justification": "Fond de sable et de roche décrit pour la baie voisine de Deshaies ; non vérifié pour cette anse."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "NE; E; SE",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-deshaies/13136",
-    "justification": "Côte ouest sous le vent des alizés ; Navily décrit un abri du nord à sud-est pour la baie de Deshaies."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "N; NO",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Houles de nord à nord-ouest surtout en hiver ; la côte ouest est peu exposée aux houles d'est."
-   },
-   {
-    "champ": "vent_irregulier",
-    "valeur": "oui",
+    "valeur": "sable",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
-    "justification": "À Deshaies, le vent s'engouffre fortement dans la baie ; le relief de Basse-Terre favorise les rafales."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : cyclones ; houle de nord en hiver",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique de juin à novembre ; houles de nord et grains plus fréquents en hiver."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petite anse sans port ni abri cyclonique reconnu ; à quitter en cas d'alerte."
+    "url": "https://www.navily.com/fr/mouillage/plage-de-petite-anse/36805",
+    "justification": "Navily décrit un fond de sable pour la Plage de Petite Anse (page lue par extrait de recherche, accès 403 à la lecture)."
    },
    {
     "champ": "statut",
     "valeur": "autorise",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
-    "justification": "Ancrage sur sable admis hors zone de bouées à Deshaies ; règles de la bande des 300 m à confirmer."
+    "url": "https://www.navily.com/fr/mouillage/plage-de-petite-anse/36805",
+    "justification": "Navily indique le mouillage autorisé à la Plage de Petite Anse ; aucun arrêté local consulté."
    },
    {
     "champ": "statut_detail",
-    "valeur": "Ancrage hors zones de baignade balisées ; bande des 300 m à confirmer en mairie",
+    "valeur": "Mouillage signalé autorisé (Navily) ; arrêté de Deshaies non vérifié",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.dm.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/plan_de_balisage_des_plages_de_guadeloupe-2.pdf",
-    "justification": "Le balisage des plages et la bande côtière des 300 m encadrent l'ancrage près de la plage ; texte réglementaire non lu."
+    "url": "https://www.navily.com/fr/mouillage/plage-de-petite-anse/36805",
+    "justification": "Autorisation relevée sur Navily seulement ; pas d'arrêté ni de préfecture trouvé. À confirmer auprès de la mairie."
    },
    {
-    "champ": "clearance",
-    "valeur": "non",
+    "champ": "houle_de",
+    "valeur": "N",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
-    "justification": "Les formalités d'entrée et de sortie se font à Deshaies, pas sur cette petite anse."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Deshaies, environ 3 km au nord (formalités en libre-service au Le Pelican)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
-    "justification": "Deshaies est à environ 3 km au nord selon les coordonnées ; formalités sur un ordinateur au Le Pelican."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
-    "justification": "Ancrage libre hors bouées probable ; les bouées payantes sont à Deshaies, environ 3 km plus au nord."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "La Guadeloupe est un département français : la monnaie est l'euro."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Ancrage libre supposé ; bouées de Deshaies payantes, 20 à 25 € la nuit (2025)",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-deshaies-ports/",
-    "justification": "Tarif des bouées de Deshaies cité par un guide (d'après Figaro Nautisme, 2025) ; non applicable à Ferry."
-   },
-   {
-    "champ": "activites",
-    "valeur": "peche; randonnee",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.lesilesdeguadeloupe.com/tourisme/fr-ca/sur-nos-iles/cartes-des-iles-de-guadeloupe/-/media/pdf/cartes/Carte%20Deshaies%20-%20Nord%20Basse%20terre.pdf",
-    "justification": "Une carte locale signale de la traîne (thon, marlin) près d'Anse Ferry ; randonnées à Deshaies."
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-08-26/80682-guadeloupe-deshaies-mouillage-incontournable-sur-la-route-du-nord",
+    "justification": "Article Figaro Nautisme (2025) : la baie de Deshaies est ouverte au nord, avec houle importante selon un critique."
    },
    {
     "champ": "approche",
-    "valeur": "jour",
+    "valeur": "balise",
     "confiance": "faible",
     "source": "web",
     "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/deshaies-guadeloupe-65429",
-    "justification": "Entrée de Deshaies simple mais à faire de jour ; casiers de pêche nombreux signalés dans la baie voisine."
+    "justification": "Yachting Monthly (2018) signale des casiers de pêche marqués par de petites bouées dans la baie de Deshaies ; conseil d'entrée de jour."
    },
    {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "champ": "svc_ferry",
+    "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Côte ouest de Basse-Terre : mornes boisés et falaises, cadre typique de cette côte."
+    "justification": "Aucun service de bac ni navette maritime connu au Ferry ; la liaison par bac de Guadeloupe relie Trois-Rivières aux Saintes."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le bourg de Deshaies, à environ 3 km, dispose probablement d'une pharmacie ; non vérifié."
    }
   ],
-  "remarque": "Recherches : 5 requêtes et 1 page lue (Yachting Monthly) ; Navily, Figaro Nautisme et le blog Navily renvoient 403 à la lecture, donc leurs contenus ne sont connus que par les extraits de recherche. Aucune donnée propre à l'anse Ferry trouvée sur profondeur, bouées, sûreté, calme, affluence, eau, roulis, débarquement ni trajet en annexe : ces champs restent vides. Les bouées (32, payantes, commune de Deshaies) et la profondeur recommandée (9 à 12 m) concernent la baie de Deshaies, à environ 3 km au nord, et ne sont pas reportées ici. Les champs services_manquants n'ont pas été proposés (hors de la liste « manquants »). Les valeurs marquées faible sont des déductions de côte ouest à vérifier sur place ou auprès de la mairie de Deshaies.",
-  "_tours": 12,
-  "_cout_usd": 0.07562692
+  "_tours": 11,
+  "_cout_usd": 0.05518651
  }
 }

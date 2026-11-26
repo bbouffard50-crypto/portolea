@@ -1,6 +1,6 @@
 {
- "empreinte": "55af930edf6eeaab4feca7d61ed98fef5dfee7b0",
- "date": "2026-11-24",
+ "empreinte": "32b1fda6205fca25742d6fa8cb07cc7913c9aab4",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,10 +12,16 @@
   "connu": {
    "amarrage": "Quai (Type de mouillage)",
    "fond": "sable (Nature du fond)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
    "profondeur": "3–7 (Profondeur (m, ex. 3–8))",
    "svc_restaurant": "Sur place (Restaurant)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, avec risque de grains et de houle forte. (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin ou Fort-de-France pour les formalités (Port d’entrée le plus proche)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Petite Anse d’Arlet",
@@ -50,15 +56,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -100,12 +97,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -129,21 +120,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -316,18 +292,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -376,92 +340,76 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible aux Antilles et courants peu marqués dans une petite anse abritée ; à confirmer sur place."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, avec risque de grains et de houle forte.",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique standard des Petites Antilles, du 1er juin au 30 novembre."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://rci.fm/martinique/infos/Societe/Lancrage-et-lamarrage-interdits-aux-Anses-dArlet",
-    "justification": "Ancrage et amarrage interdits dans les baies du Bourg et de Grand Anse (déc. 2025) ; Petite Anse non citée, à confirmer."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Bourg et Grand Anse : ancrage et amarrage aux socles interdits (communiqué déc. 2025) ; Petite Anse non citée",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://rci.fm/martinique/infos/Societe/Lancrage-et-lamarrage-interdits-aux-Anses-dArlet",
-    "justification": "Contenu exact de l'article RCI pour les baies voisines ; l'arrêté de la Petite Anse n'y figure pas."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/martinique/les-anses-darlet/view/clearance",
-    "justification": "Fiche Noonsite (extrait de recherche, page non lue) : pas de formalités d'entrée ou de sortie à Anse d'Arlet."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin ou Fort-de-France pour les formalités",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://noonsite.com/place/martinique/les-anses-darlet/view/clearance",
-    "justification": "Même extrait Noonsite (page non lue) : il faut aller au Marin ou à Fort-de-France pour pointer."
-   },
-   {
-    "champ": "bouees",
-    "valeur": "34 bouées : 14 jusqu'à 8 m, 20 jusqu'à 15 m, côté est de la baie ; gestion à vérifier",
+    "champ": "capacite",
+    "valeur": "petite",
     "confiance": "faible",
     "source": "web",
     "url": "https://www.noonsite.com/place/martinique/les-anses-darlet/view/docking",
-    "justification": "Chiffres vus dans un extrait Noonsite (page non lue, accès refusé) ; à recouper avec le gestionnaire des bouées."
+    "justification": "Baie décrite comme plus petite que Grande Anse, avec peu de places ; un seul extrait de recherche, page non lue en entier."
    },
    {
-    "champ": "longueur_max",
-    "valeur": "15",
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Déduction : côte sous le vent des alizés, donc abritée des secteurs E et NE. Non vérifié par une source sur ce mouillage."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/spot/snorkeling-petite-anse-martinique/",
+    "justification": "Récif et herbiers, sable par endroits, poissons variés (labres, chirurgiens, juvéniles d'anges) et étoiles de mer ; site de niveau débutant."
+   },
+   {
+    "champ": "plage",
+    "valeur": "petite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable à l'extrémité nord de la baie ; sa taille n'est pas indiquée, le choix « petite » suit le nom du lieu."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/spot/snorkeling-petite-anse-martinique/",
+    "justification": "Fiche de snorkeling : mer généralement calme et peu profonde ; aucune mention de bruit ni d'animation."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Mer généralement calme et peu profonde, selon une fiche de snorkeling",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/spot/snorkeling-petite-anse-martinique/",
+    "justification": "La fiche indique une mer généralement calme et peu profonde, mais aucune mesure de l'agitation sur le mouillage."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.snorkeling-report.com/spot/snorkeling-petite-anse-martinique/",
+    "justification": "Plan d'eau décrit comme généralement calme ; la même fiche signale que la houle forte ou le vent fort changent les conditions."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
     "confiance": "faible",
     "source": "web",
     "url": "https://www.noonsite.com/place/martinique/les-anses-darlet/view/docking",
-    "justification": "Catégorie de bouées jusqu'à 15 m signalée dans le même extrait Noonsite (page non lue)."
+    "justification": "Un avis de plaisancier le décrit moins fréquenté que Grande Anse ; aucun comptage de bateaux trouvé."
    },
    {
     "champ": "approche",
-    "valeur": "jour",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/?p=54400",
-    "justification": "Nombreuses bouées de pêche en bouteilles plastiques, peu visibles : approche de jour recommandée (extrait Noonsite, page non lue)."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
+    "valeur": "balise",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.actunautique.com/2023/05/nos-cinq-mouillages-preferes-au-au-sud-de-la-martinique.html",
-    "justification": "Article lu : les deux Anses d'Arlet sont décrites comme de petites baies protégées au cadre idyllique."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petite baie à fond de sable et mouillage à baignade ; débarquement sur la plage probable, non vérifié."
+    "url": "https://www.noonsite.com/place/martinique/les-anses-darlet/view/docking",
+    "justification": "Nombreuses bouées de pêche en bouteilles transparentes, difficiles à voir, signalées dans les baies des Anses-d'Arlet ; récif près de la plage."
    },
    {
     "champ": "trajet_annexe",
@@ -469,11 +417,11 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Petite baie avec quai ; trajet en annexe probablement court, distance non vérifiée."
+    "justification": "Petite baie avec plage de sable proche ; distance annexe non mesurée, déduction à partir de la taille de la baie."
    }
   ],
-  "remarque": "Sources : sur sept pages tentées, deux seulement ont pu être lues (article RCI du 28/12/2025 et article Actunautique). Noonsite (fiches et page générale), Navily et Martinique.org ont renvoyé 403 ; Boatnews 404. Les propositions tirées de Noonsite reposent sur des extraits de résultats de recherche, non vérifiés en page entière. Conflits relevés : Noonsite évoque 34 bouées à Petite Anse, alors que Navily ne recense que 2 bouées au Bourg ; un extrait Yachtway dit l'ancrage sur herbiers interdit dans les Anses d'Arlet (ZMEL à utiliser), ce qui n'est pas confirmé par un arrêté lu. L'arrêté de la Direction de la Mer (janvier 2022) n'a pu être consulté sur son contenu. Champs laissés vides faute de source fiable : abri_de, houle_de, capacite, tirant_max, sûreté, calme, affluence, plage, fonds_marins, services, prix. Aucun prix plaisance n'a été trouvé, comme le signale déjà le guide.",
+  "remarque": "Champs non renseignés faute de source fiable : bouees (les sources trouvées concernent le Bourg et Grande Anse, pas Petite Anse ; un avis parle de 34 coffres « côté est de la baie », sans précision de lieu), tirant_max et longueur_max (aucune donnée), statut et statut_detail (l'article RCI du 28/12/2025 cite la fermeture de la zone de mouillage des baies du Bourg et de Grande Anse, sans mention de Petite Anse ; à vérifier auprès de la Direction de la Mer ou de la CAESM), abri_cyclonique, vent_irregulier, houle_de, prix_* (le guide signale qu'aucun prix n'est vérifié), et tous les svc_* (aucune source fiable sur les services de Petite Anse). Deux pages Noonsite et Navily ont renvoyé une erreur 403 ; les affirmations tirées de Noonsite viennent d'extraits de recherche, non de la page complète. Les propositions à confiance faible (abri_de, plage, trajet_annexe) reposent surtout sur des déductions.",
   "_tours": 12,
-  "_cout_usd": 0.04878857999999999
+  "_cout_usd": 0.07754979
  }
 }

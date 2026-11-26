@@ -1,6 +1,6 @@
 {
- "empreinte": "a128b05426a79fddbe64ad3b6d4a1e04eaaf6276",
- "date": "2026-11-24",
+ "empreinte": "154bab8c270fb0ebeb7c15dfa6cc6a161acd0034",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -17,7 +17,8 @@
    "activites": "randonnée (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
    "svc_taxi": "Sur place (Taxi ou bus)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "relu": "oui"
   },
   "guide": [
    "Le Prêcheur / La Charmeuse",
@@ -56,7 +57,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -351,64 +352,88 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "faible",
-    "justification": "Mouillage forain sur fond de sable signalé dans la rade ; il n'est permis que dans les secteurs autorisés de la réserve, sauf panne.",
+    "champ": "bouees",
+    "valeur": "Aucune bouée visiteur posée ; mouillages écologiques prévus, non installés",
+    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception"
+    "url": "https://en.martinique-tour.com/discover/hiking/reserve-marine-a-falco-zrn-2-le-precheur-en-3073850/",
+    "justification": "Fiche sur la réserve marine du Prêcheur : mouillages écologiques et bouées dédiées annoncés, pas encore installés. Date de la page non indiquée."
    },
    {
-    "champ": "capacite",
-    "valeur": "petite",
-    "confiance": "faible",
-    "justification": "Rade restreinte, secteurs de mouillage limités par le statut de réserve ; aucune zone de bouées connue.",
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/discover/hiking/reserve-marine-a-falco-zrn-2-le-precheur-en-3073850/",
+    "justification": "Herbiers denses, coraux, éponges et canyons signalés près des Charmeuses, sites de plongée réputés. Pas de note de qualité."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Marnage très faible aux Antilles, de l'ordre de quelques dizaines de centimètres ; courants locaux non documentés ici."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin à novembre : cyclones ; houle de nord plus forte en hiver",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique classique aux Antilles ; la houle de nord de la côte nord-ouest est plus marquée en saison fraîche."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sous le vent du massif de la Pelée : rafales et vents locaux plausibles, non vérifiés sur place."
    },
    {
     "champ": "abri_de",
-    "valeur": "E; NE",
+    "valeur": "E;NE;SE",
     "confiance": "faible",
-    "justification": "Côte sous le vent (ouest) : alizés d'est et nord-est atténués par le relief ; la houle de nord reste exposée.",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-sous-le-vent/le-precheur"
+    "source": "connaissance",
+    "url": "",
+    "justification": "Alizés d'est : le relief de la Martinique abrite probablement la côte nord-ouest des vents d'est à sud-est."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte nord-ouest face au volcan de la Montagne Pelée, cadre montagneux et littoral ; appréciation subjective."
    },
    {
     "champ": "clearance",
     "valeur": "non",
     "confiance": "faible",
-    "justification": "Pas de service de douane connu au Prêcheur même ; formalités d'entrée à effectuer dans un port d'entrée.",
     "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Les formalités d'entrée se font dans les ports d'entrée de Martinique, non au Prêcheur."
    },
    {
     "champ": "clearance_detail",
-    "valeur": "Fort-de-France (Saint-Pierre à vérifier)",
-    "confiance": "faible",
-    "justification": "Port d'entrée principal de la Martinique ; l'éventualité d'un port d'entrée à Saint-Pierre reste à confirmer.",
+    "valeur": "Fort-de-France ou Le Marin (douane)",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Ports d'entrée et douane principaux de la Martinique : Fort-de-France et Le Marin."
    },
    {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "justification": "Rade ouverte sans trou à cyclone reconnu ; prévoir de quitter le mouillage en cas d'alerte.",
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": ""
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "faible",
-    "justification": "Petit bourg et site de pêche ; peu de bateaux de passage attendus, la réserve limitant le mouillage.",
-    "source": "connaissance",
-    "url": ""
+    "url": "",
+    "justification": "Le guide du dossier indique de petits achats au bourg : épiceries à proximité du village, à pied ou en taxi."
    }
   ],
-  "remarque": "Peu de sources exploitables : la réglementation de la réserve du Prêcheur (mouillage permis seulement dans les secteurs d'aménagements portuaires d'intérêt départemental et les zones professionnelles existantes, interdit ailleurs sauf panne) vient d'un article de bateaux.com. Aucune page ne donne profondeur, bouées, tirant ou longueur maximaux : ces champs restent vides. Pages lues : la fiche PNM de la réserve (PDF, pas de règle de mouillage), bateaux.com ; boatnews.com renvoie 404. Les recherches sur des bouées ou un arrêté spécifique au Prêcheur n'ont rien donné ; l'arrêté de Saint-Pierre concerne une autre commune. Les champs fond, houle et statut déjà connus n'ont pas été modifiés. Les propositions « connaissance » sont des déductions à vérifier avant publication.",
-  "_tours": 9,
-  "_cout_usd": 0.0652158
+  "remarque": "Recherches : 3 requêtes et 2 pages lues (bateaux.com, martinique-tour.com). Peu de sources spécifiques au Prêcheur. Je n'ai pas renseigné amarrage : la réserve interdit le mouillage hors secteurs autorisés (sauf panne) et aucune bouée visiteur n'est posée, donc ni « ancre » ni « bouée » ne tient sans contredire le statut « Restreint ». Profondeur, tirant, longueur, prix, sûreté, calme, approche et accès à la plage restent vides : aucune source fiable trouvée. Les champs confiance « faible » sont des déductions à vérifier sur place ou auprès de la réserve.",
+  "_tours": 7,
+  "_cout_usd": 0.04531747999999999
  }
 }

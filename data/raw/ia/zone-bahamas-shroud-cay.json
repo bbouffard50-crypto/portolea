@@ -1,0 +1,56 @@
+{
+ "empreinte": "0d5df900dc115870f90507883c538a8108a1c975",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Shroud Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Shroud Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay — Mouillage et prix : Bouée dans champs aménagés ; ancre payante seulement dans une zone où elle est autorisée. 40 à 49 pi 11 : 36,36 BSD + 10 % = ~40 BSD/jour la bouée ; ancre 0,45 BSD/pi + TVA sous 90 pi, soit 19,80 BSD à 40 pi. À Warderick Wells, appeler VHF 09 ; payer ne réserve pas. Navigation à vue impérative : têtes de corail et hauts-fonds. Fonds 2,5 à 6 m sur sable blanc. Abri des alizés d’est derrière les cayes, mais coups de vent de nord-ouest / ouest hivernaux rendent certains mouillages inconfortables. Shroud Cay : ancre seulement sur larges taches de sable dégagées.",
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay — Services et visite : Pas de courses, carburant, eau ou levage à compter dans le parc. Mangroves, snorkeling et sentier de Boo Boo Hill ; respecter les zones, ne rien prélever. Plusieurs champs, dont North Mooring Field, Emerald Rock et Pirate’s Lair, ne sont pas interchangeables. Labyrinthe de criques et ruisseaux de mangrove à Shroud Cay. Pêche interdite."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Shroud Cay",
+  "description": [
+   "Shroud Cay est une petite île des Exumas, au centre-nord de l'archipel des Bahamas. Elle n'a pas de résidents permanents et fait partie du parc national des Exumas, qui protège à la fois la mer et les cayes alentour. Le cœur de l'île est couvert de mangroves, traversé par un réseau de criques et de chenaux d'eau salée qu'on explore en annexe ou en kayak. On y vient pour cette nature préservée, le snorkeling et les tortues vertes qui fréquentent les criques.",
+   "Pour un voilier, l'île se visite au mouillage ou sur bouée. Des bouées sont aménagées dans un champ ; leur prix est annoncé autour de 40 BSD par jour pour 40 à 49 pieds, sans garantie. L'ancre n'est autorisée que sur de larges taches de sable dégagées, par des fonds de 2,5 à 6 m. La navigation se fait à vue, car têtes de corail et hauts-fonds sont nombreux. La pêche et le prélèvement de coquillages et de conques sont interdits dans le parc, et l'île n'offre aucun service : ni carburant, ni eau, ni levage."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Shroud Cay n'est pas un port d'entrée. Les formalités d'arrivée aux Bahamas se font à Georgetown, sur Grand Exuma, au sud de l'île."
+   ],
+   [
+    "Bouées et mouillages",
+    "Les bouées se prennent par ordre d'arrivée. Le paiement se fait au siège du parc, dans les boîtes de dépôt ou en ligne, et ne réserve pas la place. Pour le parc, appeler Exuma Park sur VHF 09. L'ancre est payante seulement dans les zones où elle est autorisée."
+   ],
+   [
+    "Approche et abris",
+    "Navigation à vue obligatoire. Les alizés d'est sont abrités derrière les cayes, mais les coups de nord-ouest et d'ouest de l'hiver rendent certains mouillages inconfortables. Pas de services à terre."
+   ]
+  ],
+  "histoire": [
+   [
+    "1959",
+    "Le parc national des Exumas, qui inclut Shroud Cay, est officiellement créé ; la loi qui le fonde est signée le 13 juillet 1959."
+   ],
+   [
+    "1973",
+    "Les Bahamas deviennent indépendantes du Royaume-Uni le 10 juillet."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://bnt.bs/parks/exuma-cays-land-sea-park/"
+  ],
+  "remarque": "Les pages du parc et de Waterway Guide/CruisersWiki ont renvoyé une erreur 403 ; le nombre de bouées (environ 14), la règle de vitesse dans la crique nord et les interdictions de moteur dans les autres criques viennent d'extraits de recherche et sont à vérifier auprès du parc. Le tarif de 40 BSD vient du dossier, non confirmé en ligne. Le dossier ne donne pas de port d'entrée : Georgetown est mentionné d'après les connaissances générales, à vérifier. Aucune fête annuelle sûre trouvée pour l'île.",
+  "_tours": 9,
+  "_cout_usd": 0.051228369999999995
+ }
+}

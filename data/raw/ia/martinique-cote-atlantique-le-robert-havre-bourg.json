@@ -1,6 +1,6 @@
 {
- "empreinte": "95f28cb52251dc2eaed311842f511107b626111a",
- "date": "2026-11-24",
+ "empreinte": "6c70b35533498b9f0323a89dd8bb7c266d477693",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,7 +21,18 @@
    "svc_essence": "Sur place (Essence)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Coffres de la Marina du Robert  ;  nombre et tonnage non publiés, à demander à la capitainerie (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, grains et houle à surveiller de près (Saison défavorable)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Ancrage aux seuls secteurs permis  ;  quai de pêche et d'excursions à ne pas utiliser sans accord (Détail du statut (texte court))",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_shipchandler": "À proximité (1 à 3 km) (Shipchandler)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Le Robert, havre / bourg",
@@ -29,12 +40,6 @@
    "À terre / voiture / activité : Marché couvert, poisson, boulangerie, supermarché ; voiture avec livraison à organiser. Excursions vers les îlets en kayak ou petit bateau."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -49,7 +54,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -62,15 +67,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -112,12 +108,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -126,23 +116,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -340,7 +313,6 @@
    "champs": {
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -348,105 +320,66 @@
     "svc_eaux_noires": "Pompage des eaux noires",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
     "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
     "svc_carenage": "Aire de carénage",
-    "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Coffres de la Marina du Robert ; nombre et tonnage non publiés, à demander à la capitainerie",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
-    "justification": "La fiche de la Marina du Robert mentionne des mouillages sur coffres, sans nombre ni tonnage publiés."
+    "champ": "houle_de",
+    "valeur": "NE;E",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Côte atlantique de la Martinique exposée aux houles d'alizé du nord-est et de l'est ; aucune source locale ne le précise.",
+    "url": ""
    },
    {
-    "champ": "maree",
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marée de faible amplitude aux Antilles ; les courants locaux restent négligeables au mouillage."
+    "justification": "Aucun trou à cyclone reconnu au havre du Robert dans les sources lues ; le mouillage est à quitter en cas d'alerte.",
+    "url": ""
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, grains et houle à surveiller de près",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Période cyclonique officielle de juin à novembre dans les Antilles ; grains et houle y sont plus fréquents."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide indique un ancrage seulement dans les secteurs permis, avec mangrove et récifs à protéger."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage aux seuls secteurs permis ; quai de pêche et d'excursions à ne pas utiliser sans accord",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Reprend les consignes du guide sur les secteurs d'ancrage et l'usage réservé du quai de pêche."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
-    "justification": "La Marina du Robert annonce eau et électricité disponibles à la plupart des places."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
-    "justification": "La Marina du Robert annonce entretien moteur et réparations de coque sur place."
-   },
-   {
-    "champ": "svc_douches",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
-    "justification": "La Marina du Robert annonce des douches et sanitaires récents."
-   },
-   {
-    "champ": "svc_shipchandler",
+    "champ": "svc_taxi",
     "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://ports.marinelink.com/ports/port/marina-du-robert",
-    "justification": "La Marina du Robert annonce une chandlerie sur place ou à proximité ; je retiens la proximité."
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le bourg du Robert est à quelques centaines de mètres à 1 km ; des taxis y sont généralement présents, non vérifié.",
+    "url": ""
    },
    {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "haute",
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plus de 3 km du Robert, donc hors du rayon de proximité."
+    "justification": "Bourg du Robert de taille suffisante pour avoir des médecins libéraux à proximité ; non vérifié sur une source.",
+    "url": ""
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de liaison par bac ou navette maritime connue au départ du havre du Robert.",
+    "url": ""
    }
   ],
-  "remarque": "Non renseignés faute de source fiable : profondeur, tirant d'eau, longueur max, capacité, abris et houle, vent irrégulier, abri cyclonique, clearance, trajet en annexe, débarquement, prix, sûreté, calme, affluence, eau, nuisances, plage, fonds, paysage, roulis et la plupart des services (glace, bar, bidons, poubelles, tri, huiles, eaux noires, médecin, urgences, voilerie, électricité, gréement, travel-lift, grue, cale, carénage, laverie, gaz, location de voiture, taxi, ferry). Les sources trouvées sont peu précises sur le Robert : la fiche MarineLink est générique et la fiche de la marina sur Boatcible, qui donne 30 places à quai, est une annonce commerciale que je n'ai pas utilisée. Un avis du RCC Pilotage Foundation signale une tenue de mouillage médiocre et une côte sous le vent ; je ne l'ai pas traduit en champ faute de précision sur le secteur. Le compte rendu DEAL de 2020 (gesteau.fr) n'a pas pu être lu, le PDF étant illisible en l'état ; il pourrait compléter les profondeurs et les zones d'ancrage. Les textes préfectoraux sur les îlets du Robert (arrêtés de 2002, 2005 et 2014) mériteraient d'être vérifiés pour le champ statut. Pages lues : fiche MarineLink de la marina, forum RCC Pilotage, compte rendu gesteau.fr (illisible).",
-  "_tours": 8,
-  "_cout_usd": 0.053144010000000005
+  "remarque": "Recherches : 3 requêtes web (FR et EN) et 2 pages lues (magicport.ai, forum RCC/Ocean Cruising Club). Navily et le PDF DEAL ont renvoyé 403 et n'ont pas été lus. Aucune valeur n'a été trouvée sur une page pour un champ du dossier ; les propositions reposent sur mes connaissances, d'où la confiance faible.\nChamps laissés vides, faute de source fiable pour le havre : profondeur, tirant_max, longueur_max, abri_de, vent_irregulier, clearance et clearance_detail, trajet_annexe, debarque_mouille, prix_montant, prix_devise, prix_detail, surete_note, calme_note, affluence_periode, roulis, surete, calme, affluence, eau, nuisances, plage, fonds_marins, paysage, capacite et la plupart des svc_* restants.\nChiffres écartés : 12,19 m et 1,5 m de tirant (catalogue) sont des limites de places à quai de la Marina du Robert, pas du mouillage ; le 4,55 m de magicport est un champ « tirant offshore » du port, ambigu. La baie de 20 m de profondeur de la fiche DEAL concerne une baie voisine, pas le havre.\nÀ noter : le forum RCC (2016) décrit une tenue médiocre et une côte sous le vent au havre ; ce n'est pas un champ du dossier, mais c'est utile pour le texte du guide. Les informations sont anciennes : à vérifier auprès de la capitainerie (VHF 9).\"",
+  "_tours": 9,
+  "_cout_usd": 0.04493402
  }
 }

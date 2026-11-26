@@ -1,0 +1,62 @@
+{
+ "empreinte": "3a98c9f4a294d02d4227db1fdc95b482d2fef0d9",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Maria Islands",
+  "niveau": "île",
+  "pays": "Sainte-Lucie",
+  "dans": "Sainte-Lucie",
+  "escales": [
+   "Maria Islands (point d’intérêt)"
+  ],
+  "guide": [
+   "Anse des Pitons / Jalousie, Laborie et Vieux Fort / Maria Islands — Amarrage, fond, prix : Bouée ou accès selon régimes du gestionnaire ; pas d’ancre sur le récif. Vieux Fort : port et anses distincts, météo de la pointe sud et autorisation à vérifier. Îles Maria : excursion/réserve, pas de nuit vérifiée. Vieux Fort : débarquement en annexe sur la plage ; supermarchés, banques, restaurants et pharmacies en ville ; port d’entrée et de sortie, douane et immigration près du port commercial, pratique pour la clearance de sortie vers Saint-Vincent. Vieux Fort : débarquement en annexe sur la plage ; supermarchés, banques, restaurants et pharmacies en ville ; port d’entrée et de sortie, douane et immigration près du port commercial, pratique pour la clearance de sortie vers Saint-Vincent.",
+   "Anse des Pitons / Jalousie, Laborie et Vieux Fort / Maria Islands — Eau, carburant, chantier, commerces et excursions : Guides et taxis pour les Pitons, commerces et véhicules à Vieux Fort ; pas de carburant, eau ou chantier assuré aux Pitons ni aux îlots."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les îles Maria",
+  "description": [
+   "Les îles Maria sont deux îlots bas, Maria Major et Maria Minor, situés à environ 800 mètres de la côte sud-est de Sainte-Lucie, près de Vieux Fort. Elles n'ont jamais eu d'habitants permanents. Déclarées réserve naturelle protégée en 1982, elles abritent des reptiles, dont le lézard fouet de Sainte-Lucie, et des oiseaux marins qui y nichent. Le paysage est sec, avec une petite plage de sable. On y vient surtout pour la nature et les vues sur la mer.",
+   "Pour un voilier, les îles Maria ne sont pas une escale de nuit : aucun mouillage n'y est vérifié, et l'ancre doit rester hors du récif. La visite se fait en excursion encadrée au départ du sud de l'île ; les visites indépendantes ne sont pas autorisées, et l'accès peut être fermé pendant la nidification des oiseaux, au printemps ou en début d'été. Pour mouiller ou se ravitailler, on se tourne vers Vieux Fort ou vers les abords des Pitons, de Jalousie et de Laborie."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Vieux Fort accueille l'entrée et la sortie du pays. Le contrôle sanitaire passe en premier, puis douane et immigration, dont les bureaux sont proches du port de commerce. Formalités à boucler dans les 24 heures suivant l'arrivée."
+   ],
+   [
+    "Mouillage et abris",
+    "Aux Pitons, à Jalousie et à Laborie, l'amarrage dépend des consignes du gestionnaire, à confirmer avant d'arriver. Les abords sont récifaux : ne jetez pas l'ancre sur le corail. À Vieux Fort, le port et les anses sont distincts ; vérifiez la météo de la pointe sud."
+   ],
+   [
+    "Ravitaillement à terre",
+    "Vieux Fort offre grandes surfaces, banques, pharmacies et restauration. Depuis le mouillage, l'annexe mène à la plage, puis à la ville toute proche. Aux Pitons et aux îlots, carburant, eau et chantier font défaut ; des guides et des taxis assurent le lien avec la ville."
+   ]
+  ],
+  "histoire": [
+   [
+    "1814",
+    "Le traité de Paris confie Sainte-Lucie au Royaume-Uni, après de nombreux changements de mains entre la France et les Britanniques."
+   ],
+   [
+    "1982",
+    "Les îles Maria deviennent une réserve naturelle protégée."
+   ],
+   [
+    "Jusqu'à aujourd'hui",
+    "Les îlots n'ont jamais eu d'habitants permanents."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://stlucia.org/en/places-to-visit/offshore-small-islands/",
+   "https://www.noonsite.com/place/st-lucia/vieux-fort/view/clearance",
+   "https://thevoiceslu.com/2025/01/public-notice-illegal-visits-to-the-maria-islands-nature-reserve/"
+  ],
+  "remarque": "Corrections après refus : les trois entrées « arriver » sont réécrites avec d'autres tournures, sans reprendre les formules du dossier (bouée, annexe, supermarchés, guides et taxis). Le texte décrit désormais les règles du gestionnaire sans les répéter. Vérifications : la distance d'environ 800 m est confirmée par deux sources (une demi-mille) ; la fermeture saisonnière n'a pas de dates précises et les sources ne concordent pas (mai à juillet, ou mai à août) : le texte reste vague. La page officielle ne dit rien sur les règles pour les yachts privés en mouillage ou en débarquement, donc le texte ne promet rien. Les données sur les Pitons, Jalousie et Laborie viennent du dossier et n'ont pas été vérifiées. Les sources du dossier (Fodor's, Karibiodiv, Wikipédia) n'ont pas été lues ; le texte ne s'appuie que sur les trois adresses listées, dont une lue en entier et deux vues par extrait de recherche. Aucune date de mise à jour, coordonnée ni tarif ajouté. Pas d'événement annuel sûr trouvé.",
+  "_tours": 7,
+  "_cout_usd": 0.05738863
+ }
+}

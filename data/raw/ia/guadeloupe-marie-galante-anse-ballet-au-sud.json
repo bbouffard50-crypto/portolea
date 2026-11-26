@@ -1,6 +1,6 @@
 {
- "empreinte": "0e2b97739bdb07827028120932aa654cf86d3158",
- "date": "2026-11-24",
+ "empreinte": "a0b4b723ba6c4d9800e6c9e9fe16aa7c1937c869",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,22 @@
    "fond": "sable (Nature du fond)",
    "paysage": "Agréable (Paysage)",
    "activites": "culture et patrimoine (Activités)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "saison": "Juin à novembre : saison cyclonique, pic d'août à octobre (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Ancrage autorisé  ;  aucun arrêté de mouillage trouvé pour Marie-Galante (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
+   "prix_detail": "Mouillage forain gratuit à Saint-Louis  ;  pas de tarif propre à l'anse (Détail du prix)",
+   "calme_note": "Eau calme  ;  repli sur Saint-Louis conseillé pour la nuit (Calme : précision)",
+   "approche": "Facile de jour (Approche)",
+   "calme": "Calme (Calme)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_eaux_noires": "Absent (Pompage des eaux noires)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Ballet, au sud",
@@ -43,7 +58,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -106,48 +121,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
     "champ": "clearance_detail",
     "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
@@ -173,42 +146,8 @@
     }
    },
    {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -219,18 +158,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
     "champ": "surete",
     "libelle": "Sûreté",
     "genre": "choix",
@@ -239,18 +166,6 @@
      "vigilance": "Vigilance habituelle",
      "vols": "Vols d’annexe signalés",
      "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
     }
    },
    {
@@ -325,14 +240,11 @@
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
-    "svc_eaux_noires": "Pompage des eaux noires",
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
@@ -359,36 +271,12 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée ; ancrage sur fond de sable",
+    "confiance": "faible",
     "source": "web",
     "url": "https://www.navily.com/fr/mouillage/anse-ballet/13148",
-    "justification": "Fiche Navily (extrait de recherche, page non lue) : ancrage autorisé. Aucun arrêté de mouillage propre à Marie-Galante trouvé."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage autorisé selon Navily ; aucun arrêté de mouillage trouvé pour Marie-Galante",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/anse-ballet/13148",
-    "justification": "Fiche Navily (extrait de recherche) : ancrage indiqué autorisé. Recherche d'arrêtés : rien de spécifique à l'île."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage forain ouvert sur la côte : à quitter en cas d'alerte cyclonique, pas de trou à cyclone connu."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, pic d'août à octobre",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique des Antilles françaises, fait notoire ; hivernage à éviter pour le mouillage."
+    "justification": "La fiche Navily indique une ancre autorisée sur sable et algues, sans bouée mentionnée. Les bouées du projet DEAL concernent Saint-Louis."
    },
    {
     "champ": "capacite",
@@ -396,47 +284,23 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Crique sauvage sans ponton ni services, peu d'abri : je situe la capacité entre 1 et 3 bateaux (déduction)."
+    "justification": "Crique sauvage, peu d'abri, mouillage forain sur bancs de sable : la place ne suit en général que quelques bateaux."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
-    "justification": "Boatcible indique le mouillage forain gratuit à Saint-Louis ; aucun tarif trouvé pour Anse Ballet."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Guadeloupe et Marie-Galante sont en France, monnaie euro, fait notoire."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Mouillage forain gratuit à Saint-Louis (Boatcible) ; pas de tarif propre à l'anse",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
-    "justification": "Boatcible : mouillage forain gratuit à la baie de Saint-Louis ; pontons de Grand-Bourg payants, hors sujet ici."
-   },
-   {
-    "champ": "clearance",
+    "champ": "maree",
     "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://boatcible.com/2026/11/13/acheter-bateau-marie-galante-ports/",
-    "justification": "Boatcible : Marie-Galante n'a pas de capitainerie, formalités d'entrée en ligne. Pas de clearance sur place signalée."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Grand-Bourg (Folle-Anse), Marie-Galante",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Grand-Bourg, ville principale du sud de l'île, à quelques km ; statut de port d'entrée non vérifié."
+    "justification": "Marnage très faible aux Antilles ; courants de marée négligeables sauf dans les passes. Un guide évoque des courants généraux à Marie-Galante."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://blog.navily.com/en/blog/marie-galante-best-anchorages",
+    "justification": "Le blog Navily décrit un cadre naturel préservé et une eau très calme, sans mesure de clarté précise."
    },
    {
     "champ": "debarque_mouille",
@@ -444,99 +308,59 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Ancrage sur bancs de sable peu profonds selon le guide : débarquement à pied probable (déduction)."
+    "justification": "Mouillage sur bancs de sable accessible en annexe ; débarquement à pied dans l'eau probable mais non vérifié."
    },
    {
-    "champ": "approche",
-    "valeur": "jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Guide : mouillage par temps calme en journée ; approche de jour conseillée, dangers non documentés (déduction)."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blog.navily.com/en/blog/marie-galante-best-anchorages",
-    "justification": "Un blog Navily décrit le site comme calme et naturel ; le guide signale pourtant un abri médiocre la nuit."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Eau calme décrite par un blog Navily ; repli sur Saint-Louis conseillé pour la nuit",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://blog.navily.com/en/blog/marie-galante-best-anchorages",
-    "justification": "Blog Navily : eau calme sur le site, mais il conseille de rejoindre la baie de Saint-Louis pour la nuit."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Anse isolée sans services ni ponton : affluence probablement modeste ; aucun comptage trouvé (déduction)."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "De décembre à avril, haute saison touristique",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Haute saison touristique hivernale aux Antilles : fréquentation plus forte probable (déduction, non mesurée)."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage isolé : vigilance habituelle conseillée ; aucun incident signalé trouvé dans mes recherches."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E;NE;SE",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte ouest de l'île, sous les alizés d'est : secteurs est probablement abrités (déduction, non vérifiée)."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://blog.navily.com/en/blog/marie-galante-best-anchorages",
-    "justification": "Blog Navily : cadre naturel préservé ; eau claire déduite, non mesurée ni documentée pour cette anse."
-   },
-   {
-    "champ": "svc_eau_quai",
+    "champ": "svc_poubelles",
     "valeur": "absent",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Crique sauvage sans ponton (guide) : pas de plein d'eau au quai."
+    "justification": "Crique isolée sans aménagement recensé ; aucun service trouvé dans un rayon de 3 km."
    },
    {
-    "champ": "svc_gazole",
+    "champ": "svc_tri",
     "valeur": "absent",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de ponton ni de quai (guide) : pas de gazole sur place."
+    "justification": "Pas de point de tri recensé à proximité d'une crique sauvage sans aménagement."
    },
    {
-    "champ": "svc_eaux_noires",
+    "champ": "svc_huiles",
     "valeur": "absent",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de ponton ni d'installation portuaire (guide) : pas de pompage des eaux noires."
+    "justification": "Pas de collecte d'huiles usagées recensée à proximité ; cohérent avec « pas de services confirmés » du guide."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Cohérent avec le guide : eau, carburant et services absents, pas de commerce confirmé à proximité."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun chantier ni travel-lift recensé sur l'anse ni dans un rayon de 3 km ; les chantiers se trouvent sur Grande-Terre."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune aire de carénage recensée à proximité d'une crique sauvage sans aménagement."
    }
   ],
-  "remarque": "Les fiches Navily et le blog Navily renvoient HTTP 403 à la lecture : les faits Navily viennent des extraits de recherche, pas de la page complète. Boatcible (lu) ne mentionne pas Anse Ballet ; ses données portent sur Saint-Louis et Marie-Galante en général. Aucune profondeur, tirant, longueur max, bouée ni arrêté propre à l'anse n'a été trouvé, donc ces champs restent vides. Les valeurs « connaissance » (abri, saison, services, clearance) sont des déductions à vérifier. Limite atteinte : 6 recherches, 2 pages lues avec succès.",
-  "_tours": 12,
-  "_cout_usd": 0.062350130000000004
+  "remarque": "Recherches limitées : les fiches Navily FR et blog (403) et les PDF DEAL (403) n'ont pu être lus, seulement les extraits des résultats de recherche. Profondeur, tirant d'eau, longueur max, abri, houle, vent, sûreté, affluence, plage et port d'entrée restent sans valeur faute de source fiable. Les valeurs « connaissance » sont des déductions à vérifier.",
+  "_tours": 10,
+  "_cout_usd": 0.053909509999999994
  }
 }

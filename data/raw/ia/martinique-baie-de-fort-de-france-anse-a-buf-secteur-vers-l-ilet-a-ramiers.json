@@ -1,6 +1,6 @@
 {
- "empreinte": "e0136e67b1236b5d61b18453d41a4192f5ff9e77",
- "date": "2026-11-24",
+ "empreinte": "59619142cb56c7769090f86d52f29d64a6cebb67",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -12,7 +12,10 @@
   "connu": {
    "fond": "sable (Nature du fond)",
    "profondeur": "3–8 (Profondeur (m, ex. 3–8))",
-   "activites": "culture et patrimoine ; randonnée (Activités)"
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "relu": "oui"
   },
   "guide": [
    "Anse à Bœuf / secteur vers l’îlet à Ramiers",
@@ -20,17 +23,6 @@
    "À terre / voiture / activité : Pas de commerces ni de loueur au mouillage vérifiés ; arrêt nature si les conditions et règles le permettent."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -58,15 +50,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -386,72 +369,15 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petite anse sableuse sans poste aménagé confirmé ; aucune bouée signalée dans mes recherches, le mouillage se fait donc sur ancre."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles françaises (de l'ordre de quelques dizaines de cm) ; courants de marée négligeables dans la baie."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "petite",
+    "champ": "abri_de",
+    "valeur": "E; NE",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Anse peu décrite dans les guides et sans poste aménagé confirmé ; capacité probable de quelques bateaux seulement."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "seul",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Lieu peu fréquenté selon le guide (accès visiteur non confirmé) ; fréquentation sans doute faible hors saison touristique."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage libre sur ancre habituellement gratuit en Martinique ; aucun tarif trouvé pour ce lieu, d'après mes recherches."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Martinique relevant de la France, la devise de référence est l'euro ; à utiliser si un tarif est confirmé."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de bureau de formalités identifié à ce mouillage isolé ; les formalités se font dans les ports principaux de l'île."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Fort-de-France (port principal de la baie)",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Anse située dans la baie de Fort-de-France ; le port de Fort-de-France est le point d'entrée le plus proche probable."
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2025-12-17/83736-baie-de-fort-de-france-navigation-abritee-entre-reliefs-volcaniques-mouillages-surs-et-coeur-creole",
+    "justification": "Baie de Fort-de-France décrite orientée plein ouest et bien abritée des alizés (extrait de recherche, page non lue : 403). Orientation exacte de l'anse non vérifiée."
    }
   ],
-  "remarque": "Recherches peu concluantes pour Anse à Bœuf : aucune page la concernant n'a été trouvée (6 recherches, 1 page lue, un site en erreur 403). Les propositions reposent donc surtout sur des connaissances générales et sur le dossier, avec une confiance faible ou moyenne ; aucune n'est appuyée par une source web. Le lieu est situé vers Trois-Îlets d'après les coordonnées, mais ce n'est pas confirmé par une source. Non renseignés faute d'éléments fiables : statut réglementaire, bouées (nombre, gestionnaire), tirant et longueur max, abris, houle, sûreté, plage, fonds, paysage, eau, nuisances, roulis, approche, débarquement, trajet en annexe, services svc_*. La baie des Flamands fait l'objet d'un arrêté de mouillage (2025), mais il ne concerne pas cette anse. À vérifier sur place ou auprès de la Direction de la mer avant tout usage.\"}]",
   "_tours": 9,
-  "_cout_usd": 0.07901984000000001
+  "_cout_usd": 0.07283422999999999
  }
 }

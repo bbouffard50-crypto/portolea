@@ -1,0 +1,395 @@
+{
+ "empreinte": "616832d9bffb4602db51238b39afeeb3fb0634dc",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Cayo Icacos",
+  "zone": "Porto Rico · Cayo Icacos",
+  "position_wgs84": "18.3867, -65.5876",
+  "connu": {
+   "amarrage": "Bouée (Type de mouillage)",
+   "fond": "sable (Nature du fond)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "bouees": "Bouées publiques du DRNA (réserve Cordillera)  ;  nombre et charge max non trouvés (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre (cyclones)  ;  alizés soutenus en hiver (Saison défavorable)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Réserve Cordillera (DRNA) : mouillage par zones, bouées publiques de jour (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Fajardo (formalités)  ;  Culebra, Dewey si besoin (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "activites": "plongée ; nature ; excursions (Activités)",
+   "calme": "Animé en journée (Calme)",
+   "affluence": "Fréquenté (Affluence)",
+   "plage": "Belle plage (Plage)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_supermarche": "Absent (Supermarché ou épicerie)",
+   "svc_boulangerie": "Absent (Boulangerie)",
+   "svc_marche": "Absent (Marché)",
+   "svc_glace": "Absent (Glace)",
+   "svc_restaurant": "Absent (Restaurant)",
+   "svc_bar": "Absent (Bar ou snack)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_eau_bidons": "Absent (Eau en bidons)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_pharmacie": "Absent (Pharmacie)",
+   "svc_medecin": "Absent (Médecin)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_douches": "Absent (Douches)",
+   "svc_laverie": "Absent (Laverie)",
+   "relu": "oui"
+  },
+  "guide": [
+   "La Cordillera : Icacos, Palominos, Cayo Lobos et Cayo Diablo",
+   "Amarrage, fond et prix : Haltes sur sable là où autorisées, récif et baignade. Bouées publiques de jour ; au côté ouest de Palomino, des zones extérieures sont bien plus profondes que les bouées, ne pas extrapoler les sondes.",
+   "Services et visite : Aucun plein, chantier ou quai de passage vérifié aux cayes ; emmener eau, nourriture et annexe."
+  ],
+  "manquants": [
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "abri_de",
+    "valeur": "SO",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://marinas.com/view/harbor/25t83n_Icacos_Key_Harbor_Spanish_Virgin_Islands_Puerto_Rico",
+    "justification": "Une fiche marinas.com situe le mouillage sur le côté sud-ouest de l'île, donc à l'abri des alizés d'est ; page non lue en entier."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E ; NE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Houle d'alizé habituelle dans le nord de Porto Rico et les Vierges ; déduction, sans page source vérifiée pour ce mouillage."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Petit cayo de réserve ouvert, sans trou à cyclone connu ; à quitter en cas d'alerte, comme la plupart des mouillages de la zone."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage sur sable près de la plage et des récifs ; trajet d'annexe probablement inférieur à 200 m, déduction sans mesure."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.coralesdelestepr.com/en/playas-y-cayos",
+    "justification": "Bouées installées par le DNER sur les lieux fréquentés ; aucune redevance trouvée dans les pages consultées."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Porto Rico utilise le dollar américain ; sans objet si le mouillage reste gratuit."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouées publiques du DRNA ; aucun tarif trouvé dans les sources consultées",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.coralesdelestepr.com/en/playas-y-cayos",
+    "justification": "Bouées de mouillage publiques posées par le DNER ; aucun tarif trouvé, à vérifier auprès du DRNA."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et jours fériés, surtout en haute saison",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.drna.pr.gov/wp-content/uploads/2019/03/Reporte-USOS-Y-COMPORTAMIENTOS-RECREATIVOS-EN-EL-SUR-ICACOS-RNAC-final_Compressed-2.pdf",
+    "justification": "Étude du DRNA sur les usages récréatifs au sud de Icacos, observés sur quatre week-ends en 2017 ; page PDF non lue."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Houle d'alizé et sillages des bateaux de journée peuvent faire rouler sur certaines conditions ; déduction."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident signalé trouvé ; mouillage très fréquenté de jour, vigilance habituelle sur les annexes."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eaux claires au-dessus du sable blanc et des récifs, réputées pour la baignade et la plongée ; souvenir des descriptions du lieu."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Sargasses possibles sur les côtes exposées au vent selon la saison ; présence sur ce cayo non vérifiée."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plages de sable blanc, récifs colorés et réserve naturelle non bâtie ; cadre reconnu dans les descriptions touristiques."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Îlot inhabité de réserve sans équipement de collecte ; le guide indique qu'il n'existe aucun service sur place."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Îlot inhabité de réserve sans infrastructure de tri ; le guide indique qu'il n'existe aucun service sur place."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucune collecte ni point de dépôt sur un îlot inhabité de réserve ; le guide ne signale aucun service."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Aucun ponton ni station de pompage sur un îlot inhabité de réserve ; le guide indique l'absence de quai et de services."
+   }
+  ],
+  "remarque": "Recherches : 3 requêtes web (FR et EN) ; pages lues : coralesdelestepr.com (OK) et Wikipedia (OK, sans bouées ni sondes). Pages en échec : marinas.com (403), rapport DRNA (connexion refusée, seul le titre de la recherche a servi pour affluence_periode), discoverpuertorico (403), carte NOAA Coast Pilot (PDF illisible). Aucune profondeur, aucun tirant d'eau, aucune longueur max ni nombre de bouées trouvés : profondeur, tirant_max, longueur_max et capacite restent absents. Les champs de services éloignés (urgences, ferry, aéroport, taxi, etc.) restent absents faute de distance vérifiée. Les valeurs « connaissance » et les « faible » sont à vérifier avant publication, notamment la gratuité des bouées (prix_montant) et l'abri au sud-ouest.",
+  "_tours": 12,
+  "_cout_usd": 0.055302359999999995
+ }
+}

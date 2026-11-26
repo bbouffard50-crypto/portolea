@@ -1,0 +1,66 @@
+{
+ "empreinte": "9a71b6c8680005f151e5815bab519b01d6e302a7",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Île à Vache",
+  "niveau": "île",
+  "pays": "Haïti",
+  "dans": "Haïti",
+  "escales": [
+   "Les Cayes (mouillage)"
+  ],
+  "guide": []
+ },
+ "reponse": {
+  "nom_article": "Île à Vache",
+  "description": [
+   "L'Île à Vache est une île du sud d'Haïti, au large de la côte, dans le département du Sud, près de la ville des Cayes. Un canal étroit la sépare du continent. Longue d'environ 15 km pour 5 km de large, elle alterne mornes, étangs, mangroves et plages. Son point culminant avoisine 50 m, dans la partie ouest. Le chef-lieu, Madame Bernard, tient un marché de produits locaux. L'île a gardé une vie simple et tranquille, loin de l'agitation de la côte.",
+   "Pour un voilier, le mouillage habituel est Port Morgan, sur la côte nord-ouest, dans un petit bassin abrité derrière des récifs et une pointe. Le fond y est annoncé vers 3 m. Les formalités d'entrée ne se font pas sur l'île : il faut aller aux Cayes, sur le continent, où l'on mouille en rade. On trouve à terre quelques hôtels et petites structures d'accueil, mais peu de services, et l'eau comme le carburant sont rares.",
+   "Point important : les sources consultées décrivent un pays en crise, avec une insécurité liée aux gangs, des difficultés d'approvisionnement en carburant, en eau et en nourriture, et une épidémie de choléra. Les pages de navigation déconseillent donc toute croisière en Haïti pour le moment. Les renseignements sur les formalités et les droits datent d'avant cette crise. Avant de prévoir une escale, il faut consulter les recommandations officielles de son pays et les témoignages récents d'équipages."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "L'île n'a pas de port d'entrée officiel. Les formalités se font aux Cayes, sur le continent : l'immigration pour l'équipage, la douane seulement si l'on a quelque chose à déclarer, d'après des règles anciennes."
+   ],
+   [
+    "Mouillage de Port Morgan",
+    "Le mouillage habituel est Port Morgan, dans un petit bassin abrité derrière récifs et pointe. Fond annoncé vers 3 m, sans garantie. Un droit de mouillage hebdomadaire, annoncé autour de 20 dollars, a été signalé ; il est ancien."
+   ],
+   [
+    "Aux Cayes",
+    "Mouillage en rade, sans abri, exposé à l'est. Les petites embarcations locales font la navette, car les bateaux n'entrent pas dans le port de commerce. L'eau et les provisions s'achètent surtout aux Cayes."
+   ]
+  ],
+  "histoire": [
+   [
+    "1492",
+    "L'Espagne revendique l'île, alors incluse dans Hispaniola ; elle porte pendant deux siècles le nom d'Isla Vaca, lié au bétail qui y paissait."
+   ],
+   [
+    "XVIIe siècle",
+    "L'île sert de refuge aux flibustiers et aux corsaires qui fréquentent les Caraïbes."
+   ],
+   [
+    "1697",
+    "Le traité de Ryswick cède la partie occidentale d'Hispaniola, Île-à-Vache comprise, à la France."
+   ],
+   [
+    "1863",
+    "Un projet de réinstallation d'anciens esclaves afro-américains prévoit d'envoyer des émigrants sur l'île ; un navire quitte la Virginie avec 453 personnes en avril, et le projet échoue."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.wikiwand.com/en/articles/Ile-a-Vache",
+   "https://en.wikipedia.org/wiki/%C3%8Ele-%C3%A0-Vache",
+   "https://www.noonsite.com/place/haiti/port-morgan-ile-a-vache/view/docking",
+   "https://www.noonsite.com/place/haiti/port-morgan-ile-a-vache/view/clearance",
+   "https://v2.noonsite.com/place/haiti/view/clearance"
+  ],
+  "remarque": "Les sources ont été lues via leurs extraits de recherche : la page de formalités de Port Morgan a renvoyé une erreur 403 à la lecture directe, et la version française de Wikipédia n'a pas pu être consultée. Les données de mouillage, de droits et de formalités sont anciennes, antérieures à la crise actuelle ; la sécurité prime sur tout le reste. Aucune fête ni régate annuelle sûre n'a été trouvée, la liste d'événements est donc vide. La superficie et la population citées dans une source ne sont pas reprises : elles n'ont pas pu être vérifiées (chiffres de l'IHSI à confirmer).",
+  "_tours": 7,
+  "_cout_usd": 0.05370738
+ }
+}

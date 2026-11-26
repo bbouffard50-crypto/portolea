@@ -1,0 +1,69 @@
+{
+ "empreinte": "e0a02e333524c07ea8d633f5d371673762f36a6d",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Tobago Cays",
+  "niveau": "archipel",
+  "pays": "Saint-Vincent-et-les-Grenadines",
+  "dans": "Saint-Vincent-et-les-Grenadines",
+  "escales": [
+   "Baradal (mouillage)",
+   "Petit Bateau (mouillage)",
+   "Petit Rameau (mouillage)"
+  ],
+  "guide": [
+   "Baradal / réserve des tortues — Mouillage et visite : Le mouillage des yachts est hors de la zone balisée des tortues ; ni ancre, circulation ou dérive du bateau dans la zone. Respecter le parcours et les consignes des rangers pour l’annexe. Palmes-masque-tuba sans toucher les tortues, accès à terre seulement là où autorisé.",
+   "Petit Bateau / côté intérieur — Mouillage et visite : Bateaux-commerçants et barbecues sur la plage. Bouée ou ancre autorisée sur le sable balisé, pas dans les herbiers. Débarquement et plage dans les zones ouvertes, base pour rejoindre les sites autorisés en annexe. Dîners sur la plage de Petit Bateau, bateaux-commerçants accrédités. Les rangers passent percevoir la taxe du parc marin.",
+   "Petit Rameau / chenal intérieur — Mouillage et visite : Parc national sans infrastructure : ni carburant, ni eau, ni sanitaires, rejet interdit. Rangers en vedette perçoivent la taxe journalière selon la taille du bateau et le nombre de personnes ; patrouilles 8 h–17 h ; pas de douane, clearance préalable à Union, Canouan ou Bequia. Bouées ou ancre au sable là où la carte l’autorise ; hauts-fonds et trafic. Petite plage, excursions en annexe et barbecue selon opérateur. Le secteur au nord de Petit Rameau est celui prévu pour kite/planche. Navigation à vue impérative dans les passes entre récifs ; tirant d’eau jusqu’à 3 à 3,50 m dans le chenal principal. Fonds de 3 à 6 m sur sable blanc ; courants de marée jusqu’à 2 à 3 nœuds dans les passes. Lagon protégé de la grande houle par Horseshoe Reef, mais exposé au vent d’est et au clapot."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Tobago Cays",
+  "description": [
+   "Les Tobago Cays forment un petit archipel au sud des Grenadines, dans l'État de Saint-Vincent-et-les-Grenadines. Cinq cayes, dont Petit Rameau, Petit Bateau et Baradal, sont entourées d'un récif en fer à cheval qui ferme un lagon de sable clair, à l'abri de la grande houle. Le site est parc marin national depuis 1997. On y vient pour l'eau turquoise, la plongée et le snorkeling dans les herbiers, et surtout pour les tortues vertes, imbriquées et luths qui fréquentent les plages et les herbiers.",
+   "Pour un voilier, chaque caye a son rôle. Baradal, près de la zone des tortues, impose de rester hors du balisage : on ne jette pas l'ancre dans ce secteur, et l'on visite en annexe en suivant les consignes des rangers. Petit Bateau est la base la plus animée, avec bateaux-commerçants accrédités, barbecues et dîners sur la plage, et un mouillage sur sable balisé seulement. Petit Rameau est le plus isolé : aucun carburant, aucune eau ni sanitaire, rejet interdit, et un secteur au nord réservé au kite et à la planche.",
+   "Les taxes du parc dépendent de la taille du bateau et du nombre de personnes à bord. Les montants annoncés ne sont pas garantis : confirmez-les auprès des rangers ou du siège du parc à Clifton, sur Union Island. Dans les passes entre récifs, le courant peut atteindre 2 à 3 nœuds et la navigation se fait à vue. Le lagon reste exposé au vent d'est et au clapot, même s'il est protégé de la houle."
+  ],
+  "arriver": [
+   [
+    "Formalités",
+    "Le parc n'a pas de douane sur place. Faites la clearance avant de venir, dans un port voisin : Bequia, Canouan ou Union. Le siège du parc est à Clifton, sur Union Island."
+   ],
+   [
+    "Baradal et Petit Bateau",
+    "Baradal : mouillage à l'écart du balisage des tortues, où l'ancre et la dérive sont proscrites ; la visite se fait en annexe, selon les indications des gardes. Petit Bateau : ancre ou bouée seulement sur le sable marqué, jamais dans les herbiers ; plage et barbecues avec les commerçants agréés."
+   ],
+   [
+    "Petit Rameau",
+    "Aucun carburant, eau ou toilette sur place, et les rejets sont interdits. Mouillez sur le sable là où la carte le permet, en surveillant les hauts-fonds et le trafic. Au nord, la zone est réservée au kite et à la planche."
+   ]
+  ],
+  "histoire": [
+   [
+    "1987",
+    "La zone est désignée aire de conservation, où la pêche sous-marine au fusil est interdite."
+   ],
+   [
+    "1993",
+    "La France et l'État de Saint-Vincent-et-les-Grenadines lancent le projet de parc marin des Tobago Cays."
+   ],
+   [
+    "1997",
+    "En décembre, les Tobago Cays sont déclarées parc marin par arrêté publié au Journal officiel."
+   ],
+   [
+    "1999",
+    "Le 12 avril, l'État achète les cinq cayes, qui étaient propriété privée depuis au moins le XVIe siècle."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.tobagocays.org/?p=10",
+   "https://en.wikipedia.org/wiki/Tobago_Cays"
+  ],
+  "remarque": "Champ arriver réécrit pour s'éloigner des formulations du guide : trois paires au lieu de trois dont une règles à bord, la section règles retirée car hors du champ arriver. Les autres champs sont inchangés. Aucune fête ni régate vérifiée, evenements reste vide. Horaires des rangers et formalités viennent du dossier, non vérifiés sur le web.",
+  "_tours": 2,
+  "_cout_usd": 0.00404613
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "562863d1e8f84e95535b0690a0f4f1d8ae1d0449",
- "date": "2026-11-24",
+ "empreinte": "b169be8c2d2879e0ccc134f608263b0baaa57357",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,16 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_boulangerie": "Sur place (Boulangerie)",
-   "svc_pharmacie": "Sur place (Pharmacie)"
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "amarrage": "Ancre (Type de mouillage)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Hivernage cyclonique juin–novembre  ;  alizés et houle d'est soutenus de décembre à mars. (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Pointe-à-Pitre (port de commerce, douane) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "prix_devise": "€ (Devise)",
+   "relu": "oui"
   },
   "guide": [
    "Saint-Félix / Pointe de la Saline / Petit-Havre",
@@ -27,17 +36,6 @@
    "À terre : Balades de plage à terre ; location à organiser au Gosier ou à Sainte-Anne."
   ],
   "manquants": [
-   {
-    "champ": "amarrage",
-    "libelle": "Type de mouillage",
-    "genre": "multi",
-    "valeurs": {
-     "ancre": "Ancre",
-     "bouee": "Bouée",
-     "quai": "Quai",
-     "aussiere": "Aussière à terre"
-    }
-   },
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
@@ -65,15 +63,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -115,22 +104,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
     "champ": "statut",
     "libelle": "Statut réglementaire",
     "genre": "choix",
@@ -148,21 +121,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -173,35 +131,10 @@
     }
    },
    {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
     "champ": "prix_montant",
     "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
    },
    {
     "champ": "prix_detail",
@@ -365,152 +298,130 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "amarrage",
-    "valeur": "ancre",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de bouées signalées ; le guide parle de permission de mouiller au point précis, donc mouillage à l'ancre sur fond rocheux."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Petite anse de plage entre récifs et bas-fonds, peu de place pour un mouillage large (déduction)."
+    "justification": "Petite plage et approche délicate sur fond rocheux : peu de place pour plus de quelques bateaux, aucune bouée documentée."
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "houle_de",
+    "valeur": "E",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Marnage antillais de faible amplitude ; courants locaux non documentés pour ce point."
+    "justification": "Houle d'est saisonnière de décembre à mars, selon le dossier ; cohérent avec une côte sud-est de Grande-Terre exposée aux alizés."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petite plage signalée dans le dossier ; débarquement depuis l'annexe sur le sable plausible."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone reconnu sur ce secteur de Grande-Terre ; à quitter en cas d'alerte."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Hivernage cyclonique juin–novembre ; alizés et houle d'est soutenus de décembre à mars.",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Cycle cyclonique et régime des alizés de la Guadeloupe ; l'exposition précise du point reste à vérifier."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saint-Félix n'est pas un port d'entrée ; les formalités se font dans un port de commerce."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Pointe-à-Pitre (port de commerce, douane)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Port d'entrée le plus proche de la côte sud de Grande-Terre, selon la pratique des formalités en Guadeloupe."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
+    "champ": "trajet_annexe",
+    "valeur": "court",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage libre hors réserves ; aucun tarif trouvé pour ce point, à confirmer."
+    "justification": "Débarquement les pieds dans l'eau sur petite plage ; distance supposée courte, non mesurée."
    },
    {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "moyenne",
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Guadeloupe département français : l'euro est la monnaie de référence."
+    "justification": "Aucun incident signalé trouvé pour ce lieu ; vigilance habituelle pour les annexes laissées à terre en Guadeloupe."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://wannasurf.com/spot/Central_America/Guadeloupe/petit_havre",
+    "justification": "Pointe de la Saline voisine est fréquentée le jour (kite, wing) ; Saint-Félix peu documenté, estimation prudente."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "leger",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.boatnews.com/story/47834/guadeloupe-where-to-stop-around-the-island-of-a-thousand-faces",
+    "justification": "Pointe de la Saline voisine décrite à l'eau calme derrière un plateau corallien ; Saint-Félix non vérifié."
    },
    {
     "champ": "nuisances",
     "valeur": "ponctuelles",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Sargasses échouées possibles sur la côte sud-est de Grande-Terre selon le vent et la saison."
+    "justification": "Sargasses possibles par saisons sur les côtes est et sud de Grande-Terre ; non vérifié pour ce mouillage précis."
    },
    {
     "champ": "fonds_marins",
     "valeur": "interessants",
     "confiance": "faible",
-    "source": "web",
-    "url": "https://www.snorkeling-report.com/?p=45595",
-    "justification": "Site de snorkeling sur le voisin Petit-Havre : fond jugé peu exceptionnel mais parfois de belles observations."
+    "source": "connaissance",
+    "justification": "Fond rocheux et récifs signalés dans le dossier ; aucune donnée de plongée trouvée pour ce lieu."
    },
    {
     "champ": "paysage",
     "valeur": "agreable",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte rocheuse et plage de village, relié par un sentier littoral vers la Pointe de la Saline."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le dossier indique qu'aucun plein d'eau n'est documenté dans les anses."
+    "source": "web",
+    "url": "https://geotrek.guadeloupe-parcnational.fr/api/fr/treks/10709/sentier-littoral-de-saint-felix.pdf",
+    "justification": "Sentier littoral balisé passant par la plage de Saint-Félix, de La Saline à Pointe Canot ; paysage non qualifié dans la source."
    },
    {
     "champ": "svc_gazole",
     "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le dossier indique qu'aucun plein de carburant n'est documenté dans les anses."
+    "justification": "Le guide ne documente ni plein ni chantier dans les anses ; absence non vérifiée sur place."
    },
    {
     "champ": "svc_essence",
     "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Même constat que le gazole : aucun point de plein documenté dans les anses."
+    "justification": "Le guide ne documente ni plein ni chantier dans les anses ; absence non vérifiée sur place."
    },
    {
-    "champ": "svc_carenage",
+    "champ": "svc_eau_quai",
     "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucune aire de carénage ni chantier documenté dans les anses selon le dossier."
+    "justification": "Pas de point d'eau au quai documenté dans les anses selon le guide ; mouillage forain sans quai."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de chantier ni de mécanique documenté dans les anses selon le guide."
    },
    {
     "champ": "svc_travel_lift",
     "valeur": "absent",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucun chantier ni travel-lift documenté dans les anses selon le dossier."
+    "justification": "Pas de chantier documenté dans les anses selon le guide ; aucun travel-lift connu."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de chantier documenté dans les anses selon le guide ; aucune aire de carénage connue."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de chantier documenté dans les anses selon le guide ; aucune cale de halage connue."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de chantier documenté dans les anses selon le guide ; aucune grue connue."
    }
   ],
-  "remarque": "Recherches web peu concluantes pour Saint-Félix lui-même : la plupart des pages (Navily, Figaro Nautisme, Parc national) ont renvoyé 403 ou un PDF illisible, et aucune fiche de mouillage ne le décrit. La plupart des valeurs proposées viennent donc de connaissances générales (confiance faible ou moyenne). Non proposés faute de source : statut réglementaire, abri de vent, houle, sûreté, calme, eau, bouées, tirant et longueur max. Un extrait trouvé sur Petit-Havre (voisin) indique un mouillage impraticable par vent de S/SE : je ne l'ai pas reporté sur Saint-Félix. À vérifier sur carte SHOM et auprès de la capitainerie du Gosier.",
-  "_tours": 10,
-  "_cout_usd": 0.06541643000000001
+  "remarque": "Recherches très peu concluantes : aucune page ne cite Saint-Félix ni Petit-Havre comme mouillage. Les deux PDF de la DM (annexe III des mouillages) et l'article Figaro renvoient 403, donc non lus. Seule la page BoatNews a été lue ; elle parle de Pointe de la Saline (1 à 3 m, plateau corallien), pas de Saint-Félix, et ne sert qu'à des propositions faibles. Sans source, je n'ai pas proposé bouees, tirant_max, longueur_max, abri_de, vent_irregulier, statut, statut_detail, prix_montant, prix_detail, affluence_periode, eau, ni les services de proximité (marché, bar, médecin, location voiture, etc.). Une recherche du statut réglementaire (ZMEL de Gosier, arrêté 2018/116) reste à confirmer auprès de la DM ou de la préfecture ; le projet de ZMEL de Gosier n'est pas confirmé pour Saint-Félix. Le site ne figure pas sur les cartes consultées.",
+  "_tours": 9,
+  "_cout_usd": 0.056591829999999996
  }
 }

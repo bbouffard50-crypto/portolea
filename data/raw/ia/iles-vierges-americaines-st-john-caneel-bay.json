@@ -1,0 +1,549 @@
+{
+ "empreinte": "4167958485e4c17b5cfb880378889261c773f8dc",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Caneel Bay",
+  "zone": "Îles Vierges américaines · St John",
+  "position_wgs84": "18.3433, -64.7885",
+  "connu": {
+   "nuit": "jour",
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_laverie": "Sur place (Laverie)"
+  },
+  "guide": [
+   "St John : Cruz Bay / Lind Point / Caneel / Hawksnest",
+   "Amarrage, fond et prix : Cruz Bay : zone NPS 3 h pour bateaux ≤60 pi, pas de nuit dans cette zone. Bouées de nuit NPS selon baie/gabarit ; Lind Point zone d’ancre cartographiée, conditions par taille. Fonds 4 à 10 m sur sable blanc et herbiers, chenaux profonds du Pillsbury Sound ; récifs frangeants près des pointes. Abri des alizés d’est/sud-est, exposé aux houles de nord hivernales.",
+   "Services et visite : Courses, restauration et voiture à Cruz Bay ; pas de pompe ou levage présumés sur les bouées. Sentiers et plages du parc. Débarquement en annexe au quai dédié de Cruz Bay ; supermarchés, boulangeries, laveries et bureau des douanes/immigration US. Aucun commerce dans les criques du parc."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Bouées NPS, environ 20 à 22 ; 26 $ la nuit, payées au ponton flottant ; bleues-rouges réservées au resort",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Page NPS lue : 26 $/nuit et bouées bleues-rouges réservées au resort. Le nombre 20–22 vient de recherches, non vérifié sur page."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Une vingtaine de bouées (chiffre non vérifié) : la classe « une dizaine » est la plus proche."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "18,3",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Bouées NPS blanches à bandes bleues pour 60 pi LOA max, règle générale ; limite propre à Caneel non précisée."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage et courants faibles en mer des Caraïbes ; aucun courant notable signalé dans les sources."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Abrité des alizés d'est et sud-est, selon le guide ; exposé aux houles de nord."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houles de nord nov.–mars ; saison cyclonique juin–novembre",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Houle de nord hivernale (guide) et saison cyclonique officielle du 1er juin au 30 novembre."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Le NPS impose de vider les bouées dès qu'une tempête tropicale est annoncée ; pas de trou à cyclone signalé."
+   },
+   {
+    "champ": "statut",
+    "valeur": "bouees",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Règle du parc : les bateaux ≤60 pi doivent prendre une bouée NPS si une est disponible."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Bouées NPS prioritaires pour ≤60 pi si libres ; bouées bleues-rouges réservées au resort",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Règles de mouillage du NPS lues sur la page officielle ; mouillage libre non précisé pour Caneel."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de bureau de douane à Caneel Bay ; les formalités se font à Cruz Bay, St John."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Cruz Bay (St John), douane et immigration US",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Bureau des douanes et immigration américain à Cruz Bay, comme indiqué dans le guide."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "26",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Tarif NPS de 26 $ par nuit ; la page ne donne pas de date de mise à jour."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Tarif affiché en dollars américains par le NPS."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "17 h–7 h ; paiement avant la nuit ; demi-tarif Golden Age et Access Passport",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Horaires, paiement préalable et demi-tarif tirés de la page NPS ; tarif non daté."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vigilance habituelle en baie fréquentée ; aucun incident précis trouvé dans les sources."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie du parc avec peu de bouées, donc peu d'animation attendue hors haute saison."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Vitesse max 5 mph et pas de sillage à moins de 150 m des bouées",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Règles de vitesse et de sillage autour des bouées NPS, lues sur la page officielle (500 pi)."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Une vingtaine de bouées seulement : la place se prend vite en haute saison."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison d'hiver (déc.–avr.) ; arriver tôt pour une bouée",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Haute saison touristique d'hiver ; bouées peu nombreuses, arrivée matinale conseillée."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Fonds de sable et herbiers : eau généralement claire, non vérifié sur sources."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sable et herbiers de 4 à 10 m, récifs frangeants près des pointes : intéressant plutôt que remarquable."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Baie du Parc national des Îles Vierges, collines verdoyantes et plages de sable blanc."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Restauration à Cruz Bay, à quelques kilomètres, selon le guide ; rien sur place dans le parc."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Taxis sur la route qui relie Cruz Bay à la côte nord ; distance estimée à quelques km."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Location de voitures à Cruz Bay, comme indiqué dans le guide, à quelques km par la route."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Ferry de Cruz Bay vers Red Hook et Charlotte Amalie (St Thomas), à quelques km."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Pas d'aéroport commercial à St John ; l'aéroport le plus proche est à St Thomas."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas d'hôpital à St John ; les urgences lourdes se trouvent à St Thomas."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Centre de santé et médecins à Cruz Bay, à quelques km de Caneel Bay."
+   }
+  ],
+  "remarque": "Sources lues : une page NPS (virgin-islands-marine-visitor-use-information) qui fonde les valeurs « web ». Noonsite a répondu 403 et le PDF du Superintendent Compendium 2026 était illisible : ces deux pistes n'ont pas été vérifiées. Le nombre de bouées (20 ou 22), la fermeture du dock et des bouées de Caneel Bay, et le statut du resort (fermé depuis 2017 selon AAA) viennent des résumés de recherche et restent non confirmés ; le champ « bouees » est donc moyen. Les services (taxi, location, médecin, restauration) sont déduits de Cruz Bay et non vérifiés sur place ; tirant d'eau et trajet en annexe laissés vides faute de source. Le champ « nuisances » est aussi laissé vide, faute de source.",
+  "_tours": 8,
+  "_cout_usd": 0.05607384000000001
+ }
+}

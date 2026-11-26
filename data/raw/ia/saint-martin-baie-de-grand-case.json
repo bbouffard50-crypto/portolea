@@ -1,0 +1,578 @@
+{
+ "empreinte": "f31cf66d5a38228b5415c623be13b3695870e92b",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Baie de Grand-Case",
+  "zone": "Saint-Martin · Saint-Martin",
+  "position_wgs84": "18.1014, -63.0606",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier ; roche (Nature du fond)",
+   "profondeur": "3–8 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Grand-Case : ancre sur sable si zone autorisée et mer maniable, hors réserves/herbiers (Détail du statut (texte court))",
+   "plage": "Petite plage (Plage)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_boulangerie": "Sur place (Boulangerie)"
+  },
+  "guide": [
+   "Baie de Grand-Case / Anse Marcel",
+   "Amarrage, fond et prix : Grand-Case : ancre sur sable si zone autorisée et mer maniable, hors réserves/herbiers. Anse Marcel : crique à l’extrême nord, calme, très abritée des vents d’est ; environ 80 places, chenal étroit et peu profond, tirant d’eau max recommandé 2,20–2,40 m. VHF 16 ou 9, +590 590 87 30 00, 8 h–17 h tous les jours en haute saison. Pas de douane : clearance à Marigot. Grand-Case : baie ouverte nord-ouest, fonds 3–8 m sable avec herbiers et roches près des pointes ; tenue bonne sur sable dégagé ; très exposée à la houle de nord/nord-ouest en hiver. Ancre hors chenaux d’annexes et zones de baignade.",
+   "Services, sortie d’eau et sorties : Anse Marcel : électricité à quai, sanitaires modernes pour plaisanciers enregistrés, eaux noires à demander au bureau, station de carburant à l’entrée du bassin, pas de chantier. Petite supérette, restaurants de plage, hôtel-resort, laverie ; supermarchés Hope Estate à 10 min en taxi. Grand-Case : restaurants et courses selon lieu, taxi/location. Grand-Case : débarquement en annexe sur la plage ou aux pontons ; nombreux restaurants, boulangeries, supérettes ; ni carburant ni eau à l’ancre."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte au nord-ouest, grand plan d'eau d'après le guide ; pas de mouillage confiné comme Anse Marcel."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marée de faible amplitude aux Antilles ; pas de courant notable signalé pour cette baie."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; SE; S",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte au NO : la masse de l'île protège des alizés d'est. Déduction géographique, non vérifiée sur carte."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Rafales et changements de direction fréquents près du relief de l'île ; avis de plaisanciers allant dans ce sens."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Houle N/NO en hiver : mouillage inconfortable, parfois intenable",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique une très forte exposition à la houle de nord/nord-ouest en hiver."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte sans trou à cyclone reconnu : bateaux à quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de bureau de douane à Grand-Case ; formalités d'entrée faites à Marigot, comme signalé pour la zone."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marigot (baie de Marigot)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port d'entrée le plus proche : Marigot, où se font les formalités de douane de l'île française."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Débarquement en annexe sur la plage du village ; distance exacte du mouillage non vérifiée."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le débarquement se fait en annexe sur la plage ou aux pontons, pas à pied depuis le mouillage."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.boatnews.com/story/47620/grandcase-bay-in-saint-martin-a-beautiful-stopover-full-of-varied-interests",
+    "justification": "Article de guide en ligne : mouillage sans redevance signalée. Date de l'information inconnue."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage libre sans redevance signalée ; tarif des bouées inconnu",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.boatnews.com/story/47620/grandcase-bay-in-saint-martin-a-beautiful-stopover-full-of-varied-interests",
+    "justification": "Guide en ligne sans redevance signalée pour la baie ; aucun tarif de bouée trouvé, date inconnue."
+   },
+   {
+    "champ": "activites",
+    "valeur": "gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/tintamarre-grand-case/",
+    "justification": "Fiche Yachtway : la plus forte concentration de restaurants des Leeward Islands se trouve à Grand-Case."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident grave trouvé dans les sources ; vigilance habituelle conseillée, comme partout à Saint-Martin."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/tintamarre-grand-case/",
+    "justification": "Village de restaurants très fréquenté, animé surtout le soir ; mouillage plus calme que la rue."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison, de décembre à avril : mouillage plus fréquenté",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pic de fréquentation des plaisanciers en haute saison hivernale, la baie étant une escale classique."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Escale très fréquentée par les charters et les plaisanciers, notamment en haute saison."
+   },
+   {
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Roches et herbiers près des pointes : approche facile de jour, à éviter de nuit."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de sable avec herbiers près des pointes ; eau généralement claire, non vérifiée à ce jour."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison, sans nuisance permanente connue."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sable, herbiers et roches : fonds variés et intéressants, sans être exceptionnels."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte avec vue sur le village et sur Anguilla au nord-ouest."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Nombreux restaurants sur la plage et dans le village, comme indiqué dans le guide."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxi et location de voitures disponibles au village, comme signalé dans le guide."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de quai ni de point d'eau au mouillage : pas d'eau ni de carburant à l'ancre, selon le guide."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petit aéroport de Grand-Case-Espérance situé au sud du village, à quelques minutes."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier de levage à Grand-Case ; les chantiers sont à Simpson Bay et Marigot."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage à Grand-Case ; les cales sont dans les grands ports de l'île."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage à Grand-Case ; le carénage se fait dans les chantiers de l'île."
+   }
+  ],
+  "remarque": "Recherches : 2 requêtes web (FR puis EN) + 2 pages lues avec succès (Yachtway, com-saint-martin). Navily (403) et bateaux.com (404) n'ont pas pu être lus ; l'information de gratuité vient d'un extrait de résultat de recherche (Boatnews), non vérifié sur la page complète. Non renseignés faute de source fiable : bouees (aucune bouée propre à Grand-Case trouvée ; Yachtway ne mentionne des bouées que pour Tintamarre), tirant_max et longueur_max (le 2,20–2,40 m du guide concerne Anse Marcel, pas Grand-Case), surete_note, calme_note et autres services. L'arrêté 031-2026 concerne Happy Bay, pas Grand-Case ; l'arrêté de Cul-de-Sac concerne une autre zone. Plusieurs valeurs « connaissance » (abri_de, vent_irregulier, clearance, approche, eau, fonds_marins) sont à vérifier sur place ou par un plaisancier local avant publication.",
+  "_tours": 8,
+  "_cout_usd": 0.03489231
+ }
+}

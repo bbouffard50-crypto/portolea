@@ -1,0 +1,80 @@
+{
+ "empreinte": "a2ee9074feb126e1a1362851842bdf110c7f5ac2",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Stocking Island",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Exumas",
+  "escales": [
+   "Stocking Island (point d’intérêt)",
+   "Stocking Island est (bouées) (point d’intérêt)"
+  ],
+  "guide": [
+   "Great Exuma : George Town / Elizabeth Harbour ; Stocking Island — Mouillage et prix : Plusieurs zones d’ancre sur sable, herbiers à épargner ; choisir le côté selon front et houle. Mouillage prisé devant George Town. Bouées ou marinas selon opérateur, aucun tarif général. Tenir approches et chenal entre George Town et Stocking Island libres. Emerald Bay Marina : 150 places, tirant d’eau jusqu’à 3,50 m, VHF 16 / 11, +1 242 336 6100, tous les jours 8 h–17 h. Port d’entrée à George Town. Entrées par le nord ou le sud via chenaux balisés et bancs ; surveiller le tirant d’eau. Fonds 2 à 6 m sur sable blanc et herbiers. Abri de la houle océanique par Stocking Island, mais vaste plan d’eau : clapot par vent d’est/nord-est, choisir son abri lors des coups de vent d’ouest/nord-ouest.",
+   "Great Exuma : George Town / Elizabeth Harbour ; Stocking Island — Services et visite : Avitaillement important à George Town : Exuma Markets, banques, laveries, pièces et location en ville. Emerald Bay : gasoil et SP, eau et électricité, eaux noires pompées, dépannage léger ; ailleurs, eau et carburant au quai ou par bidons selon opérateur. Stocking Island pour plage et sentiers, pas de chantier. Plages et bars de Stocking Island.",
+   "Little Exuma et Moriah Harbour Cay : Red Shanks / est de Stocking Island — Mouillage et prix : Hauts-fonds dans le parc ; BNT annonce 34 bouées à Red Shanks et 2 à l’est de Stocking Island, 27,27 à 45,45 BSD/jour affichés selon longueur. Une seule unité par bouée, ≤60 pi ; demande à confirmer avec le parc, départ avant midi.",
+   "Little Exuma et Moriah Harbour Cay : Red Shanks / est de Stocking Island — Services et visite : Plage et mangrove en excursion ; services sur Great Exuma, pas d’eau, fuel ou levage aux bouées."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Stocking Island",
+  "description": [
+   "Stocking Island est une longue île étroite, d'environ cinq kilomètres, qui s'étend en travers d'Elizabeth Harbour, face à George Town, à Great Exuma. Elle protège la ville de la houle océanique et forme un plan d'eau naturel. Très peu peuplée, elle compte une dizaine d'habitants. On y trouve des plages de sable blanc, des sentiers, la colline du Beacon et Hurricane Hole, une échancrure avec un trou bleu. Venir ici, c'est jouir d'un mouillage calme à deux pas d'une ville bien équipée.",
+   "Pour un voilier, les mouillages se font sur le sable, de part et d'autre de l'île, sur 2 à 6 mètres de fond. Choisissez le côté selon le vent et la houle. Hurricane Hole sert d'abri lors des coups de vent. Des bouées sont proposées à l'est de l'île, aux tarifs annoncés de 27,27 à 45,45 BSD par jour selon la longueur. À George Town, on fait ses provisions, on trouve banques, laveries et pièces. La marina Emerald Bay propose gasoil, essence, eau, électricité et pompage des eaux noires. Sur l'île, plages, bars et sentiers, mais aucun chantier."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Le port d'entrée est George Town, dans Elizabeth Harbour. On entre par le nord ou par le sud, par des chenaux balisés et entre des bancs : surveillez le tirant d'eau. Les approches et le chenal entre George Town et Stocking Island doivent rester libres."
+   ],
+   [
+    "Mouillage sur sable",
+    "Plusieurs zones de mouillage sur sable blanc, par 2 à 6 mètres de fond, entre George Town et l'île. Évitez les herbiers. Choisissez le côté selon le vent et la houle : l'île abrite de la houle océanique, mais le plan d'eau est vaste et clapote par vent d'est ou de nord-est."
+   ],
+   [
+    "Bouées et marina",
+    "Des bouées à l'est de Stocking Island, une par bateau, pour les unités de 60 pieds au plus. Tarifs annoncés, à confirmer auprès du parc, départ avant midi. La marina Emerald Bay, à George Town, compte 150 places pour un tirant d'eau allant jusqu'à 3,50 m."
+   ]
+  ],
+  "histoire": [
+   [
+    "XVIIe siècle",
+    "Des pirates fréquentent le port d'Elizabeth Harbour, à George Town."
+   ],
+   [
+    "XVIIIe siècle",
+    "Des planteurs venus de Virginie s'installent à George Town."
+   ],
+   [
+    "Seconde Guerre mondiale",
+    "La marine américaine utilise le port de George Town."
+   ],
+   [
+    "2015",
+    "Le marché aux paniers de George Town brûle après un défaut électrique, faute de camion de pompiers disponible."
+   ],
+   [
+    "2020",
+    "La régate nationale des îles est annulée pour la première fois en 67 ans, en raison de la Covid-19."
+   ]
+  ],
+  "evenements": [
+   {
+    "mois": [
+     4
+    ],
+    "nom": "Régate nationale des îles (Family Island Regatta)",
+    "texte": "Course de voiliers traditionnels bahamiens, disputée chaque année à George Town, dans Elizabeth Harbour."
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Stocking_Island",
+   "https://en.wikipedia.org/wiki/George_Town,_Bahamas"
+  ],
+  "remarque": "Le mois d'avril de la régate provient d'un résultat de recherche (Fodor's) que je n'ai pas ouvert ; à vérifier. La régate de croisière de George Town (février ou mars) n'est pas incluse, faute de source lue. Les tarifs de bouées et la marina Emerald Bay viennent du dossier et sont donnés comme annoncés. Le dossier range les bouées de Red Shanks sous Little Exuma : je n'en parle pas ici.",
+  "_tours": 7,
+  "_cout_usd": 0.04330949
+ }
+}

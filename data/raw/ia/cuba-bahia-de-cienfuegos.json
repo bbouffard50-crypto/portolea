@@ -1,0 +1,549 @@
+{
+ "empreinte": "e50f8c7d3bbdbfeecaac1223b35249a407894b48",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Bahía de Cienfuegos",
+  "zone": "Cuba · Cuba",
+  "position_wgs84": "22.1276, -80.4748",
+  "connu": {
+   "amarrage": "Ancre ; Quai (Type de mouillage)",
+   "fond": "roche (Nature du fond)",
+   "activites": "culture et patrimoine (Activités)",
+   "svc_taxi": "Sur place (Taxi ou bus)"
+  },
+  "guide": [
+   "Cienfuegos / Casilda–Trinidad",
+   "Poste, fond et restrictions : Cienfuegos : quai ou ancre après instruction, baie et approches portuaires. Casilda : escale distincte, ne pas présumer clearance internationale à Trinidad. Tarifs historiques écartés.",
+   "Eau, carburant, chantier, courses et visite : Eau, carbu et éventuelle assistance à Cienfuegos sur confirmation. Courses, taxi et patrimoine à terre ; levage à chiffrer."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "profondeur",
+    "valeur": "2–5",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://vps5588.waterwayguide.com/anchorage/2-2784/anchorage-at-marina-marlin-cienfuegos",
+    "justification": "Mouillage devant la marina Marlin donné à 2 à 5 m par Waterway Guide ; chenal PredictWind 2 à 3 m à basse mer."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "2",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/cienfuegos-province/marlin-marina-cienfuegos",
+    "justification": "Hauteurs d'eau de 2 à 3 m à basse mer (PredictWind) ; approche nord peu profonde selon Imray, marge prudente."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Vaste baie ouverte avec plusieurs marinas ; le plan d'eau dépasse largement une dizaine de bateaux."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/cienfuegos/view/docking",
+    "justification": "Courant fort dans le chenal d'entrée ; Noonsite conseille d'attendre le flot ou le jusant pour entrer ou sortir."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; NE",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://vps5588.waterwayguide.com/anchorage/2-2784/anchorage-at-marina-marlin-cienfuegos",
+    "justification": "Bon abri contre les forts vents d'est selon une fiche agrégée peu fiable ; l'extrémité nord peut recevoir de la houle."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "S; SE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Entrée de la baie ouverte vers le sud sur la mer des Caraïbes ; houle du sud ou sud-est probable."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Cyclones de juin à novembre ; Dennis (2005) a frappé la ville",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Saison cyclonique atlantique, et passage de l'ouragan Dennis en 2005 près de Cienfuegos, fait connu."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://berthfinder.com/marina/marina-cienfuegos-cuba",
+    "justification": "Une fiche de marina présente la baie comme trou à cyclone ; affirmation d'annuaire non testée, à confirmer."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide du dossier indique mouillage ou quai seulement après instruction des autorités : accès soumis à autorisation."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancre devant la marina après instruction ; chenal balisé, pas de pilote obligatoire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.imray.com/media/bkvljfcs/ib0035-s.pdf",
+    "justification": "Guide Imray : chenal bien balisé et mouillage devant la marina, sans garde ni pilote obligatoire à l'entrée."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/cienfuegos-province/marlin-marina-cienfuegos",
+    "justification": "Listé comme port d'entrée par PredictWind ; Noonsite signale toutefois une fermeture aux escales en décembre 2017."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marina Cienfuegos (Punta Gorda) ; statut à confirmer",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://explore.predictwind.com/marinas/cuba/cienfuegos-province/marlin-marina-cienfuegos",
+    "justification": "Port d'entrée recensé à Cienfuegos même, à la marina de Punta Gorda ; Trinidad non concerné par cette fiche."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mouillage devant la marina ; distance exacte au ponton non chiffrée dans les sources consultées."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vols",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/cienfuegos/view/docking",
+    "justification": "Petits vols autour de la marina signalés, dont des vols d'annexe ; rapports anciens (2015 à 2022)."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Relever et verrouiller l'annexe la nuit ; peu d'essence à bord de l'annexe",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/cienfuegos/view/docking",
+    "justification": "Conseil de Noonsite : lever et verrouiller l'annexe la nuit, et limiter le carburant gardé dans l'annexe."
+   },
+   {
+    "champ": "calme",
+    "valeur": "bruyant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/cienfuegos/view/docking",
+    "justification": "Le club voisin de la marina diffuse une musique très forte la nuit, selon Noonsite ; sommeil difficile."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Musique forte la nuit au club voisin de la marina",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/cienfuegos/view/docking",
+    "justification": "Le Cienfuegos Club, situé juste à côté de la marina et du mouillage, joue fort tard le soir."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Peu de récits de plaisanciers récents ; marina de 50 places, mouillage peu fréquenté selon les sources."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/cuba/cienfuegos/view/docking",
+    "justification": "Chenal profond et balisé ; fort courant à l'entrée, à passer au moment de l'étale ou du renversement."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://vps5588.waterwayguide.com/anchorage/2-2784/anchorage-at-marina-marlin-cienfuegos",
+    "justification": "Baie abritée ; l'extrémité nord du mouillage peut subir un peu de houle selon une fiche peu fiable."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "urbain",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Ville coloniale en bordure de baie, avec installations industrielles dont une raffinerie sur les rives."
+   }
+  ],
+  "remarque": "Trois pages (Noonsite docking, Waterway Guide, Cruisers' Wiki) ont répondu 403 à la lecture ; la PDF Imray n'a pas été lisible. Plusieurs valeurs viennent donc des résumés de résultats de recherche, pas de la lecture intégrale des pages : d'où les confiances moyenne ou faible. Sources anciennes (2015 à 2022), et règles d'entrée contradictoires (fermeture signalée en 2017). Non proposés faute de source : bouees, longueur_max, prix_*, eau, fonds_marins, nuisances, plage, vent_irregulier, affluence_periode, debarque_mouille. Les champs svc_* (services_manquants) n'ont pas été proposés car ils ne figurent pas dans « manquants » ; le guide évoque eau et carburant « sur confirmation », à vérifier avant d'y toucher. Clearance et statut à revérifier auprès des autorités cubaines.",
+  "_tours": 10,
+  "_cout_usd": 0.06572009
+ }
+}

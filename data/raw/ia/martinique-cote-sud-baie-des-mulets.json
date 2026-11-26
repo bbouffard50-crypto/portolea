@@ -1,6 +1,6 @@
 {
- "empreinte": "41d87fe8a81a566dc5c583231247a23bff421ad3",
- "date": "2026-11-24",
+ "empreinte": "aac8c3db84bad801b33f10ca762e7c674590d80e",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -13,7 +13,13 @@
    "amarrage": "ancre? (Type de mouillage)",
    "profondeur": "2 (Profondeur (m, ex. 3–8))",
    "approche": "Délicate, de jour seulement (Approche)",
-   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Saison cyclonique juin à novembre (Saison défavorable)",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Fort-de-France (port d'entrée principal de la Martinique) (Port d’entrée le plus proche)",
+   "activites": "pêche (Activités)",
+   "relu": "oui"
   },
   "guide": [
    "Baie des Mulets",
@@ -68,15 +74,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
     "genre": "multi",
@@ -116,12 +113,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -145,21 +136,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -209,21 +185,6 @@
     "libelle": "Détail du prix",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
    },
    {
     "champ": "surete_note",
@@ -396,104 +357,32 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin à novembre",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique classique des Antilles françaises, de juin à novembre ; fait général, non spécifique à la baie."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible en Martinique, courants de marée négligeables au mouillage ; déduction générale, non vérifiée sur place."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone signalé sur la baie ouverte côté Atlantique ; à quitter en cas d'alerte, déduction plausible."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide évoque un ancrage seulement dans une zone permise ; ce qui indique une restriction de zone, sans arrêté retrouvé."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage limité à une zone permise ; arrêté local non retrouvé en ligne",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Reprend la mention de zone permise du guide ; aucun arrêté ni balisage précis retrouvé lors de la recherche."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Petite baie à vocation de pêche artisanale, avec pontons locaux et peu de place de passage ; déduction, pas de comptage."
-   },
-   {
-    "champ": "activites",
-    "valeur": "peche",
-    "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/ep_1_dossier_ep_apit_vauclin_pg.pdf",
-    "justification": "Dossier d'enquête 2022 sur l'aménagement d'un site de pêche (APIT) à la Baie des Mulets, à la demande des pêcheurs. Lu via extrait."
+    "url": "https://uk.trip.com/hotels/le-vauclin-hotel-detail-130002196/villa-cacyli-private-heated-pool-and-jacuzzi-view-of-baie-des-mulets",
+    "justification": "Une annonce de location décrit la Baie des Mulets comme une petite baie calme ; aucune capacité chiffrée trouvée, donc déduction prudente."
    },
    {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
+    "champ": "calme",
+    "valeur": "calme",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.azmartinique.com/en/where-to-go/islets/ilet-petite-grenade",
-    "justification": "Îlet Petite Grenade tout proche, vanté pour ses eaux calmes et son fond blanc ; rien de précis sur la baie elle-même."
+    "url": "https://uk.trip.com/hotels/le-vauclin-hotel-detail-130002196/villa-cacyli-private-heated-pool-and-jacuzzi-view-of-baie-des-mulets",
+    "justification": "Une annonce de location présente le lieu comme un coin calme et authentique, sans grands hôtels ; source commerciale, à confirmer."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "0",
+    "champ": "houle_de",
+    "valeur": "E; NE",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Ancrage libre en zone permise, sans redevance connue ; à confirmer localement."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Devise de la Martinique, à utiliser avec le prix ; sans objet si le mouillage est gratuit."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le Vauclin n'est pas un port d'entrée ; les formalités se font dans un port de la côte ouest, déduction générale."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Fort-de-France (port d'entrée principal de la Martinique)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fort-de-France est le principal port d'entrée et de formalités de la Martinique ; distance non vérifiée."
+    "justification": "Côte sud-est exposée aux alizés et à la houle atlantique ; un plaisancier a décrit une houle difficile sur la côte au vent de Le Vauclin."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web et 2 pages lues (azmartinique, plus le PDF du dossier APIT 2022 qui a renvoyé 403, donc seul l'extrait de recherche est exploité). Pas de page Navily, SHOM ou arrêté trouvée pour la Baie des Mulets elle-même : bouées, fond, profondeur, tirant, longueur, abris, houle, vent, sûreté, calme, eau, services et plage restent vides faute de source. Une recherche évoquait une excursion au départ de la baie vers la Pointe Cerisier, non vérifiée, donc non proposée. Les valeurs « petite », « statut » et « abri_cyclonique » sont des déductions à confirmer. Les services ne sont pas proposés : le guide indique qu'aucun service au ponton n'est confirmé, et le supermarché est déjà connu sur place.",
-  "_tours": 8,
-  "_cout_usd": 0.054890320000000006
+  "remarque": "Recherches peu concluantes : aucune page ne décrit spécifiquement la Baie des Mulets (mouillage, fond, bouées, arrêté). Je n'ai rien trouvé sur les bouées, le tirant d'eau, les abris, le statut réglementaire ou les prix, donc ces champs restent vides. La page AZ Martinique sur l'îlet Petite Grenade (commune de Le Vauclin, fond blanc, plage de sable au nord-est) concerne un autre site : je ne l'ai pas transposée. Pour compléter : la capitainerie ou la mairie du Vauclin, le site de la DM Martinique, ou un plaisancier local sur un groupe Facebook.",
+  "_tours": 7,
+  "_cout_usd": 0.05280618999999999
  }
 }

@@ -1,6 +1,6 @@
 {
- "empreinte": "d4d7785ad19b44444dff47981dc184fc43063366",
- "date": "2026-11-24",
+ "empreinte": "3246542f3838395e6eb7514acb0d30b7f8e774cd",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -18,7 +18,24 @@
    "approche": "Délicate, de jour seulement (Approche)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_laverie": "Sur place (Laverie)",
-   "svc_eaux_noires": "Sur place (Pompage des eaux noires)"
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "bouees": "226 bouées municipales gérées par la ville de Marathon  ;  premier arrivé, sans réservation (VHF 16) (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "tirant_max": "1,8 (Tirant d’eau maximal (m))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
+   "saison": "Juin–novembre : cyclones  ;  hiver : coups de vent de fronts froids (Saison défavorable)",
+   "abri_cyclonique": "Réglementé en cas d’alerte (Abri cyclonique)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Tirant max 6 ft en zone de mouillage limité  ;  déplacement tous les 90 jours (Monroe County) (Détail du statut (texte court))",
+   "affluence_periode": "Hiver : le champ de bouées se remplit vers Thanksgiving (Période chargée)",
+   "affluence": "Souvent plein (Affluence)",
+   "svc_supermarche": "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+   "svc_gazole": "À proximité (1 à 3 km) (Gazole)",
+   "svc_essence": "À proximité (1 à 3 km) (Essence)",
+   "svc_shipchandler": "À proximité (1 à 3 km) (Shipchandler)",
+   "svc_distributeur": "À proximité (1 à 3 km) (Distributeur)",
+   "relu": "oui"
   },
   "guide": [
    "Boot Key Harbor, Marathon",
@@ -27,41 +44,10 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
-    "champ": "tirant_max",
-    "libelle": "Tirant d’eau maximal (m)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
     "champ": "longueur_max",
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -92,48 +78,6 @@
      "O": "O",
      "NO": "NO"
     }
-   },
-   {
-    "champ": "vent_irregulier",
-    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -210,12 +154,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete",
     "libelle": "Sûreté",
     "genre": "choix",
@@ -236,18 +174,6 @@
      "anime_jour": "Animé en journée",
      "anime_soir": "Animé le soir",
      "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
     }
    },
    {
@@ -317,15 +243,12 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -336,7 +259,6 @@
     "svc_voilerie": "Voilerie",
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
     "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
     "svc_cale": "Cale de halage",
@@ -346,157 +268,208 @@
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
-    "svc_distributeur": "Distributeur"
+    "svc_aeroport": "Aéroport"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "226 bouées municipales gérées par la ville de Marathon ; premier arrivé, sans réservation (VHF 16)",
-    "confiance": "moyenne",
+    "champ": "longueur_max",
+    "valeur": "18",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
-    "justification": "Wikipedia : champ de 226 bouées administré par la ville. Attribution premier arrivé sans réservation, selon des fiches de marina. Un autre site donne plus de 200 bouées."
+    "url": "https://www.waterwayguide.com/marina/boot-key-harbor-city-marina",
+    "justification": "Extrait de recherche : 60 ft (≈18 m) pour la marina ; d'anciens avis disent 50 ft. Page non lue, à vérifier."
    },
    {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
-    "justification": "Champ municipal de 226 bouées sur une grande partie du port : plan d'eau de grande capacité."
+    "champ": "abri_de",
+    "valeur": "S ; SO ; O",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port au nord de Boot Key, protégé de l'océan au sud ; le guide signale l'exposition E-NE, donc abri par les secteurs opposés (déduction)."
    },
    {
-    "champ": "tirant_max",
-    "valeur": "1,8",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68D-14-003",
-    "justification": "6 pieds (≈1,8 m) : tirant maximal de la zone Boot Key Anchoring Limitation Area (R. 68D-14.003). Limite du mouillage, pas forcément des bouées."
+    "champ": "houle_de",
+    "valeur": "E ; NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Le guide indique une exposition aux vents forts d'est à nord-est ; la houle entrant dans le port vient surtout de ces secteurs (déduction)."
    },
    {
-    "champ": "maree",
+    "champ": "clearance",
     "valeur": "non",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Marnage faible dans les Keys et courants de marée généralement modérés au mouillage de Boot Key."
+    "source": "web",
+    "url": "https://noonsite.com/place/usa/florida/marathon-key-colony/view/clearance",
+    "justification": "Noonsite indique que Marathon n'est pas un port d'entrée agréé ; fiche PredictWind dans le même sens. Extraits lus, page non ouverte."
    },
    {
-    "champ": "vent_irregulier",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Rafales de grains d'été et coups de vent d'hiver ; le guide signale des coups de vent et systèmes tropicaux."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin–novembre : cyclones ; hiver : coups de vent de fronts froids",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique de juin à novembre et coups de vent d'hiver, comme indiqué dans le guide (suivre la météo)."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "reglemente",
+    "champ": "clearance_detail",
+    "valeur": "Key West",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
-    "justification": "Port décrit comme refuge pour les plaisanciers en tempête ; Irma (2017) a pourtant dispersé ou coulé plus de 200 bateaux."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-68D-14-003",
-    "justification": "Zone de mouillage limité à Boot Key (tirant max 6 ft) à côté du champ municipal de bouées ; zones d'ancrage réglementées."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Tirant max 6 ft en zone de mouillage limité ; déplacement tous les 90 jours (Monroe County)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://flsenate.gov/Laws/Statutes/2025/327.4108",
-    "justification": "Règle des 90 jours (statut 327.4108 de Floride, version 2025) pour les mouillages près d'un champ public ; tirant 6 ft par R. 68D-14.003."
+    "url": "https://noonsite.com/place/usa/florida/marathon-key-colony/view/clearance",
+    "justification": "Les formalités d'entrée se font à Key West, port d'entrée le plus proche, selon les extraits Noonsite trouvés."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "moyen",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Annexe depuis le mouillage jusqu'aux pontons de Marathon, distance variable selon la place sur le champ de bouées."
+    "justification": "Champ de bouées étendu, annexe nécessaire depuis les pontons de la ville ; distance estimée, non mesurée."
    },
    {
-    "champ": "affluence",
-    "valeur": "plein",
+    "champ": "debarque_mouille",
+    "valeur": "non",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://theboatgalley.com/things-to-know-before-entering-boot-key-harbor",
-    "justification": "Un guide de plaisanciers indique que le champ de bouées se remplit vers Thanksgiving ; souvent plein en saison."
+    "source": "connaissance",
+    "justification": "Pontons annexes de la ville et annexe utilisée depuis les bouées ; débarquement à pied dans l'eau peu pratique."
    },
    {
-    "champ": "affluence_periode",
-    "valeur": "Hiver : le champ de bouées se remplit vers Thanksgiving",
-    "confiance": "moyenne",
+    "champ": "prix_detail",
+    "valeur": "Frais municipaux pour services de soutien ; montant non vérifié",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://theboatgalley.com/things-to-know-before-entering-boot-key-harbor",
-    "justification": "Blog de plaisanciers : le champ de bouées est généralement complet avant Thanksgiving, période de forte affluence."
+    "url": "https://en.wikipedia.org/wiki/Boot_Key_Harbor",
+    "justification": "Wikipedia : la ville perçoit des frais pour les services de soutien du champ de bouées ; aucun montant trouvé."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun incident grave trouvé dans les recherches ; vigilance habituelle dans un port urbain très fréquenté (déduction)."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Champ de bouées très fréquenté et port urbain, avec allées et venues d'annexes en journée (déduction)."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port urbain très fréquenté, aucune mesure trouvée ; qualité moyenne probable (déduction)."
    },
    {
     "champ": "nuisances",
     "valeur": "ponctuelles",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Sargasses et moustiques possibles selon le vent et la saison, de façon ponctuelle."
+    "justification": "Moustiques et sargasses possibles selon le vent et la saison en Floride du Sud (déduction)."
    },
    {
-    "champ": "svc_supermarche",
+    "champ": "plage",
+    "valeur": "sans_objet",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le port est bordé de mangroves et de quais urbains, sans plage aménagée connue."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "pauvres",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Fonds de sable, vase et calcaire selon le guide, sans intérêt sous-marin notable connu (déduction)."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Mangroves et voiliers autour du port, en bordure de ville ; appréciation modérée, sans source précise."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Commerces de Marathon, dont boulangeries, accessibles depuis le port (déduction)."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Supermarché Publix à Marathon, accessible en annexe depuis les pontons de la ville, selon le guide."
+   },
+   {
+    "champ": "svc_bar",
     "valeur": "proximite",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Publix à Marathon, accessible en annexe depuis les pontons annexes (guide)."
+    "justification": "Restaurants accessibles depuis les pontons de la ville, en annexe ou à pied, selon le guide."
    },
    {
-    "champ": "svc_shipchandler",
+    "champ": "svc_eau_bidons",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Eau en bouteilles ou bidons disponible dans les commerces de Marathon (déduction)."
+   },
+   {
+    "champ": "svc_pharmacie",
     "valeur": "proximite",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "West Marine à Marathon, accessible en annexe depuis les pontons annexes (guide)."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Carburant dans les marinas voisines, selon le guide ; pas de station sur place."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Carburant dans les marinas voisines, selon le guide ; pas de station sur place."
-   },
-   {
-    "champ": "svc_distributeur",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Distributeurs bancaires dans le centre de Marathon, à quelques kilomètres du mouillage."
+    "justification": "Pharmacies dans les commerces de Marathon, à quelques kilomètres du port."
    },
    {
     "champ": "svc_urgences",
     "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Hôpital communautaire Fishermen's à Marathon, à quelques kilomètres du port."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Hôpital de Marathon (Fishermen's Community Hospital), à quelques kilomètres de Boot Key."
+    "justification": "Cabinets médicaux à Marathon, proches de l'hôpital (déduction)."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Ateliers de mécanique marine à Marathon ; aucune adresse précise vérifiée."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Magasin West Marine à Marathon, cité dans le guide pour l'électronique et l'accastillage."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Installations de la marina municipale, où se trouve la laverie ; douches probables (déduction)."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis disponibles à Marathon, ville de taille modeste."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de ferry régulier connu au départ de Marathon."
    }
   ],
-  "remarque": "Recherches : 3 requêtes, 2 pages lues (Wikipedia, Cornell LII). Pages en erreur 403 : theboatgalley.com (page détaillée), Justia (R. 68D-14.003). Non renseignés faute de source fiable : longueur_max (sources contradictoires, 50 ou 60 ft), prix, abri_de, houle_de, surete, calme, eau, plage, fonds_marins, paysage, clearance, abri de la zone et la plupart des services. Les valeurs « connaissance » et celles de services sont à vérifier. Le tirant 1,8 m concerne la zone de mouillage limité, pas forcément le champ de bouées. Le virgule décimale suit le style du dossier ; à remplacer par un point si le champ numérique l'exige.",
-  "_tours": 9,
-  "_cout_usd": 0.04832888
+  "remarque": "Recherches : 3 requêtes web (dont une en français) et 2 pages lues (Wikipedia, FWC). Les pages Waterway Guide, Noonsite et The Boat Galley ont renvoyé 403 ; les constats « clearance », « longueur_max » et les prix reposent donc sur des extraits de recherche, non sur la page complète. Aucun prix par nuit trouvé : prix_montant et prix_devise laissés vides. Les champs « connaissance » sont des déductions à relire ; plusieurs services (eau au quai, carénage, grue, travel-lift, gaz, aéroport) ne sont pas renseignés faute de donnée fiable.",
+  "_tours": 11,
+  "_cout_usd": 0.049744720000000006
  }
 }

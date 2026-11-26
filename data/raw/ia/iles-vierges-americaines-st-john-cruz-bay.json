@@ -1,0 +1,601 @@
+{
+ "empreinte": "86124d6b43f5b72e3ad86849e34e04e6131c2fe3",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Cruz Bay",
+  "zone": "Îles Vierges américaines · St John",
+  "position_wgs84": "18.3319, -64.7976",
+  "connu": {
+   "nuit": "jour",
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N (Houle venant de)",
+   "fond": "sable ; herbier (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "plage": "Petite plage (Plage)",
+   "activites": "randonnée (Activités)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_laverie": "Sur place (Laverie)"
+  },
+  "guide": [
+   "St John : Cruz Bay / Lind Point / Caneel / Hawksnest",
+   "Amarrage, fond et prix : Cruz Bay : zone NPS 3 h pour bateaux ≤60 pi, pas de nuit dans cette zone. Bouées de nuit NPS selon baie/gabarit ; Lind Point zone d’ancre cartographiée, conditions par taille. Fonds 4 à 10 m sur sable blanc et herbiers, chenaux profonds du Pillsbury Sound ; récifs frangeants près des pointes. Abri des alizés d’est/sud-est, exposé aux houles de nord hivernales.",
+   "Services et visite : Courses, restauration et voiture à Cruz Bay ; pas de pompe ou levage présumés sur les bouées. Sentiers et plages du parc. Débarquement en annexe au quai dédié de Cruz Bay ; supermarchés, boulangeries, laveries et bureau des douanes/immigration US. Aucun commerce dans les criques du parc."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "NPS (parc national) ; nombre non vérifié ; ≤60 pi ; premier arrivé, paiement app recreation.gov ou borne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Bouées NPS blanches à rayures bleues pour ≤60 pi, attribuées au premier arrivé ; le nombre n'apparaît pas dans les pages lues."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "18",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Bouées NPS standard réservées aux bateaux ≤60 pi LOA (≈18 m) ; des grandes bouées 61–100 pi existent ailleurs dans le parc."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage très faible aux Antilles (quelques dizaines de cm), rarement un facteur dans une baie abritée comme Cruz Bay."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; SE",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Abri des alizés d'est et sud-est, selon le dossier guide ; la baie est protégée par le relief de l'île."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le relief de St John provoque rafales et sautes de vent près des mouillages et des bouées."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–nov. : cyclones ; hiver : houle de N, exposée",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique officielle du 1er juin au 30 novembre ; houle de nord hivernale selon le dossier guide."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Le parc exige de libérer les bouées dès qu'un avertissement de tempête tropicale est prévu pour la zone."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Le parc n'autorise l'ancre qu'à Francis Bay et Lind Point ; Cruz Bay est encadré par des bouées et des durées."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Zone NPS : 3 h de jour max pour ≤60 pi, pas de nuit ; bouées NPS de nuit selon gabarit",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Règle de durée et de nuit reprise du dossier guide, en cohérence avec les bouées NPS du parc."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Cruz Bay est un port d'entrée américain avec bureau de douanes et d'immigration à terre, cité dans le dossier guide."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Cruz Bay (St John), sur place : bureau douanes et immigration US",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le port d'entrée le plus proche est Cruz Bay même, où se trouve le bureau des douanes et de l'immigration."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Quai dédié de Cruz Bay au cœur de la baie ; trajet en annexe probablement court, à vérifier selon la place de la bouée."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Débarquement prévu au quai dédié de Cruz Bay plutôt que sur une plage."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "26",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Tarif d'enregistrement NPS de 26 $ par nuit lu sur la page du parc ; date d'application du tarif non précisée."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Le tarif du parc national est exprimé en dollars américains."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "26 $/nuit, à payer avant la nuit (enveloppe aux bornes) ; demi-tarif Access Passport",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+    "justification": "Paiement en enveloppe à une borne, dont celle du Visitor Center de Cruz Bay ; demi-tarif pour les détenteurs de passeports."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port touristique très fréquenté ; aucun incident grave trouvé lors de la recherche, vigilance habituelle conseillée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bourg et ferries très actifs en journée, avec trafic de bateaux important près du quai."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/topics/281026/how-crowded-are-mooring-fields-nowadays-anchoring-options.html",
+    "justification": "Un forum (saison 2021) décrit les champs de bouées de St John comme pleins, avec attribution au premier arrivé."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison d'hiver (déc.–avr.) ; bouées au premier arrivé",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "La haute saison touristique des Antilles se situe en hiver, période la plus chargée aux bouées."
+   },
+   {
+    "champ": "eau",
+    "valeur": "correcte",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port urbain avec ferries et bateaux ; qualité d'eau probablement correcte, aucune mesure trouvée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sargasses et moustiques possibles selon la saison ; rien de spécifique à Cruz Bay trouvé dans les sources."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Sable et herbiers avec récifs frangeants près des pointes, d'après le dossier guide ; intérêt modéré."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie encadrée de collines verdoyantes du parc national, même si le bourg et le quai sont animés."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Restauration présente à Cruz Bay, indiquée dans le dossier guide."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bars et snacks nombreux dans le bourg de Cruz Bay."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Banques et distributeurs de billets présents dans le bourg de Cruz Bay."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Location de voitures à Cruz Bay, indiquée dans le dossier guide."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis et minibus au quai de Cruz Bay, point de départ vers le reste de l'île."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Liaison par ferry public entre le quai de Cruz Bay et Red Hook à St Thomas."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "St John n'a pas d'aéroport commercial ; les vols passent par l'aéroport de St Thomas."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Centre de santé communautaire à Cruz Bay ; soins plus lourds à St Thomas."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'hôpital à St John ; les urgences sont à St Thomas."
+   }
+  ],
+  "remarque": "Propositions prudentes : je n'ai pas renseigné capacite, tirant_max, surete_note, calme_note, ni les services sans source (eau, gazole, essence, marché, pharmacie, etc.) ; leur absence ne signifie pas un refus. Points à vérifier : (1) le tarif de 26 $ vient d'une page NPS sans date ; un projet de hausse à 40 $ (≤60 pi) était évoqué en 2024 et doit être confirmé dans le Superintendent's Compendium 2026. (2) Les sources divergent sur l'ancrage à Cruz Bay : une carte ancienne (Noonsite) évoque un ancrage de 3 h, alors que la page NPS ne cite que Francis Bay et Lind Point ; d'où le statut « restreint » plutôt que « bouees ». (3) Le nombre de bouées à Cruz Bay et la présence de grandes bouées n'ont pas été trouvés. Pages lues : deux pages NPS (marine visitor use, boating information, la seconde partielle) et les résultats de recherche ; 4 recherches utilisées sur 6.",
+  "_tours": 7,
+  "_cout_usd": 0.04971099999999999
+ }
+}

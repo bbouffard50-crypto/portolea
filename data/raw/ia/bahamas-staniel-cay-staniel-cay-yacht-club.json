@@ -1,0 +1,898 @@
+{
+ "empreinte": "a32978d8bfbe64a5e1aa3688542ba6baad0b24da",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Staniel Cay Yacht Club",
+  "zone": "Bahamas · Staniel Cay",
+  "position_wgs84": "24.1726, -76.4453",
+  "connu": {
+   "svc_aeroport": "Sur place (Aéroport)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_eau_quai_tarif": "Payant (Plein d’eau au quai : tarif)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "places": "18 (Places au total (nombre))",
+   "vhf": "16 / 68 (Canal VHF)",
+   "svc_electricite_quai": "Sur place (Électricité au quai)",
+   "nature": "Marina (Type d’installation)"
+  },
+  "guide": [
+   "Staniel Cay / Big Major Cay / Thunderball Grotto",
+   "Mouillage et prix : Quai à Staniel ; 21 bouées du club, premier arrivé, 48,40 à 99 BSD/nuit affichés selon longueur. Ancre sur sable à Big Major sous réserve d’évitage et de météo ; trafic d’annexes et navettes. Thunderball = visite et non place de nuit. Club VHF 16 / 68, +1 242 355 2024, tous les jours 8 h–17 h. Port d’entrée à Staniel Cay.",
+   "Services et visite : Eau dessalée payante et électricité ; gasoil et SP au club ; douches et WC pour clients de la marina. Petite épicerie et restauration ; ravitaillement par cargo hebdomadaire. Aucun grand chantier aux Exumas, pas de levage. Visite de la grotte à un état de marée adapté."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club accepte les plaisanciers de passage : places de quai et bouées à la nuit ou à la journée, réservation par téléphone, VHF ou Dockwa."
+   },
+   {
+    "champ": "poste",
+    "valeur": "quai;bouee",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Postes « côte à côte » le long du South Dock et du North Dock, plus 21 bouées de mouillage à la journée ou à la nuit."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "64",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club indique accueillir des bateaux jusqu'à 210 pieds, soit environ 64 m."
+   },
+   {
+    "champ": "tirant_poste",
+    "valeur": "3,7",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Tirant d'eau jusqu'à 12 pieds aux postes, même à marée basse, soit environ 3,7 m."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club demande de contacter le port par téléphone, VHF 16 ou courriel ; Dockwa existe mais les places ne sont pas garanties."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Les Bahamas utilisent le 60 Hz comme réseau électrique national."
+   },
+   {
+    "champ": "amperage",
+    "valeur": "30, 50 et 100 A (monophasé et triphasé)",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club propose des branchements 30, 50 et 100 ampères, en monophasé et en triphasé."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pays anglophone ; le personnel parle anglais, le français n'est pas attesté sur les sources consultées."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Staniel Cay est un port d'entrée selon le dossier ; formalités d'arrivée réalisables sur place."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Staniel Cay (port d'entrée, sur l'île même)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le port d'entrée le plus proche est Staniel Cay elle-même, d'après le dossier du guide."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "48,40",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Bouée moins de 50 pieds : 48,40 à 62,40 la nuit selon la grille du club, date non précisée ; quai non chiffré."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "BSD",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Montant affiché en dollars du Commonwealth des Bahamas, à parité avec le dollar US ; libellé retenu du guide."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Tarif de bouée facturé à la nuit, valable jusqu'à 11 h le lendemain."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Hors eau et déchets ; wifi gratuit au club pour clients enregistrés",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club précise que l'eau et l'évacuation des déchets ne sont pas incluses ; le wifi du club est offert aux clients."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "De décembre à avril (pointe du 16 déc. au 8 janv. et du 10 mars au 16 avril)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Grille tarifaire du club : les tarifs les plus hauts couvrent ces périodes, signe d'une haute saison."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;visite;excursion",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier cite la visite de Thunderball Grotto ; plongée et excursions en bateau sont courantes dans les Exumas."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=673",
+    "justification": "Le club demande de libérer les postes par vents forts d'ouest ou nord-ouest : clapot possible, abri partiel."
+   },
+   {
+    "champ": "installations",
+    "valeur": "bonnes",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club parle d'une marina récemment rénovée ; un avis plus ancien signale une vanne d'eau cassée."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "generalement",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/marina/staniel-cay-yacht-club",
+    "justification": "Le club indique disposer normalement de places de passage, à confirmer la veille ou le matin d'arrivée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.waterwayguide.com/reviews/1-946/staniel-cay-yacht-club",
+    "justification": "Avis de plaisanciers : le champ de bouées est fréquenté par des bateaux de tourisme rapides en journée."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eaux turquoise et cayes sableuses typiques des Exumas, lieu prisé pour la nage avec les cochons."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Électricité facturée 1,20 $ le kWh avec minimum journalier ; triphasé majoré de 30 %."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Carburant vendu au quai carburant dédié, ouvert de 8 h à 17 h ; un tarif au litre est publié par un annuaire."
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Essence vendue au même quai carburant, facturée au tarif du jour."
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "valeur": "compris",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Wifi gratuit au club pour les clients enregistrés de la marina ou de l'hôtel."
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Les sacs poubelle sont facturés (7 à 8 $ selon les pages du club, taxes en sus)."
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Glace vendue au sac, 6 à 7 $ selon les pages du club."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Wifi disponible dans le club-house pour les clients de la marina."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Dépôt des sacs dans une remorque dédiée derrière le club-house ; le personnel doit être prévenu du nombre."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le club vend de la glace au sac."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le site du club comporte une rubrique restauration ; le dossier mentionne aussi la restauration sur place."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://stanielcay.com/?p=658",
+    "justification": "Le site mentionne un bar du club où sont affichées les prévisions météo."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de levage ni de grand chantier aux Exumas, d'après le dossier du guide."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de grue ni de levage aux Exumas, d'après le dossier du guide."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas de cale de halage ; aucun grand chantier aux Exumas, d'après le dossier du guide."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pas d'aire de carénage ; aucun grand chantier aux Exumas, d'après le dossier du guide."
+   }
+  ],
+  "remarque": "Sources principales : la page services et tarifs du club (https://stanielcay.com/?p=658) et la page règlement (https://stanielcay.com/?p=673). Points à vérifier : (1) les sources divergent sur le prix du carburant (7,45 $ contre 8,77 $/gal sur marinas.com) et sur le prix des sacs poubelle et de la glace (6 ou 8 $, 6 ou 7 $) ; je n'ai rien retenu en chiffres, seulement le caractère payant. (2) La grille de 2021 (44 $ la nuit) est jugée périmée ; j'ai retenu la grille actuelle du club, sans date de mise à jour. (3) Les tarifs de quai sont au pied de longueur, unité non précisée, donc prix_montant renseigne la bouée. (4) Le guide dit BSD, le club affiche des $ US ; même valeur à parité. Non renseignés faute de source fiable : tirant_entree, chenal, maree, pont, places_visiteurs, tension, gardiennage, acces_controle, aide_amarrage, aeroport_min, surete, sanitaires, accueil, proprete, nuisances, svc_douches_tarif, svc_toilettes_tarif et les services non cités (pharmacie, médecin, mécanique, etc.). Recherches : 3 requêtes web, 2 pages lues.",
+  "_tours": 7,
+  "_cout_usd": 0.05329597
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "empreinte": "a1c101014f5fab5b95c0b7eebd2f4842c793e3be",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Little Water Cay",
+  "niveau": "île",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Caïcos",
+  "escales": [
+   "Little Water Cay (point d’intérêt)"
+  ],
+  "guide": [
+   "North Caicos / Bellefield Landing, Parrot Cay / Pine Cay / Little Water Cay — Mouillage et prix : Le tourisme cite Bellefield Landing et Parrot Cay Channel comme les secteurs de mouillage les plus intéressants pour North/Middle Caicos. Chenaux, réserve et installations privées : mouiller sur sable seulement, pas de tarif ou de bouée visiteur vérifiés aux petits cays.",
+   "North Caicos / Bellefield Landing, Parrot Cay / Pine Cay / Little Water Cay — Services, accès et visite : Plages et île aux iguanes avec opérateur ; pas de réapprovisionnement garanti aux cayes. À North Caicos, transport/voiture en amont via le village."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Little Water Cay",
+  "description": [
+   "Little Water Cay, appelée aussi l'île aux iguanes, est une petite caye basse d'environ 116 acres, soit près de 47 hectares, au nord-est de la partie Leeward de Providenciales, dans l'archipel des Caïcos. Sans village ni relief marqué, l'île est surtout une réserve naturelle. Elle abrite des iguanes des Turks et Caïcos, une espèce endémique et menacée, dont on compte environ 3 000 individus selon les gestionnaires. On y vient pour observer ces reptiles de près, à la journée, en suivant les planches de bois.",
+   "Pour un voilier, l'île n'est pas une escale : aucun mouillage ni bouée visiteur n'est publié ici. On y accède en bateau touristique, environ quinze minutes de trajet, ou en kayak. Les règles sont strictes : rester sur les planches, ne pas nourrir ni toucher les iguanes, pas de chien ni de chat, et pas de déchets, qui attirent les rats. Les droits annoncés sont de 20 dollars pour la visite courte et 25 pour la visite longue, gratuits pour les membres du National Trust. À terre, le réapprovisionnement n'est pas garanti."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Pas de port d'entrée sur Little Water Cay. Les formalités se font à Providenciales, l'île voisine qui abrite l'aéroport international ainsi que la douane et l'immigration."
+   ],
+   [
+    "Bellefield Landing",
+    "Sur North Caicos, port principal des ferries depuis Providenciales et port industriel. Accueil avec sanitaires, petites boutiques, restaurant et parking gratuit. Loueurs de voitures et excursions s'y retrouvent."
+   ],
+   [
+    "Mouillage et approche",
+    "Les côtes nord de North Caicos sont peu abritées. Bellefield Landing et le chenal de Parrot Cay sont les secteurs de mouillage les plus cités. Le chenal dragué en 2007 se dégrade, sa profondeur n'est pas précisée. Aux petites cayes, mouillage sur sable seulement."
+   ]
+  ],
+  "histoire": [
+   [
+    "Époque contemporaine",
+    "Petite caye basse d'environ 116 acres, aussi appelée l'île aux iguanes."
+   ],
+   [
+    "Époque contemporaine",
+    "Réserve naturelle, elle fait partie de la Princess Alexandra Nature Reserve et est gérée par le National Trust des Turks et Caïcos."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://turksandcaicosnationaltrust.com/little-water-cay/",
+   "https://www.visittci.com/bellefield-landing"
+  ],
+  "remarque": "Little Water Cay n'est pas une escale publiée : seul un point d'intérêt figure au dossier. Le dossier ne donne ni profondeur ni tarif de bouée visiteur. Les droits d'entrée sont annoncés et peuvent avoir changé. Aucune mention de douane ou d'immigration à Bellefield Landing n'a été trouvée.",
+  "_tours": 8,
+  "_cout_usd": 0.05558798999999999
+ }
+}

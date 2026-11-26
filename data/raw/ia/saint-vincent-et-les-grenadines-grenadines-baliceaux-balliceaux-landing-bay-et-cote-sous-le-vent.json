@@ -1,6 +1,6 @@
 {
- "empreinte": "60eeab967b3cb97971bc537acf27a2ff3e1780c1",
- "date": "2026-11-24",
+ "empreinte": "d64831e4fa4810c17106a2fbd3466b23d2a21ba8",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,52 @@
    "houle_de": "E (Houle venant de)",
    "fond": "sable (Nature du fond)",
    "profondeur": "5 (Profondeur (m, ex. 3–8))",
-   "activites": "culture et patrimoine (Activités)"
+   "activites": "culture et patrimoine (Activités)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre (saison cyclonique)  ;  houle d'est pouvant rendre le mouillage rouleur (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Ancrage signalé autorisé  ;  site patrimonial garifuna : débarquement non acquis, vestiges à respecter (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Clifton, Union Island (port d'entrée officiel le plus proche) (Port d’entrée le plus proche)",
+   "calme": "Calme (Calme)",
+   "affluence": "Quelques bateaux (Affluence)",
+   "paysage": "Très beau (Paysage)",
+   "svc_supermarche": "Absent (Supermarché ou épicerie)",
+   "svc_boulangerie": "Absent (Boulangerie)",
+   "svc_marche": "Absent (Marché)",
+   "svc_glace": "Absent (Glace)",
+   "svc_restaurant": "Absent (Restaurant)",
+   "svc_bar": "Absent (Bar ou snack)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_eau_bidons": "Absent (Eau en bidons)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_poubelles": "Absent (Poubelles)",
+   "svc_tri": "Absent (Tri sélectif)",
+   "svc_huiles": "Absent (Huiles usagées)",
+   "svc_eaux_noires": "Absent (Pompage des eaux noires)",
+   "svc_pharmacie": "Absent (Pharmacie)",
+   "svc_medecin": "Absent (Médecin)",
+   "svc_urgences": "Absent (Urgences ou hôpital)",
+   "svc_mecanique": "Absent (Mécanique)",
+   "svc_voilerie": "Absent (Voilerie)",
+   "svc_electricite": "Absent (Électricité, électronique)",
+   "svc_greement": "Absent (Gréement)",
+   "svc_shipchandler": "Absent (Shipchandler)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "svc_douches": "Absent (Douches)",
+   "svc_laverie": "Absent (Laverie)",
+   "svc_gaz": "Absent (Recharge de gaz)",
+   "svc_location_voiture": "Absent (Location de voitures)",
+   "svc_taxi": "Absent (Taxi ou bus)",
+   "svc_ferry": "Absent (Ferry)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "svc_distributeur": "Absent (Distributeur)",
+   "relu": "oui"
   },
   "guide": [
    "Baliceaux / Balliceaux, Landing Bay et côte sous le vent",
@@ -51,15 +96,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
     "genre": "multi",
@@ -82,54 +118,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -220,30 +208,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
     "champ": "eau",
     "libelle": "Qualité de l’eau",
     "genre": "choix",
@@ -288,478 +252,62 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
-  ],
-  "services_manquants": {
-   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
-   "valeurs": {
-    "sur_place": "Sur place",
-    "proximite": "À proximité (1 à 3 km)",
-    "absent": "Absent"
-   },
-   "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
-    "svc_boulangerie": "Boulangerie",
-    "svc_marche": "Marché",
-    "svc_glace": "Glace",
-    "svc_restaurant": "Restaurant",
-    "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
-    "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
-    "svc_poubelles": "Poubelles",
-    "svc_tri": "Tri sélectif",
-    "svc_huiles": "Huiles usagées",
-    "svc_eaux_noires": "Pompage des eaux noires",
-    "svc_pharmacie": "Pharmacie",
-    "svc_medecin": "Médecin",
-    "svc_urgences": "Urgences ou hôpital",
-    "svc_mecanique": "Mécanique",
-    "svc_voilerie": "Voilerie",
-    "svc_electricite": "Électricité, électronique",
-    "svc_greement": "Gréement",
-    "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
-    "svc_douches": "Douches",
-    "svc_laverie": "Laverie",
-    "svc_gaz": "Recharge de gaz",
-    "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
-    "svc_distributeur": "Distributeur"
-   }
-  }
+  ]
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
+    "champ": "bouees",
+    "valeur": "Aucune bouée visiteur confirmée ; ancrage à l'ancre sur sable",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://www.navily.com/mouillage/baliceaux-south-ouest/45741",
-    "justification": "Fiche Navily du mouillage sud-ouest de Baliceaux : ancrage indiqué comme autorisé sur sable. Pas d'arrêté trouvé."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage signalé autorisé (Navily) ; site patrimonial garifuna : débarquement non acquis, vestiges à respecter",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/baliceaux-south-ouest/45741",
-    "justification": "Ancrage signalé autorisé par une fiche Navily ; le statut patrimonial de 2025 invite à la prudence à terre."
+    "url": "https://blog.noforeignland.com/?p=7503",
+    "justification": "Le blog décrit un mouillage à l'ancre sur sable près de la plage et ne cite aucune bouée visiteur."
    },
    {
     "champ": "capacite",
     "valeur": "petite",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.boatnews.com/story/47823/saint-vincent-in-the-caribbean-a-stopover-at-the-heart-of-afro-caribbean-culture",
-    "justification": "Article décrivant un mouillage abrité à faible trafic, sans bouée connue : capacité estimée à quelques bateaux."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible en Caraïbes ; les courants locaux sont peu documentés et négligeables au mouillage."
+    "source": "web",
+    "url": "https://blog.noforeignland.com/?p=7503",
+    "justification": "Le blog indique que la baie est parfois occupée par un seul bateau ; le dossier note quelques bateaux."
    },
    {
     "champ": "abri_de",
-    "valeur": "O;SO",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte sous le vent : alizés d'est, mais houle d'est donne du roulis ; abri probable seulement à l'ouest."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre (saison cyclonique) ; houle d'est pouvant rendre le mouillage rouleur",
+    "valeur": "E ; SE",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique standard des Antilles ; la houle d'est est déjà signalée dans le dossier comme cause de roulis."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun trou à cyclone connu à Baliceaux ; en alerte, il faut quitter le mouillage pour un abri des Grenadines."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans bureau de douane ou d'immigration connu ; formalités à effectuer dans un port d'entrée voisin."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Clifton, Union Island (port d'entrée officiel le plus proche)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Clifton à Union Island est le port d'entrée officiel voisin de Baliceaux dans les Grenadines du sud."
+    "source": "web",
+    "url": "https://blog.noforeignland.com/?p=7503",
+    "justification": "Le blog signale un bon abri contre les alizés d'est, surtout en mouillant près de la plage."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "court",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.navily.com/mouillage/baliceaux-south-ouest/45741",
-    "justification": "La fiche Navily indique un accès en annexe depuis le mouillage ; la distance exacte jusqu'à la plage n'est pas vérifiée."
+    "url": "https://blog.noforeignland.com/?p=7503",
+    "justification": "Mouillage décrit près de la plage ; la distance exacte en annexe n'est pas précisée dans la source."
    },
    {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "faible",
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun incident précis trouvé à Baliceaux ; vols d'annexe signalés ailleurs dans les Grenadines, vigilance d'usage."
+    "justification": "Le débarquement n'est pas acquis sur ce site patrimonial garifuna ; ne pas le supposer libre."
    },
    {
-    "champ": "calme",
-    "valeur": "calme",
+    "champ": "fonds_marins",
+    "valeur": "interessants",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.boatnews.com/story/47823/saint-vincent-in-the-caribbean-a-stopover-at-the-heart-of-afro-caribbean-culture",
-    "justification": "Article décrivant un mouillage à faible trafic dans un cadre naturel préservé, île inhabitée : ambiance calme."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.boatnews.com/story/47823/saint-vincent-in-the-caribbean-a-stopover-at-the-heart-of-afro-caribbean-culture",
-    "justification": "Article signalant un trafic réduit à Baliceaux : quelques bateaux à la fois, sans affluence signalée."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Fond de sable et absence de rejets connus sur une île inhabitée : eau claire, typique des Grenadines."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Sargasses et clapot possibles selon le vent et la saison, comme dans une grande partie des Grenadines."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/baliceaux-south-ouest/45741",
-    "justification": "La fiche Navily mentionne une plage accessible en annexe ; sa qualité n'est pas détaillée dans la source."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.boatnews.com/story/47823/saint-vincent-in-the-caribbean-a-stopover-at-the-heart-of-afro-caribbean-culture",
-    "justification": "Article décrivant un cadre naturel splendide et une île au charme sauvage chargée d'histoire."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans commerce ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans commerce ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_marche",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans commerce ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_glace",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans commerce ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_restaurant",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans commerce ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans commerce ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans quai ni infrastructure connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_eau_bidons",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans point d'eau connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans station de carburant connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans station d'essence connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_poubelles",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans collecte de déchets connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_tri",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans tri sélectif connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_huiles",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans collecte d'huiles usagées connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_eaux_noires",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans pompage des eaux noires connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_pharmacie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans pharmacie connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_medecin",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans médecin connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_urgences",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans hôpital ni urgences connus ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_mecanique",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans atelier connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_voilerie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans voilerie connue ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_electricite",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans électricien connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_greement",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans gréeur connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_shipchandler",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Île inhabitée sans shipchandler connu ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de chantier ni de travel-lift connu sur une île inhabitée ; aucun service visiteur confirmé."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de grue connue sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de cale de halage connue sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aire de carénage connue sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_douches",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de douches connues sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_laverie",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de laverie connue sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_gaz",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de recharge de gaz connue sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de location de voiture sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de taxi ni de bus sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de ferry desservant l'île inhabitée ; liaisons à chercher depuis Union Island ou Mustique."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas d'aéroport sur une île inhabitée ; les liaisons aériennes passent par Saint-Vincent ou Union Island."
-   },
-   {
-    "champ": "svc_distributeur",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de distributeur sur une île inhabitée ; aucun service visiteur confirmé dans le dossier."
+    "url": "https://blog.noforeignland.com/?p=7503",
+    "justification": "Le blog évoque un récif offrant un snorkeling correct, sans qualifier les fonds de remarquables."
    }
   ],
-  "remarque": "Recherches : 4 requêtes web (dont deux en français, deux en anglais) et 1 page lue avec succès (boatnews). La fiche Navily a renvoyé une erreur 403, et l'article bateaux.com une erreur 404 ; les mentions Navily ne reposent donc que sur l'extrait du moteur de recherche. Piège d'homonymie : « Britannia Bay » avec bouée obligatoire (220 XCD / 3 nuits) se trouve sur Mustique, pas à Baliceaux, et n'a pas été retenue. Champs laissés vides faute de source : bouees, tirant_max, longueur_max, prix_montant, prix_devise, prix_detail, debarque_mouille, vent_irregulier, approche, fonds_marins, statut sans précision, surete_note, calme_note, affluence_periode. Les services sont proposés « absent » par déduction (île inhabitée), avec confiance moyenne et sans source web : à vérifier si une infrastructure existe près de Landing Bay.",
-  "_tours": 9,
-  "_cout_usd": 0.058567570000000006
+  "remarque": "Recherches : 3 recherches web et 1 page lue (blog noforeignland) ; la fiche Navily Baliceaux Sud-Ouest n'a pas pu être lue (HTTP 403), seules les synthèses de recherche étaient disponibles, donc aucune valeur n'en est tirée. Champs laissés vides faute de source fiable : tirant_max, longueur_max, prix_montant, prix_devise, prix_detail, surete, surete_note, calme_note, affluence_periode, approche, eau, nuisances, plage, vent_irregulier. Les données sur les bouées trouvées (220 XCD pour 3 nuits) concernent Britannia Bay à Mustique, pas Baliceaux, et ont été écartées. Source « connaissance » pour debarque_mouille, déduite du dossier (débarquement non acquis) et non d'une page web.",
+  "_tours": 7,
+  "_cout_usd": 0.04183172
  }
 }

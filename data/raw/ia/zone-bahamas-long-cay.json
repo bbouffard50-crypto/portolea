@@ -1,0 +1,65 @@
+{
+ "empreinte": "1e1745786fc1f7af3001b83cde0cf137fb1ee8ac",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Long Cay",
+  "niveau": "île",
+  "pays": "Bahamas",
+  "dans": "Crooked-Acklins",
+  "escales": [
+   "Long Cay (point d’intérêt)",
+   "Albert Town (point d’intérêt)"
+  ],
+  "guide": [
+   "Crooked Island, Acklins, Long Cay et Samana Cay — Escale, fond et limites : Secteurs de Pittstown/Landrail Point, French Wells ou Albert Town à reconnaître ; courants, récifs et faibles profondeurs sur les bancs. Samana Cay : pas de nuit, bouée ou services confirmés.",
+   "Crooked Island, Acklins, Long Cay et Samana Cay — Services et accès à terre : Villages à ravitaillement variable, pas de station à flot ou de chantier sur lesquels compter ; taxi sur arrangement local."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Long Cay",
+  "description": [
+   "Long Cay est une île des Bahamas d'environ 8 miles carrés (près de 21 km²). Elle prolonge à l'ouest le bras ouest de Crooked Island, dont la sépare un chenal d'environ 1,6 km, et fait partie de l'ensemble Crooked-Acklins. Anciennement appelée Fortune Island, elle compte peu d'habitants : 29 au recensement de 2010. Un grand étang salé occupe le centre de l'île, et sa pointe sud se nomme Windsor Point. On y vient pour son isolement et sa faible fréquentation.",
+   "Pour un voilier, l'île n'offre ni marina, ni station à flot, ni chantier. Les secteurs à reconnaître à vue sont Pittstown/Landrail Point, French Wells et Albert Town. Les profondeurs annoncées pour les mouillages voisins vont d'environ 3 à 9 m (10 à 30 pieds), sans garantie. Courants, récifs et bancs peu profonds imposent une approche prudente et une carte à grande échelle. Albert Town, ancien centre de l'île, est aujourd'hui presque désert : le ravitaillement reste très incertain."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Aucun port d'entrée confirmé à Long Cay ni à Albert Town dans les sources consultées. Avant d'arriver, vérifiez la liste officielle des ports d'entrée des douanes bahaméennes. Les bateaux doivent normalement faire les formalités dans un port désigné."
+   ],
+   [
+    "Mouillages",
+    "Secteurs de Pittstown/Landrail Point et French Wells, sur Crooked Island voisine, avec des profondeurs annoncées de 3 à 9 m environ. Mouillage à reconnaître à vue : fonds variables, courants et récifs. Aucune marina sur l'île."
+   ],
+   [
+    "Services à terre",
+    "Ravitaillement variable, sans station à flot ni chantier. Taxi uniquement sur arrangement local. Prévoyez vos besoins avant d'arriver."
+   ]
+  ],
+  "histoire": [
+   [
+    "1492",
+    "Colomb aborde l'île le 19 octobre, selon la tradition ; le nom Isabela reste discuté."
+   ],
+   [
+    "Après 1492",
+    "Albert Town devient un port d'expédition pour l'éponge et le sel."
+   ],
+   [
+    "1803",
+    "Naissance sur l'île du grand-père de W. E. B. Du Bois."
+   ],
+   [
+    "1999",
+    "L'île est rattachée au district de Crooked Island et Long Cay, troisième annexe des Bahamas."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_Cay"
+  ],
+  "remarque": "Le guide nautique de référence (Waterway Guide, fiche Long Cay) n'a pas pu être lu (erreur 403) ; les profondeurs de Pittstown, Landrail Point et French Wells viennent d'extraits de recherche non vérifiés sur la page elle-même. Le statut de port d'entrée d'Albert Town et de Long Cay n'est pas confirmé. Une source évoque un ferry quotidien depuis Acklins : non retenu faute de confirmation. Aucun évènement annuel sûr trouvé.",
+  "_tours": 8,
+  "_cout_usd": 0.05439788
+ }
+}

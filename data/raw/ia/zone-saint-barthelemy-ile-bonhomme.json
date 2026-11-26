@@ -1,0 +1,57 @@
+{
+ "empreinte": "25a851b2f108f2ed86ebd26d4ef954aaf160f4c6",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Île Bonhomme",
+  "niveau": "île",
+  "pays": "Saint-Barthélemy",
+  "dans": "Saint-Barthélemy",
+  "escales": [
+   "Île Bonhomme (point d’intérêt)"
+  ],
+  "guide": [
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Amarrage, fond et prix : À Fourchue, bouées/possibilités selon zonage et gabarit ; ancre non présumée. Les autres rochers de réserve n’offrent pas un poste par simple analogie.",
+   "Fourchue, Frégate, Toc Vers, Bonhomme et Gros Îlets — Services et déplacements : Autonomie complète, randonnée à Fourchue si accès autorisé et débarquement sûr."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Île Bonhomme",
+  "description": [
+   "Île Bonhomme, aussi appelée Île Chevreau, est un îlot inhabité situé au nord de Saint-Barthélemy, dans les Antilles françaises. Il se trouve à environ un kilomètre à l'ouest de l'île Frégate et culmine à 105 mètres. Plusieurs reptiles y vivent, dont l'iguane des Petites Antilles. On le regarde surtout comme un point d'intérêt depuis le large, dans le paysage des îlets du nord.",
+   "Pour un voilier, Île Bonhomme n'est pas une escale publiée : aucun mouillage ni poste n'y est indiqué, et l'approche comme les abris autour de l'îlet ne sont pas documentés dans les sources consultées. Les îlets voisins relèvent de la réserve naturelle. Frégate et Toc Vers sont en zone de protection simple, où le mouillage est permis aux emplacements désignés, et la baie de Fourchue dispose de mouillages écologiques, annoncés pour 25 mètres au plus et 96 heures au plus. Dans la zone de protection renforcée, le mouillage est interdit. Vérifier le zonage avant toute approche."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Il n'y a pas de port d'entrée à Île Bonhomme. L'entrée dans le pays se fait à Gustavia, sur la grande île, où se font les formalités avant de remonter vers le nord."
+   ],
+   [
+    "Mouillage",
+    "Aucun mouillage ni poste n'est publié pour l'îlet. Autour, la baie de Fourchue offre des mouillages écologiques, annoncés pour 25 m au plus et 96 heures au plus. Mouiller ailleurs dans la réserve suit le zonage."
+   ],
+   [
+    "Approche",
+    "L'approche et les abris ne sont pas documentés dans les sources lues. L'îlet culmine à 105 m. Prévoir la météo et une carte à jour avant de s'en approcher."
+   ]
+  ],
+  "histoire": [
+   [
+    "10 octobre 1996",
+    "Décret de création de la réserve naturelle de Saint-Barthélemy."
+   ],
+   [
+    "22 février 2007",
+    "Saint-Barthélemy quitte le département de la Guadeloupe et devient une collectivité d'outre-mer."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
+   "https://en.wikipedia.org/wiki/Île_Chevreau"
+  ],
+  "remarque": "Le dossier range Bonhomme parmi les rochers de réserve, mais la page de la réserve ne le cite pas, et l'article encyclopédique sur Île Chevreau (aussi nommée Bonhomme) indique qu'il est hors réserve. Statut à confirmer avant publication. Les mouillages écologiques de Fourchue sont annoncés par la réserve (20 t et 25 m au plus selon sa page, 25 m selon une autre source) : à vérifier.",
+  "_tours": 6,
+  "_cout_usd": 0.03233575
+ }
+}

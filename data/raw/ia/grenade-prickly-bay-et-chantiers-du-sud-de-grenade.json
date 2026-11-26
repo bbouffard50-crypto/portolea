@@ -1,6 +1,6 @@
 {
- "empreinte": "a3a4468ad3326b7ee513b1b1304931eda1901378",
- "date": "2026-11-24",
+ "empreinte": "9466ea9b1a8ae6b2a99d8c4660a3ebe149a6479c",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,31 +21,39 @@
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_laverie": "Sur place (Laverie)",
    "svc_shipchandler": "Sur place (Shipchandler)",
-   "activites": "culture et patrimoine ; randonnée (Activités)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
    "svc_cale": "Sur place (Cale de halage)",
-   "svc_supermarche": "Sur place (Supermarché ou épicerie)"
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "bouees": "Env. 50 bouées, longueur max 20 m  ;  VHF 68  ;  Sugar Mill : opérateur local, réservation à confirmer (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "profondeur": "5–15 (Profondeur (m, ex. 3–8))",
+   "longueur_max": "20 (Longueur maximale (m))",
+   "houle_de": "S (Houle venant de)",
+   "saison": "Juin à novembre : si tempête annoncée, la baie devient intenable (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Ancre et bouées  ;  pas d'ancrage à moins de 200 m de la côte (zone de baignade balisée) (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Prickly Bay Marina même (douane et immigration, paiement en EC$) (Port d’entrée le plus proche)",
+   "surete_note": "Vols d'annexe et de hors-bord (2024) : câble antivol, moteur retiré, annexe hissée la nuit (Sûreté : précision)",
+   "calme_note": "Ouverte au sud : houle et roulis fréquents selon les jours (Calme : précision)",
+   "roulis": "Souvent rouleur (Houle et roulis)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "affluence": "Fréquenté (Affluence)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_carenage": "Sur place (Aire de carénage)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_distributeur": "Sur place (Distributeur)",
+   "relu": "oui"
   },
   "guide": [
    "Prickly Bay et chantiers du sud de Grenade",
    "Utilité pour la croisière des Grenadines : Baies abritées, principal pôle technique et d’hivernage. VHF 16 et 68 ; Prickly Bay Marina +1 473 439 5265, Clarkes Court +1 473 439 3939 ; généralement lun–sam 8 h–17 h. Environ 50 places à Prickly Bay, 70 à Clarkes Court, mouillage sur ancre ou bouées dans chaque baie. Eau et électricité 110V/220V aux pontons ; carburant à Prickly Bay Marina et Grenada Marine ; douches et WC à Prickly Bay, Spice Island Marine et Clarkes Court ; pompage des eaux noires dans les principales marinas. Douane et immigration à Prickly Bay Marina, tous les jours en journée. Portiques de grande capacité, Budget Marine, Island Water World, voileries, gréeurs, électroniciens ; restaurants, bars, laveries, navettes vers Grand Anse. Alternative technique : demander devis, largeur, poids, tirant d’eau et créneau, plutôt que choisir seulement sur le tonnage nominal. Accastillage, travaux et stockage à terre à organiser auprès du chantier."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "fond",
     "libelle": "Nature du fond",
@@ -65,20 +73,8 @@
     }
    },
    {
-    "champ": "profondeur",
-    "libelle": "Profondeur (m, ex. 3–8)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "longueur_max",
-    "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
    },
@@ -107,21 +103,6 @@
     }
    },
    {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "vent_irregulier",
     "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
     "genre": "choix",
@@ -129,54 +110,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -226,69 +159,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
    },
    {
     "champ": "eau",
@@ -360,10 +234,7 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -373,265 +244,58 @@
     "svc_mecanique": "Mécanique",
     "svc_travel_lift": "Travel-lift",
     "svc_grue": "Grue",
-    "svc_carenage": "Aire de carénage",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
     "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport",
-    "svc_distributeur": "Distributeur"
+    "svc_aeroport": "Aéroport"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Env. 50 bouées, longueur max 20 m (Navily) ; VHF 68 ; Sugar Mill : opérateur local, réservation à confirmer",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/prickly-bay/12900",
-    "justification": "Fiche Navily : une cinquantaine de bouées, 20 m max, canal VHF 68 ; l'opérateur des bouées Sugar Mill est local (Noonsite)."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/prickly-bay/12900",
-    "justification": "Une cinquantaine de bouées plus le mouillage libre sur une baie large : plan d'eau de grande capacité."
-   },
-   {
     "champ": "fond",
-    "valeur": "sable ; sable_vaseux",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.sail-the-net.com/marinas/caribbean/grenada/st-georges/Prickly-Bay-anchorage.html",
-    "justification": "Guides nautiques : fond mêlant sable et vase, tenue jugée correcte mais inégale selon les zones (extrait de recherche, non relu)."
-   },
-   {
-    "champ": "profondeur",
-    "valeur": "5 à 15",
+    "valeur": "sable ; sable_vaseux ; herbier",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://issuu.com/landmarine/docs/grenada/40",
-    "justification": "Le manuel des ports de Grenade admet le mouillage de 5 à 15 m dans la baie ; un guide donne 7 à 15 m."
-   },
-   {
-    "champ": "longueur_max",
-    "valeur": "20",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/prickly-bay/12900",
-    "justification": "La fiche Navily indique une longueur maximale de 20 m pour les bouées de la baie."
+    "url": "https://www.allatsea.net/visiting-glorious-grenada-by-boat/",
+    "justification": "Tenue généralement bonne ; zones d'herbiers et de gravats signalées ; sable et vase cités par les guides de mouillage."
    },
    {
     "champ": "maree",
     "valeur": "non",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Marnage faible aux Antilles et aucun courant de marée signalé dans les sources consultées pour cette baie."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "N ; NE ; E",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Les terres de la presqu'île et de la pointe couvrent les alizés du nord-est et de l'est ; la baie est ouverte au sud."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "S",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Noonsite : la baie est entièrement ouverte au sud, d'où une houle présente la plupart du temps."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : si tempête annoncée, la baie devient intenable",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Noonsite signale que les bouées ne sont pas conçues pour tenir en tempête et que la baie peut devenir intenable."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Les guides déconseillent la baie en cas de tempête et orientent vers Scotland Bay ou Port Louis, plus protégés."
-   },
-   {
-    "champ": "statut",
-    "valeur": "autorise",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/mouillage/prickly-bay/12900",
-    "justification": "Mouillage sur ancre et sur bouées signalé comme permis dans la baie de Prickly Bay."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancre et bouées ; pas d'ancrage à moins de 200 m de la côte (zone de baignade balisée)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.moorings.com/destinations/caribbean/grenada-yacht-charters/itinerary",
-    "justification": "Un itinéraire Moorings indique l'interdiction de mouiller à moins de 200 m du rivage, avec une zone de baignade balisée."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Noonsite décrit une douane et une immigration bien organisées pour l'entrée comme pour la sortie, sur place."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Prickly Bay Marina même (douane et immigration, paiement en EC$)",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://issuu.com/landmarine/docs/grenada/40",
-    "justification": "Le manuel des ports classe Prickly Bay comme port d'entrée pour les yachts ; les frais se paient en EC$ (commentaire 2015)."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "moyen",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Trajet entre le mouillage central et les pontons ou chantiers de la baie, qui est grande et exposée au clapot."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Bouées Sugar Mill : 10 à 15 $ la nuit selon la durée (commentaire 2015, devise à confirmer)",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Un commentaire Noonsite de 2015 donne ce tarif ; le prix a pu changer et la devise n'est pas précisée."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/view/security",
-    "justification": "Noonsite et le réseau CSSN signalent des vols d'annexe et de hors-bord à Prickly Bay, dont un cas en 2024."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Vols d'annexe et de hors-bord (2024) : câble antivol, moteur retiré, annexe hissée la nuit",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/view/security",
-    "justification": "Les rapports répétés de vols recommandent de cadenasser l'annexe, de retirer le moteur et de la hisser à bord."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Ouverte au sud : houle et roulis fréquents selon les jours",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Noonsite précise que la baie, ouverte au sud, connaît un roulis continu dû à la houle."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Très fréquentée de juin à novembre (saison cyclonique)",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Des plaisanciers se rassemblent ici chaque année pour la saison cyclonique ; l'affluence est forte l'été (extrait de recherche)."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "souvent",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Noonsite signale que la houle entraîne un roulis continu, la baie étant ouverte au sud."
-   },
-   {
-    "champ": "approche",
-    "valeur": "delicate",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Rochers des Porpoises souvent à fleur d'eau, récif le long de la rive est et balises de nuit à surveiller : de jour seulement."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Noonsite décrit une baie très remplie de bouées et de bateaux au mouillage ; pôle technique et d'hivernage."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Odeurs et sargasses possibles selon le vent et la saison sur la côte sud de Grenade, sans source précise pour cette baie."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "agreable",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Baie entourée de collines, cadre agréable mais marqué par les chantiers et la zone commerciale proche."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Le guide du dossier indique eau et électricité aux pontons de Prickly Bay et de Clarkes Court."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "connaissance",
-    "justification": "Le guide du dossier indique du carburant à Prickly Bay Marina et à Grenada Marine."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "sur_place",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Le guide signale du carburant à Prickly Bay Marina ; la nature (essence ou gazole) n'est pas précisée."
-   },
-   {
-    "champ": "svc_distributeur",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/grenada/prickly-bay/",
-    "justification": "Un distributeur de billets se trouve dans l'angle nord-ouest de la baie, près du chantier Spice Island (2015)."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide signale des navettes depuis la baie vers Grand Anse."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le guide évoque travaux et stockage à terre organisés auprès du chantier, ce qui suppose une aire de carénage."
+    "url": "",
+    "justification": "Marée très faible aux Antilles ; courant négligeable au mouillage, aucune source lue ne signale de courant fort."
    },
    {
     "champ": "svc_travel_lift",
     "valeur": "sur_place",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Les chantiers de la baie manutentionnent les bateaux à terre ; le type d'engin de levage n'est pas confirmé par les sources."
+    "url": "",
+    "justification": "Portiques de grande capacité cités dans le guide du dossier ; travaux et stockage à terre organisés par les chantiers."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "L'aéroport Maurice-Bishop est à Pearls, côte nord-est de Grenade, bien au-delà de 3 km."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Liaisons vers Carriacou et Petite Martinique au départ de St George's, à plus de 3 km de la baie."
    }
   ],
-  "remarque": "Recherches : 4 recherches web et 1 page lue (Noonsite, Prickly Bay). La fiche Navily a renvoyé une erreur 403 : les données de bouées viennent de l'extrait de recherche, pas de la page complète. Plusieurs sources datent de 2015 à 2024 ; les tarifs et la sûreté doivent être revérifiés. Les champs fond et affluence_periode s'appuient sur des extraits de recherche non relus en entier. Champs laissés vides faute d'information fiable : tirant_max, prix_montant, prix_devise, debarque_mouille, vent_irregulier, eau, plage, fonds_marins, et la plupart des services (boulangerie, pharmacie, médecin, urgences, aéroport, ferry, etc.). Le cadre de 200 m est tiré d'un extrait Moorings, à confirmer. Les valeurs « connaissance » s'appuient sur le guide du dossier ou sur un jugement général ; elles sont marquées faibles ou moyennes selon leur solidité.",
-  "_tours": 8,
-  "_cout_usd": 0.0641864
+  "remarque": "Cinq champs proposés sur 35 manquants ; les autres restent vides faute de source fiable. Sources lues : allatsea.net (seule page utile). Les pages noonsite.com, cruiserswiki.org et navily.com ont renvoyé 403 ou étaient inaccessibles, et sail-the-net.com pointait vers un site sans rapport ; le handbook issuu ne contenait pas le texte. Le fond « sable et vase » vient des extraits de recherche (handbook de l'autorité portuaire), non relus. Prix : un extrait de recherche évoque des bouées à 20 USD la nuit (Moorsafe, 2023), non vérifié sur une page lue, donc non proposé. Profondeurs contradictoires selon les sources (5–15 m contre 7–15 m) ; le connu 5–15 n'est pas modifié. Abri par secteur et vent irrégulier non renseignés : aucune source lue ne le décrit. Les champs de bouées et de sûreté ne figurent pas dans la liste des manquants.",
+  "_tours": 11,
+  "_cout_usd": 0.045205369999999995
  }
 }

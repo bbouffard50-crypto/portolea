@@ -1,6 +1,6 @@
 {
- "empreinte": "9675a9ccb3cd71f73ade07aac43a00cbc905f66c",
- "date": "2026-11-24",
+ "empreinte": "78bd5867760263dd22fe67ca84ae60180cb2f0b8",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -17,7 +17,22 @@
    "plage": "Petite plage (Plage)",
    "activites": "nature (Activités)",
    "vent_irregulier": "Oui (Vent irrégulier (rafales, catabatiques, évitage))",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "capacite": "Une dizaine de bateaux (Capacité)",
+   "profondeur": "3–6 (Profondeur (m, ex. 3–8))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "E ; SE (Secteurs abrités du vent)",
+   "saison": "Juin à novembre (cyclones) : conditions imprévisibles  ;  vents d'ouest ou de nord et houles fortes à éviter. (Saison défavorable)",
+   "statut": "Autorisé (Statut réglementaire)",
+   "statut_detail": "Ancrage signalé autorisé  ;  herbiers à tortues à ne pas déranger  ;  pas de bouées signalées. (Détail du statut (texte court))",
+   "calme_note": "Nuit très calme : seulement le ressac et le chant des rainettes. (Calme : précision)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "calme": "Silencieux (Calme)",
+   "affluence": "Quelques bateaux (Affluence)",
+   "eau": "Cristalline (Qualité de l’eau)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "paysage": "Très beau (Paysage)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Noire",
@@ -28,22 +43,6 @@
    {
     "champ": "bouees",
     "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
-    "champ": "profondeur",
-    "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -60,36 +59,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -98,23 +67,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "clearance",
@@ -185,28 +137,10 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "calme_note",
-    "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "affluence_periode",
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
    },
    {
     "champ": "surete",
@@ -220,42 +154,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -263,30 +161,6 @@
      "aucune": "Aucune",
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
     }
    }
   ],
@@ -337,44 +211,12 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "profondeur",
-    "valeur": "3–6",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Le mouillage conseillé est au centre de la baie, entre 3 et 6 m d'eau ; les bords rocheux et peu profonds sont à éviter."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "moyenne",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "L'article indique que six à huit bateaux tiennent à l'aise, soit plus que le groupe « 1 à 3 bateaux »."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E; SE",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "La vallée escarpée protège des alizés dominants d'est ; l'anse reste exposée aux vents d'ouest et du nord."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le marnage est très faible aux Antilles ; les courants signalés dépendent surtout du vent et de la houle."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre (cyclones) : conditions imprévisibles ; vents d'ouest ou de nord et houles fortes à éviter.",
+    "champ": "bouees",
+    "valeur": "Aucune bouée signalée ; mouillage à l’ancre, plutôt au large",
     "confiance": "moyenne",
     "source": "web",
     "url": "https://ports.marinelink.com/ports/port/anse-noire",
-    "justification": "La page signale une houle et des courants forts quand le vent se renforce, et des conditions imprévisibles pendant la saison cyclonique."
+    "justification": "Pas de bouées mentionnées ; les gros bateaux ancrent au large en eau profonde, le petit ponton sert aux annexes."
    },
    {
     "champ": "abri_cyclonique",
@@ -382,91 +224,131 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Aucun trou à cyclone n'est signalé dans les sources ; l'anse est exposée au nord et à l'ouest, donc à quitter en alerte."
+    "justification": "Petite anse ouverte à la houle de nord ; le guide conseille d’éviter la saison à risque, donc à quitter en alerte."
    },
    {
-    "champ": "statut",
-    "valeur": "autorise",
+    "champ": "clearance",
+    "valeur": "non",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://www.navily.com/en/mouillage/anse-noire/13094",
-    "justification": "Navily indique que l'ancrage est autorisé sur sable et herbier ; aucune interdiction ni bouée n'apparaît dans les sources."
+    "url": "https://ports.marinelink.com/ports/port/anse-noire",
+    "justification": "Le site n’est pas un port de commerce officiel ; les services y sont limités."
    },
    {
-    "champ": "statut_detail",
-    "valeur": "Ancrage signalé autorisé ; herbiers à tortues à ne pas déranger ; pas de bouées signalées.",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/en/mouillage/anse-noire/13094",
-    "justification": "L'ancrage est signalé comme permis sur sable et herbier ; les tortues qui fréquentent les herbiers sont à respecter."
+    "champ": "clearance_detail",
+    "valeur": "Le Marin (marina, formalités douanières) ou Fort-de-France",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Ports d’entrée usuels de la côte sud de la Martinique ; à vérifier auprès des douanes avant la traversée."
    },
    {
-    "champ": "calme",
-    "valeur": "silencieux",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Seuls le ressac et les rainettes s'entendent ; l'article décrit une nuit très calme."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Nuit très calme : seulement le ressac et le chant des rainettes.",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "L'article décrit les seuls bruits audibles dans l'anse, le soir comme la nuit."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Moins fréquentée que la baie voisine d'Anse Dufour ; la plupart des visiteurs ne restent que la journée."
-   },
-   {
-    "champ": "eau",
-    "valeur": "cristalline",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "L'article décrit une eau très claire, avec coraux et poissons tropicaux autour des rochers."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Coraux et poissons autour des rochers, herbiers à tortues : intérêt réel pour la plongée et le snorkeling."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Site décrit comme pittoresque et isolé, entouré de collines vertes et de palmiers."
-   },
-   {
-    "champ": "approche",
-    "valeur": "delicate",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Entrée étroite, récifs et fonds peu profonds de chaque côté ; arrivée de jour conseillée."
-   },
-   {
-    "champ": "svc_bar",
-    "valeur": "sur_place",
+    "champ": "trajet_annexe",
+    "valeur": "Court (moins de 200 m)",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.yachtingmonthly.com/cruising/cruising-guides/anse-noire-martinique-68586",
-    "justification": "Un petit café propose un menu limité en saison, mais l'article déconseille d'y compter."
+    "url": "https://ports.marinelink.com/ports/port/anse-noire",
+    "justification": "Petit ponton en béton pour annexes ; les gros bateaux restent au large, donc distance non chiffrée."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "Oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable dans une petite anse ; débarquement habituel sur le sable depuis l’annexe."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun tarif de mouillage signalé dans les pages consultées ; zone naturelle sans gestionnaire de bouées."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Martinique : monnaie en euro."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Aucun tarif de mouillage signalé ; site naturel public",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de prix trouvé ; à confirmer sur place."
+   },
+   {
+    "champ": "surete_note",
+    "valeur": "Site sauvage, sans poste de secours ni sanitaires ; surveillance limitée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-sous-le-vent/anse-noire",
+    "justification": "Le guide Routard indique l’absence de sanitaires et de poste de secours sur la plage."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et vacances scolaires",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-sous-le-vent/anse-noire",
+    "justification": "Site plus calme en semaine ; plus fréquenté les week-ends et pendant les vacances scolaires."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident trouvé dans les recherches ; vigilance habituelle pour les annexes laissées sans surveillance."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "Ponctuelles, selon le vent ou la saison",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sud-ouest exposée aux sargasses selon les saisons ; pas de nuisance récurrente signalée."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "Absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.routard.com/fr/guide/ameriques/martinique/cote-sous-le-vent/anse-noire",
+    "justification": "Le Routard précise qu’il n’y a ni sanitaires ni poste de secours sur la plage."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/anse-noire",
+    "justification": "Pas un port de commerce ; aucun carburant signalé sur le site."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/anse-noire",
+    "justification": "Pas un port de commerce ; aucun carburant signalé sur le site."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "Absent",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/anse-noire",
+    "justification": "Le quai est un petit ponton pour annexes ; aucun point d’eau signalé."
    }
   ],
-  "remarque": "Champs laissés vides faute de source fiable : bouees (aucune bouée signalée dans les sources, le guide parle d'ancre), profondeur déjà couverte, tirant_max, longueur_max, prix_*, surete, surete_note, nuisances, affluence_periode, debarque_mouille, trajet_annexe, clearance*, abri_cyclonique reste une déduction faible, et les services d'épicerie, pharmacie, carburant, etc. (aucune mention, distances inconnues). Navily (fiche française) a renvoyé une erreur 403 à la lecture ; seule sa fiche anglaise a été consultée via le moteur de recherche. Le mot « restaurant » de « connu » est conservé : le café mentionné par l'article n'a pas été retenu comme restaurant. Le pont de l'article MarineLink (petit quai en béton) et le ponton signalé par Yachting Monthly (endommagé en 2017) n'ont pas été utilisés pour les champs de débarquement, faute de distance fiable.",
-  "_tours": 7,
-  "_cout_usd": 0.0350813
+  "remarque": "Pages consultées : Marinelink (ports.marinelink.com) et Routard lues ; Navily renvoyé en 403, non lu. Recherches : 3 (français, anglais, arrêtés/herbiers) + 2 lectures ciblées. Le Routard mentionne une structure de restauration sur place (déjà connue, non reprise). L’arrêté d’interdiction de l’ancrage et des bouées (rci.fm, déc. 2025) vise les anses du Bourg et de Grande Anse, pas Anse Noire ; aucun arrêté spécifique à Anse Noire trouvé. Champs laissés vides faute de source : tirant_max, longueur_max. Les champs de services courses, carburant en ville, location et mécanique n’ont pas de source fiable (le guide indique qu’aucun plein ni courses ne sont confirmés) ; ils restent absents du JSON. Les champs marqués « connaissance » ou « faible » sont à vérifier sur place ou auprès de la capitainerie des Anses-d’Arlet.",
+  "_tours": 9,
+  "_cout_usd": 0.04635378000000001
  }
 }

@@ -1,0 +1,68 @@
+{
+ "empreinte": "d568a71e5c66dc978f2c89cc27dcc3524150bd29",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Redonda",
+  "niveau": "île",
+  "pays": "Antigua-et-Barbuda",
+  "dans": "Antigua-et-Barbuda",
+  "escales": [
+   "Redonda (point d’intérêt)"
+  ],
+  "guide": [
+   "Redonda et rochers isolés — Amarrage, fond et prix : Falaises et réserve, aucun poste de nuit, débarquement ou service de plaisance confirmé. À traiter comme repère au large, pas comme repli.",
+   "Redonda et rochers isolés — Approvisionnement, chantier, déplacements et visite : Aucune prestation."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Redonda",
+  "description": [
+   "Redonda est un îlot volcanique inhabité des Petites Antilles, rattaché à Antigua-et-Barbuda. Il se trouve à environ 56 km au sud-ouest d'Antigua, à 22 km au nord-ouest de Montserrat et à 32 km au sud-est de Nevis. Long d'environ 1,4 km pour 0,5 km de large, il culmine à 296 m. Sa côte ouest est faite de falaises abruptes, et le sommet forme une pelouse en pente vers l'est. Il n'offre ni eau douce hors pluie ni abri sûr pour accoster, ce qui explique qu'on y vienne rarement. Il compte surtout pour ses colonies d'oiseaux de mer, ses reptiles endémiques et sa restauration écologique après l'élimination des chèvres et des rats.",
+   "Pour un voilier, Redonda n'est pas une escale. Aucun mouillage, aucun poste de nuit et aucun débarquement n'est confirmé. Les falaises de la côte ouest rendent les accostages très rares, et ils ne se font que par mer calme. Il faut donc traiter l'île comme un repère au large, et non comme un abri. À terre, il n'y a ni ravitaillement, ni chantier, ni service de plaisance, et aucune visite n'est organisée. Les formalités d'entrée se font à Antigua, à environ 56 km au nord-est."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Redonda ne compte pas de port d'entrée. Les formalités se font à Antigua, l'île la plus proche, à environ 56 km au nord-est. Vérifier auprès des autorités les règles de visite de la réserve avant tout projet."
+   ],
+   [
+    "Mouillages et ports",
+    "Aucun mouillage ni port n'est retenu ici. La côte ouest est faite de falaises, et les rares débarquements exigent une mer calme. Ne pas compter sur l'île comme abri, même pour une nuit."
+   ],
+   [
+    "Services et approche",
+    "Aucun ravitaillement, chantier ni service de plaisance n'est signalé. Les fonds et les abords ne sont pas documentés ici : préparer la route avec des cartes à jour."
+   ]
+  ],
+  "histoire": [
+   [
+    "1493",
+    "Christophe Colomb aperçoit l'île lors de son second voyage et la nomme Santa María la Redonda, sans y débarquer."
+   ],
+   [
+    "1860",
+    "La découverte de gisements de guano marin lance une exploitation minière qui dure jusqu'en 1914."
+   ],
+   [
+    "1901",
+    "L'île compte alors 120 habitants."
+   ],
+   [
+    "1929",
+    "Un ouragan détruit presque toutes les installations, et l'île reste inhabitée depuis."
+   ],
+   [
+    "1967",
+    "Redonda devient une dépendance d'Antigua-et-Barbuda."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Redonda"
+  ],
+  "remarque": "La page de la réserve publiée par Fauna & Flora n'a pas pu être lue : la création de la réserve en septembre 2023 ne repose que sur la page lue. Aucune règle de débarquement, de permis ou de mouillage n'a été confirmée. Les dates des opérations contre les chèvres et les rats varient selon les sources (2016 ou 2017). Le nom de la paroisse de rattachement (Saint John) est mentionné dans une source sans autre vérification.",
+  "_tours": 6,
+  "_cout_usd": 0.0410784
+ }
+}

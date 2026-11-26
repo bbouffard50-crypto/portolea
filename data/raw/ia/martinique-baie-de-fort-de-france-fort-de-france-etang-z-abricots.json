@@ -1,0 +1,863 @@
+{
+ "empreinte": "9397fe85d8d82b4e295b6e4559821b010b0ae58f",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Fort-de-France, Étang Z’Abricots",
+  "zone": "Martinique · Baie de Fort-de-France",
+  "position_wgs84": "14.5966, -61.0417",
+  "connu": {
+   "svc_aeroport": "Sur place (Aéroport)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
+   "svc_mecanique": "Sur place (Mécanique)",
+   "svc_voilerie": "Sur place (Voilerie)",
+   "svc_electricite": "Sur place (Électricité, électronique)",
+   "svc_shipchandler": "Sur place (Shipchandler)",
+   "svc_laverie": "Sur place (Laverie)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_boulangerie": "Sur place (Boulangerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_bar": "Sur place (Bar ou snack)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "places": "330 (Places au total (nombre))",
+   "tirant_poste": "3.50 (Tirant d’eau aux postes (m))",
+   "vhf": "09 (Canal VHF)",
+   "nature": "Marina (Type d’installation)",
+   "clearance": "Oui (Clearance sur place)"
+  },
+  "guide": [
+   "Fort-de-France, Étang Z’Abricots",
+   "Amarrage, accès et coût : Cœur de la baie de Fort-de-France, près de l’aéroport Aimé Césaire. 330 places sur pontons flottants, tirant d’eau jusqu’à 3,50 m ; jusqu’à 25 m annoncé. Appeler la capitainerie sur VHF 09 avant de franchir le chenal d’entrée balisé, +596 596 56 01 01. Bureau : lun–ven 8 h–12 h 30 et 13 h 30–17 h ; sam 8 h–12 h ; fermé dim.. Réservation en ligne ou par téléphone recommandée en haute saison. Clearance : pas de borne de douane sur place, à la gare maritime de Fort-de-France ou au Marin. Pas de barème d’escale actuel vérifié : demander un devis.",
+   "Eau, carburant, mise à sec et accastillage : Eau et électricité sur tous les pontons, facturation à la consommation ou au forfait. Douches et WC sécurisés, badge ou code remis à l’enregistrement. Pompage eaux noires et grises sur demande auprès des agents portuaires. Pas de pompe à carburant à quai : jerricans à la station routière proche, ou par bateau aux Tourelles / au Marin. Chantier naval adjacent avec portique, accastillage, mécanique marine, électronique et voilerie sur place. Laverie et Wi-Fi.",
+   "Courses, voiture et sorties : Restaurants, bars, boulangerie et supérette sur le front de mer de la marina ; Carrefour Dillon et La Galleria à 5–10 min en taxi. Pour le marché couvert, les loueurs et le centre, prévoir un trajet vers Fort-de-France."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_wifi": "Wifi",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_greement": "Gréement",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_ferry": "Ferry",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "Fiche touristique : capacité de 340 bateaux de 6 à 25 m, réservation en ligne possible ; accueil de visiteurs implicite."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "3",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://move.noonsite.com/?p=58186",
+    "justification": "Un plaisancier cité par un extrait de recherche indique au moins 3 m dans le chenal ; page non lue (accès refusé)."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://move.noonsite.com/?p=58186",
+    "justification": "Extrait de recherche d'un rapport de plaisancier : chenal balisé, large écart laissé à la Pointe des Sables."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Antilles ; courants négligeables dans la baie de Fort-de-France."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Le guide indique des places sur pontons flottants (catways)."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "25",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "Fiche touristique : bateaux acceptés de 6 m à 25 m."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "en_ligne",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "La fiche propose un lien « Book online » vers le formulaire de réservation du port."
+   },
+   {
+    "champ": "tension",
+    "valeur": "220",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Réseau électrique de la Martinique en 220 V, comme en métropole pour les prises domestiques."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "50",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Réseau électrique de la Martinique en 50 Hz."
+   },
+   {
+    "champ": "activites",
+    "valeur": "gastronomie; visite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marché et restaurants à proximité ; centre de Fort-de-France et patrimoine accessibles en taxi ou voiture."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plan d'eau intérieur de la baie protégé des houles, avec clapot possible par vent fort."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://move.noonsite.com/?p=58186",
+    "justification": "Extrait de recherche : chenal balisé ; la marina n'apparaît pas sur toutes les cartes, vérifier les avis locaux."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Vigilance habituelle en zone urbaine de Fort-de-France ; aucun incident grave relevé dans les sources consultées."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide recommande de réserver en haute saison."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Sargasses et odeurs possibles selon le vent et la saison dans la baie de Fort-de-France."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Cadre de baie avec reliefs, mais marina proche de la ville et de l'aéroport."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port de plaisance hors centre animé ; front de mer avec bars et restaurants."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "14",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/info-port/4509-informations-port-marina-etang-z-abricots",
+    "justification": "Interpolation entre 12 € (8 m) et 16 € (14 m) cités par un extrait Figaro Nautisme ; date inconnue, autre source à 10 €."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Port de plaisance français en Martinique : tarifs publiés en euros."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://figaronautisme.meteoconsult.fr/bloc-marine/info-port/4509-informations-port-marina-etang-z-abricots",
+    "justification": "Tarifs indicatifs fixés selon la taille du bateau, donc par nuit et par bateau ; date inconnue."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité ; Wi-Fi proposé",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "La fiche liste eau, électricité et Wi-Fi au port ; leur inclusion dans le prix n'est pas confirmée."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "15",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aéroport Aimé Césaire à une dizaine de km ; un extrait de recherche indique environ 15 min."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (haute saison touristique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Haute saison touristique habituelle en Martinique, période sèche et plus fréquentée."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Fort-de-France (gare maritime) ou Le Marin",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide indique qu'il n'y a pas de douane sur place ; clearance à la gare maritime de Fort-de-France ou au Marin."
+   },
+   {
+    "champ": "langues",
+    "valeur": "fr",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Accueil et capitainerie en français ; aucune source ne confirme un accueil en anglais."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "La fiche indique eau et électricité disponibles au port ; le guide précise les pontons équipés."
+   },
+   {
+    "champ": "svc_wifi",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "Wi-Fi listé parmi les services de la marina dans la fiche touristique et dans le guide."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "La fiche mentionne une cale (slipway) au port."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "La fiche indique la vente de produits de base dont des glaçons."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.martinique-tour.com/offres/act-letang-zabricots-marina-fort-de-france-1512829/",
+    "justification": "La fiche indique la vente de gaz au port."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide précise une facturation de l'eau à la consommation ou au forfait."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le guide précise une facturation de l'électricité à la consommation ou au forfait."
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "valeur": "payant",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Laverie de marina généralement à la machine ; aucun tarif publié trouvé."
+   }
+  ],
+  "remarque": "Pages lues : seule la fiche martinique-tour a été lue en entier. Les pages noonsite (move et v3) et Figaro Nautisme ont échoué (ENOTFOUND, 403, 401) : les valeurs qui s'y rattachent (tirant d'entrée, chenal, approche, prix) viennent des extraits de recherche et restent faibles ou moyennes. Les tarifs se contredisent : 10 € (martinique-tour), 12 € pour 8 m et 16 € pour 14 m (Figaro), environ 11 € pour 12 m (plaisancier) ; aucun barème officiel daté. Les horaires du bureau (fiche martinique-tour, « unsecured hours ») et la réservation en ligne (contradictoire selon une source) sont à confirmer. Non renseignés faute de source : grue et travel-lift (le guide mentionne un « portique » au chantier voisin), gardiennage, accès contrôlé, catamarans, places visiteurs, sûreté détaillée, pharmacie, médecin, urgences, poubelles et tri.",
+  "_tours": 10,
+  "_cout_usd": 0.05257329
+ }
+}

@@ -1,6 +1,6 @@
 {
- "empreinte": "72b41b94f9346b7734eb4359a450d0bb6b6a4908",
- "date": "2026-11-24",
+ "empreinte": "2ce0c6b1481b0ad27f87b608bb7d3073f9b62692",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -19,7 +19,29 @@
    "svc_eaux_noires": "Sur place (Pompage des eaux noires)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_pharmacie": "Sur place (Pharmacie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "bouees": "Plus de 250 bouées, gérées par la Ville de Miami  ;  réservation auprès de la marina  ;  50 pi LOA max (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Grand plan d’eau (Capacité)",
+   "fond": "vase ; herbier (Nature du fond)",
+   "profondeur": "2–4 (Profondeur (m, ex. 3–8))",
+   "longueur_max": "15,2 (Longueur maximale (m))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "houle_de": "E (Houle venant de)",
+   "saison": "Juin à novembre : saison cyclonique  ;  la marina applique un plan ouragan (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Miami : CBP, déclaration ROAM ou bureau des douanes du port de Miami (Port d’entrée le plus proche)",
+   "surete_note": "Personnel et sécurité 24 h/24 à la marina  ;  aucun incident signalé trouvé (Sûreté : précision)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "affluence": "Souvent plein (Affluence)",
+   "fonds_marins": "Pauvres (Fonds marins)",
+   "paysage": "Urbain ou industriel (Paysage)",
+   "svc_supermarche": "À proximité (1 à 3 km) (Supermarché ou épicerie)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "svc_gazole": "À proximité (1 à 3 km) (Gazole)",
+   "svc_taxi": "À proximité (1 à 3 km) (Taxi ou bus)",
+   "svc_aeroport": "Absent (Aéroport)",
+   "relu": "oui"
   },
   "guide": [
    "Dinner Key / Coconut Grove",
@@ -28,84 +50,14 @@
   ],
   "manquants": [
    {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
-   {
-    "champ": "fond",
-    "libelle": "Nature du fond",
-    "genre": "multi",
-    "valeurs": {
-     "sable": "sable",
-     "sable_vaseux": "sable vaseux",
-     "vase_compacte": "vase compacte",
-     "vase": "vase",
-     "vase_molle": "vase molle",
-     "gravier": "gravier",
-     "galets": "galets",
-     "herbier": "herbier",
-     "corail": "corail",
-     "roche": "roche",
-     "dalle": "dalle rocheuse"
-    }
-   },
-   {
-    "champ": "profondeur",
-    "libelle": "Profondeur (m, ex. 3–8)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "longueur_max",
-    "libelle": "Longueur maximale (m)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
     "champ": "abri_de",
     "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "houle_de",
-    "libelle": "Houle venant de",
     "genre": "multi",
     "valeurs": {
      "N": "N",
@@ -126,37 +78,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -206,12 +127,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -222,18 +137,6 @@
     "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "roulis",
-    "libelle": "Houle et roulis",
-    "genre": "choix",
-    "valeurs": {
-     "calme": "Plan d’eau calme",
-     "leger": "Léger roulis",
-     "certaines": "Rouleur par certaines houles ou sillages",
-     "souvent": "Souvent rouleur",
-     "tres": "Très rouleur"
-    }
    },
    {
     "champ": "approche",
@@ -271,18 +174,6 @@
     }
    },
    {
-    "champ": "affluence",
-    "libelle": "Affluence",
-    "genre": "choix",
-    "valeurs": {
-     "seul": "Souvent seul",
-     "quelques": "Quelques bateaux",
-     "frequente": "Fréquenté",
-     "plein": "Souvent plein",
-     "bonde": "Bondé"
-    }
-   },
-   {
     "champ": "eau",
     "libelle": "Qualité de l’eau",
     "genre": "choix",
@@ -315,30 +206,6 @@
      "peu": "Plage peu engageante",
      "sans_objet": "Pas de plage"
     }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
-    }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -349,14 +216,11 @@
     "absent": "Absent"
    },
    "champs": {
-    "svc_supermarche": "Supermarché ou épicerie",
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
     "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
@@ -374,273 +238,83 @@
     "svc_carenage": "Aire de carénage",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
-    "svc_aeroport": "Aéroport"
+    "svc_ferry": "Ferry"
    }
   }
  },
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Plus de 250 bouées, gérées par la Ville de Miami ; réservation auprès de la marina ; 50 pi LOA max",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility",
-    "justification": "Page de la Ville : plus de 250 moorings à l'est de la marina, navires jusqu'à 50 pi LOA. Le nombre varie selon les sources."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "grande",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility",
-    "justification": "Plus de 250 bouées selon la Ville de Miami : grand plan d'eau."
-   },
-   {
-    "champ": "fond",
-    "valeur": "vase ; herbier",
+    "champ": "prix_montant",
+    "valeur": "32,03",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://yachtway.com/places-to-go/dinner-key-the-coconut-grove-anchorage/",
-    "justification": "Yachtway décrit un fond de vase et d'herbiers, avec une tenue irrégulière au-dessus des herbiers et épaves."
+    "url": "https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates",
+    "justification": "Barème municipal hors taxes pour bouée jusqu'à 40 pi, effectif dès le 1er oct. 2026 ; la page ne nomme pas le champ de Dinner Key."
    },
    {
-    "champ": "profondeur",
-    "valeur": "2–4",
+    "champ": "prix_devise",
+    "valeur": "USD",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://yachtway.com/places-to-go/dinner-key-the-coconut-grove-anchorage/",
-    "justification": "Yachtway indique 2 à 4 m au mouillage comme sur les bouées du champ ; Waterway Guide donne 8 à 13 pi."
+    "url": "https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates",
+    "justification": "Tarifs publiés en dollars américains par la Ville de Miami, hors taxes."
    },
    {
-    "champ": "longueur_max",
-    "valeur": "15,2",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility",
-    "justification": "La Ville de Miami indique une longueur hors tout maximale de 50 pi pour le champ de bouées, soit 15,2 m."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "prix_detail",
+    "valeur": "Bouée jusqu'à 40 pi ; 37,80 de 41 à 60 pi ; hors taxes, dès le 1er oct. 2026",
     "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates",
+    "justification": "Barème général de la Ville ; la page précise aussi 435,75 et 514,50 USD par mois. À confirmer pour le champ de bouées."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "2,7",
+    "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible en baie de Biscayne et courants modérés ; aucune donnée de courant précise trouvée pour ce site."
+    "justification": "Chiffre du guide pour la marina (~2,40–2,70 m) ; non confirmé pour les bouées, dont le fond est à 2–4 m."
    },
    {
     "champ": "abri_de",
-    "valeur": "O ; NO",
+    "valeur": "O;NO",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Côte ouest abritée par le continent ; le fetch principal vient de l'est à travers la baie."
-   },
-   {
-    "champ": "houle_de",
-    "valeur": "E",
-    "confiance": "moyenne",
     "source": "web",
     "url": "https://yachtway.com/places-to-go/dinner-key-the-coconut-grove-anchorage/",
-    "justification": "Yachtway signale une exposition au fetch d'est à travers la baie de Biscayne."
+    "justification": "La page signale une exposition au fetch est sur la baie ; l'abri à l'ouest est une déduction côtière, non vérifiée."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique ; la marina applique un plan ouragan",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Saison cyclonique atlantique officielle de juin à novembre ; la Ville publie un plan d'action ouragan pour la marina."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://miami.gov/Parks-Public-Places/Marinas/Marina-Hurricane-Plan",
-    "justification": "Plan ouragan de la Ville : aucun trou à cyclone désigné ; relocalisation à faire avant la fermeture de la marina."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "haute",
-    "source": "web",
-    "url": "https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility",
-    "justification": "La marina de Dinner Key indique assurer le dédouanement américain (U.S. Customs) sur place."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Miami : CBP, déclaration ROAM ou bureau des douanes du port de Miami",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Port d'entrée américain de Miami ; déclaration possible en ligne via l'application CBP ROAM."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Zone urbaine de Miami ; personnel et sécurité présents, aucun incident grave signalé trouvé dans les sources."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Personnel et sécurité 24 h/24 à la marina ; aucun incident signalé trouvé",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility",
-    "justification": "La Ville indique un personnel et une sécurité 24 h/24 à la marina ; rien de précis sur les vols au mouillage."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_jour",
+    "champ": "approche",
+    "valeur": "balise",
     "confiance": "faible",
     "source": "web",
-    "url": "https://www.waterwayguide.com/reviews/1-265/dinner-key-marina",
-    "justification": "Un avis de plaisancier signale beaucoup de passages et de sillages, surtout le week-end."
-   },
-   {
-    "champ": "calme_note",
-    "valeur": "Beaucoup de sillages le week-end selon un avis ; cadre proche de Coconut Grove",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.waterwayguide.com/reviews/1-265/dinner-key-marina",
-    "justification": "Un avis de plaisancier décrit un champ animé, avec sillages fréquents les week-ends."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "plein",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.waterwayguide.com/anchorage/2-637/dinner-key",
-    "justification": "Les guides décrivent un mouillage souvent chargé ; les places de marina sont pleines avec liste d'attente."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Haute saison d'hiver, de décembre à avril",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Afflux de bateaux de passage en hiver ; déduction saisonnière non vérifiée pour ce champ."
-   },
-   {
-    "champ": "eau",
-    "valeur": "correcte",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie de Biscayne urbanisée à qualité variable ; aucune mesure récente trouvée pour ce secteur précis."
+    "url": "https://yachtway.com/places-to-go/dinner-key-the-coconut-grove-anchorage/",
+    "justification": "Épaves et débris signalés sur le mouillage, herbier et tenue inégale ; prudence hors du chenal balisé."
    },
    {
     "champ": "nuisances",
     "valeur": "ponctuelles",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Moustiques et odeurs possibles selon le vent et la saison en baie urbaine ; pas de source précise."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "pauvres",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://yachtway.com/places-to-go/dinner-key-the-coconut-grove-anchorage/",
-    "justification": "Fond de vase et herbiers, avec épaves de bateaux abandonnés signalées : peu d'intérêt en plongée."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "urbain",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Front de mer de Coconut Grove, marina et immeubles de Miami en vue : cadre urbain."
-   },
-   {
-    "champ": "roulis",
-    "valeur": "certaines",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://yachtway.com/places-to-go/dinner-key-the-coconut-grove-anchorage/",
-    "justification": "Mouillage exposé au fetch d'est et au clapot ; rouleur par certaines houles ou sillages."
-   },
-   {
-    "champ": "approche",
-    "valeur": "balise",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Accès par la baie de Biscayne balisé ; herbiers et hauts-fonds à surveiller à l'approche."
-   },
-   {
-    "champ": "svc_supermarche",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Publix et Whole Foods à Coconut Grove, accessibles à pied ou en taxi depuis le champ."
-   },
-   {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Boulangeries et cafés dans le quartier de Coconut Grove ; non vérifié pour une distance précise."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Eau et électricité annoncées à tous les pontons de la marina (guide du dossier)."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Carburant à la station voisine de Grove Harbour, selon le guide du dossier."
+    "justification": "Baie de Biscayne : sargasses et moustiques selon la saison, sans source propre au site."
    },
    {
     "champ": "svc_essence",
     "valeur": "proximite",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Même station voisine de Grove Harbour ; essence supposée disponible sans vérification."
+    "justification": "Station de carburant voisine de Grove Harbour, selon la description du guide existant."
    },
    {
-    "champ": "svc_urgences",
+    "champ": "svc_shipchandler",
     "valeur": "proximite",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Hôpital Mercy à Coconut Grove, à quelques kilomètres du champ ; distance non vérifiée."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Transports en ville et navette de la marina pour rejoindre Coconut Grove ; taxis disponibles."
-   },
-   {
-    "champ": "svc_aeroport",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "L'aéroport international de Miami est à une quinzaine de kilomètres, hors de proximité immédiate."
+    "justification": "Dépannage et matériel signalés chez West Marine dans le guide ; distance exacte non vérifiée."
    }
   ],
-  "remarque": "Non renseignés volontairement : tirant_max (le guide donne 2,40–2,70 m pour la marina, pas pour le champ), prix_montant, prix_devise et prix_detail (le barème du guide n'a pas pu être vérifié : la page des tarifs de la Ville n'a pas été lue), debarque_mouille, trajet_annexe, vent_irregulier, plage, mecanique et autres services. Sources contradictoires : le nombre de bouées varie (200, 225, 250+, 275) ; j'ai retenu « plus de 250 » selon la Ville. Waterway Guide (fiche mouillage) a répondu en 403 ; les valeurs de profondeur et de calme s'appuient sur des extraits de recherche et des avis plutôt que sur la page complète. Plusieurs valeurs « connaissance » (saison, marée, abri, approche, services de proximité) sont à recouper avant publication.",
-  "_tours": 11,
-  "_cout_usd": 0.08412731999999999
+  "remarque": "Non renseignés faute de source fiable : vent_irregulier, trajet_annexe, debarque_mouille, calme, calme_note, eau, surete, affluence_periode, plage, et la plupart des services (boulangerie, marché, glace, bar, eau en bidons, poubelles, tri, huiles, médecin, urgences, mécanique, voilerie, électricité, gréement, travel-lift, grue, cale, carénage, gaz, location de voitures, ferry). La page Waterway Guide de Dinner Key a renvoyé une erreur 403 ; la limite de 50 pi (LOA) est confirmée par le site de la Ville de Miami. La mention « Protected Slips to 7' Draft » de la même page concerne les postes à quai, pas les bouées : non retenue pour tirant_max. Le tirant de 2,7 m reste un chiffre du guide, à confirmer auprès de la marina.",
+  "_tours": 8,
+  "_cout_usd": 0.03914837
  }
 }

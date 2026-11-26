@@ -1,0 +1,57 @@
+{
+ "empreinte": "3d7b733f9ec2e4a7e108dca21a1904a490b23059",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Isla Monito",
+  "niveau": "île",
+  "pays": "Porto Rico",
+  "dans": "Porto Rico",
+  "escales": [
+   "Isla Monito (point d’intérêt)"
+  ],
+  "guide": [
+   "Mona, Monito et Desecheo — Amarrage, fond et prix : Outliers du passage de la Mona : récifs, ravitaillement nul et accès soumis aux gestionnaires. Ne pas supposer visite, nuit, débarquement ou abri fiable.",
+   "Mona, Monito et Desecheo — Services et visite : Pas de services. Planifier la traversée avec un repli indépendant de ces îles."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Isla Monito",
+  "description": [
+   "Isla Monito est un petit îlot inhabité du passage de la Mona, à environ cinq kilomètres au nord-ouest de la grande île de Mona et à près de soixante-quinze kilomètres de la côte de Porto Rico. Sa surface avoisine 0,15 km² et son point culminant atteint 65 mètres. Le paysage y est nu et aride, mais l'île abrite le gecko de Monito, qu'on ne trouve nulle part ailleurs. Monument naturel national américain depuis 1975, elle fait partie de la réserve de Mona et Monito. Son intérêt tient surtout à la nature : c'est un refuge pour des espèces rares.",
+   "Pour un voilier, Monito n'est pas une escale : aucun mouillage, aucun port ni ponton n'est publié, et aucune profondeur n'est annoncée. Des récifs entourent l'île, les côtes sont escarpées, et l'on n'y trouve ni ravitaillement ni service. L'accès relève des gestionnaires de la réserve, dont les visites se font sur permis obtenu à l'avance, surtout en bateau privé. Ne comptez donc ni sur un débarquement, ni sur une nuit à terre, ni sur un abri sûr : prévoyez une route avec un repli indépendant, sur la côte ouest de Porto Rico."
+  ],
+  "arriver": [
+   [
+    "Formalités d'entrée",
+    "Porto Rico étant un territoire des États-Unis, l'entrée dans le pays se fait dans un port d'entrée de l'île, avec les formalités américaines. Monito est rattachée à la municipalité de Mayagüez, sur la côte ouest."
+   ],
+   [
+    "Mouillage et accès",
+    "Aucun mouillage ni port n'est publié pour Monito. Récifs, côtes escarpées, aucun ravitaillement. L'accès relève des gestionnaires de la réserve : visite et nuit à terre ne sont pas acquises."
+   ],
+   [
+    "Repli",
+    "Prévoir un abri de repli indépendant de ces îles, sur la côte ouest de Porto Rico, pour toute traversée du passage de la Mona."
+   ]
+  ],
+  "histoire": [
+   [
+    "1975",
+    "Monito est désignée monument naturel national des États-Unis."
+   ],
+   [
+    "1986",
+    "La réserve naturelle de Mona et Monito est créée ; elle couvre les terres et la mer autour des deux îles."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Monito_Island",
+   "https://en.wikipedia.org/wiki/Mona_and_Monito_Islands_Nature_Reserve"
+  ],
+  "remarque": "Les règles d'accès viennent de la page de la réserve, rédigée surtout pour Mona : à vérifier auprès du DRNA avant toute approche. Les superficies divergent selon les sources (0,147 et 0,16 km²) ; le texte retient l'ordre de grandeur commun.",
+  "_tours": 7,
+  "_cout_usd": 0.047172069999999997
+ }
+}

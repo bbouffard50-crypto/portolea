@@ -1,6 +1,6 @@
 {
- "empreinte": "83d0be9bdd3c26fc3cae2eb332e3c7f5c95dcfaf",
- "date": "2026-11-24",
+ "empreinte": "7963ac36d2f1373f611d76c166d2fd5d9a2cd744",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -26,7 +26,16 @@
    "svc_essence": "Sur place (Essence)",
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
-   "svc_pharmacie": "Sur place (Pharmacie)"
+   "svc_pharmacie": "Sur place (Pharmacie)",
+   "profondeur": "5–15 (Profondeur (m, ex. 3–8))",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "E ; SE (Secteurs abrités du vent)",
+   "saison": "Houle du N en hiver  ;  cyclones de juin à novembre (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "clearance_detail": "Tyrell Bay par défaut  ;  Hillsborough à 10 min en minibus (Port d’entrée le plus proche)",
+   "svc_taxi": "Sur place (Taxi ou bus)",
+   "svc_ferry": "Sur place (Ferry)",
+   "relu": "oui"
   },
   "guide": [
    "Hillsborough Bay",
@@ -51,12 +60,6 @@
     }
    },
    {
-    "champ": "profondeur",
-    "libelle": "Profondeur (m, ex. 3–8)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
     "genre": "texte",
@@ -69,52 +72,12 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "vent_irregulier",
     "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
     "genre": "choix",
     "valeurs": {
      "oui": "Oui",
      "non": "Non"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
     }
    },
    {
@@ -125,12 +88,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -321,8 +278,6 @@
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
-    "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
     "svc_aeroport": "Aéroport"
    }
   }
@@ -330,80 +285,56 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "profondeur",
-    "valeur": "5–15",
+    "champ": "clearance",
+    "valeur": "non",
     "confiance": "moyenne",
+    "justification": "Les formalités se font à Tyrell Bay ; l'immigration d'Hillsborough ne gère plus l'enregistrement, qui se fait à Carriacou Marine.",
     "source": "web",
-    "url": "https://issuu.com/landmarine/docs/grenada/40",
-    "justification": "Handbook de la Grenada Ports Authority : mouillage permis dans la baie par 5 à 15 m (extrait de recherche, page non lue en entier)."
+    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique"
    },
    {
-    "champ": "maree",
-    "valeur": "non",
+    "champ": "calme",
+    "valeur": "calme",
     "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage faible aux Petites Antilles ; aucune source ne signale de courant gênant à Hillsborough."
+    "justification": "Avis de plaisanciers décrivant un cadre paisible et des habitants accueillants à Hillsborough.",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique"
    },
    {
-    "champ": "abri_de",
-    "valeur": "E;SE",
+    "champ": "calme_note",
+    "valeur": "Cadre paisible et habitants accueillants, selon des avis de plaisanciers",
+    "confiance": "moyenne",
+    "justification": "Avis de plaisanciers décrivant un cadre paisible et des habitants accueillants à Hillsborough.",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/gd/areas/carriacou-petit-martinique"
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
     "confiance": "faible",
+    "justification": "Large baie ouverte au mouillage sur sable ; déduction de la taille du plan d'eau, sans chiffre de fréquentation.",
     "source": "connaissance",
-    "url": "",
-    "justification": "Côte ouest de Carriacou, à l'abri des alizés d'est ; le nord reste exposé à la houle selon le guide."
+    "url": ""
    },
    {
-    "champ": "saison",
-    "valeur": "Houle du N en hiver ; cyclones de juin à novembre",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Houles de nord fréquentes en hiver ; saison cyclonique officielle de juin à novembre dans la zone."
-   },
-   {
-    "champ": "abri_cyclonique",
-    "valeur": "non",
+    "champ": "approche",
+    "valeur": "jour",
     "confiance": "faible",
+    "justification": "Entrée entre Jack-a-Dan et Sandy Islet, avec récifs à proximité ; approche de jour recommandée par prudence.",
     "source": "connaissance",
-    "url": "",
-    "justification": "Baie ouverte au nord ; aucun trou à cyclone reconnu n'apparaît dans les sources consultées."
+    "url": ""
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Tyrell Bay par défaut ; Hillsborough à 10 min en minibus",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Tyrell Bay est le port d'entrée de référence, cohérent avec le guide ; Hillsborough est à environ 10 min en minibus."
-   },
-   {
-    "champ": "svc_ferry",
-    "valeur": "sur_place",
-    "confiance": "haute",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le quai de Hillsborough est le terminal du ferry qui relie Carriacou à Grenada."
-   },
-   {
-    "champ": "svc_taxi",
-    "valeur": "sur_place",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide indique des transports sur demande à Hillsborough, donc taxis ou minibus disponibles sur place."
-   },
-   {
-    "champ": "svc_location_voiture",
-    "valeur": "sur_place",
+    "champ": "surete",
+    "valeur": "vigilance",
     "confiance": "faible",
+    "justification": "Aucun incident précis trouvé pour Hillsborough ; vigilance habituelle aux mouillages des Grenadines.",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le guide mentionne une location sur demande ; le type (voiture ou scooter) n'est pas précisé."
+    "url": ""
    }
   ],
-  "remarque": "Pages noonsite (docking, clearance) et marinas.com renvoyées en 403 : non lues. Lecture réussie : noforeignland (fiche Hillsborough, mise à jour janvier 2026). Recherches : 2 (fr et en). Le guide dossier dit « Pas de bouée visiteurs » alors qu'un extrait noonsite non lu évoque une dizaine de bouées Carriacou Marine : champ bouees laissé vide faute de consensus. De même, noforeignland indique que le bureau d'immigration d'Hillsborough n'est plus opérationnel alors que le guide dit douane et immigration à Hillsborough : clearance laissé vide, à vérifier. Capacité, tirant, longueur max, prix, sûreté, calme, affluence, eau, nuisances, approche et plage non renseignés faute de source fiable.",
+  "remarque": "Propositions prudentes : 6 champs seulement. Non proposés faute de source fiable : bouees (le guide dit « Pas de bouée visiteurs », et les bouées trouvées concernent Sandy Island et Tyrell Bay, pas Hillsborough), tirant_max, longueur_max, prix_montant, affluence, eau, plage, paysage, trajet_annexe, debarque_mouille, vent_irregulier et les services. Les pages noonsite et marinas.com ont renvoyé 403 et n'ont pas été lues ; les frais de 80 EC/nuit cités par noforeignland concernent Tyrell Bay, pas Hillsborough. Recherches : 2 web et 4 tentatives de lecture de pages, dont 1 seule lue.",
   "_tours": 8,
-  "_cout_usd": 0.03237308
+  "_cout_usd": 0.031221299999999997
  }
 }

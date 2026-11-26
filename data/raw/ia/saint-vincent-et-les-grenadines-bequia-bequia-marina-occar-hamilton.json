@@ -1,0 +1,903 @@
+{
+ "empreinte": "600bbb1e4d0b7b249942d4c0f57c3a9db8f58e0e",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Bequia Marina",
+  "zone": "Saint-Vincent-et-les-Grenadines · Bequia",
+  "position_wgs84": "13.0133, -61.2428",
+  "connu": {
+   "svc_poubelles": "Sur place (Poubelles)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_voilerie": "Absent (Voilerie)",
+   "svc_marche": "Sur place (Marché)",
+   "svc_eau_quai_tarif": "Payant (Plein d’eau au quai : tarif)",
+   "vhf": "14/16 (Canal VHF)",
+   "svc_douches": "Sur place (Douches)",
+   "svc_douches_tarif": "Payant (Douches : tarif)",
+   "svc_toilettes": "Sur place (Toilettes)",
+   "svc_toilettes_tarif": "Payant (Toilettes : tarif)"
+  },
+  "guide": [
+   "Bequia Marina, Occar / Hamilton",
+   "Type de mouillage, fonds et prix : À quai sur accord, VHF 14/16, +1 784 495 0235, info@bequiamarina.org. Un annuaire indique poste arrière à quai ; confirmer la manœuvre, le tirant d’eau et le prix auprès de la marina.",
+   "Services, accès et excursions : Eau publiée 1 XCD par gallon impérial, électricité et déchets facturés selon service. Le site exploitant annonce le diesel « bientôt », sans ouverture confirmée. Petite maintenance, artisans et voilerie sur l’île ; pas de portique quillard confirmé. Marché et transports à pied jusqu’à Port Elizabeth."
+  ],
+  "manquants": [
+   {
+    "champ": "nature",
+    "libelle": "Type d’installation",
+    "genre": "choix",
+    "valeurs": {
+     "marina": "Marina",
+     "plaisance_public": "Port de plaisance public",
+     "quai": "Quai ou port de pêche",
+     "bouees": "Champ de bouées géré",
+     "commerce": "Port de commerce"
+    }
+   },
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_essence": "Essence",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "nature",
+    "valeur": "marina",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://move.noonsite.com/?p=58485",
+    "justification": "Noonsite liste Bequia Marina comme marina avec cale à rail de 40 t ; la page docking évoque une petite marina et des bouées."
+   },
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier indique un accueil à quai sur accord et des bouées ; l'accueil des plaisanciers de passage est courant."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Marnage très faible aux Petites Antilles, quelques dizaines de centimètres : négligeable pour un port."
+   },
+   {
+    "champ": "poste",
+    "valeur": "pendille;bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/docking",
+    "justification": "Noonsite signale des bouées de mouillage en plus de la marina ; l'annuaire cité par le dossier indique un poste arrière à quai."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier donne VHF et téléphone pour demander un poste à quai sur accord ; pas de réservation en ligne connue."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "4",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.berthfinder.com/marina/port-elizabeth-admiralty-bay-bequia",
+    "justification": "BerthFinder indique un tirant maximal de 4,0 m pour le port d'Admiralty Bay ; fiche non confirmée par la marina."
+   },
+   {
+    "champ": "places",
+    "valeur": "40",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.berthfinder.com/marina/port-elizabeth-admiralty-bay-bequia",
+    "justification": "BerthFinder annonce 40 places pour Port Elizabeth / Admiralty Bay ; le nombre peut couvrir tout le bassin."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "20",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.berthfinder.com/marina/port-elizabeth-admiralty-bay-bequia",
+    "justification": "BerthFinder indique 20 m de longueur max ; une publication de 2017 cite 160 pieds, donc chiffre incertain."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "L'anglais est la langue officielle de Saint-Vincent-et-les-Grenadines."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/clearance",
+    "justification": "Noonsite (mise à jour mai 2025) conseille de formaliser l'entrée dès l'arrivée à Port Elizabeth, paiement en espèces."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Port Elizabeth (Bequia), à l'arrivée",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/bequia/port-elizabeth-bequia/view/clearance",
+    "justification": "Les formalités se font à Port Elizabeth même, dès l'arrivée ; paiement en XCD, USD ou EUR selon Noonsite."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "40",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic3018.aspx",
+    "justification": "Forum OCC : mouillage à EC$40 par nuit, date et lieu exact du tarif non précisés ; à confirmer auprès de la marina."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "XCD",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic3018.aspx",
+    "justification": "Le dossier indique l'eau en XCD par gallon impérial ; le tarif forum est en dollars des Caraïbes orientales."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://forum.oceancruisingclub.org/Topic3018.aspx",
+    "justification": "Le forum parle d'un tarif par nuit ; l'unité par bateau n'est pas précisée."
+   },
+   {
+    "champ": "prix_inclus",
+    "valeur": "Eau et électricité facturées à part selon usage (eau 1 XCD/gallon impérial)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "D'après le dossier : eau publiée à 1 XCD par gallon impérial, électricité et déchets facturés selon le service."
+   },
+   {
+    "champ": "aeroport_min",
+    "valeur": "10",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petit aéroport de Bequia proche de Port Elizabeth ; environ 10 min en taxi, à confirmer. Argyle (SVD) est sur Saint-Vincent."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à avril (haute saison touristique)",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison sèche et fêtes de fin d'année : affluence de charters et de plaisanciers dans les Grenadines."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;randonnee;visite;gastronomie;excursion",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plongée, randonnées, visite de Port Elizabeth, marché et excursions inter-îles sont proposés à Bequia."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Admiralty Bay, baie encadrée de collines et de plages, est largement citée comme un des plus beaux mouillages."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Baie abritée des houles d'est par l'île, mais clapot possible avec vent fort ; à confirmer sur place."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Port Elizabeth est animé de jour (ferries, marché, taxis) et plus calme la nuit."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Places limitées en haute saison ; mieux vaut réserver. Aucune source fiable chiffrée trouvée."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "connaissance",
+    "justification": "Plein d'eau au quai déjà renseigné comme payant dans le dossier ; service présent sur place."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier indique que l'électricité est facturée selon le service, donc fournie au quai."
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Gazole déjà signalé sur place ; vente au litre, donc payante."
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier indique que les déchets sont facturés selon le service."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le dossier indique que l'électricité au quai est facturée selon le service."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://move.noonsite.com/?p=58485",
+    "justification": "Noonsite signale une cale à rail (marine railway) de 40 t à Bequia Marina ; capacité et état à confirmer."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le marché et les commerces sont à pied jusqu'à Port Elizabeth, à quelques centaines de mètres à 1 km."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Boulangeries dans Port Elizabeth, accessibles à pied depuis la marina."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Nombreux restaurants dans Port Elizabeth, à pied depuis Admiralty Bay."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Bars et snacks dans Port Elizabeth, accessibles à pied."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pharmacies présentes à Port Elizabeth, accessibles à pied."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Médecins et petites cliniques à Port Elizabeth ; hôpital principal à Kingstown sur Saint-Vincent."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Banques et distributeurs de billets dans Port Elizabeth ; paiement en espèces courant."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Taxis et minibus stationnent près du quai de Port Elizabeth."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le terminal des ferries est dans Port Elizabeth, à proximité d'Admiralty Bay ; le chenal de ferries est mentionné."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Petit aéroport de Bequia proche de Port Elizabeth ; l'aéroport international est sur Saint-Vincent."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Location de voitures et de scooters possible à Port Elizabeth, sans confirmation précise."
+   }
+  ],
+  "remarque": "Sources lues : aucune page n'a pu être lue en entier. Noonsite (docking), marinas.com et BerthFinder (fiche Bequia Admiralty Bay Marina) ont renvoyé 403/404 ou pas de données utiles ; move.noonsite.com est injoignable. Les valeurs web viennent donc des extraits de recherche, pas de pages lues. Conflit à vérifier : le dossier indique VHF 14/16, alors que Noonsite donne le canal 68 pour Bequia Marina ; je n'ai rien proposé sur ce point. Le tarif EC$40 (forum OCC) n'est pas lié clairement à la marina : prix_montant reste faible. Champs non renseignés faute de source : tirant_poste, places_visiteurs, tension, frequence, amperage, gardiennage, sûreté, sanitaires, accueil, installations, et la plupart des tarifs de services.",
+  "_tours": 10,
+  "_cout_usd": 0.047766390000000006
+ }
+}

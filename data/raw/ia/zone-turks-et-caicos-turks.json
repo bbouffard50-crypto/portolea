@@ -1,0 +1,70 @@
+{
+ "empreinte": "172436f5f97899a2d21b25810de67c1be4856c5e",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Turks",
+  "niveau": "archipel",
+  "pays": "Turks-et-Caïcos",
+  "dans": "Turks-et-Caïcos",
+  "escales": [
+   "Deane’s Dock (port ou marina)"
+  ],
+  "guide": [
+   "Salt Cay / Gibbs Cay et petits cays des Turks — Mouillage et prix : Salt Cay : le tourisme cite une zone d’ancre à l’ouest près de Deane’s Dock / Balfour Town ; vérifier la mer, le sable, la permission et l’accès du jour. Gibbs Cay : excursion, récifs/baignade, pas de poste yacht confirmé. Salt Cay : fonds 2,5 à 6 m sur sable blanc, approche attentive des récifs ; abri des vents d’est/nord-est, exposé au clapot par vent ou houle de sud/sud-ouest ; éviter coraux et zones de baignade.",
+   "Salt Cay / Gibbs Cay et petits cays des Turks — Services, accès et visite : À Balfour Town, carburant et achats élémentaires signalés à terre, pas de plein direct ou de levage vérifié. Salines, plongée et excursions via opérateur. Salt Cay : village calme, anciennes salines, petites épiceries et restaurants locaux."
+  ]
+ },
+ "reponse": {
+  "nom_article": "les Turks",
+  "description": [
+   "Les Turks forment la partie orientale de l'archipel des Turks-et-Caïcos, territoire britannique d'outre-mer des Antilles, à l'écart des îles Caïques où se concentrent hôtels et touristes. Ce sont des îles basses et sèches, bordées de plages de sable blanc et de récifs, entourées d'eaux peu profondes qui ont longtemps fourni le sel de la région. Grand Turk, la capitale, et Salt Cay, la deuxième de l'ensemble, sont les plus habitées ; quelques petits cays inhabités complètent le tableau. Le calme et les fonds clairs attirent surtout ceux qui cherchent des mouillages sans foule, la plongée et l'observation des baleines.",
+   "Pour un voilier, l'escale est Deane's Dock, le seul port et la seule marina de Salt Cay : un quai et un brise-lames en béton y abritent quelques bateaux de pêche, un ferry communautaire et un centre de plongée. Le mouillage se fait le plus souvent sur la côte ouest, abritée des alizés, à l'extérieur d'un port étroit. Balfour Town, la localité principale, regroupe l'essentiel des commerces de l'île, dont de petites épiceries et des restaurants. Gibbs Cay se visite en excursion, sans poste d'accueil pour yachts confirmé."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Salt Cay n'est pas un port d'entrée. Déclarez l'arrivée en ligne au moins 24 h avant, puis rejoignez directement un port d'entrée : South Dock à Grand Turk, marinas et quais de Providenciales, ou Cockburn Harbour à South Caicos. Le permis de croisière (90 jours) s'obtient là."
+   ],
+   [
+    "Mouillage et quai",
+    "Le mouillage se fait de préférence sur la côte ouest, à l'abri des alizés, souvent à l'extérieur du port de Deane's Dock, étroit et au quai en béton parfois glissant. Fonds annoncés de 2,5 à 6 m sur sable ; évitez coraux et zones de baignade, et surveillez la houle de sud-ouest."
+   ],
+   [
+    "Carburant et achats",
+    "Le carburant est rare et cher à Salt Cay : faites le plein à Providenciales, Grand Turk ou South Caicos. À Balfour Town, on trouve l'essentiel des épiceries et restaurants ; plongée et excursions passent par des opérateurs locaux."
+   ]
+  ],
+  "histoire": [
+   [
+    "1512",
+    "Juan Ponce de León atteint les îles, peuplées d'Amérindiens qui disparaîtront peu après."
+   ],
+   [
+    "1673",
+    "Des Bermudiens s'installent à Salt Cay et y lancent la production de sel, à l'origine de Balfour Town."
+   ],
+   [
+    "1766",
+    "Les îles passent sous administration coloniale britannique ; Grand Turk devient la capitale."
+   ],
+   [
+    "Fin du XVIIIe siècle",
+    "Le sel des îles sert à conserver les vivres de l'armée de George Washington pendant la guerre d'Indépendance américaine."
+   ],
+   [
+    "7 septembre 2017",
+    "L'ouragan Irma endommage la totalité des habitations de Salt Cay."
+   ]
+  ],
+  "evenements": [],
+  "remarque": "Aucune fête ni régate annuelle n'est confirmée par les pages lues, donc la liste est vide. Profondeurs de mouillage et tarifs sont annoncés, sans garantie. Population de Salt Cay : 108 habitants (recensement de 2012). Le dossier ne précise pas de port d'entrée à Salt Cay ; les pages lues confirment qu'il n'en a pas. Dates des fêtes ou du permis à revérifier auprès des autorités avant départ.",
+  "sources": [
+   "https://visittci.com/deanes-dock",
+   "https://en.wikipedia.org/wiki/Salt_Cay,_Turks_Islands",
+   "https://borderforce.gov.tc/vessel-clearance"
+  ],
+  "_tours": 9,
+  "_cout_usd": 0.057728220000000004
+ }
+}

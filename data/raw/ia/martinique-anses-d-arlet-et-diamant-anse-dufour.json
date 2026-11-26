@@ -1,6 +1,6 @@
 {
- "empreinte": "a080f9885ff5d75a78cae994c9d26e3f3adffaeb",
- "date": "2026-11-24",
+ "empreinte": "13010492b21084a7c4ea534b35aef7f5c2814c6e",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -21,7 +21,15 @@
    "fonds_marins": "Intéressants (Fonds marins)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
    "svc_bar": "Sur place (Bar ou snack)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "E ; SE (Secteurs abrités du vent)",
+   "saison": "Hiver : houle d'O/NO et ressac (Saison défavorable)",
+   "clearance_detail": "Le Marin (Marina du Marin) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "affluence_periode": "Très fréquenté en journée  ;  plus calme tôt le matin (Période chargée)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Dufour",
@@ -58,30 +66,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
     "champ": "vent_irregulier",
     "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
     "genre": "choix",
@@ -89,12 +73,6 @@
      "oui": "Oui",
      "non": "Non"
     }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "abri_cyclonique",
@@ -133,12 +111,6 @@
     }
    },
    {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -146,15 +118,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -194,12 +157,6 @@
    {
     "champ": "calme_note",
     "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -296,7 +253,6 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
     "svc_essence": "Essence",
@@ -330,129 +286,128 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "abri_de",
-    "valeur": "E; SE",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Cohérent avec le guide : anse abritée des alizés d'est et sud-est ; la houle d'ouest/nord-ouest entre en hiver."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Hiver : houle d'O/NO et ressac",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Reprend le guide : ressac par houle d'ouest/nord-ouest en hiver, la côte ouest étant exposée."
-   },
-   {
     "champ": "capacite",
     "valeur": "petite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Le guide signale peu de place, avec un appontement de pêche et une petite zone de sable clair hors herbiers."
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ports.marinelink.com/ports/port/anse-dufour",
+    "justification": "Le guide signale peu de place ; MarineLink indique un mouillage surtout adapté aux petites unités et un ponton limité."
    },
    {
-    "champ": "statut",
-    "valeur": "restreint",
+    "champ": "abri_cyclonique",
+    "valeur": "non",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Le guide indique une ancre de jour seulement, hors zone de baignade. Les arrêtés trouvés visent Bourg et Grand Anse, pas Dufour."
+    "url": "",
+    "justification": "Anse ouverte à la houle d'ouest et nord-ouest, pas connue comme trou à cyclone : à quitter en cas d'alerte, déduction plausible."
    },
    {
-    "champ": "statut_detail",
-    "valeur": "Ancre de jour seulement, hors zone de baignade et hors herbiers",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Résume la condition du guide ; aucun arrêté trouvé ne cite Anse Dufour, à confirmer auprès de la capitainerie."
-   },
-   {
-    "champ": "maree",
+    "champ": "clearance",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Marées de faible amplitude aux Antilles françaises ; courants négligeables dans une petite anse comme celle-ci."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin (Marina du Marin)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Le Marin est le principal port d'entrée et de formalités de la côte sud de la Martinique."
+    "url": "",
+    "justification": "Le guide désigne Le Marin comme port d'entrée le plus proche ; les formalités ne se font pas sur un mouillage de ce type."
    },
    {
     "champ": "trajet_annexe",
     "valeur": "court",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Mouillage sur sable près de la plage, dans une petite anse : trajet en annexe probablement bref, à vérifier."
-   },
-   {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
     "confiance": "moyenne",
-    "source": "web",
-    "url": "https://snorkeling-report.com/fr/spot/snorkeling-anse-dufour-martinique/",
-    "justification": "La fiche indique une mise à l'eau directement depuis la plage de sable, sans poste d'accostage."
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le guide indique un débarquement en annexe directement sur la plage, le mouillage étant tout proche du rivage."
    },
    {
     "champ": "prix_montant",
     "valeur": "0",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Site naturel public ; aucun droit de mouillage trouvé dans les sources. Gratuité à confirmer."
+    "url": "",
+    "justification": "Aucune redevance d'ancrage connue sur cette anse ; mouillage sur ancre libre, à confirmer auprès des autorités locales."
    },
    {
     "champ": "prix_devise",
     "valeur": "EUR",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Devise métropolitaine usuelle en Martinique, utile seulement si un montant est confirmé."
+    "url": "",
+    "justification": "Monnaie de la Martinique (département français) ; sans objet si le mouillage reste gratuit."
    },
    {
-    "champ": "affluence_periode",
-    "valeur": "Très fréquenté en journée ; plus calme tôt le matin",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://snorkeling-report.com/fr/spot/snorkeling-anse-dufour-martinique/",
-    "justification": "La fiche signale un site très fréquenté et conseille d'y aller tôt le matin pour observer les tortues."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
+    "champ": "prix_detail",
+    "valeur": "Pas de redevance connue pour l'ancrage ; pas de bouée réservable signalée",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Petite anse à peu de place, avec une fréquentation surtout diurne ; le nombre de bateaux reste limité."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_jour",
-    "confiance": "faible",
-    "source": "connaissance",
-    "justification": "Snack, baignade et plongée animent la plage en journée ; le soir est plus calme, à confirmer."
+    "url": "",
+    "justification": "Aucune tarification trouvée sur les pages consultées ; à vérifier auprès de la mairie du Diamant."
    },
    {
     "champ": "approche",
     "valeur": "jour",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Zones rocheuses encadrant la plage et fond variable : approche plus sûre de jour, selon la fiche du site."
+    "url": "",
+    "justification": "Fonds de 4 à 10 m sur sable, herbiers et corail à éviter, ressac possible : approche et mouillage de jour recommandés."
    },
    {
     "champ": "surete",
     "valeur": "vigilance",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Aucun incident signalé dans les sources consultées ; vigilance habituelle recommandée pour l'annexe."
+    "url": "",
+    "justification": "Aucun incident précis trouvé ; vigilance habituelle recommandée pour les annexes laissées sur la plage."
    },
    {
-    "champ": "svc_eau_quai",
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le lieu est très fréquenté en journée et plus calme tôt le matin, d'après le guide et les informations connues."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage et mouillage très fréquentés en journée, plaisanciers et visiteurs de la côte sud-ouest ; calme seulement tôt le matin."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://azmartinique.com/en/where-to-go/beaches/anse-dufour",
+    "justification": "La page AZ Martinique note une qualité des eaux de baignade « excellente » ; fonds de sable clair propices à la plongée."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Côte sud-ouest exposée au ressac et, selon la saison, aux sargasses ; nuisances ponctuelles plutôt que permanentes."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://azmartinique.com/en/where-to-go/beaches/anse-dufour",
+    "justification": "Plage de sable ombragée de palmiers, bordée de gommiers échoués sur le sable ; cadre de carte postale reconnu."
+   },
+   {
+    "champ": "svc_aeroport",
     "valeur": "absent",
     "confiance": "moyenne",
     "source": "connaissance",
-    "justification": "Le guide indique qu'il n'y a ni carburant ni eau sur l'eau à Anse Dufour."
+    "url": "",
+    "justification": "L'aéroport Martinique Aimé-Césaire se situe au Lamentin, à plusieurs dizaines de kilomètres de l'anse."
    }
   ],
-  "remarque": "Recherches : 3 requêtes web et 3 pages lues (snorkeling-report, martinique.org, rci.fm). Pas de bouées, tirant ni longueur max trouvés : ces champs restent vides. L'arrêté d'interdiction d'ancrage cité par rci.fm vise les baies du Bourg et de Grand Anse, pas Anse Dufour (article non daté précisément). La fiche MarineLink qualifie l'anse de « marina », ce que les autres sources ne confirment pas ; je ne l'ai pas utilisée. Les champs faibles et « connaissance » demandent une vérification sur place ou auprès de la capitainerie. Services autres que l'eau au quai non renseignés faute de source fiable.",
+  "remarque": "Champs non proposés faute de source fiable : bouees (MarineLink mentionne des bouées sans nombre ni gestionnaire, alors que le guide décrit un mouillage à l'ancre ; à vérifier), tirant_max et longueur_max (aucun chiffre trouvé), statut et statut_detail (aucun arrêté trouvé pour Anse Dufour dans les recherches ; le guide parle de zone de baignade, pas d'interdiction formelle), vent_irregulier, surete_note, calme_note, et la plupart des services de proximité (boulangerie, pharmacie, carburant, etc.), dont les distances ne sont pas documentées. Les pages consultées (MarineLink daté ©2024, AZ Martinique) sont peu détaillées ; martinique.org n'a pas renvoyé de contenu exploitable. Le champ affluence « très fréquenté » du dossier est en contradiction avec AZ Martinique (« relativement peu fréquentée »), j'ai retenu le dossier. Les coordonnées MarineLink diffèrent légèrement de la position du dossier (environ 1 km d'écart en latitude).",
   "_tours": 8,
-  "_cout_usd": 0.05627317
+  "_cout_usd": 0.048373040000000006
  }
 }

@@ -1,6 +1,6 @@
 {
- "empreinte": "958cd98d255838288635a2a7ef4963cce2547c74",
- "date": "2026-11-24",
+ "empreinte": "30c34f350570f5b0bee3952ff315d01c5a8fdc3b",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -16,7 +16,15 @@
    "svc_restaurant": "Sur place (Restaurant)",
    "svc_bar": "Sur place (Bar ou snack)",
    "svc_supermarche": "Sur place (Supermarché ou épicerie)",
-   "svc_distributeur": "Sur place (Distributeur)"
+   "svc_distributeur": "Sur place (Distributeur)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison cyclonique, risque de tempête (Saison défavorable)",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Canouan : formalités à l'aéroport, douane en ville fermée le dimanche (Port d’entrée le plus proche)",
+   "surete_note": "Vols et abordages fréquents, surtout en été  ;  verrouiller le bateau, remonter l'annexe (Sûreté : précision)",
+   "approche": "Technique : récifs, casiers (Approche)",
+   "surete": "Vols d’annexe signalés (Sûreté)",
+   "relu": "oui"
   },
   "guide": [
    "Canouan : Riley Bay et Friendship Bay",
@@ -44,7 +52,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -57,15 +65,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -107,12 +106,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -136,21 +129,6 @@
    {
     "champ": "statut_detail",
     "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -202,12 +180,6 @@
     "texte": "libre, 120 caractères au plus"
    },
    {
-    "champ": "surete_note",
-    "libelle": "Sûreté : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "calme_note",
     "libelle": "Calme : précision",
     "genre": "texte",
@@ -229,29 +201,6 @@
      "certaines": "Rouleur par certaines houles ou sillages",
      "souvent": "Souvent rouleur",
      "tres": "Très rouleur"
-    }
-   },
-   {
-    "champ": "approche",
-    "libelle": "Approche",
-    "genre": "choix",
-    "valeurs": {
-     "nuit": "Facile, même de nuit",
-     "jour": "Facile de jour",
-     "balise": "Dangers balisés, attention",
-     "delicate": "Délicate, de jour seulement",
-     "technique": "Technique : récifs, casiers"
-    }
-   },
-   {
-    "champ": "surete",
-    "libelle": "Sûreté",
-    "genre": "choix",
-    "valeurs": {
-     "aucun": "Aucun incident connu",
-     "vigilance": "Vigilance habituelle",
-     "vols": "Vols d’annexe signalés",
-     "graves": "Incidents graves"
     }
    },
    {
@@ -381,68 +330,32 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "surete",
-    "valeur": "vols",
-    "confiance": "moyenne",
+    "champ": "svc_aeroport",
+    "valeur": "À proximité (1 à 3 km)",
+    "confiance": "faible",
     "source": "web",
     "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Vols et abordages signalés à Canouan, vague de vols en 2025 selon commentaires ; portée île entière, pas propre à Riley."
-   },
-   {
-    "champ": "surete_note",
-    "valeur": "Vols et abordages fréquents, surtout en été ; verrouiller le bateau, remonter l'annexe",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Conseils de sécurité relevés sur Noonsite pour Canouan en général ; non vérifiés spécifiquement à Riley Bay."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "oui",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Canouan est listée comme port d'entrée ; un commentaire de 2026 indique que la formalité se fait à l'aéroport."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Canouan : formalités à l'aéroport, douane en ville fermée le dimanche",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.noonsite.com/place/st-vincent-the-grenadines/the-grenadines/canouan/",
-    "justification": "Port d'entrée Canouan ; commentaires 2023-2026 sur les formalités à l'aéroport et la fermeture dominicale."
-   },
-   {
-    "champ": "approche",
-    "valeur": "technique",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Têtes de corail signalées à Riley dans le guide ; des récits de navigation décrivent un cheminement entre elles."
+    "justification": "Aéroport de Canouan côté sud-ouest, près de Glossy Bay ; distance à Riley Bay non confirmée par la source."
    },
    {
     "champ": "abri_de",
-    "valeur": "E;NE",
+    "valeur": "E; NE; SE",
     "confiance": "faible",
     "source": "connaissance",
-    "justification": "Baie du sud-ouest de Canouan, probablement abritée des alizés d'est à nord-est ; déduction, non vérifiée sur place."
+    "url": "",
+    "justification": "Baies du sud-ouest et du sud, sous le vent des alizés d'est ; déduction non vérifiée sur place."
    },
    {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison cyclonique, risque de tempête",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "justification": "Saison cyclonique notoire dans les Petites Antilles ; aucune donnée propre à Riley ou Friendship Bay."
-   },
-   {
-    "champ": "maree",
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
-    "justification": "Marnage très faible dans les Grenadines ; courants locaux possibles mais non documentés."
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu ni signalé dans les sources consultées ; à quitter en cas d'alerte par prudence."
    }
   ],
-  "remarque": "Pages Noonsite (docking) et Navily (Charlestown Bay) renvoient 403, non lues. Le récit sur les têtes de corail à Riley vient d'un extrait de recherche, non vérifié à la source. Rien trouvé sur profondeurs, bouées, statut ou abri cyclonique de Riley Bay ni de Friendship Bay. Les bouées louées (environ 50 EC$, commentaires 2015-2017) et l'eau/carburant du Sandy Lane Yacht Club (Glossy Bay, commentaire 2020) concernent d'autres lieux : non appliqués. Pour le statut, l'interdiction de l'ancrage sur la côte est et à Anse Guyac ne concerne pas ces baies, mais aucune source ne confirme leur statut : champ laissé vide.",
-  "_tours": 8,
-  "_cout_usd": 0.04802154
+  "remarque": "Recherches peu concluantes pour Riley Bay et Friendship Bay : les pages trouvées parlent surtout de Charlestown Bay et de Glossy Bay. Aucune source ne donne profondeurs, tirants, longueurs, bouées, statut réglementaire ni prix propres à ces deux baies, donc ces champs restent vides. Le « 9 ft » trouvé dans un récit Cruising World concerne Windward Bay, pas Riley : écarté. Noonsite signale aussi des vols d'annexes et une interdiction de mouiller sur la côte est de Canouan ; ces faits ne sont pas reportés ici faute de champ correspondant. Les valeurs proposées sont des déductions faibles à vérifier avec une carte récente.",
+  "_tours": 7,
+  "_cout_usd": 0.04866146
  }
 }

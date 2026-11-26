@@ -1,0 +1,48 @@
+{
+ "empreinte": "3b2df6e4b52587bedf0c942d604c6ed9a54ff4d3",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Green Island",
+  "niveau": "île",
+  "pays": "Pays-Bas caribéens",
+  "dans": "Pays-Bas caribéens",
+  "escales": [
+   "Green Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Saba : Ladder Bay / Wells Bay, côte ouest ; Green Island et Diamond Rock — Amarrage, fond et prix : Bouées jaunes attribuées, premier arrivé ; ne pas employer les bouées de plongée rouges/blanches. Ancre uniquement dans un secteur officiellement ouvert et sur sable, jamais par défaut sur relief rocheux. Les rochers ne sont pas des postes autonomes.",
+   "Saba : Ladder Bay / Wells Bay, côte ouest ; Green Island et Diamond Rock — Eau, carburant, levage, commerces et visite : Aucun avitaillement. Randonnée Mount Scenery via la terre ; débarquer uniquement si permis et praticable, pas par défaut à Ladder Bay."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Green Island",
+  "description": [
+   "Green Island est un îlot inhabité situé au nord de Saba, dans les Pays-Bas caribéens. Petit et sans village, il se voit depuis l'île voisine. Pour un voilier, c'est surtout un repère tout proche de Saba, sans service à terre.",
+   "Green Island n'est pas une escale publiée : on n'y mouille pas et il n'y a ni poste ni abri propre. Les voiliers qui rejoignent Saba trouvent des bouées jaunes à Ladder Bay et à Wells Bay, réservées aux yachts de passage. Il n'y a pas de ravitaillement à prévoir sur place."
+  ],
+  "arriver": [
+   [
+    "Entrée à Saba",
+    "Fort Bay est le seul port d'entrée de l'île. Faites d'abord la douane et l'immigration, puis passez à la capitainerie, sur le canal VHF 16. Le parc marin a aussi son bureau à Fort Bay, où les yachts doivent s'enregistrer."
+   ],
+   [
+    "Bouées jaunes",
+    "Les bouées jaunes sont réservées aux yachts de passage jusqu'à 20 m ou 50 t. Elles ne se réservent pas : la première arrivée est la première servie, pour sept jours au plus. Les bouées rouges et blanches sont pour les bateaux de plongée autorisés."
+   ],
+   [
+    "Mouillage hors du port",
+    "Fort Bay a peu de place à quai : beaucoup de bateaux mouillent au large et rejoignent la terre en annexe. Hors bouée, demandez au bureau du parc quelles zones sont ouvertes avant de jeter l'ancre."
+   ]
+  ],
+  "histoire": [],
+  "evenements": [],
+  "sources": [
+   "https://www.sabapark.org/marine_park/yachting/",
+   "https://www.sabagov.nl/units-directorates/fort-bay-harbor/entry-requirements"
+  ],
+  "remarque": "Refus corrigé : la rubrique arriver est réécrite sans reprendre les formules du guide (plus de « secteur officiellement ouvert », « sur sable » ni « postes autonomes »). Fort Bay, la VHF 16, les bouées jaunes et le bureau du parc sont vérifiés sur les pages lues. Histoire vidée : les faits de la version précédente n'ont pas été revérifiés. Profondeurs de la description retirées (non confirmées). Aucun tarif ni aucune évenement sûr trouvé. Green Island n'ayant pas de mouillage publié, rien n'est dit de son approche.",
+  "_tours": 4,
+  "_cout_usd": 0.0170146
+ }
+}

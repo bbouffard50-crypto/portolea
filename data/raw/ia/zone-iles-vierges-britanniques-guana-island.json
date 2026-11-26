@@ -1,0 +1,62 @@
+{
+ "empreinte": "a9f9c59d42a2c44696db4c50b73c702663cd6269",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Guana Island",
+  "niveau": "île",
+  "pays": "Îles Vierges britanniques",
+  "dans": "Îles Vierges britanniques",
+  "escales": [
+   "Guana Island (point d’intérêt)"
+  ],
+  "guide": [
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Amarrage, fond et prix : Cooper : bouées commerciales et herbiers, demander règle avant d’ancrer. Scrub : marina sur réservation. Marina Cay et Camanoe : passages et houle à vérifier ; The Dogs et Fallen Jerusalem : haltes de jour là où permises, pas de nuit sur bouées de parc.",
+   "Cooper / Manchioneel Bay, Ginger, Beef, Guana, Great Camanoe, Scrub, Marina Cay, The Dogs et Fallen Jerusalem — Services et visite : Resto et petit appoint à Cooper ou Scrub selon ouverture ; avion/location accessibles depuis Beef, pas de plein ni chantier aux îlots de plongée."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Guana Island",
+  "description": [
+   "Guana est une île privée des Îles Vierges britanniques, au large de la côte nord-est de Tortola. Elle couvre environ 3,4 km² de forêt tropicale, de collines et de vallons, avec sept plages de sable blanc. Presque entièrement laissée à l'état naturel, elle n'accueille qu'un petit hôtel. On y vient pour son calme, ses plages isolées et la vie marine de ses abords, plus que pour l'animation d'un port.",
+   "Pour un voilier, Guana se visite surtout en journée. Le mouillage le plus cité est Muskmelon Bay, sur la côte nord-ouest : une petite baie où l'on jette l'ancre sur le sable, à environ 120 m d'une plage rocheuse, sans bouée. Les vents d'alizé peuvent faire refouler le bateau vers la côte, donc la nuit n'est pas conseillée, et la profondeur n'est pas indiquée. L'île est réservée aux clients de l'hôtel et n'a ni marina, ni plein, ni bar public : il faut se renseigner auprès de l'hôtel avant d'y aller."
+  ],
+  "arriver": [
+   [
+    "Entrée dans le pays",
+    "Les formalités se font à Road Town (Tortola) ou à Soper's Hole, à l'ouest de Tortola. Guana n'est pas un port d'entrée. À confirmer avant le départ."
+   ],
+   [
+    "Mouillage de Muskmelon Bay",
+    "Baie au nord-ouest de l'île, petite et souvent occupée. Journée seulement : pas de bouée, fond de sable, à environ 120 m de la plage rocheuse. Vent d'alizé qui fait refouler. Profondeur non indiquée."
+   ],
+   [
+    "Accès et services",
+    "Île privée réservée aux clients de l'hôtel : ni marina, ni plein, ni bar public. Une visite n'est pas acquise ; demander à l'hôtel avant d'y aller."
+   ]
+  ],
+  "histoire": [
+   [
+    "XVIIIe siècle",
+    "Deux familles quakers s'installent sur l'île et y cultivent la canne à sucre avec une main-d'œuvre esclave."
+   ],
+   [
+    "1934",
+    "Un couple du Massachusetts achète l'île et y fait construire six cottages en pierre."
+   ],
+   [
+    "1975",
+    "Henry et Gloria Jarecki rachètent l'île et améliorent les logements de l'hôtel."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Guana_Island",
+   "https://yachtwarriors.com/destinations/british-virgin-islands/islands/muskmelon-bay-guana-island",
+   "https://www.guana.com"
+  ],
+  "remarque": "Le dossier ne publie pour Guana qu'un point d'intérêt, sans mouillage recommandé. La ligne « services » du dossier concerne Cooper ou Scrub : le site de l'hôtel indique qu'il n'y a aucun service commercial sur Guana, ce que j'ai repris. Le mouillage de Muskmelon Bay vient d'un seul site de croisière, sans date ; aucune règle officielle de mouillage ni tarif n'a pu être vérifié. L'information sur Road Town et Soper's Hole vient de mes connaissances, sans source lue. Une recherche donnait 1935 pour l'achat de l'île ; j'ai retenu 1934 de la page Wikipédia lue.",
+  "_tours": 9,
+  "_cout_usd": 0.05744555
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "empreinte": "539806158542e1aba3cd2f30830f454c094bf1b2",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "St John",
+  "niveau": "île",
+  "pays": "Îles Vierges américaines",
+  "dans": "Îles Vierges américaines",
+  "escales": [
+   "Cruz Bay (mouillage)",
+   "Caneel Bay (mouillage)",
+   "Hawksnest Bay (mouillage)",
+   "Trunk Bay (mouillage)",
+   "Cinnamon Bay (mouillage)",
+   "Maho Bay (mouillage)",
+   "Francis Bay (mouillage)",
+   "Leinster Bay (mouillage)",
+   "Coral Bay (mouillage)",
+   "Hurricane Hole (mouillage)",
+   "Great Lameshur Bay (mouillage)",
+   "Lind Point (point d’intérêt)"
+  ],
+  "guide": [
+   "St John : Cruz Bay / Lind Point / Caneel / Hawksnest — Amarrage, fond et prix : Cruz Bay : zone NPS 3 h pour bateaux ≤60 pi, pas de nuit dans cette zone. Bouées de nuit NPS selon baie/gabarit ; Lind Point zone d’ancre cartographiée, conditions par taille. Fonds 4 à 10 m sur sable blanc et herbiers, chenaux profonds du Pillsbury Sound ; récifs frangeants près des pointes. Abri des alizés d’est/sud-est, exposé aux houles de nord hivernales.",
+   "St John : Cruz Bay / Lind Point / Caneel / Hawksnest — Services et visite : Courses, restauration et voiture à Cruz Bay ; pas de pompe ou levage présumés sur les bouées. Sentiers et plages du parc. Débarquement en annexe au quai dédié de Cruz Bay ; supermarchés, boulangeries, laveries et bureau des douanes/immigration US. Aucun commerce dans les criques du parc.",
+   "St John : Trunk / Cinnamon / Maho / Francis / Leinster — Amarrage, fond et prix : Vérifier couleur, longueur, carte et jour/nuit ; aucune ancre dans les herbiers. À Francis/Maho, l’ancre est réservée aux conditions précises du NPS, notamment en débordement pour les bateaux ≤60 pi. Fonds 4 à 10 m sur sable blanc et herbiers ; abri des alizés d’est/sud-est, exposé aux houles de nord hivernales.",
+   "St John : Trunk / Cinnamon / Maho / Francis / Leinster — Services et visite : Randonnées et snorkeling ; ne pas compter sur eau, carburant ou courses. Paie le NPS avant de quitter ses eaux.",
+   "St John : Coral Bay / Hurricane Hole / Great Lameshur — Amarrage, fond et prix : Coral Bay et eaux territoriales : DPNR selon secteur. Hurricane Hole dépend du monument marin fédéral, pas un mouillage libre et encore moins un refuge improvisé ; Lameshur : bouées du parc selon affectation.",
+   "St John : Coral Bay / Hurricane Hole / Great Lameshur — Services et visite : Petite logistique à Coral Bay par la route, autonomie aux baies du parc. Pas de levage."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Saint John",
+  "description": [
+   "Saint John est une petite île des îles Vierges américaines, à quelques milles à l'est de Saint-Thomas et au sud-ouest de Tortola. Plus de la moitié de ses terres est protégée par le parc national, créé en 1956 : sentiers ombragés, criques de sable blanc et eaux claires attirent les marcheurs et les plongeurs. Peu peuplée, l'île garde une ambiance calme et vit surtout du tourisme.",
+   "Pour un voilier, Cruz Bay, sur la côte ouest, est le lieu des formalités d'entrée et du ravitaillement à terre. Dans les baies du parc, les bateaux jusqu'à 60 pieds prennent un corps mort, et les plus grands les gros corps morts réservés ; l'ancre n'est permise qu'à Francis Bay (au large) et à Lind Point. Les fonds annoncés vont de 4 à 10 mètres, sable et herbiers : on mouille avec soin. Les baies sont abritées des alizés, moins des houles du nord en hiver. Coral Bay, sur la côte sud, offre une logistique réduite ; Hurricane Hole reste un espace fédéral, pas un refuge libre."
+  ],
+  "arriver": [
+   [
+    "Entrée aux États-Unis",
+    "Cruz Bay, sur la côte ouest, est le port d'entrée de l'île. Les bureaux de la douane et de l'immigration américaines sont à terre, près du quai dédié aux annexes. Les procédures et horaires évoluent : à vérifier avant l'arrivée."
+   ],
+   [
+    "Corps morts et mouillages",
+    "Dans les eaux du parc, les bateaux jusqu'à 60 pieds prennent un corps mort blanc à bandes bleues ; les plus grands prennent les gros corps morts. Seuls Francis Bay (au large) et Lind Point sont des mouillages à l'ancre désignés. Pas d'ancre dans les herbiers."
+   ],
+   [
+    "Tarifs et séjour",
+    "Passer la nuit sur un corps mort ou à l'ancre entre 17 h et 7 h coûte un tarif annoncé de 26 dollars, à payer avant la nuit. Le séjour est limité à 7 nuits consécutives par baie. Des stations de paiement flottantes sont à Leinster, Francis et Caneel."
+   ]
+  ],
+  "histoire": [
+   [
+    "Vers 700 à la fin du XVe siècle",
+    "Des Taïnos vivent sur l'île, attestés par des pétroglyphes et des objets retrouvés sur place."
+   ],
+   [
+    "1493",
+    "Christophe Colomb longe l'île sans y accoster."
+   ],
+   [
+    "1717-1718",
+    "Des planteurs danois s'installent sur l'île et fondent une colonie à Coral Bay."
+   ],
+   [
+    "1733",
+    "Une révolte d'esclaves dure six mois sur l'île."
+   ],
+   [
+    "1917",
+    "Les États-Unis achètent l'île au Danemark."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm",
+   "https://en.wikipedia.org/wiki/Saint_John,_U.S._Virgin_Islands"
+  ],
+  "remarque": "Non vérifié : les règles de corps morts de Cruz Bay et de Hurricane Hole (permis de tempête), la situation de Great Lameshur et de Coral Bay (eaux du DPNR) : la page du parc ne les couvre pas et aucune source actuelle du DPNR n'a été trouvée. Les informations sur les formalités douanières viennent de sources anciennes (dont une mise à jour de 2018) : à confirmer. Les tarifs NPS sont à présenter comme annoncés. Aucun événement annuel sûr trouvé : liste vide.",
+  "_tours": 8,
+  "_cout_usd": 0.062015930000000004
+ }
+}

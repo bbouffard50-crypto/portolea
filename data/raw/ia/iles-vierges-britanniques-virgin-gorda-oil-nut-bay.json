@@ -1,0 +1,582 @@
+{
+ "empreinte": "eb9964023d2458e71c098143d2910fe23ddd7c15",
+ "date": "2026-11-25",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Oil Nut Bay",
+  "zone": "Îles Vierges britanniques · Virgin Gorda",
+  "position_wgs84": "18.5015, -64.3298",
+  "connu": {
+   "amarrage": "Ancre ; bouee? (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable ; vase ; roche (Nature du fond)",
+   "profondeur": "4–12 (Profondeur (m, ex. 3–8))",
+   "debarquement": "difficile",
+   "plage": "Pas de plage (Plage)",
+   "tenue_experience": "bonne",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Virgin Gorda : North Sound, Leverick Bay, Bitter End / Saba Rock ; Eustatia, Prickly Pear, Mosquito, Necker et Oil Nut Bay",
+   "Amarrage, fond et prix : Bassin abrité des alizés dans plusieurs secteurs mais accès entre récifs. Bouées ou quais à Leverick/Bitter End/Saba Rock selon opérateur, marina sur accord à Oil Nut Bay. Necker/Mosquito et autres approches privées ou sensibles : pas de débarquement libre. Entrée principale par le chenal balisé au nord-ouest, tirant d’eau profond. Fonds 4 à 12 m sur sable et vase de très bonne tenue ; protection totale contre la houle océanique, plan d’eau plat même par alizés soutenus. Zones d’ancre autour de Prickly Pear et Biras Creek.",
+   "Services et visite : Réserver eau/essence/gazole avant de quitter le ponton, petit avitaillement et restauration dans le Sound. Pas de portique présumé sur chacun des îlots. Leverick Bay Marina : carburant, eau douce, supérettes ; pontons à annexes et restaurants à Bitter End et Saba Rock."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "10 bouées jusqu'à 18 m (60 pi) + 1 jusqu'à 36 m (120 pi), Deep Bay, premier arrivé, premier servi",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/",
+    "justification": "Page du marina : dix bouées à Deep Bay pour 60 pi, une pour 120 pi, attribuées au premier arrivé."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/",
+    "justification": "Une dizaine de bouées à Deep Bay : mouillage limité, plus proche d'une dizaine de bateaux que d'un grand plan d'eau."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "3",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/",
+    "justification": "Page du marina : tirant jusqu'à 10 pi (3 m) pour la marina ; aucune valeur publiée pour les bouées."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "36",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/",
+    "justification": "Bouées réservées aux bateaux jusqu'à 120 pi, soit environ 36 à 37 m, d'après la page du marina."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible aux BVI, de l'ordre de quelques dizaines de centimètres ; courants peu marqués au mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E;NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Alizés d'est-nord-est : le bassin est censé être abrité de ce secteur ; secteur exact non vérifié."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Grains et rafales fréquents aux BVI, avec risque d'évitage au mouillage ; déduction générale, non vérifiée ici."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : saison cyclonique ; Nova et Market fermés 21 août–15 oct 2026",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Saison cyclonique juin–novembre ; le site signale des fermetures d'août à octobre 2026 pour le restaurant et le market."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu dans les sources consultées ; en alerte, probablement à quitter (déduction)."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Le marina déconseille fortement le mouillage à l'ancre autour de Deep Bay pour protéger le milieu marin."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage fortement déconseillé autour de Deep Bay (milieu marin) ; bouées ou marina conseillées",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Recommandation du marina de ne pas mouiller à l'ancre à proximité, pour préserver les fonds."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Oil Nut Bay n'est pas un port d'entrée ; les formalités se font à terre dans un port officiel (déduction)."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Spanish Town (Virgin Gorda), douane et immigration",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les formalités d'entrée à Virgin Gorda se font à Spanish Town, de mémoire, à confirmer."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de plage et débarquement difficile d'après le dossier ; on accoste au ponton ou à la bouée."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "30",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Tarif de mouillage affiché sur la page du marina : 30 $ la nuit jusqu'à 60 pi, 120 $ jusqu'à 120 pi."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Les tarifs du marina sont affichés en dollars US."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "30 $ ≤60 pi, 120 $ ≤120 pi, par nuit ; tarifs marina, à confirmer",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Tarif publié sans date précise ; la fiche tarifaire 2025 n'a pas pu être lue, d'où la prudence."
+   },
+   {
+    "champ": "activites",
+    "valeur": "glisse;gastronomie",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Centre nautique Deep Bay et restaurant Nova sur place ; activités saisonnières, certaines fermées en août–octobre 2026."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison 20 déc.–26 avr. (tarifs supérieurs)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Le marina applique ses tarifs les plus hauts de décembre à avril, période généralement la plus fréquentée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Restaurant Nova ouvert jusqu'à 21 h et navette à la demande jusqu'à 22 h 30 ; animation légère le soir."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/",
+    "justification": "Seulement 11 bouées attribuées au premier arrivé : la demande est probablement forte, sans chiffre publié."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eaux généralement claires aux BVI ; qualité du bassin de la marina non mesurée dans les sources."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Moustiques et sargasses saisonniers aux Antilles ; aucune indication précise pour ce bassin."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie entourée de collines et d'îlots, cadre typique du North Sound de Virgin Gorda."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://oilnutbay.com/wp-content/uploads/2025/04/ONB_Marina-Rates.pdf",
+    "justification": "La fiche tarifaire du marina propose la glace en sac à 6 $."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Ramassage des ordures proposé par le marina, à 5 $ le sac."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.oilnutbay.com/marina-village?pop=0",
+    "justification": "Eau douce vendue par le marina à 0,25 $ le gallon ; le branchement au quai n'est pas précisé."
+   }
+  ],
+  "remarque": "Pages lues : la page Marina Village et la page « ONB Luxury Marina » du site officiel ; la fiche tarifaire 2025 (PDF) renvoie une erreur 404 et n'a pas été lue, les tarifs viennent donc de la page du marina. Pas de profondeur ni de tirant publiés pour les bouées de Deep Bay, ni de canal VHF : ces champs restent vides. Sûreté, fonds marins, qualité de l'eau et trajet en annexe n'ont pas été vérifiés. Le centre nautique Deep Bay Watersports et les restaurants sont fermés du 21 août au 15 octobre 2026. Plusieurs valeurs (abri, vent irrégulier, clearance, eau, nuisances) reposent sur des connaissances générales et sont marquées faible ou moyenne.",
+  "_tours": 9,
+  "_cout_usd": 0.06353621000000001
+ }
+}

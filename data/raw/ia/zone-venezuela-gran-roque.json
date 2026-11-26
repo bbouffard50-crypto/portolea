@@ -1,0 +1,60 @@
+{
+ "empreinte": "65671c03b272e250552e77982349f9d663ad7a8c",
+ "date": "2026-11-26",
+ "modele": "haiku",
+ "dossier": {
+  "zone": "Gran Roque",
+  "niveau": "île",
+  "pays": "Venezuela",
+  "dans": "Los Roques",
+  "escales": [
+   "Gran Roque (mouillage)"
+  ],
+  "guide": [
+   "Los Roques : Gran Roque, Francisquí, Crasquí, Cayo de Agua et autres cayos — Ce que le guide retient : Parc national d’une cinquantaine d’îlots, à 80 milles au nord de Caracas ; pas de marina, escale et contrôle devant Gran Roque. Appel obligatoire Guardacostas et INEA VHF 16 avant de mouiller. Tous les jours 8 h–16 h. Ancre devant Gran Roque. Présentation à l’arrivée sur Gran Roque : Guardacostas, INEA, SAIME, SENIAT, Inparques ; après enregistrement, permis Inparques listant les cayes autorisées. Rejet interdit dans le parc. Los Roques reste en vigilance renforcée. Pas de carburant public plaisance ; aucune eau ; aucun dépannage. Douches et WC dans les posadas et restaurants. Petites épiceries, boulangerie, restaurants, posadas."
+  ]
+ },
+ "reponse": {
+  "nom_article": "Gran Roque",
+  "description": [
+   "Gran Roque est la seule île habitée de Los Roques, un parc national vénézuélien situé à environ 80 milles au nord de Caracas, dans la mer des Caraïbes. L'archipel compte une cinquantaine d'îlots, de cayes et de bancs de sable aux eaux claires, protégés depuis 1972 pour leurs oiseaux de mer et leur vie marine. L'île en est le centre administratif et touristique : c'est là que vivent les habitants, et que se regroupent les posadas, les restaurants et l'aéroport.",
+   "Pour un voilier, Gran Roque est l'escale où l'on entre dans l'archipel. On mouille devant le village, du côté ouest de l'île, dans une eau abritée ; l'annexe accoste au ponton flottant près de la plage. Il n'y a ni marina ni service pour la plaisance : l'eau, le carburant et le dépannage manquent, il faut donc prévoir son autonomie avant d'arriver. À terre, on trouve de petites épiceries, une boulangerie, des restaurants et des posadas, qui offrent douches et toilettes."
+  ],
+  "arriver": [
+   [
+    "Entrée et formalités",
+    "Appeler la Guardacostas et l'INEA sur VHF 16 avant de mouiller. Les formalités se font tous les jours de 8 h à 16 h. Présentation à Gran Roque : Guardacostas, INEA, SAIME, SENIAT, puis Inparques, qui délivre le permis listant les cayes autorisées."
+   ],
+   [
+    "Mouillage et parc",
+    "Mouiller devant Gran Roque, côté ouest. Il n'y a pas de marina. Les cayes autorisées sont celles inscrites sur le permis Inparques. Rejet interdit dans le parc : garder eaux usées et déchets à bord."
+   ],
+   [
+    "Approche et services",
+    "Approche de jour, par l'ouest : les récifs au sud et à l'est protègent le secteur, mais la houle y déferle, et les cartes électroniques se sont montrées peu fiables. Pas de carburant, d'eau ni de dépannage pour la plaisance. Douches et WC dans les posadas et restaurants."
+   ]
+  ],
+  "histoire": [
+   [
+    "Vers 1910",
+    "Des familles de pêcheurs venues de l'île de Margarita s'installent et font grandir le village de Gran Roque."
+   ],
+   [
+    "1972",
+    "Le gouvernement vénézuélien déclare l'archipel parc national, pour ses oiseaux de mer et sa vie marine."
+   ],
+   [
+    "Septembre 2019",
+    "Un nouvel aéroport est inauguré sur Gran Roque."
+   ]
+  ],
+  "evenements": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago",
+   "https://sailmagazine.com/cruising/cruising-the-los-roques-archipelago/"
+  ],
+  "remarque": "Noonsite a répondu 403 et n'a pas été lu ; les formalités viennent du dossier et d'un récit de 2019 : frais, taux et ordre à reconfirmer. Le dossier parle d'une cinquantaine d'îlots, la page encyclopédique d'environ 350 : j'ai gardé le chiffre du dossier. Le récit de 2019 décrit des demandes de paiement hors circuit officiel (immigration, inspection) ; conseiller de conserver tous les reçus. Le dossier signale une vigilance renforcée : à confirmer avant le départ. Les chiffres de population divergent et ne sont pas repris. Pas d'événement annuel vérifié, donc liste vide.",
+  "_tours": 10,
+  "_cout_usd": 0.06188345
+ }
+}

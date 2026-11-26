@@ -1,6 +1,6 @@
 {
- "empreinte": "44ad382b05ded7e9dfcf0f40a73eac6ef696cf34",
- "date": "2026-11-24",
+ "empreinte": "a07ca2f1f4f6672586e6d71893ca74c72f764422",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -26,7 +26,25 @@
    "svc_eau_bidons": "Sur place (Eau en bidons)",
    "svc_gazole": "Sur place (Gazole)",
    "svc_essence": "Sur place (Essence)",
-   "svc_bar": "Sur place (Bar ou snack)"
+   "svc_bar": "Sur place (Bar ou snack)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "abri_de": "NE ; E (Secteurs abrités du vent)",
+   "saison": "Juin à novembre : alizés irréguliers, brises variables  ;  risque cyclonique (Saison défavorable)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "statut_detail": "Ancre seulement en zone dégagée, hors herbiers protégés et couloirs d'annexes (Détail du statut (texte court))",
+   "clearance": "Non (Clearance sur place)",
+   "clearance_detail": "Le Marin, à 2–3 milles (formalités et carburant) (Port d’entrée le plus proche)",
+   "debarque_mouille": "Oui (Débarquement les pieds dans l’eau)",
+   "prix_montant": "0 (Prix par nuit (nombre ; 0 = gratuit))",
+   "prix_devise": "€ (Devise)",
+   "prix_detail": "Mouillage libre à l'ancre  ;  bouées éventuelles non vérifiées (Détail du prix)",
+   "affluence_periode": "Week-ends en journée (Période chargée)",
+   "calme": "Animé en journée (Calme)",
+   "eau": "Claire (Qualité de l’eau)",
+   "plage": "Belle plage (Plage)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "relu": "oui"
   },
   "guide": [
    "Anse Michel",
@@ -63,36 +81,6 @@
     "texte": "libre, 120 caractères au plus, un nombre"
    },
    {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
-   },
-   {
-    "champ": "abri_de",
-    "libelle": "Secteurs abrités du vent",
-    "genre": "multi",
-    "valeurs": {
-     "N": "N",
-     "NE": "NE",
-     "E": "E",
-     "SE": "SE",
-     "S": "S",
-     "SO": "SO",
-     "O": "O",
-     "NO": "NO"
-    }
-   },
-   {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -101,38 +89,6 @@
      "reglemente": "Réglementé en cas d’alerte",
      "non": "À quitter en cas d’alerte"
     }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
    },
    {
     "champ": "trajet_annexe",
@@ -145,43 +101,6 @@
     }
    },
    {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "prix_montant",
-    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "prix_devise",
-    "libelle": "Devise",
-    "genre": "choix",
-    "valeurs": {
-     "EUR": "€",
-     "USD": "US$",
-     "XCD": "EC$",
-     "BSD": "BS$",
-     "BBD": "BB$",
-     "TTD": "TT$",
-     "ANG": "Florin (ANG)",
-     "AWG": "Florin (AWG)",
-     "DOP": "Peso (DOP)"
-    }
-   },
-   {
-    "champ": "prix_detail",
-    "libelle": "Détail du prix",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "surete_note",
     "libelle": "Sûreté : précision",
     "genre": "texte",
@@ -190,12 +109,6 @@
    {
     "champ": "calme_note",
     "libelle": "Calme : précision",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "affluence_periode",
-    "libelle": "Période chargée",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
    },
@@ -211,18 +124,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
     "champ": "affluence",
     "libelle": "Affluence",
     "genre": "choix",
@@ -235,18 +136,6 @@
     }
    },
    {
-    "champ": "eau",
-    "libelle": "Qualité de l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "cristalline": "Cristalline",
-     "claire": "Claire",
-     "correcte": "Correcte",
-     "trouble": "Trouble",
-     "polluee": "Polluée"
-    }
-   },
-   {
     "champ": "nuisances",
     "libelle": "Nuisances",
     "genre": "choix",
@@ -254,30 +143,6 @@
      "aucune": "Aucune",
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
-    }
-   },
-   {
-    "champ": "plage",
-    "libelle": "Plage",
-    "genre": "choix",
-    "valeurs": {
-     "remarquable": "Plage remarquable",
-     "belle": "Belle plage",
-     "petite": "Petite plage",
-     "peu": "Plage peu engageante",
-     "sans_objet": "Pas de plage"
-    }
-   },
-   {
-    "champ": "fonds_marins",
-    "libelle": "Fonds marins",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnels": "Exceptionnels",
-     "tres_beaux": "Très beaux",
-     "interessants": "Intéressants",
-     "pauvres": "Pauvres",
-     "rien": "Rien à voir"
     }
    },
    {
@@ -302,7 +167,6 @@
    },
    "champs": {
     "svc_glace": "Glace",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
@@ -332,68 +196,44 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "capacite",
-    "valeur": "grande",
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
+    "justification": "Plage citée par Martinique Tourisme, fréquentée par les kiteurs, planchistes et familles le week-end ; baie touristique de Sainte-Anne."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
+    "justification": "Plage ombragée à eau claire et peu profonde, décrite par Martinique Tourisme, sur le Cap Chevalier."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://charter-compass-pro.lovable.app/journal/sainte-anne-martinique-yacht-charter-cruising-guide",
+    "justification": "Sargasses signalées dans la baie de Sainte-Anne par un blog de charter (2026) ; source peu fiable, à recouper."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Plan d'eau abrité d'une certaine étendue derrière la barrière de récifs, d'après le guide ; aucun nombre de places trouvé."
+    "justification": "Plage très fréquentée en journée ; aucun incident précis trouvé dans les sources, vigilance habituelle pour l'annexe."
    },
    {
-    "champ": "maree",
+    "champ": "abri_cyclonique",
     "valeur": "non",
-    "confiance": "moyenne",
+    "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Marées de faible amplitude aux Antilles françaises ; courant négligeable dans cette baie."
-   },
-   {
-    "champ": "abri_de",
-    "valeur": "E; NE",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide signale un abri contre les alizés d'est à nord-est derrière la barrière de récifs."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : alizés irréguliers, brises variables ; risque cyclonique",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Alizés plus stables de décembre à avril ; de juin à novembre ils se mêlent à des brises variables, selon ce guide."
-   },
-   {
-    "champ": "statut",
-    "valeur": "restreint",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide limite le mouillage aux zones dégagées, hors herbiers protégés et couloirs d'annexes : une restriction par zone."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancre seulement en zone dégagée, hors herbiers protégés et couloirs d'annexes",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Restriction de zone issue des consignes du guide ; aucun arrêté spécifique à Anse Michel trouvé."
-   },
-   {
-    "champ": "clearance",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide renvoie les formalités vers Le Marin ; pas de port d'entrée signalé sur place."
-   },
-   {
-    "champ": "clearance_detail",
-    "valeur": "Le Marin, à 2–3 milles (formalités et carburant)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Distance et services indiqués par le guide ; à vérifier sur carte."
+    "justification": "Mouillage ouvert, sans mangrove ; les trous à cyclone réglementés de Sainte-Anne sont près du bourg, pas à Anse Michel."
    },
    {
     "champ": "trajet_annexe",
@@ -401,111 +241,47 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Annexe vers le bourg de Sainte-Anne selon le guide ; distance exacte et exposition au clapot non vérifiées."
+    "justification": "Annexe vers le bourg de Sainte-Anne, distance non chiffrée dans le dossier ; trajet probablement supérieur à 200 m."
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "oui",
-    "confiance": "moyenne",
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
     "source": "connaissance",
     "url": "",
-    "justification": "Plage de sable accessible à pied depuis le mouillage ; débarquement habituel sur la plage."
+    "justification": "L'aéroport Aimé-Césaire est au Lamentin, à plusieurs dizaines de kilomètres de Sainte-Anne."
    },
    {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Mouillage à l'ancre sans redevance connue ; aucun tarif trouvé pour ce site."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Martinique, département français : monnaie en euros."
-   },
-   {
-    "champ": "prix_detail",
-    "valeur": "Mouillage libre à l'ancre ; bouées éventuelles non vérifiées",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun tarif trouvé ; pas de bouée payante identifiée pour ce site."
-   },
-   {
-    "champ": "affluence_periode",
-    "valeur": "Week-ends en journée",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
-    "justification": "Site de tourisme : plage très fréquentée le week-end par familles et adeptes de planche à voile et de kite."
-   },
-   {
-    "champ": "calme",
-    "valeur": "anime_jour",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
-    "justification": "Fréquentation diurne, surtout le week-end, liée à la plage et aux sports de glisse ; signalée par le site de tourisme."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "frequente",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
-    "justification": "Plage populaire le week-end selon le site de tourisme ; affluence en semaine non vérifiée."
-   },
-   {
-    "champ": "eau",
-    "valeur": "claire",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
-    "justification": "Le site de tourisme décrit une eau claire et peu profonde près de la plage."
-   },
-   {
-    "champ": "nuisances",
-    "valeur": "ponctuelles",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Sargasses parfois présentes sur la côte sud-est de la Martinique selon la saison ; non vérifié pour ce site."
-   },
-   {
-    "champ": "plage",
-    "valeur": "belle",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.martinique.org/en/things-to-do/public-natural-sites/anse-michel",
-    "justification": "Plage ombragée, eau claire et peu profonde, très fréquentée, selon le site de tourisme de la Martinique."
-   },
-   {
-    "champ": "fonds_marins",
-    "valeur": "interessants",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Récifs et herbiers à proximité selon le guide ; pas d'inventaire sous-marin trouvé pour ce site."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Baie encadrée de mornes et de récifs près de la presqu'île de Sainte-Anne ; appréciation sans source chiffrée."
-   },
-   {
-    "champ": "svc_eau_quai",
+    "champ": "svc_travel_lift",
     "valeur": "absent",
     "confiance": "moyenne",
     "source": "connaissance",
     "url": "",
-    "justification": "Pas de quai sur ce mouillage ; le guide renvoie l'eau vers Le Marin."
+    "justification": "Pas de travel-lift à Sainte-Anne ; les moyens de levage sont au Marin, à 2–3 milles selon le dossier."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de cale de halage connue à Sainte-Anne ; les chantiers se trouvent au Marin."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aire de carénage connue à Sainte-Anne ; les installations sont au Marin."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune station de pompage des eaux noires recensée à Sainte-Anne dans les sources consultées ; à vérifier."
    },
    {
     "champ": "svc_medecin",
@@ -513,11 +289,27 @@
     "confiance": "faible",
     "source": "connaissance",
     "url": "",
-    "justification": "Bourg de Sainte-Anne tout proche ; médecin probablement à 1 à 3 km, non vérifié."
+    "justification": "Médecins installés dans le bourg de Sainte-Anne, à environ 1 à 3 km du mouillage."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Distributeur de billets au bourg de Sainte-Anne, à quelques kilomètres du mouillage."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "proximite",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Taxis disponibles depuis le bourg de Sainte-Anne, à environ 1 à 3 km du mouillage."
    }
   ],
-  "remarque": "Recherches peu concluantes sur Anse Michel même : aucune page n'a décrit son mouillage, ses bouées ni un arrêté le concernant. La page martinique.org citée n'a pas livré son contenu à la lecture directe ; ses éléments (plage, eau claire, fréquentation) viennent du résumé de recherche. Les champs bouees, tirant_max, longueur_max, abri_cyclonique, surete et calme_note restent vides faute de source. Le guide (Le Marin, Sainte-Anne) a servi de base pour plusieurs champs, marqués « connaissance ». À vérifier localement avant publication, notamment statut et capacite.",
-  "_tours": 8,
-  "_cout_usd": 0.062493879999999995
+  "remarque": "Recherches peu concluantes sur Anse Michel comme mouillage : aucune source ne décrit ses bouées, son tirant, sa longueur max ni sa capacité, donc ces champs restent absents. La page Martinique Tourisme consultée n'a pas livré son texte (contenu tronqué), les valeurs « paysage » et « affluence » s'appuient sur l'extrait de recherche. L'arrêté préfectoral de Sainte-Anne (bande littorale des 300 m) n'a pu être lu (PDF en erreur 404) : son application à Anse Michel n'est pas vérifiée. Les champs de sûreté, abri cyclonique et trajet en annexe reposent sur des déductions, à confirmer par un plaisancier local. Les sources d'avis de plaisanciers étaient inaccessibles (erreurs 403 et 404).",
+  "_tours": 9,
+  "_cout_usd": 0.04643046
  }
 }

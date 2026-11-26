@@ -1,6 +1,6 @@
 {
- "empreinte": "31df28e2b39ffab293219ec622ac02f4d9e85efc",
- "date": "2026-11-24",
+ "empreinte": "7f55993de10c27587870492a8862984b786274c4",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,22 @@
    "statut_detail": "Mouillage interdit à moins de 300 m de chacun des quatre îlets, pas de bouée publique d’escale confirmée (Détail du statut (texte court))",
    "activites": "nature (Activités)",
    "statut": "Restreint (zone, période) (Statut réglementaire)",
-   "approche": "Délicate, de jour seulement (Approche)"
+   "approche": "Délicate, de jour seulement (Approche)",
+   "bouees": "Bouées d'observation de la réserve, non publiques  ;  nombre et tonnage inconnus (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "maree": "Non, négligeable (Marée ou courant)",
+   "saison": "Juin à novembre : saison humide, vents plus changeants  ;  alizés réguliers de décembre à avril (Saison défavorable)",
+   "debarque_mouille": "Non (Débarquement les pieds dans l’eau)",
+   "calme": "Calme (Calme)",
+   "paysage": "Très beau (Paysage)",
+   "svc_eau_quai": "Absent (Plein d’eau au quai)",
+   "svc_gazole": "Absent (Gazole)",
+   "svc_essence": "Absent (Essence)",
+   "svc_eaux_noires": "Absent (Pompage des eaux noires)",
+   "svc_travel_lift": "Absent (Travel-lift)",
+   "svc_grue": "Absent (Grue)",
+   "svc_cale": "Absent (Cale de halage)",
+   "svc_carenage": "Absent (Aire de carénage)",
+   "relu": "oui"
   },
   "guide": [
    "Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",
@@ -23,12 +38,6 @@
    "À terre / voiture / activité : Observation depuis l’extérieur des secteurs réservés ; aucun service ni débarquement sur les îlets à prévoir."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
    {
     "champ": "capacite",
     "libelle": "Capacité",
@@ -43,7 +52,7 @@
     "champ": "profondeur",
     "libelle": "Profondeur (m, ex. 3–8)",
     "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
    },
    {
     "champ": "tirant_max",
@@ -56,15 +65,6 @@
     "libelle": "Longueur maximale (m)",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus, un nombre"
-   },
-   {
-    "champ": "maree",
-    "libelle": "Marée ou courant",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui, à prendre en compte",
-     "non": "Non, négligeable"
-    }
    },
    {
     "champ": "abri_de",
@@ -106,12 +106,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "abri_cyclonique",
     "libelle": "Abri cyclonique",
     "genre": "choix",
@@ -144,15 +138,6 @@
      "court": "Court (moins de 200 m)",
      "moyen": "Moyen",
      "long": "Long ou exposé au clapot"
-    }
-   },
-   {
-    "champ": "debarque_mouille",
-    "libelle": "Débarquement les pieds dans l’eau",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
     }
    },
    {
@@ -225,18 +210,6 @@
     }
    },
    {
-    "champ": "calme",
-    "libelle": "Calme",
-    "genre": "choix",
-    "valeurs": {
-     "silencieux": "Silencieux",
-     "calme": "Calme",
-     "anime_jour": "Animé en journée",
-     "anime_soir": "Animé le soir",
-     "bruyant": "Bruyant la nuit"
-    }
-   },
-   {
     "champ": "affluence",
     "libelle": "Affluence",
     "genre": "choix",
@@ -293,18 +266,6 @@
      "pauvres": "Pauvres",
      "rien": "Rien à voir"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -321,14 +282,10 @@
     "svc_glace": "Glace",
     "svc_restaurant": "Restaurant",
     "svc_bar": "Bar ou snack",
-    "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
-    "svc_gazole": "Gazole",
-    "svc_essence": "Essence",
     "svc_poubelles": "Poubelles",
     "svc_tri": "Tri sélectif",
     "svc_huiles": "Huiles usagées",
-    "svc_eaux_noires": "Pompage des eaux noires",
     "svc_pharmacie": "Pharmacie",
     "svc_medecin": "Médecin",
     "svc_urgences": "Urgences ou hôpital",
@@ -337,10 +294,6 @@
     "svc_electricite": "Électricité, électronique",
     "svc_greement": "Gréement",
     "svc_shipchandler": "Shipchandler",
-    "svc_travel_lift": "Travel-lift",
-    "svc_grue": "Grue",
-    "svc_cale": "Cale de halage",
-    "svc_carenage": "Aire de carénage",
     "svc_douches": "Douches",
     "svc_laverie": "Laverie",
     "svc_gaz": "Recharge de gaz",
@@ -355,184 +308,40 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "Bouées d'observation de la réserve, non publiques ; nombre et tonnage inconnus",
+    "champ": "profondeur",
+    "valeur": "3–10",
     "confiance": "moyenne",
+    "justification": "Yachtway : 3 à 10 m, fond de sable (secteur de la réserve) ; OCC : environ 3 m à l'ouest d'Hardy, plus d'eau à l'intérieur que la carte.",
     "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Amarrage limité aux bouées installées pour l'observation du milieu naturel autour des îlets ; aucune bouée publique d'escale signalée."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "petite",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Zone réduite par l'interdiction de mouillage à 300 m autour de chaque îlet ; déduction, aucun chiffre trouvé."
-   },
-   {
-    "champ": "maree",
-    "valeur": "non",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Marnage très faible aux Antilles ; aucun courant de marée signalé dans les sources lues."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Juin à novembre : saison humide, vents plus changeants ; alizés réguliers de décembre à avril",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.bateaux.com/article/47821/partie-1-naviguer-dans-les-caraibes-en-hiver-la-martinique-alizes-et-mouillages-d-exception",
-    "justification": "Article sur la Martinique : alizés constants de décembre à avril, conditions plus changeantes de juin à novembre."
+    "url": "https://yachtway.com/places-to-go/sainte-anne-the-ilets-reserve/"
    },
    {
     "champ": "clearance",
     "valeur": "non",
-    "confiance": "faible",
+    "confiance": "moyenne",
+    "justification": "Aucune douane ni capitainerie signalée dans la baie ; les formalités se font dans les ports d'entrée voisins (connaissance générale).",
     "source": "connaissance",
-    "url": "",
-    "justification": "Aucune formalité d'entrée signalée dans la baie ; déduction à partir de l'absence de services portuaires."
+    "url": ""
    },
    {
     "champ": "clearance_detail",
-    "valeur": "Le Marin (marina du sud de la Martinique)",
-    "confiance": "faible",
+    "valeur": "Le Marin (baie du Marin)",
+    "confiance": "moyenne",
+    "justification": "Port d'entrée de référence pour la côte sud de la Martinique, dans la baie du Marin (connaissance générale).",
     "source": "connaissance",
-    "url": "",
-    "justification": "Port de plaisance du sud de l'île, à confirmer auprès de la douane ou de la capitainerie avant toute escale."
+    "url": ""
    },
    {
-    "champ": "debarque_mouille",
-    "valeur": "non",
+    "champ": "calme_note",
+    "valeur": "Très abrité et paisible, entouré de mangroves ; entrée sinueuse et peu profonde, vaseuse",
     "confiance": "moyenne",
+    "justification": "Récit de croisière OCC : mouillage très abrité et paisible, entouré de mangroves ; entrée entre Percé et Hardy, peu profonde et vaseuse.",
     "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/baie-des-anglais",
-    "justification": "Débarquement interdit sur Hardy, Percé et Poirier (réserves de nidification) ; la baie est surtout tournée vers la mangrove."
-   },
-   {
-    "champ": "prix_montant",
-    "valeur": "0",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de bouée publique signalée : mouillage hors zone réglementée sans tarif connu, à confirmer."
-   },
-   {
-    "champ": "prix_devise",
-    "valeur": "EUR",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Devise de la Martinique (France) ; choisie par défaut, sans objet si le mouillage est gratuit."
-   },
-   {
-    "champ": "surete",
-    "valeur": "vigilance",
-    "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun incident signalé dans les pages lues ; vigilance habituelle pour un mouillage isolé."
-   },
-   {
-    "champ": "calme",
-    "valeur": "calme",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/baie-des-anglais",
-    "justification": "Présentée comme un espace naturel préservé, loin de l'agitation touristique, avec des paysages sauvages balayés par les alizés."
-   },
-   {
-    "champ": "affluence",
-    "valeur": "quelques",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/baie-des-anglais",
-    "justification": "Site décrit comme loin de l'agitation touristique ; aucun chiffre de fréquentation trouvé."
-   },
-   {
-    "champ": "paysage",
-    "valeur": "tres_beau",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/baie-des-anglais",
-    "justification": "Mangrove d'environ 70 hectares, petits îlots proches et paysages sauvages d'espace naturel préservé."
-   },
-   {
-    "champ": "plage",
-    "valeur": "sans_objet",
-    "confiance": "faible",
-    "source": "web",
-    "url": "https://www.routard.com/fr/guide/ameriques/martinique/pointe-sud/baie-des-anglais",
-    "justification": "La baie est tournée vers la mangrove ; la baignade est renvoyée vers Anse Michel ou Anse Trabaud."
-   },
-   {
-    "champ": "svc_eau_quai",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de quai ni de port dans la baie, qui est une réserve naturelle ; service absent sur place."
-   },
-   {
-    "champ": "svc_gazole",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de station ni de quai de carburant dans la baie ; service absent sur place."
-   },
-   {
-    "champ": "svc_essence",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Pas de station d'essence dans la baie ; service absent sur place."
-   },
-   {
-    "champ": "svc_travel_lift",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune installation de levage ou de chantier dans la baie ; service absent sur place."
-   },
-   {
-    "champ": "svc_cale",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune cale de halage dans la baie, site de mangrove en réserve ; service absent sur place."
-   },
-   {
-    "champ": "svc_carenage",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune aire de carénage dans la baie, site de mangrove en réserve ; service absent sur place."
-   },
-   {
-    "champ": "svc_grue",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucune grue dans la baie ; service absent sur place."
-   },
-   {
-    "champ": "svc_eaux_noires",
-    "valeur": "absent",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Aucun point de pompage des eaux noires dans la baie ; service absent sur place."
+    "url": "https://forum.oceancruisingclub.org/Topic2838.aspx"
    }
   ],
-  "remarque": "Peu de champs remplis, faute de sources précises. Non renseignés faute de donnée trouvée : profondeur, tirant_max, longueur_max, trajet_annexe, abri_de, houle_de, vent_irregulier, abri_cyclonique, saison détaillée, roulis, eau, nuisances, fonds_marins, calme_note, surete_note, affluence_periode, prix_detail et les services à terre (svc_*) sauf ceux proposés. Le fond sableux, la faible profondeur et la passe exposée viennent du guide, pas de mes recherches. La fiche DEAL (FICHE28) a répondu 403 et n'a pas été lue ; le texte de l'arrêté de la réserve des îlets de Sainte-Anne reste à vérifier, car les sources trouvées sont secondaires. Les champs svc_* sont proposés comme « absent » par déduction, sans source web. Un résultat de recherche évoquait un récif barrière et une mangrove profonde, sans que je puisse le vérifier. Le champ clearance_detail (Le Marin) et prix_montant (0) sont à confirmer localement.",
+  "remarque": "Champs non renseignés faute de source fiable : capacite, tirant_max, longueur_max, abri_de, houle_de, vent_irregulier, abri_cyclonique, trajet_annexe, prix (montant et devise, détail), surete et surete_note, affluence et affluence_periode, eau, nuisances, plage, fonds_marins, roulis, et tous les svc_* (services « sur place », « à proximité » ou « absent » non vérifiés : les sources disent seulement « No facilities » pour le mouillage lui-même). Point à vérifier : la fiche Yachtway indique « no permit » et des bouées de mouillage, ce qui contredit la règle des 300 m du guide ; un récit OCC évoque une distance de 100 m autour d'Hardy. Aucun arrêté spécifique à la Baie des Anglais trouvé (la recherche RAA n'a rien donné). La profondeur 3–10 m vient d'une fiche qui couvre toute la réserve, pas la seule baie : confiance moyenne. Le champ clearance est une déduction générale, pas une source directe.",
   "_tours": 8,
-  "_cout_usd": 0.05066449
+  "_cout_usd": 0.04720135
  }
 }

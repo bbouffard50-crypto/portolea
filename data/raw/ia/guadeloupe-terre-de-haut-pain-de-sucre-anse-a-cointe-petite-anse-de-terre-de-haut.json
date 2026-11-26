@@ -1,6 +1,6 @@
 {
- "empreinte": "8bd0ce5f1fae02c8df6f7231070cadecbfc8b9ac",
- "date": "2026-11-24",
+ "empreinte": "9baece9509deb697c8722945800de668eb6fa8cd",
+ "date": "2026-11-25",
  "modele": "haiku",
  "reseau": true,
  "navigateur": false,
@@ -15,7 +15,20 @@
    "profondeur": "10 (Profondeur (m, ex. 3–8))",
    "plage": "Petite plage (Plage)",
    "fonds_marins": "Intéressants (Fonds marins)",
-   "svc_restaurant": "Sur place (Restaurant)"
+   "svc_restaurant": "Sur place (Restaurant)",
+   "bouees": "12 bouées visiteurs  ;  gérées par LSM  ;  réservation possible à l'avance (Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal)",
+   "capacite": "Une dizaine de bateaux (Capacité)",
+   "saison": "Saison cyclonique juin–novembre  ;  alizés soutenus de décembre à avril (Saison défavorable)",
+   "abri_cyclonique": "À quitter en cas d’alerte (Abri cyclonique)",
+   "statut": "Bouées obligatoires (Statut réglementaire)",
+   "statut_detail": "Ancrage interdit  ;  bouées visiteurs payantes gérées par LSM, réservables à l'avance (Détail du statut (texte court))",
+   "clearance": "Oui (Clearance sur place)",
+   "clearance_detail": "Terre-de-Haut, bourg (même île) (Port d’entrée le plus proche)",
+   "activites": "plongée ; nature (Activités)",
+   "paysage": "Exceptionnel (Paysage)",
+   "svc_bar": "À proximité (1 à 3 km) (Bar ou snack)",
+   "svc_ferry": "À proximité (1 à 3 km) (Ferry)",
+   "relu": "oui"
   },
   "guide": [
    "Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut",
@@ -23,22 +36,6 @@
    "Débarquement, commodités et balade : Petite plage et palmes-masque-tuba par mer calme ; débarquement en annexe selon conditions puis marche vers le bourg. Pas de services nautiques ni location confirmés dans l’anse."
   ],
   "manquants": [
-   {
-    "champ": "bouees",
-    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "capacite",
-    "libelle": "Capacité",
-    "genre": "choix",
-    "valeurs": {
-     "petite": "1 à 3 bateaux",
-     "moyenne": "Une dizaine de bateaux",
-     "grande": "Grand plan d’eau"
-    }
-   },
    {
     "champ": "tirant_max",
     "libelle": "Tirant d’eau maximal (m)",
@@ -100,54 +97,6 @@
     }
    },
    {
-    "champ": "saison",
-    "libelle": "Saison défavorable",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "abri_cyclonique",
-    "libelle": "Abri cyclonique",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Trou à cyclone reconnu",
-     "reglemente": "Réglementé en cas d’alerte",
-     "non": "À quitter en cas d’alerte"
-    }
-   },
-   {
-    "champ": "statut",
-    "libelle": "Statut réglementaire",
-    "genre": "choix",
-    "valeurs": {
-     "autorise": "Autorisé",
-     "bouees": "Bouées obligatoires",
-     "restreint": "Restreint (zone, période)",
-     "interdit": "Interdit"
-    }
-   },
-   {
-    "champ": "statut_detail",
-    "libelle": "Détail du statut (texte court)",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "clearance",
-    "libelle": "Clearance sur place",
-    "genre": "choix",
-    "valeurs": {
-     "oui": "Oui",
-     "non": "Non"
-    }
-   },
-   {
-    "champ": "clearance_detail",
-    "libelle": "Port d’entrée le plus proche",
-    "genre": "texte",
-    "texte": "libre, 120 caractères au plus"
-   },
-   {
     "champ": "trajet_annexe",
     "libelle": "Trajet en annexe",
     "genre": "choix",
@@ -193,21 +142,6 @@
     "libelle": "Détail du prix",
     "genre": "texte",
     "texte": "libre, 120 caractères au plus"
-   },
-   {
-    "champ": "activites",
-    "libelle": "Activités",
-    "genre": "multi",
-    "valeurs": {
-     "plongee": "plongée",
-     "randonnee": "randonnée",
-     "glisse": "glisse",
-     "peche": "pêche",
-     "observation": "nature",
-     "visite": "culture et patrimoine",
-     "gastronomie": "marchés et gastronomie",
-     "excursion": "excursions"
-    }
    },
    {
     "champ": "surete_note",
@@ -307,18 +241,6 @@
      "ponctuelles": "Ponctuelles, selon le vent ou la saison",
      "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
     }
-   },
-   {
-    "champ": "paysage",
-    "libelle": "Paysage",
-    "genre": "choix",
-    "valeurs": {
-     "exceptionnel": "Exceptionnel",
-     "tres_beau": "Très beau",
-     "agreable": "Agréable",
-     "ordinaire": "Ordinaire",
-     "urbain": "Urbain ou industriel"
-    }
    }
   ],
   "services_manquants": {
@@ -333,7 +255,6 @@
     "svc_boulangerie": "Boulangerie",
     "svc_marche": "Marché",
     "svc_glace": "Glace",
-    "svc_bar": "Bar ou snack",
     "svc_eau_quai": "Plein d’eau au quai",
     "svc_eau_bidons": "Eau en bidons",
     "svc_gazole": "Gazole",
@@ -359,7 +280,6 @@
     "svc_gaz": "Recharge de gaz",
     "svc_location_voiture": "Location de voitures",
     "svc_taxi": "Taxi ou bus",
-    "svc_ferry": "Ferry",
     "svc_aeroport": "Aéroport",
     "svc_distributeur": "Distributeur"
    }
@@ -368,144 +288,113 @@
  "reponse": {
   "propositions": [
    {
-    "champ": "bouees",
-    "valeur": "12 bouées visiteurs ; gérées par LSM ; réservation possible à l'avance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
-    "justification": "Navily annonce 12 bouées visiteurs ; Noonsite (extrait de recherche) indique une gestion par LSM avec réservation anticipée. Page Noonsite non lisible (403)."
-   },
-   {
-    "champ": "capacite",
-    "valeur": "moyenne",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
-    "justification": "Une douzaine de bouées visiteurs correspond à « une dizaine de bateaux » ; chiffre issu d'un listing Navily, non vérifié sur place."
-   },
-   {
-    "champ": "statut",
-    "valeur": "bouees",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
-    "justification": "Navily indique que l'ancrage est interdit et que des bouées visiteurs sont proposées ; le guide précise aussi que les bouées sont payantes."
-   },
-   {
-    "champ": "statut_detail",
-    "valeur": "Ancrage interdit ; bouées visiteurs payantes gérées par LSM, réservables à l'avance",
-    "confiance": "moyenne",
-    "source": "web",
-    "url": "https://www.navily.com/fr/mouillage/petite-anse/13314",
-    "justification": "Résume le listing Navily (ancrage interdit, 12 bouées) et la gestion LSM signalée par Noonsite ; à confirmer auprès de la capitainerie."
-   },
-   {
-    "champ": "saison",
-    "valeur": "Saison cyclonique juin–novembre ; alizés soutenus de décembre à avril",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Repère climatique général des Petites Antilles : saison cyclonique de juin à novembre, alizés plus soutenus en hiver."
-   },
-   {
-    "champ": "abri_cyclonique",
+    "champ": "maree",
     "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Pas de trou à cyclone reconnu dans l'anse ; le mouillage est à quitter en cas d'alerte cyclonique."
+    "justification": "Marées des Antilles françaises de faible amplitude (quelques dizaines de cm) ; courant négligeable au mouillage."
    },
    {
-    "champ": "clearance",
-    "valeur": "oui",
+    "champ": "debarque_mouille",
+    "valeur": "non",
     "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Les Saintes ont un poste d'entrée/sortie aux formalités (douane, police) au bourg de Terre-de-Haut, même île que le mouillage."
+    "justification": "Le guide indique un débarquement en annexe selon conditions, et non pieds dans l'eau depuis la plage."
    },
    {
-    "champ": "clearance_detail",
-    "valeur": "Terre-de-Haut, bourg (même île)",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Formalités d'entrée au bourg de Terre-de-Haut, à environ 1 à 2 km du Pain de Sucre ; à vérifier auprès des autorités locales."
-   },
-   {
-    "champ": "trajet_annexe",
-    "valeur": "moyen",
+    "champ": "prix_montant",
+    "valeur": "13",
     "confiance": "faible",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le guide évoque un débarquement en annexe selon conditions puis une marche vers le bourg ; distance exacte non documentée."
+    "source": "web",
+    "url": "https://www.cruisingworld.com/story/destinations/les-saintesthe-caribbeans-best-kept-secret/",
+    "justification": "Récit de 2021 : bouée à 13 €, sans précision de durée ; tarif non confirmé par LSM et peut avoir changé."
    },
    {
-    "champ": "activites",
-    "valeur": "plongee;observation",
-    "confiance": "moyenne",
+    "champ": "prix_devise",
+    "valeur": "EUR",
+    "confiance": "faible",
     "source": "web",
-    "url": "https://blog.mailasail.com/anastasia/posts/2015/5/30/457-pain-de-sucre-les-saintes",
-    "justification": "Un billet de 2015 signale baignade et plongée avec tuba depuis le bateau ; le guide mentionne aussi des dauphins fréquents au mouillage."
+    "url": "https://www.cruisingworld.com/story/destinations/les-saintesthe-caribbeans-best-kept-secret/",
+    "justification": "Tarif cité en euros dans un récit de 2021 ; devise française cohérente avec la Guadeloupe."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouée visiteur, tarif 2021 cité dans un récit ; à confirmer auprès de LSM",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruisingworld.com/story/destinations/les-saintesthe-caribbeans-best-kept-secret/",
+    "justification": "Un seul récit de 2021 donne ce tarif ; le guide ne mentionne aucun prix, donc à vérifier avant l'arrivée."
    },
    {
     "champ": "affluence",
-    "valeur": "quelques",
+    "valeur": "plein",
     "confiance": "faible",
     "source": "web",
-    "url": "https://blog.mailasail.com/anastasia/posts/2015/5/30/457-pain-de-sucre-les-saintes",
-    "justification": "Un billet de 2015 décrit le mouillage du Pain de Sucre plus calme que le mouillage principal ; données anciennes, à confirmer."
+    "url": "https://www.noonsite.com/report/iles-de-saintes-crowded-unwelcoming-update-february-2014/",
+    "justification": "Rapport de 2014 décrivant la baie très pleine ; le guide précise aussi qu'il faut demander un autre poste si complet."
    },
    {
-    "champ": "paysage",
-    "valeur": "exceptionnel",
+    "champ": "eau",
+    "valeur": "claire",
     "confiance": "moyenne",
     "source": "web",
-    "url": "https://figaronautisme.meteoconsult.fr/actus-nautisme-escales/2026-01-07/84338-baie-des-saintes-mouillage-dexception-dans-lune-des-plus-belles-anses-des-antilles",
-    "justification": "Un article nautique de janvier 2026 qualifie la baie des Saintes de mouillage d'exception ; page complète non lisible (403)."
+    "url": "https://www.cruisingworld.com/story/destinations/les-saintesthe-caribbeans-best-kept-secret/",
+    "justification": "Récit de 2021 décrivant une eau très claire dans la baie des Saintes, avec des fonds visibles."
    },
    {
-    "champ": "svc_bar",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Bars et snacks dans le bourg de Terre-de-Haut, à quelques centaines de mètres à un kilomètre et demi du Pain de Sucre."
+    "champ": "roulis",
+    "valeur": "leger",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruisingworld.com/story/destinations/les-saintesthe-caribbeans-best-kept-secret/",
+    "justification": "Récit de 2021 : roulis marqué à l'extérieur de la baie, eau calme une fois à l'abri du promontoire."
    },
    {
-    "champ": "svc_ferry",
-    "valeur": "proximite",
-    "confiance": "moyenne",
-    "source": "connaissance",
-    "url": "",
-    "justification": "Le ferry reliant Terre-de-Haut à la Guadeloupe continentale accoste au bourg, à distance de marche ou de taxi."
+    "champ": "approche",
+    "valeur": "jour",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/fr/places-to-go/iles-des-saintes-terre-de-haut/",
+    "justification": "Aucun danger particulier signalé pour l'approche ; la fiche conseille un briefing suffisant. Approche de jour prudente."
    },
    {
-    "champ": "svc_boulangerie",
-    "valeur": "proximite",
+    "champ": "surete",
+    "valeur": "vigilance",
     "confiance": "faible",
     "source": "connaissance",
-    "url": "",
-    "justification": "Le bourg de Terre-de-Haut compte des boulangeries, à environ 1 à 3 km du mouillage."
+    "justification": "Aucun incident grave relevé dans les sources ; vigilance habituelle recommandée contre les vols d'annexe."
    },
    {
     "champ": "svc_supermarche",
     "valeur": "proximite",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Épiceries et petites supérettes au bourg de Terre-de-Haut, à 1 à 3 km du mouillage ; pas de supermarché sur place."
+    "justification": "Épiceries et supérettes dans le bourg de Terre-de-Haut, accessible à pied depuis Pain de Sucre."
    },
    {
-    "champ": "svc_taxi",
+    "champ": "svc_boulangerie",
     "valeur": "proximite",
-    "confiance": "faible",
+    "confiance": "moyenne",
     "source": "connaissance",
-    "url": "",
-    "justification": "Taxis et moto-taxis sur l'île pour rejoindre le bourg depuis le Pain de Sucre ; disponibilité non vérifiée."
+    "justification": "Boulangerie dans le bourg de Terre-de-Haut, à une à deux marches du mouillage."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Pharmacie dans le bourg de Terre-de-Haut, accessible à pied depuis le mouillage."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "proximite",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Médecin et dispensaire dans le bourg de Terre-de-Haut, à distance de marche du mouillage."
    }
   ],
-  "remarque": "Pages Navily, Noonsite, Figaro Nautisme et le PDF de la DM (SC Baie de Pont-Pierre et Pain de Sucre) ont renvoyé 403 ; les faits viennent donc des extraits de recherche, ce qui explique les confiances moyennes. Le billet Mailasail (2015) est ancien. Rien trouvé de fiable sur tirant d'eau, longueur max, abri, houle, prix ni arrêté actuel de la ZMEL : ces champs restent vides. Le statut réglementaire et la gestion des bouées sont à confirmer auprès de LSM ou de la capitainerie de Terre-de-Haut (VHF 8 ou 12 selon les sources).",
-  "_tours": 10,
-  "_cout_usd": 0.04883871000000001
+  "remarque": "Recherches : 2 requêtes web (FR et EN) et 2 pages lues avec succès (Yachtway, Cruising World). Navily, Noonsite (docking) et Figaro Nautisme ont répondu 403 et n'ont pas été lues. Non renseignés faute de source fiable : tirant_max, longueur_max, houle_de, abri_de, vent_irregulier, trajet_annexe, surete_note, calme_note, affluence_periode, calme, nuisances et la plupart des services. Les tarifs trouvés datent de 2021 ; le guide ne donne pas de prix. La page Noonsite de 2014 (affluence) n'a pas été lue directement, seulement son titre et son résumé dans les résultats de recherche. Les services de proximité reposent sur la connaissance générale du bourg, non vérifiée sur le web.",
+  "_tours": 9,
+  "_cout_usd": 0.03429777
  }
 }
