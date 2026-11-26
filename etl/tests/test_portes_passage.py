@@ -121,6 +121,21 @@ class Portes(unittest.TestCase):
             self.assertAlmostEqual(min(pp.milles((lon, lat), coin[:2]) for coin in ILE), pp.LARGE, delta=0.05)
             self.assertIsNotNone(u)
 
+    def test_aretes_du_large(self):
+        # Entre les sorties vers le large et les portes les plus aiguës, jamais depuis un lieu, au-delà de `depuis`, sans toucher terre.
+        t = trame_ile()
+        portes = pp.portes([ILE], t)
+        sud, nord, ouest, est, lieu = (len(portes) + k for k in range(5))  # quatre sorties vers le large, puis un lieu
+        noeuds = portes + [(-61.9, 14.1, None, None), (-61.9, 14.9, None, None), (-61.9, 14.5, None, None), (-61.1, 14.5, None, None), (-61.95, 14.95, None, None)]
+        aretes = pp.au_large(noeuds, t, frozenset([lieu]), depuis=20, portee=100)
+        self.assertIn((sud, nord), aretes)  # 48 milles d'eau libre à l'ouest de l'île
+        self.assertNotIn((ouest, est), aretes)  # l'île est entre les deux
+        for a, b in aretes:
+            self.assertNotIn(lieu, (a, b))
+            self.assertGreater(pp.milles(noeuds[a], noeuds[b]), 20)
+            self.assertTrue(t.libre(noeuds[a][:2], noeuds[b][:2]))
+        self.assertEqual(pp.au_large(noeuds, t, frozenset([lieu])), set())  # rien en deçà d'une nuit de mer : le graphe côtier suffit
+
     def test_pas_de_porte_au_bord_d_une_tuile(self):
         coupe = [(lon, lat, lon > -61.6) for lon, lat, _ in ILE]  # les deux sommets ouest sont l'arête de la tuile
         self.assertEqual(len(pp.portes([coupe], trame_ile())), 2)
@@ -196,9 +211,25 @@ class GraphePublie(unittest.TestCase):
         noeuds, voisins, lieux = self.graphe
         self.assertGreater(len(lieux), 290)
         principal = set(pp.composantes(voisins, len(noeuds))[0])
-        hors = sorted(cle for cle, (n, _) in lieux.items() if n not in principal)
-        # Grand Cayman est à plus d'une nuit de mer (130 milles) de toute autre escale.
-        self.assertTrue(all(cle.startswith(("caraibes-gps/2.10/", "caraibes-gps/2.11/")) for cle in hors), hors)
+        # Grand Cayman, à plus d'une nuit de mer (130 milles) de toute autre escale, se relie par les arêtes du large.
+        self.assertEqual(sorted(cle for cle, (n, _) in lieux.items() if n not in principal), [])
+
+    def test_traversee_de_plusieurs_jours_au_large(self):
+        # Le Marin - Gran Roque (Los Roques) : 372 milles en ligne droite. Sans arête du large, la route suivait les îles de
+        # 130 milles en 130 milles : 456 milles par Los Testigos, La Blanquilla et La Orchila.
+        noeuds, voisins, lieux = self.graphe
+        d, pas = pp.route("guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance", "caraibes-gps/4.45/Gran Roque", self.graphe)
+        self.assertTrue(372 <= d <= 392, d)
+        self.assertGreater(max(pp.milles(a, b) for a, b in zip(pas, pas[1:])), 300)  # une seule grande ligne droite
+        def latitude(lon):  # là où la route coupe ce méridien
+            (xa, ya), (xb, yb) = next((a, b) for a, b in zip(pas, pas[1:]) if min(a[0], b[0]) <= lon <= max(a[0], b[0]))
+            return ya + (yb - ya) * (lon - xa) / (xb - xa)
+        # Los Testigos (11°23'N, 63°07'W) et La Blanquilla (11°51'N, 64°36'W) restent à plus de 50 milles dans le sud.
+        self.assertGreater(latitude(-63.12), 11.38 + 50 / 60)
+        self.assertGreater(latitude(-64.6), 11.85 + 50 / 60)
+        # Les trajets d'une journée ne changent pas : aucune arête du large n'est plus courte qu'une nuit de mer.
+        longues = [l for v in voisins.values() for l in v.values() if l > pp.PALIERS[-1][0]]
+        self.assertTrue(longues and max(longues) <= pp.TRAVERSEE)
 
     def test_route_symetrique(self):
         a, b, _ = self.TRAJETS[0]

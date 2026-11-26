@@ -51,18 +51,22 @@
       var l = x.lieu(cle) || {};
       lieux[cle] = { n: x.court(cle), la: l.la, lo: l.lo, u: /^\/[a-z]{2}\/[^\s"'<>]*$/.test(l.u || '') ? l.u : null, i: x.ile(l), p: x.pays(l.p) };
     };
-    var jours = p.jours.map(function (f) {
+    var jours = p.jours.map(function (f, x) {
+      // Les formalités du jour où elles se font (en traversée, l'entrée a lieu à l'atterrissage : `jour` du moteur).
+      var formalites = (p.formalites || []).filter(function (fo) { return fo.jour === x; });
       [f.de, f.vers, f.nuit].forEach(garder);
-      (f.formalites || []).forEach(function (fo) { garder(fo.lieu); });
-      return { date: p.datesSupposees ? null : f.date, type: f.type, de: f.de, vers: f.vers, nuit: f.nuit || null,
+      formalites.forEach(function (fo) { garder(fo.lieu); });
+      return { date: p.datesSupposees ? null : f.date, type: f.type, de: f.de, vers: f.vers, nuit: f.nuit || null, nuitsEnMer: f.nuitsEnMer || null,
         nm: f.etape ? f.etape.nm : null, heures: f.etape ? f.etape.heures : null, depart: f.departLocal || null, arrivee: f.arriveeLocal || null,
         trace: f.etape && f.etape.trace ? f.etape.trace.map(function (c) { return [Math.round(c[0] * 1e3) / 1e3, Math.round(c[1] * 1e3) / 1e3]; }) : null,
-        formalites: (f.formalites || []).map(function (fo) { return { type: fo.type, lieu: fo.lieu, bureau: fo.bureau || null }; }) };
+        formalites: formalites.map(function (fo) { return { type: fo.type, lieu: fo.lieu, bureau: fo.bureau || null }; }) };
     });
     garder(x.demande.depart);
     return { v: 1, nuits: p.nuits, nm: p.total.nm, heures: p.total.heures, mois: p.meteo ? p.meteo.mois : null, datesSupposees: !!p.datesSupposees,
       depart: x.demande.depart, retour: x.demande.retour || x.demande.depart, bateau: { type: b.type || null, longueur: b.longueur || null },
-      jours: jours, lieux: lieux, bateau: ficheBateau(bateauChoisi) };
+      jours: jours, lieux: lieux, bateau: ficheBateau(bateauChoisi),
+      // Zone déconseillée, traversées sans escale : le client lit les mêmes réserves que l'auteur (textes de itineraire-page.js).
+      reserves: (x.reserves || []).slice(0, 8).map(function (t) { return String(t).slice(0, 600); }) };
   }
 
   // La fiche du bateau envoyée au client (D055) : faits seulement, champs choisis un par un.

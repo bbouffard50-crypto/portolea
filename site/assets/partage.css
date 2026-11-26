@@ -40,6 +40,7 @@
 .p-faits__nom { color: var(--encre-douce); }
 .p-faits svg.lucide, .p-formalite svg.lucide, .p-nuit svg.lucide { width: 18px; height: 18px; flex: none; color: var(--p-principale); }
 .p-formalite, .p-nuit { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+.n-scope .p-reserve { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--rayon-m); background: var(--alerte-fond); font-size: 15px; line-height: 22px; }  /* zone déconseillée, traversées sans escale */
 .p-nuit__ile { color: var(--encre-douce); }
 .p-compte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-3); padding: var(--espace-5); border-radius: var(--rayon-l); background: var(--haut-fond); }
 .p-compte .t-h2, .p-compte p { margin: 0; }

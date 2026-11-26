@@ -96,6 +96,24 @@ console.log(JSON.stringify({
   heures: [M.programme({depart: marin.depart, debut: marin.debut, fin: marin.fin, bateau: cata}).embarquement,
            M.programme({depart: marin.depart, debut: marin.debut, fin: marin.fin, bateau: cata, loue: false}).embarquement],
   nuitsDecimales: M.programme({depart: marin.depart, nuits: 2.5, mois: 2, bateau: cata}).erreur || '',
+  // Sans destination : les pays de chaque durée, de 3 à 14 nuits, au départ de la marina du Marin et de Nelson's Dockyard.
+  portees: ['Le Marin, port de plaisance', 'Nelson’s Dockyard'].map(b => Array.from({length: 12}, (_, x) => M.programme({depart: k(b),
+    debut: '2027-02-06', fin: new Date(Date.UTC(2027, 1, 9 + x)).toISOString().slice(0, 10), heureDepart: '17:00', bateau: cata}).pays.map(p => p.p))),
+  // La Dominique depuis la marina du Marin, quatorze nuits.
+  dominique: leger(M.programme({...soir, visiter: ['DM']})),
+  // Autour de Saint-Martin, où les pays se touchent : Saint-Barth en dix nuits, Saint-Barth et Anguilla en quatorze.
+  allersRetours: [M.programme({depart: k('Simpson Bay Marina'), debut: '2027-02-06', fin: '2027-02-16', heureDepart: '17:00', bateau: cata, visiter: ['BL']}).escales,
+    M.programme({depart: k('Marina Fort Louis'), debut: '2027-02-06', fin: '2027-02-20', heureDepart: '17:00', bateau: cata, visiter: ['BL', 'AI']}).escales],
+  // Los Roques depuis la marina du Marin, 380 milles sans escale : sept nuits par étapes de jour, puis quinze nuits avec un
+  // skipper professionnel et la navigation de nuit ; Bonaire, dont la route passe au large du Venezuela ; un équipage junior
+  // qui demande Sainte-Lucie.
+  roques: [{fin: '2027-02-13'}, {fin: '2027-02-21', skipper: true, nuit: 'utile'}].map(plus => leger(M.programme({...soir, visiter: ['VE/archipel:Los Roques'], ...plus}))),
+  bonaire: leger(M.programme({...soir, fin: '2027-02-27', visiter: ['BQ/ile:Bonaire'], skipper: true, nuit: 'utile'})),
+  juniorLucie: M.programme({...soir, fin: '2027-02-13', visiter: ['LC'], niveau: 'junior'}).souhaits,
+  // « Passer à N nuits » tient parole : la demande relancée avec les nuits de la piste atteint la destination (les Grenadines
+  // en quatre nuits depuis la marina du Marin ; le compte sur le papier, seul, s'y trompait).
+  relance: (d => { const s = M.programme(d).souhaits[0], fin = new Date(Date.parse(d.debut) + s.piste.nuits * 86400000).toISOString().slice(0, 10);
+    return {piste: s.piste, atteint: M.programme({...d, fin}).souhaits[0].atteint}; })({...soir, fin: '2027-02-10'}),
   // Entrer dans un pays : au port d'entrée. Nuit imposée (comme « Changer d'escale ») dans l'anse d'à côté ou à un bureau de sortie.
   entrees: {
     cumberland: M.programme({...marin, depart: k('4.06/Malgretoute'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '06:30', imposes: {0: k('Cumberland Bay')}}).erreur || '',
@@ -348,8 +366,7 @@ class Itineraire(unittest.TestCase):
         souhait = proche["souhaits"][0]
         self.assertEqual((souhait["cle"], souhait["atteint"], souhait["nuitsMin"], len(proche["souhaits"])), ("LC", True, 2, 1))
         self.assertGreaterEqual(souhait["nuits"], 3)  # on y reste : pas une nuit pour dire qu'on y est allé
-        self.assertIn("LC", [self.lieux[cle]["p"] for cle in proche["escales"]])  # une nuit à Sainte-Lucie, que le programme libre évitait
-        self.assertNotIn("LC", [self.lieux[cle]["p"] for cle in self.R["p7"]["escales"]])
+        self.assertIn("LC", [self.lieux[cle]["p"] for cle in proche["escales"]])  # des nuits à Sainte-Lucie, pas un passage
         self.assertNotIn("souhait_non_atteint", proche["alertes"])
         loin = self.R["voeuLoin"]  # Grenade en 7 nuits depuis Le Marin : le programme sort quand même, et le dit
         self.assertNotIn("erreur", loin)
@@ -428,9 +445,107 @@ class Itineraire(unittest.TestCase):
         portee = {z["zone"]: z["nuits"] for z in self.R["portee"]}
         self.assertTrue(portee["MQ"] == 1 and portee["LC"] <= 2 < portee["VC/archipel:Grenadines"] <= 6, portee)
 
+    def test_sans_destination_plus_long_va_aussi_loin(self):
+        """Sans destination, au départ du Marin et de Nelson's Dockyard : une croisière plus longue sort du pays de départ dès
+        qu'une plus courte en sortait (avant : selon l'état des fiches, 10 et 11 nuits en Martinique seule quand 7 à 9 nuits
+        passaient par Sainte-Lucie ; 8 à 10 nuits à Antigua quand 7 nuits allaient à Montserrat)."""
+        for base, portees in zip(("MQ", "AG"), self.R["portees"]):
+            sortie = None
+            for nuits, pays in zip(range(3, 15), portees):
+                dehors = [p for p in pays if p != base]
+                if sortie is not None:
+                    self.assertTrue(dehors, f"{base} : {nuits} nuits sans en sortir, quand {sortie} nuits en sortaient")
+                elif dehors:
+                    sortie = nuits
+            self.assertIsNotNone(sortie, base)
+
+    def test_dominique_par_la_cote_sous_le_vent(self):
+        """La Dominique depuis Le Marin : ses ports d'entrée sont classés « de jour » pour le roulis, comme sa côte sous le vent.
+        On y dort quand même, et l'on rentre sous le vent (avant : par Marigot, port de pêche de la côte au vent que seule la carte
+        OpenStreetMap connaît, puis La Trinité, sur la côte atlantique de la Martinique)."""
+        p = self.R["dominique"]
+        self.assertTrue(p["souhaits"][0]["atteint"], p["souhaits"])
+        self.assertEqual([c for c in p["escales"] if self.lieux[c].get("osm")], [])  # une escale connue par son seul nom n'est pas une nuit
+        self.assertIn("pays", [f.get("rouleuse") for f in p["jours"]])  # nuit rouleuse ailleurs qu'au port d'entrée
+
+    def test_pas_d_allers_retours_entre_pays(self):
+        """Deux séjours au plus dans un même pays, l'aller et le retour : un troisième coûte deux clearances de plus (avant la
+        pénalité : depuis Simpson Bay, Saint-Martin hollandais quatre fois en dix nuits ; depuis Fort Louis, le côté français quatre
+        fois en quatorze)."""
+        for escales in self.R["allersRetours"]:
+            sejours, avant = {}, None
+            for cle in escales + escales[:1]:   # le retour au port de départ, le dernier matin, compte aussi
+                t = self.territoire(cle)
+                if t != avant:
+                    sejours[t] = sejours.get(t, 0) + 1
+                    avant = t
+            self.assertLessEqual(max(sejours.values()), 2, [self.lieux[c]["p"] for c in escales])
+
+    def test_passer_a_n_nuits_tient_parole(self):
+        r = self.R["relance"]
+        self.assertEqual((r["piste"].get("niveau"), r["piste"]["verifie"], r["atteint"]), (None, True, True), r["piste"])
+        self.assertGreater(r["piste"]["nuits"], 4)
+
+    def test_los_roques_piste_et_traversee(self):
+        """Los Roques depuis Le Marin, 372 milles en ligne droite. Par étapes de jour : hors de portée, et le programme dit ce
+        qu'il faudrait (avant : « hors de portée pour ce bateau et ce niveau », quel que soit le nombre de nuits, jusqu'à 30).
+        Avec un skipper professionnel et la navigation de nuit : quinze nuits, comme le fondateur l'a fait, des traversées de
+        plusieurs jours à l'aller et au retour, tirées droit (avant les arêtes du large : 456 milles par Los Testigos)."""
+        defaut, skipper = self.R["roques"]
+        manque = defaut["souhaits"][0]
+        self.assertFalse(manque["atteint"])
+        self.assertTrue(372 <= manque["milles"] <= 392, manque)
+        piste = manque["piste"]
+        self.assertEqual((piste["niveau"], piste["nuit"], piste["verifie"]), ("expert", True, True))
+        self.assertTrue(10 <= piste["nuits"] <= 13 and piste["mer"]["aller"] >= 2 and 372 <= piste["mer"]["nm"] <= 392, piste)
+        self.assertEqual(piste["mer"]["longes"], [])  # le pays de la destination n'est pas « longé » : son avertissement suffit
+        self.assertNotIn("zone_deconseillee", defaut["alertes"])  # le programme rendu n'y va pas
+        self.assertTrue(skipper["souhaits"][0]["atteint"] and skipper["skipper"], skipper["souhaits"])
+        jours = skipper["jours"]
+        departs = [(x, f) for x, f in enumerate(jours) if f["type"] == "nuit_en_mer"]
+        self.assertEqual(len(departs), 2)  # l'aller et le retour
+        for x, f in departs:
+            nuits = f["nuitsEnMer"]
+            self.assertGreaterEqual(nuits, 3)
+            self.assertEqual([(g["type"], g.get("nuit")) for g in jours[x + 1:x + nuits]], [("en_mer", None)] * (nuits - 1))  # journées au large
+            arrivee = jours[x + nuits]
+            self.assertTrue(arrivee.get("apresNuitEnMer") and arrivee["nuit"] == f["vers"], arrivee)  # atterrissage, puis la nuit sur place
+            self.assertTrue("06:00" <= f["arriveeLocal"] <= "17:30", f["arriveeLocal"])  # de jour
+        self.assertEqual(skipper["total"]["nuitsEnMer"], sum(f["nuitsEnMer"] for _, f in departs))
+        self.assertEqual((skipper["deconseilles"], "zone_deconseillee" in skipper["alertes"]), (["VE"], True))
+        # Cinq nuits sur place en quinze nuits ; deux nuits au moins entre deux traversées, un jour de marge avant de rendre le bateau.
+        sur_place = [f for f in jours if f.get("nuit") and self.lieux[f["nuit"]]["p"] == "VE"]
+        self.assertGreaterEqual(len(sur_place), 4)
+        self.assertLessEqual(departs[1][0] + departs[1][1]["nuitsEnMer"], len(jours) - 3)  # atterrissage, un jour plein, puis la restitution
+        # Les nuits en mer comptent dans les nuits sans eau : le plein se fait au départ, et l'alerte le dit.
+        self.assertIn("eau_a_prevoir", skipper["alertes"])
+        self.assertGreaterEqual(jours[0]["avit"]["sansEau"], 10)
+        # Aucune formalité pendant une autre (la sortie ne se fait pas pendant l'entrée du même jour).
+        heures = sorted((fo["debut"], fo["debut"] + fo["duree"] * 60000) for fo in skipper["formalites"] if fo.get("debut"))
+        self.assertTrue(all(fin <= suivant for (_, fin), (suivant, _) in zip(heures, heures[1:])), heures)
+        self.assertIn("déconseill", self.D["formalites"]["VE"]["sec"])
+        # L'entrée au Venezuela se fait le jour de l'atterrissage, pas celui du départ ; la sortie de Martinique, avant d'appareiller.
+        x, f = departs[0]
+        formalites = {(fo["type"], self.lieux[fo["lieu"]]["p"]): fo["jour"] for fo in skipper["formalites"]}
+        self.assertEqual((formalites[("sortie", "MQ")], formalites[("entree", "VE")]), (x, x + f["nuitsEnMer"]))
+        # Bonaire : on n'y dort pas au Venezuela, mais la route passe au large ; l'avertissement suit.
+        bonaire = self.R["bonaire"]
+        self.assertTrue(bonaire["souhaits"][0]["atteint"])
+        self.assertEqual((bonaire["deconseilles"], bonaire["longes"], "zone_deconseillee" in bonaire["alertes"]), ([], ["VE"], True))
+        # Un équipage junior qui demande Sainte-Lucie : la piste est le niveau confirmé (les traversées de jour), pas expert.
+        piste = self.R["juniorLucie"][0]["piste"]
+        self.assertEqual((piste["niveau"], piste["nuit"], piste["verifie"]), ("confirme", False, True))
+
     def test_avitaillement_et_eau(self):
         marin = next(e for e in self.D["lieux"] if "Le Marin, port de plaisance" in e["k"])
         self.assertEqual((marin["ap"], marin["av"]), ("le-marin", [2, 1, 1]))  # vivres, eau, carburant
+        # Courses livrées au bateau et drives : ce qu'il faut en savoir, et l'adresse où commander quand c'est le site du service.
+        livres = [s for s in self.F["ports"]["le-marin"]["s"] if s[0] in ("livraison", "drive")]
+        self.assertTrue({"livraison", "drive"} <= {s[0] for s in livres})
+        self.assertTrue(all(len(s) == 7 and s[5] for s in livres), livres)
+        adresses = [s[6] for port in self.F["ports"].values() for s in port["s"] if len(s) > 6 and s[6]]
+        self.assertGreater(len(adresses), 20)
+        self.assertTrue(all("." in a and not a.startswith("http") for a in adresses))  # sans « https:// », que la page remet
         chatham = next(e for e in self.D["lieux"] if "Chatham Bay" in e["k"])
         self.assertNotIn("ap", chatham)  # ni port ni table à moins de 1,5 mille : le moteur lit la fiche
         bequia = self.F["ports"]["bequia"]

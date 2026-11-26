@@ -35,6 +35,12 @@ ANGLE_MIN = 20  # degrés : en dessous, la côte ne tourne pas assez pour faire 
 # Paliers (portée en milles, côté en degrés de la case qui ne garde qu'une porte) : toutes les portes se relient de près,
 # une porte par case de 3 milles jusqu'à 40 milles, une par case de 12 milles jusqu'à 130 milles (une nuit en mer).
 PALIERS = ((10, 0), (40, 0.05), (130, 0.2))
+# Arêtes du large (traversées de plusieurs jours, D062) : au-delà du dernier palier et jusqu'à TRAVERSEE milles, entre les
+# sorties vers le large des lieux (une par case de COTE_SORTIE degré : des escales voisines partagent la leur) et les portes
+# les plus aiguës (une par case de COTE_LARGE degré) ; une arête qu'un trajet en deux arêtes remplace à DETOUR_LARGE près
+# disparaît. Sans elles, Le Marin - Los Roques suivait les îles de 130 milles en 130 milles : 456 milles par Los Testigos,
+# La Blanquilla et La Orchila, pour 372 en ligne droite.
+TRAVERSEE, COTE_LARGE, COTE_SORTIE, DETOUR_LARGE = 700, 1.0, 0.25, 1.01
 DETOUR = 1.003  # une arête disparaît quand deux arêtes plus courtes font le même trajet à 0,3 % près
 ACCES_MAX = 3.0  # milles : au-delà, un lieu à terre sur la trame n'est pas relié
 RACCORD = 4.0  # milles : une poche fermée sur la trame (port derrière une passe étroite) se relie au nœud le plus proche
@@ -455,6 +461,27 @@ def relier(noeuds, trame, terminaux=frozenset(), paliers=PALIERS):
     return aretes
 
 
+def au_large(noeuds, trame, terminaux=frozenset(), depuis=PALIERS[-1][0], portee=TRAVERSEE, cote=COTE_LARGE, sortie=COTE_SORTIE):
+    """{(a, b)} pour a < b : arêtes de plus de `depuis` milles et jusqu'à `portee`, libres de terre, entre les sorties vers
+    le large des lieux et les portes ajoutées à la main (une par case de `sortie` degrés), et les portes les plus aiguës (une
+    par case de `cote` degrés, tangentes) : une traversée de plusieurs jours va droit, de la sortie d'un port à l'entrée d'un
+    autre. Pas depuis les lieux eux-mêmes."""
+    sorties, cases = {}, {}
+    for n, (lon, lat, u, v) in enumerate(noeuds):
+        if n in terminaux:
+            continue
+        if u is None or v is None:
+            sorties.setdefault((math.floor(lon / sortie), math.floor(lat / sortie)), n)
+            continue
+        aigu, case = math.hypot(u[0] + v[0], u[1] + v[1]), (math.floor(lon / cote), math.floor(lat / cote))
+        if case not in cases or aigu > cases[case][0]:
+            cases[case] = (aigu, n)
+    actifs = sorted(set(sorties.values()) | {n for _, n in cases.values()})
+    return {(a, b) for i, a in enumerate(actifs) for b in actifs[i + 1:]
+            if depuis < milles(noeuds[a], noeuds[b]) <= portee and tangente(noeuds[a], noeuds[b])
+            and tangente(noeuds[b], noeuds[a]) and trame.libre(noeuds[a][:2], noeuds[b][:2])}
+
+
 def elaguer(noeuds, aretes, detour=DETOUR):
     """Retire, des plus longues aux plus courtes, les arêtes qu'un trajet en deux arêtes remplace à `detour` près."""
     voisins = defaultdict(dict)
@@ -594,8 +621,16 @@ def construire(lieux, trame, cotes, ajoutees=(), journal=print):
     journal(f"{nb_portes} portes, {len(rattache)} lieux, {len(sans_acces)} sans accès à moins de {ACCES_MAX} milles")
     voisins = elaguer(noeuds, relier(noeuds, trame, terminaux))
     passes = raccorder(noeuds, voisins, terminaux)
+    larges = au_large(noeuds, trame, terminaux)  # après les raccords : le graphe côtier est entier, ces arêtes ne font que raccourcir
+    for a, b in larges:
+        voisins[a][b] = voisins[b][a] = milles(noeuds[a], noeuds[b])
+    for a, b in sorted(larges, key=lambda e: -voisins[e[0]][e[1]]):  # élagage des seules arêtes du large, des plus longues aux plus courtes
+        petit, grand = (voisins[a], voisins[b]) if len(voisins[a]) < len(voisins[b]) else (voisins[b], voisins[a])
+        if any(c in grand and dc + grand[c] <= voisins[a][b] * DETOUR_LARGE for c, dc in petit.items()):
+            del voisins[a][b], voisins[b][a]
     garde = utiles(voisins, terminaux)
-    journal(f"{sum(len(v) for v in voisins.values()) // 2} arêtes, dont {len(passes)} passes raccordées ; {len(garde)} utiles entre lieux")
+    journal(f"{sum(len(v) for v in voisins.values()) // 2} arêtes, dont {len(passes)} passes raccordées et {len(larges)} du large ; "
+            f"{len(garde)} utiles entre lieux")
     numero = {n: k for k, n in enumerate(sorted({n for e in garde for n in e} | terminaux))}
     return ([noeuds[n][:2] for n in numero],
             [(numero[a], numero[b]) + exposition(trame, noeuds[a][:2], noeuds[b][:2]) for a, b in sorted(garde)],

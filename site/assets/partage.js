@@ -115,7 +115,8 @@
 
   function titreJour(f, x, dernier) {
     var vers = lieu(f.nuit || f.vers).n;
-    if (f.type === 'nuit_en_mer') return 'Nuit en mer vers ' + vers;
+    if (f.type === 'nuit_en_mer') return (f.nuitsEnMer > 1 ? 'Traversée de ' + f.nuitsEnMer + ' nuits vers ' : 'Nuit en mer vers ') + vers;
+    if (f.type === 'en_mer') return 'En mer vers ' + vers;
     if (f.type === 'repos') return 'Journée à ' + vers;
     if (f.type === 'arrivee') return 'Fin de croisière à ' + vers;
     if (f.type === 'embarquement' || (x === 0 && !f.nm)) return 'Embarquement à ' + vers;
@@ -134,7 +135,7 @@
         var faits = el('ul', 'p-faits');
         [['route', 'Distance', nombre(f.nm, f.nm < 10 ? 1 : 0) + (f.nm < 2 ? ' mille' : ' milles')], ['clock', 'En mer', f.heures ? duree(f.heures) : null],
           ['sailboat', 'Départ', f.depart ? heure(f.depart) : null],
-          ['anchor', 'Arrivée', f.arrivee ? heure(f.arrivee) + (f.type === 'nuit_en_mer' ? ', le lendemain' : '') : null]].forEach(function (t) {
+          ['anchor', 'Arrivée', f.arrivee ? heure(f.arrivee) + (f.type !== 'nuit_en_mer' ? '' : f.nuitsEnMer > 1 ? ', après ' + f.nuitsEnMer + ' nuits en mer' : ', le lendemain') : null]].forEach(function (t) {
           if (!t[2]) return;
           var i = el('li'); i.appendChild(ico(t[0])); i.appendChild(el('span', 'p-faits__nom', t[1])); i.appendChild(el('strong', null, t[2]));
           faits.appendChild(i);
@@ -169,6 +170,7 @@
     racine.querySelector('[data-resume]').textContent = r.nuits + ' nuit' + (r.nuits > 1 ? 's' : '') + ', ' + nombre(r.nm, 0) + ' milles, '
       + (r.heures ? duree(r.heures) + ' de mer, ' : '') + 'au départ ' + (/^[aeiouéèh]/i.test(lieu(r.depart).n) ? 'd’' : 'de ') + lieu(r.depart).n
       + (r.retour && r.retour !== r.depart ? ', arrivée à ' + lieu(r.retour).n : ', retour au départ') + (quand ? ', ' + quand : '') + '.';
+    (r.reserves || []).forEach(function (texte) { racine.querySelector('.p-tete').appendChild(el('p', 'p-reserve', texte)); });
     if (it.message) {
       racine.querySelector('[data-message]').hidden = false;
       racine.querySelector('[data-message-texte]').textContent = it.message;

@@ -17,7 +17,7 @@ SYMBOLES = ("sailboat", "anchor", "ship", "moon", "sun", "clock", "route", "stam
             "download", "play", "pause", "chevron-right", "chevron-down", "map-pin", "map", "flag", "gauge", "check", "circle-alert",
             "shopping-basket", "droplets", "fuel", "camera", "wind", "waves", "turtle", "tree-palm", "footprints", "fish", "binoculars",
             "landmark", "star", "calendar-days", "music", "party-popper", "church", "coins", "shield", "radio", "compass", "navigation",
-            "list-checks", "external-link", "x", "image", "send", "copy", "link")
+            "list-checks", "external-link", "x", "image", "send", "copy", "link", "ship-wheel", "shopping-cart", "octagon-alert", "file-down")
 BATEAUX = (("cata", "Catamaran"), ("mono", "Voilier monocoque"), ("moteur_lent", "Moteur, trawler"),
            ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide"))
 NIVEAUX = (("junior", "Junior"), ("confirme", "Confirmé"), ("expert", "Expert"))
@@ -82,7 +82,10 @@ def formulaire():
         + '<div class="i-grille">'
         + _champ("i-longueur", "Longueur (m)", 'name="longueur" type="number" min="5" max="40" step="0.1" value="12.8" inputmode="decimal"')
         + _champ("i-tirant", "Tirant d’eau (m)", 'name="tirant" type="number" min="0.3" max="5" step="0.05" value="1.3" inputmode="decimal"')
-        + "</div>" + _pastilles("loue", (("oui", "Bateau loué"), ("non", "Mon bateau")), "oui") + "</fieldset>"
+        + "</div>" + _pastilles("loue", (("oui", "Bateau loué"), ("non", "Mon bateau")), "oui")
+        + _pastilles("skipper", (("non", "Sans skipper"), ("oui", "Avec un skipper professionnel")), "non")
+        + '<p class="t-petit v-aide">Avec un skipper professionnel, le programme compte les étapes d’un équipage expert et peut prévoir des nuits en mer.</p>'
+        "</fieldset>"
         '<fieldset class="v-champ i-champ"><legend>Embarquement et retour</legend><div class="i-grille">'
         + _champ("i-heure-depart", "À bord le premier jour à", 'name="heureDepart" type="time" value="17:00"')
         + _champ("i-heure-retour", "Bateau rendu le dernier jour à", 'name="heureRetour" type="time" value="10:00"')
@@ -98,7 +101,8 @@ def formulaire():
         '<fieldset class="v-champ i-champ"><legend>Nuit en mer</legend>'
         + _pastilles("nuit", (("non", "Non"), ("utile", "Si elle fait gagner un jour"), ("voulue", "Oui, j’en veux une")), "non")
         + '<label class="k-case"><input type="checkbox" name="derogation"><span>Mon loueur autorise la navigation de nuit</span></label>'
-        '<p class="t-petit v-aide">Proposée aux équipages experts, sur leur bateau ou avec l’accord écrit du loueur.</p></fieldset>'
+        '<p class="t-petit v-aide">Proposée avec un skipper professionnel, ou aux équipages experts sur leur bateau ou avec l’accord écrit '
+        'du loueur. Elle ouvre aussi les traversées de plusieurs jours vers les destinations lointaines.</p></fieldset>'
         "</details>"
         '<p class="k-erreur n-alerte n-alerte--danger" data-erreur hidden role="alert"></p>'
         f'<div class="v-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit">{icones.svg("route")}Créer mon itinéraire</button></div>'

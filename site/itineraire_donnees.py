@@ -40,7 +40,7 @@ MEME_BAIE = (0.35, 0.75, 1.3)
 LONGUEUR_MIN = 6  # mètres : une « longueur maximale » plus courte est une erreur de lecture du guide, on l'ignore
 # Zones qu'une destination souhaitée entraîne avec elle : pour un équipage, les Tobago Cays font partie des Grenadines.
 LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"]}
-CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement")  # notes sur 10 lues par les filtres et les règles
+CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement", "paysage")  # notes sur 10 lues par les filtres et les règles
 NATURE = ("paysage", "plage", "fonds_marins", "eau")  # critères montrés sur une étape, par leur valeur en clair
 PHOTOS, VIDEOS, A_VOIR, TEXTE, A_TERRE = 3, 2, 4, 240, 320  # au plus par escale : médias, faits, caractères des textes
 CADRE = (1.2, 2.1)  # largeur sur hauteur d'une photo montrée en grand : ni portrait ni panorama, que le cadrage couperait
@@ -128,7 +128,7 @@ def escale(lieu, noeud, url, a, score=None):
         return e
     s = score or evaluation.evaluer(a)
     notes = {c["cle"]: c["note"] for c in s["criteres"]}
-    e.update({"note": s["note"], "nuit": s["nuit"], "us": {u["cle"]: u["note"] for u in s["usages"] if u["note"] is not None},
+    e.update({"note": s["note"], "pc": s["part_connue"], "nuit": s["nuit"], "us": {u["cle"]: u["note"] for u in s["usages"] if u["note"] is not None},
               "ex": {u["cle"]: u["exclu"] for u in s["usages"] if u["exclu"]},
               "cr": {c: notes[c] for c in CRITERES if notes.get(c) is not None},
               "te": _nombre(a.get("tirant_max")), "pr": _nombre(a.get("profondeur")),
@@ -211,7 +211,8 @@ def avitaillements(lieux, graphe):
     """({clé d'escale : (clé du port, [vivres 0 à 2, eau 0 ou 1, carburant 0 ou 1], milles)}, {clé du port : détail public}).
     Un service « non_verifie » s'affiche « à confirmer » et ne compte pas pour le moteur (docs/ITINERAIRE.md §5.2). Une voisine
     hors de la baie du port (MEME_BAIE) en garde les commerces, à pied ou en taxi, pas l'eau ni le carburant (quai, barge).
-    Détail d'un port : son nom, conseil, services [type, nom, horaires, délai, fiabilité]."""
+    Détail d'un port : son nom, conseil, services [type, nom, horaires, délai, fiabilité] ; un service livré ou un drive ajoute
+    [ce qu'il faut en savoir, adresse où commander sans son « https:// », comme la page du crédit d'une photo]."""
     par_port, sieges = {}, {}
     for r in passages.avitaillement():
         par_port.setdefault(r["cle"], []).append(r)
@@ -227,7 +228,9 @@ def avitaillements(lieux, graphe):
         vivres = 2 if a("supermarche") or (a("epicerie") and a("marche")) else int(any(a(g) for g in ("epicerie", "marche", "boulangerie")))
         niveaux[cle] = [vivres, int(a("eau")), int(a("carburant"))]
         ports[cle] = {"n": lignes[0]["port"], "t": next((r["note"] for r in lignes if r["type"] == "conseil"), ""),  # le port, pas son escale (« Bourg »)
-                      "s": [[r["type"], r["nom"], r["horaires"], r["delai"], FIABLE[r["fiabilite"]]] for r in lignes if r["type"] != "conseil"]}
+                      "s": [[r["type"], r["nom"], r["horaires"], r["delai"], FIABLE[r["fiabilite"]]]
+                            + ([r["note"], (r.get("site") or "").removeprefix("https://")] if r["type"] in ("livraison", "drive") and (r["note"] or r.get("site")) else [])
+                            for r in lignes if r["type"] != "conseil"]}
     colle, vol, mer = MEME_BAIE
     par_escale, mers = {}, {}
     for cle, (siege, ecart) in _voisines(lieux, list(sieges)).items():
@@ -349,7 +352,7 @@ def construire(d, a_construire=None, rangs=None):
     scores = {x["ext_key"]: evaluation.evaluer(a) for x, a in possibles if a is not None}
     if rangs is None:
         rangs = classement.calculer(d, {cle: scores.get(cle) for cle in fiches})
-    classiques, lieux, gardes = passages.classiques(), [], []
+    classiques, deux_nuits, lieux, gardes = passages.classiques(), passages.classiques_deux_nuits(), [], []
     for x, a in possibles:
         cle = x["ext_key"]
         if cle not in fiches or cle not in d["chemins_lieux"]:
@@ -360,6 +363,8 @@ def construire(d, a_construire=None, rangs=None):
         e = escale(x, noeud, d["chemins_lieux"][cle], a, scores.get(cle))
         if cle in classiques:
             e["cl"] = round(classiques[cle], 2)
+        if cle in deux_nuits:
+            e["cl2"] = round(deux_nuits[cle], 2)  # part des programmes qui y passent deux nuits
         lieux.append(e)
         gardes.append((x, a))
     par_escale, ports = avitaillements(lieux, graphe)
@@ -398,7 +403,8 @@ def construire(d, a_construire=None, rangs=None):
         "acces": {lieu: suites for lieu, suites in passages.acces_ponts().items() if lieu in presents},
         "clearance": bureaux(lieux, graphe),
         "formalites": {pays: {"t": r["territoire"], "s": r["sortie"], "g": r["groupee_h"], "i": r["interne"], "d": r["declaration"],
-                              "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"]}
+                              "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"],
+                              "sec": r.get("securite") or None}
                        for pays, r in passages.formalites().items()},
         "vent": vent, "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
     }

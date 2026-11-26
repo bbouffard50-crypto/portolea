@@ -30,7 +30,7 @@ class Page(unittest.TestCase):
         self.assertLess(len(PAGE["description"]), 200)
 
     def test_formulaire_rapide_et_expert(self):
-        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "loue", "niveau", "equipage", "style",
+        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "loue", "skipper", "niveau", "equipage", "style",
                       "rythme", "nuit", "derogation", "heureDepart", "heureRetour", "quand"):
             self.assertRegex(HTML, f'name="{champ}"', champ)
         self.assertIn('id="i-visiter"', HTML)  # ce que l'on souhaite visiter
@@ -99,7 +99,8 @@ class Page(unittest.TestCase):
 
     def test_cibles_impression_et_credit(self):
         # Système de design, règle 3 : ce qui se touche mesure au moins cible-tactile (48 px).
-        for selecteur in (".i-portee__ile", ".i-allonger", ".i-rappel .n-btn", ".i-rythmes .n-btn", ".i-pas__jour", ".i-plus > summary", ".i-frise__jour", ".i-table__jour"):
+        for selecteur in (".i-portee__ile", ".i-allonger", ".i-adapter", ".i-rappel .n-btn", ".i-rythmes .n-btn", ".i-pas__jour", ".i-plus > summary", ".i-frise__jour",
+                          ".i-table__jour"):
             regle = re.search(re.escape(selecteur) + r" \{([^}]*)\}", STYLES)
             self.assertTrue(regle, selecteur)
             hauteur = re.search(r"min-height:\s*([^;]+);", regle.group(1))
@@ -107,8 +108,21 @@ class Page(unittest.TestCase):
         for petit in (".i-visite__retirer::after", ".i-repere::after"):  # dessin de 28 px, zone de toucher agrandie
             self.assertRegex(STYLES, re.escape(petit) + r" \{[^}]*inset: -10px")
         impression = STYLES[STYLES.index("@media print"):]
-        for masque in (".i-bloc--videos", ".i-rythmes", ".l-galerie__nav", ".s-entete", ".s-pied"):
+        for masque in (".i-bloc--videos", ".i-rythmes", ".l-galerie__nav", ".s-entete", ".s-pied", ".i-manque__pistes", ".i-actions"):
             self.assertIn(masque, impression)
+        # Le papier est un livret : des blocs qui se suivent (une journée tenue d'un seul tenant laissait des demi-pages vides),
+        # la carte du voyage en planche, les commerces d'un port dits une fois, le calcul des étapes replié.
+        blocs = re.search(r"\.i-page, \.i-resultat,[^{]*\{ display: block; \}", impression).group(0)
+        for conteneur in (".i-jours", ".i-jour", ".i-jour__corps", ".i-carton", ".i-bloc", ".i-table", ".i-fil", ".i-services", ".i-feuille"):
+            self.assertRegex(blocs, re.escape(conteneur) + r"[,\s]", conteneur)
+        self.assertIn(".i-jour__vue .l-photo:not(:first-child) { display: none; }", impression)  # sinon Chrome rétrécit le livret aux deux tiers
+        self.assertNotRegex(impression, r"\.i-jour(, [^{]*)? \{ break-inside: avoid")
+        self.assertIn(".i-plus:not([open]) { display: none; }", impression)
+        self.assertRegex(STYLES, r"\.i-papier \{ display: none; \}")
+        self.assertIn('data-planche="papier"', SCRIPT)
+        self.assertEqual(SCRIPT.count('data-services="'), 2)
+        self.assertIn("!d.classList.contains('i-calcul')", SCRIPT)
+        self.assertNotIn("montrerPhotos(resultat)", SCRIPT)  # ni photos cachées des galeries ni vignettes de vidéo chargées pour imprimer
         self.assertIn(".i-une__vue .l-photo__credit { top: 8px; bottom: auto; }", STYLES)  # le crédit de une hors de la feuille
 
     def test_une_et_idees_de_croisiere(self):
@@ -131,7 +145,7 @@ class Page(unittest.TestCase):
         self.assertNotRegex(STYLES, r"gradient\(")  # pas de dégradé
         self.assertNotRegex(STYLES, r"color:\s*#fff|color:\s*white")  # pas de blanc en dur : le thème Nuit inverse les couleurs
         # site.css prend déjà ces classes pour les pages d'information : ne pas les redéfinir ici
-        prises = r"i-(?:form|texte|photos|videos|retour|facultatif|piege)\b(?![_-])"
+        prises = r"i-(?:form|texte|photos|videos|retour|facultatif|piege|chiffres)\b(?![_-])"
         self.assertEqual(re.findall(r"\." + prises, STYLES) + re.findall(r'class="[^"]*\b' + prises, HTML + SCRIPT), [])
         self.assertIn("prefers-reduced-motion", STYLES)
         self.assertIn("@media print", STYLES)
@@ -139,6 +153,43 @@ class Page(unittest.TestCase):
     def test_icones_dessinees_par_le_script(self):
         symboles = set(re.findall(r'<symbol id="i-([a-z0-9-]+)"', HTML))
         self.assertEqual(set(re.findall(r"ico\('([a-z0-9-]+)'\)", SCRIPT)) - symboles, set())
+        for table, motif in (("ICONES", r": '([a-z0-9-]+)'"), ("SERVICES", r", '([a-z0-9-]+)'\]")):  # icônes prises dans une table
+            self.assertEqual(set(re.findall(motif, re.search(r"var " + table + r" = \{(.*?)\};", SCRIPT, re.S).group(1))) - symboles, set(), table)
+
+    def test_hors_de_portee_clearance_et_traversees(self):
+        # Une destination manquée se dit en tête, avec ce qui permet d'y aller d'un geste ; la zone déconseillée et les nuits en mer aussi.
+        self.assertIn("resultat.innerHTML = manques(p) + reserves(p) + couverture(p)", SCRIPT)
+        self.assertIn("adapter(JSON.parse(b.getAttribute('data-adapter')))", SCRIPT)
+        self.assertIn("D.formalites[c].sec", SCRIPT)
+        self.assertIn("d.skipper = form.skipper.value === 'oui'", SCRIPT)
+        # La clearance du jour a son bloc (où, quand), avant le fil de la journée ; en traversée, l'entrée se dit à l'atterrissage.
+        self.assertIn("blocClearance(x) + fil(f, x)", SCRIPT)
+        self.assertIn("if (f.apresNuitEnMer && passage(x) >= 0) f = programme.jours[passage(x)];", SCRIPT)
+        for table in ("TYPES", "ICONES"):  # une journée de départ en traversée, puis des journées au large
+            self.assertRegex(SCRIPT, r"var " + table + r" = \{[^}]*\bnuit_en_mer: [^}]*\ben_mer: ")
+        for classe in (".i-manque", ".i-reserve--danger", ".i-bloc--clearance", ".i-frise__jour--en_mer", ".i-planche__bateau"):
+            self.assertIn(classe + " ", STYLES.replace(",", " ,"), classe)
+        # Revue du 26/11 : la clearance se lit le jour où l'on va au bureau (une sortie faite la veille aussi), un bureau aux heures
+        # inconnues n'est pas dit fermé, la journée d'atterrissage n'est pas un « jour au mouillage », les réserves vont aussi au
+        # client du loueur (page de partage), une destination manquée reçoit le focus.
+        for morceau in ("function sortieLaVeille(fo, x)", "desLArrivee(fo)", "f.apresNuitEnMer ? 'atterrissage'", "reserves: reservesDe(programme)",
+                        "resultat.querySelector('.i-manque__titre') || resultat.querySelector('.i-couv__titre')", "NIVEAUX[pi.niveau]", "p.longes"):
+            self.assertIn(morceau, SCRIPT, morceau)
+        self.assertNotIn("Aucune route du guide", SCRIPT)  # une escale « de jour » ou un pays sans port d'entrée n'est pas « trop loin »
+        self.assertIn("Voir le site", SCRIPT)  # le lien d'un service mène à son site ; tous ne se commandent pas en ligne
+        # Envoyer et imprimer dès la couverture, pas seulement en bas de page.
+        self.assertIn("i-actions--tete\">' + actions()", SCRIPT)
+        # Courses livrées et drives : l'adresse du service, sans affiliation (D041).
+        self.assertIn('rel="noopener nofollow"', SCRIPT)
+
+    def test_bateau_sur_la_carte(self):
+        # Le bateau de la demande (catamaran, monocoque, moteur) suit la route ; MapLibre le place : aucune position propre.
+        self.assertRegex(SCRIPT, r"var COQUES = \{\s*cata: .*\n\s*mono: .*\n\s*moteur: ")
+        self.assertIn("rotationAlignment: 'map'", SCRIPT)
+        regle = re.search(r"\.i-bateau \{([^}]*)\}", STYLES).group(1)
+        self.assertNotRegex(regle, r"(?<![-\w])position\s*:")
+        self.assertIn("pointer-events: none", regle)
+        self.assertIn("calme() || !window.requestAnimationFrame ? 0", SCRIPT)  # sans animation : un jour toutes les deux secondes
 
     def test_styles_de_la_page(self):
         classes = set(re.findall(r"\.(i-[a-z_-]+)", STYLES))

@@ -30,6 +30,7 @@
                                // assez pour longer les îles sous le vent, pas assez pour détourner une traversée vers une escale au vent
     depart: 510, departTot: 420, etapeLongue: 5,  // 8 h 30 ; 7 h quand l'étape dépasse 5 heures
     traversee: 8,              // heures : au-delà, une traversée ; on appareille au lever du soleil
+    longue: 1,                 // points perdus par traversée : trois font un programme tendu (alerte) ; à égalité, la moins fatigante
     margeNuit: { large: 90, normale: 60 },        // minutes avant le coucher du soleil
     // Milles et heures d'une étape de jour. Confirmé : toutes les traversées de jour entre deux îles (Sainte-Lucie → Bequia,
     // 54 milles) ; la lumière du jour fait le reste. Junior : on reste près des côtes.
@@ -44,6 +45,12 @@
     margeRetour: 60,           // minutes entre l'arrivée au port de retour et l'heure de restitution : plein et état des lieux
     derniere: 2,               // heures de la dernière étape quand le retour est le matin
     nuitEnMer: { nm: [60, 130], depart: [900, 1020], arriveeMax: 720 },
+    // Traversée de plusieurs jours vers une destination lointaine, et retour (Los Roques depuis la Martinique : 379 milles) :
+    // milles au plus, heure d'appareillage, ports d'arrivée essayés par destination, traversées au plus dans une croisière ;
+    // `soleilHaut` : minutes après le lever avant d'entrer dans un mouillage dont l'approche n'est pas notée facile (récifs) ;
+    // `sejour` : nuits sur place au moins entre deux traversées ; `marge` : jours gardés avant la restitution au retour d'une
+    // traversée (fenêtre météo) ; `longe` : milles en deçà desquels la route « passe au large » d'un pays déconseillé.
+    large: { nm: 700, depart: 480, arrivees: 3, max: 4, soleilHaut: 150, sejour: 2, marge: 1, longe: 50 },
     pont: 15,                  // minutes pour franchir un pont
     interne: 60,               // minutes de formalité à chaque port d'un pays qui l'exige
     bureauInconnu: [[540, 720]],                  // heures supposées d'un bureau sans horaires : 9 h-12 h en semaine
@@ -52,7 +59,10 @@
     classique: 2,              // points d'une escale où tous les programmes du secteur passent la nuit ; en proportion sinon
     classiqueVoeu: 3,          // de plus, la première fois, pour un coin classique de la destination (les Tobago Cays, Salt Whistle Bay)
     inconnue: 3.5,             // note au plus d'une escale que le guide ne connaît que par son nom
-    sansAvis: 4.5,             // note au plus d'une escale sans avis sur la nuit (port de commerce, baie sans note) : on y passe, on n'y séjourne pas
+    connue: 0.75,              // part connue des critères à partir de laquelle la note d'une escale vaut entière (confiance « élevée »)
+    paysage: 0.25,             // points par point de paysage au-dessus ou au-dessous de 6 : un port de commerce (2) perd 1, les Pitons (10) gagnent 1
+    sansAvis: 2,               // note au plus d'une escale sans avis sur la nuit (port de commerce, baie sans note) : on y passe, on n'y séjourne pas
+                               // (à 4,5, Grand'Rivière, La Cherry ou le port de Basse-Terre servaient de nuit sans nécessité)
     rouleur: 1.5,              // points en moins pour la nuit au port d'entrée d'un pays fermé (voir fermes), que le roulis classe « de jour »
     pause: { note: 7, detour: 3, duree: 120, etape: 3 },
     saut: 1.5,                 // milles : en dessous, changer d'escale n'est pas une navigation
@@ -61,12 +71,31 @@
     cap: { poids: 0.12, max: 2.5, rayon: 0.35 },   // points par mille gagné : on s'éloigne la première moitié, jusqu'au rayon
                                // (part des milles de la croisière au rythme choisi), on revient la seconde
     deja: 5, evite: 3,         // points perdus à revenir sur une escale, ou à reprendre celle d'un programme déjà proposé
+    memeBaie: 1.2,             // milles : en deçà d'une escale déjà faite, une autre escale compte comme un retour (voir dejaVu)
+    frontiereRetour: 3,        // points perdus à passer une frontière le matin du retour : la clearance avant de rendre le bateau
+    crochet: 3,                // points perdus pour une seule nuit dans un pays avant de revenir au pays d'avant : deux clearances
+                               // pour une nuit (Montserrat depuis Antigua, Saba depuis Saint-Martin)
+    zigzag: 5,                 // points perdus à un troisième séjour dans un même pays (l'aller et le retour en font deux) :
+                               // deux clearances de plus, que le reste du score ne voit pas
+    // Calés sur 327 croisières jugées par des skippers (26/11/2026) : plus chers, la frontière et le près font hésiter le moteur à
+    // sortir du pays (Antigua seule de 14 à 21 nuits) ou le laissent au port (Montserrat, Little Bay cinq nuits).
+    frontiere: 0.5,            // points perdus à chaque frontière passée : sortie et entrée, une demi-matinée et des frais
+    contre: 0.6,               // points perdus par heure de mer au près ou en louvoyage, à la voile comme au moteur : on tape dans la mer
+    // Une escale classique (`cl` : part des vingt programmes réels qui y dorment) vaut ses points une fois : pas à un retour dans
+    // la même baie. Une seconde nuit sur place vaut `classiqueRepos` × la part des programmes qui y passent deux nuits (`cl2` :
+    // Bequia 7 sur 20, Tobago Cays 4) : à la part des escales, Bequia prenait quatre nuits et plus dans 44 programmes sur 327.
+    classiqueRepos: 5,
     voeu: 30,                  // points d'approche d'une destination souhaitée, gagnés à mesure qu'on s'en approche
     proche: 0.08,              // points perdus par mille entre deux escales d'une destination souhaitée
     sejour: 5, ile: 3, coin: 1.5, // points par nuit passée dans une destination souhaitée, et pour un coin nouveau (à plus de 1,5 mille
                                // des escales déjà faites là-bas) : on fait le tour de l'archipel plutôt que du même mouillage
     sortieValide: 24,          // heures pour quitter un pays après la clearance de sortie, quand la table ne le dit pas
-    faisceau: 12, faisceauVoeu: 3   // états gardés par jour ; trois fois plus quand une destination est souhaitée
+    faisceau: 12, faisceauVoeu: 3,  // états gardés par jour ; trois fois plus quand une destination est souhaitée
+    faisceauFaits: 6,               // et au moins autant par ensemble de destinations déjà vues
+    // Sans destination, une seconde recherche deux fois plus large garde aussi un second chemin par escale quand il n'a pas fait
+    // les mêmes escales : il en garde de bonnes pour la suite. Son programme est retenu s'il vaut au moins un point de plus que
+    // les autres.
+    seconde: { faisceau: 24, gain: 1, parPays: 8 }
   };
 
   function milles(a, b) {
@@ -294,7 +323,9 @@
       var nuits = demande.fin ? Math.round((jourDe(demande.fin) - base) / JOUR) : +demande.nuits;
       if (!(nuits >= 1 && nuits <= 30) || nuits % 1) return { erreur: 'La croisière doit durer de 1 à 30 nuits, en nuits entières.' };
       var bateau = demande.bateau || { type: 'cata', longueur: 12.8, tirant: 1.3 };
-      var niveau = REGLES.niveau[demande.niveau] ? demande.niveau : 'confirme', cap_ = REGLES.niveau[niveau];
+      // Avec un skipper professionnel à bord, c'est lui qui fixe ce qui est possible : étapes d'un équipage expert, navigation de nuit.
+      var skipper = !!demande.skipper;
+      var niveau = skipper ? 'expert' : REGLES.niveau[demande.niveau] ? demande.niveau : 'confirme', cap_ = REGLES.niveau[niveau];
       var famille = demande.equipage === 'famille_enfants' || demande.equipage === 'famille';
       var loue = demande.loue !== false, style = demande.style || 'mix';
       var mois = new Date(base).getUTCMonth() + 1, jourAn = mois * 100 + new Date(base).getUTCDate();
@@ -302,7 +333,7 @@
       var ordre = ['detente', 'equilibre', 'intense'], nomRythme = REGLES.rythme[demande.rythme] ? demande.rythme : 'equilibre';
       if (noel && (niveau === 'junior' || famille) && nomRythme !== 'detente') nomRythme = ordre[ordre.indexOf(nomRythme) - 1];
       var rythme = REGLES.rythme[nomRythme], v = vitesses(bateau, demande.reglages);
-      var nuitPermise = demande.nuit && demande.nuit !== 'non' && niveau === 'expert' && (!loue || demande.derogation);
+      var nuitPermise = !!demande.nuit && demande.nuit !== 'non' && niveau === 'expert' && (!loue || !!demande.derogation || skipper);
       var heureDepart = minutes(demande.heureDepart, loue ? 1020 : 540), heureRetour = minutes(demande.heureRetour, 600);   // à bord à 17 h en location, 9 h sur son bateau
       // Embarquement en fin de journée sur un bateau loué : nuit à bord au port, mise en main le lendemain matin.
       var soir = loue && heureDepart >= REGLES.tard;
@@ -349,8 +380,20 @@
       function nouveau(e, b) { return e.coins.every(function (c) { return milles(c, [b.lo, b.la]) > REGLES.coin; }); }
 
       /* Escales à portée de la croisière : aller et retour tiennent dans les milles que ses jours permettent. */
-      var portee = voeux.reduce(function (r, w) { return Math.max(r, 2 * w.d0 + 60); }, nuits * 30 + 40);
-      var region = lieux.filter(function (l) { return duDepart[l.nd] + versRetour[l.nd] <= portee; });
+      // Lointaine : au-delà d'une nuit en mer, jugée sur son port d'arrivée (la plus proche de ses escales par où entrer dans le
+      // pays), pas sur son premier caillou : Tobago est à 119 milles de Saint-Vincent par un mouillage de jour, à 134 par Scarborough.
+      voeux.forEach(function (w) {
+        w.dPorte = w.cibles.reduce(function (r, c) { return territoire(c.p) === territoire(depart.p) || entrable(c) ? Math.min(r, duDepart[c.nd]) : r; }, Infinity);
+      });
+      var lointain = function (w) { return isFinite(w.dPorte) && w.dPorte > REGLES.nuitEnMer.nm[1]; };
+      // Traversée de plusieurs jours : nuit permise, et pas une vedette (autonomie).
+      var hauturier = nuitPermise && !/^moteur_(semi|rapide)$/.test(bateau.type);
+      var auLarge = hauturier && voeux.some(lointain), maxMer = auLarge ? REGLES.large.max : 1;
+      // Une destination lointaine que l'on gagne par une traversée n'élargit pas le cercle : ses abords suffisent.
+      var portee = voeux.reduce(function (r, w) { return hauturier && lointain(w) ? r : Math.max(r, 2 * w.d0 + 60); }, nuits * 30 + 40);
+      var region = lieux.filter(function (l) {
+        return duDepart[l.nd] + versRetour[l.nd] <= portee || (auLarge && voeux.some(function (w) { return lointain(w) && w.dist[l.nd] <= cap_.nm; }));
+      });
 
       /* Première minute (du jour j, locale) ≥ `apres` où une formalité de `duree` minutes tient dans les heures du bureau. */
       function fenetre(c, j, apres, duree) {
@@ -369,22 +412,30 @@
 
       /* Mouillage que le seul roulis classe « de jour » : ni dit par le guide (`nf`), ni dû à une tenue médiocre. */
       function rouleur(l) { return l.nuit === 'jour' && !l.nf && !((l.cr || {}).tenue <= 3); }
-      /* On y dort quand même s'il est le port d'entrée d'un pays fermé (aucun autre port d'entrée où dormir : Portsmouth en Dominique,
-         Road Bay à Anguilla), pour un équipage confirmé ; la journée le dit (`rouleuse`). Partout ailleurs, la fiche fait foi. */
-      function ouvreur(l) { return rouleur(l) && fermes[l.p] && entrable(l) && niveau !== 'junior' && !famille; }
+      /* On y dort quand même dans un pays fermé (aucun port d'entrée où dormir : la Dominique, Anguilla), pour un équipage confirmé :
+         au port d'entrée pour la clearance (Portsmouth, Road Bay), et dans les autres mouillages autorisés que le roulis classe
+         « de jour » (Mahaut, Dublanc ; pas une réserve à bouées de jour comme Champagne Beach), sans lesquels le retour de la
+         Dominique ne tient pas dans la journée. La journée le dit (`rouleuse`). Partout ailleurs, la fiche fait foi. */
+      function ouvreur(l) { return rouleur(l) && fermes[l.p] && (entrable(l) || l.st !== 'restreint') && niveau !== 'junior' && !famille; }
+      /* … et hors du port d'entrée, une seule nuit par programme : celle qu'il faut pour rentrer (de Mahaut à Saint-Pierre), pas un
+         tour des rades rouleuses de la Dominique au lieu de rester à Portsmouth. */
+      function rouleurPays(l) { return ouvreur(l) && !entrable(l); }
       /* Escale dont on ne sait rien pour la nuit : connue par son seul nom ; mouillage sans note ni avis sur la nuit que les programmes
-         ne nomment pas ; port sans eau ni carburant connus, sans table d'avitaillement ni bureau. On y passe s'il le faut (clearance,
-         étape), on n'y séjourne pas. */
+         ne nomment pas ; port sans note, avis sur la nuit, eau, carburant ni table d'avitaillement, même avec un bureau de douane
+         (Fort Bay à Saba, le port de commerce de Basse-Terre, Heritage Quay). On y passe s'il le faut (clearance, étape), on n'y
+         séjourne pas. */
       function sansAvis(l) {
         if (l.osm) return true;
-        if (l.t === 'm') return l.note == null && !l.nuit && (l.us || {}).nuit == null && !(l.cl >= 0.15);
-        return l.t === 'p' && !l.av && !D.clearance[l.k] && !l.eau && !l.gaz;
+        if (l.t === 'm') return !l.nuit && (l.us || {}).nuit == null && !(l.cl >= 0.15);   // une note d'ensemble ne dit rien de la nuit (La Cherry)
+        return l.t === 'p' && !l.av && !l.eau && !l.gaz && l.note == null && !l.nuit && !(l.cl >= 0.15);   // un bureau de douane seul ne dit rien de la nuit ; une escale des programmes réels, si (Canouan)
       }
       /* Pourquoi l'escale ne convient pas pour la nuit, ou null. Le départ et le retour, choisis par l'équipage, y échappent. */
       function refusNuit(l) {
         if (l === depart || l === retour) return null;
         if (l.st === 'interdit') return 'mouillage interdit';
         if (l.t === 'r') return 'chantier';   // on y va pour des travaux, pas en croisière
+        // Connue par la seule carte OpenStreetMap : chantier, shipchandler, terminal de paquebots, bouée sans nom… pas une nuit.
+        if (l.osm) return 'escale connue par son seul nom';
         if (l.nuit === 'jour' && !ouvreur(l)) return 'mouillage de jour';   // comme sa fiche (« Mouillage de jour »)
         if (l.rep && !l.nuit) return 'repère sans avis sur la nuit';   // îlot ou récif où l'on mouille de jour, faute de mieux savoir
         // Zone réglementée dont on ne sait rien d'autre (ni note, ni avis sur la nuit) : pas d'étape de nuit à l'aveugle.
@@ -407,9 +458,12 @@
       function houleDeNord(l) { return (mois >= 11 || mois <= 3) && (l.hd || []).some(function (h) { return h === 'N' || h === 'NO'; }); }
 
       /* Note de l'escale sur 10 pour le style de croisière ; 5,5 pour un port ; sans note d'ensemble, celle de l'usage « nuit »
-         quand on la connaît, 5 sinon. */
+         quand on la connaît, 5 sinon. Une note fondée sur peu de critères est ramenée vers 5, en proportion de la part connue
+         (`pc`) : tenue et commerces seuls donnaient 7,8 à une rade de pêche, plus qu'aux Tobago Cays. Le paysage compte en plus. */
       function note(l) {
         var us = l.us || {}, cr = l.cr || {}, n = l.t !== 'm' ? 5.5 : l.note != null ? l.note : us.nuit != null ? us.nuit : 5;
+        if (l.t === 'm' && l.note != null && l.pc != null) n = 5 + (n - 5) * Math.min(1, l.pc / REGLES.connue);
+        if (cr.paysage != null) n += (cr.paysage - 6) * REGLES.paysage;
         if (houleDeNord(l)) n -= 1;
         if (l.cl) n += REGLES.classique * l.cl;   // une escale classique : là où vont la plupart des équipages
         if (ouvreur(l)) n -= REGLES.rouleur;
@@ -500,6 +554,11 @@
         return { formalite: fo, libre: fo.debut + duree * MIN };
       }
 
+      /* La formalité du port, à l'arrivée, dans un pays où chaque port en demande une (Trinité-et-Tobago, Cuba…) ; null ailleurs. */
+      function formalitePort(b, arrivee) {
+        var fb = D.formalites[b.p];
+        return fb && fb.i === 'port' ? { type: 'interne', lieu: b.k, duree: REGLES.interne, debut: arrivee, fiabilite: fb.f } : null;
+      }
       /* Une navigation de jour de a vers b le jour j : {refus} ou la journée horodatée. Départ à `depMinutes` (8 h 30) ; à 7 h
          pour une étape de plus de 5 heures ; au lever du soleil pour une traversée de plus de 8 heures. `fixe` : heure imposée
          (premier et dernier jour). `anticipe` : clearance de sortie faite ici avant d'appareiller (voir anticiper). */
@@ -530,8 +589,8 @@
           if (m == null) return { refus: 'plus d’ouverture du pont ' + pb[i].nom + ' à l’arrivée' };
           t = instant(j, m, b); passages.push({ nom: pb[i].nom, heure: t, sens: 'entree' }); t += REGLES.pont * MIN;
         }
-        var fb = D.formalites[b.p];
-        if (fb && fb.i === 'port') { formalites.push({ type: 'interne', lieu: b.k, duree: REGLES.interne, debut: t, fiabilite: fb.f }); t += REGLES.interne * MIN; }
+        var auPort = formalitePort(b, t);
+        if (auPort) { formalites.push(auPort); t += REGLES.interne * MIN; }
         var coucher = soleilDe(b, j).coucher, limite = arriveeMax != null ? arriveeMax : coucher - margeNuit(b) * MIN;
         if (t > limite + 1000) return { refus: 'arrivée à ' + hhmm(local(t, j, b)) + ', après ' + hhmm(local(limite, j, b)) };
         var en = entree(a, b, j, t);
@@ -558,6 +617,20 @@
       }
 
       function grandesRecentes(e, j) { return e.grandes.filter(function (g) { return g > j - 7; }).length; }
+      /* Escale déjà faite, ou une autre de la même baie (à moins de REGLES.memeBaie milles d'une escale faite : Admiralty Bay à
+         Bequia, le lagon de Simpson Bay, English Harbour et Falmouth, Rodney Bay et sa marina) : y revenir n'est pas changer d'escale.
+         Pas le premier jour : la courte étape de prise en main peut finir à la marina voisine du mouillage de départ ; ni, pour le
+         port de départ et de retour, la dernière nuit (Rodney Bay avant de rendre le bateau à la marina, pas Choc Bay). */
+      function dejaVu(e, b, derniere) {
+        if (e.vus[b.k]) return true;
+        for (var k in e.vus) {
+          if (derniere && (k === depart.k || k === retour.k)) continue;   // la dernière nuit au mouillage voisin de la base : la règle
+          if (milles([parCle[k].lo, parCle[k].la], [b.lo, b.la]) < REGLES.memeBaie) return true;
+        }
+        return false;
+      }
+      /* Points perdus aux heures de l'étape au près ou en louvoyage (REGLES.contre). */
+      function auPres(et) { var a = (et && et.allures) || {}; return REGLES.contre * ((a.louvoyage || 0) + (a.pres || 0)); }
 
       /* Étape d'un jour de a vers b, sans regarder la clearance ni les heures : milles du niveau, durée, ponts. */
       var lumiere = (function () { var sol = soleilDe(retour, 0); return (sol.coucher - sol.lever) / H; })();
@@ -581,6 +654,79 @@
         return proches_[l.i] || (proches_[l.i] = region.filter(function (q) { return q !== l && dormable[q.i] && saut(l, q, jourUtile(q)); }));
       }
 
+      /* Traversée de plusieurs jours (navigation de nuit permise) : atterrissage à b d'un bateau parti de a à l'instant `dep`,
+         {etape, arrivee, j}. De jour : on ralentit pour attendre l'aube plutôt que d'arriver de nuit. */
+      function atterrir(a, b, dep) {
+        var et = etape(a, b, bateau, mois, demande.reglages);
+        if (!et) return null;
+        var arr = dep + et.heures * H, jA = Math.floor(local(arr, 0, b) / 1440), sol = soleilDe(b, jA);
+        // Un port ou une approche notée facile : dès le jour levé ; sinon le soleil haut, pour lire les fonds (Gran Roque : 3 sur 10).
+        var tot = (b.t === 'm' && !((b.cr || {}).approche >= 7) ? REGLES.large.soleilHaut : 30) * MIN;
+        if (arr < sol.lever + tot) arr = sol.lever + tot;
+        else if (arr > sol.coucher - margeNuit(b) * MIN) { jA++; arr = soleilDe(b, jA).lever + tot; }
+        return { etape: et, arrivee: arr, j: jA };
+      }
+      /* Pays que les conseils aux voyageurs déconseillent (`sec` des formalités) et dont une escale est à moins de
+         REGLES.large.longe milles de la route de a à b : on ne s'y arrête pas, mais on passe au large. `sauf` : pays déjà dits. */
+      var surveilles = lieux.filter(function (l) { return (D.formalites[l.p] || {}).sec; });
+      function longes(et, a, b, sauf) {
+        var pts = et ? [[a.lo, a.la]].concat(et.trace || [], [[b.lo, b.la]]) : [], vus = {};
+        surveilles.forEach(function (l) {
+          if (vus[l.p] || sauf.indexOf(l.p) >= 0) return;
+          for (var k = Math.cos(l.la * Math.PI / 180) * 60, i = 1; i < pts.length; i++) {   // distance de l'escale au segment, en milles
+            var ax = (pts[i - 1][0] - l.lo) * k, ay = (pts[i - 1][1] - l.la) * 60, dx = (pts[i][0] - l.lo) * k - ax, dy = (pts[i][1] - l.la) * 60 - ay;
+            var u = dx || dy ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy))) : 0;
+            if (Math.hypot(ax + dx * u, ay + dy * u) < REGLES.large.longe) { vus[l.p] = 1; return; }
+          }
+        });
+        return Object.keys(vus);
+      }
+      /* Nuits de mer d'une telle traversée, appareillage le matin ; null hors de portée (REGLES.large) ou derrière un pont. */
+      var mers_ = {};
+      function nuitsDeMer(a, b) {
+        var cle = a.i * 8192 + b.i;
+        if (cle in mers_) return mers_[cle];
+        var res = null, pa = ponts(a), pb = ponts(b);
+        if (hauturier && a !== b && pa && !pa.length && pb && !pb.length) {
+          var d = arbre(b.nd).dist[a.nd] + (a.ec || 0) + (b.ec || 0);
+          if (d > cap_.nm && d <= REGLES.large.nm) {   // au-delà d'une étape de jour : Gran Roque - Bonaire, 102 milles, se fait en une nuit
+            var t = atterrir(a, b, instant(1, REGLES.large.depart, a));
+            if (t) res = t.j - 1;
+          }
+        }
+        return (mers_[cle] = res);
+      }
+      /* Ports d'arrivée d'une traversée vers un groupe d'escales : les plus proches du départ où dormir, par où entrer dans le pays. */
+      function portesDe(cibles) {
+        return cibles.portes_ || (cibles.portes_ = cibles.filter(function (c) { return dormable[c.i] && (territoire(c.p) === territoire(depart.p) || entrable(c)); })
+          .sort(function (x, y) { return duDepart[x.nd] - duDepart[y.nd]; }).slice(0, REGLES.large.arrivees));
+      }
+      var portesRetour = entrable(retour) ? [retour]
+        : region.filter(function (l) { return l !== retour && dormable[l.i] && entrable(l) && territoire(l.p) === territoire(retour.p); })
+          .sort(function (x, y) { return versRetour[x.nd] - versRetour[y.nd]; }).slice(0, 2);
+      /* Retour direct depuis une escale d'une destination souhaitée : {k : nuits de mer, vers : port d'arrivée} ; null sinon. */
+      function retourParMer(l) {
+        if (!hauturier || !masque[l.i] || !(versRetour[l.nd] > REGLES.nuitEnMer.nm[1])) return null;
+        var mieux = null;
+        (territoire(l.p) === territoire(retour.p) ? [retour] : portesRetour).forEach(function (r) {
+          var k = nuitsDeMer(l, r);
+          if (k != null && (!mieux || k < mieux.k)) mieux = { k: k, vers: r };
+        });
+        return mieux;
+      }
+
+      /* Escales où dormir au bout d'une nuit en mer depuis l : au-delà d'une journée, dans les milles de REGLES.nuitEnMer. */
+      var horsJour_ = {};
+      function horsJour(l) {
+        if (horsJour_[l.i]) return horsJour_[l.i];
+        var pres = proches(l), mer = REGLES.nuitEnMer.nm;
+        return (horsJour_[l.i] = region.filter(function (q) {
+          if (q === l || !dormable[q.i] || pres.indexOf(q) >= 0) return false;
+          var d = distance(l, q);
+          return d >= mer[0] && d <= mer[1];
+        }));
+      }
+
       /* joignable[d][s][i] : de l'escale i, avec d jours pleins avant la dernière matinée, le retour reste possible ; s = 1
          quand la clearance de sortie du pays vient d'être faite. Calcul à rebours, sans horaires : une condition nécessaire,
          qui écarte tôt les programmes sans retour. Jusqu'à 30 jours, pour dire aussi combien de nuits demande une destination. */
@@ -599,12 +745,24 @@
               var ok = avant[0][l.i] === 1 || proches(l).some(function (q) {   // rester un jour, ou gagner une autre escale
                 return franchit(l, q, s) && avant[bureau && territoire(l.p) === territoire(q.p) ? 1 : 0][q.i] === 1;
               });
+              if (!ok) {   // ou rentrer d'une traite : k nuits de mer, la nuit au port d'arrivée, et la marge d'une traversée
+                var rm = retourParMer(l), apres = rm ? d - rm.k - 1 - (rm.k >= 2 ? REGLES.large.marge : 0) : -1;
+                ok = apres >= 0 && franchit(l, rm.vers, s) && joignable[apres][0][rm.vers.i] === 1;
+              }
+              if (!ok && auLarge) {   // ou gagner par mer une destination lointaine d'où l'on rentre (port de retour là-bas : aller simple)
+                ok = voeux.some(function (w) {
+                  return lointain(w) && portesDe(w.cibles).some(function (c) {
+                    var k = c === l ? null : nuitsDeMer(l, c);
+                    return k != null && d - k - 1 >= 0 && franchit(l, c, s) && joignable[d - k - 1][0][c.i] === 1;
+                  });
+                });
+              }
               ici[s][l.i] = ok ? 1 : 0;
               if (ok && !avant[s][l.i]) change = true;
             }
           });
           joignable.push(ici);
-          if (!change && d >= nuits) break;
+          if (!change && d >= nuits && !auLarge) break;   // une traversée de retour demande plusieurs jours d'un coup
         }
       })();
       function faisable(l, joursPleins, s) {
@@ -633,7 +791,31 @@
             if (joignable[k][0][c.i]) { if (mieux == null || aller[c.i] + k < mieux) mieux = aller[c.i] + k; break; }
           }
         });
+        if (auLarge) {   // ou par une traversée de plusieurs jours, du départ ou d'une escale gagnée de jour où faire la sortie
+          portesDe(cibles).forEach(function (c) {
+            var versC = arbre(c.nd).dist, retourC = null;
+            for (var k = 0; k < joignable.length && retourC == null; k++) if (joignable[k][0][c.i]) retourC = k;
+            if (retourC == null) return;
+            var departs = region.filter(function (l) {
+              return l !== depart && aller[l.i] > 0 && dormable[l.i] && (territoire(l.p) === territoire(c.p) || !!D.clearance[l.k]);
+            }).sort(function (x, y) { return versC[x.nd] - versC[y.nd]; }).slice(0, 6);
+            [depart].concat(departs).forEach(function (l) {
+              var km = nuitsDeMer(l, c);
+              if (km == null || !franchit(l, c, 1)) return;
+              var total = aller[l.i] + km + 1 + retourC, rm = retourParMer(c);
+              if (mieux == null || total < mieux) {
+                mieux = total;
+                cibles.mer_ = { total: total + (soir ? 1 : 0), aller: km, retour: rm ? rm.k : null, de: l.k, vers: c.k, nm: Math.round(arbre(c.nd).dist[l.nd] + (l.ec || 0) + (c.ec || 0)) };
+              }
+            });
+          });
+        }
         return mieux == null ? null : mieux + (soir ? 1 : 0);   // la nuit de l'embarquement se passe au port
+      }
+      if (o.besoin) {   // les nuits qu'il faut pour la première destination, avec ces réglages (voir piste)
+        var nb = voeux.length ? nuitsPour(voeux[0].cibles) : null, dm = voeux.length ? voeux[0].cibles.mer_ : null;
+        if (dm && dm.total === nb) dm.longes = longes(etape(parCle[dm.de], parCle[dm.vers], bateau, mois, demande.reglages), parCle[dm.de], parCle[dm.vers], [parCle[dm.vers].p]);
+        return { nuits: nb, mer: dm && dm.total === nb ? dm : null };
       }
       if (o.portee) {   // îles, archipels et pays où l'on peut passer une nuit et rentrer, avec le nombre de nuits qu'il faut
         var parZone = {};
@@ -650,11 +832,18 @@
         var n = { lieu: b, arrivee: journee.arrivee != null ? journee.arrivee : e.arrivee, jArrivee: journee.jArrivee != null ? journee.jArrivee : e.jArrivee,
                   libre: journee.libre || 0, finEntree: journee.finEntree || (b === e.lieu ? e.finEntree : 0), entree: journee.changeTerritoire ? journee.arrivee : e.entree, grandes: e.grandes, repos: e.repos,
                   sansAvit: commerces(b) ? 0 : e.sansAvit + (journee.nuits || 1), sansEau: pointEau(b) ? 0 : e.sansEau + (journee.nuits || 1), vus: Object.assign({}, e.vus), jours: e.jours.concat(journee.fiches),
-                  score: e.score + gain, mer: e.mer, faits: e.faits | masque[b.i], finis: e.finis | (e.faits & ~masque[b.i]), coins: e.coins,
+                  score: e.score + gain, mer: e.mer, debarque: e.debarque, faits: e.faits | masque[b.i], finis: e.finis | (e.faits & ~masque[b.i]), coins: e.coins,
                   sortie: journee.sortie || (e.sortie && e.sortie.terr === territoire(b.p) ? e.sortie : null) };
         if (masque[b.i] && b !== e.lieu) n.coins = e.coins.concat([[b.lo, b.la]]);
         n.score += acquis(b, n.faits) - acquis(e.lieu, e.faits);
         n.vus[b.k] = 1;
+        var tb = territoire(b.p), ta = territoire(e.lieu.p), nuitsJour = journee.nuits || 1;   // séjours par pays : un de plus à chaque frontière
+        if (tb !== ta) {
+          n.sejours = Object.assign({}, e.sejours); n.sejours[tb] = (n.sejours[tb] || 0) + 1;
+          n.score -= REGLES.frontiere + (n.sejours[tb] > 2 ? REGLES.zigzag : 0) + (e.nuitsIci === 1 && e.terrAvant === tb ? REGLES.crochet : 0);
+          n.terrAvant = ta; n.nuitsIci = 1;
+        } else { n.sejours = e.sejours; n.terrAvant = e.terrAvant; n.nuitsIci = e.nuitsIci + nuitsJour; }
+        n.rouleurs = e.rouleurs + (b !== e.lieu && rouleurPays(b) ? 1 : 0);
         if (n.sansAvit > limiteAvit) n.score -= 2 * (n.sansAvit - limiteAvit);
         if (n.sansEau > REGLES.eau) n.score -= 2 * (n.sansEau - REGLES.eau);
         return n;
@@ -671,10 +860,10 @@
         // Le lendemain d'un embarquement du soir, même en route : parti à 10 h après la mise en main, on ne traverse pas à la limite du jour.
         var maxH = (premier || prise) && !enRoute ? (premier && heureDepart >= REGLES.tard ? REGLES.premiereTard : REGLES.premiere)
           : prise ? Math.min(cap_.h, REGLES.priseRoute) : cap_.h;
-        // À une journée d'ici (voir proches), ou rester ; pour une nuit en mer, toute la région.
+        // À une journée d'ici (voir proches), ou rester ; pour une nuit en mer, les escales au-delà d'une journée aussi.
         // À bord après 15 h sur un bateau loué : la nuit se passe au port (D049).
         var candidats = imposes[j] ? [parCle[imposes[j]]].filter(Boolean) : premier && soir ? [a]
-          : [a].concat(nuitPermise && !premier && !e.mer ? region.filter(function (q) { return q !== a && dormable[q.i]; }) : proches(a));
+          : [a].concat(proches(a), nuitPermise && !premier && (e.mer || 0) < maxMer ? horsJour(a) : []);
         // Faut-il quitter ce pays un jour ? Alors la sortie peut se faire ici, avant une dernière escale sans bureau.
         var aQuitter = territoire(a.p) !== territoire(retour.p) || enRoute;
         candidats.forEach(function (b) {
@@ -682,15 +871,20 @@
           // (une escale connue par son seul nom ne vaut pas un séjour : on ne s'y arrête pas pour « faire » la destination)
           var joursPleins = nuits - j - 1, fiche, gain, n = note(b), ici = (masque[b.i] & ~e.finis) !== 0 && !sansAvis(b);
           if (b === a) {                       // jour sans navigation (ou nuit au port de départ)
-            if (!faisable(b, joursPleins, 0)) return;
+            if (!faisable(b, joursPleins, 0) || rouleurPays(b)) return;
             // Un jour de repos se mérite : pas avant le troisième jour, sur une bonne escale ou après une grande étape, pas
             // deux fois de suite, et sur place quand une destination est souhaitée (pas en chemin).
             var merite = j >= REGLES.repos.jour && !e.auRepos && (e.dernierGrand || n >= REGLES.repos.note) && (!enVoeu || ici);
+            // Au bout d'une traversée de plusieurs jours, on reste : la destination lointaine n'a pas d'autre escale connue à côté
+            // (Gran Roque à Los Roques). On ne fait pas quatre jours de mer pour deux nuits sur place.
+            var captif = ici && !premier && voeux.some(function (w, x) { return (masque[b.i] >> x & 1) && lointain(w); })
+              && !proches(b).some(function (q) { return (masque[q.i] & masque[b.i]) && !dejaVu(e, q) && !sansAvis(q); });   // la marina de la même baie n'est pas « à voir »
+            if (captif) merite = true;
             // Le repos tombe à intervalles réguliers : dû quand la croisière a dépassé la part de jours qui lui revient.
             // En aller simple, pas de repos dû avant la première grande étape : on ne s'arrête pas à 15 milles du départ.
             var du = merite && e.repos < reposCible && (j + 1) >= (e.repos + 1) * nuits / (reposCible + 1) && (depart === retour || e.grandes.length > 0);
-            gain = n * 0.9 + (premier ? -2 : du ? REGLES.repos.du : merite && e.repos < reposCible ? 1.5 : -4) + (merite && (e.dernierGrand || n >= 8) ? 0.5 : 0)
-              + (ici ? REGLES.sejour : 0);
+            gain = (n - REGLES.classique * (b.cl || 0)) * 0.9 + (premier ? -2 : du ? REGLES.repos.du : merite && (captif || e.repos < reposCible) ? 1.5 : -4)
+              + (merite && (e.dernierGrand || n >= 8) ? 0.5 : 0) + (ici ? REGLES.sejour : 0) + (merite ? REGLES.classiqueRepos * (b.cl2 || 0) : 0);
             fiche = { j: j, type: premier ? 'attente' : 'repos', de: a.k, vers: a.k, nuit: a.k, note: n, sejour: ici };
             if (premier && soir) fiche.embarquement = true;   // nuit à bord après un embarquement en fin de journée
             var r = suivant(e, b, j, { fiches: [fiche], libre: 0 }, gain);
@@ -700,7 +894,7 @@
           }
           var nm = t.dist[b.nd] + (a.ec || 0) + (b.ec || 0);
           if (!isFinite(nm) || (nm < REGLES.saut && !premier && !imposes[j])) return;
-          if (imposes[j] ? refusNuit(b) : !dormable[b.i]) return;
+          if (imposes[j] ? refusNuit(b) : !dormable[b.i] || (rouleurPays(b) && e.rouleurs)) return;
           // En chemin : l'étape rapproche d'une destination qui reste à voir, ou du retour une fois les séjours finis. Alors ni
           // minimum ni maximum de milles : on fait route. Sur place : de proche en proche. Sinon, le rythme choisi.
           var surPlace = ici && (masque[a.i] & ~e.finis) !== 0;
@@ -710,7 +904,8 @@
             var grande = nm > REGLES.grande;
             // Une grande étape de trop pour le rythme (deux de suite, ou plus que sa part sur sept jours) : possible, mais coûteuse.
             var deTrop = grande && !souple && !transit && !imposes[j] && (e.dernierGrand || grandesRecentes(e, j) >= rythme.grandes);
-            gain = n - (e.vus[b.k] ? REGLES.deja : 0) - (evites[b.k] ? REGLES.evite : 0) - (a.t === 'p' && b.t === 'p' ? 1 : 0) + versLeLarge(a, b, j, e.faits)
+            var revu = premier ? e.vus[b.k] : dejaVu(e, b, j === nuits - 1);   // un retour dans la baie : ni ses points de classique, ni rien à découvrir
+            gain = n - (revu ? REGLES.deja + REGLES.classique * (b.cl || 0) : 0) - (evites[b.k] ? REGLES.evite : 0) - (a.t === 'p' && b.t === 'p' ? 1 : 0) + versLeLarge(a, b, j, e.faits)
               + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0) - (deTrop ? REGLES.grandeDeTrop : 0);
             // Le rythme : hors de sa fourchette de milles, des points en moins. Dans une destination souhaitée, les îles sont
             // proches : pas de minimum, et chaque mille coûte un peu, pour faire le tour de proche en proche.
@@ -727,7 +922,8 @@
               jr.j = j; jr.type = 'navigation'; jr.nuit = b.k; jr.note = n; jr.sejour = ici; jr.grande = grande;
               if (ant) jr.sansAvance = sansAvance; else sansAvance = jr;
               var s = suivant(e, b, j, { fiches: [jr], arrivee: jr.arrivee, jArrivee: j, libre: jr.libre, changeTerritoire: jr.changeTerritoire, finEntree: jr.finEntree,
-                sortie: ant ? { t: ant.fait, terr: territoire(a.p), lieu: a.k, bureau: ant.formalite.bureau } : null }, gain - (ant ? 0.05 : 0));   // à égalité, sans formalité d'avance
+                sortie: ant ? { t: ant.fait, terr: territoire(a.p), lieu: a.k, bureau: ant.formalite.bureau } : null }, gain - (ant ? 0.05 : 0) - auPres(jr.etape)
+                - (jr.etape.heures > REGLES.traversee ? REGLES.longue : 0));   // à égalité, sans formalité d'avance
               if (!faisable(b, joursPleins, sortieTient(s, j))) return;
               s.dernierGrand = grande;
               if (grande) s.grandes = e.grandes.concat(j);
@@ -736,67 +932,155 @@
           }
           var mer = REGLES.nuitEnMer;
           // Nuit en mer : pas contre une nuit imposée, et vers un mouillage d'approche facile (§5.3) ou un port.
-          if (nuitPermise && !premier && nm >= mer.nm[0] && nm <= mer.nm[1] && j + 2 <= nuits && !e.mer && faisable(b, joursPleins - 1, 0)
+          if (nuitPermise && !premier && nm >= mer.nm[0] && nm <= mer.nm[1] && j + 2 <= nuits && (e.mer || 0) < maxMer && faisable(b, joursPleins - 1, 0)
               && !imposes[j] && !(imposes[j + 1] && imposes[j + 1] !== b.k) && (b.t === 'p' || (b.cr || {}).approche >= 8)) {
             var et = etape(a, b, bateau, mois, demande.reglages), lever = soleilDe(b, j + 1).lever + 30 * MIN;
             // Départ entre 15 h et 17 h, le plus tôt qui arrive de jour ; arrivée avant midi.
             var dep = Math.max(instant(j, mer.depart[0], a), lever - et.heures * H);
             if (dep > instant(j, mer.depart[1], a) || dep + et.heures * H > instant(j + 1, mer.arriveeMax, b)) return;
-            var faux = { arrivee: e.arrivee, jArrivee: e.jArrivee, entree: e.entree, libre: 0, sortie: e.sortie };
+            if (dep < (e.libre || 0)) return;   // l'entrée remise à ce matin n'est pas finie
+            var faux = { arrivee: e.arrivee, jArrivee: e.jArrivee, entree: e.entree, libre: 0, sortie: e.sortie, finEntree: e.finEntree };
             var so = sortie(faux, a, b, j + 1, dep);   // le bateau est là depuis la veille ou le matin : toute la journée pour la sortie
             if (so.refus || (so.formalite && so.formalite.quand === 'matin') || ponts(a).length || ponts(b).length) return;
             // La sortie se fait le jour du départ, avant d'appareiller (la « veille » de l'arrivée) : finie avant le départ de 15 h-17 h.
             if (so.formalite && so.formalite.debut != null && so.formalite.debut + so.formalite.duree * MIN > dep) return;
             if (so.formalite && so.formalite.quand === 'veille') so.formalite.quand = 'avant';
-            var arr = dep + et.heures * H, en = entree(a, b, j + 1, arr);
+            var arr = dep + et.heures * H, auPort = formalitePort(b, arr), en = entree(a, b, j + 1, arr + (auPort ? auPort.duree * MIN : 0));
             if (en.refus) return;
-            var fo = [so.formalite, en.formalite].filter(Boolean);
+            var fo = [so.formalite, auPort, en.formalite].filter(Boolean);
             var f1 = { j: j, type: 'nuit_en_mer', de: a.k, vers: b.k, depart: dep, arrivee: arr, etape: et, formalites: fo, ponts: [],
                        departLocal: hhmm(local(dep, j, a)), arriveeLocal: hhmm(local(arr, j + 1, b)) };
             var f2 = { j: j + 1, type: 'repos', de: b.k, vers: b.k, nuit: b.k, note: n, apresNuitEnMer: true, sejour: ici };
-            gain = 5 + n + (demande.nuit === 'voulue' ? 6 : 0) - (e.vus[b.k] ? REGLES.deja : 0) - (evites[b.k] ? REGLES.evite : 0) + versLeLarge(a, b, j, e.faits)
+            gain = 5 + n + (demande.nuit === 'voulue' && !e.mer ? 6 : 0) - (dejaVu(e, b) ? REGLES.deja + REGLES.classique * (b.cl || 0) : 0) - (evites[b.k] ? REGLES.evite : 0) + versLeLarge(a, b, j, e.faits)
               + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0);
-            var sm = suivant(e, b, j, { fiches: [f1, f2], arrivee: arr, jArrivee: j + 1, libre: en.libre, changeTerritoire: !!en.formalite, nuits: 2 }, gain);
-            sm.mer = true; sm.apres = j + 2; sm.dernierGrand = false; sm.repos = e.repos + 1;
+            var sm = suivant(e, b, j, { fiches: [f1, f2], arrivee: arr, jArrivee: j + 1, libre: en.libre, finEntree: en.formalite ? en.formalite.debut + en.formalite.duree * MIN : 0, changeTerritoire: !!en.formalite, nuits: 2 }, gain - auPres(et));
+            sm.mer = (e.mer || 0) + 1; sm.apres = j + 2; sm.dernierGrand = false; sm.repos = e.repos + 1;
             sorties.push(sm);
           }
         });
+        // Traversée de plusieurs jours : vers une destination lointaine pas encore vue, ou retour direct une fois tout vu.
+        if (auLarge && !premier && (e.mer || 0) < maxMer && !imposes[j]) {
+          var arrivees = [];
+          voeux.forEach(function (w, x) { if (!(e.faits >> x & 1) && lointain(w)) arrivees = arrivees.concat(portesDe(w.cibles)); });
+          // Le retour par mer s'ouvre dès qu'une destination est vue : deux destinations lointaines que rien ne relie
+          // (Gran Roque et Bonaire, à 102 milles) ne retiennent pas le bateau à la première.
+          var rm = e.faits ? retourParMer(a) : null;
+          arrivees.forEach(function (b) { var s = traverser(e, a, b, j, evites, prise); if (s) sorties.push(s); });
+          if (rm && arrivees.indexOf(rm.vers) < 0) { var sr = traverser(e, a, rm.vers, j, evites, prise, true); if (sr) sorties.push(sr); }
+        }
         return sorties;
       }
 
-      function chercher(souple, evites, largeur) {
+      /* Traversée de plusieurs jours de a vers b, partie le jour j : l'état au lendemain de l'arrivée, ou null. Sortie du pays avant
+         d'appareiller, nuits en mer, atterrissage de jour, entrée à l'arrivée ; la nuit de l'arrivée se passe à b. */
+      function traverser(e, a, b, j, evites, prise, retourMer) {
+        if (b === a || !dormable[b.i] || nuitsDeMer(a, b) == null) return null;
+        var dep = instant(j, prise ? Math.max(REGLES.large.depart, REGLES.priseEnMain) : REGLES.large.depart, a);
+        var so = sortie(e, a, b, j, dep);
+        if (so.refus) return null;
+        dep = Math.max(dep, e.libre || 0, so.depMin || 0);
+        var t = atterrir(a, b, dep), x;
+        if (t && t.j === j + 1) {   // une seule nuit en mer : partir plus tard et arriver avec le jour, plutôt qu'attendre l'aube au large
+          var tard = Math.min(instant(j, REGLES.nuitEnMer.depart[1], a), t.arrivee - t.etape.heures * H);
+          if (tard > dep) { dep = tard; t = atterrir(a, b, dep); }
+        }
+        if (!t || t.j <= j) return null;
+        var longue = t.j - j >= 2;
+        // Au retour d'une traversée de plusieurs jours, un jour de marge avant la restitution (fenêtre météo) ; entre deux
+        // traversées, des nuits sur place : on ne fait pas quatre jours de mer pour repartir le lendemain.
+        if (t.j > nuits - 1 - (retourMer && longue ? REGLES.large.marge : 0) || !faisable(b, nuits - t.j - 1, 0)) return null;
+        if (longue && e.debarque != null && j - e.debarque < REGLES.large.sejour) return null;
+        for (x = j + 1; x <= t.j; x++) if (imposes[x] && !(x === t.j && imposes[x] === b.k)) return null;
+        var auPort = formalitePort(b, t.arrivee), en = entree(a, b, t.j, t.arrivee + (auPort ? auPort.duree * MIN : 0));
+        if (en.refus) return null;
+        var n = note(b), ici = (masque[b.i] & ~e.finis) !== 0 && !sansAvis(b), k = t.j - j;
+        var fiches = [{ j: j, type: 'nuit_en_mer', de: a.k, vers: b.k, depart: dep, arrivee: t.arrivee, etape: t.etape, formalites: [so.formalite, auPort, en.formalite].filter(Boolean),
+                        ponts: [], departLocal: hhmm(local(dep, j, a)), arriveeLocal: hhmm(local(t.arrivee, t.j, b)), nuitsEnMer: k, jArrivee: t.j }];
+        for (x = j + 1; x < t.j; x++) fiches.push({ j: x, type: 'en_mer', de: a.k, vers: b.k, jourDeMer: x - j + 1, nuitsEnMer: k });
+        fiches.push({ j: t.j, type: 'repos', de: b.k, vers: b.k, nuit: b.k, note: n, apresNuitEnMer: true, sejour: ici });
+        var gain = 5 + n - (dejaVu(e, b) ? REGLES.deja + REGLES.classique * (b.cl || 0) : 0) - (evites[b.k] ? REGLES.evite : 0) + versLeLarge(a, b, j, e.faits)
+          + (ici ? REGLES.sejour + (nouveau(e, b) ? REGLES.ile + REGLES.classiqueVoeu * (b.cl || 0) : 0) : 0);
+        var sm = suivant(e, b, j, { fiches: fiches, arrivee: t.arrivee, jArrivee: t.j, libre: en.libre, finEntree: en.formalite ? en.formalite.debut + en.formalite.duree * MIN : 0, changeTerritoire: !!en.formalite, nuits: k + 1 }, gain);
+        sm.mer = (e.mer || 0) + 1; sm.apres = t.j + 1; sm.dernierGrand = false; sm.repos = e.repos + 1;
+        if (longue) sm.debarque = t.j;
+        return sm;
+      }
+
+      /* Range l'état `n` dans la table d'un jour : le mieux noté de sa clé (escale, destinations faites, sortie en poche). Avec
+         `deux`, un second aussi, quand aucun des deux n'a autant de points en ayant fait moins d'escales. */
+      function inclus(a, b) { for (var x in a) if (!b[x]) return false; return true; }
+      function ranger(table, cle, n, deux) {
+        var liste = [table[cle], table[cle + '+']].filter(Boolean);
+        if (liste.some(function (s) { return s.score >= n.score && (!deux || inclus(s.vus, n.vus)); })) return;
+        liste = liste.filter(function (s) { return !deux || n.score < s.score || !inclus(n.vus, s.vus); }).concat([n])
+          .sort(function (x, y) { return y.score - x.score; });
+        table[cle] = liste[0]; liste[0].second = false;
+        if (deux && liste[1]) { table[cle + '+'] = liste[1]; liste[1].second = true; } else delete table[cle + '+'];
+      }
+
+      function chercher(souple, evites, largeur, deux) {
         var etats = [], finis = [], j;
         for (j = 0; j <= nuits; j++) etats.push({});
         etats[0].d = { lieu: depart, arrivee: null, jArrivee: -1, libre: 0, entree: null, grandes: [], repos: 0, sansAvit: 0, sansEau: 0, vus: {}, jours: [],
-                       score: 0, faits: 0, finis: 0, coins: [], sortie: null };
+                       score: 0, faits: 0, finis: 0, coins: [], sortie: null, sejours: {}, terrAvant: null, nuitsIci: 1, rouleurs: 0 };
         etats[0].d.vus[depart.k] = 1;
-        var w = (o.faisceau || REGLES.faisceau * (enVoeu ? REGLES.faisceauVoeu : 1)) * (largeur || 1);
+        etats[0].d.sejours[territoire(depart.p)] = 1;
+        var w = (o.faisceau || (deux ? REGLES.seconde.faisceau : REGLES.faisceau * (enVoeu ? REGLES.faisceauVoeu : 1))) * (largeur || 1);
         for (j = 0; j < nuits; j++) {
           var tous = Object.keys(etats[j]).map(function (k) { return etats[j][k]; })
             .sort(function (x, y) { return y.score - x.score || (x.lieu.k < y.lieu.k ? -1 : 1); });
-          var garde = tous.filter(function (e) { return !e.mer; }).slice(0, w).concat(tous.filter(function (e) { return e.mer; }).slice(0, w / 2));
+          // Les premiers de chaque clé, puis la moitié autant de seconds (voir ranger) et d'états après une nuit en mer. Dans la
+          // seconde recherche, quelques états de plus par pays : une branche partie à l'étranger paie tôt ses clearances et ses ports
+          // d'entrée, et la coupe l'écartait avant qu'elle ne rapporte (Le Marin, 12 nuits, restait en Martinique).
+          var premiers = tous.filter(function (e) { return !e.mer && !e.second; }), garde = premiers.slice(0, w), parPays = {};
+          if (deux) {
+            garde.forEach(function (e) { var t = territoire(e.lieu.p); parPays[t] = (parPays[t] || 0) + 1; });
+            premiers.slice(w).forEach(function (e) { var t = territoire(e.lieu.p); if ((parPays[t] || 0) < REGLES.seconde.parPays) { parPays[t] = (parPays[t] || 0) + 1; garde.push(e); } });
+          }
+          garde = garde.concat(tous.filter(function (e) { return !e.mer && e.second; }).slice(0, w / 2), tous.filter(function (e) { return e.mer; }).slice(0, w / 2));
+          // Quelques places par ensemble de destinations déjà vues : qui a passé quatre nuits en mer pour Los Roques a moins de
+          // points que ceux restés sur place, et c'est lui que l'on cherche.
+          if (enVoeu) {
+            var parFaits = {};
+            garde.forEach(function (e) { parFaits[e.faits] = (parFaits[e.faits] || 0) + 1; });
+            tous.forEach(function (e) {
+              if ((parFaits[e.faits] || 0) >= REGLES.faisceauFaits || garde.indexOf(e) >= 0) return;
+              parFaits[e.faits] = (parFaits[e.faits] || 0) + 1; garde.push(e);
+            });
+          }
           garde.forEach(function (e) {
             transitions(e, j, souple, evites || {}).forEach(function (n) {
-              var jour = n.apres || j + 1, cle = n.lieu.k + '|' + n.faits + '|' + n.finis + (n.mer ? '|m' : '') + (sortieTient(n, jour - 1) ? '|s' : '');
+              var jour = n.apres || j + 1, cle = n.lieu.k + '|' + n.faits + '|' + n.finis + (n.mer ? '|m' + n.mer : '') + (sortieTient(n, jour - 1) ? '|s' : '');
               delete n.apres;
-              if (!etats[jour][cle] || etats[jour][cle].score < n.score) etats[jour][cle] = n;
+              ranger(etats[jour], cle, n, deux);
             });
           });
         }
         Object.keys(etats[nuits]).forEach(function (k) {   // dernière matinée : retour avant l'heure dite
           var e = etats[nuits][k], fin;
-          if (e.lieu === retour) fin = { j: nuits, type: 'arrivee', de: retour.k, vers: retour.k };
+          if (e.lieu === retour) {
+            if (e.libre && e.libre > instant(nuits, heureRetour - REGLES.margeRetour, retour)) return;   // l'entrée remise à ce matin finit trop tard
+            fin = { j: nuits, type: 'arrivee', de: retour.k, vers: retour.k };
+          }
           else {
             // Le bureau d'entrée est celui du port de retour (dernière nuit au mouillage voisin) : on rentre d'abord, la formalité se fait à quai.
             var auPort = e.libre && D.clearance[e.lieu.k] && D.clearance[retour.k] && D.clearance[e.lieu.k].nom === D.clearance[retour.k].nom;
+            if (auPort && e.libre > instant(nuits, heureRetour, retour)) return;   // la formalité finirait après l'heure de restitution
             fin = naviguer(auPort ? Object.assign({}, e, { libre: 0 }) : e, e.lieu, retour, nuits, REGLES.departTot, instant(nuits, heureRetour - REGLES.margeRetour, retour), true);
             if (fin.refus || fin.etape.heures > dernierMax) return;
             if (fin.formalites.some(function (fo) { return fo.type === 'entree' && fo.quand === 'lendemain'; })) return;   // bureau fermé à l'arrivée du dernier jour
             fin.j = nuits; fin.type = 'retour';
           }
-          finis.push({ jours: e.jours.concat([fin]), score: e.score, etat: e });
+          // Le retour du dernier matin passe aussi une frontière, et compte comme un séjour dans le pays d'arrivée (voir zigzag).
+          var tr = territoire(retour.p), passe = tr !== territoire(e.lieu.p);
+          var cout = (passe ? REGLES.frontiere + REGLES.frontiereRetour + ((e.sejours[tr] || 0) >= 2 ? REGLES.zigzag : 0) + (e.nuitsIci === 1 && e.terrAvant === tr ? REGLES.crochet : 0) : 0)
+            + auPres(fin.etape);
+          finis.push({ jours: e.jours.concat([fin]), score: e.score - cout, etat: e });
         });
-        return { finis: finis.sort(function (x, y) { return y.score - x.score; }), etats: etats };
+        // D'abord les programmes qui atteignent le plus de destinations souhaitées, puis les points : une traversée de plusieurs jours
+        // ne rapporte rien en mer, et un programme resté sur place aurait plus de points que celui qui va à Los Roques.
+        var vues = function (f) { for (var x = 0, n = 0; x < voeux.length; x++) n += f >> x & 1; return n; };
+        return { finis: finis.sort(function (x, y) { return vues(y.etat.faits) - vues(x.etat.faits) || y.score - x.score; }), etats: etats };
       }
 
       /* Nombre de destinations souhaitées atteintes par le meilleur programme d'une recherche. */
@@ -807,27 +1091,59 @@
       }
       /* Le programme sans les destinations `manquees`, qui les signale : trop loin pour ces dates (`nuitsMin` dit combien de
          nuits il faudrait au moins, quand on le sait), ou à portée sur le papier mais que les horaires ne laissent pas atteindre. */
-      /* Les nuits qu'il faut vraiment pour une destination à portée sur le papier mais manquée aux heures des bureaux et du jour :
-         la même croisière, allongée d'une à trois nuits, essayée pour de bon. Au-delà, une borne basse (« au moins »). */
-      function essayer(w) {
-        for (var k = nuits + 1; k <= Math.min(30, nuits + 3); k++) {
-          var plus = Object.assign({}, demande, { visiter: [w.cle], imposes: {} });
+      /* Les nuits qu'il faut vraiment pour une destination manquée : la même croisière, allongée nuit par nuit à partir de
+         `depuis` (le compte sur le papier ; sans lui, une nuit de plus que la demande), essayée pour de bon, quatre fois au plus
+         (trois sans `depuis`). Au-delà, une borne basse (« au moins »), qui peut dépasser les 30 nuits d'un programme. `avec` :
+         les destinations que le programme atteint déjà, gardées dans l'essai comme le bouton de la page les garde. `budget` :
+         calculs permis, partagés entre les destinations manquées (le temps de la page) ; épuisé, il reste la borne basse. */
+      function essayer(w, depuis, autre, avec, budget) {
+        var de = depuis || nuits + 1;
+        for (var k = de; k <= Math.min(30, de + 2 + (depuis ? 1 : 0)) && (!budget || budget.n-- > 0); k++) {
+          var plus = Object.assign({}, autre || demande, { visiter: (avec || []).concat([w.cle]), imposes: {} });
           if (demande.debut) plus.fin = new Date(base + k * JOUR).toISOString().slice(0, 10); else plus.nuits = k;
           var q = programme(plus, { sansRepli: true, sansVariante: true });
-          if (!q.erreur && q.souhaits[0] && q.souhaits[0].atteint) return k;
+          if (!q.erreur && q.souhaits.length && q.souhaits.every(function (s) { return s.atteint; })) return { nuits: k, verifie: true };
         }
-        return Math.min(30, nuits + 4);
+        return { nuits: k, verifie: false };   // au-delà : une borne basse, pas une promesse
+      }
+      /* Ce qu'il faudrait pour atteindre une destination manquée : plus de nuits avec les mêmes réglages (`besoin`) ; sinon un
+         équipage expert ; sinon la navigation de nuit, donc les traversées de plusieurs jours. {nuits, niveau, nuit, mer, verifie} :
+         `verifie` quand un programme l'atteint pour de bon avec ces nuits, sinon c'est une borne basse. null : hors de portée. */
+      function piste(w, besoin, avec) {
+        if (besoin != null) return besoin;
+        // Les étapes de jour d'un niveau au-dessus (un junior essaie d'abord confirmé), sans navigation de nuit ; puis la nuit.
+        var essais = [];
+        if (niveau === 'junior') essais.push({ niveau: 'confirme', nuit: 'non' });
+        if (niveau !== 'expert') essais.push({ niveau: 'expert', nuit: 'non' });
+        if (!nuitPermise) essais.push({ niveau: 'expert', nuit: 'utile', derogation: true });
+        for (var x = 0; x < essais.length; x++) {
+          var autre = Object.assign({}, demande, essais[x], { visiter: [w.cle], imposes: {} });
+          var q = programme(autre, { besoin: true });
+          if (q.erreur || q.nuits == null) continue;
+          var essai = essayer(w, Math.max(q.nuits, nuits), autre, avec);   // essayée pour de bon
+          return { nuits: essai.nuits, niveau: essais[x].niveau !== niveau ? essais[x].niveau : null, nuit: essais[x].nuit !== 'non', mer: q.mer, verifie: essai.verifie };
+        }
+        return null;
       }
       function sansElles(manquees, parHoraires) {
         var garde = voeux.filter(function (w) { return manquees.indexOf(w) < 0; }).map(function (w) { return w.cle; });
         var r = programme(Object.assign({}, demande, { visiter: garde }), Object.assign({}, o, { sansRepli: true }));
         if (r.erreur || o.suite != null) return r;
-        var besoins = manquees.map(function (w) { var n = nuitsPour(w.cibles); return n == null ? null : parHoraires ? essayer(w) : n; });
+        // Les nuits qu'il faut, toujours essayées pour de bon : le compte sur le papier ignore les bureaux de clearance, le jour
+        // et les traversées, et s'y trompe d'une à quatre nuits ; « Passer à N nuits » doit mener à la destination. Quatre calculs
+        // au plus pour toutes les destinations seulement trop loin : chacun coûte de 0,1 à 0,5 s sur un ordinateur.
+        var budget = { n: 4 };
+        var besoins = manquees.map(function (w) {
+          var n = nuitsPour(w.cibles);
+          return n == null ? null : parHoraires ? essayer(w, null, null, garde) : essayer(w, Math.max(n, nuits + 1), null, garde, budget);
+        });
+        var pistes = manquees.map(function (w, x) { return piste(w, besoins[x], garde); });
         [r].concat(r.variantes || []).forEach(function (q) {
           // Le programme rendu peut y dormir quand même, en chemin : alors c'est atteint, avec ses nuits.
           var dits = manquees.map(function (w, x) {
             var dedans = q.jours.filter(function (f) { return f.nuit && w.cibles.indexOf(parCle[f.nuit]) >= 0; }).length;
-            return dedans ? { cle: w.cle, atteint: true, nuits: dedans, nuitsMin: nuitsPour(w.cibles) } : { cle: w.cle, atteint: false, nuits: 0, nuitsMin: besoins[x] };
+            return dedans ? { cle: w.cle, atteint: true, nuits: dedans, nuitsMin: nuitsPour(w.cibles) }
+              : { cle: w.cle, atteint: false, nuits: 0, nuitsMin: besoins[x] && besoins[x].nuits, piste: pistes[x], milles: Math.round(w.d0) };   // `milles` : du départ, par la mer
           });
           q.souhaits = q.souhaits.concat(dits, inconnus.map(function (w) { return { cle: w, atteint: false, inconnu: true }; }));
           if (q.souhaits.some(function (s) { return !s.atteint; }) && q.alertes.indexOf('souhait_non_atteint') < 0) q.alertes.push('souhait_non_atteint');
@@ -878,10 +1194,10 @@
           }
           delete f.sansAvance;
         });
-        var nm = 0, heures = 0, canaux = 0, longue = 0, mer = false, visites = {}, traversees = 0, aubes = 0;
+        var nm = 0, heures = 0, canaux = 0, longue = 0, mer = false, visites = {}, traversees = 0, aubes = 0, nuitsMer = 0;
         jours.forEach(function (f) { if (f.nuit) visites[f.nuit] = 1; });
         jours.forEach(function (f, x) {
-          if (f.type === 'nuit_en_mer') mer = true;
+          if (f.type === 'nuit_en_mer') { mer = true; nuitsMer += f.nuitsEnMer || 1; }
           if (!f.etape) return;
           nm += f.etape.nm; heures += f.etape.heures; longue = Math.max(longue, f.etape.nm);
           // Un canal : plus de la moitié d'une étape de 10 milles à découvert, ou 6 milles de mer ouverte dans une étape plus longue.
@@ -908,22 +1224,34 @@
         });
         // Vivres : où l'on trouve des commerces, et combien de nuits on reste sans en voir ensuite.
         var nuitees = jours.filter(function (f) { return f.nuit; }), sansAuDepart = 0, sansEauMax = 0, sansEau = pointEau(depart) ? 0 : 1;
-        nuitees.forEach(function (f) { if (ouvreur(parCle[f.nuit])) f.rouleuse = true; });   // port d'entrée d'un pays fermé : nuit souvent rouleuse
-        nuitees.forEach(function (f, x) {
+        // Pays fermé : nuit souvent rouleuse, au port d'entrée (« entree ») ou dans un autre mouillage du pays (« pays »).
+        nuitees.forEach(function (f) { var l = parCle[f.nuit]; if (ouvreur(l)) f.rouleuse = entrable(l) ? 'entree' : 'pays'; });
+        // Les nuits dans l'ordre, à l'escale ou en mer (null : ni commerce ni eau) : douze nuits séparent deux pleins quand on
+        // va à Los Roques en quinze nuits, pas cinq.
+        var suite = [];
+        jours.forEach(function (f) {
+          if (f.nuit) suite.push(f);
+          else if (f.type === 'nuit_en_mer') for (var k = f.nuitsEnMer || 1; k > 0; k--) suite.push(null);
+        });
+        suite.forEach(function (f, x) {
+          if (!f) { sansEau++; sansEauMax = Math.max(sansEauMax, sansEau); return; }
           var sans = 0, sec = 0, l = parCle[f.nuit];
-          for (var y = x + 1; y < nuitees.length && !commerces(parCle[nuitees[y].nuit]); y++) sans++;
-          for (y = x + 1; y < nuitees.length && !pointEau(parCle[nuitees[y].nuit]); y++) sec++;
+          for (var y = x + 1; y < suite.length && !(suite[y] && commerces(parCle[suite[y].nuit])); y++) sans++;
+          for (y = x + 1; y < suite.length && !(suite[y] && pointEau(parCle[suite[y].nuit])); y++) sec++;
           // `sans`, `sansEau` : nuits qui suivent sans commerce, sans point d'eau (ici, c'est le moment de faire le plein)
           f.avit = { ici: commerces(l), eau: pointEau(l), sans: sans, sansEau: sec };
           sansEau = f.avit.eau ? 0 : sansEau + 1;
           sansEauMax = Math.max(sansEauMax, sansEau);
           if (houleDeNord(l)) f.houle = true;
         });
-        while (sansAuDepart < nuitees.length && !nuitees[sansAuDepart].avit.ici) sansAuDepart++;
+        while (sansAuDepart < suite.length && !(suite[sansAuDepart] && suite[sansAuDepart].avit.ici)) sansAuDepart++;
         // Pays traversés, dans l'ordre, et toutes les formalités du voyage.
         var pays = [], formalites = [];
         jours.forEach(function (f, x) {
-          (f.formalites || []).forEach(function (fo) { formalites.push(Object.assign({ jour: x }, fo)); });
+          // En traversée, l'entrée se fait le jour de l'atterrissage, pas celui du départ.
+          (f.formalites || []).forEach(function (fo) {
+            formalites.push(Object.assign({ jour: fo.type !== 'sortie' && f.type === 'nuit_en_mer' ? x + (f.nuitsEnMer || 1) : x }, fo));
+          });
           if (!f.nuit) return;
           var p = parCle[f.nuit].p;
           if (pays.length && pays[pays.length - 1].p === p) pays[pays.length - 1].nuits++;
@@ -941,17 +1269,24 @@
           return { cle: w.cle, atteint: atteint, nuits: nuitees.filter(function (f) { return masque[parCle[f.nuit].i] >> x & 1; }).length, nuitsMin: nuitsPour(w.cibles) };
         }).concat(inconnus.map(function (w) { return { cle: w, atteint: false, inconnu: true }; }));
         if (souhaits.some(function (s) { return !s.atteint; })) alertes.push('souhait_non_atteint');
+        // Pays que les conseils aux voyageurs déconseillent (table des formalités, colonne securite) : le programme le dit en tête.
+        var deconseilles = pays.map(function (q) { return q.p; }).filter(function (c, x, t) { return (D.formalites[c] || {}).sec && t.indexOf(c) === x; });
+        var longesIci = [];
+        jours.forEach(function (f) {
+          if (f.etape) longes(f.etape, parCle[f.de], parCle[f.vers], deconseilles.concat(longesIci)).forEach(function (c) { longesIci.push(c); });
+        });
+        if (deconseilles.length || longesIci.length) alertes.push('zone_deconseillee');
         // Atteintes de justesse : moins d'une nuit sur quatre dans les destinations souhaitées, le reste en route.
         var surPlace = nuitees.filter(function (f) { return masque[parCle[f.nuit].i]; }).length;
         if (voeux.length && p.etat.faits && surPlace * 4 < nuits) alertes.push('souhait_effleure');
-        return { jours: jours, nuits: nuits, total: { nm: Math.round(nm * 10) / 10, heures: heures, traversees: traversees, aubes: aubes },
+        return { jours: jours, nuits: nuits, total: { nm: Math.round(nm * 10) / 10, heures: heures, traversees: traversees, aubes: aubes, nuitsEnMer: nuitsMer },
                  score: Math.round(p.score * 10) / 10, souhaits: souhaits, datesSupposees: suppose, pays: pays, formalites: formalites,
                  avitaillement: { sansAuDepart: sansAuDepart, limite: limiteAvit, sansEau: sansEauMax, eauMax: REGLES.eau },
                  embarquement: { heure: hhmm(heureDepart), soir: soir, retour: hhmm(heureRetour) },
                  // Vent : la moyenne du mois (saison). La prévision la remplacera quand le départ sera à moins d'une semaine.
                  meteo: { source: 'saison', mois: mois, vent: vent(depart.la, depart.lo, mois) },
                  niveau: mer || longue > 30 || canaux >= 2 ? 3 : canaux === 1 || longue > 15 ? 2 : 1, rythme: nomRythme, alertes: alertes,
-                 vitesses: v, escales: nuitees.map(function (f) { return f.nuit; }) };
+                 vitesses: v, escales: nuitees.map(function (f) { return f.nuit; }), deconseilles: deconseilles, longes: longesIci, skipper: skipper };
       }
 
       var choisis = [res.finis[0]], evites = {};   // deux variantes : la même recherche, en évitant les escales déjà proposées
@@ -970,10 +1305,25 @@
         var avecMer = chercher(true, null, 4).finis.filter(enMer)[0];
         if (avecMer) { choisis.unshift(avecMer); choisis.length = Math.min(choisis.length, 3); }
       }
+      // Sans destination : la seconde recherche (voir ranger) propose un programme de plus, retenu s'il vaut un point de plus que
+      // tous les autres. Sans elle, au départ du Marin, 10 et 11 nuits restaient en Martinique quand 7 à 9 passaient par
+      // Sainte-Lucie (fiches du 25/11/2026 au soir). Jusqu'au 26/11 limitée à 13 nuits : au-delà, avant que le score ne compte
+      // frontières et près, elle trouvait des points que les skippers jugeaient mal placés.
+      if (!enVoeu && !o.sansVariante) {
+        var seconde = chercher(tendu, null, 1, true).finis[0];
+        if (seconde && choisis.every(function (q) { return seconde.score >= q.score + REGLES.seconde.gain; })) choisis.push(seconde);
+      }
       choisis.sort(function (x, y) { return bits(y) - bits(x) || enMer(y) - enMer(x) || y.score - x.score; });
       choisis = choisis.filter(function (q) { return bits(q) >= bits(choisis[0]); });   // une variante atteint les mêmes destinations
-      var sortie_ = finir(choisis[0]);
-      sortie_.variantes = choisis.slice(1).map(finir);
+      // Une variante dort au moins dans deux escales que n'a aucun des programmes gardés avant elle, le programme montré compris.
+      var autres = function (q, c) {
+        var vues = {};
+        q.jours.forEach(function (f) { if (f.nuit && !c.jours.some(function (g) { return g.nuit === f.nuit; })) vues[f.nuit] = 1; });
+        return Object.keys(vues).length;
+      }, gardes = [];
+      choisis.forEach(function (q) { if (gardes.every(function (c) { return autres(q, c) >= Math.min(2, nuits); })) gardes.push(q); });
+      var sortie_ = finir(gardes[0]);
+      sortie_.variantes = gardes.slice(1, 3).map(finir);
       return sortie_;
     }
 

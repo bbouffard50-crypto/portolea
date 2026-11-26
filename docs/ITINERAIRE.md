@@ -32,8 +32,11 @@ Une destination souhaitée (`visiter`) vaut 30 points d'approche, gagnés à mes
 place, puis 5 points par nuit qu'on y passe et 3 pour chaque coin nouveau (escale à plus de 1,5 mille des précédentes) : le
 programme y reste et en fait le tour, au lieu d'y toucher. Elle entraîne ses zones liées (les Tobago Cays avec les Grenadines)
 et donne le sens de la marche à la place du rayon de demi-tour. Hors de portée, le programme sort quand même avec l'alerte
-« souhait non atteint » et dit combien de nuits il faudrait (`nuitsMin`) ; atteinte de justesse (moins d'une nuit sur quatre sur
-place), il le dit aussi (« souhait effleuré ») et propose d'allonger. Sous le champ, la page liste les îles à portée du départ
+« souhait non atteint » et dit ce qu'il faudrait (`piste`, fondateur, 26/11) : plus de nuits (`nuitsMin`), sinon un équipage
+expert, sinon la navigation de nuit avec ses nuits en mer à l'aller et au retour, chaque piste essayée par un vrai calcul, avec les destinations déjà atteintes
+(quatre calculs au plus pour les nuits, partagés entre les destinations manquées ; au-delà, un minimum « au moins ») ;
+avec la distance par la mer (`milles`), la page dit pourquoi et relance la demande adaptée d'un geste (§8). Atteinte de justesse
+(moins d'une nuit sur quatre sur place), il le dit aussi (« souhait effleuré ») et propose d'allonger. Sous le champ, la page liste les îles à portée du départ
 et de la durée saisis (`destinations()`), avec les nuits qu'il faut au moins.
 Libellés des destinations (`libelles()`, `trouver()` dans le moteur, testés) : un libellé ne désigne qu'une zone. Deux zones
 du même nom : même pays, chacune dit son genre (« Grenade (pays) », « Grenade (île) ») ; pays différents, chacune dit son pays
@@ -46,11 +49,12 @@ allait aux Grenadines de la Grenade : hors de portée en sept nuits, le programm
 |---|---|---|
 | Bateau | MVP : type (voilier, catamaran, moteur déplacement, moteur rapide), longueur, tirant d'eau, tirant d'air facultatif ; liste de modèles plus tard | vitesse de plan (§2), filtres durs profondeur / longueur / ponts |
 | Loué ou à soi | loueur / propriétaire | loueur : nuit interdite, mouillé 1 h avant le coucher, embarquement à 17 h (nuit à bord au port, premier appareillage à 10 h après la mise en main), retour à 10 h |
+| Skipper | sans / avec un skipper professionnel (fondateur, 26/11) | avec : c'est lui qui mène le bateau, étapes d'un équipage expert, navigation de nuit permise même sur un bateau loué (§5.3) |
 | Niveau | junior / confirmé / expert | junior : approche « facile », pas de houle, étapes ≤ 20 nm et ≤ 4 h ; confirmé : ≤ 60 nm et 10 h 30, soit toutes les traversées de jour entre deux îles (Pitons → Bequia, 54 nm) ; expert : ≤ 75 nm et 11 h 30, nuit possible |
 | Équipage | famille jeunes enfants / famille / adultes / marins | usage dominant (EVALUATION §4) : Famille, Général, Snorkeling, Sauvage |
 | Style | famille / sport / culture / mix | pondère les usages ; culture favorise bourgs, histoire, marchés ; sport favorise activités, rando, kite |
 | Rythme | détente / équilibré / intense | nm par jour visés : 8-15 / 15-25 / 25-40 ; jours sans navigation : 1 sur 3 / 1 sur 5 / 0 |
-| Nuit | non / oui si utile / je veux une nuit en mer | §5.3 ; « oui » seulement pour expert propriétaire, ou loueur avec dérogation (case à cocher « mon loueur l'autorise ») |
+| Nuit | non / oui si utile / je veux une nuit en mer | §5.3 ; « oui » seulement pour expert propriétaire, loueur avec dérogation (case à cocher « mon loueur l'autorise ») ou skipper professionnel ; elle ouvre aussi les traversées de plusieurs jours |
 | Retour | même port (boucle) ou autre port (aller simple) | fixe le dernier jour ; une demande sans retour revient au départ |
 | À bord le premier jour | heure | avant 15 h : on appareille le jour même (étape courte) ; après, sur un bateau loué : nuit au port, départ le lendemain à 10 h |
 | Avitaillement | (pas de champ au MVP) | table des ports (§5.4.6) : plein du départ, commerces, eau et carburant en route, nuits sans rien |
@@ -185,7 +189,7 @@ Règles du moteur, toutes lues dans les tables :
    `site/itineraire_donnees.py`), ou une escale nommée par la table (colonne `aussi` : Falmouth Harbour pour English Harbour,
    Lower Bay pour Port Elizabeth, la rade de Simpson Bay). Colonne `sens` = sortie : bureau de sortie seulement (Prickly Bay ;
    on entre en Grenade à St George's ou à Tyrrel Bay). Le moteur porte la règle (`en` = 0 dans `clearance`, `entrable()`)
-   jusque dans le calcul de portée. Le programme dit la distance. 88 bureaux en table, 215 escales desservies, dont 39 pour
+   jusque dans le calcul de portée. Le programme dit la distance. 89 bureaux en table, 216 escales desservies, dont 39 pour
    la sortie seulement (Cumberland Bay, Ashton, Mount Hartman Bay, Carlisle Bay…). Castries ajouté le 25/11 (port d'entrée
    de la page officielle de Sainte-Lucie, heures générales de la douane).
 9. **Sortie faite d'avance** (`depart_sous_h`) : faite à un bureau, elle reste valable 24 h (4 h à Trinité) : le programme peut
@@ -209,8 +213,17 @@ La Désirade). Gustavia exige en plus la déclaration de son port. Seule une ré
 
 Non trouvé : heures de Clifton (non vérifiées), de Wallilabou, de Port Zante et de Charlestown, week-end des îles Vierges
 britanniques, heures de la plupart des ports d'entrée des Bahamas, de Cuba et de la République dominicaine ; clearance de
-sortie des îles Vierges américaines, de Porto Rico et des Caïmans ; Venezuela (aucune source lue). Noonsite réserve ses pages
-de formalités à ses membres payants : non consulté.
+sortie des îles Vierges américaines, de Porto Rico et des Caïmans. Noonsite réserve ses pages de formalités à ses membres
+payants : non consulté.
+
+**Venezuela (26/11/2026).** Un seul bureau, Gran Roque (garde-côtes, immigration, autorité maritime, parc : 3 h, 60 à 180 USD,
+séjour de 15 jours), d'après des récits d'équipages de 2018 à 2020 : fiabilité `pratique`, heures inconnues (le moteur suppose
+9 h-12 h en semaine, donc une seule formalité par jour), aucune page officielle lue ne dit que Gran Roque est un port d'entrée.
+`formalites-pays.csv` gagne la colonne `securite` : pays que les conseils officiels aux voyageurs déconseillent (fiches mises à
+jour le 18/11/2026, lues le 26/11 : Los Roques en vigilance renforcée, le reste du pays déconseillé, piraterie autour de Margarita, des Testigos et de
+Sucre ; le texte public ne porte ni date ni source). Le programme qui y dort (`deconseilles`) ou dont une étape passe à
+moins de 50 milles d'une de ses escales (`longes` : Bonaire, Aruba) porte l'alerte `zone_deconseillee` ; la page la dit en
+tête, comme pour la destination demandée et pour la traversée d'une piste.
 
 ### 5.3 Navigation de nuit
 - Loueur sans dérogation : interdite du coucher au lever (Moorings, Sunsail, loueurs locaux via assurance) ; le programme ne
@@ -220,6 +233,23 @@ de formalités à ses membres payants : non consulté.
   lever ; mouillage d'arrivée à approche « facile » (note 8 ou plus) ou port, toujours de jour ; jamais contre une nuit
   imposée. Elle est badgée « nuit en mer » et suivie d'une journée de repos.
 - « Je veux une nuit en mer » : la place dès que le programme compte ≥ 5 nuits, de préférence au portant ou au travers.
+- **Skipper professionnel** (`demande.skipper`, fondateur, 26/11) : niveau expert et nuit permise, bateau loué compris.
+- **Traversée de plusieurs jours** (fondateur, 26/11 : Le Marin → Los Roques, 372 milles en ligne droite, fait en quinze
+  jours aller et retour) : seulement vers une destination souhaitée dont le port d'entrée le plus proche est à plus de
+  130 milles (`lointain`, jugé sur ce port et non sur la première escale), quand la nuit est permise et que le bateau n'est
+  pas une vedette (autonomie) ; d'une étape de jour à 700 milles sans escale, tirée droit par les arêtes du large du graphe
+  (§7). Départ à 8 h (10 h le lendemain de l'embarquement ; pour une seule nuit, réglé pour arriver avec le jour), sortie du
+  pays avant d'appareiller, atterrissage de jour, soleil haut (lever + 2 h 30) devant un mouillage dont l'approche n'est pas
+  notée facile, entrée à l'arrivée, nuit et repos sur place. Fiches : la journée de départ (`nuit_en_mer`, `nuitsEnMer`,
+  `jArrivee`), une journée `en_mer` par jour entier au large, puis `repos` (`apresNuitEnMer`). Elle part du port de départ
+  ou d'un port d'entrée proche ; le retour se fait de même, dès qu'une destination est vue, avec **un jour de marge** avant
+  la restitution (fenêtre météo) ; **deux nuits au moins sur place** avant de repartir pour plusieurs jours ; quatre
+  traversées au plus. Une destination lointaine sans autre escale à voir (Gran Roque ; Kralendijk et sa marina, même baie) :
+  les jours de repos y sont acquis. La sortie ne se fait jamais pendant l'entrée du même jour (`finEntree`), et une entrée
+  remise au dernier matin doit finir avant l'heure de restitution. Relu le 26/11 par un jury de cinq lectures (code, moteur,
+  impression, textes, skipper) : Los Roques en quinze nuits = trois nuits de mer, cinq nuits sur place, quatre nuits de mer.
+  Limite connue : une destination entre une étape de jour et 130 milles (îles Vierges depuis Saint-Martin, 77 milles) reste
+  hors de portée, la nuit en mer simple ne servant qu'une fois par croisière.
 
 ### 5.4 Règles de composition d'un programme
 1. Première étape ≤ 3 h (prise en main), sauf s'il faut déjà faire route vers une destination souhaitée. À bord après 15 h sur
@@ -236,21 +266,29 @@ de formalités à ses membres payants : non consulté.
    fois (0,36 point), sans plafond, ce qui supprime les rebonds vers le large.
 5. Variété : pas deux nuits consécutives sur des lieux de même profil (deux bourgs, deux mouillages sauvages) hors jour de
    repos ; alterner nature et terre selon le style.
-6. Avitaillement : table `avitaillement.csv` (34 ports, 215 lignes : supermarché, épicerie, marché, boulangerie, eau, carburant,
-   glace, gaz, laverie, livraison à bord, vendeurs en barque, « rien », et le conseil du port). Elle vaut pour l'escale du port
+6. Avitaillement : table `avitaillement.csv` (34 ports, 259 lignes : supermarché, épicerie, marché, boulangerie, eau, carburant,
+   glace, gaz, laverie, livraison à bord, drive, vendeurs en barque, « rien », et le conseil du port). Elle vaut pour l'escale du port
    et ses voisines à moins de 1,5 mille ; hors de la baie du port (règle `MEME_BAIE` du §5.2.8), une voisine n'en garde que les
    vivres, pas l'eau ni le carburant (Friendship Bay n'a pas la barge d'Admiralty Bay). Vivres (0 à 2), eau, carburant : un
    service « non vérifié » s'affiche « à confirmer » et ne compte pas, même pour un simple dépannage ; le conseil du port ne dit
    rien de plus que la table (« à confirmer depuis l'ouragan Beryl » à Clifton et à Petite Martinique). Un port connu par son
    seul nom ne compte pas comme commerces. Sans table : note `avitaillement` du mouillage, services du port. Des commerces tous les 3 jours (famille)
    ou 4 (autres), de l'eau tous les 7 jours : au-delà, 2 points par nuit. Le programme dit « dernières courses avant N nuits »,
-   « dernier point d'eau » et les nuits sur les réserves du bord. Aucun lien affilié (D041).
+   « dernier point d'eau » et les nuits sur les réserves du bord ; les nuits en mer comptent (douze nuits séparent deux pleins
+   vers Los Roques en quinze nuits, avec l'alerte `eau_a_prevoir`). Aucun lien affilié (D041).
 7. Filtres durs par lieu : `statut` interdit ; `tirant_max` et `profondeur` < tirant d'eau + 0,5 m ; `longueur_max` < longueur ;
-   nuit = « mouillage de jour » exclu pour la nuit, comme sur sa fiche, sauf au port d'entrée d'un pays « fermé » (aucun autre
-   port d'entrée où dormir, parce que le seul roulis les classe « de jour » : Portsmouth en Dominique, Road Bay à Anguilla), pour
-   un équipage ni junior ni en famille, avec 1,5 point de moins et une phrase dans la journée ; mouillage réglementé sans note
-   ni avis sur la nuit exclu (baie de Pompierre) ; escale sans avis (port de commerce, baie sans note, port sans service connu)
-   notée 4,5 au plus, sans points de séjour ; junior : `approche` ∈ {nuit, jour} seulement, `roulis` ∈ {calme, léger} ; famille :
+   nuit = « mouillage de jour » exclu pour la nuit, comme sur sa fiche, sauf dans un pays « fermé » (aucun port d'entrée où
+   dormir, parce que le seul roulis les classe « de jour » : la Dominique, Anguilla) : là, un équipage ni junior ni en famille
+   dort au port d'entrée (Portsmouth, Road Bay) et dans les autres mouillages que le seul roulis classe « de jour » (Mahaut,
+   Dublanc ; pas Roseau, que le guide dit de jour, ni une réserve à bouées de jour comme Champagne Beach), avec 1,5 point de
+   moins et une phrase dans la journée — sans eux, le retour de la Dominique ne tient pas dans la journée ; hors du port
+   d'entrée, une seule de ces nuits par programme, celle qu'il faut pour rentrer ; escale connue de la seule carte OSM (chantier,
+   shipchandler, terminal de paquebots, bouée sans nom) exclue pour la nuit, qu'elle ait une page ou non ; mouillage réglementé
+   sans note ni avis sur la nuit exclu (baie de Pompierre) ; escale sans avis sur la nuit (port de commerce ou de pêche sans
+   note ni service, même avec un bureau de douane ; mouillage sans avis de nuit, même noté : La Cherry ; sauf une escale des
+   programmes réels, Canouan) notée 2 au plus, sans
+   points de séjour : on y passe s'il le faut (à 4,5, Grand'Rivière ou le port de Basse-Terre servaient de nuit sans nécessité) ;
+   junior : `approche` ∈ {nuit, jour} seulement, `roulis` ∈ {calme, léger} ; famille :
    usage Famille non exclu. La raison d'exclusion est consultable (« tirant d'eau 2,10 m > 1,80 m disponible »).
 8. Pause déjeuner : si l'étape du jour est < 3 h et qu'un lieu noté ≥ 7 en « Pause déjeuner » est à < 30 min de la route,
    il devient une halte de 2 h (snorkeling) : le programme a alors matin / après-midi.
@@ -291,21 +329,47 @@ déventée, sous le vent d'une terre large de 3 milles au moins sur 10 milles au
 abritée de la mer mais dans le vent, derrière un îlot ou un récif (mer plate, vent entier : les Grenadines se font à la voile).
 
 **Construction** (`itineraire.js`, `programme(demande)`) : recherche en faisceau, jour par jour (12 états gardés par jour, 36
-avec une destination souhaitée ; un état par escale, destinations faites et sortie de clearance en poche). Depuis chaque état,
+avec une destination souhaitée ; un état par escale, destinations faites et sortie de clearance en poche). Sans destination,
+une seconde recherche de 24 états garde aussi un second chemin par escale quand il n'a pas fait les mêmes escales (il en garde
+de bonnes pour la suite) ; son programme est retenu s'il vaut au moins un point de plus que le programme et les variantes de la
+première ; sa coupe garde aussi jusqu'à 8 états par pays, car une branche partie à l'étranger paie tôt ses clearances et ses
+ports d'entrée (sans ce quota, Le Marin à 12 nuits restait en Martinique). Sans elle, une croisière plus longue restait parfois
+au pays quand une plus courte en sortait (Le Marin à 10 et 11 nuits, Nelson's Dockyard de 8 à 10 nuits, selon l'état des
+fiches). Avant que le score ne compte frontières et près, elle
+trouvait, au-delà de 13 nuits, des points que les skippers jugeaient mal placés (Tobago Cays laissées pour Canouan, crochets
+par la Grenade) ; depuis, ils la préfèrent à toutes les durées (18 programmes sur 31, 6 contre). Une passe « une nuit à la
+fois » sur le programme montré a été essayée et écartée : plus de points, mais moins de nuits aux Tobago Cays et plus de nuits
+au port. Depuis chaque état,
 toutes les escales à portée du niveau : filtres de nuit (§5.4.7), étape horodatée (départ,
 ponts, durée, formalités, arrivée avant la limite du §4), ou jour sans navigation, ou nuit en mer. Points d'une journée =
 note de l'escale pour le style (Portolea score ; usage Famille ; activités pour « sport » ; commerces et ports pour
-« culture » ; 5 sans note, 5,5 pour un port) − 5 si déjà visitée − écart au rythme (0,15 à 0,2 point par mille hors de la
+« culture » ; 5 sans note, 5,5 pour un port ; ramenée vers 5 en proportion quand moins des trois quarts de ses critères
+sont connus, `connue` ; ± 0,25 par point de paysage au-dessus ou au-dessous de 6, `paysage` ; + 2 × part des vingt programmes réels qui y dorment, une seule fois : pas à un
+retour) − 5 si déjà visitée, ou si une escale faite est à moins de 1,2 mille (même baie : Admiralty Bay, lagon de Simpson Bay,
+English Harbour et Falmouth ; sauf le premier jour, et la dernière nuit au mouillage voisin de la base) − 1 par journée de
+plus de 8 heures (trois font un programme tendu) − 0,5 à chaque frontière passée (sortie et entrée), 3 de plus le matin du retour (`frontiereRetour` : la
+clearance avant de rendre le bateau) − 3 pour un crochet
+(une seule nuit dans un pays, puis retour au pays d'avant : deux clearances pour une nuit) − 5 au troisième séjour dans un
+même pays (l'aller et le retour en font deux, retour du dernier matin compris ; au-delà, deux clearances de plus) − 0,6 par
+heure de mer au près ou en louvoyage ; une seconde nuit sur place vaut + 5 × la part des programmes réels qui y passent deux
+nuits (`deux_nuits` d'`escales-classiques.csv` : Bequia 7 sur 20, Tobago Cays 4, Rodney Bay 2 ; à la part des escales,
+Bequia prenait quatre nuits et plus dans 44 croisières sur 327, aucune dans les programmes réels) − écart au rythme (0,15 à 0,2 point par mille hors de la
 fourchette) ± sens de la marche (0,12 point par mille : on s'éloigne la première moitié d'une boucle, jusqu'au rayon de
 35 % des milles de la croisière, on revient ensuite, trois fois plus cher dans le mauvais sens) − 2 points par nuit de trop sans
-commerces au-delà de 3 ou 4, à chaque nuit (2, 4, 6…), de même au-delà de 7 nuits sans eau. **Retour garanti** :
+commerces au-delà de 3 ou 4, à chaque nuit (2, 4, 6…), de même au-delà de 7 nuits sans eau. Frontières, près et coins
+phares calés sur 327 croisières le 26/11/2026, jugées par des skippers : plus chers (2 points la frontière, 0,8 l'heure au
+près), ils faisaient hésiter le moteur à sortir du pays (Antigua seule de 14 à 21 nuits) ou le laissaient au port (Montserrat,
+Little Bay cinq nuits). **Retour garanti** :
 avant la recherche, un calcul à rebours dit de quelles escales le retour reste possible avec d jours (étapes d'un jour,
 bureaux de clearance aux changements de territoire, sortie déjà faite ou non) ; les autres sont écartées. Le même calcul donne
 les nuits qu'il faut au moins pour une destination (`nuitsMin`, `destinations()`) : une borne basse, sans les heures des
 bureaux ni la durée du jour (la page dit « de justesse » quand elle approche la durée saisie). Sans programme : même recherche
 sans la limite des grandes étapes (alerte « programme tendu »), puis faisceau quatre fois plus large ; une destination
 toujours manquée (ou aucun programme) : le programme sans elle, qui dit les nuits qu'il faudrait, **essayées pour de bon**
-(la même croisière allongée d'une à trois nuits) ; s'il y dort quand même en chemin, elle est atteinte. Puis message d'erreur
+(la même croisière allongée d'une à trois nuits) ; s'il y dort quand même en chemin, elle est atteinte. Hors de portée même
+avec plus de nuits : `piste` refait le compte avec un équipage expert, puis avec la navigation de nuit (`programme(…,
+{besoin})`), et vérifie de même la première durée qui l'atteint. Les programmes finis sont rangés par destinations atteintes
+avant le score, et le faisceau garde six états par jeu de destinations faites (`faisceauFaits`). Puis message d'erreur
 qui dit si le retour est hors de portée pour ce niveau. Variantes : la recherche relancée deux fois en évitant les escales déjà
 proposées, gardées seulement si elles atteignent les mêmes destinations. `alternatives(demande, programme, jour)` : les autres
 escales pour une nuit, chacune recalculée jusqu'au retour avant d'être proposée ; `demande.imposes` : escale imposée une nuit,
@@ -314,16 +378,26 @@ tendu, escales peu documentées) calculés à la fin.
 
 ## 7. Données à créer (toutes des tables, jamais du texte libre)
 - `bateaux.csv` : plus tard (≈ 80 modèles courants en location, faits de constructeurs) ; au MVP, la table de vitesses du §2 suffit.
-- Graphe de navigation `site/contenu/passages.json` (266 Ko, `etl/portes_passage.py`, 100 s) : 4 108 nœuds, 9 719 arêtes avec
+- Graphe de navigation `site/contenu/passages.json` (298 Ko, `etl/portes_passage.py`, 111 s) : 4 359 nœuds, 11 407 arêtes avec
   leur part exposée à la mer du large et leur part déventée (0 à 10), et le nœud d'accès de chacune des 740 escales
   (mouillages, ports, chantiers, repères des guides où l'on mouille). À relancer quand le guide gagne des escales : en
   attendant, une escale nouvelle est rattachée au nœud le plus proche. Corrections à la main :
   `data/raw/passages/corrections.csv` (action `porte` ou `mur`, lat, lon, lat2, lon2), à créer au premier cas faux.
   `--cotes` écrit `site/contenu/cotes.json` : 542 contours de terre près des escales, pour les planches de la page (52 Ko servis).
+  **Arêtes du large** (26/11, `au_large`) : au-delà du dernier palier (130 milles) et jusqu'à 700 milles, entre les sorties
+  vers le large des lieux (une par case d'un quart de degré) et la porte la plus aiguë de chaque degré, quand la ligne droite
+  ne touche aucune terre ; ajoutées après les raccords, elles ne peuvent que raccourcir (vérifié sur les 546 121 paires de
+  lieux : aucune distance plus longue ; sous 130 milles, des écarts de 0,06 mille au plus, autour de Privateer Bay, escale
+  ajoutée le même jour). Sans elles, une route de plusieurs jours
+  suivait les îles de 130 en 130 milles : Le Marin → Gran Roque, 456 milles par Los Testigos, La Blanquilla et La Orchila ;
+  379 avec elles (1 175 arêtes du large).
 - `data/raw/passages/` : `ponts.csv` et `acces-ponts.csv` (§5.1), `clearance.csv` et `formalites-pays.csv` (§5.2),
   `avitaillement.csv` et `escales-classiques.csv` (§5.4), `climatologie-vent.csv` (§3) ; source et date de vérification dans
-  chaque ligne, usage interne.
-- Deux JSON servis (`site/itineraire_donnees.py`) : `itineraire.json` (moteur, 535 Ko, 119 Ko compressé) et
+  chaque ligne, usage interne. `avitaillement.csv` (fondateur, 26/11) : types `livraison` (courses apportées au bateau ou au
+  quai) et `drive` (commandées en ligne, retirées au magasin) dans 23 des 34 ports, avec ce qu'il faut en savoir (`note`, publique :
+  délai, minimum, lieu de remise) et l'adresse où commander (`site`, le site du service lui-même, servie sans « https:// »
+  comme la page du crédit d'une photo ; lien simple, sans affiliation, D041).
+- Deux JSON servis (`site/itineraire_donnees.py`) : `itineraire.json` (moteur, 589 Ko, 131 Ko compressé) et
   `itineraire-fiches.json` (contenu des étapes, 449 Ko, 111 Ko compressé : nom court, photos créditées, vidéos, accroche, vie à
   terre, activités, à voir, services, critères de nature, rang, avitaillement des ports, accroche et monnaie des îles).
   `site/contenu/itineraire-couvertures.json` : les photos qui montrent l'escale. Le 25/11, les 507 photos des fiches au bon
@@ -344,33 +418,62 @@ opaques seulement), une feuille en `surface` qui mord sur la photo, magenta rég
 - **Une** : photo plein cadre choisie à la main, feuille avec le titre et le formulaire, quatre idées de croisière en cartes
   photo (un toucher remplit le formulaire et lance le calcul). Programme affiché : la une se retire, la demande tient en une
   ligne (« Le Marin · 14 nuits · Grenadines · catamaran 12,8 m », « Modifier ma demande »).
+- **En tête** (fondateur, 26/11 : « je demande Los Roques, on me répond Martinique et Sainte-Lucie ») : une destination
+  manquée a son panneau avant la couverture (annoncé, et qui reçoit le focus) : distance de la traversée, raison (nuits,
+  niveau au-dessus, navigation de nuit ; ou escale « de jour », pays sans port d'entrée connu, vedette sans autonomie),
+  boutons qui relancent la demande adaptée (`data-adapter` : nuits, skipper, confirmé ou expert, nuit), réserve de sécurité,
+  zone déconseillée de la destination et des eaux longées ; un sourire quand il faudrait tenir plus que la vitesse du bateau
+  jour et nuit (maxi-trimaran au-delà de 14 nœuds, fusée au-delà de 45). Puis les réserves du programme (`reservesDe`) :
+  pays déconseillé où l'on dort ou que l'on longe, traversées sans escale, heures de moteur d'un retour au vent, saison
+  cyclonique ; en location, l'accord écrit du loueur est dit nécessaire, skipper ou non.
 - **Couverture** : une à trois vues du voyage (destinations souhaitées et escales classiques d'abord), titre (« Cap sur les
-  Grenadines »), dates, quatre chiffres (milles, heures de mer, escales, îles), souhaits (avec « Passer à N nuits »), ruban des
-  pays avec pavillons et nuits, niveau, bateau, rythme, départs à l'aube.
+  Grenadines »), dates, quatre chiffres (milles, heures de mer, escales, îles), souhaits atteints (avec « Passer à N nuits »),
+  ruban des pays avec pavillons et nuits (et les nuits en mer), niveau, bateau, skipper, rythme, départs à l'aube, puis
+  « Enregistrer / Envoyer », « Imprimer ou PDF » et GPX, redits en bas de page.
 - **Frise** collante des jours (type, escale, barre longue comme les milles du jour, tampon aux formalités, panier aux
   courses). **Planche du voyage** (côtes, toutes les étapes, jours et îles nommés) dessinée aux dimensions de son cadre ; la
   **carte** interactive la remplace d'office dès 1 100 px (collante, elle suit la lecture, « Dérouler le voyage ») et à la
   demande en dessous (bouton « Carte interactive » : ni bibliothèque ni fond de carte chargés au téléphone sans le vouloir).
-  Une seule carte, gardée d'un programme à l'autre. Mention « tracé indicatif ».
+  Une seule carte, gardée d'un programme à l'autre. Mention « tracé indicatif ». **Le bateau** de la demande y figure, vu de
+  dessus (catamaran, monocoque ou moteur), l'étrave dans le sens de la route : il se pose à l'escale du jour montré, et
+  « Dérouler le voyage » lui fait parcourir chaque étape (durée selon les milles ; sans animation : un jour toutes les deux
+  secondes) ; les jours déjà faits passent en trait plein.
 - **Le voyage en un coup d'œil** : une ligne par journée, un intertitre par pays avec son pavillon. **Avant de partir** :
   formalités du voyage (passages au bureau, règles par pays, rappel « à vérifier auprès des autorités »), avitaillement (plein
   du départ, commerces en route, nuits sur les réserves), vent de la saison et alertes.
 - **Une journée** : la vue (photos créditées de l'escale en galerie quand il y en a plusieurs, les suivantes chargées au
   premier geste ; photo d'une voisine à moins de 2 milles dite comme telle ; sinon planche : côtes, route du jour, noms des
   îles), puis la feuille : date, escale, île et pays, trois chiffres (distance, temps de mer, arrivée),
-  chapitre de l'île à la première nuit (pavillon, accroche, nuits sur place), liste d'embarquement, **fil de la journée** heure
-  par heure (clearance à sa place, celle d'hier à finir, celle de demain à préparer, ponts, pause déjeuner, coucher du
-  soleil), à faire sur place (activités, vie à terre, à voir, atouts de nature, agenda du mois), avitaillement (ce qu'on
+  chapitre de l'île à la première nuit (pavillon, accroche, nuits sur place), liste d'embarquement, **clearance du jour**
+  (fondateur, 26/11 : où elle se fait, quand, en combien de temps, ce qu'il faut savoir ; bloc au magenta réglementaire,
+  tampon sur la frise le jour où l'on va au bureau, y compris pour une sortie faite la veille ; un bureau aux heures
+  inconnues n'est pas dit fermé : « présentez-vous dès l'arrivée »), **fil de la journée** heure par heure (clearance à sa place, celle d'hier
+  à finir, celle de demain à préparer, ponts, pause déjeuner, coucher du soleil), à faire sur place (activités, vie à terre, à voir, atouts de nature, agenda du mois), avitaillement (ce qu'on
   trouve, le conseil du port, « dernières courses avant N nuits », commerces repliés), le mouillage ou le port (résumé,
   amarrage, fond, prix, VHF, « Top mouillage », lien vers la fiche), vidéos (lecteur au clic), calcul replié, « Changer d'escale ».
+- **Traversée** : la journée de départ (« Cap sur Gran Roque », route entière, arrivée « le jour 5 »), une journée par jour
+  au large (parcouru le soir, reste, bateau posé sur la route), puis l'**atterrissage** (« Arrivée à Gran Roque »), où se
+  disent l'heure d'arrivée et l'entrée dans le pays ; « Changer d'escale » n'y est pas proposé (il rejouerait la route).
+- **Avitaillement livré** : « Courses sur commande » dans « Avant de partir » (service, délai, ce qu'il faut savoir,
+  lien « Voir le site »), rappel à l'embarquement, une ligne par service dans les commerces de chaque port.
 - Variantes (trois façons de faire ce voyage), rythme en un geste (Détente, Équilibré, Intense), réglage des vitesses, GPX
-  des étapes (pas une route), impression ou PDF par le navigateur (feuille `print`). Lien partagé et « Mes itinéraires » : à
-  faire (D048 en dépend).
+  des étapes (pas une route).
+- **Papier et PDF** (fondateur, 26/11 : « pas de bonne qualité, soucis de pagination ») : la feuille `print` fait un livret.
+  Avant : chaque journée tenue d'un seul tenant (demi-pages vides, titres et photos seuls en bas de page) et, dans Chrome,
+  tout le document réduit aux deux tiers dès qu'une journée avait une galerie (les crédits des photos suivantes, rangés hors
+  de la page, l'élargissaient) : 19 pages illisibles pour 7 nuits. Après : 19 pages à l'échelle 1. Colonnes et grilles
+  deviennent des blocs qui se suivent, les `gap` des marges ; un bloc, une ligne de liste, une photo ne se coupent pas ; la
+  photo d'un jour garde son titre sous elle et un titre de rubrique sa suite (boîte qui descend sous eux : `break-after` ne
+  tient ni dans Chrome entre une image et une feuille, ni dans Safari) ; la carte du voyage (planche) remplace la carte
+  interactive ; fonds teintés gardés ; commerces d'un port dits une fois, calcul des étapes replié, journées en mer en clair ;
+  ni vignettes de vidéo ni photos cachées chargées pour imprimer. Essayé dans Chrome et dans WebKit (Safari, iPhone).
+  Les réserves du programme (zone déconseillée, traversées) suivent aussi l'itinéraire envoyé (`reserves` de la copie
+  publique, page de partage D048).
 - Poids et accessibilité : les deux JSON (230 Ko compressés) partent au premier geste ou au temps mort qui suit le
   chargement de la page, jamais en économie de données ; un programme calculé s'annonce en une phrase (`role="status"`) ;
-  les fiches s'ouvrent dans un nouvel onglet, le programme reste ouvert ; mouvement réduit respecté ; la nuit en mer passe
-  en thème Nuit ; le focus suit la vue après un recalcul ; contrôles de 48 px (`--cible-tactile`) ; à l'impression, replis
-  ouverts et photos chargées, commandes, vidéos et en-tête masqués.
+  les fiches s'ouvrent dans un nouvel onglet, le programme reste ouvert ; mouvement réduit respecté ; la nuit en mer
+  et les journées au large passent en thème Nuit ; le focus suit la vue après un recalcul ; contrôles de 48 px
+  (`--cible-tactile`).
 - Carte : chaque repère reste en position absolue (MapLibre le place) ; une position relative le faisait dériver au zoom
   (vu par le fondateur le 25/11). Test : `test_reperes_de_carte`.
 - Saisie et recalcul (revue du 25/11) : port de départ et de retour reconnus sans ambiguïté (« le marin » oui, « Marin » demande

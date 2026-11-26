@@ -16,7 +16,7 @@ FIABILITES = ("officiel", "pratique", "non_verifie")
 INTERNES = ("", "permis", "port")  # entre ports du même pays : rien, un permis pris à l'entrée, une formalité à chaque port
 # « conseil » : le mot de Portolea sur le port (colonne note) ; « rien » : ce qu'on n'y trouve pas
 AVITAILLEMENTS = ("conseil", "supermarche", "epicerie", "marche", "boulangerie", "eau", "carburant", "glace", "gaz", "laverie", "livraison",
-                  "vendeurs_barque", "rien")
+                  "drive", "vendeurs_barque", "rien")  # livraison : courses apportées au bateau ; drive : commandées en ligne, retirées au magasin
 _PLAGE = re.compile(r"^(\d\d):(\d\d)-(\d\d):(\d\d)$")
 _HEURE = re.compile(r"^(\d\d):(\d\d)$")
 
@@ -120,18 +120,26 @@ def formalites():
 def avitaillement():
     """Avitaillement par port : une ligne par service. `lieu` : l'escale où l'on débarque (ses voisines en profitent, voir
     site/itineraire_donnees.py) ; `type` : voir AVITAILLEMENTS ; `fiabilite` porte sur le service lui-même ; `detail` et
-    `source` restent internes."""
+    `source` restent internes. `note` : le conseil du port (type conseil), ou ce qu'il faut savoir d'un service livré ou d'un
+    drive (public) ; `site` : l'adresse où commander, quand c'est le site du service lui-même."""
     sortie = _lire("avitaillement.csv")
     for r in sortie:
         _fiable(r, "cle")
         if r["type"] not in AVITAILLEMENTS:
             raise ValueError(f"avitaillement inconnu : {r['cle']} {r['type']!r}")
+        if r["site"] and not r["site"].startswith("https://"):
+            raise ValueError(f"adresse illisible : {r['cle']} {r['site']!r}")
     return sortie
 
 
 def classiques():
     """{clé d'escale : part des programmes publics du secteur qui y passent la nuit, de 0 à 1} : les escales classiques."""
     return {r["lieu"]: int(r["programmes"]) / int(r["sur"]) for r in _lire("escales-classiques.csv")}
+
+
+def classiques_deux_nuits():
+    """{clé d'escale : part des mêmes programmes qui y passent deux nuits ou plus} (Bequia 7 sur 20, Tobago Cays 4)."""
+    return {r["lieu"]: int(r["deux_nuits"]) / int(r["sur"]) for r in _lire("escales-classiques.csv") if int(r["deux_nuits"])}
 
 
 def territoire(pays, table=None):

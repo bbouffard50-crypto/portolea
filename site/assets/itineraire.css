@@ -2,10 +2,11 @@
    Règles du système de design tenues : pas de dégradé, pas de texte posé sur une image (seules des pastilles opaques, comme le
    crédit des fiches) ; la « feuille » en surface mord sur la photo ; un filet plutôt qu'une ombre ; une seule couleur vive
    (large), le magenta réglementaire pour la seule clearance. Planches de carte : classes n-carte__ et c- des fiches.
-   Classes déjà prises par site.css pour les pages d'information, à ne pas redéfinir : form, texte, photos, videos, retour, facultatif, piege. */
+   Classes déjà prises par site.css pour les pages d'information, à ne pas redéfinir : form, texte, photos, videos, retour, facultatif,
+   piege, chiffres (« Qui sommes-nous » : sa grille écrasait celle des chiffres de la couverture, d'où i-totaux). */
 .i-page { --i-bord: max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: var(--espace-5); padding-top: var(--espace-4); padding-bottom: var(--espace-8); }
-.i-frise ol, .i-jours, .i-visites, .i-badges, .i-faits, .i-points, .i-autres__liste, .i-variantes ul, .i-idees, .i-chiffres, .i-ruban, .i-etape, .i-puces,
-.i-services, .i-fil, .i-pas, .i-liste, .i-agenda, .i-films, .i-table { list-style: none; margin: 0; padding: 0; }
+.i-frise ol, .i-jours, .i-visites, .i-badges, .i-faits, .i-points, .i-autres__liste, .i-variantes ul, .i-idees, .i-totaux, .i-ruban, .i-etape, .i-puces,
+.i-services, .i-fil, .i-pas, .i-liste, .i-agenda, .i-films, .i-table, .i-clearances { list-style: none; margin: 0; padding: 0; }
 .i-surtitre { margin: 0; color: var(--large); font: 600 13px/18px var(--font-texte); letter-spacing: 0.08em; text-transform: uppercase; }
 .i-feuille { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; padding: var(--espace-5) var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
 .n-scope .i-feuille > * { margin: 0; }
@@ -74,6 +75,24 @@
 .n-scope .i-rappel p { margin: 0; font-weight: 600; }
 .i-rappel .n-btn { min-height: var(--cible-tactile); }
 
+/* En tête du programme : une destination hors de portée (pourquoi, comment y aller d'un geste), puis ses réserves */
+.i-manque, .i-reserves, .i-manque__une { display: flex; flex-direction: column; gap: var(--espace-2); }
+.i-manque { gap: var(--espace-3); padding: var(--espace-4); border: 2px solid var(--alerte); border-radius: var(--rayon-l); background: var(--alerte-fond); }
+.n-scope .i-manque p, .n-scope .i-manque h3, .n-scope .i-reserves p { margin: 0; }
+.i-manque__une + .i-manque__une { padding-top: var(--espace-3); border-top: 1px solid var(--alerte); }
+.n-scope .i-manque__titre { display: flex; gap: 8px; align-items: flex-start; font: 650 20px/26px var(--font-display); text-wrap: balance; }
+.n-scope .i-manque__titre > svg.lucide { width: 24px; height: 24px; flex: none; margin-top: 1px; color: var(--alerte); }
+.i-manque__sourire { font-style: italic; }
+.i-manque__titre-pistes { font-weight: 600; }
+.i-manque__pistes { display: flex; flex-wrap: wrap; gap: 8px; }
+.i-adapter { min-height: var(--cible-tactile); padding: 8px 16px; text-align: left; }  /* sur deux lignes au téléphone : le texte ne touche pas le filet */
+.i-manque__reserve, .i-reserve { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 22px; }
+.n-scope .i-manque__reserve > svg.lucide, .n-scope .i-reserve > svg.lucide { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--alerte); }
+.n-scope .i-reserve--danger > svg.lucide { color: var(--danger); }
+.i-manque__suite { color: var(--encre-douce); }
+.n-scope .i-reserve { padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-m); background: var(--alerte-fond); }  /* .n-scope p remet le padding à 0 */
+.i-reserve--danger { border: 2px solid var(--danger); background: var(--danger-fond); }
+
 /* La couverture du voyage : ses vues, puis la feuille qui mord dessus (titre, chiffres, pays) */
 .i-resultat { display: flex; flex-direction: column; gap: var(--espace-4); scroll-margin-top: 72px; }
 .i-couv { display: flex; flex-direction: column; }
@@ -85,9 +104,9 @@
 .i-couv--sans .i-couv__feuille { margin-top: 0; }
 .n-scope .i-couv__titre { margin: 0; font: 650 30px/36px var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .n-scope .i-couv__resume { margin: 0; color: var(--encre-douce); font-size: 17px; line-height: 26px; }
-.i-chiffres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-3) var(--espace-4); }
-.i-chiffres li { display: flex; flex-direction: column; color: var(--encre-douce); font-size: 14px; line-height: 20px; }
-.i-chiffres strong { color: var(--encre); font: 650 30px/34px var(--font-display); font-variant-numeric: tabular-nums; }
+.i-totaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-3) var(--espace-4); }
+.i-totaux li { display: flex; flex-direction: column; color: var(--encre-douce); font-size: 14px; line-height: 20px; }
+.i-totaux strong { color: var(--encre); font: 650 30px/34px var(--font-display); font-variant-numeric: tabular-nums; }
 .i-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .n-scope .i-badges .n-badge { display: inline-flex; align-items: center; gap: 6px; }
 .n-scope .i-souhait { display: flex; gap: 8px; align-items: flex-start; margin: 0; color: var(--succes); font-weight: 600; }
@@ -100,6 +119,7 @@
 .i-ruban__nuits { color: var(--encre-douce); }
 .i-drapeau { width: auto; height: 14px; flex: none; border: 1px solid var(--trait); border-radius: 2px; }
 .i-ruban .i-drapeau { align-self: flex-start; }  /* case en colonne : sans cela, le drapeau s'étire à sa largeur */
+.n-scope .i-ruban svg.lucide { width: 16px; height: 16px; }  /* les nuits en mer : une lune à la place du drapeau */
 
 /* Frise des jours : reste en haut de l'écran pendant la lecture */
 .i-frise { position: sticky; top: 0; z-index: 12; margin: 0 calc(-1 * var(--i-bord)); padding: var(--espace-2) var(--i-bord) 2px; background: var(--fond); border-bottom: 1px solid var(--trait); }
@@ -118,9 +138,9 @@
 .i-frise__signe--formalites { background: var(--reglement-fond); color: var(--reglement); }
 .i-frise__signe--vivres { background: var(--succes-fond); color: var(--succes); }
 .n-scope .i-frise__signe svg.lucide { width: 12px; height: 12px; }
-.i-frise__jour--repos, .i-frise__jour--attente, .i-frise__jour--embarquement, .i-frise__jour--arrivee { background: var(--surface-creux); }
-.i-frise__jour--nuit_en_mer { background: var(--encre); color: var(--fond); }
-.n-scope .i-frise__jour--nuit_en_mer > svg.lucide, .i-frise__jour--nuit_en_mer .i-frise__num { color: inherit; }
+.i-frise__jour--repos, .i-frise__jour--attente, .i-frise__jour--embarquement, .i-frise__jour--arrivee, .i-frise__jour--atterrissage { background: var(--surface-creux); }
+.i-frise__jour--nuit_en_mer, .i-frise__jour--en_mer { background: var(--encre); color: var(--fond); }
+.n-scope .i-frise__jour--nuit_en_mer > svg.lucide, .i-frise__jour--nuit_en_mer .i-frise__num, .n-scope .i-frise__jour--en_mer > svg.lucide, .i-frise__jour--en_mer .i-frise__num { color: inherit; }
 .i-frise__jour--actif { border-color: var(--large); box-shadow: inset 0 0 0 2px var(--large); }
 
 /* Corps : les journées, et la carte qui les suit */
@@ -136,6 +156,11 @@
 .i-repere { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border: 2px solid var(--surface); border-radius: var(--rayon-pilule); background: var(--large); color: var(--sur-large); font: 600 13px/1 var(--font-texte); cursor: pointer; box-shadow: var(--ombre-1); }
 .i-repere::after { content: ""; position: absolute; inset: -10px; }  /* zone de toucher de 48 px ; le repère reste en position absolue (MapLibre), jamais relative */
 .i-repere--actif { z-index: 2; min-width: 36px; height: 36px; background: var(--encre); color: var(--fond); font-size: 15px; }
+/* Le bateau sur la carte, vu de dessus : au-dessus des repères, sans prendre leurs touchers ; position laissée à MapLibre */
+.i-bateau { z-index: 3; width: 40px; height: 40px; pointer-events: none; }
+.i-bateau svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.i-bateau path, .i-bateau circle { fill: var(--encre); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; }
+.i-bateau .i-bateau__pont { fill: var(--surface); stroke: none; }
 .n-scope .i-rubrique { margin: var(--espace-3) 0 0; font: 650 24px/30px var(--font-display); }
 
 /* Le voyage en un coup d'œil : une ligne par journée */
@@ -185,6 +210,7 @@
 .i-planche__depart { fill: var(--surface); stroke: var(--large); stroke-width: 2.5; }
 .i-planche__escale { fill: var(--large); stroke: var(--surface); stroke-width: 2.5; }
 .i-planche__anneau { fill: none; stroke: var(--large); stroke-width: 1.5; opacity: 0.5; }
+.i-planche__bateau { fill: var(--encre); stroke: var(--surface); stroke-width: 2.5; }  /* en traversée : où est le bateau ce soir-là */
 .i-planche .n-carte__terre { stroke: none; }  /* anneaux découpés par tuile : leur filet dessinerait les coutures */
 .i-planche__cote { fill: none; stroke: var(--trait-fort); stroke-width: 2; stroke-linejoin: round; }
 .i-planche__nom { fill: var(--encre-douce); font: 600 12px var(--font-texte); paint-order: stroke; stroke: var(--haut-fond); stroke-width: 3px; }
@@ -214,6 +240,16 @@
 .n-scope .i-bloc__titre > svg.lucide { width: 20px; height: 20px; color: var(--large); }
 .i-bloc__titre > span:not(.n-badge) { font: 400 15px/22px var(--font-texte); color: var(--encre-douce); }
 .i-bloc--depart { padding: var(--espace-4); border: 0; border-radius: var(--rayon-m); background: var(--surface-creux); }
+/* Clearance du jour : où, quand, durée, à savoir ; au magenta réglementaire */
+.i-bloc--clearance { padding: var(--espace-4); border: 0; border-left: 4px solid var(--reglement); border-radius: var(--rayon-m); background: var(--reglement-fond); }
+.n-scope .i-bloc--clearance .i-bloc__titre, .n-scope .i-bloc--clearance .i-bloc__titre > svg.lucide { color: var(--reglement); }
+.i-clearances { display: grid; gap: var(--espace-3); }
+.i-clearance { display: flex; flex-direction: column; gap: 4px; }
+.i-clearance + .i-clearance { padding-top: var(--espace-3); border-top: 1px solid var(--reglement); }
+.n-scope .i-clearance dl { display: grid; gap: 2px; margin: 0; }
+.i-clearance dl > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; }
+.n-scope .i-clearance dt { font: 600 13px/22px var(--font-texte); letter-spacing: 0.04em; text-transform: uppercase; color: var(--reglement); }
+.n-scope .i-clearance dd { margin: 0; font-size: 15px; line-height: 22px; }
 /* Le fil de la journée : l'heure, un nœud sur le trait, le fait */
 .i-fil { display: grid; }
 .i-fil__pas { position: relative; display: grid; grid-template-columns: 62px 28px minmax(0, 1fr); gap: 0 10px; padding-bottom: var(--espace-3); }
@@ -234,6 +270,8 @@
 .i-voir, .i-agenda li, .i-services li, .i-faits li { display: flex; gap: 8px; align-items: flex-start; }
 .n-scope .i-voir svg.lucide, .n-scope .i-agenda svg.lucide, .n-scope .i-services svg.lucide, .n-scope .i-faits svg.lucide { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--large); }
 .i-agenda, .i-services, .i-faits { display: grid; gap: 6px; }
+.i-services .i-lien { position: relative; }
+.i-services .i-lien::after { content: ""; position: absolute; inset: -12px 0; }  /* zone de toucher de 48 px sur une ligne de 24 px */
 .n-scope .i-bloc--vivres .i-bloc__titre > svg.lucide { color: var(--succes); }
 .i-plus > summary { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cible-tactile); color: var(--large); font-weight: 600; cursor: pointer; }
 .n-scope .i-jour .i-plus > :not(summary), .n-scope .i-carton .i-plus > :not(summary) { margin: var(--espace-2) 0 0; }
@@ -267,6 +305,7 @@
 .i-rythmes .n-btn { min-height: var(--cible-tactile); padding: 0 16px; border-radius: var(--rayon-pilule); }
 .i-rythmes .n-btn[aria-pressed="true"] { border-color: var(--large); background: var(--haut-fond); }
 .i-actions { margin-top: 0; }
+.i-actions--tete { padding-top: var(--espace-4); border-top: 1px solid var(--trait); }  /* envoyer, imprimer : dès la couverture */
 
 @media (min-width: 600px) {
   .i-feuille { padding: var(--espace-5); }
@@ -275,7 +314,7 @@
   .i-idees { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
   .i-couv__vues { margin: 0; border-radius: var(--rayon-l); }
   .i-couv__feuille { margin: -48px var(--espace-4) 0; }
-  .i-chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .i-totaux { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .i-jour__vue { margin: 0; border-radius: var(--rayon-l); aspect-ratio: 16 / 9; }
   .i-jour__vue--planche { aspect-ratio: 21 / 9; }
   .i-jour__corps { margin-inline: var(--espace-4); padding: var(--espace-5); }
@@ -306,12 +345,51 @@
   .n-scope .i-demande .h-liste { width: 100%; max-width: none; }  /* téléphone : la liste a la largeur de son champ, pas plus */
   .i-ruban li { min-width: max-content; }  /* « Saint-Vincent-et-les-Grenadines » sur une ligne : le ruban défile */
   .n-scope .i-jour__titre { font-size: 22px; line-height: 28px; }
-  .i-etape strong { font-size: 22px; line-height: 28px; }
+  .i-etape strong { font-size: 19px; line-height: 26px; }  /* « 460 milles » et « 3 j 20 h » côte à côte à 360 px */
 }
 @media (prefers-reduced-motion: reduce) { .i-jour__corps { transition: none; } }
+.i-papier { display: none; }  /* la carte du voyage : sur le papier, où la carte interactive ne s'imprime pas */
+/* Le papier (ou le PDF) : un livret qui se lit sans l'écran. Tout ce qui est colonne ou grille à l'écran devient des blocs qui
+   se suivent, les gap des marges : une journée tenue d'un seul tenant laissait des pages à moitié vides, WebKit ne coupe ni
+   les colonnes flex ni les grilles, Chrome y laisse un titre seul en bas de page. Ce qui se tient ensemble (une photo et son
+   titre, un bloc, une ligne de liste) ne se coupe pas. Essayé dans Chrome et dans WebKit (Safari, iPhone) le 26/11/2026. */
 @media print {
-  .i-une, .i-rappel, .i-frise, .i-cote, .i-autres, .i-variantes, .i-reglages, .i-rythmes, .i-actions, .i-bloc--videos, .i-attente,
-  .l-galerie__nav, .s-entete, .s-pied { display: none !important; }
-  .i-jour, .i-carton { break-inside: avoid; }
-  .i-jour__vue { aspect-ratio: 16 / 6; }
+  @page { margin: 12mm; }
+  .i-une, .i-rappel, .i-frise, .i-cote, .i-autres, .i-variantes, .i-reglages, .i-rythmes, .i-actions, .i-bloc--videos, .i-attente, .i-allonger,
+  .i-manque__pistes, .i-manque__titre-pistes, .l-galerie__nav, .s-entete, .s-pied { display: none !important; }
+  .i-page { print-color-adjust: exact; -webkit-print-color-adjust: exact; padding: 0; }  /* les fonds teintés (clearance, réserves) restent */
+  .i-page, .i-resultat, .i-corps, .i-colonne, .i-jours, .i-jour, .i-preparer, .i-jour__corps, .i-carton, .i-bloc, .i-couv, .i-feuille, .i-table, .i-fil,
+  .i-services, .i-faits, .i-agenda, .i-pas, .i-clearances, .i-manque, .i-manque__une, .i-reserves, .i-jour__tete, .i-chapitre { display: block; }
+  .i-page > *, .i-resultat > *, .i-colonne > *, .i-preparer > * { margin-bottom: var(--espace-4); }
+  .n-scope .i-jour__corps > * + *, .n-scope .i-carton > * + *, .n-scope .i-feuille > * + * { margin-top: var(--espace-4); }
+  .n-scope .i-bloc > * + *, .n-scope .i-manque > * + *, .n-scope .i-manque__une > * + *, .n-scope .i-reserves > * + * { margin-top: var(--espace-2); }
+  .i-services > li + li, .i-faits > li + li, .i-agenda > li + li, .i-pas > li + li { margin-top: 6px; }
+  .i-clearances > li + li { margin-top: var(--espace-3); }
+  .i-jour { margin-bottom: var(--espace-6); }
+  .i-papier { display: block; aspect-ratio: 900 / 380; border: 1px solid var(--trait); border-radius: var(--rayon-l); overflow: hidden; }
+  .i-couv__vues { aspect-ratio: 21 / 9; }
+  .i-ruban { flex-wrap: wrap; overflow: visible; }  /* le ruban des pays ne défile pas sur le papier */
+  .i-jour__vue, .i-couv__vues { margin-left: 0; margin-right: 0; }  /* Safari garde les règles de la fenêtre : au téléphone, ces vues débordaient */
+  /* Une galerie n'imprime que sa première photo : les crédits des suivantes, rangés hors de la page, la faisaient rétrécir aux
+     deux tiers dans Chrome. */
+  .i-jour__vue .l-photo:not(:first-child) { display: none; }
+  /* La photo d'une journée ne reste pas seule en bas de page : sa boîte, qui ne se coupe pas, descend de 150 px sous l'image,
+     là où la feuille pose la date et le titre du jour (marge de -174 px : entre deux blocs, elle absorbe les -24 px de la
+     feuille). L'image porte elle-même son rapport : WebKit compte le remplissage dans une hauteur en pourcentage. */
+  .i-jour__vue { aspect-ratio: auto; box-sizing: content-box; padding-bottom: 150px; margin-bottom: -174px; background: none; }
+  .n-scope .i-jour__vue > img, .n-scope .i-jour__vue > .l-galerie__defile, .n-scope .i-jour__vue > .i-planche { height: auto; aspect-ratio: 16 / 6; }
+  .i-jour__corps { margin-top: 0; }
+  .i-jour__vue > .l-photo__credit { bottom: 182px; }
+  .i-plus:not([open]) { display: none; }  /* un repli resté fermé (calcul de l'étape, commerces déjà dits) : pas de titre orphelin */
+  .i-plus > summary { display: flex; min-height: 0; break-inside: avoid; }  /* en bloc : break-after ne vaut pas pour une boîte en ligne */
+  .i-couv__vues, .i-totaux, .i-ruban, .i-badges, .i-papier, .i-table li, .i-pas li, .i-etape, .i-chapitre, .i-bloc, .i-clearance, .i-fil__pas, .i-services li,
+  .i-faits li, .i-jour__vue, .i-jour__tete, .i-reserve, .i-manque__une { break-inside: avoid; }
+  .i-bloc--vivres, .i-bloc--fil { break-inside: auto; }  /* les listes longues se coupent entre deux lignes */
+  .i-table li:nth-child(-n+3), .i-table__pays { break-after: avoid; }  /* la table des journées se coupe, mais ni après un pays ni à ses bouts */
+  .i-table li:nth-last-child(-n+2) { break-before: avoid; }
+  .i-bloc__titre, .i-carton__titre, .i-carton__sous, .i-plus > summary { break-after: avoid; }
+  /* Un titre de rubrique ne reste pas seul en bas de page (Safari ignore break-after: avoid) : il descend de 120 px sous lui,
+     comme la photo d'un jour ; devant les journées, de la hauteur de la première photo en plus. */
+  .n-scope .i-rubrique { margin: var(--espace-5) 0 calc(var(--espace-3) - 120px); padding-bottom: 120px; break-inside: avoid; }
+  .n-scope .i-rubrique:has(+ .i-jours) { padding-bottom: calc(37.5% + 270px); margin-bottom: calc(var(--espace-3) - 37.5% - 270px); }
 }

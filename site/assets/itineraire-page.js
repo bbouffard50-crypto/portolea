@@ -2,10 +2,11 @@
    Après site.js, carte.js et itineraire.js (le moteur : window.portolea.itineraire). Le formulaire est ouvert à tous ; le
    calcul demande un membre connecté : connexion à la demande, saisie gardée dans sessionStorage, calcul relancé au retour.
    Sans configuration Supabase : démonstration, calcul ouvert.
-   Rendu du programme : couverture (vues, titre, chiffres, pays), frise des jours, carte du tracé qui suit la lecture, table
-   des journées, « avant de partir » (formalités, avitaillement, vent), puis une journée par feuille : photo de l'escale ou
-   planche de carte, trois chiffres, fil heure par heure (clearance comprise), à faire sur place, avitaillement, mouillage,
-   vidéos, calcul, escale à échanger. Variantes, réglage des vitesses, GPX, impression.
+   Rendu du programme : en tête, les destinations hors de portée (pourquoi, et la demande adaptée d'un geste) et les réserves
+   (zone déconseillée, nuits en mer) ; couverture (vues, titre, chiffres, pays, envoi et impression), frise des jours, carte du
+   tracé qui suit la lecture et où le bateau fait la route, table des journées, « avant de partir » (formalités, avitaillement,
+   vent), puis une journée par feuille : photo de l'escale ou planche de carte, trois chiffres, clearance (où, quand), fil heure
+   par heure, à faire sur place, avitaillement, mouillage, vidéos, calcul, escale à échanger. Variantes, réglage des vitesses, GPX.
    Le contenu des étapes vient de /assets/itineraire-fiches.json (site/itineraire_donnees.py) et les côtes des planches de
    /assets/itineraire-cotes.json (etl/portes_passage.py --cotes) : sans eux, le programme reste complet. */
 (function () {
@@ -23,7 +24,7 @@
   var form = racine.querySelector('[data-form]'), resultat = racine.querySelector('[data-resultat]');
   var D = null, F = VIDE, moteur = null, escales = {}, destinations = {}, noms = {}, visites = [], reglages = {};
   var candidats = { escales: [], destinations: [] };   // lignes des listes de suggestions : {t: libellé, n: nom, z: île ou pays, g: genre, k: clé}
-  var demande = null, principal = null, programme = null, carte = null, reperes = [], lecture = null, chargement = null;
+  var demande = null, principal = null, programme = null, carte = null, reperes = [], navire = null, lecture = null, chargement = null;
   var agenda = null, veille = null, heureChoisie = false, guide = 0, terres = null, poids = {}, pret = null, saisis = {};
   var LARGE = '(min-width: 1100px)';   // la carte interactive se charge d'office à côté des journées ; en dessous, à la demande
   function calme() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -86,6 +87,7 @@
   function pluriel(n, mot, mots) { return n + ' ' + (n > 1 ? mots || mot + 's' : mot); }
   function heure(hhmm) { var p = hhmm.split(':'); return +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
   function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) : '') : mm + ' min'; }
+  function enJours(h) { var t = Math.round(h); return t < 36 ? duree(h) : Math.floor(t / 24) + ' j' + (t % 24 ? ' ' + t % 24 + ' h' : ''); }   // une traversée : « 3 j 20 h »
   function dateLongue(iso, annee) {
     var o = { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' };
     if (annee) o.year = 'numeric';
@@ -99,8 +101,8 @@
   function secteur(deg) { return ROSE[Math.round(deg / 22.5) % 16]; }
   var ALLURES = { travers: 'au travers', pres: 'au près', louvoyage: 'en tirant des bords', arriere: 'au portant', moteur: 'au moteur' };
   var TYPES = { navigation: 'Navigation', traversee: 'Traversée', repos: 'Jour au mouillage', attente: 'Au port', embarquement: 'Embarquement',
-                nuit_en_mer: 'Nuit en mer', retour: 'Retour au port', arrivee: 'Fin de croisière' };
-  var ICONES = { navigation: 'sailboat', traversee: 'sailboat', repos: 'anchor', attente: 'anchor', embarquement: 'ship', nuit_en_mer: 'moon', retour: 'flag', arrivee: 'flag' };
+                nuit_en_mer: 'Nuit en mer', en_mer: 'En mer', atterrissage: 'Atterrissage', retour: 'Retour au port', arrivee: 'Fin de croisière' };
+  var ICONES = { navigation: 'sailboat', traversee: 'sailboat', repos: 'anchor', attente: 'anchor', embarquement: 'ship', nuit_en_mer: 'moon', en_mer: 'waves', atterrissage: 'anchor', retour: 'flag', arrivee: 'flag' };
   var ALERTES = {
     saison_cyclonique: 'Saison cyclonique (juin à novembre) : suivez les bulletins et repérez les abris.',
     vents_de_noel: 'Vents de Noël : alizé renforcé de la mi-décembre à la fin janvier, mer formée dans les canaux.',
@@ -111,8 +113,8 @@
   // Services d'avitaillement d'un port (table des ports) : libellé et icône.
   var SERVICES = { supermarche: ['Supermarché', 'shopping-basket'], epicerie: ['Épicerie', 'shopping-basket'], marche: ['Marché', 'shopping-basket'],
                    boulangerie: ['Boulangerie', 'shopping-basket'], eau: ['Eau', 'droplets'], carburant: ['Carburant', 'fuel'], glace: ['Glace', 'shopping-basket'],
-                   gaz: ['Gaz', 'fuel'], laverie: ['Laverie', 'droplets'], livraison: ['Livraison à bord', 'ship'], vendeurs_barque: ['Vendeurs en barque', 'sailboat'],
-                   rien: ['À savoir', 'info'] };
+                   gaz: ['Gaz', 'fuel'], laverie: ['Laverie', 'droplets'], livraison: ['Courses livrées', 'ship'], drive: ['Drive', 'shopping-cart'],
+                   vendeurs_barque: ['Vendeurs en barque', 'sailboat'], rien: ['À savoir', 'info'] };
   // Critères de nature qui valent d'être dits : valeur -> tournure.
   var NATURE = { plage: { remarquable: 'Plage remarquable', belle: 'Belle plage' },
                  fonds_marins: { exceptionnels: 'Fonds marins exceptionnels', tres_beaux: 'Très beaux fonds marins', interessants: 'Fonds marins intéressants' },
@@ -139,7 +141,9 @@
   /* Nom d'une destination avec son article : « les Grenadines », « la Martinique », « Bequia ». */
   function avecArticle(cle) {
     var z = F.zones[cle], nom = D.zones[cle] || (lieu(cle) ? court(cle) : cle), m = z && z.n && /^(les |le |la |l’|l')/i.exec(z.n);
-    return m ? m[1].toLowerCase() + nom : nom;
+    if (/^(les |le |la |l’|l')/i.test(nom)) return nom.charAt(0).toLowerCase() + nom.slice(1);   // « Les Saintes » porte déjà son article
+    // « la Martinique » pour « Martinique » ; mais ni « la États-Unis » (nom long : la Floride) ni « l’Sucre » (l’État de Sucre).
+    return m && z.n.slice(m[1].length).toLowerCase() === nom.toLowerCase() ? m[1].toLowerCase() + nom : nom;
   }
   /* Un nom derrière « à » ou « de » : « au Marin », « aux Saintes », « du Marin », « d’Admiralty Bay ». */
   function a(n) { return /^les /i.test(n) ? 'aux ' + n.slice(4) : /^le /i.test(n) ? 'au ' + n.slice(3) : 'à ' + n; }
@@ -225,7 +229,7 @@
   function dessin(h, L, H) {
     return '<svg class="i-planche" viewBox="0 0 ' + L + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + h + '</svg>';
   }
-  function planche(f, cle) {
+  function planche(f, cle, ou) {   // `ou` : part de la route déjà faite, pour y poser le bateau (traversée de plusieurs jours)
     var L = 640, H = 274, l = lieu(cle), route = f.etape && f.etape.nm >= 1.5;
     var pts = route ? [[lieu(f.de).lo, lieu(f.de).la]].concat(f.etape.trace, [[l.lo, l.la]]) : [[l.lo, l.la]];
     var c = cadre(pts, L, H, route ? 8 : 12), h = c.fond, px = c.x(l.lo), py = c.y(l.la);
@@ -233,9 +237,15 @@
       var trace = pts.map(function (p) { return c.x(p[0]) + ',' + c.y(p[1]); }).join(' ');
       h += '<polyline class="i-planche__lisere" points="' + trace + '"/><polyline class="i-planche__route" points="' + trace + '"/>'
         + '<circle class="i-planche__depart" cx="' + c.x(pts[0][0]) + '" cy="' + c.y(pts[0][1]) + '" r="6"/>';
+      if (ou != null && ou < 1) { var q = pointSur(pts, ou); h += '<circle class="i-planche__bateau" cx="' + c.x(q[0]) + '" cy="' + c.y(q[1]) + '" r="7"/>'; }
     } else h += [26, 52, 84].map(function (r) { return '<circle class="n-carte__sonde" cx="' + px + '" cy="' + py + '" r="' + r + '"/>'; }).join('');
     h += '<circle class="i-planche__anneau" cx="' + px + '" cy="' + py + '" r="15"/><circle class="i-planche__escale" cx="' + px + '" cy="' + py + '" r="7"/>';
     return dessin(h + c.noms([[px, py]]), L, H);
+  }
+  /* La planche d'une journée : son étape ou son mouillage ; au large, la traversée entière et le bateau là où il sera le soir. */
+  function plancheJour(x) {
+    var f = programme.jours[x], d = f.nuit ? -1 : passage(x), m = d >= 0 ? programme.jours[d] : null;
+    return m ? planche(m, m.vers, avancement(m, x)[1]) : planche(f, f.nuit || f.vers);
   }
   /* La planche du voyage : toutes les étapes, une escale par nuit, les îles où l'on dort. Elle tient la place de la carte
      tant qu'on ne la demande pas ; dessinée aux dimensions de son cadre, pour que les noms restent lisibles au téléphone. */
@@ -285,7 +295,8 @@
         var quoi = el.getAttribute('data-planche'), f = programme.jours[+quoi], svg = el.querySelector('svg');
         if (!svg) return;
         if (quoi === 'voyage') voyage(el);
-        else if (f) svg.outerHTML = planche(f, f.nuit || f.vers);
+        else if (quoi === 'papier') el.innerHTML = plancheVoyage(programme, 900, 380);
+        else if (f) svg.outerHTML = plancheJour(+quoi);
       });
     }, function () { terres = null; });
   }
@@ -447,7 +458,7 @@
   }
 
   /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
-  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'loue', 'niveau', 'equipage', 'style', 'rythme', 'nuit', 'heureDepart', 'heureRetour'];
+  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'loue', 'skipper', 'niveau', 'equipage', 'style', 'rythme', 'nuit', 'heureDepart', 'heureRetour'];
   function brouillon() {
     var b = { visites: visites, reglages: reglages, derogation: form.derogation.checked, heureChoisie: heureChoisie };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
@@ -497,7 +508,7 @@
       if (!(d.nuits >= 1 && d.nuits <= 30) || d.nuits % 1) throw new Error('Indiquez un nombre de nuits entier, de 1 à 30.');
     }
     d.bateau = { type: form.type.value, longueur: +form.longueur.value || 12.8, tirant: +form.tirant.value || 1.3 };
-    d.loue = form.loue.value !== 'non'; d.niveau = form.niveau.value; d.equipage = form.equipage.value; d.style = form.style.value;
+    d.loue = form.loue.value !== 'non'; d.skipper = form.skipper.value === 'oui'; d.niveau = form.niveau.value; d.equipage = form.equipage.value; d.style = form.style.value;
     d.rythme = form.rythme.value; d.nuit = form.nuit.value; d.derogation = form.derogation.checked;
     d.heureDepart = form.heureDepart.value || (d.loue ? '17:00' : '09:00'); d.heureRetour = form.heureRetour.value || '10:00';
     return d;
@@ -524,7 +535,8 @@
       }
       principal = programme = p;
       afficher();
-      annoncer('Programme calculé : ' + pluriel(p.nuits, 'nuit') + ', ' + milles(p.total.nm, 0) + '.');
+      var absents = p.souhaits.filter(function (s) { return !s.atteint; }).map(function (s) { return s.inconnu ? s.cle : capitale(avecArticle(s.cle)); });
+      annoncer('Programme calculé : ' + pluriel(p.nuits, 'nuit') + ', ' + milles(p.total.nm, 0) + '.' + (absents.length ? ' Hors de portée : ' + enumere(absents) + '.' : ''));
       guide = Date.now() + 2500;   // le retour en haut de page ne fait pas défiler la carte de jour en jour : elle garde le voyage entier
       racine.querySelector('[data-rappel]').scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' });
       rendreFocus();
@@ -536,6 +548,9 @@
     if (avant.fin) form.fin.value = avant.fin;
     if (avant.nuits) form.nuits.value = avant.nuits;
     if (avant.rythme) form.rythme.value = avant.rythme;
+    if (avant.niveau) form.niveau.value = avant.niveau;
+    if (avant.nuit) form.nuit.value = avant.nuit;
+    form.skipper.value = avant.skipper ? 'oui' : 'non'; form.derogation.checked = !!avant.derogation;
     var v = programme && programme.vitesses;   // le panneau des vitesses reprend les valeurs du programme affiché
     if (v) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
       var k = c.getAttribute('data-reglage');
@@ -546,7 +561,7 @@
   /* Après un nouveau rendu, le focus va où va la vue : la journée montrée, sinon le titre de la couverture. */
   function rendreFocus(selecteur) {
     var el = selecteur ? resultat.querySelector(selecteur) : null;
-    if (!el) el = resultat.querySelector('.i-couv__titre');
+    if (!el) el = resultat.querySelector('.i-manque__titre') || resultat.querySelector('.i-couv__titre');   // une destination manquée se lit d'abord
     if (!el) return;
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
@@ -565,7 +580,9 @@
   }
 
   /* ---- ce que dit le programme : formalités, avitaillement, à faire ---- */
-  function genre(f) { return f.embarquement ? 'embarquement' : f.type === 'navigation' && f.etape.heures > 8 ? 'traversee' : f.type; }
+  function genre(f) {
+    return f.embarquement ? 'embarquement' : f.apresNuitEnMer ? 'atterrissage' : f.type === 'navigation' && f.etape.heures > 8 ? 'traversee' : f.type;
+  }
   /* Heures d'un bureau le jour où la formalité se fait : « Ouvert 8 h 30-12 h, 13 h-18 h », « Fermé ce jour-là », ou rien sans
      horaires. Sans dates, le programme suppose un embarquement le samedi : le jour est nommé (« Ouvert le dimanche 8 h-12 h 30 »). */
   var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
@@ -606,6 +623,84 @@
   /* « de la Martinique », « de Sainte-Lucie » ; « à la Martinique », « à Sainte-Lucie ». */
   function deLe(code) { return de(avecArticle(code)); }
   function auLa(code) { return a(avecArticle(code)); }
+  /* ---- traversées de plusieurs jours : une journée de départ (nuit_en_mer), des journées au large (en_mer), l'atterrissage ---- */
+  /* La traversée dont la journée x fait partie : le rang de sa journée de départ, sinon -1. */
+  function passage(x) {
+    var jours = programme.jours, f = jours[x];
+    if (!f || !(f.type === 'nuit_en_mer' || f.type === 'en_mer' || f.apresNuitEnMer)) return -1;
+    while (x > 0 && jours[x].type !== 'nuit_en_mer') x--;
+    return jours[x].type === 'nuit_en_mer' ? x : -1;
+  }
+  function route(f) { return [[lieu(f.de).lo, lieu(f.de).la]].concat(f.etape.trace, [[lieu(f.vers).lo, lieu(f.vers).la]]); }
+  function minuit(x, l) { var t = Date.parse(programme.jours[x].date + 'T00:00:00Z'); return t - I.decalage(D.fuseaux[l.p] || 'America/Martinique', t) * 60000; }
+  /* Part d'une traversée faite au début et à la fin de la journée x (de 0 à 1), d'après ses heures de départ et d'arrivée. */
+  function avancement(m, x) {
+    var t = minuit(x, lieu(m.de)), part = function (q) { return Math.min(1, Math.max(0, (q - m.depart) / (m.arrivee - m.depart))); };
+    return [part(t), part(t + 86400000)];
+  }
+  /* Le point d'une route à la part t de sa longueur, et le cap qu'on y suit : [longitude, latitude, cap en degrés ou null]. */
+  function pointSur(c, t) {
+    var longs = [], total = 0, i, d;
+    for (i = 1; i < c.length; i++) { d = Math.hypot((c[i][0] - c[i - 1][0]) * Math.cos(c[i][1] * Math.PI / 180), c[i][1] - c[i - 1][1]); longs.push(d); total += d; }
+    if (!total) return [c[0][0], c[0][1], null];
+    var reste = total * Math.min(1, Math.max(0, t));
+    for (i = 0; i < longs.length - 1 && reste > longs[i]; i++) reste -= longs[i];
+    var p = c[i], q = c[i + 1], k = longs[i] ? reste / longs[i] : 0;
+    return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, longs[i] ? Math.atan2((q[0] - p[0]) * Math.cos(p[1] * Math.PI / 180), q[1] - p[1]) * 180 / Math.PI : null];
+  }
+  /* Les formalités d'arrivée d'une journée : les siennes ; en traversée, elles se font le jour de l'atterrissage. */
+  function entrees(x) {
+    var f = programme.jours[x];
+    if (!f || f.type === 'nuit_en_mer' || f.type === 'en_mer') return [];
+    if (f.apresNuitEnMer && passage(x) >= 0) f = programme.jours[passage(x)];
+    return (f.formalites || []).filter(function (fo) { return fo.type !== 'sortie'; });
+  }
+  /* Le jour (AAAA-MM-JJ) où débute une formalité, à l'heure de son bureau. */
+  function jourDe(fo) { return new Date(fo.debut + I.decalage(D.fuseaux[lieu(fo.lieu).p] || 'America/Martinique', fo.debut) * 60000).toISOString().slice(0, 10); }
+  /* La sortie portée par la journée x se fait-elle la veille ? Dite telle par le moteur, ou « avant d'appareiller » quand le
+     bureau n'ouvre pas à temps le matin du départ (embarquement à midi, clearance l'après-midi, pont de 8 h 30 le lendemain). */
+  function sortieLaVeille(fo, x) {
+    return fo.type === 'sortie' && (fo.quand === 'veille' || (fo.quand === 'avant' && !!fo.debut && jourDe(fo) < programme.jours[x].date));
+  }
+  function pourDemain(fo) { return formalite(fo)[0].replace(' la veille', ' pour demain').replace(' avant d’appareiller', ' pour demain'); }
+  /* Une entrée remise au lendemain parce que les heures du bureau sont inconnues : on s'y présente quand même en arrivant. */
+  function desLArrivee(fo) { return formalite(fo)[0].replace(' le lendemain matin, dès l’ouverture', ' dès l’arrivée, sinon demain matin'); }
+  /* Les formalités à faire dans la journée x, dans l'ordre, chacune avec son titre : l'entrée remise à ce matin, la sortie
+     avant d'appareiller, l'entrée ou la formalité du port à l'arrivée, la sortie préparée pour demain. Chacune le jour où l'on
+     va au bureau. */
+  function clearances(x) {
+    var jours = programme.jours, demain = jours[x + 1], liste = [];
+    entrees(x - 1).forEach(function (fo) { if (fo.type === 'entree' && fo.quand === 'lendemain') liste.push([fo, formalite(fo)[0].replace(' le lendemain matin', ' ce matin')]); });
+    (jours[x].formalites || []).forEach(function (fo) {
+      if (fo.type === 'sortie' && (fo.quand === 'matin' || fo.quand === 'avant') && !sortieLaVeille(fo, x)) liste.push([fo, formalite(fo)[0]]);
+    });
+    entrees(x).forEach(function (fo) {
+      if (fo.type === 'interne' || fo.quand === 'arrivee') liste.push([fo, formalite(fo)[0]]);
+      else if (fo.inconnu) liste.push([fo, desLArrivee(fo)]);
+    });
+    ((demain && demain.formalites) || []).forEach(function (fo) { if (sortieLaVeille(fo, x + 1)) liste.push([fo, pourDemain(fo)]); });
+    return liste;
+  }
+  /* Clearance : où elle se fait, quand, en combien de temps, ce qu'il faut savoir. Le fil de la journée la replace à son heure. */
+  function blocClearance(x) {
+    var liste = clearances(x);
+    if (!liste.length) return '';
+    return '<section class="i-bloc i-bloc--clearance"><h4 class="i-bloc__titre">' + ico('stamp') + 'Clearance <span>à faire ce jour-là</span></h4><ul class="i-clearances">' + liste.map(function (t) {
+      var fo = t[0], l = lieu(fo.lieu), c = D.clearance[fo.lieu], regle = D.formalites[l.p] || {}, savoir = [];
+      // Entrée d'un bureau aux heures inconnues, prévue demain matin : la carte est là dès le jour de l'arrivée.
+      var quand = fo.debut && jourDe(fo) > programme.jours[x].date
+        ? 'Heures du bureau inconnues : présentez-vous dès l’arrivée ; s’il est fermé, la formalité se fera demain matin, vers ' + heure(heureLocale(fo.debut, l)) + '.'
+        : [fo.debut ? 'Vers ' + heure(heureLocale(fo.debut, l)) + '.' : '', heuresBureau(c, fo.debut, l),
+           fo.inconnu ? 'Heures du bureau à confirmer par téléphone.' : fo.fiabilite && fo.fiabilite !== 'officiel' ? 'Heures à confirmer sur place.' : ''].filter(Boolean).join(' ');
+      if (fo.anticipee) savoir.push('Elle vaut ' + fo.valide + ' h : le temps d’une dernière nuit au mouillage avant la traversée.');
+      if (c && c.n) savoir.push(esc(c.n) + '.');
+      if (fo.declaration) savoir.push(esc(fo.declaration) + (fo.preavis && !/avant/.test(fo.declaration) ? ' (' + fo.preavis + ' h avant)' : '') + '.');
+      if (fo.type === 'entree' && regle.frais) savoir.push('Frais : ' + esc(regle.frais) + '.');
+      return '<li class="i-clearance"><strong>' + t[1] + '</strong><dl>'
+        + [['Où', esc(fo.bureau || 'Bureau du port') + (c && c.a ? ', à ' + milles(c.a) + ' du mouillage' : '') + '.'], ['Quand', quand], ['Durée', 'Comptez ' + duree(fo.duree / 60) + '.'], ['À savoir', savoir.join(' ')]]
+          .filter(function (q) { return q[1]; }).map(function (q) { return '<div><dt>' + q[0] + '</dt><dd>' + q[1] + '</dd></div>'; }).join('') + '</dl></li>';
+    }).join('') + '</ul></section>';
+  }
   /* Ce qu'on trouve à l'escale : la table d'avitaillement du port quand elle existe, sinon les services de la fiche. */
   function vivres(cle) {
     var l = lieu(cle), port = l.ap && F.ports[l.ap], fi = fiche(cle), sv = fi.sv || [];
@@ -627,13 +722,22 @@
     if (!v.eau && v.ici && prochain('eau')) phrases.push('Pas d’eau ici ; prochain point d’eau : ' + esc(prochain('eau')) + '.');
     return phrases.join(' ');
   }
+  function service(s) {
+    return esc(s[1]) + (s[2] ? ' (' + esc(s[2]) + ')' : '') + (s[3] ? ', à commander ' + esc(s[3]) : '') + (s[4] === 2 ? ' <em class="i-doute">à confirmer</em>' : '');
+  }
+  /* Courses livrées au bateau ou drive : une ligne par service, avec ce qu'il faut en savoir et l'adresse où commander (le
+     site du service lui-même, sans lien d'affiliation). */
+  function commandes(port) { return port ? port.s.filter(function (s) { return s[0] === 'livraison' || s[0] === 'drive'; }) : []; }
+  function commande(s) {
+    return '<li>' + ico(SERVICES[s[0]][1]) + '<span><strong>' + SERVICES[s[0]][0] + '</strong> ' + service(s) + (s[5] ? '. ' + esc(s[5]) + '.' : '')
+      + (s[6] ? ' <a class="i-lien" href="https://' + esc(s[6]) + '" target="_blank" rel="noopener nofollow">Voir le site' + ico('external-link') + '</a>' : '') + '</span></li>';
+  }
   function listeServices(port) {
     var par = {}, ordre = [];
     port.s.forEach(function (s) { if (!par[s[0]]) { par[s[0]] = []; ordre.push(s[0]); } par[s[0]].push(s); });
     return '<ul class="i-services">' + ordre.map(function (t) {
-      return '<li>' + ico(SERVICES[t][1]) + '<span><strong>' + SERVICES[t][0] + '</strong> ' + par[t].map(function (s) {
-        return esc(s[1]) + (s[2] ? ' (' + esc(s[2]) + ')' : '') + (s[3] ? ', à commander ' + esc(s[3]) : '') + (s[4] === 2 ? ' <em class="i-doute">à confirmer</em>' : '');
-      }).filter(function (t2) { return t2.trim(); }).join(' ; ') + '</span></li>';
+      if (t === 'livraison' || t === 'drive') return par[t].map(commande).join('');
+      return '<li>' + ico(SERVICES[t][1]) + '<span><strong>' + SERVICES[t][0] + '</strong> ' + par[t].map(service).filter(function (t2) { return t2.trim(); }).join(' ; ') + '</span></li>';
     }).join('') + '</ul>';
   }
   function blocVivres(f, x) {
@@ -646,7 +750,8 @@
     if (conseil) texte.push('<strong>' + conseil + '</strong>');
     return '<section class="i-bloc i-bloc--vivres"><h4 class="i-bloc__titre">' + ico('shopping-basket') + 'Avitaillement <span>' + esc(titre) + '</span></h4>'
       + (texte.length ? '<p>' + texte.join(' ') + '</p>' : '')
-      + (v.port && v.port.s.length ? '<details class="i-plus"><summary>Commerces et services' + (v.loin ? ' ' + esc(de(v.port.n)) : '') + '</summary>' + listeServices(v.port) + '</details>' : '') + '</section>';
+      + (v.port && v.port.s.length ? '<details class="i-plus" data-services="' + esc(lieu(f.nuit).ap) + '"><summary>Commerces et services' + (v.loin ? ' ' + esc(de(v.port.n)) : '') + '</summary>'
+        + listeServices(v.port) + '</details>' : '') + '</section>';
   }
   /* À faire sur place : activités, atouts de nature, à voir ; l'agenda du mois s'y ajoute quand il est chargé. « À voir » ne
      garde que ce qui porte un nom (« Site historique : Fort Hamilton ») : un genre seul (« Point de vue ») n'apprend rien. */
@@ -668,8 +773,10 @@
   }
   function blocMouillage(cle, rouleuse) {
     var l = lieu(cle), fi = fiche(cle), faits = [], c = D.clearance[cle];
-    // Port d'entrée d'un pays dont la fiche classe tous les mouillages d'entrée « de jour » (roulis) : on y dort pour la clearance.
-    if (rouleuse) faits.push(['moon', 'Nuit souvent rouleuse : la fiche classe ce mouillage « de jour ». On y dort pour la clearance, c’est le port d’entrée ' + de(pays(l.p)) + '.']);
+    // Pays dont la fiche classe tous les mouillages d'entrée « de jour » (roulis) : on y dort quand même, au port d'entrée pour la
+    // clearance (« entree »), ou ailleurs dans le pays (« pays »).
+    if (rouleuse === 'pays') faits.push(['moon', 'Nuit souvent rouleuse : la fiche classe ce mouillage « de jour », comme tous les ports d’entrée ' + deLe(l.p) + ' ; on y dort quand même, car seul le roulis lui vaut ce classement.']);
+    else if (rouleuse) faits.push(['moon', 'Nuit souvent rouleuse : la fiche classe ce mouillage « de jour ». On y dort pour la clearance, c’est le port d’entrée ' + deLe(l.p) + '.']);
     if (fi.am) faits.push([l.t === 'm' ? 'anchor' : 'ship', fi.am]);
     if (fi.fd) faits.push(['waves', 'Fond : ' + fi.fd.charAt(0).toLowerCase() + fi.fd.slice(1)]);
     if (fi.px) faits.push(['coins', fi.px]);
@@ -709,10 +816,15 @@
   }
 
   /* ---- rendu d'une journée ---- */
+  /* Le genre d'une journée, dit : « Navigation », « Traversée, 4 nuits en mer », « En mer, jour 2 ». */
+  function libelle(f) {
+    var g = genre(f);
+    return g === 'nuit_en_mer' && f.nuitsEnMer > 1 ? 'Traversée, ' + f.nuitsEnMer + ' nuits en mer' : g === 'en_mer' ? 'En mer, jour ' + f.jourDeMer : TYPES[g];
+  }
   function vue(f, x, cle) {
-    var p = photoDe(cle), g = genre(f), nom = court(cle);
-    var etiquette = '<p class="i-jour__etiquettes"><span class="i-jour__num">Jour ' + (x + 1) + '</span><span class="i-jour__genre">' + ico(ICONES[g]) + TYPES[g] + '</span></p>';
-    if (!p) return '<div class="i-jour__vue i-jour__vue--planche" data-planche="' + x + '">' + planche(f, cle) + etiquette + '</div>';
+    var g = genre(f), nom = court(cle), large = g === 'en_mer' || (g === 'nuit_en_mer' && f.nuitsEnMer > 1), p = large ? null : photoDe(cle);   // au large : la route, pas la photo du but
+    var etiquette = '<p class="i-jour__etiquettes"><span class="i-jour__num">Jour ' + (x + 1) + '</span><span class="i-jour__genre">' + ico(ICONES[g]) + libelle(f) + '</span></p>';
+    if (!p) return '<div class="i-jour__vue i-jour__vue--planche" data-planche="' + x + '">' + plancheJour(x) + etiquette + '</div>';
     var tailles = '(min-width: 1100px) 660px, 100vw', alt = (p.de ? court(p.de) : nom) + ', ' + ile(lieu(cle));
     if (p.toutes.length < 2) return '<figure class="i-jour__vue">' + image(p.photo, tailles, alt) + etiquette
       + '<figcaption class="l-photo__credit">' + (p.de ? esc(court(p.de)) + ', tout près. ' : '') + credit(p.photo) + '</figcaption></figure>';
@@ -723,14 +835,31 @@
     }).join('') + '</ul>' + etiquette + '<div class="l-galerie__nav"><button class="l-galerie__prec" type="button" aria-label="Photo précédente" disabled>' + ico('chevron-right') + '</button>'
       + '<span class="l-galerie__compte">1 / ' + p.toutes.length + '</span><button class="l-galerie__suiv" type="button" aria-label="Photo suivante">' + ico('chevron-right') + '</button></div></figure>';
   }
-  function etapeDe(f) {
-    var e = f.etape, faits = [], marge = f.coucher && f.type === 'navigation' ? (f.coucher - f.arrivee) / 3600000 : null;
-    faits.push(['route', 'Distance', milles(e.nm, e.nm < 10 ? 1 : 0), ALLURES[e.allure]]);
-    faits.push(['clock', 'En mer', duree(e.heures), e.partMoteur > 0.3 ? Math.round(e.partMoteur * 100) + ' % au moteur' : 'à la voile']);
-    faits.push(['anchor', 'Arrivée', heure(f.arriveeLocal), f.type === 'nuit_en_mer' ? 'le lendemain matin' : marge != null ? duree(marge) + ' avant la nuit' : '']);
+  function troisFaits(faits) {
     return '<ul class="i-etape">' + faits.map(function (t) {
       return '<li>' + ico(t[0]) + '<span class="i-etape__nom">' + t[1] + '</span><strong>' + t[2] + '</strong>' + (t[3] ? '<span class="i-etape__plus">' + t[3] + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
+  }
+  function etapeDe(f, x) {
+    var e = f.etape, faits = [], marge = f.coucher && f.type === 'navigation' ? (f.coucher - f.arrivee) / 3600000 : null;
+    faits.push(['route', 'Distance', milles(e.nm, e.nm < 10 ? 1 : 0), ALLURES[e.allure]]);
+    faits.push(['clock', 'En mer', enJours(e.heures), e.partMoteur > 0.3 ? Math.round(e.partMoteur * 100) + ' % au moteur' : 'à la voile']);
+    faits.push(['anchor', 'Arrivée', heure(f.arriveeLocal), f.type === 'nuit_en_mer' ? atterrissage(f, x) : marge != null ? duree(marge) + ' avant la nuit' : '']);
+    return troisFaits(faits);
+  }
+  /* Un mouillage dont l'approche n'est pas notée facile : après une traversée, le moteur n'y atterrit pas avant le soleil haut. */
+  function soleilHaut(l) { return l.t === 'm' && !((l.cr || {}).approche >= 7); }
+  /* Le jour où finit une étape partie pour la nuit : « le lendemain matin », « le jour 6 ». */
+  function atterrissage(f, x) {
+    var k = f.nuitsEnMer || 1;
+    return k > 1 ? 'le jour ' + (x + k + 1) : 'le lendemain' + (+f.arriveeLocal.slice(0, 2) < 12 ? ' matin' : '');
+  }
+  /* Une journée entière au large : où en est la traversée ce soir-là, d'après ses heures de départ et d'arrivée. */
+  function auLarge(f, x) {
+    var d = passage(x), m = programme.jours[d], total = Math.round(m.etape.nm), fait = Math.round(m.etape.nm * avancement(m, x)[1]);
+    return troisFaits([['route', 'Parcouru', milles(fait, 0), 'ce soir, sur ' + total], ['waves', 'Reste', milles(total - fait, 0), ''],
+                       ['anchor', 'Arrivée', heure(m.arriveeLocal), 'le jour ' + (d + m.nuitsEnMer + 1)]])
+      + '<p>Journée entière au large, sans escale : quarts, veille permanente, un point météo chaque jour.</p>';
   }
   /* L'accroche de l'île : dite à la première nuit qu'on y passe (ou de son archipel, de son pays, quand l'île n'en a pas). */
   function accroche(cle, x) {
@@ -747,39 +876,52 @@
   /* Le fil de la journée, heure par heure : formalités à leur place (celles d'hier à finir, celles de demain à préparer),
      appareillage, ponts, pause, arrivée, coucher du soleil. */
   function fil(f, x) {
-    var e = f.etape, pas = [], jours = programme.jours, hier = jours[x - 1], demain = jours[x + 1], dernier = x === jours.length - 1;
+    var e = f.etape, pas = [], jours = programme.jours, demain = jours[x + 1], dernier = x === jours.length - 1;
+    var mer = f.apresNuitEnMer && passage(x) >= 0 ? jours[passage(x)] : null, nuitsMer = f.nuitsEnMer || 1;
     var ajouter = function (h, icone, titre, detail, classe) { pas.push({ h: h, i: icone, t: titre, d: detail || '', c: classe || '' }); };
-    var officiel = function (fo, h, court_) { var texte = formalite(fo); ajouter(h, 'stamp', texte[0], court_ ? '' : texte[1], 'formalite'); };
-    var aHeure = function (fo) { return fo.debut ? heure(heureLocale(fo.debut, lieu(fo.lieu))) : ''; };
-    ((hier && hier.formalites) || []).forEach(function (fo) {   // l'entrée remise à ce matin : dite « ce matin », pas « le lendemain matin »
-      if (fo.type !== 'entree' || fo.quand !== 'lendemain') return;
+    // Une formalité qui a sa carte « Clearance » ce jour-là ne redit ici que le bureau ; les autres (faite la veille, groupée) s'expliquent.
+    var cartes = clearances(x).map(function (t) { return t[0]; });
+    var officiel = function (fo, h, court_, titre) {
       var texte = formalite(fo);
-      ajouter(aHeure(fo), 'stamp', texte[0].replace(' le lendemain matin', ' ce matin'), texte[1], 'formalite');
+      ajouter(h, 'stamp', titre || texte[0], court_ ? '' : cartes.indexOf(fo) >= 0 && fo.bureau ? esc(fo.bureau) + '.' : texte[1], 'formalite');
+    };
+    var aHeure = function (fo) { return fo.debut ? heure(heureLocale(fo.debut, lieu(fo.lieu))) : ''; };
+    entrees(x - 1).forEach(function (fo) {   // l'entrée remise à ce matin : dite « ce matin », pas « le lendemain matin »
+      if (fo.type === 'entree' && fo.quand === 'lendemain') officiel(fo, aHeure(fo), false, formalite(fo)[0].replace(' le lendemain matin', ' ce matin'));
     });
     (f.formalites || []).forEach(function (fo) {
       if (fo.type !== 'sortie') return;
-      if (fo.quand === 'matin') officiel(fo, aHeure(fo));
+      if (sortieLaVeille(fo, x)) officiel(fo, '', true, formalite(fo)[0].replace(' avant d’appareiller', ' la veille'));   // dite en détail hier
+      else if (fo.quand === 'matin') officiel(fo, aHeure(fo));
       else if (fo.quand === 'avant') officiel(fo, 'Avant');
-      else officiel(fo, '', fo.quand === 'veille');   // la veille : dite en détail hier ; groupée ou déjà faite : un rappel
+      else officiel(fo, '');   // groupée ou déjà faite : un rappel
     });
     if (e) {
       var marge = f.coucher && f.type === 'navigation' ? (f.coucher - f.arrivee) / 3600000 : null;
       ajouter(heure(f.departLocal), ICONES[genre(f)], 'Appareillage' + (f.aube ? ', au lever du soleil' : ''),
-        capitale(milles(e.nm, e.nm < 10 ? 1 : 0)) + ' ' + ALLURES[e.allure] + ', ' + duree(e.heures) + ' de mer. Vent moyen de la saison : ' + secteur(e.vent.dir) + ', ' + nombre(e.vent.force, 0) + ' nœuds.');
+        capitale(milles(e.nm, e.nm < 10 ? 1 : 0)) + ' ' + ALLURES[e.allure] + ', ' + enJours(e.heures) + ' de mer. Vent moyen de la saison : ' + secteur(e.vent.dir) + ', ' + nombre(e.vent.force, 0) + ' nœuds.');
       (f.ponts || []).forEach(function (p) { if (p.sens === 'sortie') ajouter(heure(heureLocale(p.heure, lieu(f.de))), 'flag', esc(p.nom), 'Ouverture du pont : on sort avec elle.'); });
       if (f.pause) ajouter('En route', 'utensils', 'Pause déjeuner à ' + nomLieu(f.pause.lieu, true), 'Deux heures au mouillage, sur la route.');
       (f.ponts || []).forEach(function (p) { if (p.sens === 'entree') ajouter(heure(heureLocale(p.heure, lieu(f.vers))), 'flag', esc(p.nom), 'Ouverture du pont : on entre avec elle.'); });
-      ajouter(heure(f.arriveeLocal), 'anchor', 'Arrivée ' + esc(a(court(f.vers))) + (f.type === 'nuit_en_mer' ? ', le lendemain matin' : ''),
+      // En traversée, l'arrivée se dit le jour où elle a lieu ; une route que le calcul fait au moteur sur plus d'un jour : le carburant.
+      if (f.type === 'nuit_en_mer') ajouter('', 'moon', capitale(pluriel(nuitsMer, 'nuit')) + ' en mer', 'Quarts et veille permanente. Atterrissage de jour ' + esc(a(court(f.vers)))
+        + ', ' + atterrissage(f, x) + ' vers ' + heure(f.arriveeLocal) + '.'
+        + (e.heures <= 24 ? '' : !programme.vitesses.voile ? ' Toute la traversée au moteur : vérifiez l’autonomie en carburant, avec une marge.'
+          : e.partMoteur > 0.5 ? ' Route face au vent, comptée au moteur : vérifiez l’autonomie en carburant, ou prévoyez plus long à la voile.' : '')
+        + (soleilHaut(lieu(f.vers)) && +f.arriveeLocal.slice(0, 2) < 10 ? ' On attend le soleil haut pour entrer : les fonds se lisent mal au lever du jour.' : ''));
+      else ajouter(heure(f.arriveeLocal), 'anchor', 'Arrivée ' + esc(a(court(f.vers))),
         marge != null ? capitale(duree(marge)) + ' de jour devant vous.' : dernier ? 'Bateau au port avant ' + heure(programme.embarquement.retour) + '.' : '');
     }
-    (f.formalites || []).forEach(function (fo) {
+    if (mer) ajouter(heure(mer.arriveeLocal), 'anchor', 'Arrivée ' + esc(a(court(f.vers))), 'Après ' + pluriel(mer.nuitsEnMer || 1, 'nuit') + ' en mer.');
+    entrees(x).forEach(function (fo) {
       if (fo.type === 'interne') officiel(fo, '');
-      else if (fo.type === 'entree' && fo.quand === 'arrivee') officiel(fo, aHeure(fo));
-      else if (fo.type === 'entree') ajouter('Demain', 'stamp', formalite(fo)[0], 'Bureau fermé à l’heure d’arrivée : la formalité se fait demain matin.', 'formalite');
+      else if (fo.quand === 'arrivee') officiel(fo, aHeure(fo));
+      else if (fo.inconnu) officiel(fo, '', false, desLArrivee(fo));   // heures inconnues : on ne dit pas le bureau fermé
+      else ajouter('Demain', 'stamp', formalite(fo)[0], 'Bureau fermé à l’heure d’arrivée : la formalité se fait demain matin.', 'formalite');
     });
-    ((demain && demain.formalites) || []).forEach(function (fo) { if (fo.type === 'sortie' && fo.quand === 'veille') { var texte = formalite(fo); ajouter(aHeure(fo), 'stamp', texte[0].replace(' la veille', ' pour demain'), texte[1], 'formalite'); } });
+    ((demain && demain.formalites) || []).forEach(function (fo) { if (sortieLaVeille(fo, x + 1)) officiel(fo, aHeure(fo), false, pourDemain(fo)); });
     if (f.coucherLocal && f.type === 'navigation') ajouter(heure(f.coucherLocal), 'sun', 'Coucher du soleil');
-    if (f.apresNuitEnMer) ajouter('', 'moon', 'Journée de repos après la nuit en mer');
+    if (f.apresNuitEnMer) ajouter('', 'moon', 'Repos après ' + (mer && mer.nuitsEnMer > 1 ? 'la traversée' : 'la nuit en mer'));
     if (f.houle) ajouter('', 'waves', 'Mouillage ouvert à la houle de nord', 'Il roule quand elle rentre : à surveiller dans le bulletin.');
     if (dernier && demande.loue !== false && (vivres(f.vers).niveau || [])[2]) ajouter('', 'fuel', 'Plein de carburant avant de rendre le bateau', 'La veille, la station est plus calme.');
     if (!pas.length) return '';
@@ -795,6 +937,10 @@
     var n = v.niveau || [0, 0, 0], eau = n[1] && n[2] ? 'eau et carburant sur place' : n[1] ? 'eau sur place, pas de carburant' : n[2] ? 'carburant sur place, pas d’eau' : 'ni eau ni carburant sûrs sur place';
     liste.push(n[0] >= 2 && n[1] && n[2] ? 'Le plein de vivres, d’eau et de carburant : tout se trouve ici.'
       : (n[0] >= 2 ? 'Le plein de vivres se fait ici' : n[0] === 1 ? 'De quoi compléter les vivres ici ; le gros des courses, avant d’embarquer' : 'Peu de commerces ici : les vivres, avant d’embarquer') + ' ; ' + eau + '.');
+    var surCommande = commandes(v.port).map(function (s) { return esc(s[1].replace(/^Par /, 'par ')) + (s[3] ? ' (' + esc(s[3]) + ')' : ''); })
+      .filter(function (s, n, tous) { return tous.indexOf(s) === n; });   // un même service, livré et en drive, n'est dit qu'une fois
+    if (surCommande.length) liste.push('Courses livrées, à bord ou au quai, ou retirées en drive, à commander d’avance : ' + surCommande.join(' ; ')
+      + '. Le détail est dans « Avant de partir ».');
     if (sortie) liste.push('Clearance de sortie ' + deLe(lieu(sortie.lieu).p) + ' : ' + esc(sortie.bureau) + ', avant d’appareiller.');
     if (programme.pays.some(function (q) { return /Dollar EC/.test((F.zones[q.p] || {}).m || ''); })) liste.push('Des dollars EC en petites coupures : bouées, parcs et vendeurs en barque se paient en espèces.');
     return '<section class="i-bloc i-bloc--depart"><h4 class="i-bloc__titre">' + ico('list-checks') + 'Avant de larguer les amarres</h4><ul class="i-liste">'
@@ -804,18 +950,21 @@
     var g = genre(f), cle = f.nuit || f.vers, l = lieu(cle), dernier = x === programme.jours.length - 1;
     var quand = programme.datesSupposees ? '' : capitale(dateLongue(f.date));
     var titre = g === 'embarquement' ? 'Embarquement ' + esc(a(court(cle))) : g === 'attente' ? 'Une nuit ' + esc(a(court(cle)))
-      : g === 'repos' ? 'Une journée ' + esc(a(court(cle))) : g === 'arrivee' ? 'Fin de croisière ' + esc(a(court(cle))) : dernier ? 'Retour ' + esc(a(court(cle))) : esc(court(cle));
-    var h = '<li class="i-jour i-jour--' + g + '" id="i-jour-' + x + '" data-jour="' + x + '"' + (g === 'nuit_en_mer' ? ' data-theme="dark"' : '') + '>' + vue(f, x, cle) + '<div class="i-jour__corps">';
+      : g === 'repos' ? 'Une journée ' + esc(a(court(cle))) : g === 'arrivee' ? 'Fin de croisière ' + esc(a(court(cle))) : g === 'en_mer' ? 'En mer vers ' + esc(court(cle))
+      : g === 'atterrissage' ? 'Arrivée ' + esc(a(court(cle)))
+      : g === 'nuit_en_mer' && f.nuitsEnMer > 1 ? 'Cap sur ' + esc(court(cle)) : dernier ? 'Retour ' + esc(a(court(cle))) : esc(court(cle));
+    var h = '<li class="i-jour i-jour--' + g + '" id="i-jour-' + x + '" data-jour="' + x + '"' + (g === 'nuit_en_mer' || g === 'en_mer' ? ' data-theme="dark"' : '') + '>' + vue(f, x, cle) + '<div class="i-jour__corps">';
     h += '<header class="i-jour__tete">' + (quand ? '<p class="i-jour__date">' + esc(quand) + '</p>' : '')
       + '<h3 class="i-jour__titre">' + titre + (l.note != null && f.nuit ? ' <span class="n-note" title="Portolea score"><span class="n-note__nombre">' + nombre(l.note) + '</span></span>' : '') + '</h3>'
-      + '<p class="i-jour__lieu">' + drapeau(l.p) + '<span>' + esc(ile(l)) + (ile(l) !== pays(l.p) ? ', ' + esc(pays(l.p)) : '') + (f.etape && !dernier ? ' · depuis ' + nomLieu(f.de) : '') + '</span></p></header>';
-    if (f.etape) h += etapeDe(f);
+      + '<p class="i-jour__lieu">' + drapeau(l.p) + '<span>' + esc(ile(l)) + (ile(l) !== pays(l.p) ? ', ' + esc(pays(l.p)) : '') + ((f.etape && !dernier) || g === 'en_mer' ? ' · depuis ' + nomLieu(f.de) : '') + '</span></p></header>';
+    if (f.etape) h += etapeDe(f, x);
+    if (g === 'en_mer') h += auLarge(f, x);
     if (f.nuit) h += accroche(cle, x);
     if (g === 'embarquement' || (x === 0 && f.nuit)) h += embarquement(f);
-    h += fil(f, x);
+    h += blocClearance(x) + fil(f, x);
     if (f.nuit) h += blocFaire(cle, x) + blocTerre(cle) + blocVivres(f, x) + blocMouillage(cle, f.rouleuse) + blocVideos(cle);
     if (f.etape) h += '<details class="i-plus i-calcul"><summary>Le calcul de l’étape</summary><p>' + calcul(f.etape) + '</p></details>';
-    if (f.nuit) h += '<div class="i-autres"><button class="n-btn n-btn--discret" type="button" data-autres="' + f.j + '">' + ico('refresh-cw') + 'Changer d’escale</button><ul class="i-autres__liste" data-autres-liste hidden></ul></div>';
+    if (f.nuit && !(f.apresNuitEnMer && (programme.jours[passage(x)] || {}).nuitsEnMer > 1)) h += '<div class="i-autres"><button class="n-btn n-btn--discret" type="button" data-autres="' + f.j + '">' + ico('refresh-cw') + 'Changer d’escale</button><ul class="i-autres__liste" data-autres-liste hidden></ul></div>';
     return h + '</div></li>';
   }
 
@@ -856,54 +1005,176 @@
     h += '<div class="i-feuille i-couv__feuille"><p class="i-surtitre">Votre croisière · ' + pluriel(p.nuits, 'nuit') + '</p><h2 class="i-couv__titre">' + esc(titreVoyage(p)) + '</h2>'
       + '<p class="i-couv__resume">' + quand + ', au départ ' + esc(de(court(demande.depart)))
       + (demande.retour && demande.retour !== demande.depart ? ', bateau rendu ' + esc(a(court(demande.retour))) : '') + '.' + suppose + '</p>'
-      + '<ul class="i-chiffres"><li><strong>' + nombre(p.total.nm, 0) + '</strong> milles</li><li><strong>' + duree(p.total.heures) + '</strong> de mer</li>'
+      + '<ul class="i-totaux"><li><strong>' + nombre(p.total.nm, 0) + '</strong> milles</li><li><strong>' + duree(p.total.heures) + '</strong> de mer</li>'
       + '<li><strong>' + escalesVues.length + '</strong> ' + (escalesVues.length > 1 ? 'escales' : 'escale') + '</li><li><strong>' + iles.length + '</strong> ' + (iles.length > 1 ? 'îles ou côtes' : 'île') + '</li></ul>'
       + souhaits(p) + ruban(p)
       + '<ul class="i-badges"><li class="n-badge">' + ico('gauge') + 'Niveau ' + p.niveau + ' sur 3</li>'
       + '<li class="n-badge">' + ico('sailboat') + esc({ cata: 'Catamaran', mono: 'Monocoque', moteur_lent: 'Trawler', moteur_semi: 'Vedette', moteur_rapide: 'Moteur rapide' }[b.type]) + ' ' + nombre(b.longueur) + ' m</li>'
+      + (p.skipper ? '<li class="n-badge">' + ico('ship-wheel') + 'Skipper professionnel</li>' : '')
       + '<li class="n-badge">Rythme ' + { detente: 'détente', equilibre: 'équilibré', intense: 'intense' }[p.rythme] + '</li>'
-      + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + pluriel(p.total.aubes, 'départ') + ' à l’aube</li>' : '') + '</ul></div></header>';
+      + (p.total.nuitsEnMer ? '<li class="n-badge">' + ico('moon') + pluriel(p.total.nuitsEnMer, 'nuit') + ' en mer</li>' : '')
+      + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + pluriel(p.total.aubes, 'départ') + ' à l’aube</li>' : '') + '</ul>'
+      + '<div class="v-actions i-actions i-actions--tete">' + actions() + '</div></div></header>';
     return h;
+  }
+  /* Garder, envoyer, imprimer : en tête du programme comme à sa fin. */
+  function actions() {
+    return '<button class="n-btn n-btn--primaire" type="button" data-enregistrer>' + ico('send') + 'Enregistrer / Envoyer</button>'
+      + '<button class="n-btn n-btn--secondaire" type="button" data-imprimer>' + ico('file-down') + 'Imprimer ou PDF</button>'
+      + '<button class="n-btn n-btn--secondaire" type="button" data-gpx>' + ico('download') + 'Étapes en GPX</button>';
+  }
+  /* ---- ce que le programme ne fait pas, ou fait avec des réserves : dit en tête, avant la couverture ---- */
+  function paysDe(cle) { var l = lieu(cle); return l ? l.p : cle.slice(0, 2); }
+  /* La moyenne qu'il faudrait tenir jour et nuit, sans escale, vers une destination hors de portée : dite avec le sourire quand
+     elle dépasse ce que fait le bateau. `nm` : les milles de l'aller. */
+  function allureQuilFaudrait(nm, p) {
+    var v = p.vitesses.voile || p.vitesses.moteur, boucle = !demande.retour || demande.retour === demande.depart;
+    var noeuds = (boucle ? 2 : 1) * nm / (p.nuits * 24);
+    if (!isFinite(noeuds) || noeuds <= v * 1.2) return '';
+    return 'En ' + pluriel(p.nuits, 'nuit') + (boucle ? ', aller et retour' : '') + ', il faudrait tenir ' + nombre(noeuds, noeuds < 10 ? 1 : 0) + ' nœuds de moyenne, jour et nuit, sans jamais mouiller'
+      + (noeuds > 45 ? ' : à cette allure, ce n’est plus un bateau qu’il vous faut, c’est une fusée.'
+        : noeuds > 14 ? ' : c’est l’allure d’un maxi-trimaran de course au large, pas celle d’un bateau de croisière.'
+        : ' : votre bateau en file ' + nombre(v) + ', et l’équipage aimerait dormir.');
+  }
+  /* Un pays que les conseils aux voyageurs déconseillent : son avertissement (table des formalités), dit en entier. */
+  function avertissement(code, titre) {
+    return '<p class="i-reserve i-reserve--danger">' + ico('octagon-alert') + '<span><strong>' + titre + '</strong> ' + esc(D.formalites[code].sec) + '</span></p>';
+  }
+  var NIVEAUX = { junior: 'junior', confirme: 'confirmé', expert: 'expert' };
+  /* Une destination demandée que le programme n'atteint pas : pourquoi, et ce qui permettrait d'y aller (les pistes du moteur),
+     d'un geste, avec ses réserves. Sans cela, on demande Los Roques et on lit « Martinique, Sainte-Lucie » sans comprendre. */
+  function manques(p) {
+    var absents = p.souhaits.filter(function (s) { return !s.atteint; }), loue = demande.loue !== false;
+    if (!absents.length) return '';
+    var bouton = function (c, texte) { return '<button type="button" class="n-btn n-btn--secondaire i-adapter" data-adapter="' + esc(JSON.stringify(c)) + '">' + texte + '</button>'; };
+    return '<section class="i-manque" aria-label="Destinations hors de portée">' + absents.map(function (s) {
+      if (s.inconnu) return '<div class="i-manque__une"><h3 class="i-manque__titre">' + ico('circle-alert') + esc(s.cle) + ' : destination inconnue du guide</h3></div>';
+      var pi = s.piste, n = pi ? pi.nuits : null, en = n && n !== p.nuits ? ', ' + pluriel(n, 'nuit') : '', l = lieu(s.cle), code = paysDe(s.cle), mer = pi && pi.mer;
+      var titre = 'hors de portée avec cette demande', raison, boutons = '', reserve = '', nm = mer && mer.nm ? mer.nm : s.milles;
+      // Les nuits de la piste : un minimum quand il en faut plus que la demande ; sinon celles de la demande suffisent.
+      var nuitsDites = !pi ? '' : n > p.nuits ? ' Comptez ' + pluriel(n, 'nuit') + ' au moins.' : ' Vos ' + pluriel(p.nuits, 'nuit') + ' y suffisent.';
+      var ou = mer && mer.nm ? 'Traversée de ' + milles(mer.nm, 0) + ', ' + esc(de(court(mer.de))) + ' ' + esc(a(court(mer.vers))) + '. '
+        : s.milles && isFinite(s.milles) ? 'À ' + milles(s.milles, 0) + ' ' + esc(de(court(demande.depart))) + ' par la mer. ' : '';
+      if (!pi && l && (l.nuit === 'jour' || l.osm)) {   // une escale où le moteur ne dort jamais : rien à voir avec la distance
+        titre = 'le programme n’y passe pas la nuit'; nm = 0;
+        raison = l.osm ? 'Le guide ne connaît cette escale que par son nom : pas assez pour y prévoir une nuit.'
+          : 'Le guide classe ce mouillage « de jour » : faites-y halte dans la journée, depuis une escale voisine.';
+      } else if (!pi && code !== lieu(demande.depart).p && !D.lieux.some(function (q) { return q.p === code && D.clearance[q.k] && D.clearance[q.k].en !== 0; })) {
+        raison = 'Le guide ne connaît pas encore de port d’entrée dans ce pays : le programme ne peut pas y prévoir les formalités.';
+      } else if (!pi && /^moteur_(semi|rapide)$/.test(demande.bateau.type) && s.milles > I.REGLES.nuitEnMer.nm[1]) {
+        raison = 'Une vedette n’a pas l’autonomie d’une traversée de plusieurs jours : le programme n’en prévoit pas.';
+      } else if (!pi) raison = 'Le calcul ne trouve pas de programme qui y passe une nuit et rentre à temps, même avec plus de nuits, un équipage expert ou la navigation de nuit.';
+      else if (n > 30) raison = 'Il faudrait au moins ' + pluriel(n, 'nuit') + ' : un programme en compte 30 au plus.';
+      else if (pi.nuit) {
+        raison = 'La route ne se fait pas en étapes de jour : il faut naviguer jour et nuit' + (mer ? ', ' + pluriel(mer.aller, 'nuit') + ' en mer à l’aller'
+          + (mer.retour ? ' et ' + mer.retour + ' au retour' : '') : '') + '.' + nuitsDites;
+        boutons = demande.skipper || (!loue && demande.niveau === 'expert') ? bouton({ nuits: n, nuit: 'utile' }, 'Naviguer de nuit' + en)
+          : bouton({ nuits: n, skipper: true, nuit: 'utile' }, ico('ship-wheel') + 'Avec un skipper professionnel' + en)
+            + bouton(loue ? { nuits: n, niveau: 'expert', nuit: 'utile', derogation: true } : { nuits: n, niveau: 'expert', nuit: 'utile' },
+                     'Équipage expert, ' + (loue ? 'avec l’accord écrit du loueur' : 'sur notre bateau') + en);
+        reserve = 'Une traversée de plusieurs jours demande un équipage rompu aux quarts de nuit, un bateau armé pour le large et une fenêtre météo choisie.'
+          + (loue ? ' En location, l’accord écrit du loueur est nécessaire, skipper ou non : navigation de nuit, zone de navigation du contrat.' : '');
+      } else if (pi.niveau) {
+        var regle = I.REGLES.niveau[pi.niveau];
+        raison = 'Les étapes de jour d’un équipage ' + NIVEAUX[demande.niveau] + ' n’y mènent pas ; celles d’un équipage ' + NIVEAUX[pi.niveau] + ', oui.' + nuitsDites;
+        boutons = bouton({ nuits: n, skipper: true }, ico('ship-wheel') + 'Avec un skipper professionnel' + en)
+          + bouton({ nuits: n, niveau: pi.niveau }, 'Nous sommes un équipage ' + NIVEAUX[pi.niveau] + en);
+        reserve = 'Des étapes jusqu’à ' + regle.nm + ' milles et ' + duree(regle.h) + ' de mer dans la journée'
+          + (pi.niveau === 'expert' ? ', avec des départs à l’aube : à réserver à un équipage aguerri.' : ' : les traversées de jour entre deux îles.');
+      } else {
+        raison = n > p.nuits ? 'Il faut au moins ' + pluriel(n, 'nuit') + ' pour y dormir et rentrer : ce programme en compte ' + p.nuits + '.'
+          : 'Les heures des bureaux de clearance ou la durée du jour ne laissent pas le temps d’y dormir et de rentrer dans ces dates.';
+        if (n > p.nuits) boutons = bouton({ nuits: n }, 'Passer à ' + pluriel(n, 'nuit'));
+      }
+      var drole = nm ? allureQuilFaudrait(nm, p) : '';
+      // Avertissements : le pays de la destination, et ceux au large desquels passe la traversée de la piste.
+      var pays_ = (D.formalites[code] || {}).sec ? [code] : [];
+      ((mer && mer.longes) || []).forEach(function (c) { if (pays_.indexOf(c) < 0) pays_.push(c); });
+      return '<div class="i-manque__une"><h3 class="i-manque__titre">' + ico('circle-alert') + esc(capitale(avecArticle(s.cle))) + ' : ' + titre + '</h3>'
+        + '<p>' + (nm ? ou : '') + raison + '</p>'
+        + (drole ? '<p class="i-manque__sourire">' + drole + '</p>' : '')
+        + (boutons ? '<p class="i-manque__titre-pistes">Pour y aller, relancez le calcul :</p><div class="i-manque__pistes">' + boutons + '</div>' : '')
+        + (reserve ? '<p class="i-manque__reserve">' + ico('triangle-alert') + '<span>' + reserve + '</span></p>' : '')
+        + pays_.map(function (c) { return avertissement(c, c === code ? esc(pays(c)) + '.' : 'La traversée passe au large ' + esc(deLe(c)) + '.'); }).join('') + '</div>';
+    }).join('') + '<p class="i-manque__suite">En attendant, voici le meilleur programme que cette demande permet : ' + esc(titreVoyage(p).replace(/^Cap sur /, '').replace(/^Autour /, 'autour ')) + '.</p></section>';
+  }
+  /* Les réserves d'un programme, à plat (la page de partage les redit, D048) : pays que les conseils aux voyageurs déconseillent,
+     où l'on dort ou au large desquels on passe ; traversées sans escale, avec leurs nuits, le carburant et la saison. */
+  function reservesDe(p) {
+    var liste = [], loue = demande.loue !== false;
+    (p.deconseilles || []).forEach(function (c) { liste.push({ danger: true, titre: pays(c) + '.', texte: D.formalites[c].sec }); });
+    (p.longes || []).forEach(function (c) { liste.push({ danger: true, titre: 'La route passe au large ' + deLe(c) + '.', texte: D.formalites[c].sec }); });
+    var mers = p.jours.filter(function (f) { return f.type === 'nuit_en_mer' && f.nuitsEnMer > 1; });
+    if (!mers.length) return liste;
+    var nuits = mers.map(function (f) { return f.nuitsEnMer; });
+    liste.push({ icone: 'moon', titre: mers.length === 1 ? 'Une traversée de ' + nuits[0] + ' nuits en mer, sans escale.' : mers.length + ' traversées sans escale, de ' + enumere(nuits.map(String)) + ' nuits en mer.',
+      texte: 'Ce programme demande un équipage rompu aux quarts de nuit, un bateau armé pour le large, des vivres et de l’eau pour chaque traversée, et une fenêtre météo choisie avant de partir.'
+        + (p.skipper ? ' Le skipper professionnel décide du départ.' : '')
+        + (loue ? ' En location, l’accord écrit du loueur est nécessaire, skipper ou non : navigation de nuit, zone de navigation du contrat.' : '') });
+    // Carburant : un voilier que le calcul fait remonter au moteur, ou un bateau à moteur loin de tout plein.
+    var gros = mers.map(function (f) { return { f: f, h: f.etape.heures * (p.vitesses.voile ? f.etape.partMoteur : 1) }; }).sort(function (x, y) { return y.h - x.h; })[0];
+    if (gros.h >= 30) {
+      var plein = (vivres(gros.f.de).niveau || [])[2];
+      liste.push({ icone: 'fuel', titre: 'Carburant.', texte: (p.vitesses.voile ? 'Face au vent, le calcul compte environ ' + Math.round(gros.h / 5) * 5 + ' heures de moteur ' : 'Comptez ' + Math.round(gros.h / 5) * 5 + ' heures de moteur ')
+        + 'entre ' + court(gros.f.de) + ' et ' + court(gros.f.vers) + (plein ? '' : ', sans carburant connu au départ de cette traversée')
+        + ' : vérifiez l’autonomie du bateau' + (p.vitesses.voile ? ', ou prévoyez plus long à la voile.' : ', avec une marge.') });
+    }
+    if (p.meteo.mois >= 6 && p.meteo.mois <= 11) liste.push({ icone: 'wind', titre: 'Saison cyclonique.',
+      texte: 'Avant une traversée de plusieurs jours, consultez la prévision cyclonique à cinq jours et gardez un moyen de recevoir la météo au large.' });
+    return liste;
+  }
+  function reserves(p) {
+    var h = reservesDe(p).map(function (q) {
+      return '<p class="i-reserve' + (q.danger ? ' i-reserve--danger' : '') + '">' + ico(q.danger ? 'octagon-alert' : q.icone) + '<span><strong>' + esc(q.titre) + '</strong> ' + esc(q.texte) + '</span></p>';
+    }).join('');
+    return h ? '<section class="i-reserves" aria-label="À savoir avant de partir">' + h + '</section>' : '';
   }
   /* Le voyage en un coup d'œil : une ligne par journée, qui y mène. */
   function table(p) {
     var avant = null;
     return '<ol class="i-table">' + p.jours.map(function (f, x) {
-      var cle = f.nuit || f.vers, g = genre(f), e = f.etape, code = lieu(cle).p, tete = '';
+      var cle = f.nuit || f.vers, g = genre(f), e = f.etape, large = g === 'nuit_en_mer' || g === 'en_mer', tete = '';
+      var code = large ? avant || lieu(f.de).p : lieu(cle).p;   // en traversée, le pays change à l'atterrissage
       if (code !== avant) { avant = code; tete = '<li class="i-table__pays">' + drapeau(code) + '<strong>' + esc(pays(code)) + '</strong></li>'; }
       return tete + '<li><button type="button" class="i-table__jour" data-voir="' + x + '"><span class="i-table__num">J' + (x + 1) + '</span>'
-        + '<span class="i-table__nom">' + esc(court(cle)) + '<small>' + esc(ile(lieu(cle))) + '</small></span>'
-        + '<span class="i-table__mer">' + ((f.formalites || []).length ? ico('stamp') : '') + (e ? milles(e.nm, 0) + ' · ' + duree(e.heures) : g === 'embarquement' ? 'embarquement' : 'au mouillage') + '</span></button></li>';
+        + '<span class="i-table__nom">' + (g === 'en_mer' ? 'En mer<small>vers ' + esc(court(cle)) + '</small>' : esc(court(cle)) + '<small>' + esc(ile(lieu(cle))) + '</small>') + '</span>'
+        + '<span class="i-table__mer">' + (clearances(x).length ? ico('stamp') : '')
+        + (e ? milles(e.nm, 0) + ' · ' + enJours(e.heures) : g === 'embarquement' ? 'embarquement' : g === 'en_mer' ? 'au large'
+          : g === 'atterrissage' && passage(x) >= 0 ? 'arrivée ' + heure(p.jours[passage(x)].arriveeLocal) : 'au mouillage') + '</span></button></li>';
     }).join('') + '</ol>';
   }
   function souhaits(p) {
     var juste = p.alertes.indexOf('souhait_effleure') >= 0;   // peu de nuits sur place pour beaucoup de route
-    return p.souhaits.map(function (s) {
+    return p.souhaits.filter(function (s) { return s.atteint; }).map(function (s) {   // les destinations manquées : en tête, voir manques()
       var nom = capitale(avecArticle(s.cle)), texte;
-      if (s.inconnu) texte = esc(s.cle) + ' : destination inconnue du guide.';
-      else if (!s.atteint) texte = esc(nom) + ' : hors de portée dans ces dates' + (s.nuitsMin ? '. Il faut au moins ' + pluriel(s.nuitsMin, 'nuit') + ' pour y dormir et rentrer.' : ', pour ce bateau et ce niveau.');
-      else if (juste && s.nuitsMin) texte = esc(nom) + ' : ' + pluriel(s.nuits, 'nuit') + ' sur place seulement, l’aller et le retour prennent le reste. Avec ' + pluriel(s.nuitsMin + 3, 'nuit') + ', vous y resteriez plus longtemps.';
+      var plus = juste && s.nuitsMin ? Math.min(30, s.nuitsMin + 3) : 0;   // effleurée : trois nuits de plus que le minimum, pour y rester
+      if (plus > p.nuits) texte = esc(nom) + ' : ' + pluriel(s.nuits, 'nuit') + ' sur place seulement, l’aller et le retour prennent le reste. Avec ' + pluriel(plus, 'nuit') + ', vous y resteriez plus longtemps.';
       else texte = esc(nom) + ' : ' + pluriel(s.nuits, 'nuit') + ' sur place.';
-      // Manquée : les nuits qu'il faut au moins (le moteur les a vérifiées) ; effleurée : trois de plus, pour y rester.
-      var plus = s.inconnu || !s.nuitsMin || (s.atteint && !juste) ? 0 : Math.min(30, s.atteint ? s.nuitsMin + 3 : s.nuitsMin);
-      return '<p class="i-souhait' + (s.atteint && !juste ? '' : ' i-souhait--manque') + '">' + ico(s.atteint ? 'check' : 'circle-alert') + '<span>' + texte
-        + (plus > p.nuits ? ' <button type="button" class="n-btn n-btn--secondaire i-allonger" data-allonger="' + plus + '">Passer à ' + plus + ' nuits</button>' : '') + '</span></p>';
+      return '<p class="i-souhait' + (plus > p.nuits ? ' i-souhait--manque' : '') + '">' + ico('check') + '<span>' + texte
+        + (plus > p.nuits ? ' <button type="button" class="n-btn n-btn--secondaire i-allonger" data-adapter="' + esc(JSON.stringify({ nuits: plus })) + '">Passer à ' + plus + ' nuits</button>' : '') + '</span></p>';
     }).join('');
   }
+  /* Les nuits du voyage, dans l'ordre : par pays, et en mer quand le programme en compte. */
   function ruban(p) {
-    return '<ol class="i-ruban" aria-label="Pays traversés">' + p.pays.map(function (q) {
-      return '<li style="flex-grow:' + q.nuits + '">' + drapeau(q.p) + '<span class="i-ruban__nom">' + esc(pays(q.p)) + '</span><span class="i-ruban__nuits">' + pluriel(q.nuits, 'nuit') + '</span></li>';
+    var cases = [];
+    p.jours.forEach(function (f) {
+      var c = f.nuit ? lieu(f.nuit).p : f.type === 'nuit_en_mer' ? 'mer' : null, d = cases[cases.length - 1], n = f.nuit ? 1 : f.nuitsEnMer || 1;
+      if (c && d && d.p === c) d.nuits += n; else if (c) cases.push({ p: c, nuits: n });
+    });
+    return '<ol class="i-ruban" aria-label="Pays traversés">' + cases.map(function (q) {
+      return '<li style="flex-grow:' + q.nuits + '">' + (q.p === 'mer' ? ico('moon') + '<span class="i-ruban__nom">En mer</span>' : drapeau(q.p) + '<span class="i-ruban__nom">' + esc(pays(q.p)) + '</span>')
+        + '<span class="i-ruban__nuits">' + pluriel(q.nuits, 'nuit') + '</span></li>';
     }).join('') + '</ol>';
   }
   function frise(p) {
     var maxi = p.jours.reduce(function (m, f) { return Math.max(m, f.etape ? f.etape.nm : 0); }, 1);
     return '<nav class="i-frise" aria-label="Les jours du programme"><ol>' + p.jours.map(function (f, x) {
       var g = genre(f), cle = f.nuit || f.vers, v = f.avit || {};
-      return '<li><button type="button" class="i-frise__jour i-frise__jour--' + g + '" data-voir="' + x + '" title="' + TYPES[g] + '" aria-label="Jour ' + (x + 1) + ', ' + esc(court(cle))
-        + (f.etape ? ', ' + milles(f.etape.nm, 0) : '') + '">'
-        + '<span class="i-frise__num">J' + (x + 1) + '</span>' + ico(ICONES[g]) + '<span class="i-frise__nom">' + esc(court(cle)) + '</span>'
+      return '<li><button type="button" class="i-frise__jour i-frise__jour--' + g + '" data-voir="' + x + '" title="' + libelle(f) + '" aria-label="Jour ' + (x + 1) + ', '
+        + (g === 'en_mer' ? 'en mer vers ' : '') + esc(court(cle)) + (f.etape ? ', ' + milles(f.etape.nm, 0) : '') + '">'
+        + '<span class="i-frise__num">J' + (x + 1) + '</span>' + ico(ICONES[g]) + '<span class="i-frise__nom">' + (g === 'en_mer' ? 'En mer' : esc(court(cle))) + '</span>'
         + '<span class="i-frise__barre"><span style="width:' + (f.etape ? Math.max(6, Math.round(100 * f.etape.nm / maxi)) : 0) + '%"></span></span>'
-        + '<span class="i-frise__signes">' + ((f.formalites || []).length ? '<span class="i-frise__signe i-frise__signe--formalites" title="Formalités">' + ico('stamp') + '</span>' : '')
+        + '<span class="i-frise__signes">' + (clearances(x).length ? '<span class="i-frise__signe i-frise__signe--formalites" title="Clearance">' + ico('stamp') + '</span>' : '')
         + (v.ici && (x === 0 || v.sans >= 2) ? '<span class="i-frise__signe i-frise__signe--vivres" title="Avitaillement">' + ico('shopping-basket') + '</span>' : '') + '</span></button></li>';
     }).join('') + '</ol></nav>';
   }
@@ -920,6 +1191,7 @@
       var vus = {}, regles = [];
       h += '<ol class="i-pas">' + passages.map(function (fo) {
         var l = lieu(fo.lieu), t = formalite(fo);
+        if (fo.type === 'entree' && fo.quand === 'lendemain' && fo.inconnu) t = [desLArrivee(fo)];   // heures inconnues : on s'y présente en arrivant
         if (fo.type === 'entree' && !vus[l.p]) { vus[l.p] = 1; var r = D.formalites[l.p] || {}; if (r.note) regles.push('<li><strong>' + esc(pays(l.p)) + '.</strong> ' + esc(r.note) + '.</li>'); }
         return '<li><button type="button" class="i-pas__jour" data-voir="' + fo.jour + '">' + jour(fo.jour) + '</button><span><strong>' + t[0] + '</strong>'
           + (fo.bureau ? ' · ' + esc(fo.bureau) : '') + (fo.type === 'entree' && groupees.indexOf(l.p) >= 0 ? ' · sortie faite en même temps' : '') + '</span></li>';
@@ -934,6 +1206,7 @@
       var x = p.jours.indexOf(f);
       if (n && f.avit.ici && nuits[n - 1].nuit !== f.nuit) pleins.push('<li><button type="button" class="i-pas__jour" data-voir="' + x + '">' + jour(x) + '</button><span><strong>' + esc(court(f.nuit)) + '</strong> · '
         + enumere(['vivres', f.avit.eau ? 'eau' : '', (lieu(f.nuit).av || vivres(f.nuit).niveau)[2] ? 'carburant' : ''].filter(Boolean))
+        + (commandes(vivres(f.nuit).port).length ? ', courses livrées sur commande' : '')
         + (lieu(f.nuit).av ? '' : ' <em class="i-doute">à confirmer</em>') + '</span></li>');
       // Sur les réserves du bord : ni vivres (pas même de quoi dépanner), ni eau. Sans table d'avitaillement, c'est « connus ».
       if (!f.avit.eau && !vivres(f.nuit).niveau[0]) {
@@ -943,11 +1216,18 @@
       } else bloc = null;
     });
     h += '<p><strong>Au départ, ' + esc(court(demande.depart)) + '.</strong> ' + esc((depart.port && depart.port.t) || (depart.niveau[0] >= 2 ? 'Commerces sur place pour le plein du départ.' : 'Peu de commerces au départ : arrivez avec vos vivres.')) + '</p>';
+    // Courses livrées au bateau, drive : à commander plusieurs jours avant, donc à dire ici.
+    if (commandes(depart.port).length) h += '<p class="i-carton__sous">Courses sur commande</p><ul class="i-services">' + commandes(depart.port).map(commande).join('') + '</ul>';
     if (pleins.length) h += '<p class="i-carton__sous">En route</p><ol class="i-pas">' + pleins.join('') + '</ol>';
-    if (secs.length) h += '<p class="i-carton__sous">Sur les réserves du bord</p><ul class="i-liste">' + secs.map(function (s) {
+    var auLarge_ = p.jours.map(function (f, x) {   // une traversée de plusieurs jours : tout se prévoit avant d'appareiller
+      return f.type === 'nuit_en_mer' && f.nuitsEnMer > 1 ? '<li>' + jour(x) + ' à ' + jour(x + f.nuitsEnMer) + ' : traversée vers ' + esc(court(f.vers)) + ', ' + pluriel(f.nuitsEnMer, 'nuit')
+        + ' en mer. Vivres, eau et carburant pour toute la traversée, avec une marge.</li>' : '';
+    }).join('');
+    if (secs.length || auLarge_) h += '<p class="i-carton__sous">Sur les réserves du bord</p><ul class="i-liste">' + secs.map(function (s) {
       return '<li>' + (s.de === s.a ? jour(s.de) : jour(s.de) + ' à ' + jour(s.a)) + ' : ' + esc(enumere(s.noms)) + ', ni commerce ni eau' + (s.inconnu ? ' connus' : '') + '.</li>';
-    }).join('') + '</ul>';
-    if (depart.port && depart.port.s.length) h += '<details class="i-plus"><summary>Commerces et services ' + esc(de(depart.port.n)) + '</summary>' + listeServices(depart.port) + '</details>';
+    }).join('') + auLarge_ + '</ul>';
+    if (depart.port && depart.port.s.length) h += '<details class="i-plus" data-services="' + esc(lieu(demande.depart).ap) + '"><summary>Commerces et services ' + esc(de(depart.port.n)) + '</summary>'
+      + listeServices(depart.port) + '</details>';
     h += '</article><article class="i-carton"><h3 class="i-carton__titre">' + ico('wind') + 'Vent et saison</h3>'
       + '<p><strong>' + capitale(secteur(p.meteo.vent.dir)) + ', ' + nombre(p.meteo.vent.force, 0) + ' nœuds</strong> en moyenne en ' + MOIS[p.meteo.mois - 1] + ', souvent plus dans les canaux entre les îles.</p>'
       + '<p class="t-petit">C’est la moyenne de la saison : la prévision la remplacera à l’approche du départ.</p>'
@@ -982,7 +1262,8 @@
   function rappel() {
     var b = demande.bateau, morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(programme.nuits, 'nuit')];
     (demande.visiter || []).forEach(function (z) { morceaux.push(D.zones[z] || (lieu(z) ? court(z) : z)); });
-    morceaux.push({ cata: 'catamaran', mono: 'monocoque', moteur_lent: 'trawler', moteur_semi: 'vedette', moteur_rapide: 'moteur rapide' }[b.type] + ' ' + nombre(b.longueur) + ' m');
+    morceaux.push({ cata: 'catamaran', mono: 'monocoque', moteur_lent: 'trawler', moteur_semi: 'vedette', moteur_rapide: 'moteur rapide' }[b.type] + ' ' + nombre(b.longueur) + ' m'
+      + (demande.skipper ? ', avec skipper' : ''));
     racine.querySelector('[data-rappel-texte]').textContent = morceaux.join(' · ');
     racine.querySelector('[data-rappel]').hidden = false;
     racine.classList.add('i-page--programme');
@@ -998,16 +1279,15 @@
     photos = {};
     arreter();
     if (garde && garde.parentNode) garde.parentNode.removeChild(garde);
-    resultat.innerHTML = couverture(p) + frise(p)
+    resultat.innerHTML = manques(p) + reserves(p) + couverture(p)
+      + '<div class="i-papier" data-planche="papier">' + plancheVoyage(p, 900, 380) + '</div>'   // la carte du voyage, sur le papier seulement
+      + frise(p)
       + '<div class="i-corps"><div class="i-colonne">'
       + '<h3 class="i-rubrique">Le voyage en un coup d’œil</h3>' + table(p)
       + '<h3 class="i-rubrique">Avant de partir</h3>' + preparer(p)
       + '<h3 class="i-rubrique">Le programme, jour par jour</h3><ol class="i-jours">' + p.jours.map(journee).join('') + '</ol>'
       + variantes() + reglagesVitesse(p)
-      + '<div class="v-actions i-actions"><button class="n-btn n-btn--secondaire" type="button" data-gpx>' + ico('download') + 'Étapes en GPX</button>'
-      + '<button class="n-btn n-btn--primaire" type="button" data-enregistrer>' + ico('send') + 'Enregistrer / Envoyer</button>'
-      + '<button class="n-btn n-btn--secondaire" type="button" data-imprimer>' + ico('download') + 'Imprimer ou PDF</button>'
-      + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div></div>'
+      + '<div class="v-actions i-actions">' + actions() + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div></div>'
       + '<aside class="i-cote" aria-label="Carte du tracé"><div class="i-carte" id="i-carte"></div>'
       + '<p class="i-carte__mention">Tracé indicatif : ce n’est pas une route de navigation.</p>'
       + '<button type="button" class="n-btn n-btn--secondaire i-lire" data-carte hidden>' + ico('map') + '<span>Carte interactive</span></button>'
@@ -1055,6 +1335,12 @@
   }
 
   /* ---- carte du tracé ---- */
+  // Le bateau vu de dessus, l'étrave en haut : catamaran, monocoque, bateau à moteur. Son repère tourne avec le cap.
+  var COQUES = {
+    cata: '<path d="M7.5 2C9 5 9.5 8.5 9.5 12.5V21h-4v-8.5C5.5 8.5 6 5 7.5 2zM16.5 2c1.5 3 2 6.5 2 10.5V21h-4v-8.5c0-4 .5-7.5 2-10.5z"/><path class="i-bateau__pont" d="M9.5 9.5h5v8h-5z"/>',
+    mono: '<path d="M12 1.5c3 3.5 4.5 8 4.5 12.5 0 3-.5 5.5-1.5 8H9c-1-2.5-1.5-5-1.5-8C7.5 9.5 9 5 12 1.5z"/><circle class="i-bateau__pont" cx="12" cy="11" r="1.6"/>',
+    moteur: '<path d="M12 1.5c3.5 3 5 7 5 11.5v9H7v-9c0-4.5 1.5-8.5 5-11.5z"/><path class="i-bateau__pont" d="M9.5 10h5v7h-5z"/>'
+  };
   function lignes() {
     return { type: 'FeatureCollection', features: programme.jours.filter(function (f) { return f.etape; }).map(function (f) {
       return { type: 'Feature', properties: { j: programme.jours.indexOf(f), nuit: f.type === 'nuit_en_mer' ? 1 : 0 }, geometry: { type: 'LineString', coordinates:
@@ -1068,13 +1354,21 @@
   function poser() {
     var c = getComputedStyle(racine), large = c.getPropertyValue('--large').trim() || '#0b5cad', fond = c.getPropertyValue('--surface').trim() || '#fff';
     var lagon = c.getPropertyValue('--lagon').trim() || large;
-    if (carte.getSource('trace')) { carte.getSource('trace').setData(lignes()); carte.setFilter('trace-jour', ['==', ['get', 'j'], -1]); }
-    else {
+    if (carte.getSource('trace')) {
+      carte.getSource('trace').setData(lignes()); carte.setFilter('trace-jour', ['==', ['get', 'j'], -1]); carte.setFilter('trace-fait', ['<', ['get', 'j'], 0]);
+    } else {   // le voyage entier en clair, les jours déjà faits en plein, l'étape du jour en lagon
       carte.addSource('trace', { type: 'geojson', data: lignes() });
       carte.addLayer({ id: 'trace-fond', type: 'line', source: 'trace', paint: { 'line-color': fond, 'line-width': 6, 'line-opacity': 0.9 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
       carte.addLayer({ id: 'trace', type: 'line', source: 'trace', paint: { 'line-color': large, 'line-width': 3, 'line-opacity': 0.5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+      carte.addLayer({ id: 'trace-fait', type: 'line', source: 'trace', filter: ['<', ['get', 'j'], 0], paint: { 'line-color': large, 'line-width': 3 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
       carte.addLayer({ id: 'trace-jour', type: 'line', source: 'trace', filter: ['==', ['get', 'j'], -1], paint: { 'line-color': lagon, 'line-width': 5 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
     }
+    // Le bateau de la demande, au port de départ : il suit le jour montré, et fait la route quand on déroule le voyage.
+    if (navire) navire.remove();
+    var coque = document.createElement('div'), genreBateau = demande.bateau.type;
+    coque.className = 'i-bateau'; coque.setAttribute('aria-hidden', 'true');
+    coque.innerHTML = '<svg viewBox="0 0 24 24" focusable="false">' + COQUES[genreBateau === 'cata' || genreBateau === 'mono' ? genreBateau : 'moteur'] + '</svg>';
+    navire = new maplibregl.Marker({ element: coque, rotationAlignment: 'map' }).setLngLat([lieu(demande.depart).lo, lieu(demande.depart).la]).addTo(carte);
     reperes.forEach(function (m) { m.remove(); });
     reperes = [];
     var vues = {};
@@ -1127,10 +1421,12 @@
     reperes.forEach(function (m) { var el = m.getElement(); el.classList.toggle('i-repere--actif', (' ' + (el.getAttribute('data-jours') || '') + ' ').indexOf(' ' + x + ' ') >= 0); });
     if (bouton && bouton.scrollIntoView) bouton.scrollIntoView({ block: 'nearest', inline: 'center' });
     if (carte && carte.getLayer('trace-jour')) {
-      carte.setFilter('trace-jour', ['==', ['get', 'j'], x]);
-      var a = lieu(f.de), b = lieu(f.vers);
-      if (f.etape) cadrer([[a.lo, a.la]].concat(f.etape.trace, [[b.lo, b.la]]), !calme());
+      var d = f.nuit ? -1 : passage(x), montre = d >= 0 ? d : x, g = programme.jours[montre], b = lieu(f.vers);   // au large : la traversée entière reste montrée
+      carte.setFilter('trace-jour', ['==', ['get', 'j'], montre]);
+      carte.setFilter('trace-fait', ['<', ['get', 'j'], montre]);
+      if (g.etape) cadrer(route(g), !calme());
       else carte.easeTo({ center: [b.lo, b.la], zoom: Math.max(carte.getZoom(), 9.5), duration: calme() ? 0 : 900 });
+      if (!lecture) placer(x, 1);
     }
     if (defile) { guide = Date.now() + 1200; document.getElementById('i-jour-' + x).scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' }); }
   }
@@ -1148,17 +1444,46 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     resultat.querySelectorAll('.i-jour').forEach(function (li) { veille.observe(li); });
   }
+  /* Ce que le bateau fait le jour x : sa route (ou le point où il reste), les parts de cette route au matin et au soir, les
+     milles du jour. Une traversée de plusieurs jours se partage entre ses journées. */
+  function trajet(x) {
+    var f = programme.jours[x], d = passage(x), m = d >= 0 ? programme.jours[d] : null, l = lieu(f.nuit || f.vers);
+    if (m) { var av = avancement(m, x), de_ = x === d ? 0 : av[0], a_ = f.apresNuitEnMer ? 1 : av[1]; return { c: route(m), de: de_, a: a_, nm: m.etape.nm * (a_ - de_) }; }
+    return f.etape ? { c: route(f), de: 0, a: 1, nm: f.etape.nm } : { c: [[l.lo, l.la]], de: 0, a: 0, nm: 0 };
+  }
+  /* Le bateau à la part t (de 0 à 1) de sa journée x, l'étrave dans le sens de la route. */
+  function placer(x, t) {
+    if (!navire) return;
+    var s = trajet(x), q = pointSur(s.c, s.de + (s.a - s.de) * t);
+    navire.setLngLat([q[0], q[1]]);
+    if (q[2] != null) navire.setRotation(q[2]);
+  }
   function arreter() {
-    if (lecture) { clearInterval(lecture); lecture = null; }
+    if (lecture) { clearTimeout(lecture.attente); if (window.cancelAnimationFrame) cancelAnimationFrame(lecture.image); lecture = null; }
     var b = racine.querySelector('[data-lire]');
     if (b) b.innerHTML = ico('play') + '<span>Dérouler le voyage</span>';
   }
+  /* Le voyage se déroule : chaque jour, la carte cadre l'étape et le bateau la parcourt, d'autant plus longtemps qu'elle est
+     longue ; un jour au mouillage, il reste sur place. Sans animation (réglage du système) : un jour toutes les deux secondes. */
   function derouler() {
     if (lecture) { arreter(); return; }
-    var x = 0, b = racine.querySelector('[data-lire]');
+    var x = 0, b = racine.querySelector('[data-lire]'), ici = lecture = {};
     b.innerHTML = ico('pause') + '<span>Arrêter</span>';
-    voir(0);
-    lecture = setInterval(function () { x += 1; if (x >= programme.jours.length) { arreter(); return; } voir(x); }, 2000);
+    (function jouer() {
+      if (lecture !== ici) return;
+      if (x >= programme.jours.length) { arreter(); return; }
+      voir(x);
+      var ms = calme() || !window.requestAnimationFrame ? 0 : Math.min(5000, Math.max(1500, trajet(x).nm * 55)), debut = null, jour = x;
+      var suite = function (pause) { ici.attente = setTimeout(function () { x += 1; jouer(); }, pause); };
+      if (!ms || !trajet(x).nm) { placer(x, 1); suite(ms ? 1100 : 2000); return; }
+      ici.image = requestAnimationFrame(function pas(t) {
+        if (lecture !== ici) return;
+        if (debut == null) debut = t;
+        var k = Math.min(1, (t - debut) / ms);
+        placer(jour, k);
+        if (k < 1) ici.image = requestAnimationFrame(pas); else suite(500);
+      });
+    })();
   }
 
   /* ---- autres escales, réglages, variantes, export ---- */
@@ -1195,13 +1520,17 @@
     voir(x, true);
     rendreFocus('#i-jour-' + x + ' .i-jour__titre');
   }
-  /* Plus de nuits pour atteindre une destination, ou y rester : la demande et le formulaire suivent, tout se recalcule. */
-  function allonger(nuits) {
-    var avant = demande;
-    if (demande.debut) {
-      var fin = new Date(Date.parse(demande.debut) + nuits * 86400000).toISOString().slice(0, 10);
-      demande = Object.assign({}, demande, { fin: fin, imposes: {} }); form.fin.value = fin;
-    } else { demande = Object.assign({}, demande, { nuits: nuits, imposes: {} }); form.nuits.value = nuits; }
+  /* La demande adaptée d'un geste pour atteindre une destination ou y rester (nuits, niveau, skipper, navigation de nuit) : la
+     demande et le formulaire suivent, tout se recalcule ; si le calcul échoue, la demande d'avant revient (voir calculer). */
+  function adapter(c) {
+    var avant = demande, plus = { imposes: {} };
+    if (c.nuits && demande.debut) form.fin.value = plus.fin = new Date(Date.parse(demande.debut) + c.nuits * 86400000).toISOString().slice(0, 10);
+    else if (c.nuits) form.nuits.value = plus.nuits = c.nuits;
+    if (c.niveau) form.niveau.value = plus.niveau = c.niveau;
+    if (c.skipper) { plus.skipper = true; form.skipper.value = 'oui'; }
+    if (c.nuit) form.nuit.value = plus.nuit = c.nuit;
+    if (c.derogation) form.derogation.checked = plus.derogation = true;
+    demande = Object.assign({}, demande, plus);
     brouillon();
     calculer(avant);
   }
@@ -1226,16 +1555,28 @@
     a.download = 'croisiere-portolea.gpx'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
-  /* Impression, par le bouton comme par le menu du navigateur : tout ce qui est replié s'ouvre et les photos attendues se
-     chargent le temps de l'aperçu ; les replis se referment après. */
-  var replis = [];
+  /* Impression, par le bouton comme par le menu du navigateur : ce qui est replié s'ouvre (les commerces d'un port une seule
+     fois, le calcul des étapes reste replié), les photos des journées se chargent, les journées en mer passent en clair ; tout
+     revient après. Les vignettes des vidéos et les photos suivantes des galeries ne s'impriment pas : on ne les charge pas. */
+  var replis = [], sombres = [];
   window.addEventListener('beforeprint', function () {
-    replis = Array.prototype.filter.call(resultat.querySelectorAll('details'), function (d) { return !d.open; });
+    var dits = {};
+    replis = Array.prototype.filter.call(resultat.querySelectorAll('details'), function (d) {
+      var port = d.getAttribute('data-services'), redite = !!port && dits[port];
+      if (port && (d.open || !redite)) dits[port] = 1;   // un repli déjà ouvert à l'écran compte aussi
+      return !d.open && !redite && !d.classList.contains('i-calcul');
+    });
     replis.forEach(function (d) { d.open = true; });
-    montrerPhotos(resultat);
-    resultat.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    sombres = Array.prototype.slice.call(resultat.querySelectorAll('.i-jour[data-theme]'));
+    sombres.forEach(function (li) { li.removeAttribute('data-theme'); });
+    // Les photos visibles et les pavillons (Safari n'imprime pas une image restée « lazy » hors de l'écran).
+    resultat.querySelectorAll('.i-couv img[loading="lazy"], .i-jour__vue .l-photo:first-child img[loading="lazy"], .i-jour__vue > img[loading="lazy"], img.i-drapeau[loading="lazy"]')
+      .forEach(function (i) { i.loading = 'eager'; });
   });
-  window.addEventListener('afterprint', function () { replis.forEach(function (d) { d.open = false; }); replis = []; });
+  window.addEventListener('afterprint', function () {
+    replis.forEach(function (d) { d.open = false; }); replis = [];
+    sombres.forEach(function (li) { li.setAttribute('data-theme', 'dark'); }); sombres = [];
+  });
   function imprimer() { window.print(); }
 
   /* ---- événements ---- */
@@ -1290,7 +1631,7 @@
     if (c('[data-ajouter-visite]')) demarrer().then(ajouterVisite, horsLigne);
     else if ((b = c('[data-retirer-visite]'))) { visites.splice(+b.getAttribute('data-retirer-visite'), 1); dessinerVisites(); }
     else if ((b = c('[data-souhait]'))) { if (visites.length < 5) visites.push(b.getAttribute('data-souhait')); dessinerVisites(); }
-    else if ((b = c('[data-allonger]'))) allonger(+b.getAttribute('data-allonger'));
+    else if ((b = c('[data-adapter]'))) adapter(JSON.parse(b.getAttribute('data-adapter')));
     else if ((b = c('[data-idee]'))) quandPret(function () { idee(b); });
     else if ((b = c('[data-fournisseur]'))) {
       if (b.hasAttribute('data-bientot')) dire(NOMS[b.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.');
@@ -1333,7 +1674,8 @@
     else if (c('[data-modifier]')) modifier();
     else if (c('[data-gpx]')) gpx();
     else if (c('[data-enregistrer]') && window.portolea.envoyerItineraire) {  // D048 : itineraire-envoi.js
-      window.portolea.envoyerItineraire({ demande: demande, programme: programme, titre: titreVoyage(programme), lieu: lieu, court: court, ile: ile, pays: pays });
+      window.portolea.envoyerItineraire({ demande: demande, programme: programme, titre: titreVoyage(programme), lieu: lieu, court: court, ile: ile, pays: pays,
+        reserves: reservesDe(programme).map(function (q) { return q.titre + ' ' + q.texte; }) });
     }
     else if (c('[data-imprimer]')) imprimer();
   });
