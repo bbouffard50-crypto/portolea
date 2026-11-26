@@ -53,7 +53,7 @@ allait aux Grenadines de la Grenade : hors de portée en sept nuits, le programm
 | Niveau | junior / confirmé / expert | junior : approche ni délicate ni technique (facile ou dangers balisés, de jour ; le roulis, affaire de confort, ne l'écarte pas), étapes ≤ 20 nm et ≤ 4 h ; confirmé : ≤ 60 nm et 10 h 30, soit toutes les traversées de jour entre deux îles (Pitons → Bequia, 54 nm) ; expert : ≤ 75 nm et 11 h 30, nuit possible |
 | Équipage | famille jeunes enfants / famille / adultes / marins | usage dominant (EVALUATION §4) : Famille, Général, Snorkeling, Sauvage |
 | Style | famille / sport / culture / mix | pondère les usages ; culture favorise bourgs, histoire, marchés ; sport favorise activités, rando, kite |
-| Rythme | détente / équilibré / intense | nm par jour visés : 8-15 / 15-25 / 25-40 ; jours sans navigation : 1 sur 3 / 1 sur 5 / 0 |
+| Rythme | détente / équilibré / intense | nm par jour visés : 8-15 / 15-25 / 25-40, plafond pour une famille (D068) ; jours sans navigation : 1 sur 3 / 1 sur 5 / 0 |
 | Nuit | non / oui si utile / je veux une nuit en mer | §5.3 ; « oui » seulement pour expert propriétaire, loueur avec dérogation (case à cocher « mon loueur l'autorise ») ou skipper professionnel ; elle ouvre aussi les traversées de plusieurs jours |
 | Retour | même port (boucle) ou autre port (aller simple) | fixe le dernier jour ; une demande sans retour revient au départ |
 | À bord le premier jour | heure | avant 15 h : on appareille le jour même (étape courte) ; après, sur un bateau loué : nuit au port, départ le lendemain à 10 h |
@@ -257,7 +257,8 @@ tête, comme pour la destination demandée et pour la traversée d'une piste.
    journée « Embarquement » (avitaillement, liste de départ), premier appareillage à 10 h le lendemain, après la mise en main,
    et ce jour-là 5 h 15 de mer au plus, même en route vers une destination.
 2. Dernière nuit à ≤ 2 h du port de retour (4 h quand la restitution est l'après-midi) ; arrivée une heure avant l'heure de
-   restitution (défaut 10 h), le temps du plein et de l'état des lieux.
+   restitution (défaut 10 h), le temps du plein et de l'état des lieux. Une famille passe le dernier soir au mouillage voisin
+   de la base (Sainte-Anne pour Le Marin), pas à la base ni dans sa baie : 4 points de moins sinon (`dernierSoir`, D068).
 3. Une « grande étape » (> 25 nm) par tranche de 7 jours pour détente/équilibré, deux pour intense, pas deux de suite : au-delà
    elle coûte 4 points, sans être interdite ; en route vers une destination souhaitée ou sur le retour, elle ne coûte rien.
 4. Jours sans navigation selon le rythme, à intervalles réguliers, après une grande étape ou sur un lieu noté ≥ 7, pas avant

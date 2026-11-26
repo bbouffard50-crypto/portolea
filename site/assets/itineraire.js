@@ -73,6 +73,8 @@
     deja: 5, evite: 3,         // points perdus à revenir sur une escale, ou à reprendre celle d'un programme déjà proposé
     memeBaie: 1.2,             // milles : en deçà d'une escale déjà faite, une autre escale compte comme un retour (voir dejaVu)
     frontiereRetour: 3,        // points perdus à passer une frontière le matin du retour : la clearance avant de rendre le bateau
+    dernierSoir: 4,            // points perdus quand une famille passe le dernier soir à la base ou dans sa baie (fondateur,
+                               // 26/11) : comme chez les loueurs, le dernier soir au mouillage voisin (Sainte-Anne pour Le Marin)
     crochet: 3,                // points perdus pour une seule nuit dans un pays avant de revenir au pays d'avant : deux clearances
                                // pour une nuit (Montserrat depuis Antigua, Saba depuis Saint-Martin)
     zigzag: 5,                 // points perdus à un troisième séjour dans un même pays (l'aller et le retour en font deux) :
@@ -333,6 +335,8 @@
       var ordre = ['detente', 'equilibre', 'intense'], nomRythme = REGLES.rythme[demande.rythme] ? demande.rythme : 'equilibre';
       if (noel && (niveau === 'junior' || famille) && nomRythme !== 'detente') nomRythme = ordre[ordre.indexOf(nomRythme) - 1];
       var rythme = REGLES.rythme[nomRythme], v = vitesses(bateau, demande.reglages);
+      // Une famille ne dépasse pas les milles de son rythme (détente : 15) : la fourchette devient un plafond (D068, fondateur).
+      if (famille && rythme.nm[1] < cap_.nm) cap_ = { nm: rythme.nm[1], h: cap_.h };
       var nuitPermise = !!demande.nuit && demande.nuit !== 'non' && niveau === 'expert' && (!loue || !!demande.derogation || skipper);
       var heureDepart = minutes(demande.heureDepart, loue ? 1020 : 540), heureRetour = minutes(demande.heureRetour, 600);   // à bord à 17 h en location, 9 h sur son bateau
       // Embarquement en fin de journée sur un bateau loué : nuit à bord au port, mise en main le lendemain matin.
@@ -1077,6 +1081,8 @@
           var tr = territoire(retour.p), passe = tr !== territoire(e.lieu.p);
           var cout = (passe ? REGLES.frontiere + REGLES.frontiereRetour + ((e.sejours[tr] || 0) >= 2 ? REGLES.zigzag : 0) + (e.nuitsIci === 1 && e.terrAvant === tr ? REGLES.crochet : 0) : 0)
             + auPres(fin.etape);
+          // Une famille : le dernier soir au mouillage voisin de la base, pas à la base ni dans sa baie (REGLES.dernierSoir).
+          if (famille && milles([e.lieu.lo, e.lieu.la], [retour.lo, retour.la]) < REGLES.memeBaie) cout += REGLES.dernierSoir;
           finis.push({ jours: e.jours.concat([fin]), score: e.score - cout, etat: e });
         });
         // D'abord les programmes qui atteignent le plus de destinations souhaitées, puis les points : une traversée de plusieurs jours
