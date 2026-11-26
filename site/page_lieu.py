@@ -442,6 +442,36 @@ def bloc_documents(docs):
             '<p class="l-plan__note">Publiés par l’exploitant ou l’autorité, sur leur site. Vérifiez leur date.</p></div>')
 
 
+COURSES = {"livraison": ("Courses livrées", "ship"), "drive": ("Drive", "shopping-cart")}  # libellés du programme d'itinéraire
+
+
+def courses_ports():
+    """{lieu : [service]} : les services qui préparent les courses avant l'arrivée de l'équipage (D062), livrées au bateau ou
+    retirées au drive ; `lieu` est le port où l'on débarque. Un service non vérifié n'est pas montré."""
+    import passages  # tables de l'itinéraire, lues ici seulement
+    res = {}
+    for r in passages.avitaillement():
+        if r["type"] in COURSES and r["fiabilite"] != "non_verifie":
+            res.setdefault(r["lieu"], []).append(r)
+    return res
+
+
+def bloc_courses(liste):
+    """Une ligne par service, écrite comme au programme d'itinéraire (itineraire-page.js, `commande`) et présentée comme les
+    documents officiels ; le lien mène au site du service lui-même, sans affiliation (D041)."""
+    if not liste:
+        return ""
+    icones.ensure_files({COURSES[r["type"]][1] for r in liste})
+    o = []
+    for r in liste:
+        libelle, icone = COURSES[r["type"]]
+        texte = (r["nom"] + (f' ({r["horaires"]})' if r["horaires"] else "") + (f', à commander {r["delai"]}' if r["delai"] else "")
+                 + (f'. {r["note"]}.' if r["note"] else ""))
+        lien = f' <a href="{e(r["site"])}" rel="noopener nofollow" target="_blank">Voir le site</a>' if r["site"] else ""
+        o.append(f"<li>{icones.svg(icone)}<span><strong>{libelle}</strong> {e(typo(texte))}{lien}</span></li>")
+    return f'<div class="l-documents"><h3 class="t-h3">Courses sur commande</h3><ul class="l-liste">{"".join(o)}</ul></div>'
+
+
 def bloc_services_port(liste):
     """Le bandeau de services : une icône, oui / non / à confirmer, et le tarif quand il est connu."""
     o = []
@@ -1437,6 +1467,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     regl = reglementation(lieu)
     regl = regl if regl["features"] else None
     services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []
+    courses = courses_ports().get(lieu["ext_key"], []) if port else []  # D062 : courses livrées à bord et drives
     documents = documents_ports().get(lieu["ext_key"], []) if port else []
     reservation = reservations_ports().get(lieu["ext_key"], "") if port else ""  # D061
     partage = port and sum(x["type"] == "port_marina" and fiche_auto.passages().get(x["ext_key"]) is fiche.get("guide_source")
@@ -1530,6 +1561,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
             "terre": section("terre", "À terre", (bloc_autour(attributs, False) if attributs is not None else bloc_autour_port(a_port, False) if a_port is not None else "")
                              + (f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>' if fiche["a_terre"] else "")
                              + bloc_web(faits_web.get("terre")) + guide["terre"]
+                             + bloc_courses(courses)
                              or (vide("Commerces, restaurants et transports à terre restent à décrire.") if attributs is not None or a_port is not None else "")),
             "voir": section("voir", "Histoire, à voir, à faire",
                             (bloc_activites_mouillage(fiche, attributs) if attributs is not None else bloc_activites(fiche.get("activites")))

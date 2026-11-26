@@ -1470,6 +1470,33 @@ class PlanEtServices(unittest.TestCase):
         self.assertEqual((ponton["properties"]["k"], ponton["geometry"]["type"]), ("ponton", "LineString"))
         self.assertIn("Pontons", page_lieu.bloc_plan(plan, {"lat": 14.1, "lon": -61.1}))
 
+    def test_courses_sur_commande(self):
+        """D062 : la fiche d'un port ferme « À terre » sur les courses livrées à bord et les drives d'avitaillement.csv, avec le délai
+        de commande et le lien vers le site du service ; un service non vérifié n'y est pas ; rien sans service, ni sur un mouillage."""
+        import fiche_auto
+        import passages
+        port = next(x for x in FichesAuto.ESCALES if x["nom"] == "Dinner Key Marina")
+        nom, fiche = fiche_auto.nom_fiche(D, port), fiche_auto.construire(D, port, [], [], [])
+        livre = {"lieu": port["ext_key"], "type": "livraison", "nom": "Avitailleur du quai", "horaires": "", "delai": "3 jours avant",
+                 "fiabilite": "officiel", "note": "Courses rangées à bord ; paiement à la livraison", "site": "https://www.example.com/courses/"}
+        lignes = [livre, {**livre, "type": "drive", "nom": "Magasin du port", "horaires": "lun-sam 8 h-20 h", "delai": "", "fiabilite": "pratique",
+                          "note": "", "site": ""},
+                  {**livre, "nom": "Service non vérifié", "fiabilite": "non_verifie"}, {**livre, "type": "supermarche", "nom": "Supermarché du port"}]
+        with mock.patch.object(passages, "avitaillement", return_value=lignes):
+            terre = section(page_lieu.construire(D, nom, fiche, apercu=False)["contenu"], "t-terre")
+        bloc = terre[terre.index('<div class="l-documents"><h3 class="t-h3">Courses sur commande</h3>'):]
+        self.assertTrue(bloc.endswith("</ul></div></section>"), bloc)  # la dernière chose dite « À terre »
+        self.assertIn("<span><strong>Courses livrées</strong> Avitailleur du quai, à commander 3 jours avant. Courses rangées à bord ; paiement "
+                      'à la livraison. <a href="https://www.example.com/courses/" rel="noopener nofollow" target="_blank">Voir le site</a></span>', bloc)
+        self.assertIn("<span><strong>Drive</strong> Magasin du port (lun-sam 8 h-20 h)</span>", bloc)
+        self.assertEqual(bloc.count("<li>"), 2)  # ni le service non vérifié, ni le supermarché
+        with mock.patch.object(passages, "avitaillement", return_value=[]):
+            self.assertNotIn("Courses sur commande", page_lieu.construire(D, nom, fiche, apercu=False)["contenu"])
+        connus = {r["lieu"] for r in passages.avitaillement() if r["type"] in page_lieu.COURSES and r["fiabilite"] != "non_verifie"}
+        for lieu in FichesAuto.ESCALES:  # sur le site assemblé : les ports qui ont un service, eux seuls
+            self.assertEqual("Courses sur commande</h3>" in FichesAuto.page(None, lieu),
+                             lieu["type"] == "port_marina" and lieu["ext_key"] in connus, lieu["nom"])
+
     def test_fiches_de_port(self):
         """D052 : un port a son Portolea score et ses pictos (installation, places, bateaux, eau, sanitaires, wifi, électricité, carburant,
         VHF, prix) dans « En bref », à la place du bandeau des cinq services ; ses pastilles avant la note ; ses services par catégorie."""
