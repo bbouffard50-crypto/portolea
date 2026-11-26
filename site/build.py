@@ -54,6 +54,7 @@ COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/ca
           (ICI / "assets/polices", "assets/polices", "*.woff2"),
           (ICI / "assets/photos-fondateur", "assets/photos-fondateur", "*.webp"),  # D039 : qui sommes-nous, licence Portolea
           (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
+          (ICI / "assets/marque", "assets/marque", "*"),  # D050 : symbole, favicon, icône iOS
           (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
           (RACINE / "data/frequentation", "frequentation", "*.json")]  # relevés AIS de etl/frequentation_ais.py (NOOTIC_FREQUENTATION)
 
@@ -164,6 +165,19 @@ def polices_integrees(styles):
     return re.sub(r'url\("/assets/polices/([^"]+)"\)', donnees_police, styles)
 
 
+RUBRIQUES = ("carte", "antilles", "itineraires", "preparer-sa-croisiere", "qui-sommes-nous")
+
+
+def rubrique_active(html, chemin, cartes):
+    """Marque aria-current="page" sur les liens de navigation de l'en-tête qui mènent à la rubrique de la page."""
+    actives = set(chemin.split("/")[1:2]) | ({"carte"} if cartes else set())
+    motif = "|".join(re.escape(r) for r in RUBRIQUES if r in actives)
+    if not motif:
+        return html
+    entete, fin, reste = html.partition("</header>")
+    return re.sub(rf'(<a class="n-btn n-btn--discret") (href="/{donnees.LANGUE}/(?:{motif})/)', r'\1 aria-current="page" \2', entete) + fin + reste
+
+
 def assembler():
     gabarit = (ICI / "pages/gabarit.html").read_text(encoding="utf-8")
     corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
@@ -203,6 +217,7 @@ def assembler():
     accueil = pages[0]
     recherche = page_recherche()
     carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
+    cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
     for page in pages + carte + [page_introuvable(), recherche]:
         # D031 : recherche.js partout (l'accueil s'en sert aussi), et un champ de recherche dans l'en-tête hors accueil
         page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
@@ -213,7 +228,7 @@ def assembler():
             "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is accueil or page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
-        fichiers[page["chemin"]] = remplir(gabarit, valeurs).replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"')
+        fichiers[page["chemin"]] = rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"')
         if page.get("contenu_apercu", True) is None:
             continue
         # Aperçus : la page avec ses styles, ses données et ses scripts, sans dépendre d'aucun autre fichier.

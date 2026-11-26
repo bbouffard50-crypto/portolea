@@ -24,9 +24,27 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-entete { background: var(--surface); border-bottom: 1px solid var(--trait); }
 .s-entete__rang { display: flex; align-items: center; gap: var(--espace-2); min-height: 56px; }
 .s-marque { padding-block: 12px; font: 650 22px/24px var(--font-display); letter-spacing: -0.01em; color: var(--encre); text-decoration: none; }
+/* D050 : symbole vectoriel et baseline, sous le nom quand l'en-tête n'a pas de champ de recherche (accueil) */
+.s-marque { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.s-marque__symbole { flex: none; width: 36px; height: 36px; }
+.s-marque__nom { display: flex; flex-direction: column; }
+.s-marque__baseline { display: none; font: 500 12px/16px var(--font-texte); letter-spacing: 0; color: var(--encre-douce); }
+@media (min-width: 640px) {
+  .s-entete__rang:not(:has(.s-entete__recherche)) .s-marque__baseline, .s-page:has(.h-hero):not(.s-entete--recherche) .s-marque__baseline { display: block; }
+}
 .s-entete__actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .s-entete__actions .n-btn--discret { padding: 0 10px; }
 .s-entete__inscription { display: none; }
+/* D043 : sélecteur de langue (details, sans JavaScript), toutes largeurs ; langue courante en gras. */
+.s-langues { position: relative; }
+.s-langues > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: var(--rayon-pilule); color: var(--encre); font-weight: 600; cursor: pointer; list-style: none; }
+.s-langues > summary::-webkit-details-marker { display: none; }
+.s-langues > summary:hover, .s-langues[open] > summary { background: var(--haut-fond); }
+.n-scope .s-langues > summary svg.lucide { width: 20px; height: 20px; }
+.s-langues__liste { position: absolute; z-index: 25; top: calc(100% + 6px); right: 0; min-width: 168px; margin: 0; padding: var(--espace-2); list-style: none; border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); box-shadow: var(--ombre-1); }
+.s-langues__liste a, .s-langues__liste span { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--rayon-s, 8px); color: var(--encre); text-decoration: none; }
+.s-langues__liste a:hover { background: var(--haut-fond); }
+.s-langues__liste [aria-current] { color: var(--large); font-weight: 600; }
 /* D031 : chercher un autre lieu depuis toute page hors accueil */
 .s-entete .s-entete__recherche { flex: 1 1 auto; max-width: 440px; min-height: 40px; margin: 0 var(--espace-2); padding-left: 12px; border: 1px solid var(--trait); border-radius: var(--rayon-pilule); background: var(--surface-creux); color: var(--encre-douce); }
 .s-entete__recherche > svg.lucide { flex: none; width: 18px; height: 18px; }
@@ -36,6 +54,33 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .s-entete__rang { flex-wrap: wrap; }
   .s-entete .s-entete__recherche { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 var(--espace-2); }
 }
+/* D039, D060 : destinations, itinéraire, préparer, qui sommes-nous. Dès 900 px l'en-tête collant garde une seule ligne de
+   64 px (lieu.js colle la colonne de droite dessous) : icônes seules jusqu'à 1 279 px ; sous 900 px, le menu .s-menu. */
+.s-entete__nav { display: flex; gap: 2px; }
+.s-entete__nav .n-btn--discret { padding: 0 10px; white-space: nowrap; }
+.s-entete__nav svg.lucide { display: none; }
+/* Rubrique de la page (build.rubrique_active) : couleur, graisse et trait bas, fond en mode icône seule. */
+.n-scope .s-entete__nav [aria-current="page"], .n-scope .s-menu__liens [aria-current="page"] { color: var(--large); font-weight: 600; background: var(--haut-fond); }
+.n-scope .s-entete__nav [aria-current="page"] { box-shadow: inset 0 -2px 0 var(--large); }
+.n-scope .s-menu__liens [aria-current="page"] svg.lucide { color: var(--large); }
+@media (min-width: 900px) and (max-width: 1279px) {
+  .s-entete__nav svg.lucide { display: block; }
+  .s-entete__nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* D060 : menu du téléphone (details, sans JavaScript) sous 900 px ; la nav en ligne au-delà. Sur l'accueil, le champ de
+   recherche de l'en-tête n'apparaît qu'une fois le héros passé (accueil.js pose .s-entete--recherche). */
+.s-menu { position: relative; }
+.s-menu > summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--encre); cursor: pointer; list-style: none; }
+.s-menu > summary::-webkit-details-marker { display: none; }
+.s-menu > summary:hover, .s-menu[open] > summary { background: var(--haut-fond); }
+.n-scope .s-menu > summary svg.lucide { width: 24px; height: 24px; }
+.s-menu__liens { position: absolute; z-index: 25; top: calc(100% + 6px); right: 0; display: flex; flex-direction: column; min-width: 248px; padding: var(--espace-2); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); box-shadow: var(--ombre-1); }
+.n-scope .s-menu__liens .n-btn--discret { justify-content: flex-start; gap: 10px; min-height: 48px; padding: 0 12px; }
+.n-scope .s-menu__liens svg.lucide { display: block; width: 20px; height: 20px; color: var(--encre-douce); }
+.s-page:has(.h-hero):not(.s-entete--recherche) .s-entete__recherche { display: none; }
+@media (max-width: 899px) { .s-entete__nav { display: none; } }
+@media (min-width: 900px) { .s-menu { display: none; } .s-entete > .s-contenu { max-width: calc(1360px + 64px); } }
 
 /* Message bref */
 .n-scope .s-message {

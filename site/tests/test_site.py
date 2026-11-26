@@ -152,9 +152,25 @@ class Accueil(unittest.TestCase):
     def test_exemple_mene_a_la_fiche(self):
         self.assertIn(f'<a href="{URL_FICHE}">Voir la fiche de Tyrrel Bay</a>', PAGE)
 
-    def test_entete_sans_navigation(self):
+    def test_entete(self):
+        """D039, D060 : quatre liens de navigation (icône seule de 900 à 1 279 px, libellé gardé), un menu <details> pour le téléphone."""
         entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
-        self.assertEqual(re.findall(r'href="([^"]+)"', entete), ["/fr/", "/en/", "/fr/compte/connexion/", "/fr/compte/inscription/"])
+        nav = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', entete, re.S).group(1)
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/qui-sommes-nous/"])
+        self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Créer mon itinéraire", "Préparer ma croisière", "Qui sommes-nous"])
+        self.assertNotIn("aria-current", nav)  # l'accueil n'est dans aucune rubrique
+        for chemin, lien in (("fr/carte/index.html", "/fr/carte/"), ("fr/antilles/index.html", "/fr/carte/"), ("fr/grenade/carriacou/tyrrel-bay/index.html", "/fr/carte/"),
+                             ("fr/itineraires/nouveau/index.html", "/fr/itineraires/nouveau/"),
+                             ("fr/preparer-sa-croisiere/index.html", "/fr/preparer-sa-croisiere/"), ("fr/qui-sommes-nous/index.html", "/fr/qui-sommes-nous/")):
+            nav_page = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', FICHIERS[chemin], re.S).group(1)
+            self.assertEqual(re.findall(r'aria-current="page" href="([^"]+)"', nav_page), [lien], chemin)
+        menu = re.search(r'<details class="s-menu">(.*?)</details>', entete, re.S).group(1)
+        self.assertEqual(re.findall(r'href="([^"]+)"', menu), ["/fr/antilles/", "/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
+                                                               "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
+        liens = [h for h in re.findall(r'href="([^"]+)"', entete.split("<nav")[0]) if h != "/en/"]  # D043 : lien EN dès que l'accueil anglais est publié
+        self.assertEqual(liens, ["/fr/"])
+        self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
+        self.assertIn('<a class="n-btn n-btn--discret" href="/fr/compte/" data-membre hidden>Mon espace</a>', entete)  # traduit avec la page
 
     def test_aucune_ressource_externe(self):
         externes = re.findall(r'(?:src|href)="(https?://[^"]+)"', PAGE)
