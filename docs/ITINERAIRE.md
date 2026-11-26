@@ -50,7 +50,7 @@ allait aux Grenadines de la Grenade : hors de portée en sept nuits, le programm
 | Bateau | MVP : type (voilier, catamaran, moteur déplacement, moteur rapide), longueur, tirant d'eau, tirant d'air facultatif ; liste de modèles plus tard | vitesse de plan (§2), filtres durs profondeur / longueur / ponts |
 | Loué ou à soi | loueur / propriétaire | loueur : nuit interdite, mouillé 1 h avant le coucher, embarquement à 17 h (nuit à bord au port, premier appareillage à 10 h après la mise en main), retour à 10 h |
 | Skipper | sans / avec un skipper professionnel (fondateur, 26/11) | avec : c'est lui qui mène le bateau, étapes d'un équipage expert, navigation de nuit permise même sur un bateau loué (§5.3) |
-| Niveau | junior / confirmé / expert | junior : approche « facile » (le roulis, affaire de confort, ne l'écarte pas), étapes ≤ 20 nm et ≤ 4 h ; confirmé : ≤ 60 nm et 10 h 30, soit toutes les traversées de jour entre deux îles (Pitons → Bequia, 54 nm) ; expert : ≤ 75 nm et 11 h 30, nuit possible |
+| Niveau | junior / confirmé / expert | junior : approche ni délicate ni technique (facile ou dangers balisés, de jour ; le roulis, affaire de confort, ne l'écarte pas), étapes ≤ 20 nm et ≤ 4 h ; confirmé : ≤ 60 nm et 10 h 30, soit toutes les traversées de jour entre deux îles (Pitons → Bequia, 54 nm) ; expert : ≤ 75 nm et 11 h 30, nuit possible |
 | Équipage | famille jeunes enfants / famille / adultes / marins | usage dominant (EVALUATION §4) : Famille, Général, Snorkeling, Sauvage |
 | Style | famille / sport / culture / mix | pondère les usages ; culture favorise bourgs, histoire, marchés ; sport favorise activités, rando, kite |
 | Rythme | détente / équilibré / intense | nm par jour visés : 8-15 / 15-25 / 25-40 ; jours sans navigation : 1 sur 3 / 1 sur 5 / 0 |
@@ -288,7 +288,7 @@ tête, comme pour la destination demandée et pour la traversée d'une piste.
    note ni service, même avec un bureau de douane ; mouillage sans avis de nuit, même noté : La Cherry ; sauf une escale des
    programmes réels, Canouan) notée 2 au plus, sans
    points de séjour : on y passe s'il le faut (à 4,5, Grand'Rivière ou le port de Basse-Terre servaient de nuit sans nécessité) ;
-   junior : `approche` ∈ {nuit, jour} seulement (le roulis, affaire de confort et non d'expérience, n'exclut pas : il pèse
+   junior : `approche` ∈ {nuit, jour, balise} (délicate et technique exclues, D067 ; le roulis, affaire de confort et non d'expérience, n'exclut pas : il pèse
    dans la note, fondateur 26/11) ; famille :
    usage Famille non exclu. La raison d'exclusion est consultable (« tirant d'eau 2,10 m > 1,80 m disponible »).
 8. Pause déjeuner : si l'étape du jour est < 3 h et qu'un lieu noté ≥ 7 en « Pause déjeuner » est à < 30 min de la route,

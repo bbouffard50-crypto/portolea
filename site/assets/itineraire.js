@@ -446,9 +446,10 @@
         }
         if (l.lg != null && bateau.longueur && l.lg < bateau.longueur) return 'longueur limitée à ' + l.lg + ' m';
         var cr = l.cr || {};
-        // Junior : une approche facile seulement. Le roulis est une affaire de confort, pas d'expérience (fondateur, 26/11) :
-        // il pèse dans la note du mouillage, il n'écarte pas un équipage junior.
-        if (niveau === 'junior' && cr.approche != null && cr.approche < 8) return 'approche délicate pour un équipage junior';
+        // Junior (D067) : ni approche délicate ni technique (récifs non balisés, passe étroite, courant) ; « facile » et « dangers
+        // balisés » lui conviennent, de jour. Le roulis est une affaire de confort, pas d'expérience : il pèse dans la note du
+        // mouillage, il n'écarte pas un équipage junior.
+        if (niveau === 'junior' && cr.approche != null && cr.approche <= 3) return 'approche délicate pour un équipage junior';
         if (demande.equipage === 'famille_enfants' && l.ex && l.ex.famille) return 'famille : ' + l.ex.famille;
         if (ponts(l) === null) return 'derrière un pont dont l’ouverture n’est pas sûre';
         return null;

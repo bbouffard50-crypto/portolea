@@ -256,8 +256,7 @@ class Itineraire(unittest.TestCase):
             self.assertEqual(round((f["coucher"] - f["limite"]) / 60000), 90)
         for cle in p["escales"][:-1]:
             e = self.lieux[cle]
-            self.assertGreaterEqual(e.get("cr", {}).get("approche", 10), 8, cle)
-            self.assertGreaterEqual(e.get("cr", {}).get("roulis", 10), 8, cle)
+            self.assertGreater(e.get("cr", {}).get("approche", 10), 3, cle)  # D067 : ni délicate ni technique ; le roulis n'écarte pas
             self.assertNotIn("famille", e.get("ex", {}), cle)
         self.assertGreaterEqual(sum(f["type"] == "repos" for f in p["jours"]), 1)
 
