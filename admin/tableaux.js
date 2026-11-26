@@ -151,7 +151,7 @@ function lignesTableau() { // les fiches du tableau ouvert, filtres compris, dan
       && (!q || norm(`${z.nom} ${cheminZone(z.k)}`).includes(q)))
       .sort((a, b) => parNom(nomPays(a.k), nomPays(b.k)) || parNom(cheminZone(a.k), cheminZone(b.k)));
   }
-  return E.lieux.filter(x => x.type === table && (!pays || zones[x.zone].pays === pays) && (!q || norm(`${x.nom} ${ou(x)}`).includes(q)))
+  return E.lieux.filter(x => x.type === table && (!pays || zones[x.zone].pays === pays) && (!q || norm(`${x.nom} ${ou(x)} ${x.url || ''}`).includes(q)))
     .sort((a, b) => parNom(nomPays(a.zone), nomPays(b.zone)) || parNom(cheminZone(a.zone), cheminZone(b.zone)) || parNom(a.nom, b.nom));
 }
 

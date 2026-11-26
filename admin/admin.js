@@ -23,7 +23,8 @@ function el(tag, attrs = {}, ...enfants) {
   return n;
 }
 
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// sans accents ni ponctuation : « trois rivieres sainte luce », le chemin de la fiche ou son URL trouvent « Trois-Rivières, Sainte-Luce »
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^\w+:\/\/[^/]+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const nombre = v => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
 const dateFr = iso => iso.split('-').reverse().join('/');
 const parNom = (a, b) => a.localeCompare(b, 'fr');
@@ -80,7 +81,7 @@ function charger(etat) {
 
 function filtres() {
   const q = norm($('q').value), pays = $('f-pays').value, type = $('f-type').value, coord = $('f-coord').value, pub = $('f-pub').value;
-  return E.lieux.filter(x => (!q || norm(x.nom).includes(q)) && (!pays || zones[x.zone].pays === pays)
+  return E.lieux.filter(x => (!q || norm(`${x.nom} ${x.url || ''}`).includes(q)) && (!pays || zones[x.zone].pays === pays)
     && (!type || x.type === type) && (!coord || x.coord === coord) && (!pub || x.pub === pub));
 }
 
