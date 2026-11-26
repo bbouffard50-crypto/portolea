@@ -87,7 +87,10 @@ def noeuds_site():
     site = f"{SITE_URL}/"
     return [
         {"@type": "Organization", "@id": f"{site}#organisation", "name": "Nootic", "url": site,
-         "description": "Guide nautique collaboratif des Antilles : mouillages, ports et marinas."},
+         "description": "Guide nautique collaboratif des Antilles : mouillages, ports et marinas.",
+         "logo": {"@type": "ImageObject", "url": f"{site}assets/marque/apple-touch-icon.png", "width": 180, "height": 180},
+         "sameAs": ["https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036"],
+         "founder": {"@type": "Person", "name": "Benoit Bouffard", "sameAs": "https://www.linkedin.com/in/benoit-bouffard-19587b1b/"}},
         {"@type": "WebSite", "@id": f"{site}#site", "name": "Nootic", "url": site, "inLanguage": LANGUE,
          "publisher": {"@id": f"{site}#organisation"}},
     ]

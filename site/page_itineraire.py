@@ -194,7 +194,7 @@ def donnees_page(d, a_construire=None, rangs=None):
 def construire():
     config = page_compte.configuration()
     return [{"nom": "itineraire", "chemin": CHEMIN.strip("/") + "/index.html", "url": f"{SITE_URL}{CHEMIN}",
-             "titre": "Préparer une croisière aux Antilles | Portolea",
+             "titre": "Itinéraire de croisière aux Antilles, jour par jour | Portolea",
              "description": "Composez votre itinéraire de croisière aux Antilles : programme jour par jour selon votre bateau, votre équipage, "
                             "le vent de la saison, les heures de jour, les formalités et l’avitaillement.",
              "json_ld": json_ld(noeuds_site()), "contenu": typo(contenu(config)), "contenu_apercu": None, "symboles": "",

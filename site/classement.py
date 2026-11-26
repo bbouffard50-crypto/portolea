@@ -1,0 +1,80 @@
+"""Classement des mouillages par Portolea score (D045, docs/CLASSEMENT.md) : zone de référence, rang, badge « Top mouillage ».
+Code pur. Classés : les mouillages notés, non interdits, à confiance moyenne ou élevée ; une note estimée reste hors classement."""
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+import donnees  # noqa: E402
+
+MIN_ZONE = 10  # mouillages classés pour qu'une île, un archipel ou un pays serve de zone de référence ; sinon le bassin
+NIVEAUX = ("ile", "archipel", "pays")  # jamais une sous-zone (région)
+TOP = 3  # rangs qui portent le badge
+TOP_LARGE, MIN_LARGE = 10, 30  # top 10 quand la zone de référence compte au moins 30 classés
+BASSIN = ("Antilles", f"/{donnees.LANGUE}/{donnees.BASSIN}/")
+VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
+
+
+def eligible(score):
+    return bool(score) and score["note"] is not None and not score["interdit"] and score["confiance"] in ("elevee", "moyenne")
+
+
+def _ancetres(d, cle):
+    """Clés de zone, de la plus proche au pays."""
+    res = []
+    while cle:
+        res.append(cle)
+        cle = d["par_cle"][cle]["parent"]
+    return res
+
+
+def calculer(d, scores, genre="mouillage"):
+    """`scores` : {clé du lieu: evaluation.evaluer(...)} des mouillages publiés (ou des ports, `genre` = port, D052 : classement à part).
+    -> {"notes": {clé: note}, "rangs": {clé: {rang, n, ex_aequo, top, zone, zone_nom, url}} (le rang affiché : dans l'île, sinon dans
+    le bassin), "par_zone": {clé de zone de référence: [clés classées], None: tous les classés du bassin, du meilleur au moins bon},
+    "bassin": {clé: rang dans le bassin}, "fiches": {clé: {note, libelle, confiance, forts}} (points forts : groupes notés 8 et plus)}."""
+    notes = {k: s["note"] for k, s in scores.items() if s and s["note"] is not None}
+    classes = {k: s for k, s in scores.items() if eligible(s)}
+    par_cle = {x["ext_key"]: x for x in d["lieux"]}
+    compte = Counter(z for k in classes for z in _ancetres(d, par_cle[k]["zone_key"]))
+    membres = defaultdict(list)
+    for k in classes:
+        ref = next((z for z in _ancetres(d, par_cle[k]["zone_key"]) if d["par_cle"][z]["niveau"] in NIVEAUX and compte[z] >= MIN_ZONE), None)
+        membres[ref].append(k)
+    # Une zone qui ne garde pas MIN_ZONE membres (ses mouillages partis vers une sous-zone de référence) rend les siens au bassin.
+    for z in [z for z, cles in membres.items() if z and len(cles) < MIN_ZONE]:
+        membres[None].extend(membres.pop(z))
+    membres[None] = list(classes)  # le bassin classe tous les mouillages : l'accueil y lit le top des Antilles
+    rangs, par_zone, bassin = {}, {}, {}
+    for z, cles in sorted(membres.items(), key=lambda zc: zc[0] is None):
+        valeur = {k: (classes[k]["note"], classes[k]["part_connue"]) for k in cles}
+        ordre = sorted(cles, key=lambda k: (-valeur[k][0], -valeur[k][1], par_cle[k]["nom"]))
+        par_zone[z] = ordre
+        n = len(ordre)
+        seuil = TOP_LARGE if n >= MIN_LARGE else TOP
+        zone = d["par_cle"][z] if z else None
+        for k in ordre:
+            rang = 1 + sum(1 for a in ordre if valeur[a] > valeur[k])
+            if z is None:
+                bassin[k] = rang
+            if k in rangs:
+                continue  # déjà classé dans son île : un seul rang affiché
+            rangs[k] = {"rang": rang, "n": n, "ex_aequo": sum(1 for a in ordre if valeur[a] == valeur[k]) > 1, "top": rang <= seuil,
+                        "zone": z, "zone_nom": donnees.nom_zone(zone) if zone else BASSIN[0], "genre": genre,
+                        # D058 : les meilleurs spots de la zone ; les ports n'ont pas encore de palmarès de zone : le hub des ports
+                        "url": (d["chemins"][z] + "#palmares" if zone else BASSIN[1] + "mouillages/") if genre == "mouillage" else BASSIN[1] + "ports/"}
+    fiches = {k: {"note": s["note"], "libelle": s["libelle"], "confiance": s["confiance"],
+                  "forts": [g["libelle"] for g in s["groupes"] if g["note"] is not None and g["note"] >= 8]} for k, s in classes.items()}
+    return {"notes": notes, "rangs": rangs, "par_zone": par_zone, "bassin": bassin, "fiches": fiches}
+
+
+def classes(lieux, c):
+    """Les clés des mouillages classés parmi `lieux`, du mieux noté au moins bon (l'ordre du bassin, qui les classe tous)."""
+    cles = {x["ext_key"] for x in lieux} & set(c["rangs"])
+    return [k for k in c["par_zone"].get(None, []) if k in cles]
+
+
+def libelle(r):
+    """« N° 2 ex æquo sur 33 mouillages classés · Martinique » (ou « ports classés »)."""
+    return f"N° {r['rang']}{' ex æquo' if r['ex_aequo'] else ''} sur {r['n']} {'ports' if r.get('genre') == 'port' else 'mouillages'} classés · {r['zone_nom']}"

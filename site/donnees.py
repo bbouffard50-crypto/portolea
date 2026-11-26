@@ -64,6 +64,8 @@ EXEMPLES = [
     "caraibes-gps/3.13/Anse du Colombier",
     "caraibes-gps/3.36/Prince Rupert Bay",
 ]
+# Destinations de l'accueil en cartes-photo (D060) : les grandes bases de croisière, dans l'ordre voulu par le fondateur.
+DESTINATIONS_ACCUEIL = ["MQ", "GP", "VC", "GD", "BS", "VG", "AG", "LC"]
 
 REPERE_ILE = "Repère d’île / îlot"
 LIBELLE_SOUS_TYPE = {

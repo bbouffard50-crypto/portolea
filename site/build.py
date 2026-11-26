@@ -32,7 +32,7 @@ import page_accueil  # noqa: E402
 import page_carte  # noqa: E402  (D060 lot B : carte des Antilles)
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
-from composants import SITE_URL, e, icones, json_ld, noeuds_site, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
+from composants import SITE_URL, e, icones, json_ld, noeuds_site, questions_reponses, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 
 DIST = RACINE / "dist"
@@ -53,6 +53,7 @@ COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/ca
           (ICI / "assets/vendor", "assets/vendor", "*.js"),  # bibliothèques de carte (etl/vendor.py), chargées par carte.js
           (ICI / "assets/polices", "assets/polices", "*.woff2"),
           (ICI / "assets/photos-fondateur", "assets/photos-fondateur", "*.webp"),  # D039 : qui sommes-nous, licence Portolea
+          (ICI / "contenu/illustrations", "assets/illustrations", "*.webp"),  # D060 : héros de l'accueil (etl/illustrations.py)
           (ICI / "assets/drapeaux", "assets/drapeaux", "*.png"),  # etl/drapeaux.py
           (ICI / "assets/marque", "assets/marque", "*"),  # D050 : symbole, favicon, icône iOS
           (RACINE / "data/meteo", "meteo", "*.json"),  # prévisions de etl/meteo.py (NOOTIC_METEO : servies ailleurs)
@@ -95,7 +96,8 @@ def resume_pour_ia(d, t, pages_lieux):
         o.append("")
     if pages_lieux:
         o += ["## Fiches", ""] + [f"- [{p['titre'].split(' | ')[0]}]({p['url']}) : {p['description']}" for p in pages_lieux] + [""]
-    o += ["## Informations", "", f"- [Avertissement de navigation]({SITE_URL}/fr/avertissement/)",
+    o += ["## Informations", "", f"- [Préparer sa croisière aux Antilles]({SITE_URL}/fr/preparer-sa-croisiere/)",
+          f"- [Questions fréquentes]({SITE_URL}/fr/questions-frequentes/)", f"- [Avertissement de navigation]({SITE_URL}/fr/avertissement/)",
           f"- [Crédits et sources]({SITE_URL}/fr/credits/)", ""]
     return "\n".join(o)
 
@@ -139,6 +141,33 @@ def page_recherche():
             "titre": "Recherche | Nootic", "description": "Chercher un mouillage, un port ou une île des Antilles sur Nootic.",
             "json_ld": json_ld(noeuds_site()), "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"],
             "index": False}
+
+
+def page_fixe(nom, titre, description, valeurs=None, graphe=None):
+    """Page sans données, écrite dans site/pages/<nom>.html (D039 : qui sommes-nous, contact ; D060 : guide, questions fréquentes,
+    avertissement, crédits). Sans aperçu. `graphe(contenu, url)` : les nœuds JSON-LD propres à la page, après ceux du site."""
+    contenu = remplir((ICI / "pages" / f"{nom}.html").read_text(encoding="utf-8"), valeurs or {})
+    url = f"{SITE_URL}/{donnees.LANGUE}/{nom}/"
+    return {"nom": nom, "chemin": f"{donnees.LANGUE}/{nom}/index.html", "url": url,
+            "titre": f"{titre} | Portolea", "description": description,
+            "json_ld": json_ld(noeuds_site() + (graphe(contenu, url) if graphe else [])), "contenu": contenu,
+            "contenu_apercu": None, "symboles": "", "scripts": ["site.js"], "index": False}
+
+
+def ariane(titre, url):
+    """Fil d'Ariane d'une page fixe en données structurées : Portolea › la page."""
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portolea", "item": f"{SITE_URL}/{donnees.LANGUE}/"},
+        {"@type": "ListItem", "position": 2, "name": titre, "item": url}]}
+
+
+def questions(titre):
+    """Nœuds JSON-LD d'une page à questions visibles (data-faq-q / data-faq-r, D060) : FAQPage et fil d'Ariane."""
+    def graphe(contenu, url):
+        return [{"@type": "FAQPage", "@id": url, "url": url, "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in questions_reponses(contenu)]},
+            ariane(titre, url)]
+    return graphe
 
 
 def hebergeur():
@@ -214,18 +243,33 @@ def assembler():
     def vers_apercus(texte):
         return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{apercus.get(m.group(1), m.group(1))}"', texte)
 
-    accueil = pages[0]
     recherche = page_recherche()
     carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
-    for page in pages + carte + [page_introuvable(), recherche]:
-        # D031 : recherche.js partout (l'accueil s'en sert aussi), et un champ de recherche dans l'en-tête hors accueil
+    fixes = [  # D060 : le guide et les questions quittent l'accueil ; avertissement et crédits, exigés par CLAUDE.md §6 et §8
+        page_fixe("preparer-sa-croisiere", "Préparer sa croisière aux Antilles",
+                  "Saison des alizés et des cyclones, clearance pays par pays, bouées et redevances, monnaies : ce qu’un équipage "
+                  "vérifie avant une croisière aux Antilles.", graphe=questions("Préparer sa croisière aux Antilles")),
+        page_fixe("questions-frequentes", "Questions fréquentes",
+                  "Portolea est-il gratuit, d’où viennent les informations, peut-on naviguer avec ses coordonnées : les réponses "
+                  "aux questions des équipages.", graphe=questions("Questions fréquentes")),
+        page_fixe("avertissement", "Avertissement de navigation",
+                  "Portolea donne des informations indicatives : profondeurs, abris et coordonnées sans garantie, à vérifier sur "
+                  "les cartes marines et les bulletins officiels.", graphe=lambda c, u: [ariane("Avertissement de navigation", u)]),
+        page_fixe("credits", "Crédits, sources et licences",
+                  "D’où viennent les cartes, les données et les photos de Portolea : OpenStreetMap, données ouvertes, photos sous "
+                  "licence libre et carnets de bord du fondateur.",
+                  {"date_donnees": donnees.DATE_DONNEES, "illustrations": page_accueil.mention_illustrations()},
+                  graphe=lambda c, u: [ariane("Crédits, sources et licences", u)])]
+    for page in pages + carte + fixes + [page_introuvable(), recherche]:
+        # D031 : recherche.js partout, et un champ de recherche dans l'en-tête (D060 : sur l'accueil aussi, montré par accueil.js
+        # quand le héros est passé ; la page de résultats a le sien)
         page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
-            "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is accueil or page is recherche else RECHERCHE_ENTETE,
+            "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"')
@@ -248,7 +292,7 @@ def assembler():
 
     fichiers.update(hebergeur())
     fichiers["robots.txt"] = robots()
-    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + carte])
+    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + carte + fixes])
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     return fichiers
 

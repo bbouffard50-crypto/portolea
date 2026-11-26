@@ -1,25 +1,39 @@
-"""Page d'accueil : carte des îles en plein écran (surbrillance et mini-fiche des zones au survol, accueil.js), barre de recherche et
-itinéraire à la Google Maps sous le H1, chiffres, annuaire des destinations, îles, préparer une croisière."""
+"""Page d'accueil (D060) : héros photo et recherche, destinations en cartes-photo, les cinq mouillages les mieux notés,
+avant de partir, ce que dit une fiche, qui écrit Portolea, avertissement. Plus de carte interactive ici : elle aura sa page."""
 import json
 import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
+import carte_affiche  # noqa: E402
+import classement  # noqa: E402
 import donnees  # noqa: E402
-from page_lieu import FONDS, POLICES_APERCU, b64  # noqa: E402
-from composants import (SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site,  # noqa: E402
-                        questions_reponses, remplir, rose)
+import fiche_auto  # noqa: E402
+import page_lieu  # noqa: E402
+from page_lieu import b64  # noqa: E402
+from composants import SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site, remplir, rose  # noqa: E402
 
-TITRE = "Guide nautique des Antilles : mouillages et ports | Nootic"
+TITRE = "Guide nautique des Antilles : mouillages et ports | Portolea"
 DESCRIPTION = ("Où mouiller aux Antilles ? {n} mouillages, ports et repères de Miami au Venezuela : "
-               "fond, abri et règles de chaque lieu. Gratuit, consultable hors ligne.")
-PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}
-SYMBOLES = ["anchor", "sailboat", "hammer", "map-pin", "bookmark", "x", "coins"]  # icônes que le script de la page dessine lui-même
-FOND = "antilles"  # fond de carte de l'accueil, de Miami au Venezuela (etl/fond_carte.py antilles)
+               "fond, abri, règles et services de chaque escale. Gratuit.")
+CHOIX = ICI / "contenu/accueil-photos.json"  # photos choisies à l'œil ; à défaut, la règle automatique
+COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos jugées à l'œil comme montrant vraiment l'escale
+PORTRAIT = ICI / "assets/photos-fondateur/fondateur-2.webp"  # celui de qui-sommes-nous, licence Portolea
+ILLUSTRATIONS = ICI / "contenu/illustrations"  # etl/illustrations.py : images générées par IA ou photos du fondateur, index.json
+TOPS = 5  # mouillages les mieux notés du bassin montrés en cartes
+PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}  # pictos des escales, partagés avec les pages de zone
+TAILLES = {"grande": "(min-width: 900px) 440px, 100vw", "petite": "(min-width: 900px) 216px, 50vw",
+           "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw"}
+
+
+def lire(chemin):
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
 
 
 def bloc_regions(d):
+    """L'annuaire du bassin (/fr/antilles/, page_zone) : chaque région de donnees.REGIONS, sa présentation et ses destinations
+    en pilules comptées. L'accueil ne l'affiche plus (D060) : il garde l'index « Par région » sans texte ni compteur."""
     o = []
     for region, texte, destinations in donnees.destinations(d):
         liens = "".join(
@@ -30,73 +44,245 @@ def bloc_regions(d):
     return "".join(o)
 
 
-def bloc_iles(iles):
+def contexte(d):
+    """Ce qu'il faut pour choisir et dessiner les photos : {id : (photo, clé du lieu)} des photos préparées dont le lieu existe,
+    photos validées par escale, couvertures, dimensions, choix du fondateur, lieux par clé."""
+    valides = fiche_auto.photos_validees()
+    par_id = {}
+    for cle, liste in valides.items():
+        for p in liste:
+            par_id.setdefault(p["id"], (p, cle))
+    for f in sorted((ICI / "contenu/lieux").glob("*.json")):
+        fiche = json.loads(f.read_text(encoding="utf-8"))
+        for p in fiche.get("photos", []):
+            par_id.setdefault(p["id"], (p, fiche["lieu"]))
+    dims = page_lieu.index_photos()
+    lieux = {x["ext_key"]: x for x in d["lieux"]}
+    return {"par_id": {i: v for i, v in par_id.items() if i in dims and v[1] in lieux}, "valides": valides,
+            "couv": lire(COUVERTURES).get("escales", {}), "dims": dims, "choix": lire(CHOIX), "lieux": lieux}
+
+
+def illustrations():
+    """{id : entrée de l'index} des illustrations dont tous les fichiers WebP existent (etl/illustrations.py)."""
+    index = lire(ILLUSTRATIONS / "index.json")
+    return {i: v for i, v in index.items() if v.get("largeurs") and all((ILLUSTRATIONS / f"{i}-{w}.webp").exists() for w in v["largeurs"])}
+
+
+def mention_illustrations():
+    """La phrase de la page Crédits sur les illustrations de l'accueil, selon leur origine ; rien s'il n'y en a pas."""
+    origines = {v.get("origine") for v in illustrations().values()}
+    if not origines:
+        return ""
+    if origines == {"fondateur"}:
+        return "<p>Les images du haut de l’accueil sont des photos du fondateur (licence Portolea).</p>"
+    return ("<p>Les images du haut de l’accueil sont des illustrations générées par une IA à partir de descriptions écrites par le "
+            "fondateur" + (", ou ses propres photos" if "fondateur" in origines else "") + " (licence Portolea) ; elles ne sont pas des "
+            "photographies des lieux.</p>")
+
+
+def image_illustration(ident, v, apercu, tailles, prioritaire=False):
+    """L'image d'une illustration (srcset sur ses largeurs ; dans l'aperçu, la plus petite intégrée) et son crédit."""
+    largeurs = sorted(v["largeurs"])
+    base = f"/assets/illustrations/{ident}"
+    if apercu:
+        octets = b64(ILLUSTRATIONS / f"{ident}-{largeurs[0]}.webp")
+        src = f'src="data:image/webp;base64,{octets}"'
+    else:
+        affichee = max(w for w in largeurs if w <= 960) if any(w <= 960 for w in largeurs) else largeurs[0]
+        srcset = ", ".join(f"{base}-{w}.webp {w}w" for w in largeurs)
+        src = f'src="{base}-{affichee}.webp" srcset="{srcset}" sizes="{tailles}"'
+    charge = 'fetchpriority="high"' if prioritaire else 'loading="lazy"'
+    credit = "Photo Benoit" if v.get("origine") == "fondateur" else "Illustration Portolea"
+    return (f'<img {src} width="{v["largeur"]}" height="{v["hauteur"]}" alt="{e(v["alt"])}" {charge} decoding="async">',
+            f'<p class="l-photo__credit">{credit}</p>')
+
+
+def lieux_de(d, cle_zone):
+    return [x for x in d["lieux"] if any(z["ext_key"] == cle_zone for z in page_lieu.ancetres(d, x["zone_key"]))]
+
+
+def photo_du_lieu(P, lieu, sauf=()):
+    """La première photo de couverture du lieu, à défaut sa première photo validée, hors `sauf` ; None sans photo."""
+    cle = lieu["ext_key"]
+    ids = list(P["couv"].get(cle, [])) or [p["id"] for p in P["valides"].get(cle, [])]
+    return next((i for i in ids if i in P["par_id"] and i not in sauf), None)
+
+
+def meilleure_photo(d, c, P, lieux, sauf=()):
+    """La photo du mouillage le mieux classé parmi `lieux` qui en a une ; sinon, du nord au sud, la première escale qui en a une."""
+    rang = {k: i for i, k in enumerate(classement.classes(lieux, c))}
+    for lieu in sorted(lieux, key=lambda x: (rang.get(x["ext_key"], len(rang)), -(x.get("lat") or -90))):
+        i = photo_du_lieu(P, lieu, sauf)
+        if i:
+            return i
+    return None
+
+
+def choisie(P, ident, sauf=()):
+    return ident if ident in P["par_id"] and ident not in sauf else None
+
+
+def image(P, ident, apercu, tailles, prioritaire=False):
+    """L'image (page_lieu.image : srcset 480/960, dimensions, lazy ou prioritaire) et son crédit, à poser où la page veut."""
+    photo = P["par_id"][ident][0]
+    return (page_lieu.image(photo, P["dims"][ident], apercu, tailles, prioritaire, taille_apercu=480),
+            f'<p class="l-photo__credit">{page_lieu.credit(photo)}</p>')
+
+
+def figure(d, P, ident, apercu, tailles, prioritaire=False, classe="h-photo", lien=True):
+    """Une photo créditée dans un <figure>, liée à la fiche de son escale."""
+    img, credit = image(P, ident, apercu, tailles, prioritaire)
+    url = d["chemins_lieux"].get(P["par_id"][ident][1], "") if lien else ""
+    if url:
+        img = f'<a href="{url}">{img}</a>'
+    return f'<figure class="{classe}">{img}{credit}</figure>'
+
+
+def bloc_heros(d, c, P, apercu, sauf):
+    """Trois images, la première en grand : les illustrations d'etl/illustrations.py s'il y en a (dans l'ordre de accueil-photos.json
+    « heros », sinon celui de l'index) ; à défaut, des photos de couverture de trois pays (celles de accueil-photos.json, complétées
+    par les mouillages les mieux classés qui ont une couverture au format paysage).
+    Renvoie (html, chemin de base de la première image sans largeur, ses largeurs)."""
+    ill = illustrations()
+    if ill:
+        ordre = ([i for i in P["choix"].get("heros", []) if i in ill] or sorted(ill))[:3]
+        o = []
+        for n, i in enumerate(ordre):
+            img, credit = image_illustration(i, ill[i], apercu, TAILLES["grande" if n == 0 else "petite"], prioritaire=(n == 0))
+            url = d["chemins_lieux"].get(ill[i].get("lieu", ""), "")
+            if url:
+                img = f'<a href="{url}">{img}</a>'
+            o.append(f'<figure class="h-photo h-mosaique__photo{" h-mosaique__photo--grande" if n == 0 else ""}">{img}{credit}</figure>')
+        return "".join(o), f"/assets/illustrations/{ordre[0]}", sorted(ill[ordre[0]]["largeurs"])
+
+    def pays(i):
+        return P["lieux"][P["par_id"][i][1]]["zone_key"].split("/")[0]
+    ids = []
+    for i in P["choix"].get("heros", []):
+        if choisie(P, i, ids) and pays(i) not in {pays(x) for x in ids}:
+            ids.append(i)
+    for k in c["par_zone"].get(None, []):
+        if len(ids) >= 3:
+            break
+        lieu = P["lieux"].get(k)
+        if not lieu or lieu["zone_key"].split("/")[0] in {pays(x) for x in ids}:
+            continue
+        i = photo_du_lieu(P, lieu, ids)
+        if i and P["dims"][i]["largeur"] > P["dims"][i]["hauteur"]:
+            ids.append(i)
+    ids = ids[:3]
+    sauf.update(ids)
+    o = [figure(d, P, i, apercu, TAILLES["grande" if n == 0 else "petite"], prioritaire=(n == 0),
+                classe="h-photo h-mosaique__photo" + (" h-mosaique__photo--grande" if n == 0 else "")) for n, i in enumerate(ids)]
+    return "".join(o), (f"/assets/photos/{ids[0]}" if ids else None), [480, 960]
+
+
+def bloc_destinations(d, c, P, apercu, sauf):
+    """Une carte-photo par destination de donnees.DESTINATIONS_ACCUEIL : nom, mouillages et ports, photo choisie ou celle du
+    mouillage le mieux classé de la zone. Le nom et les nombres sont des blocs à part (traduction stable)."""
     o = []
-    for ile in iles:
-        types = ""
-        for t in ile["types"]:
-            texte = (f'<a href="{t["hub"]["url"]}" aria-label="{e(ile["nom"])} : {t["texte"]}">{t["texte"]}</a>'
-                     if t["hub"] else f'<span>{t["texte"]}</span>')
-            types += f'<li>{icones.svg(PICTO[t["type"]])}{texte}</li>'
-        o.append(f'<li class="h-ile"><h3 class="h-ile__nom"><a href="{ile["url"]}">{e(ile["nom"])}</a></h3>'
-                 f'<p class="h-ile__zone">{e(ile["situation"])}</p><ul class="h-ile__types">{types}</ul></li>')
+    for k in donnees.DESTINATIONS_ACCUEIL:
+        z = d["par_cle"][k]
+        i = choisie(P, P["choix"].get("destinations", {}).get(k), sauf) or meilleure_photo(d, c, P, lieux_de(d, k), sauf)
+        if i:
+            sauf.add(i)
+            img, credit = image(P, i, apercu, TAILLES["carte"])
+        else:
+            img, credit = '<span class="h-carte__vide" aria-hidden="true"></span>', ""
+        faits = "".join(f"<span>{donnees.nombre(d['par_type'][(k, t)], t)}</span>" for t in donnees.TYPES if d["par_type"][(k, t)])
+        o.append(f'<li class="h-carte"><a class="h-carte__lien" href="{d["chemins"][k]}"><div class="h-carte__visuel">{img}</div>'
+                 f'<div class="h-carte__corps"><div class="h-carte__nom">{e(donnees.nom_zone(z))}</div>'
+                 f'<div class="h-carte__faits">{faits}</div></div></a>{credit}</li>')
     return "".join(o)
 
 
-def bloc_hubs(hubs):
-    return "".join(f'<li><a href="{h["url"]}">{e(h["libelle"])} : {h["texte"]}</a></li>' for h in hubs)
+def bloc_index(d):
+    """L'index « Par région » : les six régions de donnees.REGIONS et leurs pays, un lien par page (maillage), sans compteur."""
+    o = []
+    for region, _, destinations in donnees.destinations(d):
+        liens = "".join(f'<li><a href="{x["url"]}">{e(x["nom"])}</a></li>' for x in destinations)
+        o.append(f'<div class="h-index__region"><h3 class="t-etiquette h-index__titre">{e(region)}</h3>'
+                 f'<ul class="h-index__liens">{liens}</ul></div>')
+    return "".join(o)
 
 
-def bloc_exemples(exemples):
-    return ", ".join(f'<a href="{x["url"]}">{e(x["nom"])}</a>' for x in exemples)
+def bloc_tops(d, c, P, apercu, sauf):
+    """Les TOPS mieux classés du bassin (D045) en cartes : photo de couverture ou planche de carte, rang, note, nom, zone,
+    badge. Renvoie (html, éléments de l'ItemList)."""
+    o, liste = [], []
+    for k in c["par_zone"].get(None, [])[:TOPS]:
+        lieu, r, f = P["lieux"][k], c["rangs"][k], c["fiches"][k]
+        zone = d["par_cle"][lieu["zone_key"]]
+        ou = donnees.nom_zone(zone) if zone["niveau"] == "pays" else f'{zone["nom"]}, {donnees.nom_zone(d["par_cle"][zone["pays"]])}'
+        i = photo_du_lieu(P, lieu, sauf)
+        if i:
+            sauf.add(i)
+            img, credit = image(P, i, apercu, TAILLES["carte"])
+        else:
+            planche = carte_affiche.planche(lieu["lat"], lieu["lon"]) if lieu.get("lat") is not None else ""
+            img, credit = planche or '<span class="h-carte__vide" aria-hidden="true"></span>', ""
+        badge = f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else ""
+        nom = donnees.nom_court(lieu["nom"])
+        o.append(f'<li class="h-carte h-score"><a class="h-carte__lien" href="{d["chemins_lieux"][k]}">'
+                 f'<div class="h-carte__visuel">{img}<span class="h-score__rang">{c["bassin"][k]}</span></div>'
+                 f'<div class="h-score__corps"><div class="h-score__note">{page_lieu._dec(f["note"])}<small>/10</small></div>'
+                 f'<div class="h-carte__nom">{e(nom)}</div><div class="h-score__ou">{e(ou)}</div>{badge}</div></a>{credit}</li>')
+        liste.append({"@type": "ListItem", "position": c["bassin"][k], "name": nom, "url": f"{SITE_URL}{d['chemins_lieux'][k]}"})
+    return "".join(o), liste
 
 
-def symboles():
-    return ('<svg class="s-symboles" aria-hidden="true" focusable="false">'
-            + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES) + "</svg>")
+def bloc_fiche(d, P, apercu):
+    """La photo du bloc « Ce que vous dit chaque fiche » (clé « fiche » du choix), créditée, sans lien : le bouton y mène."""
+    i = choisie(P, P["choix"].get("fiche"))
+    return figure(d, P, i, apercu, TAILLES["fiche"], classe="h-photo h-sombre__photo", lien=False) if i else ""
 
 
-def plan(apercu):
-    """Attributs et données de la carte plein écran : fichiers du site, ou tout dans la page pour l'aperçu."""
-    if not apercu:
-        return f'data-fond="/assets/carte/{FOND}.pmtiles" data-polices="/assets/carte/polices/"', ""
-    polices = {f"{p}/0-255": b64(FONDS / "polices" / p / "0-255.pbf") for p in POLICES_APERCU}
-    return ('data-fond="#fond-accueil" data-polices="#polices-accueil"',
-            f'<script type="text/plain" id="fond-accueil">{b64(FONDS / f"{FOND}.pmtiles")}</script>'
-            f'<script type="application/json" id="polices-accueil">{json.dumps(polices)}</script>')
+def portrait(apercu):
+    src = f"data:image/webp;base64,{b64(PORTRAIT)}" if apercu else "/assets/photos-fondateur/fondateur-2.webp"
+    return (f'<img src="{src}" width="414" height="414" alt="Benoit en haut du mât d’un catamaran, le pont vu de dessus" '
+            'loading="lazy" decoding="async">')
 
 
-def construire(d, url_exemple):
-    """La page d'accueil. `url_exemple` : la fiche que montre l'encart « Exemple de fiche »."""
+def construire(d, url_exemple, c=None):
+    """La page d'accueil. `url_exemple` : la fiche que montre « Ce que vous dit chaque fiche » ; `c` : classement.calculer (D045)."""
+    c = c or classement.VIDE
     modele = (ICI / "pages/accueil.html").read_text(encoding="utf-8")
-    icones.ensure_files(icones_du_modele(modele) | set(SYMBOLES) | set(PICTO.values()))
+    icones.ensure_files(icones_du_modele(modele) | {"star", "anchor"})
+    P = contexte(d)
     t = donnees.totaux(d)
-    iles = donnees.iles_phares(d)
-    valeurs = {
-        "n_lieux": t["lieux"], "n_pays": t["pays"], "n_iles": t["iles"], "date_donnees": donnees.DATE_DONNEES,
-        "n_mouillages": t["mouillages"], "n_ports": t["ports"],
-        "exemples": bloc_exemples(donnees.exemples(d)),
-        "regions": bloc_regions(d), "iles": bloc_iles(iles), "hubs": bloc_hubs(donnees.autres_hubs(d, {i["cle"] for i in iles})),
-        "rose": rose({"NE", "E", "SE"}, "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."),
-        "url_exemple": url_exemple,
-    }
-    sources, donnees_plan = plan(False)
-    contenu = remplir(modele, {**valeurs, "plan_sources": sources, "plan_donnees": donnees_plan})
-    sources, donnees_plan = plan(True)
-    contenu_apercu = remplir(modele, {**valeurs, "plan_sources": sources, "plan_donnees": donnees_plan})
     relatif = f"/{donnees.LANGUE}/"
     url = f"{SITE_URL}{relatif}"
     description = DESCRIPTION.format(n=t["lieux"])
-    graphe = noeuds_site() + [
-        {"@type": "FAQPage", "@id": url, "url": url, "name": TITRE, "description": description, "inLanguage": donnees.LANGUE,
-         "isPartOf": {"@id": f"{SITE_URL}/#site"}, "dateModified": donnees.DATE_DONNEES_ISO,
-         "about": {"@type": "Place", "name": "Antilles", "description": "De Miami au Venezuela"},
-         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}
-                        for q, r in questions_reponses(contenu)]},
-    ]
+
+    def page(apercu):
+        sauf = set()
+        mosaique, premiere, largeurs = bloc_heros(d, c, P, apercu, sauf)
+        destinations = bloc_destinations(d, c, P, apercu, sauf)
+        tops, liste = bloc_tops(d, c, P, apercu, sauf)
+        valeurs = {"n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
+                   "mosaique": mosaique, "destinations": destinations, "index_regions": bloc_index(d), "tops": tops,
+                   "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
+                   "rose": rose({"NE", "E", "SE"}, "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés.")}
+        return remplir(modele, valeurs), premiere, largeurs, liste
+
+    contenu, premiere, largeurs, liste = page(False)
+    contenu_apercu, _, _, _ = page(True)
+    page_web = {"@type": "WebPage", "@id": url, "url": url, "name": TITRE, "description": description, "inLanguage": donnees.LANGUE,
+                "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": "Antilles", "description": "De Miami au Venezuela"}}
+    graphe = noeuds_site() + [page_web]
+    if liste:
+        graphe.append({"@type": "ItemList", "@id": f"{url}#mieux-notes", "name": "Les mouillages les mieux notés des Antilles",
+                       "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(liste), "itemListElement": liste})
+    meta_image = ""
+    if premiere:
+        partage = max(w for w in largeurs if w <= 1440)  # l'image de partage et le préchargement du héros (LCP)
+        page_web["primaryImageOfPage"] = f"{SITE_URL}{premiere}-{partage}.webp"
+        srcset = ", ".join(f"{premiere}-{w}.webp {w}w" for w in largeurs)
+        meta_image = (f'<meta property="og:image" content="{SITE_URL}{premiere}-{partage}.webp">\n<meta name="twitter:card" content="summary_large_image">\n'
+                      f'<link rel="preload" as="image" href="{premiere}-{partage}.webp" imagesrcset="{srcset}" imagesizes="{TAILLES["grande"]}">')
     return {
         "nom": "accueil", "chemin": f"{donnees.LANGUE}/index.html", "url": url, "relatif": relatif,
-        "titre": TITRE, "titre_apercu": "Accueil Nootic", "description": description, "json_ld": json_ld(graphe),
-        "contenu": contenu, "contenu_apercu": contenu_apercu, "symboles": symboles(), "scripts": ["site.js", "carte.js", "accueil.js"],
-        "index": True,
+        "titre": TITRE, "titre_apercu": "Accueil Portolea", "description": description, "json_ld": json_ld(graphe),
+        "meta_image": meta_image, "contenu": contenu, "contenu_apercu": contenu_apercu, "symboles": "",
+        "scripts": ["site.js", "accueil.js"], "index": True,
     }

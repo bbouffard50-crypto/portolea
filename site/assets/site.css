@@ -105,34 +105,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-pied__liens span { font-weight: 600; }
 .s-pied__bas { display: grid; gap: var(--espace-1); margin-top: var(--espace-5); padding-top: var(--espace-4); border-top: 1px solid var(--trait); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 
-/* ---------- Accueil : ouverture ---------- */
-/* Carte des escales en plein écran ; la barre de recherche flotte dessus (sous la carte sur téléphone) */
-.h-hero { position: relative; padding-bottom: var(--espace-4); }
-.h-plan { position: relative; height: 56svh; min-height: 320px; background: var(--haut-fond); }
-.h-plan__vue { position: absolute; inset: 0; }
-.h-hero__grille { position: relative; z-index: 3; pointer-events: none; }
-.h-barre { display: flex; flex-direction: column; gap: var(--espace-2); min-width: 0; margin-top: calc(-1 * var(--espace-5)); padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); pointer-events: auto; }
-.h-titre { padding-inline: 4px; font: 650 17px/22px var(--font-display); letter-spacing: -0.01em; }
-.h-titre__accroche { font-weight: 500; color: var(--encre-douce); }
 
-/* Barre à la Google Maps : un champ, une loupe, un bouton itinéraire */
-.h-outil { display: flex; align-items: center; gap: 2px; min-height: 48px; padding: 2px 4px 2px 0; border: 1.5px solid var(--trait-fort); border-radius: var(--rayon-pilule); background: var(--surface); }
-.h-outil:focus-within { border-color: var(--large); }
 .h-recherche { display: flex; flex: 1; align-items: center; min-width: 0; }
 .h-recherche .h-combo { flex: 1; }
 .n-scope .h-recherche__saisie { width: 100%; min-height: 40px; padding: 0 8px 0 16px; border: 0; border-radius: var(--rayon-pilule); background: transparent; color: var(--encre); font: 400 16px/24px var(--font-texte); outline: none; }
 .h-recherche__saisie::placeholder { color: var(--encre-douce); opacity: 1; }
-.h-outil__btn { display: grid; flex: none; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--encre-douce); cursor: pointer; }
-.h-outil__btn:hover { background: var(--haut-fond); color: var(--encre); }
-.h-outil__btn:focus-visible { outline: 2px solid var(--large); outline-offset: 1px; }
-.n-scope .h-outil__btn svg.lucide { width: 22px; height: 22px; }
-.h-outil__btn--route { display: none; color: var(--large); }
-.js .h-outil__btn--route { display: grid; }
-.h-outil__btn--route[aria-expanded="true"] { background: var(--large); color: var(--sur-large); }
-.h-outil__sep { flex: none; width: 1px; height: 24px; background: var(--trait); }
-.h-panneau { display: flex; flex-direction: column; gap: var(--espace-2); padding-top: var(--espace-2); border-top: 1px solid var(--trait); }
-.h-panneau[hidden] { display: none; }
-.h-route { display: grid; gap: var(--espace-3); }
 .h-combo { position: relative; min-width: 0; }
 .n-scope .h-liste {
   position: absolute; z-index: 15; inset: calc(100% + 6px) 0 auto; max-height: 344px; overflow-y: auto;
@@ -149,6 +126,160 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .h-option--vide:hover { background: transparent; }
 .h-liste__titre { display: flex; justify-content: space-between; align-items: center; padding: 2px 8px; font-size: 14px; color: var(--encre-douce); }
 .h-liste__effacer { min-height: 32px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+/* ---------- Accueil (D060) : héros photo et recherche ---------- */
+.h-hero { padding-block: var(--espace-6) var(--espace-7); background: linear-gradient(180deg, var(--haut-fond), var(--fond) 72%); }
+.h-hero__grille { display: grid; gap: var(--espace-5); }
+.h-hero__texte { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; }
+.h-titre { font: 650 32px/36px var(--font-display); letter-spacing: -0.01em; }
+.h-titre__accroche { color: var(--large); }
+.h-hero__chapo { max-width: 34em; color: var(--encre-douce); }
+.h-pilule { position: relative; display: flex; flex: none; align-items: center; gap: var(--espace-2); max-width: 600px; min-height: 56px; padding: 4px 4px 4px 16px; border-radius: var(--rayon-pilule); background: var(--surface); box-shadow: var(--ombre-1); }
+.h-pilule:focus-within { box-shadow: var(--ombre-1), 0 0 0 2px var(--large); }
+.n-scope .h-pilule > svg.lucide { flex: none; width: 22px; height: 22px; color: var(--encre-douce); }
+.n-scope .h-pilule .h-recherche__saisie { min-height: 46px; padding-left: 8px; font-size: 17px; }
+.h-pilule .h-liste { inset: calc(100% + 8px) 0 auto 0; }
+.h-pilule__btn { flex: none; min-height: 48px; border-radius: var(--rayon-pilule); }  /* bouton en pilule lui aussi : ses coins ne mordent plus sur le contour arrondi */
+.h-entrees { display: flex; flex-wrap: wrap; gap: var(--espace-2); }
+.n-scope .h-faits { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 14px; line-height: 20px; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.h-faits li + li::before { content: "·"; margin-inline: 8px; }
+.h-mosaique { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-2); }
+.h-photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--rayon-l); background: var(--surface-creux); }
+.h-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.h-photo > a { display: block; height: 100%; }
+.h-mosaique__photo { display: none; aspect-ratio: 3 / 2; }
+.h-mosaique__photo--grande { display: block; grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+
+/* Sections de l'accueil : fonds alternés, titres plus grands, lien de suite */
+.h-section { padding-block: var(--espace-7); }
+.h-section--surface { background: var(--surface); }
+.h-section--avis { padding-block: var(--espace-5) var(--espace-7); }
+.h-section__tete { max-width: none; margin-bottom: var(--espace-5); }
+.h-section__tete .s-section__chapo { max-width: var(--mesure); }
+.h-h2 { font-size: 26px; line-height: 32px; }
+.h-section__suite { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-3) var(--espace-5); margin-top: var(--espace-5); }
+
+/* Cartes-photo (destinations, mieux notés) : rail à défilement sur téléphone, grille dès 900 px ; crédit hors du lien */
+.n-scope .h-cartes { display: flex; gap: var(--espace-3); margin: 0 -16px; padding: 4px 16px var(--espace-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+.h-cartes::-webkit-scrollbar { display: none; }
+.h-carte { position: relative; flex: 0 0 72vw; max-width: 320px; scroll-snap-align: start; overflow: hidden; border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); transition: transform 200ms ease, box-shadow 200ms ease; }
+.h-carte__lien { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.h-carte__lien:focus-visible { outline: 2px solid var(--large); outline-offset: 2px; }
+.h-carte__visuel { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-creux); }
+.h-carte__visuel img, .h-carte__visuel .h-planche, .h-carte__vide { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+.h-carte__vide { background: var(--haut-fond); }
+.h-planche .n-carte__terre { stroke: none; }
+.h-carte__corps { position: absolute; inset: auto 0 0; padding: var(--espace-5) var(--espace-3) var(--espace-3); background: linear-gradient(180deg, rgb(10 22 29 / 0), rgb(10 22 29 / 0.78)); color: #fff; }
+.h-carte__nom { font: 600 21px/26px var(--font-display); }
+.h-carte__faits { display: flex; flex-wrap: wrap; gap: 2px var(--espace-3); font-size: 14px; line-height: 20px; opacity: 0.92; }
+.h-carte .l-photo__credit { top: 8px; right: 8px; bottom: auto; z-index: 1; }
+.h-carte .l-photo__credit, .h-mosaique__photo:not(.h-mosaique__photo--grande) .l-photo__credit { padding: 1px 6px; font-size: 11px; line-height: 16px; }
+.h-score .h-carte__visuel { aspect-ratio: 4 / 3; }
+.h-score__rang { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); color: var(--encre); font: 650 15px/1 var(--font-display); box-shadow: var(--ombre-1); }
+.h-score__corps { position: relative; display: flex; flex: 1; flex-direction: column; gap: 2px; padding: var(--espace-3) var(--espace-3) var(--espace-4); }
+.h-score__note { position: absolute; top: -28px; right: 12px; display: flex; align-items: baseline; justify-content: center; width: 56px; height: 56px; padding-top: 17px; border-radius: 50%; background: var(--surface); color: var(--encre); box-shadow: 0 0 0 3px var(--lagon); font: 650 19px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.h-score__note small { font-size: 11px; font-weight: 500; color: var(--encre-douce); }
+.h-score .h-carte__nom { padding-right: 60px; font-size: 18px; line-height: 24px; }
+.h-score__ou { padding-right: 60px; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.h-score .n-badge { align-self: flex-start; margin-top: 6px; }
+
+/* Avant de partir : quatre tuiles-questions vers le guide */
+.n-scope .h-tuiles { display: grid; gap: var(--espace-3); }
+.h-tuile { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; align-items: center; gap: var(--espace-3); min-height: 72px; padding: var(--espace-4); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); color: var(--encre); font: 600 17px/24px var(--font-texte); text-decoration: none; transition: background 150ms ease; }
+.n-scope .h-tuile svg.lucide { width: 24px; height: 24px; color: var(--large); }
+.n-scope .h-tuile svg.lucide:last-child { width: 20px; height: 20px; color: var(--encre-douce); }
+.h-tuile:hover { background: var(--haut-fond); }
+
+/* Index « Par région » : replié, tous les pays liés */
+.h-index { flex-basis: 100%; }
+.h-index > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--large); cursor: pointer; list-style: none; }
+.h-index > summary::-webkit-details-marker { display: none; }
+.h-index > summary::after { content: ""; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 150ms ease; }
+.h-index[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.h-index__corps { display: grid; gap: var(--espace-4); padding-top: var(--espace-2); }
+.h-index__region { display: flex; flex-direction: column; gap: 2px; }
+.h-index__titre { color: var(--encre-douce); }
+.n-scope .h-index__liens { display: flex; flex-wrap: wrap; gap: 0 var(--espace-3); font-size: 15px; line-height: 22px; }
+.h-index__liens a { display: inline-block; padding-block: 6px; }
+
+/* Ce que vous dit chaque fiche : bande sombre, photo et carte d'exemple posée dessus */
+.h-sombre { --marine: #0b3f61; padding-block: var(--espace-7); background: var(--marine); color: #fff; }
+.h-sombre__grille { display: grid; gap: var(--espace-6); }
+.h-sombre__texte { display: flex; flex-direction: column; gap: var(--espace-4); }
+.h-sombre .h-h2 { color: #fff; }
+.h-sombre__chapo { max-width: 34em; font-size: 18px; line-height: 28px; color: rgb(255 255 255 / 0.85); }
+.h-sombre .h-points h3 { color: #fff; }
+.h-sombre .h-points p { color: rgb(255 255 255 / 0.8); }
+.n-scope .h-sombre .h-points svg.lucide { color: #8fd6ee; }
+.n-scope .h-sombre__btn { background: #fff; color: var(--marine); }
+.n-scope .h-sombre__btn:hover { background: #e9f1f5; }
+.h-sombre__exemple { position: relative; }
+.h-sombre__photo { aspect-ratio: 4 / 3; border-radius: 24px; }
+.h-exemple { position: relative; display: flex; flex-direction: column; gap: var(--espace-1); margin: -40px var(--espace-3) 0; padding: var(--espace-4); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); box-shadow: var(--ombre-1); }
+.h-exemple .n-badge { align-self: flex-start; margin-bottom: var(--espace-1); }
+.h-exemple__nom { font: 650 22px/28px var(--font-display); }
+.h-exemple__corps { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--espace-4); align-items: center; margin-top: var(--espace-3); }
+.h-exemple__rose svg { display: block; width: 96px; height: 96px; }
+.n-scope .h-exemple__attributs { gap: var(--espace-2) var(--espace-3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .h-sombre { --marine: var(--surface-creux); } }
+[data-theme="dark"] .h-sombre { --marine: var(--surface-creux); }
+
+/* Écrit par ceux qui naviguent */
+.h-equipage { display: grid; gap: var(--espace-4); }
+.h-equipage__portrait img { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: var(--ombre-1); }
+.h-equipage__texte { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; }
+.h-equipage__texte .t-lead { max-width: var(--mesure); }
+.h-equipage__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-3); }
+.h-equipage__faq { font-weight: 600; }
+
+@media (max-width: 899px) {
+  /* Téléphone : le titre, la photo, puis la recherche, visibles sans défiler */
+  .h-hero__grille { display: flex; flex-direction: column; gap: var(--espace-4); }
+  .h-hero__texte, .h-mosaique { display: contents; }
+  .h-titre { order: 1; } .h-mosaique__photo--grande { order: 2; } .h-hero__chapo { order: 3; } .h-pilule { order: 4; } .h-entrees { order: 5; } .h-faits { order: 6; }
+}
+@media (min-width: 600px) {
+  .n-scope .h-cartes { margin-inline: -32px; padding-inline: 32px; scroll-padding-inline: 32px; }
+  .n-scope .h-tuiles { grid-template-columns: 1fr 1fr; }
+  .h-index__corps { grid-template-columns: 1fr 1fr; }
+  .h-equipage { grid-template-columns: 120px minmax(0, 1fr); gap: var(--espace-5); align-items: start; }
+  .h-equipage__portrait img { width: 120px; height: 120px; }
+}
+@media (min-width: 900px) {
+  .h-hero { padding-block: var(--espace-8); }
+  .h-hero__grille { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--espace-8); align-items: center; }
+  .h-titre { font-size: 44px; line-height: 48px; }
+  .h-mosaique__photo { display: block; }
+  .h-mosaique__photo--grande { aspect-ratio: 4 / 3; }
+  .h-section { padding-block: var(--espace-8); }
+  .h-h2 { font-size: 32px; line-height: 38px; }
+  .n-scope .h-cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espace-4); margin: 0; padding: 0; overflow: visible; }
+  .n-scope .h-cartes--cinq { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .h-carte { flex: none; max-width: none; }
+  .n-scope .h-tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .h-index__corps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .h-sombre { padding-block: var(--espace-8); }
+  .h-sombre__grille { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--espace-8); align-items: center; }
+  .h-exemple { margin: -56px var(--espace-5) 0; }
+  .h-equipage { grid-template-columns: 200px minmax(0, 1fr); gap: var(--espace-7); }
+  .h-equipage__portrait img { width: 160px; height: 160px; }
+}
+@media (hover: hover) {
+  .h-carte:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgb(13 35 49 / 0.18); }
+  .h-carte:hover .h-carte__visuel img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h-carte, .h-carte__visuel img, .h-tuile, .h-index > summary::after { transition: none; }
+}
+
+/* Pages guide, questions fréquentes, avertissement, crédits (D060) */
+.g-page .h-q { scroll-margin-top: 88px; }
+.g-page .h-q__titre { font-size: 24px; line-height: 30px; }
+.g-sommaire { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin-top: var(--espace-2); }
+.n-scope .g-sommaire a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--trait); border-radius: var(--rayon-pilule); background: var(--surface); color: var(--encre); font-weight: 600; text-decoration: none; }
+.g-sommaire a:hover { border-color: var(--large); background: var(--haut-fond); }
+.g-suite { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-3); margin-block: var(--espace-7) var(--espace-5); }
+.g-page .s-faq { max-width: 760px; }
+
 /* Page de résultats (/fr/recherche/) */
 .r-form { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin-top: var(--espace-4); }
 .r-form .n-recherche { flex: 1 1 260px; }
@@ -164,48 +295,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .r-ligne__zone { margin: 2px 0 0; font-size: 14px; line-height: 18px; color: var(--encre-douce); }
 .r-ligne__note { font: 650 17px/22px var(--font-display); white-space: nowrap; }
 .r-ligne__note small { font-size: 13px; font-weight: 500; color: var(--encre-douce); }
-.h-route__resultat { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-2); padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-m); background: var(--haut-fond); }
-.h-route__resultat:empty { display: none; }
-.h-route__distance { font: 650 24px/30px var(--font-display); font-variant-numeric: tabular-nums; }
-.h-route__note { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 
-/* Mini-fiche d'une zone, au survol (ou au toucher) de son nom sur la carte */
-.h-fiche { position: absolute; z-index: 5; width: 280px; max-width: calc(100% - 16px); padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); font-size: 14px; line-height: 20px; color: var(--encre); }
-.h-fiche[hidden] { display: none; }
-.h-fiche__tete { display: flex; align-items: center; gap: 10px; min-width: 0; padding-right: 28px; }
-.h-fiche__drapeaux { display: flex; flex: none; flex-direction: column; align-items: flex-start; gap: 3px; }
-.h-fiche__nom { font: 650 17px/22px var(--font-display); overflow-wrap: anywhere; }
-.n-scope .h-fiche__nom a { color: inherit; text-decoration: none; }
-.n-scope .h-fiche__nom a:hover { text-decoration: underline; }
-.h-fiche__ou { font-size: 13px; line-height: 18px; color: var(--encre-douce); }
-.h-fiche__fermer { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--encre-douce); cursor: pointer; }
-.h-fiche__fermer:hover { background: var(--haut-fond); color: var(--encre); }
-.n-scope .h-fiche__fermer svg.lucide { width: 18px; height: 18px; }
-.n-scope .h-fiche__faits { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: var(--espace-2); }
-.h-fiche__faits li { display: inline-flex; align-items: center; gap: 6px; }
-.n-scope .h-fiche__faits svg.lucide { width: 16px; height: 16px; color: var(--encre-douce); }
-.h-fiche__langues { display: inline-flex; align-items: center; gap: 4px; }
-.h-fiche__langues .z-drapeau { height: 12px; width: auto; }
-.h-fiche__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2); margin-top: var(--espace-3); }
-.n-scope .h-fiche__actions .n-btn { min-height: 36px; padding: 0 12px; font-size: 14px; }
-.n-scope .h-fiche__actions .n-btn svg.lucide { width: 16px; height: 16px; }
-.h-fiche__enregistrer[aria-pressed="true"] svg.lucide { fill: currentColor; }
-.h-fiche__invite { margin-top: var(--espace-2); padding: 8px 10px; border-radius: var(--rayon-m); background: var(--haut-fond); font-size: 13px; line-height: 18px; }
-.h-fiche__invite[hidden] { display: none; }
-.h-fiche__invite a { font-weight: 600; }
 
-/* Sous la carte : ce que Nootic propose, en chiffres (le H1 reste dans la barre, sur la carte) */
-.h-intro { padding-block: var(--espace-5); border-bottom: 1px solid var(--trait); }
-.h-intro__grille { display: grid; gap: var(--espace-4); }
-.h-chapo { max-width: 36em; }
 .n-scope .h-chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .h-chiffres > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding-inline: var(--espace-3); border-left: 1px solid var(--trait); }
 .h-chiffres > div:first-child { padding-left: 0; border-left: 0; }
 .h-chiffres dd { font: 650 28px/32px var(--font-display); font-variant-numeric: tabular-nums; }
 .h-chiffres dt { font-size: 14px; line-height: 18px; color: var(--encre-douce); }
-.h-exemples { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
-.h-exemples a { display: inline-block; padding-block: 4px; }
-.h-date { font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 
 /* Dessin des cartes fixes des fiches */
 .c-grille line { stroke: var(--large); stroke-width: 1; opacity: 0.16; }
@@ -225,11 +321,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c-marque--regle .c-marque__fond { fill: var(--surface); stroke: var(--reglement); }
 .c-marque--regle .c-picto { stroke: var(--reglement); }
 
-/* ---------- Accueil : annuaire ---------- */
 .h-regions { display: grid; gap: var(--espace-5); }
 .h-region { display: flex; flex-direction: column; gap: var(--espace-3); min-width: 0; }
 .h-region__texte { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
-.h-bassin { display: flex; flex-direction: column; gap: var(--espace-2); margin-top: var(--espace-6); }
 .h-liens { display: flex; flex-wrap: wrap; gap: var(--espace-2); }
 .h-lien {
   display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 10px 14px;
@@ -253,10 +347,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .h-ile__types { display: flex; flex-direction: column; margin-top: auto; padding-top: var(--espace-2); font-size: 15px; line-height: 20px; }
 .h-ile__types li { display: flex; align-items: center; gap: var(--espace-2); min-height: 36px; }
 .h-ile__types svg.lucide { width: 18px; height: 18px; color: var(--encre-douce); }
-.h-autres { display: flex; flex-direction: column; gap: var(--espace-2); margin-top: var(--espace-5); }
-.h-autres__titre { color: var(--encre-douce); }
-.h-renvois { display: flex; flex-wrap: wrap; gap: 0 var(--espace-5); font-size: 15px; line-height: 20px; }
-.h-renvois a { display: inline-flex; align-items: center; min-height: 40px; }
 
 /* ---------- Accueil : préparer une croisière ---------- */
 .h-guide { display: flex; flex-direction: column; gap: var(--espace-7); max-width: 760px; }
@@ -271,24 +361,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .n-scope .h-puces { display: flex; flex-direction: column; gap: var(--espace-2); padding-left: 1.25em; list-style: disc; }
 .n-scope .h-puces li::marker { color: var(--encre-douce); }
 
-/* ---------- Accueil : la fiche ---------- */
-.h-apercu__grille { display: grid; gap: var(--espace-6); }
 .h-points { display: grid; gap: var(--espace-4); }
 .h-points li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--espace-3); }
 .n-scope .h-points svg.lucide { width: 24px; height: 24px; margin: 8px; color: var(--large); }
 .h-points h3 { font: 600 16px/24px var(--font-texte); }
 .h-points p { color: var(--encre-douce); }
-.h-exemple { display: flex; flex-direction: column; gap: var(--espace-4); min-width: 0; padding: var(--espace-5) var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
-.h-exemple__tete { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-1); }
-.n-scope .h-exemple__pied { padding-top: var(--espace-3); border-top: 1px solid var(--trait); font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 
-/* ---------- Accueil : hors ligne, contribution, questions ---------- */
-.h-duo { display: grid; gap: var(--espace-4); }
-.h-bloc { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-3); padding: var(--espace-5); border-radius: var(--rayon-l); background: var(--haut-fond); }
-.h-bloc--hors-ligne { background: var(--sable); }
-.n-scope .h-bloc > svg.lucide { width: 28px; height: 28px; }
-.h-bloc p { max-width: 30em; }
-.h-bloc .n-btn { margin-top: auto; }
 .s-faq { max-width: 760px; }
 .s-faq details { border-bottom: 1px solid var(--trait); }
 .s-faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-3); min-height: 56px; padding-block: 12px; font-weight: 600; cursor: pointer; list-style: none; }
@@ -689,16 +767,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .s-offre p { font-size: 15px; line-height: 22px; }
 .n-scope .s-offre__mention { font-size: 12px; line-height: 16px; color: var(--encre-douce); }
 
-@media (min-width: 480px) {
-  .h-route { grid-template-columns: 1fr 1fr; }
-  .h-route .n-btn { grid-column: 1 / -1; }
-}
 @media (min-width: 600px) {
   .s-contenu { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
   .l-cote > .l-galerie, .l-media > .l-galerie { margin-inline: 0; }
   .l-cote > .l-galerie .l-galerie__defile, .l-media > .l-galerie .l-galerie__defile { border-radius: var(--rayon-l); }
   .h-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-6); }
-  .h-duo { grid-template-columns: 1fr 1fr; }
   .s-pied__grille { grid-template-columns: 1.5fr 1fr 1fr 0.8fr; }
   .h-pays > div { grid-template-columns: 220px minmax(0, 1fr); gap: var(--espace-4); }
   .h-points { grid-template-columns: 1fr 1fr; }
@@ -714,16 +787,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .s-entete__inscription { display: inline-flex; margin-left: var(--espace-2); }
   .s-section { padding-block: var(--espace-8); }
   .s-section--serree { padding-top: 0; }
-  .h-hero { display: grid; min-height: min(calc(100svh - 64px), 900px); padding: 0; }
-  .h-plan { position: absolute; inset: 0; height: auto; }
-  .h-hero__grille { align-content: start; padding-block: var(--espace-4); }
-  .h-barre { max-width: 460px; margin-top: 0; }
-  .h-intro__grille { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--espace-3) var(--espace-7); }
-  .h-intro .h-chapo { grid-row: 1; }
-  .n-scope .h-intro .h-chiffres { grid-row: 1; }
   .h-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .h-iles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espace-4); }
-  .h-apercu__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--espace-8); align-items: start; }
   /* Bureau (D022) : colonne principale aux deux tiers, colonne latérale collante au tiers ; plus haute que l'écran,
      lieu.js la colle par son bas (--cote-haut). */
   .l-corps { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: var(--espace-5) var(--espace-7); align-items: start; }

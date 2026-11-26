@@ -1,0 +1,19 @@
+{
+ "_note": "Photos de l'accueil choisies à l'œil (D060) : identifiants de site/contenu/photos/. « heros » : trois escales de trois pays, la première en grand ; « destinations » : une photo par clé de zone de donnees.DESTINATIONS_ACCUEIL ; « fiche » : la photo du bloc « Ce que vous dit chaque fiche ». Une entrée absente ou inconnue est remplacée par la règle automatique (le mouillage le mieux classé de la zone qui a une photo de couverture).",
+ "heros": [
+  "grenade-carriacou-hillsborough-bay-3",
+  "guadeloupe-grande-terre-anse-champagne-anse-du-mancenillier-1",
+  "saint-barthelemy-anse-du-colombier-1"
+ ],
+ "destinations": {
+  "MQ": "martinique-anses-d-arlet-et-diamant-anse-chaudiere-1",
+  "GP": "guadeloupe-terre-de-haut-pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut-2",
+  "VC": "saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-2",
+  "GD": "grenade-carriacou-hillsborough-bay-1",
+  "BS": "bahamas-great-abaco-boat-harbour-marina-1",
+  "VG": "iles-vierges-britanniques-peter-island-deadmans-bay-1",
+  "AG": "antigua-et-barbuda-antigua-antigua-yacht-club-marina-3",
+  "LC": "sainte-lucie-marigot-bay-2"
+ },
+ "fiche": "tyrrel-bay-lever"
+}

@@ -1,250 +1,128 @@
 <section class="h-hero" aria-labelledby="titre">
-  <div class="h-plan" {{plan_sources}} role="region" aria-label="Carte des Antilles : choisissez une île ou un pays pour le découvrir">
-    <div class="h-plan__vue"></div>{{plan_donnees}}
-  </div>
   <div class="s-contenu h-hero__grille">
-    <div class="h-barre">
+    <div class="h-hero__texte">
       <h1 class="h-titre" id="titre">Guide nautique des Antilles&nbsp;: <span class="h-titre__accroche">où mouiller ce soir&nbsp;?</span></h1>
-      <div class="h-outil">
-        <form class="h-recherche" action="/fr/recherche/" method="get" role="search">
-          <div class="h-combo">
-            <input class="h-recherche__saisie" type="search" id="q" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Un lieu, une île, un port" aria-label="Chercher un lieu, une île ou un port">
-          </div>
-          <button class="h-outil__btn" type="submit" aria-label="Chercher">{{icone:search}}</button>
-        </form>
-        <span class="h-outil__sep" aria-hidden="true"></span>
-        <button class="h-outil__btn h-outil__btn--route" type="button" id="btn-route" aria-expanded="false" aria-controls="panneau-route" aria-label="Préparer un itinéraire" title="Préparer un itinéraire">{{icone:route}}</button>
-      </div>
-      <div class="h-panneau" id="panneau-route" hidden>
-        <noscript><style>#panneau-route[hidden] { display: flex; }</style></noscript>
-        <form class="h-route" action="/fr/itineraires/nouveau/" method="get" aria-label="Préparer un itinéraire">
-          <div class="n-champ h-combo">
-            <label class="n-champ__label" for="depart">Départ</label>
-            <input class="n-champ__saisie" id="depart" name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Marigot Bay">
-          </div>
-          <div class="n-champ h-combo">
-            <label class="n-champ__label" for="arrivee">Arrivée</label>
-            <input class="n-champ__saisie" id="arrivee" name="arrivee" autocomplete="off" spellcheck="false" placeholder="Ex. Clifton Harbour">
-          </div>
-          <button class="n-btn n-btn--primaire" type="submit">Calculer la distance</button>
-        </form>
-        <div class="h-route__resultat" id="route-resultat" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="h-intro" aria-label="Nootic en bref">
-  <div class="s-contenu h-intro__grille">
-    <p class="t-lead h-chapo">Les mouillages, ports et marinas des Antilles, de Miami au Venezuela. Pour chaque lieu : le fond, l’abri, les règles et les services à terre. Gratuit, consultable sans réseau.</p>
-    <dl class="h-chiffres">
-      <div><dt>lieux répertoriés</dt><dd>{{n_lieux}}</dd></div>
-      <div><dt>pays et territoires</dt><dd>{{n_pays}}</dd></div>
-      <div><dt>îles</dt><dd>{{n_iles}}</dd></div>
-    </dl>
-    <p class="h-exemples">Par exemple : {{exemples}}</p>
-    <p class="h-date">Données du {{date_donnees}}</p>
-  </div>
-</section>
-
-<section class="s-section" id="destinations" aria-labelledby="t-destinations">
-  <div class="s-contenu">
-    <div class="s-section__tete">
-      <h2 class="t-h2" id="t-destinations">Les Antilles, île par île</h2>
-      <p class="s-section__chapo">{{n_pays}} pays et territoires, {{n_iles}} îles. Choisissez une destination pour voir ses mouillages, ses ports et ses marinas.</p>
-    </div>
-    <div class="h-regions">{{regions}}</div>
-    <div class="h-bassin">
-      <h3 class="t-etiquette h-autres__titre">Tout le bassin</h3>
-      <ul class="h-renvois">
-        <li><a href="/fr/antilles/mouillages/">Tous les mouillages des Antilles ({{n_mouillages}})</a></li>
-        <li><a href="/fr/antilles/ports/">Tous les ports et marinas des Antilles ({{n_ports}})</a></li>
+      <p class="t-lead h-hero__chapo">Le fond, l’abri, les règles et ce qu’on trouve à terre, pour chaque mouillage, port et marina de Miami au Venezuela.</p>
+      <form class="h-pilule h-recherche" action="/fr/recherche/" method="get" role="search">
+        {{icone:search}}
+        <div class="h-combo">
+          <input class="h-recherche__saisie" type="search" id="q" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Un lieu, une île, un port" aria-label="Chercher un lieu, une île ou un port">
+        </div>
+        <button class="n-btn n-btn--primaire h-pilule__btn" type="submit">Chercher</button>
+      </form>
+      <nav class="h-entrees" aria-label="Commencer">
+        <a class="n-btn n-btn--secondaire" href="/fr/carte/">{{icone:map-pinned}}<span>Explorer la carte</span></a>
+        <a class="n-btn n-btn--secondaire" href="/fr/itineraires/nouveau/">{{icone:route}}<span>Préparer un itinéraire</span></a>
+      </nav>
+      <ul class="h-faits" aria-label="Portolea en chiffres">
+        <li>{{n_mouillages}} mouillages</li>
+        <li>{{n_ports}} ports et marinas</li>
+        <li>{{n_pays}} pays et territoires</li>
       </ul>
     </div>
+    <div class="h-mosaique">{{mosaique}}</div>
   </div>
 </section>
 
-<section class="s-section s-section--serree" aria-labelledby="t-iles">
+<section class="h-section" id="destinations" aria-labelledby="t-destinations">
   <div class="s-contenu">
-    <div class="s-section__tete">
-      <h2 class="t-h2" id="t-iles">Mouillages et ports par île</h2>
-      <p class="s-section__chapo">Les îles où Nootic recense le plus de mouillages.</p>
+    <div class="s-section__tete h-section__tete">
+      <h2 class="t-h2 h-h2" id="t-destinations">Choisir une destination</h2>
+      <p class="s-section__chapo">{{n_pays}} pays et territoires, {{n_iles}} îles. Choisissez une destination pour voir ses mouillages, ses ports et ses marinas.</p>
     </div>
-    <ul class="h-iles">{{iles}}</ul>
-    <div class="h-autres">
-      <h3 class="t-etiquette h-autres__titre">Aussi sur Nootic</h3>
-      <ul class="h-renvois">{{hubs}}</ul>
+    <ul class="h-cartes h-cartes--quatre">{{destinations}}</ul>
+    <div class="h-section__suite">
+      <a class="n-btn n-btn--secondaire" href="/fr/antilles/">Toutes les destinations</a>
+      <details class="h-index">
+        <summary>Par région</summary>
+        <div class="h-index__corps">{{index_regions}}</div>
+      </details>
     </div>
   </div>
 </section>
 
-<section class="s-section s-section--serree" id="preparer" aria-labelledby="t-preparer">
+<section class="h-section h-section--surface" id="mieux-notes" aria-labelledby="t-tops">
   <div class="s-contenu">
-    <div class="s-section__tete">
-      <h2 class="t-h2" id="t-preparer">Préparer une croisière aux Antilles</h2>
-      <p class="s-section__chapo">Saison, formalités, redevances, monnaies et zones à éviter. Les montants viennent des autorités et des gestionnaires de parcs, relevés le {{date_donnees}} : faites-les confirmer avant de partir.</p>
+    <div class="s-section__tete h-section__tete">
+      <h2 class="t-h2 h-h2" id="t-tops">Les mouillages les mieux notés des Antilles</h2>
+      <p class="s-section__chapo">Le Portolea score note chaque mouillage sur 10 d’après son abri, sa tenue, son calme, ce qu’on trouve à terre et ce qu’il y a à voir. Indicatif&nbsp;: les cartes et bulletins officiels font foi.</p>
     </div>
-    <div class="h-guide">
-      <article class="h-q">
-        <h3 class="h-q__titre" data-faq-q>{{icone:calendar}}<span>Quand naviguer aux Antilles&nbsp;?</span></h3>
-        <div class="h-q__reponse" data-faq-r>
-          <p>La saison cyclonique de l’Atlantique va du 1er juin au 30 novembre. La plupart des croisières se font de décembre à mai, sous des alizés de nord-est à est.</p>
-          <p>De novembre à mars, des houles de nord à nord-est rendent inconfortables les mouillages ouverts au nord, comme Deshaies en Guadeloupe ou Hillsborough à Carriacou.</p>
-          <p>Deux cyclones ont touché la zone : Beryl en juillet 2024 dans les Grenadines, Melissa fin octobre 2025 en Jamaïque. Des quais et des services n’ont pas retrouvé leurs capacités : appelez avant de compter dessus.</p>
-        </div>
-      </article>
-      <article class="h-q">
-        <h3 class="h-q__titre" data-faq-q>{{icone:triangle-alert}}<span>Quelles zones éviter&nbsp;?</span></h3>
-        <div class="h-q__reponse" data-faq-r>
-          <p>Nootic répertorie <a href="/fr/haiti/">Haïti</a> et les <a href="/fr/venezuela/">îles vénézuéliennes</a> comme repères, sans y conseiller d’escale. Le 18 novembre 2026, France Diplomatie signalait des attaques contre des plaisanciers autour de Margarita, de Los Testigos et du golfe de Paria, et jugeait le mouillage hors des marinas surveillées à proscrire. Pour <a href="/fr/cuba/">Cuba</a>, l’avis français de novembre 2026 déconseille les déplacements non essentiels.</p>
-          <p>Au nord de la Grenade, le volcan sous-marin Kick ’em Jenny impose une zone d’exclusion de 1,5 km autour de son sommet, portée à 5 km si son niveau d’alerte monte. Avant chaque traversée, consultez les avis de sûreté et de navigation.</p>
-        </div>
-      </article>
-      <article class="h-q h-q--large">
-        <h3 class="h-q__titre" data-faq-q>{{icone:stamp}}<span>Quelles formalités pour passer d’un pays à l’autre&nbsp;?</span></h3>
-        <div class="h-q__reponse" data-faq-r>
-          <p>Chaque pays a sa clearance, à l’entrée comme à la sortie, dans un port d’entrée désigné et pavillon Q hissé. Seul le capitaine débarque avant l’accord des autorités. Plusieurs pays utilisent la déclaration en ligne SailClear, qui ne dispense pas du passage au bureau.</p>
-          <dl class="h-pays">
-            <div><dt><a href="/fr/bahamas/">Bahamas</a></dt><dd>Déclaration Click2Clear, puis un port d’entrée. Permis de croisière de 30 jours : de 150 à 600 BSD selon la longueur (1 BSD vaut 1 USD), plus un droit d’ancrage si vous mouillez.</dd></div>
-            <div><dt><a href="/fr/turks-et-caicos/">Turks-et-Caïcos</a></dt><dd>SailClear au moins 24 h avant l’arrivée. 50 USD à l’entrée, 50 USD à la sortie et, selon les cas, un permis de croisière de 300 USD pour 90 jours.</dd></div>
-            <div><dt><a href="/fr/porto-rico/">Porto Rico</a>, <a href="/fr/iles-vierges-americaines/">Îles Vierges américaines</a></dt><dd>Déclaration aux douanes américaines (CBP), avec l’application ROAM si le bateau y a droit. Déclarez aussi une arrivée à Porto Rico depuis les Îles Vierges américaines.</dd></div>
-            <div><dt><a href="/fr/saint-martin/">Saint-Martin</a>, <a href="/fr/sint-maarten/">Sint Maarten</a></dt><dd>Une île, deux pays, deux formalités : de 5 à 15 € côté français selon le point de clearance, de 5 à 20 USD côté néerlandais selon le tonnage, hors pont et séjour.</dd></div>
-            <div><dt><a href="/fr/montserrat/">Montserrat</a></dt><dd>Little Bay est le seul port d’entrée. SailClear 24 h avant, puis appel sur le canal VHF 16.</dd></div>
-            <div><dt><a href="/fr/guadeloupe/">Guadeloupe</a></dt><dd>Déclaration de clearance à la Douane : gardez l’attestation, pas seulement le récépissé. Pour entrer dans un pays voisin, imprimez-la et faites-la viser par un point agréé. Au mouillage forain, 72 h au plus au même endroit.</dd></div>
-            <div><dt><a href="/fr/barbade/">Barbade</a></dt><dd>Faites la clearance à Bridgetown ou à Port St Charles, les deux seuls ports habilités. Pas de mouillage à Carlisle Bay avant.</dd></div>
-            <div><dt><a href="/fr/saint-vincent-et-les-grenadines/">Saint-Vincent-et-les-Grenadines</a></dt><dd>Entrée directe dans un port d’entrée (Port Elizabeth, Clifton, Canouan ou Mustique), sans arrêt avant. 35 XCD par personne de plus de 12 ans et par mois pour un yacht privé, montant à vérifier au bureau.</dd></div>
-            <div><dt><a href="/fr/grenade/">Grenade</a></dt><dd>À Carriacou, clearance à Tyrrel Bay ; Petite Martinique n’est pas un port d’entrée. Permis de croisière d’un mois : de 50 à 150 XCD selon la longueur.</dd></div>
-            <div><dt><a href="/fr/trinite-et-tobago/">Trinité-et-Tobago</a></dt><dd>Clearance à Chaguaramas, Charlotteville ou Scarborough, et permis pour mouiller dans les baies de Tobago. Environ 900 TTD (133 USD) pour deux équipiers et 30 jours (montant relevé en juin 2026, à confirmer).</dd></div>
-            <div><dt><a href="/fr/curacao/">Curaçao</a></dt><dd>Permis d’ancre obligatoire, valable dans les zones attribuées seulement.</dd></div>
-          </dl>
-        </div>
-      </article>
-      <article class="h-q">
-        <h3 class="h-q__titre" data-faq-q>{{icone:coins}}<span>Faut-il payer pour mouiller&nbsp;?</span></h3>
-        <div class="h-q__reponse" data-faq-r>
-          <p>Souvent, oui. Parcs marins, champs de bouées et droits d’ancrage nationaux sont payants, et plusieurs réserves interdisent l’ancre. Quelques tarifs relevés :</p>
-          <ul class="h-puces">
-            <li><a href="/fr/saint-vincent-et-les-grenadines/tobago-cays/">Tobago Cays</a> : 60 XCD par bateau et 15 XCD par personne, par 24 h.</li>
-            <li>Salt Whistle Bay à Mayreau, Clifton à Union : bouée à 60 XCD les 24 h.</li>
-            <li><a href="/fr/iles-vierges-americaines/st-john/">St John</a>, Îles Vierges américaines : 26 USD la nuit, 7 nuits au plus dans la même baie.</li>
-            <li><a href="/fr/pays-bas-caribeens/bonaire/">Bonaire</a> : ancre interdite dans le parc marin, bouée à 35 USD la nuit.</li>
-            <li>Soufrière, Sainte-Lucie : 54 XCD (20 USD) la nuit, jusqu’à 70 pieds.</li>
-            <li><a href="/fr/guadeloupe/les-saintes/">Les Saintes</a> : 82 bouées payantes annoncées à Terre-de-Haut, et pas d’ancre entre les bouées.</li>
-            <li>Îlet à Cochon, Guadeloupe : de 8,49 à 21,21 € la journée selon la taille du bateau.</li>
-          </ul>
-          <p>Une bouée de plongée n’est jamais une bouée de mouillage.</p>
-        </div>
-      </article>
-      <article class="h-q">
-        <h3 class="h-q__titre" data-faq-q>{{icone:banknote}}<span>Quelle monnaie emporter&nbsp;?</span></h3>
-        <div class="h-q__reponse" data-faq-r>
-          <p>Chaque territoire a sa monnaie, et un devis peut être libellé en dollars américains là où ce n’est pas la monnaie locale.</p>
-          <ul class="h-puces">
-            <li>Dollar des Caraïbes orientales (EC$ ou XCD), à 2,70 pour 1 USD : Anguilla, Antigua-et-Barbuda, Dominique, Grenade, Montserrat, Saint-Kitts-et-Nevis, Sainte-Lucie, Saint-Vincent-et-les-Grenadines.</li>
-            <li>Euro : Guadeloupe, Saint-Martin, Saint-Barthélemy.</li>
-            <li>Dollar américain : Porto Rico, Îles Vierges américaines et britanniques, Turks-et-Caïcos, Bonaire, Saba, Saint-Eustache. Le dollar bahaméen vaut 1 USD.</li>
-            <li>Florin, à 1,79 pour 1 USD : Aruba, Curaçao, Sint Maarten.</li>
-            <li>Dollar de la Barbade, 2 pour 1 USD ; dollar de Trinité-et-Tobago, environ 6,75 pour 1 USD ; dollar des Caïmans, 1 KYD pour environ 1,20 USD.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+    <ul class="h-cartes h-cartes--cinq">{{tops}}</ul>
+    <p class="h-section__suite"><a class="n-btn n-btn--secondaire" href="/fr/antilles/mouillages/">Tout le classement des Antilles</a></p>
   </div>
 </section>
 
-<section class="s-section s-section--serree" aria-labelledby="t-fiche">
-  <div class="s-contenu h-apercu__grille">
-    <div>
-      <div class="s-section__tete">
-        <h2 class="t-h2" id="t-fiche">Ce que vous dit chaque fiche</h2>
-        <p class="s-section__chapo">Le fondateur de Nootic navigue aux Antilles depuis vingt ans. Chaque fiche répond aux questions d’un équipage : avant l’escale pour mouiller en sécurité, puis à terre pour découvrir l’île.</p>
-      </div>
+<section class="h-section" id="preparer" aria-labelledby="t-preparer">
+  <div class="s-contenu">
+    <div class="s-section__tete h-section__tete">
+      <h2 class="t-h2 h-h2" id="t-preparer">Avant de partir</h2>
+      <p class="s-section__chapo">Saison, formalités, redevances, monnaies et zones à éviter&nbsp;: le guide pratique de la croisière aux Antilles.</p>
+    </div>
+    <ul class="h-tuiles">
+      <li><a class="h-tuile" href="/fr/preparer-sa-croisiere/#saison">{{icone:calendar}}<span>Quand naviguer aux Antilles&nbsp;?</span>{{icone:chevron-right}}</a></li>
+      <li><a class="h-tuile" href="/fr/preparer-sa-croisiere/#formalites">{{icone:stamp}}<span>Quelles formalités pour passer d’un pays à l’autre&nbsp;?</span>{{icone:chevron-right}}</a></li>
+      <li><a class="h-tuile" href="/fr/preparer-sa-croisiere/#redevances">{{icone:coins}}<span>Faut-il payer pour mouiller&nbsp;?</span>{{icone:chevron-right}}</a></li>
+      <li><a class="h-tuile" href="/fr/preparer-sa-croisiere/#securite">{{icone:triangle-alert}}<span>Quelles zones éviter&nbsp;?</span>{{icone:chevron-right}}</a></li>
+    </ul>
+    <p class="h-section__suite"><a class="n-btn n-btn--secondaire" href="/fr/preparer-sa-croisiere/">Tout le guide&nbsp;: préparer sa croisière</a></p>
+  </div>
+</section>
+
+<section class="h-sombre" aria-labelledby="t-fiche">
+  <div class="s-contenu h-sombre__grille">
+    <div class="h-sombre__texte">
+      <h2 class="t-h2 h-h2" id="t-fiche">Ce que vous dit chaque fiche</h2>
+      <p class="h-sombre__chapo">Avant l’escale pour mouiller en sécurité, puis à terre pour découvrir l’île.</p>
       <ul class="h-points">
         <li>{{icone:anchor}}<div><h3>Où poser l’ancre</h3><p>Nature du fond, profondeur, tenue, bouées et leur tarif.</p></div></li>
         <li>{{icone:wind}}<div><h3>Par quel vent</h3><p>Les secteurs de vent dont le mouillage vous abrite, et la houle à surveiller.</p></div></li>
         <li>{{icone:shield}}<div><h3>Ce qui est réglementé</h3><p>Parcs marins, zones interdites, formalités d’entrée. Les règles passent avant le reste.</p></div></li>
         <li>{{icone:shopping-cart}}<div><h3>Ce qu’on trouve à terre</h3><p>Eau, carburant, courses, chantier, et où laisser l’annexe.</p></div></li>
-        <li>{{icone:castle}}<div><h3>Ce qu’il y a à voir</h3><p>Histoire et culture : forts, sites classés, musées, villages, distilleries et fêtes locales.</p></div></li>
-        <li>{{icone:fish}}<div><h3>Ce qu’on peut y faire</h3><p>Plongée et snorkeling, randonnées, observation des tortues et des oiseaux, excursions.</p></div></li>
       </ul>
+      <p class="h-sombre__action"><a class="n-btn h-sombre__btn" href="{{url_exemple}}">Voir la fiche de Tyrrel Bay</a></p>
     </div>
-    <article class="h-exemple" aria-labelledby="t-exemple">
-      <div class="h-exemple__tete">
+    <div class="h-sombre__exemple">
+      {{photo_fiche}}
+      <article class="h-exemple" aria-labelledby="t-exemple">
         <span class="n-badge">Exemple de fiche</span>
-        <h3 class="t-h2" id="t-exemple">Tyrrel Bay</h3>
+        <h3 class="h-exemple__nom" id="t-exemple">Tyrrel Bay</h3>
         <p class="n-doux">Mouillage · Carriacou, Grenade</p>
-      </div>
-      <div class="n-alerte n-alerte--reglement">{{icone:shield}}<div><div class="n-alerte__titre">Port d’entrée de la Grenade</div>Seul le capitaine débarque avant l’accord des autorités.</div></div>
-      <div class="n-rose">{{rose}}
-        <div class="n-rose__legende">
-          <div><strong>Abritée des alizés</strong>Vents de nord-est à sud-est</div>
-          <div><span class="n-rose__cle n-rose__cle--abrite"></span>Abrité&nbsp;&nbsp; <span class="n-rose__cle"></span>Non confirmé</div>
+        <div class="h-exemple__corps">
+          <div class="h-exemple__rose">{{rose}}</div>
+          <dl class="n-attributs h-exemple__attributs">
+            <div><dt>Abri</dt><dd>Abritée des alizés<span class="n-attributs__nuance">Vents de nord-est à sud-est</span></dd></div>
+            <div><dt>Fond</dt><dd>Sable et herbiers</dd></div>
+            <div><dt>Tenue</dt><dd>Variable<span class="n-attributs__nuance">visez une plaque de sable nette</span></dd></div>
+            <div><dt>Bouées</dt><dd>23 ou 30 US$ la nuit<span class="n-attributs__nuance">jusqu’à 35 t, montant à confirmer</span></dd></div>
+          </dl>
         </div>
-      </div>
-      <dl class="n-attributs">
-        <div><dt>Fond</dt><dd>Sable et herbiers</dd></div>
-        <div><dt>Tenue</dt><dd>Variable<span class="n-attributs__nuance">visez une plaque de sable nette</span></dd></div>
-        <div><dt>Bouées</dt><dd>23 ou 30 US$ la nuit<span class="n-attributs__nuance">jusqu’à 35 t, montant à confirmer</span></dd></div>
-        <div><dt>Carburant</dt><dd>Essence et gazole<span class="n-attributs__nuance">au quai de Carriacou Marine</span></dd></div>
-        <div class="n-attributs__large"><dt>À terre</dt><dd>Courses, restaurants, laverie, bus et taxis<span class="n-attributs__nuance">Deux chantiers : levage de 40 t et de 150 t</span></dd></div>
-        <div class="n-attributs__large"><dt>À voir, à faire</dt><dd>Snorkeling à Sandy Island, dans le parc marin<span class="n-attributs__nuance">Construction traditionnelle des voiliers à Windward, sculptures sous-marines à Jack-a-Dan</span></dd></div>
-      </dl>
-      <p class="h-exemple__pied">Vérifié le {{date_donnees}}. <a href="{{url_exemple}}">Voir la fiche de Tyrrel Bay</a></p>
-    </article>
-  </div>
-</section>
-
-<section class="s-section s-section--serree" aria-label="Hors ligne et contributions">
-  <div class="s-contenu h-duo">
-    <article class="h-bloc h-bloc--hors-ligne">
-      {{icone:wifi-off}}
-      <h2 class="t-h3">Sans réseau au mouillage</h2>
-      <p>Téléchargez une zone avant de partir. La carte et les fiches restent consultables hors ligne, avec la date des données.</p>
-      <a class="n-btn n-btn--secondaire" href="/fr/carte/">Ouvrir la carte</a>
-    </article>
-    <article class="h-bloc">
-      {{icone:map-pin-plus}}
-      <h2 class="t-h3">Vous connaissez un mouillage ?</h2>
-      <p>Ajoutez-le, ou corrigez une fiche. Un modérateur relit chaque proposition avant sa publication.</p>
-      <a class="n-btn n-btn--secondaire" href="/fr/compte/inscription/">Créer un compte gratuit</a>
-    </article>
-  </div>
-</section>
-
-<section class="s-section s-section--serree" aria-labelledby="t-faq">
-  <div class="s-contenu">
-    <div class="s-faq">
-      <div class="s-section__tete"><h2 class="t-h2" id="t-faq">Questions fréquentes</h2></div>
-      <details>
-        <summary data-faq-q>Nootic est-il gratuit&nbsp;?{{icone:chevron-down}}</summary>
-        <p data-faq-r>Oui. Vous consultez la carte, la recherche et les fiches sans payer et sans créer de compte. La publicité et des liens affiliés, signalés comme tels, financent le site. Aucun partenaire ne peut modifier une information de sécurité.</p>
-      </details>
-      <details>
-        <summary data-faq-q>Puis-je consulter Nootic sans réseau&nbsp;?{{icone:chevron-down}}</summary>
-        <p data-faq-r>Oui. Téléchargez une zone avant de partir : la carte et les fiches restent disponibles hors ligne. Nootic affiche la date des données que vous consultez.</p>
-      </details>
-      <details>
-        <summary data-faq-q>D’où viennent les informations&nbsp;?{{icone:chevron-down}}</summary>
-        <p data-faq-r>Des relevés du fondateur, qui navigue aux Antilles depuis vingt ans, de données ouvertes et des contributions des membres. Un modérateur relit chaque contribution avant sa publication.</p>
-      </details>
-      <details>
-        <summary data-faq-q>Puis-je naviguer avec les coordonnées de Nootic&nbsp;?{{icone:chevron-down}}</summary>
-        <p data-faq-r>Non. Une coordonnée Nootic situe un lieu : c’est un repère, pas un point d’approche. Nootic donne les profondeurs et les abris sans garantie. Avant chaque navigation, consultez les cartes marines et les bulletins officiels.</p>
-      </details>
-      <details>
-        <summary data-faq-q>Comment ajouter ou corriger un lieu&nbsp;?{{icone:chevron-down}}</summary>
-        <p data-faq-r>Créez un compte gratuit, puis proposez un lieu ou une correction depuis la carte ou depuis une fiche. Un modérateur relit votre proposition avant de la publier.</p>
-      </details>
-      <details>
-        <summary data-faq-q>Quelles zones Nootic couvre-t-il&nbsp;?{{icone:chevron-down}}</summary>
-        <p data-faq-r>Les Antilles, de Miami au Venezuela : Bahamas, Grandes Antilles, îles Vierges, Petites Antilles et îles ABC. D’autres bassins suivront.</p>
-      </details>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="s-section s-section--serree" aria-label="Avertissement de navigation">
+<section class="h-section h-section--surface" aria-labelledby="t-equipage">
+  <div class="s-contenu h-equipage">
+    <div class="h-equipage__portrait">{{portrait}}</div>
+    <div class="h-equipage__texte">
+      <h2 class="t-h2 h-h2" id="t-equipage">Écrit par ceux qui naviguent</h2>
+      <p class="t-lead">Vingt ans de convoyages et de croisières dans l’arc antillais, mouillage par mouillage. Chaque fiche part de ces carnets de bord et de données ouvertes, puis vit par ses membres&nbsp;: avis, photos, corrections.</p>
+      <ul class="i-cartes" aria-label="Nos engagements">
+        <li>{{icone:circle-check}}<strong>Gratuit, sans compte</strong><span>Consulter reste gratuit. Un compte ne sert qu’à écrire.</span></li>
+        <li>{{icone:globe}}<strong>Données ouvertes</strong><span>Cartes, météo, règles et agenda s’appuient sur des données ouvertes et des sources officielles, complétées par vingt ans de relevés.</span></li>
+        <li>{{icone:users}}<strong>Relu avant publication</strong><span>Chaque avis et chaque correction est relu par un modérateur avant d’apparaître sur une fiche.</span></li>
+      </ul>
+      <div class="h-equipage__actions">
+        <a class="n-btn n-btn--primaire" href="/fr/proposer-un-lieu/">Proposer un lieu</a>
+        <a class="n-btn n-btn--secondaire" href="/fr/qui-sommes-nous/">Qui sommes-nous</a>
+        <a class="h-equipage__faq" href="/fr/questions-frequentes/">Questions fréquentes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="h-section h-section--avis" aria-label="Avertissement de navigation">
   <div class="s-contenu">
-    <div class="n-alerte">{{icone:info}}<div><div class="n-alerte__titre">Informations indicatives</div>Nootic ne remplace ni les cartes marines officielles ni les bulletins météo. Les coordonnées sont des repères, pas des points d’approche. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div>
+    <div class="n-alerte">{{icone:info}}<div><div class="n-alerte__titre">Informations indicatives</div>Portolea ne remplace ni les cartes marines officielles ni les bulletins météo. Les coordonnées sont des repères, pas des points d’approche. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div>
   </div>
 </section>

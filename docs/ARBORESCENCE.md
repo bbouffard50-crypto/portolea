@@ -33,14 +33,16 @@ Règles :
 - **Racine `/` :** page `x-default` (choix de langue, contenu en anglais). Jamais de redirection automatique selon l'IP ou la langue du navigateur (Googlebot explore depuis les États-Unis) ; au plus un bandeau « Disponible en français ».
 - **Pages vides :** une île sans mouillage ni port (146 sur 229 aujourd'hui) n'est pas indexée ; elle figure sur la fiche de l'archipel ou du pays. Un hub de type n'existe qu'à partir de 3 spots.
 
-## Home (construite : `site/`, D007)
-- En-tête : marque, langue, connexion. Ni menu ni barre basse tant que la carte, la recherche et les itinéraires n'ont pas leurs pages.
-- Ouverture : titre, recherche à suggestions et calcul d'itinéraire dans un même bloc, chiffres tirés des données, posés sur la carte plein écran des 216 escales (fond `antilles.pmtiles`, zooms 0 à 7) ; un clic sur un point ouvre sa bulle puis sa fiche.
-- Annuaire : chaque région présentée en deux phrases, puis ses destinations avec leur nombre de lieux (un lien par pays) ; liens vers les hubs du bassin.
-- Par île : les 8 îles qui comptent le plus de mouillages, liens vers leurs hubs de type, puis les autres hubs.
-- « Préparer une croisière aux Antilles » : saison, zones à éviter, formalités par pays, redevances, monnaies. Réponses chiffrées et datées, tirées des guides.
-- Exemple de fiche, hors ligne, contribution, questions fréquentes, avertissement de navigation.
-- Données structurées Organization, WebSite et FAQPage (générées depuis les questions visibles) ; `robots.txt`, `sitemap.xml` et `llms.txt` produits à l'assemblage.
+## Home (construite : `site/`, D007, refondue D060)
+- En-tête : marque et baseline, Destinations · Itinéraire · Préparer · Qui sommes-nous (icônes seules de 900 à 1 279 px), langue, connexion ; sous 900 px un menu `<details>` sans JavaScript (les quatre liens, Contact, Créer un compte). Le champ de recherche de l'en-tête existe sur toutes les pages ; sur l'accueil, `accueil.js` ne le montre qu'une fois le héros passé.
+- Héros en deux colonnes : H1 en grand (« Guide nautique des Antilles : où mouiller ce soir ? »), accroche, une pilule de recherche à suggestions (`recherche.js`), deux entrées (toutes les destinations, préparer un itinéraire), chiffres (mouillages, ports et marinas, pays), mosaïque de trois photos de couverture de trois pays, créditées, liées à leur fiche (`site/contenu/accueil-photos.json`, sinon les mouillages les mieux classés qui ont une couverture). Sur téléphone : titre, une photo 16:10, puis la recherche.
+- « Choisir une destination » : huit cartes-photo (`donnees.DESTINATIONS_ACCUEIL` : nom, mouillages, ports, photo choisie ou celle du mouillage le mieux classé de la zone), bouton vers `/fr/antilles/`, index « Par région » replié qui lie les 31 pays. Rail à défilement sur téléphone, grille 4 × 2 dès 900 px.
+- « Les mouillages les mieux notés des Antilles » : les cinq premiers du bassin (D045) en cartes : rang, Portolea score, photo de couverture ou planche de carte dessinée à l'assemblage (`site/carte_affiche.py`, trait de côte de `site/contenu/cotes.json`), lien vers le classement complet.
+- « Avant de partir » : quatre tuiles-questions vers les ancres du guide `/fr/preparer-sa-croisiere/`.
+- « Ce que vous dit chaque fiche » : bande sombre, quatre points (ancre, vent, règles, à terre), photo de Tyrrel Bay avec une carte d'exemple compacte (rose d'abri, fond, tenue, bouées), bouton vers la fiche.
+- « Écrit par ceux qui naviguent » : portrait du fondateur, trois engagements (repris de Qui sommes-nous), Proposer un lieu, Qui sommes-nous, Questions fréquentes. Puis l'avertissement de navigation.
+- Plus de carte interactive sur l'accueil (elle a sa page `/fr/carte/`, lot B ; le héros y mène par « Explorer la carte »), plus de mini-fiche ni de bouton Enregistrer (D020 révisée), plus de panneau itinéraire (le générateur a sa page), aucune date des données (page Crédits seulement, CLAUDE.md §8).
+- Données structurées : Organization (logo, réseaux, fondateur), WebSite, WebPage (image principale), ItemList des cinq mieux notés ; `og:image` et préchargement de la photo du héros. Les FAQPage vivent sur `/fr/questions-frequentes/` et `/fr/preparer-sa-croisiere/`.
 - Pas d'emplacement publicitaire sur l'accueil : la publicité va sur les fiches.
 
 ## Carte des Antilles (`/fr/carte/`, construite : `site/page_carte.py`, D060 lot B)
@@ -49,7 +51,7 @@ Règles :
 - Bibliothèques (MapLibre GL, pmtiles, basemaps Protomaps) servies par le site depuis `/assets/vendor/` (`etl/vendor.py`) : aucune ressource extérieure.
 
 ## Pages hors hiérarchie
-`/{lg}/carte/`, `/{lg}/recherche/`, `/{lg}/itineraires/` et `/{lg}/itineraires/nouveau/`, `/{lg}/compte/` (`connexion/`, `inscription/`), `/{lg}/avertissement/`, `/{lg}/credits/`, `/{lg}/conditions/`, `/{lg}/confidentialite/`, `/{lg}/mentions-legales/`.
+`/{lg}/carte/` (D060 lot B), `/{lg}/recherche/`, `/{lg}/itineraires/` et `/{lg}/itineraires/nouveau/`, `/{lg}/compte/` (`connexion/`, `inscription/`), `/{lg}/preparer-sa-croisiere/`, `/{lg}/questions-frequentes/`, `/{lg}/qui-sommes-nous/`, `/{lg}/contact/`, `/{lg}/avertissement/`, `/{lg}/credits/` (D060 : les quatre dernières et le guide sont des pages fixes, segment français dans toutes les langues), `/{lg}/conditions/`, `/{lg}/confidentialite/`, `/{lg}/mentions-legales/` (à construire).
 
 ## Fiche île
 - Fil d'Ariane (pays › archipel › île), carte de l'île avec ses spots.

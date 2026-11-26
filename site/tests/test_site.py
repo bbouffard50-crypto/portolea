@@ -25,6 +25,7 @@ import fiche_auto  # noqa: E402
 import attributs_mouillage  # noqa: E402
 import page_accueil  # noqa: E402
 import page_lieu  # noqa: E402
+import page_zone  # noqa: E402
 import services_port  # noqa: E402
 
 D = donnees.charger()
@@ -42,7 +43,9 @@ TYRREL = next(x for x in D["lieux"] if x["ext_key"] == CONTENU["lieu"])
 # Pages prévues par D003 et D005 que l'accueil peut lier sans qu'elles viennent des données.
 PAGES_FIXES = {"/fr/", "/en/", "/fr/carte/", "/fr/recherche/", "/fr/antilles/", "/fr/antilles/mouillages/", "/fr/antilles/ports/", "/fr/carte/",
                "/fr/itineraires/", "/fr/itineraires/nouveau/", "/fr/compte/", "/fr/compte/connexion/", "/fr/compte/inscription/",
-               "/fr/avertissement/", "/fr/credits/", "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"}
+               "/fr/avertissement/", "/fr/credits/", "/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/",
+               "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/proposer-un-lieu/",  # D060 : pages liées par l'accueil
+               "/fr/qui-sommes-nous/", "/fr/contact/"}  # D039, liées par la navigation et le menu (D060)
 
 
 class Slug(unittest.TestCase):
@@ -83,16 +86,26 @@ class Chemins(unittest.TestCase):
         self.assertFalse([c for c in D["chemins_lieux"].values() if c.endswith(hubs)])
 
 
+# Pages de Portolea sur les réseaux (pied de page) : seuls liens sortants hors crédits ; pas une source citée (D036).
+RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036")
+
+
 class Accueil(unittest.TestCase):
     def test_annuaire_couvre_tous_les_pays(self):
         couverts = {cle.split("/")[0] for _, _, cles in donnees.REGIONS for cle in cles} | donnees.HORS_ACCUEIL
         self.assertEqual({z["pays"] for z in D["zones"]} - couverts, set())
 
     def test_chiffres_viennent_des_donnees(self):
+        """D060 : les chiffres du héros, chacun dans son élément (nombre gabarisé par i18n) ; la description ne promet plus le hors ligne."""
         t = donnees.totaux(D)
-        for cle in ("lieux", "pays", "iles"):
-            self.assertIn(f"<dd>{t[cle]}</dd>", PAGE)
-        self.assertIn(f"{t['lieux']} mouillages, ports et repères", PAGE)
+        hero = re.search(r'<section class="h-hero".*?</section>', PAGE, re.S).group(0)
+        for texte in (f"<li>{t['mouillages']} mouillages</li>", f"<li>{t['ports']} ports et marinas</li>", f"<li>{t['pays']} pays et territoires</li>"):
+            self.assertIn(texte, hero)
+        self.assertIn(f"{t['pays']} pays et territoires, {t['iles']} îles.", PAGE)
+        description = re.search(r'<meta name="description" content="([^"]+)"', PAGE).group(1)
+        self.assertIn(f"{t['lieux']} mouillages, ports et repères", description)
+        self.assertNotIn("hors ligne", description)
+        self.assertNotIn("Données du", PAGE)  # CLAUDE.md §8 : la date des données n'est publique que sur la page Crédits
 
     def test_fichiers_versionnes_contre_le_cache(self):
         # Même version sur toutes les pages, tirée du contenu : une feuille en cache ne s'applique plus au nouveau HTML.
@@ -101,21 +114,56 @@ class Accueil(unittest.TestCase):
         self.assertIn('href="/assets/site.css?v=', PAGE)
         self.assertIn('data-index="/assets/recherche.json?v=', PAGE)
 
-    def test_barre_de_recherche_sobre_sous_le_h1(self):
-        # À la Google Maps : un seul champ, une loupe, un bouton itinéraire ; le H1 reste dans la barre, le reste sous la carte.
+    def test_heros(self):
+        """D060 : un H1 visible, une seule pilule de recherche, trois photos de couverture créditées (la première prioritaire),
+        deux entrées (explorer la carte, D060 lot B ; préparer un itinéraire) ; plus de carte, de panneau itinéraire, de mini-fiche
+        ni de bouton Enregistrer sur l'accueil."""
         hero = re.search(r'<section class="h-hero".*?</section>', PAGE, re.S).group(0)
-        self.assertEqual(len(re.findall(r'<input ', hero)), 3)  # recherche, départ, arrivée
+        self.assertEqual(len(re.findall(r'<input ', hero)), 1)
         self.assertEqual(hero.count('type="search"'), 1)
-        self.assertIn('<button class="h-outil__btn" type="submit" aria-label="Chercher">', hero)
-        self.assertIn('id="btn-route" aria-expanded="false" aria-controls="panneau-route"', hero)
-        self.assertIn('<div class="h-panneau" id="panneau-route" hidden>', hero)
+        self.assertIn('<button class="n-btn n-btn--primaire h-pilule__btn" type="submit">Chercher</button>', hero)
         self.assertRegex(hero, r'<h1 class="h-titre" id="titre">Guide nautique des Antilles&nbsp;: <span[^>]*>où mouiller ce soir&nbsp;\?</span></h1>')
-        self.assertNotIn("h-onglet", PAGE)
-        intro = re.search(r'<section class="h-intro".*?</section>', PAGE, re.S).group(0)
-        for classe in ("h-chapo", "h-chiffres", "h-exemples", "h-date"):
-            self.assertIn(f'class="{classe}"', intro.replace('class="t-lead h-chapo"', 'class="h-chapo"'))
-        for nom in ("bookmark", "x", "coins", "anchor", "sailboat"):  # dessinés par accueil.js dans la mini-fiche
-            self.assertIn(f'<symbol id="i-{nom}"', PAGE)
+        photos = re.findall(r'<img [^>]+>', hero)
+        self.assertEqual(len(photos), 3)
+        self.assertIn('fetchpriority="high"', photos[0])
+        for img in photos:  # photos de couverture, ou illustrations d'etl/illustrations.py (largeurs selon la source)
+            self.assertRegex(img, r'srcset="/assets/(?:photos|illustrations)/[\w-]+-480\.webp 480w, /assets/(?:photos|illustrations)/[\w-]+-960\.webp 960w')
+        self.assertEqual(hero.count('class="l-photo__credit"'), 3)
+        self.assertEqual(hero.count('h-mosaique__photo--grande'), 1)
+        for texte in ('href="/fr/carte/"', 'href="/fr/itineraires/nouveau/"'):
+            self.assertIn(texte, hero)
+        for absent in ("btn-route", "h-panneau", "h-fiche", 'class="h-plan"', "data-fond", "h-outil", 'id="i-bookmark"', "Enregistrer"):
+            self.assertNotIn(absent, PAGE)
+        self.assertNotIn("/assets/carte.js", PAGE)  # la carte interactive a quitté l'accueil
+        self.assertRegex(PAGE, r'<meta property="og:image" content="https://[^"]+/assets/photos/[\w-]+-960\.webp">')
+        self.assertIn('<link rel="preload" as="image" href="/assets/photos/', PAGE)
+
+    def test_destinations_en_cartes_photo(self):
+        """D060 : huit destinations en cartes-photo (nom, mouillages et ports, photo créditée hors du lien), puis l'index « Par région »
+        qui lie chaque pays de l'annuaire."""
+        section = re.search(r'<section class="h-section" id="destinations".*?</section>', PAGE, re.S).group(0)
+        cartes = re.findall(r'<li class="h-carte">(.*?)</li>', section, re.S)
+        self.assertEqual(len(cartes), len(donnees.DESTINATIONS_ACCUEIL))
+        for carte, cle in zip(cartes, donnees.DESTINATIONS_ACCUEIL):
+            self.assertIn(f'<a class="h-carte__lien" href="{D["chemins"][cle]}">', carte)
+            self.assertIn('<img src="/assets/photos/', carte)
+            self.assertLess(carte.index("</div></a>"), carte.index('class="l-photo__credit"'))  # le crédit, avec ses propres liens, hors du lien de la carte
+            self.assertRegex(carte, r'<div class="h-carte__faits">(?:<span>\d+ (?:mouillages?|ports?)</span>){1,2}</div>')  # un nombre nul ne s'affiche pas
+        index = re.search(r'<details class="h-index">(.*?)</details>', section, re.S).group(1)
+        liens = set(re.findall(r'href="([^"]+)"', index))
+        for region, _, cles in donnees.REGIONS:
+            self.assertIn(f'<h3 class="t-etiquette h-index__titre">{region}</h3>', index)
+            for cle in cles:
+                self.assertIn(D["chemins"][cle], liens)
+        self.assertNotIn("h-ile", section)  # plus de cartes d'îles sans photo sur l'accueil (elles restent sur les pages de groupement)
+
+    def test_chaque_photo_de_l_accueil_est_creditee(self):
+        images = re.findall(r'<img src="/assets/(?:photos|illustrations)/([\w-]+)-\d+\.webp"', PAGE)
+        self.assertGreaterEqual(len(images), 12)
+        self.assertEqual(len(images), len(set(images)))  # jamais deux fois la même image
+        self.assertEqual(len(images), PAGE.count('class="l-photo__credit"'))
+        for credit in re.findall(r'<p class="l-photo__credit">(.*?)</p>', PAGE):
+            self.assertTrue(credit.startswith(("Photo ", "Illustration ")), credit)
 
     def test_hubs_a_partir_de_trois_lieux(self):
         iles = donnees.iles_phares(D)
@@ -123,11 +171,18 @@ class Accueil(unittest.TestCase):
             self.assertGreaterEqual(h["n"], donnees.SEUIL_HUB)
 
     def test_liens_internes_connus(self):
+        """Tout lien interne de l'accueil mène à une page construite (ou prévue : PAGES_FIXES) ; les crédits photo sortent vers Commons."""
         connus = PAGES_FIXES | set(D["chemins"].values()) | set(D["chemins_lieux"].values())
         connus |= {chemin + segment + "/" for chemin in D["chemins"].values() for segment, _, _ in donnees.TYPES.values()}
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
-        self.assertGreater(len(liens), 80)
-        self.assertEqual([l for l in liens if not l.startswith("#") and l not in connus], [])
+        internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
+        self.assertTrue(60 < len(internes) < 130, len(internes))
+        self.assertEqual([l for l in internes if l not in connus], [])
+        self.assertEqual([l for l in liens if l.startswith("http") and l not in RESEAUX
+                          and not l.startswith(("https://commons.wikimedia.org/", "https://creativecommons.org/", "https://www.flickr.com/"))], [])
+        for chemin in ("/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/avertissement/", "/fr/credits/", "/fr/proposer-un-lieu/"):
+            self.assertIn(chemin, internes)
+            self.assertIn(chemin.strip("/") + "/index.html", FICHIERS)
 
     def test_balises_essentielles(self):
         self.assertEqual(len(re.findall(r"<h1[ >]", PAGE)), 1)
@@ -139,18 +194,64 @@ class Accueil(unittest.TestCase):
         self.assertNotIn("{{", PAGE)
 
     def test_donnees_structurees(self):
+        """D060 : l'accueil porte l'organisation (logo, réseaux, fondateur), le site, la page et la liste des mieux notés ;
+        les FAQPage vivent sur les pages où les questions sont visibles."""
         graphe = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', PAGE, re.S).group(1))["@graph"]
-        self.assertEqual({n["@type"] for n in graphe}, {"Organization", "WebSite", "FAQPage"})
-        faq = next(n for n in graphe if n["@type"] == "FAQPage")
-        self.assertEqual(len(faq["mainEntity"]), PAGE.count("data-faq-q"))
-        self.assertGreaterEqual(len(faq["mainEntity"]), 10)
-        for q in faq["mainEntity"]:
-            self.assertTrue(q["name"].endswith("?"), q["name"])
-            self.assertGreater(len(q["acceptedAnswer"]["text"]), 40, q["name"])
-        self.assertIn("Bahamas : Déclaration Click2Clear", json.dumps(faq, ensure_ascii=False))
+        self.assertEqual({n["@type"] for n in graphe}, {"Organization", "WebSite", "WebPage", "ItemList"})
+        organisation = next(n for n in graphe if n["@type"] == "Organization")
+        self.assertEqual(organisation["logo"]["url"], f"{build.SITE_URL}/assets/marque/apple-touch-icon.png")
+        self.assertEqual(set(organisation["sameAs"]), set(RESEAUX))
+        self.assertEqual(organisation["founder"]["@type"], "Person")
+        liste = next(n for n in graphe if n["@type"] == "ItemList")
+        self.assertEqual([x["position"] for x in liste["itemListElement"]], [1, 2, 3, 4, 5])
+        for x in liste["itemListElement"]:
+            self.assertIn(f'href="{x["url"][len(build.SITE_URL):]}"', PAGE)
+        self.assertNotIn("data-faq-q", PAGE)
+        for chemin, minimum in (("fr/questions-frequentes/index.html", 8), ("fr/preparer-sa-croisiere/index.html", 5)):
+            page = FICHIERS[chemin]
+            faq = next(n for n in graphe_de(page) if n["@type"] == "FAQPage")
+            self.assertEqual(len(faq["mainEntity"]), page.count("data-faq-q"))
+            self.assertGreaterEqual(len(faq["mainEntity"]), minimum)
+            for q in faq["mainEntity"]:
+                self.assertTrue(q["name"].endswith("?"), q["name"])
+                self.assertGreater(len(q["acceptedAnswer"]["text"]), 40, q["name"])
+            self.assertIn("BreadcrumbList", {n["@type"] for n in graphe_de(page)})
+        self.assertIn("Bahamas : Déclaration Click2Clear", json.dumps(graphe_de(FICHIERS["fr/preparer-sa-croisiere/index.html"]), ensure_ascii=False))
 
     def test_exemple_mene_a_la_fiche(self):
-        self.assertIn(f'<a href="{URL_FICHE}">Voir la fiche de Tyrrel Bay</a>', PAGE)
+        self.assertIn(f'<a class="n-btn h-sombre__btn" href="{URL_FICHE}">Voir la fiche de Tyrrel Bay</a>', PAGE)
+
+    def test_mieux_notes_en_cartes(self):
+        """D060 : les cinq premiers du bassin (D045) en cartes : rang, note seule dans son élément, photo ou planche de carte, lien."""
+        section = re.search(r'<section class="h-section h-section--surface" id="mieux-notes".*?</section>', PAGE, re.S).group(0)
+        cartes = re.findall(r'<li class="h-carte h-score">(.*?)</li>', section, re.S)
+        self.assertEqual(len(cartes), 5)
+        self.assertEqual([re.search(r'<span class="h-score__rang">(\d+)</span>', c).group(1) for c in cartes], ["1", "2", "3", "4", "5"])
+        for carte in cartes:
+            self.assertRegex(carte, r'<div class="h-score__note">\d,\d<small>/10</small></div>')
+            self.assertTrue('<img src="/assets/photos/' in carte or '<svg class="h-planche"' in carte, carte[:200])
+            self.assertRegex(carte, r'<a class="h-carte__lien" href="/fr/[^"]+/">')
+        self.assertIn("Tout le classement des Antilles", section)
+        self.assertNotIn("h-ile__top", PAGE)
+        self.assertNotIn('<ol class="z-classement">', PAGE)
+
+    def test_pages_dediees(self):
+        """D060 : guide, questions fréquentes, avertissement et crédits construits, dans le plan du site et llms.txt ;
+        les formalités des pages pays se lisent toujours, depuis le guide."""
+        for nom, titre in (("preparer-sa-croisiere", "Préparer sa croisière aux Antilles"), ("questions-frequentes", "Questions fréquentes sur Portolea"),
+                           ("avertissement", "Avertissement de navigation"), ("credits", "Crédits, sources et licences")):
+            page = FICHIERS[f"fr/{nom}/index.html"]
+            self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1)
+            self.assertIn(f'<h1 class="t-h1" id="titre">{titre}</h1>', page)
+            self.assertIn(f"{build.SITE_URL}/fr/{nom}/", FICHIERS.get("sitemap-fr.xml", FICHIERS["sitemap.xml"]))
+            self.assertIn(f"/fr/{nom}/", FICHIERS.get("fr/llms.txt", FICHIERS["llms.txt"]))  # D043 : la racine sert l'anglais
+        guide = FICHIERS["fr/preparer-sa-croisiere/index.html"]
+        for ancre in ("saison", "securite", "formalites", "redevances", "monnaies"):
+            self.assertIn(f'id="{ancre}"', guide)
+        self.assertEqual(len(page_zone.formalites()), 13)  # 11 lignes, dont deux à deux pays (Porto Rico et Îles Vierges, Saint-Martin et Sint Maarten)
+        self.assertIn("Permis de croisière de 30 jours", FICHIERS["fr/bahamas/index.html"])
+        self.assertIn(donnees.DATE_DONNEES, FICHIERS["fr/credits/index.html"])
+        self.assertNotIn("Sans réseau au mouillage", PAGE)  # promesse retirée tant que le hors ligne n'existe pas
 
     def test_entete(self):
         """D039, D060 : quatre liens de navigation (icône seule de 900 à 1 279 px, libellé gardé), un menu <details> pour le téléphone."""
@@ -171,10 +272,14 @@ class Accueil(unittest.TestCase):
         self.assertEqual(liens, ["/fr/"])
         self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
         self.assertIn('<a class="n-btn n-btn--discret" href="/fr/compte/" data-membre hidden>Mon espace</a>', entete)  # traduit avec la page
+        pied = re.search(r'<footer class="s-pied">(.*?)</footer>', PAGE, re.S).group(1)
+        for chemin in ("/fr/carte/", "/fr/preparer-sa-croisiere/", "/fr/questions-frequentes/", "/fr/contact/", "/fr/avertissement/", "/fr/credits/"):
+            self.assertIn(f'href="{chemin}"', pied)
 
     def test_aucune_ressource_externe(self):
-        externes = re.findall(r'(?:src|href)="(https?://[^"]+)"', PAGE)
-        self.assertEqual([u for u in externes if not u.startswith(build.SITE_URL)], [])
+        """Rien ne se charge ailleurs que sur le site (scripts, feuilles, images) ; seuls des liens sortent (crédits photo, réseaux)."""
+        externes = re.findall(r'(?:src|<link[^>]*href)="(https?://[^"]+)"', PAGE)
+        self.assertEqual([u for u in externes if not u.startswith(build.SITE_URL) and u not in RESEAUX], [])
 
     def test_polices_hebergees(self):
         """Polices servies par le site et préchargées ; un repli métrique attend chacune ; les aperçus les intègrent (D023)."""
@@ -194,16 +299,23 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 122),
-                                ("assets/site.css", 82), ("assets/accueil.js", 26), ("assets/site.js", 5),
+        for chemin, maximum in (("fr/index.html", 80),
+                                ("fr/grenade/carriacou/tyrrel-bay/index.html", 129),  # en-tête complet (D063) et liens du pied (D060) : 126,6 Ko
+                                ("assets/site.css", 96),  # D060 : accueil en cartes-photo et pages guide ; D063 : en-tête : 94,6 Ko
+                                ("assets/accueil.js", 4),  # D060 : plus que la recherche
+                                ("assets/site.js", 5),
                                 ("assets/lieu.js", 16),  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
                                 ("assets/carte.js", 6), ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 30)
+        self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
 
 
 def graphe(page):
     return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))["@graph"]
+
+
+graphe_de = graphe
 
 
 def section(page, ident):
@@ -283,7 +395,8 @@ class Fiche(unittest.TestCase):
         self.assertIn("data-recherche-entete", FICHE)
         self.assertIn('id="q-entete"', FICHE)
         self.assertIn('<symbol id="i-anchor"', FICHE)
-        self.assertNotIn("data-recherche-entete", PAGE)
+        self.assertIn("data-recherche-entete", PAGE)  # D060 : sur l'accueil aussi, montré par accueil.js une fois le héros passé
+        self.assertIn("s-entete--recherche", FICHIERS["assets/accueil.js"])
         self.assertLess(FICHE.index("/assets/site.js?"), FICHE.index("/assets/recherche.js?"))
         self.assertLess(PAGE.index("/assets/recherche.js?"), PAGE.index("/assets/accueil.js?"))
         self.assertIn("window.nootic.recherche", FICHIERS["assets/recherche.js"])
@@ -649,14 +762,6 @@ class CarteInteractive(unittest.TestCase):
             octets = copies[f"assets/vendor/{chemin}"].read_bytes()
             self.assertEqual("sha256-" + base64.b64encode(hashlib.sha256(octets).digest()).decode("ascii"), empreinte, chemin)
 
-    def test_carte_de_l_accueil(self):
-        self.assertIn('data-fond="/assets/carte/antilles.pmtiles"', PAGE)
-        self.assertIn("var VUE = [[-85.5, 9.3], [-58.1, 21.1]];", FICHIERS["assets/accueil.js"])  # vue d'ouverture du fondateur
-        self.assertRegex(PAGE, r'<script src="/assets/carte\.js\?v=[0-9a-f]{8}" defer></script>')
-        apercu = FICHIERS["apercu/accueil.html"]
-        archive = re.search(r'<script type="text/plain" id="fond-accueil">([^<]+)</script>', apercu).group(1)
-        self.assertTrue(base64.b64decode(archive).startswith(b"PMTiles"))
-
     def test_styles_de_carte_sans_feuille_exterieure(self):
         # L'aperçu refuse les feuilles de style extérieures : sans ces règles, les repères quittent leur place au zoom.
         for nom in ("lieu.js", "carte.js", "carte-zones.js", "accueil.js"):
@@ -835,12 +940,12 @@ class Apercu(unittest.TestCase):
 
     def test_fragment_pour_artifact(self):
         self.assertFalse(re.search(r"<!doctype|<(?:html|head|body)[\s>]", ARTIFACT, re.I))
-        self.assertIn("<title>Accueil Nootic</title>", ARTIFACT[:400])
+        self.assertIn("<title>Accueil Portolea</title>", ARTIFACT[:400])
 
     def test_liens_entre_apercus(self):
-        self.assertIn('<a href="tyrrel-bay.html">Voir la fiche de Tyrrel Bay</a>', LOCAL)
+        self.assertIn('<a class="n-btn h-sombre__btn" href="tyrrel-bay.html">Voir la fiche de Tyrrel Bay</a>', LOCAL)
         self.assertIn('<a href="accueil.html">Nootic</a>', FICHE_LOCAL)  # fil d'Ariane
-        self.assertIn(f'<a href="{URL_FICHE}">', PAGE)  # le site publié garde ses vraies adresses
+        self.assertIn(f'href="{URL_FICHE}"', PAGE)  # le site publié garde ses vraies adresses
 
     def test_fiche_sans_fichier_externe(self):
         self.assertTrue(FICHE_LOCAL.startswith("<!doctype html>\n<html lang=\"fr\">"))

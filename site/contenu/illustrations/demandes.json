@@ -1,0 +1,27 @@
+{
+ "_note": "Demandes d'illustrations de l'accueil (etl/illustrations.py, D060). « style » précède chaque « prompt » envoyé au modèle. Formats acceptés par Gemini : 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16. L'ordre est celui du héros : la première en grand (4:3 sur ordinateur, recadrée en 16:10 sur téléphone), les deux suivantes en petit (3:2). Pour mettre une photo à vous à la place : déposez data/raw/illustrations/<id>.jpg (ou .png, .webp) puis lancez `python3 etl/illustrations.py --preparer` ; elle passe avant la génération.",
+ "style": "Editorial illustration for a sailing guide to the Caribbean: hand-painted watercolour and ink look, soft morning light, palette of turquoise water, pale sand, deep green hills and white trade-wind clouds, calm, precise and inviting. No text, no logo, no watermark, no people in close-up.",
+ "images": [
+  {
+   "id": "heros-1",
+   "format": "4:3",
+   "titre": "Baie des Antilles au crépuscule, notes Portolea",
+   "alt": "Illustration : une baie des Antilles au crépuscule, voiliers au mouillage, et trois étiquettes Portolea (note, profondeur, abri, part d’avis positifs) au-dessus des mouillages",
+   "prompt": "A sailing yacht at anchor in a turquoise lagoon protected by a coral reef, small sandy islets with palm trees, a dinghy pulled up on the beach, light trade-wind clouds, seen from slightly above like from a hilltop, Tobago Cays in the Grenadines."
+  },
+  {
+   "id": "heros-2",
+   "format": "3:2",
+   "titre": "Les Saintes",
+   "alt": "Illustration : la baie des Saintes, voiliers sur bouées devant le bourg et le Pain de Sucre",
+   "prompt": "A sheltered bay with sailboats on mooring buoys in front of a small Creole village with red roofs and a church, a steep green sugarloaf hill, a few colourful fishing boats, Terre-de-Haut in Les Saintes, Guadeloupe."
+  },
+  {
+   "id": "heros-3",
+   "format": "3:2",
+   "titre": "Arrivée au port",
+   "alt": "Illustration : un catamaran entre dans un chenal de marina au soleil couchant, pélicans sur les pieux, mangrove",
+   "prompt": "A cruising catamaran entering a marina channel at golden hour, brown pelicans perched on wooden posts, mangrove shore, a distant rain shower over green hills, Le Marin in Martinique."
+  }
+ ]
+}
