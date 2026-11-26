@@ -261,12 +261,16 @@ class Serveur(unittest.TestCase):
         importer = lambda f, appliquer=False: self.requete("POST", "/api/import", {"contenu": json.dumps(f), "appliquer": appliquer})  # noqa: E731
         self.assertEqual(importer(fichier)[1], {"changements": [], "erreurs": []})  # aller-retour sans changement
         lieux = {f["cle"]: f for f in fichier["lieux"]}
-        m = lieux[serveur.attributs_mouillages.mouillages()[0][0]]
+        premier = serveur.attributs_mouillages.mouillages()[0]
+        m = lieux[premier[0]]
         code, liste = self.requete("POST", "/api/export", {"cles": [m["cle"]]})  # la liste affichée seulement
         self.assertEqual((code, [f["cle"] for f in liste["lieux"]], liste["zones"]), (200, [m["cle"]], []))
         port = next(f for f in fichier["lieux"] if "services" in f)
         ile = next(z for z in fichier["zones"] if z["info"]["niveau"] == "ile")
-        nuit = "agreable" if m["bref"]["nuit"] == "jour" else "jour"  # D029 : nuit forcée (agreable, calme, jour)
+        calcul = serveur.attributs_mouillage.automatique(premier[4]).get("nuit", "")
+        # D029 : nuit forcée (agreable, calme, jour) ; ni la valeur affichée (un test précédent a pu la forcer), ni celle du calcul,
+        # que le fondateur n'a pas à recopier et qui n'est donc pas gardée
+        nuit = next(v for v in ("agreable", "calme", "jour") if v not in (m["bref"]["nuit"], calcul))
         m.update(nom=f"{m['nom']} (import)", description="Baie calme.", activites=["plage"])
         m["bref"]["nuit"] = nuit
         port["services"]["eau"] = "oui"

@@ -204,10 +204,10 @@ def verifier_lieu(entree, source, zones):
     if not nom:
         raise ValueError("Le nom est obligatoire.")
     sous_type = entree.get("sous_type") or None
-    if sous_type in imp.TYPES:
+    if source and sous_type == source["sous_type"]:
+        type_ = source["type"]  # sous-type inchangé : type d'origine (tiré du guide, nature OSM), même si le libellé en suggère un autre
+    elif sous_type in imp.TYPES:
         type_ = imp.TYPES[sous_type]
-    elif source and sous_type == source["sous_type"]:
-        type_ = source["type"]  # nature OSM d'origine, type tiré du guide
     else:
         raise ValueError("Type inconnu.")
     if entree.get("zone_key") not in zones:

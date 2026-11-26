@@ -86,6 +86,13 @@ class Verifier(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.verifier_lieu(entree(sous_type="place=town"), None, PAR_CLE)
 
+    def test_sous_type_inchange_garde_le_type_du_guide(self):
+        """Îlet Pinel, Roseau, Gran Roque… : mouillages du guide au sous-type « Repère » ; les enregistrer (ou réimporter
+        l'export de l'admin) ne doit pas en faire des points d'intérêt. Choisir ce sous-type, lui, change le type."""
+        source = {**LIEU, "type": "mouillage", "sous_type": "Repère géographique"}
+        self.assertEqual(c.verifier_lieu(entree(sous_type="Repère géographique"), source, PAR_CLE)["type"], "mouillage")
+        self.assertEqual(c.verifier_lieu(entree(sous_type="Repère géographique"), LIEU, PAR_CLE)["type"], "poi")
+
     def test_sans_position_efface_les_coordonnees(self):
         x = c.verifier_lieu(entree(coord_status="nc", lat="", lon=""), LIEU, PAR_CLE)
         self.assertEqual((x["lat"], x["lon"]), (None, None))

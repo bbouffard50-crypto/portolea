@@ -313,8 +313,8 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 142),  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
-                                ("assets/site.css", 100),  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 143),  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+                                ("assets/site.css", 101),  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 5),
                                 ("assets/lieu.js", 16),  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
@@ -425,7 +425,7 @@ class Fiche(unittest.TestCase):
                            r"|Passage «", re.I)
         fautes = []
         for chemin, texte in FICHIERS.items():
-            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/(?:credits|compte)/", chemin):  # compte : fournisseurs de connexion
+            if not chemin.endswith(".html") or chemin.startswith("apercu/") or re.match(r"\w\w/(?:credits|compte|conditions|confidentialite|mentions-legales)/", chemin):  # compte et pages légales : fournisseurs de connexion et sous-traitants, à nommer (RGPD)
                 continue
             t = re.sub(r"<script.*?</script>|<head>.*?</head>|<figcaption class=\"l-carte__legende\">.*?</figcaption>"
                        r"|<p class=\"l-corriger n-avis-officiel\">.*?</p>|<div class=\"n-alerte[^\"]*n-avis-officiel\".*?avant de partir\.</p></div></div>"  # D064 : avis officiels datés, organisme cité
@@ -925,6 +925,7 @@ class Carte(unittest.TestCase):
         clic (attribution OpenStreetMap et Protomaps, réseaux, licences des photos, vidéos YouTube et leurs vignettes)."""
         autorises = {"www.openstreetmap.org", "protomaps.com", "creativecommons.org", "www.youtube.com", "www.youtube-nocookie.com", "i.ytimg.com"}
         autorises |= {re.match(r"https://([^/]+)", u).group(1) for u in RESEAUX}
+        autorises.add("www.exemple.com")  # exemple de saisie dans un message d'erreur de compte.js, jamais chargé
         scripts = {nom: texte for nom, texte in FICHIERS.items() if nom.startswith("assets/") and nom.endswith(".js")}
         self.assertIn("assets/carte-zones.js", scripts)
         self.assertIn("assets/en/carte-zones.js", scripts)
@@ -1310,7 +1311,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 712)  # D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 713)  # Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

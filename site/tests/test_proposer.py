@@ -88,7 +88,7 @@ class Admin(unittest.TestCase):
         self.assertEqual(appels[0], ("/rest/v1/suggestions?id=eq.2", {"statut": "publie", "motif_refus": None, "place_ext_key": "admin/abc"}))
         self.assertNotIn("place_ext_key", appels[1][1])
         js = (RACINE / "admin/moderation.js").read_text(encoding="utf-8")
-        for attendu in ("'Créer la fiche'", "api('/api/lieu'", "statut_publication: 'brouillon'", "decider('accepter', { place_ext_key: r.k })", "propositionsCarte", "'#e8590c'"):
+        for attendu in ("'Créer la fiche'", "api('api/lieu'", "statut_publication: 'brouillon'", "decider('accepter', { place_ext_key: r.k })", "propositionsCarte", "'#e8590c'"):
             self.assertIn(attendu, js, attendu)
 
 
