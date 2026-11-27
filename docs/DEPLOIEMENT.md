@@ -57,3 +57,14 @@ Planifier `etl/meteo.py` toutes les 6 h (GitHub Actions, dépôt à créer) et s
 autorise le site à lire ces fichiers depuis un autre domaine (CORS). Construire le site avec
 `PORTOLEA_METEO=https://portolea-meteo.pages.dev python3 site/build.py` ; sans cette variable, la fiche lit `/meteo/` du site,
 figé au dernier déploiement du site (caché au bout de 72 h).
+
+## Tâche de nuit et dépôt GitHub (D076)
+Dépôt privé `bbouffard50-crypto/portolea`. Le Mac pousse `main` par une clé de déploiement (`~/.ssh/portolea_deploy`).
+Crochet `ln -s ../../etl/crochet_push.sh .git/hooks/reference-transaction` : après chaque commit sur main, `etl/binaires.py publier`
+(photos et fonds de carte, hors Git, vers le projet Pages `portolea-binaires`, seulement s'ils ont changé) puis `git push`.
+Journal `data/admin/push.log`.
+`.github/workflows/site-nuit.yml`, chaque nuit à 2 h aux Antilles : récupère photos et fonds de carte (cache plus ce qui a changé),
+reconstruit le site, tient le registre des dates des fiches et l'empreinte de la dernière publication sur la branche `donnees`,
+et publie `dist/` seulement si le site a changé et si la variable du dépôt `PUBLICATION_AUTO` vaut `oui`.
+Réglages du dépôt : secret `CLOUDFLARE_API_TOKEN` (modèle « Edit Cloudflare Workers », ou Pages : modifier), variables
+`CLOUDFLARE_ACCOUNT_ID`, `PUBLICATION_AUTO`, et plus tard `PORTOLEA_URL`, `PORTOLEA_METEO`, `PORTOLEA_FREQUENTATION`.

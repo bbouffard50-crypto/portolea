@@ -31,3 +31,4 @@ data/admin/acces.json
 # retours des membres sur les itinéraires, avec leurs commentaires (etl/retours_itineraires.py, D065)
 data/review/retours-itineraires-detail.csv
 data/raw/veille-evenements/
+data/admin/push.log

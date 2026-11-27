@@ -1,11 +1,12 @@
 """Date de la dernière mise à jour des fiches (D076).
 
 La date d'une fiche ne change que si l'empreinte de son contenu change : une fiche reconstruite à l'identique garde sa date.
-Le registre {chemin de la fiche : {"empreinte", "date"}} est dans contenu/maj-fiches.json ; seul `python3 build.py` l'écrit
-(les tests construisent le site sans y toucher). Les blocs rapides (météo, sargasses…) sont lus par la page : hors empreinte.
+Le registre {chemin de la fiche : {"empreinte", "date"}} est dans contenu/maj-fiches.json ; seule la tâche de nuit l'écrit
+(.github/workflows/site-nuit.yml, qui le garde sur la branche `donnees`). Les blocs rapides (météo, sargasses…) sont lus par la page : hors empreinte.
 """
 import hashlib
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -43,5 +44,7 @@ def appliquer(pages):
 
 
 def ecrire():
-    if NOUVEAU is not None:
+    """Seule la tâche de nuit tient le registre (PORTOLEA_REGISTRE_MAJ=1, branche `donnees`) : un build local calcule
+    les dates sans le réécrire."""
+    if NOUVEAU is not None and os.environ.get("PORTOLEA_REGISTRE_MAJ") == "1":
         REGISTRE.write_text(json.dumps(NOUVEAU, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
