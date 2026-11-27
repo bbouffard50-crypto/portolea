@@ -404,6 +404,19 @@ async function construire(e) {
   bouton.disabled = false;
 }
 
+// En ligne (codespace), OpenStreetMap refuse ses tuiles à l'admin (règle d'usage de ses serveurs bénévoles) : fond vectoriel
+// d'OpenFreeMap, gratuit et sans clé, posé sous les couches de l'admin. En local, les tuiles d'OSM restent (D069).
+const EN_LIGNE = !['localhost', '127.0.0.1'].includes(location.hostname);
+
+function fondEnLigne() {
+  fetch('https://tiles.openfreemap.org/styles/liberty').then(r => r.json()).then(s => {
+    carte.setGlyphs(s.glyphs);
+    carte.setSprite(s.sprite);
+    for (const [id, source] of Object.entries(s.sources)) carte.addSource(id, source);
+    for (const couche of s.layers) carte.addLayer(couche, 'osm');
+  }).catch(() => carte.setLayoutProperty('osm', 'visibility', 'visible'));
+}
+
 function initCarte() {
   carte = new maplibregl.Map({
     container: 'carte', bounds: [[-85, 9], [-59, 27.5]], maxZoom: 18,
@@ -418,7 +431,7 @@ function initCarte() {
         polygone: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
       },
       layers: [
-        { id: 'osm', type: 'raster', source: 'osm' },
+        { id: 'osm', type: 'raster', source: 'osm', layout: { visibility: EN_LIGNE ? 'none' : 'visible' } },
         { id: 'balisage', type: 'raster', source: 'balisage', minzoom: 10 },
         { id: 'polygone-aplat', type: 'fill', source: 'polygone', filter: ['==', ['geometry-type'], 'Polygon'],
           paint: { 'fill-color': '#9e2168', 'fill-opacity': 0.18 } },
@@ -440,6 +453,7 @@ function initCarte() {
   carte.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   carte.addControl(new maplibregl.ScaleControl({ unit: 'nautical' }), 'bottom-left');
   carte.on('load', () => { if (E) majCarte(ongletActif === 'lieux' ? filtres() : E.lieux); });
+  if (EN_LIGNE) carte.on('load', fondEnLigne);
   const bulle = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
   carte.on('mousemove', 'lieux', e => {
     carte.getCanvas().style.cursor = 'pointer';
