@@ -76,7 +76,15 @@ console.log(JSON.stringify({
   sansDate: leger(M.programme({depart: marin.depart, nuits: 7, mois: 7, annee: 2027, bateau: cata})),
   simpson: leger(M.programme({...marin, depart: k('Simpson Bay Marina'), fin: '2027-02-11'})),
   nuit: leger(M.programme({...marin, fin: '2027-02-16', niveau: 'expert', loue: false, rythme: 'intense', nuit: 'voulue', heureRetour: '17:00'})),
-  nuitLoueur: leger(M.programme({...marin, fin: '2027-02-16', niveau: 'expert', rythme: 'intense', nuit: 'voulue'})),
+  nuitJunior: leger(M.programme({...marin, fin: '2027-02-16', niveau: 'junior', rythme: 'intense', nuit: 'voulue'})),
+  nuitConfirme: leger(M.programme({...marin, fin: '2027-02-16', rythme: 'intense', nuit: 'voulue'})),
+  // Retours du fondateur du 27/11/2026 : Bas-du-Fort → Saint-Martin, Marina Royale derrière son pont, un bateau à moteur.
+  royale: M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Royale'), nuits: 10, mois: 1, annee: 2027, bateau: cata}).erreur,
+  versSxm: leger(M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Fort Louis'), nuits: 8, mois: 1, annee: 2027, bateau: cata})),
+  pisteSxm: M.programme({depart: k('Marina Fort Louis'), retour: k('Marina Bas-du-Fort'), nuits: 10, mois: 1, annee: 2027, bateau: cata}).piste,
+  g10: M.programme({...soir, fin: '2027-02-16'}).escales,
+  vedetteSxm: leger(M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Fort Louis'), nuits: 4, mois: 1, annee: 2027,
+                                 bateau: {type: 'moteur_rapide', longueur: 12, tirant: 1}})),
   grenade: leger(M.programme({...marin, depart: k('Port Louis Marina'), niveau: 'expert'})),
   allerConfirme: leger(M.programme({...marin, retour: k('Port Louis Marina'), fin: '2027-02-16'})),
   allerJunior: M.programme({...marin, retour: k('Port Louis Marina'), fin: '2027-02-16', niveau: 'junior'}),
@@ -341,7 +349,29 @@ class Itineraire(unittest.TestCase):
         self.assertTrue("15:00" <= f["departLocal"] <= "17:00" and "06:30" <= f["arriveeLocal"] <= "12:00", f)
         self.assertEqual((p["jours"][x + 1]["type"], p["jours"][x + 1]["nuit"]), ("repos", f["vers"]))  # une journée de repos à l'arrivée
         self.assertEqual(p["niveau"], 3)
-        self.assertEqual([f for f in self.R["nuitLoueur"]["jours"] if f["type"] == "nuit_en_mer"], [])  # bateau loué sans dérogation
+        # La case « J'autorise la navigation de nuit » suffit, bateau loué compris (fondateur, 27/11/2026), sauf à un équipage amateur.
+        self.assertEqual([f for f in self.R["nuitJunior"]["jours"] if f["type"] == "nuit_en_mer"], [])
+        self.assertEqual(len([f for f in self.R["nuitConfirme"]["jours"] if f["type"] == "nuit_en_mer"]), 1)
+
+    def test_retours_du_27_11(self):
+        """Fondateur, 27/11/2026 : « entre Bas-du-Fort et Saint-Martin en 10 jours, il me dit que ce n'est pas possible ». Marina
+        Royale est derrière le pont de Sandy Ground : la page le dit et propose le port voisin, au lieu d'« étapes trop longues ».
+        En aller simple vers un port à plus d'une journée, le lendemain de l'embarquement fait route (8 nuits au lieu de 9). Un
+        bateau à moteur rapide fait ses étapes à sa vitesse : quatre nuits suffisent."""
+        self.assertIn("pont de Sandy Ground", self.R["royale"])
+        self.assertIn("Marina Fort Louis", self.R["royale"])
+        p = self.R["versSxm"]
+        self.assertNotIn("erreur", p)
+        self.assertEqual(p["jours"][1]["type"], "navigation")  # pas de journée à quai après l'embarquement
+        self.assertTrue(p["escales"][-1].endswith("Marina Fort Louis"), p["escales"])
+        # Retour vers le sud en dix nuits : rien de jour (quatre pays, entrée et sortie aux heures des bureaux) ; la page propose
+        # la navigation de nuit, essayée pour de bon (une nuit en mer de Nevis à la Guadeloupe).
+        self.assertEqual(self.R["pisteSxm"], {"nuits": 10, "nuit": True})
+        # Calage sur les exemples du fondateur (12knots, GlobeSailor) : les Tobago Cays dès dix nuits depuis Le Marin.
+        self.assertTrue(any("Petit Bateau" in c or "Petit Rameau" in c for c in self.R["g10"]), self.R["g10"])
+        v = self.R["vedetteSxm"]
+        self.assertNotIn("erreur", v)
+        self.assertTrue(any(f.get("etape") and f["etape"]["nm"] > 60 for f in v["jours"]), v["jours"])  # au-delà des 60 milles d'un voilier
 
     def test_grenade_et_carriacou(self):
         p = self.R["grenade"]
@@ -488,6 +518,7 @@ class Itineraire(unittest.TestCase):
     def test_los_roques_piste_et_traversee(self):
         """Los Roques depuis Le Marin, 372 milles en ligne droite. Par étapes de jour : hors de portée, et le programme dit ce
         qu'il faudrait (avant : « hors de portée pour ce bateau et ce niveau », quel que soit le nombre de nuits, jusqu'à 30).
+        La piste est la navigation de nuit, au même niveau (fondateur, 27/11/2026 : une case du formulaire, avant le skipper).
         Avec un skipper professionnel et la navigation de nuit : quinze nuits, comme le fondateur l'a fait, des traversées de
         plusieurs jours à l'aller et au retour, tirées droit (avant les arêtes du large : 456 milles par Los Testigos)."""
         defaut, skipper = self.R["roques"]
@@ -495,7 +526,7 @@ class Itineraire(unittest.TestCase):
         self.assertFalse(manque["atteint"])
         self.assertTrue(372 <= manque["milles"] <= 392, manque)
         piste = manque["piste"]
-        self.assertEqual((piste["niveau"], piste["nuit"], piste["verifie"]), ("expert", True, True))
+        self.assertEqual((piste["niveau"], piste["nuit"], piste["verifie"]), (None, True, True))
         self.assertTrue(10 <= piste["nuits"] <= 13 and piste["mer"]["aller"] >= 2 and 372 <= piste["mer"]["nm"] <= 392, piste)
         self.assertEqual(piste["mer"]["longes"], [])  # le pays de la destination n'est pas « longé » : son avertissement suffit
         self.assertNotIn("zone_deconseillee", defaut["alertes"])  # le programme rendu n'y va pas
@@ -571,7 +602,7 @@ class Itineraire(unittest.TestCase):
         self.assertIn("tres_beau", self.F["lib"]["cv"]["paysage"][1])
         self.assertEqual(self.F["lib"]["ac"]["randonnee"][1], "footprints")  # libellé, icône
         salt = next(e for e in self.D["lieux"] if "Salt Whistle" in e["k"])
-        self.assertEqual((salt["p"], salt["cl"]), ("VC", 0.7))  # 14 programmes sur 20 dorment à Mayreau, la plupart ici
+        self.assertEqual((salt["p"], salt["cl"]), ("VC", 0.68))  # 15 programmes sur 22 dorment à Mayreau, la plupart ici
         self.assertNotIn("cl", next(e for e in self.D["lieux"] if "Anse Chastanet" in e["k"]))  # jamais nommée par un programme
         self.assertEqual(self.F["zones"]["VC"]["m"][:9], "Dollar EC")
         self.assertEqual(self.F["zones"]["VC/archipel:Grenadines"]["n"][:4], "les ")  # « les Grenadines » : l'article pour les titres

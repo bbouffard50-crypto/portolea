@@ -14,6 +14,10 @@
     cata: [[43, 5.5, 6.5], [48, 6, 7], [999, 6.5, 7.5]],
     moteur: { moteur_lent: 8, moteur_semi: 14, moteur_rapide: 22 },
     rapideExpose: 12,          // nœuds : un bateau planant ralentit dans la mer du large
+    // Bateau à moteur (fondateur, 27/11/2026 : « il va beaucoup plus vite qu'un voilier ») : les milles d'une étape de jour, du
+    // rythme et de la portée suivent sa vitesse, rapportée aux 6,5 nœuds d'un catamaran dans les canaux ; les heures du niveau
+    // restent. `etapeMax` : milles au plus d'une étape au moteur (autonomie en carburant, avec la réserve).
+    moteurRef: 6.5, etapeMax: 150,
     pres: { mono: 45, cata: 55 },                 // degrés du vent en dessous desquels on louvoie
     louvoyage: { mono: 1.4, cata: 1.7 },          // distance parcourue en tirant des bords
     coef: { louvoyage: 0.75, pres: 0.85, travers: 1, arriere: 0.85 },
@@ -57,7 +61,9 @@
     avitaillement: { famille: 3, autres: 4 },     // jours entre deux escales où l'on trouve des commerces
     eau: 7,                    // nuits entre deux points d'eau (réservoirs d'un bateau de location, usage économe)
     classique: 2,              // points d'une escale où tous les programmes du secteur passent la nuit ; en proportion sinon
-    classiqueVoeu: 3,          // de plus, la première fois, pour un coin classique de la destination (les Tobago Cays, Salt Whistle Bay)
+    classiqueVoeu: 5,          // de plus, la première fois, pour un coin classique de la destination (les Tobago Cays, Salt Whistle Bay) ;
+                               // 3 jusqu'au 27/11/2026 : depuis Le Marin en dix nuits, une troisième nuit à Bequia passait avant les
+                               // Tobago Cays, que font 20 programmes réels sur 22 (dont 12knots et GlobeSailor, donnés par le fondateur)
     inconnue: 3.5,             // note au plus d'une escale que le guide ne connaît que par son nom
     connue: 0.75,              // part connue des critères à partir de laquelle la note d'une escale vaut entière (confiance « élevée »)
     paysage: 0.25,             // points par point de paysage au-dessus ou au-dessous de 6 : un port de commerce (2) perd 1, les Pitons (10) gagnent 1
@@ -314,6 +320,15 @@
     function programme(demande, options) {
       var o = options || {}, depart = parCle[demande.depart], retour = parCle[demande.retour || demande.depart];
       if (!depart || !retour) return { erreur: 'Escale de départ ou de retour inconnue.' };
+      // Port derrière un pont dont l'ouverture n'est pas sûre (Marina Royale, pont de Sandy Ground) : le dire, et le port voisin.
+      var bloque = [depart, retour].filter(function (l) { return ponts(l) === null; })[0];
+      if (bloque) {
+        var voisin = lieux.filter(function (l) { return l.t === 'p' && l.p === bloque.p && ponts(l) !== null; })
+          .sort(function (x, y) { return milles([x.lo, x.la], [bloque.lo, bloque.la]) - milles([y.lo, y.la], [bloque.lo, bloque.la]); })[0];
+        var pont = D.ponts[D.acces[bloque.k][0][0]];
+        return { erreur: bloque.n + ' est derrière le ' + pont.nom.charAt(0).toLowerCase() + pont.nom.slice(1) + ', dont les ouvertures ne sont pas sûres en ce moment'
+          + (voisin ? ' : choisissez ' + voisin.n + ', tout près.' : '.') };
+      }
       var jourDe = function (texte) { var x = texte.split('-'); return Date.UTC(+x[0], x[1] - 1, +x[2]); };
       var base, suppose = !demande.debut;
       if (demande.debut) base = jourDe(demande.debut);
@@ -337,7 +352,15 @@
       var rythme = REGLES.rythme[nomRythme], v = vitesses(bateau, demande.reglages);
       // Une famille ne dépasse pas les milles de son rythme (détente : 15) : la fourchette devient un plafond (D068, fondateur).
       if (famille && rythme.nm[1] < cap_.nm) cap_ = { nm: rythme.nm[1], h: cap_.h };
-      var nuitPermise = !!demande.nuit && demande.nuit !== 'non' && niveau === 'expert' && (!loue || !!demande.derogation || skipper);
+      // Bateau à moteur : ses milles d'une journée suivent sa vitesse (le rythme et la portée aussi), ses heures non.
+      var plusVite = REGLES.moteur[bateau.type] ? Math.max(1, v.moteur / REGLES.moteurRef) : 1;
+      if (plusVite > 1) {
+        cap_ = { nm: Math.min(REGLES.etapeMax, Math.round(cap_.nm * plusVite)), h: cap_.h };
+        rythme = Object.assign({}, rythme, { nm: rythme.nm.map(function (m) { return Math.round(m * plusVite); }) });
+      }
+      // Navigation de nuit : la case « J'autorise la navigation de nuit » suffit (fondateur, 27/11/2026), sauf à un équipage
+      // amateur (junior) ; en location, le contrat du loueur doit le permettre, et la page le rappelle.
+      var nuitPermise = !!demande.nuit && demande.nuit !== 'non' && niveau !== 'junior';
       var heureDepart = minutes(demande.heureDepart, loue ? 1020 : 540), heureRetour = minutes(demande.heureRetour, 600);   // à bord à 17 h en location, 9 h sur son bateau
       // Embarquement en fin de journée sur un bateau loué : nuit à bord au port, mise en main le lendemain matin.
       var soir = loue && heureDepart >= REGLES.tard;
@@ -394,7 +417,7 @@
       var hauturier = nuitPermise && !/^moteur_(semi|rapide)$/.test(bateau.type);
       var auLarge = hauturier && voeux.some(lointain), maxMer = auLarge ? REGLES.large.max : 1;
       // Une destination lointaine que l'on gagne par une traversée n'élargit pas le cercle : ses abords suffisent.
-      var portee = voeux.reduce(function (r, w) { return hauturier && lointain(w) ? r : Math.max(r, 2 * w.d0 + 60); }, nuits * 30 + 40);
+      var portee = voeux.reduce(function (r, w) { return hauturier && lointain(w) ? r : Math.max(r, 2 * w.d0 + 60); }, (nuits * 30 + 40) * plusVite);
       var region = lieux.filter(function (l) {
         return duDepart[l.nd] + versRetour[l.nd] <= portee || (auLarge && voeux.some(function (w) { return lointain(w) && w.dist[l.nd] <= cap_.nm; }));
       });
@@ -862,9 +885,12 @@
         var a = e.lieu, sorties = [], t = arbre(a.nd, LOCAL), premier = j === 0, enRoute = enVoeu && e.faits !== tousFaits;
         // Lendemain d'un embarquement du soir : on n'appareille pas avant la fin de la mise en main.
         var prise = j === 1 && soir && a === depart;
+        // Aller simple vers un port à plus d'une journée : on fait déjà route, comme vers une destination souhaitée (Bas-du-Fort →
+        // Saint-Martin, fondateur 27/11 : sans cela, le lendemain de l'embarquement se passait à quai, faute d'escale à 3 h).
+        var faitRoute = enRoute || retour !== depart && duDepart[retour.nd] > cap_.nm;
         // Première étape : courte, pour prendre le bateau en main, sauf s'il faut déjà faire route vers une destination souhaitée.
         // Le lendemain d'un embarquement du soir, même en route : parti à 10 h après la mise en main, on ne traverse pas à la limite du jour.
-        var maxH = (premier || prise) && !enRoute ? (premier && heureDepart >= REGLES.tard ? REGLES.premiereTard : REGLES.premiere)
+        var maxH = (premier || prise) && !faitRoute ? (premier && heureDepart >= REGLES.tard ? REGLES.premiereTard : REGLES.premiere)
           : prise ? Math.min(cap_.h, REGLES.priseRoute) : cap_.h;
         // À une journée d'ici (voir proches), ou rester ; pour une nuit en mer, les escales au-delà d'une journée aussi.
         // À bord après 15 h sur un bateau loué : la nuit se passe au port (D049).
@@ -1121,9 +1147,11 @@
         if (besoin != null) return besoin;
         // Les étapes de jour d'un niveau au-dessus (un junior essaie d'abord confirmé), sans navigation de nuit ; puis la nuit.
         var essais = [];
+        // (fondateur, 27/11/2026) : la navigation de nuit, une case du formulaire, avant le skipper professionnel.
         if (niveau === 'junior') essais.push({ niveau: 'confirme', nuit: 'non' });
-        if (niveau !== 'expert') essais.push({ niveau: 'expert', nuit: 'non' });
-        if (!nuitPermise) essais.push({ niveau: 'expert', nuit: 'utile', derogation: true });
+        if (!nuitPermise) essais.push({ niveau: niveau === 'junior' ? 'confirme' : niveau, nuit: 'voulue' });
+        if (niveau !== 'expert') essais.push({ niveau: 'expert', skipper: true, nuit: 'non' });
+        if (niveau !== 'expert' && !nuitPermise) essais.push({ niveau: 'expert', skipper: true, nuit: 'voulue' });
         for (var x = 0; x < essais.length; x++) {
           var autre = Object.assign({}, demande, essais[x], { visiter: [w.cle], imposes: {} });
           var q = programme(autre, { besoin: true });
@@ -1182,9 +1210,25 @@
       }
 
       if (!res.finis.length) {
-        return { erreur: versRetour[depart.nd] === Infinity ? 'Aucune route entre le départ et le retour.'
+        var echec = { erreur: versRetour[depart.nd] === Infinity ? 'Aucune route entre le départ et le retour.'
           : !faisable(depart, nuits, 0) ? 'Le retour est hors de portée dans ces dates pour ce niveau : étapes trop longues ou formalités impossibles.'
           : 'Aucun programme ne tient dans ces dates avec ces réglages : allonger la croisière, changer le retour ou assouplir le rythme.' };
+        if (versRetour[depart.nd] < Infinity && !o.besoin && !o.sansRepli && o.suite == null) echec.piste = pisteRetour();
+        return echec;
+      }
+      /* Sans programme, ce qui en donnerait un (fondateur, 27/11/2026 : Saint-Martin → Bas-du-Fort « pas possible » en dix nuits,
+         huit avec une nuit en mer de Nevis à la Guadeloupe, douze de jour : quatre pays, entrée et sortie à chaque bureau) :
+         la navigation de nuit avec les mêmes nuits, sinon deux ou quatre nuits de plus. Trois calculs au plus. */
+      function pisteRetour() {
+        var seul = { sansRepli: true, sansVariante: true };
+        var avec = function (k) {
+          var d = Object.assign({}, demande, { imposes: {} });
+          if (demande.debut) d.fin = new Date(base + k * JOUR).toISOString().slice(0, 10); else d.nuits = k;
+          return d;
+        };
+        if (!nuitPermise && niveau !== 'junior' && !programme(Object.assign(avec(nuits), { nuit: 'voulue' }), seul).erreur) return { nuits: nuits, nuit: true };
+        for (var k = nuits + 2; k <= Math.min(30, nuits + 4); k += 2) if (!programme(avec(k), seul).erreur) return { nuits: k };
+        return null;
       }
 
       function finir(p) {

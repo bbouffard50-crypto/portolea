@@ -109,19 +109,20 @@
     bloc.className = 'n-champ k-flotte-choix';
     bloc.setAttribute('data-flotte-choix', '');
     bloc.innerHTML = '<label class="n-champ__label" for="i-flotte"></label>'
-      + '<select class="n-champ__saisie" id="i-flotte"><option value="">Autre bateau</option></select>'
+      + '<select class="n-champ__saisie" id="i-flotte"><option value="" disabled selected>Sélectionner le bateau</option></select>'
       + '<p class="t-petit">Mes bateaux n’y sont pas ? <button class="n-btn n-btn--discret" type="button" data-flotte-relancer>Relancer l’analyse de mon site</button> '
       + '<a href="/' + LANGUE + '/compte/#entreprise">Gérer ma flotte</a></p>';
-    bloc.querySelector('label').textContent = 'Sélectionner un bateau de la flotte de ' + entreprise.nom;   // nom saisi par le pro : en texte
+    bloc.querySelector('label').textContent = 'Bateau de la flotte de ' + entreprise.nom;   // nom saisi par le pro : en texte
     var select = bloc.querySelector('select');
     flotte.forEach(function (b, x) { var o = document.createElement('option'); o.value = String(x); o.textContent = libelleBateau(b); select.appendChild(o); });
+    // En dernier, pour un bateau absent de la liste (fondateur, 27/11/2026) : le formulaire garde alors son type et sa longueur.
+    var autre = document.createElement('option'); autre.value = 'autre'; autre.textContent = 'Autre bateau'; select.appendChild(autre);
     select.addEventListener('change', function () {
-      bateauChoisi = select.value === '' ? null : flotte[+select.value];
+      bateauChoisi = /^\d+$/.test(select.value) ? flotte[+select.value] : null;
       if (!bateauChoisi) return;
       form.type.value = bateauChoisi.type;  // le générateur lit ces champs au calcul
       if (bateauChoisi.longueur_m) form.longueur.value = bateauChoisi.longueur_m;
       if (bateauChoisi.tirant_m) form.tirant.value = bateauChoisi.tirant_m;
-      if (form.loue) form.loue.value = 'oui';
       ['type', 'longueur', 'tirant'].forEach(function (n) { var c = form.querySelector('[name="' + n + '"]'); if (c) c.dispatchEvent(new Event('change', { bubbles: true })); });
     });
     bloc.querySelector('[data-flotte-relancer]').addEventListener('click', relancer);

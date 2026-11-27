@@ -31,9 +31,15 @@ class Page(unittest.TestCase):
         self.assertLess(len(PAGE["description"]), 200)
 
     def test_formulaire_rapide_et_expert(self):
-        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "loue", "skipper", "niveau", "equipage", "style",
-                      "rythme", "nuit", "derogation", "heureDepart", "heureRetour", "quand"):
+        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "niveau", "equipage", "style",
+                      "rythme", "nuit", "heureDepart", "heureRetour", "quand"):
             self.assertRegex(HTML, f'name="{champ}"', champ)
+        # Fondateur, 27/11/2026 : plus de « bateau loué / mon bateau » ni de dérogation ; le skipper professionnel est un niveau,
+        # la nuit une case à cocher.
+        for champ in ("loue", "skipper", "derogation"):
+            self.assertNotRegex(HTML, f'name="{champ}"', champ)
+        self.assertIn('<input type="radio" name="niveau" value="skipper">', HTML)
+        self.assertIn('<input type="checkbox" name="nuit" value="voulue">', HTML)
         self.assertIn('id="i-visiter"', HTML)  # ce que l'on souhaite visiter
         self.assertIn("Port de retour", HTML)
         expert = HTML[HTML.index("<details"):HTML.index("</details>")]
@@ -51,6 +57,21 @@ class Page(unittest.TestCase):
         self.assertIn("pas une route de navigation", HTML)  # CLAUDE.md §8
         self.assertIn("cartes et les bulletins officiels", HTML.replace(" ", " "))
         self.assertNotRegex(HTML, r"Nootic|noonsite|Navily")
+
+    def test_retours_du_fondateur_27_11(self):
+        # Vidéo d'une étape : en fenêtre, comme sur les fiches, sans la phrase sur le lecteur de YouTube.
+        self.assertIn("fenetre.showModal()", SCRIPT)
+        self.assertIn("'l-lecteur'", SCRIPT)
+        self.assertNotIn("lecteur de YouTube", SCRIPT)
+        # « Avant de partir » vit dans la feuille du premier jour, plus dans une rubrique qu'on saute en ouvrant ce jour.
+        self.assertIn("if (x === 0) h += preparer(programme)", SCRIPT)
+        self.assertNotIn('i-rubrique">Avant de partir', SCRIPT)
+        # Une croix efface le port de départ ou de retour ; cachée quand le champ est vide.
+        self.assertIn("Effacer le port de départ", SCRIPT)
+        self.assertIn("Effacer le port de retour", SCRIPT)
+        self.assertIn(":placeholder-shown + .i-effacer { display: none; }", STYLES)
+        self.assertRegex(HTML, r'name="depart"[^>]*placeholder=')  # sans texte d'exemple, la croix resterait visible
+        self.assertRegex(HTML, r'name="retour"[^>]*placeholder=')
 
     def test_crochets_du_script(self):
         # Tout attribut data-… que le script cherche dans la page au chargement existe dans le HTML servi.
@@ -162,7 +183,7 @@ class Page(unittest.TestCase):
         self.assertIn("resultat.innerHTML = manques(p) + reserves(p) + couverture(p)", SCRIPT)
         self.assertIn("adapter(JSON.parse(b.getAttribute('data-adapter')))", SCRIPT)
         self.assertIn("D.formalites[c].sec", SCRIPT)
-        self.assertIn("d.skipper = form.skipper.value === 'oui'", SCRIPT)
+        self.assertIn("d.skipper = form.niveau.value === 'skipper'", SCRIPT)
         # La clearance du jour a son bloc (où, quand), avant le fil de la journée ; en traversée, l'entrée se dit à l'atterrissage.
         self.assertIn("blocClearance(x) + fil(f, x)", SCRIPT)
         self.assertIn("if (f.apresNuitEnMer && passage(x) >= 0) f = programme.jours[passage(x)];", SCRIPT)
@@ -266,8 +287,7 @@ class BaseDuLoueur(unittest.TestCase):
             "pro = {nom: 'Alizés Location', verifiee: true, bases: {'k/marin': marin}}; heureParDefaut(); r.push(lire());",
             "D = {}; heureParDefaut(); r.push(lire());",
             "form.retour.value = 'Rodney Bay'; heureParDefaut(); r.push(lire());",
-            "form.retour.value = ''; form.loue.value = 'non'; heureParDefaut(); r.push(lire());",
-            "form.loue.value = 'oui'; heureChoisie = true; form.heureDepart.value = '14:00'; heureParDefaut(); r.push(lire());",
+            "form.retour.value = ''; heureChoisie = true; form.heureDepart.value = '14:00'; heureParDefaut(); r.push(lire());",
             "heureChoisie = false; pro.bases['k/marin'] = {accueil_heure: '23:00', prise_en_main_min: 480}; heureParDefaut(); r.push(lire());",
             "pro.bases['k/marin'] = {prise_en_main_min: 60}; heureParDefaut(); r.push(lire());",
             "pro.bases['k/marin'] = marin; demande = {depart: 'k/marin', loue: true}; programme = {embarquement: {heure: '19:00', retour: '09:00'}}; r.push(rendezVous());",
@@ -277,16 +297,15 @@ class BaseDuLoueur(unittest.TestCase):
             "pro.verifiee = true; demande.loue = false; r.push(rendezVous());",
             "console.log(JSON.stringify(r));"])
         sortie = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
-        self.assertEqual(sortie[:8], [
+        self.assertEqual(sortie[:7], [
             ["17:00", "10:00"],  # sans entreprise
             ["17:00", "10:00"],  # escales pas encore chargées : on ne sait pas encore que Le Marin est une base
             ["19:00", "09:00"],  # accueil 17 h + 2 h de prise en main ; bateau rendu à l'heure de la base
             ["19:00", "10:00"],  # aller simple vers un port qui n'est pas une base
-            ["09:00", "10:00"],  # son propre bateau : pas de base
             ["14:00", "09:00"],  # heure choisie par le loueur pour ce client : gardée
             ["23:59", "10:00"],  # jamais au-delà de minuit ; sans heure de restitution, celle du générateur
             ["17:00", "10:00"]])  # sans heure d'accueil : celle du générateur
-        self.assertEqual(sortie[8:], [
+        self.assertEqual(sortie[7:], [
             {"accueil": "17:00", "prise": 120, "retour": "09:00"},
             {"accueil": "18:00", "prise": 120, "retour": "09:00"},  # client attendu plus tard : l'accueil suit
             {"accueil": "18:00", "prise": 120, "retour": None},  # retour à un port qui n'est pas une base

@@ -404,6 +404,19 @@
     ul.addEventListener('mousedown', function (e) { e.preventDefault(); });   // le champ garde le focus
     ul.addEventListener('click', function (e) { var li = e.target.closest('[data-i]'); if (li) prendre(lignes[+li.getAttribute('data-i')]); });
   }
+  /* Une croix dans le champ efface le port choisi, comme si on avait tout effacé au clavier ; la feuille de style la cache
+     quand le champ est vide (:placeholder-shown), même rempli par le script. */
+  function effacable(champ, libelle) {
+    var croix = document.createElement('button');
+    croix.type = 'button'; croix.className = 'i-effacer'; croix.setAttribute('aria-label', libelle); croix.innerHTML = ico('x');
+    champ.insertAdjacentElement('afterend', croix);
+    croix.addEventListener('click', function () {
+      champ.value = '';
+      champ.dispatchEvent(new Event('input', { bubbles: true }));
+      champ.dispatchEvent(new Event('change', { bubbles: true }));
+      champ.focus();
+    });
+  }
   function dessinerVisites() {
     racine.querySelector('[data-visites]').innerHTML = visites.map(function (v, x) {
       return '<li class="i-visite">' + esc(noms[v] || v) + '<button type="button" class="i-visite__retirer" data-retirer-visite="' + x + '" aria-label="Retirer ' + esc(noms[v] || v) + '">×</button></li>';
@@ -445,11 +458,11 @@
       }).join('') : '') + (loin.length ? ' <span class="i-portee__loin">Plus loin : ' + loin.map(function (z) { return esc(noms[z.zone] || z.nom) + ', ' + pluriel(z.nuits, 'nuit') + ' au moins'; }).join(' ; ') + '.</span>' : '');
     }, 350);
   }
-  /* Bateau loué : embarquement à 17 h ; son bateau : à 9 h. Tant que l'équipage n'a pas choisi son heure.
+  /* Embarquement à 17 h, comme en location (le formulaire ne demande plus si le bateau est loué : fondateur, 27/11/2026). Tant que l'équipage n'a pas choisi son heure.
      Au départ d'une base de mon entreprise (D066) : à bord après l'accueil et la prise en main ; rendu à l'heure de la base du retour. */
   function heureParDefaut() {
-    var loue = form.loue.value !== 'non', dep = loue ? baseSaisie(form.depart) : null, ret = loue ? (form.retour.value.trim() ? baseSaisie(form.retour) : dep) : null;
-    if (!heureChoisie) form.heureDepart.value = dep && dep.accueil_heure ? I.hhmm(Math.min(enMinutes(dep.accueil_heure) + (dep.prise_en_main_min || 0), 1439)) : loue ? '17:00' : '09:00';
+    var dep = baseSaisie(form.depart), ret = form.retour.value.trim() ? baseSaisie(form.retour) : dep;
+    if (!heureChoisie) form.heureDepart.value = dep && dep.accueil_heure ? I.hhmm(Math.min(enMinutes(dep.accueil_heure) + (dep.prise_en_main_min || 0), 1439)) : '17:00';
     if (!retourChoisi) form.heureRetour.value = ret && ret.retour_heure ? ret.retour_heure.slice(0, 5) : '10:00';
   }
   function enMinutes(hhmm) { var p = String(hhmm).split(':'); return +p[0] * 60 + (+p[1] || 0); }
@@ -478,9 +491,9 @@
   }
 
   /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
-  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'loue', 'skipper', 'niveau', 'equipage', 'style', 'rythme', 'nuit', 'heureDepart', 'heureRetour'];
+  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'niveau', 'equipage', 'style', 'rythme', 'heureDepart', 'heureRetour'];
   function brouillon() {
-    var b = { visites: visites, reglages: reglages, derogation: form.derogation.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
+    var b = { visites: visites, reglages: reglages, nuit: form.nuit.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
     try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
   }
@@ -489,7 +502,8 @@
     try { b = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { b = null; }
     if (!b) return false;
     CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '') form[c].value = b[c]; });
-    form.derogation.checked = !!b.derogation;
+    if (b.skipper === 'oui' || b.niveau === 'expert') form.niveau.value = 'skipper';   // brouillon d'avant le 27/11
+    form.nuit.checked = b.nuit === true || b.nuit === 'utile' || b.nuit === 'voulue';
     visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
     retourChoisi = b.retourChoisi != null ? !!b.retourChoisi : !!b.heureRetour && b.heureRetour !== '10:00';   // brouillon d'avant D066
     return true;
@@ -529,9 +543,10 @@
       if (!(d.nuits >= 1 && d.nuits <= 30) || d.nuits % 1) throw new Error('Indiquez un nombre de nuits entier, de 1 à 30.');
     }
     d.bateau = { type: form.type.value, longueur: +form.longueur.value || 12.8, tirant: +form.tirant.value || 1.3 };
-    d.loue = form.loue.value !== 'non'; d.skipper = form.skipper.value === 'oui'; d.niveau = form.niveau.value; d.equipage = form.equipage.value; d.style = form.style.value;
-    d.rythme = form.rythme.value; d.nuit = form.nuit.value; d.derogation = form.derogation.checked;
-    d.heureDepart = form.heureDepart.value || (d.loue ? '17:00' : '09:00'); d.heureRetour = form.heureRetour.value || '10:00';
+    // Skipper professionnel : un niveau du formulaire, les étapes d'un équipage expert pour le moteur.
+    d.loue = true; d.skipper = form.niveau.value === 'skipper'; d.niveau = d.skipper ? 'expert' : form.niveau.value; d.equipage = form.equipage.value; d.style = form.style.value;
+    d.rythme = form.rythme.value; d.nuit = form.nuit.checked ? 'voulue' : 'non';
+    d.heureDepart = form.heureDepart.value || '17:00'; d.heureRetour = form.heureRetour.value || '10:00';
     return d;
   }
 
@@ -549,8 +564,13 @@
         // Des vitesses réglées à la main suivent la demande : on le dit, et un bouton les remet (sinon rien ne les montre ici).
         var main = Object.keys(reglages).length;
         resultat.hidden = true;
-        erreur(p.erreur + (main ? ' Vos vitesses réglées à la main comptent dans ce calcul.' : ''), main ? ['Revenir aux vitesses de Portolea', function () {
+        // Ce qui donnerait un programme (le moteur l'a essayé) : la navigation de nuit, ou plus de nuits, d'un geste.
+        var pi = p.piste, plus = pi && pi.nuit ? ' Avec la navigation de nuit, ' + pluriel(pi.nuits, 'nuit') + ' suffisent.'
+          : pi ? ' Avec ' + pluriel(pi.nuits, 'nuit') + ', le programme tient.' : '';
+        erreur(p.erreur + plus + (main ? ' Vos vitesses réglées à la main comptent dans ce calcul.' : ''), main ? ['Revenir aux vitesses de Portolea', function () {
           reglages = {}; demande = Object.assign({}, demande, { reglages: {} }); brouillon(); calculer();
+        }] : pi ? [pi.nuit ? 'Autoriser la navigation de nuit' : 'Passer à ' + pluriel(pi.nuits, 'nuit'), function () {
+          adapter(pi.nuit ? { nuit: 'voulue' } : { nuits: pi.nuits });
         }] : null);
         return;
       }
@@ -569,9 +589,8 @@
     if (avant.fin) form.fin.value = avant.fin;
     if (avant.nuits) form.nuits.value = avant.nuits;
     if (avant.rythme) form.rythme.value = avant.rythme;
-    if (avant.niveau) form.niveau.value = avant.niveau;
-    if (avant.nuit) form.nuit.value = avant.nuit;
-    form.skipper.value = avant.skipper ? 'oui' : 'non'; form.derogation.checked = !!avant.derogation;
+    if (avant.niveau) form.niveau.value = avant.skipper ? 'skipper' : avant.niveau;
+    form.nuit.checked = !!avant.nuit && avant.nuit !== 'non';
     var v = programme && programme.vitesses;   // le panneau des vitesses reprend les valeurs du programme affiché
     if (v) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
       var k = c.getAttribute('data-reglage');
@@ -823,7 +842,35 @@
         + 'aria-label="Lire la vidéo « ' + esc(v[3]) + ' »"><img src="https://i.ytimg.com/vi/' + esc(v[0]) + '/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">'
         + '<span class="l-video__lecture">' + ico('play') + '</span><span class="l-video__duree">' + Math.floor(v[2] / 60) + ':' + ('0' + v[2] % 60).slice(-2) + '</span></a>'
         + '<p class="l-video__titre"' + (v[5] !== LANGUE ? ' lang="' + esc(v[5]) + '"' : '') + '>' + esc(v[3]) + '</p><p class="l-video__source">' + esc(v[4]) + '</p></li>';
-    }).join('') + '</ul><p class="l-videos__note">La vidéo se lit avec le lecteur de YouTube, qui peut enregistrer votre visite.</p></section>';
+    }).join('') + '</ul></section>';
+  }
+  /* La vidéo d'une escale s'ouvre et démarre en fenêtre, comme sur les fiches (lieu.js) : plein écran sur téléphone, où le
+     retour la ferme ; la croix, Échap ou le fond aussi. Fermée, elle s'arrête. Sans <dialog>, le lien ouvre YouTube. */
+  var fenetre = null, empile = false;
+  function video(lien) {
+    if (!fenetre) {
+      fenetre = document.createElement('dialog');
+      fenetre.className = 'l-lecteur'; fenetre.setAttribute('aria-labelledby', 'i-lecteur-titre');
+      fenetre.innerHTML = '<div class="l-lecteur__tete"><p class="l-lecteur__titre" id="i-lecteur-titre"></p><button class="l-lecteur__fermer" type="button" data-lecteur-fermer aria-label="Fermer la vidéo">'
+        + ico('x') + '</button></div><div class="l-lecteur__cadre"></div>';
+      racine.appendChild(fenetre);
+      fenetre.addEventListener('click', function (e) { if (e.target === fenetre || e.target.closest('[data-lecteur-fermer]')) fenetre.close(); });
+      fenetre.addEventListener('close', function () {
+        fenetre.querySelector('.l-lecteur__cadre').innerHTML = '';   // arrête la lecture
+        document.documentElement.classList.remove('s-sans-defilement');
+        if (empile) { empile = false; history.back(); }
+      });
+      window.addEventListener('popstate', function () { empile = false; if (fenetre.open) fenetre.close(); });
+    }
+    var cadre = fenetre.querySelector('.l-lecteur__cadre'), titre = lien.getAttribute('data-titre');
+    cadre.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(lien.getAttribute('data-video'))
+      + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    cadre.firstChild.title = fenetre.querySelector('.l-lecteur__titre').textContent = titre;
+    fenetre.classList.toggle('l-lecteur--court', !!lien.closest('.l-video--court'));
+    fenetre.showModal();
+    document.documentElement.classList.add('s-sans-defilement');
+    history.pushState(null, '');
+    empile = true;
   }
   function calcul(e) {
     var v = programme.vitesses, parts = [];
@@ -967,7 +1014,7 @@
     var surCommande = commandes(v.port).map(function (s) { return esc(s[1].replace(/^Par /, 'par ')) + (s[3] ? ' (' + esc(s[3]) + ')' : ''); })
       .filter(function (s, n, tous) { return tous.indexOf(s) === n; });   // un même service, livré et en drive, n'est dit qu'une fois
     if (surCommande.length) liste.push('Courses livrées, à bord ou au quai, ou retirées en drive, à commander d’avance : ' + surCommande.join(' ; ')
-      + '. Le détail est dans « Avant de partir ».');
+      + '. Le détail suit, dans « Avant de partir ».');
     if (sortie) liste.push('Clearance de sortie ' + deLe(lieu(sortie.lieu).p) + ' : ' + esc(sortie.bureau) + ', avant d’appareiller.');
     if (programme.pays.some(function (q) { return /Dollar EC/.test((F.zones[q.p] || {}).m || ''); })) liste.push('Des dollars EC en petites coupures : bouées, parcs et vendeurs en barque se paient en espèces.');
     return (base ? blocBase('Rendez-vous chez', demande.depart, base, quand, true) : '')
@@ -1003,6 +1050,7 @@
     if (g === 'en_mer') h += auLarge(f, x);
     if (f.nuit) h += accroche(cle, x);
     if (g === 'embarquement' || (x === 0 && f.nuit)) h += embarquement(f);
+    if (x === 0) h += preparer(programme);   // dans la première feuille : on ne le saute pas en ouvrant le premier jour
     h += blocClearance(x) + fil(f, x) + (dernier ? restitution() : '');
     if (f.nuit) h += blocFaire(cle, x) + blocTerre(cle) + blocVivres(f, x) + blocMouillage(cle, f.rouleuse) + blocVideos(cle);
     if (f.etape) h += '<details class="i-plus i-calcul"><summary>Le calcul de l’étape</summary><p>' + calcul(f.etape) + '</p></details>';
@@ -1082,7 +1130,7 @@
   function avertissement(code, titre) {
     return '<p class="i-reserve i-reserve--danger">' + ico('octagon-alert') + '<span><strong>' + titre + '</strong> ' + esc(D.formalites[code].sec) + '</span></p>';
   }
-  var NIVEAUX = { junior: 'junior', confirme: 'confirmé', expert: 'expert' };
+  var NIVEAUX = { junior: 'amateur', confirme: 'expérimenté', expert: 'expert' };
   /* Une destination demandée que le programme n'atteint pas : pourquoi, et ce qui permettrait d'y aller (les pistes du moteur),
      d'un geste, avec ses réserves. Sans cela, on demande Los Roques et on lit « Martinique, Sainte-Lucie » sans comprendre. */
   function manques(p) {
@@ -1105,22 +1153,23 @@
         raison = 'Le guide ne connaît pas encore de port d’entrée dans ce pays : le programme ne peut pas y prévoir les formalités.';
       } else if (!pi && /^moteur_(semi|rapide)$/.test(demande.bateau.type) && s.milles > I.REGLES.nuitEnMer.nm[1]) {
         raison = 'Une vedette n’a pas l’autonomie d’une traversée de plusieurs jours : le programme n’en prévoit pas.';
-      } else if (!pi) raison = 'Le calcul ne trouve pas de programme qui y passe une nuit et rentre à temps, même avec plus de nuits, un équipage expert ou la navigation de nuit.';
+      } else if (!pi) raison = 'Le calcul ne trouve pas de programme qui y passe une nuit et rentre à temps, même avec plus de nuits, un skipper professionnel ou la navigation de nuit.';
       else if (n > 30) raison = 'Il faudrait au moins ' + pluriel(n, 'nuit') + ' : un programme en compte 30 au plus.';
       else if (pi.nuit) {
         raison = 'La route ne se fait pas en étapes de jour : il faut naviguer jour et nuit' + (mer ? ', ' + pluriel(mer.aller, 'nuit') + ' en mer à l’aller'
           + (mer.retour ? ' et ' + mer.retour + ' au retour' : '') : '') + '.' + nuitsDites;
-        boutons = demande.skipper || (!loue && demande.niveau === 'expert') ? bouton({ nuits: n, nuit: 'utile' }, 'Naviguer de nuit' + en)
-          : bouton({ nuits: n, skipper: true, nuit: 'utile' }, ico('ship-wheel') + 'Avec un skipper professionnel' + en)
-            + bouton(loue ? { nuits: n, niveau: 'expert', nuit: 'utile', derogation: true } : { nuits: n, niveau: 'expert', nuit: 'utile' },
-                     'Équipage expert, ' + (loue ? 'avec l’accord écrit du loueur' : 'sur notre bateau') + en);
+        // La case « J'autorise la navigation de nuit » d'un geste (fondateur, 27/11/2026) ; avec le niveau qu'il faut, s'il change.
+        var nuitC = { nuits: n, nuit: 'voulue' };
+        if (pi.niveau === 'expert') nuitC.skipper = true; else if (pi.niveau) nuitC.niveau = pi.niveau;
+        boutons = bouton(nuitC, ico('moon') + 'Autoriser la navigation de nuit' + (nuitC.skipper ? ', avec un skipper professionnel' : nuitC.niveau ? ', équipage ' + NIVEAUX[nuitC.niveau] : '') + en);
         reserve = 'Une traversée de plusieurs jours demande un équipage rompu aux quarts de nuit, un bateau armé pour le large et une fenêtre météo choisie.'
           + (loue ? ' En location, l’accord écrit du loueur est nécessaire, skipper ou non : navigation de nuit, zone de navigation du contrat.' : '');
       } else if (pi.niveau) {
         var regle = I.REGLES.niveau[pi.niveau];
-        raison = 'Les étapes de jour d’un équipage ' + NIVEAUX[demande.niveau] + ' n’y mènent pas ; celles d’un équipage ' + NIVEAUX[pi.niveau] + ', oui.' + nuitsDites;
+        raison = 'Les étapes de jour d’un équipage ' + NIVEAUX[demande.niveau] + ' n’y mènent pas ; celles '
+          + (pi.niveau === 'expert' ? 'd’un skipper professionnel' : 'd’un équipage ' + NIVEAUX[pi.niveau]) + ', oui.' + nuitsDites;
         boutons = bouton({ nuits: n, skipper: true }, ico('ship-wheel') + 'Avec un skipper professionnel' + en)
-          + bouton({ nuits: n, niveau: pi.niveau }, 'Nous sommes un équipage ' + NIVEAUX[pi.niveau] + en);
+          + (pi.niveau === 'expert' ? '' : bouton({ nuits: n, niveau: pi.niveau }, 'Nous sommes un équipage ' + NIVEAUX[pi.niveau] + en));
         reserve = 'Des étapes jusqu’à ' + regle.nm + ' milles et ' + duree(regle.h) + ' de mer dans la journée'
           + (pi.niveau === 'expert' ? ', avec des départs à l’aube : à réserver à un équipage aguerri.' : ' : les traversées de jour entre deux îles.');
       } else {
@@ -1220,14 +1269,14 @@
         + (v.ici && (x === 0 || v.sans >= 2) ? '<span class="i-frise__signe i-frise__signe--vivres" title="Avitaillement">' + ico('shopping-basket') + '</span>' : '') + '</span></button></li>';
     }).join('') + '</ol></nav>';
   }
-  /* Avant de partir : les formalités du voyage, le plan d'avitaillement, le vent de la saison. */
+  /* Avant de partir, dans la feuille du premier jour : les formalités du voyage, le plan d'avitaillement, le vent de la saison. */
   function preparer(p) {
     var jour = function (x) { return 'J' + (x + 1); };
     // Les passages au bureau ; une sortie faite d'avance ou groupée avec l'entrée n'en est pas un de plus.
     var passages = p.formalites.filter(function (fo) { return fo.type !== 'interne' && fo.quand !== 'faite' && fo.quand !== 'groupee'; });
     var groupees = p.formalites.filter(function (fo) { return fo.quand === 'groupee'; }).map(function (fo) { return lieu(fo.lieu).p; });
-    var h = '<section class="i-preparer" aria-label="Avant de partir">';
-    h += '<article class="i-carton i-carton--formalites"><h3 class="i-carton__titre">' + ico('stamp') + 'Formalités</h3>';
+    var h = '<section class="i-bloc i-bloc--preparer" aria-labelledby="i-preparer-titre"><h4 class="i-bloc__titre" id="i-preparer-titre">' + ico('list-checks') + 'Avant de partir</h4><div class="i-preparer">';
+    h += '<article class="i-carton i-carton--formalites"><h5 class="i-carton__titre">' + ico('stamp') + 'Formalités</h5>';
     if (!passages.length) h += '<p>Aucune frontière à passer : le programme reste dans le même pays.</p>';
     else {
       var vus = {}, regles = [];
@@ -1242,7 +1291,7 @@
         + '<li>À bord : papiers du bateau, passeports, liste d’équipage et la clearance de sortie du port précédent.</li></ul></details>'
         + '<p class="t-petit">Heures et frais indicatifs : vérifiez-les auprès des autorités avant de partir.</p>';
     }
-    h += '</article><article class="i-carton"><h3 class="i-carton__titre">' + ico('shopping-basket') + 'Avitaillement</h3>';
+    h += '</article><article class="i-carton"><h5 class="i-carton__titre">' + ico('shopping-basket') + 'Avitaillement</h5>';
     var nuits = p.jours.filter(function (f) { return f.nuit; }), depart = vivres(demande.depart), pleins = [], secs = [], bloc = null;
     nuits.forEach(function (f, n) {
       var x = p.jours.indexOf(f);
@@ -1270,11 +1319,11 @@
     }).join('') + auLarge_ + '</ul>';
     if (depart.port && depart.port.s.length) h += '<details class="i-plus" data-services="' + esc(lieu(demande.depart).ap) + '"><summary>Commerces et services ' + esc(de(depart.port.n)) + '</summary>'
       + listeServices(depart.port) + '</details>';
-    h += '</article><article class="i-carton"><h3 class="i-carton__titre">' + ico('wind') + 'Vent et saison</h3>'
+    h += '</article><article class="i-carton"><h5 class="i-carton__titre">' + ico('wind') + 'Vent et saison</h5>'
       + '<p><strong>' + capitale(secteur(p.meteo.vent.dir)) + ', ' + nombre(p.meteo.vent.force, 0) + ' nœuds</strong> en moyenne en ' + MOIS[p.meteo.mois - 1] + ', souvent plus dans les canaux entre les îles.</p>'
       + '<p class="t-petit">C’est la moyenne de la saison : la prévision la remplacera à l’approche du départ.</p>'
       + p.alertes.filter(function (a) { return ALERTES[a]; }).map(function (a) { return '<p class="i-alerte">' + ico('triangle-alert') + '<span>' + esc(ALERTES[a]) + '</span></p>'; }).join('')
-      + '</article></section>';
+      + '</article></div></section>';
     return h;
   }
   function variantes() {
@@ -1326,7 +1375,6 @@
       + frise(p)
       + '<div class="i-corps"><div class="i-colonne">'
       + '<h3 class="i-rubrique">Le voyage en un coup d’œil</h3>' + table(p)
-      + '<h3 class="i-rubrique">Avant de partir</h3>' + preparer(p)
       + '<h3 class="i-rubrique">Le programme, jour par jour</h3><ol class="i-jours">' + p.jours.map(journee).join('') + '</ol>'
       + variantes() + reglagesVitesse(p)
       + '<div class="v-actions i-actions">' + actions() + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div>' + blocAvis() + '</div>'
@@ -1647,9 +1695,8 @@
     if (c.nuits && demande.debut) form.fin.value = plus.fin = new Date(Date.parse(demande.debut) + c.nuits * 86400000).toISOString().slice(0, 10);
     else if (c.nuits) form.nuits.value = plus.nuits = c.nuits;
     if (c.niveau) form.niveau.value = plus.niveau = c.niveau;
-    if (c.skipper) { plus.skipper = true; form.skipper.value = 'oui'; }
-    if (c.nuit) form.nuit.value = plus.nuit = c.nuit;
-    if (c.derogation) form.derogation.checked = plus.derogation = true;
+    if (c.skipper) { plus.skipper = true; plus.niveau = 'expert'; form.niveau.value = 'skipper'; }
+    if (c.nuit) { plus.nuit = 'voulue'; form.nuit.checked = true; }
     demande = Object.assign({}, demande, plus);
     brouillon();
     calculer(avant);
@@ -1735,6 +1782,8 @@
   var listeEscales = function () { return candidats.escales; }, portChoisi = function () { form.dispatchEvent(new Event('change', { bubbles: true })); };
   suggestions(form.depart, listeEscales, true, portChoisi);
   suggestions(form.retour, listeEscales, true, portChoisi);
+  effacable(form.depart, 'Effacer le port de départ');
+  effacable(form.retour, 'Effacer le port de retour');
   suggestions(racine.querySelector('#i-visiter'), function () { return candidats.destinations; }, false, ajouterVisite);
   form.addEventListener('submit', function (e) { e.preventDefault(); quandPret(soumettre); });
   form.addEventListener('change', function (e) {
@@ -1768,16 +1817,7 @@
       if (b.hasAttribute('data-bientot')) dire(NOMS[b.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.');
       else connecter(b.getAttribute('data-fournisseur'));
     }
-    else if ((b = c('[data-video]'))) {   // le lecteur ne se charge qu'au clic
-      e.preventDefault();
-      var lecteur = document.createElement('iframe');
-      lecteur.className = 'l-video__lecteur';
-      lecteur.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-video') + '?autoplay=1&playsinline=1&rel=0';
-      lecteur.title = b.getAttribute('data-titre');
-      lecteur.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      b.parentNode.replaceChild(lecteur, b);
-      lecteur.focus();
-    }
+    else if ((b = c('[data-video]')) && window.HTMLDialogElement) { e.preventDefault(); video(b); }   // le lecteur ne se charge qu'au clic
     else if ((b = c('.l-galerie__prec, .l-galerie__suiv'))) {
       var defile = b.parentNode.parentNode.querySelector('.l-galerie__defile');
       defile.scrollTo({ left: (rangPhoto(defile) + (b.classList.contains('l-galerie__suiv') ? 1 : -1)) * defile.clientWidth, behavior: calme() ? 'auto' : 'smooth' });

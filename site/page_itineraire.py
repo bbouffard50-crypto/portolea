@@ -21,7 +21,8 @@ SYMBOLES = ("sailboat", "anchor", "ship", "moon", "sun", "clock", "route", "stam
             "phone")
 BATEAUX = (("cata", "Catamaran"), ("mono", "Voilier monocoque"), ("moteur_lent", "Moteur, trawler"),
            ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide"))
-NIVEAUX = (("junior", "Junior"), ("confirme", "Confirmé"), ("expert", "Expert"))
+# Le skipper professionnel est un niveau (fondateur, 27/11/2026) : le moteur lui donne les étapes d'un équipage expert.
+NIVEAUX = (("junior", "Amateur"), ("confirme", "Expérimenté"), ("skipper", "Skipper professionnel"))
 EQUIPAGES = (("adultes", "Adultes"), ("famille", "Famille"), ("famille_enfants", "Famille, jeunes enfants"), ("marins", "Équipage marin"))
 STYLES = (("mix", "Un peu de tout"), ("famille", "Famille"), ("sport", "Sport"), ("culture", "Culture"))
 RYTHMES = (("detente", "Détente"), ("equilibre", "Équilibré"), ("intense", "Intense"))
@@ -78,14 +79,14 @@ def formulaire():
         + f'<div class="n-champ"><label class="n-champ__label" for="i-mois">Période</label><select class="n-champ__saisie" id="i-mois" name="mois">{mois}</select></div>'
         "</div></fieldset>"
         f'<details class="v-plus i-plus"><summary>{icones.svg("sliders-horizontal")}Préciser le bateau et l’équipage '
-        '<span class="v-facultatif">sinon : catamaran de 12,80 m loué, équipage confirmé</span></summary>'
+        '<span class="v-facultatif">sinon : catamaran de 12,80 m loué, équipage expérimenté</span></summary>'
         '<fieldset class="v-champ i-champ"><legend>Le bateau</legend>' + _pastilles("type", BATEAUX, "cata")
         + '<div class="i-grille">'
         + _champ("i-longueur", "Longueur (m)", 'name="longueur" type="number" min="5" max="40" step="0.1" value="12.8" inputmode="decimal"')
         + _champ("i-tirant", "Tirant d’eau (m)", 'name="tirant" type="number" min="0.3" max="5" step="0.05" value="1.3" inputmode="decimal"')
-        + "</div>" + _pastilles("loue", (("oui", "Bateau loué"), ("non", "Mon bateau")), "oui")
-        + _pastilles("skipper", (("non", "Sans skipper"), ("oui", "Avec un skipper professionnel")), "non")
-        + '<p class="t-petit v-aide">Avec un skipper professionnel, le programme compte les étapes d’un équipage expert et peut prévoir des nuits en mer.</p>'
+        + "</div>"
+        '<p class="t-petit v-aide">Un bateau à moteur va bien plus vite qu’un voilier : ses étapes s’allongent d’autant (trawler 8&nbsp;nœuds, '
+        'vedette 14, moteur rapide 22), dans les heures de navigation de votre niveau.</p>'
         "</fieldset>"
         '<fieldset class="v-champ i-champ"><legend>Embarquement et retour</legend><div class="i-grille">'
         + _champ("i-heure-depart", "À bord le premier jour à", 'name="heureDepart" type="time" value="17:00"')
@@ -93,17 +94,16 @@ def formulaire():
         + '</div><p class="t-petit v-aide">En location, l’équipage embarque vers 17&nbsp;h : première nuit à bord au port, départ le lendemain '
         'en fin de matinée, après la mise en main. Avant 15&nbsp;h, on appareille le jour même.</p></fieldset>'
         '<fieldset class="v-champ i-champ"><legend>Votre expérience</legend>' + _pastilles("niveau", NIVEAUX, "confirme")
-        + '<p class="t-petit v-aide">Junior : étapes de 20 milles au plus, mouillages faciles. Confirmé : les traversées de jour entre deux îles. '
-        'Expert : jusqu’à 75 milles dans la journée.</p></fieldset>'
+        + '<p class="t-petit v-aide">Amateur : étapes de 20 milles au plus, mouillages faciles. Expérimenté : les traversées de jour entre deux îles. '
+        'Skipper professionnel : jusqu’à 75 milles dans la journée, départs à l’aube.</p></fieldset>'
         '<fieldset class="v-champ i-champ"><legend>L’équipage</legend>' + _pastilles("equipage", EQUIPAGES, "adultes") + "</fieldset>"
         '<fieldset class="v-champ i-champ"><legend>Le style de croisière</legend>' + _pastilles("style", STYLES, "mix") + "</fieldset>"
         '<fieldset class="v-champ i-champ"><legend>Le rythme</legend>' + _pastilles("rythme", RYTHMES, "equilibre")
         + '<p class="t-petit v-aide">Détente : 8 à 15 milles par jour et un jour au mouillage sur trois. Intense : 25 à 40 milles, sans pause.</p></fieldset>'
         '<fieldset class="v-champ i-champ"><legend>Nuit en mer</legend>'
-        + _pastilles("nuit", (("non", "Non"), ("utile", "Si elle fait gagner un jour"), ("voulue", "Oui, j’en veux une")), "non")
-        + '<label class="k-case"><input type="checkbox" name="derogation"><span>Mon loueur autorise la navigation de nuit</span></label>'
-        '<p class="t-petit v-aide">Proposée avec un skipper professionnel, ou aux équipages experts sur leur bateau ou avec l’accord écrit '
-        'du loueur. Elle ouvre aussi les traversées de plusieurs jours vers les destinations lointaines.</p></fieldset>'
+        '<label class="k-case"><input type="checkbox" name="nuit" value="voulue"><span>J’autorise la navigation de nuit</span></label>'
+        '<p class="t-petit v-aide">Le programme prévoit alors une nuit en mer, avec une arrivée de jour, et les traversées de plusieurs jours '
+        'vers les destinations lointaines. Pas pour un équipage amateur. En location, le contrat du loueur doit l’autoriser.</p></fieldset>'
         "</details>"
         '<p class="k-erreur n-alerte n-alerte--danger" data-erreur hidden role="alert"></p>'
         f'<div class="v-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit">{icones.svg("route")}Créer mon itinéraire</button></div>'

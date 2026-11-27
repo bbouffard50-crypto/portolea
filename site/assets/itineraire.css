@@ -44,6 +44,13 @@
 .i-ajout { display: flex; gap: var(--espace-2); }
 .i-ajout .n-champ__saisie { flex: 1; min-width: 0; }
 .i-ajout .h-combo { flex: 1; }
+/* Croix qui efface le port choisi : cachée tant que le champ est vide */
+.i-demande [name="depart"], .i-demande [name="retour"] { padding-right: 48px; }
+.i-effacer { position: absolute; top: 50%; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--encre-douce); cursor: pointer; transform: translateY(-50%); }
+.i-effacer:hover { color: var(--encre); background: var(--haut-fond); }
+.n-scope .i-effacer svg.lucide { width: 20px; height: 20px; }
+.n-champ__saisie:placeholder-shown + .i-effacer { display: none; }
 /* Suggestions des ports et destinations : picto, nom, île sur une ligne ; la liste de l'en-tête (site.css) les met sur deux. */
 .i-demande .h-option__nom, .i-demande .h-option__zone { display: inline; }
 .i-demande .h-option__zone::before { content: " — "; }
@@ -176,7 +183,8 @@
 .n-scope .i-table__mer svg.lucide { width: 16px; height: 16px; color: var(--reglement); }
 
 /* Avant de partir : formalités, avitaillement, vent */
-.i-preparer { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--espace-4); }
+.i-bloc--preparer { gap: var(--espace-3); }  /* dans la feuille du premier jour : une colonne, la feuille est étroite */
+.i-preparer { display: grid; gap: var(--espace-4); }
 .i-carton { display: flex; flex-direction: column; gap: var(--espace-3); min-width: 0; padding: var(--espace-4) var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
 .n-scope .i-carton > * { margin: 0; }
 .n-scope .i-carton__titre { display: flex; align-items: center; gap: 8px; font: 600 19px/26px var(--font-display); }
@@ -396,7 +404,7 @@
   .i-plus > summary { display: flex; min-height: 0; break-inside: avoid; }  /* en bloc : break-after ne vaut pas pour une boîte en ligne */
   .i-couv__vues, .i-totaux, .i-ruban, .i-badges, .i-papier, .i-table li, .i-pas li, .i-etape, .i-chapitre, .i-bloc, .i-clearance, .i-fil__pas, .i-services li,
   .i-faits li, .i-jour__vue, .i-jour__tete, .i-reserve, .i-manque__une { break-inside: avoid; }
-  .i-bloc--vivres, .i-bloc--fil { break-inside: auto; }  /* les listes longues se coupent entre deux lignes */
+  .i-bloc--vivres, .i-bloc--fil, .i-bloc--preparer { break-inside: auto; }  /* les listes longues se coupent entre deux lignes */
   .i-table li:nth-child(-n+3), .i-table__pays { break-after: avoid; }  /* la table des journées se coupe, mais ni après un pays ni à ses bouts */
   .i-table li:nth-last-child(-n+2) { break-before: avoid; }
   .i-bloc__titre, .i-carton__titre, .i-carton__sous, .i-plus > summary { break-after: avoid; }

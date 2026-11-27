@@ -48,13 +48,12 @@ allait aux Grenadines de la Grenade : hors de portée en sept nuits, le programm
 | Champ | Valeurs | Effet |
 |---|---|---|
 | Bateau | MVP : type (voilier, catamaran, moteur déplacement, moteur rapide), longueur, tirant d'eau, tirant d'air facultatif ; liste de modèles plus tard | vitesse de plan (§2), filtres durs profondeur / longueur / ponts |
-| Loué ou à soi | loueur / propriétaire | loueur : nuit interdite, mouillé 1 h avant le coucher, embarquement à 17 h (nuit à bord au port, premier appareillage à 10 h après la mise en main), retour à 10 h |
-| Skipper | sans / avec un skipper professionnel (fondateur, 26/11) | avec : c'est lui qui mène le bateau, étapes d'un équipage expert, navigation de nuit permise même sur un bateau loué (§5.3) |
-| Niveau | junior / confirmé / expert | junior : approche ni délicate ni technique (facile ou dangers balisés, de jour ; le roulis, affaire de confort, ne l'écarte pas), étapes ≤ 20 nm et ≤ 4 h ; confirmé : ≤ 60 nm et 10 h 30, soit toutes les traversées de jour entre deux îles (Pitons → Bequia, 54 nm) ; expert : ≤ 75 nm et 11 h 30, nuit possible |
+| Loué ou à soi | plus de champ (fondateur, 27/11, D070) : bateau loué supposé | embarquement à 17 h (nuit à bord au port, premier appareillage à 10 h après la mise en main), retour à 10 h ; heures modifiables |
+| Niveau | Amateur (junior) / Expérimenté (confirmé) / Skipper professionnel (D070 : le skipper devient un niveau, `skipper` + `expert` pour le moteur) | junior : approche ni délicate ni technique (facile ou dangers balisés, de jour ; le roulis, affaire de confort, ne l'écarte pas), étapes ≤ 20 nm et ≤ 4 h ; confirmé : ≤ 60 nm et 10 h 30, soit toutes les traversées de jour entre deux îles (Pitons → Bequia, 54 nm) ; expert : ≤ 75 nm et 11 h 30, nuit possible |
 | Équipage | famille jeunes enfants / famille / adultes / marins | usage dominant (EVALUATION §4) : Famille, Général, Snorkeling, Sauvage |
 | Style | famille / sport / culture / mix | pondère les usages ; culture favorise bourgs, histoire, marchés ; sport favorise activités, rando, kite |
 | Rythme | détente / équilibré / intense | nm par jour visés : 8-15 / 15-25 / 25-40, plafond pour une famille (D068) ; jours sans navigation : 1 sur 3 / 1 sur 5 / 0 |
-| Nuit | non / oui si utile / je veux une nuit en mer | §5.3 ; « oui » seulement pour expert propriétaire, loueur avec dérogation (case à cocher « mon loueur l'autorise ») ou skipper professionnel ; elle ouvre aussi les traversées de plusieurs jours |
+| Nuit | case « J'autorise la navigation de nuit » (D070) | cochée : `nuit = voulue` (une nuit en mer dès 5 nuits, arrivée de jour) et traversées de plusieurs jours ; jamais pour un amateur ; en location, le contrat du loueur doit l'autoriser (la page le rappelle) |
 | Retour | même port (boucle) ou autre port (aller simple) | fixe le dernier jour ; une demande sans retour revient au départ |
 | À bord le premier jour | heure | avant 15 h : on appareille le jour même (étape courte) ; après, sur un bateau loué : nuit au port, départ le lendemain à 10 h |
 | Avitaillement | (pas de champ au MVP) | table des ports (§5.4.6) : plein du départ, commerces, eau et carburant en route, nuits sans rien |
@@ -78,6 +77,8 @@ Base = vitesses réellement constatées sur passage (médianes ARC 2016-2025, mo
 | Moteur déplacement (trawler) | | — | 8 |
 | Moteur semi-planant | | — | 14 |
 | Moteur planant / hors-bord | | — | 22 (12 en canal, mer formée) |
+Bateau à moteur (D070) : milles d'une étape de jour, fourchette du rythme et portée × V_moteur / 6,5 (trawler 74 nm, vedette 129,
+rapide 150 au plus, `REGLES.etapeMax`, autonomie) ; les heures du niveau restent.
 Saisie libre sans modèle : V_plan = 0,75 × 2,43 × √LWL(m) avec LWL ≈ 0,92 × longueur hors tout ; cata +0,5.
 
 **Allure** (angle entre le cap orthodromique de l'étape et le vent prévu) : coefficient sur V_plan et facteur de distance.
@@ -297,11 +298,14 @@ tête, comme pour la destination demandée et pour la traversée d'une piste.
 9. Niveau de l'itinéraire affiché en en-tête, comme Sunsail : niveau 1 (eaux abritées, étapes ≤ 15 nm, vent 10-20),
    2 (un canal, étapes ≤ 30 nm), 3 (plusieurs canaux ou > 30 nm ou nuit) ; calculé, jamais saisi.
 10. Escales classiques : `escales-classiques.csv` dit dans combien de programmes publics du secteur chaque escale sert de nuit
-    (Bequia 19 sur 20, Tobago Cays 18, Soufrière et les Pitons 15 dont l'anse des Pitons 11, Salt Whistle Bay 14, Mustique 11,
-    Sainte-Anne 11, Rodney Bay 10, Union 8, Cumberland Bay 6, Tyrrel Bay 3) ; une nuit donnée en liste (« Bequia, Mustique,
+    (22 programmes depuis le 27/11, avec 12knots et GlobeSailor donnés par le fondateur : Bequia 21, Tobago Cays 20, Soufrière et
+    les Pitons 16 dont l'anse des Pitons 12, Salt Whistle Bay 15, Mustique 12, Sainte-Anne 12, Rodney Bay 11, Union 8, Cumberland
+    Bay 7, Tyrrel Bay 3) ; une nuit donnée en liste (« Bequia, Mustique,
     Canouan… ») ou au choix (« Cumberland ou Wallilabou ») ne compte pour aucune ; un mouillage que les programmes nomment à
     part a son propre compte, jamais nommé il sort de la table (Anse Chastanet, Saline Bay). Jusqu'à 2 points de plus, en
-    proportion, et dans une destination souhaitée 3 de plus à la première nuit (les Tobago Cays dès 9 nuits depuis Le Marin).
+    proportion, et dans une destination souhaitée 5 de plus à la première nuit (`classiqueVoeu`, 3 avant le 27/11 : en dix nuits
+    de janvier depuis Le Marin, une troisième nuit à Bequia passait avant les Tobago Cays ; elles y sont depuis, au prix d'une
+    nuit à Kingstown pour la sortie de clearance).
     Sans note Portolea, une escale prend la note de son usage « nuit », 5 sinon ; un chantier n'est jamais une escale de croisière.
 11. **Une étape a sa page sur le site** (fondateur, 25/11/2026 : « tu ajoutes des étapes qui n'existent pas dans le site, ex :
     Young Island ; tu ne dois pas faire ça ») : le moteur ne reçoit que les escales qui ont une fiche publiée ; un repère ou un
@@ -372,7 +376,7 @@ toujours manquée (ou aucun programme) : le programme sans elle, qui dit les nui
 avec plus de nuits : `piste` refait le compte avec un équipage expert, puis avec la navigation de nuit (`programme(…,
 {besoin})`), et vérifie de même la première durée qui l'atteint. Les programmes finis sont rangés par destinations atteintes
 avant le score, et le faisceau garde six états par jeu de destinations faites (`faisceauFaits`). Puis message d'erreur
-qui dit si le retour est hors de portée pour ce niveau. Variantes : la recherche relancée deux fois en évitant les escales déjà
+qui dit si le retour est hors de portée pour ce niveau. Sans programme du tout, `pisteRetour` essaie la navigation de nuit avec les mêmes nuits, puis deux et quatre nuits de plus (trois calculs au plus), et la page propose le premier qui tient d'un geste (D070). Variantes : la recherche relancée deux fois en évitant les escales déjà
 proposées, gardées seulement si elles atteignent les mêmes destinations. `alternatives(demande, programme, jour)` : les autres
 escales pour une nuit, chacune recalculée jusqu'au retour avant d'être proposée ; `demande.imposes` : escale imposée une nuit,
 jours suivants recalculés. Pause déjeuner, niveau 1 à 3 et alertes (saison cyclonique, vents de Noël, programme
