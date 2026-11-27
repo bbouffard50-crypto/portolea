@@ -252,6 +252,17 @@ class Verification(unittest.TestCase):
         self.assertEqual(traduire.defauts("Le Fruit de la Patience", "Le Fruit de la Patience"), [])  # nom d'un restaurant
         self.assertEqual(traduire.defauts("⟦0⟧XIXe siècle⟦1⟧", "⟦0⟧19th century⟦1⟧"), [])
         self.assertIn("nombres", traduire.defauts("Au XIXe siècle, 3 forts", "In the 19th century, 4 forts"))
+        # refusées à chaque passage jusqu'au 27/11 : heures écrites autrement, 24/7, siècles, « 1er », décennies
+        for source, texte in (("Ancre tolérée jusqu'à 72 heures", "Kotwica tolerowana do 72 godzin"),
+                              ("Bureaux de 8 h à 17 h", "Biura od 8 do 17"), ("2,75 BSD ; 5,25 en bout", "2,75 BSD; 5,25 am Stegende"),
+                              ("Accès libre 24 h/24", "Open access 24/7"), ("Ouvert 24 h sur 24", "Otwarte całodobowo"), ("Le XVIe siècle", "The 16th century"),
+                              ("⟦0⟧1ère moitié du XXe siècle⟦1⟧", "⟦0⟧First half of the 20th century⟦1⟧"),
+                              ("Saba Rock 30 $ (1er arrivé)", "Saba Rock $30 (first come)"), ("Dans les années 1970", "W latach 70."),
+                              ("338 personnes en 1820.", "1820 338 Menschen."), ("À parité avec l’USD", "Im Kurs 1:1 zum USD")):
+            self.assertEqual(traduire.defauts(source, texte), [], source)
+        self.assertIn("nombres", traduire.defauts("jusqu'à 72 heures", "do 27 godzin"))
+        self.assertIn("nombres", traduire.defauts("Le XVIe siècle", "The 17th century"))
+        self.assertIn("nombres", traduire.defauts("Dans les années 1970", "W latach 80."))
         self.assertEqual(traduire.defauts("x", ""), ["vide"])
         # heures, adresse suivie d'une parenthèse, « < » déjà dans le source
         self.assertEqual(traduire.defauts("Lun–sam 8 h–12 h et 14 h–17 h 30, 32 places", "Mon–Sat 8:00–12:00 and 2:00–5:30 p.m., 32 berths"), [])

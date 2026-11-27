@@ -98,10 +98,16 @@ UNITE_H = r"(?:h|heures?|hours?|horas?|godz\.?|Uhr|Stunden?)"
 HEURES = re.compile(  # 8 h 30, 17 heures, 24 hours, 8:30, 8 a.m., noon, « de 8 à 17 heures » (le 8 nu)
     rf"\b\d{{1,2}}(?:\s?{UNITE_H}(?:\s?\d{{2}})?(?!\w)|:\d{{2}}|\s?(?:a\.?m\.?|p\.?m\.?|noon)(?!\w)"
     rf"|(?=\s?(?:à|–|—|-|to|a|bis|do|y|und|et)\s?\d{{1,2}}\s?(?:{UNITE_H}|:\d{{2}}|a\.?m|p\.?m|noon)))", re.I)
-MILLIERS = re.compile(r"(?<=\d)[ ,.\u202f\u00a0](?=\d{3}\b)")  # 1 102 / 1,102 / 1.102 -> 1102
+MILLIERS = re.compile(r"(?<!\d{4})(?<=\d)[ ,.\u202f\u00a0](?=\d{3}\b)")  # 1 102 / 1,102 / 1.102 -> 1102 ; « 1820 338 » reste deux nombres
 ADRESSES = re.compile(r"https?://\S+|[\w.+-]+@[\w-]+\.[\w.]+")
 MOTS_FR = re.compile(r"\b(le|la|les|des|une|est|sont|pour|dans|sur|avec|vous|nous|pas|que|qui|ou|et)\b", re.I)
 ROMAIN = re.compile(r"\b[IVXL]+(?:er|e|è)?\b")  # « XIXe siècle » : la traduction peut l'écrire en chiffres
+SIECLE = re.compile(r"\b([IVXL]+)(?:er|e|è)\b")
+VALEUR_ROMAINE = {"I": 1, "V": 5, "X": 10, "L": 50}
+PREMIER = re.compile(r"\b1(?:er|re|ère)\b")  # « 1er arrivé » → « first come »
+H24 = re.compile(r"\b24\s?/\s?7\b")  # « 24 h/24 » → « 24/7 »
+PARITE = re.compile(r"\b1\s?:\s?1\b")  # « à parité avec l'USD » → « im Kurs 1:1 zum USD »
+H24_SOURCE = re.compile(r"\b24\s?h(?:eures)?\s?(?:/|sur)\s?24\b")  # « 24 h/24 » → « całodobowo », « rund um die Uhr »
 PAIRE = re.compile(r"⟦(\d+)⟧([^⟦]+)⟦(\d+)⟧")
 BORDS = re.compile(r"^((?:⟦\d+⟧\s*)*)(.*?)((?:\s*⟦\d+⟧)*)$", re.S)  # marqueurs de tête, cœur, marqueurs de queue
 
@@ -109,6 +115,27 @@ BORDS = re.compile(r"^((?:⟦\d+⟧\s*)*)(.*?)((?:\s*⟦\d+⟧)*)$", re.S)  # ma
 def nombres(texte):
     """Les nombres d'un texte, sans les heures (8 h 30 → 8:30 a.m.) ; un ensemble : « 2 ports, dont 2 » → « 2 harbours, both »."""
     return set(NOMBRES.findall(HEURES.sub(" ", MILLIERS.sub("", texte))))
+
+
+def siecles(texte):
+    """Les siècles en chiffres romains, en nombres : « XVIe » → « 16 »."""
+    vus = set()
+    for chiffres in SIECLE.findall(texte):
+        v = [VALEUR_ROMAINE[c] for c in chiffres]
+        vus.add(str(sum(-x if x < y else x for x, y in zip(v, v[1:] + [0]))))
+    return vus
+
+
+def nombres_concordent(source, texte):
+    """Chaque nombre d'un côté se retrouve de l'autre, sous une forme ou une autre : une heure écrite autrement (« 72 heures »
+    → « 72 godzin », « de 8 h à 17 h » → « od 8 do 17 »), un siècle romain en chiffres, « 1er » en lettres, « 24/7 », une
+    décennie abrégée (« années 1970 » → « lata 70. »), « 24 h/24 » en lettres, « à parité » en « 1:1 ». Un nombre absent de l'autre côté reste un défaut."""
+    texte = H24.sub("24", PARITE.sub(" ", texte) if "parité" in source else texte)
+    tous_s = set(NOMBRES.findall(MILLIERS.sub("", source))) | siecles(source)
+    tous_t = set(NOMBRES.findall(MILLIERS.sub("", texte)))
+    decennie = lambda n, autres: len(n) == 4 and n.endswith("0") and n[2:] in autres
+    return (all(n in tous_t or decennie(n, tous_t) for n in nombres(H24_SOURCE.sub(" ", PREMIER.sub(" ", source))))
+            and all(n in tous_s or any(decennie(a, {n}) for a in tous_s) for n in nombres(texte)))
 
 
 def adresses(texte):
@@ -136,7 +163,7 @@ def defauts(source, texte):
     if Counter(i18n.MARQUEUR.findall(source)) != Counter(i18n.MARQUEUR.findall(texte)):
         d.append("marqueurs")
     nu = i18n.MARQUEUR.sub(" ", source)  # les chiffres des marqueurs ne comptent pas
-    if nombres(nu) != nombres(i18n.MARQUEUR.sub(" ", texte)) and (NOMBRES.search(nu) or not ROMAIN.search(nu)):
+    if not nombres_concordent(nu, i18n.MARQUEUR.sub(" ", texte)):
         d.append("nombres")
     if adresses(source) != adresses(texte):
         d.append("adresses")
