@@ -1,7 +1,7 @@
 {
- "empreinte": "abd0135a4cc49e42a36e9f0aa28c6854e489355f",
+ "empreinte": "6326a9b20e7442cb9d834b58149c08f6344caba8",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Jardines de la Reina",
   "niveau": "archipel",
@@ -18,44 +18,39 @@
  "reponse": {
   "nom_article": "les Jardines de la Reina",
   "description": [
-   "Les Jardines de la Reina forment un archipel de plus de 600 cayos et îlots, au sud de Cuba, entre le golfe d'Ana María et le golfe de Guacanayabo. Il s'étend sur environ 150 km parallèlement à la côte et couvre 2 170 km², ce qui en fait l'une des plus vastes aires protégées de l'île. Aucun cayo n'y compte d'habitants recensés en 2012. On y vient surtout pour la plongée, avec ses canyons, ses pinacles et ses grottes, et pour la pêche à la mouche en remise à l'eau.",
-   "Pour un voilier, l'archipel est une zone de navigation exigeante et d'accès restreint. Portolea n'y publie pas d'escale, seulement un point d'intérêt. Les cayos sont séparés par des chenaux peu profonds, et la zone relève à la fois de la réserve et du parc. Un voilier s'est vu refuser la visite en 2019, et aucune autorisation privée actuelle n'est établie. Il n'existe pas de service yacht confirmé dans les cayos : ni eau, ni carburant, ni chantier, ni courses. La plongée n'est possible que lorsqu'elle est officiellement ouverte et autorisée. Ne planifiez ni navigation de nuit ni avitaillement."
+   "Les Jardines de la Reina forment un chapelet de plus de 600 cayos bas, couverts de mangrove, qui s'étire sur environ 150 km au large de la côte sud de Cuba, entre les provinces de Ciego de Ávila et de Camagüey. Les récifs, les tombants et les herbiers y sont parmi les mieux préservés des Antilles : grands mérous, requins de récif, crocodiles, tortues. On y vient pour la plongée et la pêche à la mouche en no-kill.",
+   "Pour un voilier, l'endroit reste d'abord un objectif à admirer de loin. Les cayos n'abritent ni village ni port public. On n'y trouve ni eau, ni gasoil, ni vivres, ni chantier. En 2019, un voilier s'est vu refuser l'accès, et aucun droit de visite pour les plaisanciers n'est connu à ce jour. Mieux vaut ne pas prévoir d'y dormir.",
+   "Les fonds sont faibles, semés de hauts-fonds et de têtes de corail, et l'approche demande de la prudence. La plongée se pratique uniquement avec les opérateurs officiellement autorisés, depuis la côte sud cubaine."
   ],
   "arriver": [
    [
-    "Port d'entrée et formalités",
-    "Les voiliers doivent entrer et sortir par un port d'entrée disposant d'une marina. Cienfuegos est l'option la plus proche de l'archipel selon les comptes rendus. Casilda, port de pêche de Trinidad, n'est pas un port d'entrée. Les règles changent : vérifiez-les avant le départ."
+    "Entrée et autorisations",
+    "Aucun port d'entrée dans l'archipel : les formalités de Cuba se font dans un port officiel de la côte. Toute visite des cayos exige un accord officiel préalable ; sans lui, l'accès peut être refusé."
    ],
    [
-    "Sortie et autorisation",
-    "Tout départ d'un port de la grande île exige un contrôle de la Guarde-frontière, qui peut venir à bord tôt le matin, et une autorisation de navigation côtière. Prévoyez ce passage dans votre horaire."
+    "Mouillage",
+    "Aucun mouillage n'est ouvert aux voiliers de passage. En 2019, un voilier a été refoulé. N'organisez pas d'escale ni de nuit sur place."
    ],
    [
-    "Approche et mouillage",
-    "Aucun mouillage ni service n'est confirmé dans les cayos. Les passes se franchissent de jour, avec bonne lumière et vigilance : fonds faibles, têtes de corail et bancs de sable peu balisés. Renseignez-vous auprès des autorités avant d'approcher."
+    "Services",
+    "Aucun avitaillement, eau, carburant ni chantier pour yachts dans les cayos. Faites tous vos pleins à terre avant de naviguer dans la région."
    ]
   ],
   "histoire": [
    [
-    "Fin du XVe siècle",
-    "Christophe Colomb donne à l'archipel le nom de la reine Isabelle de Castille."
-   ],
-   [
-    "1996",
-    "Une réserve marine couvre une grande partie de l'archipel."
-   ],
-   [
-    "2010",
-    "L'archipel devient parc national, classé en catégorie II de l'UICN."
+    "1494",
+    "Lors de son deuxième voyage, Christophe Colomb nomme l'archipel en l'honneur de la reine Isabelle de Castille."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Jardines_de_la_Reina",
-   "https://www.cruisingworld.com/sailing-cubas-jardines-de-la-reina/"
+   "https://divernet.com/scuba-diving/diving-cubas-jardines-de-la-reina-with-avalon-liveaboards/",
+   "https://www.padi.com/dive-center/cuba/cuba-gardens-of-the-queen/"
   ],
-  "remarque": "Pages lues : Wikipédia (en) et Cruising World (2019). La page des formalités de Noonsite n'a pas pu être lue (erreur 403) : les informations sur les ports d'entrée et l'autorisation de sortie viennent d'extraits de recherche, dont certains datent de 2024 ou plus anciens, et doivent être vérifiées. Les règles de mouillage et de présence nocturne restent non établies pour 2026. Le texte sur les dates de protection suit Wikipédia ; la date du nom donné par Colomb (fin du XVe siècle) n'est pas précisée dans la page lue.",
-  "_tours": 9,
-  "_cout_usd": 0.05839194
- }
+  "_tours": 2,
+  "_cout_usd": 0.035695199999999996,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "65671c03b272e250552e77982349f9d663ad7a8c",
+ "empreinte": "e26fdd1d9cf3c4d2c4bfb7e6499e7990e45b543e",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Gran Roque",
   "niveau": "île",
@@ -17,44 +17,49 @@
  "reponse": {
   "nom_article": "Gran Roque",
   "description": [
-   "Gran Roque est la seule île habitée de Los Roques, un parc national vénézuélien situé à environ 80 milles au nord de Caracas, dans la mer des Caraïbes. L'archipel compte une cinquantaine d'îlots, de cayes et de bancs de sable aux eaux claires, protégés depuis 1972 pour leurs oiseaux de mer et leur vie marine. L'île en est le centre administratif et touristique : c'est là que vivent les habitants, et que se regroupent les posadas, les restaurants et l'aéroport.",
-   "Pour un voilier, Gran Roque est l'escale où l'on entre dans l'archipel. On mouille devant le village, du côté ouest de l'île, dans une eau abritée ; l'annexe accoste au ponton flottant près de la plage. Il n'y a ni marina ni service pour la plaisance : l'eau, le carburant et le dépannage manquent, il faut donc prévoir son autonomie avant d'arriver. À terre, on trouve de petites épiceries, une boulangerie, des restaurants et des posadas, qui offrent douches et toilettes."
+   "Gran Roque est la seule île habitée de l'archipel de Los Roques, à environ 70 milles marins (128 km) au nord de La Guaira, sur la côte vénézuélienne. Son village de pêcheurs, aux rues de sable et aux maisons basses colorées, est devenu un petit centre touristique, dominé par une colline d'où l'on voit tout le récif. C'est la porte d'entrée de l'archipel, entouré de cayes aux eaux turquoise.",
+   "Pour un voilier, l'escale se fait au mouillage devant le village. Il n'y a pas de marina. Avant de mouiller, appelez les garde-côtes et l'INEA sur le canal 16 de la VHF, tous les jours de 8 h à 16 h. À terre, on trouve de petites épiceries, une boulangerie, des restaurants et des posadas, où l'on peut aussi prendre une douche ou utiliser des toilettes.",
+   "Le carburant n'est pas vendu aux plaisanciers, l'eau n'est pas fournie et aucun dépannage n'est possible : arrivez avec vos réserves et votre matériel de rechange. Le rejet de déchets ou d'eaux usées est interdit dans tout le parc national. L'archipel reste sous vigilance renforcée."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Appeler la Guardacostas et l'INEA sur VHF 16 avant de mouiller. Les formalités se font tous les jours de 8 h à 16 h. Présentation à Gran Roque : Guardacostas, INEA, SAIME, SENIAT, puis Inparques, qui délivre le permis listant les cayes autorisées."
+    "Gran Roque est le lieu d'enregistrement : garde-côtes, INEA, SAIME, SENIAT et Inparques. Après l'enregistrement, Inparques remet un permis qui liste les cayes où l'on peut aller."
    ],
    [
-    "Mouillage et parc",
-    "Mouiller devant Gran Roque, côté ouest. Il n'y a pas de marina. Les cayes autorisées sont celles inscrites sur le permis Inparques. Rejet interdit dans le parc : garder eaux usées et déchets à bord."
+    "Mouillage",
+    "On mouille devant le village, après l'appel VHF 16 aux garde-côtes et à l'INEA, de 8 h à 16 h. Il n'y a pas de marina."
    ],
    [
-    "Approche et services",
-    "Approche de jour, par l'ouest : les récifs au sud et à l'est protègent le secteur, mais la houle y déferle, et les cartes électroniques se sont montrées peu fiables. Pas de carburant, d'eau ni de dépannage pour la plaisance. Douches et WC dans les posadas et restaurants."
+    "Services à terre",
+    "Petites épiceries, boulangerie, restaurants et posadas. Ni carburant plaisance, ni eau, ni dépannage : faites le plein avant d'arriver."
    ]
   ],
   "histoire": [
    [
+    "1871",
+    "Guzmán Blanco en fait le centre du Territoire Colón."
+   ],
+   [
+    "Début du XXe siècle",
+    "Gran Roque sert de lieu de quarantaine lors d'une épidémie de peste bubonique à La Guaira."
+   ],
+   [
     "Vers 1910",
-    "Des familles de pêcheurs venues de l'île de Margarita s'installent et font grandir le village de Gran Roque."
+    "Le village se fixe durablement, surtout avec des familles de pêcheurs venues de l'île de Margarita."
    ],
    [
     "1972",
-    "Le gouvernement vénézuélien déclare l'archipel parc national, pour ses oiseaux de mer et sa vie marine."
-   ],
-   [
-    "Septembre 2019",
-    "Un nouvel aéroport est inauguré sur Gran Roque."
+    "L'archipel de Los Roques est déclaré parc national."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago",
-   "https://sailmagazine.com/cruising/cruising-the-los-roques-archipelago/"
+   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago"
   ],
-  "remarque": "Noonsite a répondu 403 et n'a pas été lu ; les formalités viennent du dossier et d'un récit de 2019 : frais, taux et ordre à reconfirmer. Le dossier parle d'une cinquantaine d'îlots, la page encyclopédique d'environ 350 : j'ai gardé le chiffre du dossier. Le récit de 2019 décrit des demandes de paiement hors circuit officiel (immigration, inspection) ; conseiller de conserver tous les reçus. Le dossier signale une vigilance renforcée : à confirmer avant le départ. Les chiffres de population divergent et ne sont pas repris. Pas d'événement annuel vérifié, donc liste vide.",
-  "_tours": 10,
-  "_cout_usd": 0.06188345
- }
+  "_tours": 2,
+  "_cout_usd": 0.0335732,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "7b29819df6f2e4e85bb6bf76b5dc9421f9e96ceb",
+ "empreinte": "b8f759020156f5a86dcfb0bb31981392433aa1c7",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Buck Island (St Thomas)",
   "niveau": "île",
@@ -16,46 +16,49 @@
   ]
  },
  "reponse": {
-  "nom_article": "Buck Island (Saint-Thomas)",
+  "nom_article": "Buck Island (St Thomas)",
   "description": [
-   "Buck Island est un petit îlot inhabité, situé à environ 4 km au sud de la côte de Saint-Thomas, aux Îles Vierges américaines. Ses rivages rocheux sont bordés de récifs et couverts d'une végétation sèche d'épineux. L'île fait partie d'un refuge faunistique géré par le service fédéral américain de la faune, et elle est fermée au public. On la voit surtout depuis le large, en naviguant entre Saint-Thomas et les îles voisines. Il ne faut pas la confondre avec la Buck Island de Saint-Croix, dont le parc sous-marin est bien plus connu.",
-   "Pour un voilier, l'île n'est pas une escale publiée : elle figure seulement comme point d'intérêt. Les sources consultées ne s'accordent pas sur le mouillage. L'une annonce une interdiction de mouiller et de débarquer, une autre évoque un bateau dans une crique de l'île. Sans autorisation claire, mieux vaut la considérer comme un point d'observation. Pour mouiller dans le secteur, Water Island offre une rade sablonneuse, à retenir là où les autorités l'autorisent. À terre, il n'y a ni chantier, ni eau, ni carburant : pour les courses, on revient à Saint-Thomas. Profondeurs et fonds ne sont pas décrits ici."
+   "Buck Island est un îlot inhabité d'environ 45 acres, à deux milles au sud de St Thomas, dans les Îles Vierges américaines. Il porte un phare de style colonial danois et abrite une réserve de faune. On ne le confond pas avec Buck Island de St Croix, qui est un monument national très fréquenté.",
+   "L'îlot est fermé au public : on n'y débarque pas et on n'y mouille pas. Pour un voilier, il se contemple de loin en passant au sud de St Thomas. À côté se trouve Capella Island, plus petit, propriété du territoire. Aucun port, aucun service ni ravitaillement n'existe sur place.",
+   "Pour les courses, l'eau ou le carburant, il faut retourner vers St Thomas, facile à rejoindre. Les rades de beau temps voisines de Water Island et de Hassel Island, dans le port de Charlotte Amalie, offrent des abris plus accessibles pour la nuit."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Buck Island n'a pas de port d'entrée. Les formalités se font à Charlotte Amalie, sur Saint-Thomas, port d'entrée des Îles Vierges américaines, avant de rejoindre l'îlot."
+    "Entrée dans le territoire",
+    "Pas de port d'entrée sur l'îlot. Les formalités se font à St Thomas, notamment à Charlotte Amalie, avant toute navigation vers les îlots voisins."
    ],
    [
     "Mouillage",
-    "Aucun mouillage publié ici. Les sources annoncent une interdiction de mouiller et de débarquer : à confirmer auprès du gestionnaire avant toute approche. Water Island reste l'option sur sable, là où les autorités l'autorisent."
+    "Mouillage et débarquement interdits : l'îlot est une réserve fermée au public. Les abris les plus proches sont à Water Island et à Charlotte Amalie."
    ],
    [
     "Services",
-    "Aucun service à terre : ni chantier, ni point d'eau, ni carburant. Pour les courses, revenir à Saint-Thomas, à environ 4 km."
+    "Aucun service sur l'îlot. Avitaillement, eau et carburant se trouvent à St Thomas, à courte distance."
    ]
   ],
   "histoire": [
    [
-    "1493",
-    "Christophe Colomb aperçoit les îles Vierges lors de son second voyage."
-   ],
-   [
-    "1672",
-    "Des colons danois s'installent à Saint-Thomas."
+    "1913",
+    "Construction du phare de Buck Island, une tour d'acier de 25 pieds de style colonial danois."
    ],
    [
     "1917",
-    "Le Danemark cède ses îles des Antilles aux États-Unis, qui en font les Îles Vierges américaines."
+    "Le phare passe aux États-Unis avec le transfert des Antilles danoises."
+   ],
+   [
+    "1969-2004",
+    "Le service américain de la faune acquiert l'îlot par étapes auprès de la Marine et des garde-côtes."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://www.fws.gov/refuge/buck-island",
-   "https://mobileapps.wikiwand.com/en/Buck_Island_National_Wildlife_Refuge"
+   "https://en.Wikipedia.com/wiki/Buck_Island_National_Wildlife_Refuge",
+   "https://www.noonsite.com/place/us-virgin-islands/st-thomas/charlotte-amalie/"
   ],
-  "remarque": "Dossier pauvre : aucun mouillage vérifié, aucun tarif ni histoire propre à l'îlot n'ont été trouvés. Les sources sur le mouillage se contredisent ; la page du refuge décrit parfois Saint-Croix (phare, Christiansted), elle n'a pas servi pour Saint-Thomas. Les faits d'histoire sont généraux à l'archipel, aucune source lue ne traite de l'îlot. Les textes sur l'entrée et le mouillage sont à vérifier avant tout usage.",
-  "_tours": 6,
-  "_cout_usd": 0.04144772000000001
- }
+  "_tours": 5,
+  "_cout_usd": 0.0598355,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,40 +1,43 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Green_Island_(Antigua_and_Barbuda). Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.yachtingmonthly.com/cruising/cruising-guides/nonsuch-bay-escaping-the-crowds-on-antigua-79774, https://yachtwarriors.com/destinations/antigua-and-barbuda/islands/green-island, https://www.cruiserswiki.org/wiki/Nonsuch_Bay, https://en.wikipedia.org/wiki/Green_Island_(Antigua_and_Barbuda), https://sailingweek.com/island-guide/logistics/. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Green Island",
  "description": [
-  "Green Island est une petite île privée de la côte est d’Antigua, à l’entrée sud de Nonsuch Bay. Elle n’est séparée de la grande île que par un bras de mer d’environ 350 mètres. Basse, elle dépasse à peine quelques mètres au-dessus de la mer et se couvre de broussailles tropicales, avec des rivages rocheux et quelques plages de sable blanc. Son intérêt tient surtout à ses oiseaux, qui en font une zone importante pour l’avifaune des îles au large d’Antigua.",
-  "Pour un voilier, c’est une escale de mouillage dans Nonsuch Bay, protégée de la grande houle d’est par la barrière de corail ; l’eau reste calme même quand le vent souffle. La passe sud-est, entre York Island et Green Island, demande des alignements et des cartes à jour. Les fonds de 3 à 7 mètres, en sable blanc, sont annoncés sans garantie. Évitez les zones de patates près des rives. Par forte houle, mieux vaut ne pas venir : la traversée du banc de York peut devenir dangereuse. Le débarquement sur l’île dépend des règles du propriétaire."
+  "Green Island est un îlot bas et verdoyant, posé à l’entrée sud de Nonsuch Bay, sur la côte sud-est d’Antigua, à quelques centaines de mètres de la grande île. Il appartient à la paroisse de Saint Philip. Une barrière de corail le protège de la houle de l’Atlantique : l’endroit est sauvage, peu fréquenté, et rassemble plages, sentiers, oiseaux et eaux claires pour la plongée avec masque.",
+  "Pour un voilier, l’intérêt est le mouillage, sur 3 à 7 m de sable blanc qui tient bien. On y entre par la passe sud-est, entre York Island et Green Island, de jour, avec le soleil dans le dos, des cartes à jour et des alignements. La zone n’est pas balisée et les patates de corail sont nombreuses près des rives. Par forte houle, le passage sur York Bank devient dangereux. Rickett Harbour est l’abri le plus vaste ; Tenpound Bay ne tient qu’un ou deux bateaux.",
+  "À terre, il n’y a rien : ni ravitaillement, ni carburant, ni eau, ni chantier. Embarquez vos vivres avant d’arriver. Une partie de l’île est propriété privée ; l’accès est toléré sur les parties nord et nord-ouest. Pour dîner, l’annexe peut accoster aux pontons des hôtels-restaurants de Nonsuch Bay."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Nonsuch Bay n’a ni douane ni immigration. Il faut d’abord passer par un port d’entrée d’Antigua, English Harbour ou Jolly Harbour. Seul le capitaine descend au bureau ; l’équipage reste à bord. Pavillon Q et pré-enregistrement possibles. Horaires annoncés : 8 h à 15 h 45, à confirmer."
+   "Entrée dans le pays",
+   "Nonsuch Bay n’a ni douane ni immigration. Les formalités se font dans un port d’entrée d’Antigua, par exemple English Harbour, Falmouth Harbour ou Saint John’s, avant de rejoindre la baie."
   ],
   [
-   "Mouillages",
-   "Dans Nonsuch Bay, on mouille sur sable près de Green Island, au sud de l’île et à Tenpound Bay. Fonds de 3 à 7 mètres annoncés. Évitez les bancs de récif et vérifiez les règles d’accès de jour, qui peuvent changer."
-  ],
-  [
-   "Services à terre",
-   "Pas de ravitaillement ni de carburant sur place. Les restaurants et hôtels de Nonsuch Bay ont des pontons où l’annexe peut accoster, sur arrangement. Des sentiers sont tracés sur Green Island, à parcourir si le débarquement est permis. Prévoyez l’autonomie."
+   "Passe et mouillages",
+   "Passe sud-est entre York Island et Green Island, de jour, à l’estime et à vue. Fonds de sable de 3 à 7 m. Rickett Harbour et West Bay sont les abris usuels ; évitez les patates de corail."
   ]
  ],
  "histoire": [
   [
    "1673",
-   "Le colonel Richard Ayres obtient la concession de Green Island."
+   "Le colonel Richard Ayres obtient la location de l’île, plus tard exploitée en plantation."
   ],
   [
-   "1731",
-   "L’île appartient alors à Stephen Blizard."
+   "XVIIIe siècle",
+   "L’île passe à la famille Blizard, dont les héritiers la possèdent encore en 1790 ; il reste peu de traces du moulin à sucre."
   ],
   [
    "1947",
-   "Green Island devient propriété du Mill Reef Club."
-  ],
-  [
-   "1981",
-   "Antigua-et-Barbuda accède à l’indépendance le 1er novembre."
+   "L’île devient propriété d’un club privé, le Mill Reef Club."
   ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    4,
+    5
+   ],
+   "nom": "Antigua Sailing Week",
+   "texte": "La grande régate d’Antigua, fin avril et début mai, fait escale à Nonsuch Bay, avec une soirée sur la plage de Green Island."
+  }
  ]
 }

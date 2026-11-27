@@ -1,7 +1,7 @@
 {
- "empreinte": "3f8e19f695f3a9c562842d020104503543bcce17",
+ "empreinte": "fb69cae93caf3bfdc37f6fe5e74cf08dc648f130",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cayo Norte",
   "niveau": "île",
@@ -18,48 +18,47 @@
  "reponse": {
   "nom_article": "Cayo Norte",
   "description": [
-   "Cayo Norte est une île privée de l'archipel de Culebra, dans l'est de Porto Rico. Elle couvre environ 120 hectares et culmine vers 104 mètres, sur une colline placée au centre de sa moitié ouest. Située à moins d'un mille au nord-est de Culebra, elle se repère de loin. C'est la seule île privée de l'archipel, et elle n'accueille aucun public.",
-   "Cayo Norte figure comme point d'intérêt, sans escale. Le mouillage n'y vaut que par beau temps, lorsqu'il est permis : les fonds changent vite entre sable, récifs et chenaux profonds. Un mouillage permis ne donne pas le droit d'aller à terre, et la plage sud sert d'habitat aux tortues imbriquées et vertes. Il n'y a ni eau, ni carburant, ni magasin : il faut être autonome."
+   "Cayo Norte est un îlot au nord-est de Culebra, dans l'archipel de Culebra, à l'est de Porto Rico. C'est la seule île de l'archipel qui soit une propriété privée. Elle n'entre pas dans le refuge national de faune de Culebra, qui couvre la plupart des autres cayos. Elle n'a pas de village, pas de commerce et pas d'accueil de visiteurs.",
+   "Pour un voilier, Cayo Norte se contemple depuis le large. Même si un mouillage figure sur la carte, la terre reste privée et on n'y débarque pas. Ne vous y arrêtez que par temps calme : les plaques de sable alternent avec le corail et les profondeurs varient brusquement. Demandez ce qui est permis pour la durée du séjour et pour la nuit.",
+   "Il n'y a ni eau, ni carburant, ni avitaillement, ni chantier. L'équipage doit être autonome et prévoir eau, carburant et vivres pour toute la sortie, en les prenant à Culebra, la grande île voisine. Pour le phare et la randonnée, Culebrita et Cayo Luis Peña, toutes proches, sont plus indiquées."
   ],
   "arriver": [
    [
-    "Formalités",
-    "Pas de port d'entrée sur l'île. Le contrôle se fait à Dewey, sur Culebra, au poste de douane d'Ensenada Honda. Signalez l'arrivée par téléphone dès ce poste, puis en personne au bureau local. Depuis un mouillage, la procédure n'est pas claire : vérifiez-la."
+    "Entrée et formalités",
+    "Cayo Norte n'est pas un port d'entrée. Les formalités se font à l'arrivée à Porto Rico, avant de rejoindre l'archipel de Culebra."
    ],
    [
     "Mouillage",
-    "Mouillage permis seulement par beau temps, et seulement aux endroits prévus. Renseignez-vous sur la durée autorisée et sur le droit de rester la nuit. Fonds morcelés : sable, roche et chenaux profonds. Passer au mouillage ne donne pas accès à la plage privée."
+    "Si vous mouillez, que ce soit par temps calme. Le fond mêle sable, corail et passes profondes : gardez un œil sur la sonde. Ne descendez pas à terre, l'île est privée."
    ],
    [
-    "Approche",
-    "Cayo Norte se repère de loin grâce à sa colline, à moins d'un mille au nord-est de Culebra. Des récifs entourent l'île : repérez-les avant de vous approcher, et prenez les profondeurs annoncées avec prudence."
+    "Services",
+    "Rien sur place : ni eau, ni carburant, ni magasin. Faites le plein et l'avitaillement à Culebra avant de partir."
    ]
   ],
   "histoire": [
    [
-    "1895",
-    "Le titre de propriété est cédé à des particuliers, pendant la colonisation espagnole de Culebra."
+    "1924",
+    "Un projet de zone de tir de la marine américaine sur Cayo Norte est abandonné, car il aurait fallu en déloger habitants et bétail."
    ],
    [
-    "1902",
-    "Le titre change de mains au profit d'un propriétaire privé."
+    "XXe siècle",
+    "Cayo Norte est la seule île de l'archipel de Culebra que la marine n'a pas bombardée."
    ],
    [
     "2006",
-    "Une société de famille acquiert l'île entière et en fait une retraite privée."
-   ],
-   [
-    "2018",
-    "L'île est vendue à un nouvel acheteur privé, pour environ 32 millions de dollars."
+    "Une société familiale devient seule propriétaire de l'île, qui reste privée."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Cayo_Norte",
-   "https://www.cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-locations/pr-us-vi"
+   "https://www.fws.gov/refuge/culebra/about-us",
+   "https://en.wikipedia.org/wiki/Culebra,_Puerto_Rico"
   ],
-  "remarque": "Sources divergentes sur l'appartenance au refuge de Culebra : la formulation retenue exclut Cayo Norte (île privée), à confirmer auprès du refuge. Les dates de 1895 et 1902 varient selon les sources. Le poste de Dewey est confirmé par les douanes américaines ; la déclaration depuis un mouillage reste à vérifier. Aucun renseignement public sur le débarquement ni sur l'accès en bateau.",
-  "_tours": 8,
-  "_cout_usd": 0.05956
- }
+  "_tours": 2,
+  "_cout_usd": 0.0359492,
+  "_faux": []
+ },
+ "verifie": true
 }

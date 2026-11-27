@@ -1,7 +1,7 @@
 {
- "empreinte": "f28691108cb47d03e3365db74463e2a2aa6c60a0",
+ "empreinte": "91fbc34814017b9ffc1d11810958ef77eb2f92c8",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Little Jost Van Dyke",
   "niveau": "île",
@@ -18,54 +18,33 @@
  "reponse": {
   "nom_article": "Little Jost Van Dyke",
   "description": [
-   "Little Jost Van Dyke est une petite île des Îles Vierges britanniques, tout près de Jost Van Dyke, à son extrémité est. Elle est inhabitée. Son relief dépasse 90 mètres, et ses pentes portent encore des cactus et des mancenilliers, arbre à éviter. Une partie de l'île appartient à des propriétaires privés, le reste est terre domaniale. Le caractère est calme : on y vient pour une promenade, une baignade ou un arrêt court, plutôt que pour un séjour à terre.",
-   "Pour un voilier, l'île se visite surtout en journée. Les bouées annoncées pour Sandy Cay et Sandy Spit, deux îlots voisins, sont de jour et donnent accès au parc national ; on ne suppose pas de bouée de nuit. Le mouillage de nuit se fait plutôt à Great Harbour, à Jost Van Dyke, plus profond et plus accessible que White Bay. Les profondeurs annoncées ne sont pas garanties, et la houle de sud rend le mouillage inconfortable."
+   "Little Jost Van Dyke est une petite île des Îles Vierges britanniques, au bout oriental de Jost Van Dyke. Un chenal peu profond les sépare. Son relief reste sauvage et son décor tranquille, loin de l'animation de Great Harbour.",
+   "Pour un voilier, l'île n'est pas une escale équipée : il n'y a ni port ni plein d'eau ou de carburant. On mouille à l'abri de ses côtes, surtout au sud, dans une zone calme avec Green Cay et Sandy Spit tout près. Le passage entre les deux îles est trop bas pour un bateau : on contourne par l'extérieur.",
+   "À terre, un bar de plage accessible en annexe ou à la nage anime la côte sud. Pour les formalités, les services et les vivres, il faut revenir à Great Harbour, sur Jost Van Dyke, où se trouve le bureau des douanes."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Entrée à Great Harbour, à Jost Van Dyke : le bureau des douanes et de l'immigration se trouve sur le quai, ouvert tous les jours de 8 h 30 à 16 h 30, horaires annoncés. Remplir le formulaire d'entrée en ligne 72 heures avant l'arrivée. Un numéro est prévu hors horaires."
+    "Formalités",
+    "Pas de port d'entrée sur l'île. Les formalités de douane et d'immigration se font à Great Harbour, sur Jost Van Dyke, au bureau situé sur le quai."
    ],
    [
-    "Mouillages et bouées",
-    "Pas de mouillage de nuit signalé ici. Les bouées annoncées pour Sandy Cay et Sandy Spit sont de jour, à l'accès du parc national. Pour la nuit, Great Harbour, à Jost Van Dyke, est plus profond et plus accessible que White Bay ; abrité des alizés, il reste sensible à la houle de sud."
+    "Mouillage",
+    "On mouille sur ancre côté sud, à l'abri de l'île, en annexe vers la plage. Le chenal vers Jost Van Dyke est trop peu profond : ne pas le franchir en bateau."
    ],
    [
-    "Services à terre",
-    "Sur les îlots, aucun service n'est signalé : ni plein, ni accastillage. Sur Jost Van Dyke, bars, restaurants et taxi local ; à Great Harbour, petites épiceries et laverie. Le Bubbly Pool se visite à pied, selon l'état de la mer."
+    "Services",
+    "Rien sur l'île pour l'avitaillement. Épiceries, laverie, bars et restaurants se trouvent à Great Harbour, à peu de distance."
    ]
   ],
-  "histoire": [
-   [
-    "Avant les années 1720",
-    "L'île est inhabitée."
-   ],
-   [
-    "1739",
-    "La concession de l'île à John Lettsom est enregistrée officiellement."
-   ],
-   [
-    "Années 1720 à 1780",
-    "La famille Lettsom vit sur l'île, avec des personnes réduites en esclavage."
-   ],
-   [
-    "1874",
-    "L'île est vendue à trois acquéreurs, dont Edward Vanterpool."
-   ],
-   [
-    "2008 à 2010",
-    "Des travaux archéologiques sont menés sur l'île."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Little_Jost_Van_Dyke",
-   "https://www.bvitourism.com/travel/arriving-by-sea",
-   "https://www.noonsite.com/place/british-virgin-islands/jost-van-dyke/great-harbour/view/clearance",
-   "https://www.bvinationalparkstrust.org/diamond-cay-national-park-info"
+   "https://blog.noforeignland.com/top-10-anchorages-in-the-british-virgin-islands-rated-by-sailors/",
+   "https://yachtwarriors.com/destinations/british-virgin-islands/islands/little-jost-van-dyke"
   ],
-  "remarque": "Sources contradictoires : une source indique que Great Harbour n'a pas de bouées, une autre en liste à partir de 40 USD la nuit ; à vérifier sur place. Sandy Spit et Sandy Cay sont souvent confondus, et l'emplacement exact du parc national varie selon les sources. Le permis de mouillage du parc national se prend à la douane à l'entrée (information de l'office des parcs nationaux, non vérifiée localement). Les réservations de bouées en ligne n'ont pas été mentionnées dans le texte. Le sigle « NC » de la fiche de services a été lu comme « non communiqué ».",
-  "_tours": 7,
-  "_cout_usd": 0.05769764000000001
- }
+  "_tours": 3,
+  "_cout_usd": 0.039290900000000004,
+  "_faux": []
+ },
+ "verifie": true
 }

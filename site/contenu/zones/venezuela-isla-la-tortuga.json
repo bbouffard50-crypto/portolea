@@ -1,36 +1,37 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/La_Tortuga_Island, https://www.multihulls-world.com/information-catamaran-charter/caribbean/the-island-of-tortuga-/-venezuela-there-are-goats-and-cactuses-venezuela. Publié sans relecture (D057).",
- "nom_article": "la Tortuga",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/La_Tortuga_Island, https://en.wikipedia.org/wiki/Federal_Dependencies_of_Venezuela, https://es.hispanopedia.com/wiki/Isla_La_Tortuga, https://www.multihulls-world.com/articles-catamaran-trimaran/los-tortuguillos-tortuga-s-little-sisters, https://www.eltiempo.com/mundo/venezuela/la-tortuga-isla-desierta-que-venezuela-quiere-convertir-en-joya-turistica-731177. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "Isla La Tortuga",
  "description": [
-  "La Tortuga est une île inhabitée du Venezuela, en mer des Caraïbes, au large de la côte. Avec environ 156 km², c’est la plus grande des dépendances fédérales vénézuéliennes. Son nom vient des tortues marines qui pondent sur ses longues plages de sable. Son point culminant, les Altos de Garambeo, atteint 45 m. Seuls des pêcheurs la fréquentent par saisons, et elle reste largement préservée malgré quelques projets touristiques. On y vient pour la nature, les plages désertes et le calme, plutôt que pour une vie à terre.",
-  "Portolea ne publie pas la Tortuga comme escale : l’île figure seulement comme point d’intérêt, et son accès aux voiliers n’est pas confirmé. Les récits anciens citent quelques mouillages : Cayo Herradura, un petit îlot voisin, utile lorsque le vent passe au nord ; les Palanquinos, protégés par un récif mais au fond de sable et de roche, donc à tenir avec soin. Le nord de l’île est plus exposé à la houle, et le sud offre peu de place. Aucun service n’est signalé à terre, et le débarquement peut être délicat près des falaises. Profondeurs non vérifiées : ces indications ne remplacent ni une carte récente ni une demande à l’INEA."
+  "Isla La Tortuga est la plus grande île des Dépendances fédérales du Venezuela, avec environ 156 km². Plate, sèche et couverte de végétation basse, elle culmine à une quarantaine de mètres seulement. Au sud, une lagune appelée Carenero de La Tortuga s’étire sur quelques kilomètres. Il ne faut pas la confondre avec l’île de la Tortue, au large d’Haïti.",
+  "L’île est un territoire du large, sans village permanent connu, où l’on croise surtout des pêcheurs à la saison. Elle forme un ensemble avec Cayo Herradura, au nord, et les îlots Tortuguillos, à l’est et à l’ouest. Des structures touristiques ont été annoncées ces dernières années à Playa Caldera, près de Punta Delgada.",
+  "Pour un voilier, rien n’assure aujourd’hui un droit d’escale, un service ou un tarif. Cayo Herradura, en forme de fer à cheval, a longtemps servi d’abri aux plaisanciers, mais les conditions d’accès et les restrictions se demandent d’abord à l’INEA. Mieux vaut ne pas fonder une escale sur des vidéos ou des documents anciens."
  ],
  "arriver": [
   [
-   "Formalités d’entrée",
-   "Aucun port d’entrée n’est vérifié sur l’île, et aucun document récent ne confirme la procédure. Les anciens récits citent Margarita pour les îles du large. Demander à l’INEA avant de partir."
+   "Entrée et formalités",
+   "Aucune entrée officielle sur l’île. L’arrivée dans le pays se fait dans un port d’entrée du continent. Les autorisations de naviguer vers les dépendances du large se demandent à l’INEA avant le départ."
   ],
   [
    "Mouillages",
-   "Cayo Herradura, petit îlot proche, sert d’abri quand le vent passe au nord. Les Palanquinos sont protégés par un récif, mais le fond est irrégulier. Le nord de l’île est exposé à la houle."
+   "Cayo Herradura, au nord, offre un abri en cas de vent trop nord, avec un récif propice à la plongée. Des camps de pêcheurs s’y trouvent. Ne comptez pas sur des aménagements ni sur un droit d’escale acquis."
   ],
   [
-   "Approche et terre",
-   "Le vent dominant vient du nord-est. L’île est inhabitée et aucun service n’est signalé. Les cactus sont très piquants : prévoir des chaussures fermées. Prudence à l’intérieur, surtout en solo."
+   "Services",
+   "Infrastructures très réduites : un phare et des cabanes de pêcheurs. Il faut arriver autonome en eau, vivres et carburant."
   ]
  ],
  "histoire": [
   [
-   "Avant la colonisation",
-   "Des populations amérindiennes de la côte exploitaient déjà l’île pour son sel, ses poissons et ses tortues."
+   "1624-1638",
+   "Des Néerlandais exploitent les salines de l’île, côté est, jusqu’à leur expulsion par les Espagnols en 1638."
   ],
   [
-   "1624 à 1638",
-   "Les Néerlandais exploitent saisonnièrement des marais salants à l’est de l’île et y construisent un fort."
+   "1938",
+   "L’île est rattachée aux Dépendances fédérales, administrées directement par l’État vénézuélien."
   ],
   [
-   "1638",
-   "Le gouverneur espagnol de Cumaná détruit leurs installations et inonde les salines, mettant fin à leur présence."
+   "1974",
+   "Un décret déclare l’île et ses îlots voisins d’intérêt touristique."
   ]
  ]
 }

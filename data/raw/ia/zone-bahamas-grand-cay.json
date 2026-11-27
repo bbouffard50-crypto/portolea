@@ -1,7 +1,7 @@
 {
- "empreinte": "939f5fde70bd65271be1d0de6d31793f894d0a9a",
+ "empreinte": "31ae5c3879214cde88f6f34d111a2f0eb0f7ca44",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Grand Cay",
   "niveau": "île",
@@ -18,44 +18,44 @@
  "reponse": {
   "nom_article": "Grand Cay",
   "description": [
-   "Grand Cay est une petite île des Abacos, dans le nord de l'archipel des Bahamas, juste au sud de Walker's Cay. Elle fait partie de la chaîne d'îles-barrières qui ferme le nord d'Abaco. Au recensement de 2010, elle comptait environ 383 habitants. Le lieu est calme et peu fréquenté. On y vient pour observer les oiseaux, pêcher et profiter des plages.",
-   "Pour un voilier, l'approche se fait par un chenal étroit et peu profond entre Little Grand Cay et Sea Horse Cay, où l'on annonce 8 à 10 pieds d'eau. Mieux vaut appeler sur le canal 16 avant d'entrer. On mouille dans le bassin intérieur, sur un petit banc de sable, ou à l'extérieur par environ 7 pieds à basse mer, sur herbier et sable. À terre, le quai de Rosie's Place offre carburant, eau et laverie, selon les annonces. Ces services sont à confirmer avant l'arrivée."
+   "Grand Cay est une petite île d'environ un mille de long, tout au nord des Abacos, au sud de Walker's Cay. C'est un village de pêcheurs : la pêche et la langouste font vivre la plupart des habitants, qui étaient quelques centaines au recensement de 2010. On y vient pour l'atmosphère d'un établissement authentique, loin des grandes escales, et pour les eaux peu profondes alentour.",
+   "Pour un voilier, l'île est un point de passage utile sur la route du nord des Abacos. Les fonds sont faibles dans les chenaux et autour des cays voisins : une carte récente et une approche prudente à vue s'imposent. Le courant est sensible dans les passes étroites. À terre, on trouve un village avec quelques commerces et un quai public ; les restaurants et points de carburant sont peu nombreux.",
+   "Les cays du nord se visitent en autonomie : peu de secours logistiques, pas de levage connu. Eau et carburant se demandent à l'avance par appel. Oiseaux, pêche et plages sont les attraits principaux."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Grand Cay figure parmi les points d'entrée des Bahamas. Le dédouanement se fait au quai du gouvernement ou chez Rosie's Place, selon les sources, à confirmer. Les horaires sont souples : appeler la marina ou la douane avant d'arriver."
+    "Les formalités se font dans un port d'entrée officiel du nord des Abacos, notamment Spanish Cay ou le village de Grand Cay. Pavillon de quarantaine jusqu'à la clearance ; confirmer par téléphone les possibilités à Walker's Cay avant de compter dessus."
    ],
    [
-    "Mouillage et chenal",
-    "Entrée peu profonde : 8 à 10 pieds annoncés dans le chenal intérieur. Appeler sur le canal 16. Mouillage intérieur sur banc de sable, ou extérieur par 7 pieds à basse mer, tenue correcte sur herbier et sable."
+    "Mouillages et quais",
+    "Approche sur carte récente, bassins peu profonds. L'état des quais et le droit d'accostage sont à confirmer sur place ; pas de tarif général. Le mouillage proche de Double Breasted est étroit et soumis à un courant fort."
    ],
    [
-    "Quai et services",
-    "Rosie's Place accueille des bateaux jusqu'à 50 pieds et propose carburant, eau et laverie, selon les annonces. Peu de secours logistiques sur l'île : prévoir ses provisions et appeler à l'avance."
+    "Services",
+    "Appeler pour l'eau et le carburant. Prévoir l'avitaillement avant de monter vers le nord : l'offre est limitée et les secours logistiques rares."
    ]
   ],
   "histoire": [
    [
-    "Fin du XVIIIe siècle",
-    "Des loyalistes britanniques s'installent aux Abacos après la guerre d'indépendance américaine ; la plupart partent avant 1790."
+    "Après l'ouragan sur Walker's Cay",
+    "Une fois Walker's Cay dévastée par un ouragan, ses travailleurs sont revenus chercher du travail à Grand Cay, jusque-là surtout leur base familiale."
    ],
    [
-    "2010",
-    "Le recensement compte environ 383 habitants sur l'île."
+    "XXe siècle",
+    "Robert Abplanalp, ami du président américain Richard Nixon, y a résidé, et Nixon est venu sur l'île."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Grand_Cay",
-   "https://www.noonsite.com/?p=54022",
-   "https://noonsite.com/place/bahamas/abaco-islands/grand-cay-little-grand-cay/view/docking",
-   "https://waterwayguide.com/anchorage/2-969/little-grand-cay-inner-harbour",
-   "https://www.waterwayguide.com/marina/rosies-place",
-   "https://waterwayguide.com/link/bahamas-ports-of-entry-2018"
+   "https://www.noonsite.com/place/bahamas/abaco-islands/walkers-cay/",
+   "https://www.waterwayguide.com/anchorage/2-4086/walkers-cay-north",
+   "https://gonewiththewynns.com/sailing-paradise-grand-cay-double-breasted"
   ],
-  "remarque": "Les pages de Noonsite et de Waterway Guide ont renvoyé une erreur 403 à la lecture directe ; les faits sur le mouillage, le chenal et Rosie's Place viennent des extraits de recherche, dont les dates vont de 2016 à 2023. Les sources se contredisent sur le district administratif et le nom (Grand Cay ou Little Grand Cay). Aucun tarif, aucune profondeur garantie, aucun événement annuel vérifié. Pas de page en français trouvée.",
-  "_tours": 8,
-  "_cout_usd": 0.05259894
- }
+  "_tours": 4,
+  "_cout_usd": 0.040837,
+  "_faux": []
+ },
+ "verifie": true
 }

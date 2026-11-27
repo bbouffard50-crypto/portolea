@@ -1,7 +1,7 @@
 {
- "empreinte": "954d149a90e58e30730fdd653148d369f0d3b9db",
+ "empreinte": "047e93c30a0a5838f9e9c7b3b79c4cff94d45295",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Ragged Islands",
   "niveau": "archipel",
@@ -22,49 +22,51 @@
  "reponse": {
   "nom_article": "les Ragged Islands",
   "description": [
-   "Les Ragged Islands forment un archipel d'îlots, de cayes et de rochers qui s'étire sur plus de 170 km au sud-est des Bahamas, prolongé par les Jumentos. Ragged Island en est l'île principale, et Duncan Town, son unique localité, n'abrite qu'une petite population, de l'ordre de quelques dizaines de personnes selon les recensements. Le caractère est sauvage : eaux claires, plages désertes, presque aucune présence humaine. On vient ici pour l'isolement et une navigation à l'écart des routes touristiques, à condition d'être autonome.",
-   "Pour un voilier, l'essentiel tient aux mouillages de beau temps. Water Cay offre un premier arrêt en venant du nord, sur fond de sable, avec un abri correct face aux alizés, mais la houle y roule parfois. Hog Cay, le plus proche de Duncan Town, est le point de rassemblement habituel des bateaux, avec une bonne tenue sur sable près de la côte. Flamingo Cay porte un phare et une belle plage au nord. Le port de Duncan Town est un petit havre de pêche, peu adapté à un bateau à fort tirant d'eau.",
-   "Le temps reste le facteur décisif. Lorsqu'un front d'ouest passe, il n'existe aucun abri sûr et ces mouillages sont à éviter. Les services sont rares : ni carburant fiable, ni cartes très précises. Prévoyez une marge de repli, de l'eau douce en réserve et des vivres pour plusieurs jours."
+   "Les Ragged Islands, aussi appelées Jumentos, forment un long croissant de cayes, d'îlots et de rochers dans le sud des Bahamas, à une soixantaine de milles marins de Cuba pour les plus méridionales. Une seule localité existe sur la chaîne : Duncan Town, sur Ragged Island, qui compte quelques dizaines d'habitants. On vient ici pour l'isolement, l'eau claire, les plages désertes et la pêche.",
+   "Pour un voilier, la chaîne offre surtout des mouillages de beau temps sur sable, autour de Water Cay, Flamingo Cay et Hog Cay. La protection vient surtout de l'est ; en hiver, un front qui fait tourner le vent à l'ouest ou au nord laisse la plupart des mouillages exposés, et aucun ne protège de tous les secteurs. Duncan Town se trouve au fond d'une baie peu profonde : un bateau à fort tirant d'eau n'y accède pas facilement.",
+   "À terre, les ressources sont minces : quelques achats possibles à Duncan Town, pas de chantier, réseau mobile et internet limités à ses abords. Il faut arriver avec vivres, eau et carburant pour toute la durée du séjour, et garder une marge de repli. Les cartes sont moins précises que sur le reste des Bahamas : la prudence et la veille visuelle s'imposent."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Aucun port d'entrée n'est confirmé à Ragged Island dans nos sources. Un témoignage de 2020 signale l'absence de douaniers et d'agents d'immigration à Duncan Town. Demandez la procédure d'entrée aux Bahamas auprès des autorités avant de partir, en un port d'entrée bahamien."
+    "Mouillages",
+    "Séries de mouillages de beau temps sur sable, à choisir selon le côté d'où vient le vent. Water Cay est le premier abri correct en venant du nord. Très peu d'abris sûrs : prévoir un repli avant un front."
    ],
    [
-    "Mouillages et port",
-    "Water Cay, Hog Cay et Flamingo Cay offrent des mouillages sur sable, sans quai ni installation. Hog Cay est le plus proche de Duncan Town. Le havre de Duncan Town sert aux pêcheurs et ne convient pas à un bateau profond."
+    "Duncan Town",
+    "Seule localité de la chaîne, au fond d'une baie peu profonde ; le tirant d'eau limite l'accès, surtout par mauvais temps. Achats et transport à arranger sur place. Pas de chantier."
    ],
    [
-    "Services à terre",
-    "Autonomie complète : eau, carburant et vivres à emporter. Les achats sont limités à Duncan Town, et le transport s'arrange sur place. Pas de chantier naval ni de réparation. Le réseau téléphonique et internet n'existe qu'à proximité de Duncan Town."
+    "Autonomie et entrée",
+    "Eau, vivres et carburant à embarquer avant le départ. Les formalités d'entrée aux Bahamas se font auprès des douanes, dans un port d'entrée désigné, avant de venir dans le sud."
    ]
   ],
   "histoire": [
    [
+    "Avant 1492",
+    "Les Lucayens appelaient ces îles Utiaquia ; les Espagnols les nommèrent ensuite Islas de Arena."
+   ],
+   [
     "XIXe siècle",
-    "Des marais salants sont aménagés sur Ragged Island, à l'origine de l'activité de Duncan Town."
+    "Duncan Taylor aménage les marais salants de Ragged Island, dont la localité porte le nom."
    ],
    [
     "Années 1930",
-    "La production de sel atteint son maximum, puis décline."
+    "L'industrie du sel atteint son apogée puis décline, ce qui pousse beaucoup d'habitants à partir."
    ],
    [
     "8 septembre 2017",
-    "L'ouragan Irma frappe Duncan Town de plein fouet."
+    "L'ouragan Irma frappe Duncan Town de plein fouet et la population est évacuée."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://waterwayguide.com/knowledge-center/news-post/12472/discovering-the-ragged-islands-of-the-bahamas",
-   "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
    "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas",
-   "https://www.bahamas.com/islands/ragged-island",
-   "https://blog.mailasail.com/mace/posts/2020/2/12/288-bahamas-ragged-islands-ragged-island-duncan-town",
-   "https://www.bahamascustoms.gov.bs/wp-content/uploads/2016/04/PortsofEntryOrder_1.pdf"
+   "https://www.noforeignland.com/guides/countries/bs/areas/raggeds-jumentos",
+   "https://www.waterwayguide.com/land-area/346/jumentos-cays-bah"
   ],
-  "remarque": "Non vérifié : la liste officielle des ports d'entrée (document des douanes lu sans texte exploitable) ne permet pas de confirmer le statut de Duncan Town ; le témoignage de 2020 est isolé. Population : chiffres divergents selon les sources (72 au recensement de 2010). Les noms des frères Taylor et l'origine esclavagiste du sel ne sont pas repris, faute de sources concordantes. Profondeurs et tarifs non garantis.",
-  "_tours": 7,
-  "_cout_usd": 0.06072546
- }
+  "_tours": 5,
+  "_cout_usd": 0.06501900000000002,
+  "_faux": []
+ },
+ "verifie": true
 }

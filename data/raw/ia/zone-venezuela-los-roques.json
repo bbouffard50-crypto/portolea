@@ -1,15 +1,18 @@
 {
- "empreinte": "85b928658304ada32c9dbd085ffcf1c4c7fa06b1",
+ "empreinte": "08c40fdb98aca0117ac6d7d6e3e0b4a8655cfdb5",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Los Roques",
   "niveau": "archipel",
   "pays": "Venezuela",
   "dans": "Venezuela",
   "escales": [
+   "Gran Roque (mouillage)",
    "Cayo de Agua (mouillage)",
-   "Gran Roque (mouillage)"
+   "Archipiélago Los Roques (point d’intérêt)",
+   "Francisquí (point d’intérêt)",
+   "Crasquí (point d’intérêt)"
   ],
   "guide": [
    "Los Roques : Gran Roque, Francisquí, Crasquí, Cayo de Agua et autres cayos — Ce que le guide retient : Parc national d’une cinquantaine d’îlots, à 80 milles au nord de Caracas ; pas de marina, escale et contrôle devant Gran Roque. Appel obligatoire Guardacostas et INEA VHF 16 avant de mouiller. Tous les jours 8 h–16 h. Ancre devant Gran Roque. Présentation à l’arrivée sur Gran Roque : Guardacostas, INEA, SAIME, SENIAT, Inparques ; après enregistrement, permis Inparques listant les cayes autorisées. Rejet interdit dans le parc. Los Roques reste en vigilance renforcée. Pas de carburant public plaisance ; aucune eau ; aucun dépannage. Douches et WC dans les posadas et restaurants. Petites épiceries, boulangerie, restaurants, posadas."
@@ -18,47 +21,57 @@
  "reponse": {
   "nom_article": "Los Roques",
   "description": [
-   "Los Roques est un archipel vénézuélien de la mer des Caraïbes, situé au nord de Caracas. Il compte une cinquantaine d'îlots, cayes et bancs de sable entourés d'un récif barrière réputé bien préservé. Les terres émergées sont modestes : l'essentiel de l'espace est marin, avec des eaux claires et peu profondes. Protégé comme parc national depuis 1972, il attire surtout ceux qui cherchent une navigation calme, loin des grandes îles touristiques, et une vie simple autour d'un village de pêcheurs.",
-   "Pour un voilier, le repère est Gran Roque, seule île habitée, où l'on mouille devant le village et où se font l'entrée et le contrôle. Cayo de Agua offre une autre option de mouillage, dans le parc. À terre, on trouve de petites épiceries, une boulangerie, des restaurants et des posadas, où sont proposées douches et toilettes. En l'absence de marina, il faut prévoir eau, carburant et dépannage avant d'arriver."
+   "Los Roques est un archipel corallien vénézuélien de la mer des Caraïbes, à environ 69 milles marins (128 km) au nord de La Guaira, le port de Caracas. Il compte une cinquantaine d'îlots principaux, des cayes de sable blanc, de vastes lagons peu profonds et des récifs. Seule Gran Roque est habitée : un village de pêcheurs devenu bourg touristique, sans voitures. On vient pour l'eau turquoise, le kitesurf, la plongée et la solitude des cayes.",
+   "Pour un voilier, l'escale commence devant Gran Roque, où l'on mouille et où se font toutes les démarches. Avant d'arriver, appelez les Guardacostas et l'INEA sur le canal 16 de la VHF, tous les jours de 8 h à 16 h. Il n'y a pas de marina. À terre, on trouve de petites épiceries, une boulangerie, des restaurants et des posadas qui offrent douches et sanitaires.",
+   "Une fois enregistré, vous recevez un permis du parc qui liste les cayes où mouiller, comme Cayo de Agua, Francisquí ou Crasquí. Il n'y a ni carburant pour la plaisance, ni eau, ni dépannage : arrivez autonome. Tout rejet est interdit dans le parc, et la vigilance reste renforcée dans l'archipel."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Gran Roque est le lieu d'entrée et de sortie. Il faut appeler Guardacostas et INEA sur VHF 16 avant de mouiller, puis effectuer les démarches auprès de plusieurs services. Un permis Inparques liste les cayes autorisées."
+    "Présentez-vous à Gran Roque : Guardacostas, INEA, SAIME, SENIAT et Inparques. Après l'enregistrement, le permis du parc précise les cayes autorisées. Annoncez-vous d'abord sur le canal 16, de 8 h à 16 h."
    ],
    [
-    "Mouillages et parc",
-    "Le mouillage principal se trouve devant le village de Gran Roque. Cayo de Agua peut aussi être utilisé, dans les limites du permis. Les déchets restent à bord, car rien ne peut être rejeté à la mer dans la zone protégée."
+    "Mouillages",
+    "On mouille devant Gran Roque, puis, selon le permis, sur les cayes comme Cayo de Agua, Francisquí et Crasquí. Aucun rejet n'est toléré dans le parc national."
    ],
    [
-    "Ravitaillement et vigilance",
-    "Le carburant ne se prend pas sur un quai public réservé à la plaisance, et l'eau manque sur place. Les réparations ne sont pas assurées : mieux vaut tout embarquer. Le pays reste en vigilance renforcée : vérifier les conditions d'accès avant de partir."
+    "Services",
+    "Pas de marina, de carburant plaisance, d'eau ni de dépannage. Épiceries, boulangerie, restaurants et posadas à Gran Roque, où douches et sanitaires sont accessibles."
    ]
   ],
   "histoire": [
    [
+    "1589",
+    "Un gouverneur espagnol ordonne la prise de possession formelle des îles."
+   ],
+   [
+    "1871",
+    "Antonio Guzmán Blanco crée le Territorio Colón, dont l'archipel fait partie."
+   ],
+   [
     "1938",
-    "L'archipel devient une dépendance fédérale du Venezuela."
+    "Les îles rejoignent les Dépendances fédérales du Venezuela."
    ],
    [
     "1972",
-    "Le gouvernement vénézuélien le déclare parc national, notamment pour ses oiseaux et sa vie marine."
+    "L'archipel est déclaré parc national."
    ],
    [
-    "Début du XXe siècle",
-    "Des pêcheurs venus de l'île de Margarita s'installent durablement et forment le village de Gran Roque."
-   ],
-   [
-    "2001",
-    "Le recensement compte 1 209 habitants à Gran Roque."
+    "1978",
+    "Le Venezuela et les Pays-Bas signent un accord de délimitation maritime."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago"
+   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago",
+   "https://lapatilla.com/2015/08/11/archipielago-los-roques-paraiso-venezolano-que-cumple-43-anos/",
+   "https://www.noonsite.com/place/venezuela/los-roques/view/clearance"
   ],
-  "remarque": "Non vérifié : frais de formalités et de permis (témoignages récents contradictoires, page Noonsite en erreur 403). Distance et nombre d'îlots : le texte reprend le dossier (cinquantaine) ; Wikipédia cite un décompte beaucoup plus élevé de cayes et îlots. Cayo de Agua : aucune donnée hors dossier. Vigilance renforcée : à revérifier avant publication.",
   "_tours": 2,
-  "_cout_usd": 0.0028027300000000002
- }
+  "_cout_usd": 0.024463199999999997,
+  "_faux": [
+   "omis : Ajouter un avertissement explicite : le Venezuela fait l'objet d'avis de voyage officiels très défavorables, avec risques de piraterie et d'abordage en mer, y compris sur les routes au départ de Los R"
+  ]
+ },
+ "verifie": false
 }

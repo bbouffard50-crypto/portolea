@@ -1,7 +1,7 @@
 {
- "empreinte": "8d120f631b8f78250deb7f5c1489982998a14efe",
+ "empreinte": "fdf52a151b426289f55a3c74a297eafea78a9386",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Prickly Pear Island",
   "niveau": "île",
@@ -16,42 +16,38 @@
   ]
  },
  "reponse": {
-  "nom_article": "Prickly Pear",
+  "nom_article": "Prickly Pear Island",
   "description": [
-   "Prickly Pear est une petite île inhabitée du North Sound, sur la côte nord de Virgin Gorda, aux Îles Vierges britanniques. Ses cactus, qui couvrent en partie ses pentes, lui ont donné son nom. Elle est protégée comme parc national depuis 1988 : on y trouve des lézards, des agaves et des arbres comme le copperwood. Il n'y a ni hébergement ni camping sur place. Pour un équipage, c'est surtout une pause au calme, à l'abri de la houle, plus qu'un séjour à terre.",
-   "Pour un voilier, l'intérêt est le mouillage. L'île n'est pas une escale publiée : on jette l'ancre dans les zones voisines, notamment sous la pointe Vixen ou côté nord-ouest du récif Cactus, sur fond de sable. Les profondeurs annoncées vont de 4 à 12 m, sans garantie. Aucun ponton ni service n'est signalé sur l'île. Un bar de plage et une activité nautique y sont mentionnés, à vérifier sur place. Avant de débarquer, renseignez-vous sur les règles du parc national.",
-   "L'accès se fait par le chenal balisé du nord-ouest du North Sound, le plus sûr, car des récifs bordent l'entrée. D'anciens conseils recommandent de passer entre la bouée verte et la bouée rouge, entre l'île et le récif Colquhoun. Ces repères ont pu changer : vérifiez-les sur une carte récente avant de vous engager, et ne vous fiez pas à ces seules indications."
+   "Prickly Pear est une île inhabitée de North Sound, le grand plan d'eau abrité qui occupe le nord de Virgin Gorda, aux îles Vierges britanniques. Elle ferme le bassin côté océan, avec Eustatia, Mosquito et Necker dans son voisinage. Plage de sable blanc, mangrove, étangs salés et sentier de randonnée en font une escale de baignade et de promenade plus que de séjour.",
+   "Pour un voilier, l'intérêt est la zone d'ancrage et d'amarrage au sud-ouest, sous Vixen Point, protégée des alizés par l'île et au calme pour la baignade. Des bouées y sont installées ; sur le sable et la vase, la tenue est bonne par 4 à 12 m. Le passage de vedettes locales provoque un peu de clapot. À terre, la plage est desservie par un bar-restaurant et une base de sports nautiques ; il n'y a ni hébergement ni camping.",
+   "L'entrée dans North Sound se fait entre les récifs, par le chenal balisé du nord-ouest, à passer avec soin à l'écart de Cactus Point, la pointe qui prolonge l'île vers l'ouest. Le carburant, l'eau et l'avitaillement se prennent ailleurs dans le Sound, à Leverick Bay, Bitter End ou Saba Rock."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "L'île n'a pas de port d'entrée. Les formalités se font à Road Town, sur Tortola, port d'entrée principal du territoire. Vérifiez les exigences en vigueur avant le départ."
+    "Entrée et formalités",
+    "Pas de port d'entrée sur l'île. Les formalités se font dans un port d'entrée des îles Vierges britanniques, par exemple Spanish Town à Virgin Gorda, avant de rejoindre North Sound."
    ],
    [
-    "Mouillage",
-    "Mouillez dans le North Sound, sur fond de sable, près de la pointe Vixen ou côté nord-ouest du récif Cactus. Aucun quai ni aucune bouée n'est signalé sur l'île elle-même ; vérifiez sur place."
+    "Mouillage et bouées",
+    "Bouées et zone d'ancre sous Vixen Point, au sud-ouest de l'île, sur fond de sable et de vase. On préfère les bouées à l'ancre pour protéger les herbiers et les récifs."
    ],
    [
-    "Approche et services",
-    "Entrez par le chenal balisé du nord-ouest, les récifs bordant l'entrée. Faites le plein d'eau et de carburant avant de quitter Virgin Gorda : Leverick Bay, sur Virgin Gorda, propose carburant, eau douce et supérettes."
+    "Services dans le Sound",
+    "Leverick Bay offre carburant, eau douce et supérettes. Bitter End et Saba Rock ont des pontons pour annexes et des restaurants."
    ]
   ],
-  "histoire": [
-   [
-    "1961",
-    "Une loi sur les parcs nationaux crée l'organisme chargé de protéger les espaces naturels des Îles Vierges britanniques."
-   ],
-   [
-    "1988",
-    "L'île est déclarée parc national pour sa nature, notamment ses lézards et sa végétation."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Prickly_Pear_(British_Virgin_Islands)"
+   "https://en.wikipedia.org/wiki/Prickly_Pear_(British_Virgin_Islands)",
+   "https://tipas.kew.org/core/factsheets/prickly-pear-island.pdf",
+   "https://issuu.com/yachtingvg/docs/yachting_vg_april_2011/295"
   ],
-  "remarque": "Recherches : 4 recherches et 2 pages lues (Wikipédia ; la fiche Navily et la page officielle de BVI Tourism ont renvoyé une erreur 403, leurs informations viennent seulement des extraits de recherche). Surface divergente selon les sources (180 ou 243 acres) : non reprise. Date de sanctuaire d'oiseaux (1980 ou 1988) contestée : non reprise. La fiche « Prickly Pear Mooring » aux coordonnées hors BVI a été ignorée. Les repères d'entrée et les conseils de mouillage datent de guides anciens : à vérifier avant toute navigation. Le dossier ne contient que le point d'intérêt, aucune escale publiée. Aucune information sur les règles de débarquement du parc national n'a pu être vérifiée.",
-  "_tours": 9,
-  "_cout_usd": 0.05664497
- }
+  "_tours": 2,
+  "_cout_usd": 0.024177200000000003,
+  "_faux": [
+   "omis : Ajouter que Prickly Pear Island est un parc national (BVI National Parks Trust, 1988, sanctuaire d'oiseaux) et que les règles du parc s'appliquent : bouées préférées à l'ancre, pas de prélèvement, res"
+  ]
+ },
+ "verifie": false
 }

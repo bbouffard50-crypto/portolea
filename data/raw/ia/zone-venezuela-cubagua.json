@@ -1,7 +1,7 @@
 {
- "empreinte": "6cca7f8825b1ee81514ccdb2e0befafd121b72fb",
+ "empreinte": "8f8ca0742b82789330b57f3b999bea5ed78c6c52",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cubagua",
   "niveau": "île",
@@ -17,54 +17,50 @@
  "reponse": {
   "nom_article": "Cubagua",
   "description": [
-   "Cubagua est une petite île vénézuélienne de la mer des Caraïbes, à environ 16 km au nord de la péninsule d'Araya. Elle appartient à l'État de Nueva Esparta, avec Margarita et Coche, et c'est la plus petite des trois. Elle n'a pas de cours d'eau en surface ; l'eau douce ne vient que de petits réservoirs souterrains. Un recensement non officiel de 2007 y comptait une cinquantaine de résidents, rejoints par des pêcheurs saisonniers. Ce qui attire surtout les visiteurs, ce sont les ruines de Nueva Cádiz, classées monument national en 1979.",
-   "Pour un voilier, aucun mouillage n'est établi à Cubagua, et nous n'avons pas d'information fiable sur ses abris ni sur ses fonds. L'île n'a ni route ni port. Un embarcadère se trouve à l'extrémité est de la plage Charagato, principal lieu de peuplement, et deux phares, au nord-est et au nord-ouest, aident à repérer l'approche. Ces repères ne remplacent ni une carte récente ni un contrôle à l'arrivée. Les services à terre sont réduits au minimum.",
-   "Pour l'avitaillement et les formalités, la base la plus proche est Margarita, d'où des bateaux rejoignent Cubagua depuis Punta de Piedras en moins de deux heures. À Pampatar, sur Margarita, les pontons de la marina Concorde disposent de l'eau et du courant, et le carburant arrive au quai par camion. Porlamar, en zone franche, compte des commerces d'alimentation, des restaurants et des banques."
+   "Cubagua est une petite île basse et aride de l'État de Nueva Esparta, au Venezuela. Elle s'étend sur environ 17 km², à une dizaine de kilomètres au sud-ouest de Margarita et à l'ouest de Coche. Presque inhabitée, elle n'accueille que quelques pêcheurs. On y vient pour son passé : c'est l'ancienne île des perles, où s'éleva Nueva Cádiz.",
+   "Pour un voilier, Cubagua n'est pas une escale équipée : aucun port, aucun mouillage aménagé ni aucun droit de débarquement n'y sont établis. On la longe en passant, ou on la voit depuis Margarita et Coche, qui offrent les vrais abris. Porlamar est le grand refuge de la région ; à l'est de Margarita, le mouillage de Pampatar dépend d'un poste de garde-côtes. N'attendez aucun service sur l'île elle-même."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Le port d'entrée est Pampatar, sur Margarita. Appel radio obligatoire sur le canal 16 auprès des gardes-côtes de Pampatar ou de Porlamar, du lundi au samedi, de 8 h à 17 h. Le mouillage situé à l'est de Pampatar est surveillé depuis leur poste."
+    "Le port d'entrée est Pampatar, sur Margarita. Appeler les garde-côtes de Pampatar ou de Porlamar sur le canal 16 de la VHF ; ils reçoivent du lundi au samedi, de 8 h à 17 h. Cubagua n'a pas de port d'entrée."
    ],
    [
-    "Approche de Cubagua",
-    "Aucun mouillage n'est établi à Cubagua. Un embarcadère se trouve à l'extrémité est de la plage Charagato ; des phares, au nord-est (pointe Charagato) et au nord-ouest (pointe Brasil), aident à repérer l'approche. Abris et fonds inconnus : arrivez avec une carte récente."
+    "Mouillages et ports",
+    "Rien n'est établi à Cubagua. Les abris sont à Porlamar et à Pampatar, sur Margarita. La Marina Concorde offre eau, électricité, douches et sanitaires."
    ],
    [
-    "Services à Margarita",
-    "À Pampatar, les pontons de la marina Concorde disposent de l'eau et du courant. Sanitaires dans la marina, sans station de pompage des eaux noires. Carburant livré au quai en camion-citerne, sous surveillance. À El Guamache, petit chantier et ateliers locaux."
+    "Services",
+    "Ateliers et petit chantier à El Guamache. Vivres, banques et restaurants à Porlamar."
    ]
   ],
   "histoire": [
    [
     "1498",
-    "Christophe Colomb aperçoit l'île lors de son troisième voyage."
+    "Christophe Colomb passe près de l'île lors de son troisième voyage."
    ],
    [
-    "1528",
-    "Cristóbal Guerra fonde Nueva Cádiz, qui devient ville par décret royal, la première à porter ce titre au Venezuela."
+    "Début du XVIe siècle",
+    "Les Espagnols exploitent les huîtres perlières de Cubagua et y fondent Nueva Cádiz, première ville espagnole d'Amérique du Sud."
    ],
    [
-    "1541",
-    "Une catastrophe naturelle, séisme ou ouragan selon les sources, détruit les bâtiments restants de la ville."
+    "25 décembre 1541",
+    "Un séisme suivi d'un raz-de-marée détruit Nueva Cádiz."
    ],
    [
-    "1857",
-    "L'épuisement des bancs d'huîtres perlières entraîne l'abandon définitif de l'île, désormais fréquentée seulement par des pêcheurs."
-   ],
-   [
-    "1979",
-    "Les ruines de Nueva Cádiz sont classées monument national du Venezuela."
+    "1543",
+    "Des pirates français attaquent les ruines, où il reste une poignée d'habitants ; l'île est ensuite abandonnée."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Cubagua_Island",
+   "https://fr.wikipedia.org/wiki/Cubagua",
    "https://en.wikipedia.org/wiki/Nueva_C%C3%A1diz",
-   "https://en.wikivoyage.org/wiki/Nueva_Esparta"
+   "https://www.ecured.cu/Isla_de_Cubagua"
   ],
-  "remarque": "Aucun mouillage, tarif ni droit de débarquement n'est établi pour Cubagua ; l'escale reste un point d'intérêt. Les sources divergent sur la cause de la destruction de 1541. Les informations sur Margarita n'ont pas été vérifiées sur le web. Les horaires des ferries ne sont pas connus.",
-  "_tours": 4,
-  "_cout_usd": 0.020893830000000002
- }
+  "_tours": 2,
+  "_cout_usd": 0.0350212,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "d732afb3776c1b9e84c4ab029bd70939a99f34af",
+ "empreinte": "a44913d47e4038483b668ed129750dd2559730f9",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Coche",
   "niveau": "île",
@@ -18,47 +18,41 @@
  "reponse": {
   "nom_article": "Coche",
   "description": [
-   "Coche est une île du Venezuela, située dans la mer des Caraïbes entre l'île Margarita et la côte continentale, dans l'État de Nueva Esparta. Elle mesure environ 11 km de long pour 6 km de large, et sa superficie est donnée entre 55 et 61 km² selon les sources. Sa population comptait 8 756 habitants en 2010, répartis entre plusieurs localités dont le chef-lieu, San Pedro de Coche. Le tourisme et la pêche font vivre l'île, qui se prépare depuis Margarita.",
-   "Pour un bateau, les escales retenues sont une marina Venetur et l'île de Coche elle-même. Les anciens mouillages, tarifs et droits de débarquement ne sont pas repris ici et restent à vérifier sur place. Les services les plus complets se trouvent à Porlamar, à Margarita : les pontons de la marina Concorde offrent eau et électricité, et la marina dispose de douches et de toilettes. Les eaux noires ne se pompent pas à bord."
+   "Coche est la deuxième île de l'État de Nueva Esparta par la taille, après Margarita. Elle s'étend entre Margarita et la côte continentale du Venezuela. C'est une terre plate, sèche et peu élevée, bordée de plages de sable clair. Son chef-lieu, San Pedro de Coche, réunit l'essentiel de la population, qui vit surtout de la pêche et du tourisme. On y vient pour son calme, loin de l'agitation de Margarita.",
+   "Aucune installation portuaire ni aucun mouillage précis n'est connu à Coche. Si vous y faites escale, approchez lentement, à vue, en lisant bien les fonds sur la carte avant de mouiller, et prévoyez de repasser par Margarita pour les formalités et l'avitaillement. La marina la plus proche, Venetur, se trouve à Costa Azul, sur Margarita.",
+   "Les services sont à Margarita, toute proche. Porlamar, en zone franche, compte supermarchés, centres commerciaux, banques et restaurants. Pampatar est le port d'entrée pour les formalités. Les ateliers et un chantier léger se trouvent à El Guamache, sur Margarita."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Coche n'a pas de bureau d'entrée : les formalités se font à Pampatar, sur Margarita, port d'entrée en zone franche. Il faut appeler les garde-côtes sur le canal 16 VHF, du lundi au samedi, de 8 h à 17 h."
+    "Les formalités se font à Pampatar, sur Margarita. Il faut appeler les garde-côtes de Pampatar ou de Porlamar sur le canal 16 de la VHF, du lundi au samedi, entre 8 h et 17 h."
    ],
    [
-    "Mouillage et pontons",
-    "Le poste des garde-côtes de Pampatar se trouve près du mouillage du même nom, à l'est de Margarita. Porlamar offre le meilleur abri de la côte. La marina Concorde dispose de pontons avec eau et électricité."
+    "Mouillage et marina",
+    "Coche n'a aucune marina connue. La Marina Venetur est à Costa Azul, sur Margarita. Autour de Coche, mouillez à vue, sur fond lu avec soin, et restez attentif au vent et aux hauts-fonds."
    ],
    [
-    "Carburant et ravitaillement",
-    "Le carburant est acheminé par camion et délivré depuis le quai ; les autorités encadrent l'opération. Côté réparations, on trouve des ateliers locaux et un petit chantier à El Guamache. Porlamar regroupe supermarchés, centres commerciaux, restaurants et banques."
+    "Services",
+    "Ateliers et chantier léger à El Guamache, sur Margarita. Vivres, banques et restaurants à Porlamar. Le carburant est livré par camion-citerne au quai, sous contrôle des autorités."
    ]
   ],
   "histoire": [
    [
     "1498",
-    "Christophe Colomb repère l'île."
+    "Christophe Colomb aperçoit l'île lors de son troisième voyage."
    ],
    [
-    "Début du XVIe siècle",
-    "Des habitants de Nueva Cádiz, ville de Cubagua ravagée par une tempête, tentent de s'y établir."
-   ],
-   [
-    "1574",
-    "Les colons quittent l'île."
-   ],
-   [
-    "XIXe siècle",
-    "Une nouvelle colonisation s'amorce ; l'île reste habitée depuis."
+    "1541",
+    "Nueva Cádiz, cité voisine de l'île de Cubagua, est ravagée par une tempête et un séisme."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Coche_Island"
   ],
-  "remarque": "Superficie (55 ou 61 km²) et point culminant (28 ou 60 m) divergent selon l'article ; population de 2010. Non confirmé : l'emplacement de la marina Venetur, et la localisation d'El Guamache (localité de la municipalité de Villalba, qui couvre l'île selon Wikipédia) ; les liaisons par ferry ne sont pas reprises. La recherche n'a pas trouvé de source fiable sur le mouillage de Coche. À vérifier avant publication.",
-  "_tours": 5,
-  "_cout_usd": 0.031486379999999994
- }
+  "_tours": 3,
+  "_cout_usd": 0.039548799999999995,
+  "_faux": []
+ },
+ "verifie": false
 }

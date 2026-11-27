@@ -1,36 +1,41 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Soldado_Rock, https://www.noonsite.com/place/trinidad-Tobago/trinidad/chaguaramas/view/clearance. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Soldado_Rock, https://www.noonsite.com/place/trinidad-Tobago/trinidad/chaguaramas/view/clearance. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Soldado Rock",
  "description": [
-  "Soldado Rock est un petit îlot inhabité de Trinité-et-Tobago, situé dans le golfe de Paria, à une dizaine de kilomètres du cap Icacos, à la pointe sud-ouest de Trinidad, et au nord du continent vénézuélien. Ce rocher calcaire est surtout un refuge pour les oiseaux de mer : la sterne fuligineuse et le noddi brun y nichent. Il est classé sanctuaire faunique depuis 1934. On y vient pour le paysage et l’observation des oiseaux, plutôt que pour y passer la nuit.",
-  "Pour un voilier, Soldado Rock n’est pas une escale publiée : aucun mouillage ni installation de nuit n’y est vérifié, pas plus que sur les petits îlots voisins. Les eaux sont réputées dangereuses, avec des marées rapides et de nombreux rochers. Les services nautiques, le chantier et les formalités sont concentrés à Chaguaramas, sur la côte nord-ouest de Trinidad. Port of Spain, la grande ville, sert pour les courses et les visites, mais il n’y a pas de ravitaillement à prévoir aux îlots."
+  "Soldado Rock est un îlot calcaire inhabité, d’environ un hectare, qui culmine à 35 mètres. Il se dresse dans le golfe de Paria, à une dizaine de kilomètres de la pointe Icacos, l’extrémité sud-ouest de la Trinité, et au nord de la côte vénézuélienne. Sans arbres, couvert d’une végétation rase, il sert de refuge à de nombreux oiseaux de mer : sternes fuligineuses, noddis bruns, fous bruns, frégates.",
+  "Pour un voilier, ce n’est pas une escale. Aucun port, aucun mouillage aménagé, aucune installation de nuit ni ravitaillement ne sont connus ici. Des récifs courent à l’est et au sud de l’îlot, les courants de marée sont vifs et les roches nombreuses : on l’approche avec prudence, de jour, et on le contourne plutôt qu’on ne s’y arrête. Les champs pétroliers voisins ajoutent des plates-formes et des conduites à éviter.",
+  "La côte nord et l’est de la zone sont exposés. Les secteurs voisins du golfe ont connu des cas de piraterie visant les pêcheurs et du trafic illicite : mieux vaut ne pas s’y attarder, surtout de nuit. Les formalités d’entrée et les services nautiques se trouvent à Chaguaramas, sur la Trinité, à bonne distance de l’îlot."
  ],
  "arriver": [
   [
    "Entrée dans le pays",
-   "Les yachts qui arrivent à Trinidad font leur clearance à Chaguaramas. Une autorisation des douanes est nécessaire pour tout déplacement entre ports ou le long des côtes de Trinidad et de Tobago."
+   "Aucun port d’entrée sur l’îlot. Les yachts font leurs formalités à Chaguaramas, sur la Trinité. Le port commercial de Port of Spain n’est pas adapté à l’accueil des voiliers pour la clearance."
   ],
   [
-   "Mouillage et port",
-   "Soldado Rock n’a pas de mouillage vérifié. Le port commercial de Soldado ne sert pas de port de clearance pour les yachts. À Chaguaramas, on trouve des bouées de mouillage et une épave de barge à éviter ; les annexes sont souvent volées."
+   "Approche et abris",
+   "Des récifs prolongent l’îlot vers l’est et le sud, et les courants de marée sont rapides. Pas de mouillage ni d’abri vérifié ; les côtes nord et est sont exposées. Compter sur une approche de jour seulement."
   ],
   [
-   "Approche",
-   "Les abords de l’îlot sont réputés dangereux : marées rapides, rochers nombreux. Aucun accostage n’est vérifié. Il faut naviguer de jour, avec une carte à jour et beaucoup de prudence."
+   "Services",
+   "Rien à terre ni sur les îlots voisins. Courses, location de voiture et services nautiques se concentrent à Chaguaramas et dans la région de Port of Spain."
   ]
  ],
  "histoire": [
   [
-   "1797",
-   "Trinité devient une colonie britannique, et l’îlot reste disputé entre le Venezuela et Trinidad."
-  ],
-  [
-   "1934",
-   "Le rocher est classé sanctuaire d’oiseaux pour protéger les colonies de sternes et de noddis."
+   "1498",
+   "Christophe Colomb passe devant l’îlot et le nomme El Gallo."
   ],
   [
    "1942",
-   "Le Venezuela cède Soldado Rock à Trinidad en échange de l’île Patos, accord formalisé à Caracas."
+   "Un accord le fait passer du Venezuela à Trinité-et-Tobago, en échange de l’île de Patos."
+  ],
+  [
+   "Seconde Guerre mondiale",
+   "Il sert de cible pour des exercices de bombardement et de tir."
+  ],
+  [
+   "1955",
+   "Début de la production du champ pétrolier Southwest Soldado, dans les eaux voisines."
   ]
  ]
 }

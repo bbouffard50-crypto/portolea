@@ -1,7 +1,7 @@
 {
- "empreinte": "e4a9d1112107543c75fd95fd7be415bac137d0ee",
+ "empreinte": "93e12425e0f513d27a42f29c220b7bb0c35a7071",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Little Exuma",
   "niveau": "île",
@@ -18,49 +18,46 @@
  "reponse": {
   "nom_article": "Little Exuma",
   "description": [
-   "Little Exuma est une petite île de l'archipel des Exuma, aux Bahamas. Elle est reliée à Great Exuma par un court pont et couvre environ 29 km². Son paysage est plat et peu construit, avec de longues plages de sable blanc et des zones de mangrove. Elle attire surtout ceux qui cherchent le calme des Exuma, à quelques encablures des services de George Town.",
-   "Pour un voilier, Little Exuma compte surtout par son voisinage avec le parc national de Moriah Harbour Cay. On peut y prendre une bouée à Red Shanks ou à l'extrémité est de Stocking Island, en réservation en ligne, pour un seul bateau de 60 pieds au plus. Les tarifs annoncés vont d'environ 27 à 45 dollars bahamiens par jour selon la taille, sans garantie. Le mouillage à l'ancre est interdit dans le parc, et les hauts-fonds exigent de la prudence. Il n'y a ni eau, ni carburant, ni levage aux bouées ; les services sont à Great Exuma. À terre, on fait surtout des excursions vers la plage et la mangrove."
+   "Little Exuma est une île basse et allongée du sud des Exumas, aux Bahamas, rattachée à Great Exuma par un pont. On y trouve de petites localités, des salines, des ruines de plantations de coton du XVIIIe siècle et des plages de sable clair, comme Pretty Molly Bay, souvent désertes. C'est une île tranquille, plus rurale que Great Exuma, qu'on visite pour ses paysages et sa vie locale.",
+   "Pour un voilier, l'île n'offre pas de port : on y vient en excursion. Les abris les plus proches sont les bouées du parc national de Moriah Harbour Cay, à Red Shanks, et deux bouées à l'est de Stocking Island. Chaque bouée accueille un seul bateau, de 60 pieds au plus, et le mouillage sur ancre est proscrit dans le parc. Les bancs sont peu profonds : prévoyez la marée pour les tirants d'eau importants.",
+   "À terre, on explore la plage et la mangrove en annexe. Les commerces, l'eau, le carburant et les travaux de manutention se trouvent à Great Exuma, du côté de George Town ; rien de tout cela n'existe aux bouées."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Little Exuma n'a pas de port d'entrée. Les formalités se font à George Town, sur Great Exuma : il faut prévenir la douane à l'avance, une à deux semaines étant l'usage cité, puis vérifier les coordonnées actuelles."
+    "Entrée et formalités",
+    "L'entrée aux Bahamas se fait à George Town, sur Great Exuma, port d'entrée proche. Pavillon de courtoisie, formalités de douane et permis de navigation s'y règlent avant de poursuivre vers Little Exuma."
    ],
    [
-    "Mouillage sur bouées",
-    "Red Shanks, dans le parc de Moriah Harbour Cay, compte 34 bouées ; l'extrémité est de Stocking Island en a 2. Une seule unité par bouée, 60 pieds maximum. Réservation en ligne obligatoire, arrivée à partir de 14 h, départ avant midi."
+    "Bouées de Red Shanks",
+    "Le parc de Moriah Harbour Cay est géré par le Bahamas National Trust : 34 bouées à Red Shanks, 2 à l'est de Stocking Island, réservation en ligne, environ 27 à 45 dollars par jour selon la longueur. Arrivée l'après-midi, départ avant midi."
    ],
    [
     "Services",
-    "Pas d'eau, de carburant ni de levage aux bouées. Les services se trouvent à George Town, sur Great Exuma, à faire avant de rejoindre les bouées."
+    "Ni eau, ni fuel, ni levage aux bouées. Avitaillement, mécanique et carburant se trouvent à George Town, côté Great Exuma. Little Exuma se visite en annexe, plage et mangrove."
    ]
   ],
   "histoire": [
    [
-    "Fin du XVIIIe siècle",
-    "Après la guerre d'indépendance américaine, des loyalistes s'installent aux Exuma avec les personnes réduites en esclavage qu'ils possèdent."
+    "XVIIIe siècle",
+    "Des planteurs installent des cultures de coton sur Little Exuma ; les ruines de la propriété du Hermitage, près de Williams Town, en gardent la trace."
    ],
    [
-    "Fin du XVIIIe siècle",
-    "Des plantations de coton sont établies sur les îles ; celle du Hermitage, à Williams Town, est construite par des loyalistes."
-   ],
-   [
-    "Avant le pont",
-    "Un bac relie autrefois Little Exuma à Great Exuma ; le hameau d'arrivée, Ferry, en garde le nom."
-   ],
-   [
-    "Années 2000",
-    "Le sud de Little Exuma sert de décor à deux films de la saga Pirates des Caraïbes."
+    "Vers 1965",
+    "Un pont remplace le bac qui reliait Little Exuma à Great Exuma ; la localité de The Ferry doit son nom à ce passage."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://bnt.bs/mhcnpmoorings/",
-   "https://en.wikipedia.org/wiki/Exuma",
-   "https://www.bahamascustoms.gov.bs/about-us/"
+   "https://bnt.bs/news/bahamas-national-trust-and-elizabeth-harbour-conservation-partnership-announce-new-mooring-installations-in-exuma/",
+   "https://waterwayguide.com/anchorage/2-4169/hoopers-bay",
+   "https://www.frommers.com/destinations/little-exuma/attractions/overview"
   ],
-  "remarque": "Tailles divergentes selon les sources (environ 29 km² pour l'une, « 12 milles carrés » pour une autre) : l'article ne donne que la surface la plus citée. Position relative à Great Exuma contradictoire entre sources : non précisée. Le dossier décrit Little Exuma comme point d'intérêt, sans mouillage propre documenté sur l'île : les bouées sont celles du parc voisin. Les listes officielles des ports d'entrée des Exuma sont contradictoires ou anciennes : à vérifier auprès de la douane. Aucun événement annuel vérifié, donc pas de champ evenements. Certaines pages n'ont été lues que par leurs extraits de recherche. Tarifs et nombre de bouées sont « annoncés », sans garantie.",
-  "_tours": 7,
-  "_cout_usd": 0.0541572
- }
+  "_tours": 2,
+  "_cout_usd": 0.020745200000000002,
+  "_faux": [
+   "omis : Ajouter : dans le parc, pêche interdite sous toute forme, réservoirs de rétention obligatoires, aucun rejet, 3 nœuds maximum sur les hauts-fonds, dans les criques de mangrove et sur les bancs."
+  ]
+ },
+ "verifie": false
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "4325dca726e3cd0bd00d387adfa82fd3657a0cc9",
+ "empreinte": "7818aa84f0f35d9f2de463b3dbcf463e69621632",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Ragged Island",
   "niveau": "île",
@@ -19,47 +19,50 @@
  "reponse": {
   "nom_article": "Ragged Island",
   "description": [
-   "Ragged Island est une île de 23 km² du sud des Bahamas, à l'extrémité de la chaîne des Ragged Islands et des Jumentos, un long arc de cayes de plus de 180 km. Peu peuplée (44 habitants au recensement de 2022), elle n'a qu'une seule localité, Duncan Town. Le lieu convient à ceux qui cherchent un mouillage isolé, loin des routes touristiques, et qui acceptent de se passer de tout.",
-   "Pour un voilier, le fond de sable n'offre de bonnes conditions que par temps calme, et le choix dépend de la face de l'île exposée au vent. Les abris sûrs sont rares, et aucun ne protège d'un front d'ouest. Duncan Town, dans sa baie peu profonde, pose problème aux bateaux à quille profonde. Sur place, il faut se débrouiller seul : ravitaillement et déplacements dépendent de ce qu'on arrange localement, et il n'existe aucun chantier naval."
+   "Ragged Island est une île basse de 23 km², au sud des Bahamas, à l'extrémité de l'arc des Ragged Islands, qui s'étire en croissant sur plus de 180 km. Son seul village, Duncan Town, se tient au bord d'une baie peu profonde. L'île vit au rythme de ses salines et d'une toute petite communauté : 56 habitants au recensement de 2022, contre 72 en 2010. On y vient pour l'isolement, les eaux claires et le sentiment d'être loin de tout.",
+   "Pour un voilier, l'île n'offre pas d'escale confortable. On y jette l'ancre sur le sable, par temps établi, du côté abrité du vent du moment. Les vrais refuges sont rares et aucun n'est sûr quand le vent passe à l'ouest. Duncan Town convient mal à un bateau à fort tirant d'eau, car la baie manque de profondeur.",
+   "À terre, l'équipage doit être autonome : eau, vivres et carburant s'embarquent avant de descendre vers le sud. Au village, on peut parfois obtenir quelques provisions ou un moyen de transport, mais rien n'est garanti. Il n'y a pas de chantier. Une piste d'atterrissage dessert l'île."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Les sources consultées ne précisent pas si Duncan Town accueille une entrée officielle. Renseignez-vous auprès des autorités bahamiennes avant le départ et prévoyez une route d'entrée dans le pays."
+    "Entrée dans le pays",
+    "Les formalités d'entrée aux Bahamas s'accomplissent dans un port d'entrée officiel, avant de descendre vers les Ragged Islands."
    ],
    [
-    "Mouillages et abris",
-    "Ici, on jette l'ancre sur fond sableux, quand la météo reste calme. Les abris véritables manquent, et aucun ne tient face à un front venu de l'ouest. Duncan Town, dans sa baie peu profonde, reste délicate pour un bateau au tirant d'eau important. Profondeurs non garanties."
+    "Mouillages",
+    "Ancrage sur le sable, côté sous le vent, par temps stable. Les abris sont rares et aucun ne protège d'un front venant de l'ouest : suivre la météo et garder une solution de repli. Devant Duncan Town, les fonds sont faibles."
    ],
    [
-    "Ravitaillement et logistique",
-    "Il faut prévoir une autonomie complète. Achats et transport restent possibles seulement si on les organise à Duncan Town, sans assurance. Aucun chantier naval : emportez de quoi réparer et tenir à bord."
+    "Services",
+    "Pas de chantier naval. Au village, provisions et transport restent à négocier sur place. Prévoir eau, vivres et carburant pour toute la durée du séjour."
    ]
   ],
   "histoire": [
    [
-    "Époque lucayenne",
-    "Les Lucayens nommaient ces îles Utiaquia, et les Espagnols les appelaient les îles de sable."
+    "Époque précolombienne",
+    "Les Lucayens occupaient l'archipel, que les Espagnols appelèrent plus tard Islas de Arena, les « îles de sable »."
    ],
    [
     "XIXe siècle",
-    "Duncan Taylor développe les marais salants, et la localité porte aujourd'hui son nom."
-   ],
-   [
-    "Années 1930",
-    "L'industrie du sel atteint son apogée ; son déclin pousse ensuite une partie des habitants à partir vers d'autres îles."
+    "Duncan Taylor fait aménager les salines de l'île ; Duncan Town porte son nom."
    ],
    [
     "8 septembre 2017",
-    "L'ouragan Irma frappe Duncan Town de plein fouet ; les habitants sont évacués pour le nettoyage."
+    "L'ouragan Irma frappe directement Duncan Town et détruit une grande partie du village, qui est évacué."
+   ],
+   [
+    "2020",
+    "Une centrale solaire est mise en service sur l'île pour couvrir l'essentiel de ses besoins en électricité."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas"
+   "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas",
+   "https://en.wikipedia.org/wiki/Duncan_Town_Airport"
   ],
-  "remarque": "Le dossier ne donne ni profondeurs ni formalités ; ces points restent à vérifier. Les pages de guides nautiques consultées n'ont pas pu être lues (erreur 403) : seules les recherches et la page Wikipédia ont servi, et les tarifs ou horaires de la liaison maritime ne sont pas repris. Aucune fête ou régate sûre trouvée.",
   "_tours": 2,
-  "_cout_usd": 0.00243217
- }
+  "_cout_usd": 0.0226312,
+  "_faux": []
+ },
+ "verifie": true
 }

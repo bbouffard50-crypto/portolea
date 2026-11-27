@@ -1,7 +1,7 @@
 {
- "empreinte": "22e5b6f61b3cbbffa034b0172dfa8ca287dd318d",
+ "empreinte": "e56fd986685f286528fa55154df3ac59eef03da9",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Sandy Island",
   "niveau": "île",
@@ -18,46 +18,47 @@
  "reponse": {
   "nom_article": "Sandy Island",
   "description": [
-   "Sandy Island est un petit banc de sable blanc situé à quelques milles de la côte d'Anguilla, territoire britannique d'outre-mer des Petites Antilles. Il ne mesure qu'environ 250 mètres sur 75. Quelques arbustes et palmiers occupent le centre, le reste est une plage de sable fin bordée de coraux. On y vient pour une journée de baignade et de snorkeling dans des eaux claires, dans un cadre très calme.",
-   "Pour un voilier, Sandy Island se fréquente au mouillage sur les bouées du parc marin, gérées par le département des pêches et des ressources marines. Le mouillage à l'ancre y est interdit, et il faut un permis, qui suppose d'avoir déjà réglé les formalités de douane et d'immigration. Les bouées annoncées acceptent des longueurs jusqu'à 15 mètres. L'île n'a pas de services nautiques : eau, carburant et réparations se trouvent ailleurs. À terre, la restauration n'existe qu'en saison, et le bar-restaurant d'ici a été détruit en 2017 ; son état actuel est à vérifier."
+   "Sandy Island est un minuscule îlot de sable blanc, rond et plat, d'environ 250 mètres sur 75, au large de la côte nord-ouest d'Anguilla. Il n'abrite que quelques palmiers et arbustes, et un bar-restaurant de plage. Eau turquoise, fond de sable et de corail proche, snorkeling facile : c'est une halte de baignade typique de la carte postale caribéenne.",
+   "Pour un voilier, l'îlot se visite à la journée. Des bouées de parc marin sont installées devant la plage ; elles évitent de jeter l'ancre sur les herbiers et le corail. On y reste le temps d'une escale de jour, depuis le mouillage de Road Bay, à une quinzaine de minutes en annexe ou par navette. À terre, on ne trouve ni eau, ni carburant, ni service nautique : seulement le restaurant, ouvert en saison.",
+   "Prévoyez de rentrer mouiller à Road Bay pour la nuit et pour tout avitaillement. L'accès aux abords se fait par beau temps, car l'îlot est bas et sans abri : la houle de nord le balaie, et les ouragans l'ont plusieurs fois submergé."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Road Bay, à Sandy Ground, est le seul port d'entrée d'Anguilla pour les yachts. La douane et l'immigration partagent un bâtiment près du débarcadère. Il faut présenter la liste d'équipage, en plusieurs exemplaires. Les horaires d'ouverture sont annoncés différemment selon les sources : à confirmer."
+    "Entrée et permis",
+    "L'entrée à Anguilla se fait à Sandy Ground (Road Bay), où l'on se présente aux autorités. L'usage des bouées de Sandy Island demande un permis de parc marin, à obtenir après les formalités d'entrée."
    ],
    [
-    "Mouillage à Sandy Island",
-    "Le mouillage à l'ancre est interdit. Le parc marin entretient des bouées, une douzaine annoncée, avec une longueur maximale de 15 mètres. Un permis est exigé, délivré après les formalités de douane et d'immigration. Les tarifs annoncés sont à confirmer auprès du département des pêches."
+    "Bouées et mouillage",
+    "Des bouées de parc marin équipent Sandy Island, pour la journée. Ne mouillez pas sur le corail ni l'herbier ; la chasse sous-marine et la collecte de coquillages et de corail sont interdites."
    ],
    [
-    "Autres mouillages",
-    "Hors de Road Bay, visiter une autre baie d'Anguilla exige un permis de croisière délivré par la douane, sans mouillage de nuit. À Road Bay, les bouées sont privées : il faut mouiller à l'ancre, sur fond de sable."
+    "Services",
+    "Pas de services nautiques sur l'îlot : ni eau, ni carburant, ni réparations. Le restaurant n'ouvre qu'en saison ; la liaison se fait en annexe ou par bateau d'excursion depuis Sandy Ground."
    ]
   ],
   "histoire": [
    [
     "1995",
-    "L'ouragan Luis submerge l'île pendant quelques jours."
+    "L'ouragan Luis submerge l'îlot pendant plusieurs jours."
    ],
    [
     "2007",
-    "Le bar-restaurant local, endommagé par les tempêtes, est reconstruit."
+    "Le bar-restaurant de l'île est reconstruit après les dégâts de plusieurs tempêtes."
    ],
    [
     "2017",
-    "L'ouragan Irma détruit les bâtiments et la végétation, ne laissant qu'un banc de sable nu."
+    "L'ouragan Irma détruit les bâtiments et la végétation, laissant un banc de sable nu."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Sandy_Island_(Anguilla)",
-   "https://www.noonsite.com/place/anguilla/view/restrictions",
-   "https://www.noonsite.com/place/anguilla/road-bay/view/clearance",
-   "https://www.navily.com/mouillage/sandy-island/12934"
+   "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf",
+   "https://www.noonsite.com/place/anguilla/view/restrictions"
   ],
-  "remarque": "Sources lues en partie : la page Wikipédia a été lue en entier ; les pages Noonsite (restrictions, formalités de Road Bay) et Navily n'ont été lues que par leurs extraits de recherche (la page Noonsite des restrictions renvoyait une erreur 403 à la lecture). Le brochure du parc marin (PDF) n'était pas lisible ; les règles de permis, tarifs et amendes ne viennent donc que des extraits de recherche et doivent être vérifiés. Les sources divergent sur Blowing Point (port d'entrée ou non) et sur les horaires de Road Bay ; Blowing Point n'est pas retenu. Navily liste une autre Sandy Island à Grenada : les coordonnées n'ont pas été reprises. Le dossier ne donne pas d'autre entrée que Sandy Island pour Dog Island ou Prickly Pear ; ces îlots ne sont pas traités ici. Aucun événement annuel sûr n'a été trouvé.",
-  "_tours": 8,
-  "_cout_usd": 0.050664589999999995
- }
+  "_tours": 6,
+  "_cout_usd": 0.07640330000000001,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "889818519088510be2ad9534e673e1a3ebcc0f12",
+ "empreinte": "adfffe6aa15b99ffcf7ec6a5c17adecf11da010a",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Petite-Terre",
   "niveau": "île",
@@ -13,53 +13,61 @@
   "guide": []
  },
  "reponse": {
-  "nom_article": "la Petite-Terre",
+  "nom_article": "Petite-Terre",
   "description": [
-   "La Petite-Terre est une réserve naturelle nationale, créée en 1998, formée de deux îles basses, Terre-de-Haut et Terre-de-Bas, séparées par un chenal d'environ 150 mètres qui forme un lagon. Elle se trouve à une douzaine de kilomètres au sud de La Désirade, dépendance de la Guadeloupe. Le lieu est sec et calcaire, couvert de gaïac et de végétation basse. On y vient pour la faune : environ 9 500 iguanes des Petites Antilles, des tortues marines, des oiseaux et des juvéniles de poissons dans le lagon. Le paysage reste sauvage et peu habité.",
-   "Pour un voilier, le mouillage se fait sur corps-morts plutôt qu'à l'ancre : un arrêté préfectoral d'avril 2020 autorise 27 corps-morts dans la réserve, et des bouées balisent les limites de la zone. L'ancrage libre y est en principe interdit, à vérifier. Une autorisation préalable est annoncée, et les places sont limitées : il faut donc réserver avant d'arriver. Les sources consultées ne décrivent pas la passe ni les profondeurs, et aucune profondeur n'est garantie. À terre, seul le phare est signalé, sans service d'accueil."
+   "Petite-Terre est un petit archipel de deux îlots inhabités, Terre-de-Haut et Terre-de-Bas, posés sur un plateau corallien au sud de La Désirade et au sud-est de la Grande-Terre de Guadeloupe. Plats, couverts d'une végétation basse et sèche, bordés de plages blanches et de lagons peu profonds, ils abritent une importante population d'iguanes des Petites Antilles. On y vient pour la nature, la transparence de l'eau et la sensation d'isolement.",
+   "Les îlets forment une réserve naturelle créée par décret en 1998, dont le périmètre en mer est matérialisé par des bouées. Pour un voilier, il s'agit d'une escale de jour ou de quelques heures, à préparer avec soin : le plateau est entouré de récifs et les fonds sont irréguliers. Le gestionnaire de la réserve a été autorisé en 2020 à poser des corps-morts, qui évitent d'abîmer le corail avec l'ancre. Il n'y a ni port, ni commerce, ni ravitaillement sur place.",
+   "À terre, le débarquement n'est autorisé que sur Terre-de-Bas, par les cheminements balisés qui mènent au phare, construit en 1840. Terre-de-Haut est interdite au public. Les iguanes et la végétation sont fragiles : restez sur les sentiers. Prévoyez eau, vivres et sacs pour remporter vos déchets : rien n'est disponible sur les îlets."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "L'entrée se fait en Guadeloupe, dans un port d'entrée de Grande-Terre, à Pointe-à-Pitre notamment. Les formalités douanières et de police sont à accomplir avant de gagner La Désirade puis les îlets."
+    "Aucune formalité possible sur les îlets, qui sont inhabités. L'entrée en Guadeloupe se fait dans un port d'entrée de l'archipel, comme Saint-François, le plus proche, ou Pointe-à-Pitre."
    ],
    [
-    "Mouillage sur corps-morts",
-    "Un arrêté préfectoral d'avril 2020 autorise 27 corps-morts dans la réserve. Une autorisation préalable est annoncée ; les places sont limitées, à demander auprès de la gestion de la réserve avant de partir."
+    "Mouillage",
+    "La réserve dispose de corps-morts posés par son gestionnaire. Le plateau est entouré de récifs : arrivez en plein jour, soleil dans le dos, et ne jetez pas l'ancre sur le corail."
    ],
    [
-    "Approche et services",
-    "La passe et les profondeurs ne sont pas garanties ; vérifiez cartes à jour et houle, surtout par mer du nord. Aucun service à terre n'est signalé, hormis le phare."
+    "À terre",
+    "Débarquement sur Terre-de-Bas seulement, par les cheminements balisés ; Terre-de-Haut est interdite au public. Pas de services sur les îlets, et n'approchez pas les iguanes."
    ]
   ],
   "histoire": [
    [
-    "600 à 1500 apr. J.-C.",
-    "Des vestiges attestent une occupation ancienne des îlets."
+    "Entre 600 et 1500",
+    "Des poteries témoignent d'une occupation amérindienne des îlets."
    ],
    [
     "Fin du XVIIIe siècle",
-    "Des planteurs de coton y font travailler des esclaves."
+    "Des planteurs de coton et leurs esclaves s'y installent."
    ],
    [
-    "1947",
-    "Les habitants quittent les îlets, qui sont abandonnés."
+    "1840",
+    "Le phare de Terre-de-Bas est construit, le plus ancien de Guadeloupe."
    ],
    [
     "1974",
-    "Le gardien du phare, dernier habitant, quitte l'île."
+    "Le dernier habitant, le gardien du phare, quitte les îlets."
    ],
    [
     "1998",
-    "Création de la réserve naturelle nationale, le 3 septembre."
+    "Un décret du 3 septembre crée la réserve naturelle des îles de la Petite Terre."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Petite_Terre_Islands_National_Nature_Reserve"
+   "https://en.wikipedia.org/wiki/Petite_Terre_Islands_National_Nature_Reserve",
+   "https://aida.ineris.fr/reglementation/decret-ndeg-98-801-030998-portant-creation-reserve-naturelle-iles-petite-terre",
+   "https://faolex.fao.org/docs/pdf/glp14841.pdf",
+   "https://inpn.mnhn.fr/espace/protege/FR3600142?lg=en"
   ],
-  "remarque": "Une seule page a pu être lue en entier (Wikipédia en anglais). Les pages Navily, Figaro Nautisme et la DEAL ont renvoyé une erreur 403 ; les informations sur le mouillage (arrêté d'avril 2020, 27 corps-morts, ancrage interdit, autorisation préalable) viennent d'extraits de recherche, non vérifiés sur le texte intégral. Le guide du dossier est vide. L'entrée par Pointe-à-Pitre vient de connaissances générales, non d'une source lue ici. Les profondeurs et la passe ne sont pas sourcées. Aucune coordonnée ni date de mise à jour n'est donnée. Le point d'intérêt du dossier n'est pas une escale publiée : la page décrit le lieu sans promettre de mouillage.",
-  "_tours": 9,
-  "_cout_usd": 0.045326460000000006
- }
+  "_tours": 2,
+  "_cout_usd": 0.0217592,
+  "_faux": [
+   "fait faux : « 1974 — Le dernier habitant, le gardien du phare, quitte les îlets. » → 1972 — Le phare est automatisé et les derniers habitants, le gardien de phare et sa femme, quittent les îlets.",
+   "omis : Ajouter : « Le mouillage sur ancre est interdit dans la réserve. Il faut réserver une bouée en ligne avant de venir (réservation obligatoire) et s'amarrer uniquement aux corps-morts. Ne stationnez pas"
+  ]
+ },
+ "verifie": false
 }

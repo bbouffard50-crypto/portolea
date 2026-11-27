@@ -1,44 +1,37 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Abaco_Islands, https://www.bahamas.com/boating-faqs. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Little_Abaco. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Little Abaco",
  "description": [
-  "Little Abaco est l’une des deux grandes îles de l’archipel des Abacos, dans le nord des Bahamas. Elle s’étend juste à l’ouest de la pointe nord de Great Abaco. Son sol est calcaire, et la côte atlantique de l’archipel est protégée par une barrière de récifs. L’île est peu peuplée : on y vient surtout pour la vie tranquille, l’observation des oiseaux, la pêche et les plages, loin des grandes stations de l’archipel.",
-  "Pour un voilier, l’entrée officielle se fait à la marina de Spanish Cay, île privée proche du nord de Little Abaco, qui dispose d’un bureau de douane et d’immigration. Les frais de dédouanement sont annoncés entre 50 et 125 dollars selon la nuitée, à confirmer avant l’arrivée. À Fox Town, à la pointe nord-ouest de l’île, on trouve un mouillage, des provisions, du carburant, une clinique et quelques restaurants. Les autres cays du nord se traitent en autonomie, sans levage vérifié."
+  "Little Abaco forme le nord de l’ensemble des Abacos, aux Bahamas. C’est une île basse, calcaire, couverte de pinède et de mangrove, avec de longues plages. Fox Town est l’une de ses localités. On y vient pour le calme, la pêche, l’observation des oiseaux et les plages, loin de l’animation de Marsh Harbour. Les services y sont rares et la vie locale reste simple.",
+  "Pour un voilier, le nord de l’île demande de la prudence. Les bassins sont peu profonds et il faut naviguer avec une carte récente. L’état des quais de Fox Town et le droit d’y entrer ne sont pas assurés : mieux vaut s’en informer avant. La marina de Spanish Cay, au large de la côte nord, figure parmi les points d’entrée officiels. Pour l’eau et le carburant, appelez avant d’arriver.",
+  "À terre, les secours logistiques sont limités. Prévoyez d’être autonome en vivres, en pièces et en réparations : aucun moyen de levage n’est confirmé dans le secteur. Les cays voisins du nord se traitent de la même façon."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Spanish Cay a une marina et un bureau de douane et d’immigration : c’est le point d’entrée officiel de la zone. Demander le permis de navigation en ligne avant d’arriver, sinon à l’arrivée. Pavillon jaune, et seul le capitaine descend à terre avant le visa."
+   "Entrée dans le pays",
+   "Spanish Cay possède une marina qui sert de point d’entrée officiel pour le nord des Abacos. Fox Town n’est pas un port d’entrée confirmé : faites vos formalités à Spanish Cay ou dans un autre port d’entrée avant de vous y rendre."
   ],
   [
-   "Frais et mouillage",
-   "Frais de dédouanement annoncés entre 50 et 125 dollars selon qu’on passe la nuit à la marina ; à confirmer avant l’arrivée. Fox Town, à la pointe nord-ouest de l’île, offre un mouillage annoncé comme bien abrité des vents de sud-est à sud-ouest au-delà de 15 nœuds."
+   "Mouillages et quais",
+   "Les anses du nord sont peu profondes : approchez avec une carte récente et sondez. L’état des quais de Fox Town est incertain. Aucun tarif général n’est établi dans ce secteur."
   ],
   [
-   "Services à terre",
-   "Fox Town dispose de provisions, de carburant sur le quai, d’une clinique et de restaurants ; le débarquement se fait au quai du gouvernement. À Spanish Cay, demander l’eau et le carburant à l’avance : les ressources de secours sur place sont rares."
+   "Services",
+   "Appelez à l’avance pour l’eau et le carburant. Les ressources sont minimales et aucun levage n’est vérifié : arrivez autonome."
   ]
  ],
  "histoire": [
   [
-   "Avant 1500",
-   "Les Lucayens sont les premiers habitants connus des Abacos, qu’ils appelaient Lucayoneque."
+   "Avant 1492",
+   "Les Lucayens sont les premiers habitants des Abacos."
   ],
   [
-   "1513",
-   "Juan Ponce de León aborde les Abacos."
-  ],
-  [
-   "Août 1783",
-   "Environ 1 500 loyalistes quittent New York pour s’installer sur Abaco."
-  ],
-  [
-   "Août 1973",
-   "Le mouvement pour l’indépendance d’Abaco est fondé pour réclamer l’autonomie dans une Bahamas fédérale."
+   "1783",
+   "Des loyalistes fuyant la Révolution américaine s’installent aux Abacos."
   ],
   [
    "1er septembre 2019",
-   "L’ouragan Dorian touche terre sur les Abacos et y cause de lourds dégâts."
+   "L’ouragan Dorian, de catégorie 5, frappe les Abacos de plein fouet et détruit une grande partie des habitations."
   ]
  ]
 }

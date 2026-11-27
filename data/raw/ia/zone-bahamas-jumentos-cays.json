@@ -1,7 +1,7 @@
 {
- "empreinte": "34f53826ec4e9d04e0310f639703fd6417cb3a07",
+ "empreinte": "0c5a52db82c82ef560bafe7875e347f8a533e5c1",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Jumentos Cays",
   "niveau": "archipel",
@@ -16,55 +16,46 @@
   ]
  },
  "reponse": {
-  "nom_article": "les Jumentos",
+  "nom_article": "les Jumentos Cays",
   "description": [
-   "Les Jumentos forment une chaîne d'îles et de cayes en arc, longue de plus de 180 km, au sud des Bahamas et au-delà de Long Island. La plus méridionale n'est qu'à une soixantaine de milles au nord de Cuba. Peu de ces îles sont habitées. Ragged Island, qui couvre 23 km², est la principale : elle compte 44 habitants en 2022 et abrite la seule localité de la chaîne, Duncan Town. Le lieu est isolé et peu équipé. On y vient pour la nature sauvage et le calme, loin des routes de plaisance habituelles.",
-   "Aucune escale n'est publiée pour cette zone : ce qui suit sont des repères, à vérifier. Pour un voilier, le mouillage se fait surtout sur sable, à l'abri des alizés d'est. Hog Cay et House Bay sont protégés de ces vents. Between the Raggeds offre environ 3 m de fond annoncé. Les fronts froids d'hiver font tourner le vent et exposent plusieurs mouillages. Duncan Town, dans une baie peu profonde, n'est pas une escale facile pour un bateau à fort tirant d'eau. À terre, les ressources sont très limitées : il faut être autonome."
+   "Les Jumentos Cays forment un long chapelet de petits cayes déserts, sur le bord du Banc des Bahamas, au sud de Long Island. Ils prolongent vers le nord Ragged Island, qui porte le seul village de la zone, Duncan Town. Eaux claires, fonds de sable, plages vides et très peu de monde : on vient ici pour l'isolement et la plongée libre, loin des Exumas.",
+   "Pour un voilier, c'est une croisière en autonomie complète. Les mouillages sur sable, autour de Water Cay, Flamingo Cay ou Hog Cay, se font surtout par beau temps, selon le côté d'où vient le vent. Les abris sûrs sont rares et aucun ne tient un front d'ouest : il faut surveiller la météo et garder une solution de repli.",
+   "À terre, il n'y a presque rien. Duncan Town peut dépanner pour quelques vivres ou un transport si on s'arrange sur place, mais il n'y a pas de chantier. Le village n'est pas une escale facile pour un bateau à fort tirant d'eau."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Duncan Town ne figure pas dans la liste des ports d'entrée désignés que nous avons consultée. Les plus proches cités sont Long Island et Inagua. Vérifier auprès des douanes avant de partir."
-   ],
-   [
-    "Permis et formalités",
-    "Un permis de navigation est requis pour les bateaux de plaisance étrangers. La pré-inscription en ligne reste possible, mais il faut se présenter aux douanes et à l'immigration du port d'entrée. Pavillon jaune hissé, seul le capitaine descend avant le dédouanement."
+    "Ragged Island n'est pas confirmée comme port d'entrée. Les formalités se font avant la descente vers le sud, dans un port d'entrée des Bahamas comme George Town, aux Exumas, ou sur Long Island."
    ],
    [
     "Mouillages",
-    "Hog Cay et House Bay : sable, abri des alizés d'est. Between the Raggeds : environ 3 m de fond annoncé. Flamingo Cay, côté North Bight : bon abri par vent du sud. Les fronts d'hiver font tourner le vent."
+    "Mouillages de beau temps sur sable près de Water Cay, Flamingo Cay et Hog Cay. Peu d'abris contre un vent d'ouest : choisir le côté selon la prévision et prévoir un second mouillage."
+   ],
+   [
+    "Services",
+    "Ravitaillement minimal à Duncan Town, à demander sur place. Pas de chantier : eau, vivres, carburant et pièces de rechange à embarquer avant de partir."
    ]
   ],
   "histoire": [
    [
-    "Époque lucayane",
-    "Les Autochtones lucayens appelaient la région Utiaquia, « terre de l'hutia de l'ouest »."
-   ],
-   [
-    "Exploration espagnole",
-    "Les Espagnols les nomment Islas de Arena, « îles de sable »."
-   ],
-   [
     "XIXe siècle",
-    "Duncan Taylor aménage les salines de Ragged Island ; Duncan Town porte son nom."
-   ],
-   [
-    "Années 1930",
-    "L'industrie du sel atteint son pic, puis décline."
+    "Les marais salants de Ragged Island sont mis en exploitation ; Duncan Town doit son nom à Duncan Taylor, associé à cette activité."
    ],
    [
     "8 septembre 2017",
-    "L'ouragan Irma frappe directement Duncan Town ; l'évacuation obligatoire est ordonnée."
+    "L'ouragan Irma frappe Duncan Town de plein fouet et détruit une grande partie des maisons et des bâtiments publics."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas",
+   "https://waterwayguide.com/knowledge-center/news-post/12472/discovering-the-ragged-islands-of-the-bahamas",
    "https://www.noforeignland.com/guides/countries/bs/areas/raggeds-jumentos",
-   "https://www.bahamas.com/boating-faqs"
+   "https://en.wikipedia.org/wiki/Ragged_Island,_Bahamas",
+   "https://www.bahamas.com/vendor/ragged-island-salt-ponds"
   ],
-  "remarque": "Une page de guide nautique sur les Jumentos était inaccessible (erreur 403) et n'a pas été lue. Duncan Town n'est pas mentionnée dans la liste des ports d'entrée consultée, et cette liste peut être ancienne : statut d'entrée non confirmé. Les profondeurs proviennent d'une seule source, sans garantie. Le dossier ne donne qu'un point d'intérêt, sans escale publiée. Aucun événement annuel sûr n'a été trouvé.",
-  "_tours": 9,
-  "_cout_usd": 0.04880683
- }
+  "_tours": 4,
+  "_cout_usd": 0.058154300000000006,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "f3a2c5b5d69d142f3fafdce3f3895804af65c39e",
+ "empreinte": "6757c0ee7dcbeaf84f6965257d7d170adf8df1f2",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Crasquí",
   "niveau": "île",
@@ -17,48 +17,35 @@
  "reponse": {
   "nom_article": "Crasquí",
   "description": [
-   "Crasquí est une petite île de corail d'environ 0,92 km², au cœur de l'archipel de Los Roques, dans la mer des Caraïbes, au nord du Venezuela. Elle se trouve au sud-ouest de Gran Roque et fait partie du parc national, dont elle est l'une des destinations les plus fréquentées. Sa principale attraction est une longue plage de sable blanc, d'environ trois kilomètres. On y pratique le kayak, la voile et la planche à voile, avec du matériel de location sur place, et l'on y observe de nombreux oiseaux et poissons.",
-   "Pour un voilier, Crasquí se visite depuis Gran Roque, où se trouvent le mouillage devant le village et toutes les formalités : c'est là qu'il faut s'annoncer avant de sortir dans le parc. Nous n'avons pas de données fiables sur les abris, les fonds ni la tenue de l'ancre autour de Crasquí ; il faut les vérifier sur une carte récente et auprès des autorités. À Gran Roque, il n'y a ni marina, ni eau, ni carburant public pour la plaisance. Douches, toilettes, épiceries et restaurants se trouvent dans les posadas."
+   "Crasquí est un îlot de sable et de corail de l'archipel de Los Roques, au Venezuela. Il se trouve au sud-ouest de Gran Roque, à une demi-heure environ en bateau. Sa longue plage de sable blanc en fait l'une des excursions les plus fréquentées du parc. Des coraux affleurent près du rivage : mieux vaut des chaussures pour se baigner.",
+   "Pour un voilier, Crasquí est un point d'intérêt à visiter depuis Gran Roque, où se font l'arrivée et les formalités. On ne trouve ici aucun service : pas de port, pas d'eau, pas de carburant, pas de dépannage. Avant de mouiller, appelez les Guardacostas et l'INEA sur le canal 16 de la VHF. Le permis Inparques délivré à Gran Roque liste les cayes où l'on peut s'arrêter : vérifiez que Crasquí y figure.",
+   "Le parc interdit tout rejet. Rapportez vos déchets à Gran Roque, ne prélevez pas de coraux et mouillez sur le sable, jamais sur les patates de corail."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Présentez-vous à Gran Roque auprès de Guardacostas, INEA, SAIME, SENIAT et Inparques. Appelez Guardacostas et INEA sur VHF 16 avant de mouiller. Après l'enregistrement, le permis Inparques liste les cayes autorisées. Contrôles de 8 h à 16 h, tous les jours."
+    "L'entrée se fait à Gran Roque : Guardacostas, INEA, SAIME, SENIAT et Inparques. Appel VHF 16 avant de mouiller, de 8 h à 16 h. Le permis Inparques remis ensuite liste les cayes autorisées."
    ],
    [
     "Mouillage",
-    "Le mouillage se fait devant Gran Roque, qui n'a pas de marina. Il n'y a ni eau, ni carburant public pour la plaisance, ni dépannage sur place. Tout rejet à la mer est interdit dans le parc."
+    "Mouillez sur le sable devant la plage, par petits fonds, en évitant les coraux. Pas de port ni d'équipement à Crasquí : le séjour s'organise depuis Gran Roque."
    ],
    [
-    "À terre",
-    "Gran Roque offre des douches et des toilettes dans les posadas et restaurants, ainsi que de petites épiceries, une boulangerie, des restaurants et des posadas."
+    "Services",
+    "Aucun service sur l'îlot. Épiceries, boulangerie, restaurants et posadas se trouvent à Gran Roque, avec douches et WC. Pas de carburant plaisance ni d'eau."
    ]
   ],
-  "histoire": [
-   [
-    "1589",
-    "La Couronne espagnole ordonne la prise de possession officielle de l'archipel."
-   ],
-   [
-    "XIXe siècle",
-    "Le sel et le guano sont exploités sur les îles."
-   ],
-   [
-    "1938",
-    "Les îles rejoignent les dépendances fédérales du Venezuela."
-   ],
-   [
-    "1972",
-    "L'archipel est déclaré parc national."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://es.wikipedia.org/wiki/Crasquí",
-   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago"
+   "https://es.hispanopedia.com/wiki/Crasqu%C3%AD",
+   "https://guia.melhoresdestinos.com.br/crasqui-200-5571-l.html",
+   "https://yachtway.com/fr/places-to-go/los-roques-archipelago/",
+   "https://en.wikipedia.org/wiki/Los_Roques_Archipelago_National_Park"
   ],
-  "remarque": "Les formalités et horaires viennent du dossier seul : les sites officiels (Inparques, autorités portuaires) et les guides de navigation n'ont pas pu être lus (erreurs 403 et 404). Aucune source lue ne décrit le mouillage autour de Crasquí ; la page doit être relue avant publication. Le dossier situe l'archipel à 80 milles au nord de Caracas, tandis que Wikipédia en anglais indique 128 km au nord de La Guaira : je n'ai pas repris de distance dans le texte.",
-  "_tours": 9,
-  "_cout_usd": 0.04712134
- }
+  "_tours": 4,
+  "_cout_usd": 0.0551194,
+  "_faux": []
+ },
+ "verifie": true
 }

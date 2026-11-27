@@ -1,32 +1,33 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Huevos_(island), https://wikipedia.com/wiki/HMS_Dromedary, https://www.traveldojo.com/huevos-island. Publié sans relecture (D057).",
- "nom_article": "Huevos",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Huevos_(island), https://www.noonsite.com/place/trinidad-tobago/, https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "Huevos Island",
  "description": [
-  "Huevos est une petite île d’environ un kilomètre carré, dans les Bocas del Dragón, le passage qui sépare Trinidad du Venezuela. Son nom espagnol signifie « œufs » : des tortues imbriquées viennent y pondre sur la plage de Tortue Bay, et des oiseaux, dont certains nichent sur place, la fréquentent. Ce n’est pas une destination en soi, mais une halte pour une courte visite à terre, dans la mesure où elle est autorisée.",
-  "Côté voilier, aucun mouillage n’est publié ici : l’île ne compte qu’un point d’intérêt dans les escales connues. L’approche passe par les Bocas, où le courant est fort, et le rivage rocheux offre peu d’abris pour accoster. Les rochers Parasol bordent la côte est à moins de 50 mètres de l’île. Avant de débarquer, il faut vérifier que la visite à terre est permise, et prévoir d’emporter à bord tout ce dont l’équipage aura besoin."
+  "Huevos est un îlot boisé d’environ un kilomètre carré, l’un des îlots des Bocas del Dragón, ce bras de mer qui sépare le nord-ouest de Trinidad du Venezuela. Son nom espagnol signifie « les œufs ». Des iguanes, des geckos et plusieurs oiseaux y vivent, et des tortues imbriquées pondent sur la plage de Tortue Bay.",
+  "Pour un voilier, ce n’est pas une escale équipée. On y passe plutôt en naviguant entre Chaguaramas et les autres îlots des Bocas. Les courants de marée sont marqués dans les chenaux, notamment dans la Boca de Huevos, entre Huevos et Monos. Les Parasol Rocks affleurent à moins de cinquante mètres à l’est de l’île : gardez de la marge.",
+  "Il n’y a ni plein, ni levage, ni service à terre. Les anses sont profondes et aucun poste de nuit n’est garanti. Ne débarquez que là où c’est permis. Avant de vous y rendre, renseignez-vous sur les zones autorisées et sur la circulation dans les chenaux."
  ],
  "arriver": [
   [
    "Entrée dans le pays",
-   "L’entrée se fait à Trinidad, au port d’entrée de Chaguaramas, au nord-ouest de l’île. Les yachts doivent obtenir l’accord des douanes avant tout déplacement entre ports ou le long des côtes."
+   "L’entrée à Trinidad se fait à Chaguaramas, port d’entrée des voiliers. Les déplacements du bateau le long des côtes demandent l’accord des douanes."
   ],
   [
-   "Approche et abris",
-   "On rejoint l’île depuis le nord-ouest de Trinidad, par les Bocas, passage où le courant est fort. Le rivage est rocheux et peu abrité ; aucun mouillage précis n’est publié pour l’île."
+   "Mouillage",
+   "Aucun mouillage de référence n’est établi à Huevos. Les fonds sont profonds près des côtes et les courants sont forts. Ne comptez pas y passer la nuit sans avoir vérifié les règles en vigueur."
   ],
   [
-   "À terre",
-   "Aucun service n’existe sur l’île : ni eau, ni ravitaillement, ni transport. Un débarquement n’est permis que sur les lieux autorisés, et les sites de ponte des oiseaux et des tortues doivent être respectés."
+   "Approche",
+   "Les Parasol Rocks se trouvent juste à l’est de l’île. Passez au large et surveillez le courant dans la Boca de Huevos."
   ]
  ],
  "histoire": [
   [
    "10 août 1800",
-   "Le HMS Dromedary, vaisseau de la Royal Navy, se perd sur les Parasol Rocks, à moins de 50 mètres à l’est de l’île ; son équipage est sauvé."
+   "Le navire de la Royal Navy HMS Dromedary se perd sur les Parasol Rocks, près de Huevos ; les personnes à bord sont sauvées."
   ],
   [
-   "Origine du nom",
-   "« Huevos » signifie « œufs » en espagnol ; la plage de Tortue Bay accueille des pontes de tortues imbriquées."
+   "1498",
+   "Christophe Colomb franchit les Bocas del Dragón lors de son troisième voyage."
   ]
  ]
 }

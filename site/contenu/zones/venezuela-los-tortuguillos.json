@@ -1,22 +1,29 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://www.multihulls-world.com/articles-catamaran-trimaran/los-tortuguillos-tortuga-s-little-sisters. Publié sans relecture (D057).",
- "nom_article": "les Tortuguillos",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://es.hispanopedia.com/wiki/Islas_Los_Tortuguillos, https://www.multihulls-world.com/articles-catamaran-trimaran/los-tortuguillos-tortuga-s-little-sisters, https://www.noonsite.com/report/an-update-for-venezuela-sailing-november-2013/, https://blog.mailasail.com/chaser2/posts/2012/8/30/201-isla-tortuga-los-roques-and-los-aves-beautiful-tranquil-venzuelan-offshore-islands-11-56-00n-67-27-00w. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "Los Tortuguillos",
  "description": [
-  "Les Tortuguillos sont deux petits îlots plats aux sables blancs, dans la mer des Caraïbes, au large du Venezuela. Ils font partie des Dépendances fédérales vénézuéliennes et tirent leur nom de La Tortuga, dont ils sont les voisins immédiats. Très peu de visiteurs s’y rendent, à une centaine de milles de Caracas. Ce sont surtout des îlots à découvrir pour la baignade et la nage avec masque et tuba.",
-  "Pour un voilier, les sources consultées ne décrivent ni mouillage, ni profondeurs, ni approche, ni abri. On n’y trouve ni restaurant ni club nautique, donc il faut tout prévoir à bord. L’escale publiée ici n’est qu’un point d’intérêt : l’accès des yachts n’est pas vérifié. Les contrôles et restrictions en vigueur sont à demander à l’INEA avant toute visite, et les conditions de sécurité de la zone sont à confirmer auprès de sources récentes."
+  "Los Tortuguillos sont deux îlots bas du large vénézuélien, Tortuguillo del Este et Tortuguillo del Oeste. Ils se trouvent près de La Tortuga, dont ils sont les petites sœurs, et font partie des Dépendances fédérales. On y vient pour le décor sauvage, la mer claire et le snorkeling.",
+  "Pour un voilier, l’approche se fait depuis La Tortuga, à courte distance. Il n’y a ni port, ni restaurant, ni club nautique, ni service à terre : l’équipage doit être autonome en eau, vivres et carburant. Aucun mouillage n’est établi pour ces îlots, et les abris dépendent du vent et de la houle du jour.",
+  "Le Venezuela fait l’objet d’avis officiels de voyage qui déconseillent, voire déconseillent fortement, le séjour : criminalité, enlèvements, détentions arbitraires. Consultez l’avis de votre pays avant de partir. Aucun droit d’escale pour les yachts n’est confirmé aujourd’hui : renseignez-vous auprès de l’INEA sur les contrôles et restrictions en vigueur avant de vous arrêter ici. Cayo Herradura, près de La Tortuga, est un mouillage voisin connu."
  ],
  "arriver": [
   [
+   "Avis de voyage",
+   "Les avis officiels déconseillent ou déconseillent fortement le séjour au Venezuela (criminalité, enlèvements, détention arbitraire). Lisez l’avis de votre pays et évaluez le risque avant d’envisager la navigation dans le pays."
+  ],
+  [
    "Entrée dans le pays",
-   "Aucun port d’entrée n’est publié pour les îlots. Les formalités d’entrée au Venezuela sont à confirmer auprès des autorités avant le départ. Higuerote, dans l’État de Miranda, est le point de départ cité pour se rendre aux îlots."
+   "Les îles du large ne sont pas des ports d’entrée. L’entrée au Venezuela se fait traditionnellement à Margarita ; Los Roques n’équivaut pas à une entrée dans le pays."
   ],
   [
-   "Mouillage",
-   "Aucun mouillage n’est décrit dans les sources consultées, et les profondeurs et les abris ne sont pas renseignés. Ne pas compter sur un point d’ancrage précis : vérifier auprès de l’INEA si les yachts peuvent y jeter l’ancre et dans quelles conditions."
-  ],
+   "Mouillage et autorisations",
+   "Aucun mouillage balisé ni service aux Tortuguillos. Aucun statut d’accès pour yachts n’est vérifié : demandez à l’INEA les contrôles et restrictions avant tout arrêt dans les Dépendances fédérales."
+  ]
+ ],
+ "histoire": [
   [
-   "Services à terre",
-   "Il n’y a ni restaurant ni club nautique sur les îlots. L’eau, le carburant et les vivres ne sont pas à attendre sur place. Prévoir l’avitaillement avant de partir."
+   "20 juillet 1938",
+   "Les Tortuguillos sont intégrés aux Dépendances fédérales du Venezuela."
   ]
  ]
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "fee8fe657fd0c29e07d8e4b55ead999b673fc9d4",
+ "empreinte": "758a1d83bdd3d22346184edadf44800f944cab03",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla La Blanquilla",
   "niveau": "île",
@@ -15,34 +15,44 @@
   ]
  },
  "reponse": {
-  "nom_article": "la Blanquilla",
+  "nom_article": "Isla La Blanquilla",
   "description": [
-   "La Blanquilla est une île plate et aride du sud-est de la mer des Caraïbes, à environ 80 milles au large du continent vénézuélien et à 293 km au nord-est de Caracas. Elle fait partie des dépendances fédérales du Venezuela et n'a aucun habitant permanent. Sa superficie est d'environ 64 km². Ses plages de sable blanc lui ont donné son nom. Les récifs autour de l'île, qui abritent du corail noir, attirent les plongeurs et les amateurs de palmes, et les eaux voisines accueillent d'importantes populations d'oiseaux de mer.",
-   "Pour un voilier, l'île n'est retenue ici qu'en point d'intérêt, sans escale publiée. Un équipage qui l'a visitée a mouillé au sud de la pointe ouest ; les fonds sont décrits comme assez profonds au large, avec des rochers dans le ressac. Aucun service à terre : ni boutique, ni restauration, ni hébergement. Le droit d'accès et les restrictions de mouillage ne sont pas vérifiés : il faut les demander à l'INEA avant d'y aller."
+   "La Blanquilla est une île plate et calcaire de la mer des Caraïbes, au large du Venezuela, au nord-est de Margarita. Le climat y est sec et l'eau douce manque. Elle est inhabitée et relève directement du pouvoir fédéral vénézuélien. Ses plages de sable blanc et ses récifs, dont le corail noir, attirent plongeurs et amateurs de nature. Les eaux voisines abritent des colonies d'oiseaux marins comme les pélicans bruns et les fous.",
+   "Pour un voilier, c'est une escale isolée, loin de tout service. Les équipages évoquent un mouillage abrité par vent établi devant la plage de Playa Yaque, d'autres criques se trouvant plus au nord vers la baie d'Americano. Quand le vent forcit, le mouillage devient inconfortable et le débarquement difficile. Les rochers de Los Hermanos, plus hauts que l'île, servent de repère. Aucun statut d'accès pour les yachts n'est confirmé : il faut se renseigner auprès de l'INEA avant de s'y rendre.",
+   "Des actes de piraterie et des vols à main armée ont eu lieu dans les eaux vénézuéliennes. Les équipages doivent consulter les avis aux voyageurs officiels du FCDO britannique et du Département d'État américain avant de programmer cette escale."
   ],
   "arriver": [
    [
-    "Formalités",
-    "L'île n'a pas de port d'entrée et aucun service douanier connu. Le statut d'accès des yachts n'est pas vérifié : demander à l'INEA les contrôles et restrictions avant toute escale. Les formalités d'entrée dans le pays se font sur le continent ou à Margarita, à confirmer."
+    "Accès et autorisations",
+    "Aucun droit d'escale pour les yachts n'est établi. Les contrôles et restrictions doivent être demandés à l'INEA avant le départ. Il n'y a pas de port d'entrée sur l'île : les formalités se font sur le continent."
    ],
    [
     "Mouillage",
-    "Le mouillage observé se trouve au sud de la pointe ouest de l'île. Les profondeurs ne sont pas chiffrées dans les sources, et l'abri face au vent n'est pas décrit. La plage d'El Yaque est citée comme lieu de débarquement en annexe. Des rochers affleurent dans le ressac."
+    "Playa Yaque est le mouillage cité le plus souvent, au pied d'une plage de sable blanc. Il est correct par vent modéré, mais devient houleux et le débarquement difficile si le vent monte."
    ],
    [
-    "À terre",
-    "Aucun service : pas de boutique, de restauration ni d'hébergement. Le cactus raquette porte des épines qui se détachent et s'enfoncent dans la peau : des chaussures fermées sont conseillées. Seuls des pêcheurs et des militaires de la garde côtière stationnent sur l'île, par relèves d'un mois."
+    "Sécurité et autonomie",
+    "Piraterie et vols armés signalés dans les eaux vénézuéliennes : lire les avis du FCDO et du Département d'État. L'île est inhabitée, sans eau douce : prévoir eau, vivres et carburant en totale autonomie."
    ]
   ],
-  "histoire": [],
+  "histoire": [
+   [
+    "Époque contemporaine",
+    "L'île est une dépendance fédérale du Venezuela, administrée directement par l'exécutif national."
+   ]
+  ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/La_Blanquilla_Island",
-   "https://hackingfamily.com/Landfalls/Venezuela/blanquilla.htm",
-   "https://www.whatsinport.com/Blanquilla.htm"
+   "https://www.ecured.cu/Isla_La_Blanquilla",
+   "https://datazone.birdlife.org/site/factsheet/isla-la-blanquilla--marine-iba-venezuela",
+   "https://www.noonsite.com/?p=6344"
   ],
-  "remarque": "Histoire et événements laissés vides : les pages lues ne donnent aucun fait daté établi. Une date de 1938 et un épisode de 1680 ne viennent que d'une seule source secondaire non corroborée, donc non retenus. Aucune page officielle de l'INEA n'a été trouvée, et la page NASA n'a pas pu être lue : statut d'accès, contrôles, tarifs et profondeurs restent à vérifier. Le nom de la Blanquilla est repris d'une source citée (NASA), non lue directement.",
-  "_tours": 10,
-  "_cout_usd": 0.05741443
- }
+  "_tours": 2,
+  "_cout_usd": 0.0329752,
+  "_faux": [
+   "fait faux : « au large du Venezuela, au nord-est de Margarita » → au large du Venezuela, à environ 140 km au nord (nord-ouest) de Margarita"
+  ]
+ },
+ "verifie": false
 }

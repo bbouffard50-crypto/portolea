@@ -1,7 +1,7 @@
 {
- "empreinte": "a1c101014f5fab5b95c0b7eebd2f4842c793e3be",
+ "empreinte": "7c0bd539dd2c7b6da7bd27e485c93becdd1ea443",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Little Water Cay",
   "niveau": "île",
@@ -18,40 +18,46 @@
  "reponse": {
   "nom_article": "Little Water Cay",
   "description": [
-   "Little Water Cay, appelée aussi l'île aux iguanes, est une petite caye basse d'environ 116 acres, soit près de 47 hectares, au nord-est de la partie Leeward de Providenciales, dans l'archipel des Caïcos. Sans village ni relief marqué, l'île est surtout une réserve naturelle. Elle abrite des iguanes des Turks et Caïcos, une espèce endémique et menacée, dont on compte environ 3 000 individus selon les gestionnaires. On y vient pour observer ces reptiles de près, à la journée, en suivant les planches de bois.",
-   "Pour un voilier, l'île n'est pas une escale : aucun mouillage ni bouée visiteur n'est publié ici. On y accède en bateau touristique, environ quinze minutes de trajet, ou en kayak. Les règles sont strictes : rester sur les planches, ne pas nourrir ni toucher les iguanes, pas de chien ni de chat, et pas de déchets, qui attirent les rats. Les droits annoncés sont de 20 dollars pour la visite courte et 25 pour la visite longue, gratuits pour les membres du National Trust. À terre, le réapprovisionnement n'est pas garanti."
+   "Little Water Cay, surnommée Iguana Island, est un petit cay plat et inhabité d'environ 116 acres, au nord-est de Providenciales, dans les Caïcos. Végétation basse de bord de mer, plages de sable et boardwalks : c'est le refuge de l'iguane des Turks et Caïcos, espèce endémique et menacée, que l'on croise partout sur l'île.",
+   "Pour un voilier, c'est une escale de visite plus qu'un mouillage organisé. L'île se trouve juste à côté de Half Moon Bay, de l'autre côté d'un chenal où le courant se fait sentir et où les bateaux d'excursion circulent beaucoup. Aucun tarif ni bouée visiteur n'est connu : si vous mouillez, choisissez un fond de sable et restez à l'écart des herbiers et des chenaux fréquentés.",
+   "À terre, rien à acheter ni à réparer, et pas de ravitaillement. La visite se fait à pied sur deux boucles de boardwalk, au nord et au sud, avec billet. Les chiens et les chats sont interdits, ainsi que le nourrissage et le contact avec les iguanes. Les avitaillements se font à Providenciales."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Pas de port d'entrée sur Little Water Cay. Les formalités se font à Providenciales, l'île voisine qui abrite l'aéroport international ainsi que la douane et l'immigration."
+    "Les formalités se font à Providenciales, point d'entrée le plus proche, avant de visiter les cays voisins. L'île elle-même n'a ni port ni bureau d'accueil."
    ],
    [
-    "Bellefield Landing",
-    "Sur North Caicos, port principal des ferries depuis Providenciales et port industriel. Accueil avec sanitaires, petites boutiques, restaurant et parking gratuit. Loueurs de voitures et excursions s'y retrouvent."
+    "Mouillage et accès",
+    "Mouillez sur sable seulement, sans toucher aux herbiers, dans un secteur où le courant est sensible. On débarque en annexe ou en kayak ; seuls les boardwalks sont autorisés à la visite."
    ],
    [
-    "Mouillage et approche",
-    "Les côtes nord de North Caicos sont peu abritées. Bellefield Landing et le chenal de Parrot Cay sont les secteurs de mouillage les plus cités. Le chenal dragué en 2007 se dégrade, sa profondeur n'est pas précisée. Aux petites cayes, mouillage sur sable seulement."
+    "Visite et règles",
+    "Parc national géré par le National Trust. Entrée payante, 10 h à 15 h 30, du lundi au samedi. Rester sur les passerelles, remporter ses déchets. Pêche et collecte de lambi, langouste, coquillages, corail, plantes et sable interdites ; pas de feu sur la plage."
    ]
   ],
   "histoire": [
    [
-    "Époque contemporaine",
-    "Petite caye basse d'environ 116 acres, aussi appelée l'île aux iguanes."
+    "Époque récente",
+    "L'introduction de chats et de chiens a fait disparaître l'iguane des Turks et Caïcos de la plupart des îles où il vivait ; Little Water Cay a gardé l'une de ses populations les plus importantes."
    ],
    [
-    "Époque contemporaine",
-    "Réserve naturelle, elle fait partie de la Princess Alexandra Nature Reserve et est gérée par le National Trust des Turks et Caïcos."
+    "Aujourd'hui",
+    "Le cay fait partie du Princess Alexandra National Park, géré par le Turks and Caicos National Trust, qui y a installé des boardwalks pour protéger terriers et nids."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://turksandcaicosnationaltrust.com/little-water-cay/",
-   "https://www.visittci.com/bellefield-landing"
+   "https://www.visittci.com/things-to-do/wildlife-and-nature/little-water-cay",
+   "https://www.fodors.com/world/caribbean/turks-and-caicos-islands/little-water-cay"
   ],
-  "remarque": "Little Water Cay n'est pas une escale publiée : seul un point d'intérêt figure au dossier. Le dossier ne donne ni profondeur ni tarif de bouée visiteur. Les droits d'entrée sont annoncés et peuvent avoir changé. Aucune mention de douane ou d'immigration à Bellefield Landing n'a été trouvée.",
-  "_tours": 8,
-  "_cout_usd": 0.05558798999999999
- }
+  "_tours": 2,
+  "_cout_usd": 0.035945200000000004,
+  "_faux": [
+   "fait faux : « Parc national géré par le National Trust. » → Réserve naturelle (Iguana Island Nature Reserve / Princess Alexandra Nature Reserve), gérée par le Turks and Caicos National Trust.",
+   "fait faux : « Le cay fait partie du Princess Alexandra National Park, géré par le Turks and Caicos National Trust, qui y a installé de » → Le cay fait partie de la Princess Alexandra Nature Reserve (Iguana Island Nature Reserve), gérée par le Turks and Caicos National Trust, qui y a installé des boardwalks."
+  ]
+ },
+ "verifie": false
 }

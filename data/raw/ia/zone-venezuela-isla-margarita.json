@@ -1,7 +1,7 @@
 {
- "empreinte": "cd8df559c516b223da08b07a0e55f8ca490490fa",
+ "empreinte": "80787c331eb7ce1144bd98e4ef9f7026866f5c5d",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla Margarita",
   "niveau": "île",
@@ -16,62 +16,55 @@
   ]
  },
  "reponse": {
-  "nom_article": "Isla Margarita",
+  "nom_article": "l'île de Margarita",
   "description": [
-   "Isla Margarita est la plus grande île de l'État de Nueva Esparta, au nord-est du Venezuela, en mer des Caraïbes. Depuis les années 1970, un régime douanier particulier, le Puerto Libre, attire les acheteurs venus de tout le pays et donne à l'île un caractère commercial rare. Porlamar, sur la côte sud-est, en est la ville la plus peuplée, tandis que La Asunción, la capitale de l'État, se trouve à l'intérieur des terres. Pour un équipage, l'intérêt tient d'abord aux achats, aux services et au ravitaillement.",
-   "Côté mouillage, Porlamar, sur la côte sud-est, sert de refuge principal. Plus à l'est, la baie de Pampatar, surveillée depuis le poste des garde-côtes, accueille le port d'entrée du pays : il faut y appeler sur VHF 16 avant d'entrer. La marina Concorde dispose de pontons raccordés à l'eau et à l'électricité, ainsi que de douches et de toilettes. Les eaux noires ne peuvent pas être pompées sur place.",
-   "Des récits de plaisanciers, publiés entre 2008 et 2018, évoquent d'anciennes restrictions au mouillage de Pampatar, des risques de sécurité à Porlamar et des attaques de pirates dans la zone. Les informations plus récentes ne reprennent pas ces points, mais il faut les confirmer sur place avant l'arrivée. À terre, Porlamar concentre les supermarchés, les centres commerciaux, les restaurants et les banques."
+   "Margarita est la plus grande île de l'État de Nueva Esparta, au large de la côte nord du Venezuela. Elle compte deux massifs reliés par un isthme bas et une lagune. Les Guaiqueríes y vivaient avant l'arrivée de Colón, en 1498. On y vient pour ses plages, ses villages de pêcheurs et sa zone franche, où les achats sont avantageux.",
+   "Côté mer, Porlamar, au sud-est, est le principal refuge des bateaux. Sur la côte est, Pampatar offre un mouillage placé sous l'œil du poste des garde-côtes ; c'est aussi le port d'entrée dans le pays. Le port de pêche de Lonjamar Pesquera compte parmi les escales connues. Coche et Cubagua, îles voisines, n'ont ni mouillage organisé ni droit de débarquement établi. Les vols à main armée et les abordages de voiliers sont un risque réel à Margarita comme sur toute la côte vénézuélienne : évitez les baies isolées, comme Robledal, et ne laissez pas l'annexe sans surveillance.",
+   "Porlamar est la ville où l'on refait les stocks : grandes surfaces, galeries marchandes hors taxes, restaurants, banques. La Marina Concorde propose des pontons avec eau et électricité, des douches et des sanitaires. Quelques ateliers locaux travaillent sur l'île, et un petit chantier existe à El Guamache."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Pampatar est le port d'entrée dans le pays. Avant d'entrer, appelez les garde-côtes de Pampatar ou de Porlamar sur VHF 16 : la permanence a lieu du lundi au samedi, de 8 h à 17 h."
+    "Le port d'entrée est Pampatar. Il faut appeler les garde-côtes de Pampatar ou de Porlamar sur le canal 16 de la VHF, du lundi au samedi, de 8 h à 17 h."
    ],
    [
-    "Mouillages et marina",
-    "Porlamar sert de refuge principal, mais la sécurité y demande de la vigilance. La baie de Pampatar est tenue sous surveillance du poste côtier. La marina Concorde offre des pontons avec eau et électricité, douches et WC ; le pompage des eaux noires n'y est pas possible."
+    "Mouillages et sécurité",
+    "Porlamar est l'abri principal ; à Pampatar, les garde-côtes surveillent le mouillage. Vols armés et abordages visent les voiliers : évitez les baies isolées, comme Robledal. À la marina, le pompage des eaux noires est interdit."
    ],
    [
-    "Services à terre",
-    "Pour le plein de carburant, un camion-citerne vient jusqu'au quai, et les autorités encadrent cette livraison. À El Guamache, on trouve des ateliers et un chantier léger. Supermarchés, centres commerciaux en zone franche, restaurants et banques sont à Porlamar."
+    "Services",
+    "Le gazole se livre au quai par camion-citerne, avec l'accord des autorités. Ateliers locaux et petit chantier à El Guamache. Vivres et banques à Porlamar."
    ]
   ],
   "histoire": [
    [
     "1498",
-    "Christophe Colomb atteint l'île pendant son troisième voyage vers le Nouveau Monde."
+    "Christophe Colomb aperçoit Margarita lors de son troisième voyage ; l'île est alors peuplée par les Guaiqueríes."
+   ],
+   [
+    "1515",
+    "Les Espagnols installent des pêcheries de perles sur l'île voisine de Cubagua."
    ],
    [
     "1536",
-    "Porlamar, sur la côte sud-est, est fondée et devient un centre de peuplement de l'île."
+    "Fondation de Porlamar, le 26 mars."
    ],
    [
-    "1974",
-    "Le régime de Puerto Libre est instauré pour développer le commerce et le tourisme."
+    "1864",
+    "Lors de la division du Venezuela en 20 États, Margarita devient l'État de Nueva Esparta ; Coche y est rattachée en 1928, Cubagua en 1947."
    ]
   ],
-  "evenements": [
-   {
-    "mois": [
-     9
-    ],
-    "nom": "Fête de la Virgen del Valle",
-    "texte": "Fête patronale de Nueva Esparta, avec messes, procession et une procession maritime dans la baie de Pampatar."
-   }
-  ],
+  "evenements": [],
   "sources": [
-   "https://www.CruisersWiki.org/wiki/Margarita",
-   "https://www.noonsite.com/report/an-update-for-venezuela-sailing-november-2013/",
-   "https://www.ecured.cu/Isla_Margarita_(Venezuela)",
-   "https://en.wikipedia.org/wiki/Margarita_Island",
    "https://www.britannica.com/place/Margarita-Island",
-   "https://venezuela.justia.com/estatales/miranda/leyes/ley-de-puerto-libre-del-estado-nueva-esparta-2000/gdoc",
-   "https://lapatilla.com/2025/08/06/proponen-relanzar-el-puerto-libre-de-margarita-para-modernizar-ley-y-potenciar-el-turismo/",
-   "https://eldiario.com/2025/09/08/virgen-del-valle-devocion-extensa-venezuela/",
-   "https://eldiario.com/2026/09/08/barloventeo-virgen-del-valle/"
+   "https://theworldofinfo.com/isla-margarita/history",
+   "https://www.wikiwand.com/en/articles/Porlamar",
+   "https://www.noonsite.com/place/venezuela/pampatar-margarita/",
+   "https://www.noonsite.com/place/venezuela/porlamar-margarita"
   ],
-  "remarque": "Recherches faites sur extraits de résultats de recherche, sans lecture complète des pages. Corrections par rapport à la version refusée : la description et les formalités ont été reformulées, et le carburant est décrit autrement. Points à vérifier : l'ancienne fermeture du mouillage de Pampatar aux yachts (source de 2008 à 2013, non confirmée) ; la date du régime Puerto Libre (1973 ou 1974 selon les sources, 1974 retenu) ; la date de fondation de Porlamar (1536 selon deux sources). Coche et Cubagua ne sont pas traités. Lonjamar Pesquera n'a pas été décrite, faute de texte la concernant. Aucune régate annuelle trouvée ; la fête de la Virgen del Valle est célébrée autour du 8 septembre, à confirmer localement.",
-  "_tours": 6,
-  "_cout_usd": 0.055237589999999996
- }
+  "_tours": 3,
+  "_cout_usd": 0.0496283,
+  "_faux": []
+ },
+ "verifie": true
 }

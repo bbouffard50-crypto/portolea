@@ -1,44 +1,50 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Sint_Eustatius. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://statiapark.org/yachting/, https://www.statiagovernment.com/key-topics/harbor, https://www.noonsite.com/place/statia/formalities, https://en.wikipedia.org/wiki/Statia_Day, https://www.statiagovernment.com/about-st.-eustatius/first-salute. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Saint-Eustache",
  "description": [
-  "Saint-Eustache, appelée aussi Statia, est une petite île volcanique des Petites Antilles du Nord, d’environ 21 km², rattachée aux Pays-Bas caribéens depuis 2010. Au sud-est, le Quill, volcan dormant qui culmine à 602 m, domine l’île. La population, d’un peu plus de 3 000 habitants, vit surtout dans la zone plate du centre. Le passé commercial de l’île, marqué par son statut de port franc au XVIIIe siècle, se lit encore dans Oranjestad et son fort. On y vient pour la randonnée, la plongée et le calme d’une île peu fréquentée.",
-  "Pour un voilier, l’escale utile est Oranjestad. Le mouillage devant la ville, à Oranje Bay, est le point d’entrée officiel, et Gallows Bay se trouve tout près. Il faut tenir compte de la zone du parc marin et de la houle d’ouest, qui peut rendre la tenue difficile. Tumble Down Dick Bay et les côtes du parc n’offrent aucune prestation nautique : on y navigue en autonomie, et la plongée se fait avec un opérateur. À terre, on trouve des courses, un taxi ou une voiture, et la visite du Quill et du fort Oranje."
+  "Saint-Eustache, que l’on appelle Statia, est une petite île volcanique des Pays-Bas caribéens, au nord-ouest de Saint-Kitts. Elle est dominée par le Quill, cône boisé dont le cratère abrite une forêt dense. Sa côte ouest, plus calme, porte la petite capitale Oranjestad, étagée entre ville basse et ville haute. L’île séduit par ses vestiges coloniaux, ses randonnées et ses fonds marins, loin du tourisme de masse.",
+  "Pour un voilier, le mouillage désigné est Oranje Bay, sur la côte ouest, devant Oranjestad. Gallows Bay, tout près, abrite le port et les bureaux de la douane. L’ensemble se trouve dans le parc marin : on ne jette l’ancre que dans la zone prévue, jamais dans les réserves. Une houle d’ouest ou de nord peut rendre la rade inconfortable. À terre, on trouve des commerces, des taxis et des voitures de location. Il n’y a ni chantier ni grande base d’avitaillement nautique.",
+  "Tumble Down Dick Bay et White Wall sont des sites de plongée du parc marin, pas des escales de nuit. Ils n’offrent aucun service nautique : on y vient avec l’autonomie nécessaire, en journée, et on ne confond pas les bouées de plongée avec des bouées pour yachts. La plongée dans les réserves se fait avec un opérateur local."
  ],
  "arriver": [
   [
    "Entrée et formalités",
-   "Oranjestad est le port d’entrée de l’île. Annoncer son arrivée à la capitainerie sur le canal VHF 16, attendre l’autorisation, puis rejoindre le quai principal en annexe pour la douane et l’immigration. Horaires de bureau annoncés : 8h à 16h, à confirmer."
+   "Le port d’entrée est celui de Gallows Bay, à Oranjestad. Appelez le port sur le canal 16 avant d’arriver, pavillons de quarantaine et de courtoisie hissés, puis rejoignez la jetée en annexe pour la douane et l’immigration."
   ],
   [
-   "Mouillage",
-   "La rade d’Oranjestad, entre Oranje Bay et Gallows Bay, reçoit les voiliers en mouillage libre ou sur place. Places et bouées restent à confirmer à l’arrivée, car les bouées de plongée ne servent pas à amarrer un yacht. Les montants publiés pour le parc sont à vérifier au poste."
+   "Mouillage et parc marin",
+   "Mouillez à Oranje Bay, dans la zone désignée. Redevance du parc : 10 USD par nuit, 30 USD maximum par semaine, à régler au port à l’arrivée. Ancre et amarrage interdits dans les réserves. Prévoyez une ancre arrière en cas de houle."
   ],
   [
-   "Services et ravitaillement",
-   "L’eau et le carburant ne sont pas garantis : les demander à l’avance. Aucun chantier naval n’est confirmé, et les installations industrielles ne doivent pas être attendues. Les courses se font à terre, en taxi ou en voiture de location."
+   "Services à terre",
+   "Oranjestad offre commerces, taxis et locations de voiture, avec le fort Oranje et la montée du Quill. Il n’y a pas de chantier ni de levage fiable : comptez sur votre autonomie pour l’entretien."
   ]
  ],
  "histoire": [
   [
    "1636",
-   "La Compagnie néerlandaise des Indes occidentales revendique l’île, alors considérée comme inoccupée."
+   "Des colons néerlandais s’installent sur l’île, qui devient un comptoir de la Compagnie des Indes occidentales."
   ],
   [
-   "1756",
-   "L’île devient port franc, ce qui fait d’Oranjestad un centre de commerce très actif."
+   "XVIIIe siècle",
+   "Oranjestad devient un grand entrepôt du commerce de la Caraïbe, surnommé le « Rocher d’or »."
   ],
   [
    "16 novembre 1776",
-   "Le gouverneur Johannes de Graeff répond par un salut de canon au brick américain Andrew Doria, geste souvent cité comme le premier salut à un pavillon américain."
+   "Le fort Oranje répond au salut du brick américain Andrew Doria, geste souvent vu comme une première reconnaissance des États-Unis."
   ],
   [
-   "3 février 1781",
-   "Une flotte britannique dirigée par George Brydges Rodney prend l’île, qui revient aux Pays-Bas en 1784."
-  ],
-  [
-   "2010",
-   "L’île devient une commune spéciale des Pays-Bas après la dissolution des Antilles néerlandaises."
+   "1781",
+   "Les Britanniques s’emparent de l’île et ruinent son commerce."
   ]
+ ],
+ "evenements": [
+  {
+   "mois": [
+    11
+   ],
+   "nom": "Statia Day",
+   "texte": "Le 16 novembre, l’île commémore le Premier Salut de 1776 adressé à l’Andrew Doria."
+  }
  ]
 }

@@ -1,14 +1,15 @@
 {
- "empreinte": "d20a711ef9c40b25ebb7ebacb6f1402c93ffc7c6",
+ "empreinte": "1818128c117c117ee5380dcf773b31a0ea44d738",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Salt Island",
   "niveau": "île",
   "pays": "Îles Vierges britanniques",
   "dans": "Îles Vierges britanniques",
   "escales": [
-   "RMS Rhone (mouillage)"
+   "RMS Rhone (mouillage)",
+   "Salt Island (point d’intérêt)"
   ],
   "guide": [
    "Peter Island / Deadman’s, Great Harbour, Little Harbour / Salt Island — Amarrage, fond et prix : Bouées de nuit ou quai selon site et exploitant ; à Little Harbour, pas d’aussière à terre sans point et autorisation confirmés. Salt Island et RMS Rhone : plongée et bouée selon parc, pas de nuit sur bouée du parc.",
@@ -18,48 +19,51 @@
  "reponse": {
   "nom_article": "Salt Island",
   "description": [
-   "Salt Island est une petite île des îles Vierges britanniques, dans la chaîne des Little Sisters, à environ 7,5 km au sud-est de Road Town, à Tortola. Elle doit son nom à ses marais salants, longtemps une ressource importante. Depuis au moins 1980, sa population permanente n'a pas dépassé trois personnes. Quelques maisons délabrées subsistent d'un village qui en comptait une vingtaine. L'île reste surtout connue pour l'épave du RMS Rhone et pour la tradition du sel offert au souverain britannique.",
-   "Pour un voilier, l'intérêt principal est le parc marin du RMS Rhone, au large de la pointe Black Rock, sur la côte ouest. Le mouillage se fait sur les bouées du parc, et la bouée du parc ne sert pas la nuit. La plongée sur l'épave est soumise aux règles du parc. À Little Harbour, il faut prévoir un mouillage autonome, faute de point d'amarrage à terre garanti. Les services du resort de Peter Island se réservent à l'avance. Remplissez eau et carburant avant de rejoindre les mouillages reculés."
+   "Salt Island est une petite île sèche des Îles Vierges britanniques, à environ 4,7 milles au sud-est de Road Town, sur Tortola. Son nom vient de ses étangs salants, longtemps exploités. Elle compte au plus trois habitants permanents et quelques maisons en ruine ; un phare la signale. On y vient surtout pour l'épave du RMS Rhone, l'un des plus beaux sites de plongée des Caraïbes, et pour le petit cimetière des victimes, à quelques pas de la plage principale.",
+   "Pour un voilier, l'intérêt est la visite de la journée. Le mouillage du Rhone est équipé de bouées, mais on ne passe pas la nuit sur une bouée du parc. Les abords sont exposés : mieux vaut venir par temps calme et repartir avant le soir, en cherchant un abri de nuit ailleurs, par exemple vers Peter Island. À terre, il n'y a ni commerce ni service ; faites eau et carburant avant de partir. Le débarquement se fait en annexe vers la plage du hameau.",
+   "Les plongeurs et les bateaux d'excursion se concentrent sur le Rhone en milieu de matinée et en milieu d'après-midi. Si vous voulez une bouée libre, arrivez tôt."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Road Town, à Tortola, est le port d'entrée le plus souvent cité pour les voiliers. Douane et immigration se règlent à l'arrivée ; vérifiez la procédure en ligne avant le départ."
+    "Formalités",
+    "Salt Island n'a pas de port d'entrée. L'entrée aux Îles Vierges britanniques se fait dans un port officiel, comme Road Town à Tortola ou West End, avant de venir ici."
    ],
    [
-    "Bouées du RMS Rhone",
-    "Le mouillage se fait sur les bouées du parc marin, côte ouest, près de Black Rock. Les sources annoncent une interdiction de mouiller à l'ancre dans le parc et un permis de bouée à obtenir. Replis annoncés : Salt Island ou Peter Island."
+    "Mouillage et bouées",
+    "Le site du Rhone dispose de bouées pour la plongée et la visite. Aucune nuit sur les bouées du parc. Évitez de mouiller sur l'épave ou près d'elle, et ne comptez pas sur un abri sûr par vent d'ouest ou de houle."
    ],
    [
-    "Little Harbour et ravitaillement",
-    "Aucun point à terre n'est assuré : prévoyez un mouillage autonome. Bouées pour la nuit, ou quai : le choix dépend du lieu, à vérifier. Services au resort de Peter Island sur réservation ; faites le plein d'eau et de carburant avant les mouillages reculés."
+    "Services",
+    "Rien à terre : ni ravitaillement ni quai public. Faites l'eau et le plein avant de partir ; débarquez en annexe, sans rien laisser sur la plage."
    ]
   ],
   "histoire": [
    [
-    "1867",
-    "Le paquebot postal RMS Rhone, de la Royal Mail, coule le 29 octobre pendant un ouragan près de la pointe Black Rock, à Salt Island."
+    "Avant 1867",
+    "Les étangs salants donnent leur nom à l'île, et sa population récolte le sel chaque année."
    ],
    [
-    "Règne de Victoria",
-    "La coutume veut qu'une livre de sel soit envoyée au souverain britannique pour son anniversaire ; elle s'éteint avant d'être relancée."
+    "29 octobre 1867",
+    "Le vapeur postal RMS Rhone, surpris par un ouragan, est jeté contre l'île et coule ; la grande majorité des personnes à bord périssent."
    ],
    [
-    "Mars 2015",
-    "Le gouverneur John Duncan remet une livre de sel à la reine Élisabeth II à Londres, au nom de la population."
+    "Après le naufrage",
+    "Les corps repêchés sont enterrés dans une fosse commune, aujourd'hui marquée par un cercle de pierres près de la plage principale."
    ],
    [
-    "Depuis au moins 1980",
-    "La population permanente ne dépasse pas trois personnes sur l'île."
+    "2015",
+    "Le gouverneur relance la coutume de la livre de sel offerte chaque année à la Couronne en loyer symbolique."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Salt_Island,_British_Virgin_Islands",
-   "http://www.bvinationalparkstrust.org/"
+   "https://www.virginislandsnewsonline.com/en/news/salt-island-the-forgotten-neglected-island",
+   "https://www.moon.com/?p=577753"
   ],
-  "remarque": "Non vérifié : le site du National Parks Trust n'a pas donné les règles de bouées du RMS Rhone (page tronquée), et la page officielle des entrées par mer était inaccessible (403). Les ports d'entrée autres que Road Town et les replis de mouillage sont annoncés par des sources secondaires, à confirmer. Little Harbour n'est pas documenté hors du dossier. Aucune fête ou régate sûre trouvée : liste vide. Version corrigée : arriver ramené à 3 entrées, reformulées à partir des faits du dossier sans reprendre ses tournures ; passages du texte de description reformulés de la même façon. Aucune recherche web nouvelle pour cette correction.",
-  "_tours": 2,
-  "_cout_usd": 0.0029204300000000003
- }
+  "_tours": 7,
+  "_cout_usd": 0.0743645,
+  "_faux": []
+ },
+ "verifie": true
 }

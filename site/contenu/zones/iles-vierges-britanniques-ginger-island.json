@@ -1,32 +1,23 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Ginger_Island, https://en.wikipedia.org/wiki/Cooper_Island_(British_Virgin_Islands). Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Ginger Island",
  "description": [
-  "Ginger Island est une petite île des Îles Vierges britanniques, sans habitant et couverte d’une végétation dense. Elle s’étend sur environ 104 hectares et appartient à un propriétaire privé, ce qui la place parmi les rares îles de l’archipel restées non aménagées. On y vient surtout pour la plongée autour de ses récifs et pour le paysage vu depuis la mer. Un phare privé signale sa pointe nord-est.",
-  "Portolea ne publie pas d’escale à Ginger Island : aucun mouillage ni quai n’y est décrit. Les abris sont rares sur cette côte, et l’île n’a ni ponton ni point de ravitaillement. Pour jeter l’ancre dans le secteur, les équipages se tournent vers Cooper, dont la baie de Manchioneel dispose de bouées commerciales, ou vers Scrub. Rien ne se trouve à terre à Ginger ; il vaut mieux ne pas compter sur un mouillage sans carte récente et sans règle locale."
+  "Ginger Island est une île inhabitée des Îles Vierges britanniques, au sud du canal Sir Francis Drake, tout près de Cooper Island. Son relief est sec, couvert de broussailles, et sa côte reste sauvage. On la contourne surtout pour le paysage et pour les fonds voisins, appréciés des plongeurs. Elle n’a ni village ni commerce : c’est un décor à admirer depuis le bateau, plus qu’une destination à terre.",
+  "Pour un équipage, ce n’est pas une escale de référence. Les abris sont rares et la houle du canal se fait vite sentir. Une halte de jour par temps calme reste possible, en gardant l’œil sur les récifs et les hauts-fonds. Pour la nuit, mieux vaut gagner Cooper Island et ses bouées, ou une marina du secteur.",
+  "Le ravitaillement se fait ailleurs. Cooper Island a un restaurant et un petit appoint, Scrub Island une marina où l’on réserve sa place, et Beef Island l’aéroport pour les changements d’équipage. Autour de Ginger Island, aucun plein ni chantier : prévoyez eau, carburant et vivres avant de partir."
  ],
  "arriver": [
   [
-   "Entrée dans le pays",
-   "Les formalités d’entrée se font à Road Town, sur Tortola, port d’entrée de l’archipel. Ginger Island n’est pas un port d’entrée ; prévoir les démarches avant de gagner les îlots."
+   "Entrée dans le territoire",
+   "Les formalités se font dans un port d’entrée officiel des Îles Vierges britanniques, comme Road Town ou West End à Tortola. Ginger Island n’a ni quai ni bureau : on y vient une fois les papiers réglés."
   ],
   [
-   "Approche et abris",
-   "Pas de quai ni de mouillage publié à Ginger Island. L’approche se fait uniquement par la mer ; l’île est couverte de végétation et les abris y sont rares, d’après les sources consultées."
+   "Mouillage",
+   "Peu d’abris sûrs. Si la houle se lève, mieux vaut repartir. Pour la nuit, Cooper Island propose des bouées payantes et des fonds d’herbiers. Aux îlots voisins, les bouées de parc ne servent que le jour."
   ],
   [
-   "Services proches",
-   "Rien à terre à Ginger Island. Restauration et petit appoint à Cooper ou à Scrub selon l’ouverture ; liaisons aériennes et location accessibles depuis Beef."
-  ]
- ],
- "histoire": [
-  [
-   "Fin du XVe siècle",
-   "Christophe Colomb découvre les îles lors de son second voyage."
-  ],
-  [
-   "Aujourd’hui",
-   "L’île est inhabitée et appartient à un propriétaire privé."
+   "Services",
+   "Rien sur place. Cooper Island offre restaurant et bouées, Scrub Island une marina à réserver à l’avance, et l’aéroport de Beef Island sert aux relèves d’équipage."
   ]
  ]
 }

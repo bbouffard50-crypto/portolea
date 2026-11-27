@@ -1,7 +1,7 @@
 {
- "empreinte": "f82d2b0c6af37f8796203355cae6e9045b46ccc6",
+ "empreinte": "5c89ae9cdeb9ac6cec6c219880d4da3e6cef0ad4",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Sandy Cay",
   "niveau": "île",
@@ -18,43 +18,46 @@
  "reponse": {
   "nom_article": "Sandy Cay",
   "description": [
-   "Sandy Cay est un îlot inhabité d'environ 5,5 hectares, posé entre Tortola et Jost Van Dyke, dans les Îles Vierges britanniques. Ses roches verdâtres doivent leur teinte à des gisements de cuivre, et un petit étang salé occupe son centre. Les bernard-l'ermite y sont nombreux, et deux petits lézards y vivent. Géré comme habitat protégé par le parc national, l'îlot se visite à pied, sur un sentier entretenu par une association locale. On y vient pour la promenade, la vue et la découverte de la nature.",
-   "Pour un voilier, c'est une escale de journée. Des bouées de jour sont posées côté sud-ouest, sous le vent. Le permis du parc est exigé, la durée d'amarrage est limitée, et la nuit n'est pas permise sur ces bouées. Tarifs et disponibilités ne sont pas connus ici. Pour dormir, il faut rejoindre Jost Van Dyke, où se trouvent les services à terre."
+   "Sandy Cay est un îlot inhabité d'environ 14 acres, au sud-est de Jost Van Dyke, dans les Îles Vierges britanniques. Une plage de sable blanc ceinture une petite île plantée de palmiers, que traverse un sentier. On y vient pour la baignade, la marche et les oiseaux, dans un décor resté très naturel.",
+   "Pour un voilier, l'îlot se visite dans la journée. Des bouées sont posées côté parc pour protéger le fond du corail ; le mouillage de nuit n'est pas autorisé et l'usage d'une bouée est limité à 90 minutes. Les bateaux jusqu'à 70 pieds sont admis. Si toutes les bouées sont prises, on peut chercher un fond de sable au sud, sans s'approcher du corail.",
+   "Il n'y a ni port, ni commerce, ni avitaillement sur l'îlot. Le soir, on rejoint Great Harbour, White Bay ou Little Harbour à Jost Van Dyke, où l'on trouve bars, restaurants et petites épiceries. Un permis de conservation du parc est obligatoire pour s'amarrer."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Pour l'entrée dans le territoire, il faut passer par Great Harbour, sur Jost Van Dyke, dont le quai abrite les services de contrôle. Le permis de conservation marine s'achète à la douane, chez les loueurs ou au bureau du parc à Road Town."
+    "Formalités",
+    "Pas de port d'entrée sur l'îlot. L'entrée dans le territoire se fait à Great Harbour, Jost Van Dyke, où le bureau des douanes et de l'immigration est sur le quai. Le permis du parc marin s'y achète aussi."
    ],
    [
     "Bouées de jour",
-    "Des bouées de jour sont posées côté sud-ouest, sous le vent. Elles ne servent pas la nuit, et la durée d'amarrage est limitée (90 minutes annoncées). Navires jusqu'à 70 pieds ou 35 tonnes. Tarifs annoncés sans garantie."
+    "Bouées du National Parks Trust, en journée seulement : 90 minutes maximum, bateaux de 70 pieds ou 35 tonnes au plus. Nuit interdite. Amende possible jusqu'à 10 000 $ en cas d'infraction."
    ],
    [
-    "Passer la nuit",
-    "Pour dormir, il faut gagner Jost Van Dyke. Great Harbour offre un fond plus creusé et une approche plus simple ; une houle venant du sud le rend inconfortable."
+    "Services",
+    "Rien sur l'îlot. Plein, accastillage, restaurants et épiceries à Jost Van Dyke, où l'on passe la nuit (Great Harbour est profond et abrité des alizés)."
    ]
   ],
   "histoire": [
    [
-    "Avant 2008",
-    "L'île appartient à la succession de Laurance Rockefeller."
-   ],
-   [
-    "1er mai 2008",
-    "La propriété passe au National Parks Trust des Îles Vierges, qui en fait un parc national."
+    "Vers 1968-2008",
+    "Laurance Rockefeller possède l'île pendant une quarantaine d'années et la laisse ouverte au public."
    ],
    [
     "2002-2003",
-    "Une ONG lance l'élimination des rats noirs ; l'éradication est acquise en 2003, et les crabes ermites prospèrent."
+    "Un programme d'éradication des rats protège les nids d'oiseaux et de tortues."
+   ],
+   [
+    "1er mai 2008",
+    "L'île passe au National Parks Trust et devient parc national."
    ]
   ],
   "evenements": [],
   "sources": [
+   "https://www.bvinationalparkstrust.org/sandy-cay-national-park-info",
    "https://en.wikipedia.org/wiki/Sandy_Cay_(British_Virgin_Islands)"
   ],
-  "remarque": "Corrections : les textes d'arrivée ne reprennent plus les phrases du dossier ni de la première version. Les règles de bouées (pas de nuit, permis, 70 pieds / 35 tonnes, 90 minutes) viennent d'extraits de recherche d'une page du National Parks Trust non lue en entier : à confirmer auprès du parc. Tarifs inconnus. La date de l'éradication des rats varie selon les sources (2002 pour le lancement, 2003 pour l'éradication). La superficie et la faune viennent de la seule page Wikipédia lue. L'entrée d'encyclopédie qui situe l'île dans les Îles Vierges américaines n'est pas retenue.",
-  "_tours": 5,
-  "_cout_usd": 0.03047556
- }
+  "_tours": 2,
+  "_cout_usd": 0.0198212,
+  "_faux": []
+ },
+ "verifie": true
 }

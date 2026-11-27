@@ -1,7 +1,7 @@
 {
- "empreinte": "63df3980034fcdecf8a7deda83d4039b7f1d7dd5",
+ "empreinte": "9bdbbe8e16bbef80a4856a2bd18c557ec9a0bb11",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Nueva Esparta",
   "niveau": "région",
@@ -21,40 +21,40 @@
  "reponse": {
   "nom_article": "Nueva Esparta",
   "description": [
-   "Nueva Esparta est un État insulaire du nord-est du Venezuela, posé dans la mer des Caraïbes face à la péninsule d'Araya. Il regroupe trois îles : Margarita, la plus grande et la plus peuplée, Coche, petite voisine, et Cubagua, presque déserte. La Asunción est la capitale administrative, mais Porlamar est la ville la plus importante. On y vient pour ses plages et pour l'activité commerciale liée à son statut de zone franche.",
-   "Pour un voilier, les formalités d'entrée se règlent à Pampatar, à l'est de Margarita. La baie de Porlamar, au sud, offre l'abri le plus sûr, tandis que le mouillage de Pampatar reste suivi par le poste des garde-côtes. Les deux escales retenues sont la marina Venetur et le site de Lonjamar Pesquera. À terre, on trouve des ateliers, un chantier léger à El Guamache, des supermarchés, des restaurants et des banques.",
-   "Pour Coche et Cubagua, aucun mouillage, tarif ni droit de débarquement n'est aujourd'hui confirmé. Il vaut mieux se renseigner sur place avant d'y faire route."
+   "Nueva Esparta est le seul État insulaire du Venezuela. Il réunit trois îles au large de la côte vénézuélienne : Margarita, la plus grande et la seule vraiment peuplée, Coche, plate et sèche, et Cubagua, presque déserte. Margarita mêle plages, collines, villes animées et zone franche commerciale. Coche et Cubagua attirent surtout par leurs eaux claires et leur calme.",
+   "Côté navigation, tout se joue autour de Margarita. Porlamar offre l'abri principal ; à l'est, le mouillage de Pampatar est placé sous l'œil du poste des garde-côtes. Deux ports de plaisance existent : la Marina del Venetur et Lonjamar Pesquera. À terre, Porlamar réunit supermarchés, centres commerciaux hors taxes, restaurants et banques. Les réparations courantes se font dans des ateliers locaux, et un petit chantier travaille à El Guamache.",
+   "Coche et Cubagua n'ont ni port ni mouillage établi. On s'en approche avec prudence, sans compter sur un service à terre. Les autorités canadiennes recommandent d'éviter tout voyage au Venezuela. Des attaques de pirates et des vols à main armée sont signalés dans les eaux côtières, et les vols à bord au mouillage sont fréquents, surtout la nuit. Consultez l'avis officiel de votre pays avant de partir."
   ],
   "arriver": [
    [
-    "Formalités à l'arrivée",
-    "Les formalités se font à Pampatar, à l'est de l'île. Il faut appeler les garde-côtes sur le canal 16, un appel obligatoire, du lundi au samedi, de 8 h à 17 h."
+    "Entrée et formalités",
+    "L'entrée dans le pays se fait à Pampatar, à l'est de Margarita. Appelez les garde-côtes de Pampatar ou de Porlamar en VHF canal 16, du lundi au samedi, de 8 h à 17 h, avant d'entrer. Consultez l'avis aux voyageurs de votre pays : piraterie et vols armés sont signalés en mer."
    ],
    [
-    "Abris et escales",
-    "La côte sud, autour de Porlamar, est la zone la plus protégée. Plus à l'est, la baie de Pampatar est placée sous le regard du poste de garde-côtes. Deux escales sont retenues : la marina Venetur et le site de Lonjamar Pesquera."
+    "Mouillages et ports",
+    "Porlamar est le principal abri de l'île. Pampatar est un mouillage à l'est, surveillé par les garde-côtes. La Marina del Venetur et Lonjamar Pesquera offrent des places à quai."
    ],
    [
-    "Ravitaillement et services",
-    "Au ponton : eau et électricité. Sanitaires dans la marina, mais les eaux noires ne peuvent pas être pompées sur place. Le carburant se prend au quai, en citerne mobile, sous surveillance officielle. Petit chantier à El Guamache."
+    "Services",
+    "Aux pontons de Marina Concorde : eau, électricité, douches et sanitaires, mais pas de vidange des eaux noires. Le carburant est livré au quai par camion-citerne, sous contrôle des autorités."
    ]
   ],
   "histoire": [
    [
-    "15 août 1498",
-    "Colomb atteint Margarita lors de son troisième voyage."
+    "1498",
+    "Christophe Colomb aperçoit Margarita lors de son troisième voyage."
    ],
    [
-    "1517",
-    "Un établissement s'installe à Cubagua pour exploiter les huîtres perlières."
+    "Début du XVIe siècle",
+    "Les Espagnols fondent Nueva Cádiz sur Cubagua pour exploiter les huîtres perlières."
    ],
    [
-    "1543",
-    "Des corsaires français incendient Nueva Cádiz, et la ville est de nouveau abandonnée."
+    "1541",
+    "Un séisme et un raz-de-marée détruisent Nueva Cádiz, qui est ensuite abandonnée."
    ],
    [
-    "6 mai 1816",
-    "Une assemblée réunie à l'église Santa Ana fait de Bolívar le chef suprême de la République."
+    "1817",
+    "Les habitants de Margarita, conduits par Juan Bautista Arismendi, remportent contre les Espagnols la bataille de Matasiete."
    ]
   ],
   "evenements": [
@@ -63,17 +63,13 @@
      9
     ],
     "nom": "Fête de la Virgen del Valle",
-    "texte": "Procession religieuse au cours de laquelle des embarcations défilent dans la baie de Pampatar."
+    "texte": "Chaque 8 septembre, pèlerinage et fête religieuse autour de la Vierge de la Vallée, patronne de l'île, à El Valle del Espíritu Santo."
    }
   ],
-  "sources": [
-   "https://en.wikivoyage.org/wiki/Nueva_Esparta",
-   "https://en.wikipedia.org/wiki/Nueva_Esparta",
-   "https://en.wikipedia.org/wiki/Nueva_C%C3%A1diz",
-   "https://en.wikipedia.org/wiki/Cubagua_Island"
-  ],
-  "remarque": "Corrections par rapport à la version refusée : phrases d'entrée, d'abri et de services entièrement reformulées ; mention du championnat de El Yaque retirée (non vérifiée) ; date 1973 du port franc retirée (les sources consultées ne la confirment pas, et elles donnent des dates divergentes). Les dates 1498, 1517, 1543 et 1816 sont reprises : la date 1517 est donnée comme probable par une source, la date 1543 est confirmée par l'article Wikipedia consulté, sans le nom du chef de l'expédition. Pages CruisersWiki et Noonsite inaccessibles : leurs informations anciennes ne sont pas reprises. Aucune coordonnée ni tarif confirmé ; les services sont donnés sans garantie.",
-  "_tours": 4,
-  "_cout_usd": 0.02899051
- }
+  "sources": [],
+  "_tours": 2,
+  "_cout_usd": 0.041147199999999995,
+  "_faux": []
+ },
+ "verifie": true
 }

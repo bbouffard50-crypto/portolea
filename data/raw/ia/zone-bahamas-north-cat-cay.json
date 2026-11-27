@@ -1,7 +1,7 @@
 {
- "empreinte": "ef5856f6d1cf31e11331751a58b705029239fab9",
+ "empreinte": "b99d52aacc09ce8cd03d4fdde44282cfc72d1ff8",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "North Cat Cay",
   "niveau": "île",
@@ -18,49 +18,51 @@
  "reponse": {
   "nom_article": "North Cat Cay",
   "description": [
-   "North Cat Cay est une petite île privée de l'archipel de Bimini, aux Bahamas. Elle se trouve à une dizaine de milles au sud de Bimini, sur le bord ouest du Grand Banc. Elle appartient à ses membres et fonctionne comme un club privé, le Cat Cay Yacht Club. Ce n'est pas une île de séjour ouverte au public : on y vient pour la marina abritée, les eaux turquoise du banc et la tranquillité d'un site fermé.",
-   "Pour un voilier, l'approche se fait depuis le détroit de Floride par la passe de Gun Cay, puis sur le banc, où les fonds sont peu profonds. La barre de la passe bouge et se regarde avant d'entrer. La marina du club est le seul abri à terre, mais l'accueil des visiteurs n'est pas garanti : la question se règle directement avec le club, avant le départ. Pas de mouillage possible dans le chenal. À terre, les ressources sont modestes ; l'eau et le carburant se demandent sur place. Les profondeurs annoncées ne sont pas garanties."
+   "North Cat Cay est une petite île privée à l'extrémité sud de l'archipel de Bimini, sur le bord ouest du Grand Banc des Bahamas, face au Gulf Stream. Plate et boisée, bordée de plages, elle abrite un club nautique privé réputé pour la pêche au gros. On y vient surtout pour la pêche, pour le calme et pour une entrée officielle dans le pays.",
+   "Pour un voilier, l'intérêt est avant tout administratif. L'île possède un bureau de douane et d'immigration, ouvert en journée, où l'on peut faire son entrée aux Bahamas en payant la taxe d'arrivée. La marina est réservée aux membres du club et à leurs invités : un passage n'y est pas garanti, il faut appeler le club avant de s'y présenter.",
+   "Il ne faut pas compter mouiller dans les chenaux d'accès, étroits et peu profonds sur le banc. Les commerces sont inexistants pour les visiteurs ; eau et carburant dépendent du bon vouloir du club. Plus au nord, entre Bimini et North Cat Cay, Gun Cay offre seulement une halte de jour par beau temps."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Les formalités se règlent à Bimini : douane et immigration au Bimini Big Game Club, à l'entrée de la marina, ou à l'aéroport de North Bimini. Le quai du gouvernement ne sert plus à cette fin. Hisser le pavillon jaune à l'arrivée."
+    "Port d'entrée officiel avec douane et immigration, ouverts de 9 h à 17 h. Pavillon jaune à hisser en arrivant. Permis de croisière de 30 jours : 150 USD jusqu'à 30 pieds, 250 USD de 31 à 50 pieds, plus une taxe par passager au-delà de trois à bord."
    ],
    [
     "Marina et mouillage",
-    "La marina du club est le seul abri à terre, mais elle appartient à un cercle fermé et l'accueil des visiteurs reste à vérifier auprès de lui avant le départ. Pas de mouillage dans le chenal. Gun Cay peut servir d'escale de jour, si le temps et le fond s'y prêtent."
+    "Marina du club privé, réservée aux membres et invités ; le programme visiteurs est suspendu. Prévenir le club par radio ou téléphone avant d'arriver. Pas d'ancrage dans les chenaux ; accès peu profond sur le banc."
    ],
    [
-    "Approche et ravitaillement",
-    "On arrive par la passe de Gun Cay, venant du détroit de Floride, puis on traverse le banc où les fonds sont faibles. La barre de la passe change et se regarde avant l'entrée. À bord, prévoir vivres et pièces : l'eau et le carburant se demandent au club."
+    "Services",
+    "Rien de prévu pour les équipages de passage : prévoir vivres, eau et carburant. Gun Cay, au nord, ne convient que pour une halte de jour si fonds et météo le permettent."
    ]
   ],
   "histoire": [
    [
     "1915",
-    "Milo Strong et son épouse achètent l'île et y font construire une maison de maître."
+    "Milo Strong achète l'île et s'y installe jusqu'à sa mort en 1929."
    ],
    [
     "1931",
-    "Louis et Rae Wasey achètent l'île."
+    "Sa veuve vend l'île à la famille Wasey, qui en fait une propriété privée."
    ],
    [
-    "1933",
-    "Un phare en maçonnerie, blanc, est construit sur le brise-lames de l'île."
-   ],
-   [
-    "1935",
-    "L'île devient un club privé, dont les terrains sont vendus à des amis du propriétaire."
+    "XXe siècle",
+    "L'île devient un club nautique privé, connu pour la pêche sportive au gros."
    ]
   ],
   "evenements": [],
   "sources": [
+   "https://www.catcayyachtclub.com/visiting-yachtsman",
    "https://en.wikipedia.org/wiki/Cat_Cays",
-   "https://catcayyachtclub.com/home-page/marina",
-   "https://rwbimini.com/customs-immigration/"
+   "https://www.noonsite.com/place/bahamas/bimini-islands/cat-cay/",
+   "https://bahamas.com/boating-faqs",
+   "https://waterwayguide.com/land-area/327/north-cat-cay-bah"
   ],
-  "remarque": "Accès des visiteurs non confirmé : la page du programme « visiting yachtsman » était indisponible à la lecture, et les sources trouvées se contredisent sur l'accueil des non-membres. Les frais de dédouanement n'ont pas été vérifiés et ne sont pas donnés. Pour les services et l'accès, le club se contacte directement. Les faits d'histoire viennent de l'article Wikipédia cité, qui signale lui-même un manque de sources ; la source sur la douane de Bimini est un résumé de recherche, à confirmer.",
   "_tours": 2,
-  "_cout_usd": 0.00253617
- }
+  "_cout_usd": 0.0346792,
+  "_faux": [
+   "fait faux : « Milo Strong achète l'île et s'y installe jusqu'à sa mort en 1929. » → 1915 : Milo Strong et sa femme achètent l'île et y construisent le Manor House, où ils vivent jusqu'à la mort de Milo en 1931."
+  ]
+ },
+ "verifie": false
 }

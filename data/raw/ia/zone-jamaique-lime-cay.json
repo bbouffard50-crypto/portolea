@@ -1,7 +1,7 @@
 {
- "empreinte": "c994869bf2e52d10213732573c9df07e608aac8b",
+ "empreinte": "6b99ea4aa15be58785faf2047355f5c6295bbd42",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Lime Cay",
   "niveau": "île",
@@ -18,48 +18,43 @@
  "reponse": {
   "nom_article": "Lime Cay",
   "description": [
-   "Lime Cay est un petit îlot de sable et de corail, le plus important des Port Royal Cays, un groupe de cayes inhabitées au large de Port Royal, à la pointe sud de Kingston. Il mesure environ 380 mètres de long pour 80 mètres de large au plus. À peu près la moitié de sa surface est boisée, le reste est sable et corail. Il n'y a ni habitation ni équipement, seulement un petit abri ouvert. On y vient pour la baignade, le snorkeling et le calme, à 15 à 30 minutes de bateau de Port Royal.",
-   "Depuis un voilier, la visite se fait en sortie d'une journée, sous réserve de la météo et d'une autorisation préalable ; aucun point d'ancrage n'est confirmé sur place. Pour les formalités, Kingston reste la base la plus pratique : le Royal Jamaica Yacht Club reçoit les visiteurs sur accord, avec un tirant d'eau de 9 pieds au plus à marée basse, valeur annoncée. Le fond, de vase et de sable, descend entre 4 et 10 mètres. Ravitaillement et pièces se trouvent en ville.",
-   "Côté nord, l'île est abritée des airs et de la houle venant de cette direction, ce qui en fait un abri utile. En revanche, les brises thermiques se lèvent dans l'après-midi, et une houle de sud ou de sud-est peut rendre le mouillage inconfortable. Mouillez à l'écart des chenaux commerciaux et des zones où l'ancrage est interdit. Pour les formalités et le ravitaillement, les marinas et les mouillages déjà établis restent le choix le plus sûr, et la vigilance à terre s'impose."
+   "Lime Cay est un îlot bas, le plus fréquenté des Port Royal Cays, au sud de Kingston. Moitié boisé, moitié sable et corail, il est inhabité. Les Jamaïcains y viennent le week-end pour se baigner, plonger en masque et pique-niquer ; la semaine, l'endroit est beaucoup plus calme. On y a tourné la scène finale du film The Harder They Come.",
+   "Le nord de l'îlot est abrité ; les brises thermiques et la houle de sud ou de sud-est, elles, s'y font sentir. Les fonds sont de 4 à 10 m, vase et sable. Gardez l'ancre loin des chenaux utilisés par les cargos et des zones interdites. Le mouillage se prépare depuis la rade de Kingston et de Port Royal, où se trouve le Royal Jamaica Yacht Club.",
+   "Rien n'est aménagé sur l'îlot : ni eau, ni carburant, ni restauration. Il faut apporter vivres et boissons. Le ravitaillement et les pièces se font à Kingston. Les Pedro Cays, bien plus loin au large, sont des récifs isolés où aucun poste pour yachts n'est connu."
   ],
   "arriver": [
    [
-    "Entrée à Port Royal",
-    "Port Royal est un port d'entrée officiel pour les yachts, à surveiller. Hissez le pavillon Q. Attendez l'autorisation de la douane avant d'accoster : douane, immigration et santé viennent à bord. Présentez la liste d'équipage et les papiers du bateau."
+    "Entrée et formalités",
+    "Pas de port sur l'îlot. L'entrée dans le pays se fait à Kingston ou Port Royal. L'entrée de Port Royal demande de la vigilance. Le Royal Jamaica Yacht Club accueille les visiteurs sur accord, pour un tirant d'eau d'environ 2,7 m maximum à basse mer."
    ],
    [
-    "Mouillage au club",
-    "Le Royal Jamaica Yacht Club, à Kingston, accueille les visiteurs sur accord. Tirant d'eau annoncé jusqu'à 9 pieds à basse mer ; ce n'est pas un poste commercial. Prévenez le club à l'avance pour les formalités."
+    "Mouillage",
+    "Mouillage de jour, selon la météo, sur 4 à 10 m, vase et sable. Restez à l'écart des chenaux commerciaux et des zones interdites. Prévoyez de la houle de sud-est et des brises thermiques."
    ],
    [
-    "Ravitaillement à Kingston",
-    "Kingston fournit eau, carburant et pièces sur arrangement. Une voiture de location est envisageable. Levage au club non attesté. Démarches gratuites en semaine, de 9 h à 16 h ; majoration hors horaires. Tarifs non garantis."
+    "Services et sécurité",
+    "Eau, carburant, pièces, location de voiture et musées à Kingston, sur arrangement. Soyez vigilants à terre : préférez les marinas et mouillages établis pour les formalités et l'avitaillement."
    ]
   ],
   "histoire": [
    [
-    "1655",
-    "Les Anglais s'emparent de la Jamaïque, jusque-là espagnole."
+    "1692",
+    "Port Royal, voisine de l'îlot, est en grande partie engloutie par un séisme."
    ],
    [
-    "7 juin 1692",
-    "Un grand séisme détruit Port Royal ; une partie de la ville s'enfonce dans la mer."
-   ],
-   [
-    "1774",
-    "Une carte de cette année-là nomme déjà l'île « Lime Key »."
-   ],
-   [
-    "28 décembre 2020",
-    "Les autorités ferment Lime Cay et Maiden Cay après des infractions aux règles sanitaires liées au COVID-19."
+    "2005",
+    "La zone de Palisadoes–Port Royal, qui englobe les cays, est inscrite comme site Ramsar."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Lime_Cay"
+   "https://en.wikipedia.org/wiki/Lime_Cay",
+   "https://en.wikipedia.org/wiki/Port_Royal_Cays",
+   "https://rsis.ramsar.org/fr/ris/1454"
   ],
-  "remarque": "Les formalités d'entrée et les frais viennent d'extraits de recherche d'informations anciennes (2016-2017), la fiche de formalités n'a pas pu être consultée (accès refusé) : à vérifier auprès des douanes ou du club. Le statut de fréquentation de Lime Cay depuis la fermeture de 2020 n'est pas confirmé. Aucune fête ou régate sûre trouvée pour ce secteur. Le mouillage à Lime Cay n'est pas confirmé ; l'île est traitée comme un point d'intérêt de sortie de journée. La date de 1655 a été corrigée : l'entrée parlait de Port Royal, fondée par les Espagnols, ce qui n'est pas établi.",
   "_tours": 2,
-  "_cout_usd": 0.004702809999999999
- }
+  "_cout_usd": 0.037299200000000005,
+  "_faux": []
+ },
+ "verifie": false
 }

@@ -1,36 +1,41 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikivoyage.org/wiki/Margarita_Island, https://en.wikipedia.org/wiki/Margarita_Island. Publié sans relecture (D057).",
- "nom_article": "Margarita",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.britannica.com/place/Margarita-Island, https://theworldofinfo.com/isla-margarita/history, https://www.wikiwand.com/en/articles/Porlamar, https://www.noonsite.com/place/venezuela/pampatar-margarita/, https://www.noonsite.com/place/venezuela/porlamar-margarita. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "l’île de Margarita",
  "description": [
-  "Margarita est la plus grande île de l’État de Nueva Esparta, au large de la côte nord-est du Venezuela, dans la mer des Caraïbes. Elle se compose de deux masses de terre, Paraguachoa à l’est, où vit l’essentiel de la population, et Macanao à l’ouest, reliées par l’isthme sableux de La Restinga. Sa lagune, protégée en parc national, abrite des mangroves. Le tourisme reste la principale activité, avec de nombreuses plages, des forts coloniaux et des villes animées. On y vient pour la mer, le soleil et les spots de glisse.",
-  "Pour un voilier, la seule escale publiée ici est Lonjamar Pesquera, au quai de pêche de Juan Griego, sur la côte nord. Une source de 2022 y signale une pompe à carburant marine, dont le fonctionnement actuel n’est pas confirmé. Juan Griego, ville de pêcheurs, est proche du fort La Galera. Porlamar, la plus grande ville, offre commerces, restaurants et l’aéroport international Santiago Mariño. Pampatar possède le fort San Carlos de Borromeo et de grands centres commerciaux. Depuis El Yaque, des lanchas rejoignent l’île voisine de Coche."
+  "Margarita est la plus grande île de l’État de Nueva Esparta, au large de la côte nord du Venezuela. Elle compte deux massifs reliés par un isthme bas et une lagune. Les Guaiqueríes y vivaient avant l’arrivée de Colón, en 1498. On y vient pour ses plages, ses villages de pêcheurs et sa zone franche, où les achats sont avantageux.",
+  "Côté mer, Porlamar, au sud-est, est le principal refuge des bateaux. Sur la côte est, Pampatar offre un mouillage placé sous l’œil du poste des garde-côtes ; c’est aussi le port d’entrée dans le pays. Le port de pêche de Lonjamar Pesquera compte parmi les escales connues. Coche et Cubagua, îles voisines, n’ont ni mouillage organisé ni droit de débarquement établi. Les vols à main armée et les abordages de voiliers sont un risque réel à Margarita comme sur toute la côte vénézuélienne : évitez les baies isolées, comme Robledal, et ne laissez pas l’annexe sans surveillance.",
+  "Porlamar est la ville où l’on refait les stocks : grandes surfaces, galeries marchandes hors taxes, restaurants, banques. La Marina Concorde propose des pontons avec eau et électricité, des douches et des sanitaires. Quelques ateliers locaux travaillent sur l’île, et un petit chantier existe à El Guamache."
  ],
  "arriver": [
   [
    "Entrée et formalités",
-   "Le lieu d’entrée officiel n’est pas clair : d’anciens comptes rendus citent Porlamar et Pampatar, ainsi qu’un point de formalités près de Porlamar. Ces informations datent ; avant l’arrivée, demandez aux autorités portuaires où entrer et quelles formalités appliquer."
+   "Le port d’entrée est Pampatar. Il faut appeler les garde-côtes de Pampatar ou de Porlamar sur le canal 16 de la VHF, du lundi au samedi, de 8 h à 17 h."
   ],
   [
-   "Juan Griego et Lonjamar",
-   "Lonjamar Pesquera est un point carburant marin au quai de pêche de Juan Griego, sur la côte nord, signalé en 2022. Son état actuel n’est pas confirmé. Juan Griego figure aussi parmi les mouillages cités par d’anciens croisiéristes, à vérifier."
+   "Mouillages et sécurité",
+   "Porlamar est l’abri principal ; à Pampatar, les garde-côtes surveillent le mouillage. Vols armés et abordages visent les voiliers : évitez les baies isolées, comme Robledal. À la marina, le pompage des eaux noires est interdit."
   ],
   [
-   "Porlamar, Pampatar et services",
-   "Porlamar offre commerces, restaurants et l’aéroport. Pampatar a de grands centres commerciaux et le fort San Carlos. Les provisions se trouvent surtout dans ces deux villes. Aucune marina n’est confirmée sur l’île."
+   "Services",
+   "Le gazole se livre au quai par camion-citerne, avec l’accord des autorités. Ateliers locaux et petit chantier à El Guamache. Vivres et banques à Porlamar."
   ]
  ],
  "histoire": [
   [
    "1498",
-   "Christophe Colomb aborde l’île, dont les côtes sont réputées pour leurs perles."
+   "Christophe Colomb aperçoit Margarita lors de son troisième voyage ; l’île est alors peuplée par les Guaiqueríes."
   ],
   [
-   "1525",
-   "La province de Margarita est créée, avec l’île pour centre."
+   "1515",
+   "Les Espagnols installent des pêcheries de perles sur l’île voisine de Cubagua."
   ],
   [
-   "1561",
-   "Lope de Aguirre s’empare de l’île et tue le gouverneur."
+   "1536",
+   "Fondation de Porlamar, le 26 mars."
+  ],
+  [
+   "1864",
+   "Lors de la division du Venezuela en 20 États, Margarita devient l’État de Nueva Esparta ; Coche y est rattachée en 1928, Cubagua en 1947."
   ]
  ]
 }

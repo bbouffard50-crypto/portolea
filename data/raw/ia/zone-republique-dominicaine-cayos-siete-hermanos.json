@@ -1,7 +1,7 @@
 {
- "empreinte": "b7d9138f6bc126b9579bac473a546786fa4a3808",
+ "empreinte": "bd6006c2a0ebab2557e9f50851c301154db3563e",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cayos Siete Hermanos",
   "niveau": "archipel",
@@ -18,42 +18,45 @@
  "reponse": {
   "nom_article": "les Cayos Siete Hermanos",
   "description": [
-   "Les Cayos Siete Hermanos forment un petit archipel d'îlots de sable, à environ 10 km au nord-ouest de la baie de Montecristi, sur la côte nord-ouest de la République dominicaine. Les sept cayos sont bas, bordés de plages et de fonds de sable, avec des zones de forêts submergées et des rochers. C'est un refuge d'oiseaux de mer : les fous et les sternes y nichent en grand nombre, ce qui attire les observateurs. On y vient aussi pour la plongée et le snorkeling, qui restent possibles par vent fort.",
-   "Pour un voilier, l'enjeu principal est la formalité d'entrée. Manzanillo est un port habilité, à condition d'avoir fait la demande au préalable, tandis que Monte Cristi ne tient pas lieu de guichet d'immigration. Autour des cayos, les récifs imposent la prudence. Un mouillage de jour n'est envisageable qu'avec une autorisation, sur fond sableux, et aucun tarif nocturne n'est confirmé. À terre, les ressources sont modestes : il faut anticiper l'eau et le carburant, et les îlots ne disposent d'aucun levage. La visite du site d'El Morro se fait en voiture ou en excursion."
+   "Les Cayos Siete Hermanos sont sept îlots bas de sable corallien, à une dizaine de kilomètres au nord-ouest de la baie de Montecristi, sur la côte nord-ouest de la République dominicaine. Ils sont classés refuge de vie sauvage. Des colonies d'oiseaux marins y nichent, notamment des fous et des noddis, surtout de la fin mai au début septembre. Iguanes, crabes et cactus complètent un décor très sobre, loin de toute urbanisation.",
+   "Pour un voilier, c'est une escale de jour dans des eaux de récif, avec des fonds de sable clair d'environ 3 mètres, propices au snorkeling. On n'y trouve aucun service : ni avitaillement, ni eau, ni carburant, ni levage. Le mouillage n'est à envisager que de jour, si les autorités l'autorisent, et sur le sable, jamais sur le corail. Les approches demandent une veille visuelle attentive.",
+   "Manzanillo, à l'ouest, et Montecristi, plus à l'est, servent de points d'appui. Les commerces y sont modestes, et il vaut mieux prévoir l'eau et le gasoil à terre avant d'appareiller. Le Morro, plateau calcaire en forme de soulier, s'atteint en voiture ou par une excursion, pas depuis les cayos."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Manzanillo accueille les bateaux seulement après une demande faite à l'avance. Les formalités ne se règlent pas à Monte Cristi, qui ne tient pas lieu de bureau d'immigration."
+    "Entrée et formalités",
+    "L'entrée dans le pays se fait à Manzanillo, port habilité, selon les instructions des autorités. Une escale à Montecristi ne dispense pas de passer à l'immigration : réglez-la avant de rejoindre les cayos."
    ],
    [
     "Mouillage aux cayos",
-    "Les cayos sont bordés de récifs. Une ancre de jour peut être tolérée si les autorités la permettent, et uniquement sur sable. Aucun tarif de nuit n'est confirmé ; profondeurs annoncées non vérifiées, à contrôler avant l'approche."
+    "Les fonds de corail rendent la navigation délicate. Mouillez seulement de jour, sur le sable, et avec l'accord des autorités."
    ],
    [
-    "Ravitaillement et levage",
-    "Les courses sont restreintes : prévoir eau et carburant avant de quitter la terre ferme. Les îlots n'ont aucune installation de mise à sec pour le bateau."
+    "Services et visite",
+    "Rien n'est disponible sur les îlots : faites provisions, eau et gasoil avant de partir. Le Morro se rejoint en voiture ou par une excursion."
    ]
   ],
   "histoire": [
    [
-    "1950",
-    "Le port de Manzanillo, dans la province de Monte Cristi, est construit dans les années 1950."
+    "11 août 1983",
+    "Le décret n° 1315 crée le parc national de Monte Cristi, premier cadre de protection de cette côte nord-ouest."
    ],
    [
-    "1983",
-    "Les cayos reçoivent un statut de protection comme refuge de faune, selon les sources consultées."
+    "Loi 202-04",
+    "Les Cayos Siete Hermanos figurent dans la liste officielle des aires protégées comme refuge de vie sauvage."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.godominicanrepublic.com/things-to-do/cayos-siete-hermanos",
-   "https://www.internationalparks.org/dominican-republic/Cayos%20Siete%20Hermanos",
-   "https://es.hispanopedia.com/wiki/Cayos_Siete_Hermanos",
-   "https://portuaria.gob.do/puertos/puerto-de-manzanillo"
+   "https://www.godominicanrepublic.com/que-hacer/cayos-siete-hermanos",
+   "https://es.wikipedia.org/wiki/Parque_nacional_Monte_Cristi",
+   "https://ambiente.gob.do/app/uploads/2019/11/ESTADISTICA-POR-CATEGORIA-Y-SUBCATEGORIA-octubre-2019.pdf",
+   "https://rsis.ramsar.org/ris/2497",
+   "https://www.noonsite.com/place/dominican-republic/manzanillo/view/docking"
   ],
-  "remarque": "Texte rédigé d'après le dossier et quatre recherches; une seule page complète a été lue (godominicanrepublic), les autres d'après extraits de recherche. La page Noonsite de Monte Cristi n'était pas accessible (erreur 403). Aucune information fiable trouvée sur le contrôle d'immigration à Manzanillo ou Monte Cristi. Les sources divergent sur la superficie (de 15 à environ 134 km²) et sur le statut exact (refuge ou sanctuaire) ; la date de 1983 vient d'une seule source. Aucune fête ni régate annuelle sûre trouvée. Profondeurs et tarifs annoncés sans garantie : ce texte n'est pas un guide de navigation officiel. Correction : les champs arriver et description ont été réécrits avec des formulations propres, sans reprendre les tournures du guide.",
   "_tours": 2,
-  "_cout_usd": 0.0028531700000000004
- }
+  "_cout_usd": 0.027315199999999998,
+  "_faux": []
+ },
+ "verifie": true
 }

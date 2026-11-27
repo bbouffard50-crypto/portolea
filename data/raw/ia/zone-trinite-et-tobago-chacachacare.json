@@ -1,7 +1,7 @@
 {
- "empreinte": "bcb4771649aa1de873f160a223366d8730fa55d7",
+ "empreinte": "25b47ce4c74cb54423f3e03a1229d74870a83d4b",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Chacachacare",
   "niveau": "île",
@@ -18,51 +18,47 @@
  "reponse": {
   "nom_article": "Chacachacare",
   "description": [
-   "Chacachacare est l'île la plus occidentale de Trinidad-et-Tobago dans les Bocas del Dragón, ce passage entre la péninsule nord-ouest de Trinidad et les côtes vénézuéliennes. Elle couvre 360 hectares et ne compte aujourd'hui d'autre occupant que le personnel qui entretient le phare, au sommet. Plantation de coton, station baleinière puis léproserie s'y sont succédé, et il reste des ruines de cette dernière. Les visiteurs viennent surtout pour le site, ses sentiers et le phare.",
-   "Pour un voilier, Chacachacare est un point d'intérêt plutôt qu'une escale publiée : il n'y a ni plein, ni levage, ni chantier. Les anses profondes offrent un fond de sable ou de vase selon l'endroit, et les courants de marée peuvent être forts dans les chenaux des Bocas. Aucun poste de nuit ni bouée n'est garanti. Avant de vous y rendre, vérifiez l'avis de sûreté, la circulation et les zones où le débarquement est autorisé."
+   "Chacachacare est la plus occidentale des îles des Bocas, dans les Bocas del Dragón, le passage qui sépare Trinidad du Venezuela. Faite de collines sèches, elle est aujourd'hui inhabitée. On y vient pour son ambiance de lieu abandonné : ancienne léproserie, chapelle, bâtiments en ruine, phare au sommet, vues sur le détroit.",
+   "Pour un voilier, l'île se visite depuis Chaguaramas, à quelques milles seulement. Les anses profondes sont bien abritées. Le fond est de sable et de vase, selon l'endroit. Les courants de marée dans les Bocas sont forts : planifiez le passage avec soin.",
+   "Il n'y a ni port, ni service, ni levage. Aucun poste de nuit n'est garanti et aucune bouée n'est installée. Les vestiges ne se visitent qu'aux endroits où le débarquement est permis, en respectant l'état des bâtiments, souvent dégradés."
   ],
   "arriver": [
    [
-    "Entrée au pays",
-    "Chaguaramas, côte nord-ouest de Trinidad, est le port d'entrée. Mouillage ou bouée si libre, pavillon Q hissé, puis visite sanitaire, douane et immigration, équipage présent. Quai de la douane possible s'il est libre. Horaires à confirmer."
+    "Entrée dans le pays",
+    "Pas de port d'entrée sur l'île. Les formalités se font à Chaguaramas, sur Trinidad : douane et immigration, à accomplir avant toute escale aux îlots."
    ],
    [
     "Mouillage",
-    "Pas d'escale de mouillage publiée pour l'île. Les anses profondes offrent un fond de sable ou de vase, et des courants de marée forts peuvent porter dans les chenaux des Bocas. Aucun poste de nuit ni bouée n'est garanti. Vérifiez l'avis de sûreté avant de mouiller."
+    "Anses profondes, fond de sable et de vase selon l'endroit. Courants de marée marqués dans les chenaux des Bocas."
    ],
    [
-    "Terre et visite",
-    "Ni plein, ni levage, ni chantier aux îlots. Les ruines de l'ancienne léproserie et le phare se trouvent sur l'île. La visite de grottes et de vestiges n'est possible que là où le débarquement est permis."
+    "Approche et visite",
+    "Quelques milles depuis Chaguaramas. Vérifiez l'avis de sûreté, la circulation et les zones autorisées avant d'y aller. Pas de services à terre ; ne débarquez que là où c'est permis."
    ]
   ],
   "histoire": [
    [
-    "12 août 1498",
-    "Christophe Colomb aperçoit l'île lors de son troisième voyage."
+    "1897",
+    "Construction du phare, dans le nord de l'île."
    ],
    [
-    "1813",
-    "Le révolutionnaire vénézuélien Santiago Mariño y installe une base pour son expédition contre le Venezuela."
-   ],
-   [
-    "1896 à 1897",
-    "Un phare d'environ 15 mètres est construit dans le nord de l'île, sur une hauteur."
-   ],
-   [
-    "1942",
-    "Environ 1 000 marines américains y sont stationnés et font construire des casernes."
+    "1922",
+    "Une léproserie est ouverte sur l'île, où des religieuses dominicaines soignent les malades."
    ],
    [
     "1984",
-    "La léproserie ferme, et ses derniers patients quittent l'île."
+    "Les derniers malades quittent l'île et la léproserie ferme."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Chacachacare"
+   "https://en.wikipedia.org/wiki/Chacachacare",
+   "https://www.noforeignland.com/guides/countries/tt/areas/trinidad",
+   "https://en.wikipedia.org/wiki/Chacachacare_Lighthouse"
   ],
-  "remarque": "Corrections : la phrase de mouillage « calme en semaine » est retirée, l'île étant un point d'intérêt sans escale publiée ; la distance de 7 milles et les témoignages anciens sont retirés faute de source fiable. Les formalités de Chaguaramas proviennent de résultats de recherche non ouverts (les pages des guides nautiques étaient inaccessibles) et sont à vérifier auprès des autorités ; les horaires des sources divergent (24 h/24 ou heures de bureau). Dates de la léproserie et du phare contradictoires selon les sources ; statut actif du phare incertain. Aucune fête ni régate sûre trouvée ; aucun tarif donné.",
-  "_tours": 10,
-  "_cout_usd": 0.05871054
- }
+  "_tours": 2,
+  "_cout_usd": 0.0311912,
+  "_faux": []
+ },
+ "verifie": false
 }

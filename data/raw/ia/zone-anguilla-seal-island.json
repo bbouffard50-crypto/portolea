@@ -1,7 +1,7 @@
 {
- "empreinte": "ffc6181520a17cddc0208cba897f5f54e5326d25",
+ "empreinte": "2fece89bae9c8d6a8fa717cf7651eefd4bd9d068",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Seal Island",
   "niveau": "île",
@@ -18,42 +18,34 @@
  "reponse": {
   "nom_article": "Seal Island",
   "description": [
-   "Seal Island est un îlot inhabité au nord-ouest d'Anguilla, à environ deux kilomètres à l'est des Prickly Pear. Presque à fleur d'eau, il porte peu de végétation. Il occupe le centre du parc marin du récif de Seal Island, où vivent des tortues imbriquées et des tortues vertes, deux espèces menacées, ainsi que la langouste tachetée. Plongeurs et amateurs de masque et tuba viennent pour ces fonds, même si le récif s'est dégradé au fil des décennies.",
-   "Pour un voilier, l'essentiel est l'approche : un récif d'environ huit kilomètres sépare l'îlot de la côte d'Anguilla. Elle se fait en fenêtre de beau temps, avec permis, et en respectant les restrictions de débarquement. Aucun mouillage ni bouée n'est publié à Seal Island ; les bouées du parc sont à Sandy Island et à Prickly Pear, et le mouillage est restreint dans le parc. Il n'y a pas de services nautiques : eau, carburant et réparations manquent. À terre, des restaurants ouvrent en saison seulement, selon l'îlot, et l'on s'y rend surtout en excursion."
+   "Seal Island est un îlot inhabité au nord-ouest d'Anguilla, à environ deux kilomètres à l'est des Prickly Pear Cays. Bas, presque à fleur d'eau, de forme allongée, avec une maigre végétation, il est posé sur le banc d'Anguilla. Il vaut surtout pour son récif, fréquenté par les tortues vertes et imbriquées, les coraux et les poissons de récif.",
+   "Le récif et l'îlot font partie du parc marin des Prickly Pear Cays et de Seal Island Reefs. Il n'y a ni port ni mouillage aménagé : l'île est un simple point d'intérêt. Le mouillage y est restreint pour protéger des coraux abîmés par les ouragans, la pêche et les maladies, et la chasse sous-marine y est interdite.",
+   "Pour un voilier, l'approche demande de la prudence : fonds mélangés, têtes de corail et hauts-fonds autour de l'îlot. On y vient de jour, par beau temps, avec les autorisations requises et en respectant les consignes de débarquement. Il n'y a ni service nautique, ni eau, ni carburant ; le plus simple est de s'abriter et de mouiller à Prickly Pear ou à Sandy Island, où des bouées de parc sont installées."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Road Bay est le seul port d'entrée pour les yachts ; la douane et l'immigration se trouvent à Sandy Ground. Pour mouiller ailleurs, il faut un permis de croisière délivré par la douane."
+    "Pas de port d'entrée sur l'îlot. Les formalités de douane et d'immigration se font à Anguilla, notamment à Sandy Ground (Road Bay), avant toute visite des îlots du parc."
    ],
    [
-    "Mouillages et bouées",
-    "Seal Island n'a pas de mouillage publié. Les bouées du parc sont à Sandy Island et à Prickly Pear, ouvertes de jour, de 6 h à 19 h selon les annonces. Le mouillage est restreint dans le parc."
+    "Mouillage et parc marin",
+    "Mouillage restreint dans le parc marin : pas d'ancre sur le corail, pas de nuit sur les îlots. Utilisez les bouées de parc de Prickly Pear ou de Sandy Island, et ne pratiquez ni chasse sous-marine ni prélèvement."
    ],
    [
-    "Approche",
-    "Le récif d'environ huit kilomètres entre l'îlot et Anguilla rend l'approche délicate. Prévoir une fenêtre de beau temps, un permis et une vérification des restrictions de débarquement avant de partir."
+    "Approche et services",
+    "Approche de jour seulement, par mer calme, avec permis et respect des limites de débarquement. Aucun service sur place ; les restaurants des îlots voisins ouvrent en saison seulement."
    ]
   ],
-  "histoire": [
-   [
-    "2015–2025",
-    "Un plan de gestion du réseau des parcs marins d'Anguilla couvre cette période ; il a été publié en 2017."
-   ],
-   [
-    "Plusieurs décennies",
-    "Le récif se dégrade sous l'effet des ouragans, de la pêche et des maladies du corail, ce qui a conduit à restreindre le mouillage et la pêche sous-marine."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Seal_Island,_Anguilla",
-   "https://www.noonsite.com/place/anguilla/view/restrictions",
-   "https://naturalresources.gov.ai/wp-content/uploads/2022/02/NEW-MPA-Brochure.pdf",
-   "https://www.noonsite.com/place/anguilla/road-bay/view/clearance"
+   "https://www.gov.ai/laws/M030-01-Marine%20Parks%20Regulations/docs/M030-01-Marine%20Parks%20Regulations_11.pdf",
+   "https://www.noonsite.com/place/anguilla/view/restrictions"
   ],
-  "remarque": "Le dossier ne donne pas de mouillage publié à Seal Island ; la page reste donc prudente. Les informations sur Road Bay, les bouées et les restrictions viennent d'extraits de recherche, pas de pages entièrement lues. La page Noonsite sur les formalités (clearance) a renvoyé une erreur 403. Sur Blowing Point, les sources se contredisent, donc il n'est pas mentionné. Aucune date de création du parc marin, aucun tarif de bouée et aucune fête annuelle sûre n'ont été trouvés.",
-  "_tours": 8,
-  "_cout_usd": 0.05591506
- }
+  "_tours": 6,
+  "_cout_usd": 0.076358,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "9763b86a3a4fd80569a017469a66797455174bee",
+ "empreinte": "f3e0d6fca349fa5cb4c2f2a33f99cc5f9fd5a21a",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla La Sola",
   "niveau": "île",
@@ -15,43 +15,37 @@
   ]
  },
  "reponse": {
-  "nom_article": "La Sola",
+  "nom_article": "Isla La Sola",
   "description": [
-   "La Sola est un îlot rocheux inhabité du sud-est de la mer des Caraïbes, rattaché aux dépendances fédérales du Venezuela. Il s'élève à peine : son point culminant atteint environ 8,5 mètres, pour une surface d'environ 500 mètres carrés. Sans végétation et sans oiseaux nicheurs, il se trouve entre les îles Los Frailes et l'archipel Los Testigos, et se range parmi les repères de cette partie orientale du pays.",
-   "Pour un voilier, La Sola n'est pas une escale retenue : aucun mouillage n'est publié et le plan de route n'y prévoit ni arrêt ni service. Son relief abrupt rend le débarquement difficile, et l'île ne dispose d'aucune infrastructure de base. La Marine vénézuélienne la surveille régulièrement. Qui passe à proximité doit donc prévoir ses propres réserves d'eau, de vivres et de carburant, sans compter sur une aide à terre."
+   "Isla La Sola est un rocher isolé du sud-est de la mer des Caraïbes, rattaché aux Dépendances fédérales du Venezuela. Il mesure environ 39 m sur 20 m et s'élève à 8,5 m au-dessus de l'eau. Il n'offre aucun attrait à terre et se visite seulement du regard, en passant. Il fait partie des repères de l'est vénézuélien, au large des îles les mieux connues de la région.",
+   "Pour un voilier, c'est un simple repère de navigation. Il se trouve à environ 50-55 km à l'ouest, légèrement au sud-ouest, de Los Testigos. Rien n'y est aménagé : ni mouillage connu, ni port, ni service, ni ravitaillement. On n'y mouille pas et on n'y débarque pas ; il se contourne à bonne distance.",
+   "Son isolement en fait un point à garder en mémoire pour la route entre Los Testigos, Los Frailes et la région de Paria, plutôt qu'une destination. Les formalités d'entrée se règlent ailleurs, sur le continent ou à Margarita."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Le Venezuela exige une entrée officielle dans un port d'entrée. Une source indique que Los Testigos n'en a pas. Le port d'entrée le plus proche de ce secteur reste à confirmer auprès des autorités vénézuéliennes avant le départ."
+    "Aucun port d'entrée sur La Sola. Les formalités d'entrée au Venezuela se font sur la côte ou à Isla Margarita."
    ],
    [
-    "Mouillage à La Sola",
-    "Aucun mouillage n'est publié pour l'île. Le relief abrupt rend le débarquement difficile et il n'y a aucune infrastructure à terre. Ne pas compter y trouver d'abri ni de service."
+    "Mouillage et débarquement",
+    "Aucun mouillage connu et aucun aménagement. Un rocher de cette taille ne se prête ni au mouillage ni au débarquement."
    ],
    [
-    "Services",
-    "Le plan de route ne prévoit ni assistance nautique ni approvisionnement dans ce secteur. Il faut embarquer avant le départ ce dont le bord aura besoin."
+    "Approche et services",
+    "Rocher isolé d'environ 39 m sur 20 m, haut de 8,5 m, à passer avec prudence : il est peu visible de nuit ou par mer formée. Ni assistance nautique, ni eau, ni vivres."
    ]
   ],
-  "histoire": [
-   [
-    "1498",
-    "L'île est aperçue et porte alors le nom d'Isla Romero."
-   ],
-   [
-    "20 juillet 1938",
-    "Elle entre dans les dépendances fédérales du Venezuela par une loi organique et relève du ministère de l'Intérieur."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/La_Sola_Island",
    "https://es.hispanopedia.com/wiki/Isla_La_Sola",
-   "https://www.CruisersWiki.org/wiki/Los_Testigos"
+   "https://www.traveldojo.com/la-sola-island",
+   "https://www.noonsite.com/report/an-update-for-venezuela-sailing-november-2013/"
   ],
-  "remarque": "Les sources se contredisent sur le statut de parc national : une page indique une déclaration en 1972, une autre ne mentionne aucun parc couvrant Los Testigos. Ce point n'est pas repris dans le texte. Les positions relevées diffèrent aussi selon les pages ; aucune coordonnée n'est donnée. Le dossier ne publie aucune escale : les informations sur l'approche et les abris restent insuffisantes et doivent être vérifiées auprès des autorités et de rapports récents de navigateurs.",
-  "_tours": 6,
-  "_cout_usd": 0.030429329999999997
- }
+  "_tours": 2,
+  "_cout_usd": 0.0280412,
+  "_faux": []
+ },
+ "verifie": true
 }

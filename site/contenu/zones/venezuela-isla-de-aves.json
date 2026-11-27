@@ -1,44 +1,45 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Isla_de_Aves. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Isla_de_Aves, https://mppre.gob.ve/wp-content/uploads/2020/06/Isla-de-Aves.pdf. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Isla de Aves",
  "description": [
-  "Isla de Aves est un îlot inhabité de la mer des Caraïbes, à l’ouest des îles du Vent, sur la dorsale des Aves. Il dépend du Venezuela, à environ 547 km au nord de la côte continentale. Long d’environ 375 mètres pour 50 mètres de large au plus, il culmine à 4 mètres au-dessus de la mer. Sable et rares broussailles : l’île sert de repos et de nid aux oiseaux de mer et aux tortues vertes. On y vient pour son isolement et sa faune, pas pour ses services. Elle n’a rien à voir avec l’archipel des Aves, plus au sud, entre Los Roques et Bonaire.",
-  "Pour un voilier, il n’y a rien à attendre sur place : aucun mouillage ni service n’est connu, et aucun accès public n’est établi. Une base scientifique de la marine vénézuélienne, posée sur pilotis, occupe la pointe sud-ouest. Les îlots du voisinage ne sont pas connus comme abris pour la plaisance. Profondeurs et abris restent inconnus ; l’île, basse, est parfois submergée en ouragan et a vu de nombreux naufrages. Toute approche doit être préparée avec prudence et vérifiée auprès des autorités vénézuéliennes."
+  "Isla de Aves est un îlot de sable minuscule, long d’environ 375 m et large de 50 m au plus, qui dépasse à peine de la mer. Il se dresse sur la dorsale d’Aves, à l’ouest des îles du Vent : à 225 km à l’ouest de la Dominique, 185 km au sud-ouest de Montserrat et plus de 500 km au nord de la côte vénézuélienne. Dépendance fédérale du Venezuela, il ne compte aucun habitant civil.",
+  "L’îlot sert de reposoir et de site de reproduction aux oiseaux marins, notamment les noddis bruns et les sternes fuligineuses, et de lieu de ponte aux tortues vertes. Il n’a pas d’intérêt touristique : on y vient surtout pour la solitude de la traversée et pour la faune vue depuis la mer.",
+  "Pour un voilier, c’est un point de passage, pas une escale. Aucun port, aucun plein, aucune sortie d’eau ni accès public n’y sont connus, et une base navale vénézuélienne occupe l’îlot sur pilotes. Son relief très bas le rend dangereux à l’approche, surtout de nuit ou par mer formée ; le fond remonte vite autour. Ne prévoyez ni mouillage ni débarquement. Ne la confondez pas avec l’archipel Las Aves, entre Los Roques et Bonaire."
  ],
  "arriver": [
   [
-   "Formalités d’entrée",
-   "Pas de port d’entrée sur l’île. Le Venezuela se franchit sur le continent, dans un port officiel dont les sources ne précisent pas le nom. Réglez les formalités à terre avant de cingler vers l’île."
+   "Entrée dans le pays",
+   "L’îlot n’a pas de port d’entrée. Les formalités vénézuéliennes se font ailleurs, dans un port d’entrée de la côte continentale ou des îles du pays."
   ],
   [
-   "Abri et installations",
-   "Rien d’aménagé pour la plaisance ici : pas d’appontement, d’eau douce ni de gasoil connus. Les bateaux doivent emporter tout le nécessaire et ne compter sur aucun ravitaillement."
+   "Approche et abris",
+   "Îlot très bas, difficile à voir et déjà fatal à plusieurs navires. Gardez une bonne distance, surtout de nuit. Aucun abri sûr n’est connu ; débarquer n’est pas prévu."
   ],
   [
-   "Approche",
-   "Île basse, quatre mètres au plus au-dessus de la mer, parfois submergée en ouragan. Les naufrages y sont nombreux. Balisage et profondeurs inconnus : approche prudente, avec des cartes récentes et une route vérifiée."
+   "Services",
+   "Aucun service pour les plaisanciers : ni eau, ni carburant, ni commerce. La base présente sur place est militaire et scientifique."
   ]
  ],
  "histoire": [
   [
-   "1584",
-   "Découverte probable par un navigateur, sans peuplement durable."
+   "Vers 1584",
+   "L’îlot est peut-être découvert à cette époque ; il reste alors sans habitants."
   ],
   [
    "1865",
-   "L’arbitrage de la reine Isabelle II d’Espagne attribue l’île au Venezuela ; les pêcheurs des îles néerlandaises gardent leur droit de pêche."
+   "La reine Isabelle II d’Espagne, prise pour arbitre, attribue l’île au Venezuela dans un litige avec les Pays-Bas, en maintenant les droits de pêche des habitants des îles néerlandaises voisines."
   ],
   [
    "1878-1912",
-   "Des exploitants américains extraient le guano de l’île jusqu’à épuisement des gisements."
+   "Des exploitants américains extraient le guano de l’île."
   ],
   [
    "1978",
-   "La marine vénézuélienne met en service une base scientifique, construite sur pilotis."
+   "La marine vénézuélienne installe la base scientifique Simón Bolívar, bâtie sur pilotes."
   ],
   [
-   "2006",
-   "Le Premier ministre dominiquais reconnaît publiquement l’appartenance de l’île au Venezuela."
+   "1980",
+   "L’ouragan Allen coupe l’îlot en deux ; la croissance du corail le réunit ensuite."
   ]
  ]
 }

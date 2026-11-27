@@ -1,7 +1,7 @@
 {
- "empreinte": "7c6f1ecdea590df2e7bb615824e6a51792c61a09",
+ "empreinte": "311bad79b491f2eaa5f99c7969156fe536bf39be",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "The Dogs",
   "niveau": "île",
@@ -18,47 +18,35 @@
  "reponse": {
   "nom_article": "The Dogs",
   "description": [
-   "Les Dogs forment un petit groupe de cinq îlots volcaniques inhabités des îles Vierges britanniques, à une dizaine de kilomètres au nord-est de Tortola et à environ 4 km au nord-ouest de Virgin Gorda. Great Dog, le principal, fait une quarantaine d'hectares, et l'ensemble avoisine soixante-dix hectares. On y vient surtout pour la plongée et le snorkeling autour des îlots, dont certains sont protégés comme refuges pour les oiseaux et la vie marine.",
-   "Pour un voilier, les Dogs se fréquentent en halte de jour, sur les bouées du parc là où elles sont permises. Aucune nuit n'est possible sur ces bouées. Le permis de bouées du parc national s'achète auprès d'un charter, d'un centre de plongée ou au bureau du parc à Road Town. Les durées annoncées sont de 90 minutes par bouée, premier arrivé, premier servi ; ces chiffres sont sans garantie et à vérifier auprès du parc. Rien sur place pour le carburant ni les réparations : on mange ou on complète ses provisions à Cooper ou à Scrub, selon les horaires, et la location de voiture ou l'accès aérien se trouvent à Beef."
+   "The Dogs forment un petit groupe d'îlots inhabités au nord-ouest de Virgin Gorda, entre Great Camanoe et Virgin Gorda d'un côté et Jost Van Dyke de l'autre. On y distingue Great Dog, George Dog, West Dog et, plus au nord-est, les Seal Dogs. Ce sont des rochers secs et broussailleux, fréquentés par les oiseaux marins. On y vient pour l'eau claire, le snorkeling et la plongée.",
+   "Pour un voilier, c'est une halte de jour, pas un mouillage de nuit. Quelques bouées du parc, dont deux au sud-ouest de George Dog, permettent de s'amarrer sans abîmer le fond. Le courant et le peu de zones sûres rendent l'ancrage hasardeux, et il est à éviter sur les récifs. Il n'y a ni port, ni plein d'eau ou de carburant, ni chantier, ni commerce sur les îlots.",
+   "Les spots les plus visités sont le tombant de Great Dog, dont The Chimney, l'épave d'avion au sud de Great Dog et les fonds proches de Kitchen Point à George Dog. West Dog est un parc national et un refuge d'oiseaux : on y reste à bord, sans débarquer. Pour la nuit, on se replie vers Virgin Gorda ou Great Camanoe, où se trouvent restaurants et petit appoint."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Pas de port d'entrée sur les Dogs. Les formalités d'entrée aux îles Vierges britanniques se font à Road Town, sur Tortola, avant de rejoindre les îlots."
+    "Les Dogs n'ont pas de port d'entrée. Les formalités de douane et d'immigration se font avant, dans un port d'entrée des Îles Vierges britanniques, comme Road Town, Spanish Town ou West End."
    ],
    [
-    "Bouées du parc",
-    "Halte de jour seulement, sur les bouées du parc national là où elles sont permises. Un permis de bouées est exigé, à prendre auprès d'un charter, d'un centre de plongée ou du bureau du parc. Aucune nuit sur les bouées."
+    "Bouées et mouillage",
+    "Les bouées du parc servent de jour seulement. Le permis de bouée du National Parks Trust est obligatoire ; on l'obtient auprès d'un loueur, d'un centre de plongée ou du bureau du Trust à Road Town. Ne pas ancrer sur les récifs."
    ],
    [
-    "Ravitaillement et transport",
-    "Pas de carburant ni de chantier naval aux îlots. On mange ou on complète ses provisions à Cooper ou à Scrub, selon les horaires ; locations et liaisons aériennes se trouvent à Beef."
+    "Approche et services",
+    "Approchez au soleil, avec une vigie à l'étrave, car des récifs et du courant bordent les îlots. Aucun service à terre : vivres, eau et carburant se prennent à Virgin Gorda ou à Marina Cay."
    ]
   ],
-  "histoire": [
-   [
-    "1493",
-    "Christophe Colomb aperçoit les îles Vierges lors de son second voyage."
-   ],
-   [
-    "Époque des voiliers",
-    "Des marins entendent des cris près des îlots et les prennent pour des aboiements de chiens ; ces sons viennent en réalité de phoques moines des Caraïbes."
-   ],
-   [
-    "Époque de la chasse",
-    "Les marins chassent les phoques moines pour leur viande, et l'espèce disparaît de la région."
-   ],
-   [
-    "Aujourd'hui",
-    "West Seal Dog est classé parc national des BVI ; la date de ce classement n'est pas connue ici."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Dog_Islands"
+   "https://www.bvinationalparkstrust.org/west-dog-national-park-info",
+   "https://en.wikipedia.org/wiki/Dog_Islands",
+   "https://www.lonelyplanet.com/points-of-interest/the-dogs/1563962",
+   "https://yachtwarriors.com/destinations/british-virgin-islands/islands/the-dogs"
   ],
-  "remarque": "Corrections : les phrases d'arrivée ne reprennent plus les formulations du dossier ; les points non confirmés (interdiction d'ancrer en zone protégée, dates de 1493 liées aux Dogs, date de classement) sont retirés. Chiffres de taille et d'éloignement vérifiés sur Wikipédia (anglais). Les règles de bouées (permis, 90 minutes, halte de jour) viennent de résumés de recherche non confirmés par une page officielle du parc, qui n'a pas pu être lue (redirection vers l'accueil) ; elles sont annoncées, sans garantie. Aucune profondeur ni plan de mouillage n'est donné.",
-  "_tours": 8,
-  "_cout_usd": 0.05519716
- }
+  "_tours": 5,
+  "_cout_usd": 0.060754100000000005,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "327672cedf7391b7961328cbf4306a7ceae770d4",
+ "empreinte": "16d96ac199333da55c8ac214e129ee926d04600a",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Pigeon Island",
   "niveau": "île",
@@ -18,53 +18,61 @@
  "reponse": {
   "nom_article": "Pigeon Island",
   "description": [
-   "Pigeon Island est un petit îlot de la côte nord de Sainte-Lucie, relié à Gros Islet par une chaussée depuis le début des années 1970. Classé parc national en 1979, puis site national en 1992, il est géré par la National Trust de Sainte-Lucie. Les ruines des batteries et du fort Rodney, sur la colline, dominent la mer et la baie voisine. Des sentiers mènent au point culminant, le Signal Peak, puis à une petite plage de sable au calme. Un musée retrace l'histoire militaire et naturelle de l'île.",
-   "Pigeon Island n'est pas une escale publiée, seulement un point d'intérêt à visiter à terre. Pour entrer dans le pays, mouiller ou se ravitailler, les voiliers se rendent à Rodney Bay, toute proche. La marina de Rodney Bay, la plus grande de l'île, accueille les yachts de passage et l'arrivée de l'ARC. L'approche se fait par le chenal dragué, avec un appel sur VHF 16 avant le chenal."
+   "Pigeon Island est une petite île boisée et vallonnée, fermant au nord la baie de Rodney, sur la côte nord-ouest de Sainte-Lucie. Une chaussée la relie à la terre depuis le début des années 1970 : on y va donc à pied ou en voiture depuis Gros Islet. Deux collines, un fort britannique en ruine et des sentiers offrent de belles vues sur la baie et, par temps clair, sur la Martinique.",
+   "Pour un voilier, l'île est surtout un abri de plus au nord de la baie de Rodney. On mouille sur sable devant ses plages, dans les zones où le mouillage est admis, en laissant libres le chenal, les herbiers et les secteurs de baignade. Le coin est agréable mais peut être animé le jour par les engins nautiques et le soir par la musique venue de la côte. Des rafales fortes sont possibles : prévoyez une chaîne généreuse.",
+   "L'île n'a pas de port. Les formalités et les services se trouvent à la marina de Rodney Bay, à quelques milles au sud, dans la lagune. À terre, un site historique se visite : montée au fort, ruines, point de vue. Gros Islet, avec ses restaurants et ses commerces, est tout proche."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Rodney Bay Marina est port d'entrée : douane et immigration sont à la capitainerie. Appeler sur VHF 16 avant le chenal dragué. La douane se fait dans les 24 heures, avant tout débarquement. Présenter les papiers du bord, la déclaration du dernier port et les passeports."
+    "Entrée dans le pays",
+    "Pas de port d'entrée sur l'île : l'immigration et la douane se font à la marina de Rodney Bay, dans la capitainerie, ouverte tous les jours. La déclaration en ligne SailClear est fortement conseillée avant l'arrivée."
    ],
    [
-    "Mouillages et pontons",
-    "Environ 250 places dans la lagune, pour des tirants d'eau jusqu'à 4 m ; les très grands yachts sont à demander sur devis. Le ponton intérieur est moins exposé que la rade, où l'on mouille sur sable dans les zones admises, en évitant chenal et herbiers."
+    "Mouillage",
+    "Ancre sur sable devant l'île, hors du chenal, des herbiers et des zones de baignade. Le fond tient bien, mais les rafales sont parfois fortes. Le ponton intérieur de la marina est moins exposé que la rade."
    ],
    [
-    "Services et ravitaillement",
-    "Eau et électricité sur tous les pontons, douches, WC, piscine et pompage des eaux noires. Le carburant se prend à l'entrée de la marina (gasoil détaxé et essence), de 7 h 30 à 17 h 30. Un chantier avec portique de 75 tonnes et des gréeurs ; restaurants et supérette à proximité."
+    "Services à proximité",
+    "Marina de Rodney Bay : eau, électricité, carburant détaxé à l'entrée, chantier avec portique de 75 t, gréeurs, mécanique. Restaurants, supérette et laverie sur place ; Gros Islet et les centres commerciaux sont proches."
    ]
   ],
   "histoire": [
    [
-    "Vers l'an 1000",
-    "Des objets arawaks et caraïbes attestent une occupation amérindienne de l'île."
+    "Avant 1700",
+    "L'île est fréquentée depuis longtemps par des populations amérindiennes, puis sert de repaire à des corsaires avant la colonisation européenne."
    ],
    [
-    "Milieu du XVIe siècle",
-    "Le corsaire français François le Clerc y installe une base."
-   ],
-   [
-    "1779-1782",
-    "L'amiral George Rodney fait construire le fort Rodney, d'où il surveille la base française de Fort-Royal, en Martinique."
+    "1778-1782",
+    "Les Britanniques fortifient l'île et construisent le fort Rodney pour surveiller la flotte française basée en Martinique."
    ],
    [
     "1782",
-    "Depuis l'île, Rodney appareille et bat la flotte française à la bataille des Saintes."
+    "L'amiral Rodney appareille de Pigeon Island pour affronter la flotte française à la bataille des Saintes, qu'il remporte."
    ],
    [
-    "1861",
-    "Les canons du fort sont vendus."
+    "Début des années 1970",
+    "Une chaussée construite avec des déblais de dragage rattache l'île à la terre ferme."
    ]
   ],
-  "evenements": [],
-  "sources": [
-   "https://stlucia.org/en/places-to-visit/pigeon-island/",
-   "https://stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/",
-   "https://en.wikipedia.org/wiki/Pigeon_Island_(Saint_Lucia)"
+  "evenements": [
+   {
+    "mois": [
+     5
+    ],
+    "nom": "Saint Lucia Jazz & Arts Festival",
+    "texte": "Le festival de jazz de l'île accueille traditionnellement des concerts sur le site de Pigeon Island."
+   }
   ],
-  "remarque": "Sources divergentes non tranchées : date de classement du parc (1973 ou 1979), date de la chaussée (1971 ou 1972), état des canons du fort. Ordre santé portuaire / douane / immigration et horaires de douane non repris faute de consensus ; les tarifs et profondeurs ne sont pas repris non plus. Le Jazz Festival, qui se tient sur l'île, n'a pas de mois sûr dans les sources lues : aucun événement retenu.",
-  "_tours": 11,
-  "_cout_usd": 0.06564020000000001
- }
+  "sources": [
+   "https://stlucia.org/en_uk/places-to-visit/pigeon-island/",
+   "https://en.wikipedia.org/wiki/Pigeon_Island_(Saint_Lucia)",
+   "https://www.ancient-origins.net/ancient-places/fort-rodney-0012391",
+   "https://www.noonsite.com/place/st-lucia/rodney-bay/view/docking",
+   "https://www.CruisersWiki.org/wiki/Rodney_Bay"
+  ],
+  "_tours": 5,
+  "_cout_usd": 0.0671973,
+  "_faux": []
+ },
+ "verifie": true
 }

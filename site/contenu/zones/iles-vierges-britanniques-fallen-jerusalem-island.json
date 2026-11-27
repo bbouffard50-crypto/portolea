@@ -1,28 +1,29 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Fallen_Jerusalem_Island. Publié sans relecture (D057).",
- "nom_article": "Fallen Jerusalem",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Fallen_Jerusalem_Island, http://www.bvinationalparkstrust.org/. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "Fallen Jerusalem Island",
  "description": [
-  "Fallen Jerusalem est une petite île inhabitée des Îles Vierges britanniques, au sud de Virgin Gorda, en mer des Caraïbes. Elle doit son nom à ses nombreux gros blocs de granite, qui lui donnent l’allure d’une ville détruite. Depuis 1959, l’île est un sanctuaire faunique : on y protège sa faune et les oiseaux de mer qui y nichent. On vient surtout pour une visite de jour, sans aucun service à terre.",
-  "Pour un voilier, Fallen Jerusalem ne se prête qu’à une halte de jour, sur les bouées du parc là où l’usage est permis. Portolea n’y publie pas d’escale de nuit, et il n’y a pas de bouée pour y dormir. Pour le ravitaillement, un repas ou un petit achat, il faut rejoindre Spanish Town, sur Virgin Gorda, à environ 2 milles au nord."
+  "Fallen Jerusalem est un îlot inhabité des Îles Vierges britanniques, juste au sud de Virgin Gorda. Il couvre une vingtaine d’hectares et doit son nom aux énormes blocs de roche volcanique qui s’y amoncellent, comme les ruines d’une ville écroulée. Les oiseaux de mer y nichent, et les eaux voisines, riches en rochers, en passages et en petites grottes, attirent les adeptes de la plongée avec tuba.",
+  "Pour un voilier, c’est une halte de jour, pas un mouillage de nuit. Quelques bouées gérées par le parc permettent de s’arrêter le temps d’une baignade ou d’une plongée avec tuba ; elles ne se prennent pas pour dormir. Mieux vaut y venir par temps calme, car la houle se fait sentir autour des rochers et l’abri est mince.",
+  "L’îlot n’offre aucun service : ni avitaillement, ni plein, ni chantier. Pour dîner ou compléter les vivres, il faut gagner une île voisine, comme Cooper Island ou Scrub Island. Pour la nuit, rejoignez un mouillage de la région."
  ],
  "arriver": [
   [
    "Entrée dans le pays",
-   "Pas de port d’entrée sur l’île. Le port d’entrée le plus proche est Spanish Town (St Thomas Bay), sur Virgin Gorda ; Road Town, West End et Jost Van Dyke en sont d’autres."
+   "Pas de port d’entrée sur l’îlot. Les formalités se font dans un port d’entrée des Îles Vierges britanniques, comme Road Town ou West End à Tortola, ou Spanish Town à Virgin Gorda."
   ],
   [
-   "Bouées du parc",
-   "Quelques bouées du parc national, pour une halte de jour uniquement. Le parc demande, selon les informations disponibles, un permis de mouillage : à confirmer auprès du parc avant l’arrivée."
-  ],
-  [
-   "Terre et approche",
-   "Les îlots de plongée voisins n’offrent ni carburant ni atelier de réparation, et Fallen Jerusalem n’a aucune installation à terre. Marina, carburant et épicerie à Spanish Town, sur Virgin Gorda. Location de voiture et liaison aérienne depuis Beef."
+   "Bouées et mouillage",
+   "Quelques bouées du parc servent aux arrêts de jour ; on n’y passe pas la nuit. Fonds rocheux et houle : ne mouillez pas sur le corail et surveillez la météo."
   ]
  ],
  "histoire": [
   [
    "1959",
-   "L’île est déclarée sanctuaire faunique, pour protéger sa faune et ses oiseaux de mer."
+   "L’île est déclarée sanctuaire de la faune sauvage."
+  ],
+  [
+   "1974",
+   "Elle est classée parc national, sur environ 48 acres, sous la gestion du National Parks Trust des Îles Vierges britanniques."
   ]
  ]
 }

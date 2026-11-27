@@ -1,7 +1,7 @@
 {
- "empreinte": "172d2b23de1ec76659b6654b9ea30da2f69deadc",
+ "empreinte": "392046fc8264328af9d5e991d3dffc6ee4f47b20",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Grande Cayemite",
   "niveau": "île",
@@ -17,39 +17,30 @@
  "reponse": {
   "nom_article": "Grande Cayemite",
   "description": [
-   "Grande Cayemite est la plus grande des deux îles des Cayemites, un petit archipel du golfe de la Gonâve, au large de la côte sud-ouest d'Haïti. Elle se trouve à une trentaine de kilomètres à l'est de Jérémie, dans le département de la Grand'Anse, et Petite Cayemite la jouxte juste à l'ouest. La population de l'archipel est estimée à environ 5 000 habitants. L'île intéresse surtout les navigateurs qui longent la côte sud d'Haïti hors des grands axes.",
-   "Pour un voilier, l'île n'est pas une escale de loisir : le guide la déconseille pour une halte, et les récits anciens de mouillage ou de débarquement ne donnent pas de feu vert actuel. Les sources consultées ne décrivent aucun mouillage précis sur Grande Cayemite, ni ses abris, ni la tenue du fond, ni les profondeurs. Rien ici ne permet donc de prévoir une escale ; tout projet doit s'appuyer sur des informations récentes."
+   "Grande Cayemite est la plus grande des deux îles des Cayemites, dans le golfe de la Gonâve, au large de la côte sud-ouest d'Haïti. Elle se trouve dans le département de la Grand'Anse et relève de la commune des Cayemites, dans l'arrondissement de Corail. L'île est peu peuplée, avec de petits villages de pêcheurs sur son littoral.",
+   "Pour un voilier, l'île n'est pas une escale de loisir. Aucun port ni mouillage aménagé n'y est connu, seulement un point d'intérêt côtier. Le pays fait l'objet d'avis de déconseil général de la part des gouvernements américain et canadien, en raison des enlèvements et de l'insécurité, qui touchent aussi le littoral et pas seulement la capitale. Un mouillage ou un débarquement qui a pu se faire autrefois n'est pas une autorisation aujourd'hui.",
+   "Si l'on passe au large, mieux vaut se tenir à distance de la côte, sans projet de mouillage ni de débarquement. La Petite Cayemite, toute proche, est dans la même situation."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Grande Cayemite n'a pas de port d'entrée. Haïti n'a pas de ports d'entrée officiels réservés aux voiliers : l'entrée peut se faire dans un port de commerce, comme Cap-Haïtien ou Port-au-Prince. L'immigration est l'étape essentielle, les droits annoncés sont à confirmer."
+    "Il n'y a pas de port d'entrée sur l'île. Les formalités d'entrée en Haïti se font dans un port officiel du continent, et la situation sécuritaire du pays déconseille toute escale de plaisance."
    ],
    [
-    "Mouillage et ports",
-    "Aucun mouillage n'est recommandé à Grande Cayemite pour une escale de loisir. Les profondeurs et les abris ne sont pas décrits dans les sources consultées : interrogez un agent local ou les autorités portuaires avant toute décision."
-   ],
-   [
-    "Services à terre",
-    "Les sources consultées ne décrivent ni services ni ravitaillement sur l'île. Le recours à un agent pour les formalités est présenté comme courant dans les récits de plaisanciers à Cap-Haïtien, à confirmer."
+    "Mouillage et débarquement",
+    "Aucun mouillage ni port n'est reconnu à Grande Cayemite. Ne comptez pas y mouiller ni y débarquer ; les villages côtiers n'offrent pas de services connus aux équipages."
    ]
   ],
-  "histoire": [
-   [
-    "Autrefois",
-    "Les îles étaient réputées pour leurs forêts de bois de gaïac, un bois dense et précieux."
-   ],
-   [
-    "2009",
-    "Une estimation de population donne environ 5 000 habitants pour les deux îles."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Les_Cayemites"
+   "https://en.wikipedia.org/wiki/Les_Cayemites",
+   "https://travel.state.gov/en/international-travel/travel-advisories/haiti.html",
+   "https://travel.gc.ca/destinations/haiti"
   ],
-  "remarque": "Le dossier ne donne pas de position précise ; la distance à Jérémie vient de Wikipédia. La page Noonsite sur les formalités n'a pas pu être lue (accès refusé) : les informations d'entrée viennent d'extraits de recherche, non vérifiés, et peuvent être anciennes. Un récit de 2015 signale des attaques contre des bateaux de plaisance en Haïti ; il n'a pas été vérifié. Aucun événement annuel sûr n'a été trouvé.",
-  "_tours": 8,
-  "_cout_usd": 0.052802140000000004
- }
+  "_tours": 2,
+  "_cout_usd": 0.0151632,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "b34864265ffd296bdcf8ca10cbba84148d300927",
+ "empreinte": "d3ff343428eb663206ad1648e25d4fc8caef23ea",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Gibbs Cay",
   "niveau": "île",
@@ -18,52 +18,36 @@
  "reponse": {
   "nom_article": "Gibbs Cay",
   "description": [
-   "Gibbs Cay est un petit cay inhabité d'environ trois hectares, à environ 1,6 km de la côte est de Grand Turk, dans le groupe des Turks. La plage de sable blanc borde la côte ouest, tandis que la côte est présente une bordure de roche calcaire usée par la mer et qu'une petite colline couverte de végétation dunaire occupe le centre. L'île attire surtout pour ses raies pastenagues américaines, qui fréquentent les eaux peu profondes autour de l'île et viennent au contact des visiteurs. Le site fait partie d'un parc national terrestre et marin : il est interdit de toucher les animaux, de pêcher ou de les nourrir.",
-   "Pour un voilier, Gibbs Cay n'est pas une escale équipée : aucun mouillage, ponton ni coffre n'y est confirmé. Les visiteurs arrivent en excursion depuis Grand Turk, depuis le quai des bateaux de croisière ou depuis Cockburn Town, et l'arrêt se fait souvent pour nager avec les raies, au sud de l'île. Les abords sont bordés de récifs et de zones de baignade ; aucun abri n'est documenté ici. Les commerces, l'eau et les services se trouvent à Grand Turk, non sur le cay lui-même."
+   "Gibbs Cay est un petit cay de sable blanc, inhabité, au large de la côte est de Grand Turk, dans les Turks. Bordé de récifs peu profonds et d'eau claire, il se visite pour la baignade, le snorkeling et la rencontre avec les raies pastenagues qui fréquentent ses abords.",
+   "Pour un voilier, c'est une halte, pas un port. Le cay appartient au parc national Grand Turk Cays Land and Sea, régi par l'ordonnance de 2014 et surveillé par le service de l'environnement et des côtes (DECR). Un navire sans licence du parc, ou de plus de 60 pieds, doit mouiller dans une zone désignée. Il est interdit d'ancrer à moins de 300 pieds d'une bouée. On n'y trouve aucun service : pas de ravitaillement, pas de quai pour les yachts.",
+   "À terre, il n'y a rien à acheter. Les raies se visitent en excursion depuis Grand Turk. Il est interdit de les nourrir et de les sortir de l'eau. Dans tout le parc, la pêche et la récolte de toute faune ou flore, conque et langouste comprises, sont interdites : l'amende peut atteindre 50 000 $, avec jusqu'à 12 mois de prison. Pour le carburant et les vivres, il faut gagner Grand Turk ou Salt Cay."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Le point d'entrée n'est pas précisé pour Gibbs Cay. Les formalités se font dans un port d'entrée des Turks-et-Caïcos ; Grand Turk, l'île la plus proche, en est le point de repère. À confirmer auprès des autorités avant l'arrivée."
+    "Formalités",
+    "Le cay n'est pas un port d'entrée. L'entrée dans le pays se fait à Grand Turk, la plus proche, ou dans un autre port d'entrée des Turks-et-Caïcos."
    ],
    [
-    "Mouillage et ponton",
-    "Aucun mouillage ni ponton n'est confirmé à Gibbs Cay. Les excursions partent de Grand Turk, du quai des bateaux de croisière ou de Cockburn Town. Pour un voilier, l'arrêt reste donc une visite à la journée, à organiser depuis Grand Turk."
+    "Mouillage",
+    "Mouillage dans le parc : utiliser une bouée adaptée à la taille du bateau, ou la zone d'ancrage désignée. Pas d'ancre à moins de 300 pieds d'une bouée. Pêche et récolte interdites (amende jusqu'à 50 000 $, 12 mois). Éviter coraux et zones de baignade."
    ],
    [
-    "Approche",
-    "Les eaux autour de l'île sont peu profondes et bordées de récifs. Aucun abri n'est documenté : vérifier la carte, la houle et le vent du jour avant d'approcher, et rester à l'écart des zones de baignade."
+    "Services",
+    "Aucun service sur le cay. Carburant et achats élémentaires à Grand Turk ou à Balfour Town, sur Salt Cay. Pas de plein direct ni de levage vérifiés."
    ]
   ],
-  "histoire": [
-   [
-    "Vers les années 500 à 800",
-    "Des peuples arawak s'installent sur les îles, puis forment la culture lucayenne."
-   ],
-   [
-    "1513",
-    "Des raids espagnols pour la main-d'œuvre et les maladies dépeuplent les îles."
-   ],
-   [
-    "Milieu du XVIIe siècle",
-    "Des sauniers bermudiens viennent récolter le sel, d'abord de façon saisonnière."
-   ],
-   [
-    "1783",
-    "Le traité de Paris confirme le contrôle britannique après une prise française."
-   ],
-   [
-    "1959",
-    "Les îles redeviennent une colonie séparée de la Jamaïque."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://visittci.com/other-islands/gibbs-cay",
-   "https://en.wikipedia.org/wiki/Turks_and_Caicos_Islands"
+   "https://gov.tc/decr/images/docs/Essential%20Info%20for%20Visitors%20and%20Residents%20-%20GDT.pdf",
+   "https://www.visittci.com/grand-turk/attractions/gibbs-cay",
+   "https://magneticmediatv.com/2019/07/decr-reminds-visitors-of-the-rules-that-must-be-followed-and-their-interaction-with-marine-life/?amp=1"
   ],
-  "remarque": "Position exacte et origine du nom peu documentées (le nom est attribué de façon incertaine à George Judson Gibbs) ; aucune escale de mouillage confirmée à Gibbs Cay. Les données de l'histoire sont tirées de la page Wikipédia consultée ; la date de 1962 a été écartée faute de confirmation claire.",
-  "_tours": 7,
-  "_cout_usd": 0.04856956
- }
+  "_tours": 2,
+  "_cout_usd": 0.0343492,
+  "_faux": [
+   "omis : Ajouter : « Préavis obligatoire via SailClear (sailclear.com) au moins 24 h avant l'arrivée ; pavillon Q, route directe vers le port d'entrée (Grand Turk, South Dock) ; personne ne descend à terre ava"
+  ]
+ },
+ "verifie": false
 }

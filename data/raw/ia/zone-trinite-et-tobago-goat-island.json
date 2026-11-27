@@ -1,7 +1,7 @@
 {
- "empreinte": "7c30d50654f0418d5a507e7238a24beacb462455",
+ "empreinte": "4617c678db517fed112a8d02a6be6c872543ddd4",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Goat Island",
   "niveau": "île",
@@ -18,49 +18,35 @@
  "reponse": {
   "nom_article": "Goat Island",
   "description": [
-   "Goat Island est un petit îlot inhabité, au large de la côte nord-est de Tobago, entre Speyside et Little Tobago, la réserve d'oiseaux voisine. Il mesure environ 650 m sur 350 et abrite quelques espèces de lézards. Il fait partie de Trinité-et-Tobago. On y vient surtout pour la plongée sur les récifs qui l'entourent et pour la vue sur la côte.",
-   "Pour un voilier, l'îlot demande de la prudence : aucune bouée de nuit n'est vérifiée et aucun mouillage pour la nuit n'est confirmé. Le courant et les récifs réclament de la vigilance à l'approche. Il faut l'accord des douanes avant de quitter la zone de formalités d'entrée, et il ne faut pas couper entre les récifs en mer ouverte. Les îlots n'offrent aucun service yacht ; la visite passe par un opérateur local."
+   "Goat Island est un îlot d'une dizaine d'acres, au large de Speyside, sur la côte nord-est de Tobago. Il s'étend entre le village et Little Tobago, à l'ouest d'Angel Reef, un site de plongée réputé pour ses grands massifs de corail cerveau. Une maison s'y dresse, et son histoire donne lieu à des légendes locales.",
+   "Pour un voilier, ce n'est pas une escale : l'îlot est un point d'intérêt que l'on contourne ou que l'on visite lors d'une sortie avec un opérateur de Speyside. La zone est exposée au courant et parsemée de récifs. Aucune bouée de nuit n'est vérifiée, et aucun service pour les yachts n'existe sur place.",
+   "Les voiliers qui explorent la côte au vent s'appuient sur Speyside, mouillage où la place manque (trois ou quatre bateaux), ou sur Charlotteville, port d'entrée du nord de l'île. Pour la plongée, les oiseaux de Little Tobago et le snorkeling, les bateaux locaux font la navette depuis la plage."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Depuis octobre 2022, un voilier peut entrer directement à Tobago, à Scarborough ou à Charlotteville, sans passer par Trinité. Il faut voir le port de santé, puis l'immigration et les douanes, dans cet ordre. Toute sortie de la zone demande l'accord des douanes."
+    "Entrée et formalités",
+    "Speyside n'est pas un port d'entrée. En arrivant directement à Tobago, il faut faire les formalités à Charlotteville ou à Scarborough : santé portuaire, immigration, puis douane."
    ],
    [
     "Mouillage et approche",
-    "Aucune bouée de nuit n'est vérifiée autour de Goat Island. Le courant et les récifs demandent de la prudence. Ne coupez pas entre les récifs en mer ouverte et restez attentif aux accès d'excursion, qui peuvent être chargés."
+    "Courant et récifs dans le chenal entre Speyside, Goat Island et Little Tobago. Pas de bouée de nuit vérifiée. Ne coupez pas entre les récifs par mer ouverte ; demandez l'autorisation avant de quitter le secteur de clearance."
    ],
    [
     "Services et visite",
-    "Les îlots n'ont pas de service yacht, ni chantier. Une excursion ornithologique ou une plongée se fait avec un opérateur local, depuis la côte de Speyside."
+    "Aucun service pour yachts sur les îlots. Sorties ornithologiques ou plongée avec un opérateur local de Speyside, à bord de bateaux à fond de verre."
    ]
   ],
-  "histoire": [
-   [
-    "2011",
-    "La Tobago House of Assembly annonce un parc marin à Speyside, qui couvrirait le récif et les îles Little Tobago et Goat Island."
-   ],
-   [
-    "2011",
-    "L'administration annonce l'achat des deux îles, pour un montant de 19 millions de dollars ; les textes restent alors au Parlement."
-   ],
-   [
-    "Aujourd'hui",
-    "Goat Island est inhabitée et compte au moins quatre espèces de lézards, dont l'iguane vert."
-   ],
-   [
-    "27 octobre 2022",
-    "Les yachts peuvent à nouveau accoster directement à Tobago, sans passer d'abord par Trinité."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Goat_Island_(Trinidad_and_Tobago)",
-   "https://www.tha.gov.tt/?p=371",
-   "https://www.tha.gov.tt/office-of-the-chief-secretary/tobago-welcomes-back-direct-berthing-of-yachts-after-pandemic-pause/"
+   "https://www.discoverwildlife.com/animal-facts/guide-to-little-tobago-island-when-to-visit-and-what-to-see",
+   "https://www.noonsite.com/place/trinidad-tobago/tobago/charlotteville/",
+   "https://www.tha.gov.tt/?p=19763",
+   "https://www.lonelyplanet.com/trinidad-tobago/speyside/attractions/little-tobago/a/poi-sig/1564494/358182"
   ],
-  "remarque": "Le statut du parc marin annoncé en 2011 n'a pas été confirmé ; la source date de 2011. La page sur les formalités date de 2022 et n'a pas été vérifiée auprès des services de Scarborough ou de Charlotteville. La page Noonsite sur la clearance n'a pas pu être lue (accès refusé). La légende Ian Fleming a été retirée : elle est contestée et n'a pas de place dans les faits établis. Le champ histoire est donc limité à trois ou quatre faits sûrs.",
-  "_tours": 9,
-  "_cout_usd": 0.04396166
- }
+  "_tours": 4,
+  "_cout_usd": 0.0538438,
+  "_faux": []
+ },
+ "verifie": true
 }

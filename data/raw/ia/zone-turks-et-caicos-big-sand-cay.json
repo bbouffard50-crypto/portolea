@@ -1,7 +1,7 @@
 {
- "empreinte": "6af65b0273fa7ee211626f06afbc151e3bd6f524",
+ "empreinte": "e9f6dc546d14e8055e3c73ebbb4cc02624698204",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Big Sand Cay",
   "niveau": "île",
@@ -18,30 +18,46 @@
  "reponse": {
   "nom_article": "Big Sand Cay",
   "description": [
-   "Big Sand Cay est une petite île inhabitée de l'archipel des Turks, à une dizaine de kilomètres au sud de Salt Cay. Elle attire surtout pour ses longues plages de sable blanc, ses dunes couvertes de végétation côtière et ses colonies d'oiseaux de mer, en particulier les sternes et les noddis. Le site est protégé comme sanctuaire. On y vient pour un cadre sauvage, loin de toute infrastructure, et pour observer les oiseaux dans une eau claire.",
-   "Pour un voilier, l'île ne se prête qu'à une halte de jour, par beau temps. Le côté ouest, sous le vent, est le plus fréquenté ; son fond et ses profondeurs ne sont pas documentés, et aucun mouillage de nuit n'est fiable. Le côté est est irrégulier, avec des rochers au large. Il n'existe ni quai public vérifié ni installation à terre, et les bouées de plongée ne doivent pas servir de bouées pour yachts."
+   "Big Sand Cay est un îlot plat et inhabité, aussi appelé Great Sand Cay, à la pointe sud de l'archipel des Turks. Il se trouve à environ sept milles au sud de Salt Cay. Dunes de calcaire tendre, sea oats, cactus-raquettes : le paysage est nu et sauvage. Des colonies d'oiseaux marins, sternes et noddis surtout, y nichent, et des tortues y pondent.",
+   "L'île est un sanctuaire protégé, le Big Sand Cay Sanctuary (S23), géré par le DECR, le département de l'Environnement et des Ressources côtières des Turks-et-Caïcos. La pêche, le camping et les feux y sont interdits, de même que tout prélèvement : plantes, animaux, œufs.",
+   "Pour un voilier, c'est une halte de beau temps sur fond de sable, à l'abri de l'île quand le vent est à l'est. Le mouillage est exposé dès que la houle ou le vent tournent : on n'y compte pas pour une nuit sûre. Il n'y a ni quai public, ni eau, ni carburant, ni commerce. Les bouées de plongée ne sont pas des bouées d'amarrage pour yachts."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Aucun port d'entrée sur l'île. Il faut passer par Providenciales ou Grand Turk ; les sources ne donnent pas la même liste, à confirmer avant de partir. Déclaration en ligne SailClear au moins 24 h avant l'arrivée. Les passagers restent à bord jusqu'à la visite des douanes."
+    "Entrée dans le pays",
+    "L'île n'a pas de port d'entrée. Les formalités se font avant, dans un port d'entrée des Turks-et-Caïcos comme Cockburn Town à Grand Turk ou Providenciales."
    ],
    [
-    "Mouillage sous le vent",
-    "Côté ouest, à l'abri du vent dominant, halte de jour par beau temps seulement. Profondeurs et nature du fond non précisées. Pas de nuit fiable ici. Ne pas utiliser les bouées de plongée."
+    "Mouillage",
+    "Mouiller sur le sable côté sous le vent, de préférence à l'ouest par vent d'est. Ne pas utiliser les bouées de plongée. Prévoir de quitter les lieux si le vent ou la houle changent."
    ],
    [
-    "Services à terre",
-    "Île inhabitée : aucune eau, aucun carburant, aucun chantier ni commerce. Pour s'y rendre, il faut affréter un bateau sur mesure depuis Salt Cay ou Grand Turk, ou faire une sortie avec un opérateur de plongée."
+    "Services et visite",
+    "Aucun service sur l'île. Les plongées se font avec un opérateur. Avitailler avant le départ."
    ]
   ],
-  "histoire": [],
+  "histoire": [
+   [
+    "1790",
+    "La frégate britannique HMS Endymion se perd sur un récif à environ cinq milles au sud-ouest de l'île."
+   ],
+   [
+    "Guerre froide",
+    "La marine américaine installe sur l'île un site d'hydrophones relié à la base de Grand Turk ; un bunker en béton en subsiste."
+   ]
+  ],
   "evenements": [],
   "sources": [
-   "https://www.visittci.com/other-islands/big-sand-cay"
+   "https://www.visittci.com/other-islands/big-sand-cay",
+   "https://rccpf.org.uk/notice-item/5397",
+   "https://www.theshipwrecksurvey.com/?p=234",
+   "https://yachtway.com/places-to-go/big-sand-cay/"
   ],
-  "remarque": "Les sources consultées divergent sur la superficie, sur la présence de tortues en nidification (une source la mentionne, une autre non), et sur la liste des ports d'entrée. Aucun fait historique daté et sûr n'a été trouvé, donc la rubrique histoire reste vide. Aucun événement annuel n'a été vérifié. Les profondeurs et tarifs ne sont pas renseignés ici ; toute information de mouillage reste à vérifier sur place.",
-  "_tours": 6,
-  "_cout_usd": 0.0410834
- }
+  "_tours": 2,
+  "_cout_usd": 0.0339192,
+  "_faux": [
+   "omis : Ajouter que le débarquement sur l'îlot exige l'autorisation du DECR (sanctuaire S23). Il faut la demander avant de mettre l'annexe à terre, et le mouillage sans débarquer reste la règle par défaut."
+  ]
+ },
+ "verifie": false
 }

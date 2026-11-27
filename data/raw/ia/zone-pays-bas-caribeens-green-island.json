@@ -1,7 +1,7 @@
 {
- "empreinte": "3b2df6e4b52587bedf0c942d604c6ed9a54ff4d3",
+ "empreinte": "58119bd92642108444dfd0349307a353fce491fd",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Green Island",
   "niveau": "île",
@@ -16,33 +16,39 @@
   ]
  },
  "reponse": {
-  "nom_article": "Green Island",
+  "nom_article": "Green Island (Saba)",
   "description": [
-   "Green Island est un îlot inhabité situé au nord de Saba, dans les Pays-Bas caribéens. Petit et sans village, il se voit depuis l'île voisine. Pour un voilier, c'est surtout un repère tout proche de Saba, sans service à terre.",
-   "Green Island n'est pas une escale publiée : on n'y mouille pas et il n'y a ni poste ni abri propre. Les voiliers qui rejoignent Saba trouvent des bouées jaunes à Ladder Bay et à Wells Bay, réservées aux yachts de passage. Il n'y a pas de ravitaillement à prévoir sur place."
+   "Green Island est un petit îlot inhabité, à environ 250 m au nord de Saba, au large de la côte nord de l'île, dans les Pays-Bas caribéens. Il n'a rien d'une escale : on le regarde et on le contourne depuis l'eau, avec le relief abrupt de Saba qui domine l'horizon. C'est surtout un repère pour qui longe la côte.",
+   "Pour un voilier, l'îlot n'est pas un poste autonome : on n'y mouille pas et on n'y débarque pas par défaut. Les abris utilisables se trouvent sur la côte ouest de Saba, entre Ladder Bay et Wells Bay, où le parc marin gère des bouées jaunes pour les visiteurs, attribuées au premier arrivé. Les bouées rouges et blanches sont réservées à la plongée. Aucun avitaillement n'existe sur place."
   ],
   "arriver": [
    [
-    "Entrée à Saba",
-    "Fort Bay est le seul port d'entrée de l'île. Faites d'abord la douane et l'immigration, puis passez à la capitainerie, sur le canal VHF 16. Le parc marin a aussi son bureau à Fort Bay, où les yachts doivent s'enregistrer."
+    "Entrée et formalités",
+    "Fort Bay est le port d'entrée de Saba. Prendre une bouée, gagner le port en annexe, passer à la douane et à l'immigration, puis au bureau du capitaine de port (6 h à 18 h), puis enregistrer le yacht au bureau du parc marin."
    ],
    [
-    "Bouées jaunes",
-    "Les bouées jaunes sont réservées aux yachts de passage jusqu'à 20 m ou 50 t. Elles ne se réservent pas : la première arrivée est la première servie, pour sept jours au plus. Les bouées rouges et blanches sont pour les bateaux de plongée autorisés."
+    "Bouées et mouillage",
+    "Bouées jaunes pour yachts jusqu'à 20 m ou 50 t, non réservables, 7 jours maximum. Ne pas tirer à la verticale sur les bouées. Les bouées rouges et blanches servent à la plongée. L'ancre ne se jette que sur le sable, hors des zones fermées."
    ],
    [
-    "Mouillage hors du port",
-    "Fort Bay a peu de place à quai : beaucoup de bateaux mouillent au large et rejoignent la terre en annexe. Hors bouée, demandez au bureau du parc quelles zones sont ouvertes avant de jeter l'ancre."
+    "Services",
+    "Aucun avitaillement à Green Island : eau, carburant et commerces sont à terre sur Saba. Le Mount Scenery se gagne à pied depuis l'île principale."
    ]
   ],
   "histoire": [],
   "evenements": [],
   "sources": [
+   "https://sabapark.org/yachting-mooring/",
    "https://www.sabapark.org/marine_park/yachting/",
+   "https://sabagov.nl/units-directorates/fort-bay-harbor/moorings",
+   "https://sabapark.org/yachting-mooring/check-in-procedure-coming-ashore/",
    "https://www.sabagov.nl/units-directorates/fort-bay-harbor/entry-requirements"
   ],
-  "remarque": "Refus corrigé : la rubrique arriver est réécrite sans reprendre les formules du guide (plus de « secteur officiellement ouvert », « sur sable » ni « postes autonomes »). Fort Bay, la VHF 16, les bouées jaunes et le bureau du parc sont vérifiés sur les pages lues. Histoire vidée : les faits de la version précédente n'ont pas été revérifiés. Profondeurs de la description retirées (non confirmées). Aucun tarif ni aucune évenement sûr trouvé. Green Island n'ayant pas de mouillage publié, rien n'est dit de son approche.",
-  "_tours": 4,
-  "_cout_usd": 0.0170146
- }
+  "_tours": 2,
+  "_cout_usd": 0.0181312,
+  "_faux": [
+   "omis : Ajouter que ces baies peuvent être dangereuses (houle) selon la mer, et que les autorités conseillent fortement de n'entrer à Saba que par Fort Bay Harbor."
+  ]
+ },
+ "verifie": false
 }

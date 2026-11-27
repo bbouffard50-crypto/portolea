@@ -1,44 +1,41 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Navassa_Island. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.fws.gov/refuge/navassa-island, https://www.fws.gov/refuge/navassa-island/visit-us, https://en.wikipedia.org/wiki/Navassa_Island, https://time.com/5597012/navassa-history/, https://www.doi.gov/oia/islands/navassa. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "La Navasse",
  "description": [
-  "La Navasse est un îlot inhabité de la mer des Caraïbes, situé entre Haïti et la Jamaïque, à environ 56 km de la péninsule sud-ouest haïtienne. Ses falaises blanches, hautes de 9 à 15 mètres, ceignent tout le pourtour d’une île qui culmine à près de 80 mètres sur environ 5,4 km². Son intérêt tient surtout à son statut : les États-Unis l’administrent comme refuge faunique, tandis qu’Haïti revendique sa souveraineté. Elle intéresse surtout les naturalistes et les historiens, pas les plaisanciers.",
-  "Pour un voilier, La Navasse n’est pas une escale publiée par Portolea. Les sources lues ne décrivent ni port ni havre, seulement des mouillages au large, sans précision. Entrer dans la zone marine du refuge, large de 12 milles autour de l’île, exige l’autorisation de l’agence fédérale. Mieux vaut donc passer au large et choisir une autre escale."
+  "La Navasse est un îlot calcaire isolé, à l’ouest d’Haïti, dans le canal du Vent, entre Haïti et la Jamaïque. C’est un plateau ceint de falaises abruptes de plusieurs dizaines de mètres, couvert de végétation sèche. Inhabité, il est revendiqué à la fois par les États-Unis, qui l’administrent, et par Haïti.",
+  "Pour un voilier, l’île ne propose ni plage, ni mouillage aménagé, ni port, ni service à terre. Le refuge de faune administré par l’US Fish & Wildlife Service est fermé au public. Les visites de l’île et de ses eaux, sur 12 milles nautiques, sont interdites sans autorisation des autorités américaines. Le simple passage inoffensif reste permis, mais il ne faut ni mouiller ni s’arrêter, ni débarquer.",
+  "L’île sert de repère de navigation plus que d’escale. Les côtes à falaises, exposées à la houle, rendent toute approche délicate. Les formalités d’entrée se font ailleurs, dans un port d’entrée haïtien, jamaïcain ou d’un autre pays voisin, selon l’itinéraire."
  ],
  "arriver": [
   [
-   "Entrée et autorisation",
-   "Aucun port d’entrée sur l’île. Entrer dans les eaux du refuge ou y débarquer exige une autorisation de l’agence fédérale qui le gère ; les formalités relèvent des États-Unis."
+   "Entrée et formalités",
+   "Aucun port d’entrée sur l’île. Les formalités se font dans un port d’entrée du pays de destination (Haïti, Jamaïque ou autre), jamais à la Navasse."
   ],
   [
-   "Mouillages et abris",
-   "Les sources lues ne décrivent ni port ni havre. Elles évoquent seulement des mouillages au large, sans précision, et aucun abri à terre. Ces points restent à vérifier avant toute décision."
+   "Interdictions",
+   "Visites interdites dans l’île et ses eaux (12 milles) sans autorisation des autorités américaines. Seul le passage inoffensif est permis : ni mouillage, ni arrêt, ni débarquement. Le refuge est fermé au public."
   ],
   [
    "Approche",
-   "Les falaises blanches, hautes de 9 à 15 mètres, ceignent l’île et montent d’un bloc depuis la mer. Mieux vaut passer au large : la zone marine du refuge s’étend sur 12 milles autour de l’île."
+   "Côtes à falaises, pas de plage d’accès, houle fréquente. Aucun service visiteurs. Le phare est désactivé depuis 1996 : ne comptez pas sur lui pour la navigation de nuit."
   ]
  ],
  "histoire": [
   [
-   "1801",
-   "Haïti fonde sa revendication sur des textes anciens, dont la constitution de 1801."
-  ],
-  [
    "1857",
-   "Un capitaine américain prend possession de l’île au nom des États-Unis, au titre de la loi sur les îles à guano de 1856."
+   "Un capitaine américain revendique l’île au titre de la loi de 1856 sur les îles à guano, ce que Haïti conteste."
   ],
   [
-   "1890",
-   "La Cour suprême des États-Unis valide cette appropriation dans l’affaire Jones contre États-Unis."
+   "Fin du XIXe siècle",
+   "Des compagnies américaines exploitent le guano et le phosphate de l’île."
   ],
   [
    "1917",
-   "Un phare d’environ 49 mètres de haut est construit sur l’île."
+   "Un phare de 49 mètres est mis en service."
   ],
   [
-   "1999",
-   "L’île devient un refuge faunique administré par le Fish and Wildlife Service, qui en contrôle l’accès."
+   "1996-1997",
+   "Le phare est désactivé en 1996 et l’île passe en janvier 1997 au département de l’Intérieur américain."
   ]
  ]
 }

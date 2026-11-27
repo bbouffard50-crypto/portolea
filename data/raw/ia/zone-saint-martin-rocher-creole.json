@@ -1,7 +1,7 @@
 {
- "empreinte": "c58ba1072d8d250c5233559da8b41723037f19a6",
+ "empreinte": "bb8672e74993c5f6dfb4dcae772fb61321351b88",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Rocher Créole",
   "niveau": "île",
@@ -18,40 +18,45 @@
  "reponse": {
   "nom_article": "le Rocher Créole",
   "description": [
-   "Le Rocher Créole est un îlot inhabité d'environ 0,2 km², posé en mer des Caraïbes au large de la côte française de Saint-Martin, dans la partie nord-est de l'île. Il fait partie de la réserve naturelle nationale, créée en 1998, dont la zone marine couvre environ 30 km². Des oiseaux marins y nichent, si bien que l'escalade et le débarquement sont interdits. C'est surtout un lieu de plongée et de snorkeling réputé, apprécié des débutants grâce à une eau peu profonde et à un fond sableux. Un récif riche en poissons s'étend au large.",
-   "Pour un voilier, le Rocher Créole se visite sur coffre : il faut prendre la bouée qui correspond à son bateau pour ne pas abîmer les fixations. Les bouées jaunes sont réservées aux bateaux de plaisance de 15 mètres ou 15 tonnes au plus, les blanches aux clubs de plongée et aux annexes. Une grande bouée jaune, à environ 250 m, marque la limite de la zone. Pas de moteur à moins de 30 m de la plage. Le mouillage de nuit demande une autorisation préalable, à vérifier. Sur place, rien à terre : ni eau ni carburant sur les coffres, et des restaurants de plage à Pinel seulement en saison."
+   "Le Rocher Créole est un petit îlot rocheux au large de la côte nord-ouest de Saint-Martin, sur le côté nord de la baie de Grand-Case. Il n'a ni plage ni végétation à visiter. On y vient pour l'eau autour : fonds peu profonds, bien protégés, poissons nombreux, l'un des sites de plongée et de snorkeling les plus fréquentés de l'île, y compris pour les débutants.",
+   "Le rocher fait partie de la Réserve naturelle nationale de Saint-Martin et il est entièrement protégé. Fous bruns et phaétons y nichent, et les pélicans s'y reposent. Il est interdit de débarquer et de grimper sur le rocher. Les bateaux peuvent s'approcher à condition d'utiliser les bouées prévues, et le mouillage sur ancre est exclu.",
+   "Pour un voilier, l'escale se fait donc sur bouée, de jour, pour la baignade et le tuba. Quelques bouées jaunes sont réservées aux plaisanciers de 15 m au plus. Rien à terre, ni eau, ni carburant, ni restaurant : le ravitaillement se fait à Grand-Case ou à Marigot. Le mouillage après 21 h est interdit, sauf autorisation de nuit de la Réserve."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Le Rocher Créole n'est pas un port d'entrée. Les formalités se font sur l'île de Saint-Martin, côté français, à Marigot ; à vérifier auprès des autorités portuaires avant d'arriver."
+    "Entrée et formalités",
+    "Pas de port sur le rocher. Les formalités se font dans un port d'entrée de Saint-Martin, comme Marigot ou Île Pinel n'en étant pas : à Marigot ou Galisbay, au guichet d'entrée du pays."
    ],
    [
-    "Mouillage sur coffres",
-    "Le site compte des coffres réservés : jaunes pour la plaisance (4), blancs pour les clubs de plongée (6) et les annexes (3). Prendre celui de son bateau. Ne pas ancrer sur le récif ni dans les herbiers."
+    "Bouées et règles",
+    "Une bouée jaune à environ 250 m marque la limite de la zone réservée. Bouées seules, 15 m maximum. Mouillage forain interdit, mouillage après 21 h interdit sans autorisation de la Réserve, qui le délivre."
    ],
    [
-    "Approche",
-    "Repérer la grande bouée jaune, à environ 250 m, qui marque la limite de la zone du parc marin. Pas de moteur à moins de 30 m de la plage. Le mouillage de nuit demande une autorisation préalable de la réserve."
+    "Services",
+    "Aucun service sur place. Débarquement interdit sur le rocher. Avitaillement, restaurants et carburant à Grand-Case ou à Marigot."
    ]
   ],
   "histoire": [
    [
-    "1998",
-    "La réserve naturelle nationale de Saint-Martin est créée, et le Rocher Créole se trouve dans son périmètre marin."
+    "2009",
+    "Des bouées de mouillage sont installées au Rocher Créole par la Réserve naturelle pour protéger les fonds."
    ],
    [
-    "2026",
-    "Un projet de réorganisation des bouées de mouillage de la réserve, couvrant notamment le Rocher Créole, fait l'objet d'un avis de l'autorité environnementale."
+    "1998",
+    "Le décret du 3 septembre crée la Réserve naturelle de Saint-Martin, dont le rocher fait partie."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/creole-rock",
-   "https://en.wikipedia.org/wiki/Creole_Rock"
+   "https://reservenaturelle-saint-martin.com/sites/default/files/fiches-pdf/site-rocher-creole.pdf",
+   "https://reservenaturelle-saint-martin.com/sites/default/files/telechargements/arretesfr.pdf",
+   "https://reservenaturelle-saint-martin.com/sites/default/files/telechargements/declaration_mouillage_nocturne_2025.pdf",
+   "https://en.wikipedia.org/wiki/Creole_Rock",
+   "https://aida.ineris.fr/reglementation/decret-ndeg-98-802-030998-portant-creation-reserve-naturelle-saint-martin-guadeloupe"
   ],
-  "remarque": "Les chiffres de coffres varient selon les documents : le dossier évoque une autorisation pour une zone de 65 bouées, dont tous les coffres ne sont pas forcément en service. La fiche PDF du site n'a pas pu être lue. Aucun tarif ni profondeur précise trouvé. Le nom du port d'entrée (Marigot) n'est pas confirmé par les pages lues.",
-  "_tours": 10,
-  "_cout_usd": 0.06770356999999999
- }
+  "_tours": 5,
+  "_cout_usd": 0.0889377,
+  "_faux": []
+ },
+ "verifie": true
 }

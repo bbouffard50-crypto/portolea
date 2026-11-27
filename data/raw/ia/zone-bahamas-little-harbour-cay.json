@@ -1,7 +1,7 @@
 {
- "empreinte": "5a071460c36dff843b2e8d355eb5257daac31bb9",
+ "empreinte": "07942bc944e4c70df31528a249d16265e0b55032",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Little Harbour Cay",
   "niveau": "île",
@@ -18,40 +18,44 @@
  "reponse": {
   "nom_article": "Little Harbour Cay",
   "description": [
-   "Little Harbour Cay est une petite île habitée, au centre de la chaîne des Berry Islands, aux Bahamas. La chaîne compte une trentaine d'îles principales et plus d'une centaine de cayes, dont la plupart ne sont pas peuplées. Little Harbour Cay est un ancien port de pêche tranquille, loin des grandes stations : on y vient pour une pause calme, sur des fonds de sable clair, et pour le bar-restaurant du village, très connu des plaisanciers.",
-   "Pour un voilier, Little Harbour Cay n'est pour l'instant qu'un point d'intérêt, sans escale publiée. Le mouillage entre l'île et Cabbage Cay, gros rocher qui marque l'entrée de la baie intérieure, tient sur sable et offre un abri partiel contre les vents d'est, mais le bateau peut rouler. Deux mouillages sont posés au nord par le bar-restaurant du village : il faut les réserver sur VHF 68 avant de les prendre. Trois balises blanches signalent le passage le plus profond du haut-fond ; ses profondeurs sont annoncées, sans garantie.",
-   "À terre, les ressources sont minces : ni pompe à carburant ni transport, comme sur les autres cayes isolées de la zone. Pour l'eau, le carburant ou les courses, Chub Cay, port d'entrée de la zone, reste la base la plus sûre. Little Harbour Cay se prête donc à une visite de jour depuis un autre mouillage, plutôt qu'à un abri pour passer un front."
+   "Little Harbour Cay est une petite île basse du centre des Berry Islands, aux Bahamas, voisine de Hoffman's Cay. Elle abrite un hameau discret, fondé par des familles locales, et un petit bar de plage, Flo's Conch Bar, connu des plaisanciers de passage. On y vient pour l'eau claire, le calme et une escale de jour dans un archipel peu fréquenté.",
+   "Pour un voilier, le mouillage se prend au nord de l'île, sur fond de sable entouré d'herbiers, par environ deux mètres de fond. La tenue y est bonne et l'abri correct par vents d'est. Deux corps-morts au nord sont entretenus par les propriétaires du bar ; si l'un est libre, il faut les appeler sur le canal 68 de la VHF.",
+   "À terre, il ne faut compter ni sur une pompe à carburant ni sur un moyen de transport. L'île convient à une halte de jour, pas à un refuge par temps de front. Le port d'entrée le plus proche est Chub Cay, qui exige une autorisation écrite préalable et ne dispose d'aucun quai pour les visiteurs de passage. On peut s'y renseigner sur l'eau et le carburant."
   ],
   "arriver": [
    [
-    "Port d'entrée",
-    "Chub Cay est le port d'entrée de la zone, avec douane à la marina et carburant aux horaires annoncés. Aller directement au port d'entrée, pavillon jaune de quarantaine hissé, et ne pas débarquer avant la fin des formalités."
+    "Entrée dans le pays",
+    "Pas de formalités sur l'île. Le port d'entrée du secteur est Chub Cay : autorisation écrite préalable obligatoire (VHF 68 et courriel), sinon pénalité de 5 000 USD. Pas de quai pour les visiteurs de passage."
    ],
    [
-    "Mouillages",
-    "Deux mouillages sont posés au nord de l'île par le bar-restaurant du village ; il faut le contacter sur VHF 68 avant d'en prendre un. Sinon, mouillage sur sable entre l'île et Cabbage Cay, avec roulis."
+    "Mouillage",
+    "Au nord de l'île, sable et herbiers par environ 2 m. Deux corps-morts sont gérés par le bar local ; contacter Flo's sur le canal 68 de la VHF avant d'en prendre un."
    ],
    [
-    "Services à terre",
-    "Ni pompe à carburant ni transport à Little Harbour Cay. Pour l'eau, le carburant et les courses limitées, prévoir Chub Cay et demander le stock à l'avance. Pas d'abri contre un front : prévoir une visite de jour."
+    "Services",
+    "Aucun carburant ni transport sur l'île. Pour l'eau, l'essence et le gazole, demander d'abord le stock au club de Chub Cay ; les commerces y sont limités."
    ]
   ],
   "histoire": [
    [
-    "1836",
-    "Le gouverneur William Colebrooke installe sur les Berry Islands un groupe d'anciens esclaves affranchis."
+    "XIXe siècle",
+    "Les Berry Islands sont peuplées à partir de 1836, quand un gouverneur y installe d'anciens esclaves libérés à Great Stirrup Cay."
    ],
    [
-    "2022",
-    "Le recensement compte environ 1 000 habitants sur l'ensemble de l'archipel, surtout à Great Harbour Cay."
+    "Années 1930-1940",
+    "Les premières maisons du hameau de Little Harbour Cay sont bâties par les familles qui y vivent encore."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Berry_Islands"
+   "https://www.waterwayguide.com/anchorage/2-1026/little-harbour-cay-north",
+   "https://www.noforeignland.com/guides/countries/bs/areas/berry-islands",
+   "https://en.wikipedia.org/wiki/Berry_Islands",
+   "https://www.bahamas.com/islands/berry-islands"
   ],
-  "remarque": "Les pages du Waterway Guide et de CruisersWiki ont renvoyé une erreur 403 et n'ont pas pu être lues ; les détails de mouillage (balises, mouillages, tarif) viennent uniquement des résumés de recherche et sont à vérifier. Aucun tarif ni profondeur n'est retenu comme fiable. Les formalités de Chub Cay sont tirées de résumés de recherche, non de la page officielle des douanes.",
-  "_tours": 10,
-  "_cout_usd": 0.05647999
- }
+  "_tours": 2,
+  "_cout_usd": 0.027905199999999998,
+  "_faux": []
+ },
+ "verifie": true
 }

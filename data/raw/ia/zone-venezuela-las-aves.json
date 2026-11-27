@@ -1,7 +1,7 @@
 {
- "empreinte": "d994de4628c28ff8957dade3abf3a2d6a11feef4",
+ "empreinte": "58ae7f2afc29e3c5eafbcc2eb80581386df13a0e",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Las Aves",
   "niveau": "archipel",
@@ -18,45 +18,42 @@
  "reponse": {
   "nom_article": "Las Aves",
   "description": [
-   "L'archipel Las Aves s'étend en mer des Caraïbes, entre Bonaire à l'ouest et Los Roques à l'est, au large du Venezuela. Il compte une vingtaine d'îlots et de cayes, dont plusieurs sont couverts de mangroves, et ses points hauts atteignent à peine 16 m. C'est un site de nature sauvage, sans village, qui attire surtout les amateurs d'oiseaux et de plongée.",
-   "Pour un voilier, les deux groupes se visitent à part. À Barlovento, on mouille au sud de la grande île du récif principal, pour plusieurs nuits. À Sotavento, on passe une nuit au sud de l'île principale, puis deux nuits sur un petit îlot au nord, près de la pointe ouest ; la traversée entre les deux dure une quinzaine de milles. Il n'y a ni port, ni plein d'eau ou de carburant, ni service à terre : il faut tout emporter. Profondeurs annoncées, sans garantie.",
-   "L'approche demande de la prudence. Les barrières sont battues par la houle du large, et celle de Sotavento est très déchiquetée, avec peu de coraux vivants. À l'intérieur des récifs, la mer est plus calme, et c'est là qu'on s'abrite. Des bancs de corail peu profonds limitent aussi la baignade au centre de Sotavento. Une cartographie précise et une veille météo sont indispensables."
+   "Las Aves est un petit archipel corallien vénézuélien, dépendance fédérale du Venezuela, posé en mer des Caraïbes entre Bonaire à l'ouest et Los Roques à l'est, au nord des côtes d'Aragua et de Carabobo. Il compte une vingtaine d'îlots et de cayes sur deux complexes de récifs, Aves de Barlovento à l'est et Aves de Sotavento à l'ouest. Pas d'habitants : la pêche est la seule activité, et les oiseaux marins dominent.",
+   "Pour un voilier, c'est une escale isolée, de récifs et d'eaux claires, où la navigation se fait à vue, soleil dans le dos, avec des cartes soignées. Les deux groupes, Barlovento et Sotavento, sont séparés par un chenal profond, et on peut passer de l'un à l'autre en une courte étape. Aucun port, aucun poste, aucun plein d'eau ou de carburant, aucun accès public : on est autonome. À terre, on trouve surtout du sable, des mangroves (Isla Maceta, côté Sotavento) et des nids.",
+   "Ne confondez pas avec Isla de Aves, îlot distinct situé bien plus au nord, près des Petites Antilles. Los Monjes et les îlots proches du littoral, comme San Bernardo, les Chimanas ou les Islas Caracas, ne sont pas des abris de plaisance reconnus."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Pas de port d'entrée sur l'archipel. Les formalités se font à terre, sur le continent vénézuélien. Des récits de croisière mentionnent une autorisation de l'INEA pour s'arrêter ici ; à vérifier avant le départ."
+    "Entrée dans le pays",
+    "Il n'y a pas de port d'entrée à Las Aves. Les formalités se font sur la côte vénézuélienne, par exemple à Puerto Cabello, avant de gagner l'archipel. Les contrôles de la Garde nationale peuvent limiter la durée du séjour : gardez vos papiers à bord."
    ],
    [
-    "Barlovento",
-    "Mouillage au sud de la grande île du récif principal, pour plusieurs nuits. Une autre île se trouve sur le récif situé plus à l'ouest. Aucun service à terre."
+    "Mouillages",
+    "Deux groupes se visitent : Aves de Barlovento et Aves de Sotavento. On mouille sur fond de sable à l'abri des récifs, sans bouée ni installation. L'approche se fait de jour, à vue."
    ],
    [
-    "Sotavento",
-    "Une nuit au sud de l'île principale, puis deux nuits sur un petit îlot au nord, près de la pointe ouest. Coraux peu profonds au centre, plus profonds au nord-est. Aucun service à terre."
+    "Services",
+    "Aucun service sur place : ni eau, ni carburant, ni avitaillement. Prévoyez vivres, eau et réserves pour toute la durée du séjour. L'étape depuis Los Roques est d'environ trente milles."
    ]
   ],
   "histoire": [
    [
     "1678",
-    "Une flotte française de treize navires, destinée à prendre Curaçao, s'échoue sur les récifs de Sotavento ; les survivants manquent d'eau douce."
-   ],
-   [
-    "1836",
-    "Un auteur néerlandais décrit les îlots comme inhabités et rattachés au gouvernement de Curaçao."
+    "Une flotte française de treize navires en route vers Curaçao se perd sur les récifs de Las Aves ; les survivants n'y trouvent pas d'eau douce."
    ],
    [
     "1978",
-    "Le Venezuela et le Royaume des Pays-Bas fixent les limites maritimes entre leurs zones ; le traité, signé en mars, entre en vigueur en décembre."
+    "Le Venezuela et le Royaume des Pays-Bas fixent la frontière maritime entre les dépendances fédérales vénézuéliennes et les Antilles néerlandaises."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Las_Aves_Archipelago",
-   "https://hackingfamily.com/Landfalls/Venezuela/las_aves.htm"
+   "https://fr.wikipedia.org/wiki/Îles_Las_Aves"
   ],
-  "remarque": "Le dossier décrit Las Aves comme deux points d'intérêt, sans escale publiée au sens strict : les mouillages ci-dessus viennent de récits de croisière, non d'une source officielle, et leurs profondeurs sont annoncées. Une page de croisière (noonsite) n'a pas pu être lue (erreur 403) ; un extrait de recherche la date mal et signale un risque de sécurité lié à des opérations militaires américaines près des limites territoriales vénézuéliennes, avis contredit par des récits plus anciens : à vérifier auprès des conseils aux voyageurs en vigueur avant toute route vers la zone. Les sources divergent sur le nombre de cayes de Barlovento (trois ou quatre). Isla de Aves est un autre territoire, distinct de cet archipel. Los Monjes et les îlots voisins ne sont pas décrits, faute d'escale établie.",
-  "_tours": 8,
-  "_cout_usd": 0.04590136
- }
+  "_tours": 7,
+  "_cout_usd": 0.0744046,
+  "_faux": []
+ },
+ "verifie": true
 }

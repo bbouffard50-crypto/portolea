@@ -1,7 +1,7 @@
 {
- "empreinte": "69470d084526bf80058fb994028bfa5230c7732f",
+ "empreinte": "2b5cb6e2e9927261bd4fb5f086a1b08f51f33ca8",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Île de la Tortue",
   "niveau": "île",
@@ -17,44 +17,40 @@
  "reponse": {
   "nom_article": "l'île de la Tortue",
   "description": [
-   "L'île de la Tortue est une île de la mer des Caraïbes, au large de la côte nord-ouest d'Haïti, dont elle est séparée par un canal d'environ 9 à 15 km. Longue d'une quarantaine de kilomètres pour une superficie d'environ 180 km², elle forme une commune du département du Nord-Ouest, peuplée de plus de 25 000 habitants selon le recensement de 2003. Elle est surtout connue pour son passé de repaire de boucaniers et de flibustiers au XVIIe siècle.",
-   "Pour un voilier, l'île n'est pas une escale publiée : elle n'apparaît que comme point d'intérêt. La rade de Basse-Terre est cartographiée, et des bateaux relient l'île à Port-de-Paix, sur la côte haïtienne. Les récits anciens évoquent des mouillages sur fond de sable et de roche, mais rien de cela ne garantit un abri aujourd'hui. Le guide déconseille toute escale de loisir ici, et une source récente déconseille la navigation de plaisance en Haïti."
+   "L'île de la Tortue est une île montagneuse et allongée, au large de la côte nord d'Haïti, face à Port-de-Paix, dont la sépare un canal. Au XVIIe siècle, elle a servi de base aux flibustiers et aux boucaniers, ce qui fait sa renommée. Son relief, ses côtes découpées et son histoire en font un lieu chargé de mémoire, bien plus qu'une destination de loisir aujourd'hui.",
+   "Pour un voilier, l'île n'offre aucune escale de plaisance reconnue : ni port ni mouillage aménagé, seulement l'île elle-même comme point d'intérêt. Les mouillages et débarquements pratiqués autrefois ne valent pas autorisation aujourd'hui. Haïti est classé par plusieurs gouvernements en « ne pas voyager », en raison de la criminalité, des enlèvements et de l'instabilité. Il n'est pas conseillé d'y relâcher ni d'y débarquer."
   ],
   "arriver": [
    [
-    "Formalités",
-    "Haïti ne compte pas de port d'entrée officiel pour les voiliers. Le dégagement peut se faire dans la plupart des ports de commerce, et des récits citent Cap-Haïtien, où un agent gère l'immigration. Les frais annoncés varient selon les ports."
+    "Entrée dans le pays",
+    "L'île n'est pas un port d'entrée pour les plaisanciers. La ville de Port-de-Paix, sur la côte nord, est la plus proche."
    ],
    [
-    "Mouillage",
-    "La rade de Basse-Terre est cartographiée et sert de repère pour mouiller. Les profondeurs et la tenue du fond sont annoncées sans garantie ; vérifiez-les sur une carte à jour avant d'y jeter l'ancre."
-   ],
-   [
-    "Approche et services",
-    "Des bateaux relient l'île à Port-de-Paix, sur la côte haïtienne. Les services à terre sont limités : selon une source de 2024, le carburant, l'eau et les vivres manquent fortement dans le pays."
+    "Mouillages",
+    "Aucun mouillage ni abri de loisir n'est recommandé autour de l'île. Dans le contexte actuel de sécurité en Haïti, il vaut mieux garder ses distances et passer au large."
    ]
   ],
   "histoire": [
    [
-    "1492",
-    "Christophe Colomb aperçoit l'île lors de son premier voyage."
+    "Vers 1625-1629",
+    "Des Français et des Anglais s'installent sur l'île de la Tortue, qui devient un repaire de boucaniers et de flibustiers."
    ],
    [
     "XVIIe siècle",
-    "Les Français colonisent l'île, qui devient un grand repaire de boucaniers et de flibustiers."
+    "L'île est l'un des grands refuges de la flibuste dans les Antilles."
    ]
   ],
   "evenements": [],
   "sources": [
+   "https://www.britannica.com/place/Tortue-Island",
    "https://en.wikipedia.org/wiki/Tortuga_(Haiti)",
-   "https://www.techno-science.net/fr/definitions/ile-de-la-tortue",
-   "https://guides.travel.sygic.com/production/en/Tortuga_(Haiti)",
-   "https://www.noonsite.com/place/haiti/",
-   "https://v2.noonsite.com/place/haiti/view/clearance",
-   "https://www.noonsite.com/place/haiti/port-morgan-ile-a-vache/view/clearance"
+   "https://www.techno-science.net/fr/definitions/histoire-de-l-ile-de-la-tortue",
+   "https://travel.state.gov/en/international-travel/travel-advisories/haiti.html",
+   "https://travel.gc.ca/destinations/haiti"
   ],
-  "remarque": "Je n'ai lu aucune page en entier : le texte s'appuie sur les extraits de quatre recherches. Superficie et population divergent selon les sources (environ 178 à 193 km² ; 25 936 habitants en 2003). L'avis de sécurité de Noonsite date de mai 2024 et n'a pas pu être vérifié pour novembre 2026 : à confirmer avant toute décision. La date de 1826 (restitution à Haïti) et une date de 1697 ne sont mentionnées que par une source unique ou un commentaire de page de discussion ; je les ai écartées.",
-  "_tours": 6,
-  "_cout_usd": 0.05264163
- }
+  "_tours": 2,
+  "_cout_usd": 0.028365199999999997,
+  "_faux": []
+ },
+ "verifie": true
 }

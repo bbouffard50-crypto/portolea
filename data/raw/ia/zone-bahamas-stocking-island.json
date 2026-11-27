@@ -1,7 +1,7 @@
 {
- "empreinte": "a2ee9074feb126e1a1362851842bdf110c7f5ac2",
+ "empreinte": "61f12114bb84a70d13b13822e7f4659f51258204",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Stocking Island",
   "niveau": "île",
@@ -21,60 +21,37 @@
  "reponse": {
   "nom_article": "Stocking Island",
   "description": [
-   "Stocking Island est une longue île étroite, d'environ cinq kilomètres, qui s'étend en travers d'Elizabeth Harbour, face à George Town, à Great Exuma. Elle protège la ville de la houle océanique et forme un plan d'eau naturel. Très peu peuplée, elle compte une dizaine d'habitants. On y trouve des plages de sable blanc, des sentiers, la colline du Beacon et Hurricane Hole, une échancrure avec un trou bleu. Venir ici, c'est jouir d'un mouillage calme à deux pas d'une ville bien équipée.",
-   "Pour un voilier, les mouillages se font sur le sable, de part et d'autre de l'île, sur 2 à 6 mètres de fond. Choisissez le côté selon le vent et la houle. Hurricane Hole sert d'abri lors des coups de vent. Des bouées sont proposées à l'est de l'île, aux tarifs annoncés de 27,27 à 45,45 BSD par jour selon la longueur. À George Town, on fait ses provisions, on trouve banques, laveries et pièces. La marina Emerald Bay propose gasoil, essence, eau, électricité et pompage des eaux noires. Sur l'île, plages, bars et sentiers, mais aucun chantier."
+   "Stocking Island est une île longue et étroite qui ferme à l'est la rade de George Town, sur Great Exuma, aux Bahamas. Côté océan, elle arrête la houle ; côté rade, elle offre des plages de sable blanc, des sentiers et quelques bars de plage. On y vient pour se baigner, marcher et retrouver les autres équipages.",
+   "Pour un voilier, l'île borde Elizabeth Harbour, vaste plan d'eau où l'on jette l'ancre sur le sable, entre des herbiers, par deux à six mètres. Le clapot se lève par vent d'est ou de nord-est ; par coup de vent d'ouest ou de nord-ouest, il faut choisir son abri. À l'est de l'île, deux bouées du Bahamas National Trust sont installées dans le Moriah Harbour Cay National Park. Il n'y a ni chantier ni commerce d'avitaillement sur l'île : tout se fait à George Town.",
+   "Les annexes font la navette entre la ville et l'île : laissez dégagé le passage qui les relie. Évitez d'abîmer les herbiers en mouillant. On rejoint la rade par le nord ou par le sud, par des passes balisées bordées de bancs de sable ; gardez de la marge sous la quille."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Le port d'entrée est George Town, dans Elizabeth Harbour. On entre par le nord ou par le sud, par des chenaux balisés et entre des bancs : surveillez le tirant d'eau. Les approches et le chenal entre George Town et Stocking Island doivent rester libres."
+    "Le port d'entrée est George Town, sur Great Exuma, juste en face de l'île. On y accomplit les formalités avant d'aller mouiller ailleurs dans la rade. Les passes nord et sud sont balisées et bordées de bancs."
    ],
    [
-    "Mouillage sur sable",
-    "Plusieurs zones de mouillage sur sable blanc, par 2 à 6 mètres de fond, entre George Town et l'île. Évitez les herbiers. Choisissez le côté selon le vent et la houle : l'île abrite de la houle océanique, mais le plan d'eau est vaste et clapote par vent d'est ou de nord-est."
+    "Mouillages et bouées",
+    "Deux bouées à l'est de Stocking Island, dans le Moriah Harbour Cay National Park (Bahamas National Trust). Réservation en ligne, 27,27 à 45,45 BSD la nuit selon la longueur. Un bateau par bouée, 60 pieds maximum ; départ avant midi."
    ],
    [
-    "Bouées et marina",
-    "Des bouées à l'est de Stocking Island, une par bateau, pour les unités de 60 pieds au plus. Tarifs annoncés, à confirmer auprès du parc, départ avant midi. La marina Emerald Bay, à George Town, compte 150 places pour un tirant d'eau allant jusqu'à 3,50 m."
+    "Services",
+    "Vivres, banques, laveries et pièces se trouvent à George Town. Emerald Bay Marina (150 places, 3,50 m de tirant d'eau maximum, VHF 16 et 11) délivre gasoil, eau, électricité et pompage des eaux noires. Stocking Island n'offre aucun service."
    ]
   ],
-  "histoire": [
-   [
-    "XVIIe siècle",
-    "Des pirates fréquentent le port d'Elizabeth Harbour, à George Town."
-   ],
-   [
-    "XVIIIe siècle",
-    "Des planteurs venus de Virginie s'installent à George Town."
-   ],
-   [
-    "Seconde Guerre mondiale",
-    "La marine américaine utilise le port de George Town."
-   ],
-   [
-    "2015",
-    "Le marché aux paniers de George Town brûle après un défaut électrique, faute de camion de pompiers disponible."
-   ],
-   [
-    "2020",
-    "La régate nationale des îles est annulée pour la première fois en 67 ans, en raison de la Covid-19."
-   ]
-  ],
-  "evenements": [
-   {
-    "mois": [
-     4
-    ],
-    "nom": "Régate nationale des îles (Family Island Regatta)",
-    "texte": "Course de voiliers traditionnels bahamiens, disputée chaque année à George Town, dans Elizabeth Harbour."
-   }
-  ],
+  "histoire": [],
+  "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Stocking_Island",
-   "https://en.wikipedia.org/wiki/George_Town,_Bahamas"
+   "https://www.Wikipedia.org/wiki/Stocking_Island",
+   "https://waterwayguide.com/goin-ashore/124/george-town-bahamas",
+   "https://bnt.bs/mhcnpmoorings/",
+   "https://bnt.bs/news/bahamas-national-trust-and-elizabeth-harbour-conservation-partnership-announce-new-mooring-installations-in-exuma/"
   ],
-  "remarque": "Le mois d'avril de la régate provient d'un résultat de recherche (Fodor's) que je n'ai pas ouvert ; à vérifier. La régate de croisière de George Town (février ou mars) n'est pas incluse, faute de source lue. Les tarifs de bouées et la marina Emerald Bay viennent du dossier et sont donnés comme annoncés. Le dossier range les bouées de Red Shanks sous Little Exuma : je n'en parle pas ici.",
-  "_tours": 7,
-  "_cout_usd": 0.04330949
- }
+  "_tours": 2,
+  "_cout_usd": 0.0383792,
+  "_faux": [
+   "omis : Ajouter que, dans le périmètre du parc (est de Stocking Island), on ne mouille que sur les bouées réservées : l'ancre est interdite. Ajouter aussi l'interdiction de toute pêche extractive, l'obligatio"
+  ]
+ },
+ "verifie": false
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "56d49beec8e7d4509dabdb7b4d74e338ca5aece9",
+ "empreinte": "486f1ec2b31acfc8abaf5ec3b171be9a46f6c949",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla de Patos",
   "niveau": "île",
@@ -15,49 +15,49 @@
   ]
  },
  "reponse": {
-  "nom_article": "Isla de Patos",
+  "nom_article": "l'Isla de Patos",
   "description": [
-   "Isla de Patos est une petite île inhabitée du nord-ouest du golfe de Paria, au Venezuela, dans le détroit de Boca Grande. Elle mesure environ 0,65 km², avec un point culminant d'une centaine de mètres, et fait partie des dépendances fédérales vénézuéliennes. Sa place dans l'histoire tient à une longue querelle avec le Royaume-Uni, réglée par un échange de territoire en 1942. Pour un navigateur, c'est d'abord un repère dans le détroit, à quelques kilomètres de la côte de Paria.",
-   "Pour un voilier, l'île se traite comme une marque de navigation plutôt que comme une étape. Je n'ai trouvé aucune description de mouillage, de fond ou d'abri, et la mer est signalée forte près de l'île : rien ne permet d'affirmer qu'on y mouille en sécurité. Il n'y a ni village ni installation à terre, donc pas d'eau, de vivres ni de carburant à espérer sur place. L'équipage doit tout embarquer avant de quitter le continent."
+   "L'Isla de Patos est un petit îlot inhabité et plat, au nord-ouest du golfe de Paria. Elle se trouve dans le détroit de Boca Grande, l'un des passages des Bocas del Dragón, à quelques kilomètres de la péninsule de Paria et à l'ouest de Chacachacare, côté Trinidad. Elle appartient au Venezuela. La végétation est sèche et basse.",
+   "Pour un voilier, ce n'est pas une escale organisée : aucun port, aucun approvisionnement, aucune assistance nautique n'y existent. L'île sert surtout de repère en passant entre Trinidad et la côte de Paria. Un arrêt éventuel dépend du temps et de la houle, et rien n'y est aménagé. Les formalités et les services se trouvent sur la côte vénézuélienne voisine ou à Trinidad ; mieux vaut les prévoir avant de passer par ces eaux.",
+   "Le secteur des Bocas del Dragón est marqué par de forts courants et un trafic de pêcheurs et de petits bateaux locaux. Il faut y naviguer avec attention, de jour de préférence, et se renseigner sur la situation de sécurité côté vénézuélien avant de s'approcher de la côte de Paria."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "L'île est inhabitée et n'a pas de port d'entrée. Les formalités se règlent sur le continent ; Güiria, sur la péninsule de Paria, est le port cité pour les départs vers l'île. Vérifier les démarches auprès des autorités maritimes avant le départ."
+    "L'île n'a pas de port d'entrée. Les formalités d'entrée au Venezuela se font dans un port officiel de la côte ; on ne les accomplit pas sur place."
    ],
    [
-    "Mouillage",
-    "Aucune description de mouillage n'est disponible : ni fond, ni profondeur, ni abri. La mer y est signalée forte. Ne pas se fier à une approche non vérifiée sur carte officielle à jour."
+    "Approche et abris",
+    "Passage par Boca Grande, entre la péninsule de Paria et Chacachacare. Courants soutenus, houle possible. Aucun mouillage aménagé connu : l'île est à traiter comme un repère de route."
    ],
    [
-    "Approche",
-    "Repère du détroit de Boca Grande, à quelques kilomètres de la péninsule de Paria. Les distances varient selon les sources, de 4 à 8 km : relever la position sur carte officielle avant toute route."
+    "Services",
+    "Ni ravitaillement, ni eau, ni réparation sur l'île. Prévoir le plein et les vivres avant de partir de Trinidad ou de la côte de Paria."
    ]
   ],
   "histoire": [
    [
-    "1859",
-    "Le Royaume-Uni commence à revendiquer l'île ; le Venezuela rejette cette revendication."
-   ],
-   [
-    "1902",
-    "Le Royaume-Uni y hisse son drapeau, ce qui provoque une vive protestation vénézuélienne."
-   ],
-   [
-    "1904",
-    "Le Venezuela rattache l'île au territoire fédéral de Colón."
+    "À partir de 1859",
+    "Le Royaume-Uni revendique l'île comme dépendance de Trinidad britannique, ce que le Venezuela conteste."
    ],
    [
     "26 février 1942",
-    "Un traité échange l'île contre le rocher Soldado, que le Venezuela cède à Trinité-et-Tobago ; l'île passe au Venezuela."
+    "Un traité entre le Royaume-Uni et le Venezuela attribue l'île au Venezuela, en échange de Soldado Rock cédé à Trinidad."
+   ],
+   [
+    "1942",
+    "Ce traité est signé en même temps qu'un accord de délimitation du plateau continental du golfe de Paria."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Patos_Island_(Venezuela)"
+   "https://en.wikipedia.org/wiki/Patos_Island_(Venezuela)",
+   "https://www.traveldojo.com/patos-island-venezuela",
+   "https://mariantoc.github.io/Resources/EXCURSION A LA ISLA DE PATOS.pdf"
   ],
-  "remarque": "Corrections : la description ne reprend plus la formulation du dossier sur l'absence d'escale ni ses termes sur les services ; les éléments non vérifiés (altitude, rattachement, autorisation et frais pour une nuit à terre) sont retirés ou ramenés à « à vérifier ». Les dates de 1859, 1902, 1904 et 1942 viennent de la page lue ; les distances et la mer (golfe de Paria) diffèrent selon les sources, d'où la mention de 4 à 8 km. Güiria est cité comme port d'accès par un guide de voyage non officiel : à confirmer auprès des autorités. Aucune donnée de mouillage trouvée. Los Testigos, cité dans l'alerte, n'est pas traité ici.",
-  "_tours": 6,
-  "_cout_usd": 0.04442319
- }
+  "_tours": 2,
+  "_cout_usd": 0.0356652,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "38ab1b4881ff6d10b918381b891f54a511b0ca15",
+ "empreinte": "e415f997012a4b86639352404d9fdd6b246a873f",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cayo Santa María",
   "niveau": "île",
@@ -19,41 +19,45 @@
  "reponse": {
   "nom_article": "Cayo Santa María",
   "description": [
-   "Cayo Santa María est une île du centre-nord de Cuba, dans l'archipel des Jardines del Rey, rattachée administrativement à la municipalité de Caibarién, province de Villa Clara. Une chaussée de 48 km la relie à la grande île, ce qui permet d'y accéder facilement par la terre. On y vient pour ses plages de sable blanc, ses eaux claires et les récifs coralliens voisins, qui attirent plongeurs et amateurs de snorkeling. Le tourisme y est surtout hôtelier.",
-   "Pour un voilier, l'île se fréquente surtout au mouillage, côté ouest, par vent dominant : les fonds sont annoncés entre 2,5 et 5 m, sans garantie. Récifs, barrages de sable et herbiers imposent de ne jeter l'ancre que dans les zones expressément approuvées. La marina de Cayo Las Brujas dispose d'un ponton d'environ 48 m, mais les bateaux de passage n'y sont pas admis d'après les sources consultées : à confirmer avant de faire route. Les plages se rejoignent mieux par la terre que par une approche de nuit sur le récif. Le plein, l'accastillage et la sortie d'eau ne sont pas vérifiés."
+   "Cayo Santa María est la plus grande île de l'archipel de Sabana-Camagüey rattachée à la province de Villa Clara, sur la côte nord de Cuba. Longue île basse bordée de plages de sable blanc et de mangrove, elle est reliée à la terre ferme par une longue route sur digue qui part de Caibarién. Elle vit surtout du tourisme balnéaire, avec de grands hôtels sur le littoral.",
+   "Pour un voilier, l'approche demande de la prudence : récifs, barrages de sable et herbiers encombrent les abords, et seules les zones expressément autorisées sont à retenir. La marina Las Brujas, sur la cayo voisine, est le point d'appui nautique de la zone ; elle sert surtout aux excursions en mer. À terre, les services sont d'abord hôteliers et routiers.",
+   "Plein de carburant, accastillage et sortie d'eau ne sont pas assurés dans les cayos. Les plages se visitent plutôt par la route que par une approche de nuit sur le récif."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Cayo Santa María n'est pas un port d'entrée connu. Les informations trouvées ne décrivent aucune formalité pour voiliers sur l'île. Entrez par un port désigné de Cuba et confirmez la procédure auprès des autorités maritimes avant la route."
+    "Cayo Santa María n'est pas un port d'entrée pour les yachts. L'entrée à Cuba se fait dans un port de marina officiel, comme Hemingway près de La Havane, Varadero, Cienfuegos ou Cayo Guillermo, selon l'accord obtenu."
    ],
    [
     "Marina Las Brujas",
-    "Marina Gaviota Las Brujas, sur Cayo Las Brujas, accueille surtout des bateaux de location et de plongée ; les bateaux de passage n'y sont pas admis d'après les sources consultées. Horaires annoncés : 9 h à 17 h, tous les jours."
+    "Seule marina de la zone, sur Cayo Las Brujas, ouverte en journée. Elle est tournée vers les excursions nautiques ; n'en faites pas un premier port sans accord préalable des autorités."
    ],
    [
-    "Mouillage côté ouest",
-    "Côté ouest, par vent dominant, un mouillage est possible, fonds annoncés de 2,5 à 5 m, sans garantie. Récifs, barrages de sable et herbiers : ne jetez l'ancre que dans les zones expressément approuvées."
+    "Services et approche",
+    "Récifs, barrages de sable et herbiers : suivez uniquement les passes approuvées. Les services sont surtout ceux des hôtels et de la route ; carburant et accastillage ne sont pas garantis."
    ]
   ],
   "histoire": [
    [
-    "1989–1999",
-    "La chaussée de 48 km reliant l'île à la grande île est construite par la Campaña de Las Villas."
+    "1514",
+    "Diego Velázquez aurait donné aux îles du nord le nom de Jardines del Rey, en l'honneur du roi Ferdinand II."
    ],
    [
-    "2002",
-    "La marina de Cayo Las Brujas est construite."
+    "1989-1999",
+    "Construction de la digue routière de près de 48 km qui relie Cayo Santa María à Caibarién, sur la terre ferme."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Cayo_Santa_Mar%C3%ADa",
-   "https://www.cuba.travel/en/wheretogo/villaclara/whattodo/nautical",
-   "https://marinas.com/view/marina/3gcd4xd_Marina_Gaviota_Las_Brujas_Cuba"
+   "https://en.wikipedia.org/wiki/Jardines_del_Rey",
+   "https://noonsite.com/place/cuba/formalities",
+   "https://cayosantamaria.info/marina.html",
+   "https://www.cuba.travel/en/wheretogo/villaclara/whattodo/nautical"
   ],
-  "remarque": "Les pages de la marina (cayosantamaria.info) et du guide de mouillage n'ont pu être lues (erreur de connexion et accès refusé). Le ponton de 48 m, l'horaire et la date de 2002 viennent d'une fiche de marina vue seulement dans les résultats de recherche. Les fonds et l'accès des bateaux de passage restent à vérifier auprès de la marina et des autorités cubaines.",
-  "_tours": 9,
-  "_cout_usd": 0.044366609999999994
- }
+  "_tours": 4,
+  "_cout_usd": 0.057524700000000005,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "18ae034cf1b8fb705dcb7bd0831c74d098569aed",
+ "empreinte": "ac1b5b54b7f59aa9921c976003091b2f140d25e7",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Long Cay",
   "niveau": "île",
@@ -19,30 +19,38 @@
  "reponse": {
   "nom_article": "Long Cay",
   "description": [
-   "Long Cay est une île inhabitée, longue d'environ 4,8 km et large souvent de moins de 30 m, posée juste au sud de South Caicos. Ses falaises de calcaire la rendent facile à repérer. Elle fait partie du parc national Admiral Cockburn, avec Middleton Cay et les Six Hills Cays. On y vient pour ses criques abritées, ses eaux peu profondes et turquoise côté ouest, et pour les iguanes des Turks-et-Caïcos qui vivent sur ses pentes.",
-   "Pour un voilier, Long Cay ne se visite pas pour ses services : il n'y en a aucun sur l'île, et la baignade ou le snorkeling dépendent du courant et de la météo. Le mouillage se fait sur fond de sable derrière le récif, dans le secteur de Cockburn Harbour ; les profondeurs annoncées vont d'environ 2,4 à 4,6 m selon l'endroit, sans garantie. Laissez la passe libre pour les bateaux de pêche, et ne prenez pas les fonds clairs pour de l'eau profonde : vérifiez à la sonde."
+   "Long Cay est une île étroite et inhabitée, à courte distance en bateau de Cockburn Harbour, sur South Caicos. À l'est s'ouvre le fond profond du passage des Turks ; à l'ouest s'étendent les petits fonds des bancs des Caicos. Les iguanes des rochers vivent dans la végétation basse, et les falaises de la côte exposée alternent avec de petites plages côté ouest.",
+   "Pour un voilier, l'abri se trouve sous le vent de l'île, côté ouest, par fond de sable, à environ 2,4 à 4,6 m derrière le récif selon l'endroit. Les eaux claires trompent : les fonds clairs ne sont pas des eaux profondes, et il faut laisser libres la passe et l'accès des bateaux de pêche. L'île n'offre aucun service. Les achats modestes et le taxi se trouvent à Cockburn Harbour, port de pêche de South Caicos.",
+   "Le snorkeling est l'attrait principal, selon le courant et la météo. L'île fait partie du parc national Admiral Cockburn Land and Sea. Dans le parc, la pêche, y compris la chasse sous-marine, est interdite. Les feux, le camping et l'abandon de déchets sont également proscrits."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Cockburn Harbour, sur South Caicos, est un port d'entrée. Présentez-vous au port de pêche, auprès du Port Captain, où douane et immigration viennent en principe à la rencontre des bateaux. Appelez sur le canal 16 avant d'arriver : les horaires sont limités et les frais se règlent en espèces."
+    "Entrée dans le pays",
+    "Cockburn Harbour, sur South Caicos, est un port d'entrée. Les formalités se préparent à l'avance en ligne auprès des douanes et de l'immigration. Pavillon Q jusqu'à l'accomplissement des formalités ; Providenciales et Grand Turk sont les autres ports d'entrée."
    ],
    [
     "Mouillage",
-    "Mouillage sur sable à Cockburn Harbour, derrière le récif, en gardant la passe et les bateaux de pêche dégagés. Les fonds annoncés vont de 2,4 à 4,6 m selon le secteur, sans garantie. Les grands bateaux ne peuvent pas approcher les quais locaux, trop peu profonds."
+    "Mouillage sur sable sous le vent de Long Cay, derrière le récif. L'approche est peu profonde : avancer à vue, soleil dans le dos. Garder la passe dégagée pour les pêcheurs. Pas de pêche, de feu ni de camping dans le parc."
    ],
    [
-    "Services à terre",
-    "South Caicos a un port de pêche, de petits commerces et des taxis. Le plein et le levage sont à confirmer à l'avance, et les réparations restent limitées. Long Cay n'a aucun service : c'est une courte traversée en bateau depuis Cockburn Harbour."
+    "Services",
+    "Rien sur Long Cay. À Cockburn Harbour : achats modestes, taxi. Plein à flot et levage à confirmer sur place. Évitez de marcher sur les terriers d'iguanes et de vous approcher du bord des falaises."
    ]
   ],
   "histoire": [],
   "evenements": [],
   "sources": [
-   "https://www.visittci.com/other-islands/long-cay"
+   "https://www.visittci.com/other-islands/long-cay",
+   "https://www.visittci.com/getting-here/marinas-and-harbors",
+   "https://yachtway.com/places-to-go/long-cay-admiral-cockburn-park/",
+   "https://www.noonsite.com/place/turks-caicos/south-caicos/",
+   "https://borderforce.gov.tc/vessel-clearance"
   ],
-  "remarque": "Le nom « Long Cay » désigne aussi deux autres cays, près de Grand Turk et à Providenciales ; cette fiche ne traite que celui de South Caicos. Les informations sur l'entrée à Cockburn Harbour et sur les services de South Caicos viennent de résumés de recherche, sans lecture complète des pages officielles (une source a refusé l'accès) : à confirmer auprès de la douane avant l'arrivée. Aucun fait établi sur l'histoire propre de l'île ni sur une fête annuelle n'a été trouvé, d'où les champs vides.",
-  "_tours": 8,
-  "_cout_usd": 0.05506932000000001
- }
+  "_tours": 2,
+  "_cout_usd": 0.0373652,
+  "_faux": [
+   "fait faux : « L'île fait partie du parc national Admiral Cockburn Land and Sea. Dans le parc, la pêche, y compris la chasse sous-marin » → Ne pas affirmer que Long Cay est dans le parc national ni lister les interdictions précises avant d'avoir lu l'annexe du National Parks Ordinance. À défaut, écrire que l'île est dans une zone protégée"
+  ]
+ },
+ "verifie": false
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "43f6b1f0b80e61e8d523adc829ed4b67f7fd8028",
+ "empreinte": "d1aa30f205326c83526dca9e89ac526f9e8f1345",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Hog Island",
   "niveau": "île",
@@ -18,54 +18,41 @@
  "reponse": {
   "nom_article": "Hog Island",
   "description": [
-   "Hog Island est une petite île d'environ 85 acres, soit une trentaine d'hectares, au sud-ouest de Grenade, dans les Petites Antilles. Un pont la relie à la grande île, côté Mount Hartman. Des sentiers la traversent et des plages bordent ses côtes, avec des récifs proches où l'on fait du snorkeling. L'île est très fréquentée à certaines périodes, notamment l'été, et il y a peu de services à terre.",
-   "Pour un voilier, la côte sous le vent de l'île offre un mouillage abrité de la houle du sud, sur un fond de sable ou de vase hors herbiers, ou sur une bouée attribuée. Les bouées sont nombreuses et beaucoup sont privées. L'accès se fait par le chenal balisé de Mount Hartman, en restant à droite de la bouée verte et rouge. Les sources décrivent un mouillage et non une escale aménagée : vérifier le fond et l'état des bouées avant de jeter l'ancre.",
-   "À terre, l'autonomie est limitée. Les formalités, le ravitaillement et les shipchandlers se trouvent à Prickly Bay, sur la grande île ; on s'y rend en taxi ou en véhicule. Clarkes Court Bay, tout proche, possède une marina et un chantier équipé d'un travel-lift de grande capacité. Les prix et l'eau, le gazole et l'essence sont à confirmer auprès des opérateurs."
+   "Hog Island est un petit îlot plat et boisé de la côte sud de Grenade, au large de la pointe de Mount Hartman, entre Prickly Bay et Clarkes Court Bay. Une belle plage de sable et des récifs tout proches, bons pour le snorkeling, en font une escale de détente appréciée des équipages, à quelques minutes de la grande île.",
+   "Le mouillage se trouve au nord-ouest de l'îlot, à l'est de Mount Hartman Bay. On y entre par le chenal balisé de Mount Hartman, en serrant à droite avant la bouée vert et rouge. L'endroit est abrité et fréquenté, mais plusieurs bouées sont privées : il faut chercher une place libre, en évitant les herbiers. On débarque en annexe sur la plage.",
+   "À terre, l'îlot offre surtout la plage et un lieu où se restaurer, selon la saison. Les achats, l'avitaillement et les formalités se font à Prickly Bay ; Lower Woburn, en annexe, donne accès au bus pour la ville. Des vols à bord ont été signalés : relevez et cadenassez l'annexe et le matériel, surtout la nuit."
   ],
   "arriver": [
    [
-    "Formalités",
-    "Les démarches d'entrée se règlent à Prickly Bay, où l'on trouve aussi de quoi se ravitailler en matériel marin et en vivres. Les horaires des bureaux sont à vérifier sur place."
+    "Entrée et formalités",
+    "Pas de port d'entrée sur l'îlot. À Grenade, les formalités se font notamment à Prickly Bay, à Port Louis (Saint-George's) ou à Hillsborough, à Carriacou. Faites-les avant de vous installer à Hog Island."
    ],
    [
     "Mouillage",
-    "Le mouillage se trouve sous le vent de l'île, au milieu de récifs et de passes. Le fond est en sable ou en vase, hors des herbiers ; certaines bouées sont attribuées à des usagers et doivent être respectées. En haute saison, la place se fait rare."
+    "Chenal balisé de Mount Hartman, puis mouillage au nord-ouest de l'îlot, entre des bouées souvent privées. Cherchez un trou libre, hors herbiers. Annexe sur la plage ; la nuit, ne laissez rien à l'extérieur."
    ],
    [
-    "Débarquement et services",
-    "La plage de l'île ou les pontons des chantiers servent à poser l'annexe. Peu de commerces à terre : prévoir un taxi ou un véhicule pour rejoindre la grande île. Eau, gazole et essence restent à confirmer."
+    "Services",
+    "Avitaillement, shipchandlers et supermarchés à Prickly Bay, accessible en annexe puis en taxi ou en bus. Eau et carburant à confirmer sur place ; des services restent limités depuis l'ouragan Beryl de 2024."
    ]
   ],
   "histoire": [
    [
-    "Nom",
-    "L'île doit son nom aux cochons sauvages qui y vivaient autrefois."
-   ],
-   [
-    "Famille Theodore",
-    "La famille Theodore a possédé l'île pendant quatre générations et y a exploité des terres."
-   ],
-   [
-    "1979",
-    "Le gouvernement déclare l'acquisition de l'île pour un usage public, sans jamais en prendre possession ni indemniser la famille."
-   ],
-   [
-    "2006 à 2008",
-    "Un projet d'hôtel et de villas est proposé en 2006 ; il est arrêté en 2008, après la crise financière mondiale."
-   ],
-   [
-    "2007 à 2009",
-    "Un pont est construit entre l'île et la grande île de Grenade."
+    "Juillet 2024",
+    "L'ouragan Beryl frappe Grenade et Carriacou ; les mouillages et les services du sud de l'île en subissent les dégâts."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://www.noonsite.com/place/grenada/hog-island/",
-   "https://en.wikipedia.org/wiki/Hog_Island_(Grenada)",
+   "https://www.noonsite.com/?p=54274",
+   "https://www.noonsite.com/place/grenada/hog-island/view/docking",
+   "https://www.noonsite.com/place/grenada/view/customs",
    "https://www.allatsea.net/visiting-glorious-grenada-by-boat/"
   ],
-  "remarque": "Champ arriver réécrit en reformulant les faits du dossier, sans reprendre ses tournures. Le bureau de douane de Phare Bleu a été retiré, car le dossier ne le mentionne pas. Hog Island n'a pas d'escale publiée, seulement un point d'intérêt ; le texte décrit le mouillage tel que les sources le présentent, à vérifier sur place. La page de services du site Noonsite n'a pas pu être lue (accès refusé), donc aucun tarif ni fond précis n'est retenu. Les dates de 1979 et de 2008 viennent de sources qui ne concordent pas entièrement : à recouper.",
-  "_tours": 2,
-  "_cout_usd": 0.00309131
- }
+  "_tours": 6,
+  "_cout_usd": 0.0831358,
+  "_faux": []
+ },
+ "verifie": true
 }

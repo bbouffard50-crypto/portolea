@@ -1,7 +1,7 @@
 {
- "empreinte": "8d892849cc6b87689fa66f36387c05b32d7ef048",
+ "empreinte": "484c4ae24054f603d2535e26c2042f337f21f5b4",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Middle Caicos",
   "niveau": "île",
@@ -18,53 +18,52 @@
  "reponse": {
   "nom_article": "Middle Caicos",
   "description": [
-   "Middle Caicos est la plus grande île des Turks-et-Caïcos, avec environ 144 km² de terres. Un étroit passage la sépare de North Caicos, à laquelle une chaussée la relie, et Lorimer Creek la sépare de East Caicos. Peu peuplée, elle offre un paysage de calcaire, de forêts de pins et de mangroves, avec l'un des plus vastes réseaux de grottes sèches de la région. On vient ici pour la nature calme, les vestiges lucayens et les ruines de plantations, loin de l'animation de Providenciales.",
-   "Portolea ne publie pas d'escale de mouillage à Middle Caicos, et nous ne recommandons pas d'y mouiller faute de données vérifiées. Les côtes nord, face à l'Atlantique, sont exposées à la houle ; la côte sud est bordée de mangroves et d'estuaires soumis aux marées, sans mouillage signalé. Les bancs à l'ouest sont peu profonds, et les passes ne conviennent qu'aux petites embarcations. À terre, les grottes de Conch Bar se visitent avec un guide ; le droit d'entrée, annoncé à 20 dollars américains, reste à confirmer. Il n'y a qu'un hôtel et un restaurant aux horaires limités.",
-   "Ce paragraphe ne donne pas de sondes ni d'abris : consultez des cartes marines à jour et les autorités locales avant toute approche."
+   "Middle Caicos est la plus grande île des Turks-et-Caïcos, avec environ 145 km². Elle reste très peu peuplée : trois villages seulement, Conch Bar, Bambarra et Lorimers. Sa côte nord offre des falaises de calcaire, des plages blanches, des grottes et l'îlot rocheux de Dragon Cay, près de Mudjin Harbour, le site le plus visité. À l'intérieur, les grottes de Conch Bar forment un vaste réseau à sec, ancien lieu sacré des Lucayens.",
+   "Pour un voilier, l'île n'offre ni port d'entrée ni poste à quai vérifié. Le littoral est fait de bords de banc, de passes et de récifs exposés : on y approche avec prudence, avec une autonomie complète. Si l'on mouille, l'ancre et la chaîne doivent éviter les herbiers et les coraux. La visite se fait plutôt par la route ou en excursion, depuis North Caicos ou depuis un autre port d'entrée du pays.",
+   "À terre, l'île est calme : quelques villas à Bambarra et à Conch Bar, un seul hôtel à Mudjin Harbour, peu de commerces. Les grottes de Conch Bar se visitent uniquement avec un guide."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Middle Caicos n'est pas un port d'entrée. Les formalités se font à Providenciales, Grand Turk ou South Caicos, avant de rejoindre l'île. Un permis de circulation est exigé pour les séjours longs, selon les règles annoncées."
+    "Middle Caicos n'a pas de port d'entrée vérifié. Les formalités se font dans un port d'entrée officiel des Turks-et-Caïcos, avant de rejoindre l'île."
    ],
    [
-    "Mouillages",
-    "Aucun mouillage précis n'est publié. Les côtes nord sont exposées à l'Atlantique et à la houle ; à l'ouest, les bancs sont peu profonds et les passes étroites. Veillez à ne poser ni ancre ni chaîne sur les herbiers et les récifs."
-   ],
-   [
-    "Services à terre",
-    "Très peu de services : un seul hôtel, avec un restaurant aux horaires limités. Provisions, carburant et fournitures se trouvent surtout à North Caicos. De petits ferries passagers partent de Providenciales."
+    "Visite à terre",
+    "Le plus simple est de visiter par la route ou en excursion. Les grottes de Conch Bar ne s'explorent qu'accompagné d'un guide."
    ]
   ],
   "histoire": [
    [
-    "Période précolombienne",
-    "Les Lucayens occupent l'île, et au moins 38 de leurs sites y sont recensés."
+    "Vers 750 et après",
+    "Les Lucayens s'installent à Middle Caicos, où l'on compte au moins 38 sites archéologiques."
    ],
    [
-    "Fin du XVIIIe siècle",
-    "Des colons britanniques, dont des loyalistes, y établissent de grandes plantations."
-   ],
-   [
-    "XIXe siècle",
-    "Des plantations de coton et de sisal y sont exploitées ; leurs ruines subsistent, notamment à Haulover."
-   ],
-   [
-    "1842",
-    "Le navire négrier espagnol Trouvadore fait naufrage au large de l'île."
+    "Avant le XVIe siècle",
+    "Les Lucayens utilisent les grottes de Conch Bar comme lieu sacré et y laissent des pétroglyphes."
    ],
    [
     "Années 1880",
-    "Les grottes de Conch Bar servent de mine de guano."
+    "Les grottes de Conch Bar sont exploitées pour leur guano."
    ]
   ],
-  "evenements": [],
-  "sources": [
-   "https://en.wikipedia.org/wiki/Middle_Caicos",
-   "https://visittci.com/north-caicos-middle-caicos/about/about-middle-caicos"
+  "evenements": [
+   {
+    "mois": [
+     2
+    ],
+    "nom": "Valentine's Day Cup",
+    "texte": "Régate de maquettes de voiliers à Bambarra Beach, le samedi proche du 14 février, avec musique, artisanat et barbecue."
+   }
   ],
-  "remarque": "Le dossier classe Middle Caicos comme point d'intérêt, sans escale publiée : la page le dit. L'information sur les ports d'entrée provient d'extraits de recherche (page marinas de visittci, non lue) : à vérifier avant publication. Les dates du naufrage (1841 ou 1842) et la population varient selon les sources ; seule la date de 1842 est retenue. Le droit d'entrée aux grottes et les horaires sont annoncés, sans garantie.",
-  "_tours": 8,
-  "_cout_usd": 0.05893879
- }
+  "sources": [
+   "https://www.visittci.com/north-caicos-middle-caicos/about/about-middle-caicos",
+   "https://www.visittci.com/middle-caicos/conch-bar-caves",
+   "https://www.visittci.com/events/valentines-day-cup",
+   "https://en.wikipedia.org/wiki/Conch_Bar_Caves"
+  ],
+  "_tours": 2,
+  "_cout_usd": 0.019717200000000004,
+  "_faux": []
+ },
+ "verifie": true
 }

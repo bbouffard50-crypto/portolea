@@ -1,7 +1,7 @@
 {
- "empreinte": "06814a3aa3245114bf3eff19e25ec3cbc8bc7486",
+ "empreinte": "4d884a6f9dda33b4e85f3ea32f533ca55fdbdc8b",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Île Tintamarre",
   "niveau": "île",
@@ -16,50 +16,49 @@
   ]
  },
  "reponse": {
-  "nom_article": "Tintamarre",
+  "nom_article": "l'île Tintamarre",
   "description": [
-   "Tintamarre, appelée Flat Island en anglais, est une petite île de la mer des Caraïbes, à environ 3 km de Saint-Martin. Elle couvre environ 0,8 km² et porte une végétation de broussailles derrière la plage. Inhabitée aujourd'hui, elle a connu une ferme et une piste d'aviation. Les oiseaux de mer y nichent, notamment les paille-en-queue et les noddis bruns : on y vient pour la baignade, la nage avec masque et tuba et le calme, à condition de ne pas déranger les nids.",
-   "Pour un voilier, l'escale se fait sur les bouées de la Réserve naturelle. L'accès demande de la vigilance : l'approche par l'ouest ou le sud-ouest passe entre récifs et patates, et l'abri reste partiel, surtout quand la houle vient de l'est ou du nord-est. Rien n'est vendu à terre, ni eau, ni carburant, ni chantier. Le débarquement se fait en annexe sur les plages. Pour manger, les restaurants de plage sont à Pinel, en saison ; à Tintamarre, il n'y a rien."
+   "Tintamarre est une île basse et calcaire, inhabitée, à quelques milles au nord-est de Saint-Martin. Ses falaises d'une trentaine de mètres bordent la côte nord-est, exposée au large. Au sud, un lagon peu profond est protégé par un récif, devant une belle plage de sable. On y vient pour la baignade, le snorkeling et le calme, loin de l'agitation de la côte.",
+   "Pour un voilier, l'approche se fait par le sud-ouest, en évitant les patates de corail et les récifs. Le mouillage est devant la plage, côté sud-ouest : l'abri est partiel et la houle d'est ou de nord-est s'y fait sentir. Le littoral est dans la réserve naturelle de Saint-Martin : des bouées jaunes sont posées pour protéger les herbiers et le corail. Il ne faut jamais mouiller sur le récif ni dans les herbiers.",
+   "À terre, on débarque en annexe sur la plage. Il n'y a ni eau, ni carburant, ni restaurant, ni chantier : prévoyez tout à bord. L'île abrite la seule colonie nicheuse de noddis bruns de la région, très sensible au dérangement : restez discret près des zones de nidification."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Tintamarre n'a pas de port d'entrée. Côté français de Saint-Martin, les formalités se font à Marigot, à la capitainerie de la Marina Fort-Louis, point agréé. La déclaration de clearance se fait en ligne avant l'arrivée par la mer."
+    "Pas de port sur l'île. L'entrée dans le pays se fait à Saint-Martin, dans un port d'entrée comme Marigot ou Oyster Pond, où l'on remplit les formalités avant de rejoindre Tintamarre."
    ],
    [
-    "Bouées et nuit à bord",
-    "Le mouillage se fait sur les bouées de la Réserve, jamais sur récif, herbiers ou champs interdits. Dormir à bord demande une autorisation de la Réserve, à obtenir avant l'arrivée. Le nombre de bouées et le gabarit admis sont à vérifier auprès de la Réserve."
+    "Mouillage et bouées",
+    "Mouillage devant la plage au sud-ouest. Des bouées jaunes de la réserve sont installées, avec une limite de taille et de tonnage. Mouillage sur ancre toléré seulement sur sable, pour les petites unités. Se renseigner auprès de la réserve."
    ],
    [
-    "Approche et abri",
-    "Venir par l'ouest ou le sud-ouest, entre récifs et patates, avec une carte à jour et beaucoup de prudence. L'abri est partiel : la houle d'est ou de nord-est rend le mouillage inconfortable. Pas d'eau, de carburant ni de chantier à terre."
+    "Approche et services",
+    "Approche par l'ouest ou le sud-ouest, vigie à la proue : récifs et patates. Aucun service sur l'île. Ne pas mouiller dans la baie du nord (North Curve Bay), en protection totale."
    ]
   ],
   "histoire": [
    [
-    "Au XXe siècle",
-    "La famille van Romondt tient une ferme laitière sur l'île et y produit du coton de mer."
+    "Début du XXe siècle",
+    "Un colon néerlandais, Diederik Christian van Romondt, s'installe sur l'île, y cultive le coton et élève des moutons."
    ],
    [
-    "1913",
-    "Le quotidien parisien Le Journal publie un article intitulé « Le Roi de Tintamarre », consacré à l'exploitant de l'île."
+    "1932",
+    "L'île est vendue à un homme politique de la partie française de Saint-Martin."
    ],
    [
-    "Années 1940 et 1950",
-    "Une piste d'environ 500 mètres sert à une compagnie aérienne ; des carcasses d'avions abandonnées restent sur place."
-   ],
-   [
-    "1998",
-    "Création de la Réserve naturelle nationale de Saint-Martin, qui gère aujourd'hui les bouées de l'île."
+    "1946-1950",
+    "Une piste en terre et une base d'hydravions sur le lagon servent à une compagnie aérienne antillaise ; la piste ferme définitivement en 1950."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://reservenaturelle-saint-martin.com/en/sites-fragiles-decouvrir/tintamare",
-   "https://en.wikipedia.org/wiki/%c3%8ele_Tintamarre"
+   "https://fr.wikipedia.org/wiki/Île_Tintamarre",
+   "https://datazone.birdlife.org/site/factsheet/tintamarre-iba-st-martin-(to-france)/details"
   ],
-  "remarque": "Corrections par rapport à la version refusée : arriver ramené à 3 paires ; retrait des faits non vérifiés (calcaire, relief plat, forêt semi-décidue, statut du Conservatoire du littoral, veille active du capitaine, « de jour »). À trancher avant publication : nombre de bouées (3 ou 17 selon les pages de la Réserve) ; gabarit (35 pieds / 8 t ou 50 pieds / 15 t) ; ancrage sur sable pour les moins de 33 pieds, non confirmé par une seconde source ; dates de la piste et de la compagnie aérienne (1944-1952 ou 1946-1950), d'où la formulation « années 1940 et 1950 ». Le PDF de fiche de la Réserve n'a pas pu être lu. Les formalités à Marigot viennent de résultats de recherche (point agréé de clearance) ; le lieu de la police aux frontières n'est pas confirmé, donc non cité. Autorisation de nuit : exigée par la Réserve, les délais varient selon les sources. Aucune donnée de tarifs ; aucune fête ni régate annuelle sûre trouvée, donc évenements vide.",
-  "_tours": 8,
-  "_cout_usd": 0.05522771
- }
+  "_tours": 6,
+  "_cout_usd": 0.0697366,
+  "_faux": []
+ },
+ "verifie": true
 }

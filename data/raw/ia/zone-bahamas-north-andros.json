@@ -1,69 +1,75 @@
 {
- "empreinte": "fb499889b51b82c715fbbdec115fe3dfdac6d9ca",
+ "empreinte": "87e91d245fe881b690d34ffaf29b728b7f76c88c",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "North Andros",
   "niveau": "île",
   "pays": "Bahamas",
   "dans": "Andros",
   "escales": [
-   "Fresh Creek (mouillage)"
+   "Fresh Creek (mouillage)",
+   "Morgan’s Bluff (point d’intérêt)",
+   "Central Andros (point d’intérêt)"
   ],
   "guide": [
    "North Andros : Morgan’s Bluff et Fresh Creek — Mouillage et prix : Quais ou ancre dans secteurs reconnus, fonds sable/vase, bancs et récifs à cartographier. Fresh Creek n’est pas une baie profonde sur toute sa largeur.",
-   "North Andros : Morgan’s Bluff et Fresh Creek — Services et visite : Acheter eau, carburant et courses à terre sur rendez-vous ; plein direct et levage NC. Voiture sur commande locale ; blue holes et excursion de récif."
+   "North Andros : Morgan’s Bluff et Fresh Creek — Services et visite : Acheter eau, carburant et courses à terre sur rendez-vous ; plein direct et levage NC. Voiture sur commande locale ; blue holes et excursion de récif.",
+   "Andros central, Mangrove Cay et South Andros — Mouillage et prix : Bights et chenaux souvent très bas et soumis à courant. Ports de localité et haltes conditionnelles, pas de raccourci fiable pour quillard ni de place de nuit vérifiée ici.",
+   "Andros central, Mangrove Cay et South Andros — Services et visite : Autonomie, transport/ravitaillement à terre à organiser ; récif et mangrove avec opérateur local, pas de service nautique garanti."
   ]
  },
  "reponse": {
   "nom_article": "North Andros",
   "description": [
-   "North Andros est la partie septentrionale d'Andros, la plus grande île des Bahamas, posée sur l'Atlantique à une cinquantaine de kilomètres à l'ouest de Nassau. La côte est est bordée par une longue barrière de récifs, et la mer y tombe vers le Tongue of the Ocean, un bras de mer qui dépasse 2 000 m de profondeur. L'île compte une très forte concentration de trous bleus. Elle attire surtout les navigateurs qui cherchent des mouillages calmes et peu fréquentés, loin de la foule des Exumas.",
-   "Pour un voilier, l'escale retenue est Fresh Creek, où l'on mouille ou accoste aux quais dans les secteurs reconnus. Le fond y est de sable ou de vase, avec des bancs et des récifs à repérer avant d'entrer. Le chenal n'est pas profond sur toute sa largeur. À terre, on trouve de l'eau, du carburant et des courses, à organiser à l'avance, et une voiture peut être commandée sur place. Les excursions vers les trous bleus et les sorties sur la barrière complètent le séjour."
+   "North Andros est la partie nord d'Andros, la plus grande île des Bahamas. Plate, couverte de pinèdes et de mangroves, elle compte un peu plus de 4 000 habitants, répartis en villages dispersés : Morgan's Bluff, Nicholls Town, Lowe Sound, Mastic Point, Red Bays, Stafford Creek. On y vient pour une côte peu fréquentée, loin de la foule des Abacos et des Exumas, avec de grands bancs et le long récif-barrière qui borde la côte est.",
+   "Pour un voilier, l'approche demande de la prudence : bancs, têtes de corail et fonds irréguliers obligent à naviguer à vue et avec des cartes à jour. Morgan's Bluff, au nord, offre un petit port et un mouillage assez abrité, mais exposé par vent de nord à nord-ouest. À Fresh Creek, sur la côte est, on passe par une brèche du récif ; la crique est peu profonde et mouiller à l'intérieur est un pis-aller. À terre, les services restent limités : eau, carburant et vivres s'organisent à l'avance."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Fresh Creek figure parmi les lieux où la douane et l'immigration interviennent à Andros, mais les listes officielles divergent. Appelez à l'avance l'aéroport ou le quai public de Fresh Creek pour vérifier qu'un agent viendra ce jour-là."
+    "Morgan's Bluff est le point d'arrivée habituel dans le nord de l'île, avec la liaison par ferry depuis Nassau. Le permis de croisière dépend de la longueur du bateau : 250 $ pour 30 jours entre 30 et 50 pieds. Un permis de pêche est nécessaire pour pêcher."
    ],
    [
-    "Mouillage et quai",
-    "Le mouillage se fait dans les secteurs reconnus, sur sable ou vase, en surveillant bancs et récifs. La brèche dans le récif offre une profondeur annoncée d'environ 4 à 6 m, sans garantie. Arriver environ deux heures avant la pleine mer facilite l'accostage."
+    "Mouillages et ports",
+    "Morgan's Bluff : petit port, mouillage correct sauf par vent de nord ou nord-ouest, taons nombreux. Fresh Creek : passe dans le récif à 1,5 mille à l'est, fonds de 2 à 3 m, tenue douteuse ; mieux vaut prendre un quai que mouiller dans la crique."
    ],
    [
-    "Services à terre",
-    "L'eau, le carburant et les courses se organisent sur rendez-vous. Le plein peut se faire directement à quai, et un levage est proposé. Une voiture peut être commandée localement."
+    "Services et visite",
+    "Eau, carburant et courses se commandent à terre ; voiture sur réservation locale. Blue holes et sorties sur le récif se font avec un opérateur du lieu. Pas de service nautique garanti, prévoir une bonne autonomie."
    ]
   ],
   "histoire": [
    [
-    "Vers 800 à 1500",
-    "Les Lucayens, groupe des Taïnos, peuplent peu à peu l'île."
+    "Époque ancienne",
+    "Des vestiges archéologiques ont été retrouvés dans la grotte de Morgan, près de Morgan's Bluff."
    ],
    [
-    "1509",
-    "Des Espagnols commencent à capturer des Lucayens pour les réduire en esclavage à Hispaniola ; l'île reste ensuite presque sans habitants."
+    "Légende",
+    "Le promontoire et la grotte portent le nom du corsaire Henry Morgan, qui y aurait caché un trésor, selon la tradition locale."
    ],
    [
-    "XVIIe-XVIIIe siècles",
-    "Morgan's Bluff et la grotte voisine, au nord de l'île, portent le nom du corsaire Henry Morgan."
+    "1838",
+    "Construction de l'église anglicane St. Margaret à Nicholls Town ; celle de Mastic Point date de 1849."
    ],
    [
-    "1964",
-    "La construction de la base AUTEC commence à Fresh Creek ; elle deviendra l'un des principaux employeurs de l'île."
-   ],
-   [
-    "10 juillet 1973",
-    "Les Bahamas deviennent indépendantes."
+    "1996",
+    "Création du district administratif de North Andros."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Andros_Island",
-   "https://en.wikipedia.org/wiki/Fresh_Creek"
+   "https://en.wikipedia.org/wiki/North_Andros",
+   "https://waterwayguide.com/anchorage/2-1060/fresh-creek",
+   "https://www.waterwayguide.com/anchorage/2-1056/morgans-bluff",
+   "https://www.cruisingworld.com/destination-andros"
   ],
-  "remarque": "Non vérifié : les listes de ports d'entrée se contredisent (le PDF officiel des douanes n'a pas pu être lu) ; Morgan's Bluff, citée dans le dossier, n'a pas d'escale publiée ici. Les profondeurs, tarifs et délais sont des témoignages, à confirmer. La page Wikipedia de Fresh Creek présente une population incohérente (1995 ou 2000) : je ne l'ai pas utilisée. Le levage « NC » du dossier n'est pas détaillé, je l'ai gardé sans précision.",
-  "_tours": 9,
-  "_cout_usd": 0.06976877
- }
+  "_tours": 2,
+  "_cout_usd": 0.0359432,
+  "_faux": [
+   "fait faux : « Morgan's Bluff est le point d'arrivée habituel dans le nord de l'île, avec la liaison par ferry depuis Nassau. » → Préciser que les ports d'entrée officiels sont Fresh Creek (Central Andros) et San Andros. Morgan's Bluff n'est pas un port d'entrée : il faut y avoir fait ses formalités ailleurs ou convenir à l'avan",
+   "fait faux : « À Fresh Creek, sur la côte est, on passe par une brèche du récif ; la crique est peu profonde et mouiller à l'intérieur  » → Indiquer que Fresh Creek se trouve à Central Andros, au sud de North Andros, et que c'est un port d'entrée officiel (douane et immigration, bureau ouvert du lundi au vendredi, 9 h à 17 h). Ou retirer "
+  ]
+ },
+ "verifie": false
 }

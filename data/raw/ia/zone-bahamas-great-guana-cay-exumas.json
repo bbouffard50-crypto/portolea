@@ -1,7 +1,7 @@
 {
- "empreinte": "07a8aefc4b166ada8f7d6a70d7ff35541ae2a25e",
+ "empreinte": "05cfe7576763ff1ea75686c42e60be204dc7741c",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Great Guana Cay",
   "niveau": "île",
@@ -17,43 +17,44 @@
   ]
  },
  "reponse": {
-  "nom_article": "Great Guana Cay",
+  "nom_article": "Great Guana Cay (Exumas)",
   "description": [
-   "Great Guana Cay est une île des Exumas, au cœur de l'archipel des Bahamas. Son village de Black Point en est le principal lieu habité et la deuxième agglomération de l'archipel. Ce n'est pas une station balnéaire : la vie y reste celle d'une ville de travail, où le tressage de la paille perdure. On y vient pour une escale simple, à l'écart des grands complexes hôteliers.",
-   "Pour un voilier, l'essentiel est le mouillage de Black Point : une grande baie de sable devant le village, avec des fonds annoncés de 3 à 6 m, sans bouée ni permis d'ancrage. La tenue est inégale, car des plaques d'herbe alternent avec le sable, et la baie devient exposée si le vent passe à l'ouest. Vérifiez votre accroche avant de quitter le bord. Prévenez aussi les douanes avant d'arriver, puisque l'entrée y est sur demande.",
-   "À terre, on trouve une laverie citée comme très bonne, du pain commandé à la boulangerie, du conch salad et le courrier par bateau postal. Les repas et l'appoint restent à confirmer sur place. Les îlots voisins ne sont pas des escales de levage : prévoyez votre autonomie en eau et en gazole, car le carburant n'est pas garanti à Black Point."
+   "Great Guana Cay est une longue île étroite du centre des Exumas, aux Bahamas, au sud de Staniel Cay. À ne pas confondre avec l'île du même nom des Abacos. Sa côte ouest regarde le Grand Banc, ses plages et ses falaises basses regardent la mer profonde de l'Exuma Sound. Le rythme y est lent, loin des foules de Staniel Cay.",
+   "L'île abrite Black Point, l'un des villages les plus vivants de la chaîne, vers le sud de l'île. C'est l'escale principale des voiliers : on y mouille devant le village, sur le sable, quand le vent est favorable, et on débarque en annexe. On y trouve de quoi faire un petit avitaillement, prendre un repas et, selon les saisons, faire sa lessive.",
+   "Le courant est sensible dans les passes entre les cays voisins. Les très petits fonds côté banc ne se prêtent pas à l'ancre pour un voilier de croisière, et il ne faut pas compter sur un ponton privé. Les cays voisins, comme Little Farmer's Cay et Cave Cay, demandent d'être autonome en eau et en carburant."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Black Point figure parmi les ports d'entrée des Exumas, mais en « sur demande » : prévenez les douanes avant d'arriver. Les listes ne donnent ni horaires ni contact fiable, à vérifier auprès des autorités."
+    "Entrée dans le pays",
+    "Great Guana Cay n'est pas un port d'entrée. Les formalités d'entrée aux Bahamas se font dans un port d'entrée officiel du pays, avant de poursuivre vers le village."
    ],
    [
-    "Mouillage",
-    "Grande baie sableuse devant le village, fonds annoncés de 3 à 6 m. Pas de bouée ni de permis. Tenue inégale sur les plaques d'herbe ; baie exposée si le vent passe à l'ouest. Données annoncées, sans garantie."
+    "Mouillage de Black Point",
+    "Grande baie d'ancrage devant le village, fond de sable, entre Dotham Point et Black Point. Choisir une météo favorable. Une bouée ou un quai ne s'utilise qu'avec l'accord de son propriétaire."
    ],
    [
-    "Services à terre",
-    "Laverie, pain, conch salad et courrier par bateau postal. Repas et appoint à confirmer. Pour le carburant et l'eau, prévoyez votre autonomie : les îlots voisins ne sont pas des escales de levage."
+    "Services et approche",
+    "Appoint, repas et laverie au village, à confirmer sur place. Aux petits cays voisins, prévoir eau, gazole et essence à bord. Passes avec courant : les franchir avec prudence, à l'étale."
    ]
   ],
-  "histoire": [
-   [
-    "1973",
-    "Les Bahamas deviennent un État indépendant du Royaume-Uni le 10 juillet 1973."
-   ],
-   [
-    "Époque non précisée",
-    "Black Point a longtemps vécu du tressage de la paille, activité qui s'y poursuit."
-   ]
+  "histoire": [],
+  "evenements": [
+   {
+    "mois": [
+     8
+    ],
+    "nom": "Black Point Regatta",
+    "texte": "Régate de sloops traditionnels bahaméens au large de Black Point, pendant le week-end de l'Émancipation, début août."
+   }
   ],
-  "evenements": [],
   "sources": [
-   "https://yachtway.com/places-to-go/black-point-settlement/",
-   "https://www.myoutislands.com/bahamas-sailing/bahamas-ports-of-entry"
+   "https://waterwayguide.com/anchorage/2-1151/black-point-settlement",
+   "https://www.uncommoncaribbean.com/?p=18261",
+   "https://pandionsail.blogspot.com/2018/07/trip-to-town-black-point-settlement.html"
   ],
-  "remarque": "Les résultats de recherche mêlent souvent cette île aux Great Guana Cay des Abacos (autre île, autre histoire) : j'ai écarté ces contenus. Pages non lues : noonsite et Waterway Guide (accès refusé). Le dossier cite aussi Little Farmer's et Cave Cay, non traitées ici faute de sources lues. Aucune information fiable sur les fêtes ou régates locales : rubrique vide. Profondeurs et services sont annoncés et peuvent avoir changé ; le carburant est à confirmer.",
-  "_tours": 10,
-  "_cout_usd": 0.05646418
- }
+  "_tours": 6,
+  "_cout_usd": 0.0640089,
+  "_faux": []
+ },
+ "verifie": true
 }

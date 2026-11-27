@@ -1,7 +1,7 @@
 {
- "empreinte": "cf574a1cc94cd140da926ddba2bb63e822ab146e",
+ "empreinte": "8809821dc40a74eb6a904d5ba27341daea05e32a",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Samana Cay",
   "niveau": "île",
@@ -18,52 +18,55 @@
  "reponse": {
   "nom_article": "Samana Cay",
   "description": [
-   "Samana Cay est un petit cay bas de l'archipel des Bahamas, dans sa partie sud-est, à une vingtaine de milles au nord-est de Crooked Island et d'Acklins. Long d'environ 16 kilomètres et large de 3 au maximum, il est aujourd'hui inhabité et bordé de récifs. Son intérêt tient à son histoire, car certains chercheurs y voient le lieu du premier débarquement de Colomb, et à sa nature, puisque c'est une zone d'oiseaux de mer. Pour un marin, c'est avant tout un lieu à regarder de loin ou à découvrir avec un guide local.",
-   "Pour un voilier, Samana Cay reste un point d'intérêt, pas une escale publiée : on n'y passe pas la nuit, et aucune bouée ni aucun service n'est confirmé. Ses récifs et ses faibles profondeurs demandent une connaissance locale avant toute approche. Les escales utiles se trouvent sur Crooked Island et Acklins, où Pittstown, Landrail Point, French Wells et Albert Town servent de repères de côte, avec des courants et des bancs peu profonds à anticiper."
+   "Samana Cay est une île basse et inhabitée du sud-est des Bahamas, à une vingtaine de milles dans le nord-est d'Acklins. Elle mesure une quinzaine de kilomètres de long pour trois au plus, avec une forme de chauve-souris. Des récifs l'entourent. Des vestiges lucayens y ont été trouvés, et une partie des chercheurs y place le premier atterrissage de Christophe Colomb en 1492, thèse très discutée.",
+   "Pour un voilier, c'est une escale isolée et sauvage, sans port, sans bouée connue ni service. L'approche demande de la prudence : récifs autour de l'île, hauts-fonds et courants dans les passes qui mènent vers les eaux profondes, plusieurs épaves dans le chenal à l'ouest. Un mouillage de jour est possible entre Propeller Cay et l'île par beau temps. Pas de mouillage de nuit à prévoir : l'abri est faible.",
+   "À terre, on ne trouve rien : ni commerce ni habitants, des moustiques en nombre, et les ruines d'un ancien village au sud. Les pêcheurs d'Acklins viennent y couper l'écorce de cascarille. Tout l'avitaillement se fait à Crooked Island ou Acklins, à vérifier selon les villages."
   ],
   "arriver": [
    [
-    "Formalités d'entrée",
-    "Samana Cay ne porte pas de port d'entrée. Les formalités d'arrivée aux Bahamas se font dans un port d'entrée officiel ; la liste en vigueur est à consulter avant la route."
+    "Entrée dans le pays",
+    "Aucun port d'entrée sur Samana Cay. Les formalités se font avant, dans un port d'entrée des Bahamas ; le pavillon de quarantaine reste hissé jusqu'à l'accomplissement des formalités."
    ],
    [
-    "Mouillage et abris",
-    "Aucun mouillage ni service n'est annoncé à Samana Cay. Sur Crooked Island et Acklins, les villages de Pittstown, Landrail Point, French Wells et Albert Town servent de repères ; leurs abords demandent une carte à jour et des profondeurs vérifiées sur place."
+    "Mouillage",
+    "Mouillage de jour possible entre Propeller Cay et Samana Cay, par fonds d'environ 5 m, sur la traversée depuis Atwood Harbour. Pas de bouée ni d'abri sûr pour la nuit."
    ],
    [
-    "Terre et ravitaillement",
-    "Le ravitaillement varie d'un village à l'autre, et aucun chantier ni station à flot n'est annoncé. Les déplacements à terre se font en taxi, sur arrangement avec un chauffeur local. L'aéroport Colonel Hill se trouve sur Crooked Island."
+    "Approche",
+    "Naviguer de jour, soleil dans le dos, avec un œil sur les récifs de ceinture et les courants des passes. Épaves dans le chenal ouest. Pas de services : se ravitailler à Acklins ou Crooked Island."
    ]
   ],
   "histoire": [
    [
-    "1492",
-    "Certains chercheurs proposent Samana Cay comme lieu du premier débarquement de Christophe Colomb, hypothèse contestée face à San Salvador."
-   ],
-   [
-    "1882",
-    "Un responsable américain propose d'identifier Samana Cay à Guanahani, sans que cette idée s'impose."
-   ],
-   [
-    "1986",
-    "Une étude publiée par une société de géographie américaine défend Samana Cay comme premier landfall ; sa méthode est critiquée."
-   ],
-   [
-    "Première moitié du XXe siècle",
-    "Une population permanente vit sur l'île. Les ruines de ce hameau subsistent au sud, près de l'extrémité ouest."
-   ],
-   [
     "Époque précolombienne",
-    "Dix sites lucayens ont été recensés sur l'île par des archéologues."
+    "Des Lucayens ont vécu sur l'île ; figurines et tessons y ont été découverts dans les années 1980."
+   ],
+   [
+    "1492",
+    "Colomb traverse les Bahamas ; certains chercheurs situent son premier atterrissage sur Samana Cay, mais la thèse dominante désigne San Salvador."
+   ],
+   [
+    "1849",
+    "L'équipage du brick américain William Davis, naufragé sur les French Cays, gagne Samana Cay à la rame."
+   ],
+   [
+    "1ère moitié du XXe siècle",
+    "L'île abrite une population permanente, dont les ruines du village subsistent au sud."
+   ],
+   [
+    "1948 à 1972",
+    "Trois cargos coulent dans le chenal à l'ouest de l'île : Earles Transport (1948), Jorge (1970), Patricia R (1972)."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Samana_Cay",
-   "https://www.bahamas.com/islands/acklins"
+   "http://www.tribune242.com/news/2025/aug/15/the-bat-shaped-cay-where-ships-came-to-their-end",
+   "https://www.britannica.com/place/Samana-Cay"
   ],
-  "remarque": "Le dossier ne décrit aucun mouillage à Samana Cay ; la page reste donc sans service. Le port d'entrée de la zone et les profondeurs n'ont pas été confirmés par les pages lues. Les détails de l'entrée au pays sont à vérifier auprès des autorités avant la route. Corrections : la section arriver a été reformulée pour ne plus reprendre les tournures du dossier ; le ferry Acklins–Crooked Island et le chenal de French Wells, non confirmés, ont été retirés.",
-  "_tours": 2,
-  "_cout_usd": 0.00256887
- }
+  "_tours": 7,
+  "_cout_usd": 0.0725055,
+  "_faux": []
+ },
+ "verifie": true
 }

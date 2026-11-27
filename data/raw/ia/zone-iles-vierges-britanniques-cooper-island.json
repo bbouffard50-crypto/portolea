@@ -1,7 +1,7 @@
 {
- "empreinte": "cc19d47593c7e6318d0fd74c2034c20035b52060",
+ "empreinte": "afe8eae204d5b198a15ea088ce20965a16043b88",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cooper Island",
   "niveau": "île",
@@ -19,32 +19,48 @@
  "reponse": {
   "nom_article": "Cooper Island",
   "description": [
-   "Cooper Island est un petit caye vallonné des Îles Vierges britanniques, à environ 4 milles au sud de Tortola. Hormis un hôtel-club de plage et quelques maisons privées, l'île est peu construite et très calme. Elle comptait 26 habitants au recensement de 2010. Tout près, la zone de plongée sur épaves, populaire auprès des plongeurs, en fait une escale appréciée pour ceux qui aiment les fonds.",
-   "Pour un voilier, l'escale est Manchioneel Bay, sur la côte nord-ouest, où un champ de bouées gérées par un opérateur commercial accueille les bateaux jusqu'à 60 pieds. L'ancrage est interdit dans le champ, et la tenue sur fond d'herbiers est jugée médiocre à l'extérieur. Arriver tôt : les bouées vont au premier arrivé. À terre, le beach club propose restaurant, rhum bar, café, une petite brasserie solaire et une boutique."
+   "Cooper Island est une petite île des Îles Vierges britanniques, au sud du canal Sir Francis Drake, face à Tortola. Elle compte une poignée d'habitants, quelques propriétés privées et un seul établissement ouvert aux visiteurs, un petit hôtel de plage. Collines vertes, plages calmes et eau claire en font une halte appréciée, à une courte traversée de Road Town.",
+   "Pour un voilier, tout se passe à Manchioneel Bay, sur la côte nord-ouest. La baie est équipée d'un champ de bouées pour unités jusqu'à 60 pieds ; il est interdit d'y mouiller sur ancre. Les bouées blanches se prennent dans l'ordre d'arrivée et sont souvent toutes occupées vers midi. Les bouées orange, au sud de la baie, se réservent par application le jour même. Les herbiers sont fragiles : mieux vaut ne pas ancrer à proximité.",
+   "À terre, deux pontons pour annexes (places limitées) mènent à un restaurant, un bar à rhum, une micro-brasserie, un café-glacier, une boutique et un centre de plongée. Il n'y a pas de collecte des déchets : gardez vos ordures à bord. L'île n'a ni chantier ni avitaillement complet ; pour cela, il faut gagner Road Town ou Virgin Gorda."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Cooper n'a ni douane ni immigration : il faut faire les formalités à l'arrivée à Road Town (Tortola), port d'entrée le plus souvent cité. Spanish Town (Virgin Gorda) : statut et horaires incertains, à confirmer auprès des douanes avant d'y aller."
+    "Formalités",
+    "Cooper Island n'a pas de bureau d'entrée. L'arrivée dans le territoire se fait dans un port d'entrée officiel, comme Road Town ou West End à Tortola, ou Spanish Town à Virgin Gorda."
    ],
    [
-    "Mouillage à Manchioneel Bay",
-    "Champ de bouées d'environ 30 selon les sources, les chiffres varient. Attribution au premier arrivé, champ souvent complet en milieu de journée. Tarif à demander sur place. Ancrage interdit dans le champ ; hors du champ, au-delà des herbiers, tenue médiocre."
+    "Manchioneel Bay",
+    "Champ de bouées jusqu'à 60 pieds et 20 tonnes. Bouées blanches : premier arrivé, paiement une fois amarré. Bouées orange : réservation le jour même. Ancre interdite dans le champ ; mouillage possible hors du champ, à Haulover Bay ou à Salt Island."
    ],
    [
-    "Annexe et déchets",
-    "Accoster l'annexe aux deux pontons de part et d'autre du beach club, sans l'attacher au ponton, qui peut être dégagé pour les opérations ou les secours. Pas de collecte des déchets sur l'île : les rapporter à bord."
+    "À terre",
+    "Deux pontons d'annexes, restaurant, bar, brasserie, glaces et glace en sacs, boutique, plongée. Pas de ramassage des ordures. Restez du côté public de l'hôtel."
    ]
   ],
-  "histoire": [],
+  "histoire": [
+   [
+    "Origine du nom",
+    "L'origine du nom reste incertaine ; une hypothèse l'attribue à une famille hollandaise de premiers colons, les Koop."
+   ],
+   [
+    "Depuis 1910",
+    "Un fermier, Samuel Joseph White, cultive Cistern Point à partir de 1910 et vend sa production à Road Town."
+   ],
+   [
+    "XXe siècle",
+    "L'île appartient à plusieurs familles, dont les Abbott, les White et les Smith."
+   ]
+  ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Cooper_Island_(British_Virgin_Islands)",
    "https://cooperislandbeachclub.com/yachtsmen/",
-   "https://www.bvitourism.com/travel/arriving-by-sea"
+   "https://en.wikipedia.org/wiki/Cooper_Island_(British_Virgin_Islands)",
+   "https://cooperislandbeachclub.com/?p=478",
+   "https://www.bvinationalparkstrust.org/marine-conservation-programme"
   ],
-  "remarque": "Histoire et événements laissés vides : les pages lues ne donnent pas de dates ou faits d'histoire établis, et aucune fête ou régate sûre n'a été trouvée. Nombre de bouées, statut des ports d'entrée et horaires de Spanish Town sont contradictoires entre sources : à vérifier avant la traversée. Les profondeurs et tarifs ne sont pas publiés ici.",
-  "_tours": 8,
-  "_cout_usd": 0.05453132
- }
+  "_tours": 7,
+  "_cout_usd": 0.0892236,
+  "_faux": []
+ },
+ "verifie": true
 }

@@ -1,44 +1,45 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Hassel_Island,_U.S._Virgin_Islands, https://www.nps.gov/viis/planyourvisit/boating-information.htm. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.visitusvi.com/st-thomas/take-a-trip-to-hassel-island-off-st-thomas/, https://en.wikipedia.org/wiki/Hassel_Island,_U.S._Virgin_Islands. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Hassel Island",
  "description": [
-  "Hassel Island est une petite île du port de Charlotte Amalie, à Saint-Thomas, dans les Îles Vierges américaines. Autrefois reliée à Saint-Thomas par une presqu’île, elle en a été séparée par un chenal creusé au XIXe siècle. Sa superficie varie selon les sources. Elle est surtout connue pour son patrimoine : forts construits à l’époque des guerres napoléoniennes et des Danois, anciens slips de carénage. Une grande partie appartient au parc national des îles Vierges, qui y organise quelques visites guidées. On y vient pour la promenade et l’histoire.",
-  "Pour un voilier, Portolea ne publie pas d’escale de mouillage à Hassel Island, seulement un point d’intérêt. Avant toute approche, vérifiez l’accès, le statut de réserve et la nature des fonds, que nous n’avons pas pu confirmer. Des cartes anciennes montrent la baie de Careening Cove, mais son usage actuel comme mouillage n’est pas établi. Il n’y a pas de chantier sur l’île, et il ne faut pas compter sur de l’eau ni du carburant. Pour les courses, Saint-Thomas est facile à rejoindre."
+  "Hassel Island est une petite île inhabitée de 135 acres, au cœur de la rade de Charlotte Amalie, juste au sud de Saint Thomas et à l’est de Water Island. Longtemps rattachée à Saint Thomas, elle en a été séparée par un chenal creusé dans les années 1860. On y vient pour ses sentiers, ses vues sur le port et ses ruines militaires et industrielles, dont Fort Willoughby et le chantier de halage Creque.",
+  "Pour un voilier, l’île est avant tout une visite à la journée. Aucun mouillage ou port n’y est établi : l’accès à terre, les fonds et les règles de mouillage dépendent du statut d’espace protégé de la majeure partie de l’île, et il vaut mieux se renseigner auprès du service du parc avant de laisser tomber l’ancre. Il n’y a ni chantier, ni eau, ni carburant, ni commerce sur place.",
+  "Les équipages qui mouillent dans la rade de Charlotte Amalie ou à Water Island rejoignent l’île en annexe, en kayak ou par bateau-taxi. Les courses et les services se font de l’autre côté du chenal, à Saint Thomas, qui reste à quelques minutes. Prévoyez eau, chapeau et bonnes chaussures : le terrain est inégal."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Le port d’entrée le plus proche est Charlotte Amalie, à Saint-Thomas. Les douanes américaines (CBP) ont pu déplacer leur bureau et changer d’horaires : vérifiez avant d’arriver."
+   "Entrée dans le pays",
+   "L’entrée aux Îles Vierges américaines se fait à Charlotte Amalie, Saint Thomas, tout près de l’île. Les formalités se règlent à Saint Thomas, pas à Hassel Island."
   ],
   [
-   "Mouillage à Hassel",
-   "Portolea ne publie pas de mouillage ici. L’île est en grande partie dans le parc national, qui la gère. Demandez au parc si l’accès et le mouillage sont permis avant toute approche."
+   "Mouillage et accès",
+   "Pas de mouillage ni d’amarrage aménagé connu sur l’île. L’essentiel du territoire relève du parc national : demandez les règles en vigueur avant de mouiller, et préférez la rade de Charlotte Amalie ou Water Island."
   ],
   [
-   "Services à terre",
-   "Pas de chantier, et il ne faut pas compter sur de l’eau ni du carburant à Hassel. Les courses se font à Saint-Thomas, facile à rejoindre depuis l’île."
+   "Services",
+   "Aucun service sur l’île : ni eau, ni carburant, ni chantier. Les avitaillements se font à Saint Thomas, notamment du côté de Crown Bay et de Frenchtown, à courte distance."
   ]
  ],
  "histoire": [
   [
-   "vers 1801-1802",
-   "Des forts sont construits sur l’île, dont le fort Willoughby et le fort Shipley."
+   "Vers 1687",
+   "Careening Cove, sur la côte de l’île, figure déjà sur les cartes comme lieu de carénage."
   ],
   [
-   "1860",
-   "Le gouvernement danois creuse un chenal qui sépare l’île de Saint-Thomas."
+   "Années 1860",
+   "Les Danois creusent un chenal qui sépare l’île de Saint Thomas et améliore la circulation de l’eau dans le port."
   ],
   [
-   "1919",
-   "Le génie de l’armée américaine élargit ce chenal, peu après l’achat des îles par les États-Unis."
+   "Vers 1801-1802",
+   "Pendant les guerres napoléoniennes, les Britanniques occupent l’île et y bâtissent Fort Willoughby, Fort Shipley et la batterie de Cowell."
   ],
   [
-   "1976",
-   "La partie sud de l’île entre au Registre national des lieux historiques."
+   "Vers 1850-1870",
+   "La Royal Mail Steam Packet Company en fait sa base des Antilles ; la Hamburg America Line y installe un dépôt de charbon en 1871."
   ],
   [
-   "1978",
-   "Le parc national des îles Vierges achète l’essentiel de l’île à la famille Paiewonsky."
+   "1976-1978",
+   "L’île est inscrite au registre national des lieux historiques, puis le parc national des Îles Vierges en achète l’essentiel en 1978."
   ]
  ]
 }

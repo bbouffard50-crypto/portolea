@@ -1,32 +1,33 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Little_Farmer%27s_Cay, https://yachtway.com/places-to-go/little-farmer-s-cay/, https://sailmagazine.com/cruising/windshifts-the-many-fs-of-little-farmers-cay/. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://sailmagazine.com/cruising/windshifts-the-many-fs-of-little-farmers-cay/, https://en.wikipedia.org/wiki/Little_Farmer%27s_Cay, https://yachtway.com/places-to-go/little-farmer-s-cay/, https://waterwayguide.com/anchorage/2-4159/farmers-cay-yacht-club-anchorage, https://southernboating.com/destinations/bahamas/bahamian-festivals/. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Little Farmer’s Cay",
  "description": [
-  "Little Farmer’s Cay est une petite île des Exumas, aux Bahamas, rattachée au district de Black Point. Elle compte peu d’habitants, qui vivent en grande partie de la mer, et son village reste très petit. On y vient surtout pour une pause calme au bord du grand banc sableux, à l’écart des îles les plus fréquentées, et pour découvrir un mode de vie insulaire très simple.",
-  "Pour un voilier, le mouillage principal est une zone de sable, à 3 à 8 m de fond annoncés, sans permis, face au village ou dans la poche au nord de la passe. Des bouées y sont signalées, mais leur usage se fait sur accord. L’accès passe par la passe de Farmers Cut, où le courant porte plusieurs nœuds : on la franchit à l’étale ou dans le sens du courant. À terre, on trouve quelques bars et restaurants et peu de vivres frais. Carburant et eau sont à prévoir avant l’arrivée, et aucun quai n’est annoncé."
+  "Little Farmer’s Cay est un petit îlot habité des Exumas, au sud de Staniel Cay et de Black Point, dans le district de Black Point. Une cinquantaine à une soixantaine de personnes y vivent. C’est l’un des plus petits villages des Bahamas, calme et tourné vers la mer. On y vient pour son accueil, son bar de plage et sa fête de début février.",
+  "Pour un voilier, l’escale se fait côté ouest, sur le banc, devant la plage. On mouille sur le sable, par temps établi d’est. Le fond est de quelques mètres, avec des têtes de corail et des bancs à éviter : l’approche se fait à vue et avec soin. Le yacht club de l’île loue des corps-morts et possède un quai ; il faut s’entendre avec lui avant de s’amarrer.",
+  "À terre, on trouve un bar-grill sur la plage, un restaurant familial et une piste d’aviation à deux pas. Les produits frais sont rares. Pour l’appoint, la laverie et les repas, Black Point, plus au nord, est mieux pourvu. Farmer’s Cut, la passe vers Exuma Sound, a un courant fort et se passe à l’étale."
  ],
  "arriver": [
   [
-   "Mouillage principal",
-   "Fond de sable, 3 à 8 m annoncés, sans permis. Face au village ou dans la poche au nord de la passe. Bouées signalées, à utiliser sur accord. Tenue au mouillage non précisée."
+   "Formalités",
+   "L’îlot n’est pas un port d’entrée. L’entrée aux Bahamas se fait dans un port officiel, comme George Town, plus au sud dans les Exumas, avant de rejoindre les petits cays."
   ],
   [
-   "Passe de Farmers Cut",
-   "Passe étroite à fort courant de marée, parfois plusieurs nœuds. À franchir à l’étale ou dans le sens du courant, jamais le vent contre la marée. Sortie au jusant pour quitter l’île."
+   "Mouillage et quai",
+   "Mouillage sur sable côté ouest, par vent d’est. Corps-morts et quai au yacht club, sur accord. Éviter les très petits fonds du banc et les têtes de corail ; beaucoup de bateaux en février."
   ],
   [
-   "Services et approche",
-   "Peu de ressources à terre : quelques bars et restaurants, vivres frais rares. Carburant et eau à prévoir avant l’arrivée. Pas de quai ni de ponton annoncé. Piste d’aviation proche du village."
+   "Farmer’s Cut et services",
+   "La passe vers Exuma Sound court à plusieurs nœuds : la franchir à l’étale. Restaurant et bar sur place, produits frais limités ; prévoir eau et carburant pour l’autonomie."
   ]
  ],
  "histoire": [
   [
-   "2010",
-   "Le recensement de la population indique 66 habitants sur l’île."
+   "Fin des années 1980",
+   "Roosevelt et Shirley Nixon fondent le Farmer’s Cay Yacht Club, qui accueille depuis les plaisanciers sur l’îlot."
   ],
   [
-   "2015",
-   "Un reportage décrit la régate de février, où des voiliers de classe C arrivent par le bateau postal."
+   "Recensement de 2010",
+   "L’île compte 66 habitants, ce qui en fait l’un des plus petits villages du pays."
   ]
  ],
  "evenements": [
@@ -34,8 +35,8 @@
    "mois": [
     2
    ],
-   "nom": "Farmer’s Cay First Friday in February Festival",
-   "texte": "Fête et régate annuelles en février, avec des voiliers de classe C ; la date précise de chaque année n’est pas confirmée."
+   "nom": "Farmer’s Cay Festival (First Friday in February)",
+   "texte": "Le week-end des retrouvailles réunit régate de sloops de classe C, jeux, repas et musique, avec de nombreux voiliers au mouillage."
   }
  ]
 }

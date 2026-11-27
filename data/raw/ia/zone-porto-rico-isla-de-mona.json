@@ -1,7 +1,7 @@
 {
- "empreinte": "339e49b459005fbe2a6ccae20a29d417b6e8c34e",
+ "empreinte": "ae6b97f04acaad8a850475677a68c594beeb22ef",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla de Mona",
   "niveau": "île",
@@ -18,52 +18,52 @@
  "reponse": {
   "nom_article": "Isla de Mona",
   "description": [
-   "Isla de Mona est une île calcaire d'environ 57 km², au milieu du passage de la Mona, à près de 66 km à l'ouest de Porto Rico. Son plateau, en grande partie plat, est bordé de falaises et percé d'environ deux cents grottes. Elle n'a pas d'habitants permanents : seuls des gardes et des biologistes du DRNA y séjournent. Réserve naturelle, elle abrite l'iguane de Mona, espèce endémique, un boa endémique et une importante colonie de tortues imbriquées. On y vient pour la nature, la randonnée et les oiseaux de mer, sous condition de permis.",
-   "Aucun mouillage, port ni abri n'est publié pour Mona. Les visiteurs doivent obtenir un permis à l'avance, et l'accès dépend des gestionnaires : une visite, une nuit ou un débarquement ne sont jamais acquis. Le yacht privé est le moyen le plus courant d'y aller. L'approche passe par des récifs au large, et des navires s'y sont déjà échoués. Il n'y a ni ravitaillement ni service à terre : tout doit être embarqué avant le départ, avec un plan de repli indépendant de l'île."
+   "Isla de Mona est une île calcaire isolée au milieu du passage de la Mona, à environ 66 km à l'ouest de Porto Rico et 61 km à l'est de la République dominicaine. Son plateau plat, bordé de falaises, est percé d'environ 200 grottes. Elle n'a aucun habitant permanent. On y vient pour sa faune, notamment l'iguane de Mona, pour ses grottes et ses plages sauvages.",
+   "Pour un voilier, c'est une destination d'exception plus qu'une escale de confort. Il n'y a ni ravitaillement, ni eau potable, ni soins, ni réseau mobile : tout s'apporte et tout se remporte. Des bouées existent près de certaines plages, mais l'abri n'est pas fiable par tous temps, et les récifs imposent la prudence, surtout au sud-est. La plage de Sardinera, à l'ouest, sert de base aux agents sur place.",
+   "Toute personne qui pose le pied au-dessus de la limite des marées hautes doit avoir une autorisation du DRNA, le département porto-ricain des ressources naturelles : visite d'un jour ou camping de trois jours au plus, de mai à novembre. Prévoyez la traversée sans compter sur l'île comme repli."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "L'île n'a pas de port d'entrée. Les formalités se font à Porto Rico, sur l'île principale, au port d'entrée désigné. Les excursions de groupe au départ de Cabo Rojo sont la seule offre régulière trouvée."
+    "Entrée et autorisations",
+    "Pas de port d'entrée sur l'île : l'entrée dans le pays se fait à Porto Rico. Le permis du DRNA se demande avant le départ, un à deux mois à l'avance de préférence, car le camping est limité à 110 personnes."
    ],
    [
-    "Permis et débarquement",
-    "Une visite exige un permis obtenu à l'avance auprès du DRNA, le département des ressources naturelles de Porto Rico. Aucun mouillage ni point de débarquement n'est publié. Les vols vers la piste d'aviation demandent aussi une autorisation."
+    "Mouillages",
+    "Quelques bouées près de certaines plages ; Sardinera, à l'ouest, est la plage de référence. Débarquer au-delà de la laisse de haute mer exige un permis d'un jour. Ne comptez ni sur la nuit ni sur l'abri."
    ],
    [
-    "Services et repli",
-    "Aucun service à terre : ni ravitaillement, ni eau, ni carburant, ni abri fiable. Avant la traversée, faire le plein et choisir un port de repli sur la côte de Porto Rico."
+    "Traversée et services",
+    "Comptez environ 4 à 7 heures depuis la côte ouest de Porto Rico selon la mer. Aucun service : eau, vivres et carburant à embarquer, avec un port de repli indépendant de l'île."
    ]
   ],
   "histoire": [
    [
-    "1502",
-    "Nicolás de Ovando est envoyé surveiller, depuis l'île, les révoltes des peuples autochtones d'Hispaniola."
+    "XIIe siècle ou avant",
+    "Des Taïnos s'installent sur l'île, où l'on trouve encore des gravures et des vestiges dans les grottes."
+   ],
+   [
+    "1494-1508",
+    "Christophe Colomb aperçoit l'île en 1494, le premier Européen à la voir ; Ponce de León la visite en 1508."
    ],
    [
     "1898",
-    "Porto Rico passe aux États-Unis, et l'île avec elle. Un phare est mis en service vers 1900."
+    "L'Espagne cède l'île aux États-Unis par le traité de Paris."
    ],
    [
     "1919",
-    "L'île est déclarée forêt insulaire, premier statut de protection."
-   ],
-   [
-    "1945-1955",
-    "L'armée de l'air américaine loue l'île comme zone d'exercices militaires."
-   ],
-   [
-    "1986",
-    "La réserve naturelle des îles Mona et Monito est créée."
+    "L'île est déclarée forêt insulaire."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Isla_de_Mona",
-   "https://en.wikipedia.org/wiki/Mona_and_Monito_Islands_Nature_Reserve"
+   "https://puertoricodaytrips.com/mona-island-101",
+   "https://en.wikipedia.org/wiki/Mona_and_Monito_Islands_Nature_Reserve",
+   "https://drna.pr.gov/wp-content/uploads/2024/10/Aviso-Publico-Caseria-RN-Isla-de-Mona.pdf"
   ],
-  "remarque": "Aucun point de mouillage n'a été trouvé dans les sources lues, malgré le mot « amarrage » du guide. Les événements restent vides faute de fête ou de régate sûre. Les tarifs et profondeurs ne sont pas établis ici. La date du phare (vers 1900) est approximative.",
-  "_tours": 7,
-  "_cout_usd": 0.052391440000000004
- }
+  "_tours": 2,
+  "_cout_usd": 0.0216812,
+  "_faux": []
+ },
+ "verifie": true
 }

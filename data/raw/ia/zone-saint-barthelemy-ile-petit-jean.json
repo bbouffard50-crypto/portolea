@@ -1,7 +1,7 @@
 {
- "empreinte": "90b5ca0697ab0290cd59808799b4ec486c8acbda",
+ "empreinte": "24d7580b4cb7c0d7fdcc2780102db2ee120adcce",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Île Petit Jean",
   "niveau": "île",
@@ -18,40 +18,39 @@
  "reponse": {
   "nom_article": "l'île Petit Jean",
   "description": [
-   "Petit Jean est un îlot situé près de la pointe de Colombier, à l'extrémité nord-ouest de Saint-Barthélemy. C'est surtout un lieu de promenade : on y vient pour la plage sauvage et le sentier, plutôt que pour passer la nuit au mouillage. Le périmètre marin de la réserve naturelle, créée en 1996, s'appuie sur ses pointes est, ce qui en fait un repère pour les limites de la zone protégée.",
-   "Petit Jean n'est pas une escale publiée : aucun poste de nuit n'y est vérifié, et il n'y a ni eau, ni carburant, ni chantier. Côté mouillage, le repère voisin est l'anse de Colombier, où les profondeurs annoncées vont d'environ 4 à 10 m, sur sable et herbiers ; l'ancre doit bien accrocher. Les vents d'est à sud-est y donnent le meilleur abri, et une houle de nord rend la baie peu confortable. Aucune règle propre à l'îlot lui-même n'a été trouvée : il faut vérifier le statut de la zone avant d'y jeter l'ancre."
+   "Petit Jean est un îlot rocheux de la côte nord-ouest de Saint-Barthélemy, en face de l'anse de Colombier. Il n'a ni village ni équipement : c'est un morceau de côte sauvage, au relief sec, que l'on regarde depuis la baie voisine. L'intérêt tient au paysage et aux fonds de Colombier, riches en herbiers fréquentés par les tortues.",
+   "Pour un voilier, l'îlot n'est pas une escale de nuit. On mouille dans l'anse de Colombier, sur des fonds de 4 à 10 m de sable et d'herbiers. L'abri est bon par vent d'est à sud-est ; il devient inconfortable quand la houle tourne au nord, et une houle d'ouest se fait aussi sentir. Dans la réserve naturelle, l'ancre est interdite hors des zones prévues : on prend une bouée, limitée à 20 t et 25 m.",
+   "À terre, rien : ni eau, ni carburant, ni commerce, ni chantier. On vient pour la plage et le sentier de randonnée, que l'on rejoint en annexe. Dans la réserve, jet-skis, engins motorisés, sports tractés et chasse sous-marine sont interdits. Il faut apporter tout ce dont on a besoin et repartir avec ses déchets."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "L'entrée se fait à Gustavia, avec une présence en personne obligatoire. Deux formulaires en ligne sont à remplir avant l'arrivée, dont celui du port, ouvert jusqu'à 24 h avant. Si l'envoi n'a pu se faire à temps, on peut les compléter au bureau du capitaine de port."
+    "Entrée et formalités",
+    "Pas de port d'entrée sur l'îlot. L'entrée à Saint-Barthélemy se fait à Gustavia, où se trouvent la capitainerie, les douanes et les services du port."
    ],
    [
     "Mouillage à Colombier",
-    "Les baies de Colombier relèvent de la zone de protection simple. Les bouées écologiques y sont fortement recommandées : navire de 20 t et 25 m au plus, séjour de 96 h consécutives au plus. Il faut aussi une assurance avec clause d'enlèvement et de destruction. Hors zones prévues, l'ancrage est interdit."
+    "Bouées écologiques dans la réserve, limitées à 20 t et 25 m. Séjour de 96 h consécutives au plus : au-delà, sortir de la réserve et attendre au moins 96 h avant de revenir. Jet-skis, engins motorisés, sports tractés et chasse sous-marine interdits."
    ],
    [
-    "Services et accès",
-    "Pas d'eau, de carburant ni de chantier à Colombier. La plage n'est desservie par aucune route : on y va à pied ou en bateau. Un sentier d'une vingtaine de minutes part de Petite Anse. Aucun restaurant ni hôtel à proximité ; la plage peut être très fréquentée, surtout le dimanche."
+    "Services",
+    "Aucun plein, aucune course ni aucun chantier sur place. Avitaillement, eau et gazole se prennent à Gustavia avant de venir."
    ]
   ],
   "histoire": [
    [
-    "Années 1960",
-    "Une famille fait acheter un vaste terrain à Colombier et y fait bâtir une villa, revendue depuis ; c'est la seule construction visible depuis la plage."
-   ],
-   [
-    "10 octobre 1996",
-    "Le décret n° 96-885 crée la réserve naturelle de Saint-Barthélemy ; son périmètre marin est tracé en partie par l'alignement des pointes est de Petit Jean et de Pelé."
+    "1996",
+    "Création de la réserve naturelle de Saint-Barthélemy par décret, qui classe plusieurs zones marines dont l'anse de Colombier."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
-   "https://en.wikipedia.org/wiki/Colombier,_Saint_Barth%C3%A9lemy"
+   "https://www.agencedelenvironnement.fr/upload/Depliant-RN-2023-FR-US-68409571444b2.pdf",
+   "https://aida.ineris.fr/node/34654",
+   "https://www.bateaux.com/article/47825/partie-5-naviguer-dans-les-caraibes-en-hiver-saint-barthelemy-entre-luxe-et-serenite"
   ],
-  "remarque": "Corrections par rapport à la version refusée : description réécrite sans reprendre la tournure du guide (plus de « l'escale utile est l'anse de Colombier »), et le texte précise que Petit Jean n'est pas une escale publiée. Retirés : la date « 1960 » (la source dit « années 1960 »), l'affirmation sur une procédure préfectorale, et le sentier « depuis Petite Anse » est maintenant sourcé à la page Wikipedia lue. Vérifications restantes : (1) la procédure d'entrée à Gustavia (deux formulaires, délai de 24 h) vient d'extraits de recherche d'un site de plaisance, la page elle-même a répondu 403 ; à confirmer auprès du port de Gustavia. (2) Le décret de 1996 et le repère Petit Jean/Pelé viennent d'extraits de recherche, le texte n'a pas été lu. (3) La brochure 2023 était un PDF illisible ; les chiffres de bouées (20 t, 25 m, 96 h) viennent de la page réglementaire lue. (4) La zone de Petit Jean n'est pas identifiée : si l'îlot est en protection renforcée, le mouillage y est interdit hors bouées de plongée. Un guide commercial donne un mouillage sans restriction à Colombier, contraire à la page réglementaire ; non retenu. Aucune fête ni régate sûre trouvée. Profondeurs : annoncées, sans garantie.",
-  "_tours": 10,
-  "_cout_usd": 0.08057012
- }
+  "_tours": 2,
+  "_cout_usd": 0.0363632,
+  "_faux": []
+ },
+ "verifie": true
 }

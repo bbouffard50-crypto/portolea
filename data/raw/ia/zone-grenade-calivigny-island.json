@@ -1,7 +1,7 @@
 {
- "empreinte": "34453afb5f0c369a7f388076e3202696c6658633",
+ "empreinte": "4944693eca3308dc54d0167e8cff7af53e3bde0d",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Calivigny Island",
   "niveau": "île",
@@ -18,56 +18,43 @@
  "reponse": {
   "nom_article": "Calivigny Island",
   "description": [
-   "Calivigny est un petit îlot d'environ 32 hectares, au large de la côte sud de Grenade, aux Petites Antilles. Il porte un étang intérieur. Son passé est marqué par des traces amérindiennes, une plantation coloniale et une auberge au XXe siècle. Aujourd'hui, l'île est privée et abrite un resort : il n'y a pas de débarquement libre. Elle se regarde surtout depuis les mouillages voisins de la côte sud.",
-   "Pour un voilier, Calivigny est un point d'intérêt, sans escale publiée. On n'y débarque pas sur l'îlot privé, et il ne faut pas s'attacher à terre ni improviser une aussière. Au nord de l'île, Port Egmont, dit aussi baie du Phare Bleu, se rejoint par un chenal balisé ; des récifs bordent la passe. L'accostage au quai du Phare Bleu passe par un accord préalable. Dans les anses, les fonds varient et l'ancre se jette là où c'est autorisé. Les profondeurs annoncées ne sont pas garanties.",
-   "Une source secondaire décrit le mouillage de Calivigny comme assez abrité en saison cyclonique, avec une tenue correcte, mais qui peut rouler la nuit. Ce point reste à vérifier sur place. Calivigny n'est pas cité comme port d'entrée : les formalités se font ailleurs, voir la rubrique d'arrivée."
+   "Calivigny Island est un îlot d'environ 80 acres, posé au large de la côte sud de Grenade, à quelques centaines de mètres de la route littorale de Lower Woburn. Plat et boisé, avec une petite mare intérieure, il appartient à un propriétaire privé et sert de résidence de luxe louée en exclusivité.",
+   "Pour un voilier, l'îlot n'est pas une escale à improviser : il est privé, et un débarquement n'y va pas de soi. On le contourne et on le regarde depuis l'eau. Le passage entre l'île et la côte est profond ; on peut y jeter l'ancre, mais le fond et la tenue varient selon les endroits. Les récifs de la côte sud demandent de la prudence à l'approche.",
+   "Les baies voisines offrent de meilleures solutions : Le Phare Bleu, Petite Calivigny et Port Egmont ont chacune leurs particularités. Le Phare Bleu dispose d'un quai, sur arrangement. Dans les anses, on mouille là où c'est permis, en surveillant les récifs de la passe. Pour l'eau, le carburant, les repas et la voiture de location, mieux vaut s'arranger directement avec chaque quai."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Calivigny n'est pas un port d'entrée. Les formalités se font à Port Louis Marina, à St George's, où douane et immigration sont sur place. Carriacou dispose aussi d'un port d'entrée."
+    "Entrée à Grenade",
+    "Calivigny Island n'a pas de port d'entrée. Les formalités se font dans un port d'entrée de Grenade, comme Prickly Bay ou Saint-George's, avant de rejoindre la côte sud."
    ],
    [
-    "Formalités et annexe",
-    "Mouiller dans la baie et annexer jusqu'au ponton, ou accoster à la marina. Pavillon Q et pavillon grenadien pendant les formalités. Documents : passeports, déclaration de santé, quatre listes d'équipage, liste des provisions. Horaires du bureau datés de 2018 : à confirmer."
+    "Mouillages et quais",
+    "Mouillage possible dans le passage entre l'îlot et la côte, profond. Quai au Phare Bleu sur accord. Aux abords de Port Egmont, récifs à la passe et fonds variables."
    ],
    [
-    "Quai, eau et services",
-    "Au Phare Bleu, l'accostage se négocie d'avance avec l'établissement. Eau et carburant dépendent du quai et se confirment avant l'arrivée. Restauration et voiture s'organisent sur demande. Aucun levage confirmé sur place."
+    "À terre",
+    "L'îlot est privé : ne pas y descendre sans invitation ni y passer d'aussière. Eau et carburant varient selon les quais ; à confirmer sur place."
    ]
   ],
   "histoire": [
    [
-    "Époque précolombienne",
-    "Des objets de l'âge céramique arawak, vers 500 à 400 av. J.-C., ont été trouvés sur l'île."
+    "Âge céramique arawak",
+    "Des vestiges amérindiens ont été retrouvés sur Calivigny Island, l'un des sites archéologiques notables de Grenade."
    ],
    [
-    "1820",
-    "L'île est alors une plantation coloniale, avec jusqu'à 338 personnes en esclavage."
-   ],
-   [
-    "1964",
-    "Un inventaire archéologique de Grenade recense quatorze sites, dont Calivigny."
-   ],
-   [
-    "Années 1960 et 1970",
-    "Une auberge, le Calivigny Island Inn, occupe une maison de dix chambres."
-   ],
-   [
-    "2000",
-    "L'île devient un resort privé d'une cinquantaine de lits."
+    "Époque coloniale",
+    "L'îlot porte une plantation sucrière, qui compte 338 personnes réduites en esclavage en 1820."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Calivigny_Island",
-   "https://www.cruiserswiki.org/wiki/Port_Louis_Marina",
-   "https://www.noonsite.com/place/grenada/port-egmont-le-phare-bleu-bay",
-   "https://www.noforeignland.com/guides/countries/gd/areas/grenada",
-   "https://www.puregrenada.com/sailing/"
+   "https://www.calivigny-island.com/arrival",
+   "https://www.allatsea.net/visiting-glorious-grenada-by-boat/"
   ],
-  "remarque": "Page Noonsite de Port Egmont inaccessible (erreur 403) : les faits sur le chenal et la position viennent des résultats de recherche. Horaires du bureau d'entrée tirés d'un document de 2018, à confirmer. Usage militaire des années 1980 non sourcé dans la source consultée : omis. Aucune fête ou régate sûre trouvée : liste vide. Rubrique arriver réécrite : formulations reprises du dossier retirées, faits reformulés.",
-  "_tours": 2,
-  "_cout_usd": 0.00249247
- }
+  "_tours": 3,
+  "_cout_usd": 0.0389985,
+  "_faux": []
+ },
+ "verifie": true
 }

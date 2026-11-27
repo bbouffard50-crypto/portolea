@@ -1,7 +1,7 @@
 {
- "empreinte": "364d38986518ce1400c249bc9d16202d2369d391",
+ "empreinte": "f89052dd15d5e9bddd1f6269d093ae599f4dd07c",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla Desecheo",
   "niveau": "île",
@@ -16,54 +16,57 @@
   ]
  },
  "reponse": {
-  "nom_article": "Desecheo",
+  "nom_article": "Isla Desecheo",
   "description": [
-   "Desecheo est une petite île inhabitée, à environ 21 km à l'ouest de Porto Rico, face à Rincón, dans le passage de la Mona. Elle couvre environ 360 acres (146 hectares) et son relief dépasse 200 mètres. Refuge national de la faune depuis 1976, elle est gérée par le Fish and Wildlife Service américain. Ses pentes sèches sont couvertes d'arbustes épineux et de cactus, et elle abrite des oiseaux marins ainsi que trois espèces de lézards endémiques. On n'y vient pas pour une escale, mais pour sa nature et son histoire de restauration, après l'éradication des espèces introduites.",
-   "Pour un voilier, Desecheo n'est pas une escale publiée : aucun mouillage, ponton ni service n'est signalé, et l'île n'offre aucune ressource à terre. Le refuge est fermé au public, en partie à cause de munitions militaires non explosées, et son accès est réservé aux gestionnaires. Les eaux alentour relèvent d'une réserve marine de Porto Rico, gérée par le département des ressources naturelles. La pêche et la plongée y sont signalées, sans garantie. Aucune donnée fiable n'existe sur l'approche, les abris ou la nuit : traitez l'île comme un point de passage et gardez un abri de secours hors de Desecheo."
+   "Desecheo est un îlot inhabité du passage de la Mona, à une vingtaine de kilomètres de la côte ouest de Porto Rico, face à Rincón. Il couvre environ 150 hectares, avec des flancs rocheux et escarpés qui culminent à plus de 200 mètres. Aucun cours d'eau n'y coule. Ses récifs, son eau claire et sa visibilité souvent supérieure à trente mètres attirent surtout les plongeurs.",
+   "Pour un voilier, c'est un passage et non une escale. L'île est un refuge national de faune fermé au public : des munitions non explosées y subsistent depuis les tirs d'entraînement militaires, et le débarquement est interdit sans autorisation, sous peine d'arrestation. Il n'y a ni port, ni service, ni ravitaillement. Les eaux alentour forment une réserve marine de Porto Rico. Ne comptez pas sur un abri fiable et prévoyez un repli indépendant, sur la côte ouest de Porto Rico."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Porto Rico est un territoire américain : un voilier venant de l'étranger doit s'annoncer à un port d'entrée de l'île principale, auprès des douanes et de l'immigration. Desecheo n'est pas un port d'entrée."
+    "Débarquement interdit",
+    "Le refuge est fermé au public à cause des munitions non explosées. Ne mettez pas pied à terre ; l'accès n'est possible qu'avec une autorisation des autorités fédérales."
    ],
    [
-    "Mouillage et accès",
-    "Aucun mouillage ni ponton publié à Desecheo. Le refuge est fermé au public et son accès dépend des gestionnaires : ne pas compter sur une nuit ni sur un débarquement."
+    "Eaux et mouillage",
+    "Une demi-mille d'eaux autour de l'île est une réserve marine de Porto Rico, régie par le Département des ressources naturelles. Fonds coralliens : ne comptez pas sur un mouillage de nuit sûr."
    ],
    [
-    "Services et abris",
-    "Aucun service à terre, aucun ravitaillement. Pour la traversée, prévoyez un abri de secours indépendant de Desecheo."
+    "Approche et entrée",
+    "Aucun service sur place. Les formalités se font dans un port d'entrée de Porto Rico, comme Mayagüez ou Boquerón, avant ou après la traversée."
    ]
   ],
   "histoire": [
    [
-    "1952",
-    "L'armée américaine utilise l'île comme terrain de bombardement jusqu'en 1952."
+    "XVIIIe siècle",
+    "Contrebandiers, pirates et bandits chassaient les chèvres férales sur l'île."
+   ],
+   [
+    "1940-1952",
+    "L'armée américaine se sert de Desecheo comme cible d'entraînement."
    ],
    [
     "1952-1964",
-    "L'US Air Force y organise des exercices d'entraînement à la survie."
+    "L'armée de l'air américaine y organise des stages de survie."
    ],
    [
-    "Vers 1966-1967",
-    "Des macaques rhésus sont introduits sur l'île pour la recherche médicale."
+    "1966",
+    "Des macaques rhésus sont introduits sur l'île pour la recherche médicale ; ils ont été retirés en 2016."
    ],
    [
     "1976",
-    "L'administration de l'île est confiée au Fish and Wildlife Service, qui en fait un refuge de la faune."
-   ],
-   [
-    "2016-2017",
-    "Les rats noirs et les macaques rhésus sont éradiqués avec plusieurs partenaires ; un an plus tard, l'île est déclarée exempte d'espèces envahissantes."
+    "En décembre, l'île est transférée au Fish and Wildlife Service et devient refuge national de faune."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.fws.gov/refuge/desecheo/",
-   "https://en.wikipedia.org/wiki/Desecheo_Island"
+   "https://www.fws.gov/refuge/desecheo/visit-us",
+   "https://fws.gov/node/698",
+   "https://en.wikipedia.org/wiki/Desecheo_Island",
+   "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/Arrecifes/57-2000.pdf"
   ],
-  "remarque": "Pages du Fish and Wildlife Service « visit us » et « about us » introuvables (erreur 404) ; seules la page principale du refuge et la page Wikipédia en anglais ont été lues. Les sources divergent sur certaines dates (introduction des macaques 1966 ou 1967 ; désignation du refuge 1976 ou 1983) : l'histoire ne retient que ce qui est cohérent ou sourcé. Aucune donnée nautique (profondeurs, mouillage, approche) n'a été trouvée : rien n'est affirmé sur ce sujet. Le dossier ne donne qu'un point d'intérêt, sans escale publiée.",
-  "_tours": 9,
-  "_cout_usd": 0.04651591
- }
+  "_tours": 2,
+  "_cout_usd": 0.0197612,
+  "_faux": []
+ },
+ "verifie": true
 }

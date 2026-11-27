@@ -1,7 +1,7 @@
 {
- "empreinte": "9c1c9195058087e1d9b4c9899b6c569d56394aba",
+ "empreinte": "fc1bd9a0f2e0dffdfc96854e0248bbe184477cbd",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Los Hermanos",
   "niveau": "archipel",
@@ -17,30 +17,36 @@
  "reponse": {
   "nom_article": "Los Hermanos",
   "description": [
-   "Los Hermanos est un petit archipel de la mer des Caraïbes, au large du Venezuela. Il regroupe un ensemble d'îlots rocheux et dénudés, sans relief marqué. Ces îlots font partie des dépendances fédérales, des îles et cayes que le pays rattache à son territoire maritime. C'est un lieu isolé, qui intéresse surtout les navigateurs attirés par les îles du large.",
-   "Aucun mouillage n'est publié pour Los Hermanos, et nous n'avons pas trouvé de description fiable de son approche, de ses fonds ou de ses abris. Rien ici ne permet donc de promettre un mouillage. Aucun port ni service à terre n'est signalé. Avant tout projet de route vers ces îlots, il faut demander à l'INEA les contrôles et les restrictions en vigueur."
+   "Los Hermanos est un petit archipel d'îlots rocheux et arides, au large du Venezuela, à environ 90 km au nord de l'île de Margarita et à une vingtaine de kilomètres à l'est-sud-est de La Blanquilla. Il fait partie des Dépendances fédérales vénézuéliennes, ces îles du large qui ne relèvent pas de l'État de Nueva Esparta. Les noms d'îlots les plus cités sont Los Morochos, La Orquilla, El Rajao, Papelón, Grueso, Pico, Fondeadero et Chiquito.",
+   "Aucun port ni mouillage reconnu n'est décrit sur ces îlots : l'archipel est un point d'intérêt, pas une escale équipée. On n'y trouve ni service, ni ravitaillement, ni abri aménagé. L'approche se fait à vue, avec la prudence qu'impose un chapelet de rochers isolés en pleine mer, loin de tout secours.",
+   "Le droit de s'y arrêter en yacht n'est pas établi, et les restrictions en vigueur ne sont pas connues. Avant d'y faire route, il faut se renseigner auprès de l'INEA, l'autorité aquatique vénézuélienne, et respecter les règles d'entrée dans le pays, qui passent par un port d'entrée de la côte continentale ou de Margarita."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Los Hermanos n'est pas un port d'entrée. L'entrée au Venezuela se fait sur le continent ; Puerto La Cruz est cité comme port d'entrée, avec des formalités réparties entre plusieurs bureaux. À confirmer."
-   ],
-   [
-    "Accès et contrôles",
-    "Aucun statut d'accès yacht n'est connu pour cet archipel. Demander à l'INEA les contrôles et restrictions avant toute route vers les îlots, plutôt que de s'appuyer sur de vieilles vidéos ou d'anciens guides."
+    "Formalités",
+    "Aucun port d'entrée sur l'archipel : les formalités d'entrée au Venezuela se font dans un port officiel du continent ou de Margarita. Les autorisations de naviguer vers les îles du large se demandent à l'INEA."
    ],
    [
     "Mouillage",
-    "Aucun mouillage ni port n'est publié ici, et aucun service à terre n'est signalé. Rien ne permet d'affirmer qu'on peut y mouiller."
+    "Aucun mouillage n'est reconnu ni confirmé. Ne pas compter sur un abri : les îlots sont nus et exposés, et le droit d'y mouiller ou d'y débarquer n'est pas établi."
    ]
   ],
-  "histoire": [],
+  "histoire": [
+   [
+    "1938",
+    "Les îles du large vénézuéliennes, dont Los Hermanos, sont regroupées sous le statut de Dépendances fédérales."
+   ]
+  ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Los_Hermanos_Archipelago"
+   "https://en.wikipedia.org/wiki/Los_Hermanos_Archipelago",
+   "https://en.wikipedia.org/wiki/Federal_Dependencies_of_Venezuela",
+   "https://www.traveldojo.com/los-hermanos-archipelago",
+   "https://ine.gob.ve/wp-content/uploads/2025/07/Folleto-de-las-Dependencias-Federales.pdf"
   ],
-  "remarque": "Sources limitées : seule la page Wikipédia anglaise a été lue en entier. La brochure officielle de l'INE (PDF) n'a pas pu être lue, et les pages Noonsite et CruisersWiki n'ont été vues que par extraits de recherche. L'appartenance de Los Hermanos à l'État de Sucre n'est pas confirmée par les sources. Le nombre d'îlots varie selon la source (sept ou huit). Les informations sur l'entrée au Venezuela datent parfois : une note de 2013 indiquait que seule l'île de Margarita permettait les formalités, ce qui contredit les sources plus récentes sur Puerto La Cruz. Le champ histoire reste vide : aucun fait daté et établi n'a été trouvé pour cet archipel. Aucun événement annuel sûr n'a été trouvé.",
-  "_tours": 8,
-  "_cout_usd": 0.061240579999999996
- }
+  "_tours": 2,
+  "_cout_usd": 0.0181392,
+  "_faux": []
+ },
+ "verifie": true
 }

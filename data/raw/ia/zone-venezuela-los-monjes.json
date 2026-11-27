@@ -1,7 +1,7 @@
 {
- "empreinte": "57fd44b583e0ddd407cc34a75df33030e34d903d",
+ "empreinte": "c6b06bc05d3f8a519318889fc3c5c376e8c2e29f",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Los Monjes",
   "niveau": "archipel",
@@ -15,50 +15,48 @@
   ]
  },
  "reponse": {
-  "nom_article": "les Monjes",
+  "nom_article": "Los Monjes",
   "description": [
-   "Les Monjes forment un petit archipel de roches et d'îlots au large de la péninsule de la Guajira, en mer des Caraïbes, à une trentaine de kilomètres de la côte. Il appartient au Venezuela et relève des dépendances fédérales. Trois groupes se succèdent : le Sud, le plus grand, dont deux îles sont reliées par une jetée artificielle, puis l'Est et le Nord. Les rochers sont abrupts, sans plage, et s'élèvent jusqu'à environ 70 mètres. Seuls des militaires et des scientifiques y sont installés, avec un phare sur l'île du Sud.",
-   "Pour un voilier, l'intérêt se limite au mouillage du sud-ouest de l'île principale. Une baie aménagée dans la roche reçoit cinq ou six bateaux, amarrés à une ligne en polyester fixée à la roche, sans frais annoncés. Le vent peut faire tourner le bateau vers les rochers : une ancre à l'arrière, sur une quinzaine de mètres de fond annoncés, est conseillée sauf vent fiable du nord ou de l'est. Aucun service à terre n'est établi. Rien n'est garanti sur la tenue du fond ni sur les règles locales en vigueur."
+   "Los Monjes forment un minuscule archipel de rochers escarpés et nus, au nord du golfe du Venezuela, à l'est de la péninsule de la Guajira. Trois groupes le composent : Monjes del Sur, Monje del Este et Monjes del Norte. Ce n'est pas une destination de plaisance, mais un repère de navigation isolé au large, que l'on aperçoit plus qu'on ne le visite.",
+   "Pour un voilier, l'archipel n'offre aucun mouillage ni port d'escale établi. Les installations de Monjes del Sur (appontements, rampe, hélisurface) servent aux militaires et aux pêcheurs. Les îles sont administrées par le Venezuela et occupées par des militaires vénézuéliens, seuls habitants permanents. N'espérez ni plein, ni sortie d'eau, ni accès public.",
+   "La souveraineté du Venezuela sur l'archipel est contestée par la Colombie. Ce différend renforce la consigne : ne prévoyez pas d'y faire escale, passez au large et gardez vos distances."
   ],
   "arriver": [
    [
-    "Entrée au Venezuela",
-    "L'entrée se fait dans un port d'entrée officiel du pays, et non aux îles. Les sources lues ne précisent pas lequel convient à cette zone : renseigne-toi auprès des autorités avant le départ."
+    "Entrée dans le pays",
+    "Aucun port d'entrée aux Monjes. Les formalités d'entrée au Venezuela se font ailleurs, dans un port d'entrée officiel du continent ou des îles."
    ],
    [
-    "Mouillage sud-ouest",
-    "La baie aménagée de l'île principale accueille cinq ou six bateaux sur une amarre fixée à la roche. Pas de plage ni d'accostage naturel, les roches sont abruptes. Une ancre arrière est conseillée."
+    "Mouillage et débarquement",
+    "Aucun mouillage de plaisance établi. Les rochers tombent à pic dans l'eau, sans plage. Les appontements de Monjes del Sur sont à usage militaire et de pêche : ne comptez pas y débarquer."
    ],
    [
-    "Présence et prudence",
-    "Des militaires et des scientifiques occupent l'île. Il n'existe pas de poste de plaisance établi ni de service : ni carburant, ni eau, ni vivres. Prévois tout avant de venir."
+    "Approche",
+    "Les îles sont occupées par des militaires et la souveraineté en est contestée. Restez au large et n'approchez pas des installations."
    ]
   ],
   "histoire": [
    [
-    "1938",
-    "Les îles passent sous le régime des dépendances fédérales vénézuéliennes par une loi organique."
+    "1499",
+    "Alonso de Ojeda est réputé avoir découvert les îles, nommées d'après des roches évoquant des capuchons de moines."
    ],
    [
     "1952",
-    "Le 29 novembre, le Venezuela y hisse son drapeau et y installe un observatoire scientifique et militaire."
+    "La Colombie reconnaît par note diplomatique la souveraineté du Venezuela sur l'archipel."
    ],
    [
-    "1978",
-    "Un traité de délimitation maritime entre le Venezuela et les Pays-Bas prend l'archipel comme point de référence."
-   ],
-   [
-    "1999",
-    "Le président Rafael Caldera inaugure les travaux qui relient par une jetée artificielle les deux îles principales du Sud."
+    "1992",
+    "Le Conseil d'État colombien annule cette note de 1952, et la Colombie conteste depuis la souveraineté vénézuélienne."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.sea-seek.com/en/Isla-Los-Monjes-del-Sur-Venezuela-",
+   "https://es.wikipedia.org/wiki/Archipiélago_Los_Monjes",
    "https://en.wikipedia.org/wiki/Los_Monjes_Archipelago"
   ],
-  "remarque": "Le dossier classe les Monjes comme escale mais précise que le guide ne retient pas de repli de plaisance établi ; le texte les présente donc comme point d'intérêt avec un mouillage signalé par les sources. Le rapport de mouillage et le retour d'un équipage sont anciens (plusieurs années, et une mise à jour d'environ onze ans). Les sources divergent sur la superficie (0,20 ou 0,24 km²) et l'altitude maximale (70 ou 72 m) ; les coordonnées du mouillage diffèrent aussi d'une source à l'autre, donc à vérifier sur carte. Aucun port d'entrée pour cette zone n'a été trouvé. Les tarifs et profondeurs sont seulement annoncés.",
-  "_tours": 7,
-  "_cout_usd": 0.04476459000000001
- }
+  "_tours": 2,
+  "_cout_usd": 0.0325572,
+  "_faux": []
+ },
+ "verifie": true
 }

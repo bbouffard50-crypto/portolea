@@ -1,7 +1,7 @@
 {
- "empreinte": "b8a0ccf0934f9cc960784dc48fc7fc9e02acb6d3",
+ "empreinte": "339ce5baab69055f556830a0d15b9ebbbd14e246",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "La Orchila",
   "niveau": "île",
@@ -17,47 +17,52 @@
  "reponse": {
   "nom_article": "La Orchila",
   "description": [
-   "La Orchila est une île du Venezuela, au large de la côte, au nord de Caracas, dans la mer des Caraïbes. Elle fait partie des Dépendances fédérales, un ensemble d'îles du large créé en 1938. L'île est avant tout une base militaire : elle abrite des installations navales, une piste d'aviation et une résidence présidentielle. Ces installations limitent fortement les visites, et le lieu n'attire pas la plaisance.",
-   "Pour un voilier, La Orchila n'est pas une escale publiée : nous n'avons trouvé ni mouillage décrit, ni passe balisée, ni service pour les plaisanciers. Nous n'avons pas non plus de données fiables sur ses abords ; il faut naviguer avec des cartes récentes, de jour et prudemment. Aucun droit d'escale ni tarif n'est confirmé. Les contrôles et restrictions en vigueur sont à demander à l'INEA avant tout projet."
+   "La Orchila est une île basse et sèche des dépendances fédérales du Venezuela, au nord de la côte continentale et à l'est de l'archipel de Los Roques. Elle porte quelques plages, dont une de sable rosé, un phare et une longue piste d'aviation. Les premiers textes espagnols du XVIe siècle la citent pour le lichen tinctorial qui y poussait.",
+   "Pour un voilier, l'île n'est pas une escale. Elle abrite une base aéronavale et une résidence présidentielle, et l'accès en est réservé aux militaires et aux personnes autorisées par l'État. On n'y mouille pas et on n'y débarque pas sans autorisation explicite. Aucun service, aucun port ni aucun mouillage public n'y existent.",
+   "Les équipages qui font route le long de cette zone doivent garder leurs distances avec l'île et ses abords, où l'activité militaire est régulière. Pour toute question sur les restrictions de navigation ou les contrôles, il faut s'adresser à l'INEA, l'autorité vénézuélienne des espaces aquatiques."
   ],
   "arriver": [
    [
-    "Formalités",
-    "Aucun port d'entrée connu sur l'île. Les contrôles et restrictions actuels sont à demander à l'INEA, avant toute navigation vers l'île. L'accès à terre est restreint."
+    "Entrée dans le pays",
+    "La Orchila n'est pas un port d'entrée. Les formalités d'entrée au Venezuela se font dans un port officiel du continent ou d'une autre île habitée, avant tout déplacement vers les dépendances fédérales."
    ],
    [
-    "Mouillage",
-    "Aucun mouillage ni port publié pour les voiliers. L'île accueille une base militaire : ne pas prévoir d'escale sans accord préalable des autorités."
+    "Mouillage interdit",
+    "L'île est une zone militaire : pas de mouillage ni de débarquement sans autorisation. Ne comptez sur aucun abri ni aucun service sur place."
    ],
    [
     "Approche",
-    "Profondeurs et repères ne sont pas documentés ici. Naviguer avec des cartes récentes, de jour et prudemment, en tenant compte des abords peu connus."
+    "Passez au large de l'île et de ses installations. Renseignez-vous auprès de l'INEA sur les restrictions en vigueur avant d'établir une route dans ces parages."
    ]
   ],
   "histoire": [
    [
-    "1871",
-    "L'île est intégrée au territoire de Colón, une division administrative créée par Guzmán Blanco."
+    "XVIe siècle",
+    "L'île, appelée Orchilla, est décrite par les Espagnols pour son lichen tinctorial."
    ],
    [
-    "1938",
-    "Elle entre dans les Dépendances fédérales, créées par une loi cette année-là."
+    "Années 1950",
+    "Les habitants, une centaine de personnes environ, sont déplacés sous le gouvernement de Marcos Pérez Jiménez."
    ],
    [
-    "1952-1958",
-    "Sous Marcos Pérez Jiménez, les habitants sont évacués et des installations militaires sont construites."
+    "13 avril 2002",
+    "Hugo Chávez, détenu par des militaires lors du coup d'État, est transféré sur l'île."
    ],
    [
-    "Avril 2002",
-    "Hugo Chávez y est retenu pendant la tentative de coup d'État."
+    "Septembre 2025",
+    "Le Venezuela y mène les manœuvres militaires « Caribe Soberano 200 »."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/La_Orchila_Island"
+   "https://fr.wikipedia.org/wiki/La_Orchila",
+   "https://en.wikipedia.org/wiki/La_Orchila_Island",
+   "https://www.globalsecurity.org/military/world/venezuela/la-orchila.htm",
+   "https://lapatilla.com/2025/09/17/el-despliegue-militar-que-hizo-el-chavismo-en-la-orchila-para-medir-fuerzas-contra-eeuu-en-el-caribe/"
   ],
-  "remarque": "Corrigé : histoire ramenée à 4 faits (limite de 5 respectée) ; évenements vide, aucune fête ou régate annuelle sûre n'a été trouvée. Faits retirés faute de vérification : 1589, octobre 2011, superficie, altitude, plage rose. Recherches limitées : une page lue en entier (Wikipédia anglais), les autres informations viennent d'extraits de recherche, sources officielles non consultées. Aucune information sur les formalités yachts n'est confirmée.",
   "_tours": 4,
-  "_cout_usd": 0.027937450000000003
- }
+  "_cout_usd": 0.043291899999999994,
+  "_faux": []
+ },
+ "verifie": true
 }

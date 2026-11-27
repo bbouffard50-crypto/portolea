@@ -1,7 +1,7 @@
 {
- "empreinte": "aab9c60f92f4ac15f734cb9a81075e7739f3cb52",
+ "empreinte": "0ec8c4c0ffaad0c11df32ad51e617efa3b9fab18",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Sandy Spit",
   "niveau": "île",
@@ -18,40 +18,34 @@
  "reponse": {
   "nom_article": "Sandy Spit",
   "description": [
-   "Sandy Spit est un très petit îlot inhabité des Îles Vierges britanniques, dans le secteur de Jost Van Dyke, entre Sandy Cay et Green Cay. Il mesure moins d'un demi-acre et se réduit à une bande de sable autour de quelques arbustes et palmiers. On vient surtout y faire une courte baignade ou du snorkeling dans l'eau claire, lors d'une sortie depuis Tortola, Saint-Thomas ou Saint-Jean. L'îlot abrite aussi des anolis et des geckos. L'ouragan Irma, en 2017, en a emporté une bonne partie de la plage.",
-   "Pour un voilier, c'est une escale de jour. Le fond de sable se prête au mouillage, avec des profondeurs annoncées de 3 à 10 m, et des bouées de jour sont signalées, sans garantie de disponibilité. Aucun abri pour la nuit : un courant porte entre l'îlot et Jost Van Dyke, et le récif à l'est de Green Cay déferle par forte houle. Rien à terre sur l'îlot ; à Jost Van Dyke, on trouve bars, restaurants et taxi local, et à Great Harbour de petites épiceries et une laverie."
+   "Sandy Spit est un minuscule îlot de sable blanc, à l'est de Jost Van Dyke, dans les Îles Vierges britanniques. Quelques cocotiers, une plage qu'on parcourt en quelques minutes, un récif tout autour : c'est l'image même de l'île déserte des Caraïbes. On y vient pour se baigner ou observer les fonds avec masque et tuba, le temps d'une escale de jour.",
+   "Pour un voilier, l'îlot se visite en journée. Sandy Spit n'a pas de statut de parc établi par un texte officiel ; les bouées de jour du National Parks Trust se trouvent à Sandy Cay, tout près. Il n'y a rien sur place : ni commerce, ni carburant, ni eau, ni accastillage. Pour dormir, Great Harbour est bien plus profond et facile d'accès que White Bay ; il est protégé des alizés mais exposé à la houle de sud.",
+   "Les vivres et les services se trouvent à Jost Van Dyke, tout près : quelques épiceries, une laverie, des bars et des restaurants, ainsi qu'un taxi. La balade au Bubbly Pool dépend de l'état de la mer."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Sandy Spit n'a pas de port d'entrée. Pour les formalités douanières et d'immigration, il faut passer à Jost Van Dyke, au bureau installé sur le quai de Great Harbour."
+    "L'îlot n'a ni quai ni bureau : l'entrée dans le territoire se fait à Great Harbour, sur l'île voisine de Jost Van Dyke, où se trouvent la douane et l'immigration."
    ],
    [
-    "Mouillage de jour",
-    "Mouillage sur fond de sable, en journée seulement, profondeurs annoncées de 3 à 10 m. Des bouées de jour sont signalées ; vérifier leur présence et leurs tarifs annoncés sur place."
+    "Mouillage",
+    "Sandy Spit se visite de jour. Les bouées de jour du National Parks Trust se trouvent à Sandy Cay, tout près. Pour la nuit, Great Harbour est le choix le plus sûr ; évitez White Bay, passe étroite dans le corail, dès qu'il y a de la houle."
    ],
    [
-    "Abri et courant",
-    "Aucun abri pour la nuit. Un courant porte entre l'îlot et Jost Van Dyke, et le récif à l'est de Green Cay déferle par forte houle : éviter ce secteur par grosse houle."
+    "Services",
+    "Aucun service sur l'îlot. Épiceries, laverie et taxi à Great Harbour ; l'avitaillement lourd et l'accastillage sont à prévoir ailleurs."
    ]
   ],
-  "histoire": [
-   [
-    "2017",
-    "L'ouragan Irma emporte une grande partie de la plage ; au 12 septembre 2017, la moitié du sable avait disparu."
-   ],
-   [
-    "Aujourd'hui",
-    "L'îlot est inhabité et rattaché aux Îles Vierges britanniques, territoire d'outre-mer du Royaume-Uni."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Sandy_Spit",
-   "https://yachtway.com/places-to-go/sandy-spit-green-cay/"
+   "https://yachtway.com/places-to-go/sandy-spit-green-cay/",
+   "https://www.bvinationalparkstrust.org/sandy-cay-national-park-info",
+   "https://www.bvinationalparkstrust.org/marine-conservation-programme"
   ],
-  "remarque": "Les sources divergent sur les bouées : le dossier et une fiche de mouillage en annoncent de jour, Wikipedia indique qu'il n'y a pas de bouées de mouillage (le fond sableux permet alors de jeter l'ancre). Ne pas confondre avec Sandy Cay, plus grand et plus au sud. Les tarifs et règles du parc national sont à confirmer auprès du BVI National Parks Trust. Aucune coordonnée n'est donnée, la position exacte reste approximative.",
-  "_tours": 7,
-  "_cout_usd": 0.043713829999999995
- }
+  "_tours": 2,
+  "_cout_usd": 0.0330492,
+  "_faux": []
+ },
+ "verifie": true
 }

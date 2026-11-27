@@ -1,7 +1,7 @@
 {
- "empreinte": "879522e96221d19340563c7356809e7412dafb0f",
+ "empreinte": "b96021948e652dd7ca8ed5a215609eeadbf9b8ff",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Frazer’s Hog Cay",
   "niveau": "île",
@@ -18,43 +18,45 @@
  "reponse": {
   "nom_article": "Frazer’s Hog Cay",
   "description": [
-   "Frazer’s Hog Cay est une petite caye des Berry Islands, dans le nord de l’archipel des Bahamas, tout près de la pointe nord de Chub Cay. Sa superficie est réduite et l’île appartient à un propriétaire privé, qui y élève encore du bétail. Il n’y a ni village ni équipement touristique ouvert au public : on y vient pour un arrêt calme, en gardant à l’esprit que la pointe nord reste exposée aux vents et que les fonds sont clairs mais changeants.",
-   "Pour un voilier, l’entrée officielle se fait à Chub Cay, où l’on accoste au quai pour la douane et l’immigration. Au mouillage sur Frazer’s Hog Cay, on jette l’ancre sur sable net, par beau temps, en surveillant des bancs de sable dont la position change. La tenue y est bonne, mais la pointe nord offre peu de protection contre le vent. Avant d’arriver, demandez l’eau, l’essence et le gazole au club de Chub Cay, et ne comptez pas sur des commerces étoffés. Profondeurs et tarifs sont annoncés, sans garantie."
+   "Frazer’s Hog Cay est une petite île basse du sud des Berry Islands, aux Bahamas, à quelques milles au nord de Chub Cay. Elle est privée et presque inhabitée : quelques résidents seulement, de l'élevage, et d'anciens terrains plantés de cocotiers et de sisal. On y vient pour le calme, l'eau claire et les bancs de sable, plus que pour des commerces.",
+   "Pour un voilier, l'approche se fait de préférence depuis les eaux profondes du Northwest Channel. Les bancs de sable autour de l'île bougent sans cesse : on avance à vue, avec une bonne lumière. La côte est abritée des alizés d'est par Bird Cay et Whale Cay et leurs hauts-fonds, mais très peu des vents du sud. On mouille sur sable et herbiers, sur un fond bien net.",
+   "À terre, il ne faut compter sur aucun service. Eau, essence, gazole et vivres se prennent à Chub Cay, port d'entrée voisin, où les commerces restent limités. Frazer’s Hog Cay convient pour une halte de jour ou une nuit par temps établi, pas pour s'abriter d'un front."
   ],
   "arriver": [
    [
-    "Entrée à Chub Cay",
-    "Chub Cay est le port d’entrée à retenir. Accostez au quai et attendez la douane et l’immigration avant de débarquer ou de laisser monter quelqu’un à bord. Le contact préalable avec la marina est demandé. Les frais de dédouanement sont annoncés."
+    "Entrée dans le pays",
+    "Le port d'entrée est Chub Cay, à quelques milles au sud. On y fait les formalités avant de mouiller ailleurs aux Berry Islands. Le quai du club accueille les visiteurs."
    ],
    [
-    "Mouillage sur place",
-    "Frazer’s Hog Cay se fréquente à l’ancre, sur sable net, par beau temps. Les bancs de sable bougent : vérifiez la profondeur avant de vous approcher. La pointe nord offre une bonne tenue mais peu d’abri contre le vent. Les profondeurs annoncées restent indicatives."
+    "Mouillage",
+    "Le côté est offre le meilleur abri. La pointe nord tient bien mais protège peu du vent. Les bancs se déplacent : prudence, surtout à marée basse."
    ],
    [
     "Services",
-    "Eau, carburant et gazole se demandent à l’avance au club de Chub Cay. Les commerces sur place sont limités. Les petites cayes voisines isolées n’ont ni pompe ni transport : mieux vaut les visiter en excursion de jour."
+    "Chub Cay est la seule base pour le plein et l'avitaillement, et son offre reste modeste. Sur Frazer’s Hog Cay et les cayes isolées voisines, ni carburant ni taxi."
    ]
   ],
   "histoire": [
    [
-    "Époque actuelle",
-    "Frazer’s Hog Cay est une propriété privée, située près de la pointe nord de Chub Cay selon les sources consultées."
+    "Époque ancienne",
+    "L'île a porté une plantation de cocotiers et de sisal."
    ],
    [
-    "2010",
-    "Le recensement de 2010 y compte dix habitants, contre quarante-six à Chub Cay."
+    "Aujourd'hui",
+    "L'île est une propriété privée, avec très peu de résidents."
    ]
   ],
   "evenements": [],
   "sources": [
+   "https://www.noonsite.com/?p=54132",
+   "https://www.noonsite.com/place/bahamas/berry-islands/frazers-hog-cay/view/docking",
    "https://waterwayguide.com/anchorage/2-4198/frazers-hog-cay-north",
-   "https://www.noonsite.com/place/bahamas/berry-islands/frazers-hog-cay/",
-   "https://www.frommers.com/destinations/berry-islands/",
-   "https://www.chubcay.com/visit",
-   "https://www.bahamascustoms.gov.bs/about-us/"
+   "https://en.wikipedia.org/wiki/Berry_Islands",
+   "https://www.frommers.com/destinations/berry-islands/"
   ],
-  "remarque": "Les quatre pages lues directement (fiches de mouillage et fiche générale) ont renvoyé une erreur 403 : le texte repose sur les extraits des résultats de recherche, pas sur la lecture complète des pages. Pas de page Wikipédia française trouvée. Points à vérifier : (1) les fiches consultées signalent le club de Chub Cay comme fermé, alors que le dossier indique de demander l’eau et le carburant au club ; la consigne du dossier est gardée, à confirmer avant l’arrivée. (2) Les sources divergent sur la position exacte (pointe nord de Chub Cay selon une fiche, île distincte selon un guide). (3) Les horaires de dédouanement (7h–18h) et les frais de service n’ont pas été vérifiés sur le site officiel de la marina ; ils ne figurent pas dans le texte. (4) La pénalité mentionnée sur le site de la marina n’est pas reprise, faute de vérification. (5) Les profondeurs (environ 1,5 à 1,8 m côté est) ne viennent que d’un extrait, non confirmé et non reprises dans le texte. Aucun événement annuel sûr trouvé.",
-  "_tours": 10,
-  "_cout_usd": 0.05549231
- }
+  "_tours": 2,
+  "_cout_usd": 0.0338192,
+  "_faux": []
+ },
+ "verifie": true
 }

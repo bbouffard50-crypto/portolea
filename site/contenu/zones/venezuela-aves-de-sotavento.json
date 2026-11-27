@@ -1,32 +1,37 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Las_Aves_Archipelago. Publié sans relecture (D057).",
- "nom_article": "les Aves de Sotavento",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Las_Aves_Archipelago, https://www.noonsite.com/report/los-roques-las-aves-bonaire-curacao-latest-updates/, https://hackingfamily.com/Landfalls/Venezuela/las_aves.htm. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "Aves de Sotavento",
  "description": [
-  "Les Aves de Sotavento forment la partie ouest de l’archipel de Las Aves, au Venezuela, en mer des Caraïbes, entre Bonaire à l’ouest et Los Roques à l’est. L’archipel compte 21 îlots et cayos répartis en deux ensembles de récifs de type atoll ; les îlots sont inhabités, et la mangrove couvre notamment Isla Maceta, au sud. Le territoire fait partie des dépendances fédérales vénézuéliennes, et son intérêt tient surtout à la nature : oiseaux de mer et récifs.",
-  "Pour un voilier, la zone demande avant tout de la prudence. Aucun poste d’amarrage, plein d’eau ou de carburant, sortie d’eau ni accès public à terre n’est retenu ici, donc aucun mouillage n’est établi. Les récifs nombreux exigent une navigation attentive, des cartes à jour et une bonne visibilité. Les formalités vénézuéliennes se règlent avant la traversée, auprès d’un agent local."
+  "Aves de Sotavento est le groupe occidental de l’archipel Las Aves, dépendance fédérale du Venezuela, entre Los Roques à l’est et Bonaire à l’ouest. C’est un complexe récifal de type atoll, parsemé de cayes basses : Isla Larga, Cayo Sterna et, au sud, Isla Maceta, grande île couverte de mangrove. Eaux claires, récifs, oiseaux marins : on y vient pour la nature et la plongée en apnée.",
+  "Il ne faut pas le confondre avec Isla de Aves, très au nord, ni avec Aves de Barlovento, le groupe oriental. Le plateau est semé de récifs et la navigation se fait à vue, avec un bon éclairage et si possible un guetteur en tête de mât. Les abris se trouvent derrière les récifs et les mangroves, selon le vent.",
+  "Aucun port, aucun plein, aucune sortie d’eau ni accès public organisé ne sont connus sur place. Les îlots sont inhabités, sans ravitaillement ni eau douce : il faut arriver autonome. La situation sécuritaire dans les eaux vénézuéliennes est tendue, il faut se renseigner avant de partir."
  ],
  "arriver": [
   [
-   "Formalités",
-   "Aucun port d’entrée n’est établi sur l’archipel. Les sources consultées ne s’accordent pas sur le port où effectuer les formalités vénézuéliennes ; à confirmer auprès d’un agent local avant la traversée."
+   "Entrée dans le pays",
+   "Il n’y a pas de port d’entrée sur place. Les voiliers ont longtemps dû faire leurs formalités à Puerto Cabello avant de rejoindre les Aves. Les règles changent : se renseigner auprès d’un agent local ou des autorités."
   ],
   [
    "Mouillage",
-   "Aucun poste, aucun plein d’eau ou de carburant et aucune sortie d’eau ne sont retenus pour ces îlots, et l’accès public à terre n’est pas établi. Les mouillages éventuels ne sont pas garantis."
+   "On mouille sur fond de sable derrière les récifs et la mangrove, à l’abri selon le vent. Les têtes de corail sont nombreuses : approcher avec le soleil dans le dos, de jour seulement."
   ],
   [
-   "Approche",
-   "Les récifs sont nombreux autour des îlots. Naviguer de jour, avec des cartes récentes et une veille attentive ; les profondeurs sont annoncées, sans garantie."
+   "Services",
+   "Aucun service : ni avitaillement, ni eau, ni carburant. Le garde-côte vénézuélien a tenu un poste à proximité du phare. Prévoir vivres, eau et moyens de communication."
   ]
  ],
  "histoire": [
   [
    "1678",
-   "Une force néerlandaise attire une flotte française sur les récifs de l’archipel, où treize navires sont perdus."
+   "Une escadre française de l’amiral d’Estrées, en route pour attaquer Curaçao, s’échoue sur les récifs des Aves de Sotavento et perd treize navires."
+  ],
+  [
+   "1836",
+   "Les îlots figurent encore parmi les dépendances du gouvernement de Curaçao dans un ouvrage néerlandais."
   ],
   [
    "1978",
-   "Le Venezuela et les Pays-Bas fixent les limites maritimes entre les dépendances fédérales vénézuéliennes et les Antilles néerlandaises."
+   "Le Venezuela et le Royaume des Pays-Bas fixent par traité la frontière maritime entre les dépendances fédérales et les Antilles néerlandaises."
   ]
  ]
 }

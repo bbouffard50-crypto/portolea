@@ -1,7 +1,7 @@
 {
- "empreinte": "94b0f49634b9e2ad31c9a641f19c8f49f058f85b",
+ "empreinte": "d535baface720727e3cb120b0d5122edc6c99fa5",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Isla Saona",
   "niveau": "île",
@@ -18,44 +18,44 @@
  "reponse": {
   "nom_article": "Isla Saona",
   "description": [
-   "Isla Saona est une île d'environ 110 km² au large de la côte sud-est de la République dominicaine, dans la province de La Altagracia. Longue d'une vingtaine de kilomètres, elle est protégée et fait partie du parc national Cotubanamá. Ses plages et ses tortues marines en font l'une des destinations les plus fréquentées du pays. On y observe environ 112 espèces d'oiseaux, dont pélicans bruns, frégates et flamants, et l'île accueille l'un des principaux sites de ponte des tortues marines de la République dominicaine. La plupart des visiteurs viennent en excursion d'une journée.",
-   "Pour un voilier, l'île se visite comme point d'intérêt : aucune escale n'est décrite ici. Dans le parc, on ne peut mouiller qu'aux endroits désignés, sur sable et hors des coraux, et la nuit est exclue sur les bouées réservées aux plongeurs. Des récits de croisière rapportent un mouillage côté nord-ouest, sur fond de sable, vers 7,5 m annoncés. L'exposition à la houle du sud n'est pas documentée ici, et les profondeurs restent à vérifier sur place.",
-   "À terre, l'île n'a qu'un village habité, Mano Juan, et les services de ravitaillement ne sont pas décrits sur place. Pour les courses, l'eau, le gasoil, la laverie ou une réparation, il faut rejoindre La Romana ou Casa de Campo. À La Romana, le port de commerce ne reçoit pas les plaisanciers comme la marina ; pour l'entrée dans le pays, mieux vaut viser Casa de Campo."
+   "Isla Saona est une île basse et plate du sud-est de la République dominicaine, face à la côte de Bayahíbe et de La Romana. Couverte de cocotiers, de mangroves et de plages de sable blanc, elle est presque inhabitée et reste l'une des destinations les plus visitées du pays. Elle fait partie du parc national de l'Est, connu aussi sous le nom de Cotubanamá.",
+   "Pour un voilier, l'île se visite en escale depuis Casa de Campo, à La Romana, ou depuis Bayahíbe et l'île Catalina. Dans le parc, on ne s'arrête que là où c'est autorisé, sur des plaques de sable en évitant le corail. Il ne faut pas passer la nuit sur une bouée réservée aux plongeurs.",
+   "L'entrée dans le pays se fait à Casa de Campo, marina d'environ 350 places où l'on trouve eau, électricité, carburant, douches, laverie et chantier. Les excursions à terre, snorkeling et plages, se préparent depuis ce port ou depuis Bayahíbe."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "Entrée dans le pays à Casa de Campo, près de La Romana. Contacter la capitainerie et la marina sur le canal 16 avant d'arriver, de 8 h à 18 h. Contrôles de la marine, de la douane, de l'immigration et de la police antidrogue. Tirant d'eau annoncé : 4 m."
+    "Port d'entrée à Casa de Campo : appel obligatoire à la Comandancia de Puerto et à la marina sur le VHF 16, de 8 h à 18 h. Inspection par l'Armada, la douane, l'immigration et la brigade antidrogue."
    ],
    [
-    "Mouillage à Saona",
-    "Dans le parc, on ne mouille qu'aux emplacements signalés, sur sable et hors des coraux. La nuit est exclue sur les bouées réservées aux plongeurs. Côté nord-ouest, un témoignage de navigateur fait état d'un fond sableux vers 7,5 m annoncés, à vérifier sur place."
+    "Mouiller à Saona",
+    "Autour de l'île, on jette l'ancre sur le sable, jamais sur le corail, et seulement aux emplacements admis. La nuit sur une bouée de plongée est exclue."
    ],
    [
-    "Ravitaillement",
-    "Aucun service de ravitaillement n'est signalé sur l'île. La base technique et d'avitaillement se trouve à Casa de Campo : eau, courant, carburant haut débit, douches, lessive, piscine, pompage des eaux noires, grue de 120 t. Courses et locations à La Romana."
+    "Services à Casa de Campo",
+    "La marina accueille jusqu'à 4 m de tirant d'eau et offre carburant, eau, électricité, grue de 120 t et ateliers. Avitaillement à La Romana."
    ]
   ],
   "histoire": [
    [
-    "Époque précolombienne",
-    "Les Taïnos nomment l'île Adamanay, et des pétroglyphes subsistent dans la grotte de Cotubanamá."
+    "Avant 1494",
+    "L'île est habitée par les Taïnos, qui l'appellent Adamanay."
    ],
    [
-    "Mai 1494",
-    "Colomb aborde l'île lors de son deuxième voyage et la nomme Saona, en l'honneur d'un compagnon originaire de Savone."
-   ],
-   [
-    "1502",
-    "Après un soulèvement autochtone, la répression menée par le gouverneur Ovando fait de nombreuses victimes, et l'île reste peu peuplée pendant des siècles."
+    "1494",
+    "Christophe Colomb aborde l'île lors de son deuxième voyage ; son nom viendrait de Michele da Cuneo, compagnon originaire de Savone."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Saona_Island"
+   "https://en.wikipedia.org/wiki/Saona_Island",
+   "https://barcelo.com/pinandtravel/en/saona-island-guide",
+   "https://eldinero.com.do/224455/isla-saona-primer-area-protegida-con-energia-solar-en-republica-dominicana/",
+   "https://www.routard.com/guide_voyage_lieu/3196-ile_de_saona_(isla_saona).htm"
   ],
-  "remarque": "Seule une page de référence en anglais a été lue en entier ; deux sites de croisière ont refusé l'accès. Le détail du mouillage nord-ouest repose sur un seul témoignage, à vérifier avant publication. Aucune fête ou régate annuelle sûre n'a été trouvée. Le texte des champs arriver et description a été réécrit à partir du dossier, sans reprendre ses formulations ; je n'ai pas relancé de recherche web.",
   "_tours": 2,
-  "_cout_usd": 0.0038326099999999997
- }
+  "_cout_usd": 0.0197892,
+  "_faux": []
+ },
+ "verifie": true
 }

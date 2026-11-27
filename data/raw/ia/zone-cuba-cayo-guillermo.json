@@ -1,58 +1,66 @@
 {
- "empreinte": "58673430afbc0c4cceb7fea41e13443952ac32e4",
+ "empreinte": "83f48107c730ff64e9a5604a638b88b2f7ee1e76",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cayo Guillermo",
   "niveau": "île",
   "pays": "Cuba",
   "dans": "Sabana-Camagüey",
   "escales": [
-   "Marina Marlin Cayo Guillermo (port ou marina)"
+   "Marina Marlin Cayo Guillermo (port ou marina)",
+   "Cayo Guillermo (point d’intérêt)"
   ],
-  "guide": []
+  "guide": [
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Poste, fond et restrictions : Récifs, barrages de sable et herbiers ; seules les zones expressément approuvées sont à retenir. Cayo Guillermo : état des guichets et informations contradictoires sur entrée/sortie ; ne pas en faire un premier port sans accord.",
+   "Cayos de los Colorados / Sabana-Camagüey, Cayo Coco, Cayo Guillermo, Cayo Santa María — Eau, carburant, chantier, courses et visite : Services surtout hôteliers et routiers ; plein, accastillage et sortie d’eau non vérifiés pour les cayos. Plages par la terre plutôt qu’approche de nuit sur le récif."
+  ]
  },
  "reponse": {
   "nom_article": "Cayo Guillermo",
   "description": [
-   "Cayo Guillermo est un petit cay plat de l'archipel des Jardines del Rey, sur la côte nord de Cuba, dans la province de Ciego de Ávila. Il culmine à quelques mètres d'altitude et se trouve entre la baie des Chiens et l'Atlantique. On y accède par l'aéroport de Cayo Coco, puis par deux chaussées. L'île attire surtout pour ses eaux peu profondes et claires, ses plages et ses récifs coralliens, et elle est devenue un centre de kitesurf à Cuba.",
-   "Pour un voilier, la marina Marlin occupe la pointe sud-est de l'île, juste après la chaussée venant de Cayo Coco. C'est le point d'entrée à retenir pour les équipages qui veulent formaliser leur arrivée ou faire escale ici. À terre, on trouve des sorties en catamaran, des balades en bateau à fond de verre, du snorkeling, de la pêche, des cours de kitesurf, ainsi que la plage Pilar et la Plaza Hemingway. Carburant, eau et électricité ne sont pas confirmés : demandez-les à la marina avant l'arrivée."
+   "Cayo Guillermo est une petite île basse de l'archipel des Jardines del Rey, sur la côte nord de Cuba, dans la province de Ciego de Ávila. Elle s'étend sur une douzaine de kilomètres carrés, entre la baie des Chiens et l'Atlantique. On y vient pour ses plages de sable blanc, ses dunes, ses eaux claires bordées de récifs, la pêche et la plongée. Le village touristique vit au rythme de ses hôtels, et le souvenir d'Hemingway y reste très présent.",
+   "Pour un voilier, l'escale est la Marina Marlin, à la pointe sud-est de l'île, près du pont qui la relie à Cayo Coco. Elle propose amarrage, eau, électricité, pilotage et petites réparations ; la veille se fait sur les canaux 16 et 72. Autour, récifs, barres de sable et herbiers rendent l'approche délicate : on ne retient que les zones clairement autorisées. Les services sont surtout hôteliers.",
+   "À terre, l'île se parcourt par la route : une chaussée relie Cayo Guillermo à Cayo Coco, puis à la terre ferme. Les plages se rejoignent plus sûrement par voie terrestre qu'en approchant de nuit le récif. Le plein et l'accastillage ne sont pas assurés, il vaut mieux arriver autonome."
   ],
   "arriver": [
    [
-    "Entrée au pays",
-    "La Marina Marlin Cayo Guillermo est signalée comme port d'entrée international pour les yachts. Prévenez la marina avant d'arriver : elle ferme la nuit, et l'accès peut être interrompu en cas de panne de groupe électrogène."
+    "Entrée dans le pays",
+    "Les informations sur les formalités d'entrée et de sortie à Cayo Guillermo sont contradictoires. N'en faites pas votre premier port cubain sans accord préalable : réglez l'entrée dans un port officiel, avec la marina."
    ],
    [
-    "Ponton et postes",
-    "La marina compte environ 36 postes d'amarrage selon les sources consultées. Le carburant, l'eau et l'électricité ne sont pas confirmés ; les demander à l'avance évite les mauvaises surprises."
+    "Marina Marlin",
+    "Marina à la pointe sud-est, à droite après le pont venant de Cayo Coco. Amarrage, eau, électricité, pilotage, petites réparations, excursions. Contact préalable conseillé, VHF 16 et 72."
    ],
    [
-    "Approche",
-    "Venant de Cayo Coco, la marina se trouve à droite, juste après la chaussée. Le bureau de Boat Adventure lui fait face, de l'autre côté de la route."
+    "Approche et récifs",
+    "Récifs, barres de sable et herbiers bordent l'île. Naviguez de jour, restez dans les zones approuvées et visitez les plages par la route plutôt que par un mouillage sur le récif."
    ]
   ],
   "histoire": [
    [
     "1514",
-    "Diego Velázquez donne le nom de Jardines del Rey à la chaîne d'îles et de cayos de la côte nord de Cuba."
+    "Diego Velázquez baptise l'archipel Jardines del Rey en l'honneur du roi Ferdinand d'Aragon."
    ],
    [
-    "Années 1960",
-    "L'île gagne en notoriété grâce aux pêcheurs de haute mer."
+    "1988",
+    "Une chaussée, le pedraplén, relie Cayo Coco à la terre ferme et ouvre l'archipel au tourisme."
    ],
    [
-    "1993",
-    "Le premier hôtel de l'île est construit, et l'accès y reste limité aux Cubains jusqu'après 2000."
+    "1992",
+    "Le premier hôtel de Cayo Guillermo ouvre ses portes."
    ]
   ],
   "evenements": [],
   "sources": [
+   "https://cayocococuba.net/marinas.html",
+   "https://www.ecured.cu/Marina_Cayo_Guillermo",
    "https://en.wikipedia.org/wiki/Cayo_Guillermo",
-   "https://www.cayocococuba.net/marinas.html"
+   "https://www.ecured.cu/Cayo_Guillermo"
   ],
-  "remarque": "Statut d'entrée non confirmé officiellement : les pages de formalités et la fiche de marina consultées directement ont renvoyé une erreur 403 ; le statut de port d'entrée, le nombre de postes (36) et la fermeture nocturne viennent de résultats de recherche et doivent être vérifiés auprès de la marina. Le tournoi annuel de pêche au gros est mentionné dans les résultats mais sans date fiable, donc omis de evenements. La date 1514 provient de sources secondaires (guide de voyage et site espagnol) ; la page Wikipédia anglaise ne la donne pas. Pas de Wikipédia français trouvé.",
-  "_tours": 10,
-  "_cout_usd": 0.05585919
- }
+  "_tours": 7,
+  "_cout_usd": 0.0892943,
+  "_faux": []
+ },
+ "verifie": true
 }

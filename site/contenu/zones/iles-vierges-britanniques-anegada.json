@@ -1,41 +1,41 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Anegada. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://fr.wikipedia.org/wiki/Anegada, https://en.wikipedia.org/wiki/Anegada, https://www.noonsite.com/place/british-virgin-islands/other-islands/anegada/view/docking, https://yachtwarriors.com/sailing-to-anegada. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Anegada",
  "description": [
-  "Anegada est l’île la plus septentrionale des îles Vierges britanniques, à environ 24 km au nord-est de Virgin Gorda. Contrairement aux autres îles de l’archipel, elle n’est pas volcanique : elle est formée de corail et de calcaire. Plate, elle culmine à environ 8,5 m. Son nom vient de l’espagnol et signifie « terre inondée ». Le récif de Horseshoe Reef, long d’environ 29 km, a causé de nombreux naufrages. On y vient pour ses longues plages, son calme, ses étangs salés fréquentés par les oiseaux et son iguane, espèce rare.",
-  "Pour un voilier, l’approche se fait par un chenal balisé, peu profond et sinueux, entre bancs et récifs : il faut naviguer à vue. Setting Point accueille les bateaux, avec des bouées ou un mouillage sur sable là où c’est permis. Les restaurants de plage disposent de pontons de débarquement. Le mouillage est abrité de la houle du nord par l’île, mais exposé aux alizés d’est et sud-est. Fonds et tirants annoncés sont à vérifier sur place.",
-  "À terre, on trouve courses, restaurants et taxis. Voiture et scooter se louent sur réservation. Eau et carburant sont limités, et il n’y a pas de levage. Les plages du nord se rejoignent par la terre, et Loblolly Bay, sur la côte nord, est accessible par la route."
+  "Anegada est la plus au nord et la plus plate des îles Vierges britanniques. Ce n’est pas une île volcanique mais une île basse de calcaire corallien, un ancien récif émergé. Elle s’étire sur une vingtaine de kilomètres, large de quelques kilomètres seulement, et son point culminant atteint à peine huit mètres. On l’aperçoit tard depuis la mer. Mangroves, broussailles, longues plages de sable blanc au nord, flamants réintroduits et iguanes protégés : l’île vit de la pêche, de la langouste et d’un tourisme discret.",
+  "Pour un voilier, l’approche demande de la rigueur. Des récifs entourent l’île et la navigation se fait à vue. Le mouillage principal se trouve vers Setting Point et Pomato Point, derrière le récif, par un chenal balisé et sinueux. On y trouve des bouées à Setting Point, ou l’on mouille sur sable par 2,5 à 4 m. Le tirant d’eau conseillé ne dépasse pas 2,20 à 2,50 m. L’endroit est abrité de la houle du nord, mais reste ouvert aux alizés d’est et de sud-est.",
+  "À terre, on trouve quelques restaurants de plage, des commerces et des taxis. On loue scooter ou voiture sur réservation. Eau et carburant sont limités et il n’y a pas de levage. Les plages du nord, dont Loblolly Bay, s’atteignent par la route."
  ],
  "arriver": [
   [
-   "Formalités d’entrée",
-   "Anegada n’est pas confirmée comme port d’entrée. Les arrivées internationales passent par la douane et l’immigration de l’aéroport Auguste George, à Tortola. Vérifier la procédure pour un voilier avant le départ."
+   "Entrée et formalités",
+   "Pour une arrivée internationale, la douane et l’immigration se trouvent à l’aéroport."
   ],
   [
-   "Setting Point",
-   "Principal lieu d’amarrage de l’île, où des bouées sont installées. Sinon, ancrage sur sable lorsqu’il est autorisé. Le chenal est sinueux : naviguer à vue. Tirant d’eau conseillé jusqu’à 2,20 à 2,50 m, annoncé."
+   "Chenal et mouillages",
+   "Suivez le chenal balisé à vue, en veillant à l’avant : les têtes de corail sont nombreuses. Bouées à Setting Point, ancre sur sable si elle est autorisée."
   ],
   [
-   "Pomato Point et côte ouest",
-   "Pointe de sable blanc sur la côte ouest. Fonds annoncés de 2,5 à 4 m sur sable. Les abords sont récifaux : s’approcher avec prudence, en tenant compte de la mer et de la marée."
+   "À terre",
+   "Débarquez aux pontons des restaurants de plage. Courses, taxis et locations sur place ; eau et carburant en petites quantités, pas de levage."
   ]
  ],
  "histoire": [
   [
    "1808",
-   "Le HMS Astraea fait partie des naufrages recensés sur les récifs de l’île."
+   "La frégate HMS Astraea se perd sur le Horseshoe Reef, l’un des nombreux naufrages de ces récifs."
   ],
   [
    "1819",
-   "Le Donna Paula se perd sur les récifs d’Anegada."
+   "Le Donna Paula s’échoue sur les récifs d’Anegada."
   ],
   [
-   "1999",
-   "Les étangs salés de l’ouest deviennent site Ramsar, le 11 mai."
+   "1929",
+   "Le MS Rocus est perdu sur le récif."
   ],
   [
-   "2017",
-   "L’ouragan Irma passe au nord de l’île le 6 septembre, avec d’importants dégâts."
+   "1992",
+   "Le National Parks Trust réintroduit des flamants roses sur l’île."
   ]
  ],
  "evenements": [
@@ -43,15 +43,8 @@
    "mois": [
     11
    ],
-   "nom": "Festival du homard d’Anegada",
-   "texte": "Fête annuelle autour du homard, prévue fin novembre."
-  },
-  {
-   "mois": [
-    6
-   ],
-   "nom": "Lowell Wheatley Anegada Pursuit Race",
-   "texte": "Course annuelle du Royal BVI Yacht Club vers Anegada, pendant la saison de régates des îles Vierges."
+   "nom": "Anegada Lobster Festival",
+   "texte": "Dégustations de langoustes sur la plage, chaque année à la fin novembre."
   }
  ]
 }

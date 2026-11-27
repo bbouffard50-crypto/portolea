@@ -1,22 +1,37 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Monos. Publié sans relecture (D057).",
- "nom_article": "Monos",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://www.caribbean-beat.com/issue-133/among-the-dragons-mouths, https://en.wikipedia.org/wiki/Monos. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "Monos Island",
  "description": [
-  "Monos est l’une des îles Bocas, dans le Bocas del Dragón, le détroit qui sépare Trinité du Venezuela, au large de la pointe nord-ouest de Trinité. Elle fait partie de l’archipel du golfe de Paria et couvre environ 458 hectares, avec un point culminant à 355 mètres. Son nom vient des singes hurleurs rouges qui y vivaient autrefois. Pour un équipage, elle se découvre au passage de l’exploration des Bocas, depuis la mer.",
-  "Monos figure ici comme point d’intérêt, sans escale publiée. Les anses profondes de ce groupe d’îlots offrent un fond de sable ou de vase, selon l’endroit, mais les courants de marée et les chenaux des Bocas sont forts. Aucun poste de nuit ni bouée de chantier n’est garanti, et l’on ne trouve ni plein ni levage aux îlots. Le choix d’un abri se fait au cas par cas, selon la météo et la sûreté."
+  "Monos est l’une des îles des Bocas, dans les Bouches du Dragon, entre la péninsule de Chaguaramas à Trinidad et la côte vénézuélienne. Avec Gaspar Grande, c’est la plus proche de la terre ferme. Son relief est doux, couvert de forêt, avec des criques abritées et de petites plages. Son nom espagnol rappelle les singes hurleurs roux qui l’habitaient. Quelques familles y vivent encore et le courant électrique y arrive du continent.",
+  "Pour un voilier, Monos se pratique depuis les marinas de Chaguaramas, à quelques milles. Les criques sont profondes et les courants de marée des chenaux des Bocas sont sensibles : on les aborde avec prudence, en étudiant la carte. Rien ne garantit une nuit tranquille au mouillage et il n’y a pas de bouée aménagée. L’île n’offre ni avitaillement ni plein ni levage ; tout se règle à Chaguaramas.",
+  "À terre, on débarque seulement là où c’est permis, pour marcher le long des sentiers côtiers ou se baigner. Avant de mouiller, renseignez-vous sur les zones autorisées et sur la circulation dans les chenaux."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Le port d’entrée est Chaguaramas, sur Trinité, où se font les formalités de santé, d’immigration et de douane. Le passeport doit être valide six mois. Il semble qu’il faille rallier Chaguaramas sans mouiller en route. À confirmer auprès des autorités."
+   "Entrée dans le pays",
+   "L’entrée à Trinité se fait à Chaguaramas, port d’entrée voisin des Bocas, où l’on remplit les formalités de douane et d’immigration avant de descendre vers les îles."
   ],
   [
-   "Mouillage à Monos",
-   "Monos n’a pas de liaison publique ; on s’y rend en bateau privé ou en annexe. Les anses profondes offrent un fond de sable ou de vase, mais les courants de marée des Bocas sont forts. Aucun poste de nuit n’est garanti."
+   "Mouillage",
+   "Les anses de Monos sont profondes et les courants de marée des chenaux se font sentir. Aucune bouée ni poste de nuit garanti : prévoyez votre propre ancre et veillez à la tenue."
   ],
   [
-   "Services et sûreté",
-   "Aucun plein ni levage aux îlots. Avant de mouiller, vérifier l’avis de sûreté et les zones autorisées. Grottes et vestiges ne se visitent que là où le débarquement est permis."
+   "Services",
+   "Ni carburant, ni plein, ni levage sur l’île. Les marinas et chantiers de Chaguaramas fournissent tous les services, à peu de distance."
+  ]
+ ],
+ "histoire": [
+  [
+   "Époque espagnole",
+   "Les Espagnols nomment l’île Monos, « les singes », d’après les singes hurleurs roux qui y vivaient."
+  ],
+  [
+   "XVIIIe–XIXe siècle",
+   "Les îles des Bocas portent des plantations de coton travaillées par des esclaves, et Monos vit de culture et de pêche."
+  ],
+  [
+   "Milieu du XIXe siècle",
+   "Copper Hole, sur Monos, est l’une des trois stations baleinières reconnues de la région."
   ]
  ]
 }

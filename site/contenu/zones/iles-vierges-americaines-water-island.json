@@ -1,40 +1,45 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Water_Island,_U.S._Virgin_Islands, https://www.visitusvi.com/st-thomas/water-island/, https://www.wica.vi/?p=1533. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Water_Island,_U.S._Virgin_Islands, https://www.gonomad.com/175873-water-island-in-the-us-virgin-islands, https://prltap.org/eng/?page_id=98. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Water Island",
  "description": [
-  "Water Island est une petite île volcanique de 1,99 km² située au sud de Saint-Thomas, dans la rade de Charlotte Amalie, aux Îles Vierges américaines. C’est la plus petite des îles principales du territoire. Elle compte environ 160 à 180 habitants, dans une ambiance résidentielle et calme, sans commerces importants. On y vient pour le calme, les plages et la visite du fort souterrain Segarra, commencé pendant la Seconde Guerre mondiale et resté inachevé. La partie orientale de l’île est occupée par une communauté fermée, Sprat Bay Estates.",
-  "Pour un voilier, le mouillage utile est la baie de Druif, à l’ouest, où se trouve Honeymoon Beach : une rade de beau temps sur sable, à utiliser là où le DPNR l’autorise. Aucune profondeur ni information sur la tenue du fond n’est publiée ici, il faut donc vérifier avant de jeter l’ancre. La plage a été dégagée de ses rochers et plantée de palmiers. On y trouve des restaurants de plage et de colline, et la location de chaises, parasols et matériel de snorkeling. Pour les courses, Saint-Thomas n’est qu’à quelques minutes de ferry."
+  "Water Island ferme au sud la rade de Charlotte Amalie, à quelques minutes de St Thomas. C’est la quatrième île habitée des Îles Vierges américaines, petite (environ 2 km²), volcanique et collinaire, surtout résidentielle. Elle compte quelques centaines d’habitants, aucune vraie zone commerciale et un rythme très calme. On y vient pour ses plages, ses sentiers et les vestiges militaires de la dernière guerre.",
+  "Pour un voilier, l’escale se résume à Honeymoon Beach, dans Druif Bay, sur la côte ouest. C’est un mouillage de beau temps sur fond de sable, où l’on s’arrête pour la baignade, le snorkeling et le déjeuner, aux emplacements où le DPNR l’autorise. Il n’y a ni chantier, ni point d’eau ni carburant à compter sur place. Les courses et les services se font à St Thomas, tout proche, avec un retour facile en annexe ou en bateau.",
+  "À terre, la plage a ses petits bars et ses locations. Un sentier mène aux ouvrages de Fort Segarra, au-dessus de Flamingo Bay. Un bac relie Phillips Landing à Crown Bay, à St Thomas, en une dizaine de minutes."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Water Island n’a pas de port d’entrée. Les formalités se font à Saint-Thomas, port d’entrée du territoire ; vérifiez les démarches en vigueur auprès des autorités avant d’arriver."
+   "Entrée dans le pays",
+   "Water Island n’a pas de port d’entrée. Les formalités d’arrivée se font à St Thomas, à Charlotte Amalie, auprès des douanes et de l’immigration américaines (CBP)."
   ],
   [
-   "Mouillage à Honeymoon Beach",
-   "Rade de beau temps sur sable dans la baie de Druif, à l’ouest de l’île, là où le DPNR autorise le mouillage. Aucune profondeur n’est publiée ici : à vérifier sur place."
+   "Mouillage",
+   "Honeymoon Beach, dans Druif Bay, sur la côte ouest : mouillage de beau temps sur sable. Il se mouille là où le DPNR l’autorise, hors des zones de baignade. Prudence si la houle de nord ou d’ouest rentre dans la baie."
   ],
   [
-   "Services à terre",
-   "Pas de chantier, d’eau ni de carburant signalés. Restaurants de plage, location de chaises et de matériel de snorkeling, voiturettes de golf. Ferry depuis Crown Bay, toutes les heures, environ dix minutes ; dernier retour annoncé vers 18 h 15."
+   "Services",
+   "Ni carburant, ni eau, ni chantier à compter sur l’île. Le bac de Phillips Landing rejoint Crown Bay en 10 minutes environ ; avitaillement et réparations à St Thomas."
   ]
  ],
  "histoire": [
   [
-   "15e siècle",
-   "Les premiers habitants connus de l’île sont des Taïnos."
+   "Vers le XVe siècle",
+   "Des Taïnos fréquentent l’île, que les Européens nomment plus tard pour ses mares d’eau douce, où les navires venaient faire de l’eau."
+  ],
+  [
+   "1905",
+   "L’île est vendue à la Compagnie asiatique orientale danoise."
+  ],
+  [
+   "1917",
+   "Les États-Unis achètent les Antilles danoises mais en excluent Water Island."
   ],
   [
    "1944",
-   "Les États-Unis achètent l’île pour protéger la base de sous-marins de Saint-Thomas pendant la Seconde Guerre mondiale."
+   "Les États-Unis l’achètent pour 10 000 dollars afin de protéger la base de sous-marins de St Thomas et y entament la construction de Fort Segarra."
   ],
   [
-   "1944-1950",
-   "L’île est administrée par le ministère de la Défense, et le fort souterrain Segarra est commencé mais reste inachevé."
-  ],
-  [
-   "12 décembre 1996",
-   "L’île passe du gouvernement fédéral au gouvernement territorial des Îles Vierges américaines."
+   "1996",
+   "Le gouvernement fédéral la transfère au territoire des Îles Vierges américaines, le 12 décembre."
   ]
  ]
 }

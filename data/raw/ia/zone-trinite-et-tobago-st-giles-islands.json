@@ -1,7 +1,7 @@
 {
- "empreinte": "c684c4b5ad2497d6a4413b3f3a8616563d9ff389",
+ "empreinte": "e4a4022d06cc7b583996f472cbe3f08de26d6f5d",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "St Giles Islands",
   "niveau": "île",
@@ -16,47 +16,35 @@
   ]
  },
  "reponse": {
-  "nom_article": "les îles St Giles",
+  "nom_article": "les îlots St Giles",
   "description": [
-   "Les îles St Giles forment un petit groupe rocheux à la pointe nord-est de Tobago, à environ un kilomètre de la côte. L'île principale, escarpée, est couverte de forêt sèche et de végétation battue par les vents, et s'élève à plus de cent mètres. Le lieu attire surtout les oiseaux de mer : c'est l'une des grandes colonies de nidification du sud des Antilles, et les seules de frégates superbes et de fous à pieds rouges de Trinité-et-Tobago. Les eaux alentour, prisées des plongeurs, offrent falaises et canyons sous-marins.",
-   "Pour un voilier, les îles ne sont pas une escale publiée : aucun mouillage ni bouée n'est signalé ici, et aucune bouée de nuit n'est vérifiée. L'approche demande de tenir compte du courant, des récifs et de l'accès aux excursions. Les formalités se font à Tobago, à Scarborough ou à Charlotteville, et il faut obtenir une autorisation avant de sortir du secteur de clearance. Sur les îlots, aucun service yacht : on s'y rend en excursion ornithologique ou pour plonger, avec un opérateur local."
+   "Les îlots St Giles forment un petit groupe de rochers autour d'une île principale d'environ 29 hectares, au large de la pointe nord-est de Tobago. Les pentes sont raides et culminent un peu au-dessus de 100 mètres. Forêt sèche et broussailles battues par le vent couvrent l'ensemble. C'est le point le plus au nord de Trinité-et-Tobago et un site majeur de nidification pour les oiseaux de mer : on y trouve les seules colonies de frégates superbes et de fous à pieds rouges du pays.",
+   "Pour un voilier, ce sont des îlots à regarder et à contourner, pas des escales. Aucun mouillage ni port n'y est connu, et rien n'y est aménagé pour les yachts. Le relief abrupt, les récifs et les courants de la côte au vent rendent l'approche exigeante ; aucune bouée de nuit fiable n'y est signalée. Le débarquement est difficile et dangereux : mieux vaut ne pas descendre à terre et ne pas déranger les oiseaux qui nichent sur les falaises. On les observe de loin ou lors d'une sortie en bateau d'excursion depuis Speyside, la base habituelle pour les oiseaux et la plongée dans ce secteur."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Pas de port d'entrée aux îles. Les formalités se font à Scarborough ou à Charlotteville, sur Tobago. Demande l'autorisation avant de quitter le secteur de clearance indiqué à ton enregistrement."
+    "Entrée dans le pays",
+    "L'entrée à Tobago se fait dans un port d'entrée officiel, Scarborough ou Charlotteville, avant toute escale touristique le long de la côte nord-est. Aucune formalité ne se fait aux îlots."
    ],
    [
-    "Mouillage et approche",
-    "Aucun mouillage n'est publié ici. Le courant, les récifs et l'accès aux excursions demandent de la prudence. Aucune bouée de nuit n'est vérifiée. Ne coupe jamais entre les récifs par mer ouverte."
+    "Approche et mouillage",
+    "Pas de mouillage connu aux îlots. Courants et récifs dominent la côte au vent : ne pas couper entre les récifs par mer ouverte et rester dans le secteur autorisé pour la clearance, sauf accord préalable."
    ],
    [
-    "Services",
-    "Aucun service yacht aux îlots. On peut y aller en excursion ornithologique ou pour plonger, avec un opérateur local basé sur Tobago."
+    "Services et visite",
+    "Aucun service pour yachts sur place. La visite se fait avec un opérateur local de Speyside, en excursion ornithologique ou en plongée, plutôt qu'avec le bord."
    ]
   ],
-  "histoire": [
-   [
-    "Milieu des années 1960",
-    "Les îles sont cédées au gouvernement de Trinité-et-Tobago, à condition d'être classées en sanctuaire."
-   ],
-   [
-    "1966 ou 1968 selon les sources",
-    "Les îles sont classées sanctuaire de faune ; les textes ne donnent pas la même date."
-   ],
-   [
-    "Période récente",
-    "La gestion relève de l'assemblée de Tobago, mais l'application du classement reste limitée par l'éloignement des îles."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Saint_Giles_Island",
    "https://datazone.birdlife.org/site/factsheet/st-giles-islands-iba-trinidad-and-tobago/text",
-   "https://www.noforeignland.com/guides/countries/tt/areas/tobago"
+   "https://www.keybiodiversityareas.org/site/factsheet/20674",
+   "https://en.wikipedia.org/wiki/Saint_Giles_Island"
   ],
-  "remarque": "Dossier : une seule escale publiée, « St Giles Islands (point d'intérêt) », sans mouillage vérifié. Les dates de classement en sanctuaire divergent selon les sources. Les consignes d'entrée et de clearance viennent du guide de Tobago en général, non des îlots ; à confirmer localement avant tout départ. Aucun événement annuel sûr trouvé.",
-  "_tours": 9,
-  "_cout_usd": 0.0558366
- }
+  "_tours": 4,
+  "_cout_usd": 0.05801189999999999,
+  "_faux": []
+ },
+ "verifie": true
 }

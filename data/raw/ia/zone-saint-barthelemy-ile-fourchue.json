@@ -1,7 +1,7 @@
 {
- "empreinte": "fa62ce4bde4c55c4a1b08a7bfb1df361773ff44d",
+ "empreinte": "a2bed8e7dee1d1e047a4dd6bd4415f60fef07986",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Île Fourchue",
   "niveau": "île",
@@ -16,43 +16,50 @@
   ]
  },
  "reponse": {
-  "nom_article": "Île Fourchue",
+  "nom_article": "l'île Fourchue",
   "description": [
-   "Fourchue est un îlot d'environ un kilomètre carré, à environ cinq kilomètres au nord-ouest de Saint-Barthélemy. Son point culminant dépasse cent mètres. Inhabité, il appartient en partie à des propriétaires privés et fait partie de la réserve naturelle nationale créée en 1996. On y vient surtout pour ce cadre préservé, ses baies et ses fonds protégés. On peut y randonner lorsque l'accès à terre est autorisé et que le débarquement est sûr.",
-   "Pour un voilier, rien n'est acquis d'avance. Dans la zone de protection simple, le mouillage n'est permis que dans certaines parties des baies de Fourchue et de Colombier, pour un navire de 25 m au plus et 96 heures consécutives au plus. L'assurance doit comporter une clause d'enlèvement et de destruction. Les corps morts écologiques sont fortement recommandés pour protéger les herbiers. Il n'y a aucun service sur l'île : l'équipage doit être autonome. Tarifs et profondeurs sont annoncés, sans garantie."
+   "Fourchue est un îlot rocheux et inhabité d'environ un kilomètre carré, à cinq kilomètres au nord-ouest de Saint-Barthélemy, entre cette île et Saint-Martin. Ses pitons, dont le plus haut dépasse cent mètres, lui valaient autrefois le nom de Five Islands. Le relief est sec et sauvage, et les eaux claires attirent pour la baignade et le snorkeling. L'intérieur appartient à des propriétaires privés.",
+   "Pour un voilier, l'abri se trouve dans la baie de Fourchue, au sud-ouest de l'île. Elle fait partie de la réserve naturelle nationale de Saint-Barthélemy, en zone de protection simple. Des bouées écologiques y protègent les herbiers ; elles sont à privilégier. Les bateaux de plus de 25 m n'y sont pas admis, la vitesse est limitée à 5 nœuds et le séjour ne dépasse pas 96 heures consécutives. Le mouillage peut être agité quand la houle entre dans la baie.",
+   "Il n'y a ni port, ni commerce, ni point d'eau : l'autonomie doit être complète. La partie ouest de l'île est interdite d'accès en tout temps. Ailleurs, l'accès peut être fermé pendant la nidification des oiseaux marins ; dans les zones de nidification, nuitées, feux, bruit et animaux de compagnie sont interdits. Le débarquement doit être sûr et respecter les terrains privés. Ramasser coraux, coquillages ou plantes est interdit."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Le pays est Saint-Barthélemy : l'entrée se fait à Gustavia, port d'entrée de l'île. La capitainerie de Gustavia répond sur le canal 12 de la VHF. Les formalités se font à l'arrivée."
+    "Entrée et formalités",
+    "Fourchue n'a pas de port d'entrée. L'arrivée dans la collectivité se fait à Gustavia, où l'on accomplit les formalités avant de rejoindre l'îlot."
    ],
    [
-    "Mouillage à Fourchue",
-    "Mouillage permis seulement dans certaines parties des baies de Fourchue et de Colombier, hors zones de bouées. Navire de 25 m au plus, 96 heures consécutives au plus, assurance avec clause d'enlèvement et de destruction. Ancre non présumée : à vérifier sur place."
+    "Bouées et mouillage",
+    "Bouées écologiques à privilégier : 25 m et 20 tonnes au plus. Mouillage à l'ancre seulement dans les zones prévues, avec assurance incluant l'enlèvement d'épave. Séjour limité à 96 h, puis 96 h hors de la réserve."
    ],
    [
-    "Autres îlots et services",
-    "Frégate, Toc Vers, Gros Îlets et Bonhomme sont dans la réserve, sans poste présumé. Vitesse limitée à 5 nœuds à moins de 100 m des îlots. Aucun service sur l'île : prévoir eau, carburant et vivres avant de quitter Gustavia."
+    "À terre",
+    "Aucun service. Partie ouest interdite en tout temps ; fermetures possibles ailleurs en période de nidification. Nuitées, feux, bruit et animaux interdits dans les zones de nidification. Chasse sous-marine et cueillette interdites."
    ]
   ],
   "histoire": [
    [
+    "XVIIIe–début XIXe siècle",
+    "Balthazar Biguard, Marseillais fuyant la Révolution, vit isolé sur l'île et devient sujet suédois."
+   ],
+   [
     "1827",
-    "Balthazar Biguard, immigrant marseillais, meurt à 85 ans après avoir vécu à l'écart sur l'île, où il est enterré."
+    "Mort de Balthazar Biguard, à 85 ans ; il est enterré sur l'île."
    ],
    [
     "1996",
-    "Création de la réserve naturelle nationale de Saint-Barthélemy, qui englobe Fourchue."
+    "Création de la réserve naturelle de Saint-Barthélemy, qui englobe les eaux de Fourchue."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://www.agencedelenvironnement.fr/en/page/regulatory-zones",
+   "https://en.wikipedia.org/wiki/%C3%8Ele_Fourchue",
    "https://www.agencedelenvironnement.fr/en/page/on-the-water",
-   "https://en.wikipedia.org/wiki/%C3%8Ele_Fourchue"
+   "https://www.agencedelenvironnement.fr/en/page/satellite-islands"
   ],
-  "remarque": "Le PDF officiel (brochure 2023) n'a pas pu être lu ; les règles de zonage viennent des pages officielles « Regulatory zones » et « On the water ». La page de zonage est incohérente : son intitulé de zone renforcée contredit le texte sur les bouées de plongée. L'état actuel des bouées écologiques et tarifs n'est confirmé par aucune source lue. Le dossier parle de « baies » pour Fourchue alors que la réserve le traite comme un îlot : à vérifier avant publication. Aucune date d'événement sûre trouvée.",
-  "_tours": 9,
-  "_cout_usd": 0.05419682000000001
- }
+  "_tours": 6,
+  "_cout_usd": 0.0623244,
+  "_faux": []
+ },
+ "verifie": true
 }

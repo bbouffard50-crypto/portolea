@@ -1,22 +1,33 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/O%27Brien_Cay. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://bnt.bs/explore/exuma/exuma-cays-land-sea-park/, https://bnt.bs/payexumapark/, https://waterwayguide.com/anchorage/2-1127/obriens-cay. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "O’Brien’s Cay",
  "description": [
-  "O’Brien’s Cay est une île d’environ 5,5 km de long, dans le district d’Exuma, aux Bahamas. Elle appartient à l’archipel des Lucayes et se trouve près de Bell Island et de Soldier Cay, dans l’océan Atlantique. Peu de choses sont publiées sur elle. Ce qui attire les plongeurs, c’est surtout ce qui se trouve au large : un petit récif corallien et l’épave d’un hydravion.",
-  "Pour un voilier, l’île se fréquente au mouillage, sur les bouées des champs aménagés du parc national marin des Exumas. Le parc ne prend pas de réservation : on paie après avoir obtenu une bouée. Les tarifs annoncés sont d’environ 40 BSD par jour pour un bateau de 40 à 49 pieds, sans garantie. Les champs ne sont pas interchangeables, donc vérifiez celui où vous allez. Il n’y a ni carburant, ni eau, ni levage dans le parc, et la pêche y est interdite. Il faut avancer en repérant soi-même les dangers, car les patates de corail et les fonds peu profonds ne manquent pas."
+  "O’Brien’s Cay est une petite caye inhabitée de la chaîne des Exumas, dans la partie sud du parc terrestre et marin des Exumas, aux Bahamas. Elle voisine avec Cambridge Cay, dans un paysage typique du parc : sable blanc, eaux turquoise, têtes de corail et petites îles rocheuses sans aucun aménagement.",
+  "Pour un voilier, l’intérêt est la bouée. Le parc y équipe un champ de corps-morts, et l’ancre n’est payante que là où elle est permise. Les fonds vont de 2,5 à 6 m sur sable blanc. Les cayes abritent des alizés d’est, mais les coups de vent d’ouest et de nord-ouest de l’hiver rendent le site inconfortable. Navigation à vue indispensable : têtes de corail et hauts-fonds.",
+  "À terre, rien : ni courses, ni carburant, ni eau, ni levage. Il faut remporter ses déchets. Pêche, ramassage de coquillages et prélèvement de corail ou de sable sont interdits dans tout le parc. Le snorkeling est le principal plaisir, et la vitesse est limitée à celle d’un pas dans les champs de bouées."
  ],
  "arriver": [
   [
-   "Entrée dans le pays",
-   "L’île n’a pas de port d’entrée. Les formalités se font dans un port d’entrée des Bahamas, par exemple à Georgetown, sur Grand Exuma, avant de gagner le parc des Exumas."
+   "Entrée et paiement",
+   "Pas de port d’entrée sur la caye : les formalités se font dans un port d’entrée des Bahamas avant de rejoindre le parc. Le siège du parc est à Warderick Wells (VHF 09) ; on prend la bouée d’abord, on paie ensuite."
   ],
   [
-   "Mouillage",
-   "Bouées des champs aménagés du parc, sans réservation : on paie après avoir obtenu une bouée. Tarif annoncé pour 40 à 49 pieds : environ 40 BSD par jour, TVA comprise. Ancre permise seulement dans une zone autorisée."
+   "Bouées et ancrage",
+   "Une bouée coûte environ 40 BSD par jour pour 40 à 49 pieds, taxe comprise. L’ancre, hors champs et hors zones protégées, se paie au pied de bateau. Les champs de bouées ne sont pas interchangeables."
   ],
   [
    "Approche",
-   "Fonds de 2,5 à 6 m, sur sable clair. Les vents d’est sont adoucis par les cayes ; le nord-ouest et l’ouest, en hiver, rendent certains mouillages inconfortables. Vérifiez la météo avant de partir."
+   "Entrer à vue, soleil dans le dos, en évitant les têtes de corail. Les nuits de coup de vent d’ouest, mieux vaut un autre abri. Aucun service sur place : avitaillez-vous avant."
+  ]
+ ],
+ "histoire": [
+  [
+   "1958-1959",
+   "Le parc terrestre et marin des Exumas est créé, premier parc de ce type aux Bahamas et dans les Caraïbes, sous la responsabilité du Bahamas National Trust."
+  ],
+  [
+   "Aujourd’hui",
+   "Le parc couvre environ 112 000 acres et y interdit toute pêche, tout ramassage de coquillages et de conques."
   ]
  ]
 }

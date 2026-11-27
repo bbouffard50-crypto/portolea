@@ -1,7 +1,7 @@
 {
- "empreinte": "19389edf871f6ae98736fd8968e70bb6658e0be1",
+ "empreinte": "19892be66138d6f8e933a4f515ffe96906d3b8f0",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Cat Island",
   "niveau": "île",
@@ -9,7 +9,9 @@
   "dans": "Bahamas",
   "escales": [
    "Fernández Bay (mouillage)",
-   "Hawks Nest Marina (port ou marina)"
+   "Hawks Nest Marina (port ou marina)",
+   "New Bight (point d’intérêt)",
+   "Arthur’s Town (point d’intérêt)"
   ],
   "guide": [
    "Cat Island : New Bight / Fernández Bay / Arthur’s Town — Escale, fond et limites : Anses de la côte ouest sous le vent des alizés mais exposées à certains fronts. Ancre si sable et ressac compatibles ; pas de bouée ou de prix vérifiés.",
@@ -19,43 +21,55 @@
  "reponse": {
   "nom_article": "Cat Island",
   "description": [
-   "Cat Island est une île longue et étroite de l'archipel des Bahamas, d'environ 389 km². Peu touristique, elle garde un caractère rural : villages dispersés, collines boisées et côtes calmes. Son point culminant, le mont Alvernia, est le plus haut sommet des Bahamas, à 63 m ; un monastère, The Hermitage, a été bâti à son sommet par le père Jerome. L'île attire surtout ceux qui cherchent la randonnée, les grottes et des plages désertes, loin des routes de croisière habituelles.",
-   "Pour un voilier, la côte ouest offre des mouillages à l'abri des alizés. Fernández Bay reçoit quelques bateaux sur sable, mais ouverte à l'ouest, elle devient inconfortable quand le vent y souffle fort. Plus au sud, Hawks Nest Creek donne accès à une marina par un chenal abrité, avec un courant soutenu. Pour les provisions, il faut anticiper : les courses et une voiture se commandent à l'avance, et l'équipage doit compter sur ses réserves. Les profondeurs annoncées et les places disponibles restent à vérifier sur place."
+   "Cat Island est une longue île étroite des Bahamas, en forme de botte, orientée nord-ouest/sud-est. Sa côte ouest alterne anses de sable et falaises basses ; sa côte est, face à l'Atlantique, est bordée de grandes plages rose pâle. Elle porte le point culminant du pays, Mount Alvernia, à une soixantaine de mètres. Peu bâtie, rurale, elle séduit par ses randonnées, sa musique rake-and-scrape et ses villages tranquilles.",
+   "Pour un voilier, l'intérêt se concentre sur la côte ouest. Fernández Bay offre un mouillage sur sable, abrité des alizés, mais exposé au passage des fronts : surveillez la météo et prévoyez de bouger si le vent vire au nord-ouest. À Hawks Nest, une petite marina propose des places à quai. On ne peut pas compter sur une bouée ou une grue.",
+   "À terre, New Bight et Arthur's Town sont les bourgs où se trouvent les commerces simples et les contacts locaux. Les achats et les déplacements s'organisent sur place, souvent avec un véhicule prêté ou loué. Compter sur du ravitaillement limité ; la randonnée jusqu'à l'ermitage de Mount Alvernia est la sortie classique."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Pas de port d'entrée confirmé sur l'île dans nos sources. Les formalités se font dans un port d'entrée des Bahamas ; une déclaration en ligne est à faire avant d'arriver, puis appel à la douane. À confirmer avant le départ."
+    "Entrée et formalités",
+    "Les formalités se font dans un port d'entrée officiel de l'île : Smith's Bay, New Bight, Bennett's Harbour ou Arthur's Town (Hawks Nest n'en est pas un). Pavillon jaune à l'arrivée. Appelez la douane avant de venir."
    ],
    [
-    "Fernández Bay",
-    "Mouillage sur sable pour quelques bateaux seulement. Abri des vents de nord-est à sud-est ; à éviter par vent d'ouest soutenu, la baie étant ouverte à l'ouest. Aucun coffre signalé : fonds à contrôler au sondeur."
+    "Mouillages et ports",
+    "Fernández Bay : mouillage sur sable côté ouest, bon par alizé, inconfortable avec un front. Hawks Nest : petite marina, chenal d'entrée balisé."
    ],
    [
-    "Hawks Nest",
-    "Chenal de Hawks Nest Creek, sur la côte ouest de la pointe sud. La marina est abritée une fois le chenal franchi, mais le courant y est fort. Au-delà, le mouillage protège bien, mais la tenue du fond y est médiocre."
+    "Services",
+    "Ravitaillement léger à New Bight et Arthur's Town. Pas de levage ni de carburant au quai à prévoir. Randonnée à Mount Alvernia depuis New Bight."
    ]
   ],
   "histoire": [
    [
-    "Avant 1783",
-    "Les Lucayens, peuples autochtones, nomment l'île Guanima."
+    "Vers 1939-1942",
+    "Le père Jérôme (John Hawes) construit l'ermitage en pierre au sommet de Mount Alvernia, près de New Bight."
    ],
    [
-    "1783",
-    "Des loyalistes fuyant la Révolution américaine s'installent sur l'île ; le colonel Andrew Deveaux reçoit des terres en récompense."
-   ],
-   [
-    "1926",
-    "Une loi renomme l'île Cat Island ; Watling Island prend alors le nom de San Salvador."
+    "Époque moderne",
+    "L'île, longtemps rurale, vit de l'agriculture et de la pêche ; Arthur's Town est reconnue comme berceau du rake-and-scrape."
    ]
   ],
-  "evenements": [],
-  "sources": [
-   "https://en.wikipedia.org/wiki/Cat_Island,_Bahamas"
+  "evenements": [
+   {
+    "mois": [
+     6
+    ],
+    "nom": "Cat Island Rake & Scrape Festival",
+    "texte": "Chaque année en juin, autour d'Arthur's Town, musique traditionnelle rake-and-scrape et quadrille pendant le week-end de la fête du Travail."
+   }
   ],
-  "remarque": "Corrections : arriver limité à 3 paires ; le texte « À terre » a été retiré de arriver et son contenu reformulé dans la description. Les points d'entrée et les formalités de la première paire ne sont pas confirmés par les sources lues ; à vérifier.",
+  "sources": [
+   "https://www.noforeignland.com/guides/countries/bs/areas/cat-island",
+   "https://noonsite.com/place/bahamas/cat-island/hawks-nest/view/clearance",
+   "https://en.wikipedia.org/wiki/Cat_Island,_Bahamas",
+   "https://bahamas.com/events/rake--scrape-festival",
+   "https://www.bahamas.com/islands/cat-island"
+  ],
   "_tours": 2,
-  "_cout_usd": 0.0028103299999999998
- }
+  "_cout_usd": 0.0220732,
+  "_faux": [
+   "omis : Ajouter : permis de croisière obligatoire (30 jours, 6 ou 12 mois), préenregistrable via Click2Clear, à régler à la douane et à l'immigration du port d'entrée. Seul le capitaine peut descendre à terre"
+  ]
+ },
+ "verifie": false
 }

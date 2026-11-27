@@ -1,7 +1,7 @@
 {
- "empreinte": "cda5222aed1f6a89de406a2d01c28451d41feb7b",
+ "empreinte": "4fc3a1adc491d3c12a19609895c201c66d450d81",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Klein Curaçao",
   "niveau": "île",
@@ -18,51 +18,46 @@
  "reponse": {
   "nom_article": "Klein Curaçao",
   "description": [
-   "Klein Curaçao est une petite île inhabitée d'environ 1,7 km², située à une dizaine de kilomètres au sud-est de Curaçao, dans les Antilles néerlandaises. Elle fait partie de Curaçao, pays constitutif du Royaume des Pays-Bas. On n'y vient qu'en excursion, pour quelques heures. Ses fonds coralliens, ses grottes sous-marines et ses épaves attirent les plongeurs, et des tortues viennent pondre sur ses plages. Le site est classé zone humide d'importance internationale depuis 2018.",
-   "Pour un voilier, l'île se visite plutôt qu'elle ne se rallie. Aucune installation portuaire n'existe : ni quai, ni grue, ni boutique, et il faut arriver avec ses réserves d'eau, de vivres et de carburant. Le mouillage de nuit reste à confirmer, car les corps morts présents ne sont pas identifiés comme réservés aux yachts. Il faut épargner les fonds vivants et juger la mise à terre sur place, selon le vent, la mer et le courant du moment."
+   "Klein Curaçao est un îlot plat, sec et inhabité, à une dizaine de kilomètres au sud-est de Curaçao. Quelques buissons, de longues plages de sable clair, un phare en activité et les restes de la maison de son gardien composent tout le paysage. L'eau y est très claire, les récifs attirent plongeurs et snorkeleurs, et des tortues fréquentent les abords. L'île vaut le détour pour sa sauvagerie et son isolement.",
+   "Pour un voilier, c'est une escale de jour avant tout. Il n'y a ni port ni quai : on reste au large de la côte ouest, face à la plage. Les bouées proches du rivage servent aux bateaux d'excursion et ne sont pas pour les yachts. N'ancrez jamais dans le corail et cherchez le sable. Le courant et la houle peuvent rendre le mouillage inconfortable et le débarquement délicat à l'annexe.",
+   "À terre, il n'y a aucun service : ni eau, ni carburant, ni commerce, ni véhicule. Prévoyez vivres, eau et déchets pour toute la sortie. Les catamarans d'excursion arrivent de Curaçao en milieu de journée et repartent en fin d'après-midi ; l'île redevient alors beaucoup plus calme."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "Pas de port d'entrée sur l'île. Les formalités se font à Curaçao : immigration, douane, puis capitainerie. Un bureau commun douane et immigration est signalé à Santa Barbara, à l'entrée de Spanish Water. Horaires et lieux à confirmer."
+    "Klein Curaçao n'a pas de port d'entrée. Les formalités d'arrivée se font à Curaçao, avant de gagner l'îlot. Il faut y être en règle au départ de l'île principale."
    ],
    [
     "Mouillage",
-    "Le mouillage de nuit n'est pas confirmé : les corps morts présents ne sont pas identifiés comme réservés aux yachts. Selon les sources consultées, un permis délivré par la capitainerie est exigé pour un mouillage désigné, avec une durée annoncée de trois nuits au plus."
+    "Mouillage sur fond de sable devant la plage de la côte ouest. Les bouées d'excursion ne sont pas à prendre. Pas d'ancre dans le corail. Courant et houle sont à surveiller, surtout pour le débarquement."
    ],
    [
-    "Services et autonomie",
-    "Rien à terre sur l'île : prévoir eau, vivres et carburant à bord. Le débarquement se juge sur place, selon le vent, la mer et le courant du moment."
+    "Services",
+    "Aucun service sur place : pas de quai de plein, de levage, de magasin ni de véhicule. L'autonomie en eau, vivres et carburant est indispensable."
    ]
   ],
   "histoire": [
    [
-    "Époque de la traite",
-    "Les captifs malades étaient isolés sur l'île avant d'être débarqués à Curaçao, et les morts y étaient enterrés."
+    "XVIIIe–XIXe siècle",
+    "Les esclaves malades, destinés à Curaçao, étaient débarqués sur l'îlot et mis en quarantaine."
    ],
    [
-    "1849 ou 1850",
-    "Le premier phare de l'île est construit."
-   ],
-   [
-    "1877",
-    "Un ouragan renverse ce premier phare."
-   ],
-   [
-    "1913",
-    "Le phare actuel entre en service ; il fonctionne aujourd'hui à l'énergie solaire."
-   ],
-   [
-    "2018",
-    "L'île est inscrite comme site Ramsar, zone humide d'importance internationale."
+    "XIXe–XXe siècle",
+    "Un phare est construit pour signaler ce récif dangereux ; il est toujours en service."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://en.wikipedia.org/wiki/Klein_Cura%C3%A7ao"
+   "https://fr.wikipedia.org/wiki/Klein_Curaçao",
+   "https://www.navily.com/en/mouillage/klein-curacao/46217",
+   "https://www.noonsite.com/news/curacao-port-authority-update-for-visiting-yachts/",
+   "https://www.noforeignland.com/guides/countries/cw"
   ],
-  "remarque": "Sources divergentes sur la date du premier phare (1849 ou 1850) et sur la hauteur du phare actuel, qui n'est pas reprise. Les formalités d'entrée, le permis de mouillage et la durée de séjour viennent de résultats de recherche, sans lecture complète des pages : à confirmer auprès de la capitainerie de Curaçao, car les informations anciennes et récentes sur le bureau de Santa Barbara divergent. Aucun tarif retenu. Aucun événement annuel sûr trouvé.",
-  "_tours": 4,
-  "_cout_usd": 0.02820871
- }
+  "_tours": 2,
+  "_cout_usd": 0.019835200000000004,
+  "_faux": [
+   "omis : Ajouter : obtenir à Curaçao, lors de l'entrée, le permis de mouillage du Harbor Master avant de gagner Klein Curaçao, et respecter ses conditions de durée."
+  ]
+ },
+ "verifie": false
 }

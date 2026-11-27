@@ -1,7 +1,7 @@
 {
- "empreinte": "a1462c622f101240c49a966c8050e81cc918ee7a",
+ "empreinte": "a52b8f977b6e449ff746dc578dd1f7a485d122c2",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Great Bird Island",
   "niveau": "île",
@@ -18,32 +18,50 @@
  "reponse": {
   "nom_article": "Great Bird Island",
   "description": [
-   "Great Bird Island est un îlot d'une vingtaine d'acres, à environ 2,5 km de la côte nord-est d'Antigua, dans le North Sound. Calcaire, il appartient à un propriétaire privé mais reste ouvert au public. Sa richesse tient à la faune : c'est le seul endroit où l'on peut voir à l'état sauvage le serpent Antiguan racer, une espèce menacée. On y observe aussi des tropiques à bec rouge, des sternes et des pélicans bruns. Le nom vient des oiseaux qui nichent là en grand nombre.",
-   "Ce point d'intérêt n'a pas de mouillage décrit ici, et rien n'est garanti. Les récits de navigateurs signalent un fond de sable, une bonne tenue de l'ancre et un abri de la houle, au large des plages nord et sud. Une profondeur d'environ 4,5 m est rapportée, sans que les sources concordent. Le secteur de Lee Cove demande de la prudence à cause de dragages proches. Au sud, derrière Red Head, un mouillage plus calme est signalé. De jour, des bateaux d'excursion viennent à l'île, qui se calme le soir.",
-   "Depuis le North Sound, il faut lire l'eau : les passes est et nord demandent de la lumière et des repères, et l'on ne raccourcit pas la route avec un grand tirant d'eau. Les bouées et l'accès de jour sont à vérifier sur place. Dans Nonsuch Bay, la passe sud-est, entre York Island et Green Island, se suit aux alignements et aux cartes. À l'intérieur, le fond de sable blanc, à 3 à 7 m, tient bien et la barrière de corail atténue la grande houle d'est."
+   "Great Bird Island est un îlot d'environ huit hectares, à quelque deux kilomètres et demi de la côte nord-est d'Antigua, au cœur d'un chapelet de cayes protégées par la barrière de corail. Ses collines basses, ses petites plages et son eau claire en font une escale de nature plus que de vie à terre. C'est un site d'oiseaux marins et le berceau d'origine du serpent racer d'Antigua, espèce en danger critique, aujourd'hui présente aussi sur quelques autres îlots voisins où il a été réintroduit.",
+   "Pour un voilier, l'endroit est un mouillage de beau temps, sur fond de sable à quelques mètres d'eau, où l'on voit souvent le fond, les tortues et les raies. Les passages d'accès, à l'est comme au nord, se font de jour, à vue, avec une bonne lumière et des cartes précises : les bancs de corail sont nombreux. Le plan d'eau est calme derrière le récif, mais très fréquenté en journée par les bateaux d'excursion.",
+   "L'îlot se situe dans la North East Marine Management Area, une aire protégée dont les règles s'appliquent au mouillage et au débarquement. À terre, il n'y a ni commerce, ni carburant, ni eau : l'équipage doit être autonome. On débarque pour marcher sur les sentiers, observer les oiseaux et se baigner ou faire du snorkeling. L'îlot est un refuge d'espèces rares : restez sur les sentiers et ne laissez rien à terre, surtout pas de nourriture ni de rongeurs depuis l'annexe."
   ],
   "arriver": [
    [
     "Entrée dans le pays",
-    "L'entrée se fait dans un port d'entrée officiel d'Antigua, à St. John's ou dans un autre port désigné de l'île principale. Les formalités en vigueur sont à confirmer auprès des autorités avant le départ."
+    "Great Bird Island n'a ni port ni bureau de formalités. L'entrée à Antigua se fait dans un port d'entrée officiel de l'île, avant de rejoindre le nord-est par la côte."
    ],
    [
-    "Mouillage",
-    "Au large de l'îlot, sur fond de sable, avec une profondeur annoncée d'environ 4,5 m, sans garantie. Repli possible au sud, derrière Red Head. Éviter Lee Cove, où les dragages rendent la profondeur incertaine."
+    "Approche et mouillage",
+    "Accès de jour uniquement, soleil dans le dos, en lisant la couleur de l'eau. Les récifs interdisent tout raccourci pour un fort tirant d'eau. Mouillez sur sable, à l'écart des patates de corail, en respectant les règles de l'aire marine."
    ],
    [
     "Services",
-    "Aux îlots, pas de ravitaillement ni de carburant. Un droit d'accès à l'île est annoncé depuis peu. Annexe possible aux pontons des hôtels-restaurants de Nonsuch Bay ; sentiers sur Green Island si le débarquement est permis."
+    "Aucun service sur l'îlot ni à proximité immédiate. Prévoyez eau, vivres et carburant avant de partir. Les excursions et repas à terre se règlent à l'avance, sur arrangement."
    ]
   ],
-  "histoire": [],
+  "histoire": [
+   [
+    "Années 1990",
+    "Des volontaires retrouvent le serpent racer d'Antigua sur Great Bird Island, où il ne survit plus que sur cet îlot."
+   ],
+   [
+    "1995",
+    "Il ne reste qu'une cinquantaine de serpents ; les rats sont éliminés de l'îlot et des cayes voisines par les services forestiers et des associations de protection."
+   ],
+   [
+    "Depuis 1999",
+    "Des serpents sont réinstallés sur Rabbit Island, Green Island et York Island, ce qui fait revivre l'espèce hors de Great Bird."
+   ]
+  ],
   "evenements": [],
   "sources": [
    "https://en.wikipedia.org/wiki/Great_Bird_Island_(Antigua_and_Barbuda)",
-   "https://yachtwarriors.com/destinations/antigua-and-barbuda/islands/great-bird-island"
+   "https://www.cepf.net/stories/managing-threats-facing-the-antiguan-racer",
+   "https://antigua.news/2023/12/30/eag-is-concerned-about-the-racer-snake-population-at-green-island/",
+   "https://melonthego.com/where-we-are-anchored-in-great-bird-island-antigua/"
   ],
-  "remarque": "Une seule escale au dossier : un point d'intérêt, sans mouillage publié, donc texte prudent. Histoire laissée vide : les sources divergent (1995 ou 2005) et la date de l'infobox Wikipédia n'est pas explicite. Aucun événement annuel sûr trouvé. Profondeur, fond et droit d'accès viennent de sources secondaires, à présenter comme annoncés. Le texte de Nonsuch Bay et de la passe reprend les consignes d'approche du secteur, sans garantie de balisage.",
-  "_tours": 7,
-  "_cout_usd": 0.04565207
- }
+  "_tours": 2,
+  "_cout_usd": 0.0412292,
+  "_faux": [
+   "fait faux : « L'îlot se situe dans la North East Marine Management Area, une aire protégée dont les règles s'appliquent au mouillage e » → Ne citer le statut et les règles de mouillage ou de débarquement qu'après avoir trouvé le texte de désignation (règlement de la Fisheries Division d'Antigua-et-Barbuda). En attendant, écrire seulement"
+  ]
+ },
+ "verifie": false
 }

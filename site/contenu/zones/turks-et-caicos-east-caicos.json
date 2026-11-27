@@ -1,36 +1,41 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/East_Caicos, https://borderforce.gov.tc/vessel-clearance, https://www.noonsite.com/place/turks-caicos/formalities. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/East_Caicos, https://www.tcmuseum.org/culture-history/sisal-industry/, https://rsis.ramsar.org/ris/493, https://darwinplus.org.uk/news/2024/01/05/east-caicos-wilderness-area/. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "East Caicos",
  "description": [
-  "East Caicos est la quatrième plus grande île des Turks-et-Caïcos. Inhabitée, elle s’étend sur environ 90 km² jusqu’à la laisse de haute mer. Son point culminant, Flamingo Hill, atteint 48 m. Un passage étroit, Lorimer Creek, ne laisse filer que les petites embarcations entre elle et Middle Caicos. Terre plate couverte d’étangs, de marais et de mangroves, elle accueille flamants, canards sauvages et oiseaux d’eau. Ses grottes du nord-ouest gardent la trace d’une ancienne exploitation du guano.",
-  "Côté navigation, l’île ne figure pas parmi les escales retenues ici : aucun mouillage, aucun service et aucun port d’entrée n’y sont établis. Ses côtes tournées vers l’alizé sont bordées de récifs, de bancs et de passes où le vent et la houle prennent de la force. Un mouillage au large du récif a été évoqué par temps stable, mais rien n’est vérifié. Prévoyez donc une autonomie complète en eau, en vivres et en matériel de secours, et naviguez avec une carte récente."
+  "East Caicos est la plus grande île inhabitée des Caraïbes, avec environ 83 km². Basse et plate, elle est couverte de broussailles, d’étangs, de marais et de vasières, avec quelques grottes. Les flamants y nichent et fréquentent ses lagunes. L’île s’étend à l’est de Middle Caicos, au sud-est de l’archipel des Caïcos. On y vient pour sa nature sauvage et pour les vestiges de son passé agricole.",
+  "Pour un voilier, c’est une côte d’approche plus qu’une escale. Les abords sont faits de bords de banc, de passes et de récifs exposés. On n’y connaît ni poste à quai, ni service, ni port d’entrée. Il faut être autonome et soigner son mouillage : l’ancre et la chaîne doivent éviter herbiers et coraux. Le débarquement n’est pas assuré.",
+  "Pour découvrir ce secteur à terre, Middle Caicos, voisine, se visite par la route ou en excursion. L’entrée dans le pays se fait ailleurs aux Caïcos, dans un port d’entrée officiel."
  ],
  "arriver": [
   [
-   "Formalités d’entrée",
-   "L’île n’a pas de port d’entrée. Déposez une déclaration SailClear au moins 24 h avant l’arrivée, puis présentez-vous en personne à un port d’entrée de l’archipel, comme Cockburn Harbour à South Caicos ou Providenciales. Les tarifs annoncés varient selon les sources."
+   "Entrée et formalités",
+   "Aucun port d’entrée sur East Caicos. Les formalités d’entrée aux Turks-et-Caïcos se font dans un port d’entrée officiel d’une autre île avant toute escale ici."
   ],
   [
    "Mouillage",
-   "Aucun mouillage n’est retenu ici. Les côtes sont bordées de récifs et de bancs, et le vent y porte fort : n’approchez qu’avec une météo stable et une carte récente. Évitez les fonds d’herbiers et de coraux, fragiles."
+   "Bords de banc, passes et récifs exposés. Pas de poste à quai. Mouillez sur fond de sable en évitant herbiers et coraux, et gardez une marge de sécurité en cas de changement de vent."
   ],
   [
-   "Ravitaillement",
-   "Rien à terre : aucun service sur l’île. Emportez eau, vivres et matériel de secours. Pour ravitailler ou réparer, gagnez une île habitée voisine."
+   "Services et accès",
+   "Aucun service sur l’île. Autonomie complète en eau, vivres et carburant. Le débarquement n’est pas garanti ; Middle Caicos se visite plus facilement, par la route ou en excursion."
   ]
  ],
  "histoire": [
   [
-   "Il y a environ 500 ans",
-   "Des Lucayens et des Taïnos peuplent l’île, qu’ils appellent Wana."
+   "Avant le XIXe siècle",
+   "Les Lucayens, population taïno, ont vécu sur l’île."
   ],
   [
-   "XIXe siècle",
-   "Une plantation de sisal et un élevage bovin y prospèrent."
+   "Fin du XIXe siècle",
+   "L’île abrite une grande exploitation de sisal, du guano est extrait de ses grottes et l’on y élève du bétail."
   ],
   [
-   "1841",
-   "Le Trouvadore, négrier espagnol illégal, fait naufrage dans la zone ; 192 captifs africains survivent."
+   "1890-1891",
+   "L’East Caicos Company est constituée puis enregistrée pour exploiter le sisal."
+  ],
+  [
+   "Début du XXe siècle",
+   "Le déclin du sisal conduit à l’abandon de l’île, dont subsistent les ruines de Jacksonville et des rails."
   ]
  ]
 }

@@ -1,7 +1,7 @@
 {
- "empreinte": "a9d3a97a44b974709abdef06ca135dec75958f90",
+ "empreinte": "01a878d02ee3d9c173e0d0843dc1d1bd8fee83aa",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Parrot Cay",
   "niveau": "île",
@@ -18,44 +18,32 @@
  "reponse": {
   "nom_article": "Parrot Cay",
   "description": [
-   "Parrot Cay est une petite île privée des Turks-et-Caïcos, entre Providenciales et North Caicos. Avec environ 405 hectares, c'est la plus grande des petites îles de ce secteur. Sa côte nord est presque partout bordée d'une plage de sable blanc, tandis que le sud est couvert de mangroves et de zones humides. Peu construite, l'île compte surtout des villas privées et un seul complexe hôtelier. Elle convient à qui cherche le calme, mais les moustiques sont nombreux au coucher du soleil.",
-   "Pour un voilier, Parrot Cay se visite surtout au mouillage, sur sable, dans la baie face à l'île ou dans les secteurs proches de North Caicos. Il n'y a ni marina ni port d'entrée sur l'île : les yachts passent d'abord par une marina de Providenciales, la plus proche étant Blue Haven. Le chenal qui sépare l'île de North Caicos s'ensable, donc les tirants sont à vérifier avant d'y passer. À terre, le resort propose restaurants, beach club et vélos, mais pas de location de voiture."
+   "Parrot Cay est une petite île privée des Caïcos, au large de la côte nord de North Caicos. Elle est bordée de plages de sable blanc, dans un décor plat et très calme. Pine Cay et Little Water Cay sont toutes proches. On y vient surtout pour la beauté de l'eau et la tranquillité des lieux.",
+   "Pour un voilier, le secteur intéressant est le chenal de Parrot Cay, qui sépare l'île de North Caicos, avec l'accès de Bellefield Landing du côté de North Caicos. Mouillez sur du sable uniquement. Aucun tarif ni bouée pour visiteurs n'est établi dans ces parages. Les installations de l'île sont privées : on ne compte pas sur un accueil à terre.",
+   "À terre, ne comptez sur aucun avitaillement garanti sur les cays. Little Water Cay, voisine de Parrot Cay, est l'île aux iguanes : elle se visite avec un opérateur local, comme les plages. Pour les courses, le transport ou une voiture, il faut passer par le village de North Caicos."
   ],
   "arriver": [
    [
-    "Formalités et entrée",
-    "Parrot Cay n'a ni port d'entrée ni marina en eau profonde. Les yachts doivent d'abord s'arrêter dans une marina de Providenciales, Blue Haven étant la plus proche."
+    "Formalités",
+    "Prévenez les autorités via SailClear au moins 24 h avant l'arrivée, hissez le pavillon Q et rejoignez directement un port d'entrée : Providenciales, South Caicos ou Grand Turk. Parrot Cay n'en a pas."
    ],
    [
     "Mouillage",
-    "Mouillage sur sable dans la baie face à l'île. Aucun tarif ni bouée visiteur n'est vérifié. Le chenal avec North Caicos est ensablé : tirant d'eau à contrôler avant de s'y engager."
+    "Le chenal de Parrot Cay et Bellefield Landing sont les secteurs les plus intéressants. Mouillez sur sable, à distance des installations privées."
    ],
    [
-    "Bellefield Landing",
-    "Port de la côte ouest de North Caicos, relié à Middle Caicos par une chaussée. Tous les ferries depuis Providenciales y accostent. Centre d'accueil avec toilettes, petites boutiques, restaurant et parking gratuit. Mouillage non documenté ici."
+    "Services",
+    "Rien n'est garanti sur les cays. Les vivres et le transport se prennent à North Caicos. Les visites des plages et de Little Water Cay se font avec un guide."
    ]
   ],
-  "histoire": [
-   [
-    "XVIIe–XVIIIe siècles",
-    "L'île est connue sous le nom de Pirate Cay, nom ensuite adouci en Parrot Cay."
-   ],
-   [
-    "2007",
-    "Un chenal de 2 miles est dragué de la passe entre Dellis Cay et Parrot Cay jusqu'à Bellefield Landing, pour les navires plus grands."
-   ],
-   [
-    "Aujourd'hui",
-    "L'île est privée et peu développée ; son unique complexe hôtelier appartient au groupe singapourien COMO Hotels and Resorts."
-   ]
-  ],
+  "histoire": [],
   "evenements": [],
-  "sources": [
-   "https://www.visittci.com/parrot-cay",
-   "https://www.visittci.com/bellefield-landing"
-  ],
-  "remarque": "Le dossier cite le chenal Parrot Cay comme secteur de mouillage ; les pages lues signalent son ensablement, à vérifier sur place. Ni profondeurs ni tarifs ne sont confirmés : tout reste annoncé, sans garantie, et ce texte ne remplace pas un guide de navigation.",
-  "_tours": 8,
-  "_cout_usd": 0.04516614
- }
+  "sources": [],
+  "_tours": 2,
+  "_cout_usd": 0.024137199999999998,
+  "_faux": [
+   "fait faux : « Pine Cay et Little Water Cay sont toutes proches. / Little Water Cay, voisine de Parrot Cay, est l'île aux iguanes » → Préciser que Little Water Cay se trouve près de Leeward, côté Providenciales, à plusieurs milles à l'ouest de Pine Cay et de Parrot Cay. Elle est dans la réserve naturelle gérée par le Turks and Caico"
+  ]
+ },
+ "verifie": false
 }

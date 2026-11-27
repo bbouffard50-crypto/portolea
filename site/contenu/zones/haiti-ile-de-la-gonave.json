@@ -1,40 +1,37 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Gon%C3%A2ve_Island. Publié sans relecture (D057).",
- "nom_article": "la Gonâve",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Gon%C3%A2ve_Island, https://fr.wikipedia.org/wiki/Île_de_la_Gonâve, https://en.wikipedia.org/wiki/Anse-%C3%A0-Galets_Airport. Vérifié par un second agent, publié sans relecture (D057).",
+ "nom_article": "l’île de la Gonâve",
  "description": [
-  "La Gonâve est la plus grande des îles satellites d’Hispaniola. Elle se situe dans le golfe de la Gonâve, à l’ouest-nord-ouest de Port-au-Prince, et fait partie d’Haïti. Longue d’environ 60 km pour 15 km de large, elle compte près de 87 000 habitants selon une estimation de 2015, répartis entre les communes d’Anse-à-Galets et de Pointe-à-Raquette. Son relief culmine au Morne La Pierre, à 778 m. L’île est peu équipée et son tourisme reste peu développé.",
-  "Pour un voilier, l’île n’offre pas d’escale plaisance confirmée : aucun port d’entrée, aucun tarif et aucun fond n’y sont établis, et elle ne doit pas figurer dans un plan de ravitaillement. Le seul port cité, Anse-à-Galets, sert aux ferries et aux bateaux en bois locaux, sans trafic international. Un récit de croisière évoque un mouillage tenable par vents d’est, mais parfois roulant ; ce point n’est pas vérifié ici. À terre, les équipements sanitaires sont très limités."
+  "La Gonâve est la grande île d’Haïti, au large de Port-au-Prince, au milieu du golfe auquel elle donne son nom. Elle mesure environ 60 km de long sur 15 km de large et s’élève à près de 780 m au Morne la Pierre. Les côtes sont souvent bordées de mangrove. Peu développée, elle est administrée par deux communes, Anse-à-Galets et Pointe-à-Raquette, et reste à l’écart des grands circuits du pays.",
+  "Aucune escale de plaisance n’y est aménagée : aucun port d’entrée, mouillage reconnu ou tarif n’est confirmé. L’île ne convient pas à un plan de ravitaillement, et les services y sont très limités. Anse-à-Galets, la principale localité, est reliée à la terre ferme par des bateaux locaux.",
+  "Les autorités de nombreux pays déconseillent formellement de se rendre en Haïti (niveau 4, le plus élevé), en raison des enlèvements et de la violence armée, surtout autour de Port-au-Prince. Les formalités d’entrée dans cette ville sont donc fortement déconseillées. Pour un équipage, la Gonâve n’est pas une escale : mieux vaut renoncer à ce secteur et ne pas compter sur une aide à terre."
  ],
  "arriver": [
   [
    "Formalités",
-   "L’entrée dans le pays ne se fait pas ici, à notre connaissance. D’anciens récits citent l’île à Vache, à confirmer auprès des autorités haïtiennes avant tout départ."
+   "Aucun port d’entrée n’est confirmé sur l’île. L’entrée en Haïti se ferait à Port-au-Prince, mais les avis officiels déconseillent de s’y rendre (niveau 4 : enlèvements, violence)."
   ],
   [
-   "Anse-à-Galets",
-   "Port principal de l’île, utilisé par les ferries et les bateaux locaux. Il n’accueille pas de trafic international : ce n’est pas une escale pour un voilier de croisière."
+   "Mouillages",
+   "Aucun mouillage ni port de plaisance n’est établi à la Gonâve. Ni fonds connus ni abri sûr : l’île n’est pas une escale prévue."
   ],
   [
-   "Mouillage",
-   "Un récit de croisière décrit un mouillage par vents d’est, parfois roulant, et conseille de demander les coordonnées à un contact local. Aucune position ni aucun fond n’est publié ici."
+   "Services",
+   "Les services sont très limités. Il ne faut compter ni sur le ravitaillement, ni sur l’assistance technique ou médicale."
   ]
  ],
  "histoire": [
   [
-   "1801",
-   "L’île passe sous contrôle haïtien avec la Constitution promulguée sous Toussaint Louverture."
+   "Avant la colonisation",
+   "Les Taïnos nommaient l’île Guanabo."
   ],
   [
-   "1926",
-   "Le sergent des Marines Faustin Wirkus obtient la libération de la reine Ti Memenne, poursuivie pour pratiques vaudou."
+   "Époque coloniale",
+   "L’île, sous domination française, fut concédée pour l’exploitation du bois, sans grande colonie de peuplement."
   ],
   [
-   "1926-1929",
-   "Ti Memenne et Wirkus règnent ensemble sur l’île jusqu’au rappel de Wirkus par le Corps des Marines."
-  ],
-  [
-   "12 janvier 2010",
-   "Le séisme endommage les quais de l’île ; les secours arrivent par avion sur une piste en terre."
+   "Années 1920",
+   "Pendant l’occupation américaine d’Haïti, l’officier américain Faustin Wirkus fut proclamé « roi » de la Gonâve."
   ]
  ]
 }

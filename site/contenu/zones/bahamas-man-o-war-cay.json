@@ -1,44 +1,45 @@
 {
- "_note": "Rédigé par l'agent (D059, 2026-11-26, haiku) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Man-O-War_Cay. Publié sans relecture (D057).",
+ "_note": "Rédigé par l'agent (D059, 2026-11-26, sonnet) d'après les guides des escales et le web : https://en.wikipedia.org/wiki/Man-O-War_Cay, https://mowmuseum.com/Our_Island_History.html, https://marinas.com/view/marina/d9cl85_Man-O-War_Marina_Abaco_Bahamas. Vérifié par un second agent, publié sans relecture (D057).",
  "nom_article": "Man-O-War Cay",
  "description": [
-  "Man-O-War Cay est une petite île de l’archipel des Abacos. Longue d’environ 4 km, elle est souvent large de moins de 100 m. Son côté port regarde Marsh Harbour, sur Great Abaco. Elle comptait 215 habitants au recensement de 2010. L’île est connue pour sa construction navale : les chantiers ont longtemps bâti des goélettes en bois, aujourd’hui surtout en fibre de verre, et quelques artisans fabriquent encore de petits dinghys en acajou de Madère. Les premiers colons loyalistes s’y installent en 1798.",
-  "Pour un voilier, l’île se résume à sa marina et à son havre. On entre par un chenal étroit et peu profond, qui n’offre guère plus de place qu’à un catamaran. Des bouées de coffre sont annoncées dans le havre, mais les sources récentes divergent sur la possibilité d’y mouiller. Hors du havre, par mer calme ou vent modéré d’est, on peut mouiller le long des côtes. Il n’y a pas d’aéroport : on arrive par la mer, ou par le bac public depuis Marsh Harbour."
+  "Man-O-War Cay est une petite île des Abacos, longue de quatre kilomètres environ et très étroite : à certains endroits, moins de cent mètres séparent le port de la plage océane. Le village, d’un peu plus de deux cents habitants, descend de familles loyalistes, surtout les Albury. L’île est réputée pour ses charpentiers de marine, sa propreté et son calme. Aucun alcool n’y est vendu.",
+  "Le port, face à Marsh Harbour, s’ouvre par un chenal sud dragué et balisé, de faible profondeur à marée basse, ou par une entrée est un peu plus profonde. L’entrée nord est trop sèche pour un voilier de croisière. On trouve une marina avec quai à carburant, des corps-morts et des mouillages sur ancre, mais l’herbe rend le tenue parfois difficile. Un autre mouillage se trouve à l’abri de Dickies Cay.",
+  "À terre, deux petites épiceries, une boulangerie, une quincaillerie, des boutiques et deux restaurants suffisent pour un avitaillement léger. On circule à pied ou en voiturette de golf. Le cyclone Dorian a frappé l’île de plein fouet en 2019 : la reconstruction a été longue et les traces restent visibles."
  ],
  "arriver": [
   [
-   "Entrée et formalités",
-   "Les pages lues ne mentionnent pas de port d’entrée sur l’île. L’entrée dans le pays se fait probablement à Marsh Harbour, sur Great Abaco, centre commercial des Abacos ; à confirmer auprès des douanes bahamiennes."
+   "Entrée au port",
+   "Le chenal sud, dragué et balisé, est l’accès habituel, avec environ 1,5 m à marée basse. Une entrée côté est offre un peu plus d’eau. L’entrée nord ne convient qu’aux tirants d’eau inférieurs à 1 m. Les formalités d’entrée aux Bahamas se font ailleurs, par exemple à Marsh Harbour."
   ],
   [
-   "Chenal et mouillage",
-   "L’entrée se fait par un chenal étroit et peu profond ; profondeurs annoncées de 6 à 8 pieds, sans garantie. Le chenal nord est jugé peu profond. Le fond d’herbier rend l’ancre difficile à tenir."
+   "Mouillages et marina",
+   "Deux zones de mouillage occupent le port, l’une face au village, l’autre au sud, par le même passage étroit. Le fond d’herbe tient mal l’ancre. La marina propose quais, carburant, eau et électricité ; elle a été reconstruite après Dorian."
   ],
   [
-   "Marina et services",
-   "La marina de Man-O-War, sur le canal 16 VHF, annonce eau, électricité, douches, carburant et stockage à sec et à flot. Son état depuis l’ouragan Dorian est incertain ; appeler avant d’arriver."
+   "Services",
+   "Approvisionnement limité à deux petites épiceries et une boulangerie ; vérifier la disponibilité du carburant. Un bac relie l’île à Marsh Harbour. Pas d’alcool en vente, sauf bière et vin dans un restaurant."
   ]
  ],
  "histoire": [
   [
    "1798",
-   "Première installation loyaliste sur l’île, après la guerre d’indépendance américaine."
+   "Premier peuplement loyaliste de l’île, l’un des plus anciens des Abacos."
   ],
   [
    "Début du XIXe siècle",
-   "Benjamin Archer possède l’île ; sa fille Eleanor est créditée d’avoir conçu le plan du village."
+   "La famille Albury s’installe sur l’île ; Eleanor Archer, épouse d’un Albury, passe pour avoir tracé le village et lancé la construction navale."
   ],
   [
-   "Août 1862",
-   "Le premier USS Adirondack s’échoue sur un récif au nord-est de l’île."
+   "1862",
+   "Le navire de guerre américain Adirondack s’échoue sur un récif au nord-est de l’île."
   ],
   [
-   "1972",
-   "Meurt William H. Albury, constructeur de goélettes né dans l’île."
+   "1964",
+   "Lancement de la goélette Esperanto, dernier grand navire construit sur l’île."
   ],
   [
    "1er septembre 2019",
-   "L’ouragan Dorian touche l’île avec des vents soutenus d’environ 300 km/h ; la plupart des bâtiments sont endommagés."
+   "Le cyclone Dorian détruit ou endommage la quasi-totalité des bâtiments de l’île."
   ]
  ]
 }

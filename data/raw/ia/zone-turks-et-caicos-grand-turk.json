@@ -1,7 +1,7 @@
 {
- "empreinte": "e5a06e29740d7ffd2f3f7192b0f13666bd4e5434",
+ "empreinte": "6b5e32100a1a960e50652fc6fae3c5e92dca807e",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Grand Turk",
   "niveau": "île",
@@ -19,43 +19,52 @@
  "reponse": {
   "nom_article": "Grand Turk",
   "description": [
-   "Grand Turk est l'île principale du groupe des Turks, à l'est de l'archipel des Turks-et-Caïcos. Basse, plate et sèche, elle offre de longues plages de sable clair, peu de végétation et un phare. Cockburn Town, sa petite capitale aux maisons anciennes, en est le centre. L'île convient à ceux qui aiment l'histoire et le calme, loin de l'animation de Providenciales.",
-   "Pour un voilier, South Dock est le point d'entrée et de sortie, où les formalités se font sur instruction des autorités ; il n'existe pas de quai réservé aux plaisanciers. Le mouillage se pratique au sud de Cockburn Town, près du terminal des croisières, et l'on rejoint la côte en annexe. Côté ouest, l'ancre n'est permise qu'à certains endroits, et la houle d'ouest peut rendre la halte inconfortable. Le carburant se prend au quai. Il faut laisser la place aux navires de croisière et à leurs navettes."
+   "Grand Turk est la capitale des Turks-et-Caïcos et la principale île du banc des Turks, séparée des Caïcos par un profond chenal. Basse, sèche et étroite, elle est ceinturée de plages de sable blanc sur sa côte ouest, où le tombant corallien descend très près du rivage. Cockburn Town, sa petite ville coloniale aux maisons de bois, rappelle l'époque du sel. On y vient pour la plongée, les promenades à pied et l'ambiance tranquille, loin du tourisme de masse des Caïcos.",
+   "Pour un voilier, l'île n'offre pas de marina : on mouille sur ancre, côté ouest, devant Cockburn Town. Le fond est de sable entre les zones protégées et le tombant, et la houle d'ouest peut rendre la rade inconfortable, voire intenable. Les navires de croisière et leurs navettes ont la priorité : ne gênez ni leurs évolutions ni leur quai.",
+   "À terre, on trouve des commerces, des taxis, un musée national et les rues historiques de la ville. Le plein se fait au quai, et un chantier est disponible. Évitez de mouiller sous l'axe d'approche de l'aéroport."
   ],
   "arriver": [
    [
     "Entrée et formalités",
-    "South Dock est le port d'entrée à Grand Turk. Déclarez-vous en ligne 24 h avant l'arrivée, hissez le pavillon Q et restez à bord jusqu'à la visite. Tarifs annoncés : permis de croisière de 300 $ US pour 90 jours, 50 $ US à l'entrée et 50 $ US à la sortie."
+    "Grand Turk est un port d'entrée. Préavis de 24 h par le système en ligne de la douane, pavillon de quarantaine à poste, puis formalités au bureau du sud de l'île, près du terminal des croisières. South Dock sert à la clearance, pas à l'accueil des yachts."
    ],
    [
-    "Mouillages",
-    "Au sud de Cockburn Town, près du terminal des croisières, on mouille et l'on rejoint la côte en annexe. Côté ouest, l'ancre n'est permise qu'aux endroits autorisés. Hawk's Nest, au sud de la ville, abrite bien, mais son entrée se fait seulement en bonne lumière, entre des récifs."
+    "Permis et droits",
+    "Permis de croisière de 90 jours : 300 USD, délivré au premier port d'arrivée. S'y ajoutent 50 USD à l'entrée et 50 USD à la sortie, avec un supplément hors des heures de travail."
    ],
    [
-    "Services à terre",
-    "Cockburn Town offre commerces, taxis et visites historiques. Il n'y a pas de marina pour les yachts privés : prévoyez le mouillage et ne gênez ni les navires de croisière ni leurs navettes."
+    "Mouillage et services",
+    "Mouillage sur ancre côté ouest, sur sable, hors des zones protégées et du tombant ; prudence par houle d'ouest. Ponton public pour l'annexe. Commerces, taxis, plein au quai, chantier. Laissez libres les accès des navires de croisière."
    ]
   ],
   "histoire": [
    [
     "1681",
-    "Des colons venus de Bermudes s'installent sur Grand Turk pour extraire le sel."
+    "Des colons bermudiens s'installent à Grand Turk pour récolter le sel, première implantation durable de l'archipel."
    ],
    [
-    "1766",
-    "Cockburn Town devient le siège du gouvernement des îles."
+    "XVIIIe–XIXe siècle",
+    "La raclette du sel fait vivre l'île, et Cockburn Town devient le siège de l'administration."
    ],
    [
-    "XVIIIe et XIXe siècles",
-    "Les maisons de style bermudien qui bordent les rues Duke et Front datent de cette époque."
+    "20 février 1962",
+    "La capsule Friendship 7 de l'astronaute John Glenn amerrit près de Grand Turk, où il est conduit après son vol orbital."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://borderforce.gov.tc/vessel-clearance"
+   "https://borderforce.gov.tc/vessel-clearance",
+   "https://www.visittci.com/grand-turk/about",
+   "https://visittci.com/grand-turk/columbus-landfall-national-park",
+   "https://gov.tc/decr/images/docs/Essential%20Info%20for%20Visitors%20and%20Residents%20-%20GDT.pdf",
+   "https://en.wikipedia.com/wiki/Grand_Turk_Island",
+   "https://www.britannica.com/place/Cockburn-Town"
   ],
-  "remarque": "Une fiche de formalités n'a pas pu être lue (accès refusé) ; les précisions sur Hawk's Nest viennent d'extraits de recherche non vérifiés, à confirmer avant usage. Le texte signale aussi que les formalités pourraient se faire au bureau des douanes du sud de l'île plutôt qu'au South Dock : à confirmer. Dates de l'épave de Molasses Reef divergentes (1505 ou c. 1513) et chiffres de population contradictoires : non retenus. Aucune fête ou régate annuelle vérifiée. Les règles de permis et de droits sont à confirmer auprès des douanes avant la traversée.",
-  "_tours": 8,
-  "_cout_usd": 0.05574047
- }
+  "_tours": 2,
+  "_cout_usd": 0.031581200000000004,
+  "_faux": [
+   "omis : Ajouter : restez à bord, pavillon Q hissé, jusqu'à la clearance ; mettre pied à terre avant est une infraction, et la clearance est aussi obligatoire avant le départ."
+  ]
+ },
+ "verifie": false
 }

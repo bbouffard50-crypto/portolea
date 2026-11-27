@@ -1,7 +1,7 @@
 {
- "empreinte": "2b4bf0f74c8c40d691dccd407e083cfe5caa94c9",
+ "empreinte": "e9bc35aed25da1b5dae719a75fc65d386a8af41e",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Rum Cay",
   "niveau": "île",
@@ -19,52 +19,55 @@
  "reponse": {
   "nom_article": "Rum Cay",
   "description": [
-   "Rum Cay est une petite île des Bahamas, située à une trentaine de kilomètres au sud-ouest de San Salvador. Sa superficie atteint environ 78 km². Elle compte moins de cent habitants et garde un caractère très calme, avec de longues plages de sable blanc et des récifs au large, appréciés des plongeurs. On y vient pour l'écart plus que pour le confort : sites de plongée, grotte aux pétroglyphes lucayens et vestiges de plantations.",
-   "Pour un voilier, l'escale utile est Port Nelson, le seul bourg de l'île. Le mouillage y est l'option la plus simple à ce jour, tandis que le quai et l'entrée restent à revalider avant toute approche. Le fond mêle sable et corail, et le mouillage reste exposé à la houle. À terre, on trouve quelques commerces et un aéroport ; l'eau et le carburant demandent une confirmation préalable."
+   "Rum Cay est une petite île basse des Bahamas, longue d'une quinzaine de milles, à environ 20 milles au sud-ouest de San Salvador. Ses collines culminent à une quarantaine de mètres. Environ quatre-vingt-dix habitants vivent là, presque tous à Port Nelson. On y vient pour le calme, les plages, la plongée et une côte encore très peu fréquentée.",
+   "Pour un voilier, l'escale se fait devant Port Nelson, sur la côte sud. Le mouillage est ouvert au sud et à l'ouest, et la houle y entre facilement : le roulis est fréquent. Le fond est de sable, parfois mêlé de corail ; il est peu profond, donc prudence au tirant d'eau. Restez à l'est de Cotton Field Point. Le coin nord-ouest de la baie est souvent plus calme, sauf par houle de nord.",
+   "À terre, le village est modeste : quelques commerces et services très limités. Le quai a souffert des ouragans et l'ancien bassin s'est ensablé ; n'y comptez pas sans nouvelle récente. Eau et carburant se demandent d'avance par téléphone. Il n'y a pas de levage confirmé."
   ],
   "arriver": [
    [
-    "Entrée et formalités",
-    "Rum Cay ne figure pas, dans nos sources, parmi les ports d'entrée. Il faut demander aux autorités bahaméennes où se fait le dédouanement, et prévoir le port d'entrée le plus proche si l'île ne l'est pas."
+    "Entrée dans le pays",
+    "Faites l'entrée aux Bahamas dans un port d'entrée officiel avant de venir à Rum Cay, avec permis de croisière et formalités de douane à jour."
    ],
    [
     "Mouillage de Port Nelson",
-    "Le bourg de Port Nelson offre un mouillage devant le village. Le quai et l'entrée sont à revalider avant d'approcher ; fond, profondeur et houle demandent un contrôle sur place."
+    "Mouillez sur sable par faibles fonds, à l'est de Cotton Field Point. Tenable avec des vents du nord-ouest au sud-est ; sinon, houle et roulis. Le bassin portuaire est ensablé."
    ],
    [
-    "Ravitaillement et accès",
-    "Le village n'offre que des commerces simples. Pour l'eau et le gazole, un appel préalable reste indispensable avant une longue étape. Aucun levage n'est confirmé à ce jour, et des vols relient l'aéroport à Nassau."
+    "Services à terre",
+    "Achats modestes. Quai à revalider, eau et carburant à confirmer par téléphone avant une grande traversée. Pas de levage confirmé."
    ]
   ],
   "histoire": [
    [
     "Avant 1492",
-    "Les Lucayens appellent l'île Mamana ; une grotte du nord conserve leurs gravures et dessins."
+    "Les Lucayens appelaient l'île Mamana."
    ],
    [
     "1492",
-    "Christophe Colomb la baptise Santa Maria de la Concepción, mais son identification avec Rum Cay reste discutée."
+    "Certains historiens, dont Samuel Eliot Morison, y voient l'île baptisée Santa María de la Concepción par Christophe Colomb ; d'autres la situent ailleurs."
    ],
    [
     "XIXe siècle",
-    "Des loyalistes s'installent sur l'île et y tracent des parcelles de plantation, dont les limites sont encore visibles."
+    "Le sel fut longtemps la base de l'économie de l'île, avant qu'un ouragan ne ruine les salines vers 1900."
    ],
    [
-    "13 décembre 1861",
-    "Le HMS Conqueror fait naufrage sur le récif de Sumner Point ; l'épave, par une trentaine de mètres d'eau, est aujourd'hui un site de plongée."
+    "1926",
+    "Un ouragan frappe durement l'île, déjà affaiblie par la concurrence sur l'ananas et le sisal."
    ],
    [
     "1996",
-    "Rum Cay cesse de former un district commun avec San Salvador."
+    "Rum Cay devient un district distinct, séparé de celui de San Salvador."
    ]
   ],
   "evenements": [],
   "sources": [
-   "https://www.bahamas.com/islands/rum-cay",
-   "https://en.wikipedia.org/wiki/Rum_Cay"
+   "https://en.wikipedia.org/wiki/Rum_Cay",
+   "https://waterwayguide.com/anchorage/2-1209/rum-cay-port-nelson",
+   "https://www.cruisingworld.com/destinations/cruising-the-southeastern-bahamian-islands/"
   ],
-  "remarque": "État du quai et de l'entrée de Port Nelson, profondeurs et formalités d'entrée non confirmés par des sources directes ; à revalider avant publication. Le nombre d'habitants varie selon les sources (87 ou 90 en 2022), d'où « moins de cent ».",
-  "_tours": 2,
-  "_cout_usd": 0.00217831
- }
+  "_tours": 6,
+  "_cout_usd": 0.066816,
+  "_faux": []
+ },
+ "verifie": true
 }

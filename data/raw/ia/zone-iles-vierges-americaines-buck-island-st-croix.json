@@ -1,7 +1,7 @@
 {
- "empreinte": "4bd8942896008cacb5dd9891b26a88c809e67dd8",
+ "empreinte": "ebbbc3cde0be53ca6399bec295669d2dcd2e4401",
  "date": "2026-11-26",
- "modele": "haiku",
+ "modele": "sonnet",
  "dossier": {
   "zone": "Buck Island (St Croix)",
   "niveau": "île",
@@ -16,59 +16,51 @@
   ]
  },
  "reponse": {
-  "nom_article": "Buck Island (Saint-Croix)",
+  "nom_article": "Buck Island (Sainte-Croix)",
   "description": [
-   "Buck Island est une petite île d'environ 71 hectares, située à environ 2,4 km au nord-est de Saint-Croix, dans les Îles Vierges américaines. Elle est bordée sur les deux tiers de son pourtour par une barrière de corail elkhorn et fait partie du monument national Buck Island Reef, créé en 1961. On y vient surtout pour le snorkeling et le sentier sous-marin. Le site abrite des espèces menacées, dont des tortues marines, et il est protégé.",
-   "Buck Island n'est pas une escale publiée : c'est un point d'intérêt au large de la côte nord de Saint-Croix. Le mouillage est limité à l'emplacement désigné côté ouest de l'île. D'après la page du NPS consultée, aucun permis n'est exigé pour l'instant ; cela ne veut pas dire que la nuit est permise. La lagune est réservée aux bateaux de moins de 12,8 m et demande un coffre plutôt qu'une ancre. Aucun service n'existe sur l'île : eau, carburant et pièces se trouvent à Saint-Croix.",
-   "Pour le ravitaillement et les réparations, Christiansted, sur la côte nord de Saint-Croix, est la base la plus commode. On y mouille selon les consignes du DPNR ou on accoste au quai, en tenant compte des passes de récif. Frederiksted, sur la côte ouest, est exposé à la houle d'ouest. Eau, carburant et pièces s'obtiennent sur confirmation auprès des installations de l'île ; les courses et la voiture se gèrent en ville. Le fort de Christiansted se visite à pied. Les profondeurs et tarifs sont annoncés, sans garantie."
+   "Buck Island est un îlot inhabité d'environ 176 acres, à quelques milles au nord-est de Christiansted, sur la côte nord de Sainte-Croix. Il est entouré d'un récif corallien et d'eaux claires. L'île et les fonds alentour forment le Buck Island Reef National Monument, géré par le National Park Service. On y vient surtout pour le snorkeling, le sentier sous-marin et la plage.",
+   "Pour un voilier, l'approche se fait depuis Christiansted, en passant par les passes de récif de la côte nord. L'ancrage se fait dans la zone désignée du côté ouest de l'île. Il n'est pas permis dans le lagon, où l'on prend une corbeille de mouillage ; les unités de plus de 42 pieds n'y entrent pas. L'ancrage est actuellement autorisé sans permis dans la zone ouest, mais les règles de permis peuvent changer.",
+   "Il n'y a aucun service sur l'île : eau, carburant, pièces et vivres se trouvent à Sainte-Croix. Le monument (île, lagon, sentier sous-marin et eaux alentour) est ouvert de 7 h à 17 h chaque jour. Le mouillage dans la zone ouest se prévoit donc pour la journée, avec retour vers Christiansted avant la fermeture."
   ],
   "arriver": [
    [
-    "Entrée dans le pays",
-    "Christiansted est l'un des trois ports d'entrée des Îles Vierges américaines. Son bureau des douanes se trouve près de l'aéroport, pas sur le port. Les bateaux venant de Porto Rico ou des États-Unis n'ont pas à se présenter ; les autres passent par l'application ROAM, selon les consignes en vigueur."
+    "Entrée et formalités",
+    "L'entrée aux Îles Vierges américaines se fait dans un port d'entrée, par exemple Christiansted ou Frederiksted à Sainte-Croix, avant toute visite de Buck Island."
    ],
    [
-    "Mouillage et quai",
-    "À Christiansted, l'ancrage se fait selon les consignes du DPNR ou au quai, en passant les passes de récif. Des bouées de jour, annoncées gratuites et limitées à trois heures, existent sur le littoral. Frederiksted est exposé à la houle d'ouest."
+    "Mouillage",
+    "Ancre dans la zone désignée à l'ouest de l'île, sans permis pour le moment. Pas d'ancre dans le lagon : corbeilles seulement, bateaux de 42 pieds et moins. Monument ouvert de 7 h à 17 h."
    ],
    [
-    "Côté Buck Island",
-    "Mouillage seulement à l'emplacement désigné côté ouest, sans permis du NPS d'après la page consultée. La nuit n'est pas garantie. La lagune est réservée aux bateaux de moins de 12,8 m, avec coffre obligatoire. Pas de service à bord de l'île."
+    "Services et approche",
+    "Aucun service à Buck Island. Eau, carburant et courses à Christiansted. Passes de récif à franchir avec prudence, bonne visibilité nécessaire."
    ]
   ],
   "histoire": [
    [
-    "Vers 1700",
-    "Les Danois reprennent une colonie française de Saint-Croix et y fondent Christiansted, qui sera la capitale des Indes occidentales danoises pendant plus d'un siècle."
-   ],
-   [
-    "1749",
-    "Le fort Christiansvaern, à Christiansted, est achevé et sert de point d'appui à la défense de l'île."
-   ],
-   [
-    "1789",
-    "Un poste de signalisation est installé au point le plus haut de Buck Island pour prévenir le fort des navires qui approchent."
-   ],
-   [
-    "1917",
-    "Les États-Unis achètent les Indes occidentales danoises, dont Saint-Croix."
+    "1948",
+    "Le gouvernement des Îles Vierges classe Buck Island et ses récifs en parc territorial."
    ],
    [
     "1961",
-    "Le monument national de Buck Island Reef est créé par proclamation présidentielle, le 5 décembre."
+    "Le président Kennedy crée le monument national par la proclamation du 28 décembre."
+   ],
+   [
+    "2001",
+    "Le président Clinton agrandit le monument de 18 135 acres de fonds marins par la proclamation du 17 janvier."
    ]
   ],
   "evenements": [],
   "sources": [
    "https://www.nps.gov/buis/planyourvisit/permits.htm",
-   "https://www.gotostcroix.com/boaters-cruisers/boaters-checking-into-st-croix-with-roam/",
-   "https://www.nps.gov/places/buck-island-lagoon.htm",
-   "https://www.nps.gov/articles/000/getaway-buis.htm",
-   "https://www.npshistory.com/publications/buis/index.htm",
-   "https://www.britannica.com/place/Buck-Island-Reef-National-Monument"
+   "https://www.nps.gov/buis/learn/management/lawsandpolicies.htm",
+   "https://www.nps.gov/buis/learn/historyculture/index.htm"
   ],
-  "remarque": "Pages lues en entier : la page NPS des permis et la page gotostcroix (résumé tronqué). Les autres sources (lagune, histoire, formalités de Christiansted) n'ont été vues qu'en extraits de recherche ; la page de formalités de Noonsite a renvoyé une erreur 403. Les numéros de téléphone de la CBP divergent d'une source à l'autre, ils ne sont pas repris. La règle de mouillage est annoncée comme provisoire par le NPS : à confirmer auprès du parc avant de venir. Le dossier fourni n'indique pas de port d'entrée ; l'entrée à Christiansted vient des sources web.",
-  "_tours": 10,
-  "_cout_usd": 0.06030678
- }
+  "_tours": 2,
+  "_cout_usd": 0.0341092,
+  "_faux": [
+   "omis : Ajouter : mouillage de nuit interdit, tout bateau doit avoir quitté le monument avant 17 h. Ancrage interdit hors de la zone ouest balisée, notamment dans le Marine Garden et sur le sentier sous-marin"
+  ]
+ },
+ "verifie": false
 }
