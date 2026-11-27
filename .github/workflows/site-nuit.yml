@@ -1,9 +1,8 @@
-# Site de nuit (D076, docs/DEPLOIEMENT.md § Tâche de nuit) : reconstruit le site depuis main, tient le registre des dates de
-# mise à jour des fiches et publie seulement si le site a changé depuis la dernière publication.
-# Registre et empreinte de la dernière publication : branche `donnees` (main n'est écrit que depuis le Mac).
-# Photos et fonds de carte : projet Cloudflare Pages `portolea-binaires` (etl/binaires.py), gardés en cache entre deux nuits.
-# Publication : seulement si la variable du dépôt PUBLICATION_AUTO vaut « oui » (accord du fondateur).
-# Secrets : CLOUDFLARE_API_TOKEN (Cloudflare Pages : modifier) ; variable CLOUDFLARE_ACCOUNT_ID.
+# Site de nuit (D076, D082, docs/DEPLOIEMENT.md § Tâche de nuit) : reconstruit chaque nuit les deux environnements avec les
+# données du jour, et publie chacun seulement si son site a changé depuis sa dernière publication.
+# dev  : dernier commit de main → dev.portolea.com, si la variable du dépôt PUBLICATION_DEV vaut « oui ».
+# prod : commit étiqueté `prod` (posé par « Promouvoir en production ») → portolea.com, si PUBLICATION_AUTO vaut « oui ».
+# Le code n'arrive donc en production que par une promotion ; la nuit ne fait qu'y rafraîchir les données.
 name: Site de nuit
 on:
   schedule:
@@ -15,68 +14,28 @@ concurrency:
 permissions:
   contents: write   # branche donnees
 jobs:
-  construire:
+  reperer:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    outputs:
+      main: ${{ steps.r.outputs.main }}
+      prod: ${{ steps.r.outputs.prod }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Photos et fonds de carte (cache)
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            site/contenu/photos/*.webp
-            site/assets/carte/*.pmtiles
-          key: binaires-
-          restore-keys: binaires-
-      - name: Photos et fonds de carte (ce qui a changé)
-        run: python3 etl/binaires.py recuperer
-      - uses: actions/cache/save@v4
-        continue-on-error: true   # clé déjà en cache : rien à garder
-        with:
-          path: |
-            site/contenu/photos/*.webp
-            site/assets/carte/*.pmtiles
-          key: binaires-${{ hashFiles('site/contenu/photos/*.webp', 'site/assets/carte/*.pmtiles') }}
-      - name: Registre des dates (branche donnees)
+      - id: r
         run: |
-          if git fetch -q origin donnees; then
-            git show origin/donnees:maj-fiches.json > site/contenu/maj-fiches.json
-            git show origin/donnees:publie.txt > /tmp/publie.txt 2>/dev/null || true
-          fi
-      - name: Construire
-        env:
-          PORTOLEA_TRADUCTION_AUTO: "0"
-          PORTOLEA_REGISTRE_MAJ: "1"
-          PORTOLEA_URL: ${{ vars.PORTOLEA_URL }}
-          PORTOLEA_METEO: ${{ vars.PORTOLEA_METEO }}
-          PORTOLEA_FREQUENTATION: ${{ vars.PORTOLEA_FREQUENTATION }}
-        run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
-      - name: Empreinte du site
-        id: empreinte
-        run: |
-          e=$(cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
-          echo "valeur=$e" >> "$GITHUB_OUTPUT"
-          if [ "$e" = "$(cat /tmp/publie.txt 2>/dev/null)" ]; then echo "change=non" >> "$GITHUB_OUTPUT"; else echo "change=oui" >> "$GITHUB_OUTPUT"; fi
-          echo "Empreinte $e (dernière publication : $(cat /tmp/publie.txt 2>/dev/null || echo aucune))"
-      - name: Publier
-        id: publier
-        if: steps.empreinte.outputs.change == 'oui' && vars.PUBLICATION_AUTO == 'oui'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.20.0 pages deploy dist --project-name portolea --branch main --commit-dirty=true
-      - name: Garder le registre (et l'empreinte publiée)
-        run: |
-          git config user.name "Portolea (tâche de nuit)"
-          git config user.email "actions@users.noreply.github.com"
-          d=$(mktemp -d)
-          git worktree add -q --detach "$d"
-          cd "$d"
-          if git rev-parse -q --verify origin/donnees >/dev/null; then git checkout -q origin/donnees; else git checkout -q --orphan donnees && git rm -rqf .; fi
-          cp "$GITHUB_WORKSPACE/site/contenu/maj-fiches.json" maj-fiches.json
-          if [ "${{ steps.publier.outcome }}" = "success" ]; then echo "${{ steps.empreinte.outputs.valeur }}" > publie.txt; fi
-          git add -A
-          git diff --cached --quiet || { git commit -qm "Registre des dates, nuit du $(date -u +%F)"; git push -q origin HEAD:donnees; }
+          echo "main=$(git ls-remote "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "prod=$(git ls-remote "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" refs/tags/prod | cut -f1)" >> "$GITHUB_OUTPUT"
+  dev:
+    needs: reperer
+    uses: ./.github/workflows/construire.yml
+    with:
+      cible: dev
+      ref: ${{ needs.reperer.outputs.main }}
+    secrets: inherit
+  prod:
+    needs: [reperer, dev]
+    if: always() && needs.reperer.outputs.prod != ''
+    uses: ./.github/workflows/construire.yml
+    with:
+      cible: prod
+      ref: ${{ needs.reperer.outputs.prod }}
+    secrets: inherit

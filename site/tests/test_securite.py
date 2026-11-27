@@ -1,6 +1,7 @@
 """D082 : en-têtes de sécurité écrits dans _headers."""
 import base64
 import hashlib
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -22,6 +23,15 @@ class Securite(unittest.TestCase):
         self.assertEqual(csp.count("'sha256-"), 1)  # seuls les scripts des pages HTML
         self.assertNotIn("'unsafe-inline' https://www.googletagmanager", csp)  # aucun script en ligne libre
         self.assertNotIn("Referrer-Policy", bloc)  # resterait collé au no-referrer des pages de partage
+
+    def test_mesure_hors_production(self):
+        """D082 : GA4 ne se charge ni en local, ni sur dev, ni sur les aperçus Pages."""
+        js = (Path(__file__).resolve().parents[1] / "assets/mesure.js").read_text(encoding="utf-8")
+        local = re.compile(re.search(r"var local = /(.*?)/\.test\(location\.hostname\)", js).group(1))
+        for hote in ("localhost", "127.0.0.1", "dev.portolea.com", "dev.portolea.pages.dev", "a1b2c3.portolea.pages.dev"):
+            self.assertTrue(local.search(hote), hote)
+        for hote in ("portolea.com", "www.portolea.com"):
+            self.assertFalse(local.search(hote), hote)
 
 
 if __name__ == "__main__":

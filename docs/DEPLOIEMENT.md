@@ -85,3 +85,11 @@ Activation, une seule fois :
 5. GitHub → Settings → Secrets → Actions : `RESEND_CLE`, `VERIFICATION_EXPEDITEUR` (`Portolea <notifications@portolea.com>`) ;
    `PORTOLEA_COURRIELS=1` dans `.env` pour que le site promette l'e-mail de fin d'analyse.
 Contrôle : `SELECT id, status_code, content FROM net._http_response ORDER BY id DESC LIMIT 5;` (réponses de Resend).
+
+## Environnements dev et prod (D082, `docs/MISE-EN-PRODUCTION.md`)
+Un seul projet Pages `portolea`, deux branches : `main` → portolea.com (référencé), `dev` → dev.portolea.com (noindex, Cloudflare Access).
+Même build pour les deux (`PORTOLEA_URL` = le vrai domaine) ; dev ajoute seulement `X-Robots-Tag: noindex`, et la mesure d'audience
+ne se charge pas sur `dev.*` ni `*.pages.dev`. Workflows : `construire.yml` (réutilisable), `site-nuit.yml` (chaque nuit : main → dev
+si `PUBLICATION_DEV=oui`, étiquette `prod` → prod si `PUBLICATION_AUTO=oui`), `dev.yml` (dev à la demande), `promouvoir.yml`
+(étiquette `prod` sur le commit de dev, ou un commit donné, puis publication). Branche `donnees` : `maj-fiches.json` (tenu par prod
+seulement), `publie.txt`, `publie-dev.txt`, `dev-commit.txt`. Retour arrière : promouvoir le commit précédent, ou Pages → Deployments → Rollback.

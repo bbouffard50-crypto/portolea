@@ -57,7 +57,8 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 
 ## 5. Environnement dev et recette — go du fondateur requis pour le premier déploiement
 - [ ] `dev.portolea.com` rattaché à la branche Pages `dev`, Cloudflare Access (code par e-mail au fondateur), `X-Robots-Tag: noindex`.
-- [ ] Workflow : chaque push sur `main` → build sans `PORTOLEA_URL` → déploiement dev ; workflow manuel « Promouvoir en production » (étiquette `prod`).
+- [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
+- [ ] Variable du dépôt `PUBLICATION_DEV=oui` au premier déploiement dev.
 - [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).
 - [ ] Déployer la v1 sur dev ; essais : 5 langues, 404, redirections, carte (réponses 206), recherche, fonctions `/api/*`, connexion par chaque fournisseur, avis + photo, contact (e-mail reçu), alerte de modération, itinéraire (PDF, GPX), mobile 375 px.
 - [ ] Procès-verbal de recette dans ce fichier ; le fondateur valide.

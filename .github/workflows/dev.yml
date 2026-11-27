@@ -1,0 +1,19 @@
+# Déployer dev à la demande (D082) : met tout de suite le dernier commit de main sur dev.portolea.com, sans attendre la nuit.
+# Pas de déclenchement à chaque push : l'admin en ligne commite à chaque enregistrement et les minutes GitHub Actions d'un
+# dépôt privé sont comptées (2 000 par mois, environ 5 par construction).
+name: Déployer dev
+on:
+  workflow_dispatch:
+concurrency:
+  group: site
+  cancel-in-progress: false
+permissions:
+  contents: write   # branche donnees
+jobs:
+  dev:
+    uses: ./.github/workflows/construire.yml
+    with:
+      cible: dev
+      ref: ${{ github.sha }}
+      publier: toujours
+    secrets: inherit

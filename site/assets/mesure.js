@@ -26,7 +26,7 @@
   if (/[?&]mesure=test\b/.test(location.search)) ecrire('portolea.mesure.test', '1');
   if (/[?&]mesure=fin\b/.test(location.search)) ecrire('portolea.mesure.test', null);
   var test = lire('portolea.mesure.test') === '1';
-  var local = /^$|^localhost$|^127\.|^\[::1\]$|\.localhost$|\.local$|\.test$/.test(location.hostname);
+  var local = /^$|^localhost$|^127\.|^\[::1\]$|\.localhost$|\.local$|\.test$|^dev\.|\.pages\.dev$/.test(location.hostname);  // D082 : ni dev ni aperçus Pages
   if (!ID || portolea.apercu || (local && !test)) return;
 
   var CLE = 'portolea.mesure', SIX_MOIS = 182 * 864e5;

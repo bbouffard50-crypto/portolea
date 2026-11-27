@@ -1,0 +1,46 @@
+# Promouvoir en production (D082) : met en ligne sur portolea.com le commit validé sur dev.portolea.com, sur l'accord du
+# fondateur. Pose l'étiquette `prod` sur ce commit (la tâche de nuit reconstruit ensuite toujours ce commit-là), puis publie.
+# Retour arrière : relancer avec le commit précédent, ou Cloudflare Pages → portolea → Deployments → « Rollback ».
+name: Promouvoir en production
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit à promouvoir (vide : celui qui est sur dev)"
+        type: string
+        required: false
+concurrency:
+  group: site
+  cancel-in-progress: false
+permissions:
+  contents: write   # étiquette prod, branche donnees
+jobs:
+  etiqueter:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.e.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: e
+        run: |
+          sha="${{ inputs.commit }}"
+          if [ -z "$sha" ]; then
+            git fetch -q origin donnees
+            sha=$(git show origin/donnees:dev-commit.txt)
+          fi
+          sha=$(git rev-parse --verify "$sha^{commit}")
+          git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha n'est pas sur main"; exit 1; }
+          git tag -f prod "$sha"
+          git push -f origin refs/tags/prod
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Promu : $(git log -1 --format='%h %s' "$sha")"
+  publier:
+    needs: etiqueter
+    uses: ./.github/workflows/construire.yml
+    with:
+      cible: prod
+      ref: ${{ needs.etiqueter.outputs.sha }}
+      publier: toujours
+    secrets: inherit
