@@ -56,9 +56,12 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C] Météo et AIS planifiés (GitHub Actions) vers `portolea-meteo` ; budget de minutes Actions vérifié (2 000 min/mois en privé).
 
 ## 5. Environnement dev et recette — go du fondateur requis pour le premier déploiement
-- [ ] `dev.portolea.com` rattaché à la branche Pages `dev`, Cloudflare Access (code par e-mail au fondateur), `X-Robots-Tag: noindex`.
+- [x] Essai à blanc de « Site de nuit » (27/11, exécution n° 3, 3 min 12 s) : dev construit sans publier, prod sautée (pas d'étiquette).
+- [ ] [F] Activer Cloudflare Zero Trust (nom d'équipe, offre Free ; une carte peut être demandée, rien n'est débité).
+- [ ] [C] Avant tout déploiement : politique Access sur les aperçus Pages (`*.portolea.pages.dev`) et application Access `dev.portolea.com` (code par e-mail à bbouffard50@gmail.com).
+- [ ] [C] Premier déploiement dev (go du fondateur) : « Déployer dev », puis CNAME `dev` → `dev.portolea.pages.dev` et domaine personnalisé dans Pages ; `PUBLICATION_DEV=oui`.
+- [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
-- [ ] Variable du dépôt `PUBLICATION_DEV=oui` au premier déploiement dev.
 - [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).
 - [ ] Déployer la v1 sur dev ; essais : 5 langues, 404, redirections, carte (réponses 206), recherche, fonctions `/api/*`, connexion par chaque fournisseur, avis + photo, contact (e-mail reçu), alerte de modération, itinéraire (PDF, GPX), mobile 375 px.
 - [ ] Procès-verbal de recette dans ce fichier ; le fondateur valide.
