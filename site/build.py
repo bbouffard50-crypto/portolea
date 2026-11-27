@@ -214,6 +214,27 @@ def hebergeur():
     return fichiers
 
 
+def securite(fichiers):
+    """D082 : en-têtes de sécurité de toutes les pages. La CSP est en « rapport seulement » jusqu'à la recette :
+    elle signale dans la console ce qu'elle bloquerait. Scripts en ligne autorisés par leur empreinte."""
+    en_ligne = sorted({base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode()
+                       for c, v in fichiers.items() if c.endswith(".html") and isinstance(v, str)
+                       for s in re.findall(r"<script>(.*?)</script>", v, re.S)})
+    ailleurs = " ".join(sorted({re.match(r"https://[^/]+", u).group(0) for u in
+                                (page_compte.configuration()["url"], page_lieu.METEO_URL, page_lieu.FREQUENTATION_URL)
+                                if u.startswith("https://")}))
+    ga = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+    csp = "; ".join([
+        "default-src 'self'", "script-src 'self' " + " ".join(f"'sha256-{h}'" for h in en_ligne) + f" {ga}",
+        "style-src 'self' 'unsafe-inline'", f"img-src 'self' data: blob: https://i.ytimg.com {ailleurs} {ga}",
+        f"connect-src 'self' {ailleurs} {ga}", "worker-src 'self' blob:", "frame-src https://www.youtube-nocookie.com",
+        "font-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"])
+    return ("/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n"
+            "  X-Frame-Options: SAMEORIGIN\n"  # Referrer-Policy : défaut des navigateurs ; un doublon s'ajouterait au no-referrer des partages
+            "  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()\n"
+            f"  Content-Security-Policy-Report-Only: {re.sub(' +', ' ', csp)}\n")
+
+
 def feuille():
     """Une seule feuille de styles : tokens, composants, site."""
     composants = (RACINE / "design-system/project/components/bundle.css").read_text(encoding="utf-8")
@@ -373,7 +394,7 @@ def assembler():
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
     fichiers["_redirects"] = redirections + fichiers["_redirects"]
-    fichiers["_headers"] = entetes + fichiers.get("_headers", "")
+    fichiers["_headers"] = entetes + fichiers.get("_headers", "") + securite(fichiers)
     return fichiers
 
 

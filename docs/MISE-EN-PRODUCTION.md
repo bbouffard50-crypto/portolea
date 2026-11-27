@@ -18,21 +18,24 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - Surveillance : être alerté sur le téléphone si le site tombe ou si des erreurs apparaissent, et que Claude lise ces erreurs pour corriger.
 
 ## 1. Version 1 figée [C]
-- [ ] Valider et commiter D080.
-- [ ] Suite de tests complète verte (site, ETL, admin) ; corriger ou documenter chaque échec connu.
+- [x] D080 commité (d02fa3a).
+- [x] Tests verts le 27/11 : site 363, ETL 248, admin 55 (deux tests recalés sur l'agenda daté).
 - [ ] Build depuis une copie propre de `main` (identique à celui de la tâche de nuit) ; liens internes morts = 0.
 - [ ] Lighthouse mobile ≥ 90 (perf, accessibilité, SEO, bonnes pratiques) sur accueil, île, fiche, carte, itinéraire.
 - [ ] Étiquette Git `v1.0.0` sur le commit publié.
 
 ## 2. Légal et conformité
-- [ ] [F] Fournir : nom, prénom, adresse postale (ou choix de l'anonymat d'éditeur non professionnel, à trancher), e-mail de contact.
-- [ ] [C] Compléter mentions légales (hébergeur Cloudflare Inc., Supabase Inc.), CGU (date d'entrée en vigueur), 5 langues.
+- [x] [F] Éditeur anonyme non professionnel (LCEN) ; contact par la page Contact.
+- [ ] [F] Nom du responsable du traitement pour la politique de confidentialité (RGPD art. 13 : l'anonymat LCEN ne s'y applique pas).
+- [x] [C] Mentions légales (Cloudflare, Inc. ; Supabase Pte. Ltd., contractant d'après supabase.com/terms) et éditeur des CGU.
+- [ ] [C] Date d'entrée en vigueur des CGU : posée le jour de la bascule (étape 6).
 - [ ] [C] Vérifier : bandeau cookies (GA4 seulement après accord), lien « Cookies », export et suppression du compte, point de contact DSA, avertissement de navigation.
 - [ ] [C] Registre RGPD des traitements (`docs/RGPD.md`, usage interne) et liste des sous-traitants.
 
 ## 3. Sécurité
 - [ ] [F] Double authentification sur Cloudflare, GitHub, Supabase, Google, Meta, Resend.
-- [ ] [C] En-têtes : HSTS, CSP, `X-Content-Type-Options`, `frame-ancestors`, `Permissions-Policy` ; vérifiés sans casser carte, GA4, connexion.
+- [x] [C] En-têtes écrits par `build.securite` : HSTS (sans preload), nosniff, SAMEORIGIN, Permissions-Policy, CSP en rapport seulement (scripts en ligne par empreinte).
+- [ ] [C] CSP passée en mode bloquant après une recette sans violation dans la console.
 - [ ] [C] Cloudflare : SSL Full (strict), Always HTTPS, TLS ≥ 1.2, DNSSEC ; jetons API à droits minimaux.
 - [ ] [C] Supabase : conseiller de sécurité (RLS de chaque table), clé `service_role` absente de `dist/` (test), limites des formulaires.
 
