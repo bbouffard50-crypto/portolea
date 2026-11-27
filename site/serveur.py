@@ -11,6 +11,7 @@ import re
 import http.server
 import sys
 import threading
+import urllib.parse
 import urllib.request
 import webbrowser
 from pathlib import Path
@@ -45,7 +46,21 @@ class Pages(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.vers_admin():
             return self.do_POST()
+        if self.path == "/api/contact":
+            return self.contact()
         self.send_error(405)
+
+    def contact(self):
+        """Imite functions/api/contact.js (mêmes contrôles, même renvoi) : le message s'affiche dans ce terminal, rien ne part."""
+        champs = urllib.parse.parse_qs(self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode("utf-8", "replace"))
+        texte = lambda nom, n: (champs.get(nom) or [""])[0].strip()[:n]
+        email, message = texte("email", 120), texte("message", 4000)
+        valide = not texte("site", 1) and re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email) and len(message) >= 10
+        if valide:
+            print(f"Contact (local, non envoyé) — {texte('nom', 80)} <{email}>, {texte('sujet', 20)} :\n{message}\n")
+        self.send_response(303)
+        self.send_header("Location", "/fr/contact/#" + ("envoye" if valide else "erreur"))
+        self.end_headers()
 
     def do_GET(self):
         if self.path.split("?")[0] == "/admin":

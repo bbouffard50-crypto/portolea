@@ -42,6 +42,17 @@ class Plages(unittest.TestCase):
             self.lire("bytes=2000-2001")
         self.assertEqual(erreur.exception.code, 416)
 
+    def test_contact(self):
+        """POST /api/contact renvoie vers #envoye ou #erreur, comme functions/api/contact.js."""
+        class SansSuivre(urllib.request.HTTPRedirectHandler):
+            redirect_request = lambda *args: None
+        ouvrir = urllib.request.build_opener(SansSuivre).open
+        for corps, ancre in ((b"email=a%40b.fr&message=Bonjour+Portolea", "envoye"), (b"email=a%40b.fr&message=court", "erreur"),
+                             (b"email=a%40b.fr&message=Bonjour+Portolea&site=x", "erreur")):
+            with self.assertRaises(urllib.error.HTTPError) as reponse:
+                ouvrir(self.url.replace("/a.pmtiles", "/api/contact"), data=corps)
+            self.assertEqual((reponse.exception.code, reponse.exception.headers["Location"]), (303, "/fr/contact/#" + ancre))
+
 
 if __name__ == "__main__":
     unittest.main()
