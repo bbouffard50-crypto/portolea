@@ -1585,7 +1585,10 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
             "corrections": bloc_corrections() + panneau_avis.html(fiche["nom"], lieu["ext_key"], genre, manquants),
             "pub1": bloc_pub("contenu-1", apercu), "pub2": bloc_pub("contenu-2", apercu),
         }
-        videos = bloc_videos(fiche.get("videos", []), apercu)
+        # Vidéos de la fiche, puis celles validées dans l'admin (les fiches rédigées ne les reçoivent pas autrement)
+        videos = fiche.get("videos", [])
+        videos = videos + [v for v in fiche_auto.videos_validees().get(lieu["ext_key"], []) if v["id"] not in {x["id"] for x in videos}]
+        videos = bloc_videos(videos, apercu)
         meteo = bloc_meteo(relatif, apercu, abrites, exposes)
         media = bloc_media(fiche["nom"], photos, dims, apercu, videos)
         return remplir(modele, {
