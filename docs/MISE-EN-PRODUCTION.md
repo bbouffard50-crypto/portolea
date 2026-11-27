@@ -1,0 +1,74 @@
+# Mise en production de portolea.com
+
+Plan ouvert le 27/11/2026. [C] = Claude, [F] = fondateur (création de compte, paiement, confirmation e-mail, informations légales).
+Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et à l'étape 6 (bascule).
+
+## État de départ
+- Domaines portolea.com et portolea.app (Cloudflare Registrar, renouvellement auto le 25/11/2027). Projet Pages `portolea` vide ; `portolea-binaires` en ligne (noindex).
+- Dépôt privé `bbouffard50-crypto/portolea`, tâche de nuit prête (`PUBLICATION_AUTO=non`). Workflows `avis-membres` et `flotte` en échec (secrets absents).
+- Supabase `portolea` (Paris), migrations 001–015 exécutées ; Site URL `http://localhost:8000` ; Google en mode test, Meta en mode développement.
+- Pages légales : identité de l'éditeur, hébergeur et date d'entrée en vigueur « à compléter ». Lot D080 non commité.
+
+## Décisions du fondateur (27/11/2026, D082)
+- D080 entre dans la v1.
+- Deux environnements permanents : **dev** (`dev.portolea.com`, noindex, réservé par Cloudflare Access) reçoit chaque commit de `main` ;
+  **prod** (`portolea.com`, référencé) ne reçoit que ce qui a été promu depuis dev (étiquette Git `prod`, sur l'accord du fondateur).
+  La tâche de nuit reconstruit le commit étiqueté `prod` avec les données du jour : les données se mettent à jour seules, le code jamais sans promotion.
+- Éditeur : le fondateur à titre personnel (pas encore de société). À revoir avant la première publicité ou affiliation (micro-entreprise).
+- Surveillance : être alerté sur le téléphone si le site tombe ou si des erreurs apparaissent, et que Claude lise ces erreurs pour corriger.
+
+## 1. Version 1 figée [C]
+- [ ] Valider et commiter D080.
+- [ ] Suite de tests complète verte (site, ETL, admin) ; corriger ou documenter chaque échec connu.
+- [ ] Build depuis une copie propre de `main` (identique à celui de la tâche de nuit) ; liens internes morts = 0.
+- [ ] Lighthouse mobile ≥ 90 (perf, accessibilité, SEO, bonnes pratiques) sur accueil, île, fiche, carte, itinéraire.
+- [ ] Étiquette Git `v1.0.0` sur le commit publié.
+
+## 2. Légal et conformité
+- [ ] [F] Fournir : nom, prénom, adresse postale (ou choix de l'anonymat d'éditeur non professionnel, à trancher), e-mail de contact.
+- [ ] [C] Compléter mentions légales (hébergeur Cloudflare Inc., Supabase Inc.), CGU (date d'entrée en vigueur), 5 langues.
+- [ ] [C] Vérifier : bandeau cookies (GA4 seulement après accord), lien « Cookies », export et suppression du compte, point de contact DSA, avertissement de navigation.
+- [ ] [C] Registre RGPD des traitements (`docs/RGPD.md`, usage interne) et liste des sous-traitants.
+
+## 3. Sécurité
+- [ ] [F] Double authentification sur Cloudflare, GitHub, Supabase, Google, Meta, Resend.
+- [ ] [C] En-têtes : HSTS, CSP, `X-Content-Type-Options`, `frame-ancestors`, `Permissions-Policy` ; vérifiés sans casser carte, GA4, connexion.
+- [ ] [C] Cloudflare : SSL Full (strict), Always HTTPS, TLS ≥ 1.2, DNSSEC ; jetons API à droits minimaux.
+- [ ] [C] Supabase : conseiller de sécurité (RLS de chaque table), clé `service_role` absente de `dist/` (test), limites des formulaires.
+
+## 4. Services tiers en mode production
+- [ ] [C] Supabase : Site URL `https://portolea.com`, URL de redirection, e-mails d'authentification.
+- [ ] [C/F] Google OAuth publié (domaine vérifié, liens confidentialité/CGU) ; Meta en mode Live (URL de suppression des données) ; Microsoft, LinkedIn.
+- [ ] [C] KV `RECHERCHES`, `CONTACTS`, `ALERTES` liés ; Worker `portolea-courrier` ; Email Routing.
+- [ ] [C/F] Resend : domaine vérifié (SPF, DKIM, DMARC) ; expéditeurs `alertes@`, `verification@`.
+- [ ] [C] Secrets du projet Pages et du dépôt (liste dans `DEPLOIEMENT.md`) ; workflows de nuit au vert.
+- [ ] [C] Météo et AIS planifiés (GitHub Actions) vers `portolea-meteo` ; budget de minutes Actions vérifié (2 000 min/mois en privé).
+
+## 5. Environnement dev et recette — go du fondateur requis pour le premier déploiement
+- [ ] `dev.portolea.com` rattaché à la branche Pages `dev`, Cloudflare Access (code par e-mail au fondateur), `X-Robots-Tag: noindex`.
+- [ ] Workflow : chaque push sur `main` → build sans `PORTOLEA_URL` → déploiement dev ; workflow manuel « Promouvoir en production » (étiquette `prod`).
+- [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).
+- [ ] Déployer la v1 sur dev ; essais : 5 langues, 404, redirections, carte (réponses 206), recherche, fonctions `/api/*`, connexion par chaque fournisseur, avis + photo, contact (e-mail reçu), alerte de modération, itinéraire (PDF, GPX), mobile 375 px.
+- [ ] Procès-verbal de recette dans ce fichier ; le fondateur valide.
+
+## 6. Bascule — go du fondateur requis
+- [ ] Rattacher `portolea.com` et `www` (www → apex en 301), `portolea.app` → `portolea.com` (301).
+- [ ] `PORTOLEA_URL=https://portolea.com` : noindex levé, canoniques, `sitemap.xml`, `robots.txt` ; rebuild et déploiement.
+- [ ] Search Console et Bing Webmaster (DNS TXT), sitemap soumis ; événements clés GA4 marqués.
+- [ ] `PUBLICATION_AUTO=oui` ; essai à blanc de retour arrière (Pages → déploiement précédent).
+
+## 7. Surveillance
+- [ ] [C] Worker `portolea-sentinelle` (cron 5 min, offre gratuite) : accueil, une fiche, une tuile, `/api/*`, âge de la météo ; alerte ntfy + e-mail au 2e échec, message de rétablissement.
+- [ ] [F] Installer l'application ntfy sur le téléphone et s'abonner au sujet privé (2 min, guidé).
+- [ ] [C] Journal d'erreurs : erreurs JavaScript des visiteurs et des fonctions `/api/*` envoyées à `/api/erreur` (sans donnée personnelle, regroupées par empreinte, plafonnées) → KV ; alerte si une erreur nouvelle ou en rafale ; `etl/erreurs.py` les exporte pour que Claude les lise et corrige.
+- [ ] [C] Sonde externe UptimeRobot (compte gratuit, à créer par le fondateur) : voit aussi une panne de Cloudflare.
+- [ ] [C] Cloudflare Web Analytics (Core Web Vitals, sans cookie) ; notifications GitHub des workflows en échec.
+- [ ] [C] Quotas surveillés chaque semaine : Supabase (500 Mo base, 1 Go fichiers, 50 000 MAU), KV, Resend, DeepL, minutes Actions.
+
+## 8. Sauvegardes et reprise
+- [ ] [C] `pg_dump` Supabase chaque nuit, chiffré (age), conservé 30 jours (artefact GitHub) + copie hebdomadaire sur le Mac ; photos du stockage Supabase de même.
+- [ ] [C] Essai de restauration dans un Postgres local ; durée notée.
+- [ ] Code : Git ; binaires : `portolea-binaires` + Mac.
+
+## 9. Exploitation
+- [ ] [C] `docs/EXPLOITATION.md` : contrôles quotidiens/hebdo/mensuels, procédures d'incident (site en panne, connexion cassée, spam, signalement DSA, fuite de secret), échéances (domaines, jetons, apps OAuth), retour arrière.

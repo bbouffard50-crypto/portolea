@@ -313,7 +313,7 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 143),  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 145),  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 103),  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 5),
@@ -321,7 +321,7 @@ class Accueil(unittest.TestCase):
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
                                 ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
-        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 31)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
+        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 32)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
         self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
 
 
@@ -348,7 +348,8 @@ class Fiche(unittest.TestCase):
 
     def test_donnees_structurees(self):
         noeuds = graphe(FICHE)
-        self.assertEqual([n["@type"] for n in noeuds], ["Organization", "WebSite", "BreadcrumbList", "Place", "FAQPage"])
+        self.assertEqual([n["@type"] for n in noeuds][:5], ["Organization", "WebSite", "BreadcrumbList", "Place", "FAQPage"])
+        self.assertEqual({n["@type"] for n in noeuds[5:]}, {"Event"})  # D074 : les éditions datées de l'agenda
         fil = noeuds[2]["itemListElement"]
         self.assertEqual([x["name"] for x in fil], ["Portolea", "Grenade", "Grenadines", "Carriacou", "Tyrrel Bay"])
         self.assertEqual(fil[-1]["item"], f"{build.SITE_URL}{URL_FICHE}")
