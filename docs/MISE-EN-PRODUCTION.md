@@ -42,7 +42,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C] Jetons API à droits minimaux (revue des jetons Cloudflare et GitHub).
 - [x] [C] Conseiller de sécurité Supabase lu (27/11) : 1 erreur, 52 avertissements, 4 infos. Appel anonyme de `valider_marque` refusé (vérifié). Tables internes sans règle = verrouillées (voulu). Mot de passe compromis : sans objet (connexion OAuth seulement).
 - [x] [C] Migration `017_durcissement.sql`, exécutée et vérifiée le 27/11 : `search_path` figé (9 fonctions), fonctions de déclencheur retirées de l'API (13).
-- [ ] [C] Migration `018_membres_publics.sql` (accord du fondateur) : la vue ne montre plus que les auteurs d'un avis publié.
+- [x] [C] Migration `018_membres_publics.sql` (accord du fondateur), exécutée et vérifiée le 27/11 : la vue ne montre plus que les auteurs d'un avis publié.
 - [ ] [C] `pg_net` installé dans `public` (D083) : à déplacer dans `extensions` avec son propriétaire de lot.
 - [x] [C] Clé `service_role` absente de `dist/` et de `site/assets/` (recherche de la valeur, 27/11).
 - [ ] [C] Limites des formulaires vérifiées en recette.
