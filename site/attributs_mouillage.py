@@ -341,13 +341,22 @@ def web(chemin=WEB):
 
 def champs_relus(lieu):
     """Champs du référentiel dont le fait du web ou de l'agent a été relu (relu = oui) pour ce lieu."""
-    res = set()
+    return champs_relus_par_lieu().get(lieu, set())
+
+
+def champs_relus_par_lieu():
+    """{lieu : champs_relus(lieu)}, les deux CSV lus une fois pour tous les lieux."""
+    res = {}
     for chemin in (WEB, IA):
         if not chemin.exists():
             continue
+        par_lieu = {}
         with chemin.open(encoding="utf-8") as f:
-            lignes = {r["champ"]: r["valeur"] for r in csv.DictReader(f) if r["lieu"] == lieu and r.get("relu", "").strip() == "oui"}
-        res |= set(referentiel.depuis_ancien(lignes)) | {c for c in lignes if c in NOUVEAUX}
+            for r in csv.DictReader(f):
+                if r.get("relu", "").strip() == "oui":
+                    par_lieu.setdefault(r["lieu"], {})[r["champ"]] = r["valeur"]
+        for lieu, lignes in par_lieu.items():
+            res.setdefault(lieu, set()).update(set(referentiel.depuis_ancien(lignes)) | {c for c in lignes if c in NOUVEAUX})
     return res
 
 
@@ -379,7 +388,7 @@ def ia_lignes(chemin=IA):
     return res
 
 
-def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriques_web=None, faits_ia=None):
+def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriques_web=None, faits_ia=None, relus=None):
     """{champ du référentiel : valeur} (D029) : guides, complétés (jamais contredits) par le web, puis par l'agent (`faits_ia`,
     D033, après le web), puis fiche rédigée (`redige`, anciens champs), puis fondateur ; « - » efface. « _web » nomme les champs
     qui ne tiennent qu'au web ou à l'agent (affichés « à confirmer »), « _fondateur » ceux que le fondateur a saisis."""
@@ -392,7 +401,10 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
         du_web.setdefault(k, v)
     for k, v in (ia() if faits_ia is None else faits_ia).get(lieu, {}).items():
         du_web.setdefault(k, v)
-    relus = champs_relus(lieu) if faits_web is None and faits_ia is None else set()  # D036 : relu = plus « à confirmer »
+    if relus is not None:  # `relus` : champs_relus_par_lieu(), lu une fois pour tous les lieux
+        relus = relus.get(lieu, set())
+    else:
+        relus = champs_relus(lieu) if faits_web is None and faits_ia is None else set()  # D036 : relu = plus « à confirmer »
     for k, v in du_web.items():
         if k not in res and v != "-":  # le web complète les guides, il ne les contredit pas
             res[k] = v

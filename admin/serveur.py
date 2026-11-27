@@ -138,18 +138,19 @@ def description_auto(d, lieu):
     return attributs_mouillage.intro(p, nom) or fiche_auto.resume(nom, fiche_auto.etiquette(lieu), ou, p)
 
 
-def en_bref(d, lieu):
-    """Le bref d'un coup d'œil : pictos du mouillage (D016) ou services du port (D013)."""
+def en_bref(d, lieu, csv_mouillages, csv_ports):
+    """Le bref d'un coup d'œil : pictos du mouillage (D016) ou services du port (D013). `csv_mouillages` et `csv_ports` : les
+    CSV de relecture lus une fois pour tous les lieux (tableau()), sans quoi chaque lieu les relit en entier."""
     p = fiche_auto.passages().get(lieu["ext_key"])
     if lieu["type"] == "mouillage":
-        a = attributs_mouillage.attributs(lieu["ext_key"], p)
+        a = attributs_mouillage.attributs(lieu["ext_key"], p, **csv_mouillages)
         pictos = attributs_mouillage.pictos(a)
         manque = sum(niveau == "inconnu" for *_, niveau in pictos)
         return ([f"{libelle} : {valeur}" for _, _, libelle, valeur, niveau in pictos if niveau != "inconnu"]
                 + [texte for _, _, texte in attributs_mouillage.pastilles(a)] + ([f"{manque} à renseigner"] if manque else []))
     nom_fiche = fiche_auto.nom_fiche(d, lieu) if lieu["ext_key"] in d["chemins_lieux"] else ""
     return [f"{libelle} : {'à confirmer' if valeur == '?' else valeur}{f' · {tarif}' if tarif else ''}"
-            for _, libelle, _, valeur, tarif in services_port.services(lieu["ext_key"], p, nom_fiche) if valeur]
+            for _, libelle, _, valeur, tarif in services_port.services(lieu["ext_key"], p, nom_fiche, **csv_ports) if valeur]
 
 
 def medias_de(cle, photos, videos):
@@ -157,18 +158,28 @@ def medias_de(cle, photos, videos):
             "videos": [{"id": v["id"], "titre": v["titre"], "chaine": v["chaine"]} for v in videos.get(cle, [])]}
 
 
+def lire_csv_mouillages(fondateur):
+    """Les arguments de attributs_mouillage.attributs() lus une fois pour tous les lieux : sans eux, chaque lieu relit les CSV
+    de relecture en entier (33 s pour les tableaux)."""
+    return {"fondateur": fondateur, "faits_web": attributs_mouillage.web(), "rubriques_web": attributs_mouillage.web_rubriques(),
+            "faits_ia": attributs_mouillage.ia(), "relus": attributs_mouillage.champs_relus_par_lieu()}
+
+
 def tableau():
     """Ce que les tableaux montrent en plus de etat() : médias, texte automatique, bref, fiche de mouillage relue."""
     zones, lieux = imp.load()
     d = donnees.charger()
     photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
-    relues = {cle for cle, v in attributs_mouillage.corrections().items() if v.get("relu") == "oui"}
+    fondateur = attributs_mouillage.corrections()
+    relues = {cle for cle, v in fondateur.items() if v.get("relu") == "oui"}
     bref_editable = {cle for cle, *_ in attributs_mouillages.mouillages()}
+    csv_mouillages = lire_csv_mouillages(fondateur)
+    csv_ports = {"fondateur": services_port.corrections(), "officiel": services_port.officiels()}
     res = {"lieux": {}, "zones": {z["ext_key"]: medias_de(z["ext_key"], photos, videos) for z in zones}}
     for x in lieux:
         if x["type"] in fiche_auto.TYPES:
             res["lieux"][x["ext_key"]] = {**medias_de(x["ext_key"], photos, videos), "description_auto": description_auto(d, x),
-                                          "bref": en_bref(d, x), "relu": x["ext_key"] in relues,
+                                          "bref": en_bref(d, x, csv_mouillages, csv_ports), "relu": x["ext_key"] in relues,
                                           "bref_editable": x["ext_key"] in bref_editable or x["type"] == "port_marina"}
     return res
 
@@ -333,7 +344,7 @@ def formulaire_zone(z):
     return {"nom": z["nom"], "parent": z["parent"] or "", "texte": z.get("texte") or "", "activites": z.get("activites") or []}
 
 
-def contenu_fiche(d, lieu, redigees, photos, videos, faits_web, documents):
+def contenu_fiche(d, lieu, redigees, photos, videos, faits_web, documents, csv_mouillages, csv_ports):
     """Ce que la page publiée du lieu montre, sans mise en page (lecture seule), avec les fonctions de site/page_lieu.construire."""
     cle = lieu["ext_key"]
     proches = page_lieu.voisins(d, lieu)
@@ -348,7 +359,8 @@ def contenu_fiche(d, lieu, redigees, photos, videos, faits_web, documents):
     res.update({r: fiche[r] for r in ("regles", "arriver", "attributs", "services", "a_terre", "a_voir") if fiche.get(r)})  # fiche rédigée
     res["faq"] = fiche["faq"]
     if lieu["type"] == "mouillage":
-        a = attributs_mouillage.attributs(cle, fiche.get("guide_source") or guide or fiche_auto.passages().get(cle), redige=fiche.get("criteres"))
+        a = attributs_mouillage.attributs(cle, fiche.get("guide_source") or guide or fiche_auto.passages().get(cle), redige=fiche.get("criteres"),
+                                         **csv_mouillages)
         abrites, exposes = page_lieu.abri_secteurs(fiche, a)
         rubriques = page_lieu.rubriques_mouillage(a, abrites, exposes)
         res.update({"le_mouillage": rubriques, "abrite_de": abrites, "houle_de": exposes,
@@ -356,7 +368,7 @@ def contenu_fiche(d, lieu, redigees, photos, videos, faits_web, documents):
                     "faq": page_lieu.faq_mouillage(fiche, lieu, abrites, exposes, proches, ou, rubriques)})
     if lieu["type"] == "port_marina":
         res["services_du_port"] = [[libelle, valeur, tarif] for _, libelle, _, valeur, tarif
-                                   in services_port.services(cle, guide, fiche_auto.nom_fiche(d, lieu))]
+                                   in services_port.services(cle, guide, fiche_auto.nom_fiche(d, lieu), **csv_ports)]
         res["documents"] = documents.get(cle, [])
     res["reglementation"] = [{"type": f["properties"]["t"], "nom": f["properties"]["n"]} for f in page_lieu.reglementation(lieu)["features"]]
     res["voisins"] = [{"nom": v["nom"], "distance": page_lieu.distance(lieu, v), "adresse": SITE + d["chemins_lieux"][v["ext_key"]]}
@@ -372,7 +384,8 @@ def exporter(cles=None):
     zones, lieux = imp.load()
     d = donnees.charger()
     photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
-    services, attributs = services_port.corrections(), attributs_mouillage.corrections()
+    services, csv_mouillages = services_port.corrections(), lire_csv_mouillages(attributs_mouillage.corrections())
+    csv_ports = {"fondateur": services, "officiel": services_port.officiels()}
     passages = {cle: p for cle, *_, p in attributs_mouillages.mouillages()}
     par_cle = {z["ext_key"]: z for z in zones}
     redigees = {f["lieu"]: f for f in (json.loads(p.read_text(encoding="utf-8")) for p in sorted((page_lieu.CONTENU / "lieux").glob("*.json")))}
@@ -396,12 +409,12 @@ def exporter(cles=None):
         if x["type"] == "port_marina":
             f["services"] = {c: services.get(cle, {}).get(c, "") for c in services_ports.CHAMPS}
         if cle in passages:
-            a = attributs_mouillage.attributs(cle, passages[cle], attributs)
+            a = attributs_mouillage.attributs(cle, passages[cle], **csv_mouillages)
             f["bref"] = {c: str(a.get(c, "")) for c in attributs_mouillages.CHAMPS}
         f["info"] = {"type": donnees.LIBELLE_TYPE[x["type"]], "pays": imp.PAYS[zone["pays"]], "fiche": d["chemins_lieux"].get(cle),
                      "photos": credits, **({"texte_des_guides": description_auto(d, x)} if x["type"] in fiche_auto.TYPES else {})}
         if x["type"] in fiche_auto.TYPES and x["lat"] is not None and cle in d["chemins_lieux"]:
-            f["fiche"] = contenu_fiche(d, x, redigees, photos, videos, faits_web, documents)
+            f["fiche"] = contenu_fiche(d, x, redigees, photos, videos, faits_web, documents, csv_mouillages, csv_ports)
         res_lieux.append(f)
     res_zones = []
     for z in (z for z in zones if cles is None or z["ext_key"] in cles):
@@ -466,7 +479,7 @@ def importer(entree):
     zones_src, lieux_src = sources()
     zones_c, lieux_c = imp.load()
     zones_c, lieux_c = {z["ext_key"]: z for z in zones_c}, {x["ext_key"]: x for x in lieux_c}
-    corr, services, attributs = corrections.lire(), services_port.corrections(), attributs_mouillage.corrections()
+    corr, services, csv_mouillages = corrections.lire(), services_port.corrections(), lire_csv_mouillages(attributs_mouillage.corrections())
     passages = {cle: p for cle, *_, p in attributs_mouillages.mouillages()}
     videos = fiche_auto.videos_validees()
     deja = {(x["zone_key"], donnees.slug(x["nom"])): x["ext_key"] for x in lieux_c.values()}
@@ -514,7 +527,7 @@ def importer(entree):
             inconnus = set(f["bref"]) - set(attributs_mouillages.CHAMPS)
             if inconnus:
                 raise ValueError(f"champ de bref inconnu : {', '.join(sorted(inconnus))}")
-            a = attributs_mouillage.attributs(cle, passages[cle], attributs)
+            a = attributs_mouillage.attributs(cle, passages[cle], **csv_mouillages)
             actuel = {c: str(a.get(c, "")) for c in attributs_mouillages.CHAMPS}
             voulu = {**actuel, **{c: str(v) for c, v in f["bref"].items()}}
             change = [c for c in actuel if (set(attributs_mouillage._liste(voulu[c])) != set(attributs_mouillage._liste(actuel[c]))
