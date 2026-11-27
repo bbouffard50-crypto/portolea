@@ -57,8 +57,9 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 
 ## 5. Environnement dev et recette — go du fondateur requis pour le premier déploiement
 - [x] Essai à blanc de « Site de nuit » (27/11, exécution n° 3, 3 min 12 s) : dev construit sans publier, prod sautée (pas d'étiquette).
-- [ ] [F] Activer Cloudflare Zero Trust (nom d'équipe, offre Free ; une carte peut être demandée, rien n'est débité).
-- [ ] [C] Avant tout déploiement : politique Access sur les aperçus Pages (`*.portolea.pages.dev`) et application Access `dev.portolea.com` (code par e-mail à bbouffard50@gmail.com).
+- [x] [F] Cloudflare Zero Trust activé (offre Free, équipe `divine-limit-12cc`), 27/11.
+- [x] [C] Access (27/11) : application « portolea - Cloudflare Pages » sur `*.portolea.pages.dev` et `dev.portolea.com`, règle « Allow Members » (membres du compte), code à usage unique par e-mail. Vérifié : un inconnu reçoit 302 vers la page de connexion.
+- [ ] [C] Supabase : URL de redirection `https://dev.portolea.com/**` (connexion des membres sur dev).
 - [ ] [C] Premier déploiement dev (go du fondateur) : « Déployer dev », puis CNAME `dev` → `dev.portolea.pages.dev` et domaine personnalisé dans Pages ; `PUBLICATION_DEV=oui`.
 - [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
