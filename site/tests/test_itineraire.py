@@ -400,7 +400,7 @@ class Itineraire(unittest.TestCase):
         for p in (self.R["allerConfirme"], self.R["allerExpert"]):
             self.assertNotIn("erreur", p)
             self.assertIn("Port Louis Marina", p["jours"][-1]["vers"])
-            self.assertEqual([x["p"] for x in p["pays"]], ["MQ", "LC", "VC", "GD"])
+            self.assertEqual([x["p"] for x in p["pays"]], ["LC", "VC", "GD"])  # Sainte-Luce archivée (27/11) : 1re nuit à Rodney Bay
             self.assertTrue(150 <= p["total"]["nm"] <= 230, p["total"])
 
     def test_destinations_souhaitees(self):
@@ -661,7 +661,7 @@ class Itineraire(unittest.TestCase):
                 self.assertNotIn("te", self.F["escales"].get(cle, {}), cle)
         for fiche in self.F["escales"].values():
             for photo in fiche.get("ph", []):
-                self.assertTrue(photo[3].strip() and photo[4] and photo[5], photo[0])  # auteur, licence, page : le crédit qu'exigent les licences
+                self.assertTrue(photo[3].strip() and photo[4] and (photo[5] or photo[4] == "Portolea"), photo[0])  # auteur, licence, page : le crédit qu'exigent les licences (Portolea : pas de page)
 
     def test_sans_date_la_saison(self):
         p = self.R["sansDate"]

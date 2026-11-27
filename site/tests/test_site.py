@@ -1312,7 +1312,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 713)  # Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 705)  # lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -2030,7 +2030,7 @@ class Flotte(unittest.TestCase):
     def test_choix_et_dossier(self):
         envoi = FICHIERS["assets/itineraire-envoi.js"]
         self.assertIn("/rest/v1/flotte?statut=eq.valide", envoi)  # seuls les bateaux validés sont proposés
-        self.assertIn("'Sélectionner un bateau de la flotte de ' + entreprise.nom", envoi)
+        self.assertIn("'Bateau de la flotte de ' + entreprise.nom", envoi)  # libellé raccourci par D070
         self.assertIn("['largeur_m', 'cabines', 'couchettes', 'salles_eau', 'moteurs', 'eau_l', 'gasoil_l']", envoi)  # fiche : faits choisis
         self.assertIn("bateau: ficheBateau(bateauChoisi)", envoi)
         partage = FICHIERS["fr/i/index.html"]
