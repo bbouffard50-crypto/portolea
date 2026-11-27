@@ -73,6 +73,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] Rattacher `portolea.com` et `www` (www → apex en 301), `portolea.app` → `portolea.com` (301).
 - [ ] `PORTOLEA_URL=https://portolea.com` : noindex levé, canoniques, `sitemap.xml`, `robots.txt` ; rebuild et déploiement.
 - [ ] Search Console et Bing Webmaster (DNS TXT), sitemap soumis ; événements clés GA4 marqués.
+- [ ] IndexNow (Bing, donc ChatGPT) : clé et envoi prêts (`etl/indexnow.py`, étape de `construire.yml` après chaque publication en prod) ; au lancement, un premier envoi complet : `PORTOLEA_URL=https://portolea.com python3 etl/indexnow.py --tout` (D084).
 - [ ] `PUBLICATION_AUTO=oui` ; essai à blanc de retour arrière (Pages → déploiement précédent).
 
 ## 7. Surveillance

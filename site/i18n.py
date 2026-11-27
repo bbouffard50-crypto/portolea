@@ -176,7 +176,18 @@ class Traducteur:
         if ' lang="' in coeur:
             return fragment  # texte déjà dans une autre langue (titre de vidéo, nom de langue)
         source, balises = marquer(coeur)
+        # Un nom propre en <bdi> (« Services · <bdi>Tyrrel Bay</bdi> ») ne se traduit pas : « Services · ⟦0⟧§⟦1⟧ » sert pour
+        # toutes les fiches (D084)
+        noms = {}
+        for k in range(len(balises) - 1):
+            if balises[k] == "<bdi>" and balises[k + 1] == "</bdi>":
+                m = re.search(rf"⟦{k}⟧(.*?)⟦{k + 1}⟧", source)
+                if m:
+                    noms[k] = m.group(1)
+                    source = source[:m.start(1)] + "§" + source[m.end(1):]
         t = self.bloc(source)
+        if t is not None and noms:
+            t = re.sub(r"⟦(\d+)⟧§", lambda m: f"⟦{m.group(1)}⟧{noms.get(int(m.group(1)), '§')}", t)
         return None if t is None else gauche + demarquer(t, balises, attribut) + droite
 
     def html(self, page):
@@ -293,12 +304,18 @@ def chemins_zones(d, lg):
     if lg == PIVOT:
         return dict(d["chemins"])
     res, pris = {}, set()
+    # Segment du pays : deux pays au même nom dans la langue (es : Saint-Martin et Sint Maarten → « san-martin ») gardent le français
+    pays = {z["pays"]: d["chemins"][z["pays"]].strip("/").split("/")[1] for z in d["zones"]}
+    traduit = {p: donnees.slug(libelle(p, lg)) if libelle(p, lg) else s for p, s in pays.items()}
+    vus = defaultdict(int)
+    for s in traduit.values():
+        vus[s] += 1
+    segment_pays = {p: s if vus[s] == 1 else pays[p] for p, s in traduit.items()}
     for z in d["zones"]:
         cle = z["ext_key"]
         fr = d["chemins"][cle]
         segments = fr.strip("/").split("/")[1:]  # sans la langue
-        nom_pays = libelle(z["pays"], lg)
-        traduits = [donnees.slug(nom_pays) if nom_pays else segments[0]]
+        traduits = [segment_pays[z["pays"]]]
         if len(segments) > 1:
             s_fr, propre = segments[1], donnees.slug(donnees.nom_url(z))
             nom = libelle(cle, lg)
@@ -414,6 +431,21 @@ def chemin_de(fichier_html):
     return "/" + (fichier_html[:-len("index.html")] if fichier_html.endswith("/index.html") else fichier_html)
 
 
+def titre_court(page):
+    """Un titre traduit de plus de 60 caractères perd « | Portolea » (D084) : Google coupe au-delà et ajoute le nom du site."""
+    def couper(m):
+        titre = m.group(2)
+        return m.group(1) + (titre[:-len(" | Portolea")] if len(html.unescape(titre)) > 60 and titre.endswith(" | Portolea") else titre) + m.group(3)
+    page = re.sub(r'(<title>)([^<]*)(</title>)', couper, page, count=1)
+
+    def resumer(m):  # une description traduite, plus longue que le français (≤ 155), coupée au mot à 160 caractères
+        texte = html.unescape(m.group(2))
+        if len(texte) <= 160:
+            return m.group(0)
+        return m.group(1) + html.escape(texte[:159].rsplit(" ", 1)[0].rstrip(" ,;:") + "…") + m.group(3)
+    return re.sub(r'(<meta (?:name="description"|property="og:description") content=")([^"]*)(")', resumer, page)
+
+
 def multilingue(fichiers, d, site, scripts):
     """Complète les fichiers du site (assemblés en français) par leurs versions dans les autres langues.
 
@@ -481,6 +513,7 @@ def multilingue(fichiers, d, site, scripts):
         if c != "404.html":
             t = t.replace('<link rel="canonical"', hreflang(v, chemin_de(c), site) + '\n<link rel="canonical"', 1)
         t = bascule(t, lg, v, publiees)
+        t = titre_court(t)
         omises = {traduire_chemin(o, lg, corrs[lg]): o for o in rapport[lg]["omises"]}
         if omises:
             t = re.sub(r'href="([^"]*)"', lambda m: f'href="{omises.get(m.group(1), m.group(1))}"', t)
@@ -507,6 +540,8 @@ def multilingue(fichiers, d, site, scripts):
                 lignes[i:i] = [f"Disallow: /{lg}/compte/", f"Disallow: /{lg}/recherche/"]
         fichiers["robots.txt"] = "\n".join(lignes)
     fichiers["index.html"] = racine(site, publiees)
+    for c in [c for c in fichiers if c.startswith(f"{PIVOT}/") and c.endswith(".html")]:  # après traduction : les clés restent
+        fichiers[c] = titre_court(fichiers[c])
     redirections = [ligne for ligne in fichiers.get("_redirects", "").split("\n") if ligne and not ligne.startswith("/ ")]
     for lg in AUTRES:
         if not rapport[lg]["publiees"]:

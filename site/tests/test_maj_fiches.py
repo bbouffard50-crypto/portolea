@@ -26,6 +26,12 @@ class Dater(unittest.TestCase):
         r2 = maj_fiches.dater([page("abri nord")], r1, date(2026, 12, 5))
         self.assertEqual(r2["/fr/a/"]["date"], "2026-12-05")
 
+    def test_json_ld_et_sitemap_suivent_la_date(self):
+        p = {"relatif": "/fr/a/", "contenu": f'{{"dateModified": "2026-11-20"}}{maj_fiches.MARQUE}'}
+        maj_fiches.dater([p], {}, date(2026, 11, 27))
+        self.assertIn('"dateModified": "2026-11-27"', p["contenu"])
+        self.assertEqual(p["maj"], "2026-11-27")
+
     def test_page_sans_marque_ignoree(self):
         self.assertEqual(maj_fiches.dater([{"relatif": "/fr/b/", "contenu": "<p>x</p>"}], {}, date(2026, 11, 1)), {})
 

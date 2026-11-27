@@ -42,6 +42,8 @@ import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
 import evenements  # noqa: E402
 import maj_fiches  # noqa: E402  (D076 : date de mise à jour des fiches)
+sys.path.append(str(ICI.parent / "etl"))
+import indexnow  # noqa: E402  (D084)
 import i18n  # noqa: E402  (D043 : versions dans les autres langues)
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, questions_reponses, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
@@ -92,9 +94,10 @@ def robots():
                       "", f"Sitemap: {SITE_URL}/sitemap.xml", ""])
 
 
-def plan_du_site(urls):
+def plan_du_site(pages):
+    """lastmod : la date de mise à jour de la fiche (D076), sinon celle des données."""
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    lignes += [f"  <url><loc>{e(u)}</loc><lastmod>{donnees.DATE_DONNEES_ISO}</lastmod></url>" for u in urls]
+    lignes += [f"  <url><loc>{e(p['url'])}</loc><lastmod>{p.get('maj') or donnees.DATE_DONNEES_ISO}</lastmod></url>" for p in pages if not p.get("noindex")]
     return "\n".join(lignes + ["</urlset>", ""])
 
 
@@ -354,6 +357,8 @@ def assembler():
                   graphe=lambda c, u: [ariane("Mentions légales", u)])]
     itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
     carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
+    # D084 : une page sans image de partage prend celle de l'accueil
+    image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
     for page in pages + fixes + carte + itineraire + [page_introuvable(), recherche] + page_compte.construire() + page_proposer.construire() + page_partage.construire():  # compte, proposer : hors plan du site
         # D031 : recherche.js partout, et un champ de recherche dans l'en-tête (D060 : sur l'accueil aussi, montré par accueil.js
@@ -363,7 +368,8 @@ def assembler():
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
             "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
-            "meta_image": page.get("meta_image", ""), "recherche_entete": "" if page is recherche else RECHERCHE_ENTETE,
+            "meta_image": ('<meta name="robots" content="noindex, follow">\n' if page.get("noindex") else "") + (page.get("meta_image") or image_defaut),
+            "recherche_entete": "" if page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
         fichiers[page["chemin"]] = (rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('href="/assets/avis.css"', f'href="/assets/avis.css?v={version}"')
@@ -389,7 +395,8 @@ def assembler():
 
     fichiers.update(hebergeur())
     fichiers["robots.txt"] = robots()
-    fichiers["sitemap.xml"] = plan_du_site([p["url"] for p in pages + fixes + carte + itineraire])
+    fichiers[f"{indexnow.CLE}.txt"] = indexnow.CLE  # D084 : clé IndexNow, publiée à la racine comme le veut le protocole
+    fichiers["sitemap.xml"] = plan_du_site(pages + fixes + carte + itineraire)
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue

@@ -217,6 +217,12 @@ def nom_affiche(d, lieu):
     return precis if precis != court else lieu["nom"]  # « Baie-Mahault / port du bourg » : le « / » sépare déjà les deux
 
 
+def ou_chercher(zone):
+    """Le lieu entre parenthèses dans le titre : on cherche « le marin martinique », pas « côte sud » (D084, Planificateur
+    Google Ads) ; une région prend donc le nom de son pays, sauf un État américain, cherché par son nom (« Floride »)."""
+    return donnees.imp.PAYS[zone["pays"]] if zone["niveau"] == "region" and zone["pays"] != "US" else zone["nom"]
+
+
 def construire(d, lieu, voisins, photos, videos=()):
     nom = nom_affiche(d, lieu)
     zone = d["par_cle"][lieu["zone_key"]]
@@ -228,7 +234,7 @@ def construire(d, lieu, voisins, photos, videos=()):
     p = textes_uniques.passage(p)  # D036 : aucun texte des guides publié tel quel
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
                     or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
-    titre = next(t for t in (f"{nom} ({zone['nom']}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
+    titre = next(t for t in (f"{nom} ({ou_chercher(zone)}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
                              f"{nom} | Portolea") if len(t) <= 60 or t.endswith(f"{nom} | Portolea"))
     if len(titre) > 60:  # nom trop long même seul : coupé au dernier mot entier
         titre = f"{nom[:60 - len(' … | Portolea')].rsplit(' ', 1)[0]} … | Portolea"
@@ -246,7 +252,7 @@ def construire(d, lieu, voisins, photos, videos=()):
     return {
         "lieu": lieu["ext_key"], "nom": nom, "verifie_le": VERIFIE_LE, "etiquette": genre, "titre_page": titre,
         "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Portolea, "
-                              "vérifiés en 2026.", 155), "resume": texte_resume, "photos": photos,
+                              "vérifiés en 2026.", 155), "description_auto": True, "resume": texte_resume, "photos": photos,
         "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
         "activites": lieu.get("activites") or [],
         "en_bref": bref, "faq": faq, "guide": p, "guide_source": source, "carte": {"fond": fond(lieu), "points": [], "noms": []},

@@ -301,7 +301,7 @@ def points_carte(d, lieu, fiche, nom_fiche, proches, notes=None):
         if cible and cible["lat"] is not None:
             points.append({"c": "a_voir", "nom": item["nom"], "icone": item["icone"], "texte": item["texte"],
                            "lat": cible["lat"], "lon": cible["lon"], "approx": cible["coord_status"] == "approx",
-                           "lien": d["chemins_lieux"][cible["ext_key"]]})
+                           "lien": d["chemins_lieux"][cible["ext_key"]] if cible["type"] in fiche_auto.TYPES else None})  # un repère n'a pas de fiche
     for autre in proches:
         classe, picto = MARQUEUR[autre["type"]]
         note = (notes or {}).get(autre["ext_key"])
@@ -681,6 +681,36 @@ def bloc_fil(etapes):
     for nom, url in etapes:
         items.append(f'<li><a href="{url}">{e(nom)}</a></li>' if url else f'<li aria-current="page">{e(nom)}</li>')
     return f'<ol>{"".join(items)}</ol>'
+
+
+def description_faits(fiche, zone, attributs, a_port, abrites, exposes):
+    """Meta description d'une fiche automatique (D084) : ses faits vérifiés (fond, amarrage, abri, places, carburant…)
+    plutôt qu'une phrase type commune à toutes ; None sous deux faits."""
+    if attributs is not None:
+        tous, ordre = attributs_mouillage.pictos(attributs), ("fond", "amarrage", "abri", "bateaux", "capacite", "prix")
+    elif a_port is not None:
+        tous, ordre = attributs_port.pictos(a_port), ("places", "bateaux", "carburant", "eau", "sanitaires", "vhf", "prix")
+    else:
+        return None
+    def propre(v):  # « Ancre · Bouée » -> « ancre, bouée » ; « VHF », « US$ » gardent leurs capitales
+        return ", ".join(m[0].lower() + m[1:] if len(m) > 1 and m[1].islower() else m for m in re.split(r" · | ; ", v))
+    valeurs = {cle: propre(valeur) for cle, _, _, valeur, niveau in tous if niveau != "inconnu"}
+    places, bateaux = valeurs.get("places", ""), valeurs.get("bateaux", "")
+    formes = {"fond": "fond de {}", "amarrage": "amarrage : {}", "carburant": "carburant : {}", "vhf": "VHF {}", "eau": "eau au quai",
+              "places": "{}" if re.search(r"\d", places) else "amarrage : {}", "bateaux": "bateaux {}" if bateaux.startswith("≤") else "{}"}
+    if abrites:
+        valeurs["abri"] = f"abrité des secteurs {', '.join(abrites)}"
+    elif exposes:
+        valeurs["abri"] = f"rouleur par houle de {', '.join(exposes)}"
+    ou = fiche_auto.ou_chercher(zone) if zone["nom"] != fiche["nom"] else donnees.imp.PAYS[zone["pays"]]
+    tete, faits = f"{fiche['nom']} ({ou}), {fiche['etiquette'].lower()}. ", []
+    for cle in ordre:
+        if cle in valeurs:
+            fait = formes.get(cle, "{}").format(valeurs[cle])
+            if len(tete + " ; ".join(faits + [fait]) + ".") <= 155:
+                faits.append(fait)
+    texte = " ; ".join(faits)
+    return f"{tete}{texte[:1].upper()}{texte[1:]}." if len(faits) >= 2 else None
 
 
 def section(cle, titre, corps, chapo=""):
@@ -1070,7 +1100,8 @@ def bloc_a_voir(d, lieu, fiche, dims, apercu):
     for item in fiche["a_voir"]:
         cible = par_cle.get(item.get("lieu"))
         place = cible and cible["lat"] is not None
-        nom = f'<a href="{d["chemins_lieux"][cible["ext_key"]]}">{e(item["nom"])}</a>' if cible else e(item["nom"])
+        nom = (f'<a href="{d["chemins_lieux"][cible["ext_key"]]}">{e(item["nom"])}</a>' if cible and cible["type"] in fiche_auto.TYPES
+               else e(item["nom"]))  # un repère n'a pas de fiche
         loin = f'<span class="l-voir__distance">{distance(lieu, cible)}</span>' if place else ""
         photo, note = item.get("photo"), ""
         if photo and photo["id"] in dims:
@@ -1484,6 +1515,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     a_port = attributs_du_port(lieu, fiche, nom)  # D052 : référentiel port (None pour un mouillage)
     rang = (classement_.get("ports") or classement.VIDE["ports"])["rangs"].get(lieu["ext_key"]) if port else classement_["rangs"].get(lieu["ext_key"])
     abrites, exposes = abri_secteurs(fiche, attributs)
+    description = (fiche.get("description_auto") and description_faits(fiche, zone, attributs, a_port, abrites, exposes)) or fiche["description"]
     rubriques = rubriques_mouillage(attributs, abrites, exposes) if attributs is not None else []
     # Critères encore vides sur la fiche : le panneau d'avis les demande en premier (D042)
     manquants = ([c["cle"] for c in evaluation.evaluer(attributs)["criteres"] if c["valeur"] is None] if attributs is not None
@@ -1553,24 +1585,25 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         aucun = "" if voisins_ else f"<p>Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.</p>"
         genre = "mouillage" if lieu["type"] == "mouillage" else "port"
         nom_mouillage = "Le mouillage" if genre == "mouillage" else "La marina" if fiche["etiquette"] == "Marina" else "Le port"
+        du_lieu = f' · <bdi>{e(fiche["nom"])}</bdi>'  # D084 : un passage repris seul (moteur, IA) garde le nom du lieu
         s = {
-            "acces": section("acces", "Accès et formalités", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
+            "acces": section("acces", f"Accès, clearance et formalités{du_lieu}", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
             # D037 : ni titre visible ni chapeau au-dessus de la carte
             "carte": section("carte", "Carte", bloc_coord(lieu) + figure).replace(
                 '<h2 class="t-h2" id="t-carte">', '<h2 class="t-h2 u-masque" id="t-carte">'),
-            "mouillage": section("mouillage", nom_mouillage, (bloc_faits_port(a_port, reservation) if a_port is not None or reservation else "")
+            "mouillage": section("mouillage", f"{nom_mouillage}{du_lieu}", (bloc_faits_port(a_port, reservation) if a_port is not None or reservation else "")
                                  + bloc_attributs_propres(fiche) + guide["mouillage"]
                                  or (vide("Le texte du mouillage reste à écrire.") if attributs is not None else "")),
-            "services": section("services", "Services", (bloc_autour(attributs, True) if attributs is not None else bloc_autour_port(a_port, True) if a_port is not None else "")
+            "services": section("services", f"Services{du_lieu}", (bloc_autour(attributs, True) if attributs is not None else bloc_autour_port(a_port, True) if a_port is not None else "")
                                 + (f'<div class="l-operateurs">{bloc_services(fiche)}</div>' if fiche["services"] else "")
                                 + bloc_web(faits_web.get("services")) + guide["services"]
                                 or (vide("Aucun service nautique relevé : eau, carburant ou technique restent à trouver ailleurs.") if attributs is not None or a_port is not None else "")),
-            "terre": section("terre", "À terre", (bloc_autour(attributs, False) if attributs is not None else bloc_autour_port(a_port, False) if a_port is not None else "")
+            "terre": section("terre", f"À terre{du_lieu}", (bloc_autour(attributs, False) if attributs is not None else bloc_autour_port(a_port, False) if a_port is not None else "")
                              + (f'<ul class="l-liste">{bloc_a_terre(fiche)}</ul>' if fiche["a_terre"] else "")
                              + bloc_web(faits_web.get("terre")) + guide["terre"]
                              + bloc_courses(courses)
                              or (vide("Commerces, restaurants et transports à terre restent à décrire.") if attributs is not None or a_port is not None else "")),
-            "voir": section("voir", "Histoire, à voir, à faire",
+            "voir": section("voir", f"Histoire, à voir, à faire{du_lieu}",
                             (bloc_activites_mouillage(fiche, attributs) if attributs is not None else bloc_activites(fiche.get("activites")))
                             + ((a_voir and f'<ul class="l-voir">{a_voir}</ul>') + bloc_web(faits_web.get("voir"))
                                or (vide("Histoire, culture et lieux à voir autour de la baie restent à décrire.") if attributs is not None else "")),
@@ -1581,7 +1614,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
             "proximite": section("proximite", "Mouillages et ports à proximité",
                                  (f'<ul class="l-voisins">{voisins_}</ul>' if voisins_ else aucun) + bloc_renvois(d, lieu)),
             "avis": bloc_avis(genre != "mouillage", evaluation.avis_du_lieu(lieu["ext_key"])),
-            "questions": section("questions", "Questions fréquentes", f'<div class="s-faq">{bloc_faq(questions)}</div>'),
+            "questions": section("questions", f"Questions fréquentes{du_lieu}", f'<div class="s-faq">{bloc_faq(questions)}</div>'),
             "corrections": bloc_corrections() + panneau_avis.html(fiche["nom"], lieu["ext_key"], genre, manquants),
             "pub1": bloc_pub("contenu-1", apercu), "pub2": bloc_pub("contenu-2", apercu),
         }
@@ -1613,14 +1646,14 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
          "geo": {"@type": "GeoCoordinates", "latitude": round(lieu["lat"], 5), "longitude": round(lieu["lon"], 5)},
          "containedInPlace": {"@type": "Place", "name": zone["nom"], "containedInPlace": {"@type": "Country", "name": pays}},
          **({"image": [f'{SITE_URL}/assets/photos/{p["id"]}-960.webp' for p in photos]} if photos else {})},
-        {"@type": "FAQPage", "@id": url, "url": url, "name": fiche["titre_page"], "description": fiche["description"],
+        {"@type": "FAQPage", "@id": url, "url": url, "name": fiche["titre_page"], "description": description,
          "inLanguage": donnees.LANGUE, "isPartOf": {"@id": f"{SITE_URL}/#site"}, "dateModified": fiche["verifie_le"],
          "about": {"@id": f"{url}#lieu"},
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq]},
     ] + evenements_json_ld(agenda, url, lieu)
     return {
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
-        "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": fiche["description"],
+        "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": description,
         "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True) if apercu else None,
         "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js", "frequentation.js", "avis.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",

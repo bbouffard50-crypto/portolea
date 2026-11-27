@@ -417,7 +417,8 @@ def presentation(zone, nom, medias, lieux=(), c=None):
         photos = [p for x in ordre for p in photos_.get(x["ext_key"], [])[:1] if p["id"] in dims][:PHOTOS_ZONE]
         videos = [v for x in ordre for v in videos_.get(x["ext_key"], [])[:1]][:VIDEOS_ZONE]
     galerie = page_lieu.bloc_galerie(nom, photos, dims, False) if photos else ""
-    return paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos, False)
+    return (paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos, False),
+            photos[0]["id"] if photos else None)  # image de partage (D084)
 
 
 def colonnes(titre_, chapo, texte, puces, galerie, videos, parties):
@@ -440,7 +441,8 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
          parties=()):
     """`tete` : (texte et activités, galerie, vidéos) de presentation(), pour les pages de zone ;
     `drapeau_`, `puces` et `parties` : le drapeau à côté du titre, les faits pratiques dessous et le reste (blocs_zone)."""
-    texte, galerie, videos = tete
+    texte, galerie, videos = tete[:3]
+    partage = tete[3] if len(tete) > 3 else None
     titre_ = f'<p class="t-etiquette{" l-bref__sur" if parties else ""}">{e(etiquette)}</p><h1 class="t-h1">{e(titre)}</h1>'
     if drapeau_:
         titre_ = f'<div class="z-titre">{drapeau_}<div>{titre_}</div></div>'
@@ -460,6 +462,7 @@ def page(etapes, etiquette, titre, chapo, corps, relatif, titre_page, descriptio
     return {"nom": relatif.strip("/").replace("/", "-"), "chemin": relatif.strip("/") + "/index.html", "url": url,
             "relatif": relatif, "titre": titre_page, "description": description, "json_ld": json_ld(graphe),
             "contenu": contenu, "contenu_apercu": None, "symboles": "",
+            "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{partage}-960.webp">' if partage else "",
             "scripts": (["site.js", "lieu.js"] if galerie or videos or parties else ["site.js"]) + list(scripts), "index": False}  # galerie, lecteur, sommaire, colonne collante
 
 
@@ -470,6 +473,15 @@ def compte(lieux, publiees, d):
     if not parts:
         return "Aucun mouillage ni port répertorié pour l’instant."
     return f'{" et ".join(parts)} répertoriés, dont {fiches} avec leur fiche. Données vérifiées le {donnees.DATE_DONNEES}.'
+
+
+def description_zone(nom, lieux):
+    """« Bahamas : 120 mouillages et 40 ports, … » : sans préposition devant le nom (« de Bahamas ») et avec ses chiffres (D084)."""
+    n = Counter(x["type"] for x in lieux)
+    compte = " et ".join(donnees.nombre(n[t], t) for t in donnees.TYPES if n[t])
+    if not compte:
+        return f"{nom} : aucun mouillage ni port répertorié pour l’instant."
+    return f"{nom} : {compte}, avec abri, services et formalités, fiche par fiche."[:155]
 
 
 def construire(d, publiees, c=None):
@@ -483,6 +495,11 @@ def construire(d, publiees, c=None):
     pages, faites = [], set()
     medias = (fiche_auto.photos_validees(), fiche_auto.videos_validees(), page_lieu.index_photos())
     sources = (lire(FAITS), lire(DRAPEAUX), formalites())
+
+    # Deux pages de zone au même nom dans un pays (Great Guana Cay des Abacos et des Exumas) : titres départagés
+    chemins_par_nom = defaultdict(set)
+    for z in d["zones"]:
+        chemins_par_nom[(donnees.nom_zone(z), z["pays"])].add(d["chemins"][z["ext_key"]])
 
     for z in d["zones"]:  # les parents précèdent leurs enfants
         cle, relatif = z["ext_key"], d["chemins"][z["ext_key"]]
@@ -523,11 +540,18 @@ def construire(d, publiees, c=None):
             corps += '<ul class="h-liens">' + "".join(
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
         ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else "Antilles"
+        precis = ""
+        if len(chemins_par_nom[(nom, z["pays"])]) > 1:
+            parent = donnees.nom_zone(d["par_cle"][z["parent"]]) if z.get("parent") in d["par_cle"] else None
+            ou = f'{parent if parent not in (None, nom, ou) else donnees.NIVEAU[z["niveau"]].lower()}, {ou}'
+            precis = f" ({ou})"
         drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources, c, iles, ouvert)
         pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, chapo, "", relatif,
                           f"{nom} ({ou}) : mouillages et ports | Portolea",
-                          f"Les mouillages, ports et marinas de {nom} : abri, services et formalités, fiche par fiche."[:155],
+                          description_zone(nom + precis, lieux),
                           presentation(z, nom, medias, lieux, c), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
+        # D084 : sans escale ni texte, la page n'est que du gabarit ; hors moteurs et hors plan du site jusqu'à sa première escale
+        pages[-1]["noindex"] = not lieux and not (z.get("texte") or "").strip()
 
     # L'annuaire du bassin et ses deux hubs, groupés par pays.
     racine = f"/{donnees.LANGUE}/"

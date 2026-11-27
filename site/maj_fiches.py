@@ -7,6 +7,7 @@ Le registre {chemin de la fiche : {"empreinte", "date"}} est dans contenu/maj-fi
 import hashlib
 import json
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -32,7 +33,9 @@ def dater(pages, registre, aujourdhui):
         quand = ancien["date"] if ancien.get("empreinte") == empreinte else aujourdhui.isoformat()
         nouveau[page["relatif"]] = {"empreinte": empreinte, "date": quand}
         texte = f'<p class="l-maj">Fiche mise à jour le <time datetime="{quand}">{date_fr(quand)}</time></p>'
-        page["contenu"] = page["contenu"].replace(MARQUE, texte)
+        page["maj"] = quand  # lastmod du sitemap
+        page["contenu"] = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{quand}"',  # JSON-LD = date affichée
+                                 page["contenu"].replace(MARQUE, texte))
         if page.get("contenu_apercu"):
             page["contenu_apercu"] = page["contenu_apercu"].replace(MARQUE, texte)
     return nouveau

@@ -398,7 +398,7 @@ class Fiche(unittest.TestCase):
         principal = FICHE[FICHE.index('<div class="l-principal">'):]
         self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <header class="l-titre"><p class="t-etiquette l-bref__sur">'
                                                       'Mouillage · Port d’entrée</p><h1 class="t-h1" id="t-titre">Tyrrel Bay</h1>'), principal[:200])
-        self.assertIn('<h2 class="t-h2 u-masque" id="t-mouillage">Le mouillage</h2>', principal)
+        self.assertIn('<h2 class="t-h2 u-masque" id="t-mouillage">Le mouillage · <bdi>Tyrrel Bay</bdi></h2>', principal)  # D084
         self.assertIn('<div class="l-fin"><section class="l-section" id="avis"', principal)  # après les vidéos sur téléphone
         carte = section(FICHE, "t-carte")
         self.assertIn('<h2 class="t-h2 u-masque" id="t-carte">Carte</h2><p class="l-coord">', carte)

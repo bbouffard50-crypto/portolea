@@ -78,6 +78,16 @@ class Page(unittest.TestCase):
     def setUp(self):
         i18n.lire.cache_clear()
 
+    def test_nom_propre_en_bdi_non_traduit(self):
+        """D084 : une seule traduction de « Services · ⟦0⟧§⟦1⟧ » sert pour toutes les fiches ; le nom reste tel quel."""
+        t = {i18n.empreinte("Services · ⟦0⟧§⟦1⟧"): "Services · ⟦0⟧§⟦1⟧", i18n.empreinte("À terre · ⟦0⟧§⟦1⟧"): "Ashore · ⟦0⟧§⟦1⟧"}
+        with mock.patch.object(i18n, "lire", lambda lg: t):
+            tr = i18n.Traducteur("en")
+            self.assertEqual(tr.fragment("À terre · <bdi>Tyrrel Bay</bdi>"), "Ashore · <bdi>Tyrrel Bay</bdi>")
+            self.assertEqual(tr.fragment("À terre · <bdi>Le Marin &amp; co</bdi>"), "Ashore · <bdi>Le Marin &amp; co</bdi>")
+            self.assertEqual(tr.fragment("Services · <bdi>Anse Mitan</bdi>"), "Services · <bdi>Anse Mitan</bdi>")
+        self.assertEqual(tr.manquants, {})
+
     def test_page_traduite(self):
         with mock.patch.object(i18n, "lire", table):
             tr = i18n.Traducteur("en")
@@ -185,6 +195,15 @@ class Chemins(unittest.TestCase):
                          'href="/en/grenada/" et https://portolea.example/en/grenada/carriacou/tyrrel-bay/#carte')
         with mock.patch.object(i18n, "noms_zones", lambda: self.NOMS):
             self.assertEqual(i18n.chemins_zones(self.D, "es")["GD/ile:Grenade"], "/es/granada/")  # île principale : page du pays
+
+    def test_pays_homonymes_dans_la_langue(self):
+        """D084 : en espagnol, Saint-Martin et Sint Maarten s'appellent « San Martín » ; chacun garde son segment français."""
+        d = {"zones": [{"ext_key": "MF", "niveau": "pays", "pays": "MF", "nom": "Saint-Martin"},
+                       {"ext_key": "SX", "niveau": "pays", "pays": "SX", "nom": "Sint Maarten"}],
+             "chemins": {"MF": "/fr/saint-martin/", "SX": "/fr/sint-maarten/"}}
+        noms = {"MF": {"libelles": {"es": "San Martín"}}, "SX": {"libelles": {"es": "San Martín"}}}
+        with mock.patch.object(i18n, "noms_zones", lambda: noms):
+            self.assertEqual(i18n.chemins_zones(d, "es"), {"MF": "/es/saint-martin/", "SX": "/es/sint-maarten/"})
 
 
 class Site(unittest.TestCase):
