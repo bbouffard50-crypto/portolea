@@ -39,7 +39,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [x] [C] Cloudflare (27/11, portolea.com et portolea.app) : SSL Full (strict), Always HTTPS, TLS ≥ 1.2, surveillance des certificats émis (e-mail), DNSSEC en attente de l'enregistrement DS (automatique). HSTS de Cloudflare laissé éteint : `_headers` le pose, un doublon serait fusionné.
 - [ ] [C] Jetons API à droits minimaux (revue des jetons Cloudflare et GitHub).
 - [x] [C] Conseiller de sécurité Supabase lu (27/11) : 1 erreur, 52 avertissements, 4 infos. Appel anonyme de `valider_marque` refusé (vérifié). Tables internes sans règle = verrouillées (voulu). Mot de passe compromis : sans objet (connexion OAuth seulement).
-- [ ] [C] Migration `017_durcissement.sql` : `search_path` figé (9 fonctions), fonctions de déclencheur retirées de l'API (13).
+- [x] [C] Migration `017_durcissement.sql`, exécutée et vérifiée le 27/11 : `search_path` figé (9 fonctions), fonctions de déclencheur retirées de l'API (13).
 - [ ] [F] `membres_publics` liste tous les membres (pseudo, rôle, avatar) à n'importe qui : la restreindre aux membres qui ont publié ?
 - [ ] [C] `pg_net` installé dans `public` (D083) : à déplacer dans `extensions` avec son propriétaire de lot.
 - [x] [C] Clé `service_role` absente de `dist/` et de `site/assets/` (recherche de la valeur, 27/11).
