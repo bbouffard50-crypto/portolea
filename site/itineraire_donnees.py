@@ -40,7 +40,7 @@ MEME_BAIE = (0.35, 0.75, 1.3)
 LONGUEUR_MIN = 6  # mètres : une « longueur maximale » plus courte est une erreur de lecture du guide, on l'ignore
 # Zones qu'une destination souhaitée entraîne avec elle : pour un équipage, les Tobago Cays font partie des Grenadines.
 LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"]}
-CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement", "paysage")  # notes sur 10 lues par les filtres et les règles
+CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement", "paysage", "eau", "plage", "debarquement")  # notes sur 10 lues par les filtres et les règles ; eau, plage, débarquement : les styles (D071)
 NATURE = ("paysage", "plage", "fonds_marins", "eau")  # critères montrés sur une étape, par leur valeur en clair
 PHOTOS, VIDEOS, A_VOIR, TEXTE, A_TERRE = 3, 2, 4, 240, 320  # au plus par escale : médias, faits, caractères des textes
 CADRE = (1.2, 2.1)  # largeur sur hauteur d'une photo montrée en grand : ni portrait ni panorama, que le cadrage couperait

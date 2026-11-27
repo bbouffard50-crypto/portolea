@@ -31,19 +31,25 @@ class Page(unittest.TestCase):
         self.assertLess(len(PAGE["description"]), 200)
 
     def test_formulaire_rapide_et_expert(self):
-        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "niveau", "equipage", "style",
-                      "rythme", "nuit", "heureDepart", "heureRetour", "quand"):
+        for champ in ("depart", "retour", "debut", "fin", "nuits", "mois", "type", "longueur", "tirant", "style",
+                      "nuit", "exclureDifficiles", "heureDepart", "heureRetour", "quand"):
             self.assertRegex(HTML, f'name="{champ}"', champ)
         # Fondateur, 27/11/2026 : plus de « bateau loué / mon bateau » ni de dérogation ; le skipper professionnel est un niveau,
         # la nuit une case à cocher.
-        for champ in ("loue", "skipper", "derogation"):
+        # Fondateur, 27/11/2026 (D071) : quatre styles et deux cases remplacent expérience, équipage et rythme.
+        for champ in ("loue", "skipper", "derogation", "niveau", "equipage", "rythme"):
             self.assertNotRegex(HTML, f'name="{champ}"', champ)
-        self.assertIn('<input type="radio" name="niveau" value="skipper">', HTML)
-        self.assertIn('<input type="checkbox" name="nuit" value="voulue">', HTML)
+        for style in ("farniente", "terroir", "cap"):
+            self.assertIn(f'<input type="radio" name="style" value="{style}">', HTML)
+        self.assertIn('<input type="radio" name="style" value="equilibre" checked>', HTML)
+        self.assertIn('<input type="checkbox" name="nuit" value="utile">', HTML)  # décochée par défaut : une permission
+        self.assertIn('<input type="checkbox" name="exclureDifficiles">', HTML)
+        self.assertIn('<input type="radio" name="quand" value="dates" checked>', HTML)  # « J'ai mes dates » par défaut
+        self.assertIn("if (!form.debut.value && !form.fin.value) datesParDefaut();", SCRIPT)  # prochain samedi, sept nuits
         self.assertIn('id="i-visiter"', HTML)  # ce que l'on souhaite visiter
         self.assertIn("Port de retour", HTML)
         expert = HTML[HTML.index("<details"):HTML.index("</details>")]
-        self.assertIn('name="niveau"', expert)  # le bateau et l'équipage se précisent au second temps
+        self.assertIn('name="style"', expert)  # le bateau et le style se précisent au second temps
         self.assertNotIn('name="depart"', expert)
         champs = set(re.findall(r'<(?:input|select) class="n-champ__saisie" id="([^"]+)"', HTML))
         self.assertEqual(champs - set(re.findall(r'<label class="n-champ__label" for="([^"]+)"', HTML)), set())  # un libellé par champ
@@ -183,7 +189,7 @@ class Page(unittest.TestCase):
         self.assertIn("resultat.innerHTML = manques(p) + reserves(p) + couverture(p)", SCRIPT)
         self.assertIn("adapter(JSON.parse(b.getAttribute('data-adapter')))", SCRIPT)
         self.assertIn("D.formalites[c].sec", SCRIPT)
-        self.assertIn("d.skipper = form.niveau.value === 'skipper'", SCRIPT)
+        self.assertIn("d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked", SCRIPT)
         # La clearance du jour a son bloc (où, quand), avant le fil de la journée ; en traversée, l'entrée se dit à l'atterrissage.
         self.assertIn("blocClearance(x) + fil(f, x)", SCRIPT)
         self.assertIn("if (f.apresNuitEnMer && passage(x) >= 0) f = programme.jours[passage(x)];", SCRIPT)
@@ -195,7 +201,7 @@ class Page(unittest.TestCase):
         # inconnues n'est pas dit fermé, la journée d'atterrissage n'est pas un « jour au mouillage », les réserves vont aussi au
         # client du loueur (page de partage), une destination manquée reçoit le focus.
         for morceau in ("function sortieLaVeille(fo, x)", "desLArrivee(fo)", "f.apresNuitEnMer ? 'atterrissage'", "reserves: reservesDe(programme)",
-                        "resultat.querySelector('.i-manque__titre') || resultat.querySelector('.i-couv__titre')", "NIVEAUX[pi.niveau]", "p.longes"):
+                        "resultat.querySelector('.i-manque__titre') || resultat.querySelector('.i-couv__titre')", "STYLES[p.rythme]", "p.longes"):
             self.assertIn(morceau, SCRIPT, morceau)
         self.assertNotIn("Aucune route du guide", SCRIPT)  # une escale « de jour » ou un pays sans port d'entrée n'est pas « trop loin »
         self.assertIn("Voir le site", SCRIPT)  # le lien d'un service mène à son site ; tous ne se commandent pas en ligne

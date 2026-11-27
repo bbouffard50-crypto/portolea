@@ -40,7 +40,19 @@
     // 54 milles) ; la lumière du jour fait le reste. Junior : on reste près des côtes.
     niveau: { junior: { nm: 20, h: 4 }, confirme: { nm: 60, h: 10.5 }, expert: { nm: 75, h: 11.5 } },
     rythme: { detente: { nm: [8, 15], repos: 1 / 3, grandes: 1 }, equilibre: { nm: [15, 25], repos: 1 / 5, grandes: 1 },
-              intense: { nm: [25, 40], repos: 0, grandes: 2 } },
+              intense: { nm: [25, 40], repos: 0, grandes: 2 },
+              // Les quatre styles de croisière du formulaire (fondateur, 27/11/2026, D071) : chacun porte son rythme.
+              farniente: { nm: [8, 18], repos: 1 / 3, grandes: 1 }, terroir: { nm: [15, 28], repos: 1 / 4, grandes: 1 },
+              cap: { nm: [25, 50], repos: 0, grandes: 7 } },
+    // Style de croisière (D071) : un rythme (ci-dessus) et des points d'escale, `poids` par point de critère au-dessus ou au-dessous
+    // de 6 (critère inconnu : 6) ; `port` : points perdus par un port (gagnés s'il est négatif). Découverte et farniente : abri,
+    // plan d'eau calme, eau claire, plage, débarquement en annexe. Escales et terroir : commerces et ports (comme « culture »), débarquement. Cap et traversées : un
+    // refuge sûr en fin d'étape ; une crique isolée (usage « sauvage » 7 ou plus) perd `isole`. Équilibré : la note seule.
+    styles: { farniente: { poids: { abri_vent: 0.3, roulis: 0.3, eau: 0.2, plage: 0.2, debarquement: 0.1 }, port: 1 },
+              terroir: { poids: { debarquement: 0.2 }, commerces: 1.5, port: -1 },
+              cap: { poids: { abri_vent: 0.15, tenue: 0.1 }, isole: 0.5 },
+              equilibre: { poids: {} } },
+    difficile: { approche: 3, roulis: 3, debarquement: 3 },   // notes au plus d'un mouillage « difficile d'accès » (case du formulaire)
     grande: 25, grandeDeTrop: 4,   // milles d'une « grande étape » ; points perdus quand elle dépasse la part du rythme
     premiere: 3, premiereTard: 1, tard: 900,      // heures de la première étape ; 1 heure si le départ est après 15 h
     priseEnMain: 600,          // 10 h : premier appareillage d'un bateau loué quand l'équipage a embarqué la veille au soir
@@ -347,8 +359,9 @@
       var loue = demande.loue !== false, style = demande.style || 'mix';
       var mois = new Date(base).getUTCMonth() + 1, jourAn = mois * 100 + new Date(base).getUTCDate();
       var noel = jourAn >= 1215 || jourAn <= 131;   // vents de Noël
-      var ordre = ['detente', 'equilibre', 'intense'], nomRythme = REGLES.rythme[demande.rythme] ? demande.rythme : 'equilibre';
-      if (noel && (niveau === 'junior' || famille) && nomRythme !== 'detente') nomRythme = ordre[ordre.indexOf(nomRythme) - 1];
+      // Un style de croisière (D071) fixe le rythme ; sans lui, le rythme saisi (demandes d'avant le 27/11/2026).
+      var ordre = ['detente', 'equilibre', 'intense'], nomRythme = REGLES.styles[style] ? style : REGLES.rythme[demande.rythme] ? demande.rythme : 'equilibre';
+      if (noel && (niveau === 'junior' || famille) && ordre.indexOf(nomRythme) > 0) nomRythme = ordre[ordre.indexOf(nomRythme) - 1];
       var rythme = REGLES.rythme[nomRythme], v = vitesses(bateau, demande.reglages);
       // Une famille ne dépasse pas les milles de son rythme (détente : 15) : la fourchette devient un plafond (D068, fondateur).
       if (famille && rythme.nm[1] < cap_.nm) cap_ = { nm: rythme.nm[1], h: cap_.h };
@@ -478,6 +491,13 @@
         // mouillage, il n'écarte pas un équipage junior.
         if (niveau === 'junior' && cr.approche != null && cr.approche <= 3) return 'approche délicate pour un équipage junior';
         if (demande.equipage === 'famille_enfants' && l.ex && l.ex.famille) return 'famille : ' + l.ex.famille;
+        // « J'exclus les mouillages difficiles d'accès » (D071) : approche délicate ou technique, très rouleur, débarquement difficile.
+        if (demande.exclureDifficiles && l.t === 'm') {
+          var dif = REGLES.difficile;
+          if (cr.approche != null && cr.approche <= dif.approche) return 'approche difficile (vous excluez les mouillages difficiles d’accès)';
+          if (cr.roulis != null && cr.roulis <= dif.roulis) return 'souvent rouleur (vous excluez les mouillages difficiles d’accès)';
+          if (cr.debarquement != null && cr.debarquement <= dif.debarquement) return 'débarquement difficile (vous excluez les mouillages difficiles d’accès)';
+        }
         if (ponts(l) === null) return 'derrière un pont dont l’ouverture n’est pas sûre';
         return null;
       }
@@ -500,6 +520,13 @@
         if (style === 'famille') n = us.famille != null ? us.famille : n - 1;
         else if (style === 'sport') n += Math.min(2, 0.7 * (l.act || 0));
         else if (style === 'culture') n += (cr.avitaillement >= 8 ? 1.5 : 0) + (l.t === 'p' ? 1 : 0);
+        else if (REGLES.styles[style]) {
+          var st = REGLES.styles[style];
+          Object.keys(st.poids).forEach(function (c) { n += st.poids[c] * ((cr[c] != null ? cr[c] : 6) - 6); });
+          if (st.port && l.t === 'p') n -= st.port;
+          if (st.commerces && cr.avitaillement >= 8) n += st.commerces;
+          if (st.isole && l.t === 'm' && us.sauvage >= 7) n -= st.isole;
+        }
         return Math.max(0, Math.min(10, n));
       }
       /* Vivres et eau : la table d'avitaillement du port quand elle existe (`av` : vivres 0 à 2, eau, carburant), sinon ce que
@@ -1149,9 +1176,9 @@
         var essais = [];
         // (fondateur, 27/11/2026) : la navigation de nuit, une case du formulaire, avant le skipper professionnel.
         if (niveau === 'junior') essais.push({ niveau: 'confirme', nuit: 'non' });
-        if (!nuitPermise) essais.push({ niveau: niveau === 'junior' ? 'confirme' : niveau, nuit: 'voulue' });
+        if (!nuitPermise) essais.push({ niveau: niveau === 'junior' ? 'confirme' : niveau, nuit: 'utile' });
         if (niveau !== 'expert') essais.push({ niveau: 'expert', skipper: true, nuit: 'non' });
-        if (niveau !== 'expert' && !nuitPermise) essais.push({ niveau: 'expert', skipper: true, nuit: 'voulue' });
+        if (niveau !== 'expert' && !nuitPermise) essais.push({ niveau: 'expert', skipper: true, nuit: 'utile' });
         for (var x = 0; x < essais.length; x++) {
           var autre = Object.assign({}, demande, essais[x], { visiter: [w.cle], imposes: {} });
           var q = programme(autre, { besoin: true });
@@ -1212,7 +1239,7 @@
       if (!res.finis.length) {
         var echec = { erreur: versRetour[depart.nd] === Infinity ? 'Aucune route entre le départ et le retour.'
           : !faisable(depart, nuits, 0) ? 'Le retour est hors de portée dans ces dates pour ce niveau : étapes trop longues ou formalités impossibles.'
-          : 'Aucun programme ne tient dans ces dates avec ces réglages : allonger la croisière, changer le retour ou assouplir le rythme.' };
+          : 'Aucun programme ne tient dans ces dates avec ces réglages : allonger la croisière, changer le retour ou prendre un style plus soutenu.' };
         if (versRetour[depart.nd] < Infinity && !o.besoin && !o.sansRepli && o.suite == null) echec.piste = pisteRetour();
         return echec;
       }
@@ -1226,7 +1253,7 @@
           if (demande.debut) d.fin = new Date(base + k * JOUR).toISOString().slice(0, 10); else d.nuits = k;
           return d;
         };
-        if (!nuitPermise && niveau !== 'junior' && !programme(Object.assign(avec(nuits), { nuit: 'voulue' }), seul).erreur) return { nuits: nuits, nuit: true };
+        if (!nuitPermise && niveau !== 'junior' && !programme(Object.assign(avec(nuits), { nuit: 'utile' }), seul).erreur) return { nuits: nuits, nuit: true };
         for (var k = nuits + 2; k <= Math.min(30, nuits + 4); k += 2) if (!programme(avec(k), seul).erreur) return { nuits: k };
         return null;
       }

@@ -81,6 +81,9 @@ console.log(JSON.stringify({
   // Retours du fondateur du 27/11/2026 : Bas-du-Fort → Saint-Martin, Marina Royale derrière son pont, un bateau à moteur.
   royale: M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Royale'), nuits: 10, mois: 1, annee: 2027, bateau: cata}).erreur,
   versSxm: leger(M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Fort Louis'), nuits: 8, mois: 1, annee: 2027, bateau: cata})),
+  // Quatre styles (D071) : le même départ, du plus court au plus long ; une croisière sans mouillage difficile d'accès.
+  styles: ['farniente', 'equilibre', 'cap'].map(style => M.programme({...marin, style}).total.nm),
+  sansDifficiles: M.programme({...soir, fin: '2027-02-20', style: 'farniente', exclureDifficiles: true}).escales,
   pisteSxm: M.programme({depart: k('Marina Fort Louis'), retour: k('Marina Bas-du-Fort'), nuits: 10, mois: 1, annee: 2027, bateau: cata}).piste,
   g10: M.programme({...soir, fin: '2027-02-16'}).escales,
   vedetteSxm: leger(M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Fort Louis'), nuits: 4, mois: 1, annee: 2027,
@@ -372,6 +375,18 @@ class Itineraire(unittest.TestCase):
         v = self.R["vedetteSxm"]
         self.assertNotIn("erreur", v)
         self.assertTrue(any(f.get("etape") and f["etape"]["nm"] > 60 for f in v["jours"]), v["jours"])  # au-delà des 60 milles d'un voilier
+
+    def test_styles_et_mouillages_difficiles(self):
+        """Fondateur, 27/11/2026 (D071) : quatre styles qui portent chacun un rythme (farniente 8 à 18 milles par jour, cap 25 à 50),
+        et une case qui écarte les mouillages difficiles d'accès (approche délicate ou technique, souvent rouleur, débarquement
+        difficile)."""
+        farniente, equilibre, cap = self.R["styles"]
+        self.assertLess(farniente, equilibre)
+        self.assertLess(equilibre, cap)
+        for cle in self.R["sansDifficiles"]:
+            cr = self.lieux[cle].get("cr", {})
+            if self.lieux[cle]["t"] == "m":
+                self.assertFalse(cr.get("approche", 10) <= 3 or cr.get("roulis", 10) <= 3 or cr.get("debarquement", 10) <= 3, (cle, cr))
 
     def test_grenade_et_carriacou(self):
         p = self.R["grenade"]

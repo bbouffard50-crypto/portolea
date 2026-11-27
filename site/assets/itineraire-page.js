@@ -491,19 +491,29 @@
   }
 
   /* ---- brouillon : la saisie survit à la connexion et au rechargement ---- */
-  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'niveau', 'equipage', 'style', 'rythme', 'heureDepart', 'heureRetour'];
+  var CHAMPS = ['depart', 'retour', 'quand', 'debut', 'fin', 'nuits', 'mois', 'type', 'longueur', 'tirant', 'style', 'heureDepart', 'heureRetour'];
   function brouillon() {
-    var b = { visites: visites, reglages: reglages, nuit: form.nuit.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
+    var b = { visites: visites, reglages: reglages, nuit: form.nuit.checked, exclure: form.exclureDifficiles.checked, heureChoisie: heureChoisie, retourChoisi: retourChoisi };
     CHAMPS.forEach(function (c) { b[c] = form[c].value; });
     try { sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(b)); } catch (e) { /* stockage refusé : tant pis */ }
+  }
+  var STYLES_AVANT = { mix: 'equilibre', famille: 'farniente', culture: 'terroir', sport: 'cap' };
+  /* « J'ai mes dates » par défaut (fondateur, 27/11/2026) : embarquement le prochain samedi, retour du bateau sept jours après. */
+  function datesParDefaut() {
+    var d = new Date(), iso = function (x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
+    d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
+    form.debut.value = iso(d);
+    d.setDate(d.getDate() + 7);
+    form.fin.value = iso(d);
   }
   function restaurer() {
     var b = null;
     try { b = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { b = null; }
     if (!b) return false;
+    if (STYLES_AVANT[b.style]) b.style = STYLES_AVANT[b.style];   // brouillon d'avant les quatre styles (D071)
     CHAMPS.forEach(function (c) { if (b[c] != null && b[c] !== '') form[c].value = b[c]; });
-    if (b.skipper === 'oui' || b.niveau === 'expert') form.niveau.value = 'skipper';   // brouillon d'avant le 27/11
     form.nuit.checked = b.nuit === true || b.nuit === 'utile' || b.nuit === 'voulue';
+    form.exclureDifficiles.checked = !!b.exclure;
     visites = b.visites || []; reglages = b.reglages || {}; heureChoisie = !!b.heureChoisie;
     retourChoisi = b.retourChoisi != null ? !!b.retourChoisi : !!b.heureRetour && b.heureRetour !== '10:00';   // brouillon d'avant D066
     return true;
@@ -543,9 +553,9 @@
       if (!(d.nuits >= 1 && d.nuits <= 30) || d.nuits % 1) throw new Error('Indiquez un nombre de nuits entier, de 1 à 30.');
     }
     d.bateau = { type: form.type.value, longueur: +form.longueur.value || 12.8, tirant: +form.tirant.value || 1.3 };
-    // Skipper professionnel : un niveau du formulaire, les étapes d'un équipage expert pour le moteur.
-    d.loue = true; d.skipper = form.niveau.value === 'skipper'; d.niveau = d.skipper ? 'expert' : form.niveau.value; d.equipage = form.equipage.value; d.style = form.style.value;
-    d.rythme = form.rythme.value; d.nuit = form.nuit.checked ? 'voulue' : 'non';
+    // Un style de croisière fixe le rythme et le choix des escales ; le moteur compte un équipage expérimenté (D071).
+    d.loue = true; d.niveau = 'confirme'; d.style = form.style.value; d.exclureDifficiles = form.exclureDifficiles.checked;
+    d.nuit = form.nuit.checked ? 'utile' : 'non';
     d.heureDepart = form.heureDepart.value || '17:00'; d.heureRetour = form.heureRetour.value || '10:00';
     return d;
   }
@@ -570,7 +580,7 @@
         erreur(p.erreur + plus + (main ? ' Vos vitesses réglées à la main comptent dans ce calcul.' : ''), main ? ['Revenir aux vitesses de Portolea', function () {
           reglages = {}; demande = Object.assign({}, demande, { reglages: {} }); brouillon(); calculer();
         }] : pi ? [pi.nuit ? 'Autoriser la navigation de nuit' : 'Passer à ' + pluriel(pi.nuits, 'nuit'), function () {
-          adapter(pi.nuit ? { nuit: 'voulue' } : { nuits: pi.nuits });
+          adapter(pi.nuit ? { nuit: 'utile' } : { nuits: pi.nuits });
         }] : null);
         return;
       }
@@ -588,8 +598,7 @@
     demande = avant; reglages = avant.reglages || {};
     if (avant.fin) form.fin.value = avant.fin;
     if (avant.nuits) form.nuits.value = avant.nuits;
-    if (avant.rythme) form.rythme.value = avant.rythme;
-    if (avant.niveau) form.niveau.value = avant.skipper ? 'skipper' : avant.niveau;
+    if (avant.style) form.style.value = avant.style;
     form.nuit.checked = !!avant.nuit && avant.nuit !== 'non';
     var v = programme && programme.vitesses;   // le panneau des vitesses reprend les valeurs du programme affiché
     if (v) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
@@ -608,7 +617,7 @@
   }
   function soumettre() {
     try { demande = lire(); } catch (e) { erreur(e.message); return; }
-    signaux = { changees: [], rythme: demande.rythme, enregistre: false };
+    signaux = { changees: [], rythme: demande.style || demande.rythme, enregistre: false };   // le style a remplacé le rythme (D071) : même champ des retours
     brouillon();
     if (!cfg.url) { calculer(); return; }
     if (!session()) { memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
@@ -1101,7 +1110,7 @@
       + '<ul class="i-badges"><li class="n-badge">' + ico('gauge') + 'Niveau ' + p.niveau + ' sur 3</li>'
       + '<li class="n-badge">' + ico('sailboat') + esc({ cata: 'Catamaran', mono: 'Monocoque', moteur_lent: 'Trawler', moteur_semi: 'Vedette', moteur_rapide: 'Moteur rapide' }[b.type]) + ' ' + nombre(b.longueur) + ' m</li>'
       + (p.skipper ? '<li class="n-badge">' + ico('ship-wheel') + 'Skipper professionnel</li>' : '')
-      + '<li class="n-badge">Rythme ' + { detente: 'détente', equilibre: 'équilibré', intense: 'intense' }[p.rythme] + '</li>'
+      + (STYLES[p.rythme] ? '<li class="n-badge">' + STYLES[p.rythme] + '</li>' : '<li class="n-badge">Rythme ' + { detente: 'détente', equilibre: 'équilibré', intense: 'intense' }[p.rythme] + '</li>')
       + (p.total.nuitsEnMer ? '<li class="n-badge">' + ico('moon') + pluriel(p.total.nuitsEnMer, 'nuit') + ' en mer</li>' : '')
       + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + pluriel(p.total.aubes, 'départ') + ' à l’aube</li>' : '') + '</ul>'
       + '<div class="v-actions i-actions i-actions--tete">' + actions() + '</div></div></header>';
@@ -1130,7 +1139,7 @@
   function avertissement(code, titre) {
     return '<p class="i-reserve i-reserve--danger">' + ico('octagon-alert') + '<span><strong>' + titre + '</strong> ' + esc(D.formalites[code].sec) + '</span></p>';
   }
-  var NIVEAUX = { junior: 'amateur', confirme: 'expérimenté', expert: 'expert' };
+  var STYLES = { farniente: 'Découverte & farniente', terroir: 'Escales & terroir', cap: 'Cap & traversées', equilibre: 'Équilibré' };
   /* Une destination demandée que le programme n'atteint pas : pourquoi, et ce qui permettrait d'y aller (les pistes du moteur),
      d'un geste, avec ses réserves. Sans cela, on demande Los Roques et on lit « Martinique, Sainte-Lucie » sans comprendre. */
   function manques(p) {
@@ -1159,17 +1168,15 @@
         raison = 'La route ne se fait pas en étapes de jour : il faut naviguer jour et nuit' + (mer ? ', ' + pluriel(mer.aller, 'nuit') + ' en mer à l’aller'
           + (mer.retour ? ' et ' + mer.retour + ' au retour' : '') : '') + '.' + nuitsDites;
         // La case « J'autorise la navigation de nuit » d'un geste (fondateur, 27/11/2026) ; avec le niveau qu'il faut, s'il change.
-        var nuitC = { nuits: n, nuit: 'voulue' };
-        if (pi.niveau === 'expert') nuitC.skipper = true; else if (pi.niveau) nuitC.niveau = pi.niveau;
-        boutons = bouton(nuitC, ico('moon') + 'Autoriser la navigation de nuit' + (nuitC.skipper ? ', avec un skipper professionnel' : nuitC.niveau ? ', équipage ' + NIVEAUX[nuitC.niveau] : '') + en);
+        // Il n'y a plus de niveau à choisir (D071) : un skipper professionnel se dit, sans bouton.
+        boutons = pi.niveau ? '' : bouton({ nuits: n, nuit: 'utile' }, ico('moon') + 'Autoriser la navigation de nuit' + en);
+        if (pi.niveau) raison += ' Avec un skipper professionnel, qui mène de plus longues étapes.';
         reserve = 'Une traversée de plusieurs jours demande un équipage rompu aux quarts de nuit, un bateau armé pour le large et une fenêtre météo choisie.'
           + (loue ? ' En location, l’accord écrit du loueur est nécessaire, skipper ou non : navigation de nuit, zone de navigation du contrat.' : '');
       } else if (pi.niveau) {
         var regle = I.REGLES.niveau[pi.niveau];
-        raison = 'Les étapes de jour d’un équipage ' + NIVEAUX[demande.niveau] + ' n’y mènent pas ; celles '
-          + (pi.niveau === 'expert' ? 'd’un skipper professionnel' : 'd’un équipage ' + NIVEAUX[pi.niveau]) + ', oui.' + nuitsDites;
-        boutons = bouton({ nuits: n, skipper: true }, ico('ship-wheel') + 'Avec un skipper professionnel' + en)
-          + (pi.niveau === 'expert' ? '' : bouton({ nuits: n, niveau: pi.niveau }, 'Nous sommes un équipage ' + NIVEAUX[pi.niveau] + en));
+        raison = 'Les étapes de jour du programme (' + I.REGLES.niveau.confirme.nm + ' milles au plus) n’y mènent pas ; celles d’un skipper '
+          + 'professionnel, plus longues, oui.' + nuitsDites;
         reserve = 'Des étapes jusqu’à ' + regle.nm + ' milles et ' + duree(regle.h) + ' de mer dans la journée'
           + (pi.niveau === 'expert' ? ', avec des départs à l’aube : à réserver à un équipage aguerri.' : ' : les traversées de jour entre deux îles.');
       } else {
@@ -1336,9 +1343,9 @@
     }).join('') + '</ul></section>';
   }
   function reglagesVitesse(p) {
-    var v = p.vitesses, rythmes = { detente: 'Détente', equilibre: 'Équilibré', intense: 'Intense' };
-    return '<div class="i-rythmes" role="group" aria-label="Rythme de la croisière"><span class="i-rythmes__titre">Rythme</span>' + Object.keys(rythmes).map(function (r) {
-      return '<button type="button" class="n-btn n-btn--secondaire" data-rythme="' + r + '" aria-pressed="' + (p.rythme === r) + '">' + rythmes[r] + '</button>';
+    var v = p.vitesses;   // le style se change d'un geste, comme le rythme avant lui (D071)
+    return '<div class="i-rythmes" role="group" aria-label="Style de croisière"><span class="i-rythmes__titre">Style</span>' + Object.keys(STYLES).map(function (r) {
+      return '<button type="button" class="n-btn n-btn--secondaire" data-style="' + r + '" aria-pressed="' + (p.rythme === r) + '">' + STYLES[r] + '</button>';
     }).join('') + '</div>'
       + '<details class="v-plus i-reglages"><summary>' + ico('gauge') + 'Mon bateau va plus vite, ou moins vite</summary>'
       + '<p class="t-petit v-aide">Le programme compte ' + nombre(v.voile || v.moteur) + ' nœuds de vitesse de plan' + (v.voile ? ' à la voile (6,5 dans les canaux pour 5,5 de plan), ' + nombre(v.moteur) + ' au moteur' : '')
@@ -1626,7 +1633,7 @@
   }
   function gestesAvis() {
     return { changees: signaux.changees.slice(-20), variante: [principal].concat(principal.variantes || []).indexOf(programme),
-      rythme: signaux.rythme && demande.rythme !== signaux.rythme ? { de: signaux.rythme, a: demande.rythme } : null, enregistre: signaux.enregistre };
+      rythme: signaux.rythme && (demande.style || demande.rythme) !== signaux.rythme ? { de: signaux.rythme, a: demande.style || demande.rythme } : null, enregistre: signaux.enregistre };
   }
   function envoyerAvis(f) {
     var alerte = f.querySelector('.k-erreur'), bouton = f.querySelector('[type="submit"]'), choix = f.querySelector('input[name="avis-note"]:checked');
@@ -1694,9 +1701,7 @@
     var avant = demande, plus = { imposes: {} };
     if (c.nuits && demande.debut) form.fin.value = plus.fin = new Date(Date.parse(demande.debut) + c.nuits * 86400000).toISOString().slice(0, 10);
     else if (c.nuits) form.nuits.value = plus.nuits = c.nuits;
-    if (c.niveau) form.niveau.value = plus.niveau = c.niveau;
-    if (c.skipper) { plus.skipper = true; plus.niveau = 'expert'; form.niveau.value = 'skipper'; }
-    if (c.nuit) { plus.nuit = 'voulue'; form.nuit.checked = true; }
+    if (c.nuit) { plus.nuit = 'utile'; form.nuit.checked = true; }
     demande = Object.assign({}, demande, plus);
     brouillon();
     calculer(avant);
@@ -1823,10 +1828,10 @@
       defile.scrollTo({ left: (rangPhoto(defile) + (b.classList.contains('l-galerie__suiv') ? 1 : -1)) * defile.clientWidth, behavior: calme() ? 'auto' : 'smooth' });
     }
     else if ((b = c('[data-carte]'))) { b.disabled = true; b.lastChild.textContent = 'Chargement de la carte…'; tracer(); }
-    else if ((b = c('[data-rythme]'))) {
+    else if ((b = c('[data-style]'))) {
       var avant = demande;
-      demande = Object.assign({}, demande, { rythme: b.getAttribute('data-rythme'), imposes: {} });
-      form.rythme.value = demande.rythme;
+      demande = Object.assign({}, demande, { style: b.getAttribute('data-style'), imposes: {} });
+      form.style.value = demande.style;
       brouillon(); calculer(avant);
     }
     else if ((b = c('[data-voir]'))) { arreter(); voir(+b.getAttribute('data-voir'), true); }
@@ -1879,6 +1884,7 @@
   // des données n'est pas écrasée. « Pas encore de dates » part du mois en cours ; le brouillon et ?mois= passent après.
   form.mois.value = new Date().getMonth() + 1;
   var repris = restaurer();
+  if (!form.debut.value && !form.fin.value) datesParDefaut();
   basculerQuand(); heureParDefaut();
   var enCours = !!(memo(CLE_LANCER) || memo(CLE_BROUILLON));
   if (enCours || /[?&](depart|arrivee|mois)=/.test(location.search)) demarrer();
