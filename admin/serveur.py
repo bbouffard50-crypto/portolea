@@ -875,10 +875,13 @@ class Admin(http.server.BaseHTTPRequestHandler):
         return self.headers.get("Host") in (f"localhost:{port}", f"127.0.0.1:{port}", en_ligne and en_ligne[8:])
 
     def origine_ok(self):
-        """L'en-tête Origin d'une page de cette admin : http://localhost:<port> sur le Mac, l'adresse https du port derrière
-        Codespaces, qui transmet pourtant un Host « localhost:<port> »."""
+        """L'en-tête Origin d'une page de cette admin : http://localhost:<port> sur le Mac. Derrière Codespaces, le relais
+        réécrit Host et Origin en « localhost:<port> » et « https://localhost:<port> » (relevé le 27/11)."""
         origine, port = self.headers.get("Origin"), self.server.server_port
-        return origine is not None and origine in (f"http://localhost:{port}", f"http://127.0.0.1:{port}", adresse_codespace(port))
+        admis = [f"http://localhost:{port}", f"http://127.0.0.1:{port}"]
+        if CODESPACE:
+            admis += [f"https://localhost:{port}", adresse_codespace(port)]
+        return origine in admis
 
     def jeton(self):
         cookie = re.search(r"(?:^|;\s*)portolea_admin=([\w-]+)", self.headers.get("Cookie") or "")

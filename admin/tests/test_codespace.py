@@ -61,8 +61,9 @@ class EnLigne(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("Secure", cookie)
         self.assertEqual(self.requete("POST", "/api/connexion", self.hote, f"http://{self.hote}", identifiants)[0], 403)
-        # ce que Codespaces transmet vraiment (27/11) : Host « localhost:<port> », Origin de l'adresse https
+        # ce que le relais de Codespaces transmet vraiment (27/11) : Host et Origin réécrits en localhost, Origin en https
         local = f"localhost:{self.http.server_port}"
+        self.assertEqual(self.requete("POST", "/api/connexion", local, f"https://{local}", identifiants)[0], 200)
         self.assertEqual(self.requete("POST", "/api/connexion", local, f"https://{self.hote}", identifiants)[0], 200)
         self.assertEqual(self.requete("POST", "/api/connexion", local, "https://autre.example", identifiants)[0], 403)
         self.assertEqual(self.requete("POST", "/api/connexion", local, None, identifiants)[0], 403)  # sans Origin
