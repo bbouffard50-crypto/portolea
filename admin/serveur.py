@@ -816,7 +816,12 @@ def langues_actives():
 
 
 def construire():
-    """Traduit les blocs nouveaux ou modifiés dans les langues actives, puis assemble le site (D043)."""
+    """Traduit les blocs nouveaux ou modifiés dans les langues actives, puis assemble le site (D043). En ligne (D082) : ni
+    traduction (pas de `claude` dans le codespace) ni construction (plus longue que la patience du relais : 504), GitHub
+    construit dev.portolea.com après la poussée."""
+    if CODESPACE:
+        threading.Thread(target=deployer_dev, daemon=True).start()
+        return {"ok": True, "en_ligne": True}
     debut, sortie, ok = time.time(), "", True
     langues = langues_actives()
     if langues:
@@ -851,7 +856,15 @@ def pousser():
             if not etape("git", "pull", "--rebase", "--autostash", "-q", "origin", "main"):
                 etape("git", "rebase", "--abort")
                 return
-        etape("git", "push", "-q", "origin", "main")
+        return etape("git", "push", "-q", "origin", "main")
+
+
+def deployer_dev():
+    """Main poussé, la même révision part sur la branche deployer-dev, qui lance « Déployer dev » (.github/workflows/dev.yml)."""
+    if pousser():
+        with POUSSEE, open(RACINE / "data/admin/push.log", "a", encoding="utf-8") as journal:
+            subprocess.run(["git", "push", "-f", "-q", "origin", "HEAD:refs/heads/deployer-dev"], cwd=RACINE, stdout=journal,
+                           stderr=subprocess.STDOUT)
 
 
 class Admin(http.server.BaseHTTPRequestHandler):

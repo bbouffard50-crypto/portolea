@@ -95,6 +95,23 @@ class Sauvegarde(unittest.TestCase):
             self.assertFalse(serveur.sauvegarder("/api/export"))  # rien n'a changé
             self.assertEqual(fil.call_count, 1)
 
+    def test_mise_en_ligne_par_github(self):
+        """En ligne, le bouton ne construit rien ici (504 du relais) : main poussé, puis la branche deployer-dev."""
+        with mock.patch.object(serveur, "CODESPACE", "essai"), mock.patch.object(serveur.threading, "Thread") as fil, \
+                mock.patch.object(serveur.subprocess, "run") as run:
+            self.assertEqual(serveur.construire(), {"ok": True, "en_ligne": True})
+            fil.assert_called_once_with(target=serveur.deployer_dev, daemon=True)
+            run.assert_not_called()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(serveur, "RACINE", Path(d)), \
+                mock.patch.object(serveur.subprocess, "run") as run:
+            with mock.patch.object(serveur, "pousser", return_value=False):
+                serveur.deployer_dev()
+            run.assert_not_called()  # main refusé : dev n'avance pas
+            (Path(d) / "data/admin").mkdir(parents=True)
+            with mock.patch.object(serveur, "pousser", return_value=True):
+                serveur.deployer_dev()
+            self.assertEqual(run.call_args[0][0], ["git", "push", "-f", "-q", "origin", "HEAD:refs/heads/deployer-dev"])
+
 
 if __name__ == "__main__":
     unittest.main()

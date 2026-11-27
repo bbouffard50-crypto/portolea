@@ -390,7 +390,11 @@ async function construire(e) {
   etat.textContent = 'Mise à jour du site… (une dizaine de secondes)';
   try {
     const r = await api('api/construire', {});
-    if (r.ok) {
+    if (r.en_ligne) {
+      bouton.classList.remove('a-bouton--rappel');
+      etat.replaceChildren('Mise en ligne lancée : dev.portolea.com sera à jour dans 5 à 10 minutes. ',
+        el('a', { href: 'https://dev.portolea.com/fr/', target: '_blank', rel: 'noopener' }, 'Ouvrir dev ↗'));
+    } else if (r.ok) {
       bouton.classList.remove('a-bouton--rappel');
       etat.replaceChildren(`Site à jour (${r.duree} s). `,
         el('a', { href: `${E.site}/fr/`, target: '_blank', rel: 'noopener' }, 'Ouvrir le site ↗'),
