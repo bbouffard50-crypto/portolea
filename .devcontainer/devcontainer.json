@@ -7,7 +7,9 @@
     "ghcr.io/devcontainers/features/node:1": { "version": "22" }
   },
   "postCreateCommand": "bash .devcontainer/installer.sh",
-  "postStartCommand": "bash .devcontainer/demarrer.sh",
+  // Démarrage : tâche « Démarrer Portolea » (.vscode/tasks.json) à l'ouverture de l'éditeur ; un postStartCommand voit
+  // l'admin et le site tués à sa fin (essai du 27/11).
+  "customizations": { "vscode": { "settings": { "task.allowAutomaticTasks": "on" } } },
   "forwardPorts": [8003, 8000],
   "portsAttributes": {
     "8003": { "label": "Admin", "onAutoForward": "openBrowser" },

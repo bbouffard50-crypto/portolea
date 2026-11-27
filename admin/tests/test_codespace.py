@@ -61,6 +61,11 @@ class EnLigne(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("Secure", cookie)
         self.assertEqual(self.requete("POST", "/api/connexion", self.hote, f"http://{self.hote}", identifiants)[0], 403)
+        # ce que Codespaces transmet vraiment (27/11) : Host « localhost:<port> », Origin de l'adresse https
+        local = f"localhost:{self.http.server_port}"
+        self.assertEqual(self.requete("POST", "/api/connexion", local, f"https://{self.hote}", identifiants)[0], 200)
+        self.assertEqual(self.requete("POST", "/api/connexion", local, "https://autre.example", identifiants)[0], 403)
+        self.assertEqual(self.requete("POST", "/api/connexion", local, None, identifiants)[0], 403)  # sans Origin
 
     def test_acces_du_secret(self):
         self.acces.unlink()

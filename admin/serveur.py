@@ -874,11 +874,11 @@ class Admin(http.server.BaseHTTPRequestHandler):
         en_ligne = adresse_codespace(port)
         return self.headers.get("Host") in (f"localhost:{port}", f"127.0.0.1:{port}", en_ligne and en_ligne[8:])
 
-    def origine(self):
-        """L'en-tête Origin d'une page de cette admin : en https derrière Codespaces."""
-        hote = self.headers.get("Host")
-        en_ligne = adresse_codespace(self.server.server_port)
-        return en_ligne if en_ligne and hote == en_ligne[8:] else f"http://{hote}"
+    def origine_ok(self):
+        """L'en-tête Origin d'une page de cette admin : http://localhost:<port> sur le Mac, l'adresse https du port derrière
+        Codespaces, qui transmet pourtant un Host « localhost:<port> »."""
+        origine, port = self.headers.get("Origin"), self.server.server_port
+        return origine is not None and origine in (f"http://localhost:{port}", f"http://127.0.0.1:{port}", adresse_codespace(port))
 
     def jeton(self):
         cookie = re.search(r"(?:^|;\s*)portolea_admin=([\w-]+)", self.headers.get("Cookie") or "")
@@ -945,8 +945,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         # Une page d'un autre site peut viser localhost : elle n'envoie pas notre Origin, et son JSON exige une
         # requête préalable (CORS) à laquelle ce serveur ne répond pas.
-        origine_ok = self.headers.get("Origin") == self.origine()
-        if not (self.hote_connu() and origine_ok and self.headers.get("Content-Type", "").startswith("application/json")):
+        if not (self.hote_connu() and self.origine_ok() and self.headers.get("Content-Type", "").startswith("application/json")):
             return self.repondre(403, {"erreur": "Refusé"})
         chemin = urlsplit(self.path).path
         if chemin == "/api/connexion":
