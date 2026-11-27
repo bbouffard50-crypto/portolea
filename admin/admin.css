@@ -223,3 +223,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-sources summary { cursor: pointer; color: var(--large-fonce); }
 .a-sources ul { margin: var(--espace-1) 0 0; padding-left: 1.2em; max-height: 16em; overflow: auto; }
 .a-sources .a-aide { margin: 2px 0 0; }
+
+/* Vue « Membres » (D075) */
+.a-chiffres { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: 0 0 var(--espace-3); padding: 0; list-style: none; }
+.a-chiffres li { min-width: 120px; padding: var(--espace-2) var(--espace-3); border: 1px solid var(--trait); border-radius: 8px; background: var(--surface-creux); }
+.a-chiffres strong { display: block; font-size: 24px; line-height: 1.1; }
+.a-membres__haut { display: flex; flex-wrap: wrap; gap: var(--espace-5); margin-bottom: var(--espace-4); }
+.a-membres__haut section { flex: 1 1 320px; max-width: 520px; }
+.a-membres__haut ol { margin: var(--espace-1) 0 0; padding-left: 1.4em; }
+.a-barres { margin: var(--espace-1) 0 0; padding: 0; list-style: none; font-size: 14px; }
+.a-barres li { display: grid; grid-template-columns: 5em 1fr 3em; align-items: center; gap: var(--espace-2); }
+.a-barres span:nth-child(2) { height: 10px; border-radius: 3px; background: var(--large-fonce); }
+.a-membres td:first-child { min-width: 16em; }
+.a-membres .a-aide { margin: 2px 0 0; }
+.a-membres tr.a-bloque td { background: var(--danger-fond); }
+.a-membres td:last-child { white-space: nowrap; }

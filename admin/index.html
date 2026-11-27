@@ -16,6 +16,7 @@
   <script src="traces.js" defer></script>
   <script src="moderation.js" defer></script>
   <script src="sources.js" defer></script>
+  <script src="membres.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -27,6 +28,7 @@
       <button type="button" id="voir-avis" aria-pressed="false">Avis <span id="av-compte" class="a-badge a-badge--brouillon" hidden></span></button>
       <button type="button" id="voir-moderation" aria-pressed="false">À valider <span id="m-compte" class="a-badge a-badge--brouillon" hidden></span></button>
       <button type="button" id="voir-sources" aria-pressed="false">Sources</button>
+      <button type="button" id="voir-membres" aria-pressed="false">Membres</button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
     <a class="a-lien" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
@@ -99,6 +101,33 @@
     <div class="a-table-defile"><table class="a-table a-sources">
       <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan</th><th>Pages touchées</th><th>Prochain passage</th></tr></thead>
       <tbody id="s-corps"></tbody>
+    </table></div>
+  </main>
+  <main id="vue-membres" class="a-moderation" hidden>
+    <ul id="u-chiffres" class="a-chiffres"></ul>
+    <div class="a-moderation__barre">
+      <select id="u-filtre" aria-label="Filtrer les membres">
+        <option value="">Tous</option><option value="actifs">Connectés depuis 30 jours</option>
+        <option value="dormants">Sans connexion depuis 90 jours</option><option value="contributeurs">Contributeurs</option>
+        <option value="signales">Signalés</option><option value="bloques">Bloqués</option><option value="sans_profil">Sans profil</option>
+      </select>
+      <select id="u-tri" aria-label="Trier les membres">
+        <option value="cree_le">Plus récents</option><option value="derniere_connexion">Dernière connexion</option>
+        <option value="publiees">Plus gros contributeurs</option>
+      </select>
+      <input type="search" id="u-q" placeholder="Pseudo, adresse" aria-label="Chercher un membre">
+      <p id="u-resume" class="a-aide"></p>
+      <button type="button" id="u-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="u-message" class="a-message" aria-live="polite"></p>
+    <div class="a-membres__haut">
+      <section><h2 class="a-ecarts__titre">Plus gros contributeurs</h2>
+        <p class="a-aide">Avis, photos et suggestions publiés.</p><ol id="u-top"></ol></section>
+      <section><h2 class="a-ecarts__titre">Comptes créés par mois</h2><ul id="u-mois" class="a-barres"></ul></section>
+    </div>
+    <div class="a-table-defile"><table class="a-table a-membres">
+      <thead><tr><th>Membre</th><th>Créé le</th><th>Dernière connexion</th><th>Contributions</th><th>Actions</th></tr></thead>
+      <tbody id="u-corps"></tbody>
     </table></div>
   </main>
   <main id="vue-carte" class="a-corps" hidden>

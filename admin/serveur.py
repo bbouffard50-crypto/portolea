@@ -41,6 +41,7 @@ import donnees  # noqa: E402
 import evaluation  # noqa: E402
 import fiche_auto  # noqa: E402
 import medias  # noqa: E402
+import membres  # noqa: E402
 import moderation  # noqa: E402
 import page_lieu  # noqa: E402
 import services_port  # noqa: E402
@@ -54,6 +55,7 @@ SITE = "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
              "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
+             "/membres.js": (ICI / "membres.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -868,6 +870,11 @@ class Admin(http.server.BaseHTTPRequestHandler):
                 return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/ecarts":  # écarts entre avis et fiches, à arbitrer (D072)
             return self.repondre(200, ecarts_avis())
+        if url.path == "/api/membres":  # vue « Membres » : comptes, connexions, contributions (D075)
+            try:
+                return self.repondre(200, membres.lister())
+            except ValueError as err:
+                return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/sources":  # vue « Sources » : collectes, derniers passages, pages touchées, planification
             return self.repondre(200, collectes.mesurer(donnees.charger()))
         if url.path == "/api/bref":
@@ -906,7 +913,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/export": lambda e: exporter(set(e["cles"])),  # la liste affichée ; GET /api/export : tout
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": enregistrer_bref,
-                   "/api/moderation": decider_moderation, "/api/ecart": arbitrer,
+                   "/api/moderation": decider_moderation, "/api/ecart": arbitrer, "/api/membre": membres.agir,
                    "/api/photo-fiche": photo_vers_fiche}
         action = actions.get(urlsplit(self.path).path)
         if not action:
