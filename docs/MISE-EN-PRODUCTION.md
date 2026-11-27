@@ -62,7 +62,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C] Supabase : URL de redirection `https://dev.portolea.com/**` (connexion des membres sur dev).
 - [x] [C] Premier déploiement dev (go du fondateur, 27/11) : « Déployer dev » (6bfa487, 2 min 47 s), domaine `dev.portolea.com` dans Pages, CNAME `dev` → `dev.portolea.pages.dev`, `PUBLICATION_DEV=oui`. Vérifié : 302 vers la connexion Access.
 - [x] [C] Défaut corrigé : une variable de dépôt absente arrive vide sur GitHub ; le build la prenait pour réglée (plus de noindex, canoniques vides, météo lue à la racine). `or` au lieu d'une valeur par défaut, test `test_variables_vides`.
-- [ ] [F] `portolea.pages.dev` (production publiée le 27/11 avant D082, 3 déploiements) est public et sans noindex à cause de ce défaut : le réserver par Access jusqu'à la bascule ?
+- [x] [C] `portolea.pages.dev` (production publiée le 27/11 avant D082, public et sans noindex à cause de ce défaut) réservé par Access sur l'accord du fondateur (27/11) ; vérifié : 302 vers la connexion, déploiements par hachage compris. À garder après la bascule (évite un double du site). `portolea-binaires.pages.dev` reste public (photos et fonds de carte lus par le build, D076).
 - [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
 - [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).
