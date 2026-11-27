@@ -16,6 +16,12 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+try:  # Linux (Codespaces, D081) : pas de sips, pillow-heif ouvre le HEIC de l'iPhone
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
+
 import donnees
 import fiche_auto
 import photos

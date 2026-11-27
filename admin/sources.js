@@ -2,7 +2,6 @@
    son prochain passage planifié (admin/sources.py, /api/sources). Chargé après admin.js (el, api, $). */
 'use strict';
 (() => {
-  const SITE = 'http://localhost:8000';
   let charge = false;
 
   const quand = iso => new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -14,7 +13,7 @@
   const aide = t => el('p', { class: 'a-aide' }, t);
   const liste = (titre, elements) => !elements.length ? null :
     el('details', {}, el('summary', {}, titre), el('ul', {}, ...elements.map(x => el('li', {}, x))));
-  const page = u => el('a', { href: SITE + u, target: '_blank', rel: 'noopener' }, u);
+  const page = u => el('a', { href: E.site + u, target: '_blank', rel: 'noopener' }, u);  // E.site : aperçu local ou Codespaces (D081)
 
   function ligne(s) {
     const source = el('td', {}, el('strong', {}, s.nom), aide(`${s.fournisseur} · ${s.licence}`),

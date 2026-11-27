@@ -1,0 +1,27 @@
+// Admin en ligne par GitHub Codespaces (D081, docs/ADMIN.md § En ligne). Ports privés : seul le compte GitHub du fondateur
+// les ouvre. Secrets : GitHub → Settings → Codespaces → Secrets, donnés au dépôt portolea.
+{
+  "name": "Portolea — admin en ligne",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "bash .devcontainer/installer.sh",
+  "postStartCommand": "bash .devcontainer/demarrer.sh",
+  "forwardPorts": [8003, 8000],
+  "portsAttributes": {
+    "8003": { "label": "Admin", "onAutoForward": "openBrowser" },
+    "8000": { "label": "Site (aperçu)", "onAutoForward": "silent" }
+  },
+  "secrets": {
+    "PORTOLEA_ADMIN_ACCES": { "description": "Contenu de data/admin/acces.json du Mac : identifiant et empreinte du mot de passe de l'admin." },
+    "PORTOLEA_SUPABASE_URL": { "description": "Adresse du projet Supabase (ligne du même nom dans .env)." },
+    "PORTOLEA_SUPABASE_CLE": { "description": "Clé publique Supabase (.env)." },
+    "PORTOLEA_SUPABASE_SERVICE": { "description": "Clé de service Supabase (.env) : modération, membres." },
+    "PORTOLEA_FOURNISSEURS": { "description": "Fournisseurs de connexion actifs (.env)." },
+    "DEEPL_CLE": { "description": "Clé DeepL (.env) : traduction des avis." },
+    "YOUTUBE_API_KEY": { "description": "Clé YouTube (.env) : vérification des vidéos ajoutées." },
+    "CLOUDFLARE_API_TOKEN": { "description": "Jeton Cloudflare (Pages : modifier) : envoi des photos ajoutées vers portolea-binaires." },
+    "CLOUDFLARE_ACCOUNT_ID": { "description": "Identifiant du compte Cloudflare." }
+  }
+}

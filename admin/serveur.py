@@ -8,6 +8,8 @@ Usage : python3 admin/serveur.py   (ou double-clic sur « Administrer Portolea.c
   N'écoute que sur cette machine et refuse les requêtes venues d'une autre page (en-têtes Host et Origin).
   Le site local la sert aussi sur http://localhost:8000/admin/ (site/serveur.py). Identifiant et mot de passe : choisis à la
   première ouverture, gardés dans data/admin/acces.json (empreinte PBKDF2, hors Git) ; supprimer ce fichier pour les changer.
+  En ligne par GitHub Codespaces (D081, .devcontainer/) : l'adresse privée du port est acceptée, l'accès vient du secret
+  PORTOLEA_ADMIN_ACCES et chaque enregistrement devient un commit poussé sur main.
 """
 import base64
 import copy
@@ -16,6 +18,7 @@ import hmac
 import http.server
 import json
 import math
+import os
 import re
 import secrets
 import subprocess
@@ -52,7 +55,16 @@ import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
 PORTS = (8003, *range(8005, 8010))  # 8004 : relecture des mouillages (etl/attributs_mouillages.py)
-SITE = "http://localhost:8000"  # site/serveur.py
+CODESPACE = os.environ.get("CODESPACE_NAME")  # GitHub Codespaces (D081)
+
+
+def adresse_codespace(port):
+    """L'adresse https par laquelle Codespaces transfère ce port, accessible au seul compte GitHub du fondateur."""
+    domaine = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    return f"https://{CODESPACE}-{port}.{domaine}" if CODESPACE else None
+
+
+SITE = adresse_codespace(8000) or "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
              "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
@@ -65,6 +77,7 @@ ACCES = RACINE / "data/admin/acces.json"  # identifiant et empreinte du mot de p
 PUBLICS = {"/tokens.css"}  # la page de connexion en a besoin
 SESSIONS = {}  # jeton du cookie -> fin de validité ; relancer le serveur oblige à se reconnecter
 DUREE_SESSION = 12 * 3600
+POUSSEE = threading.Lock()  # Codespaces : une poussée vers GitHub à la fois
 ECHECS = []  # instants des essais manqués : cinq par minute au plus
 
 
@@ -73,7 +86,10 @@ def empreinte(mot, sel):
 
 
 def acces():
-    return json.loads(ACCES.read_text(encoding="utf-8")) if ACCES.exists() else None
+    if ACCES.exists():
+        return json.loads(ACCES.read_text(encoding="utf-8"))
+    secret = os.environ.get("PORTOLEA_ADMIN_ACCES")  # Codespaces : celui du Mac, en secret (D081)
+    return json.loads(secret) if secret else None
 
 
 def connexion(entree):
@@ -81,6 +97,8 @@ def connexion(entree):
     identifiant, mot = str(entree.get("identifiant") or "").strip(), str(entree.get("mot") or "")
     a = acces()
     if a is None:
+        if CODESPACE:  # le premier venu ne choisit pas le mot de passe d'une admin en ligne
+            raise ValueError("Accès non configuré : ajoutez le secret Codespaces PORTOLEA_ADMIN_ACCES (docs/ADMIN.md § En ligne).")
         if not identifiant or len(mot) < 10:
             raise ValueError("Un identifiant et un mot de passe de 10 caractères au moins.")
         sel = secrets.token_bytes(16)
@@ -808,6 +826,34 @@ def construire():
     return {"ok": ok and r.returncode == 0, "duree": round(time.time() - debut), "sortie": (sortie + r.stdout + r.stderr)[-3000:]}
 
 
+def sauvegarder(chemin):
+    """Codespaces (D081) : ce poste n'a pas d'autre copie, l'enregistrement devient donc un commit sur main, poussé en
+    arrière-plan. Rien ne change (lecture, export) : rien n'est commité."""
+    git = ["git", "-C", str(RACINE)]
+    subprocess.run(git + ["add", "-A"], check=True, capture_output=True)
+    if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
+        return False
+    subprocess.run(git + ["commit", "-q", "-m", f"Admin en ligne : {chemin.rsplit('/', 1)[-1]}"], check=True, capture_output=True)
+    threading.Thread(target=pousser, daemon=True).start()
+    return True
+
+
+def pousser():
+    """Photos et fonds de carte changés d'abord (comme etl/crochet_push.sh), puis main, après les commits faits ailleurs
+    (le Mac, les tâches de nuit). Un conflit laisse le commit ici, sans rien casser. Journal : data/admin/push.log."""
+    with POUSSEE, open(RACINE / "data/admin/push.log", "a", encoding="utf-8") as journal:
+        journal.write(time.strftime("%Y-%m-%d %H:%M:%S poussée\n", time.gmtime()))
+        journal.flush()
+        etape = lambda *cmd: subprocess.run(cmd, cwd=RACINE, stdout=journal, stderr=subprocess.STDOUT).returncode == 0
+        if not etape(sys.executable, "etl/binaires.py", "publier"):
+            return
+        with VERROU:  # le rebase réécrit les fichiers : pas pendant un enregistrement
+            if not etape("git", "pull", "--rebase", "--autostash", "-q", "origin", "main"):
+                etape("git", "rebase", "--abort")
+                return
+        etape("git", "push", "-q", "origin", "main")
+
+
 class Admin(http.server.BaseHTTPRequestHandler):
     def repondre(self, code, corps, type_="application/json", entetes=()):
         if not isinstance(corps, bytes):
@@ -824,7 +870,15 @@ class Admin(http.server.BaseHTTPRequestHandler):
 
     def hote_connu(self):
         """Un autre nom d'hôte qui pointerait vers cette machine (rebinding DNS) n'obtient rien."""
-        return self.headers.get("Host") in (f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}")
+        port = self.server.server_port
+        en_ligne = adresse_codespace(port)
+        return self.headers.get("Host") in (f"localhost:{port}", f"127.0.0.1:{port}", en_ligne and en_ligne[8:])
+
+    def origine(self):
+        """L'en-tête Origin d'une page de cette admin : en https derrière Codespaces."""
+        hote = self.headers.get("Host")
+        en_ligne = adresse_codespace(self.server.server_port)
+        return en_ligne if en_ligne and hote == en_ligne[8:] else f"http://{hote}"
 
     def jeton(self):
         cookie = re.search(r"(?:^|;\s*)portolea_admin=([\w-]+)", self.headers.get("Cookie") or "")
@@ -891,7 +945,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         # Une page d'un autre site peut viser localhost : elle n'envoie pas notre Origin, et son JSON exige une
         # requête préalable (CORS) à laquelle ce serveur ne répond pas.
-        origine_ok = self.headers.get("Origin") == f"http://{self.headers.get('Host')}"
+        origine_ok = self.headers.get("Origin") == self.origine()
         if not (self.hote_connu() and origine_ok and self.headers.get("Content-Type", "").startswith("application/json")):
             return self.repondre(403, {"erreur": "Refusé"})
         chemin = urlsplit(self.path).path
@@ -903,7 +957,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
                 return self.repondre(429, {"erreur": str(err)})
             except ValueError as err:
                 return self.repondre(401, {"erreur": str(err)})
-            return self.repondre(200, {}, entetes=[("Set-Cookie", f"portolea_admin={jeton}; Path=/; HttpOnly; SameSite=Strict; Max-Age={DUREE_SESSION}")])
+            return self.repondre(200, {}, entetes=[("Set-Cookie", f"portolea_admin={jeton}; Path=/; HttpOnly; SameSite=Strict; Max-Age={DUREE_SESSION}{'; Secure' if CODESPACE else ''}")])
         if chemin == "/api/deconnexion":
             SESSIONS.pop(self.jeton(), None)
             return self.repondre(200, {}, entetes=[("Set-Cookie", "portolea_admin=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0")])
@@ -924,6 +978,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
             entree = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
             with VERROU:
                 res = action(entree)
+                if CODESPACE:
+                    sauvegarder(urlsplit(self.path).path)
         except ValueError as err:  # json.JSONDecodeError compris
             return self.repondre(400, {"erreur": str(err)})
         except Exception as err:  # noqa: BLE001 : la page affiche le message plutôt qu'une connexion coupée
@@ -956,7 +1012,7 @@ def lancer():
             continue
     else:
         raise SystemExit("Ports 8003 et 8005 à 8009 occupés : fermez les fenêtres de Portolea déjà ouvertes")
-    adresse = f"http://localhost:{port}/"
+    adresse = (adresse_codespace(port) or f"http://localhost:{port}") + "/"
     print(f"Admin Portolea ouverte sur {adresse}\nFermez cette fenêtre (ou Ctrl+C) pour l'arrêter.")
     webbrowser.open(adresse)
     try:

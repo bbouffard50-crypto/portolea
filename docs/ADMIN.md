@@ -34,6 +34,14 @@ Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités)
 `data/review/attributs-mouillages.csv` (en bref, D016), `site/contenu/photos-escales.json` et `videos-escales.json` (médias, îles comprises).
 La fiche rédigée de Tyrrel Bay garde ses textes et photos dans `site/contenu/lieux/tyrrel-bay.json`. Changer un lieu d'île change l'adresse de sa fiche : relancer ensuite `etl/plan_port.py` et `etl/points_osm.py escales` pour retrouver son plan et ses repères OSM. Le texte d'une île qui partage la page de son pays (Dominique…) se saisit sur le pays.
 
+## En ligne (D081, GitHub Codespaces)
+Ouvrir : github.com/bbouffard50-crypto/portolea → Code → Codespaces → ouvrir (ou créer) le codespace ; l'onglet « Admin »
+s'ouvre seul (sinon onglet Ports → 8003), « Site (aperçu) » sur 8000 une fois le site construit (2 à 3 min).
+Une fois : secrets GitHub → Settings → Codespaces → Secrets, accès au dépôt portolea, noms et rôles listés dans
+`.devcontainer/devcontainer.json` (`PORTOLEA_ADMIN_ACCES` = contenu de `data/admin/acces.json`) ; dans le terminal du
+codespace, `claude` pour se connecter (traduction, agent). Chaque enregistrement est commité et poussé sur main ;
+journaux `/tmp/admin.log`, `/tmp/site.log`, `data/admin/push.log`. Compte GitHub : clé d'accès ou application de codes.
+
 ## Choix
 Une petite application web d'admin, séparée du site public, construite avec les mêmes briques gratuites :
 Astro + MapLibre (carte), Supabase (base PostGIS + comptes), hébergée sur Cloudflare Pages à l'adresse `admin.<domaine>`.
