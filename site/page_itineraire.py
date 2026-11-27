@@ -18,7 +18,7 @@ SYMBOLES = ("sailboat", "anchor", "ship", "moon", "sun", "clock", "route", "stam
             "shopping-basket", "droplets", "fuel", "camera", "wind", "waves", "turtle", "tree-palm", "footprints", "fish", "binoculars",
             "landmark", "star", "calendar-days", "music", "party-popper", "church", "coins", "shield", "radio", "compass", "navigation",
             "list-checks", "external-link", "x", "image", "send", "copy", "link", "ship-wheel", "shopping-cart", "octagon-alert", "file-down",
-            "phone")
+            "phone", "sliders-horizontal")
 BATEAUX = (("cata", "Catamaran"), ("mono", "Voilier monocoque"), ("moteur_lent", "Moteur, trawler"),
            ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide"))
 # Quatre styles de croisière (fondateur, 27/11/2026, D071) : chacun fixe le rythme et le choix des escales ; ils remplacent
@@ -170,7 +170,7 @@ def contenu(config):
             'à la mesure de votre bateau et de votre équipage.</p>'
             f'{demo}<div class="i-saisie" data-saisie>{formulaire()}{acces}</div></div>'
             f'<div class="i-une__cote"><h2 class="t-h3">Idées de croisière</h2>{idees()}{presentation()}</div></div></section>'
-            '<div class="i-rappel" data-rappel hidden><p data-rappel-texte></p>'
+            '<div class="i-rappel" data-rappel hidden><p data-rappel-texte></p><div class="i-rappel__reglages" data-rappel-reglages></div>'
             '<button class="n-btn n-btn--secondaire" type="button" data-modifier>Modifier ma demande</button></div>'
             f'{attente}<noscript><p class="n-alerte">Le calcul de l’itinéraire a besoin de JavaScript.</p></noscript>'
             '<p class="s-masque" role="status" data-annonce></p>'

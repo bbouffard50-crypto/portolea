@@ -229,7 +229,7 @@ class Page(unittest.TestCase):
         # D065 : à la fin du programme, une note, des raisons à choix fixes, des jours ; envoi par l'API REST, membres seulement.
         self.assertIn("data-modifier>Modifier ma demande</button></div>' + blocAvis() + '</div>'", SCRIPT)
         self.assertIn("api('/rest/v1/itineraire_retours', { method: 'POST', corps: corps })", SCRIPT)
-        for champ in ("note:", "raisons:", "jours:", "commentaire:", "parametres: demande", "programme: resumeAvis(programme)", "signaux: gestesAvis()"):
+        for champ in ("note:", "raisons:", "jours:", "commentaire:", "parametres: demande", "programme: resumeAvis(note)", "signaux: gestesAvis()"):
             self.assertIn(champ, SCRIPT[SCRIPT.index("function envoyerAvis"):SCRIPT.index("function connexionAvis")], champ)
         self.assertIn("data-avis-connexion", SCRIPT)  # un visiteur est invité à se connecter
         self.assertIn('maxlength="500"', SCRIPT)
@@ -245,6 +245,36 @@ class Page(unittest.TestCase):
         self.assertIn("ENABLE ROW LEVEL SECURITY", sql)
         self.assertNotRegex(sql, r"TO anon|FOR UPDATE")
         self.assertIn("'retours_itineraires'", sql)  # export RGPD
+
+    def test_avis_demande_au_bon_moment(self):
+        # Fondateur, 27/11/2026 : la question se pose après Enregistrer, PDF ou GPX, ou quand le programme est défait ; une fois par session.
+        demander = SCRIPT[SCRIPT.index("function demanderAvis"):SCRIPT.index("function fermerQuestion")]
+        self.assertIn("memo(CLE_QUESTION)", demander)
+        self.assertIn("noteDonnee === programme", demander)
+        self.assertIn("questionPour = programme", demander)
+        self.assertIn("demanderAvis('enregistre', document.querySelector('[data-envoi-fait]'))", SCRIPT)
+        self.assertIn("demanderAvis('gpx')", SCRIPT[SCRIPT.index("function gpx"):])
+        self.assertIn("demanderAvis('imprime')", SCRIPT[SCRIPT.index("window.addEventListener('afterprint'"):])
+        self.assertIn("demanderAvis('modifie')", SCRIPT[SCRIPT.index("function modifier"):SCRIPT.index("function modifier") + 400])
+        self.assertIn("if (signaux.changees.length === 2) demanderAvis('change')", SCRIPT[SCRIPT.index("function choisir"):])
+        self.assertIn('data-envoi-fait', (ICI.parent / "assets/itineraire-envoi.js").read_text(encoding="utf-8"))
+        for selecteur in (".i-question .v-note label", ".i-question .v-pastille"):
+            self.assertRegex(STYLES, re.escape(selecteur) + r" \{[^}]*var\(--cible-tactile\)", selecteur)
+        self.assertRegex(STYLES[STYLES.index("@media print"):], r"\.i-question,")
+
+    def test_reglages_en_haut(self):
+        # Style et vitesse s'ouvrent d'en haut (rappel, couverture, frise collée en haut), plus en bas des journées.
+        self.assertIn("data-rappel-reglages", HTML)
+        self.assertIn("boutonsReglages(programme)", SCRIPT[SCRIPT.index("function rappel"):])
+        self.assertIn('data-reglages-ouvrir="vitesse"', SCRIPT[SCRIPT.index("function couverture"):SCRIPT.index("function actions")])
+        self.assertIn('data-reglages-ouvrir="style"', SCRIPT[SCRIPT.index("function frise"):SCRIPT.index("function preparer")])
+        debut = SCRIPT.index("function afficher() {\n    var p = programme")
+        affichage = SCRIPT[debut:SCRIPT.index("resultat.hidden = false;", debut)]
+        self.assertNotIn("reglagesVitesse(", affichage)
+        self.assertIn("couverture(p) + variantes()", affichage)
+        self.assertIn("racine.querySelectorAll('[data-reglage]')", SCRIPT[SCRIPT.index("function recalculer"):])
+        for selecteur in (".i-pastille-reglage", ".i-frise__reglages"):
+            self.assertRegex(STYLES, re.escape(selecteur) + r" \{[^}]*min-height: var\(--cible-tactile\)", selecteur)
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

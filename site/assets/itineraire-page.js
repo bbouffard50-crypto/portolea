@@ -601,7 +601,7 @@
     if (avant.style) form.style.value = avant.style;
     form.nuit.checked = !!avant.nuit && avant.nuit !== 'non';
     var v = programme && programme.vitesses;   // le panneau des vitesses reprend les valeurs du programme affiché
-    if (v) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
+    if (v) racine.querySelectorAll('[data-reglage]').forEach(function (c) {
       var k = c.getAttribute('data-reglage');
       c.value = k === 'marge' ? Math.round((reglages.marge == null ? 0.15 : reglages.marge) * 100) : v[k];
     });
@@ -1110,7 +1110,9 @@
       + '<ul class="i-badges"><li class="n-badge">' + ico('gauge') + 'Niveau ' + p.niveau + ' sur 3</li>'
       + '<li class="n-badge">' + ico('sailboat') + esc({ cata: 'Catamaran', mono: 'Monocoque', moteur_lent: 'Trawler', moteur_semi: 'Vedette', moteur_rapide: 'Moteur rapide' }[b.type]) + ' ' + nombre(b.longueur) + ' m</li>'
       + (p.skipper ? '<li class="n-badge">' + ico('ship-wheel') + 'Skipper professionnel</li>' : '')
-      + (STYLES[p.rythme] ? '<li class="n-badge">' + STYLES[p.rythme] + '</li>' : '<li class="n-badge">Rythme ' + { detente: 'détente', equilibre: 'équilibré', intense: 'intense' }[p.rythme] + '</li>')
+      + (STYLES[p.rythme] ? '<li><button type="button" class="n-badge i-badge-reglage" data-reglages-ouvrir="style">' + STYLES[p.rythme] + '<span class="i-badge-reglage__geste"> · changer</span></button></li>'
+        : '<li class="n-badge">Rythme ' + { detente: 'détente', equilibre: 'équilibré', intense: 'intense' }[p.rythme] + '</li>')
+      + '<li><button type="button" class="n-badge i-badge-reglage" data-reglages-ouvrir="vitesse">' + ico('gauge') + vitesseDe(p) + '<span class="i-badge-reglage__geste"> · ajuster</span></button></li>'
       + (p.total.nuitsEnMer ? '<li class="n-badge">' + ico('moon') + pluriel(p.total.nuitsEnMer, 'nuit') + ' en mer</li>' : '')
       + (p.total.aubes ? '<li class="n-badge">' + ico('sun') + pluriel(p.total.aubes, 'départ') + ' à l’aube</li>' : '') + '</ul>'
       + '<div class="v-actions i-actions i-actions--tete">' + actions() + '</div></div></header>';
@@ -1274,7 +1276,8 @@
         + '<span class="i-frise__barre"><span style="width:' + (f.etape ? Math.max(6, Math.round(100 * f.etape.nm / maxi)) : 0) + '%"></span></span>'
         + '<span class="i-frise__signes">' + (clearances(x).length ? '<span class="i-frise__signe i-frise__signe--formalites" title="Clearance">' + ico('stamp') + '</span>' : '')
         + (v.ici && (x === 0 || v.sans >= 2) ? '<span class="i-frise__signe i-frise__signe--vivres" title="Avitaillement">' + ico('shopping-basket') + '</span>' : '') + '</span></button></li>';
-    }).join('') + '</ol></nav>';
+    }).join('') + '</ol><button type="button" class="i-frise__reglages" data-reglages-ouvrir="style" aria-label="Réglages du programme : style et vitesse">'
+      + ico('sliders-horizontal') + '<span>Réglages</span></button></nav>';
   }
   /* Avant de partir, dans la feuille du premier jour : les formalités du voyage, le plan d'avitaillement, le vent de la saison. */
   function preparer(p) {
@@ -1342,20 +1345,47 @@
         + '<span class="i-variante__etapes">' + etapes.slice(0, 6).join(' · ') + (etapes.length > 6 ? '…' : '') + '</span></button></li>';
     }).join('') + '</ul></section>';
   }
+  /* Style et vitesse se règlent dans un même panneau, ouvert d'en haut du programme (rappel, couverture, frise) : en bas de
+     quatorze journées, personne ne les trouvait (fondateur, 27/11/2026). `part` : la partie qui reçoit le focus. */
+  function vitesseDe(p) { return nombre(p.vitesses.voile || p.vitesses.moteur) + ' nœuds'; }
+  function boutonsReglages(p) {
+    return '<button type="button" class="i-pastille-reglage" data-reglages-ouvrir="style">' + ico('sliders-horizontal') + '<span><span class="i-pastille-reglage__mot">Style : </span><strong>' + (STYLES[p.rythme] || 'Équilibré') + '</strong></span></button>'
+      + '<button type="button" class="i-pastille-reglage" data-reglages-ouvrir="vitesse">' + ico('gauge') + '<span><span class="i-pastille-reglage__mot">Vitesse : </span><strong>' + vitesseDe(p) + '</strong></span></button>';
+  }
   function reglagesVitesse(p) {
     var v = p.vitesses;   // le style se change d'un geste, comme le rythme avant lui (D071)
-    return '<div class="i-rythmes" role="group" aria-label="Style de croisière"><span class="i-rythmes__titre">Style</span>' + Object.keys(STYLES).map(function (r) {
+    return '<div class="i-reglages__tete"><h2 class="t-h2" id="i-reglages-titre">Réglages du programme</h2>'
+      + '<button type="button" class="n-btn n-btn--discret i-reglages__fermer" data-reglages-fermer aria-label="Fermer">' + ico('x') + '</button></div>'
+      + '<section class="i-reglages__part" data-part="style"><h3 class="t-h3">Style de croisière</h3>'
+      + '<div class="i-rythmes" role="group" aria-label="Style de croisière">' + Object.keys(STYLES).map(function (r) {
       return '<button type="button" class="n-btn n-btn--secondaire" data-style="' + r + '" aria-pressed="' + (p.rythme === r) + '">' + STYLES[r] + '</button>';
-    }).join('') + '</div>'
-      + '<details class="v-plus i-reglages"><summary>' + ico('gauge') + 'Mon bateau va plus vite, ou moins vite</summary>'
+    }).join('') + '</div></section>'
+      + '<section class="i-reglages__part" data-part="vitesse"><h3 class="t-h3">Mon bateau va plus vite, ou moins vite</h3>'
       + '<p class="t-petit v-aide">Le programme compte ' + nombre(v.voile || v.moteur) + ' nœuds de vitesse de plan' + (v.voile ? ' à la voile (6,5 dans les canaux pour 5,5 de plan), ' + nombre(v.moteur) + ' au moteur' : '')
       + ', 15 % de marge et 30 min de manœuvres par étape. Changez ces valeurs : tout se recalcule.</p><div class="i-grille">'
       + (v.voile ? '<div class="n-champ"><label class="n-champ__label" for="r-voile">Vitesse à la voile (nœuds)</label><input class="n-champ__saisie" id="r-voile" data-reglage="voile" type="number" min="2" max="15" step="0.5" value="' + v.voile + '"></div>' : '')
       + '<div class="n-champ"><label class="n-champ__label" for="r-moteur">Vitesse au moteur (nœuds)</label><input class="n-champ__saisie" id="r-moteur" data-reglage="moteur" type="number" min="2" max="40" step="0.5" value="' + v.moteur + '"></div>'
       + '<div class="n-champ"><label class="n-champ__label" for="r-marge">Marge (%)</label><input class="n-champ__saisie" id="r-marge" data-reglage="marge" type="number" min="0" max="30" step="5" value="' + Math.round((reglages.marge == null ? 0.15 : reglages.marge) * 100) + '"></div>'
-      + '</div><div class="v-actions"><button class="n-btn n-btn--secondaire" type="button" data-recalculer>' + ico('refresh-cw') + 'Recalculer</button>'
-      + '<button class="n-btn n-btn--discret" type="button" data-reglages-defaut>Revenir aux valeurs de Portolea</button></div></details>';
+      + '</div><div class="v-actions"><button class="n-btn n-btn--primaire" type="button" data-recalculer>' + ico('refresh-cw') + 'Recalculer</button>'
+      + '<button class="n-btn n-btn--discret" type="button" data-reglages-defaut>Revenir aux valeurs de Portolea</button></div></section>';
   }
+  var panneau = null;
+  function ouvrirReglages(part) {
+    if (!programme) return;
+    if (!panneau) {
+      panneau = document.createElement('dialog');
+      panneau.className = 'k-dialogue i-reglages';
+      panneau.setAttribute('aria-labelledby', 'i-reglages-titre');
+      panneau.addEventListener('click', function (e) { if (e.target === panneau) panneau.close(); });   // un clic sur le fond ferme
+      racine.appendChild(panneau);   // dans la page : ses boutons passent par les écouteurs de la page
+    }
+    panneau.innerHTML = reglagesVitesse(programme);
+    if (panneau.showModal) panneau.showModal(); else panneau.setAttribute('open', '');
+    var cible = panneau.querySelector('[data-part="' + part + '"]');
+    var champ = part === 'vitesse' ? cible.querySelector('input') : cible.querySelector('[aria-pressed="true"]') || cible.querySelector('button');
+    if (champ) champ.focus();
+  }
+  function fermerReglages() { if (panneau && panneau.open) panneau.close(); }
   /* La demande en une ligne, sous laquelle le programme prend la page. */
   function rappel() {
     var b = demande.bateau, morceaux = [court(demande.depart) + (demande.retour && demande.retour !== demande.depart ? ' → ' + court(demande.retour) : ''), pluriel(programme.nuits, 'nuit')];
@@ -1363,10 +1393,12 @@
     morceaux.push({ cata: 'catamaran', mono: 'monocoque', moteur_lent: 'trawler', moteur_semi: 'vedette', moteur_rapide: 'moteur rapide' }[b.type] + ' ' + nombre(b.longueur) + ' m'
       + (demande.skipper ? ', avec skipper' : ''));
     racine.querySelector('[data-rappel-texte]').textContent = morceaux.join(' · ');
+    racine.querySelector('[data-rappel-reglages]').innerHTML = boutonsReglages(programme);
     racine.querySelector('[data-rappel]').hidden = false;
     racine.classList.add('i-page--programme');
   }
   function modifier() {
+    demanderAvis('modifie');
     racine.classList.remove('i-page--programme');
     racine.querySelector('[data-rappel]').hidden = true;
     form.scrollIntoView({ block: 'start' });
@@ -1374,16 +1406,16 @@
   }
   function afficher() {
     var p = programme, garde = carte ? carte.getContainer() : null;
+    if (question && questionPour !== programme && question.classList.contains('i-question--flottante')) fermerQuestion();
     photos = {};
     arreter();
     if (garde && garde.parentNode) garde.parentNode.removeChild(garde);
-    resultat.innerHTML = manques(p) + reserves(p) + couverture(p)
+    resultat.innerHTML = manques(p) + reserves(p) + couverture(p) + variantes()
       + '<div class="i-papier" data-planche="papier">' + plancheVoyage(p, 900, 380) + '</div>'   // la carte du voyage, sur le papier seulement
       + frise(p)
       + '<div class="i-corps"><div class="i-colonne">'
       + '<h3 class="i-rubrique">Le voyage en un coup d’œil</h3>' + table(p)
       + '<h3 class="i-rubrique">Le programme, jour par jour</h3><ol class="i-jours">' + p.jours.map(journee).join('') + '</ol>'
-      + variantes() + reglagesVitesse(p)
       + '<div class="v-actions i-actions">' + actions() + '<button class="n-btn n-btn--discret" type="button" data-modifier>Modifier ma demande</button></div>' + blocAvis() + '</div>'
       + '<aside class="i-cote" aria-label="Carte du tracé"><div class="i-carte" id="i-carte"></div>'
       + '<p class="i-carte__mention">Tracé indicatif : ce n’est pas une route de navigation.</p>'
@@ -1619,24 +1651,58 @@
     if (!cfg.url) return h + '<p class="t-petit">Site de test : les avis sur les programmes ne s’envoient pas encore.</p></section>';
     if (!session()) return h + '<p>Connectez-vous pour noter ce programme : vos retours servent à mieux composer les croisières.</p>'
       + '<button class="n-btn n-btn--secondaire" type="button" data-avis-connexion>Se connecter pour donner mon avis</button></section>';
+    return h + formAvis('i-avis', false, false) + '</section>';
+  }
+  /* Le formulaire, en bas du programme comme dans la question posée au bon moment : `id` sépare les deux, `bref` laisse les
+     jours et le mot au formulaire du bas, `ouvert` montre les raisons d'emblée (l'utilisateur vient de défaire le programme). */
+  function formAvis(id, bref, ouvert) {
     var etoiles = [1, 2, 3, 4, 5].map(function (n) {
-      return '<input type="radio" name="avis-note" value="' + n + '" id="i-avis-note-' + n + '" aria-label="' + n + ' étoile' + (n > 1 ? 's' : '') + ' de mer sur 5">'
-        + '<label for="i-avis-note-' + n + '"></label>';
+      return '<input type="radio" name="avis-note" value="' + n + '" id="' + id + '-note-' + n + '" aria-label="' + n + ' étoile' + (n > 1 ? 's' : '') + ' de mer sur 5">'
+        + '<label for="' + id + '-note-' + n + '"></label>';
     }).join('');
     var jours = programme.jours.map(function (f, x) { return pastille('avis-jour', x + 1, 'J' + (x + 1) + (f.nuit ? ' · ' + esc(court(f.nuit)) : '')); }).join('');
-    return h + '<form class="v-form i-avis__form" data-avis-form novalidate>'
+    return '<form class="v-form i-avis__form" data-avis-form novalidate>'
       + '<fieldset class="v-champ v-champ--note"><legend>Votre note</legend><div class="v-note" role="radiogroup">' + etoiles + '</div>'
       + '<p class="v-note__libelle" data-avis-libelle aria-live="polite"></p></fieldset>'
-      + '<div class="i-avis__suite" data-avis-suite hidden>'
+      + '<div class="i-avis__suite" data-avis-suite' + (ouvert ? '' : ' hidden') + '>'
       + '<fieldset class="v-champ"><legend>Ce qui pourrait être mieux <span class="v-facultatif">facultatif</span></legend><div class="v-pastilles" role="group">'
       + RAISONS.map(function (r) { return pastille('avis-raison', r[0], esc(r[1])); }).join('') + '</div></fieldset>'
-      + '<details class="i-avis__jours"><summary>' + ico('chevron-down') + 'Quels jours&nbsp;? <span class="v-facultatif">facultatif</span></summary><div class="v-pastilles" role="group">' + jours + '</div></details>'
-      + '<div class="n-champ"><label class="n-champ__label" for="i-avis-mot">Un mot de plus <span class="v-facultatif">facultatif, 500 caractères</span></label>'
-      + '<textarea class="n-champ__saisie i-avis__mot" id="i-avis-mot" name="mot" maxlength="500" rows="3"></textarea></div>'
+      + (bref ? '' : '<details class="i-avis__jours"><summary>' + ico('chevron-down') + 'Quels jours&nbsp;? <span class="v-facultatif">facultatif</span></summary><div class="v-pastilles" role="group">' + jours + '</div></details>'
+      + '<div class="n-champ"><label class="n-champ__label" for="' + id + '-mot">Un mot de plus <span class="v-facultatif">facultatif, 500 caractères</span></label>'
+      + '<textarea class="n-champ__saisie i-avis__mot" id="' + id + '-mot" name="mot" maxlength="500" rows="3"></textarea></div>')
       + '<p class="t-petit i-avis__mention">Partent avec votre note : votre demande (dates, bateau, niveau), le programme affiché et les escales que vous avez changées. Rien n’est publié.</p>'
       + '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>'
-      + '<div class="v-actions"><button class="n-btn n-btn--primaire" type="submit">Envoyer mon avis</button></div></div></form></section>';
+      + '<div class="v-actions"><button class="n-btn n-btn--primaire" type="submit">Envoyer mon avis</button></div></div></form>';
   }
+  /* La question posée au bon moment (fondateur, 27/11/2026 : « en bas, personne ne la verra ») : dans la confirmation de
+     l'envoi, après le PDF ou le GPX, ou quand l'utilisateur défait le programme (« Modifier ma demande », deux escales changées).
+     Une fois par session, jamais au défilement ; le bloc du bas reste. Elle porte sur le programme du moment où elle est posée. */
+  var CLE_QUESTION = 'portolea.itineraire.question', question = null, questionPour = null;
+  function demanderAvis(motif, hote) {
+    if (!cfg.url || !session() || !programme || noteDonnee === programme || memo(CLE_QUESTION)) return;
+    memo(CLE_QUESTION, '1');
+    var defait = motif === 'modifie' || motif === 'change';
+    fermerQuestion();
+    questionPour = programme;
+    question = document.createElement('section');
+    question.className = 'i-question' + (hote ? '' : ' i-question--flottante');
+    question.setAttribute('data-question', '');
+    question.setAttribute('aria-labelledby', 'i-question-titre');
+    question.innerHTML = '<div class="i-question__tete"><h2 class="i-question__titre" id="i-question-titre">'
+      + (defait ? 'Qu’est-ce qui n’allait pas dans ce programme&nbsp;?' : 'Ce programme vous convient&nbsp;?') + '</h2>'
+      + '<button type="button" class="n-btn n-btn--discret i-question__fermer" data-question-fermer aria-label="Plus tard">' + ico('x') + '</button></div>'
+      + '<p class="t-petit">' + (defait ? 'Une note et une raison suffisent : elles servent à mieux composer les croisières.' : 'Une note suffit : elle sert à mieux composer les croisières.') + '</p>'
+      + formAvis('i-question', true, defait);
+    // Ses propres écouteurs : dans la fenêtre de l'envoi, elle est hors de la page.
+    question.addEventListener('change', function (e) { if (e.target.name === 'avis-note') noterAvis(e.target); });
+    question.addEventListener('submit', function (e) { e.preventDefault(); envoyerAvis(e.target); });
+    question.addEventListener('click', function (e) { if (e.target.closest('[data-question-fermer]')) { e.stopPropagation(); fermerQuestion(); } });
+    var fenetre = hote && hote.closest('dialog');
+    if (fenetre) fenetre.addEventListener('close', fermerQuestion, { once: true });
+    (hote || racine).appendChild(question);
+    if (!hote) annoncer('Une question sur ce programme s’affiche en bas de l’écran.');
+  }
+  function fermerQuestion() { if (question && question.parentNode) question.parentNode.removeChild(question); question = null; }
   function noterAvis(choix) {
     var f = choix.form;
     f.querySelector('[data-avis-libelle]').textContent = NOTES_AVIS[+choix.value] || '';
@@ -1659,13 +1725,18 @@
     var dire_ = function (t) { alerte.textContent = t; alerte.hidden = !t; };
     if (!choix) return dire_('Choisissez une note de 1 à 5 étoiles.');
     var coches = function (nom) { return Array.prototype.map.call(f.querySelectorAll('input[name="' + nom + '"]:checked'), function (c) { return c.value; }); };
-    var note = programme, corps = { note: +choix.value, raisons: coches('avis-raison'), jours: coches('avis-jour').map(Number),
-      commentaire: f.mot.value.trim().slice(0, 500) || null, parametres: demande, programme: resumeAvis(programme), signaux: gestesAvis() };
+    var dansQuestion = !!f.closest('[data-question]'), note = dansQuestion ? questionPour : programme;
+    var corps = { note: +choix.value, raisons: coches('avis-raison'), jours: coches('avis-jour').map(Number),
+      commentaire: (f.mot && f.mot.value.trim().slice(0, 500)) || null, parametres: demande, programme: resumeAvis(note), signaux: gestesAvis() };
     dire_(''); bouton.disabled = true;
     rafraichir().then(function () { return api('/rest/v1/itineraire_retours', { method: 'POST', corps: corps }); }).then(function () {
       noteDonnee = note;
       var bloc = racine.querySelector('[data-avis]');
-      if (bloc && programme === note) bloc.querySelector('[data-avis-form]').outerHTML = merciAvis();
+      if (bloc && programme === note && bloc.querySelector('[data-avis-form]')) bloc.querySelector('[data-avis-form]').outerHTML = merciAvis();
+      if (question && questionPour === note) {   // la question se change en merci, puis s'efface ; celle de la fenêtre d'envoi reste
+        question.querySelector('[data-avis-form]').outerHTML = merciAvis();
+        if (!dansQuestion || question.classList.contains('i-question--flottante')) setTimeout(fermerQuestion, dansQuestion ? 2500 : 0);
+      }
       annoncer('Merci : votre avis sur ce programme est envoyé.');
     }, function (e) {
       bouton.disabled = false;
@@ -1713,6 +1784,7 @@
     var x = programme.jours.map(function (f) { return f.j; }).indexOf(j);
     voir(x, true);
     rendreFocus('#i-jour-' + x + ' .i-jour__titre');
+    if (signaux.changees.length === 2) demanderAvis('change');
   }
   /* La demande adaptée d'un geste pour atteindre une destination ou y rester (nuits, niveau, skipper, navigation de nuit) : la
      demande et le formulaire suivent, tout se recalcule ; si le calcul échoue, la demande d'avant revient (voir calculer). */
@@ -1728,7 +1800,7 @@
   function recalculer(defaut) {
     var avant = demande;
     reglages = {};
-    if (!defaut) resultat.querySelectorAll('[data-reglage]').forEach(function (c) {
+    if (!defaut) racine.querySelectorAll('[data-reglage]').forEach(function (c) {
       var v = parseFloat(c.value);
       if (!isNaN(v)) reglages[c.getAttribute('data-reglage')] = c.getAttribute('data-reglage') === 'marge' ? v / 100 : v;
     });
@@ -1744,7 +1816,7 @@
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([texte], { type: 'application/gpx+xml' }));
     a.download = 'croisiere-portolea.gpx'; a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    setTimeout(function () { URL.revokeObjectURL(a.href); demanderAvis('gpx'); }, 1000);
   }
   /* Impression, par le bouton comme par le menu du navigateur : ce qui est replié s'ouvre (les commerces d'un port une seule
      fois, le calcul des étapes reste replié), les photos des journées se chargent, les journées en mer passent en clair ; tout
@@ -1767,6 +1839,7 @@
   window.addEventListener('afterprint', function () {
     replis.forEach(function (d) { d.open = false; }); replis = [];
     sombres.forEach(function (li) { li.setAttribute('data-theme', 'dark'); }); sombres = [];
+    if (programme && !resultat.hidden) setTimeout(function () { demanderAvis('imprime'); }, 600);
   });
   function imprimer() { window.print(); }
 
@@ -1847,7 +1920,10 @@
       defile.scrollTo({ left: (rangPhoto(defile) + (b.classList.contains('l-galerie__suiv') ? 1 : -1)) * defile.clientWidth, behavior: calme() ? 'auto' : 'smooth' });
     }
     else if ((b = c('[data-carte]'))) { b.disabled = true; b.lastChild.textContent = 'Chargement de la carte…'; tracer(); }
+    else if ((b = c('[data-reglages-ouvrir]'))) ouvrirReglages(b.getAttribute('data-reglages-ouvrir'));
+    else if (c('[data-reglages-fermer]')) fermerReglages();
     else if ((b = c('[data-style]'))) {
+      fermerReglages();
       var avant = demande;
       demande = Object.assign({}, demande, { style: b.getAttribute('data-style'), imposes: {} });
       form.style.value = demande.style;
@@ -1864,8 +1940,8 @@
       racine.querySelector('[data-rappel]').scrollIntoView({ block: 'start' });
       rendreFocus();
     }
-    else if (c('[data-recalculer]')) recalculer(false);
-    else if (c('[data-reglages-defaut]')) recalculer(true);
+    else if (c('[data-recalculer]')) { recalculer(false); fermerReglages(); }
+    else if (c('[data-reglages-defaut]')) { recalculer(true); fermerReglages(); }
     else if (c('[data-modifier]')) modifier();
     else if (c('[data-gpx]')) gpx();
     else if (c('[data-enregistrer]') && window.portolea.envoyerItineraire) {  // D048 : itineraire-envoi.js
@@ -1877,7 +1953,10 @@
   });
   resultat.addEventListener('change', function (e) { if (e.target.name === 'avis-note') noterAvis(e.target); });
   resultat.addEventListener('submit', function (e) { if (e.target.hasAttribute('data-avis-form')) { e.preventDefault(); envoyerAvis(e.target); } });
-  document.addEventListener('portolea:itineraire-enregistre', function () { signaux.enregistre = true; });   // itineraire-envoi.js
+  document.addEventListener('portolea:itineraire-enregistre', function () {   // itineraire-envoi.js
+    signaux.enregistre = true;
+    demanderAvis('enregistre', document.querySelector('[data-envoi-fait]'));   // dans la confirmation « Lien prêt »
+  });
 
   /* ---- démarrage : les données (650 Ko) attendent le premier geste ou le temps mort qui suit le chargement de la page,
      sauf demande déjà en cours ; le profil préremplit alors le bateau, sans reprendre un champ déjà saisi ---- */
