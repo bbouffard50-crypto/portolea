@@ -98,7 +98,7 @@ def recompleter(lignes, d, lieux):
 def ecrire(lignes, chemin=evenements.CSV):
     Path(chemin).parent.mkdir(parents=True, exist_ok=True)
     with open(chemin, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=evenements.COLONNES)
+        w = csv.DictWriter(f, fieldnames=evenements.COLONNES, lineterminator="\n")
         w.writeheader()
         w.writerows({c: x.get(c, "") for c in evenements.COLONNES} for x in lignes)
 

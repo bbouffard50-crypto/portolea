@@ -24,3 +24,16 @@ de chaque mouillage et port, pour choisir la saison d'une escale au-delà de la 
   premier calcul ; chaque journée montre les événements à 3 M de l'escale du soir à sa date (édition datée, jour d'un rendez-vous
   hebdomadaire, sinon le mois « dates à confirmer »), une fois par programme, avec le conseil. Le moteur (`itineraire.json`, `ev`)
   donne 1,5 point à une escale où une édition datée couvre la nuit, 0,5 le jour d'un rendez-vous hebdomadaire.
+## Veille hebdomadaire (D073)
+- `python3 etl/lancer.py veille_evenements.py` (une fois par semaine ; GitHub Actions au lot 2) ; `--amorcer` complète le registre
+  `data/review/sources-evenements.csv` (`id`, `zone` = pays, `url`, `format` page | tribe | ics, `suivi`, `note`) depuis les URL du
+  calendrier : presse et articles datés en `suivi = non`. Une source ajoutée à la main y reste.
+- Sans LLM : robots.txt lu, curl toutes les 2 s, corps en cache `data/raw/veille-evenements/` (hors Git). Lus par code : Event
+  schema.org (JSON-LD), fichiers .ics liés depuis la page, API de The Events Calendar (Pure Grenada). Une édition à venir rapprochée
+  d'un événement du même pays (nom normalisé ≥ 0,85, mois commun) remplace `prochaine` et date la ligne ; annulée : retirée et signalée.
+- `prochaine` passée ou vide : recalculée par règle quand « quand » fixe la date (jour du mois, n-ième jour ou week-end du mois,
+  fêtes mobiles autour de Pâques ; un week-end à cheval sur deux mois est ambigu, donc sans règle) ; une phrase vague (environ, ou, parfois, autour, années, jours suivants…) n'a pas de règle et
+  une date passée est retirée, pour qu'aucune fiche n'annonce une édition finie.
+- État `data/review/veille-evenements.json` : par source empreinte du texte visible, code, échecs, `a_lire` (page changée sans
+  données structurées, pour le lot 2), puis candidats (éditions inconnues), signalements (source injoignable deux fois, annulation, édition annoncée déplacée de plus de 7 jours),
+  changements et bilan du passage. Vue « Sources » de l'admin : source `veille-evenements`.

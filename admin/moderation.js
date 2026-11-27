@@ -136,14 +136,17 @@
       const accepter = b(x.genre === 'ajout' ? 'Créer la fiche' : 'Accepter', null, true), ref = b('Refuser');
       accepter.addEventListener('click', async () => {
         if (x.genre !== 'ajout') { decider('accepter', {}); return; }
-        const SOUS_TYPE = { mouillage: 'Point de mouillage publié', port_marina: 'Port / quai', plongee_spot: 'Repère de baie / plan d’eau' };
+        const SOUS_TYPE = { mouillage: 'Point de mouillage publié', port_marina: 'Port / quai' };  // un quai arrive en port_marina (D077)
+        const port = (x.contenu || {}).port || {};
         try {
           const proche = lePlusProche(x.lat, x.lon);
           const r = await api('api/lieu', { k: null, nom: x.nom, sous_type: SOUS_TYPE[x.type_lieu] || SOUS_TYPE.mouillage, zone_key: proche ? proche.zone : '',
             lat: String(x.lat), lon: String(x.lon), coord_status: 'ok', statut_publication: 'brouillon', nature_repere: '', zone: [],
-            note: `Proposé par ${x.pseudo} (suggestion ${x.id})${x.texte ? ' : ' + x.texte.slice(0, 300) : ''}` });
+            note: `Proposé par ${x.pseudo} (suggestion ${x.id})${port.telephone ? ' · tél. ' + port.telephone : ''}${(x.contenu || {}).autres_noms ? ' · aussi appelé ' + x.contenu.autres_noms : ''}${x.texte ? ' : ' + x.texte.slice(0, 300) : ''}` });
+          const rep = await api('api/reporter', { k: r.k, contenu: x.contenu || {} });  // ce que le membre a saisi → En bref de la fiche
           charger(r.etat); rappeler();
-          decider('accepter', { place_ext_key: r.k });
+          await decider('accepter', { place_ext_key: r.k });
+          message(zoneMsg(), `Fiche créée en brouillon${rep.n ? ` avec ${rep.n} détail${rep.n > 1 ? 's' : ''} du membre` : ''}${rep.refuses.length ? ` (écartés : ${rep.refuses.join(', ')})` : ''}. Dans Tableaux, « Compléter avec l’agent » cherche ce qui manque.`);
         } catch (err) { message(zoneMsg(), err.message, true); }
       });
       ref.addEventListener('click', refuser);
@@ -202,11 +205,16 @@
       c.append(el('p', { class: 'a-aide' }, `${x.largeur} × ${x.hauteur}${x.legende ? ` · « ${x.legende} »` : ''}${x.avis_id ? ` · jointe à l’avis ${x.avis_id}` : ''}`));
       c.append(versFiche(x));
     } else if (genre === 'suggestion') {
-      if (x.genre === 'ajout') c.append(el('p', { class: 'a-carte__texte' }, `${x.nom} (${x.type_lieu}) · ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}${x.zone_ext_key ? ` · ${x.zone_ext_key}` : ''}`));
+      const port = (x.contenu || {}).port;
+      const TYPES = { mouillage: 'mouillage', port_marina: port && port.genre === 'quai' ? 'quai ou ponton' : 'port ou marina' };
+      if (x.genre === 'ajout') c.append(el('p', { class: 'a-carte__texte' }, `${x.nom} (${TYPES[x.type_lieu] || x.type_lieu}) · ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}${x.zone_ext_key ? ` · ${x.zone_ext_key}` : ''}`));
       if (x.texte) c.append(el('p', { class: 'a-carte__texte' }, x.texte));
       const contenu = x.contenu || {};
       const f = faits({ criteres: contenu.criteres, conditions: contenu.conditions, faits: contenu.faits, services: contenu.services });
       if (f) c.append(f);
+      if (port) c.append(el('p', { class: 'a-aide' }, [['vhf', 'VHF'], ['telephone', 'tél.'], ['places', 'places visiteurs'], ['tirant_m', 'tirant d’eau (m)']]
+        .filter(([k]) => port[k]).map(([k, t]) => `${t} ${port[k]}`).join(' · ')));
+      if (contenu.autres_noms) c.append(el('p', { class: 'a-aide' }, `Aussi appelé : ${contenu.autres_noms}`));
       if (contenu.modification) c.append(el('pre', { class: 'a-carte__texte' }, JSON.stringify(contenu.modification, null, 1)));
       if (x.genre === 'ajout') {
         const voir = el('button', { type: 'button', class: 'a-lien' }, 'Voir sur la carte');

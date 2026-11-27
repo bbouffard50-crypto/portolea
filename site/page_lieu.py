@@ -43,6 +43,7 @@ import referentiel  # noqa: E402
 import textes_uniques  # noqa: E402
 import carte_hero  # noqa: E402
 import geometrie  # noqa: E402
+import maj_fiches  # noqa: E402  (D076)
 import contacts as contacts_guide  # noqa: E402
 import donnees  # noqa: E402
 import corrections  # noqa: E402  (genres des repères du fondateur)
@@ -1356,7 +1357,8 @@ def bloc_corrections():
             f'<a href="/fr/compte/connexion/">Proposer une modification</a>&nbsp;· <a href="/fr/compte/connexion/">Signaler une erreur</a></p>'
             f'<div class="n-alerte">{icones.svg("info")}<div><div class="n-alerte__titre">Informations indicatives</div>Les profondeurs, '
             f'les tarifs et les services changent&nbsp;: faites-les confirmer sur place. Consultez les cartes marines et les bulletins '
-            f'officiels avant de naviguer. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div></section>')
+            f'officiels avant de naviguer. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div>'
+            f'{maj_fiches.MARQUE}</section>')  # date de mise à jour de la fiche (D076), remplie par build.py
 
 
 def colonne_principale(sections, ordre):

@@ -124,7 +124,9 @@ function ligneLieu(x) {
       'aria-label': 'Description' }), el('span', { class: 'a-aide' }, v.description ? 'Votre texte' : 'Vide : texte tiré des guides')),
     celluleActivites(v.activites),
     el('td', {}, bref, t.relu ? el('span', { class: 'a-badge a-badge--modifie' }, 'relu') : null,
-      t.bref_editable ? el('button', { type: 'button', class: 'a-lien', 'data-bref': x.k }, 'Modifier') : null),
+      t.bref_editable ? el('button', { type: 'button', class: 'a-lien', 'data-bref': x.k }, 'Modifier') : null,
+      ['mouillage', 'port_marina'].includes(x.type) && v.lat ? el('button', { type: 'button', class: 'a-lien', 'data-completer': x.k,
+        title: 'etl/completer_ia.py sur cette fiche, même en brouillon' }, 'Compléter avec l’agent') : null),
     el('td', {}, liste('statut_publication', [['publie', 'Publié'], ['brouillon', 'Brouillon'], ['archive', 'Archivé']], v.statut_publication,
       { 'aria-label': 'Publication' })));
 }
@@ -316,6 +318,33 @@ async function enregistrerBref() {
   }
 }
 
+// Agent de complétion d'une fiche, publiée ou en brouillon (admin/proposition.py, D077) : il remplit ce qui manque, la fiche le
+// montre « à confirmer ». `dire(texte, etat)` : etat = '' (en cours), 'ok' ou 'erreur'.
+async function completer(k, dire) {
+  try {
+    let r = await api('api/completer', { k, action: 'lancer' });
+    dire('Agent lancé : il cherche sur le web (quelques minutes).', '');
+    while (r.etat === 'en_cours') {
+      await new Promise(f => setTimeout(f, 5000));
+      r = await api('api/completer', { k, action: 'etat' });
+    }
+    if (r.code === 0) dire('Agent terminé : ses propositions sont dans « En bref » (« à confirmer » sur la fiche).', 'ok');
+    else dire(`L’agent s’est arrêté (code ${r.code}) : ${(r.fin || '').trim().split('\n').slice(-3).join(' ')}`, 'erreur');
+  } catch (err) {
+    dire(err.message, 'erreur');
+  }
+}
+
+function completerBref() {
+  const m = $('db-message'), k = brefDe;
+  completer(k, (texte, etat) => { if (brefDe !== k) return; m.className = `a-message${etat ? ` a-message--${etat}` : ''}`; m.textContent = texte; });
+}
+
+function completerLigne(b) {
+  b.disabled = true;
+  completer(b.dataset.completer, (texte, etat) => { b.title = texte; b.textContent = { '': 'Agent en cours…', ok: 'Agent terminé', erreur: 'Agent en échec' }[etat]; });
+}
+
 // ---- Branchements ----
 
 document.addEventListener('etat', async () => {
@@ -340,6 +369,7 @@ $('t-corps').addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.medias) ouvrirMedias(b.dataset.medias);
   else if (b.dataset.bref) ouvrirBref(b.dataset.bref);
+  else if (b.dataset.completer) completerLigne(b);
   else if (b.dataset.carte) { basculer('carte'); ouvrirLieu(parCle[b.dataset.carte], true); }
   else if (b.dataset.carteZone) { basculer('carte'); onglet('zones'); ouvrirZone(zones[b.dataset.carteZone]); }
 });
@@ -348,6 +378,7 @@ $('dm-photos').addEventListener('click', e => { const b = e.target.closest('[dat
 $('dm-envoyer').addEventListener('click', envoyerPhotos);
 $('dm-video').addEventListener('click', async () => { if (await agir({ action: 'ajouter_video', lien: $('dm-lien').value })) $('dm-lien').value = ''; });
 $('db-enregistrer').addEventListener('click', enregistrerBref);
+$('db-completer').addEventListener('click', completerBref);
 // ---- Export de la liste affichée (le lien « tout exporter » sert GET /api/export) ----
 
 function selection() { // ce que la vue ouverte affiche : { cles, nom du fichier }

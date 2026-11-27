@@ -39,6 +39,7 @@
     garder({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'),
       expires_at: Math.floor(Date.now() / 1000) + (parseInt(p.get('expires_in'), 10) || 3600) });
     history.replaceState(null, '', location.pathname + ancre);
+    window.portolea.suivre('login', {});  // D078 : retour du fournisseur (connexion_debut porte le fournisseur)
     return { ok: true };
   }
 
@@ -179,6 +180,7 @@
     }).then(function () { return pro ? creerPro(pro) : null; })
       .then(function () {
         history.replaceState(null, '', location.pathname + (pro ? '#entreprise' : ''));
+        window.portolea.suivre('sign_up', { pro: pro ? 'oui' : 'non' });
         dire(pro && pro.accord ? 'Bienvenue à bord, ' + profil.pseudo + ' ! ' + messageAnalyse() : 'Bienvenue à bord, ' + profil.pseudo + ' !');
         membre();
       })

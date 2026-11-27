@@ -927,6 +927,7 @@ class Carte(unittest.TestCase):
         autorises = {"www.openstreetmap.org", "protomaps.com", "creativecommons.org", "www.youtube.com", "www.youtube-nocookie.com", "i.ytimg.com"}
         autorises |= {re.match(r"https://([^/]+)", u).group(1) for u in RESEAUX}
         autorises.add("www.exemple.com")  # exemple de saisie dans un message d'erreur de compte.js, jamais chargé
+        autorises.add("www.googletagmanager.com")  # D078 : gtag.js, chargé par mesure.js après « Accepter » seulement
         scripts = {nom: texte for nom, texte in FICHIERS.items() if nom.startswith("assets/") and nom.endswith(".js")}
         self.assertIn("assets/carte-zones.js", scripts)
         self.assertIn("assets/en/carte-zones.js", scripts)
@@ -1786,7 +1787,7 @@ class Compte(unittest.TestCase):
                    "  'data-fournisseurs': 'google', 'data-cgu-version': '2026-11'};"
                    "const stock = {}, adresses = [];"
                    "const racine = {getAttribute: k => attrs[k], addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => []};"
-                   "global.window = {addEventListener: () => {}}; window.portolea = window.nootic = {dire: () => {}};"
+                   "global.window = {addEventListener: () => {}}; window.portolea = window.nootic = {dire: () => {}, suivre: () => {}};"
                    "global.localStorage = {getItem: k => stock[k] || null, setItem: (k, v) => { stock[k] = v; }, removeItem: k => { delete stock[k]; }};"
                    "global.sessionStorage = {getItem: () => null, setItem: () => {}, removeItem: () => {}};"
                    "global.history = {replaceState: (a, b, url) => adresses.push(url)};"

@@ -1,7 +1,8 @@
-/* Portolea — page « Proposer un lieu » (D042, docs/AVIS.md §7). HTML : site/page_proposer.py. Après site.js, carte.js et avis.js
+/* Portolea — page « Proposer un lieu » (D042, docs/AVIS.md §7 ; quatre étapes, D077). HTML : site/page_proposer.py. Après site.js, carte.js et avis.js
    (constructeurs du formulaire : window.portolea.avisFormulaire). Carte MapLibre pour placer le repère, doublons d'après
    l'index de recherche (lieux à moins de 1 000 m ; refus à moins de 200 m), envoi dans la table suggestions avec le jeton
-   du membre ; connexion à la demande, brouillon dans sessionStorage. Sans configuration : démo. */
+   du membre ; connexion à la demande, brouillon dans sessionStorage. Sans configuration : démo. Étapes : genre, position, nom
+   (assez pour créer la fiche : on peut envoyer), détails facultatifs. Un quai part comme un port, avec contenu.port.genre = quai. */
 (function () {
   'use strict';
   var racine = document.querySelector('.w-proposer');
@@ -13,9 +14,10 @@
   var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.proposer', CLE_OUVRIR = 'portolea.proposer.ouvrir';
   var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
   var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
-  var REFUS_M = 200, VOISINS_M = 1000;
+  var REFUS_M = 200, VOISINS_M = 1000, ETAPES = ['Le genre', 'La position', 'Le nom', 'Les détails'];
+  var GENRES = { mouillage: 'Mouillage', port_marina: 'Port ou marina', quai: 'Quai ou ponton' };
   var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
-  var form = racine.querySelector('form'), lieux = [], position = null, carte = null, repere = null, envoiEnCours = false, refPromesse = null;
+  var form = racine.querySelector('form'), etape = 1, lieux = [], position = null, carte = null, repere = null, envoiEnCours = false, refPromesse = null;
 
   /* ---- session (même rangement que compte.js) ---- */
   function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
@@ -133,10 +135,45 @@
     }).catch(function () { conteneur.textContent = 'Carte indisponible : écrivez les coordonnées.'; });
   }
 
+  /* ---- étapes ---- */
+  function lePlusProche(p) {
+    return lieux.length ? lieux.reduce(function (a, b) { return metres(p, { lat: b.la, lon: b.lo }) < metres(p, { lat: a.la, lon: a.lo }) ? b : a; }) : null;
+  }
+  function recap() {
+    var t = GENRES[form.elements.type_lieu.value] || '', proche = position && lePlusProche(position);
+    if (position) t += ' · ' + position.lat + ', ' + position.lon + (proche ? ' · près de ' + proche.n : '');
+    if (etape === 4 && form.elements.nom.value.trim()) t += ' · ' + form.elements.nom.value.trim();
+    racine.querySelectorAll('[data-recap]').forEach(function (el) { el.textContent = t; });
+  }
+  function verifier(n) {  // ce qu'il faut pour quitter l'étape n vers la suivante (ou pour envoyer, n = 3)
+    if (n === 1 && !form.elements.type_lieu.value) return 'Choisissez le genre de lieu.';
+    if (n === 2) {
+      if (!position) return 'Placez le lieu sur la carte ou écrivez ses coordonnées.';
+      var v = voisins(position);
+      if (v.length && v[0].d < REFUS_M) return 'Ce lieu existe déjà (' + v[0].lieu.n + ', à ' + Math.round(v[0].d) + ' m) : complétez sa fiche.';
+    }
+    var nom = form.elements.nom.value.trim();
+    if (n === 3 && (nom.length < 3 || nom.length > 80)) return 'Le nom fait 3 à 80 caractères.';
+    return '';
+  }
+  function aller(n) {
+    etape = Math.max(1, Math.min(ETAPES.length, n));
+    racine.querySelectorAll('[data-etape]').forEach(function (el) { el.hidden = +el.getAttribute('data-etape') !== etape; });
+    racine.querySelector('[data-progression]').textContent = 'Étape ' + etape + ' sur ' + ETAPES.length + ' · ' + ETAPES[etape - 1];
+    racine.querySelector('[data-barre]').style.width = Math.round(100 * etape / ETAPES.length) + '%';
+    erreur('');
+    recap();
+    if (etape === 2) { if (!carte) lancerCarte(); else carte.resize(); }
+    var champ = { 3: form.elements.nom, 4: form.elements.texte }[etape];
+    if (champ) champ.focus(); else racine.querySelector('[data-progression]').scrollIntoView({ block: 'nearest' });
+    brouillon();
+  }
+  function suivant() { var t = verifier(etape); if (t) erreur(t); else aller(etape + 1); }
+
   /* ---- brouillon et formulaire ---- */
   function brouillon() {
     try {
-      sessionStorage.setItem(CLE_BROUILLON, JSON.stringify({ type_lieu: form.elements.type_lieu.value, position: position, nom: form.elements.nom.value,
+      sessionStorage.setItem(CLE_BROUILLON, JSON.stringify({ etape: etape, type_lieu: form.elements.type_lieu.value, position: position, nom: form.elements.nom.value,
         autres_noms: form.elements.autres_noms.value, texte: form.elements.texte.value, blocs: F.lireBlocs(form) }));
     } catch (e) { /* plein */ }
   }
@@ -145,6 +182,7 @@
     try { b = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { b = null; }
     if (!b) return;
     if (b.type_lieu) form.elements.type_lieu.value = b.type_lieu;
+    if (b.etape) etape = b.etape;
     form.elements.nom.value = b.nom || ''; form.elements.autres_noms.value = b.autres_noms || ''; form.elements.texte.value = b.texte || '';
     if (b.position) placer(b.position, false);
     var blocs = { cond: (b.blocs || {}).conditions || {}, crit: (b.blocs || {}).criteres || {}, fait: (b.blocs || {}).faits || {} };
@@ -158,17 +196,19 @@
     typeChange();
   }
   function typeChange() {
-    var port = form.elements.type_lieu.value === 'port_marina';
+    var port = form.elements.type_lieu.value !== 'mouillage';
     racine.querySelector('[data-si-port]').hidden = !port;
     racine.querySelector('[data-niveau2-contenu]').hidden = port;
   }
   function formulaire(ref) {
     var zone = racine.querySelector('[data-niveau2-contenu]');
-    if (!zone.childElementCount) zone.innerHTML = F.niveau2(ref, 'mouillage', []);
+    if (!zone.childElementCount) {
+      zone.innerHTML = F.niveau2(ref, 'mouillage', []);
+      zone.querySelectorAll('fieldset').forEach(function (b) { if (b.querySelector('[name^="cond_"]')) b.remove(); });  // conditions du séjour : pas sur une fiche
+    }
     montrer('formulaire');
     restaurer();
-    lancerCarte();
-    form.elements.nom.focus();
+    aller(etape);
   }
   function demarrer() {
     if (!cfg.url) { montrer('demo'); return; }
@@ -204,27 +244,25 @@
   function envoyer() {
     if (envoiEnCours) return;
     var nom = form.elements.nom.value.trim(), texte = form.elements.texte.value.trim();
-    if (!position) return erreur('Placez le lieu sur la carte ou écrivez ses coordonnées.');
-    var v = voisins(position);
-    if (v.length && v[0].d < REFUS_M) return erreur('Ce lieu existe déjà (' + v[0].lieu.n + ', à ' + Math.round(v[0].d) + ' m) : complétez sa fiche.');
-    if (nom.length < 3 || nom.length > 80) return erreur('Le nom fait 3 à 80 caractères.');
+    for (var n = 1; n <= 3; n++) { var t = verifier(n); if (t) { aller(n); return erreur(t); } }
     if (texte.length > 1000) return erreur('Mille caractères au plus pour « Pourquoi y aller ».');
     erreur('');
-    var blocs = F.lireBlocs(form), contenu = {}, type = form.elements.type_lieu.value;
+    var blocs = F.lireBlocs(form), contenu = {}, genre = form.elements.type_lieu.value, type = genre === 'quai' ? 'port_marina' : genre;
     ['conditions', 'criteres', 'faits'].forEach(function (b) { if (Object.keys(blocs[b]).length && type === 'mouillage') contenu[b] = blocs[b]; });
     if (blocs.services.length && type === 'mouillage') contenu.services = blocs.services;
     if (type === 'port_marina') {
       var port = {};
       ['port_vhf', 'port_telephone', 'port_places', 'port_tirant_m'].forEach(function (n) { var x = form.elements[n].value.trim(); if (x) port[n.slice(5)] = x.slice(0, 40); });
+      if (genre === 'quai') port.genre = 'quai';
       if (Object.keys(port).length) contenu.port = port;
     }
     var autres = form.elements.autres_noms.value.trim();
     if (autres) contenu.autres_noms = autres.slice(0, 120);
-    var proche = v.length ? v[0].lieu : (lieux.length ? lieux.slice().sort(function (a, b) { return metres(position, { lat: a.la, lon: a.lo }) - metres(position, { lat: b.la, lon: b.lo }); })[0] : null);
+    var proche = lePlusProche(position);
     var corps = { genre: 'ajout', type_lieu: type, nom: nom, lat: position.lat, lon: position.lon, texte: texte || null, contenu: contenu,
       zone_ext_key: proche ? proche.u.split('/').slice(0, -2).join('/') + '/' : null };  // la page de l'île ou du pays du lieu le plus proche
-    var bouton = form.querySelector('[data-envoyer]');
-    envoiEnCours = true; bouton.disabled = true;
+    var boutons = form.querySelectorAll('[data-envoyer]');
+    envoiEnCours = true; boutons.forEach(function (b) { b.disabled = true; });
     api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
       sessionStorage.removeItem(CLE_BROUILLON);
       montrer('merci');
@@ -232,7 +270,7 @@
     }).catch(function (e) {
       if (e.statut === 401) { oublier(); demarrer(); return; }
       erreur(traduire(e));
-    }).then(function () { envoiEnCours = false; bouton.disabled = false; });
+    }).then(function () { envoiEnCours = false; boutons.forEach(function (b) { b.disabled = false; }); });
   }
 
   /* ---- branchement ---- */
@@ -242,6 +280,8 @@
       if (f.hasAttribute('data-bientot')) { dire(NOMS[f.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.'); return; }
       connecter(f.getAttribute('data-fournisseur')); return;
     }
+    if (e.target.closest('[data-suivant]')) { suivant(); return; }
+    if (e.target.closest('[data-retour]')) { aller(etape - 1); return; }
     if (e.target.closest('[data-ma-position]')) {
       if (!navigator.geolocation) { dire('Votre navigateur ne donne pas la position.'); return; }
       navigator.geolocation.getCurrentPosition(function (p) { placer({ lat: p.coords.latitude, lon: p.coords.longitude }, false); },
@@ -259,14 +299,14 @@
     var label = e.target.closest('.v-pastille'), radio = label && label.querySelector('input[type="radio"]');
     if (radio && radio.checked) radio.setAttribute('data-etait', '1');
   });
-  form.addEventListener('submit', function (e) { e.preventDefault(); envoyer(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (etape < 3) suivant(); else envoyer(); });  // Entrée avant le nom : étape suivante
   form.addEventListener('input', function (e) {
     if (e.target.name === 'texte') racine.querySelector('[data-compteur]').textContent = String(e.target.value.length);
     if (e.target.name !== 'position') brouillon();
   });
   form.addEventListener('change', function (e) {
     if (e.target.name === 'position') { var p = lireCoordonnees(e.target.value); if (p) placer(p, false); else if (e.target.value.trim()) erreur('Coordonnées illisibles : 14°28.5\'N 61°05\'W ou 14.475, -61.083.'); }
-    if (e.target.name === 'type_lieu') typeChange();
+    if (e.target.name === 'type_lieu') { typeChange(); aller(2); return; }  // un clic sur le genre passe à la position
     brouillon();
   });
 

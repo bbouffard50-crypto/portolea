@@ -131,8 +131,9 @@ trouvez pas ? Proposez ce lieu », la fonction `recherche-vide.js` compte déjà
 sur la carte des pages de zone et dans l'espace membre (onglet « Mes suggestions ») ; page dédiée `/fr/proposer-un-lieu/`
 (hors moteurs de recherche).
 
-**Formulaire court** (D005), une colonne, carte en tête :
-1. **Type** : mouillage, port ou marina, spot de plongée (types du MVP ; les autres après).
+**Formulaire court** (D005), une colonne, carte en tête ; depuis D077, **quatre étapes** (genre → position → nom, assez pour
+envoyer → détails facultatifs), sans spot de plongée et sans les conditions du séjour :
+1. **Type** : mouillage, port ou marina, quai ou ponton (D077 : un quai part comme un port, `contenu.port.genre = quai`).
 2. **Position** : clic ou glisser sur la carte MapLibre (fond OSM/OpenSeaMap), ou saisie « 14°28.5'N 61°05'W » / décimal (le
    lecteur de coordonnées de la recherche D035), ou « Ma position ». Rappel CLAUDE.md §8 : « un repère, pas un point d'approche ».
    Pays et île déduits de la zone la plus proche (déterministe, comme « Ajouter un point » de l'admin), modifiables.

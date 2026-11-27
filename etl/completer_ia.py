@@ -386,11 +386,15 @@ def redigees():
 
 def mouillages(d, pays, lieu=None, type_="mouillage"):
     """Les mouillages (ou les ports : `type_` = port_marina) placés des pays demandés (« tous » = tous), ou ceux dont la clé ou le
-    nom contient `lieu`."""
+    nom contient `lieu` (une clé entière : ce lieu seul)."""
+    exacte = lieu and any(l["ext_key"] == lieu for l in d["lieux"])  # une clé entière (bouton de l'admin) : cette fiche seule
     for l in fiche_auto.escales(d, set()):
         if l["type"] != type_:
             continue
-        if lieu:
+        if exacte:
+            if l["ext_key"] == lieu:
+                yield l
+        elif lieu:
             if lieu.lower() in l["ext_key"].lower() or lieu.lower() in l["nom"].lower():
                 yield l
         elif "tous" in pays or d["par_cle"][l["zone_key"]]["pays"] in pays:
@@ -402,7 +406,7 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
     """`genre` : « mouillage » (grille D029, attributs-ia.csv) ou « port » (grille D052, attributs-ports-ia.csv)."""
     port = genre == "port"
     sortie, cibles_ = (SORTIE_PORT, CIBLES_PORT) if port else (SORTIE, CIBLES)
-    d = donnees.charger()
+    d = donnees.charger(brouillons=lieu is not None)  # --lieu : une fiche encore en brouillon aussi (D077)
     deja = appuyees(lire(sortie)) if pauvres is not None else None
     groupes = lire_groupes() if facebook else []
     if facebook and not groupes:

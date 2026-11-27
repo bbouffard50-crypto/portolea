@@ -333,9 +333,11 @@ def espace():
                               (f"/{lg}/itineraires/nouveau/", "Préparer un itinéraire")) + "</div>"
                        + '<p class="t-petit k-legal">' + icones.svg("link") + 'Un lien envoyé s’ouvre sans compte ; « Révoquer » le coupe aussitôt.</p>',
         "entreprise": panneau_entreprise(),
-        "suggestions": '<h1 class="t-h1">Mes suggestions</h1><div data-liste="suggestions">'
-                       + vide("map-pin-plus", "Un lieu manque, une position ou un service a changé ? Proposez-le : un modérateur relit avant publication.",
-                              (f"/{lg}/proposer-un-lieu/", "Proposer un lieu")) + "</div>",
+        "suggestions": '<h1 class="t-h1">Mes suggestions</h1>'  # D077 : le bouton reste quand la liste se remplit
+                       + f'<p><a class="n-btn n-btn--primaire" href="/{lg}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>'
+                       + '<div data-liste="suggestions">'
+                       + vide("map-pin-plus", "Un lieu manque, une position ou un service a changé ? Proposez-le : un modérateur relit avant publication.")
+                       + "</div>",
         "profil": "".join([
             '<h1 class="t-h1">Profil</h1>', '<form class="k-form" data-form-profil novalidate>',
             champ("p-pseudo", "Pseudo", '<input class="n-champ__saisie" id="p-pseudo" name="pseudo" type="text" minlength="3" maxlength="30" required>'),

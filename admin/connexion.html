@@ -15,6 +15,11 @@
     button { padding: 10px; border: 0; border-radius: 6px; background: var(--large, #0b4f6c); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
     p { margin: 0; font-size: 13px; }
     #erreur { color: #b42318; }
+    .champ { display: grid; gap: 4px; }
+    .mdp { position: relative; display: grid; }
+    .mdp input { padding-right: 44px; }
+    .oeil { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 36px; height: 36px; padding: 0; display: grid; place-items: center; background: none; color: #56636e; }
+    .oeil:focus-visible { outline: 2px solid var(--large, #0b4f6c); }
     [hidden] { display: none; }
   </style>
 </head>
@@ -23,14 +28,23 @@
     <h1>Portolea <span style="font-weight:400">administration</span></h1>
     <p id="aide" hidden>Première ouverture : choisissez l'identifiant et le mot de passe de l'admin (10 caractères au moins).</p>
     <label>Identifiant <input id="identifiant" autocomplete="username" required></label>
-    <label>Mot de passe <input id="mot" type="password" autocomplete="current-password" required></label>
-    <label id="l-confirmation" hidden>Confirmer le mot de passe <input id="confirmation" type="password" autocomplete="new-password"></label>
+    <div class="champ"><label for="mot">Mot de passe</label><span class="mdp"><input id="mot" type="password" autocomplete="current-password" required><button type="button" class="oeil" aria-controls="mot"></button></span></div>
+    <div class="champ" id="l-confirmation" hidden><label for="confirmation">Confirmer le mot de passe</label><span class="mdp"><input id="confirmation" type="password" autocomplete="new-password"><button type="button" class="oeil" aria-controls="confirmation"></button></span></div>
     <button id="valider">Se connecter</button>
     <p id="erreur" role="alert"></p>
   </form>
   <script>
     const creer = document.documentElement.dataset.creer === '1';
     const $ = id => document.getElementById(id);
+    const svg = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const OEIL = svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+    const BARRE = svg('<path d="M2 12s3.5-7 10-7c2 0 3.7.7 5.1 1.6M22 12s-3.5 7-10 7c-2 0-3.7-.7-5.1-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/>');
+    document.querySelectorAll('.oeil').forEach(b => {
+      const champ = $(b.getAttribute('aria-controls'));
+      const maj = () => { const vu = champ.type === 'text'; b.innerHTML = vu ? BARRE : OEIL; b.setAttribute('aria-label', vu ? 'Masquer le mot de passe' : 'Afficher le mot de passe'); };
+      b.addEventListener('click', () => { champ.type = champ.type === 'password' ? 'text' : 'password'; maj(); champ.focus(); });
+      maj();
+    });
     if (creer) {
       $('aide').hidden = $('l-confirmation').hidden = false;
       $('mot').autocomplete = 'new-password';

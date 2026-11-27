@@ -245,6 +245,12 @@ def bloc_identite(f, c, z, dr, pays):
     return puces + (f'<dl class="z-dl">{dl}</dl>' if dl else "")
 
 
+def proposer():
+    """Sous les escales d'une destination : un lieu qui manque se propose (D077)."""
+    return ('<p class="z-proposer">Il manque un mouillage, un port ou un quai&nbsp;? '
+            f'<a class="n-btn n-btn--secondaire" href="/{donnees.LANGUE}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>')
+
+
 def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, iles="", ouvert=""):
     """Les parties d'une page de destination, dans l'ordre d'un équipage qui prépare son escale :
     où s'arrêter, comment arriver, quand venir, puis l'île elle-même. Renvoie (drapeau, puces, chapô, parties).
@@ -263,7 +269,7 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, il
     if escales and (len(lieux) > LISTE_OUVERTE or iles):  # la carte (et les cartes d'îles) les montrent déjà : la liste ne repousse pas la suite
         n = len(lieux) - ouvert.count("<li>")
         escales = f'<details class="z-liste"><summary class="n-btn n-btn--secondaire">Voir la liste des {n} escales</summary>{escales}</details>'
-    escales = carte + iles + ouvert + escales
+    escales = carte + iles + ouvert + escales + proposer()
     paragraphes = "".join(f"<p>{e(x)}</p>" for x in c.get("description", []))
     histoire = "".join(f'<li><span class="z-frise__date">{e(a)}</span><p>{e(t)}</p></li>' for a, t in c.get("histoire", []))
     pays = z["niveau"] == "pays" or d["chemins"][z["pays"]] == relatif

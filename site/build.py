@@ -41,6 +41,7 @@ import classement  # noqa: E402
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
 import evenements  # noqa: E402
+import maj_fiches  # noqa: E402  (D076 : date de mise à jour des fiches)
 import i18n  # noqa: E402  (D043 : versions dans les autres langues)
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, questions_reponses, remplir  # noqa: E402,F401  (SITE_URL : lu par les tests)
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
@@ -49,7 +50,7 @@ DIST = RACINE / "dist"
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
 SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js", "compte.js", "avis.js", "proposer.js",
-           "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage
+           "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js", "mesure.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage ; D078 : mesure d'audience
 SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
 RECHERCHE_ENTETE = (
@@ -149,6 +150,8 @@ def page_recherche():
         + "".join(f'<button class="n-filtre" type="button" data-filtre="{t}" aria-pressed="{str(not t).lower()}">{e(n)}</button>'
                   for t, n in filtres) + "</div>",
         '<p class="r-compte" aria-live="polite"></p>', '<ol class="r-liste"></ol>',
+        f'<p class="r-proposer">Vous ne trouvez pas un mouillage, un port ou un quai&nbsp;? '  # D077
+        f'<a class="n-btn n-btn--secondaire" href="/{donnees.LANGUE}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>',
         f'<noscript><p>La recherche a besoin de JavaScript. Parcourez <a href="/{donnees.LANGUE}/{donnees.BASSIN}/">toutes les destinations</a>.</p></noscript>',
         '<svg class="s-symboles" aria-hidden="true" focusable="false">'
         + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES_RECHERCHE) + "</svg>",
@@ -258,6 +261,7 @@ def assembler():
     rangs["notes"].update(rangs["ports"]["notes"])  # la note d'un port voisin, sur la carte et dans la liste
     pages_lieux = [page_lieu.construire(d, nom, fiche, apercu=apercu, classement_=rangs) for nom, fiche, apercu in a_construire]
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
+    maj_fiches.appliquer(pages_lieux)  # D076 : avant les aperçus et les traductions
     pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux}, rangs)
     pages = [page_accueil.construire(d, exemple, rangs)] + pages_lieux + pages_zones
 
@@ -332,8 +336,8 @@ def assembler():
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
     for page in pages + fixes + carte + itineraire + [page_introuvable(), recherche] + page_compte.construire() + page_proposer.construire() + page_partage.construire():  # compte, proposer : hors plan du site
         # D031 : recherche.js partout, et un champ de recherche dans l'en-tête (D060 : sur l'accueil aussi, montré par accueil.js
-        # quand le héros est passé ; la page de résultats a le sien)
-        page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "recherche.js") if nom == "site.js" else (nom,))]
+        # quand le héros est passé ; la page de résultats a le sien) ; D078 : mesure.js partout, juste après site.js
+        page["scripts"] = [s for nom in page["scripts"] for s in ((nom, "mesure.js", "recherche.js") if nom == "site.js" else (nom,))]
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
@@ -394,6 +398,7 @@ def ecrire(fichiers):
 if __name__ == "__main__":
     fichiers = assembler()
     ecrire(fichiers)
+    maj_fiches.ecrire()
     for chemin, texte in fichiers.items():
         print(f"{len(texte.encode('utf-8')) / 1024:7.1f} ko  dist/{chemin}")
     copies = binaires()

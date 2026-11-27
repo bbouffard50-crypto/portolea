@@ -1,0 +1,34 @@
+"""D076 : la date d'une fiche ne bouge que si son contenu change."""
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import maj_fiches  # noqa: E402
+
+
+def page(texte, relatif="/fr/a/"):
+    return {"relatif": relatif, "contenu": f"<p>{texte}</p>{maj_fiches.MARQUE}", "contenu_apercu": maj_fiches.MARQUE}
+
+
+class Dater(unittest.TestCase):
+    def test_date_gardee_si_contenu_identique(self):
+        r1 = maj_fiches.dater([page("abri sud")], {}, date(2026, 11, 1))
+        p = page("abri sud")
+        r2 = maj_fiches.dater([p], r1, date(2026, 12, 5))
+        self.assertEqual(r2["/fr/a/"]["date"], "2026-11-01")
+        self.assertIn('datetime="2026-11-01">1er novembre 2026</time>', p["contenu"])
+        self.assertNotIn(maj_fiches.MARQUE, p["contenu_apercu"])
+
+    def test_date_du_jour_si_contenu_change(self):
+        r1 = maj_fiches.dater([page("abri sud")], {}, date(2026, 11, 1))
+        r2 = maj_fiches.dater([page("abri nord")], r1, date(2026, 12, 5))
+        self.assertEqual(r2["/fr/a/"]["date"], "2026-12-05")
+
+    def test_page_sans_marque_ignoree(self):
+        self.assertEqual(maj_fiches.dater([{"relatif": "/fr/b/", "contenu": "<p>x</p>"}], {}, date(2026, 11, 1)), {})
+
+
+if __name__ == "__main__":
+    unittest.main()

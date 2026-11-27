@@ -58,5 +58,6 @@
     if (inscription) inscription.remove();
   }
 
-  window.portolea = { apercu: apercu, dire: dire, aller: aller };
+  // suivre(nom, params) : un événement de mesure d’audience (D078), remplacé par mesure.js ; sans lui, rien ne part.
+  window.portolea = { apercu: apercu, dire: dire, aller: aller, suivre: function () {} };
 })();

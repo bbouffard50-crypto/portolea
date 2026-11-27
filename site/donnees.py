@@ -172,9 +172,11 @@ def compter(par_cle, lieux):
     return total, par_type
 
 
-def charger():
+def charger(brouillons=False):
+    """`brouillons` : les fiches en brouillon en plus des publiées (l'agent de complétion sur une fiche de l'admin, D077)."""
     zones, lieux = imp.load()
-    lieux = [x for x in lieux if x["statut_publication"] == "publie"]  # brouillons et archives restent dans l'admin
+    garder = ("publie", "brouillon") if brouillons else ("publie",)
+    lieux = [x for x in lieux if x["statut_publication"] in garder]  # brouillons et archives restent dans l'admin
     par_cle = {z["ext_key"]: z for z in zones}
     chemins = chemins_zones(zones)
     total, par_type = compter(par_cle, lieux)

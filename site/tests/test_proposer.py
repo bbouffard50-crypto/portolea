@@ -28,17 +28,29 @@ class Page(unittest.TestCase):
         self.assertNotIn("{{", HTML)
         for etat in ("attente", "demo", "connexion", "formulaire", "merci"):
             self.assertIn(f'data-etat="{etat}" hidden', HTML, etat)
-        self.assertEqual(re.findall(r'name="type_lieu" value="([a-z_]+)"', HTML), ["mouillage", "port_marina", "plongee_spot"])
+        self.assertEqual(re.findall(r'name="type_lieu" value="([a-z_]+)"', HTML), ["mouillage", "port_marina", "quai"])  # pas de plongée (D077)
+        self.assertNotIn("plong", HTML.lower())
         for champ in ('id="w-carte"', 'name="position"', "data-ma-position", "data-doublons", 'name="nom" type="text" minlength="3" maxlength="80" required',
                       'name="texte" maxlength="1000"', "data-niveau2-contenu", "data-si-port", 'name="port_vhf"', 'name="port_tirant_m"',
                       'data-index="/assets/recherche.json"', 'data-fond="/assets/carte/antilles.pmtiles"', "data-fournisseurs-liste"):
             self.assertIn(champ, HTML, champ)
         self.assertIn("Un repère, pas un point d’approche", HTML)  # CLAUDE.md §8
 
+    def test_etapes(self):
+        """Genre, position, nom (assez pour créer la fiche : on envoie dès l'étape 3), puis détails facultatifs."""
+        self.assertEqual(re.findall(r'data-etape="(\d)"( hidden)?', HTML), [("1", ""), ("2", " hidden"), ("3", " hidden"), ("4", " hidden")])
+        etapes = re.split(r'data-etape="\d"', HTML)[1:]
+        self.assertIn('name="type_lieu"', etapes[0]); self.assertIn('id="w-carte"', etapes[1])
+        self.assertIn('name="nom"', etapes[2]); self.assertIn('name="texte"', etapes[3]); self.assertIn("data-niveau2-contenu", etapes[3])
+        self.assertEqual([e.count("data-envoyer") for e in etapes], [0, 0, 1, 1])
+        self.assertEqual(HTML.count('required'), 1)  # seul le nom est un champ obligatoire du formulaire
+        self.assertIn("Trois informations suffisent", HTML)
+
     def test_script(self):
         for attendu in ("REFUS_M = 200", "VOISINS_M = 1000", "'/rest/v1/suggestions'", "genre: 'ajout'", "window.portolea.avisFormulaire",
                         "F.niveau2(ref, 'mouillage', [])", "F.lireBlocs(form)", "zone_ext_key", "'portolea.retour'", "navigator.geolocation",
-                        "data-decochable", "Compléter ou corriger ce lieu"):
+                        "data-decochable", "Compléter ou corriger ce lieu", "genre === 'quai' ? 'port_marina' : genre", "port.genre = 'quai'",
+                        "function verifier(n)", "function aller(n)", "if (etape < 3) suivant(); else envoyer();"):
             self.assertIn(attendu, PROPOSER_JS, attendu)
         for expose in ("niveau2: niveau2Html", "fournisseurs: fournisseursHtml", "lireBlocs: lireBlocs"):
             self.assertIn(expose, AVIS_JS, expose)
@@ -88,8 +100,43 @@ class Admin(unittest.TestCase):
         self.assertEqual(appels[0], ("/rest/v1/suggestions?id=eq.2", {"statut": "publie", "motif_refus": None, "place_ext_key": "admin/abc"}))
         self.assertNotIn("place_ext_key", appels[1][1])
         js = (RACINE / "admin/moderation.js").read_text(encoding="utf-8")
-        for attendu in ("'Créer la fiche'", "api('api/lieu'", "statut_publication: 'brouillon'", "decider('accepter', { place_ext_key: r.k })", "propositionsCarte", "'#e8590c'"):
+        for attendu in ("'Créer la fiche'", "api('api/lieu'", "api('api/reporter'", "await decider('accepter'", "statut_publication: 'brouillon'", "decider('accepter', { place_ext_key: r.k })", "propositionsCarte", "'#e8590c'"):
             self.assertIn(attendu, js, attendu)
+
+
+class Migration(unittest.TestCase):
+    def test_015_autres_noms(self):
+        """015 = la fonction de 004 avec la clé autres_noms (que proposer.js envoie) ; rien d'autre ne change."""
+        m = (RACINE / "db/migrations/015_proposer_autres_noms.sql").read_text(encoding="utf-8")
+        a = (RACINE / "db/migrations/004_avis.sql").read_text(encoding="utf-8")
+        corps = lambda t: re.search(r"FUNCTION suggestions_avant\(\)[\s\S]*?END \$\$;", t).group(0)
+        self.assertIn("'modification', 'autres_noms'", corps(m))
+        self.assertIn("valeurs_invalides: autres_noms", corps(m))
+        retire = re.sub(r"  IF NEW.contenu \? 'autres_noms'[\s\S]*?END IF;\n", "", corps(m)).replace(", 'autres_noms'", "")
+        self.assertEqual(retire, corps(a))
+        self.assertIn("contenu.autres_noms = autres", PROPOSER_JS)
+        self.assertTrue(m.rstrip().endswith("COMMIT;"))
+
+
+class Acces(unittest.TestCase):
+    """D077 : le bouton « Proposer un lieu » dans l'espace membre, sur les pages de destination et sur la page de recherche."""
+    BOUTON = 'href="/fr/proposer-un-lieu/">'
+
+    def test_espace_membre_toujours(self):
+        page = [p for p in page_compte.construire() if p["nom"] == "compte"][0]["contenu"]
+        panneau = page[page.index('<h1 class="t-h1">Mes suggestions</h1>'):]
+        self.assertLess(panneau.index(self.BOUTON), panneau.index('data-liste="suggestions"'), "hors de l'état vide, que la liste remplace")
+
+    def test_destination(self):
+        import page_zone
+        self.assertIn(self.BOUTON, page_zone.proposer())
+        src = (ICI.parent / "page_zone.py").read_text(encoding="utf-8")
+        self.assertIn("escales = carte + iles + ouvert + escales + proposer()", src)
+
+    def test_recherche(self):
+        src = (ICI.parent / "build.py").read_text(encoding="utf-8")
+        self.assertIn('<p class="r-proposer">Vous ne trouvez pas', src)
+        self.assertIn('/{donnees.LANGUE}/proposer-un-lieu/">', src)
 
 
 class EspaceMembre(unittest.TestCase):

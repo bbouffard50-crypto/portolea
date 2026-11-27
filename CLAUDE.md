@@ -43,7 +43,7 @@ Chaque donnée porte sa provenance et sa licence en interne (non affichée sur l
 Avis, notes, photos, ajout/correction de lieux. Anti-spam (rate limit, captcha open source type Turnstile/hCaptcha ou équivalent), modération assistée (règles + petit modèle), signalement, RGPD (consentement, suppression, mentions légales), conformité DSA (notice & action). Pas de données personnelles inutiles.
 
 ## 8. Sécurité de navigation
-Avertissement visible : informations indicatives, non destinées à la navigation officielle ; profondeurs et météo sans garantie ; toujours consulter cartes officielles et bulletins officiels. Date de dernière mise à jour des données : en base et sur la page Crédits uniquement, jamais sur les fiches (décision du fondateur, 24/11/2026). Les coordonnées sont des repères, pas des points d'approche.
+Avertissement visible : informations indicatives, non destinées à la navigation officielle ; profondeurs et météo sans garantie ; toujours consulter cartes officielles et bulletins officiels. Date de dernière mise à jour affichée sur chaque fiche (change seulement si son contenu durable change) ; les blocs rapides (météo, sargasses, air, baignade) portent leur date d'observation (D076, 27/11/2026). Les coordonnées sont des repères, pas des points d'approche.
 
 ## 9. Monétisation
 - Publicité : emplacements propres, légers, non intrusifs, chargés en différé (performance/Core Web Vitals prioritaires).

@@ -336,9 +336,10 @@
   }
 
   // ---------- Recherches sans résultat (D035) : le texte seul, ni cookie ni identifiant, sur le site en ligne ----------
-  var signalees = {};
+  var signalees = {}, suivies = {};
   function signaler(texte) {
     var q = norme(texte).replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (q.length >= 3 && !suivies[q]) { suivies[q] = 1; window.portolea.suivre('recherche_sans_resultat', { terme: q }); }  // D078
     if (apercu || signalees[q] || q.length < 3 || !navigator.sendBeacon || coordonnees(texte)
         || /^$|^localhost$|^127\.|^\[::1\]$|\.localhost$|\.local$|\.test$/.test(location.hostname)) return;
     signalees[q] = 1;
@@ -386,6 +387,7 @@
         return;
       }
       choisi = x;
+      window.portolea.suivre('recherche_choix', { type_resultat: x.t, vers: x.u, position: resultats.indexOf(x) + 1, saisie: champ.value.trim().length });
       champ.value = x.n;
       fermer();
       if (options.surChoix) options.surChoix(x);
@@ -506,6 +508,7 @@
       if (!saisi) { champ.focus(); return; }
       charger().then(function () {
         var trouves = coordonnees(saisi) ? [] : chercher(saisi, aUneFiche);
+        window.portolea.suivre('recherche', { terme: norme(saisi).slice(0, 60), nb_resultats: trouves.length });
         var exact = champRelie.lieu();
         if (exact || trouves.length === 1) choisir(exact || trouves[0]);
         else if (!apercu) aller(formulaire.getAttribute('action') + '?q=' + encodeURIComponent(saisi));

@@ -43,6 +43,7 @@ import fiche_auto  # noqa: E402
 import medias  # noqa: E402
 import membres  # noqa: E402
 import moderation  # noqa: E402
+import proposition  # noqa: E402
 import page_lieu  # noqa: E402
 import services_port  # noqa: E402
 import services_ports  # noqa: E402
@@ -914,7 +915,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": enregistrer_bref,
                    "/api/moderation": decider_moderation, "/api/ecart": arbitrer, "/api/membre": membres.agir,
-                   "/api/photo-fiche": photo_vers_fiche}
+                   "/api/photo-fiche": photo_vers_fiche,
+                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer}
         action = actions.get(urlsplit(self.path).path)
         if not action:
             return self.repondre(404, {"erreur": "Introuvable"})

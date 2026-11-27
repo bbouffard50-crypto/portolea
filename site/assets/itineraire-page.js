@@ -569,6 +569,10 @@
       var p;
       try { p = moteur.programme(demande); } catch (e) { p = { erreur: 'Calcul impossible pour cette demande.' }; }
       etat('');
+      window.portolea.suivre(p.erreur ? 'itineraire_erreur' : 'itineraire_genere', p.erreur  // D078
+        ? { erreur: String(p.erreur).slice(0, 100), piste: p.piste ? (p.piste.nuit ? 'nuit' : 'nuits') : 'aucune', recalcul: avant ? 'oui' : 'non' }
+        : { nuits: p.nuits, milles: Math.round(p.total.nm), style: demande.style || demande.rythme || '', recalcul: avant ? 'oui' : 'non',
+          hors_portee: p.souhaits.filter(function (s) { return !s.atteint; }).length });
       if (p.erreur) {
         if (avant && programme && !resultat.hidden) { revenir(avant); dire(p.erreur + ' Le programme affiché reste celui d’avant.'); return; }
         // Des vitesses réglées à la main suivent la demande : on le dit, et un bouton les remet (sinon rien ne les montre ici).
@@ -616,11 +620,11 @@
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
   }
   function soumettre() {
-    try { demande = lire(); } catch (e) { erreur(e.message); return; }
+    try { demande = lire(); } catch (e) { erreur(e.message); window.portolea.suivre('itineraire_saisie_invalide', { message: String(e.message).slice(0, 100) }); return; }
     signaux = { changees: [], rythme: demande.style || demande.rythme, enregistre: false };   // le style a remplacé le rythme (D071) : même champ des retours
     brouillon();
     if (!cfg.url) { calculer(); return; }
-    if (!session()) { memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
+    if (!session()) { window.portolea.suivre('itineraire_connexion_demandee', {}); memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
     etat('attente');
     membre().then(function () { calculer(); }, function (e) {
       if (e.message === 'anonyme' || e.statut === 401) { oublier(); etat('connexion'); }
@@ -1433,8 +1437,9 @@
     } else {   // la planche du voyage d'abord ; la carte la remplace, d'office à l'ordinateur, à la demande en dessous
       hote.innerHTML = '<div class="i-carte__apercu" data-planche="voyage"></div>';
       voyage(hote.firstChild);
-      resultat.querySelector('[data-lire]').hidden = true;   // « Dérouler le voyage » se joue sur la carte
-      if (window.matchMedia && window.matchMedia(LARGE).matches) tracer(); else resultat.querySelector('[data-carte]').hidden = false;
+      var large = !!(window.matchMedia && window.matchMedia(LARGE).matches);
+      resultat.querySelector('[data-lire]').hidden = large;   // à l'ordinateur, il attend la carte ; en dessous, il la charge (derouler)
+      if (large) tracer(); else resultat.querySelector('[data-carte]').hidden = false;
     }
     suivre(); evenements(); cotes();
   }
@@ -1531,6 +1536,7 @@
       reperes.push(new maplibregl.Marker({ element: el }).setLngLat([l.lo, l.la]).addTo(carte));
     });
     cadrer(lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]));
+    if (apresCarte) { var suite = apresCarte; apresCarte = null; suite(); }
   }
   function tracer() {
     var outils = window.portolea.carte, conteneur = document.getElementById('i-carte');
@@ -1552,6 +1558,7 @@
       if (!carte && document.body.contains(conteneur)) {
         if (!conteneur.querySelector('[data-planche]')) { conteneur.innerHTML = '<div class="i-carte__apercu" data-planche="voyage"></div>'; voyage(conteneur.firstChild); }
         if (derouleur) derouleur.hidden = true;   // « Dérouler le voyage » se joue sur la carte
+        apresCarte = null;
       }
       if (!b) return;
       if (b.disabled) dire('Carte indisponible pour l’instant : le programme reste complet.');
@@ -1606,32 +1613,226 @@
     navire.setLngLat([q[0], q[1]]);
     if (q[2] != null) navire.setRotation(q[2]);
   }
+  /* ---- « Dérouler le voyage » en mode cinéma (fondateur, 27/11/2026 : « l'animation est très pauvre, propose plus gaming ») ----
+     La carte prend tout l'écran ; la caméra suit le bateau, inclinée dans l'axe de sa route ; le sillage se dessine derrière
+     lui ; un bandeau dit le jour, le but, les milles et l'heure ; à l'arrivée, l'escale s'allume et une étiquette la nomme ;
+     chaque pays nouveau imprime son tampon. Pause, ×2, jour suivant, frise des jours ; à la fin, le voyage en chiffres. On
+     quitte sur le jour atteint. Sans animation (réglage du système) : un jour toutes les deux secondes, caméra à plat. */
+  var cine = null, apresCarte = null;
   function arreter() {
-    if (lecture) { clearTimeout(lecture.attente); if (window.cancelAnimationFrame) cancelAnimationFrame(lecture.image); lecture = null; }
+    if (cine) quitterCinema();
     var b = racine.querySelector('[data-lire]');
-    if (b) b.innerHTML = ico('play') + '<span>Dérouler le voyage</span>';
+    if (b) { b.disabled = false; b.innerHTML = ico('play') + '<span>Dérouler le voyage</span>'; }
   }
-  /* Le voyage se déroule : chaque jour, la carte cadre l'étape et le bateau la parcourt, d'autant plus longtemps qu'elle est
-     longue ; un jour au mouillage, il reste sur place. Sans animation (réglage du système) : un jour toutes les deux secondes. */
   function derouler() {
-    if (lecture) { arreter(); return; }
-    var x = 0, b = racine.querySelector('[data-lire]'), ici = lecture = {};
-    b.innerHTML = ico('pause') + '<span>Arrêter</span>';
-    (function jouer() {
-      if (lecture !== ici) return;
-      if (x >= programme.jours.length) { arreter(); return; }
-      voir(x);
-      var ms = calme() || !window.requestAnimationFrame ? 0 : Math.min(5000, Math.max(1500, trajet(x).nm * 55)), debut = null, jour = x;
-      var suite = function (pause) { ici.attente = setTimeout(function () { x += 1; jouer(); }, pause); };
-      if (!ms || !trajet(x).nm) { placer(x, 1); suite(ms ? 1100 : 2000); return; }
-      ici.image = requestAnimationFrame(function pas(t) {
-        if (lecture !== ici) return;
-        if (debut == null) debut = t;
-        var k = Math.min(1, (t - debut) / ms);
-        placer(jour, k);
-        if (k < 1) ici.image = requestAnimationFrame(pas); else suite(500);
-      });
-    })();
+    if (cine) return;
+    if (carte && carte.getSource('trace')) { ouvrirCinema(); return; }
+    var b = racine.querySelector('[data-lire]');   // sous 1 100 px, la carte se charge au geste : le voyage part dès qu'elle est posée
+    b.disabled = true; b.lastChild.textContent = 'Chargement de la carte…';
+    apresCarte = function () { b.disabled = false; b.lastChild.textContent = 'Dérouler le voyage'; ouvrirCinema(); };
+    tracer();
+  }
+  /* Une part [de, a] d'une route (parts de 0 à 1 de sa longueur), pour le sillage. */
+  function troncon(c, de, a) {
+    var longs = [0], total = 0, i, pts = [pointSur(c, de)];
+    for (i = 1; i < c.length; i++) { total += Math.hypot((c[i][0] - c[i - 1][0]) * Math.cos(c[i][1] * Math.PI / 180), c[i][1] - c[i - 1][1]); longs.push(total); }
+    for (i = 1; i < c.length - 1; i++) if (longs[i] > de * total && longs[i] < a * total) pts.push(c[i]);
+    pts.push(pointSur(c, a));
+    return pts.map(function (p) { return [p[0], p[1]]; });
+  }
+  function ouvrirCinema() {
+    var cote = racine.querySelector('.i-cote'), hote = document.getElementById('i-carte'), jours = programme.jours, cumul = [0];
+    jours.forEach(function (f, x) { cumul.push(cumul[x] + trajet(x).nm); });
+    var c = carte.getCenter();
+    cine = lecture = { x: 0, t: 0, ms: 0, attente: 0, pause: false, vite: false, cumul: cumul, pays: [], inertes: [], dernier: null,
+      centre: [c.lng, c.lat], zoom: carte.getZoom(), cap: carte.getBearing(), cible: null, etiquette: null, fin: false };
+    if (!carte.getSource('sillage')) {
+      carte.addSource('sillage', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } } });
+      carte.addLayer({ id: 'sillage', type: 'line', source: 'sillage', paint: { 'line-color': getComputedStyle(racine).getPropertyValue('--lagon').trim() || '#0b8a9c', 'line-width': 5 },
+        layout: { 'line-cap': 'round', 'line-join': 'round' } });
+    }
+    var el = cine.el = document.createElement('div');
+    el.className = 'i-cine';
+    el.innerHTML = '<div class="i-cine__haut"><ol class="i-cine__passeport" aria-label="Pays visités"></ol><div class="i-cine__commandes">'
+      + '<button type="button" class="i-cine__btn" data-cine="pause" aria-label="Pause">' + ico('pause') + '</button>'
+      + '<button type="button" class="i-cine__btn i-cine__btn--texte" data-cine="vite" aria-pressed="false" aria-label="Deux fois plus vite">×2</button>'
+      + '<button type="button" class="i-cine__btn" data-cine="suivant" aria-label="Jour suivant">' + ico('chevron-right') + '</button>'
+      + '<button type="button" class="i-cine__btn" data-cine="quitter" aria-label="Quitter le voyage déroulé">' + ico('x') + '</button></div></div>'
+      + '<div class="i-cine__bas"><div class="i-cine__hud"><p class="i-cine__titre" aria-live="polite"></p><p class="i-cine__chiffres"></p></div>'
+      + '<ol class="i-cine__frise" aria-label="Les jours du voyage">' + jours.map(function (f, x) {
+        return '<li><button type="button" data-cine-jour="' + x + '" aria-label="Jour ' + (x + 1) + ', ' + esc(court(f.nuit || f.vers || demande.depart)) + '"></button></li>';
+      }).join('') + '</ol></div>';
+    hote.appendChild(el);
+    el.addEventListener('click', clicCinema);
+    document.addEventListener('keydown', toucheCinema);
+    cote.classList.add('i-cote--cinema');
+    cote.setAttribute('role', 'dialog'); cote.setAttribute('aria-modal', 'true'); cote.setAttribute('aria-label', 'Le voyage déroulé');
+    for (var n = cote; n && n.parentNode && n !== document.body; n = n.parentNode) Array.prototype.forEach.call(n.parentNode.children, function (s) {
+      if (s !== n && !s.inert && !/^(SCRIPT|DIALOG)$/.test(s.tagName)) { s.inert = true; cine.inertes.push(s); }   // la fenêtre d'envoi reste utilisable
+    });
+    document.documentElement.classList.add('i-sans-defilement');
+    carte.resize();
+    aller(0);
+    el.querySelector('[data-cine="pause"]').focus();
+    (function image(ts) {
+      if (!cine || cine.el !== el) return;
+      var dt = cine.dernier == null ? 16 : Math.min(100, ts - cine.dernier);
+      cine.dernier = ts;
+      avancer(dt);
+      cine.image = requestAnimationFrame(image);
+    })(performance.now());
+  }
+  /* Le voyage repris au jour x : escales allumées, tampons et sillage des jours d'avant, sans animation. */
+  function aller(x) {
+    var jours = programme.jours;
+    cine.fin = false; cine.x = x;
+    var fin = cine.el.querySelector('.i-cine__fin');
+    if (fin) { if (question && fin.contains(question)) fermerQuestion(); fin.parentNode.removeChild(fin); }
+    cine.el.classList.remove('i-cine--fin');
+    reperes.forEach(function (m) { m.getElement().classList.remove('i-repere--vu'); });
+    cine.pays = []; cine.el.querySelector('.i-cine__passeport').innerHTML = '';
+    for (var i = 0; i < x; i++) allumer(i, false);
+    debutJour(x);
+  }
+  function debutJour(x) {
+    var f = programme.jours[x], s = trajet(x), d = passage(x), montre = d >= 0 ? d : x;
+    cine.x = x; cine.t = 0; cine.attente = 0; cine.s = s; cine.f = f;
+    cine.ms = calme() || !s.nm ? 0 : Math.min(7000, Math.max(2500, s.nm * 90));
+    if (cine.etiquette) { cine.etiquette.remove(); cine.etiquette = null; }
+    ['trace-fond', 'trace', 'trace-fait'].forEach(function (id) { carte.setFilter(id, ['<', ['get', 'j'], montre]); });   // la route à venir ne se voit pas
+    carte.setFilter('trace-jour', ['==', ['get', 'j'], -1]);
+    var vers = d >= 0 ? programme.jours[d].vers : f.vers, ici = f.nuit || f.vers || demande.depart;
+    cine.el.querySelector('.i-cine__titre').innerHTML = '<span class="i-cine__jour">Jour ' + (x + 1) + '</span> '
+      + (s.nm ? (d >= 0 && !f.apresNuitEnMer ? 'En mer, cap sur ' : 'Cap sur ') + esc(court(vers)) : (x ? 'Journée sur place, ' : 'Embarquement, ') + esc(court(ici)));
+    cine.el.querySelectorAll('[data-cine-jour]').forEach(function (b, i) {
+      b.className = i < x ? 'i-cine__fait' : i === x ? 'i-cine__courant' : '';
+      if (i === x) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    if (s.nm) {   // le cadrage de l'étape, gardé pendant qu'on la fait ; la caméra y glisse
+      var b = s.c.reduce(function (r, p) { return [Math.min(r[0], p[0]), Math.min(r[1], p[1]), Math.max(r[2], p[0]), Math.max(r[3], p[1])]; }, [180, 90, -180, -90]);
+      var cam = carte.cameraForBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: 90, bottom: 170, left: 40, right: 40 } });
+      cine.zoomCible = Math.min(11, Math.max(6.5, (cam ? cam.zoom : 9) - (calme() ? 0 : 0.5)));
+    } else cine.zoomCible = 11;
+    placerCinema();
+    if (!cine.ms) arriver();
+  }
+  /* Le bateau à la part t de sa journée ; la caméra le suit, un peu en avant vers le but, le cap en haut de l'écran. */
+  function placerCinema() {
+    var s = cine.s, k = s.de + (s.a - s.de) * cine.t, q = pointSur(s.c, k), but = pointSur(s.c, s.a), f = cine.f;
+    if (navire) { navire.setLngLat([q[0], q[1]]); if (q[2] != null) navire.setRotation(q[2]); }
+    if (s.nm) carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: troncon(s.c, 0, k) } });
+    cine.cible = s.nm ? [q[0] + (but[0] - q[0]) * 0.35, q[1] + (but[1] - q[1]) * 0.35, q[2]] : [q[0], q[1], null];
+    var d = passage(cine.x), m = d >= 0 ? programme.jours[d] : f, faits = s.nm * cine.t, quand = '';
+    if (s.nm && m.etape && m.depart != null) quand = heure(heureLocale(m.depart + (m.arrivee - m.depart) * k, lieu(m.de)));
+    cine.el.querySelector('.i-cine__chiffres').innerHTML = (s.nm ? '<span>' + nombre(faits, faits < 10 ? 1 : 0) + ' / ' + milles(s.nm, 0) + '</span>' : '<span>Au mouillage</span>')
+      + (quand ? '<span>' + quand + '</span>' : '') + '<span>' + milles(cine.cumul[cine.x] + faits, 0) + ' depuis le départ</span>';
+  }
+  function arriver() {
+    allumer(cine.x, true);
+    cine.attente = calme() ? 2000 : cine.cible && cine.s.nm ? 1300 : 1500;
+  }
+  /* L'escale du soir s'allume ; à l'arrivée, son étiquette (photo, nom, île, pictos) et, au premier soir dans un pays, son tampon. */
+  function allumer(x, anime) {
+    var f = programme.jours[x], cle = f.nuit || (x === programme.jours.length - 1 ? f.vers : null);
+    reperes.forEach(function (m) { var e = m.getElement(); if ((' ' + e.getAttribute('data-jours') + ' ').indexOf(' ' + x + ' ') >= 0) e.classList.add('i-repere--vu'); });
+    if (!cle) return;
+    var l = lieu(cle);
+    if (cine.pays.indexOf(l.p) < 0) {
+      cine.pays.push(l.p);
+      cine.el.querySelector('.i-cine__passeport').insertAdjacentHTML('beforeend', '<li class="i-tampon' + (anime && x ? ' i-tampon--frappe' : '') + '">'
+        + drapeau(l.p) + '<span>' + esc(pays(l.p)) + '</span></li>');
+    }
+    if (!anime || (!trajet(x).nm && x)) return;   // un jour sur place : l'escale est déjà nommée
+    var p = photoDe(cle), pictos = [ico(l.t === 'm' ? 'anchor' : 'ship')], e = document.createElement('div');
+    if (f.avit && f.avit.ici) pictos.push(ico('shopping-basket'));
+    if (entrees(x).some(function (fo) { return fo.type === 'entree'; })) pictos.push(ico('stamp'));
+    e.className = 'i-cine__etiquette';
+    e.innerHTML = '<div class="i-cine__carton">' + (p && !p.de ? '<span class="i-cine__vignette">' + image(p.photo, '56px', '') + '</span>' : '')
+      + '<span class="i-cine__nom"><strong>' + esc(court(cle)) + '</strong><span>' + esc(ile(l)) + '</span><span class="i-cine__pictos">' + pictos.join('') + '</span></span></div>';
+    cine.etiquette = new maplibregl.Marker({ element: e, anchor: 'bottom', offset: [0, -22] }).setLngLat([l.lo, l.la]).addTo(carte);
+  }
+  /* Une image : le temps passe (sauf en pause), la caméra rejoint sa cible en douceur. */
+  function avancer(dt) {
+    if (!cine.fin && !cine.pause) {
+      var v = cine.vite ? 2 : 1;
+      if (cine.attente > 0) { cine.attente -= dt * v; if (cine.attente <= 0) suivant(); }
+      else if (cine.ms) { cine.t = Math.min(1, cine.t + dt * v / cine.ms); placerCinema(); if (cine.t >= 1) { cine.ms = 0; arriver(); } }
+    }
+    if (!cine || !cine.cible) return;
+    var lisse = calme() ? 1 : 0.08, c = cine.cible;
+    if (c[2] != null && !calme()) { var ecart = ((c[2] - cine.cap + 540) % 360) - 180; cine.cap += ecart * 0.03; }
+    cine.centre = [cine.centre[0] + (c[0] - cine.centre[0]) * lisse, cine.centre[1] + (c[1] - cine.centre[1]) * lisse];
+    cine.zoom += ((cine.fin ? cine.zoom : cine.zoomCible) - cine.zoom) * lisse;
+    if (!cine.fin) carte.jumpTo({ center: cine.centre, zoom: cine.zoom, bearing: calme() ? 0 : cine.cap, pitch: calme() ? 0 : 45 });
+  }
+  function suivant() {
+    if (cine.x + 1 < programme.jours.length) { debutJour(cine.x + 1); return; }
+    finCinema();
+  }
+  /* Le voyage en chiffres, avec de quoi le garder ; la question d'avis s'y pose (une fois par session). */
+  function finCinema() {
+    var p = programme, escales = [], iles = [];
+    cine.fin = true;
+    if (cine.etiquette) { cine.etiquette.remove(); cine.etiquette = null; }
+    p.jours.forEach(function (f) { if (f.nuit && escales.indexOf(f.nuit) < 0) { escales.push(f.nuit); if (iles.indexOf(lieu(f.nuit).z) < 0) iles.push(lieu(f.nuit).z); } });
+    ['trace-fond', 'trace', 'trace-fait'].forEach(function (id) { carte.setFilter(id, null); });
+    carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] } });
+    var tout = lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]);
+    var b = tout.reduce(function (r, c) { return [Math.min(r[0], c[0]), Math.min(r[1], c[1]), Math.max(r[2], c[0]), Math.max(r[3], c[1])]; }, [180, 90, -180, -90]);
+    carte.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: 10, bearing: 0, pitch: 0, duration: calme() ? 0 : 1600 });
+    cine.el.classList.add('i-cine--fin');
+    var fin = document.createElement('section');
+    fin.className = 'i-cine__fin'; fin.setAttribute('aria-labelledby', 'i-cine-fin-titre');
+    fin.innerHTML = '<p class="i-surtitre">Croisière déroulée</p><h2 class="i-cine__fin-titre" id="i-cine-fin-titre">' + esc(titreVoyage(p)) + '</h2>'
+      + '<ul class="i-cine__totaux"><li><strong>' + nombre(p.total.nm, 0) + '</strong> milles</li><li><strong>' + duree(p.total.heures) + '</strong> de mer</li>'
+      + '<li><strong>' + escales.length + '</strong> ' + (escales.length > 1 ? 'escales' : 'escale') + '</li><li><strong>' + iles.length + '</strong> ' + (iles.length > 1 ? 'îles ou côtes' : 'île')
+      + '</li><li><strong>' + cine.pays.length + '</strong> pays</li></ul>'
+      + '<div class="v-actions"><button class="n-btn n-btn--primaire" type="button" data-enregistrer>' + ico('send') + 'Enregistrer / Envoyer</button>'
+      + '<button class="n-btn n-btn--secondaire" type="button" data-cine="revoir">' + ico('refresh-cw') + 'Revoir</button>'
+      + '<button class="n-btn n-btn--discret" type="button" data-cine="quitter">Retour au programme</button></div>';
+    cine.el.appendChild(fin);
+    fin.querySelector('[data-enregistrer]').focus();
+    demanderAvis('fin', fin);
+  }
+  function quitterCinema() {
+    var x = Math.min(cine.x, programme.jours.length - 1), cote = racine.querySelector('.i-cote--cinema');
+    if (window.cancelAnimationFrame) cancelAnimationFrame(cine.image);
+    if (question && cine.el.contains(question)) fermerQuestion();
+    if (cine.etiquette) cine.etiquette.remove();
+    if (cine.el.parentNode) cine.el.parentNode.removeChild(cine.el);
+    cine.inertes.forEach(function (s) { s.inert = false; });
+    document.removeEventListener('keydown', toucheCinema);
+    document.documentElement.classList.remove('i-sans-defilement');
+    reperes.forEach(function (m) { m.getElement().classList.remove('i-repere--vu'); });
+    if (carte.getSource('sillage')) carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] } });
+    ['trace-fond', 'trace', 'trace-fait'].forEach(function (id) { if (carte.getLayer(id)) carte.setFilter(id, id === 'trace-fait' ? ['<', ['get', 'j'], 0] : null); });
+    if (cote) { cote.classList.remove('i-cote--cinema'); cote.removeAttribute('role'); cote.removeAttribute('aria-modal'); cote.removeAttribute('aria-label'); }
+    cine = lecture = null;
+    carte.resize();
+    carte.jumpTo({ bearing: 0, pitch: 0 });
+    if (document.getElementById('i-jour-' + x)) voir(x, true);   // la page reprend au jour atteint
+    var b = racine.querySelector('[data-lire]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  function clicCinema(e) {
+    var b = e.target.closest('[data-cine], [data-cine-jour]');
+    if (!b || !cine) return;
+    var quoi = b.getAttribute('data-cine');
+    if (b.hasAttribute('data-cine-jour')) aller(+b.getAttribute('data-cine-jour'));
+    else if (quoi === 'pause') {
+      cine.pause = !cine.pause;
+      b.innerHTML = ico(cine.pause ? 'play' : 'pause'); b.setAttribute('aria-label', cine.pause ? 'Reprendre' : 'Pause');
+    }
+    else if (quoi === 'vite') { cine.vite = !cine.vite; b.setAttribute('aria-pressed', String(cine.vite)); }
+    else if (quoi === 'suivant') { if (!cine.fin) suivant(); }
+    else if (quoi === 'revoir') aller(0);
+    else if (quoi === 'quitter') arreter();
+  }
+  function toucheCinema(e) {
+    if (!cine || document.querySelector('dialog[open]')) return;   // la fenêtre d'envoi garde ses touches
+    if (e.key === 'Escape') { e.preventDefault(); arreter(); }
+    else if (e.key === 'ArrowRight' && !cine.fin) { e.preventDefault(); suivant(); }
+    else if (e.key === ' ' && !/^(BUTTON|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { e.preventDefault(); cine.el.querySelector('[data-cine="pause"]').click(); }
   }
 
   /* ---- avis du membre sur le programme affiché (D065) : note, raisons à choix fixes, jours signalés, un mot ; partent avec
@@ -1929,7 +2130,7 @@
       form.style.value = demande.style;
       brouillon(); calculer(avant);
     }
-    else if ((b = c('[data-voir]'))) { arreter(); voir(+b.getAttribute('data-voir'), true); }
+    else if ((b = c('[data-voir]'))) { if (cine) aller(+b.getAttribute('data-voir')); else { arreter(); voir(+b.getAttribute('data-voir'), true); } }
     else if (c('[data-lire]')) derouler();
     else if ((b = c('[data-autres]'))) autres(b);
     else if ((b = c('[data-choisir]'))) choisir(b.getAttribute('data-choisir'), +b.getAttribute('data-nuit'));

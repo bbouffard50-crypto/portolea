@@ -163,6 +163,7 @@
     if (texte) el.scrollIntoView({ block: 'nearest' });
   }
   function ouvrir(mode, declencheur) {
+    window.portolea.suivre('avis_ouverture', { mode: mode || 'avis', etape: !cfg.url ? 'demo' : session() ? 'formulaire' : 'connexion' });  // D078
     ouvreur = declencheur || null;
     racine.hidden = false;
     document.body.classList.add('v-avis-ouvert');
@@ -324,6 +325,7 @@
     api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
       racine.querySelector('[data-merci-texte]').textContent = genre === 'erreur' ? 'Merci ! Un modérateur vérifie et corrige la fiche.'
         : 'Merci ! Un modérateur vérifie votre proposition avant de corriger la fiche.';
+      window.portolea.suivre('suggestion_envoyee', { genre: genre });
       montrer('merci');
     }).catch(function (e) {
       if (e.statut === 401) { oublier(); montrer('connexion'); return; }
@@ -415,6 +417,7 @@
       var texte = avis.statut === 'publie' ? 'Merci ! Votre avis est publié.' : 'Merci ! Votre avis est en relecture, il paraîtra sous 48 h.';
       if (ratees) texte += ' ' + ratees + (ratees > 1 ? ' photos n’ont pas pu être envoyées.' : ' photo n’a pas pu être envoyée.');
       racine.querySelector('[data-merci-texte]').textContent = texte;
+      window.portolea.suivre('avis_envoye', { note: parseInt(d.note, 10), statut: avis.statut, photos_ratees: ratees });
       montrer('merci');
       marquerOuvreurs();
     }).catch(function (e) {
