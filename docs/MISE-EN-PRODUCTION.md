@@ -26,7 +26,9 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 
 ## 2. Légal et conformité
 - [x] [F] Éditeur anonyme non professionnel (LCEN) ; contact par la page Contact.
-- [ ] [F] Nom du responsable du traitement pour la politique de confidentialité (RGPD art. 13 : l'anonymat LCEN ne s'y applique pas).
+- [x] [F] Responsable du traitement : Benoit Bouffard (politique de confidentialité) ; transferts hors UE (DPF ou clauses types) ; signalements gardés un an après traitement (purge quotidienne, migration 018) ; médiateur sans objet (non professionnel).
+- [ ] [C] À la micro-entreprise : identité dans les mentions légales, médiateur de la consommation.
+- [ ] [C] « Sauvegardes techniques 7 jours » de la politique : à corriger avec l'étape 8 (le plan gratuit de Supabase n'offre pas ces sauvegardes ; ce sera notre sauvegarde chiffrée, 30 jours).
 - [x] [C] Mentions légales (Cloudflare, Inc. ; Supabase Pte. Ltd., contractant d'après supabase.com/terms) et éditeur des CGU.
 - [ ] [C] Date d'entrée en vigueur des CGU : posée le jour de la bascule (étape 6).
 - [ ] [C] Vérifier : bandeau cookies (GA4 seulement après accord), lien « Cookies », export et suppression du compte, point de contact DSA, avertissement de navigation.
@@ -40,7 +42,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C] Jetons API à droits minimaux (revue des jetons Cloudflare et GitHub).
 - [x] [C] Conseiller de sécurité Supabase lu (27/11) : 1 erreur, 52 avertissements, 4 infos. Appel anonyme de `valider_marque` refusé (vérifié). Tables internes sans règle = verrouillées (voulu). Mot de passe compromis : sans objet (connexion OAuth seulement).
 - [x] [C] Migration `017_durcissement.sql`, exécutée et vérifiée le 27/11 : `search_path` figé (9 fonctions), fonctions de déclencheur retirées de l'API (13).
-- [ ] [F] `membres_publics` liste tous les membres (pseudo, rôle, avatar) à n'importe qui : la restreindre aux membres qui ont publié ?
+- [ ] [C] Migration `018_membres_publics.sql` (accord du fondateur) : la vue ne montre plus que les auteurs d'un avis publié.
 - [ ] [C] `pg_net` installé dans `public` (D083) : à déplacer dans `extensions` avec son propriétaire de lot.
 - [x] [C] Clé `service_role` absente de `dist/` et de `site/assets/` (recherche de la valeur, 27/11).
 - [ ] [C] Limites des formulaires vérifiées en recette.
