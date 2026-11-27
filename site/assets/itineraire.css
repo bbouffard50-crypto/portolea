@@ -279,6 +279,7 @@
 .i-voir, .i-agenda li, .i-services li, .i-faits li { display: flex; gap: 8px; align-items: flex-start; }
 .n-scope .i-voir svg.lucide, .n-scope .i-agenda svg.lucide, .n-scope .i-services svg.lucide, .n-scope .i-faits svg.lucide { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--large); }
 .i-agenda, .i-services, .i-faits { display: grid; gap: 6px; }
+.i-agenda__conseil { display: block; color: var(--encre-douce); }
 .i-services .i-lien { position: relative; }
 .i-services .i-lien::after { content: ""; position: absolute; inset: -12px 0; }  /* zone de toucher de 48 px sur une ligne de 24 px */
 .n-scope .i-bloc--vivres .i-bloc__titre > svg.lucide { color: var(--succes); }

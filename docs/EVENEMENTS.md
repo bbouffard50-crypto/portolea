@@ -20,5 +20,7 @@ de chaque mouillage et port, pour choisir la saison d'une escale au-delà de la 
   bandes des douze mois puis liste (quand, picto du genre, nom, où et distance, texte, conseil). Jamais de source (D036).
   Éditions datées en `Event` schema.org. L'index de recherche porte `ev` (mois où quelque chose se passe près du lieu).
 - Pages d'île : `evenements` des JSON de zone, inchangés pour l'instant (à unifier avec le CSV, voir STATUS).
-- Itinéraire (accueil) : champ « Période du voyage » ; `/assets/evenements.json` (`evenements.publics`) lu au premier calcul ;
-  le résultat liste les événements à ≤ 5 M de la route directe (`COULOIR`), le mois choisi ou toute l'année, 8 au plus.
+- Itinéraire (D074) : `/assets/evenements.json` (`evenements.publics`, avec `p` dates, `j` jours de la semaine, `c` conseil) lu au
+  premier calcul ; chaque journée montre les événements à 3 M de l'escale du soir à sa date (édition datée, jour d'un rendez-vous
+  hebdomadaire, sinon le mois « dates à confirmer »), une fois par programme, avec le conseil. Le moteur (`itineraire.json`, `ev`)
+  donne 1,5 point à une escale où une édition datée couvre la nuit, 0,5 le jour d'un rendez-vous hebdomadaire.

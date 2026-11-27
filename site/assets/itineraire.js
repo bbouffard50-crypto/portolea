@@ -52,7 +52,11 @@
               terroir: { poids: { debarquement: 0.2 }, commerces: 1.5, port: -1 },
               cap: { poids: { abri_vent: 0.15, tenue: 0.1 }, isole: 0.5 },
               equilibre: { poids: {} } },
-    difficile: { approche: 3, roulis: 3, debarquement: 3 },   // notes au plus d'un mouillage « difficile d'accès » (case du formulaire)
+    difficile: { approche: 3, roulis: 3, debarquement: 3 },
+    // Un événement du calendrier la nuit passée à l'escale (fondateur, 27/11/2026, D074) : une édition datée qui couvre cette
+    // nuit (carnaval, régate, festival), ou le jour d'un rendez-vous hebdomadaire ; une fois par événement, pas sans dates.
+    // `jours` : durée au plus d'une édition datée qui compte (une saison de courses, un mois de festival : affichés, pas comptés).
+    evenement: { date: 1.5, hebdo: 0.5, jours: 16 },   // notes au plus d'un mouillage « difficile d'accès » (case du formulaire)
     grande: 25, grandeDeTrop: 4,   // milles d'une « grande étape » ; points perdus quand elle dépasse la part du rythme
     premiere: 3, premiereTard: 1, tard: 900,      // heures de la première étape ; 1 heure si le départ est après 15 h
     priseEnMain: 600,          // 10 h : premier appareillage d'un bateau loué quand l'équipage a embarqué la veille au soir
@@ -884,6 +888,19 @@
         }).filter(function (x) { return x.nuits != null; }).sort(function (x, y) { return x.nuits - y.nuits || y.escales - x.escales; });
       }
 
+      /* L'événement le mieux noté à l'escale `b` la nuit `nuit`, hors ceux déjà comptés (`deja` : « |3|17| ») ; null sinon. */
+      function fete(b, nuit, deja) {
+        if (suppose || !b.ev) return null;
+        var t = new Date(base + nuit * JOUR), iso = t.toISOString().slice(0, 10), m = t.getUTCMonth() + 1, js = (t.getUTCDay() + 6) % 7, mieux = null;
+        b.ev.forEach(function (x) {
+          var ev = D.ev[x], pts = 0;
+          if (deja.indexOf('|' + x + '|') >= 0) return;
+          if (ev.p && ev.p[0] <= iso && iso <= ev.p[1] && (Date.parse(ev.p[1]) - Date.parse(ev.p[0])) / JOUR < REGLES.evenement.jours) pts = REGLES.evenement.date;
+          else if (ev.j && ev.m.indexOf(m) >= 0 && ev.j.indexOf(js) >= 0) pts = REGLES.evenement.hebdo;
+          if (pts > (mieux ? mieux.pts : 0)) mieux = { x: x, pts: pts };
+        });
+        return mieux;
+      }
       function suivant(e, b, j, journee, gain) {
         var n = { lieu: b, arrivee: journee.arrivee != null ? journee.arrivee : e.arrivee, jArrivee: journee.jArrivee != null ? journee.jArrivee : e.jArrivee,
                   libre: journee.libre || 0, finEntree: journee.finEntree || (b === e.lieu ? e.finEntree : 0), entree: journee.changeTerritoire ? journee.arrivee : e.entree, grandes: e.grandes, repos: e.repos,
@@ -894,6 +911,9 @@
         n.score += acquis(b, n.faits) - acquis(e.lieu, e.faits);
         n.vus[b.k] = 1;
         var tb = territoire(b.p), ta = territoire(e.lieu.p), nuitsJour = journee.nuits || 1;   // séjours par pays : un de plus à chaque frontière
+        var deja = e.fetes || '|', ev = fete(b, j + nuitsJour - 1, deja);   // la nuit passée à l'escale : la dernière de la journée (après une nuit en mer)
+        n.fetes = ev ? deja + ev.x + '|' : deja;
+        if (ev) n.score += ev.pts;
         if (tb !== ta) {
           n.sejours = Object.assign({}, e.sejours); n.sejours[tb] = (n.sejours[tb] || 0) + 1;
           n.score -= REGLES.frontiere + (n.sejours[tb] > 2 ? REGLES.zigzag : 0) + (e.nuitsIci === 1 && e.terrAvant === tb ? REGLES.crochet : 0);
@@ -1081,7 +1101,7 @@
         var etats = [], finis = [], j;
         for (j = 0; j <= nuits; j++) etats.push({});
         etats[0].d = { lieu: depart, arrivee: null, jArrivee: -1, libre: 0, entree: null, grandes: [], repos: 0, sansAvit: 0, sansEau: 0, vus: {}, jours: [],
-                       score: 0, faits: 0, finis: 0, coins: [], sortie: null, sejours: {}, terrAvant: null, nuitsIci: 1, rouleurs: 0 };
+                       score: 0, fetes: '|', faits: 0, finis: 0, coins: [], sortie: null, sejours: {}, terrAvant: null, nuitsIci: 1, rouleurs: 0 };
         etats[0].d.vus[depart.k] = 1;
         etats[0].d.sejours[territoire(depart.p)] = 1;
         var w = (o.faisceau || (deux ? REGLES.seconde.faisceau : REGLES.faisceau * (enVoeu ? REGLES.faisceauVoeu : 1))) * (largeur || 1);

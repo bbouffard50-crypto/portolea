@@ -84,6 +84,9 @@ console.log(JSON.stringify({
   // Quatre styles (D071) : le même départ, du plus court au plus long ; une croisière sans mouillage difficile d'accès.
   styles: ['farniente', 'equilibre', 'cap'].map(style => M.programme({...marin, style}).total.nm),
   sansDifficiles: M.programme({...soir, fin: '2027-02-20', style: 'farniente', exclureDifficiles: true}).escales,
+  // Calendrier (D074) : le carnaval de Fort-de-France (6 au 10 février 2027) attire une nuit à moins de 3 milles de la ville.
+  carnaval: M.programme({depart: k('Le Marin, port de plaisance'), debut: '2027-02-06', fin: '2027-02-13', bateau: cata, style: 'equilibre'}).jours
+    .filter(f => f.nuit && f.date >= '2027-02-06' && f.date <= '2027-02-10').map(f => f.nuit),
   pisteSxm: M.programme({depart: k('Marina Fort Louis'), retour: k('Marina Bas-du-Fort'), nuits: 10, mois: 1, annee: 2027, bateau: cata}).piste,
   g10: M.programme({...soir, fin: '2027-02-16'}).escales,
   vedetteSxm: leger(M.programme({depart: k('Marina Bas-du-Fort'), retour: k('Marina Fort Louis'), nuits: 4, mois: 1, annee: 2027,
@@ -387,6 +390,13 @@ class Itineraire(unittest.TestCase):
             cr = self.lieux[cle].get("cr", {})
             if self.lieux[cle]["t"] == "m":
                 self.assertFalse(cr.get("approche", 10) <= 3 or cr.get("roulis", 10) <= 3 or cr.get("debarquement", 10) <= 3, (cle, cr))
+
+    def test_evenements_aux_dates(self):
+        """Fondateur, 27/11/2026 (D074) : une escale où se tient un événement la nuit qu'on y passe gagne des points."""
+        carnaval = next(e for e in self.D["ev"] if e["i"].startswith("mq/carnaval-de-fort-de-france"))
+        self.assertEqual(carnaval["p"], ["2027-02-06", "2027-02-10"])
+        x = self.D["ev"].index(carnaval)
+        self.assertTrue(any(x in self.lieux[c].get("ev", []) for c in self.R["carnaval"]), self.R["carnaval"])
 
     def test_grenade_et_carriacou(self):
         p = self.R["grenade"]

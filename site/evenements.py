@@ -5,6 +5,7 @@ séparées par « ; »). Une fiche montre les événements rattachés à son lie
 calendrier en JSON (/assets/evenements.json). Rien n'affiche la source (D036) : elle reste dans le CSV et en base.
 """
 import csv
+import re
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -60,12 +61,32 @@ def quand_court(mois):
     return ", ".join(MOIS_COURTS[m - 1] for m in mois)
 
 
+JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+
+
+def jours_semaine(quand):
+    """Jours d'un rendez-vous hebdomadaire, 0 = lundi, tirés de la phrase « quand » : « tous les vendredis soir » → [4] ;
+    « tous les soirs » → les sept ; rien de régulier → []."""
+    q = quand.lower()
+    if re.search(r"\b(tous les soirs|chaque soir|tous les jours|chaque jour)\b", q):
+        return list(range(7))
+    return [x for x, j in enumerate(JOURS) if re.search(rf"\b(tous les|chaque) {j}s?\b", q)]
+
+
 def publics(evenements, chemins_lieux):
-    """Le calendrier pour le navigateur (générateur d'itinéraire) : clés courtes, pas de source ni de texte long."""
+    """Le calendrier pour le navigateur (générateur d'itinéraire) : clés courtes, pas de source ni de texte long. `p` : dates de
+    la prochaine édition (début, fin) ; `j` : jours d'un rendez-vous hebdomadaire ; `c` : son effet sur le mouillage (D074)."""
     out = []
     for ev in evenements:
         item = {"i": ev["id"], "n": ev["nom"], "g": ev["genre"], "m": ev["mois"], "q": ev["quand"], "v": ev["ville"],
                 "la": round(ev["lat"], 4), "lo": round(ev["lon"], 4)}
+        if ev.get("prochaine") and "/" in ev["prochaine"]:
+            item["p"] = ev["prochaine"].split("/")[:2]
+        jours = jours_semaine(ev.get("quand", ""))
+        if jours:
+            item["j"] = jours
+        if ev.get("conseil"):
+            item["c"] = ev["conseil"]
         url = next((chemins_lieux[k] for k in ev["lieux"] if k in chemins_lieux), None)
         if url:
             item["u"] = url

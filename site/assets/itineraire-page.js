@@ -1407,7 +1407,21 @@
     suivre(); evenements(); cotes();
   }
 
-  /* ---- agenda : les rendez-vous du mois près de chaque escale (calendrier du site, chargé au premier programme) ---- */
+  /* ---- agenda : les rendez-vous près de l'escale la nuit qu'on y passe (calendrier du site, chargé au premier programme) ----
+     D074 : une édition datée qui couvre cette nuit, ou le jour d'un rendez-vous hebdomadaire ; sans dates connues, le mois de
+     la nuit (« dates à confirmer ») ; sans dates saisies (programme en « jour 1, jour 2 »), le mois seul. Avec le conseil sur le
+     mouillage (« bondé, réservez »). */
+  function cetteNuit(ev, iso, suppose) {
+    var t = new Date(iso + 'T00:00:00Z'), m = t.getUTCMonth() + 1, js = (t.getUTCDay() + 6) % 7;
+    if (suppose) return ev.m.indexOf(m) >= 0 ? { rang: 2, quand: ev.q } : null;
+    if (ev.p && ev.p[0] <= iso && iso <= ev.p[1]) {
+      var de_ = dateLongue(ev.p[0]).replace(/^\S+ /, ''), au = dateLongue(ev.p[1]).replace(/^\S+ /, '');   // « 6 février »
+      return { rang: 0, quand: ev.p[0] === ev.p[1] ? 'ce jour-là' : 'du ' + (ev.p[0].slice(0, 7) === ev.p[1].slice(0, 7) ? de_.split(' ')[0] : de_) + ' au ' + au };
+    }
+    if (ev.j && ev.m.indexOf(m) >= 0 && ev.j.indexOf(js) >= 0) return { rang: 1, quand: 'ce ' + JOURS[js] + ' : ' + ev.q };
+    if (!ev.p && !ev.j && ev.m.indexOf(m) >= 0) return { rang: 2, quand: ev.q + ', dates à confirmer' };
+    return null;
+  }
   function evenements() {
     var page = document.querySelector('.s-page'), source = page && page.getAttribute('data-evenements');
     if (!source || !window.fetch) return;
@@ -1415,15 +1429,20 @@
     var p = programme;
     agenda.then(function (liste) {
       if (p !== programme) return;
+      var dits = {};   // un événement se dit une fois : la première nuit à côté (un rendez-vous hebdomadaire, à chaque semaine)
       p.jours.forEach(function (f, x) {
         var boite = resultat.querySelector('[data-agenda="' + x + '"]');
         if (!f.nuit || !boite) return;
-        var l = lieu(f.nuit), proches = liste.filter(function (ev) {
-          return ev.m.indexOf(p.meteo.mois) >= 0 && Math.hypot((ev.lo - l.lo) * Math.cos(l.la * Math.PI / 180), ev.la - l.la) * 60 <= 3;
-        }).slice(0, 2);
+        var l = lieu(f.nuit), proches = liste.map(function (ev) {
+          var c = Math.hypot((ev.lo - l.lo) * Math.cos(l.la * Math.PI / 180), ev.la - l.la) * 60 <= 3 && cetteNuit(ev, f.date, p.datesSupposees);
+          return c && !dits[ev.i + (c.rang === 1 ? f.date : '')] ? { ev: ev, rang: c.rang, quand: c.quand, cle: ev.i + (c.rang === 1 ? f.date : '') } : null;
+        }).filter(Boolean).sort(function (u, w) { return u.rang - w.rang; }).slice(0, 2);
+        proches.forEach(function (o) { dits[o.cle] = 1; });
         if (!proches.length) return;
-        boite.innerHTML = '<ul class="i-agenda">' + proches.map(function (ev) {
-          return '<li>' + ico('calendar-days') + '<span><strong>' + esc(ev.n) + '</strong>, ' + esc(ev.q) + (ev.v ? ' (' + esc(ev.v) + ')' : '') + '</span></li>';
+        boite.innerHTML = '<ul class="i-agenda">' + proches.map(function (o) {
+          var ev = o.ev;
+          return '<li>' + ico('calendar-days') + '<span><strong>' + esc(ev.n) + '</strong>, ' + esc(o.quand) + (ev.v ? ' (' + esc(ev.v) + ')' : '')
+            + (ev.c ? '<small class="i-agenda__conseil">' + esc(ev.c) + '</small>' : '') + '</span></li>';
         }).join('') + '</ul>';
         var bloc = boite.closest('[data-vide]');
         if (bloc) bloc.hidden = false;

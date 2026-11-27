@@ -281,6 +281,27 @@ class BaseDuLoueur(unittest.TestCase):
         self.assertRegex(STYLES, r"\.i-base__consignes \{[^}]*white-space: pre-line")
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_evenements_de_la_nuit(self):
+        """D074 : un événement s'affiche la nuit qu'il couvre (édition datée, jour d'un rendez-vous hebdomadaire), sinon le mois
+        avec « dates à confirmer » ; sans dates saisies, le mois seul."""
+        import evenements
+        self.assertEqual(evenements.jours_semaine("tous les vendredis soir (sauf Vendredi saint)"), [4])
+        self.assertEqual(evenements.jours_semaine("tous les soirs, surtout le vendredi"), list(range(7)))
+        self.assertEqual(evenements.jours_semaine("fin juin – début juillet"), [])
+        code = "\n".join(["var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];",
+                          fonction(SCRIPT, "dateLongue"), fonction(SCRIPT, "cetteNuit"),
+                          "const date = {n: 'Carnaval', m: [2], q: 'février', p: ['2027-02-06', '2027-02-10']},",
+                          "  hebdo = {n: 'Fish Friday', m: [1, 2, 3], q: 'tous les vendredis soir', j: [4]}, mois = {n: 'Fête', m: [2], q: 'en février'};",
+                          "console.log(JSON.stringify([cetteNuit(date, '2027-02-08', false), cetteNuit(date, '2027-02-12', false),",
+                          "  cetteNuit(hebdo, '2027-02-12', false), cetteNuit(hebdo, '2027-02-11', false), cetteNuit(mois, '2027-02-11', false),",
+                          "  cetteNuit(date, '2027-02-20', true)]));"])
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual([x and x["rang"] for x in r], [0, None, 1, None, 2, 2])
+        self.assertEqual(r[0]["quand"], "du 6 au 10 février")
+        self.assertEqual(r[2]["quand"], "ce vendredi : tous les vendredis soir")
+        self.assertIn("dates à confirmer", r[4]["quand"])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_heures_et_rendez_vous(self):
         moteur = (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8")
         code = "\n".join([fonction(moteur, "hhmm"), "const I = {hhmm};",

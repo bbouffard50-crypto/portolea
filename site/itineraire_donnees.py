@@ -23,6 +23,7 @@ sys.path.insert(0, str(ICI.parent / "etl"))
 import attributs_mouillage  # noqa: E402
 import donnees as donnees_site  # noqa: E402
 import evaluation  # noqa: E402
+import evenements  # noqa: E402
 import fiche_auto  # noqa: E402
 import passages  # noqa: E402
 import referentiel  # noqa: E402
@@ -43,6 +44,7 @@ LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"]}
 CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement", "paysage", "eau", "plage", "debarquement")  # notes sur 10 lues par les filtres et les règles ; eau, plage, débarquement : les styles (D071)
 NATURE = ("paysage", "plage", "fonds_marins", "eau")  # critères montrés sur une étape, par leur valeur en clair
 PHOTOS, VIDEOS, A_VOIR, TEXTE, A_TERRE = 3, 2, 4, 240, 320  # au plus par escale : médias, faits, caractères des textes
+EV_RAYON = 3  # milles entre une escale et le site d'un événement pour qu'il compte cette nuit-là (comme la page, D074)
 CADRE = (1.2, 2.1)  # largeur sur hauteur d'une photo montrée en grand : ni portrait ni panorama, que le cadrage couperait
 FIABLE = {"officiel": 0, "pratique": 1, "non_verifie": 2}  # 2 : affiché « à confirmer », et ne compte pas pour le moteur
 _NOMBRE = re.compile(r"\d+(?:[.,]\d+)?")
@@ -382,6 +384,12 @@ def construire(d, a_construire=None, rangs=None):
         if c:
             contenus[cle] = c
     presents = {e["k"] for e in lieux}
+    # Événements du calendrier (D074) : la liste publique, et pour chaque escale ceux dont le site est à EV_RAYON milles au plus.
+    agenda = evenements.publics(evenements.lire(), d["chemins_lieux"])
+    for e in lieux:
+        proches = [x for x, ev in enumerate(agenda) if _milles(ev, e) <= EV_RAYON]
+        if proches:
+            e["ev"] = proches
     vent = {}
     for (lat, lon, mois), (direction, force) in sorted(passages.vent().items()):
         vent.setdefault(f"{lat:g},{lon:g}", [None] * 12)[mois - 1] = [direction, force]
@@ -406,6 +414,7 @@ def construire(d, a_construire=None, rangs=None):
                               "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"],
                               "sec": r.get("securite") or None}
                        for pays, r in passages.formalites().items()},
+        "ev": [{k: ev[k] for k in ("i", "g", "m", "p", "j") if k in ev} for ev in agenda],
         "vent": vent, "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
     }
     return moteur, {"escales": contenus, "ports": ports, "zones": textes, "lib": libelles()}

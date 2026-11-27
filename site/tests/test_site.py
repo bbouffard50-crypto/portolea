@@ -2114,7 +2114,7 @@ class Agenda(unittest.TestCase):
         agenda = json.loads(FICHIERS["assets/evenements.json"])
         self.assertEqual(len(agenda), len(self.LISTE))
         for x in agenda:
-            self.assertEqual(set(x) - {"u"}, {"i", "n", "g", "m", "q", "v", "la", "lo"})
+            self.assertEqual(set(x) - {"u", "p", "j", "c"}, {"i", "n", "g", "m", "q", "v", "la", "lo"})  # D074 : dates, jours, conseil
             self.assertNotIn("source", x)
         # D060 : le panneau itinéraire a quitté l'accueil ; le calendrier se choisit sur la page du générateur
         self.assertNotIn('id="mois"', PAGE)
