@@ -217,7 +217,7 @@ class Page(unittest.TestCase):
         regle = re.search(r"\.i-bateau \{([^}]*)\}", STYLES).group(1)
         self.assertNotRegex(regle, r"(?<![-\w])position\s*:")
         self.assertIn("pointer-events: none", regle)
-        self.assertIn("calme() || !window.requestAnimationFrame ? 0", SCRIPT)  # sans animation : un jour toutes les deux secondes
+        self.assertIn("cine.ms = calme() || !s.nm ? 0", SCRIPT)  # sans animation : un jour toutes les deux secondes (mode cinéma)
 
     def test_styles_de_la_page(self):
         classes = set(re.findall(r"\.(i-[a-z_-]+)", STYLES))
@@ -275,6 +275,38 @@ class Page(unittest.TestCase):
         self.assertIn("racine.querySelectorAll('[data-reglage]')", SCRIPT[SCRIPT.index("function recalculer"):])
         for selecteur in (".i-pastille-reglage", ".i-frise__reglages"):
             self.assertRegex(STYLES, re.escape(selecteur) + r" \{[^}]*min-height: var\(--cible-tactile\)", selecteur)
+
+    def test_derouler_en_cinema(self):
+        # Fondateur, 27/11/2026 : « Dérouler le voyage » plus ludique ; carte plein écran, sillage, bandeau, escales allumées, tampons.
+        cinema = SCRIPT[SCRIPT.index("function ouvrirCinema"):SCRIPT.index("function toucheCinema")]
+        for morceau in ("i-cote--cinema", "carte.addSource('sillage'", "troncon(s.c, 0, k)", "pitch: calme() ? 0 : cine.relief ? 60 : 45", "i-repere--vu",
+                        "i-tampon--frappe", "data-cine=\"vite\"", "data-cine=\"suivant\"", "data-cine-jour", "demanderAvis('fin', fin)",
+                        "s.inert = true", "voir(x, true)"):
+            self.assertIn(morceau, cinema, morceau)
+        self.assertIn("calme() || !s.nm ? 0", cinema)  # sans animation : pas de trajet animé, un jour toutes les deux secondes
+        self.assertIn("!/^(SCRIPT|DIALOG)$/.test(s.tagName)", cinema)  # la fenêtre d'envoi reste utilisable depuis le bilan
+        self.assertIn("if (apresCarte)", SCRIPT[SCRIPT.index("function poser"):SCRIPT.index("function tracer")])  # sous 1 100 px, la carte se charge au geste
+        self.assertIn("if (cine) aller(", SCRIPT)  # un repère touché en cours de voyage y saute
+        for selecteur in (".i-cine__btn", ".i-cine__frise button"):
+            self.assertRegex(STYLES, re.escape(selecteur) + r" \{[^}]*var\(--cible-tactile\)", selecteur)
+        self.assertRegex(STYLES, r"prefers-reduced-motion: reduce\)[^\n]*\.i-tampon--frappe")
+        self.assertIn(".i-carte__mention", STYLES[STYLES.index(".i-cote--cinema"):])  # l'avertissement reste à l'écran
+        self.assertNotRegex(STYLES, r"\.i-repere--vu \{[^}]*transform")  # MapLibre place les repères par transform
+        # Relief (prototype) : rien sans données servies par la page ; le fond de la mer s'arrête au zoom 9 ; le bateau reste à flot.
+        relief = SCRIPT[SCRIPT.index("function relief()"):SCRIPT.index("function tracer()")]
+        self.assertIn("racine.getAttribute('data-relief')", relief)
+        self.assertIn("dem('brut', 9)", relief)
+        self.assertIn("'relief-terre', dem('terre')", relief)
+        self.assertNotIn("data-relief", HTML)  # pas encore de tuiles d'altitude hébergées : le site reste à plat
+        self.assertIn("} catch (e) { cine.relief = false; }", cinema)
+        # Le bateau à voiles : grand-voile et foc du côté sous le vent de l'étape, affalés au moteur et au port ; l'allure au bandeau.
+        border = SCRIPT[SCRIPT.index("function border("):SCRIPT.index("function allureDe(")]
+        self.assertIn("e.allure === 'moteur'", border)
+        self.assertIn("rel > 0 ? -1 : 1", border)  # vent de tribord : voiles à bâbord
+        self.assertIn("border(q[2], s.nm ? leg : null)", cinema)
+        self.assertIn("setPitchAlignment('viewport')", cinema)
+        self.assertNotIn("voiles(", SCRIPT[SCRIPT.index("moteur: '<path"):SCRIPT.index("moteur: '<path") + 300])  # un bateau à moteur n'a pas de voiles
+        self.assertIn(".i-voiles--affalees { display: none; }", STYLES)
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

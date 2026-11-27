@@ -189,6 +189,14 @@
 .i-bateau svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .i-bateau path, .i-bateau circle { fill: var(--encre); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; }
 .i-bateau .i-bateau__pont { fill: var(--surface); stroke: none; }
+/* Les voiles : toujours blanches (thème sombre compris), creux visible ; faseyantes face au vent, absentes au moteur */
+.i-bateau .i-voile { fill: #fbfaf5; stroke: rgb(20 32 44 / 0.6); stroke-width: 0.5; stroke-linejoin: round; paint-order: normal; }
+.i-bateau .i-voile__laize { fill: none; stroke: rgb(20 32 44 / 0.25); stroke-width: 0.35; }
+.i-bateau .i-bome { fill: none; stroke: var(--encre); stroke-width: 0.8; stroke-linecap: round; }
+.i-bateau .i-mat { fill: var(--encre); stroke: var(--surface); stroke-width: 0.4; }
+.i-voiles--affalees { display: none; }
+.i-voiles--faseye .i-voile { animation: i-faseye 0.3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0 0; }
+@keyframes i-faseye { to { transform: scaleX(-0.4); } }
 .n-scope .i-rubrique { margin: var(--espace-3) 0 0; font: 650 24px/30px var(--font-display); }
 
 /* Le voyage en un coup d'œil : une ligne par journée */
@@ -403,7 +411,7 @@
 /* « Dérouler le voyage » en mode cinéma : la carte prend l'écran, les commandes et le bandeau du jour flottent dessus */
 .i-cote--cinema { position: fixed; inset: 0; z-index: 60; height: auto; min-height: 0; gap: 0; background: var(--fond); }
 .i-cote--cinema .i-carte { flex: 1; height: auto; border: 0; border-radius: 0; }
-.i-cote--cinema .i-lire { display: none !important; }
+.i-cote--cinema .i-lire, .i-cote--cinema .maplibregl-ctrl-top-right { display: none !important; }  /* les commandes du voyage prennent la place du zoom */
 .n-scope .i-cote--cinema .i-carte__mention { padding: 6px 16px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); }
 .i-cine { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .i-cine button, .i-cine__fin, .i-cine__hud { pointer-events: auto; }
@@ -411,6 +419,8 @@
 .i-cine__passeport { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .i-tampon { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border: 2px solid var(--large); border-radius: var(--rayon-pilule); background: var(--surface);
   color: var(--large); font: 700 12px/16px var(--font-texte); letter-spacing: 0.04em; text-transform: uppercase; box-shadow: var(--ombre-1); }
+.i-tampon span { white-space: nowrap; }
+@media (max-width: 599px) { .i-tampon { padding: 4px 6px; } .i-tampon span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }  /* le drapeau seul ; le nom reste lu */
 .i-tampon--frappe { animation: i-frappe 0.7s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes i-frappe { 0% { transform: scale(2.6) rotate(-14deg); opacity: 0; } 60% { transform: scale(0.92) rotate(-4deg); opacity: 1; } 100% { transform: none; } }
 .i-cine__commandes { display: flex; gap: 6px; flex: none; }
@@ -419,7 +429,7 @@
 .n-scope .i-cine__btn svg.lucide { width: 22px; height: 22px; }
 .i-cine__btn--texte { font: 700 15px/1 var(--font-texte); }
 .i-cine__btn[aria-pressed="true"] { border-color: var(--large); background: var(--large); color: var(--sur-large); }
-.i-cine__bas { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 6px; max-width: 640px; margin-inline: auto; }
+.i-cine__bas { position: absolute; left: 12px; right: 12px; bottom: 30px; display: grid; gap: 6px; max-width: 640px; margin-inline: auto; }
 .i-cine__hud { padding: 10px 14px; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); }
 .n-scope .i-cine__hud p { margin: 0; }
 .n-scope .i-cine__titre { font: 650 18px/24px var(--font-display); color: var(--encre); }
@@ -435,6 +445,9 @@
 /* Escales : grises à venir, allumées une fois atteintes (anneau qui s'élargit : le repère garde son transform, posé par MapLibre) */
 .i-cote--cinema .i-repere:not(.i-repere--vu) { background: var(--surface-creux); color: var(--encre-douce); box-shadow: none; }
 .i-cote--cinema .i-repere--vu { animation: i-allume 0.9s ease-out; }
+.i-cote--cinema .i-bateau { width: 76px; height: 76px; }
+.i-cote--cinema .i-bateau svg { filter: drop-shadow(3px 5px 2px rgb(0 0 0 / 0.28)); animation: i-tangue 2.8s ease-in-out infinite; transform-origin: 50% 60%; }  /* le dessin tangue, le repère garde sa place */
+@keyframes i-tangue { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-1.5px); } }
 @keyframes i-allume { from { box-shadow: 0 0 0 0 var(--lagon); } to { box-shadow: 0 0 0 16px transparent; } }
 .i-cine__etiquette { z-index: 4; pointer-events: none; }
 .i-cine__carton { display: flex; align-items: center; gap: 8px; max-width: 240px; padding: 6px 12px 6px 6px; border-radius: var(--rayon-m); background: var(--surface); color: var(--encre);
@@ -453,8 +466,9 @@
 .n-scope .i-cine__fin-titre { font: 650 26px/32px var(--font-display); text-wrap: balance; }
 .i-cine__totaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
 .i-cine__totaux li { display: flex; flex-direction: column; color: var(--encre-douce); font-size: 14px; line-height: 20px; }
-.i-cine__totaux strong { color: var(--encre); font: 650 26px/30px var(--font-display); font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .i-jour__corps { transition: none; } .i-tampon--frappe, .i-cote--cinema .i-repere--vu, .i-cine__carton { animation: none; } }
+.i-cine__totaux strong { color: var(--encre); font: 650 24px/30px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 900px) { .i-cine__fin { left: 24px; transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .i-jour__corps { transition: none; } .i-voiles--faseye .i-voile, .i-cote--cinema .i-bateau svg, .i-tampon--frappe, .i-cote--cinema .i-repere--vu, .i-cine__carton { animation: none; } }
 .i-papier { display: none; }  /* la carte du voyage : sur le papier, où la carte interactive ne s'imprime pas */
 /* Le papier (ou le PDF) : un livret qui se lit sans l'écran. Tout ce qui est colonne ou grille à l'écran devient des blocs qui
    se suivent, les gap des marges : une journée tenue d'un seul tenant laissait des pages à moitié vides, WebKit ne coupe ni

@@ -1489,11 +1489,42 @@
 
   /* ---- carte du tracé ---- */
   // Le bateau vu de dessus, l'étrave en haut : catamaran, monocoque, bateau à moteur. Son repère tourne avec le cap.
+  /* Grand-voile sur sa bôme (pivot au mât) et foc (pivot à l'étai) : dessinées vers l'arrière, creux à tribord ; border() les
+     tourne du côté sous le vent. */
+  function voiles(my, ty) {
+    var m = (my + ty) / 2;
+    // Vue de dessus, une voile est la corde (bôme, bordure) et son creux : on dessine l'aire entre les deux, un peu forcée pour se lire.
+    return '<g class="i-voiles" data-voiles><g data-foc data-pivot="12 ' + ty + '"><path class="i-voile" d="M12 ' + ty + 'Q16.4 ' + m + ' 12.3 ' + (my + 0.6) + 'z"/></g>'
+      + '<g data-gv data-pivot="12 ' + my + '"><path class="i-voile" d="M12 ' + my + 'Q18.2 ' + (my + 5.5) + ' 12 ' + (my + 11) + 'z"/>'
+      + '<path class="i-voile__laize" d="M12 ' + (my + 3.6) + 'Q14.3 ' + (my + 4.2) + ' 15.4 ' + (my + 4.4) + 'M12 ' + (my + 7.4) + 'Q14.3 ' + (my + 7.2) + ' 15.2 ' + (my + 6.9) + '"/>'
+      + '<path class="i-bome" d="M12 ' + my + 'V' + (my + 11) + '"/></g><circle class="i-mat" cx="12" cy="' + my + '" r="1"/></g>';
+  }
   var COQUES = {
-    cata: '<path d="M7.5 2C9 5 9.5 8.5 9.5 12.5V21h-4v-8.5C5.5 8.5 6 5 7.5 2zM16.5 2c1.5 3 2 6.5 2 10.5V21h-4v-8.5c0-4 .5-7.5 2-10.5z"/><path class="i-bateau__pont" d="M9.5 9.5h5v8h-5z"/>',
-    mono: '<path d="M12 1.5c3 3.5 4.5 8 4.5 12.5 0 3-.5 5.5-1.5 8H9c-1-2.5-1.5-5-1.5-8C7.5 9.5 9 5 12 1.5z"/><circle class="i-bateau__pont" cx="12" cy="11" r="1.6"/>',
-    moteur: '<path d="M12 1.5c3.5 3 5 7 5 11.5v9H7v-9c0-4.5 1.5-8.5 5-11.5z"/><path class="i-bateau__pont" d="M9.5 10h5v7h-5z"/>'
+    cata: '<path d="M7.5 1.5C9 5 9.5 8.5 9.5 12.5V22h-4v-9.5C5.5 8.5 6 5 7.5 1.5zM16.5 1.5c1.5 3.5 2 7 2 11V22h-4v-9.5c0-4 .5-7.5 2-11z"/><path class="i-bateau__pont" d="M9.5 8h5v10h-5z"/>' + voiles(10, 4),
+    mono: '<path d="M12 1.2c3.3 3.7 4.9 8.4 4.9 12.9 0 3.2-.6 5.9-1.6 8.5H8.7c-1-2.6-1.6-5.3-1.6-8.5 0-4.5 1.6-9.2 4.9-12.9z"/><path class="i-bateau__pont" d="M10 16.2h4v4.6h-4z"/>' + voiles(9.6, 3),
+    moteur: '<path d="M12 1.5c3.5 3 5 7 5 11.5v9H7v-9c0-4.5 1.5-8.5 5-11.5z"/><path class="i-bateau__pont" d="M9.5 10h5v7h-5z"/><path class="i-bome" d="M9.8 10.6Q12 9.4 14.2 10.6"/>'
   };
+  /* Les voiles à ce cap : du côté sous le vent de l'étape, choquées selon l'allure, faseyantes face au vent, affalées au moteur. */
+  function angleAuVent(cap, e) { return ((e.vent.dir - cap + 540) % 360) - 180; }
+  function border(cap, e) {
+    var g = navire && navire.getElement().querySelector('[data-voiles]');
+    if (!g) return;
+    var moteur = !e || !e.vent || e.allure === 'moteur' || cap == null;
+    g.classList.toggle('i-voiles--affalees', moteur);
+    if (moteur) return;
+    var rel = angleAuVent(cap, e), a = Math.abs(rel), angle = a < 35 ? 4 : a < 60 ? 12 : a < 100 ? 32 : a < 140 ? 55 : 78;
+    var s = rel > 0 ? -1 : 1, r = rel > 0 ? angle : -angle;   // vent de tribord (à droite de l'étrave) : voiles à bâbord
+    g.classList.toggle('i-voiles--faseye', a < 35);
+    ['gv', 'foc'].forEach(function (n) {
+      var el = g.querySelector('[data-' + n + ']'), o = el.getAttribute('data-pivot').split(' ');
+      el.setAttribute('transform', 'translate(' + o[0] + ' ' + o[1] + ') rotate(' + Math.round(n === 'foc' ? r * 0.7 : r) + ') scale(' + s + ' 1) translate(' + -o[0] + ' ' + -o[1] + ')');
+    });
+  }
+  function allureDe(cap, e) {
+    if (!e || !e.vent || cap == null || !/^(cata|mono)$/.test(demande.bateau.type)) return '';
+    var a = Math.abs(angleAuVent(cap, e));
+    return 'Vent ' + de(secteur(e.vent.dir)) + ' · ' + (e.allure === 'moteur' ? 'au moteur' : a < 45 ? 'au près' : a < 100 ? 'au travers' : a < 145 ? 'au largue' : 'vent arrière');
+  }
   function lignes() {
     return { type: 'FeatureCollection', features: programme.jours.filter(function (f) { return f.etape; }).map(function (f) {
       return { type: 'Feature', properties: { j: programme.jours.indexOf(f), nuit: f.type === 'nuit_en_mer' ? 1 : 0 }, geometry: { type: 'LineString', coordinates:
@@ -1536,7 +1567,29 @@
       reperes.push(new maplibregl.Marker({ element: el }).setLngLat([l.lo, l.la]).addTo(carte));
     });
     cadrer(lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]));
+    relief();
     if (apresCarte) { var suite = apresCarte; apresCarte = null; suite(); }
+  }
+  /* Relief (prototype, fondateur 27/11/2026 : « la mer est plate, il n'y a pas de dénivelé ») : tuiles d'altitude Terrarium
+     (AWS Terrain Tiles, ouvertes) servies par la page sous `data-relief` ; sans cet attribut, rien ne change. La mer prend la
+     couleur de sa profondeur (sous les terres du fond de carte), les pentes leur ombre ; en mode cinéma, le terrain se lève
+     (tuiles « terre », fond ramené à 0 m pour que le bateau reste à flot) et le ciel paraît à l'horizon. */
+  var BORNES_RELIEF = [-63, 11.6, -59.3, 16.6];   // échantillon du prototype : zooms 6-9 sur ce cadre, 10-11 de la Martinique aux Grenadines
+  function relief() {
+    var base = racine.getAttribute('data-relief');
+    if (!base || carte.getSource('relief-mer')) return !!base;
+    var dem = function (jeu, max) { return { type: 'raster-dem', tiles: [location.origin + base + jeu + '/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: max || 11, bounds: BORNES_RELIEF }; };
+    // Le fond de la mer n'existe qu'aux zooms 0-9 (bathymétrie mondiale) ; au-delà, la mer y vaut 0 m.
+    carte.addSource('relief-mer', dem('brut', 9)); carte.addSource('relief-ombre', dem('terre')); carte.addSource('relief-terre', dem('terre'));
+    var ids = carte.getStyle().layers.map(function (l) { return l.id; }), sombre = getComputedStyle(racine).colorScheme === 'dark';
+    var terre = ids.filter(function (id) { return id === 'earth'; })[0], eau = ids.filter(function (id) { return /^water/.test(id); })[0];
+    carte.addLayer({ id: 'relief-mer', type: 'color-relief', source: 'relief-mer', paint: { 'color-relief-opacity': 1, 'color-relief-color': ['interpolate', ['linear'], ['elevation'],
+      -5000, sombre ? '#041a33' : '#0a3d73', -2000, sombre ? '#07294d' : '#11589a', -600, sombre ? '#0b3d63' : '#1f7cb8', -150, sombre ? '#0f5577' : '#36a3cc',
+      -30, sombre ? '#167083' : '#5cc6d6', -2, sombre ? '#1d8590' : '#94e0dc', 0, 'rgba(0,0,0,0)'] } }, terre);
+    carte.addLayer({ id: 'relief-ombre', type: 'hillshade', source: 'relief-ombre', paint: { 'hillshade-exaggeration': 0.55, 'hillshade-illumination-direction': 300,
+      'hillshade-shadow-color': sombre ? '#000000' : '#5b4630', 'hillshade-highlight-color': sombre ? '#3a3a3a' : '#fffaf0', 'hillshade-accent-color': sombre ? '#111111' : '#6b5a44' } }, eau);
+    ids.filter(function (id) { return /^water/.test(id) && carte.getLayer(id).type === 'fill'; }).forEach(function (id) { carte.setPaintProperty(id, 'fill-opacity', 0.15); });   // la mer laisse voir son fond
+    return true;
   }
   function tracer() {
     var outils = window.portolea.carte, conteneur = document.getElementById('i-carte');
@@ -1612,6 +1665,8 @@
     var s = trajet(x), q = pointSur(s.c, s.de + (s.a - s.de) * t);
     navire.setLngLat([q[0], q[1]]);
     if (q[2] != null) navire.setRotation(q[2]);
+    var d = passage(x);
+    border(q[2], (d >= 0 ? programme.jours[d] : programme.jours[x]).etape);
   }
   /* ---- « Dérouler le voyage » en mode cinéma (fondateur, 27/11/2026 : « l'animation est très pauvre, propose plus gaming ») ----
      La carte prend tout l'écran ; la caméra suit le bateau, inclinée dans l'axe de sa route ; le sillage se dessine derrière
@@ -1648,6 +1703,8 @@
       centre: [c.lng, c.lat], zoom: carte.getZoom(), cap: carte.getBearing(), cible: null, etiquette: null, fin: false };
     if (!carte.getSource('sillage')) {
       carte.addSource('sillage', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } } });
+      carte.addLayer({ id: 'sillage-ecume', type: 'line', source: 'sillage', paint: { 'line-color': '#ffffff', 'line-width': 12, 'line-blur': 6, 'line-opacity': 0.75 },
+        layout: { 'line-cap': 'round', 'line-join': 'round' } });
       carte.addLayer({ id: 'sillage', type: 'line', source: 'sillage', paint: { 'line-color': getComputedStyle(racine).getPropertyValue('--lagon').trim() || '#0b8a9c', 'line-width': 5 },
         layout: { 'line-cap': 'round', 'line-join': 'round' } });
     }
@@ -1671,6 +1728,12 @@
       if (s !== n && !s.inert && !/^(SCRIPT|DIALOG)$/.test(s.tagName)) { s.inert = true; cine.inertes.push(s); }   // la fenêtre d'envoi reste utilisable
     });
     document.documentElement.classList.add('i-sans-defilement');
+    if (navire && navire.setPitchAlignment) navire.setPitchAlignment('viewport');   // vu de dessus et face à la caméra : pas écrasé par l'inclinaison
+    cine.relief = relief() && !calme();
+    if (cine.relief) try {   // un relief qui ne se charge pas laisse le voyage à plat
+      carte.setTerrain({ source: 'relief-terre', exaggeration: 1.8 });
+      carte.setSky({ 'sky-color': '#5fb4e6', 'horizon-color': '#e4f4fb', 'fog-color': '#e4f4fb', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.4, 'atmosphere-blend': 0 });
+    } catch (e) { cine.relief = false; }
     carte.resize();
     aller(0);
     el.querySelector('[data-cine="pause"]').focus();
@@ -1689,7 +1752,7 @@
     var fin = cine.el.querySelector('.i-cine__fin');
     if (fin) { if (question && fin.contains(question)) fermerQuestion(); fin.parentNode.removeChild(fin); }
     cine.el.classList.remove('i-cine--fin');
-    reperes.forEach(function (m) { m.getElement().classList.remove('i-repere--vu'); });
+    reperes.forEach(function (m) { m.getElement().classList.remove('i-repere--vu', 'i-repere--actif'); });
     cine.pays = []; cine.el.querySelector('.i-cine__passeport').innerHTML = '';
     for (var i = 0; i < x; i++) allumer(i, false);
     debutJour(x);
@@ -1719,13 +1782,14 @@
   /* Le bateau à la part t de sa journée ; la caméra le suit, un peu en avant vers le but, le cap en haut de l'écran. */
   function placerCinema() {
     var s = cine.s, k = s.de + (s.a - s.de) * cine.t, q = pointSur(s.c, k), but = pointSur(s.c, s.a), f = cine.f;
-    if (navire) { navire.setLngLat([q[0], q[1]]); if (q[2] != null) navire.setRotation(q[2]); }
+    var leg = (passage(cine.x) >= 0 ? programme.jours[passage(cine.x)] : f).etape;
+    if (navire) { navire.setLngLat([q[0], q[1]]); if (q[2] != null) navire.setRotation(q[2]); border(q[2], s.nm ? leg : null); }   // au port, voiles affalées
     if (s.nm) carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: troncon(s.c, 0, k) } });
     cine.cible = s.nm ? [q[0] + (but[0] - q[0]) * 0.35, q[1] + (but[1] - q[1]) * 0.35, q[2]] : [q[0], q[1], null];
     var d = passage(cine.x), m = d >= 0 ? programme.jours[d] : f, faits = s.nm * cine.t, quand = '';
     if (s.nm && m.etape && m.depart != null) quand = heure(heureLocale(m.depart + (m.arrivee - m.depart) * k, lieu(m.de)));
-    cine.el.querySelector('.i-cine__chiffres').innerHTML = (s.nm ? '<span>' + nombre(faits, faits < 10 ? 1 : 0) + ' / ' + milles(s.nm, 0) + '</span>' : '<span>Au mouillage</span>')
-      + (quand ? '<span>' + quand + '</span>' : '') + '<span>' + milles(cine.cumul[cine.x] + faits, 0) + ' depuis le départ</span>';
+    cine.el.querySelector('.i-cine__chiffres').innerHTML = (s.nm ? '<span>' + nombre(faits, faits < 10 ? 1 : 0) + ' / ' + milles(s.nm, 0) + '</span>' : '<span>' + (cine.x ? 'Nuit sur place' : 'Nuit à bord avant le départ') + '</span>')
+      + (quand ? '<span>' + quand + '</span>' : '') + (s.nm && allureDe(q[2], leg) ? '<span>' + allureDe(q[2], leg) + '</span>' : '') + (cine.cumul[cine.x] + faits ? '<span>' + milles(cine.cumul[cine.x] + faits, 0) + ' depuis le départ</span>' : '');
   }
   function arriver() {
     allumer(cine.x, true);
@@ -1763,7 +1827,7 @@
     if (c[2] != null && !calme()) { var ecart = ((c[2] - cine.cap + 540) % 360) - 180; cine.cap += ecart * 0.03; }
     cine.centre = [cine.centre[0] + (c[0] - cine.centre[0]) * lisse, cine.centre[1] + (c[1] - cine.centre[1]) * lisse];
     cine.zoom += ((cine.fin ? cine.zoom : cine.zoomCible) - cine.zoom) * lisse;
-    if (!cine.fin) carte.jumpTo({ center: cine.centre, zoom: cine.zoom, bearing: calme() ? 0 : cine.cap, pitch: calme() ? 0 : 45 });
+    if (!cine.fin) carte.jumpTo({ center: cine.centre, zoom: cine.zoom, bearing: calme() ? 0 : cine.cap, pitch: calme() ? 0 : cine.relief ? 60 : 45 });
   }
   function suivant() {
     if (cine.x + 1 < programme.jours.length) { debutJour(cine.x + 1); return; }
@@ -1779,7 +1843,8 @@
     carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] } });
     var tout = lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]);
     var b = tout.reduce(function (r, c) { return [Math.min(r[0], c[0]), Math.min(r[1], c[1]), Math.max(r[2], c[0]), Math.max(r[3], c[1])]; }, [180, 90, -180, -90]);
-    carte.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: 10, bearing: 0, pitch: 0, duration: calme() ? 0 : 1600 });
+    var cote = cine.el.clientWidth >= 900;   // à l'ordinateur, le bilan se pose à gauche et le voyage se voit à droite
+    carte.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: cote ? { top: 48, bottom: 48, left: 600, right: 48 } : 48, maxZoom: 10, bearing: 0, pitch: 0, duration: calme() ? 0 : 1600 });
     cine.el.classList.add('i-cine--fin');
     var fin = document.createElement('section');
     fin.className = 'i-cine__fin'; fin.setAttribute('aria-labelledby', 'i-cine-fin-titre');
@@ -1807,6 +1872,8 @@
     if (carte.getSource('sillage')) carte.getSource('sillage').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [] } });
     ['trace-fond', 'trace', 'trace-fait'].forEach(function (id) { if (carte.getLayer(id)) carte.setFilter(id, id === 'trace-fait' ? ['<', ['get', 'j'], 0] : null); });
     if (cote) { cote.classList.remove('i-cote--cinema'); cote.removeAttribute('role'); cote.removeAttribute('aria-modal'); cote.removeAttribute('aria-label'); }
+    if (carte.getTerrain && carte.getTerrain()) carte.setTerrain(null);
+    if (navire && navire.setPitchAlignment) navire.setPitchAlignment('map');
     cine = lecture = null;
     carte.resize();
     carte.jumpTo({ bearing: 0, pitch: 0 });
