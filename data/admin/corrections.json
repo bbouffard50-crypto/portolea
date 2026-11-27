@@ -1,6 +1,11 @@
 {
  "a_rattacher": [],
  "lieux": {
+  "caraibes-gps/4.29/Man O’ War Bay (Tobago)": {
+   "description": "Man O' War Bay (Charlotteville) est le principal mouillage de la côte nord-est de Tobago et l'un des abris les plus sûrs de l'île. Située au fond d'un large fer à cheval entouré de collines verdoyantes, cette baie abrite le village de pêcheurs authentique de Charlotteville et constitue un port d'entrée officiel.",
+   "modifie_le": "2026-11-27",
+   "nom": "Man O’ War Bay"
+  },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues": {
    "coord_status": "approx",
    "lat": 12.6305,
@@ -12,10 +17,9 @@
    "type": "mouillage"
   },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island": {
-   "coord_status": "approx",
    "lat": 12.5852,
    "lon": -61.4012,
-   "modifie_le": "2026-11-25",
+   "modifie_le": "2026-11-27",
    "nature_repere": "mouillage",
    "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : natural=coastline. Position estimée côte ouest sous le vent, devant la plage ; nuit non garantie (guide), à confirmer.",
    "sous_type": "Point de mouillage publié",
@@ -49,6 +53,249 @@
    "note": "Requalifié en mouillage le 25/11/2026 (fondateur) ; tag OSM d'origine : place=islet. Position estimée devant la plage sud-ouest, 4 à 8 m (guide), à confirmer.",
    "sous_type": "Point de mouillage publié",
    "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande Baie, Le Gosier": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier": {
+   "modifie_le": "2026-11-26",
+   "nom": "Anse Tabarin"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : port de pêche / gare maritime": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Sainte-Anne : anse du bourg / port de pêche": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Bourg de Bouillante / Source chaude du Curé": {
+   "coord_status": "ok",
+   "lat": 16.1325,
+   "lon": -61.7735,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "nom": "Anse de Bouillante",
+   "sous_type": "Point de mouillage publié"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baille-Argent, Pointe-Noire": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baillif / Bologne / Pointe des Pères": {
+   "coord_status": "ok",
+   "lat": 16.0205,
+   "lon": -61.7495,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "nom": "Baillif",
+   "note": "Il est possible de mouiller devant Baillif par temps très calme, mais c'est un mouillage forain exposé et rouleur qui sert surtout d'arrêt de jour ou d'attente, car il n'offre pas d'abri fermé contre la houle.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Basse-Terre : port de commerce et front de mer": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-Belle-Eau : port local / Sainte-Marie / plage des Roseaux": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg": {
+   "coord_status": "ok",
+   "lat": 16.30488,
+   "lon": -61.79582,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "repere"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Ferry / Leroux / Petite Anse de Deshaies": {
+   "coord_status": "ok",
+   "lat": 16.2785164,
+   "lon": -61.8038197,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "nom": "Anse Ferry",
+   "zone": [
+    [
+     [
+      -61.804658,
+      16.277511
+     ],
+     [
+      -61.80406,
+      16.279835
+     ],
+     [
+      -61.803018,
+      16.27951
+     ],
+     [
+      -61.803513,
+      16.277261
+     ]
+    ]
+   ]
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Deshaies / Rifflet": {
+   "coord_status": "ok",
+   "lat": 16.3225,
+   "lon": -61.7886,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Lamentin / Rivière Salée": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Malendure / Pointe Pigeon, côté plage": {
+   "lat": 16.17174,
+   "lon": -61.77863,
+   "modifie_le": "2026-11-26",
+   "nom": "Anse de Malendure",
+   "sous_type": "Point de mouillage publié",
+   "statut_publication": "archive",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Morne-à-l’Eau : Vieux-Bourg / port": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec": {
+   "coord_status": "ok",
+   "lat": 16.1912,
+   "lon": -61.5855,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "note": "Oui, il est possible de mouiller devant Petit-Bourg ou d'utiliser les équipements de son port communal (qui abrite le premier port à sec de Guadeloupe), mais l'accès en mer est réservé aux unités à faible tirant d'eau en raison des hauts-fonds du Petit Cul-de-Sac Marin\n\n• Accès et tirant d'eau. Situé au cœur du bourg (secteur de la Vinaigrerie), le port est partagé entre pêcheurs et plaisanciers locaux. L'approche demande une grande vigilance en raison de la faible profondeur et des bancs de sable environnants (tirant d'eau inférieur à 1,50 mètre recommandé).\n• Équipements sur place. Le site dispose d'une cale de mise à l'eau, d'un parking et d'une aire de carénage, mais ne propose pas de places visiteurs sur ponton pour les voiliers de croisière ni de poste de douane (clearance).\n• Mouillage devant le port. Il est possible de mouiller par 3 à 5 mètres sur fond de sable vaseux devant la passe (16.1912000 / -61.5855000), mais l'endroit est exposé au clapot levé par les alizés d'est. Pou",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe Beautiran, Petit-Canal": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe du Fer à Cheval, Port-Louis": {
+   "modifie_le": "2026-11-26",
+   "note": "Non, le mouillage sur ancre n'est pas pratiqué ni recommandé à la Pointe du Fer à Cheval (secteur de Sable de Bar, juste au nord de la Pointe Beautiran). Située à l'entrée nord-est du Grand Cul-de-Sac Marin, cette pointe bordée de mangrove et d'herbiers est une zone peu profonde équipée uniquement de bouées d'amarrage écologiques pour de petites embarcations en journée."
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe à Lézard / Trois Tortues et côte de Bouillante": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Pointe-Noire : bourg / port local": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage": {
+   "coord_status": "ok",
+   "lat": 15.98184,
+   "lon": -61.71549,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "nom": "Marina Rivière-Sens",
+   "sous_type": "Marina"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Trois-Rivières : Bord de Mer / gare maritime": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort": {
+   "lat": 15.95231,
+   "lon": -61.70898,
+   "modifie_le": "2026-11-26",
+   "nature_repere": "mouillage",
+   "nom": "Anse Dupuy",
+   "note": "Oui, il est possible de mouiller à l’Anse Dupuy (commune de Vieux-Fort, à l'extrême sud de la Basse-Terre), un petit port de pêche authentique et tranquille. C'est une bonne escale d'attente avant de traverser le canal des Saintes, à condition que la houle ne vienne pas du sud ou de l'ou"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Habitants / plage de Rocroy": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlet Rousseau, Petit-Canal": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin": {
+   "lat": 16.1677445,
+   "lon": -61.7893273,
+   "modifie_le": "2026-11-26",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage",
+   "zone": [
+    [
+     [
+      -61.787933,
+      16.167773
+     ],
+     [
+      -61.788208,
+      16.166064
+     ],
+     [
+      -61.787635,
+      16.166053
+     ],
+     [
+      -61.787193,
+      16.167728
+     ]
+    ],
+    [
+     [
+      -61.790669,
+      16.166936
+     ],
+     [
+      -61.78994,
+      16.166064
+     ],
+     [
+      -61.789415,
+      16.166546
+     ],
+     [
+      -61.79006,
+      16.167188
+     ]
+    ],
+    [
+     [
+      -61.791792,
+      16.169035
+     ],
+     [
+      -61.791505,
+      16.168473
+     ],
+     [
+      -61.790334,
+      16.168703
+     ],
+     [
+      -61.790788,
+      16.169345
+     ]
+    ],
+    [
+     [
+      -61.789797,
+      16.169988
+     ],
+     [
+      -61.78963,
+      16.169586
+     ],
+     [
+      -61.788853,
+      16.169598
+     ],
+     [
+      -61.788889,
+      16.170068
+     ]
+    ]
+   ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant": {
    "modifie_le": "2026-11-23",
@@ -535,6 +782,10 @@
    "note": "Tag OSM d'origine : natural=bay",
    "sous_type": "Point de mouillage publié"
   },
+  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots": {
+   "modifie_le": "2026-11-27",
+   "nom": "Étang Z’Abricots"
+  },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines": {
    "modifie_le": "2026-11-23",
    "nature_repere": "mouillage",
@@ -957,9 +1208,10 @@
    ]
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Rivières, Sainte-Luce": {
-   "modifie_le": "2026-11-24",
+   "modifie_le": "2026-11-26",
    "nature_repere": "repere",
    "note": "Position OSM à vérifier : Trois-Rivières | Tag OSM d'origine : place=hamlet",
+   "statut_publication": "archive",
    "zone": [
     [
      [
@@ -1358,6 +1610,14 @@
     ]
    ],
    "zone_key": "MQ/region:Baie de Fort-de-France"
+  },
+  "osm/n2973678812": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
+  },
+  "osm/n9897256591": {
+   "modifie_le": "2026-11-26",
+   "statut_publication": "archive"
   },
   "portolea/ad104fb0": {
    "activites": [

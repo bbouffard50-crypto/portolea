@@ -764,6 +764,17 @@
    "titre": "Norman's Cay, Bahamas. February 2026"
   }
  ],
+ "caraibes-gps/1.26/Pirate’s Lair, Warderick Wells": [
+  {
+   "chaine": "SV Serenity (Chris & Lisa)",
+   "date": "2026-11-21",
+   "duree": 1405,
+   "format": "video",
+   "id": "vF6s3PiCMCg",
+   "langue": "en",
+   "titre": "Warderick Wells Left Us Speechless | Exuma Bahamas"
+  }
+ ],
  "caraibes-gps/1.27/Big Major Cay": [
   {
    "chaine": "Germaneon",
@@ -822,6 +833,17 @@
    "id": "Gw4Kv6h9qLE",
    "langue": "en",
    "titre": "Capt Gene Sets Sail For The First Time in Elizabeth Harbour Exuma Bahamas"
+  }
+ ],
+ "caraibes-gps/1.30/Red Shanks Cay": [
+  {
+   "chaine": "SV IRIE CAT",
+   "date": "2021-06-01",
+   "duree": 58,
+   "format": "short",
+   "id": "kn9OU_Z8LCc",
+   "langue": "en",
+   "titre": "RED SHANKS, GREAT EXUMA IN THE BAHAMAS | IRIE CAT"
   }
  ],
  "caraibes-gps/1.31/Clarence Town Harbour": [
@@ -1280,22 +1302,13 @@
    "titre": "Experiencing the Magic of Snorkeling Crocus Bay Companion Reel"
   },
   {
-   "chaine": "Caribbean Muchatlu",
-   "date": "2025-11-19",
-   "duree": 18,
-   "format": "short",
-   "id": "5w73SOXK_CY",
+   "chaine": "Visit Anguilla ",
+   "date": "2021-09-07",
+   "duree": 66,
+   "format": "video",
+   "id": "2ubSDOqIykM",
    "langue": "en",
-   "titre": "Crocus bay Beach #anguilla #location #view #ocean #beach #bluewater #turtle #sea #beauty"
-  },
-  {
-   "chaine": "D C",
-   "date": "2025-08-20",
-   "duree": 42,
-   "format": "short",
-   "id": "C6jlSJoGBX8",
-   "langue": "en",
-   "titre": "Snorkel trail off of Crocus beach Anguilla - skip the boat it’s a quiet 1/2mile swim "
+   "titre": "Crocus Bay"
   }
  ],
  "caraibes-gps/3.02/Little Bay": [
@@ -1732,6 +1745,17 @@
    "titre": "Low Bay South, Barbuda  mid-day March 21 2024"
   }
  ],
+ "caraibes-gps/3.31/Gravenor Bay": [
+  {
+   "chaine": "Eric Marciano",
+   "date": "2022-06-08",
+   "duree": 155,
+   "format": "video",
+   "id": "1Ynh4RZ8hFM",
+   "langue": "en",
+   "titre": "Travel Antigua & Barbuda"
+  }
+ ],
  "caraibes-gps/3.31/Two Foot Bay": [
   {
    "chaine": "SoTravelish",
@@ -2014,6 +2038,17 @@
   }
  ],
  "caraibes-gps/4.39/Schottegat": [],
+ "guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island": [
+  {
+   "chaine": "Donna Salerno Travel",
+   "date": "2022-06-23",
+   "duree": 82,
+   "format": "video",
+   "id": "DFSiHfFuH5A",
+   "langue": "en",
+   "titre": "Caribbean, Grenadines: Palm Island Resort & Spa"
+  }
+ ],
  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit Rameau / chenal intérieur": [
   {
    "chaine": "Cap Taïa au gré du vent et des vagues",
@@ -2979,6 +3014,15 @@
    "id": "gn88kt0tsQ4",
    "langue": "fr",
    "titre": "BOURG DU CUL‑DE‑SAC DU MARIN - DÉCOUVERTE AUTHENTIQUE EN MARTINIQUE"
+  },
+  {
+   "chaine": "JB Voyage",
+   "date": "2024-04-25",
+   "duree": 166,
+   "format": "video",
+   "id": "Nj3GCSyDMa0",
+   "langue": "fr",
+   "titre": "DÉCOUVREZ LA MARINA DU MARIN, EN MARTINIQUE"
   }
  ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis": [
@@ -2993,7 +3037,17 @@
   }
  ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML": [],
- "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots": [],
+ "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots": [
+  {
+   "chaine": "Mad'In Drone",
+   "date": "2014-12-04",
+   "duree": 165,
+   "format": "video",
+   "id": "x4z6jPBEynM",
+   "langue": "fr",
+   "titre": "Mad'In Drone - L'Etang Z'Abricots (Port de Plaisance Communautaire)"
+  }
+ ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure": [
   {
    "chaine": "Pitt' Drone Videos",
@@ -3066,6 +3120,17 @@
   }
  ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé": [],
+ "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance": [
+  {
+   "chaine": "JB Voyage",
+   "date": "2024-04-25",
+   "duree": 166,
+   "format": "video",
+   "id": "Nj3GCSyDMa0",
+   "langue": "fr",
+   "titre": "DÉCOUVREZ LA MARINA DU MARIN, EN MARTINIQUE"
+  }
+ ],
  "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg": [
   {
    "chaine": "SEPANMAR",
@@ -3331,6 +3396,17 @@
   }
  ],
  "osm/n821820418": [],
+ "osm/n823750387": [
+  {
+   "chaine": "Epiphany Sailing",
+   "date": "2022-10-19",
+   "duree": 61,
+   "format": "video",
+   "id": "2kpjCJq_GlY",
+   "langue": "en",
+   "titre": "Inagua, Bahamas.... Matthew Town Harbor"
+  }
+ ],
  "osm/r2314264": [
   {
    "chaine": "Ella Belle",
