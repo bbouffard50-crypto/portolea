@@ -263,6 +263,7 @@
     f.unite_longueur.value = u.longueur || 'm';
     f.avatar.checked = !!profil.avatar_url; f.avatar.disabled = !avatarRecu();
     f.alertes.checked = !!profil.alertes_email;
+    f.voyages.checked = profil.courriels_voyage !== false;
   }
 
   function enregistrerProfil(f) {
@@ -275,7 +276,7 @@
         tirant_eau_m: f.bateau_tirant.value ? parseFloat(f.bateau_tirant.value) : null };
     }
     var corps = { pseudo: pseudo, langue: f.langue.value, bateau: bateau, unites: { longueur: f.unite_longueur.value, vitesse: 'nd' },
-      avatar_url: f.avatar.checked ? avatarRecu() : null, alertes_email: f.alertes.checked };
+      avatar_url: f.avatar.checked ? avatarRecu() : null, alertes_email: f.alertes.checked, courriels_voyage: f.voyages.checked };
     var alertesChange = corps.alertes_email !== !!profil.alertes_email;
     api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
       .then(function (rows) {
@@ -311,7 +312,7 @@
   function remplirDonnees() {
     var zone = racine.querySelector('[data-consentements]');
     api('/rest/v1/consentements?select=document,version,accepte,date&order=date.desc&limit=20').then(function (rows) {
-      var noms = { cgu: 'Conditions d’utilisation', confidentialite: 'Politique de confidentialité', age: 'Âge (15 ans ou plus)', alertes_email: 'E-mails de réponse' };
+      var noms = { cgu: 'Conditions d’utilisation', confidentialite: 'Politique de confidentialité', age: 'Âge (15 ans ou plus)', alertes_email: 'E-mails sur mes avis' };
       zone.textContent = rows.length ? rows.map(function (c) { return (noms[c.document] || c.document) + ' v' + c.version + (c.accepte ? ' acceptée' : ' retirée') + ' le ' + dateFr(c.date); }).join(' ; ') : 'aucun enregistré.';
     }, function () { zone.textContent = 'indisponibles pour l’instant.'; });
   }

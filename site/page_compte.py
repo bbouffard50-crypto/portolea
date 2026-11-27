@@ -160,7 +160,7 @@ def finalisation():
         case("cgu", f'J’ai lu et j’accepte les <a href="/{lg}/conditions/" target="_blank" rel="noopener">Conditions d’utilisation</a> et la '
              f'<a href="/{lg}/confidentialite/" target="_blank" rel="noopener">Politique de confidentialité</a>.', True),
         case("age", "J’ai 15 ans ou plus.", True),
-        case("alertes", "Me prévenir par e-mail quand quelqu’un répond à l’un de mes avis (facultatif)."),
+        case("alertes", "Me prévenir par e-mail quand mon avis est publié ou refusé (facultatif)."),
         '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
         '<div class="k-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit">Créer mon compte</button>'
         '<button class="n-btn n-btn--discret" type="button" data-annuler-inscription>Annuler</button></div>',
@@ -353,7 +353,8 @@ def espace():
             '<fieldset class="k-groupe"><legend class="t-h3">Préférences</legend>',
             champ("u-longueur", "Unité de longueur", '<select class="n-champ__saisie" id="u-longueur" name="unite_longueur"><option value="m">mètres</option><option value="ft">pieds</option></select>'),
             case("avatar", "Afficher ma photo de profil (reprise de mon compte de connexion) à côté de mon pseudo."),
-            case("alertes", "Me prévenir par e-mail quand quelqu’un répond à l’un de mes avis."),
+            case("alertes", "Me prévenir par e-mail quand mon avis est publié ou refusé."),
+            case("voyages", "M’écrire après mes voyages pour me proposer de noter mes escales."),  # D083 : cochée par défaut
             "</fieldset>",
             '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
             '<div class="k-actions"><button class="n-btn n-btn--primaire" type="submit">Enregistrer</button></div>', "</form>"]),

@@ -17,13 +17,7 @@ Une seule fois, par le fondateur :
       `npx wrangler@4.20.0 secret put DESTINATAIRE -c workers/courrier/wrangler.toml` (ton adresse vérifiée, hors Git).
    c. Workers & Pages → portolea → Settings → Bindings → Service binding : nom `COURRIER`, service `portolea-courrier`, puis redéployer.
    Essai : un message sur /fr/contact/ arrive de formulaire@portolea.com ; « Répondre » écrit au visiteur.
-6. Alertes de modération (D042) : `npx wrangler@4.20.0 kv namespace create ALERTES`, à lier sous le nom `ALERTES` (anti-rafale :
-   un e-mail par heure au plus). Variables du projet (Settings → Variables and Secrets, en *secret*) : `ALERTE_SECRET` (le même que
-   dans la table `reglages` de Supabase, `db/migrations/005_alertes.sql`), `RESEND_CLE` (https://resend.com, 3 000 e-mails par mois
-   gratuits ; sans domaine vérifié, l'expéditeur `onboarding@resend.dev` ne peut écrire qu'à l'adresse du compte Resend),
-   `ALERTE_EMAIL` (destinataire), `ALERTE_EXPEDITEUR` (facultatif, `Portolea <alertes@domaine>` une fois le domaine vérifié),
-   `NTFY_SUJET` (facultatif : nom de sujet privé et imprévisible sur https://ntfy.sh, pour une notification sur le téléphone),
-   `ALERTE_ADMIN` (facultatif : adresse de l'admin en ligne, citée dans l'e-mail).
+6. Alertes de modération (D042) et e-mails aux membres : envoyés par la base elle-même, sans le site (D083, ci-dessous).
 8. Compte entreprise (D048) : variables du projet, en *secret* : `SUPABASE_URL`, `SUPABASE_SERVICE` (clé service_role de Supabase,
    jamais dans le dépôt ni dans `dist/`), `RESEND_CLE` (la même que pour les alertes), `VERIFICATION_EXPEDITEUR` (`Portolea <verification@domaine>`
    une fois le domaine vérifié chez Resend). Sans elles, `/api/entreprise-verification` répond « envoi non configuré ».
@@ -68,3 +62,26 @@ reconstruit le site, tient le registre des dates des fiches et l'empreinte de la
 et publie `dist/` seulement si le site a changé et si la variable du dépôt `PUBLICATION_AUTO` vaut `oui`.
 Réglages du dépôt : secret `CLOUDFLARE_API_TOKEN` (modèle « Edit Cloudflare Workers », ou Pages : modifier), variables
 `CLOUDFLARE_ACCOUNT_ID`, `PUBLICATION_AUTO`, et plus tard `PORTOLEA_URL`, `PORTOLEA_METEO`, `PORTOLEA_FREQUENTATION`.
+
+## E-mails automatiques (D083)
+| E-mail | Déclencheur | Destinataire | Envoi |
+|---|---|---|---|
+| Alerte « à valider » | avis, photo, suggestion (au plus 1 par heure) ; signalement (tout de suite) | admin | base (005) → Resend |
+| Récapitulatif | chaque jour à 12 h UTC | admin | base (005, pg_cron) → Resend |
+| Avis publié ou refusé (motif) | décision du modérateur, ou publication d'emblée | auteur, s'il a coché la case | base (016) → Resend |
+| Après le voyage : noter ses escales | lendemain de la fin d'un itinéraire daté, enregistré en son nom (13 h UTC) | membre, sauf désinscrit | base (016, pg_cron) → Resend |
+| Fin de l'analyse du site d'un loueur | fin de `flotte.yml` | le pro | GitHub Actions → Resend |
+| Code de vérification de l'e-mail pro | « Envoyer le code » | le pro | `/api/entreprise-verification` (site en ligne) |
+| Message du formulaire de contact | envoi du formulaire | fondateur | `/api/contact` → Worker `courrier` (site en ligne) |
+
+Activation, une seule fois :
+1. Compte gratuit sur https://resend.com (fondateur) ; **Domains → Add domain** `portolea.com`, puis les enregistrements DNS
+   proposés (SPF, DKIM) dans Cloudflare → portolea.com → DNS. Sans domaine vérifié, Resend n'écrit qu'à l'adresse du compte.
+2. **API Keys → Create** (permission « Sending access », domaine portolea.com).
+3. Supabase → SQL Editor : `005_alertes.sql` puis `016_courriels_membres.sql`, puis, sans jamais l'écrire dans le dépôt :
+   `UPDATE reglages SET valeur = '<clé>' WHERE cle = 'resend_cle'; UPDATE reglages SET valeur = '<adresse>' WHERE cle = 'alerte_email';`
+   Facultatif : `INSERT INTO reglages VALUES ('ntfy_sujet', '<sujet privé>');` (notification ntfy sur le téléphone).
+4. À la mise en production : `UPDATE reglages SET valeur = 'https://portolea.com' WHERE cle = 'site_url';` (liens des e-mails).
+5. GitHub → Settings → Secrets → Actions : `RESEND_CLE`, `VERIFICATION_EXPEDITEUR` (`Portolea <notifications@portolea.com>`) ;
+   `PORTOLEA_COURRIELS=1` dans `.env` pour que le site promette l'e-mail de fin d'analyse.
+Contrôle : `SELECT id, status_code, content FROM net._http_response ORDER BY id DESC LIMIT 5;` (réponses de Resend).

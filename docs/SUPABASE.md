@@ -34,9 +34,9 @@ Facultatif : `PORTOLEA_FOURNISSEURS=google,azure` pour n'afficher que les fourni
 Puis, de la même façon, `db/migrations/004_avis.sql` (avis, photos, suggestions, signalements, D042) et enfin
 `db/seeds/valeurs_permises.sql` (valeurs permises des critères ; à rejouer à chaque changement de `site/referentiel.py`,
 après `python3 db/generer_valeurs.py`). Le bucket privé « photos » est créé par la migration 004.
-Puis `db/migrations/005_alertes.sql` (alertes de modération) : **avant** de l'exécuter, remplacer dans ses deux lignes `INSERT INTO reglages`
-l'adresse du site et le secret (une longue chaîne au hasard, la même que la variable `ALERTE_SECRET` du projet Cloudflare,
-`docs/DEPLOIEMENT.md`). Elle active pg_net et pg_cron (gratuits).
+Puis `db/migrations/005_alertes.sql` (alertes de modération) et `016_courriels_membres.sql` (e-mails aux membres, D083) :
+elles activent pg_net et pg_cron (gratuits) ; la base écrit elle-même par Resend. Clés à mettre ensuite, jamais dans le dépôt :
+voir « E-mails automatiques » dans `docs/DEPLOIEMENT.md`. Exécutées le 27/11/2026.
 Puis `db/migrations/006_entreprises.sql` (compte entreprise et itinéraires partagés, D048) : tables, règles, bucket public « logos ». Exécutée le 25/11/2026.
 Validation à la main d'une marque tant que l'envoi du code n'est pas configuré : `SELECT valider_marque('<id de l'entreprise>');`
 (id dans **Table Editor → entreprises**).

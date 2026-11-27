@@ -116,7 +116,7 @@ L'admin lit Supabase avec la clé de service rangée dans `.env` (jamais dans le
 
 **Alerte « un avis est à valider »**, trois canaux gratuits, du plus simple au plus confortable :
 1. **E-mail** : Database Webhook Supabase sur INSERT de `avis`, `photos`, `suggestions`, `signalements` →
-   `functions/api/moderation-alerte.js` (Cloudflare Pages, secret partagé vérifié) → e-mail à l'adresse admin par Resend
+   la base elle-même (pg_net, D083 ; d'abord `functions/api/moderation-alerte.js`, retiré) → e-mail à l'adresse admin par Resend
    (3 000 par mois gratuits) ; **anti-rafale** : au plus un e-mail par heure (clé KV `ALERTES` avec expiration), sujet
    « Portolea : 3 avis, 1 photo, 1 lieu proposé à valider », lien vers l'admin. Un signalement passe toujours tout de suite (DSA).
 2. **Récapitulatif quotidien** 8 h (heure Antilles) par `pg_cron` Supabase (gratuit) : compte des éléments en attente et le
@@ -189,7 +189,7 @@ formulaire « champ → valeur actuelle → valeur proposée → pourquoi », ch
    recherche sur le lieu, le pseudo et le texte, compte par statut, mêmes cartes ; un avis publié se retire ou se refuse, un avis
    refusé ou retiré se publie (`GET /api/avis?statut=`, `moderation.lister_avis`).
    Alertes : `db/migrations/005_alertes.sql` (pg_net : déclencheurs après insertion, sans le texte ; pg_cron : récapitulatif 12 h UTC)
-   → `functions/api/moderation-alerte.js` (secret partagé, Resend, ntfy en option, KV `ALERTES` : un e-mail par heure, signalement
+   → Resend appelé par la base (D083 ; ntfy en option, table `alertes_etat` : un e-mail par heure, signalement
    immédiat). Non essayé contre une vraie base. La création de la fiche depuis une suggestion acceptée reste au lot 6.
 4. **Fait le 25/11** : `etl/avis_membres.py` exporte les avis publiés (clé publique, jamais le texte) dans `data/review/avis-membres.csv` ;
    `evaluation.evaluer` applique la moyenne bayésienne de EVALUATION §10 à chaque critère renseigné par les avis (N0 = 5, demi-poids
