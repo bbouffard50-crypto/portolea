@@ -47,6 +47,11 @@ class Simulateur:
             return [{"avis_id": 8, "texte": "Très agité par vent de nord, bruyant la nuit."}]
         if chemin.startswith("/storage/v1/object/sign/photos/"):
             return {"signedURL": "/object/sign/photos/u1/abc.webp?token=t"}
+        if chemin.startswith("/rest/v1/photos?select=id,avis_id"):  # photos des avis listés
+            return [{"id": 3, "avis_id": 7, "ext_key": "mq/anse-noire", "chemin": "u1/abc.webp", "legende": None, "statut": "en_relecture"},
+                    {"id": 4, "avis_id": 7, "ext_key": "mq/anse-noire", "chemin": "u1/def.webp", "legende": "Plage", "statut": "publie"}]
+        if chemin == "/storage/v1/object/sign/photos":  # signature groupée
+            return [{"path": p, "signedURL": f"/object/sign/photos/{p}?token=t"} for p in corps["paths"]]
         raise AssertionError(chemin)
 
 
@@ -70,6 +75,16 @@ class File(unittest.TestCase):
         self.assertEqual(f["libelles"]["services"]["gazole"], "Gazole")
         self.assertEqual([m for m, _ in f["libelles"]["motifs"]][:2], ["hors_sujet", "injurieux"])
         self.assertEqual([c for m, c, _ in sim.appels if m == "GET"][0], "/rest/v1/avis?select=*,profils!membre_id(pseudo,role)&statut=eq.en_relecture&order=cree_le")
+
+    def test_photos_des_avis(self):
+        sim = Simulateur()
+        avis = [{"id": 7}, {"id": 8}]
+        with mock.patch.object(moderation, "appeler", sim):
+            moderation.joindre_photos(avis, CONFIG, galeries={"mq/anse-noire": [{"id": "x", "avis_photo": 4}]})
+        self.assertEqual([(p["id"], p["sur_fiche"]) for p in avis[0]["photos"]], [(3, False), (4, True)])
+        self.assertEqual(avis[0]["photos"][1]["url"], "https://x.supabase.co/storage/v1/object/sign/photos/u1/def.webp?token=t")
+        self.assertEqual(avis[1]["photos"], [])
+        self.assertEqual(len([c for _, c, _ in sim.appels if c.startswith("/storage")]), 1)  # une seule signature pour toutes
 
     def test_vue_avis(self):
         sim = Simulateur()

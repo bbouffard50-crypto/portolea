@@ -16,8 +16,16 @@ import referentiel as R
 # Avis publiés des membres (D042, etl/avis_membres.py) : jamais de texte, seulement notes, dates et critères.
 AVIS_CSV = Path(__file__).resolve().parent.parent / "data/review/avis-membres.csv"
 N0 = 5               # poids de la base initiale : cinq avis la contrebalancent (EVALUATION §10)
+N0_ORIGINE = {"fondateur": 10, "saisi": 5, "calcule": 3}  # poids de la valeur de la fiche selon sa source (fondateur, 27/11)
 VIEUX_MOIS = 24      # au-delà, un avis pèse moitié moins
 POIDS_CONFIANCE = 1.5
+SECURITE_AVIS = ("roulis", "approche", "surete", "tenue")  # une baisse pèse double dès un avis, une hausse attend deux avis
+BAISSE_SECURITE, HAUSSES_SECURITE = 2.0, 2
+TENUE_AVIS = {"derapages": "incertaine", "bonne": "bonne"}  # « L'ancre a-t-elle tenu ? » → critère Tenue de l'avis
+PLANCHERS = {("tenue", "bonne")}  # valeurs d'avis qui disent « au moins » : « l'ancre a tenu » ne baisse pas une tenue excellente
+SEUIL_CONFORT, CRANS_CONFORT = 3, 2  # écart à arbitrer : 3 avis récents à deux crans ou plus de la fiche, dans le même sens
+ECART_ETOILES = 3.0  # étoiles × 2 contre score sur 10, à partir de 3 avis
+FAITS_AVIS = ("fond", "amarrage", "trajet_annexe", "profondeur", "prix_montant")  # faits des avis qui remplissent une fiche vide
 _AVIS = None
 
 TENUE_FOND = {"sable": 10, "vase_compacte": 9, "sable_vaseux": 8, "vase": 7, "vase_molle": 5, "gravier": 4, "galets": 3,
@@ -315,8 +323,14 @@ def lire_avis(chemin=AVIS_CSV):
                 criteres = json.loads(r.get("criteres") or "{}")
             except ValueError:
                 criteres = {}
-            o.setdefault(r["lieu"], []).append({"note": int(r["note"]), "visite": r.get("visite") or "", "confiance": r.get("confiance") == "oui",
-                                                "criteres": criteres if isinstance(criteres, dict) else {}})
+            autres = {}
+            for c in ("conditions", "faits"):  # colonnes ajoutées le 27/11 : absentes d'un ancien export
+                try:
+                    autres[c] = json.loads(r.get(c) or "{}")
+                except ValueError:
+                    autres[c] = {}
+            o.setdefault(r["lieu"], []).append({"id": int(r["id"]), "note": int(r["note"]), "visite": r.get("visite") or "", "confiance": r.get("confiance") == "oui",
+                                                "criteres": criteres if isinstance(criteres, dict) else {}, **autres})
     return o
 
 
@@ -328,32 +342,101 @@ def avis_du_lieu(lieu):
     return _AVIS.get(lieu, [])
 
 
-def poids_avis(avis, aujourd_hui=None):
-    """1, × 1,5 pour un contributeur de confiance, ÷ 2 au-delà de 24 mois de séjour."""
+def age_mois(avis, aujourd_hui=None):
+    """Mois écoulés depuis le séjour ; None sans date lisible."""
     aujourd_hui = aujourd_hui or date.today()
-    w = POIDS_CONFIANCE if avis.get("confiance") else 1.0
     v = avis.get("visite") or ""
     try:
-        age = (aujourd_hui.year - int(v[:4])) * 12 + aujourd_hui.month - int(v[5:7])
+        return (aujourd_hui.year - int(v[:4])) * 12 + aujourd_hui.month - int(v[5:7])
     except ValueError:
-        return w
-    return w * 0.5 if age > VIEUX_MOIS else w
+        return None
 
 
-def note_avec_avis(cle, note_initiale, avis, aujourd_hui=None):
-    """(note, valeur la plus citée, n) d'un critère d'après les avis : moyenne bayésienne (N0 × note initiale + Σ poids × note)
-    / (N0 + Σ poids) ; sans note initiale, la moyenne pondérée des avis. (None, None, 0) si aucun avis ne renseigne le critère."""
+def poids_avis(avis, aujourd_hui=None):
+    """1, × 1,5 pour un contributeur de confiance, ÷ 2 au-delà de 24 mois de séjour."""
+    w = POIDS_CONFIANCE if avis.get("confiance") else 1.0
+    age = age_mois(avis, aujourd_hui)
+    return w * 0.5 if age is not None and age > VIEUX_MOIS else w
+
+
+def criteres_avis(avis):
+    """Les critères d'un avis, plus la Tenue tirée du fait « L'ancre a-t-elle tenu ? » quand l'avis ne la note pas."""
+    c = dict(avis.get("criteres") or {})
+    t = TENUE_AVIS.get((avis.get("faits") or {}).get("tenue_experience"))
+    if t:
+        c.setdefault("tenue", t)
+    return c
+
+
+def poids_conditions(cle, note, avis):
+    """Houle et roulis noté par houle forte ou vent de plus de 25 nd : un mauvais roulis pèse moitié moins (les conditions
+    l'expliquent), un plan d'eau calme pèse 1,5 (il a tenu par gros temps)."""
+    c = avis.get("conditions") or {}
+    if cle != "roulis" or (c.get("houle") != "forte" and c.get("force") != "tres_fort"):
+        return 1.0
+    return 0.5 if note <= 5 else 1.5 if note >= 8 else 1.0
+
+
+def n0_fiche(a, cle, origine):
+    """Poids de la valeur de la fiche face aux avis : fondateur 10, guides, web ou IA 5, calculée 3, vide 0."""
+    if origine is None:
+        return 0
+    return N0_ORIGINE["fondateur"] if cle in (a.get("_fondateur") or ()) else N0_ORIGINE.get(origine, N0)
+
+
+def note_avec_avis(cle, note_initiale, avis, aujourd_hui=None, n0=N0):
+    """(note, valeur la plus citée, n) d'un critère d'après les avis : moyenne bayésienne (n0 × note initiale + Σ poids × note)
+    / (n0 + Σ poids) ; sans note initiale, la moyenne pondérée des avis. (None, None, 0) si aucun avis ne renseigne le critère.
+    Sécurité (SECURITE_AVIS) : un avis plus bas que la fiche pèse double ; plus haut, il ne compte qu'à partir de deux tels avis."""
     notes = []
     for a in avis:
-        v = (a.get("criteres") or {}).get(cle)
+        v = criteres_avis(a).get(cle)
         n = R.NOTE_VALEUR.get((cle, v))
-        if n is not None:
-            notes.append((n, poids_avis(a, aujourd_hui), v))
+        if n is not None and not ((cle, v) in PLANCHERS and note_initiale is not None and n < note_initiale):
+            notes.append((n, poids_avis(a, aujourd_hui) * poids_conditions(cle, n, a), v))
+    if note_initiale is not None and cle in SECURITE_AVIS:
+        if sum(1 for n, _, _ in notes if n > note_initiale) < HAUSSES_SECURITE:
+            notes = [x for x in notes if x[0] <= note_initiale]
+        notes = [(n, w * BAISSE_SECURITE if n < note_initiale else w, v) for n, w, v in notes]
     if not notes:
         return None, None, 0
     somme, poids = sum(n * w for n, w, _ in notes), sum(w for _, w, _ in notes)
-    note = somme / poids if note_initiale is None else (N0 * note_initiale + somme) / (N0 + poids)
+    note = somme / poids if note_initiale is None or not n0 else (n0 * note_initiale + somme) / (n0 + poids)
     return note, Counter(v for _, _, v in notes).most_common(1)[0][0], len(notes)
+
+
+def faits_avis(avis):
+    """{champ : (valeur, confirmé)} des faits constatés par les avis, pour remplir une fiche vide : la valeur la plus citée
+    (fond et amarrage : valeurs séparées par « ; »), profondeur « min–max » en mètres, prix par nuit seulement ; confirmé
+    quand deux avis au moins la donnent."""
+    o = {}
+    for champ in FAITS_AVIS:
+        vals = []
+        for a in avis:
+            f = a.get("faits") or {}
+            if champ == "profondeur":
+                v = f.get("profondeur_m")
+                v = float(v) if isinstance(v, (int, float)) and v > 0 else None
+            elif champ == "prix_montant":
+                v = (f.get("prix_montant"), f.get("prix_devise") or "EUR") if f.get("prix_unite") in (None, "nuit") and isinstance(
+                    f.get("prix_montant"), (int, float)) else None
+            else:
+                v = ";".join(sorted(f[champ])) if isinstance(f.get(champ), list) else f.get(champ)
+            if v not in (None, ""):
+                vals.append(v)
+        if not vals:
+            continue
+        if champ == "profondeur":
+            bas, haut = min(vals), max(vals)
+            texte = f"{bas:g}" if bas == haut else f"{bas:g}–{haut:g}"
+            o[champ] = (texte, len(vals) >= 2 and haut - bas <= 2)
+        else:
+            v, n = Counter(vals).most_common(1)[0]
+            o[champ] = (v, n >= 2)
+    if "prix_montant" in o:
+        (montant, devise), ok = o.pop("prix_montant")
+        o["prix_montant"], o["prix_devise"] = (f"{montant:g}", ok), (devise, ok)
+    return o
 
 
 def resume_avis(avis):
@@ -390,7 +473,7 @@ def evaluer(a, avis=None, genre="mouillage"):
         sans_objet = v is not None and n is None
         nb = 0
         if avis and not sans_objet:
-            n2, v2, nb = note_avec_avis(cle, n, avis)
+            n2, v2, nb = note_avec_avis(cle, n, avis, n0=n0_fiche(a, cle, origine))
             if nb:
                 n, v, origine = n2, v if v is not None else v2, origine or "avis"
         if cle == "surete" and plafond_surete is not None and not sans_objet and (n is None or n > plafond_surete):
@@ -447,3 +530,82 @@ def evaluer(a, avis=None, genre="mouillage"):
             "plafond": plafond, "groupes": groupes, "criteres": crit, "nuit": nuit(a, notes) if mouillage else None, "usages": usages,
             "adapte": adapte, "deconseille": deconseille, "debutant": debutant, "nb_avis": len(avis),
             "avis_officiel": {"niveau": officiel["niveau"], "libelle": officiel["libelle"]} if officiel else None}
+
+
+def etat_avis(cle, fiche, valeur, genre="mouillage"):
+    """Ce que la valeur d'un avis fait à celle de la fiche : complete (fiche vide), confirme, ecart (un cran), conflit (deux crans
+    ou plus, ou sécurité plus basse que la fiche)."""
+    if fiche is None:
+        return "complete"
+    if valeur == fiche or ((cle, valeur) in PLANCHERS and R.NOTE_VALEUR.get((cle, valeur), 0) <= R.NOTE_VALEUR.get((cle, fiche), 0)):
+        return "confirme"
+    rangs = [x[0] for x in next((c[4] for c in grille(genre)["criteres"] if c[0] == cle), ())]
+    if fiche not in rangs or valeur not in rangs:
+        return "ecart"
+    if cle in SECURITE_AVIS and rangs.index(valeur) > rangs.index(fiche):
+        return "conflit"
+    return "conflit" if abs(rangs.index(valeur) - rangs.index(fiche)) >= CRANS_CONFORT else "ecart"
+
+
+def _plage(texte):
+    nombres = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", str(texte or ""))]
+    return (min(nombres), max(nombres)) if nombres else None
+
+
+def ecarts(a, avis=None, genre="mouillage", aujourd_hui=None, score=None):
+    """Ce que les avis publiés contredisent sur la fiche, pour l'admin (« Écarts à arbitrer ») : [{cle, libelle, type, valeur_fiche,
+    fiche, valeur, avis, n}]. securite : un avis récent (≤ 24 mois) plus bas que la fiche sur un critère de SECURITE_AVIS ;
+    confort : SEUIL_CONFORT avis récents à CRANS_CONFORT crans ou plus de la fiche, dans le même sens ; fait : un fait constaté qui ne
+    recoupe pas celui de la fiche (hors faits remplis par les avis) ; etoiles : la moyenne des étoiles × 2 à plus de ECART_ETOILES
+    du score sur 10 (`score`, sinon evaluer()), à partir de trois avis."""
+    a = a or {}
+    if avis is None:
+        avis = avis_du_lieu(a["_lieu"]) if a.get("_lieu") else []
+    recents = [x for x in avis if (age_mois(x, aujourd_hui) or 0) <= VIEUX_MOIS]
+    o = []
+    for cle, nom, _, _, valeurs in grille(genre)["criteres"]:
+        v, n, _ = critere(a, cle, genre)
+        rangs = [x[0] for x in valeurs]
+        if n is None or v not in rangs:
+            continue
+        cites = [c for c in (criteres_avis(x).get(cle) for x in recents) if c in rangs and R.NOTE_VALEUR.get((cle, c)) is not None]
+        groupes = []
+        if cle in SECURITE_AVIS:
+            groupes.append(("securite", [c for c in cites if R.NOTE_VALEUR[(cle, c)] < n and (cle, c) not in PLANCHERS]))
+        else:
+            for sens in (1, -1):
+                loin = [c for c in cites if (rangs.index(c) - rangs.index(v)) * sens >= CRANS_CONFORT]
+                groupes.append(("confort", loin if len(loin) >= SEUIL_CONFORT else []))
+        for genre_ecart, liste in groupes:
+            if liste:
+                w = Counter(liste).most_common(1)[0][0]
+                o.append({"cle": cle, "libelle": nom, "type": genre_ecart, "valeur_fiche": v, "fiche": R.LIBELLE_VALEUR.get((cle, v), v),
+                          "valeur": w, "avis": R.LIBELLE_VALEUR.get((cle, w), w), "n": len(liste)})
+    remplis = a.get("_avis") or ()
+    for champ, (v, _) in faits_avis(recents).items():
+        actuel = a.get(champ)
+        if champ in remplis or not actuel or champ == "prix_devise":
+            continue
+        if champ in ("fond", "amarrage"):  # « ancre? » : mode probable des guides, il compte comme « ancre »
+            contredit = not {x.rstrip("?") for x in _liste(v)} & {x.rstrip("?") for x in _liste(actuel)}
+        elif champ == "profondeur":
+            p, r = _plage(actuel), _plage(v)
+            contredit = bool(p and r) and (r[0] > p[1] + 1 or r[1] < p[0] - 1)
+        elif champ == "prix_montant":
+            continue  # les prix changent avec la saison et le change : remplir seulement
+        else:
+            contredit = v != actuel
+        if contredit:
+            libelle_ = R._FAIT.get(champ, (champ, champ))[1]
+            texte = lambda x: ", ".join(R.LIBELLE_FAIT.get((champ, y), y) for y in _liste(x)) or str(x)  # noqa: E731
+            o.append({"cle": champ, "libelle": libelle_, "type": "fait", "valeur_fiche": actuel, "fiche": texte(actuel),
+                      "valeur": v, "avis": texte(v), "n": sum(1 for x in recents if (x.get("faits") or {}).get(
+                          "profondeur_m" if champ == "profondeur" else champ) not in (None, "", []))})
+    if len(avis) >= 3:
+        note = score if score is not None else evaluer(a, avis, genre)["note"]
+        moyenne = sum(x["note"] for x in avis) / len(avis)
+        if note is not None and abs(moyenne * 2 - note) > ECART_ETOILES:
+            o.append({"cle": "etoiles", "libelle": "Étoiles des marins et Portolea score", "type": "etoiles", "valeur_fiche": note,
+                      "fiche": f"score {note:.1f}/10", "valeur": round(moyenne, 1), "avis": f"{moyenne:.1f}/5 ({moyenne * 2:.1f}/10)",
+                      "n": len(avis)})
+    return o

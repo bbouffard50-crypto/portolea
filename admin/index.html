@@ -15,6 +15,7 @@
   <script src="tableaux.js" defer></script>
   <script src="traces.js" defer></script>
   <script src="moderation.js" defer></script>
+  <script src="sources.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -25,6 +26,7 @@
       <button type="button" id="voir-carte" aria-pressed="false">Carte</button>
       <button type="button" id="voir-avis" aria-pressed="false">Avis <span id="av-compte" class="a-badge a-badge--brouillon" hidden></span></button>
       <button type="button" id="voir-moderation" aria-pressed="false">À valider <span id="m-compte" class="a-badge a-badge--brouillon" hidden></span></button>
+      <button type="button" id="voir-sources" aria-pressed="false">Sources</button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
     <a class="a-lien" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
@@ -72,6 +74,11 @@
       <button type="button" id="av-rafraichir" class="a-bouton">Rafraîchir</button>
     </div>
     <p id="av-message" class="a-message" aria-live="polite"></p>
+    <section id="av-ecarts" class="a-ecarts" hidden>
+      <h2 class="a-ecarts__titre">Écarts à arbitrer</h2>
+      <p class="a-aide">Ce que les avis publiés contredisent sur la fiche : sécurité dès un avis plus bas, faits constatés différents, confort quand trois avis récents s’écartent de deux crans dans le même sens.</p>
+      <ul id="av-ecarts-liste" class="a-cartes"></ul>
+    </section>
     <ul id="av-liste" class="a-cartes"></ul>
   </main>
   <main id="vue-moderation" class="a-moderation" hidden>
@@ -82,6 +89,17 @@
     </div>
     <p id="m-message" class="a-message" aria-live="polite"></p>
     <ul id="m-liste" class="a-cartes"></ul>
+  </main>
+  <main id="vue-sources" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <p id="s-resume" class="a-aide"></p>
+      <button type="button" id="s-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="s-message" class="a-message" aria-live="polite"></p>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan</th><th>Pages touchées</th><th>Prochain passage</th></tr></thead>
+      <tbody id="s-corps"></tbody>
+    </table></div>
   </main>
   <main id="vue-carte" class="a-corps" hidden>
     <aside class="a-panneau">

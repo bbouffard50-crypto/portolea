@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 from urllib.parse import quote
@@ -208,6 +209,59 @@ class Serveur(unittest.TestCase):
         self.assertEqual([p["id"] for p in r["photos"]][:2], [seconde, premiere])
         _, r = self.poster_media(k=z["k"], action="retirer_photo", id=seconde)
         self.assertNotIn(seconde, [p["id"] for p in r["photos"]])
+
+    def test_photo_d_un_avis_vers_la_fiche(self):
+        m = next(x for x in self.requete("GET", "/api/etat")[1]["lieux"] if x.get("lat"))
+        image = io.BytesIO()
+        Image.new("RGB", (1200, 800), "#1e8c9a").save(image, "WEBP")
+        ligne = {"id": 42, "ext_key": m["k"], "chemin": "u1/a.webp", "legende": "Le lagon", "statut": "en_relecture", "pseudo": "Marin"}
+        decisions = []
+        with mock.patch.object(serveur.moderation, "photo", lambda i: dict(ligne)), \
+                mock.patch.object(serveur.moderation, "telecharger", lambda c: image.getvalue()), \
+                mock.patch.object(serveur.moderation, "decider", lambda e: decisions.append(e)):
+            self.assertEqual(self.requete("POST", "/api/photo-fiche", {"id": 42, "mode": "n_importe"})[0], 400)
+            self.assertEqual(self.requete("POST", "/api/photo-fiche", {"id": 42, "mode": "ajouter"})[0], 200)
+            galerie = serveur.medias.lire(serveur.fiche_auto.PHOTOS_VALIDEES)[m["k"]]
+            self.assertEqual((galerie[-1]["avis_photo"], galerie[-1]["auteur"], galerie[-1]["alt"]), (42, "Marin", "Le lagon"))
+            self.assertEqual(decisions, [{"genre": "photo", "id": 42, "action": "publier"}])  # elle attendait : publiée au passage
+            code, r = self.requete("POST", "/api/photo-fiche", {"id": 42, "mode": "principale"})
+            self.assertEqual((code, r["erreur"]), (400, "Cette photo est déjà sur la fiche."))
+            ligne["id"] = 43
+            self.assertEqual(self.requete("POST", "/api/photo-fiche", {"id": 43, "mode": "principale"})[0], 200)
+            self.assertEqual(serveur.medias.lire(serveur.fiche_auto.PHOTOS_VALIDEES)[m["k"]][0]["avis_photo"], 43)
+            ligne["id"] = 44
+            self.assertEqual(self.requete("POST", "/api/photo-fiche", {"id": 44, "mode": "remplacer"})[0], 200)
+            self.assertEqual([p.get("avis_photo") for p in serveur.medias.lire(serveur.fiche_auto.PHOTOS_VALIDEES)[m["k"]]], [44])
+
+    def test_ecarts_des_avis_et_arbitrage(self):
+        m = next(x for x in self.requete("GET", "/api/etat")[1]["lieux"] if x.get("type") == "mouillage")
+        avis = [{"id": 1, "note": 4, "visite": date.today().strftime("%Y-%m"), "confiance": False, "criteres": {"surete": "graves"}, "faits": {}, "conditions": {}}]
+        fiche = {"surete": "aucun", "approche": "jour", "_fondateur": set()}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(serveur, "ARBITRAGES", Path(tmp) / "arbitrages.json"), \
+                mock.patch.object(serveur.evaluation, "lire_avis", lambda: {m["k"]: avis}), \
+                mock.patch.object(serveur, "fiche_avis", lambda lieu, d, csv_m=None: (dict(fiche), "mouillage")):
+            e = self.requete("GET", "/api/ecarts")[1]["ecarts"]
+            self.assertEqual([(x["k"], x["cle"], x["type"], x["valeur"]) for x in e], [(m["k"], "surete", "securite", "graves")])
+            self.assertEqual(self.requete("POST", "/api/ecart", {"k": m["k"], "cle": "surete", "decision": "attendre"})[0], 200)
+            self.assertEqual(self.requete("GET", "/api/ecarts")[1]["ecarts"], [])  # jusqu'au prochain avis contraire
+            avis.append({**avis[0], "id": 2})
+            self.assertEqual(len(self.requete("GET", "/api/ecarts")[1]["ecarts"]), 1)
+            self.assertEqual(self.requete("POST", "/api/ecart", {"k": m["k"], "cle": "surete", "decision": "adopter"})[0], 200)
+            self.assertEqual(serveur.attributs_mouillage.corrections()[m["k"]]["surete"], "graves")  # devenue la valeur du fondateur
+            self.assertEqual(self.requete("POST", "/api/ecart", {"k": m["k"], "cle": "eau", "decision": "garder"})[0], 400)
+
+    def test_decision_sur_un_avis_relance_l_export(self):
+        ecrits = []
+        with mock.patch.object(serveur.moderation, "decider", lambda e: {"id": e["id"]}), \
+                mock.patch.object(serveur.avis_membres, "configuration", lambda: {}), \
+                mock.patch.object(serveur.avis_membres, "telecharger", lambda c: ([{"id": 1, "ext_key": "x", "note": 5}], {})), \
+                mock.patch.object(serveur.avis_membres, "ecrire", ecrits.append):
+            _, r = self.requete("POST", "/api/moderation", {"genre": "avis", "id": 1, "action": "publier"})
+            self.assertIn("1 avis publiés exportés", r["export"])
+            _, r = self.requete("POST", "/api/moderation", {"genre": "photo", "id": 1, "action": "publier"})
+            self.assertNotIn("export", r)
+        self.assertEqual(len(ecrits), 1)
 
     def test_video_par_lien(self):
         z = next(z for z in self.requete("GET", "/api/etat")[1]["zones"] if z["niveau"] == "ile")

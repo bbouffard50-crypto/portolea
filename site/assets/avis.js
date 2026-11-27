@@ -504,7 +504,8 @@
   function photosHtml(liste) {
     if (!liste.length) return '';
     return '<ul class="l-avis-item__photos">' + liste.map(function (p) {
-      return '<li><img width="160" height="120" alt="' + esc(p.legende || 'Photo d’un membre') + '" loading="lazy" data-chemin="' + esc(p.chemin) + '">'
+      return '<li><button type="button" class="l-avis-item__agrandir" data-agrandir aria-label="Agrandir la photo">'
+        + '<img width="160" height="120" alt="' + esc(p.legende || 'Photo d’un membre') + '" loading="lazy" data-chemin="' + esc(p.chemin) + '"></button>'
         + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -572,6 +573,51 @@
       }).catch(function () { /* hors ligne : la page garde son résumé du dernier export */ });
   }
   afficherAvisPublies();
+
+  // Photo d'un avis cliquée : en grand dans une fenêtre (plein écran sur téléphone), flèches entre les photos du même avis.
+  var visionneuse = null, enCours = [], rang = 0;
+  function montrer(i) {
+    rang = i;
+    var img = enCours[i], fig = visionneuse.querySelector('img');
+    fig.src = img.src; fig.alt = img.alt;
+    var legende = img.closest('li').querySelector('span');
+    visionneuse.querySelector('.l-lecteur__titre').textContent = legende ? legende.textContent : (enCours.length > 1 ? (i + 1) + ' / ' + enCours.length : '');
+    visionneuse.querySelector('[data-prec]').hidden = visionneuse.querySelector('[data-suiv]').hidden = enCours.length < 2;
+  }
+  function agrandir(img) {
+    if (!visionneuse) {
+      visionneuse = document.createElement('dialog');
+      visionneuse.className = 'l-lecteur l-visionneuse';
+      visionneuse.setAttribute('aria-label', 'Photo d’un membre');
+      visionneuse.innerHTML = '<div class="l-lecteur__tete"><p class="l-lecteur__titre"></p>'
+        + '<button class="l-lecteur__fermer" type="button" data-fermer aria-label="Fermer la photo">×</button></div>'
+        + '<div class="l-lecteur__cadre"><button type="button" class="l-visionneuse__nav" data-prec aria-label="Photo précédente">‹</button>'
+        + '<img alt=""><button type="button" class="l-visionneuse__nav" data-suiv aria-label="Photo suivante">›</button></div>';
+      document.body.appendChild(visionneuse);
+      visionneuse.addEventListener('click', function (e) {
+        if (e.target === visionneuse || e.target.closest('[data-fermer]')) visionneuse.close();
+        else if (e.target.closest('[data-prec]')) montrer((rang + enCours.length - 1) % enCours.length);
+        else if (e.target.closest('[data-suiv]')) montrer((rang + 1) % enCours.length);
+      });
+      visionneuse.addEventListener('keydown', function (e) {
+        if (enCours.length < 2) return;
+        if (e.key === 'ArrowLeft') montrer((rang + enCours.length - 1) % enCours.length);
+        else if (e.key === 'ArrowRight') montrer((rang + 1) % enCours.length);
+      });
+      visionneuse.addEventListener('close', function () { document.documentElement.classList.remove('s-sans-defilement'); });
+    }
+    enCours = Array.prototype.filter.call(img.closest('ul').querySelectorAll('img'), function (x) { return x.src; });
+    montrer(Math.max(0, enCours.indexOf(img)));
+    if (visionneuse.showModal) visionneuse.showModal(); else visionneuse.setAttribute('open', '');
+    document.documentElement.classList.add('s-sans-defilement');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-agrandir]');
+    if (!b) return;
+    var img = b.querySelector('img');
+    if (img && img.src) agrandir(img);
+  });
+
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-original]');
     if (!b) return;

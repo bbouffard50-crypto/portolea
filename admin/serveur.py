@@ -35,14 +35,17 @@ import attributs_mouillage  # noqa: E402
 import attributs_port  # noqa: E402
 import attributs_mouillages  # noqa: E402
 import attributs_ports  # noqa: E402
+import avis_membres  # noqa: E402
 import corrections  # noqa: E402
 import donnees  # noqa: E402
+import evaluation  # noqa: E402
 import fiche_auto  # noqa: E402
 import medias  # noqa: E402
 import moderation  # noqa: E402
 import page_lieu  # noqa: E402
 import services_port  # noqa: E402
 import services_ports  # noqa: E402
+import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
 import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
@@ -50,7 +53,7 @@ PORTS = (8003, *range(8005, 8010))  # 8004 : relecture des mouillages (etl/attri
 SITE = "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
-             "/moderation.js": (ICI / "moderation.js", "text/javascript"),
+             "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -319,6 +322,122 @@ def media(entree):
     else:
         raise ValueError("Action inconnue.")
     return medias_de(cle, fiche_auto.photos_validees(), fiche_auto.videos_validees())
+
+
+def photo_vers_fiche(entree):
+    """Photo d'un avis → galerie de la fiche (ajouter : à la fin ; principale : en tête ; remplacer : seule), crédit au pseudo,
+    licence Portolea (cession des CGU) ; publiée au passage si elle attendait la relecture."""
+    position = moderation.VERS_FICHE.get(entree.get("mode"))
+    if not position:
+        raise ValueError("Choix inconnu.")
+    p = moderation.photo(entree.get("id"))
+    cible = cle_connue(p["ext_key"])
+    if any(g.get("avis_photo") == p["id"] for g in medias.lire(fiche_auto.PHOTOS_VALIDEES).get(cible["ext_key"], [])):
+        raise ValueError("Cette photo est déjà sur la fiche.")
+    contenu = base64.b64encode(moderation.telecharger(p["chemin"])).decode()
+    medias.ajouter_photo(cible["ext_key"], cible["nom"], contenu, p["pseudo"], p.get("legende") or cible["nom"], position, {"avis_photo": p["id"]})
+    if p["statut"] != "publie":
+        moderation.decider({"genre": "photo", "id": p["id"], "action": "publier"})
+    return {"ok": True}
+
+
+# ---- Avis → score : comparaison, export, écarts à arbitrer (D072, docs/AVIS.md §10) ----
+ARBITRAGES = RACINE / "data/admin/arbitrages.json"  # {lieu : {écart : n avis vus}} : « Garder » et « Attendre » le taisent jusqu'au prochain avis
+ORDRE_ECARTS = {"securite": 0, "fait": 1, "confort": 2, "etoiles": 3}
+
+
+def fiche_avis(lieu, d, csv_mouillages=None):
+    """(attributs, genre) d'un lieu, comme la fiche les voit, pour y confronter ses avis."""
+    if lieu["type"] == "port_marina":
+        nom = fiche_auto.nom_fiche(d, lieu) if lieu["ext_key"] in d["chemins_lieux"] else ""
+        return page_lieu.attributs_du_port(lieu, {}, nom), "port"
+    return attributs_mouillage.attributs(lieu["ext_key"], fiche_auto.passages().get(lieu["ext_key"]), **(csv_mouillages or {})), "mouillage"
+
+
+def comparer_avis(liste):
+    """Chaque avis face à la fiche (vues « À valider » et « Avis ») : par critère, valeur de la fiche, état (complete, confirme,
+    ecart, conflit) et note avant → après cet avis ; Portolea score avant → après."""
+    if not liste:
+        return
+    par = {x["ext_key"]: x for x in imp.load()[1]}
+    d, csv_m, publies, fiches = donnees.charger(), lire_csv_mouillages(attributs_mouillage.corrections()), evaluation.lire_avis(), {}
+    for x in liste:
+        lieu = par.get(x["ext_key"])
+        if not lieu:
+            continue
+        if x["ext_key"] not in fiches:
+            fiches[x["ext_key"]] = fiche_avis(lieu, d, csv_m)
+        a, genre = fiches[x["ext_key"]]
+        moi = {"id": x["id"], "note": x["note"], "visite": (x.get("visite") or "")[:7], "confiance": x.get("role") not in ("", "membre", None),
+               "criteres": x.get("criteres") or {}, "conditions": x.get("conditions") or {}, "faits": x.get("faits") or {}}
+        autres = [y for y in publies.get(x["ext_key"], []) if y.get("id") != x["id"]]
+        avant, apres = evaluation.evaluer(a, autres, genre), evaluation.evaluer(a, autres + [moi], genre)
+        notes_avant, notes_apres = ({c["cle"]: c["note"] for c in s["criteres"]} for s in (avant, apres))
+        crits = {}
+        for cle, v in evaluation.criteres_avis(moi).items():
+            if cle in notes_avant:
+                vf = evaluation.critere(a, cle, genre)[0]
+                crits[cle] = {"fiche": evaluation.R.LIBELLE_VALEUR.get((cle, vf), vf), "etat": evaluation.etat_avis(cle, vf, v, genre),
+                              "avant": notes_avant[cle], "apres": notes_apres[cle]}
+        x["comparaison"] = {"criteres": crits, "score": [avant["note"], apres["note"]]}
+
+
+def exporter_avis():
+    """Relance etl/avis_membres.py après une décision sur un avis : la prochaine mise à jour du site en tient compte sans attendre la nuit."""
+    try:
+        rows = avis_membres.lignes(*avis_membres.telecharger(avis_membres.configuration()))
+    except SystemExit as err:
+        return f"Export des avis impossible : {err}"
+    avis_membres.ecrire(rows)
+    attributs_mouillage.evaluation._AVIS = None
+    return f"{len(rows)} avis publiés exportés : « Mettre à jour le site » pour recalculer les scores."
+
+
+def decider_moderation(entree):
+    res = {"ligne": moderation.decider(entree)}
+    if entree.get("genre") == "avis":
+        res["export"] = exporter_avis()
+    return res
+
+
+def ecarts_avis():
+    """Ce que les avis exportés contredisent sur les fiches (sécurité, faits, confort, étoiles), moins ce qui attend un nouvel avis."""
+    par = {x["ext_key"]: x for x in imp.load()[1]}
+    d, csv_m, attente, o = donnees.charger(), lire_csv_mouillages(attributs_mouillage.corrections()), medias.lire(ARBITRAGES), []
+    for k, liste in evaluation.lire_avis().items():
+        if k not in par:
+            continue
+        a, genre = fiche_avis(par[k], d, csv_m)
+        o += [{**e, "k": k} for e in evaluation.ecarts(a, liste, genre) if attente.get(k, {}).get(e["cle"], 0) < e["n"]]
+    return {"ecarts": sorted(o, key=lambda e: ORDRE_ECARTS[e["type"]])}
+
+
+def arbitrer(entree):
+    """garder : la valeur de la fiche devient celle du fondateur ; adopter : celle des avis ; attendre : rien jusqu'au prochain avis.
+    « Garder » se tait aussi jusqu'au prochain avis contraire (les avis restent loin de la fiche)."""
+    k, cle, decision = entree.get("k"), entree.get("cle"), entree.get("decision")
+    if decision not in ("garder", "adopter", "attendre"):
+        raise ValueError("Décision inconnue.")
+    lieu = cle_connue(k)
+    a, genre = fiche_avis(lieu, donnees.charger())
+    e = next((x for x in evaluation.ecarts(a, evaluation.lire_avis().get(k, []), genre) if x["cle"] == cle), None)
+    if not e:
+        raise ValueError("Cet écart n'existe plus.")
+    if decision != "attendre" and cle != "etoiles":
+        valeur = str(e["valeur_fiche" if decision == "garder" else "valeur"])
+        if lieu["type"] == "port_marina":
+            f = attributs_port.corrections(services_port.CORRECTIONS)
+            f.setdefault(k, {})[cle] = valeur
+            attributs_ports.ecrire(f, services_port.CORRECTIONS)
+        else:
+            f = attributs_mouillage.corrections()
+            f.setdefault(k, {})[cle] = valeur
+            attributs_mouillages.ecrire(f)
+    if decision != "adopter":
+        attente = medias.lire(ARBITRAGES)
+        attente.setdefault(k, {})[cle] = e["n"]
+        medias.ecrire(ARBITRAGES, attente)
+    return {"ok": True}
 
 
 # ---- Export et import des fiches (fichier JSON) ----
@@ -735,14 +854,22 @@ class Admin(http.server.BaseHTTPRequestHandler):
             return self.repondre(200, tableau())
         if url.path == "/api/avis":  # vue « Avis » : suivi de tous les avis, filtre par statut (D042)
             try:
-                return self.repondre(200, moderation.lister_avis(parse_qs(url.query).get("statut", [""])[0] or None))
+                r = moderation.lister_avis(parse_qs(url.query).get("statut", [""])[0] or None)
+                comparer_avis(r["avis"])
+                return self.repondre(200, r)
             except ValueError as err:
                 return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/moderation":  # file d'attente des avis, photos, suggestions, signalements (D042)
             try:
-                return self.repondre(200, moderation.file())
+                f = moderation.file()
+                comparer_avis(f["avis"])
+                return self.repondre(200, f)
             except ValueError as err:
                 return self.repondre(503, {"erreur": str(err)})
+        if url.path == "/api/ecarts":  # écarts entre avis et fiches, à arbitrer (D072)
+            return self.repondre(200, ecarts_avis())
+        if url.path == "/api/sources":  # vue « Sources » : collectes, derniers passages, pages touchées, planification
+            return self.repondre(200, collectes.mesurer(donnees.charger()))
         if url.path == "/api/bref":
             try:
                 return self.repondre(200, bref(parse_qs(url.query).get("lieu", [""])[0]))
@@ -779,7 +906,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/export": lambda e: exporter(set(e["cles"])),  # la liste affichée ; GET /api/export : tout
                    "/api/services": lambda e: enregistrer_services(cle_connue(e.get("k"))["ext_key"], e.get("services") or {}) or {},
                    "/api/bref": enregistrer_bref,
-                   "/api/moderation": lambda e: {"ligne": moderation.decider(e)}}
+                   "/api/moderation": decider_moderation, "/api/ecart": arbitrer,
+                   "/api/photo-fiche": photo_vers_fiche}
         action = actions.get(urlsplit(self.path).path)
         if not action:
             return self.repondre(404, {"erreur": "Introuvable"})

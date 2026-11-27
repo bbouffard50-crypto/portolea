@@ -28,6 +28,7 @@ Double-clic sur `Administrer Portolea.command` (ou `python3 site/serveur.py admi
 - Onglet **Îles et zones** : nom, rattachement, texte de présentation (une ligne vide sépare deux paragraphes).
 - **Ajouter un point** puis clic sur la carte : île la plus proche proposée, créé en brouillon.
 - **Mettre à jour le site** traduit d'abord les blocs nouveaux ou modifiés dans les langues déjà ouvertes (`etl/traduire.py`, D043 : une langue est ouverte dès que `data/traductions/<lg>.csv` existe), puis relance `site/build.py` (une dizaine de secondes) ; le site se consulte avec `Ouvrir Portolea.command`.
+- **Sources** : chaque collecte extérieure déclarée dans `admin/sources.py` (scripts, sorties, pages touchées, planification), son dernier passage (date des fichiers, ou journal `data/admin/executions.jsonl` si lancée par `python3 etl/lancer.py <script>.py`), son bilan, ses pages et son prochain passage. Un nouveau script de collecte s'y déclare (test `admin/tests/test_sources.py`).
 Fenêtre « En bref » d'un port : le formulaire du référentiel port (D052, le même que localhost:8004/ports).
 Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités), `data/review/attributs-ports.csv` (ports au référentiel, D052 ; les cinq services du bandeau y sont des colonnes `svc_*`),
 `data/review/attributs-mouillages.csv` (en bref, D016), `site/contenu/photos-escales.json` et `videos-escales.json` (médias, îles comprises).

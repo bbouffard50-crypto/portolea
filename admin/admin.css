@@ -202,6 +202,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-carte__faits dd { margin: 0; }
 .a-carte__fiche { color: var(--encre-douce); }
 .a-carte__photo { max-width: 100%; max-height: 360px; border-radius: var(--rayon-s, 6px); }
+.a-carte__photos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.a-carte__photos li { display: flex; flex-direction: column; gap: 4px; width: 240px; }
+.a-carte__photos img { width: 240px; height: 160px; object-fit: cover; border-radius: var(--rayon-s, 6px); }
+.a-carte__fiche-photo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.a-ecarts { margin-bottom: var(--espace-4); }
+.a-ecarts__titre { margin: 0 0 4px; font-size: 18px; }
+.a-ecart--securite { border-left: 4px solid #c0392b; }
 .a-carte__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2); }
 .a-carte__actions select, .a-carte__actions input { min-height: 44px; padding: 0 var(--espace-2); border: 1px solid var(--trait-fort); border-radius: var(--rayon-s, 6px); font: inherit; }
 .a-carte__actions input { flex: 1 1 200px; }
@@ -209,3 +216,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-carte--fait { opacity: .5; }
 .a-carte__trad { padding: var(--espace-2) var(--espace-3); border-radius: var(--rayon-s, 6px); background: var(--surface-creux); }
 .a-etoiles { color: var(--lagon, #0a7872); letter-spacing: 2px; }
+.a-sources { max-width: 1400px; }
+.a-sources td { min-width: 12em; }
+.a-sources td:first-child { min-width: 16em; }
+.a-sources details { margin-top: var(--espace-1); }
+.a-sources summary { cursor: pointer; color: var(--large-fonce); }
+.a-sources ul { margin: var(--espace-1) 0 0; padding-left: 1.2em; max-height: 16em; overflow: auto; }
+.a-sources .a-aide { margin: 2px 0 0; }

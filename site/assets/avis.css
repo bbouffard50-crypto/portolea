@@ -85,6 +85,19 @@
 .l-avis-item__photos { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
 .l-avis-item__photos li { display: flex; flex-direction: column; gap: 2px; width: 160px; font-size: 13px; color: var(--encre-douce); }
 .l-avis-item__photos img { width: 160px; height: 120px; border-radius: var(--rayon-s, 6px); object-fit: cover; background: var(--surface-creux); }
+.l-avis-item__agrandir { display: block; padding: 0; border: 0; border-radius: var(--rayon-s, 6px); background: none; cursor: zoom-in; }
+.l-avis-item__agrandir:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+/* Visionneuse : reprend le lecteur vidéo de site.css (.l-lecteur), la photo à la place de l'iframe */
+.l-visionneuse .l-lecteur__fermer { font-size: 28px; line-height: 1; }
+.l-visionneuse .l-lecteur__cadre { position: relative; }
+.l-visionneuse img { display: block; max-width: 100%; max-height: var(--haut); object-fit: contain; }
+.l-visionneuse__nav { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgb(0 0 0 / 0.45); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.l-visionneuse__nav[data-prec] { left: 8px; }
+.l-visionneuse__nav[data-suiv] { right: 8px; }
+@media (min-width: 640px) and (min-height: 500px) {
+  .l-visionneuse img { max-width: min(1200px, 92vw); }
+}
 .l-avis-item__pied { margin: 0; font-size: 14px; }
 .l-avis-item__pied a { color: var(--encre-douce); }
 .l-avis-item__trad { margin: 0; }

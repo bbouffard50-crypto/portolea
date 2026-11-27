@@ -410,6 +410,13 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
             res[k] = v
             if k not in relus:
                 res["_web"].add(k)
+    res["_avis"] = set()  # faits constatés par les membres : remplissent un champ vide, « à confirmer » tant qu'un seul avis le dit
+    for k, (v, confirme) in evaluation.faits_avis(evaluation.avis_du_lieu(lieu)).items():
+        if k not in res:
+            res[k] = v
+            res["_avis"].add(k)
+            if not confirme:
+                res["_web"].add(k)
     fondateur = (corrections() if fondateur is None else fondateur).get(lieu, {})
     for source, marque in ((referentiel.depuis_ancien(redige or {}), False), (fondateur, True)):
         for k, v in source.items():
@@ -420,6 +427,7 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
                 res[k] = v
                 if marque:
                     res["_fondateur"].add(k)
+    res["_avis"] -= res["_fondateur"]
     for k in referentiel.TEXTES:  # aucune source citée sur les pages (25/11)
         if res.get(k):
             res[k] = referentiel.sans_source(res[k])

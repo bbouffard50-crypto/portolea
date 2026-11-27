@@ -171,7 +171,7 @@ nuisances → stations d'épuration, ports de commerce (OSM) ; tenue → nature 
 
 ## 10. Pondération par les avis Portolea (après le lancement)
 Le score initial (§9, §11) est figé au lancement. Score affiché = moyenne bayésienne : `(n0 × score_initial + Σ notes des avis) / (n0 + n)`,
-avec n0 = 5 (poids de la base initiale : cinq avis la contrebalancent, puis elle s'efface), avis plus vieux que 24 mois à demi-poids, avis d'un « contributeur de confiance » à poids 1,5, note
+avec n0 selon la source de la valeur (fondateur 10, guides/web/IA 5, calculée 3, vide 0 ; D072, `docs/AVIS.md` §10 : sécurité asymétrique, conditions, écarts à arbitrer), avis plus vieux que 24 mois à demi-poids, avis d'un « contributeur de confiance » à poids 1,5, note
 d'un curseur rattachée à son critère (un avis « très rouleur » ne baisse que Houle, donc Nuit sûre et Famille, pas Snorkeling).
 Les filtres éliminatoires ne se négocient pas par les avis : un mouillage interdit reste hors classement quelle que soit sa note.
 

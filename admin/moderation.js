@@ -7,6 +7,9 @@
   const ROLES = { membre: 'membre', confiance: 'contributeur de confiance', moderateur: 'modérateur', editeur: 'éditeur', admin: 'admin' };
   const SUGGESTION = { ajout: 'Nouveau lieu proposé', modification: 'Modification proposée', erreur: 'Erreur signalée' };
   const STATUTS = { en_relecture: 'En attente', publie: 'Publié', refuse: 'Refusé', retire: 'Retiré' };
+  const ETATS = { complete: 'complète la fiche', confirme: 'confirme', ecart: 'écart léger', conflit: 'conflit' };
+  const TYPES_ECART = { securite: 'Sécurité', fait: 'Fait constaté', confort: 'Confort', etoiles: 'Étoiles' };
+  const note10 = n => (n === null || n === undefined ? '—' : String(Math.round(n * 10) / 10).replace('.', ','));
   let F = null, charge = false, A = null;
   const zoneMsg = () => (!$('vue-avis').hidden ? 'av' : 'm');
 
@@ -27,9 +30,17 @@
 
   function faits(x) {
     const L = F.libelles, lignes = [];
+    const comp = (x.comparaison || {}).criteres || {};
     for (const [c, v] of Object.entries(x.criteres || {})) {
-      const actuel = x.fiche && x.fiche[c];
-      lignes.push([L.criteres[c] || c, L.valeurs[`${c}:${v}`] || v, actuel ? `fiche : ${L.valeurs[`${c}:${actuel}`] || actuel}` : 'fiche : non renseigné']);
+      const k = comp[c], actuel = x.fiche && x.fiche[c];
+      lignes.push([L.criteres[c] || c, L.valeurs[`${c}:${v}`] || v, k
+        ? `fiche : ${k.fiche || 'non renseigné'} · ${ETATS[k.etat] || k.etat}${k.avant !== k.apres ? ` · note ${note10(k.avant)} → ${note10(k.apres)}` : ''}`
+        : actuel ? `fiche : ${L.valeurs[`${c}:${actuel}`] || actuel}` : 'fiche : non renseigné']);
+    }
+    if (comp.tenue && !(x.criteres || {}).tenue) {  // tirée de « L'ancre a-t-elle tenu ? »
+      const k = comp.tenue;
+      lignes.push(['Tenue (ancre)', (x.faits || {}).tenue_experience === 'derapages' ? 'Dérapages' : 'A tenu',
+        `fiche : ${k.fiche || 'non renseigné'} · ${ETATS[k.etat] || k.etat}${k.avant !== k.apres ? ` · note ${note10(k.avant)} → ${note10(k.apres)}` : ''}`]);
     }
     for (const [c, v] of Object.entries(x.conditions || {})) lignes.push([`Conditions · ${c.replace('_', ' ')}`, String(v), '']);
     const FAITS_AVIS = { profondeur_m: 'Profondeur mouillée (m)', prix_montant: 'Prix payé', prix_unite: 'Unité du prix', tenue_experience: 'Tenue constatée' };
@@ -43,6 +54,27 @@
     return el('dl', { class: 'a-carte__faits' }, ...lignes.map(([t, v, f]) => el('div', {}, el('dt', {}, t), el('dd', {}, v, f ? el('span', { class: 'a-carte__fiche' }, ` — ${f}`) : null))));
   }
 
+  // Photo d'un membre → galerie de la fiche : ajoutée à la fin, en photo principale, ou à la place des autres (publiée au passage).
+  function versFiche(p) {
+    if (p.sur_fiche) return el('span', { class: 'a-aide' }, 'Sur la fiche');
+    const choix = el('select', { 'aria-label': 'Galerie de la fiche' },
+      el('option', { value: '' }, 'Dans l’avis seulement'), el('option', { value: 'ajouter' }, 'Ajouter à la galerie de la fiche'),
+      el('option', { value: 'principale' }, 'Photo principale de la fiche'), el('option', { value: 'remplacer' }, 'Remplacer toutes les photos de la fiche'));
+    const ok = el('button', { type: 'button', class: 'a-bouton' }, 'Appliquer');
+    ok.addEventListener('click', async () => {
+      if (!choix.value) { message(zoneMsg(), 'Choisissez où va la photo.', true); choix.focus(); return; }
+      if (choix.value === 'remplacer' && !confirm('Retirer les photos actuelles de la fiche et ne garder que celle-ci ?')) return;
+      ok.disabled = choix.disabled = true;
+      try {
+        await api('api/photo-fiche', { id: p.id, mode: choix.value });
+        choix.replaceWith(el('span', { class: 'a-aide' }, 'Sur la fiche')); ok.remove();
+        rappeler();
+        message(zoneMsg(), 'Photo ajoutée à la fiche : « Mettre à jour le site » pour la voir en ligne.');
+      } catch (err) { ok.disabled = choix.disabled = false; message(zoneMsg(), err.message, true); }
+    });
+    return el('div', { class: 'a-carte__fiche-photo' }, choix, ok);
+  }
+
   function actions(genre, x, carte) {
     const motif = el('select', { 'aria-label': 'Motif du refus' }, el('option', { value: '' }, 'Motif du refus…'),
       ...F.libelles.motifs.map(([v, t]) => el('option', { value: v }, t)));
@@ -50,11 +82,12 @@
     const decider = async (action, extra) => {
       const corps = { genre, id: x.id, action, ...extra };
       try {
-        await api('api/moderation', corps);
+        const r = await api('api/moderation', corps);
         carte.classList.add('a-carte--fait');
         carte.querySelectorAll('button, select, input, textarea').forEach(b => { b.disabled = true; });
         if (zoneMsg() === 'av') { A = null; setTimeout(() => chargerAvis(true), 1200); } else { F.total -= 1; resume(); }
-        message(zoneMsg(), `${GENRES[genre]} : ${action === 'refuser' || action === 'rejeter' ? 'refusé' : action === 'retirer' ? 'retiré' : 'publié'}.`);
+        if (r.export) rappeler();
+        message(zoneMsg(), `${GENRES[genre]} : ${action === 'refuser' || action === 'rejeter' ? 'refusé' : action === 'retirer' ? 'retiré' : 'publié'}.${r.export ? ' ' + r.export : ''}`);
         suivant(carte);
       } catch (err) { message(zoneMsg(), err.message, true); }
     };
@@ -154,10 +187,20 @@
       if (x.texte && x.langue !== 'fr') c.append(x.traduction_fr ? el('p', { class: 'a-carte__texte a-carte__trad' }, el('span', { class: 'a-aide' }, 'Traduction automatique : '), x.traduction_fr)
         : el('p', { class: 'a-aide' }, 'Pas encore de traduction française : lancer python3 etl/traduire_avis.py.'));
       const f = faits(x); if (f) c.append(f);
+      if (x.comparaison) {
+        const [avant, apres] = x.comparaison.score;
+        c.append(el('p', { class: 'a-aide' }, avant === apres ? `Portolea score inchangé (${note10(avant)})`
+          : `Portolea score ${note10(avant)} → ${note10(apres)} avec cet avis (après « Mettre à jour le site »)`));
+      }
+      if (x.photos && x.photos.length) c.append(el('ul', { class: 'a-carte__photos' }, ...x.photos.map(p => el('li', {},
+        p.url ? el('a', { href: p.url, target: '_blank', rel: 'noopener' }, el('img', { src: p.url, alt: p.legende || '' })) : el('span', { class: 'a-aide' }, 'Image indisponible'),
+        el('span', { class: 'a-aide' }, `${STATUTS[p.statut] || p.statut}${p.legende ? ` · « ${p.legende} »` : ''}`),
+        p.statut === 'refuse' || p.statut === 'retire' ? null : versFiche(p)))));
     } else if (genre === 'photo') {
       c.append(x.url ? el('a', { href: x.url, target: '_blank', rel: 'noopener' }, el('img', { class: 'a-carte__photo', src: x.url, alt: '' }))
         : el('p', { class: 'a-aide' }, 'Image indisponible (adresse signée refusée).'));
       c.append(el('p', { class: 'a-aide' }, `${x.largeur} × ${x.hauteur}${x.legende ? ` · « ${x.legende} »` : ''}${x.avis_id ? ` · jointe à l’avis ${x.avis_id}` : ''}`));
+      c.append(versFiche(x));
     } else if (genre === 'suggestion') {
       if (x.genre === 'ajout') c.append(el('p', { class: 'a-carte__texte' }, `${x.nom} (${x.type_lieu}) · ${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}${x.zone_ext_key ? ` · ${x.zone_ext_key}` : ''}`));
       if (x.texte) c.append(el('p', { class: 'a-carte__texte' }, x.texte));
@@ -229,6 +272,37 @@
     $('av-compte').textContent = String(c.en_relecture);
     $('av-compte').hidden = !c.en_relecture;
     afficherAvis();
+    chargerEcarts();
+  }
+  // Écarts à arbitrer (D072) : Garder la fiche (valeur du fondateur), Adopter celle des avis, Attendre le prochain avis.
+  async function chargerEcarts() {
+    let e;
+    try { e = (await api('api/ecarts')).ecarts; } catch (err) { $('av-ecarts').hidden = true; return; }
+    $('av-ecarts').hidden = !e.length;
+    $('av-ecarts-liste').replaceChildren(...e.map(x => {
+      const c = el('li', { class: `a-carte a-ecart a-ecart--${x.type}` },
+        el('div', { class: 'a-carte__tete' }, el('span', { class: 'a-carte__genre' }, TYPES_ECART[x.type] || x.type), el('strong', {}, lienLieu(x.k)),
+          el('span', { class: 'a-carte__auteur' }, `${x.libelle} · ${x.n} avis`)),
+        el('p', { class: 'a-carte__texte' }, `Fiche : ${x.fiche} · avis : ${x.avis}`));
+      const zone = el('div', { class: 'a-carte__actions' });
+      const choix = x.type === 'etoiles' ? [['attendre', 'Vu', true]]
+        : [['garder', 'Garder la fiche', false], ['adopter', `Adopter « ${x.avis} »`, true], ['attendre', 'Attendre le prochain avis', false]];
+      for (const [decision, texte, principal] of choix) {
+        const b = el('button', { type: 'button', class: `a-bouton${principal ? ' a-bouton--principal' : ''}` }, texte);
+        b.addEventListener('click', async () => {
+          zone.querySelectorAll('button').forEach(y => { y.disabled = true; });
+          try {
+            await api('api/ecart', { k: x.k, cle: x.cle, decision });
+            c.classList.add('a-carte--fait');
+            if (decision !== 'attendre') rappeler();
+            message('av', decision === 'attendre' ? 'Écart mis en attente du prochain avis.' : 'Fiche mise à jour : « Mettre à jour le site » pour la mettre en ligne.');
+          } catch (err) { zone.querySelectorAll('button').forEach(y => { y.disabled = false; }); message('av', err.message, true); }
+        });
+        zone.append(b);
+      }
+      c.append(zone);
+      return c;
+    }));
   }
   function afficherAvis() {
     if (!A) return;

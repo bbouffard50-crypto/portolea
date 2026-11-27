@@ -30,6 +30,8 @@ ACTIONS = {
 SIGNEE = 3600  # durée (s) d'une adresse signée de photo, le temps de la relecture
 STATUTS_AVIS = ("en_relecture", "publie", "refuse", "retire")
 LIMITE_AVIS = 300  # derniers avis listés dans la vue « Avis »
+GALERIES = Path(__file__).resolve().parent.parent / "site/contenu/photos-escales.json"  # fiche_auto.PHOTOS_VALIDEES
+VERS_FICHE = {"ajouter": "fin", "principale": "tete", "remplacer": "seule"}  # choix de l'admin → position dans la galerie
 
 
 def configuration():
@@ -66,6 +68,49 @@ def signer(chemin, config=None):
     r = appeler(f"/storage/v1/object/sign/photos/{quote(chemin)}", "POST", {"expiresIn": SIGNEE}, config=config)
     url = (r or {}).get("signedURL") or ""
     return (config or configuration())["url"] + "/storage/v1" + url if url else ""
+
+
+def telecharger(chemin, config=None):
+    """Les octets d'une photo du bucket privé « photos » (clé de service)."""
+    config = config or configuration()
+    r = subprocess.run(["curl", "-s", "-m", "60", "-f", "-H", f"apikey: {config['service']}", "-H", f"Authorization: Bearer {config['service']}",
+                        f"{config['url']}/storage/v1/object/photos/{quote(chemin)}"], capture_output=True)
+    if r.returncode or not r.stdout:
+        raise ValueError("Photo introuvable dans le stockage Supabase.")
+    return r.stdout
+
+
+def photo(id_, config=None):
+    """Une ligne de `photos` avec le pseudo de son auteur."""
+    rows = appeler(f"/rest/v1/photos?select=*,profils!membre_id(pseudo)&id=eq.{int(id_)}", config=config)
+    if not rows:
+        raise ValueError("Cette photo n'existe plus.")
+    x = rows[0]
+    x["pseudo"] = (x.pop("profils", None) or {}).get("pseudo") or x.get("credit") or "membre Portolea"
+    return x
+
+
+def joindre_photos(avis, config=None, galeries=None):
+    """Ajoute à chaque avis ses photos (adresse signée, statut, `sur_fiche` si elle est déjà dans la galerie de la fiche)."""
+    if not avis:
+        return
+    galeries = galeries if galeries is not None else (
+        json.loads(GALERIES.read_text(encoding="utf-8")) if GALERIES.exists() else {})
+    ids = ",".join(str(x["id"]) for x in avis)
+    rows = appeler(f"/rest/v1/photos?select=id,avis_id,ext_key,chemin,legende,statut&avis_id=in.({ids})&order=id", config=config) or []
+    signees = {}
+    if rows:  # une seule requête pour toutes les adresses signées
+        try:
+            r = appeler("/storage/v1/object/sign/photos", "POST", {"expiresIn": SIGNEE, "paths": [p["chemin"] for p in rows]}, config=config) or []
+            base = (config or configuration())["url"] + "/storage/v1"
+            signees = {s["path"]: base + s["signedURL"] for s in r if s.get("signedURL")}
+        except ValueError:
+            pass
+    for p in rows:
+        p["url"] = signees.get(p["chemin"], "")
+        p["sur_fiche"] = any(g.get("avis_photo") == p["id"] for g in galeries.get(p["ext_key"], []))
+    for x in avis:
+        x["photos"] = [p for p in rows if p["avis_id"] == x["id"]]
 
 
 def libelles():
@@ -121,6 +166,7 @@ def file(config=None, fondateur=None):
             x["url"] = signer(x["chemin"], config)
         except ValueError:
             x["url"] = ""
+    joindre_photos(avis, config)
     return {"avis": avis, "photos": photos, "suggestions": suggestions, "signalements": signalements,
             "total": len(avis) + len(photos) + len(suggestions) + len(signalements), "libelles": libelles()}
 
@@ -142,6 +188,7 @@ def lister_avis(statut=None, config=None):
         x["historique"] = h.get(x.get("membre_id"), {"publie": 0, "refuse": 0})
         x["fiche"] = {c: v for c, v in fondateur.get(x["ext_key"], {}).items() if c in x.get("criteres", {})}
         x["traduction_fr"] = None
+    joindre_photos(avis, config)
     return {"avis": avis, "comptes": comptes, "total": sum(comptes.values()), "libelles": libelles()}
 
 

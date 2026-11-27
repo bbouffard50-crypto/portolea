@@ -212,3 +212,16 @@ formulaire « champ → valeur actuelle → valeur proposée → pourquoi », ch
    `place_ext_key`), refus avec motif. Espace membre : « Mes avis » et « Mes suggestions » listés avec leur statut et le motif d'un
    refus. Restent : le bouton sur les pages de zone et dans la recherche vide, la fusion dans un lieu existant, la provenance.
 Chaque lot : code + tests + trois lignes dans STATUS.md ; D042 consigné dans DECISIONS.md à la validation.
+
+## 10. Des avis au score : pondération et écarts à arbitrer (D072, lot A, 27/11)
+- **Poids de la fiche** face aux avis (moyenne bayésienne) selon sa source : fondateur 10, guides/web/IA 5, calculé 3, vide 0 (le premier avis remplit).
+- **Sécurité** (roulis, approche, sûreté, tenue) : un avis plus bas pèse double dès le premier ; plus haut, il ne compte qu'à partir de deux.
+  « L'ancre a tenu » donne au moins « Bonne », sans baisser une tenue meilleure ; « dérapages » → « Incertaine ».
+- **Conditions** : roulis noté par houle forte ou vent > 25 nd : mauvais × 0,5, calme × 1,5.
+- **Faits** (fond, amarrage, trajet en annexe, profondeur, prix par nuit) : remplissent un champ vide, « à confirmer » tant que deux avis ne concordent pas.
+- **Étoiles** : hors du Portolea score ; écart > 3 points sur 10 (3 avis et plus) signalé.
+- **Admin** : une décision sur un avis relance l'export (`etl/avis_membres.py`, conditions et faits compris) ; chaque carte d'avis montre,
+  par critère, la valeur de la fiche, l'état (complète, confirme, écart léger, conflit) et la note avant → après, puis le score avant → après ;
+  vue « Avis » : **Écarts à arbitrer** (sécurité dès un avis plus bas, fait contraire, confort à 3 avis récents à deux crans dans le même sens,
+  étoiles) → Garder la fiche (valeur du fondateur) / Adopter la valeur des avis / Attendre le prochain avis (`data/admin/arbitrages.json`).
+- Reste (lot B) : critères déduits du texte, validés par le modérateur (colonne Supabase à ajouter). Faits des ports non repris.

@@ -52,8 +52,9 @@ def ouvrir_image(brut):
         return image
 
 
-def ajouter_photo(cle, nom, contenu, auteur, alt):
-    """`contenu` : le fichier en base64 (une URL data: convient). La photo passe en tête de la galerie."""
+def ajouter_photo(cle, nom, contenu, auteur, alt, position="tete", origine=None):
+    """`contenu` : le fichier en base64 (une URL data: convient). La photo passe en tête de la galerie (`position` « tete »),
+    à la fin (« fin ») ou la remplace toute (« seule ») ; `origine` : champs ajoutés à l'entrée (photo d'un avis : `avis_photo`)."""
     auteur = " ".join((auteur or "").split())[:80]
     if not auteur:
         raise ValueError("Indiquez l'auteur de la photo : son nom s'affiche sous la photo.")
@@ -65,13 +66,19 @@ def ajouter_photo(cle, nom, contenu, auteur, alt):
     photos.CACHE.mkdir(parents=True, exist_ok=True)
     image.save(photos.CACHE / f"{pid}.jpg", "JPEG", quality=92)
     photo = {"id": pid, "alt": " ".join((alt or nom).split())[:160], "auteur": auteur, "licence": "Portolea",
-             "licence_url": "", "page": "", "fichier": ""}
+             "licence_url": "", "page": "", "fichier": "", **(origine or {})}
     chemin_index = photos.SORTIE / "index.json"
     index = lire(chemin_index)
     photos.preparer(photo, index)
     ecrire(chemin_index, index)
     toutes = lire(fiche_auto.PHOTOS_VALIDEES)
-    toutes.setdefault(cle, []).insert(0, photo)
+    liste = toutes.setdefault(cle, [])
+    if position == "seule":
+        liste[:] = [photo]  # les autres quittent la galerie ; la clé reste, la planche ne les reproposera pas
+    elif position == "fin":
+        liste.append(photo)
+    else:
+        liste.insert(0, photo)
     ecrire(fiche_auto.PHOTOS_VALIDEES, toutes)
 
 
