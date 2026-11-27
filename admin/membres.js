@@ -9,8 +9,8 @@
   const ilYa = iso => { const j = jours(iso); return j < 1 ? "aujourd'hui" : j < 2 ? 'hier' : `il y a ${Math.round(j)} j`; };
   const aide = t => el('p', { class: 'a-aide' }, t);
   const nom = m => m.pseudo || m.email || 'compte sans profil';
-  const GENRES = [['avis', 'avis'], ['photos', 'photos'], ['suggestions', 'suggestions'], ['signalements', 'signalements faits'],
-    ['itineraires', 'itinéraires'], ['retours', 'retours d’itinéraire']];
+  const GENRES = [['avis', 'avis'], ['photos', 'photo{s}'], ['suggestions', 'suggestion{s}'], ['signalements', 'signalement{s} fait{s}'],
+    ['itineraires', 'itinéraire{s}'], ['retours', 'retour{s} d’itinéraire']];
   const FILTRES = {
     actifs: m => m.derniere_connexion && jours(m.derniere_connexion) <= 30,
     dormants: m => !m.derniere_connexion || jours(m.derniere_connexion) > 90,
@@ -26,7 +26,7 @@
     if (!faits.length) td.append(aide('Aucune'));
     for (const [g, libelle] of faits) {
       const c = m.contributions[g];
-      td.append(el('div', {}, `${c.total} ${libelle}` + (['avis', 'photos', 'suggestions'].includes(g) ? ` (${c.publie} publié${g === 'avis' ? '' : 'e'}${c.publie > 1 ? 's' : ''})` : '')));
+      td.append(el('div', {}, `${c.total} ${libelle.replace(/\{s\}/g, c.total > 1 ? 's' : '')}` + (['avis', 'photos', 'suggestions'].includes(g) ? ` (${c.publie} publié${g === 'avis' ? '' : 'e'}${c.publie > 1 ? 's' : ''})` : '')));
     }
     if (m.signale) td.append(el('span', { class: 'a-badge a-badge--archive' }, `signalé ${m.signale} fois`));
     return td;
