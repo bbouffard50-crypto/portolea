@@ -48,6 +48,7 @@ Puis `db/migrations/011_lecture_publique_avis.sql` (avis et photos publiés lisi
 Puis `db/migrations/012_retours_itineraires.sql` (avis des membres sur les itinéraires, export RGPD complété, D065). Exécutée le 26/11/2026.
 Puis `db/migrations/013_bases_embarquement.sql` (embarquement aux bases des loueurs : ponton, horaires, consignes, D066). Exécutée le 26/11/2026.
 Puis `db/migrations/014_admin_membres.sql` (vue « Membres » de l'admin : itinéraires comptés par membre, D075). Exécutée le 27/11/2026.
+Puis `db/migrations/015_proposer_autres_noms.sql` (Proposer un lieu : clé `contenu.autres_noms` acceptée, D077). Exécutée le 27/11/2026.
 
 **Clé de service pour l'admin local** (file « À valider ») : Settings → API → `service_role` (secret) → dans `.env` :
 `PORTOLEA_SUPABASE_SERVICE=…`. Jamais dans le site ni dans `dist/` ; elle passe outre toutes les règles de la base.
