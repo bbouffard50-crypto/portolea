@@ -49,8 +49,16 @@
     });
   }
   // Fond et polices : fichiers du site, ou données intégrées à l'aperçu (« #identifiant »).
+  // Début de l'archive d'abord : un serveur à plages d'octets répond 206 (seules les tuiles vues suivront), un autre l'envoie entière.
   function fond(valeur) {
-    return valeur.charAt(0) === '#' ? Promise.resolve(depuisBase64(document.querySelector(valeur).textContent)) : telecharger(valeur);
+    if (valeur.charAt(0) === '#') return Promise.resolve(depuisBase64(document.querySelector(valeur).textContent));
+    return plage(valeur, 0, 16384).then(function (r) { return r.status === 206 ? { url: valeur, tete: r.data } : r.data; });
+  }
+  function plage(url, debut, longueur, signal) {
+    return fetch(url, { headers: { Range: 'bytes=' + debut + '-' + (debut + longueur - 1) }, signal: signal }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' : ' + r.status);
+      return r.arrayBuffer().then(function (data) { return { status: r.status, data: data }; });
+    });
   }
   function polices(source) {
     var integrees = source.charAt(0) === '#' ? JSON.parse(document.querySelector(source).textContent) : null;
@@ -59,13 +67,19 @@
       return Promise.resolve(integrees[chemin] ? depuisBase64(integrees[chemin]) : new ArrayBuffer(0));
     };
   }
-  // L'archive entière est en mémoire : pmtiles y lit ses octets sans requête partielle.
+  // Archive en mémoire (aperçu, serveur sans plages) ou lue morceau par morceau sur le site.
   function protocoles(archive, police) {
     var protocole = new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles', protocole.tile);
     protocole.add(new pmtiles.PMTiles({
       getKey: function () { return 'fond'; },
-      getBytes: function (debut, longueur) { return Promise.resolve({ data: archive.slice(debut, debut + longueur) }); }
+      getBytes: function (debut, longueur, signal) {
+        var t = archive.tete || archive;
+        if (!archive.url || debut + longueur <= t.byteLength) return Promise.resolve({ data: t.slice(debut, debut + longueur) });
+        return plage(archive.url, debut, longueur, signal).then(function (r) {
+          return { data: r.status === 206 ? r.data : r.data.slice(debut, debut + longueur) };
+        });
+      }
     }));
     maplibregl.addProtocol('portolea', function (params) {
       return police(decodeURIComponent(params.url.replace('portolea://polices/', ''))).then(function (data) { return { data: data }; });

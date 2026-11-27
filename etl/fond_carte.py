@@ -2,6 +2,7 @@
 
 Usage : .venv/bin/python etl/fond_carte.py carriacou [AAAAMMJJ]   une zone de ZONES
         .venv/bin/python etl/fond_carte.py escales [AAAAMMJJ]     toutes les escales qu'aucune archive ne couvre
+        .venv/bin/python etl/fond_carte.py refaire AAAAMMJJ [groupe…]   archives de groupe rabotées, redécoupées jusqu'au zoom 15
   Lit l'archive quotidienne de build.protomaps.com par requêtes partielles (HTTP Range) : seules les tuiles
   de l'emprise sont téléchargées, puis écrites dans site/assets/carte/<zone>.pmtiles, que le site héberge
   lui-même (CLAUDE.md §4). Les archives quotidiennes sont effacées au bout de quelques jours : prendre une date récente.
@@ -34,7 +35,8 @@ ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 1
 MARGE = 0.06  # degrés, environ 3,5 milles
 ABORDS = 0.25  # degrés autour du groupe, pour dézoomer
 ZOOM_PROCHE = 13
-BUDGET = 1.5e6  # octets par archive de groupe : la fiche charge l'archive entière, sur téléphone aussi
+ZOOM_ESCALES = 15  # la fiche lit l'archive par plages d'octets (carte.js) : seules les tuiles à l'écran sont téléchargées
+LIMITE = 24e6  # octets par archive de groupe : Cloudflare Pages refuse les fichiers de plus de 25 Mo
 PLAFOND = 11e6  # octets par lancement (marge de 3 Mo comprise) : 8 Mo accordés pour les derniers groupes
 
 
@@ -120,7 +122,7 @@ def groupes():
     return res
 
 
-def decouper(zone, date, emprise=None, zooms=(8, 15), centres=None):
+def decouper(zone, date, emprise=None, zooms=(8, ZOOM_ESCALES), centres=None):
     url = SOURCE.format(date=date)
     if emprise is None:
         emprise, zooms = ZONES[zone]["emprise"], ZONES[zone]["zooms"]
@@ -150,8 +152,8 @@ def decouper(zone, date, emprise=None, zooms=(8, 15), centres=None):
             p = trouver(tid)
             if p:
                 places[tid] = p
-    if centres:  # zoom le plus fin qui tient dans le budget, 12 au moins : MapLibre agrandit les tuiles au-delà
-        while zmax > 12 and sum(l for _, l in set(places.values())) > BUDGET:
+    if centres:  # zoom le plus fin qui tient sous la limite, 12 au moins : MapLibre agrandit les tuiles au-delà
+        while zmax > 12 and sum(l for _, l in set(places.values())) > LIMITE:
             places = {tid: p for tid, p in places.items() if tid < zxy_to_tileid(zmax, 0, 0)}
             zmax -= 1
     uniques = sorted(set(places.values()))
@@ -189,6 +191,17 @@ if __name__ == "__main__":
             REPARTITION.write_text(json.dumps(repartition, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             if RECU[0] > PLAFOND - 3e6:  # marge pour le groupe suivant
                 sys.exit(f"Arrêt : {RECU[0] / 1e6:.0f} Mo téléchargés, plafond atteint. Relancer termine les groupes restants.")
+        print(f"Téléchargé : {RECU[0] / 1e6:.1f} Mo")
+    elif sys.argv[1] == "refaire":  # archives de groupe rabotées sous ZOOM_ESCALES (ou celles nommées), redécoupées
+        sys.path.insert(0, str(RACINE / "site"))
+        import donnees
+        lieux = {l["ext_key"]: l for l in donnees.charger()["lieux"]}
+        repartition = json.loads(REPARTITION.read_text(encoding="utf-8"))
+        noms = sys.argv[3:] or sorted(n for n in set(repartition.values())
+                                      if deserialize_header((SORTIE / f"{n}.pmtiles").read_bytes()[:127])["max_zoom"] < ZOOM_ESCALES)
+        for nom in noms:
+            centres = [(lieux[k]["lon"], lieux[k]["lat"]) for k, n in repartition.items() if n == nom and lieux.get(k, {}).get("lat") is not None]
+            decouper(nom, date, emprise_archive(SORTIE / f"{nom}.pmtiles"), centres=centres)
         print(f"Téléchargé : {RECU[0] / 1e6:.1f} Mo")
     else:
         decouper(sys.argv[1], date)

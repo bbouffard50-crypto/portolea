@@ -410,7 +410,7 @@ def bloc_plan(plan, lieu):
     cadre = ",".join(f"{v:.5f}" for v in (min(c[0] for c in proches), min(c[1] for c in proches),
                                           max(c[0] for c in proches), max(c[1] for c in proches))) if proches else ""
     bouton = (f'<button class="n-btn n-btn--secondaire" type="button" data-plan="{cadre}">{icones.svg("map")}Plan du port</button>'
-              if cadre else "")
+              if cadre and lieu.get("type") != "mouillage" else "")
     return (f'<div class="l-plan">{bouton}<ul class="l-plan__legende">{legende}</ul><p class="l-plan__note">{note} '
             f'Suivez la carte marine officielle pour entrer.</p></div>')
 
@@ -1465,7 +1465,10 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     photos = [p for p in fiche.get("photos", []) if p["id"] in dims]  # une photo pas encore préparée attend etl/photos.py
     points = points_carte(d, lieu, fiche, nom, proches, classement_["notes"])
     port = lieu["type"] == "port_marina"
-    plan = plan_port(objets_plan(nom)) if port else None
+    plan = plan_port(objets_plan(nom))
+    if not port:  # mouillage : balisage et chenal seulement, dessinés s'il y a au moins une marque
+        plan["features"] = [f for f in plan["features"] if f["properties"]["k"] in ("marque", "chenal")]
+        plan = plan if any(f["properties"]["k"] == "marque" for f in plan["features"]) else None
     regl = reglementation(lieu)
     regl = regl if regl["features"] else None
     services = services_port.services(lieu["ext_key"], fiche.get("guide"), nom) if port else []

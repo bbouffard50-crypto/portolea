@@ -64,6 +64,34 @@ class Pages(http.server.SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def send_head(self):
+        """Une plage d'octets (« Range: bytes=a-b ») reçoit 206 et ce morceau seul : la carte lit ses fonds ainsi (D069)."""
+        plage = re.match(r"bytes=(\d+)-(\d*)$", self.headers.get("Range", ""))
+        chemin = Path(self.translate_path(self.path))
+        if not plage or not chemin.is_file():
+            return super().send_head()
+        taille = chemin.stat().st_size
+        debut, fin = int(plage[1]), min(int(plage[2] or taille - 1), taille - 1)
+        if debut > fin:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{taille}")
+            self.end_headers()
+            return None
+        f = chemin.open("rb")
+        f.seek(debut)
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(str(chemin)))
+        self.send_header("Content-Range", f"bytes {debut}-{fin}/{taille}")
+        self.send_header("Content-Length", str(fin - debut + 1))
+        self.end_headers()
+        self.reste = fin - debut + 1
+        return f
+
+    def copyfile(self, source, sortie):
+        if getattr(self, "reste", None) is None:
+            return super().copyfile(source, sortie)
+        sortie.write(source.read(self.reste))
+
     def list_directory(self, path):
         self.send_error(404)  # un dossier sans page (pays, île) : pas de liste de fichiers
 

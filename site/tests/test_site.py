@@ -318,7 +318,8 @@ class Accueil(unittest.TestCase):
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 5),
                                 ("assets/lieu.js", 16),  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
-                                ("assets/carte.js", 6), ("assets/zone.js", 6)):
+                                ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
+                                ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
         self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 31)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
         self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
@@ -1471,6 +1472,26 @@ class PlanEtServices(unittest.TestCase):
                          (page_lieu.COULEURS["red"], page_lieu.LATERALES["red"]))
         self.assertEqual((ponton["properties"]["k"], ponton["geometry"]["type"]), ("ponton", "LineString"))
         self.assertIn("Pontons", page_lieu.bloc_plan(plan, {"lat": 14.1, "lon": -61.1}))
+
+    def test_balisage_des_mouillages(self):
+        """27/11 : la carte d'un mouillage dessine le balisage et le chenal d'etl/plan_port.py, sans ouvrages ni bouton « Plan du port » ;
+        sans marque, rien."""
+        import fiche_auto
+        lieu = next(x for x in FichesAuto.ESCALES if x["type"] == "mouillage")
+        nom, fiche = fiche_auto.nom_fiche(D, lieu), fiche_auto.construire(D, lieu, [], [], [])
+        marque = {"type": "node", "id": 1, "lat": lieu["lat"], "lon": lieu["lon"] + 0.001,
+                  "tags": {"seamark:type": "buoy_lateral", "seamark:buoy_lateral:category": "port"}}
+        ponton = {"type": "way", "id": 2, "tags": {"man_made": "pier"},
+                  "geometry": [{"lat": lieu["lat"], "lon": lieu["lon"]}, {"lat": lieu["lat"] + 0.001, "lon": lieu["lon"]}]}
+        with mock.patch.object(page_lieu, "objets_plan", return_value=[marque, ponton]):
+            carte = section(page_lieu.construire(D, nom, fiche, apercu=False)["contenu"], "t-carte")
+        self.assertIn('class="l-carte__plan"', carte)
+        self.assertIn(page_lieu.LATERALES["green"], carte)
+        self.assertIn("Balisage indicatif", carte)
+        self.assertNotIn("Pontons", carte)
+        self.assertNotIn("data-plan=", carte)
+        with mock.patch.object(page_lieu, "objets_plan", return_value=[ponton]):
+            self.assertNotIn("l-carte__plan", page_lieu.construire(D, nom, fiche, apercu=False)["contenu"])
 
     def test_courses_sur_commande(self):
         """D062 : la fiche d'une escale, port ou mouillage, ferme « À terre » sur les courses livrées à bord et les drives d'avitaillement.csv,
