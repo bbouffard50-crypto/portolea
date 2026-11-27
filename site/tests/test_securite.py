@@ -33,6 +33,15 @@ class Securite(unittest.TestCase):
         for hote in ("portolea.com", "www.portolea.com"):
             self.assertFalse(local.search(hote), hote)
 
+    def test_variables_vides(self):
+        """D082 : sur GitHub, une variable de dépôt absente arrive vide ; elle vaut « non réglée » (noindex gardé)."""
+        import subprocess
+        code = "import composants, page_lieu; print(composants.SITE_URL, page_lieu.METEO_URL, page_lieu.FREQUENTATION_URL)"
+        env = {**__import__("os").environ, "PORTOLEA_URL": "", "PORTOLEA_METEO": "", "PORTOLEA_FREQUENTATION": ""}
+        sortie = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parents[1], env=env,
+                                capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(sortie, ["https://portolea.example", "/meteo", "/frequentation"])
+
 
 if __name__ == "__main__":
     unittest.main()

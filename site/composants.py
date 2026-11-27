@@ -12,7 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent / "design-system"))
 import build_icones as icones  # noqa: E402
 
-SITE_URL = os.environ.get("PORTOLEA_URL", "https://portolea.example")  # nom de domaine à choisir
+SITE_URL = os.environ.get("PORTOLEA_URL") or "https://portolea.example"  # nom de domaine à choisir (vide sur GitHub = non réglé)
 LANGUE = "fr"
 ICONE = re.compile(r"\{\{icone:([a-z0-9-]+)\}\}")
 CHAMP = re.compile(r"\{\{([a-z_0-9]+)\}\}")

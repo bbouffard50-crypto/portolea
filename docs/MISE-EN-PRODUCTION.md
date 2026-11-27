@@ -60,7 +60,9 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [x] [F] Cloudflare Zero Trust activé (offre Free, équipe `divine-limit-12cc`), 27/11.
 - [x] [C] Access (27/11) : application « portolea - Cloudflare Pages » sur `*.portolea.pages.dev` et `dev.portolea.com`, règle « Allow Members » (membres du compte), code à usage unique par e-mail. Vérifié : un inconnu reçoit 302 vers la page de connexion.
 - [ ] [C] Supabase : URL de redirection `https://dev.portolea.com/**` (connexion des membres sur dev).
-- [ ] [C] Premier déploiement dev (go du fondateur) : « Déployer dev », puis CNAME `dev` → `dev.portolea.pages.dev` et domaine personnalisé dans Pages ; `PUBLICATION_DEV=oui`.
+- [x] [C] Premier déploiement dev (go du fondateur, 27/11) : « Déployer dev » (6bfa487, 2 min 47 s), domaine `dev.portolea.com` dans Pages, CNAME `dev` → `dev.portolea.pages.dev`, `PUBLICATION_DEV=oui`. Vérifié : 302 vers la connexion Access.
+- [x] [C] Défaut corrigé : une variable de dépôt absente arrive vide sur GitHub ; le build la prenait pour réglée (plus de noindex, canoniques vides, météo lue à la racine). `or` au lieu d'une valeur par défaut, test `test_variables_vides`.
+- [ ] [F] `portolea.pages.dev` (production publiée le 27/11 avant D082, 3 déploiements) est public et sans noindex à cause de ce défaut : le réserver par Access jusqu'à la bascule ?
 - [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
 - [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).

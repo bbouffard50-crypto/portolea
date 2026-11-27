@@ -1058,7 +1058,8 @@ class PagesFixes(unittest.TestCase):
         for prestataire in ("Supabase", "Cloudflare", "Resend", "YouTube"):
             self.assertIn(prestataire, confidentialite)
         self.assertIn('href="/fr/confidentialite/#suppression"', conditions)
-        self.assertIn('class="g-a-completer"', mentions)  # identité de l'éditeur et hébergeur : au fondateur
+        self.assertNotIn('class="g-a-completer"', mentions)  # D082 : éditeur non professionnel, hébergeurs nommés
+        self.assertIn("Cloudflare, Inc.", mentions)
         pied = re.search(r'<footer class="s-pied">.*?</footer>', PAGE, re.S).group(0)
         for url in ("/fr/conditions/", "/fr/confidentialite/", "/fr/mentions-legales/"):
             self.assertIn(f'href="{url}"', pied)
