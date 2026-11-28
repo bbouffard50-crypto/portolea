@@ -279,9 +279,9 @@ def appeler(cli, doss, modele, reseau, cwd, navigateur=True, groupes=(), genre="
 
 # ---- Vérification et écriture ----
 
-def verifier(propositions, attendus, cibles=CIBLES):
+def verifier(propositions, attendus, cibles=CIBLES, sources=SOURCES):
     """Les propositions recevables : champ attendu (parmi `attendus`), valeur permise (ou texte court, nombre pour un montant),
-    confiance et source connues ; justification tronquée. Renvoie [{champ, valeur, confiance, source, url, justification}]."""
+    confiance et source connues (parmi `sources`) ; justification tronquée. Renvoie [{champ, valeur, confiance, source, url, justification}]."""
     attendus = set(attendus)
     o, vus = [], set()
     for p in propositions or []:
@@ -307,7 +307,7 @@ def verifier(propositions, attendus, cibles=CIBLES):
         elif valeur not in permises:
             continue
         confiance, source = str(p.get("confiance", "")).strip(), str(p.get("source", "")).strip()
-        if confiance not in CONFIANCES or source not in SOURCES:
+        if confiance not in CONFIANCES or source not in sources:
             continue
         url = str(p.get("url", "")).strip()
         if source == "connaissance" or not url.startswith("http"):
@@ -342,12 +342,13 @@ def appuyees(lignes):
     return o
 
 
-def fusionner(anciennes, nouvelles, traites):
-    """Les anciennes lignes des lieux non traités, puis les nouvelles, qui héritent de relu quand lieu, champ et valeur sont inchangés."""
+def fusionner(anciennes, nouvelles, traites, video=False):
+    """Les anciennes lignes des lieux non traités, puis les nouvelles, qui héritent de relu quand lieu, champ et valeur sont inchangés.
+    Les lignes de l'agent des vidéos (source « video », etl/videos_faits.py, `video` = True) et celles de cet agent se remplacent à part."""
     relus = {(r["lieu"], r["champ"], r["valeur"]): r.get("relu", "") for r in anciennes}
     for r in nouvelles:
         r["relu"] = relus.get((r["lieu"], r["champ"], r["valeur"]), "")
-    return [r for r in anciennes if r["lieu"] not in traites] + nouvelles
+    return [r for r in anciennes if r["lieu"] not in traites or (r.get("source") == "video") != video] + nouvelles
 
 
 def empreinte(doss, modele, reseau):
@@ -401,6 +402,21 @@ def mouillages(d, pays, lieu=None, type_="mouillage"):
             yield l
 
 
+def dossier_lieu(d, l, port, fiches, fondateur, passages, officiels=None, cibles_=CIBLES):
+    """(slug, dossier) d'une escale : ce que l'agent reçoit, sans ses propres propositions."""
+    cle = l["ext_key"]
+    z = d["par_cle"][l["zone_key"]]
+    zone = donnees.imp.PAYS[z["pays"]] if z["niveau"] == "pays" else f'{donnees.imp.PAYS[z["pays"]]} · {z["nom"]}'
+    slug, nom = fiche_auto.nom_fiche(d, l), fiche_auto.nom_affiche(d, l)
+    if port:
+        auto = ap.automatique(l, passages.get(cle), slug, officiels.get(cle), nom=nom)
+        a = ap.attributs(cle, passages.get(cle), l, slug, fondateur, auto=auto, nom=nom)
+    else:
+        a = am.attributs(cle, passages.get(cle), fondateur, redige=(fiches.get(cle) or {}).get("criteres"),
+                         faits_ia={})  # sans ses propres propositions : il redit ce qu'il a déjà proposé, ou mieux
+    return slug, dossier(nom, zone, l, passages.get(cle), a, cibles_)
+
+
 def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer=False, modele="haiku", appel=None, navigateur=True,
         facebook=False, pauvres=None, genre="mouillage"):
     """`genre` : « mouillage » (grille D029, attributs-ia.csv) ou « port » (grille D052, attributs-ports-ia.csv)."""
@@ -412,6 +428,7 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
     if facebook and not groupes:
         sys.exit(f"--facebook : aucun groupe dans {GROUPES.relative_to(RACINE)} (une URL facebook.com/groups/… par ligne).")
     fiches, fondateur, passages = redigees(), (ap.corrections() if port else am.corrections()), fiche_auto.passages()
+    officiels = None
     if port:
         import services_port
         officiels = services_port.officiels()
@@ -426,16 +443,7 @@ def run(pays=("MQ",), lieu=None, limite=None, reseau=True, essai=False, relancer
         cle = l["ext_key"]
         if deja is not None and deja.get(cle, 0) >= pauvres:
             continue  # déjà assez de faits appuyés par une page
-        z = d["par_cle"][l["zone_key"]]
-        zone = donnees.imp.PAYS[z["pays"]] if z["niveau"] == "pays" else f'{donnees.imp.PAYS[z["pays"]]} · {z["nom"]}'
-        slug, nom = fiche_auto.nom_fiche(d, l), fiche_auto.nom_affiche(d, l)
-        if port:
-            auto = ap.automatique(l, passages.get(cle), slug, officiels.get(cle), nom=nom)
-            a = ap.attributs(cle, passages.get(cle), l, slug, fondateur, auto=auto, nom=nom)
-        else:
-            a = am.attributs(cle, passages.get(cle), fondateur, redige=(fiches.get(cle) or {}).get("criteres"),
-                             faits_ia={})  # sans ses propres propositions : il redit ce qu'il a déjà proposé, ou mieux
-        doss = dossier(nom, zone, l, passages.get(cle), a, cibles_)
+        slug, doss = dossier_lieu(d, l, port, fiches, fondateur, passages, officiels, cibles_)
         if essai:
             print(prompt(doss, genre))
             print(f"\n{len(champs_vides(doss))} champs vides, {len(doss['connu'])} connus — {slug}")

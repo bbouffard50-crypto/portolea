@@ -1,0 +1,90 @@
+"""python3 -m unittest discover -s etl/tests
+
+Agent des vidéos (D085) : choix des vidéos, URL à la seconde, vérification des propositions, contradictions et vidéos hors
+sujet, et séparation de ses lignes d'avec celles de l'agent web. Sans réseau ni CLI.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+sys.path[:0] = [str(ICI.parent), str(ICI.parent.parent / "site")]
+import completer_ia as ci  # noqa: E402
+import videos_faits as vf  # noqa: E402
+
+A, B, C = "aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc"
+VIDEOS = [{"id": A, "format": "video", "duree": 600}, {"id": B, "format": "video", "duree": 300},
+          {"id": C, "format": "short", "duree": 20}]
+DOSS = {"nom": "Anse Test", "connu": {"fond": "sable (Nature du fond)"},
+        "manquants": [{"champ": "profondeur", "libelle": "Profondeur", "genre": "texte"},
+                      {"champ": "amarrage", "libelle": "Amarrage", "genre": "multi"}]}
+
+
+class Choix(unittest.TestCase):
+    def test_retenues_sans_les_shorts(self):
+        self.assertEqual([v["id"] for v in vf.retenues(VIDEOS)], [A, B])
+        self.assertEqual(len(vf.retenues([{"id": str(i), "format": "video", "duree": 90} for i in range(9)])), vf.MAX_VIDEOS)
+
+    def test_dossier_donne_les_adresses(self):
+        d = vf.dossier(DOSS, vf.retenues(VIDEOS))
+        self.assertEqual(d["videos"][0]["url"], vf.WATCH + A)
+        self.assertEqual(d["manquants"], DOSS["manquants"])
+
+    def test_lecture_complete(self):
+        self.assertNotIn("CARACTERES", vf.LECTURE)
+        self.assertIn(vf.LECTURE, vf.SYSTEME)
+
+
+class Url(unittest.TestCase):
+    def test_seconde_gardee_dans_la_duree(self):
+        self.assertEqual(vf.url_video(f"https://www.youtube.com/watch?v={A}&t=95s", VIDEOS), f"{vf.WATCH}{A}&t=95s")
+        self.assertEqual(vf.url_video(f"https://youtu.be/{B}?t=40", VIDEOS), f"{vf.WATCH}{B}&t=40s")
+        self.assertEqual(vf.url_video(f"https://www.youtube.com/watch?v={B}&t=900s", VIDEOS), vf.WATCH + B)
+
+    def test_video_inconnue_refusee(self):
+        self.assertEqual(vf.url_video("https://www.youtube.com/watch?v=zzzzzzzzzzz&t=3s", VIDEOS), "")
+        self.assertEqual(vf.url_video("https://example.com/", VIDEOS), "")
+
+
+class Verifier(unittest.TestCase):
+    def reponse(self):
+        return {"videos": [{"id": A, "verdict": "ce_lieu", "raison": "mouillage filmé"},
+                           {"id": B, "verdict": "autre_lieu", "raison": "Nouvelle-Calédonie"}],
+                "propositions": [{"champ": "profondeur", "valeur": "5", "confiance": "haute", "url": f"{vf.WATCH}{A}&t=95s", "justification": "5 m annoncés"},
+                                 {"champ": "amarrage", "valeur": "bouee", "confiance": "haute", "url": f"{vf.WATCH}{B}&t=10s", "justification": "autre lieu"},
+                                 {"champ": "fond", "valeur": "herbier", "confiance": "haute", "url": f"{vf.WATCH}{A}&t=5s", "justification": "déjà connu"}],
+                "contradictions": [{"champ": "fond", "valeur": "herbier", "url": f"{vf.WATCH}{A}&t=120s", "justification": "herbier dit à l'oral"},
+                                   {"champ": "profondeur", "valeur": "9", "url": f"{vf.WATCH}{A}&t=1s", "justification": "pas connu"}]}
+
+    def test_propositions_contradictions_hors_sujet(self):
+        props, contras, hors = vf.verifier(self.reponse(), DOSS, VIDEOS[:2], ci.CIBLES)
+        self.assertEqual([(p["champ"], p["valeur"], p["source"], p["url"]) for p in props],
+                         [("profondeur", "5", "video", f"{vf.WATCH}{A}&t=95s")])  # pas la vidéo hors sujet, pas un champ connu
+        self.assertEqual([(c["champ"], c["valeur_fiche"], c["valeur_video"]) for c in contras], [("fond", "sable (Nature du fond)", "herbier")])
+        self.assertEqual(hors, [{"id": B, "raison": "Nouvelle-Calédonie"}])
+
+    def test_sans_verdict_rien(self):
+        r = self.reponse()
+        r["videos"] = []
+        self.assertEqual(vf.verifier(r, DOSS, VIDEOS[:2], ci.CIBLES), ([], [], []))
+
+
+class Fusion(unittest.TestCase):
+    def test_chaque_agent_remplace_ses_lignes(self):
+        anciennes = [{"lieu": "x", "champ": "fond", "valeur": "sable", "source": "web", "relu": "oui"},
+                     {"lieu": "x", "champ": "eau", "valeur": "claire", "source": "video", "relu": "oui"},
+                     {"lieu": "y", "champ": "eau", "valeur": "trouble", "source": "video", "relu": ""}]
+        video = ci.fusionner(anciennes, [{"lieu": "x", "champ": "eau", "valeur": "claire", "source": "video"}], {"x"}, video=True)
+        self.assertEqual([(r["lieu"], r["source"], r["relu"]) for r in video], [("x", "web", "oui"), ("y", "video", ""), ("x", "video", "oui")])
+        web = ci.fusionner(anciennes, [], {"x"})
+        self.assertEqual([(r["lieu"], r["source"]) for r in web], [("x", "video"), ("y", "video")])
+
+    def test_un_nouveau_passage_garde_la_source_des_valeurs_acceptees(self):
+        anciennes = [{"lieu": "x", "champ": "eau", "valeur": "claire", "source": "video", "relu": "oui"},
+                     {"lieu": "x", "champ": "plage", "valeur": "belle", "source": "video", "relu": ""}]
+        o = vf.fusionner(anciennes, [{"lieu": "x", "champ": "calme", "valeur": "silencieux", "source": "video"}], {"x"})
+        self.assertEqual([(r["champ"], r["relu"]) for r in o], [("eau", "oui"), ("calme", "")])
+
+
+if __name__ == "__main__":
+    unittest.main()
