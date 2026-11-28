@@ -514,3 +514,4 @@
   .n-scope .i-rubrique { margin: var(--espace-5) 0 calc(var(--espace-3) - 120px); padding-bottom: 120px; break-inside: avoid; }
   .n-scope .i-rubrique:has(+ .i-jours) { padding-bottom: calc(37.5% + 270px); margin-bottom: calc(var(--espace-3) - 37.5% - 270px); }
 }
+.i-cote--cinema .i-repere--sous-bateau { visibility: hidden; }  /* cinéma 3D : un repère d'escale caché sous le bateau */

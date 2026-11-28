@@ -292,12 +292,16 @@ class Page(unittest.TestCase):
         self.assertRegex(STYLES, r"prefers-reduced-motion: reduce\)[^\n]*\.i-tampon--frappe")
         self.assertIn(".i-carte__mention", STYLES[STYLES.index(".i-cote--cinema"):])  # l'avertissement reste à l'écran
         self.assertNotRegex(STYLES, r"\.i-repere--vu \{[^}]*transform")  # MapLibre place les repères par transform
-        # Relief (prototype) : rien sans données servies par la page ; le fond de la mer s'arrête au zoom 9 ; le bateau reste à flot.
+        # Relief de toute la zone (D086) : deux archives servies par « relief:// », la mer jusqu'au zoom 8, la terre au 10, une tuile
+        # plate hors des escales, les adresses du TileJSON réécrites (sinon elles partent vers le fond et ne viennent jamais).
         relief = SCRIPT[SCRIPT.index("function relief()"):SCRIPT.index("function tracer()")]
         self.assertIn("racine.getAttribute('data-relief')", relief)
-        self.assertIn("dem('brut', 9)", relief)
-        self.assertIn("'relief-terre', dem('terre')", relief)
-        self.assertNotIn("data-relief", HTML)  # pas encore de tuiles d'altitude hébergées : le site reste à plat
+        self.assertIn("dem('mer', 8)", relief)
+        self.assertIn("addSource('relief-terre', dem('terre', 10))", relief)
+        self.assertIn("base + 'relief-zero.webp'", relief)
+        self.assertIn(".replace('pmtiles://', 'relief://')", relief)
+        self.assertIn('data-relief="/assets/carte/"', HTML)
+        self.assertRegex(HTML, r'data-cine3d="/assets/cine3d\.js\?v=\w*" data-large="/assets/itineraire-large\.json\?v=\w*"')
         self.assertIn("} catch (e) { cine.relief = false; }", cinema)
         # Le bateau à voiles : grand-voile et foc du côté sous le vent de l'étape, affalés au moteur et au port ; l'allure au bandeau.
         border = SCRIPT[SCRIPT.index("function border("):SCRIPT.index("function allureDe(")]
@@ -307,6 +311,19 @@ class Page(unittest.TestCase):
         self.assertIn("setPitchAlignment('viewport')", cinema)
         self.assertNotIn("voiles(", SCRIPT[SCRIPT.index("moteur: '<path"):SCRIPT.index("moteur: '<path") + 300])  # un bateau à moteur n'a pas de voiles
         self.assertIn(".i-voiles--affalees { display: none; }", STYLES)
+
+    def test_cinema_3d_v1(self):
+        # D086 : les cinq modules en un fichier, dans l'ordre (la scène branche les autres) ; points au large liés au graphe.
+        texte = build.cine3d()
+        rangs = [texte.index("window.portolea.cine3d." + m + " =") for m in ("lumiere", "mer", "vent", "bateau", "scene")]
+        self.assertEqual(rangs, sorted(rangs))
+        large = json.loads((ICI.parent / "contenu/itineraire-large.json").read_text(encoding="utf-8"))
+        self.assertEqual((large["v"], large["degagement"]), (1, 5.0))
+        self.assertRegex(large["cle"], r"^[0-9a-f]{16}$")
+        self.assertTrue((ICI.parent / "assets/carte/relief-zero.webp").exists())
+        self.assertIn("charger3d().then(function (ok)", SCRIPT)   # la 2D tourne pendant le chargement, la 3D entre ensuite
+        self.assertIn("if (navire && !cine.scene)", SCRIPT)   # le marqueur 2D s'efface quand le bateau 3D est là
+        self.assertNotIn("__jury", SCRIPT)   # pas d'instrumentation du banc d'essai dans le site
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

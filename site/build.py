@@ -208,6 +208,35 @@ def modeles_bateaux():
     return json.dumps([{k: m[k] for k in cles if m.get(k) is not None} for m in modeles], ensure_ascii=False, separators=(",", ":"))
 
 
+CINE3D = ("ciel", "mer", "vent", "bateau", "scene")  # D086 : l'ordre compte, la scène branche les quatre autres
+
+
+def cine3d():
+    """Le cinéma 3D en un fichier (D086), chargé au clic sur « Dérouler le voyage » : les modules de site/assets/cine3d/."""
+    tete = "/* Portolea — cinéma 3D : ciel, mer, vent, bateau, scène (site/assets/cine3d/, docs/CINEMA-3D.md). */\n"
+    return tete + "\n".join((ICI / "assets/cine3d" / f"{m}.js").read_text(encoding="utf-8") for m in CINE3D)
+
+
+def itineraire_large(moteur):
+    """Points au large du pion 3D (D086, etl/points_au_large.py), liés au graphe de navigation : relus tant que le graphe
+    ne change pas, recalculés sinon (environ 75 s sur 8 cœurs). Sans Pillow ni fond de carte, l'ancien fichier reste et la
+    page garde la 2D (elle compare le nombre de nœuds)."""
+    cle = hashlib.sha256(json.dumps([moteur["noeuds"], moteur["aretes"]], separators=(",", ":")).encode("utf-8")).hexdigest()[:16]
+    chemin = ICI / "contenu/itineraire-large.json"
+    try:
+        actuel = json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        actuel = {}
+    if actuel.get("cle") != cle:
+        try:
+            import points_au_large
+            actuel = dict(points_au_large.calculer(moteur, ICI / "assets/carte/antilles.pmtiles"), cle=cle)
+            chemin.write_text(json.dumps(actuel, separators=(",", ":")) + "\n", encoding="utf-8")
+        except (ImportError, OSError) as err:
+            print(f"Points au large non recalculés ({err}) : le cinéma reste en 2D", file=sys.stderr)
+    return json.dumps(actuel, separators=(",", ":"))
+
+
 def hebergeur():
     """Fichiers lus par Cloudflare Pages : la racine mène à l'accueil ; tant que le domaine n'est pas choisi,
     le site en ligne reste hors des moteurs de recherche (ses adresses canoniques pointent vers portolea.example)."""
@@ -308,6 +337,7 @@ def assembler():
                 "assets/itineraire.json": json.dumps(itineraire_moteur, ensure_ascii=False, separators=(",", ":")),
                 "assets/itineraire-fiches.json": json.dumps(itineraire_fiches, ensure_ascii=False, separators=(",", ":")),
                 "assets/itineraire-cotes.json": (ICI / "contenu/cotes.json").read_text(encoding="utf-8"),  # côtes des planches (etl/portes_passage.py --cotes)
+                "assets/itineraire-large.json": itineraire_large(itineraire_moteur), "assets/cine3d.js": cine3d(),  # D086 : cinéma 3D
                 "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))}  # D060 lot B : zones de la carte des Antilles
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
     # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui

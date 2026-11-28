@@ -161,7 +161,10 @@ def contenu(config):
             f'<link rel="stylesheet" href="/assets/itineraire.css?v={page_compte.VERSION}">'
             f'<div class="s-contenu i-page" data-supabase-url="{e(config["url"])}" data-supabase-cle="{e(config["cle"])}" '
             f'data-donnees="/assets/itineraire.json?v={page_compte.VERSION}" data-fiches="/assets/itineraire-fiches.json?v={page_compte.VERSION}" data-cotes="/assets/itineraire-cotes.json?v={page_compte.VERSION}" '
-            'data-fond="/assets/carte/antilles.pmtiles" data-polices="/assets/carte/polices/">'
+            'data-fond="/assets/carte/antilles.pmtiles" data-polices="/assets/carte/polices/" '
+            # Cinéma 3D (D086) : relief de toute la zone, moteur 3D et points au large, chargés au clic sur « Dérouler le voyage »
+            f'data-relief="/assets/carte/" data-cine3d="/assets/cine3d.js?v={page_compte.VERSION}" '
+            f'data-large="/assets/itineraire-large.json?v={page_compte.VERSION}">'
             # La une : la photo, puis la feuille qui mord dessus (titre et formulaire), et les idées de croisière à côté.
             f'<section class="i-une{"" if vue else " i-une--sans"}" data-une>{vue}<div class="i-une__corps">'
             '<div class="i-feuille"><p class="i-surtitre">Itinéraire de croisière</p>'
