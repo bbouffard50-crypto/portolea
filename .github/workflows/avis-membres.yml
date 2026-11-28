@@ -32,4 +32,4 @@ jobs:
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/review/avis-membres.csv
-          git diff --cached --quiet || git commit -m "Avis des membres : export du $(date -u +%Y-%m-%d)" && git push
+          git diff --cached --quiet || { git commit -m "Avis des membres : export du $(date -u +%Y-%m-%d)" && git pull --rebase && git push; }

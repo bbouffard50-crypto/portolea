@@ -35,4 +35,4 @@ jobs:
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
           git add site/contenu/modeles-bateaux.json
-          git diff --cached --quiet || git commit -m "Catalogue des bateaux : modèles trouvés sur les sites des loueurs, à vérifier" && git push
+          git diff --cached --quiet || { git commit -m "Catalogue des bateaux : modèles trouvés sur les sites des loueurs, à vérifier" && git pull --rebase && git push; }
