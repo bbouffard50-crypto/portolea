@@ -40,7 +40,7 @@ VIDEOS = RACINE / "site/contenu/videos-escales.json"
 CACHE = RACINE / "data/raw/videos/faits"
 CONTRADICTIONS = RACINE / "data/review/videos-contradictions.csv"
 RETIREES = RACINE / "data/review/videos-retirees.csv"
-COL_CONTRADICTIONS = ["lieu", "nom", "champ", "valeur_fiche", "valeur_video", "url", "justification", "date"]
+COL_CONTRADICTIONS = ["lieu", "nom", "champ", "valeur_fiche", "valeur_video", "url", "justification", "date", "decision"]  # video / fiche
 COL_RETIREES = ["lieu", "nom", "id", "titre", "raison", "date", "relu"]  # relu = non : le fondateur garde la vidéo
 DUREE_MIN, MAX_VIDEOS, CARACTERES = 60, 5, 20000  # secondes ; vidéos par escale ; transcription lue par vidéo
 VERDICTS = ("ce_lieu", "autre_lieu", "illisible")
