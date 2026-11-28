@@ -300,6 +300,7 @@ class Page(unittest.TestCase):
         self.assertIn("addSource('relief-terre', dem('terre', 10))", relief)
         self.assertIn("base + 'relief-zero.webp'", relief)
         self.assertIn(".replace('pmtiles://', 'relief://')", relief)
+        self.assertIn("carte.setPaintProperty('landuse_park', 'fill-opacity', 0.2)", relief)   # réserves marines : la mer se voit dessous
         self.assertIn('data-relief="/assets/carte/"', HTML)
         self.assertRegex(HTML, r'data-cine3d="/assets/cine3d\.js\?v=\w*" data-large="/assets/itineraire-large\.json\?v=\w*"')
         self.assertIn("} catch (e) { cine.relief = false; }", cinema)

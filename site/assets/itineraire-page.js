@@ -1606,6 +1606,8 @@
     // la mer laisse voir son fond, sans transition : sous le relief, une transition resterait figée dans les textures drapées
     ids.filter(function (id) { return /^water/.test(id) && carte.getLayer(id).type === 'fill'; }).forEach(function (id) {
       carte.setPaintProperty(id, 'fill-opacity-transition', { duration: 0, delay: 0 }); carte.setPaintProperty(id, 'fill-opacity', 0.15); });
+    // Les parcs et réserves du fond couvrent aussi la mer (Biscayne, Los Roques, Exuma) : opaques, le bateau y semble sur la terre
+    if (carte.getLayer('landuse_park')) { carte.setPaintProperty('landuse_park', 'fill-opacity-transition', { duration: 0, delay: 0 }); carte.setPaintProperty('landuse_park', 'fill-opacity', 0.2); }
     // Parade d'un défaut de MapLibre : quand les tuiles de couleur de la mer arrivent après celles du terrain, les textures drapées ne
     // sont pas refaites (mer pâle par dalles) ; un changement de peinture les y oblige. Une seule bascule par rafale (1 → 0,999, puis
     // 0,999 → 1 à la rafale suivante : chaque bascule repeint toute la pile drapée), 700 ms après sa première tuile, quand la source
