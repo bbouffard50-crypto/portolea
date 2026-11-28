@@ -35,7 +35,7 @@ jobs:
         run: python3 etl/lancer.py veille_evenements.py
       - name: Bilan
         run: |
-          python3 -c "import json; e = json.load(open('data/review/veille-evenements.json')); print(json.dumps({k: e[k] for k in ('passage', 'changements', 'signalements', 'candidats')}, ensure_ascii=False, indent=1))"
+          python3 -c "import json; e = json.load(open('data/review/veille-evenements.json')); print(json.dumps(dict({k: e[k] for k in ('passage', 'changements', 'signalements', 'candidats')}, lues_par_gemini={k: s.get('lues_ia') for k, s in e['sources'].items() if s.get('lu_ia')}), ensure_ascii=False, indent=1))"
       - name: Enregistrer le calendrier s'il a changé
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.essai) }}
         run: |

@@ -533,7 +533,8 @@ def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None, ia=None, charge
             lues, ecartees = ia.extraire(src["zone"], sorted({ev["nom"] for ev in pays}), visible, aujourdhui)
             if lues is not None:  # sinon (quota, erreur) la page reste à lire au prochain passage
                 editions = lues
-                st.update(a_lire=False, lu_ia=jour, editions=len(lues))
+                st.update(a_lire=False, lu_ia=jour, editions=len(lues),
+                          lues_ia=[f"{ed['nom']} {ed['debut'].isoformat()}" for ed in lues][:20])  # pour relire ce que Gemini a lu
                 signalements += [{"type": "date non vérifiée", "source": src["id"], "nom": ed["nom"],
                                   "dates": f"{ed['debut'].isoformat()}/{ed['fin'].isoformat()}"} for ed in ecartees]
         for ed in editions:
