@@ -141,7 +141,7 @@ def consigne_redaction(c, texte):
 def appeler(cle, modele, consigne, schema):
     """Réponse JSON de Gemini ; lève RuntimeError (code HTTP) en cas d'échec."""
     corps = {"contents": [{"role": "user", "parts": [{"text": consigne}]}],
-             "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0.2,
+             "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0,
                                   "maxOutputTokens": 2048}}
     res = subprocess.run(["curl", "-sS", "-m", "90", "-H", "Content-Type: application/json", "-H", f"x-goog-api-key: {cle}",
                           "-w", "\n%{http_code}", "--data-binary", "@-", URL.format(modele)],
@@ -195,7 +195,7 @@ class Gemini:
                 debut, fin = date.fromisoformat(x["debut"]), date.fromisoformat(x.get("fin") or x["debut"])
             except (KeyError, ValueError):
                 continue
-            ed = {"nom": x.get("nom", "").strip(), "debut": debut, "fin": max(fin, debut), "lieu": x.get("ville", ""),
+            ed = {"nom": x.get("nom", "").strip(), "debut": debut, "fin": max(fin, debut), "lieu": x.get("ville", ""), "ia": True,
                   "statut": "annule" if x.get("statut") in ("annulee", "reportee") else None, "description": autour(texte, x.get("nom", ""))}
             (gardees if ed["nom"] and date_dans_texte(debut, ext) else ecartees).append(ed)
         return gardees, ecartees

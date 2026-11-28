@@ -285,8 +285,8 @@ class PassageAvecGemini(unittest.TestCase):
         self.cache = Path(tempfile.mkdtemp()) / "ia.json"
         self.registre = [{"id": "bequia", "zone": "VC", "url": "https://bequia.travel/events.html", "format": "page", "suivi": "oui"},
                          {"id": "grenade", "zone": "GD", "url": "https://puregrenada.com/api", "format": "tribe", "suivi": "oui"}]
-        self.lignes = [ev("vc/music", "Bequia Music Festival", "1;2", "dernière semaine de janvier", "2027-01-27/2027-01-31",
-                          zone="VC/ile:Bequia")]
+        self.lignes = [ev("vc/music", "Bequia Music Festival", "1;2", "dernière semaine de janvier", "2026-01-28/2026-02-01",
+                          zone="VC/ile:Bequia")]  # édition passée : la date lue par Gemini la remplace
 
     def lecteur(self, page):
         tribe = json.dumps({"events": [{"title": "Gouyave Fish Friday Special", "start_date": "2027-01-29 18:00:00",
@@ -309,6 +309,15 @@ class PassageAvecGemini(unittest.TestCase):
         self.assertEqual(bilan["nouveaux"], 1)
         self.assertNotIn("description", etat["candidats"][0])
         self.assertEqual(sorted(faux.vus), ["editions", "redaction"])
+
+    def test_gemini_ne_remplace_pas_une_edition_annoncee(self):
+        self.lignes.append(ev("vc/easterval", "Easterval", "4", "week-end de Pâques", "2027-03-26/2027-03-29", zone="VC/ile:Union"))
+        etat = {"sources": {"bequia": {"empreinte": "ancienne"}}}
+        faux = FausseIA(editions=[{"nom": "Easterval", "debut": "2027-04-03", "fin": "2027-04-03", "statut": "prevue"}])
+        ia = g.Gemini("k", cache=self.cache, appel=faux, pause=0)
+        v.passage(self.lignes, [self.registre[0]], etat, self.lecteur(PAGE), AUJ, ia=ia, charger=lambda: D)
+        self.assertEqual(self.lignes[1]["prochaine"], "2027-03-26/2027-03-29")
+        self.assertEqual([s["type"] for s in etat["signalements"]], ["date à vérifier"])
 
     def test_sans_position_pas_de_publication(self):
         faux = FausseIA(redaction=dict(REDACTION, ville="Sauteurs"))

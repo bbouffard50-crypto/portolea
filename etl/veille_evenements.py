@@ -554,13 +554,18 @@ def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None, ia=None, charge
                                      "dates": f"{ed['debut'].isoformat()}/{ed['fin'].isoformat()}"})
                 retenues.setdefault(ev["id"], None)
             elif ev["id"] not in retenues or (retenues[ev["id"]] and ed["debut"] < retenues[ev["id"]][0]):
-                retenues[ev["id"]] = (ed["debut"], ed["fin"], src["id"])
+                retenues[ev["id"]] = (ed["debut"], ed["fin"], src["id"], ed.get("ia", False))
 
     for ev in lignes_ev:
         avant = ev["prochaine"]
         if ev["id"] in retenues:
             r = retenues[ev["id"]]
             apres, origine = (f"{r[0].isoformat()}/{r[1].isoformat()}", r[2]) if r else ("", "annulée")
+            if r and r[3] and apres != avant and fin_de(avant) and fin_de(avant) >= aujourdhui:
+                # lue par Gemini : ne remplace pas une édition déjà annoncée (il prend parfois un seul jour d'une période)
+                signalements.append({"type": "date à vérifier", "evenement": ev["id"], "source": origine, "annoncee": avant,
+                                     "lue_par_gemini": apres})
+                continue
         elif fin_de(avant) and fin_de(avant) >= aujourdhui:
             continue
         else:
