@@ -37,3 +37,16 @@ de chaque mouillage et port, pour choisir la saison d'une escale au-delà de la 
 - État `data/review/veille-evenements.json` : par source empreinte du texte visible, code, échecs, `a_lire` (page changée sans
   données structurées, pour le lot 2), puis candidats (éditions inconnues), signalements (source injoignable deux fois, annulation, édition annoncée déplacée de plus de 7 jours),
   changements et bilan du passage. Vue « Sources » de l'admin : source `veille-evenements`.
+- Lot 2 (`etl/veille_gemini.py`, clé `GEMINI_API_KEY`, modèle `gemini-3.5-flash-lite` en palier gratuit, `GEMINI_MODELE` pour
+  en changer) : une page `a_lire` est lue par Gemini (extrait des lignes datées, 8 000 caractères au plus, JSON contraint) ; une
+  édition n'est gardée que si sa date de début est écrite dans l'extrait, sinon « date non vérifiée » ; elle ne remplace jamais
+  une édition déjà annoncée à venir (essai du 28/11 : de « 9-19 décembre », Gemini n'avait gardé que le 19 pour l'ARC), elle
+  est alors signalée « date à vérifier ». Température 0. Un candidat (édition à
+  venir inconnue) est rédigé par Gemini (pertinent ?, genre, « quand », texte, conseil), contrôlé par code (longueurs, aucune
+  source citée, aucune suite de 7 mots reprise de la page), placé par les escales du même pays qui nomment sa ville ou son île
+  (sinon « position inconnue » : on ne devine pas), puis `calendrier.normaliser` (escale à 10 M au plus) et publié en confiance
+  moyenne. Cache `data/review/veille-ia.json` (versionné) : une demande identique n'est jamais refaite ; 30 appels par passage
+  au plus, une pause de 5 s, un nouvel essai après un refus de quota. Sans clé : lot 1 seul.
+- GitHub Actions `veille-evenements.yml` : chaque lundi 10 h UTC (6 h aux Antilles), commit du calendrier, de l'état, du cache
+  et du journal ; à la main, « essai » (par défaut) n'écrit rien ; un push sur la branche `veille-essai` lance un essai.
+  Pas de copie dans Supabase (choix du fondateur du 28/11 : le site lit le CSV ; les lieux ne sont pas en base).

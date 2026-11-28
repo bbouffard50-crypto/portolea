@@ -195,5 +195,146 @@ class Amorcer(unittest.TestCase):
         self.assertEqual(len(reg), 4)
 
 
+
+# ---- Lot 2 : Gemini (faux appels, aucun réseau) ----
+import veille_gemini as g  # noqa: E402
+
+PAGE = ("<html><head><title>x</title></head><body><h1>Events</h1><p>Bequia Music Festival : January 14-17, 2027, Lower Bay.</p>"
+        "<p>Easterval Union Island, 3 April 2027</p><p>Rien d'autre.</p></body></html>")
+GOUYAVE = {"ext_key": "k/Gouyave", "zone_key": "GD/ile:Grenade", "type": "mouillage", "nom": "Gouyave Anchorage", "lat": 12.17, "lon": -61.73}
+D = {"lieux": [GOUYAVE, {"ext_key": "k/Port Elizabeth", "zone_key": "VC/ile:Bequia", "type": "port_marina", "nom": "Port Elizabeth",
+                         "lat": 13.01, "lon": -61.24}],
+     "par_cle": {"GD": {"nom": "Grenade"}, "GD/ile:Grenade": {"nom": "Grenade"}, "VC": {"nom": "Saint-Vincent"},
+                 "VC/ile:Bequia": {"nom": "Bequia"}}}
+
+
+class FausseIA:
+    """Réponses de Gemini rangées par genre de demande ; compte les appels."""
+
+    def __init__(self, editions=None, redaction=None):
+        self.reponses = {"editions": {"editions": editions or []}, "redaction": redaction}
+        self.vus = []
+
+    def __call__(self, cle, modele, consigne, schema):
+        genre = "editions" if "editions" in schema["properties"] else "redaction"
+        self.vus.append(genre)
+        return self.reponses[genre]
+
+
+REDACTION = {"pertinent": True, "genre": "gastronomie", "quand": "fin janvier", "conseil": "",  "ville": "Gouyave",
+             "texte": "Une soirée de poissons grillés et de musique dans le village de pêcheurs, ouverte à tous."}
+
+
+class PurGemini(unittest.TestCase):
+    def test_date_dans_texte(self):
+        t = g.texte_visible(PAGE)
+        self.assertTrue(g.date_dans_texte(date(2027, 1, 14), t))
+        self.assertTrue(g.date_dans_texte(date(2027, 4, 3), t))
+        self.assertFalse(g.date_dans_texte(date(2027, 1, 15), t))
+        self.assertTrue(g.date_dans_texte(date(2027, 6, 29), "le 29 juin, bénédiction des barques"))
+        self.assertTrue(g.date_dans_texte(date(2027, 6, 29), "2027-06-29"))
+        self.assertTrue(g.date_dans_texte(date(2027, 3, 5), "March 5th"))
+
+    def test_texte_visible_et_extrait(self):
+        t = g.texte_visible(PAGE)
+        self.assertNotIn("<", t)
+        self.assertEqual(t.splitlines()[0], "Events")
+        self.assertIn("January 14-17", g.extrait(t))
+
+    def test_controles_de_redaction(self):
+        genres = {"gastronomie": 1}
+        self.assertIsNone(g.controle_redaction(REDACTION, PAGE, genres))
+        self.assertEqual(g.controle_redaction(dict(REDACTION, pertinent=False), PAGE, genres), "hors sujet")
+        self.assertEqual(g.controle_redaction(dict(REDACTION, texte="Selon l'office, une fête."), PAGE, genres), "texte cite une source")
+        copie = dict(REDACTION, texte="Bequia Music Festival : January 14-17, 2027, Lower Bay, une fête.")
+        self.assertEqual(g.controle_redaction(copie, "Bequia Music Festival January 14-17, 2027, Lower Bay.", genres), "texte recopie la page")
+        self.assertEqual(g.controle_redaction(dict(REDACTION, genre="cricket"), PAGE, genres), "genre inconnu")
+
+
+class ClientGemini(unittest.TestCase):
+    def setUp(self):
+        self.cache = Path(tempfile.mkdtemp()) / "ia.json"
+
+    def test_cache_et_dates_verifiees(self):
+        faux = FausseIA(editions=[{"nom": "Bequia Music Festival", "debut": "2027-01-14", "fin": "2027-01-17", "statut": "prevue"},
+                                  {"nom": "Inventé", "debut": "2027-02-02", "fin": "2027-02-02", "statut": "prevue"}])
+        ia = g.Gemini("k", cache=self.cache, appel=faux, pause=0)
+        lues, ecartees = ia.extraire("VC", [], g.texte_visible(PAGE), AUJ)
+        self.assertEqual([e["nom"] for e in lues], ["Bequia Music Festival"])
+        self.assertEqual([e["nom"] for e in ecartees], ["Inventé"])
+        ia.enregistrer()
+        ia2 = g.Gemini("k", cache=self.cache, appel=faux, pause=0)
+        ia2.extraire("VC", [], g.texte_visible(PAGE), AUJ)
+        self.assertEqual((faux.vus, ia2.appels), (["editions"], 0))  # deuxième fois : le cache répond
+
+    def test_quota_puis_arret(self):
+        essais = []
+
+        def quota(*_):
+            essais.append(1)
+            raise RuntimeError("429")
+        ia = g.Gemini("k", cache=self.cache, appel=quota, pause=0)
+        self.assertEqual(ia.extraire("VC", [], "x", AUJ), (None, []))
+        self.assertEqual((len(essais), ia.arret), (2, "Gemini : 429"))  # un nouvel essai, puis plus rien ce passage
+        self.assertEqual(ia.rediger({}, "x", {"regate": 1}), (None, "Gemini : 429"))
+        self.assertEqual(len(essais), 2)
+
+
+class PassageAvecGemini(unittest.TestCase):
+    def setUp(self):
+        self.cache = Path(tempfile.mkdtemp()) / "ia.json"
+        self.registre = [{"id": "bequia", "zone": "VC", "url": "https://bequia.travel/events.html", "format": "page", "suivi": "oui"},
+                         {"id": "grenade", "zone": "GD", "url": "https://puregrenada.com/api", "format": "tribe", "suivi": "oui"}]
+        self.lignes = [ev("vc/music", "Bequia Music Festival", "1;2", "dernière semaine de janvier", "2026-01-28/2026-02-01",
+                          zone="VC/ile:Bequia")]  # édition passée : la date lue par Gemini la remplace
+
+    def lecteur(self, page):
+        tribe = json.dumps({"events": [{"title": "Gouyave Fish Friday Special", "start_date": "2027-01-29 18:00:00",
+                                        "end_date": "2027-01-29 23:00:00", "url": "https://puregrenada.com/e/fish",
+                                        "description": "<p>Grilled fish and music in Gouyave.</p>", "venue": {"venue": "Gouyave"}}]})
+        return FauxLecteur({"https://bequia.travel/events.html": page, "https://puregrenada.com/api": tribe})
+
+    def test_page_changee_lue_et_nouvel_evenement_publie(self):
+        etat = {"sources": {"bequia": {"empreinte": "ancienne"}}}
+        faux = FausseIA(editions=[{"nom": "Bequia Music Festival", "debut": "2027-01-14", "fin": "2027-01-17", "statut": "prevue"}],
+                        redaction=REDACTION)
+        ia = g.Gemini("k", cache=self.cache, appel=faux, pause=0)
+        bilan = v.passage(self.lignes, self.registre, etat, self.lecteur(PAGE), AUJ, ia=ia, charger=lambda: D)
+        par_id = {x["id"]: x for x in self.lignes}
+        self.assertEqual(par_id["vc/music"]["prochaine"], "2027-01-14/2027-01-17")  # lue par Gemini, date vérifiée dans la page
+        self.assertFalse(etat["sources"]["bequia"]["a_lire"])
+        nouveau = par_id["gd/gouyave-fish-friday-special/gouyave"]
+        self.assertEqual((nouveau["genre"], nouveau["lieux"], nouveau["relu"], nouveau["prochaine"]),
+                         ("gastronomie", "k/Gouyave", "oui", "2027-01-29/2027-01-29"))  # position par l'escale qui nomme Gouyave
+        self.assertEqual(bilan["nouveaux"], 1)
+        self.assertNotIn("description", etat["candidats"][0])
+        self.assertEqual(sorted(faux.vus), ["editions", "redaction"])
+
+    def test_gemini_ne_remplace_pas_une_edition_annoncee(self):
+        self.lignes.append(ev("vc/easterval", "Easterval", "4", "week-end de Pâques", "2027-03-26/2027-03-29", zone="VC/ile:Union"))
+        etat = {"sources": {"bequia": {"empreinte": "ancienne"}}}
+        faux = FausseIA(editions=[{"nom": "Easterval", "debut": "2027-04-03", "fin": "2027-04-03", "statut": "prevue"}])
+        ia = g.Gemini("k", cache=self.cache, appel=faux, pause=0)
+        v.passage(self.lignes, [self.registre[0]], etat, self.lecteur(PAGE), AUJ, ia=ia, charger=lambda: D)
+        self.assertEqual(self.lignes[1]["prochaine"], "2027-03-26/2027-03-29")
+        self.assertEqual([s["type"] for s in etat["signalements"]], ["date à vérifier"])
+
+    def test_sans_position_pas_de_publication(self):
+        faux = FausseIA(redaction=dict(REDACTION, ville="Sauteurs"))
+        ia = g.Gemini("k", cache=self.cache, appel=faux, pause=0)
+        reg = [self.registre[1]]
+        lecteur = self.lecteur("")
+        lecteur.pages["https://puregrenada.com/api"] = lecteur.pages["https://puregrenada.com/api"].replace("Gouyave", "Sauteurs")
+        etat = {"sources": {}}
+        v.passage(self.lignes, reg, etat, lecteur, AUJ, ia=ia, charger=lambda: D)
+        self.assertEqual(etat["candidats"][0]["raison"], "position inconnue")
+        self.assertEqual(len(self.lignes), 1)
+
+    def test_sans_cle_rien_n_est_demande(self):
+        etat = {"sources": {"bequia": {"empreinte": "ancienne"}}}
+        bilan = v.passage(self.lignes, self.registre, etat, self.lecteur(PAGE), AUJ)
+        self.assertTrue(etat["sources"]["bequia"]["a_lire"])
+        self.assertEqual((bilan["appels_ia"], bilan["nouveaux"]), (0, 0))
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,6 +22,7 @@ import csv
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -38,6 +39,8 @@ sys.path.insert(0, str(RACINE / "site"))
 sys.path.insert(0, str(RACINE / "etl"))
 import calendrier  # noqa: E402
 import evenements  # noqa: E402
+import veille_gemini  # noqa: E402
+from composants import milles  # noqa: E402
 
 REGISTRE = RACINE / "data/review/sources-evenements.csv"
 ETAT = RACINE / "data/review/veille-evenements.json"
@@ -211,6 +214,8 @@ def lire_ics(texte):
                 ev["nom"] = valeur.replace("\\,", ",").replace("\\;", ";").strip()
             elif nom == "LOCATION":
                 ev["lieu"] = valeur.replace("\\,", ",").strip()
+            elif nom == "DESCRIPTION":
+                ev["description"] = valeur.replace("\\n", " ").replace("\\,", ",").strip()[:1500]
             elif nom == "STATUS":
                 ev["statut"] = "annule" if valeur.strip().upper() == "CANCELLED" else None
     for ev in out:
@@ -251,7 +256,8 @@ def lire_jsonld(page):
             lieu = x.get("location") if isinstance(x.get("location"), dict) else {}
             statut = str(x.get("eventStatus") or "")
             out.append({"nom": html.unescape(str(x["name"])).strip(), "debut": debut, "fin": max(fin, debut),
-                        "statut": "annule" if re.search(r"Cancelled|Postponed", statut) else None, "lieu": lieu.get("name") or ""})
+                        "statut": "annule" if re.search(r"Cancelled|Postponed", statut) else None, "lieu": lieu.get("name") or "",
+                        "description": html.unescape(re.sub(r"<[^>]+>", " ", str(x.get("description") or "")))[:1500]})
     return out
 
 
@@ -264,7 +270,8 @@ def lire_tribe(reponse):
             continue
         lieu = x.get("venue") if isinstance(x.get("venue"), dict) else {}
         ev = {"nom": html.unescape(x["title"]).strip(), "debut": debut, "fin": max(fin or debut, debut), "statut": None,
-              "lieu": html.unescape(lieu.get("venue") or ""), "url": x.get("url") or ""}
+              "lieu": html.unescape(lieu.get("venue") or ""), "url": x.get("url") or "",
+              "description": html.unescape(re.sub(r"<[^>]+>", " ", x.get("description") or ""))[:1500]}
         try:
             ev["lat"], ev["lon"] = float(lieu["geo_lat"]), float(lieu["geo_lng"])
         except (KeyError, TypeError, ValueError):
@@ -402,7 +409,7 @@ class Lecteur:
 
 
 def editions_de(source, lecteur):
-    """(code, éditions structurées, empreinte ou None) d'une source."""
+    """(code, éditions structurées, empreinte ou None, texte de la page) d'une source."""
     if source["format"] == "tribe":
         url = f"{source['url']}?per_page=50&start_date={date.today().isoformat()}"
         out, code = [], 0
@@ -413,23 +420,75 @@ def editions_de(source, lecteur):
             try:
                 rep = json.loads(texte)
             except ValueError:
-                return 0, out, None
+                return 0, out, None, ""
             out += lire_tribe(rep)
             url = rep.get("next_rest_url")
             if not url:
                 break
-        return (200 if out else code), out, None
+        return (200 if out else code), out, None, ""
     code, texte = lecteur.lire(source["url"])
     if code != 200:
-        return code, [], None
+        return code, [], None, ""
     if source["format"] == "ics":
-        return code, lire_ics(texte), None
+        return code, lire_ics(texte), None, texte
     out = lire_jsonld(texte)
     for lien in liens_ics(texte, source["url"]):
         c, t = lecteur.lire(lien)
         if c == 200:
             out += lire_ics(t)
-    return code, out, empreinte(texte)
+    return code, out, empreinte(texte), texte
+
+
+# ---- Position d'un nouvel événement, par code ----
+def positionner(noms, pays, d):
+    """Repère d'une ville ou d'une île par les escales connues du même pays qui la nomment (nom de l'escale ou de son île) :
+    centre des escales trouvées quand elles tiennent dans evenements.RAYON milles, sinon None (on ne devine pas)."""
+    lieux = [x for x in d["lieux"] if x["lat"] is not None and x["zone_key"].split("/")[0] == pays]
+    for nom in noms:
+        for morceau in re.split(r"[,/;()]| - | – ", nom or ""):
+            cle = cle_nom(morceau)
+            if len(cle) < 4:
+                continue
+            motif = re.compile(rf"\b{re.escape(cle)}\b")
+            trouves = [x for x in lieux if motif.search(cle_nom(x["nom"]))
+                       or cle == cle_nom(d["par_cle"].get(x["zone_key"], {}).get("nom", ""))]
+            if not trouves:
+                continue
+            centre = (sum(x["lat"] for x in trouves) / len(trouves), sum(x["lon"] for x in trouves) / len(trouves))
+            if all(milles(centre, (x["lat"], x["lon"])) <= evenements.RAYON for x in trouves):
+                return centre
+    return None
+
+
+def publier(candidats, ia, d, aujourdhui):
+    """Candidats rédigés par Gemini, contrôlés, positionnés, rattachés : lignes du calendrier (confiance moyenne : publiées)."""
+    nouvelles = []
+    for c in candidats:
+        if c.get("statut") == "annule":
+            c["raison"] = "édition annulée"
+            continue
+        pays = d["par_cle"].get(c["pays"], {}).get("nom", c["pays"])
+        faits = {"nom": c["nom"], "dates": f"{c['debut']} au {c['fin']}", "lieu": c["lieu"], "pays": pays}
+        red, raison = ia.rediger(faits, c.get("description") or c["nom"], evenements.GENRES)
+        if red is None:
+            c["raison"] = raison
+            continue
+        pos = (c["lat"], c["lon"]) if "lat" in c else positionner([red.get("ville"), c["lieu"]], c["pays"], d)
+        if pos is None:
+            c["raison"] = "position inconnue"
+            continue
+        debut, fin = date.fromisoformat(c["debut"]), date.fromisoformat(c["fin"])
+        ligne = calendrier.normaliser({
+            "nom": c["nom"], "genre": red["genre"], "zone": "", "lieux": [], "ville": red.get("ville") or c["lieu"],
+            "lat": pos[0], "lon": pos[1], "mois": sorted(mois_de(debut, fin)), "quand": red["quand"], "texte": red["texte"],
+            "conseil": red.get("conseil", ""), "prochaine": f"{c['debut']}/{c['fin']}", "source": c["source"], "url": c["url"],
+            "confiance": "moyenne"}, d, d["lieux"])
+        if ligne is None:
+            c["raison"] = f"aucune escale à moins de {evenements.RAYON} M"
+            continue
+        c["publie"] = ligne["id"]
+        nouvelles.append(ligne)
+    return nouvelles
 
 
 # ---- Passage ----
@@ -437,8 +496,9 @@ def lire_etat(chemin=ETAT):
     return json.loads(Path(chemin).read_text(encoding="utf-8")) if Path(chemin).exists() else {"sources": {}}
 
 
-def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None):
-    """Un passage : met à jour `lignes_ev` (prochaine, date) et `etat` en place ; renvoie le bilan."""
+def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None, ia=None, charger=None):
+    """Un passage : met à jour `lignes_ev` (prochaine, date, nouveaux événements) et `etat` en place ; renvoie le bilan.
+    `ia` : veille_gemini.Gemini, ou None (rien n'est demandé au LLM) ; `charger` : donnees.charger (lieux, zones)."""
     aujourdhui = aujourdhui or date.today()
     jour = aujourdhui.isoformat()
     changements, candidats, signalements = [], [], []
@@ -452,7 +512,7 @@ def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None):
         if src["suivi"] != "oui":
             continue
         st = etats.setdefault(src["id"], {})
-        code, editions, emp = editions_de(src, lecteur)
+        code, editions, emp, texte = editions_de(src, lecteur)
         st.update(vu=jour, code=code)
         if code != 200:
             st["echecs"] = st.get("echecs", 0) + 1
@@ -468,26 +528,44 @@ def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None):
             st["empreinte"] = emp
         st["editions"] = len(editions)
         pays = [ev for ev in lignes_ev if ev["zone"].split("/")[0] == src["zone"]] or par_url.get(src["url"], [])
+        visible = veille_gemini.texte_visible(texte) if emp is not None else ""
+        if ia and st.get("a_lire") and visible:
+            lues, ecartees = ia.extraire(src["zone"], sorted({ev["nom"] for ev in pays}), visible, aujourdhui)
+            if lues is not None:  # sinon (quota, erreur) la page reste à lire au prochain passage
+                editions = lues
+                st.update(a_lire=False, lu_ia=jour, editions=len(lues),
+                          lues_ia=[f"{ed['nom']} {ed['debut'].isoformat()}" for ed in lues][:20])  # pour relire ce que Gemini a lu
+                signalements += [{"type": "date non vérifiée", "source": src["id"], "nom": ed["nom"],
+                                  "dates": f"{ed['debut'].isoformat()}/{ed['fin'].isoformat()}"} for ed in ecartees]
         for ed in editions:
             if ed["fin"] < aujourdhui:
                 continue
             ev = rapprocher(ed, pays)
             if ev is None:
-                candidats.append({"source": src["id"], "nom": ed["nom"], "debut": ed["debut"].isoformat(),
+                if any(cle_nom(c["nom"]) == cle_nom(ed["nom"]) and c["debut"] == ed["debut"].isoformat() for c in candidats):
+                    continue
+                candidats.append({"source": src["id"], "pays": src["zone"], "nom": ed["nom"], "debut": ed["debut"].isoformat(),
                                   "fin": ed["fin"].isoformat(), "lieu": ed.get("lieu", ""), "url": ed.get("url") or src["url"],
+                                  "statut": ed.get("statut"),
+                                  "description": ed.get("description") or veille_gemini.autour(visible, ed["nom"]),
                                   **({"lat": ed["lat"], "lon": ed["lon"]} if "lat" in ed else {})})
             elif ed.get("statut") == "annule":
                 signalements.append({"type": "édition annulée", "evenement": ev["id"], "source": src["id"],
                                      "dates": f"{ed['debut'].isoformat()}/{ed['fin'].isoformat()}"})
                 retenues.setdefault(ev["id"], None)
             elif ev["id"] not in retenues or (retenues[ev["id"]] and ed["debut"] < retenues[ev["id"]][0]):
-                retenues[ev["id"]] = (ed["debut"], ed["fin"], src["id"])
+                retenues[ev["id"]] = (ed["debut"], ed["fin"], src["id"], ed.get("ia", False))
 
     for ev in lignes_ev:
         avant = ev["prochaine"]
         if ev["id"] in retenues:
             r = retenues[ev["id"]]
             apres, origine = (f"{r[0].isoformat()}/{r[1].isoformat()}", r[2]) if r else ("", "annulée")
+            if r and r[3] and apres != avant and fin_de(avant) and fin_de(avant) >= aujourdhui:
+                # lue par Gemini : ne remplace pas une édition déjà annoncée (il prend parfois un seul jour d'une période)
+                signalements.append({"type": "date à vérifier", "evenement": ev["id"], "source": origine, "annoncee": avant,
+                                     "lue_par_gemini": apres})
+                continue
         elif fin_de(avant) and fin_de(avant) >= aujourdhui:
             continue
         else:
@@ -506,15 +584,27 @@ def passage(lignes_ev, registre, etat, lecteur, aujourdhui=None):
                                          "apres": apres, "quand": ev["quand"]})  # « quand » peut ne plus dire vrai
             changements.append({"evenement": ev["id"], "avant": avant, "apres": apres, "origine": origine})
 
+    nouvelles = publier(candidats, ia, (charger or _charger)(), aujourdhui) if ia and candidats else []
+    if nouvelles:
+        lignes_ev[:] = calendrier.fusionner(lignes_ev, nouvelles)
+        changements += [{"evenement": x["id"], "avant": "", "apres": x["prochaine"], "origine": "nouveau"} for x in nouvelles]
+    for c in candidats:
+        c.pop("description", None)  # l'état garde les faits, pas les textes des pages
     etat.update(candidats=candidats, signalements=signalements, changements=changements,
                 passage={"date": jour, "sources": sum(s["suivi"] == "oui" for s in registre),
                          "lues": sum(1 for s in registre if s["suivi"] == "oui" and etats.get(s["id"], {}).get("code") == 200),
                          "a_lire": sum(1 for s in etats.values() if s.get("a_lire")), "changements": len(changements),
-                         "candidats": len(candidats), "signalements": len(signalements)})
+                         "candidats": len(candidats), "nouveaux": len(nouvelles), "signalements": len(signalements),
+                         "appels_ia": ia.appels if ia else 0, "arret_ia": ia.arret if ia else "sans clé GEMINI_API_KEY"})
     return etat["passage"]
 
 
-def run(argv, chemin_ev=evenements.CSV, registre_csv=REGISTRE, etat_json=ETAT, lecteur=None):
+def _charger():
+    import donnees
+    return donnees.charger()
+
+
+def run(argv, chemin_ev=evenements.CSV, registre_csv=REGISTRE, etat_json=ETAT, lecteur=None, ia=None, charger=None):
     with open(chemin_ev, newline="", encoding="utf-8") as f:
         lignes_ev = list(csv.DictReader(f))
     registre = lire_registre(registre_csv)
@@ -524,15 +614,20 @@ def run(argv, chemin_ev=evenements.CSV, registre_csv=REGISTRE, etat_json=ETAT, l
         print(f"{len(registre)} sources, {sum(x['suivi'] == 'oui' for x in registre)} suivies")
         return None
     etat = lire_etat(etat_json)
-    bilan = passage(lignes_ev, registre, etat, lecteur or Lecteur(hors_ligne="--hors-ligne" in argv))
+    cle = os.environ.get("GEMINI_API_KEY", "")
+    ia = ia or (veille_gemini.Gemini(cle) if cle and "--sans-ia" not in argv else None)
+    bilan = passage(lignes_ev, registre, etat, lecteur or Lecteur(hors_ligne="--hors-ligne" in argv), ia=ia, charger=charger)
+    if ia:
+        ia.enregistrer()  # même en essai : une réponse payée en quota n'est jamais redemandée
     if "--essai" in argv:
         for c in etat["changements"]:
             print(f"  {c['evenement']} : {c['avant'] or '—'} → {c['apres'] or '—'} ({c['origine']})")
     else:
         calendrier.ecrire(lignes_ev, chemin_ev)
         Path(etat_json).write_text(json.dumps(etat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{bilan['lues']}/{bilan['sources']} sources lues, {bilan['changements']} dates changées, {bilan['candidats']} candidats, "
-          f"{bilan['a_lire']} pages à lire (lot 2), {bilan['signalements']} signalements")
+    print(f"{bilan['lues']}/{bilan['sources']} sources lues, {bilan['changements']} changements, {bilan['nouveaux']} nouveaux "
+          f"événements, {bilan['candidats']} candidats, {bilan['a_lire']} pages à lire, {bilan['signalements']} signalements, "
+          f"{bilan['appels_ia']} appels Gemini" + (f" ({bilan['arret_ia']})" if bilan["arret_ia"] else ""))
     return bilan
 
 
