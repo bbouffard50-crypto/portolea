@@ -1,0 +1,78 @@
+{
+ "30bfd5123ed2f2e09c3ff215": {
+  "genre": "redaction",
+  "le": "2026-11-30",
+  "reponse": {
+   "conseil": "Idéal pour une soirée culturelle à terre depuis le mouillage.",
+   "genre": "culture",
+   "pertinent": true,
+   "quand": "début décembre",
+   "texte": "Des chants de Noël résonnent à la lueur des bougies lors de cet événement musical traditionnel.",
+   "ville": "Grenade"
+  }
+ },
+ "34e84923e06f2a1c7fc6f5ad": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": []
+  }
+ },
+ "5350b91cf5f84556dfb66666": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": []
+  }
+ },
+ "555adceaf1adaf9a69490dec": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": []
+  }
+ },
+ "a87525c2f49f4f3f5862aded": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": []
+  }
+ },
+ "c9051d7628fe4b5dc8f9efe1": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": []
+  }
+ },
+ "df19e89ae51ca0a4b495bc33": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": [
+    {
+     "debut": "2026-05-01",
+     "fin": "2026-05-31",
+     "nom": "Petite Martinique Whitsuntide Regatta",
+     "statut": "prevue",
+     "ville": "Petite Martinique"
+    }
+   ]
+  }
+ },
+ "f883423e7a3945fa3f8cd4a3": {
+  "genre": "editions",
+  "le": "2026-11-30",
+  "reponse": {
+   "editions": [
+    {
+     "debut": "2027-03-26",
+     "fin": "2027-03-29",
+     "nom": "Oistins Fish Festival",
+     "statut": "prevue"
+    }
+   ]
+  }
+ }
+}
