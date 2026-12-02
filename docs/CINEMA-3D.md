@@ -22,7 +22,7 @@ le fondateur le 28/11/2026 telle quelle (« ça sera bien pour la V1 ») ; les d
   du `pmtiles://` du fond ; le TileJSON rendu par la bibliothèque pmtiles doit être réécrit vers `relief://`. Défaut de
   MapLibre contourné : avec le terrain, les textures drapées ne sont pas refaites quand la couleur de la mer arrive après le
   relief (zones de mer pâle à bords droits) ; la page bascule l'opacité de `relief-mer` à chaque rafale de tuiles.
-- **Points au large** (`etl/points_au_large.py`) : le pion, grossi pour se lire (≈ 7 km au zoom 10,2), mouillerait sur la
+- **Points au large** (`etl/points_au_large.py`) : le pion, grossi pour se lire (92 px, ≈ 5 km au zoom 10,4, taille fixe), mouillerait sur la
   terre au nœud réel d'un port. Chaque nœud du graphe trop près de la terre dessinée a son point d'eau dégagé de 5 km, et les
   arêtes qui touchent la terre un détour. `site/contenu/itineraire-large.json`, recalculé par le build quand le graphe change
   (clé = empreinte des nœuds et arêtes ; ≈ 75 s sur 8 cœurs, Pillow requis) ; sinon la page compare le nombre de nœuds et garde
@@ -34,17 +34,39 @@ Une image ne dépend que du temps et de l'état passé à la scène : c'est ce q
 image dans le navigateur (film souvenir, étude du 27/11, « pas maintenant » du fondateur). Ne pas introduire d'horloge, de
 hasard ni d'état accumulé dans les modules.
 
-## Défauts connus (V2)
+## V2, lot 1 : les bugs (02/12/2026)
 
-Remarques du fondateur (28/11) : le bateau fait parfois des marches arrière ; il change de taille (grand, petit, grand) ;
-les numéros des escales apparaissent et disparaissent ; la 3D des îlets et du relief est « bof » (zoom 10 ≈ 150 m par pixel :
-îlets plats, Pitons peu reconnaissables ; un jeu au zoom 11 autour des escales serait à chiffrer) ; on ne sent pas l'heure
-(matin, après-midi, nuit).
+- **Marches arrière** : la route au large passe par `lisser3d` (points doublés fondus, allers-retours sautés quand le raccourci
+  reste en eau, virages arrondis) ; l'étrave suit la route de 0,3 s avant à 0,3 s après (elle entre dans les virages en avance),
+  360°/s au plus ; au départ d'une escale, elle vire sur place avant de partir ; départ et arrivée en douceur (0,6 s). Le jour
+  suivant part d'où est le pion (à moins de 3 km), sinon c'est un saut et l'étrave se pose d'un coup.
+- **Taille** : fixe, 92 px au zoom 10,4 (la V1 la faisait varier de 70 à 110 px avec le dégagement).
+- **Étape en baie** (Le Marin → Sainte-Anne, même point au large aux deux bouts) : le pion fait 1,5 à 2,5 km vers l'escale.
+- **Voiles** : hautes en route et pendant l'escale courte entre deux étapes ; ferlées en 0,8 s au moteur, un jour sans
+  navigation et à l'arrivée du dernier jour.
+- **Repères qui clignotaient** : MapLibre les voilait quand le relief les couvrait, décision qui battait d'une image à l'autre ;
+  en 3D, seul le pion les efface (marges d'hystérésis, 0,8 s au moins entre deux bascules).
+- **Noms de la carte sur la voile** : un symbole transparent posé sur le pion (`pion-temoin`, au sommet de la pile) écarte les
+  noms qui le chevauchent à l'écran.
+- **Perte du contexte WebGL** : `retirer()` sans style défait au retour du style ; quitter le voyage pendant la perte ferme
+  l'écran tout de suite et rend la carte à son retour ; les autres commandes attendent.
+- **Qualité sans minuteur GPU** (Safari, Firefox) : une baisse sans effet visible appelle le palier suivant ; tout n'est défait
+  qu'au dernier palier sans gain (navigateur bridé à 30 i/s).
+
+Mesures (banc du 28/11 rejoué sur le site d'essai : Le Marin 8 jours, Grenadines 15 jours, traversée de nuit), V1 → lot 1 :
+images où le pion recule 36 → 0 et 65 → 0 ; en crabe 56 → 2 et 97 → 2 ; taille 70-110 px → 92 px ; noms de la carte sous le
+pion 30 et 92 relevés → 0 ; bascules des repères 8 à 30 par repère (relief) → 2 à 7 (pion seul). Sans minuteur GPU, sous forte
+charge, la qualité descend jusqu'à la densité 1 et y reste tant que dure la charge (la V1 revenait à la pleine qualité) ; bridé
+à 30 i/s, 3 s d'essai puis pleine qualité. Quitter pendant une perte du contexte : carte rendue intacte au retour du style.
+
+## Défauts connus (V2, lot 2)
+
+Remarques du fondateur (28/11) : la 3D des îlets et du relief est « bof » (zoom 10 ≈ 150 m par pixel : îlets plats, Pitons peu
+reconnaissables ; un jeu au zoom 11 autour des escales serait à chiffrer, au-delà de 25 Mo par fichier il faudra le découper) ;
+on ne sent pas l'heure (matin, après-midi, nuit ; d'une escale à l'autre, l'heure revient en arrière par le plus court chemin).
 Revue du jury (28/11, beauté 7, performance 7, intégration 7,5 sur 10) : risées en taches d'encre et reflets en poussière ;
-sillage en deux fils fins ; vent illisible sur une image fixe ; le nom d'un pays sur la voile en fin de voyage ; voiles
-hissées au mouillage certains jours ; pion immobile sur une étape très courte en baie ; qualité adaptative trop optimiste sans
-minuteur GPU (Safari, Firefox) ; `retirer()` pendant une perte du contexte ; poids au-dessus de la cible (60 Ko) ; rien mesuré
-sur un vrai téléphone ni sur un GPU Intel.
+sillage en deux fils fins ; vent illisible sur une image fixe ; poids au-dessus de la cible (60 Ko) ; rien mesuré sur un vrai
+téléphone ni sur un GPU Intel.
 
 ## Vérifier
 

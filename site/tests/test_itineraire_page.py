@@ -4,6 +4,7 @@ Page « Préparer un itinéraire » (D040) : photo de une et idées de croisièr
 que lit itineraire-page.js, icônes disponibles, règles du système de design, avertissement de navigation, branchement dans le site.
 """
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -325,6 +326,33 @@ class Page(unittest.TestCase):
         self.assertIn("charger3d().then(function (ok)", SCRIPT)   # la 2D tourne pendant le chargement, la 3D entre ensuite
         self.assertIn("if (navire && !cine.scene)", SCRIPT)   # le marqueur 2D s'efface quand le bateau 3D est là
         self.assertNotIn("__jury", SCRIPT)   # pas d'instrumentation du banc d'essai dans le site
+
+    def test_cinema_3d_defauts_corriges(self):
+        # V2, lot 1 (fondateur et jury du 28/11) : taille fixe, repères sans voile du relief, noms écartés du pion, voiles ferlées
+        # un jour sans navigation, sortie sûre pendant une perte du contexte WebGL.
+        self.assertIn("TAILLE3D = 92", SCRIPT)
+        self.assertNotIn("e.taillePx = Math.max(", SCRIPT)
+        self.assertIn("m.setOpacity('1', '1')", fonction(SCRIPT, "entrer3d"))
+        self.assertIn("'icon-ignore-placement': false", fonction(SCRIPT, "temoin3d"))
+        self.assertIn("b.moteur || !s.nm ||", fonction(SCRIPT, "regler3d"))
+        self.assertIn("carte.once('style.load', rendreCarte)", fonction(SCRIPT, "quitterCinema"))
+        self.assertIn("carte.once('style.load', defaire)", (ICI.parent / "assets/cine3d/scene.js").read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_route_3d_sans_demi_tour(self):
+        # Le pion reculait : un point au large porté au-delà du suivant (aller-retour de 2,4 km), un virage à angle droit.
+        code = "\n".join([fonction(SCRIPT, "lisser3d"), "var k = 111.32 * Math.cos(12.6 * Math.PI / 180), A = [-61.4, 12.6, 5];",
+                          "function pt(e, n, d) { return [A[0] + e / k, A[1] + n / 110.57, d]; }",
+                          "console.log(JSON.stringify([lisser3d([A, pt(2.4, 0, 5), pt(1.5, 0, 5), pt(1.5, 0.05, 5)]),",
+                          "  lisser3d([A, pt(6, 0, 5), pt(6, 6, 5)])]));"])
+        allers, angle = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+
+        def virages(c):
+            caps = [math.atan2(b[0] - a[0], b[1] - a[1]) for a, b in zip(c, c[1:]) if (a[0], a[1]) != (b[0], b[1])]
+            return [abs((math.degrees(y - x) + 540) % 360 - 180) for x, y in zip(caps, caps[1:])]
+        self.assertEqual(len(allers), 2)   # l'aller-retour sauté, le point doublé de l'arrivée fondu
+        self.assertLess(max(virages(angle)), 20)   # l'angle droit arrondi, onze degrés par point environ
+        self.assertAlmostEqual(angle[-1][1], 12.6 + 6 / 110.57, places=6)   # l'arrivée inchangée
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

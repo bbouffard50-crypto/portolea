@@ -98,7 +98,7 @@ void main() {
       sillage: new Float32Array(NS * 3), sillageN: 0, heure: 12, brume: [1, 2, 1, 0, 0], pas: 1 / 60, derive: [0, 0], brouillard: B.f };
     var L = new Float64Array(16), I = new Float64Array(16), piles = 1, image = 0, retouches = {}, brumee = false, px = taillePx;
     var ox = 0, oy = 0, k = 1, lat = 0, lng0 = null, tPrec = null, vitesseSure = false, t0 = performance.now(), horloge = true, sol = [NaN, NaN, NaN];
-    var tImage = 0, moy = 16, cout = 0, lent = 0, vite = 0, tMontee = -1e9, niveau = 0, voulu = 0, tVoulu = 0, tBaisse = 0, tChange = -1e9, base = 0, vaine = 0;
+    var tImage = 0, moy = 16, cout = 0, lent = 0, vite = 0, tMontee = -1e9, niveau = 0, voulu = 0, tVoulu = 0, tBaisse = 0, tChange = -1e9, base = 0, vaine = 0, enChaine = false;
     var pasM = 1 / 60, ferl = null, venu = false, avantBaisse = 0, saut = false, cam = [NaN, 0, 0], tDebut = performance.now();
     var mini = 0, zMini = 0, wMini = 0, tLent = 0, hCible = NaN, hDecal = 0, tDecal = -1e9, panne = false;
     var minuteur = gl.getExtension(T), requetes = [], libres = [], enVol = null, nocturne = false, incline = false, symboles = [];
@@ -158,8 +158,8 @@ void main() {
     }
 
     // Qualité 1 → 0,5 → 0 → densité 1,5 → 1 (paliers 0 à 4), sur le temps GPU (minuteur) ou, sinon, l'intervalle entre images,
-    // après 3 s de cinéma. Sans minuteur, une baisse qui n'a rien gagné au bout d'une seconde (navigateur bridé à 30 i/s) est défaite
-    // aussitôt, et rien ne baisse plus tant que la cadence ne change pas. Remontée d'un palier par 1,2 s de calme, d'un coup au
+    // après 3 s de cinéma. Sans minuteur, une baisse qui n'a rien gagné au bout d'une seconde appelle le palier suivant ; au dernier
+    // palier sans gain (navigateur bridé à 30 i/s), tout est défait, et rien ne baisse plus tant que la cadence ne change pas. Remontée d'un palier par 1,2 s de calme, d'un coup au
     // palier d'avant la surcharge si le coût est tombé sous la moitié du seuil bas. Une baisse attend un mouvement franc de caméra
     // (1 s au plus) : elle passe inaperçue ; une remontée se fait tout de suite.
     function densite(n) { return n < 3 ? pr : n === 3 && pr > 1.5 ? 1.5 : 1; }
@@ -181,7 +181,12 @@ void main() {
       }
       if (tBaisse && maintenant - tBaisse > 1000) {   // la baisse a-t-elle servi ?
         tBaisse = 0;
-        if (m > 0.95 * avantBaisse) { vaine = m; voulu = base; appliquer(maintenant, m); return; }
+        // La cadence ne bouge que par marches (synchronisation de l'écran) : un palier sans effet visible a pu alléger le GPU. On
+        // essaie le suivant ; on ne conclut à un navigateur bridé qu'au dernier (sinon Safari et Firefox restaient surchargés).
+        if (m > 0.95 * avantBaisse) {
+          if (niveau < max) { voulu = niveau + 1; enChaine = true; } else { vaine = m; voulu = base; }
+          appliquer(maintenant, m); return;
+        }
       }
       if (vaine && Math.abs(m - vaine) > Math.max(4, 0.3 * vaine)) vaine = 0;   // la cadence a changé : on peut de nouveau baisser
       // Un palier qui rechute moins de 10 s après sa remontée est trop lourd : on ne le retente qu'après un vrai changement
@@ -198,7 +203,9 @@ void main() {
       var avant = densite(niveau), baisse = voulu > niveau;
       if (baisse && maintenant - tChange > 5000) base = niveau;   // le palier d'avant la surcharge
       niveau = voulu; c.qualite = PALIERS[Math.min(niveau, 2)]; lent = vite = 0; tChange = maintenant;
-      tBaisse = baisse && !minuteur ? maintenant : 0; avantBaisse = m;
+      tBaisse = baisse && !minuteur ? maintenant : 0;
+      if (!enChaine) avantBaisse = m;   // une suite de baisses se juge sur la cadence d'avant la première
+      enChaine = false;
       if (!baisse) tMontee = maintenant;
       if (densite(niveau) !== avant) setTimeout(function () { if (vivante) carte.setPixelRatio(densite(niveau)); }, 0);   // hors du dessin
     }
@@ -407,7 +414,8 @@ void main() {
       // Vrai quand le style est en place (faux pendant son rechargement après une perte du contexte) : setSky n'est permis qu'alors.
       // isStyleLoaded() ne convient pas : il reste faux tant que des tuiles chargent.
       pret: function () { return vivante && !!carte.style && !!carte.style._loaded; },
-      retirer: function () { if (vivante) { vivante = false; defaire(); } }
+      // Pendant une perte du contexte, la carte n'a plus de style : on défait au retour du sien (il garde nos retouches).
+      retirer: function () { if (vivante) { vivante = false; if (carte.style) defaire(); else carte.once('style.load', defaire); } }
     };
     // Rend la carte telle qu'avant creer (aussi après un échec à mi-chemin de creer).
     function defaire() {
