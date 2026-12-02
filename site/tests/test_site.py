@@ -995,8 +995,10 @@ class PagesFixes(unittest.TestCase):
         page = FICHIERS["fr/qui-sommes-nous/index.html"]
         self.assertIn("<title>Qui sommes-nous | Portolea</title>", page)
         self.assertEqual(len(re.findall(r"<h1[ >]", page)), 1)
-        self.assertIn('<a href="https://www.linkedin.com/in/benoit-bouffard-19587b1b/" target="_blank" rel="noopener">Benoit Bouffard</a>', page)
-        self.assertNotIn("Star Voyage", page)  # société du père anonymisée, sans mention d'indépendance (fondateur, 25/11)
+        # La signature mène au LinkedIn du fondateur ; ni son père ni sa société (fondateur, 02/12 : « fils à papa »)
+        self.assertIn('<p class="i-fondateur__signature"><a href="https://www.linkedin.com/in/benoit-bouffard-19587b1b/" target="_blank" rel="noopener" aria-label="Benoit Bouffard sur LinkedIn">Benoit</a></p>', page)
+        for absent in ("Star Voyage", "mon père", "société de location"):
+            self.assertNotIn(absent, page)
         self.assertIn('href="/fr/avertissement/"', page)
         self.assertIn('href="/fr/contact/"', page)
         self.assertIn('href="/fr/credits/"', page)
