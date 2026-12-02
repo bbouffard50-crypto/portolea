@@ -1,5 +1,6 @@
 # Promouvoir en production (D082) : met en ligne sur portolea.com le commit validé sur dev.portolea.com, sur l'accord du
-# fondateur. Pose l'étiquette `prod` sur ce commit (la tâche de nuit reconstruit ensuite toujours ce commit-là), puis publie.
+# fondateur. Le robot de recette (D087, docs/RECETTE.md) vérifie d'abord ce commit ; rouge = rien n'est étiqueté ni publié.
+# Puis pose l'étiquette `prod` sur ce commit (la tâche de nuit reconstruit ensuite toujours ce commit-là) et publie.
 # Retour arrière : relancer avec le commit précédent, ou Cloudflare Pages → portolea → Deployments → « Rollback ».
 name: Promouvoir en production
 on:
@@ -15,32 +16,49 @@ concurrency:
 permissions:
   contents: write   # étiquette prod, branche donnees
 jobs:
-  etiqueter:
+  choisir:
     runs-on: ubuntu-latest
     outputs:
-      sha: ${{ steps.e.outputs.sha }}
+      sha: ${{ steps.c.outputs.sha }}
+      dev: ${{ steps.c.outputs.dev }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - id: e
+      - id: c
         run: |
+          git fetch -q origin donnees
+          dev=$(git show origin/donnees:dev-commit.txt)
           sha="${{ inputs.commit }}"
-          if [ -z "$sha" ]; then
-            git fetch -q origin donnees
-            sha=$(git show origin/donnees:dev-commit.txt)
-          fi
-          sha=$(git rev-parse --verify "$sha^{commit}")
+          sha=$(git rev-parse --verify "${sha:-$dev}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha n'est pas sur main"; exit 1; }
-          git tag -f prod "$sha"
-          git push -f origin refs/tags/prod
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          echo "Promu : $(git log -1 --format='%h %s' "$sha")"
-  publier:
-    needs: etiqueter
+          if [ "$sha" = "$(git rev-parse "$dev^{commit}")" ]; then echo "dev=oui" >> "$GITHUB_OUTPUT"; fi
+          echo "À promouvoir : $(git log -1 --format='%h %s' "$sha")"
+  recette:
+    needs: choisir
     uses: ./.github/workflows/construire.yml
     with:
       cible: prod
-      ref: ${{ needs.etiqueter.outputs.sha }}
+      ref: ${{ needs.choisir.outputs.sha }}
+      recette: true
+      recette_url: ${{ needs.choisir.outputs.dev == 'oui' && 'https://dev.portolea.com' || '' }}
+    secrets: inherit
+  etiqueter:
+    needs: [choisir, recette]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git tag -f prod "${{ needs.choisir.outputs.sha }}"
+          git push -f origin refs/tags/prod
+  publier:
+    needs: [choisir, etiqueter]
+    uses: ./.github/workflows/construire.yml
+    with:
+      cible: prod
+      ref: ${{ needs.choisir.outputs.sha }}
       publier: toujours
     secrets: inherit

@@ -20,10 +20,18 @@ on:
         description: "auto (si le site a changé et que la publication est permise) ou toujours"
         type: string
         default: auto
+      recette:
+        description: "true : lancer le robot de recette (D087) au lieu de publier"
+        type: boolean
+        default: false
+      recette_url:
+        description: "site en ligne à vérifier aussi (dev.portolea.com quand il porte ce commit), vide sinon"
+        type: string
+        default: ""
 jobs:
   construire:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       BRANCHE: ${{ inputs.cible == 'prod' && 'main' || 'dev' }}
       EMPREINTE: ${{ inputs.cible == 'prod' && 'publie.txt' || 'publie-dev.txt' }}
@@ -67,12 +75,35 @@ jobs:
           PORTOLEA_METEO: ${{ vars.PORTOLEA_METEO }}
           PORTOLEA_FREQUENTATION: ${{ vars.PORTOLEA_FREQUENTATION }}
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
+      - name: Node 24 (recette)
+        if: inputs.recette
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Recette (D087, docs/RECETTE.md)
+        if: inputs.recette
+        env:
+          PORTOLEA_TRADUCTION_AUTO: "0"
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          etapes=tests,site,navigateur
+          if [ -n "${{ inputs.recette_url }}" ]; then etapes=$etapes,en_ligne; else echo "::warning::dev ne porte pas ce commit : contrôle en ligne sauté"; fi
+          python3 recette/robot.py --etapes "$etapes" --url "${{ inputs.recette_url }}" --cible dev --sortie recette/sorties/ci
+      - name: Rapport de recette
+        if: always() && inputs.recette
+        uses: actions/upload-artifact@v4
+        with:
+          name: recette
+          path: recette/sorties/ci
       - name: Hors moteurs de recherche (dev)
         if: inputs.cible == 'dev'
+        # Dans le bloc `/*` existant : un second bloc `/*` remplace le premier sur Pages (en-têtes de sécurité perdus sur dev, D087).
         run: |
-          printf '/*\n  X-Robots-Tag: noindex\n' >> dist/_headers
+          python3 -c "import pathlib, re; p = pathlib.Path('dist/_headers'); t = p.read_text(); m = list(re.finditer(r'(?m)^/\*\n', t)); p.write_text(t[:m[-1].end()] + '  X-Robots-Tag: noindex\n' + t[m[-1].end():] if m else t + '/*\n  X-Robots-Tag: noindex\n')"
       - name: Empreinte du site
         id: empreinte
+        if: ${{ !inputs.recette }}
         run: |
           e=$(cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
           echo "valeur=$e" >> "$GITHUB_OUTPUT"
@@ -81,8 +112,8 @@ jobs:
       - name: Publier
         id: publier
         if: >-
-          inputs.publier == 'toujours' ||
-          (steps.empreinte.outputs.change == 'oui' && (inputs.cible == 'dev' && vars.PUBLICATION_DEV == 'oui' || inputs.cible == 'prod' && vars.PUBLICATION_AUTO == 'oui'))
+          !inputs.recette && (inputs.publier == 'toujours' ||
+          (steps.empreinte.outputs.change == 'oui' && (inputs.cible == 'dev' && vars.PUBLICATION_DEV == 'oui' || inputs.cible == 'prod' && vars.PUBLICATION_AUTO == 'oui')))
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -94,6 +125,7 @@ jobs:
           PORTOLEA_URL: ${{ vars.PORTOLEA_URL }}
         run: python3 etl/indexnow.py
       - name: Garder le registre, l'empreinte publiée et le commit de dev
+        if: ${{ !inputs.recette }}
         run: |
           git config user.name "Portolea (tâche de nuit)"
           git config user.email "actions@users.noreply.github.com"

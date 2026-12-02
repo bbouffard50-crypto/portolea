@@ -66,6 +66,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
 - [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).
+- [ ] [C] Recette outillée (D087, `docs/RECETTE.md`) : robot bloquant dans « Promouvoir en production », agent `recette`, procès-verbal ; jeton Access et compte de test à poser.
 - [ ] Déployer la v1 sur dev ; essais : 5 langues, 404, redirections, carte (réponses 206), recherche, fonctions `/api/*`, connexion par chaque fournisseur, avis + photo, contact (e-mail reçu), alerte de modération, itinéraire (PDF, GPX), mobile 375 px.
 - [ ] Procès-verbal de recette dans ce fichier ; le fondateur valide.
 
