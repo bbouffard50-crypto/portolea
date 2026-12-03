@@ -74,6 +74,7 @@ jobs:
           PORTOLEA_URL: ${{ vars.PORTOLEA_URL }}
           PORTOLEA_METEO: ${{ vars.PORTOLEA_METEO }}
           PORTOLEA_FREQUENTATION: ${{ vars.PORTOLEA_FREQUENTATION }}
+          PORTOLEA_FOURNISSEURS: ${{ vars.PORTOLEA_FOURNISSEURS }}   # boutons de connexion : seulement les fournisseurs prêts
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
       - name: Node 24 (recette)
         if: inputs.recette
