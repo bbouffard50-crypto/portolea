@@ -355,6 +355,23 @@ class Page(unittest.TestCase):
         self.assertAlmostEqual(angle[-1][1], 12.6 + 6 / 110.57, places=6)   # l'arrivée inchangée
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_retour_suit_l_embarquement(self):
+        # Un embarquement repoussé au-delà du retour emporte le retour à la même durée ; le calendrier du retour commence le lendemain.
+        self.assertIn("else if (e.target.name === 'debut') caleRetour();", SCRIPT)
+        self.assertIn("caleRetour(); basculerQuand();", SCRIPT)
+        code = ("var form = {debut: {value: '2026-12-12'}, fin: {value: '2026-12-22', min: ''}};\n"
+                + "var debutAvant = '';\n" + fonction(SCRIPT, "caleRetour") + "\nvar r = [];\n"
+                "function pas(d) { form.debut.value = d; caleRetour(); r.push([form.fin.value, form.fin.min]); }\n"
+                "pas('2026-12-12'); pas('2026-12-15'); pas('2027-02-10'); pas('2027-02-17');\n"
+                "form.fin.value = ''; pas('2027-03-01'); console.log(JSON.stringify(r));")
+        r = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(r, [["2026-12-22", "2026-12-13"],    # au chargement : dix nuits, rien ne bouge
+                             ["2026-12-22", "2026-12-16"],    # embarquement avancé dans le séjour : le retour reste
+                             ["2027-02-17", "2027-02-11"],    # repoussé au-delà : sept nuits gardées (15 → 22 déc.)
+                             ["2027-02-24", "2027-02-18"],    # le même jour que le retour : il recule d'autant
+                             ["", "2027-03-02"]])             # pas de retour saisi : on n'en invente pas
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):
         for nom in ("itineraire.js", "itineraire-page.js", "itineraire-envoi.js"):
             subprocess.run(["node", "--check", str(ICI.parent / "assets" / nom)], check=True, capture_output=True)

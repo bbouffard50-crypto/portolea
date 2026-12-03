@@ -506,6 +506,17 @@
     d.setDate(d.getDate() + 7);
     form.fin.value = iso(d);
   }
+  /* Le retour du bateau suit l'embarquement : son calendrier n'offre aucun jour plus tôt, et un embarquement repoussé au-delà
+     du retour emporte le retour avec lui, à la même durée (sept nuits si rien ne la donne). */
+  var debutAvant = '';
+  function caleRetour() {
+    var j = 86400000, debut = Date.parse(form.debut.value), fin = Date.parse(form.fin.value), avant = Date.parse(debutAvant);
+    if (debut) {
+      form.fin.min = new Date(debut + j).toISOString().slice(0, 10);
+      if (fin <= debut) form.fin.value = new Date(debut + (fin > avant ? fin - avant : 7 * j)).toISOString().slice(0, 10);
+    }
+    debutAvant = form.debut.value;
+  }
   function restaurer() {
     var b = null;
     try { b = JSON.parse(sessionStorage.getItem(CLE_BROUILLON)); } catch (e) { b = null; }
@@ -546,7 +557,7 @@
     }
     if (form.quand.value === 'dates') {
       if (!form.debut.value || !form.fin.value) throw new Error('Indiquez les deux dates, ou choisissez « Pas encore de dates ».');
-      if (form.fin.value <= form.debut.value) throw new Error('Le retour du bateau doit suivre l’embarquement.');
+      if (form.fin.value <= form.debut.value) throw new Error('La date de retour du bateau doit être après la date d’embarquement.');
       d.debut = form.debut.value; d.fin = form.fin.value;
     } else {
       d.nuits = +form.nuits.value; d.mois = +form.mois.value;
@@ -2534,6 +2545,7 @@
     saisis[e.target.name] = 1;
     if (e.target.name === 'type') reglages = {};   // les vitesses réglées valent pour un type de bateau
     if (e.target.name === 'quand') basculerQuand();
+    else if (e.target.name === 'debut') caleRetour();
     else if (e.target.name === 'loue' || e.target.name === 'depart' || e.target.name === 'retour' || e.target === form) heureParDefaut();   // form : port choisi dans la liste
     else if (e.target.name === 'heureDepart') heureChoisie = true;
     else if (e.target.name === 'heureRetour') retourChoisi = true;
@@ -2630,7 +2642,7 @@
   form.mois.value = new Date().getMonth() + 1;
   var repris = restaurer();
   if (!form.debut.value && !form.fin.value) datesParDefaut();
-  basculerQuand(); heureParDefaut();
+  caleRetour(); basculerQuand(); heureParDefaut();
   var enCours = !!(memo(CLE_LANCER) || memo(CLE_BROUILLON));
   if (enCours || /[?&](depart|arrivee|mois)=/.test(location.search)) demarrer();
   else {
