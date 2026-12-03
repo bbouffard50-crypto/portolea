@@ -90,14 +90,17 @@ def run():
     redigees = {json.loads(p.read_text(encoding="utf-8"))["lieu"] for p in (RACINE / "site/contenu/lieux").glob("*.json")}
     CACHE.mkdir(parents=True, exist_ok=True)
     tout = {}  # refait à partir du cache : un changement de règle de choix s'applique à toutes les escales
-    depense, cle_api = 0, None
+    depense, cle_api, quota = 0, None, True
     for lieu in fiche_auto.escales(d, redigees):
         nom_fiche = fiche_auto.nom_fiche(d, lieu)
         cache = CACHE / f"{nom_fiche}.json"
         if not cache.exists():
+            if not quota:  # quota épuisé : les escales déjà cherchées restent dans la sortie
+                continue
             if depense + 101 > QUOTA:
                 print(f"Quota du jour atteint ({depense} unités) : relancer demain pour les escales restantes.")
-                break
+                quota = False
+                continue
             cle_api = cle_api or cle()
             zone = d["par_cle"][lieu["zone_key"]]["nom"]
             try:
@@ -106,7 +109,8 @@ def run():
                                              "key": cle_api})
             except QuotaEpuise:
                 print("Quota YouTube du jour épuisé : relancer après minuit heure du Pacifique (9 h à Paris) pour les escales restantes.")
-                break
+                quota = False
+                continue
             ids = [x["id"]["videoId"] for x in recherche.get("items", []) if "videoId" in x["id"]]  # parfois une chaîne, malgré type=video
             details = appel("videos", {"part": "snippet,contentDetails", "id": ",".join(ids), "key": cle_api}) if ids else {}
             depense += 101

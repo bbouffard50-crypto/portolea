@@ -70,5 +70,29 @@ class Valider(unittest.TestCase):
                 self.assertEqual(r.numerotees(), [])
 
 
+class QuotaEpuise(unittest.TestCase):
+    def test_escales_deja_cherchees_gardees_apres_le_quota(self):
+        import json
+        import tempfile
+        from unittest import mock
+        escales = [{"ext_key": k, "nom": k, "zone_key": "z"} for k in ("Alpha", "Beta", "Gamma")]
+        details = {"items": [item("x", "Gamma plage", "2025-01-01")]}
+
+        def appel(chemin, parametres):
+            raise v.QuotaEpuise
+
+        with tempfile.TemporaryDirectory() as dossier:
+            cache, sortie = Path(dossier) / "api", Path(dossier) / "c.json"
+            cache.mkdir()
+            (cache / "Gamma.json").write_text(json.dumps(details))
+            with mock.patch.object(v, "CACHE", cache), mock.patch.object(v, "SORTIE", sortie), \
+                    mock.patch.object(v, "appel", appel), mock.patch.object(v, "cle", lambda: "k"), \
+                    mock.patch.object(v.donnees, "charger", lambda: {"par_cle": {"z": {"nom": "Z"}}}), \
+                    mock.patch.object(v.fiche_auto, "escales", lambda d, r: escales), \
+                    mock.patch.object(v.fiche_auto, "nom_fiche", lambda d, l: l["ext_key"]):
+                v.run()
+            self.assertEqual(list(json.loads(sortie.read_text())), ["Gamma"])
+
+
 if __name__ == "__main__":
     unittest.main()
