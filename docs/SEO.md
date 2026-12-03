@@ -38,7 +38,7 @@ Lot 3 (27/11) :
 
 Décisions du fondateur :
 - **robots d'entraînement** (GPTBot, Google-Extended, CCBot) : autorisés aujourd'hui. Les bloquer n'enlève rien à la présence dans les réponses, qui passent par OAI-SearchBot, Googlebot et PerplexityBot, mais rend la marque moins connue des modèles ;
-- **The Baths** (BVI, 1k–10k) : c'est un repère, sans fiche (bouée de jour seulement), mais la page Virgin Gorda en parle. Faut-il en faire une fiche ?
+- **The Baths** (BVI, 1k–10k) : fiche créée (3/12, champ de bouées de jour). Faits tirés du National Parks Trust (archives web de janvier et février 2026 : bouées de jour, 90 min, mouillage interdit, permis à la douane, entrée du parc 3 US$/2 US$) et de 3 vidéos YouTube repérées par le fondateur, 5 langues.
 
 ## Mots-clés (Planificateur Google Ads, 27/11/2026, recherches mensuelles en fourchettes)
 - **Les noms de lieux font le volume, dans toutes les langues** : « tobago cays », « bequia », « le marin martinique », « marigot bay », « the baths bvi » (1k–10k). Les requêtes du type « mouillage martinique » ou « bvi anchorages » restent à 10–100. Les titres commencent donc par le nom du lieu, suivi de l'île ou du pays que l'on tape : une région de Martinique (« Côte sud ») prend le nom « Martinique » (`fiche_auto.ou_chercher`).
@@ -47,7 +47,7 @@ Décisions du fondateur :
 - **DE** (DE, AT, CH) : Ankerplatz 10k–100k, Yachthafen 1k–10k, einklarieren 100–1k. Glossaire confirmé ; « port de plaisance » s'y traduit maintenant par « Yachthafen ».
 - **ES** (ES, MX, PR) : boya de fondeo 100–1k contre 10–100 pour boya de amarre, d'où le changement de glossaire et des traductions ; puerto deportivo 1k–10k ; fondeadero 100–1k (« fondeo » veut aussi dire « financement » au Mexique) ; « despacho de aduanas » ne fait aucune recherche, « puerto de entrada » 100–1k.
 - **PL** : kotwicowisko et boja cumownicza 100–1k (confirmés) ; port jachtowy et przystań jachtowa 1k–10k ; rejs po karaibach 1k–10k ; « port wejścia » ne fait aucune recherche (gardé faute de mieux).
-- **Contenu manquant** : The Baths (BVI, 1k–10k) n'a pas de fiche. Google Trends s'est révélé inutilisable à ce niveau (trop peu de données, pages qui ne s'affichent pas dans un onglet caché).
+- **Contenu manquant** : The Baths (BVI, 1k–10k) n'avait pas de fiche (créée le 3/12). Google Trends s'est révélé inutilisable à ce niveau (trop peu de données, pages qui ne s'affichent pas dans un onglet caché).
 - **À refaire après le lancement** avec les vraies requêtes de Search Console. Six plans « Brouillon » sont restés dans le compte Google Ads, sans aucun coût.
 
 ## Au lancement

@@ -1321,7 +1321,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 704)  # osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 705)  # The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

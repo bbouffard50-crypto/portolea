@@ -1,6 +1,14 @@
 {
  "a_rattacher": [],
  "lieux": {
+  "caraibes-gps/2.49/The Baths": {
+   "description": "The Baths, à la pointe sud-ouest de Virgin Gorda, fait partie du parc national des Greater Baths : des blocs de granodiorite géants posés sur le sable, entre lesquels on passe à pied, en grimpant et en pataugeant. On n'y vient qu'en escale de jour. Les bouées du National Parks Trust sont interdites la nuit, limitées à 90 minutes et prises dans l'ordre d'arrivée ; l'ancre est interdite pour protéger le corail, et un bateau de 55 à 80 pieds ne prend que les grosses bouées jaunes. Un permis de mouillage du National Parks Trust est obligatoire : un bateau étranger l'achète à la douane en entrant dans le territoire. L'annexe s'amarre à la ligne prévue au large de la plage, puis on rejoint le bord à la nage entre les lignes de baignade ; vitesse limitée à 5 mph dans les chenaux. Par mauvaise mer, surtout quand la houle de nord rentre en hiver, la plage devient dangereuse et l'accès par la mer est fermé : fiez-vous au pavillon hissé à terre, rouge pour « fermé ». À terre, l'entrée du parc coûte 3 US$ par adulte et 2 US$ par enfant ; un sentier à sens unique traverse les blocs entre la plage des Baths et Devil's Bay en 30 à 45 minutes, avec échelles et passages dans l'eau, et un restaurant domine le site. Pour la nuit, Virgin Gorda Yacht Harbour est à 1,3 mille au nord.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Repère requalifié en mouillage le 28/11/2026 (D084, à la demande du fondateur ; 1k–10k recherches par mois). Faits : National Parks Trust of the Virgin Islands, pages « Marine Conservation Programme », « The Baths National Park » et « The Greater Baths » (archives web.archive.org de janvier et février 2026, le site du Trust n'ayant plus que son accueil) ; pavillon rouge et houle de nord : guides de loueurs, concordants ; sentier et durée : vidéo Travel SzN (7qntrteABEY), seuls des faits gardés. Point : celui du fichier GPS du fondateur.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
   "caraibes-gps/4.29/Man O’ War Bay (Tobago)": {
    "description": "Man O' War Bay (Charlotteville) est le principal mouillage de la côte nord-est de Tobago et l'un des abris les plus sûrs de l'île. Située au fond d'un large fer à cheval entouré de collines verdoyantes, cette baie abrite le village de pêcheurs authentique de Charlotteville et constitue un port d'entrée officiel.",
    "modifie_le": "2026-11-27",
