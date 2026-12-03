@@ -40,7 +40,12 @@ BUREAU_MAX = 1.5  # milles : un bureau de clearance ou les commerces d'un port s
 MEME_BAIE = (0.35, 0.75, 1.3)
 LONGUEUR_MIN = 6  # mètres : une « longueur maximale » plus courte est une erreur de lecture du guide, on l'ignore
 # Zones qu'une destination souhaitée entraîne avec elle : pour un équipage, les Tobago Cays font partie des Grenadines.
-LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"]}
+LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"],
+         # Qui clique « Grenadines », même celles de la Grenade, veut les Grenadines (fondateur, 03/12/2026, D090).
+         "GD/archipel:Grenadines": ["VC/archipel:Grenadines", "VC/archipel:Tobago Cays"]}
+# Destination qui en vaut une autre : « Saint-Vincent-et-les-Grenadines » choisi, c'est aux Grenadines qu'on veut aller, pas à
+# Saint-Vincent (fondateur, 03/12/2026, D090). La liste des destinations ne la propose pas à part.
+VAUT = {"VC": "VC/archipel:Grenadines"}
 CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement", "paysage", "eau", "plage", "debarquement")  # notes sur 10 lues par les filtres et les règles ; eau, plage, débarquement : les styles (D071)
 NATURE = ("paysage", "plage", "fonds_marins", "eau")  # critères montrés sur une étape, par leur valeur en clair
 PHOTOS, VIDEOS, A_VOIR, TEXTE, A_TERRE = 3, 2, 4, 240, 320  # au plus par escale : médias, faits, caractères des textes
@@ -406,6 +411,7 @@ def construire(d, a_construire=None, rangs=None):
                     textes[cle] = texte
     moteur = {
         "lieux": lieux, "zones": dict(sorted(zones.items())), "liees": {z: l for z, l in LIEES.items() if z in zones},
+        "vaut": {z: v for z, v in VAUT.items() if z in zones and v in zones},
         "noeuds": graphe["noeuds"], "aretes": graphe["aretes"],
         "ponts": {p["cle"]: {"nom": p["nom"], "e": p["entree"], "s": p["sortie"], "j": p["jours"], "etat": p["etat"]} for p in passages.ponts()},
         "acces": {lieu: suites for lieu, suites in passages.acces_ponts().items() if lieu in presents},

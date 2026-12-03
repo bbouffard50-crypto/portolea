@@ -136,8 +136,9 @@ console.log(JSON.stringify({
     clifton: M.programme({...marin, depart: k('Tyrrel Bay'), debut: '2027-02-08', fin: '2027-02-15', heureDepart: '08:00', imposes: {0: k('Clifton Harbour')}}).erreur || '',
   },
   libelles: (lib => ({
-    saisies: ['Grenadines', '  grenadines ', 'grenadines (grenade)', 'sainte lucie', 'Grenade', 'mayreau', 'nulle part'].map(s => I.trouver(s, lib.table, lib.poids)),
+    saisies: ['Grenadines', '  grenadines ', 'grenadines (grenade)', 'sainte lucie', 'Grenade', 'mayreau', 'nulle part', 'Saint-Vincent-et-les-Grenadines'].map(s => I.trouver(s, lib.table, lib.poids)),
     noms: ['VC/archipel:Grenadines', 'GD/archipel:Grenadines', 'GD', 'GD/ile:Grenade', 'AI', 'AI/ile:Anguilla'].map(z => lib.noms[z]),
+    paysVC: Object.values(lib.table).indexOf('VC') >= 0,
     uniques: Object.keys(lib.table).length === new Set(Object.values(lib.table)).size,
     poids: [lib.poids['VC/archipel:Grenadines'], lib.poids['GD/archipel:Grenadines'], lib.poids['GD'], lib.poids['GD/ile:Grenade']],
   }))(I.libelles(D)),
@@ -444,10 +445,12 @@ class Itineraire(unittest.TestCase):
     def test_libelles_des_destinations(self):
         # « Grenadines » saisi seul : celles de Saint-Vincent, pas celles de la Grenade (le tour de Martinique du fondateur, D049).
         l = self.R["libelles"]
-        self.assertEqual(l["saisies"], ["VC/archipel:Grenadines", "VC/archipel:Grenadines", "GD/archipel:Grenadines", "LC", "GD", "VC/archipel:Grenadines/ile:Mayreau", None])
+        self.assertEqual(l["saisies"], ["VC/archipel:Grenadines", "VC/archipel:Grenadines", "GD/archipel:Grenadines", "LC", "GD", "VC/archipel:Grenadines/ile:Mayreau", None, "VC/archipel:Grenadines"])
         self.assertEqual(l["noms"][:2], ["Grenadines (Saint-Vincent-et-les-Grenadines)", "Grenadines (Grenade)"])
         self.assertEqual(l["noms"][2:4], ["Grenade (pays)", "Grenade (île)"])  # le pays compte Carriacou, l'île non
         self.assertEqual(l["noms"][4:], ["Anguilla (pays)", "Anguilla (île)"])  # D084 : le pays compte Prickly Pear et Sandy Island, l'île non
+        # D090 : « Saint-Vincent-et-les-Grenadines », ce sont les Grenadines ; le pays n'est pas proposé à part dans la liste.
+        self.assertFalse(l["paysVC"])
         self.assertTrue(l["uniques"])  # un libellé, une zone
         self.assertGreater(l["poids"][0], l["poids"][1])
         self.assertGreater(l["poids"][2], l["poids"][3])

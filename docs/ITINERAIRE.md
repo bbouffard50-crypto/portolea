@@ -29,8 +29,10 @@ nombre de nuits). Défauts : catamaran 42 pieds de location, tirant d'eau 1,30 m
 style « mix », rythme « équilibré », pas de navigation de nuit, à bord à 17 h le premier jour (9 h sur son propre bateau),
 bateau rendu le dernier jour avant 10 h.
 Une destination souhaitée (`visiter`) vaut 30 points d'approche, gagnés à mesure qu'on s'en approche et acquis par une nuit sur
-place, puis 5 points par nuit qu'on y passe et 3 pour chaque coin nouveau (escale à plus de 1,5 mille des précédentes) : le
-programme y reste et en fait le tour, au lieu d'y toucher. Elle entraîne ses zones liées (les Tobago Cays avec les Grenadines)
+place, puis 12 points par nuit qu'on y passe et 10 pour chaque coin nouveau (escale à plus de 1,5 mille des précédentes ; 5 et 3
+avant D090, 03/12/2026) : le programme y passe le plus de nuits possible et en fait le tour, le reste n'est que la route pour
+y aller et en revenir (Le Marin en quatorze nuits : Bequia, Mustique, Tobago Cays, Mayreau, Palm Island, Petit-Saint-Vincent ou
+Union, Canouan). Elle entraîne ses zones liées (les Tobago Cays avec les Grenadines)
 et donne le sens de la marche à la place du rayon de demi-tour. Hors de portée, le programme sort quand même avec l'alerte
 « souhait non atteint » et dit ce qu'il faudrait (`piste`, fondateur, 26/11) : plus de nuits (`nuitsMin`), sinon un équipage
 expert, sinon la navigation de nuit avec ses nuits en mer à l'aller et au retour, chaque piste essayée par un vrai calcul, avec les destinations déjà atteintes
@@ -43,6 +45,9 @@ du même nom : même pays, chacune dit son genre (« Grenade (pays) », « Grena
 (« Grenadines (Saint-Vincent-et-les-Grenadines) », « Grenadines (Grenade) ») ; mêmes escales, un seul libellé (« Anguilla »).
 Saisi seul, « Grenadines » désigne la zone qui a le plus d'escales, celles de Saint-Vincent. Avant cette règle, le libellé nu
 allait aux Grenadines de la Grenade : hors de portée en sept nuits, le programme retombait sur le tour de la Martinique.
+Qui choisit « Grenadines » veut les Grenadines (fondateur, 03/12/2026, D090) : « Saint-Vincent-et-les-Grenadines » vaut l'archipel
+(`vaut` d'`itineraire_donnees.py`, absent de la liste, saisi il rend les Grenadines), et « Grenadines (Grenade) » entraîne celles
+de Saint-Vincent et les Tobago Cays (`LIEES`) : en dix nuits depuis Le Marin, Carriacou est hors de portée, pas les Grenadines.
 
 **Mode expert (dévoilement progressif, un écran de plus)** :
 | Champ | Valeurs | Effet |

@@ -111,8 +111,11 @@
     classiqueRepos: 5,
     voeu: 30,                  // points d'approche d'une destination souhaitée, gagnés à mesure qu'on s'en approche
     proche: 0.08,              // points perdus par mille entre deux escales d'une destination souhaitée
-    sejour: 5, ile: 3, coin: 1.5, // points par nuit passée dans une destination souhaitée, et pour un coin nouveau (à plus de 1,5 mille
-                               // des escales déjà faites là-bas) : on fait le tour de l'archipel plutôt que du même mouillage
+    sejour: 12, ile: 10, coin: 1.5, // points par nuit passée dans une destination souhaitée, et pour un coin nouveau (à plus de 1,5 mille
+                               // des escales déjà faites là-bas) : on fait le tour de l'archipel plutôt que du même mouillage.
+                               // 5 et 3 jusqu'au 03/12/2026 (D090) : « Grenadines » demandé, on veut y passer le plus de nuits, le reste
+                               // n'est que la route ; Le Marin en dix nuits rentrait par Kingstown au lieu d'une quatrième nuit sur place,
+                               // et en quatorze ne voyait ni Union ni Petit-Saint-Vincent.
     sortieValide: 24,          // heures pour quitter un pays après la clearance de sortie, quand la table ne le dit pas
     faisceau: 12, faisceauVoeu: 3,  // états gardés par jour ; trois fois plus quand une destination est souhaitée
     faisceauFaits: 6,               // et au moins autant par ensemble de destinations déjà vues
@@ -401,7 +404,8 @@
          atteinte par une nuit sur place. `dist` : milles de chaque nœud à l'escale la plus proche de la destination ; `d0` :
          depuis le départ. `masque[i]` : les destinations dont l'escale i fait partie. */
       var masque = new Int32Array(lieux.length);
-      var inconnus = [], voeux = (demande.visiter || []).map(function (w) {
+      // Une destination qui en vaut une autre (`vaut`, D090) : « Saint-Vincent-et-les-Grenadines », ce sont les Grenadines.
+      var vaut = D.vaut || {}, inconnus = [], voeux = (demande.visiter || []).map(function (w) { return vaut[w] || w; }).filter(function (w, x, t) { return t.indexOf(w) === x; }).map(function (w) {
         var zones = [w].concat((D.liees || {})[w] || []);
         var cibles = lieux.filter(function (l) { return zones.some(function (z) { return l.k === z || l.z === z || (l.z || '').indexOf(z + '/') === 0; }); });
         if (!cibles.length) { inconnus.push(w); return null; }
@@ -1464,7 +1468,8 @@
       groupe.forEach(function (z) {
         var voisine = groupe.some(function (y) { return y !== z && y.slice(0, 2) === z.slice(0, 2); });   // même pays : dire le genre
         var texte = groupe.length < 2 ? nom : nom + ' (' + (voisine ? z.length === 2 ? 'pays' : GENRES[z.split('/').pop().split(':')[0]] || 'zone' : D.zones[z.slice(0, 2)]) + ')';
-        table[texte] = z; noms[z] = texte;
+        noms[z] = texte;
+        if (!(D.vaut || {})[z]) table[texte] = z;   // « Saint-Vincent-et-les-Grenadines » saisi : trouver() rend les Grenadines (D090)
       });
     });
     return { noms: noms, table: table, poids: poids };

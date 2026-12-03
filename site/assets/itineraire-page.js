@@ -418,6 +418,8 @@
     });
   }
   function dessinerVisites() {
+    var vaut = (D && D.vaut) || {};   // « Saint-Vincent-et-les-Grenadines » choisi : la pastille dit les Grenadines (D090)
+    visites = visites.map(function (v) { return vaut[v] || v; }).filter(function (v, x, t) { return t.indexOf(v) === x; });
     racine.querySelector('[data-visites]').innerHTML = visites.map(function (v, x) {
       return '<li class="i-visite">' + esc(noms[v] || v) + '<button type="button" class="i-visite__retirer" data-retirer-visite="' + x + '" aria-label="Retirer ' + esc(noms[v] || v) + '">×</button></li>';
     }).join('');
@@ -446,7 +448,7 @@
       nuits = d.fin ? Math.round((Date.parse(d.fin) - Date.parse(d.debut)) / 86400000) : d.nuits;
       var zones = moteur.destinations(d).filter(function (z) {
         var morceaux = z.zone.split('/');
-        return !z.ici && morceaux.length <= 2 && !/region:/.test(z.zone) && !(morceaux.length === 2 && z.nom === D.zones[morceaux[0]]);
+        return !z.ici && !(D.vaut || {})[z.zone] && morceaux.length <= 2 && !/region:/.test(z.zone) && !(morceaux.length === 2 && z.nom === D.zones[morceaux[0]]);
       });
       var proches = zones.filter(function (z) { return z.nuits <= nuits && visites.indexOf(z.zone) < 0; }).slice(0, 8), loin = zones.filter(function (z) { return z.nuits > nuits; }).slice(0, 3);
       boite.hidden = !proches.length && !loin.length;
