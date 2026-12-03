@@ -1890,7 +1890,7 @@ class CompteEntreprise(unittest.TestCase):
         p = self.PARTAGE
         self.assertIn("Informations indicatives, non destinées à la navigation.", p)  # écrit au build, pas par l'entreprise
         self.assertIn('Réalisé avec <a href="/fr/">Portolea</a>', p)
-        for attr in ("data-imprimer", "data-gpx", "data-partager", "data-carte", 'href="/fr/compte/inscription/">Créer mon compte gratuit'):
+        for attr in ("data-imprimer", "data-gpx", "data-partager", "data-carte", 'href="/fr/compte/inscription/" data-invite-compte>Créer mon compte gratuit'):
             self.assertIn(attr, p)
         self.assertIn("/assets/partage.css?v=", p)
         self.assertIn("/assets/partage.js?v=", p)

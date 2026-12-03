@@ -1,7 +1,9 @@
 /* Portolea — itinéraire partagé (D048, docs/COMPTE-ENTREPRISE.md) : /{lg}/i/{jeton}/, lu sans compte.
    Lit itineraire_partage(jeton) (migration 006 : champs publics, marque seulement si elle est vérifiée) et dessine la page.
    Tout ce qui vient de la base est écrit en texte (textContent) ; liens et couleurs sont contrôlés avant usage.
-   PDF : la feuille d'impression du navigateur ; GPX : les escales ; carte : au clic, sur le fond de Portolea (carte.js). */
+   PDF : la feuille d'impression du navigateur ; GPX : les escales ; carte : au clic, sur le fond de Portolea (carte.js).
+   Sans compte, la base ne renvoie qu'un aperçu (D089, migration 019) : jours suivants fermés ; carte, PDF, GPX et jours fermés
+   ouvrent l'invitation à créer un compte, qui ramène ici (portolea.retour, compte.js). Connecté, on lit avec le jeton du membre. */
 (function () {
   'use strict';
   var racine = document.querySelector('.p-partage');
@@ -158,6 +160,13 @@
       tete.appendChild(el('p', 'p-jour__date', 'Jour ' + (x + 1) + (f.date ? ' · ' + capitale(date(f.date)) : '')));
       tete.appendChild(el('h2', 't-h3 p-jour__titre', titreJour(f, x, dernier)));
       li.appendChild(tete);
+      if (it.apercu && x > 0) {
+        var voir = el('button', 'n-btn n-btn--discret p-jour__voir', 'Voir le détail');
+        voir.type = 'button'; voir.setAttribute('data-voir-tout', '');
+        voir.insertBefore(ico('lock'), voir.firstChild);
+        li.className += ' p-jour--ferme'; li.appendChild(voir); ol.appendChild(li);
+        return;
+      }
       if (x === 0 && depart) li.appendChild(blocBase('Rendez-vous chez', r.depart, depart, accueil(e, !f.nm), true));
       if (f.nm) {
         var faits = el('ul', 'p-faits');
@@ -206,6 +215,7 @@
       racine.querySelector('[data-message-texte]').textContent = it.message;
       racine.querySelector('[data-message-auteur]').textContent = '— ' + (it.marque ? it.marque.nom : it.auteur || 'l’auteur de l’itinéraire');
     }
+    racine.querySelector('[data-apercu]').hidden = !it.apercu;
     bateau(r.bateau);
     jours();
     etat('itineraire');
@@ -271,9 +281,39 @@
     etat('introuvable');
     return;
   }
-  fetch(URL_SB + '/rest/v1/rpc/itineraire_partage', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_jeton: m[1] }) })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  // Membre connecté : jeton de sa session (rafraîchi s'il expire) ; sans session valable, l'aperçu.
+  function jetonMembre() {
+    var s;
+    try { s = JSON.parse(localStorage.getItem('portolea.session')); } catch (e) { s = null; }
+    if (!s || !s.access_token) return Promise.resolve(null);
+    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s.access_token);
+    return fetch(URL_SB + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        localStorage.setItem('portolea.session', JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token,
+          expires_at: Math.floor(Date.now() / 1000) + j.expires_in }));
+        return j.access_token;
+      })
+      .catch(function () { return null; });
+  }
+  function lire(jeton) {
+    var h = { apikey: CLE, 'Content-Type': 'application/json' };
+    if (jeton) h.Authorization = 'Bearer ' + jeton;
+    return fetch(URL_SB + '/rest/v1/rpc/itineraire_partage', { method: 'POST', headers: h, body: JSON.stringify({ p_jeton: m[1] }) })
+      .then(function (r) {
+        if (r.status === 401 && jeton) return lire(null);   // session refusée : l'aperçu
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+  }
+  var invite = racine.querySelector('.p-invite');
+  function inviter() {
+    if (invite.showModal) invite.showModal();
+    else location.href = invite.querySelector('[data-invite-compte]').href;
+  }
+
+  jetonMembre().then(lire)
     .then(function (j) {
       if (!j || !j.resultat || !Array.isArray(j.resultat.jours)) { etat('introuvable'); return; }
       it = j;
@@ -286,6 +326,12 @@
 
   racine.addEventListener('click', function (e) {
     if (!it) return;
+    if (e.target === invite || e.target.closest('[data-invite-fermer]')) { invite.close(); return; }
+    if (e.target.closest('[data-invite-compte]')) {
+      try { sessionStorage.setItem('portolea.retour', location.pathname); } catch (x) { /* stockage refusé : retour à l'espace */ }
+      return;
+    }
+    if (it.apercu && e.target.closest('[data-voir-tout], [data-imprimer], [data-gpx], [data-carte]')) { inviter(); return; }
     if (e.target.closest('[data-imprimer]')) window.print();
     else if (e.target.closest('[data-gpx]')) gpx();
     else if (e.target.closest('[data-partager]')) partager();

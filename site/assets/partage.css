@@ -35,6 +35,9 @@
 .p-jour__tete { display: flex; flex-direction: column; gap: 2px; }
 .p-jour__date { margin: 0; color: var(--encre-douce); font-size: 14px; }
 .p-jour__titre { margin: 0; }
+/* Aperçu sans compte (D089) : jours suivants fermés, un bouton ouvre l'invitation */
+.p-jour--ferme { border-left-color: var(--trait); background: var(--haut-fond); }
+.p-jour__voir { align-self: flex-start; gap: 6px; }
 .p-faits { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
 .p-faits li { display: flex; gap: 6px; align-items: center; }
 .p-faits__nom { color: var(--encre-douce); }
@@ -60,7 +63,7 @@
 
 /* PDF : la feuille d'impression du navigateur. On garde la marque, le programme, l'avertissement et la mention Portolea. */
 @media print {
-  .s-entete, .s-pied, .p-actions, .p-carte, .p-compte, [data-imprimer-non], .n-annonce { display: none !important; }
+  .s-entete, .s-pied, .p-actions, .p-carte, .p-compte, .p-invite, .p-jour__voir, [data-imprimer-non], .n-annonce { display: none !important; }
   .p-partage { padding: 0; }
   .p-doc { max-width: none; gap: 14px; }
   .p-jour { padding: 10px 12px; }
