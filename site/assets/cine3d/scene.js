@@ -1,7 +1,8 @@
 /* Portolea — cinéma 3D : la scène. Branche ciel, mer, vent et bateau dans la carte MapLibre (couches personnalisées) et leur
    donne le contexte `c` (CONTRAT.md ; choix et mesures : scene/RAPPORT.md). creer(carte, options) → null sans WebGL2 ;
    regler(etat) à chaque image ou changement (sans etat.temps : horloge réelle ; etat.taillePx : le pion ; etat.lisser === false :
-   aucun lissage, l'image ne dépend que de etat), qui rend la longueur du pion (px CSS) ; soleil() ; pret() ; retirer(). Null aussi
+   aucun lissage, l'image ne dépend que de etat ; etat.heureSuivie : l'appelant fait avancer l'heure lui-même, aucun saut n'est
+   fondu), qui rend la longueur du pion (px CSS) ; soleil() ; pret() ; retirer(). Null aussi
    sans couche color-relief, si le bateau ne se crée pas ou si la création lève : la carte est alors rendue intacte, la page reste
    en 2D. */
 (function () {
@@ -193,8 +194,10 @@ void main() {
       // (zoom ±1,5 — l'escale en fait 1,3 —, largeur de la vue) ou 2 min sans surcharge. Sans cela, la qualité battrait sans fin sur un GPU juste.
       if (mini && (Math.abs(z - zMini) > 1.5 || carte.transform.width !== wMini || maintenant - tLent > 120000)) mini = 0;
       if (m > haut) { lent += d; vite = 0; tLent = maintenant; } else if (m < bas) { vite += d; lent = 0; } else lent = vite = 0;
-      if (lent > 1000 && niveau < max && !vaine && maintenant - tChange > 1500) {   // la mesure a eu le temps de suivre le palier précédent
-        voulu = niveau + 1; tVoulu = maintenant;
+      // la mesure a eu le temps de suivre le palier précédent (0,7 s sous forte surcharge, sinon 1,5 s). Une surcharge de plus du
+      // double va droit au palier 3 : la densité est le vrai levier (de la qualité 1 à 0, la scène ne gagne que 0,5 à 1 ms)
+      if (lent > 1000 && niveau < max && !vaine && maintenant - tChange > (m > 1.5 * haut ? 700 : 1500)) {
+        voulu = m > 2 * haut && niveau < 3 && max >= 3 ? 3 : niveau + 1; tVoulu = maintenant;
         if (maintenant - tMontee < 10000) { mini = voulu; zMini = z; wMini = carte.transform.width; }
       }
       if (vite > 1200 && niveau > mini) { voulu = m < 0.5 * bas ? Math.max(mini, Math.min(base, niveau - 1)) : niveau - 1; tVoulu = maintenant; }
@@ -314,6 +317,8 @@ void main() {
       carte.getLayersOrder().forEach(function (id, i, o) {
         var t = carte.getLayer(id).type;
         if (TRAITS.test(id) && t === 'line') { retoucher(id, 'line-opacity-transition', SEC); retoucher(id, 'line-opacity', 0); }
+        // les noms de pays, en grandes capitales au premier plan, se posaient sur le bandeau (la page les montre en tampons)
+        if (id === 'places_country') retoucher(id, 'visibility', 'none');
         if (t === 'symbol') symboles.push(id);
         if (t === 'fill' && /^water/.test(id) && dessous && carte.getLayer(sous)) { eaux.push([id, o[i + 1]]); retoucher(id, 'fill-opacity-transition', SEC); }
         if (t === 'fill' && /^water/.test(id) && !dessous) retoucher(id, 'fill-opacity-transition', SEC);
@@ -377,7 +382,7 @@ void main() {
         c.origine[0] = X; c.origine[1] = Y; tPrec = t;
         // L'heure : un saut (escale suivante, autre jour) se fond en 2,5 s par le plus court chemin ; l'avance continue passe telle quelle.
         h = e.heure;
-        if (doux && hCible === hCible && dt > 0 && dt < 0.5 && Math.abs(((h - hCible) % 24 + 36) % 24 - 12) > 0.25) {
+        if (doux && !e.heureSuivie && hCible === hCible && dt > 0 && dt < 0.5 && Math.abs(((h - hCible) % 24 + 36) % 24 - 12) > 0.25) {
           hDecal = ((c.heure - h) % 24 + 36) % 24 - 12; tDecal = t;
         }
         hCible = h;
@@ -403,7 +408,7 @@ void main() {
         }
         if (!carte.style || !carte.style._loaded) { finSillage(e, ox, oy, k, lv); return px; }   // style en rechargement (perte du contexte)
         // noms clairs la nuit, noms d'îles effacés en forte inclinaison (avec hystérésis : pas de va-et-vient)
-        x = !!c.soleil && c.soleil.nuit > (nocturne ? 0.45 : 0.55);
+        x = !!c.soleil && c.soleil.nuit > (nocturne ? 0.1 : 0.2);   // dès le coucher : au crépuscule, les noms sombres viraient au rose
         if (x !== nocturne) { nocturne = x; symboles.forEach(function (id) { var q; for (q in NUIT) retoucher(id, q, x ? NUIT[q] : undefined); }); }
         x = carte.getPitch() > (incline ? 74 : 76);
         if (x !== incline) { incline = x; HAUTS.forEach(function (id) { retoucher(id, 'text-opacity', x ? 0 : undefined); }); }

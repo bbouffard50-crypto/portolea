@@ -5,7 +5,7 @@
   'use strict';
   var RAD = Math.PI / 180, ZERO = [0, 0];
   // ombres : voile, période (px), vie (s), couverture, vie à pleine forme, secteur (°), entraînement
-  var OMBRE = 0.06, PERIODE = 1700, VIE = 22, COUV = 0.25, E0 = 0.75, SECTEUR = 30, KN = 1.5;
+  var OMBRE = 0.12, PERIODE = 950, VIE = 22, COUV = 0.25, E0 = 0.75, SECTEUR = 30, KN = 1.5;
 
   var VS_PLEIN = `
 uniform mat4 uInv; out vec4 vA, vB;
@@ -23,7 +23,7 @@ float couche(vec2 w,float d,float f,int i) {
  vec2 q = mat2(uM[i])*w;
  if (uP.x < .98) h = textureLod(uT,q+uO[i].xy,m).r-.8*uP.x*uP.x;
  if (uP.x > .02) h = max(h,textureLod(uT,q*.5+uO[i].zw,m-1.).r-.8*(1.-uP.x)*(1.-uP.x));
- n = .14+.15*n*exp2(f);   // pénombre large (un tiers du nuage), plus large au loin
+ n = .06+.12*n*exp2(f);   // pénombre (un sixième du nuage), plus large au loin
  return 1.-smoothstep(s-n,s+n,h)*mix(.7,1.,smoothstep(s,s+.35,h))*uS[i].y;
 }
 void main() {
@@ -149,8 +149,8 @@ void main() {
       gl.uniformMatrix4fv(po.uInv, false, c.mvpInverse);
       gl.uniform4fv(po.uM, mats); gl.uniform4fv(po.uO, decal); gl.uniform2fv(po.uS, seuils);
       gl.uniform3f(po.uP, lisse(b - 0.05, 1.05 - b, lg - palier), 2 + 0.6 * lisse(0, 0.3, q), 1 / S[1]);
-      // ombre neutre, multiplicative, 6 % au plus : elle baisse la lumière sans bleuir, pour ne pas imiter une fosse sur une carte
-      // où la couleur dit la profondeur
+      // ombre neutre, multiplicative, 12 % au plus : elle baisse la lumière sans bleuir, pour ne pas imiter une fosse sur une carte
+      // où la couleur dit la profondeur ; cumulus plus petits, à bord plus net, en rues dans le vent, qui passent aussi sur la terre
       g = OMBRE * jour;
       gl.uniform4f(po.uC, g, 0.96 * g, 0.9 * g, g); gl.blendFunc(gl.ZERO, gl.SRC_COLOR);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

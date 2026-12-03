@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Portolea, vidéo de lancement</title>
+<style>
+@font-face { font-family: Commissioner; src: url(polices/commissioner-latin.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: Source; src: url(polices/source-sans-3-latin.woff2) format('woff2'); font-weight: 200 900; }
+:root { --marine: #0b3f61; --sarcelle: #127a6b; --clair: #f3f6f9; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#cadre { position: relative; overflow: hidden; background: var(--clair); font-family: Source, sans-serif; }
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.plaque { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#s3, #s6 { background: var(--marine); }
+#s4 { background: var(--clair); }
+.carte3 { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.carte3 img { display: block; width: 100%; }
+.carte3 { overflow: visible; }
+.carte3 img { border-radius: 16px; }
+.etiq { position: absolute; left: 0; bottom: calc(100% + 10px); color: #fff; font: 700 25px/1.1 Commissioner; white-space: nowrap; }
+.etiq b { color: #7fe0cf; font-weight: 700; }
+#titre3 { position: absolute; left: 40px; right: 40px; color: #fff; font: 800 46px/1.08 Commissioner; letter-spacing: -.5px; }
+#plus3 { position: absolute; left: 40px; right: 40px; color: #cfe8f2; font: 600 26px/1.3 Source; }
+#cine { width: 100%; height: 100%; object-fit: cover; }
+#legende { position: absolute; left: 40px; right: 40px; color: #fff; background: rgba(11,63,97,.94); font: 800 46px/1.12 Commissioner;
+  letter-spacing: -.3px; padding: 26px 32px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.3); opacity: 0; }
+.halo { position: absolute; border: 6px solid #f2b705; border-radius: 14px; opacity: 0; box-shadow: 0 0 0 9999px rgba(11,63,97,.0); }
+#fin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+#fin img { width: 170px; height: 170px; background: #fff; border-radius: 40px; padding: 18px; box-sizing: border-box; }
+#fin h1 { font: 800 96px/1 Commissioner; margin: 34px 0 10px; letter-spacing: -1px; }
+#fin .q { font: 700 46px/1.15 Commissioner; color: #7fe0cf; margin: 0 40px 36px; }
+#fin .l { font: 700 40px/1.4 Commissioner; color: #e6f1f6; }
+#fin .avert { position: absolute; bottom: 44px; left: 40px; right: 40px; font: 400 22px/1.3 Source; color: #a9c6d6; }
+</style></head>
+<body>
+<div id="cadre">
+  <div class="scene" id="s1"><img class="plaque" id="acc"></div>
+  <div class="scene" id="s2"><img class="plaque" id="carl"><div class="halo" id="halo1"></div><div class="halo" id="halo2"></div></div>
+  <div class="scene" id="s3"><div id="titre3">Toutes les données publiques,<br>croisées sur chaque fiche</div><div id="plus3"></div></div>
+  <div class="scene" id="s4"><div class="carte3" id="score"><img src="score.png"></div><div class="halo" id="halo4"></div></div>
+  <div class="scene" id="s5"><img class="plaque" id="itin"><img class="plaque" id="cine"></div>
+  <div class="scene" id="s6"><div id="fin"><img src="logo.svg" alt=""><h1>Portolea</h1>
+    <div class="q">Chaque mouillage,<br>cartographié ensemble</div><div class="l">portolea.com</div>
+    <div class="avert">Informations indicatives : les cartes marines et les bulletins officiels font foi.</div></div></div>
+  <div id="legende"></div>
+</div>
+<script>
+const P = new URLSearchParams(location.search), FMT = P.get('fmt') || 'carre';
+const W = 1080, H = FMT === 'vert' ? 1920 : 1080, V = FMT === 'vert';
+const cadre = document.getElementById('cadre'); cadre.style.width = W + 'px'; cadre.style.height = H + 'px';
+const $ = (id) => document.getElementById(id);
+$('acc').src = V ? 'accueil-vert.png' : 'accueil-carre.png';
+$('itin').src = V ? 'itin-vert.png' : 'itin.png';
+$('carl').src = V ? 'carlisle-vert.png' : 'carlisle.png';
+let CINE = [];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const fade = (t, a, b, f = .45) => Math.min(lin(t, a - f / 2, a + f / 2), 1 - lin(t, b - f / 2, b + f / 2));
+
+// Cartes de la scène 3 : [image, étiquette, x, y, largeur] pour chaque format ; hauteur selon l'image
+const CARTES = V ? [
+  ['carte', 'Cartes et balisage · <b>OpenStreetMap</b>', 130, 420, 820],
+  ['meteo', 'Météo marine · <b>NOAA, toutes les 6 h</b>', 40, 1000, 490],
+  ['douane', 'Clearance · <b>douanes</b>', 550, 1000, 490],
+  ['regle', 'Zones réglementées · <b>parcs marins</b>', 550, 1240, 490],
+  ['quand', 'Saisons, fêtes, régates · <b>chaque semaine</b>', 120, 1500, 840],
+] : [
+  ['carte', 'Cartes · <b>OpenStreetMap</b>', 40, 268, 560],
+  ['meteo', 'Météo · <b>NOAA, toutes les 6 h</b>', 620, 268, 420],
+  ['quand', 'Fêtes, régates · <b>chaque semaine</b>', 40, 684, 560],
+  ['douane', 'Clearance · <b>douanes</b>', 620, 684, 420],
+  ['regle', 'Règles · <b>parcs marins</b>', 620, 898, 420],
+];
+const s3 = $('s3'), cartes = CARTES.map(([img, etiq, x, y, w]) => {
+  const d = document.createElement('div'); d.className = 'carte3';
+  d.innerHTML = `<img src="${img}.png"><div class="etiq">${etiq}</div>`;
+  Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px' }); s3.appendChild(d); return d;
+});
+$('titre3').style.top = (V ? 110 : 30) + 'px';
+$('plus3').style.top = (V ? 235 : 138) + 'px';
+$('plus3').innerHTML = '+ vidéos, bateaux au mouillage (AIS), avis aux voyageurs.<br><b style="color:#fff">Le site se met à jour chaque jour.</b>';
+
+// [début, fin, texte, en haut ?]
+const LEGENDES = [
+  [4.3, 7.3, '750 ports et mouillages, de Miami au Venezuela'],
+  [7.9, 11, 'Abri selon le vent, fond, règles du parc marin'],
+  [20.4, 24.4, 'Et les équipages qui y passent le corrigent'],
+  [25.2, 28.1, 'Votre croisière, jour par jour'],
+  [28.8, 32.4, '… et en film 3D, au-dessus du relief', true],
+];
+const leg = $('legende');
+function legende(t) {
+  const l = LEGENDES.find(([a, b]) => t >= a - .25 && t < b + .25);
+  if (!l) { leg.style.opacity = 0; return; }
+  leg.textContent = l[2]; const o = fade(t, l[0], l[1], .5);
+  leg.style.opacity = o; leg.style.transform = `translateY(${(1 - o) * (l[3] ? -30 : 30)}px)`;
+  if (l[3]) { leg.style.top = (V ? 170 : 110) + 'px'; leg.style.bottom = 'auto'; }
+  else { leg.style.bottom = (V ? 150 : 44) + 'px'; leg.style.top = 'auto'; }
+}
+function halo(el, x, y, w, h, o) { Object.assign(el.style, { left: x - 8 + 'px', top: y - 8 + 'px', width: w + 4 + 'px', height: h + 4 + 'px', opacity: o }); }
+
+async function render(t) {
+  // 1. Accueil
+  $('s1').style.opacity = fade(t, 0, 4.1, .01 + .4 * (t > 2));
+  $('acc').style.transform = `scale(${1 + .06 * ease(t / 4.1)})`;
+  // 2. Fiche de Carlisle Bay : descente du titre vers la carte et la réglementation
+  $('s2').style.opacity = fade(t, 4.1, 11);
+  // vertical : capture téléphone (×2), réglementation à y 2950, rose d'abri à 2662
+  const y2 = V ? -160 - ease(lin(t, 4.6, 9.6)) * 1440 : -40 - ease(lin(t, 4.6, 9.6)) * 780;
+  $('carl').style.transform = `translateY(${y2}px)`;
+  const R1 = V ? [66, 2950, 948, 162] : [742, 1004, 289, 103], R2 = V ? [66, 2662, 948, 264] : [742, 860, 289, 132];
+  halo($('halo1'), R1[0], y2 + R1[1], R1[2], R1[3], fade(t, 8.6, 10.8, .4));
+  halo($('halo2'), R2[0], y2 + R2[1], R2[2], R2[3], fade(t, 7.8, 10.8, .4));
+  // 3. Les sources arrivent une à une
+  $('s3').style.opacity = fade(t, 11, 20.2);
+  cartes.forEach((d, k) => { const o = ease(lin(t, 11.6 + k * 1.05, 12.1 + k * 1.05));
+    d.style.opacity = o; d.style.transform = `translateY(${(1 - o) * 60}px) scale(${.92 + .08 * o})`; });
+  $('plus3').style.opacity = ease(lin(t, 16.9, 17.4));
+  // 4. Le score et les avis
+  $('s4').style.opacity = fade(t, 20.2, 24.7);
+  const sw = V ? 760 : 560, sh = sw * 350 / 289, sx = (W - sw) / 2, sy = V ? 420 : 70;
+  Object.assign($('score').style, { left: sx + 'px', top: sy + 'px', width: sw + 'px',
+    transform: `scale(${1 + .03 * ease(lin(t, 20.2, 24.5))})` });
+  const k4 = sw / 289; halo($('halo4'), sx + 12 * k4, sy + 289 * k4, 193 * k4, 49 * k4, fade(t, 22, 24.4, .3) * (.6 + .4 * Math.sin(t * 7)));
+  // 5. Itinéraire puis cinéma 3D
+  $('s5').style.opacity = fade(t, 24.7, 32.6);
+  const y5 = -ease(lin(t, 25.4, 28.2)) * (V ? 1150 : 520);
+  $('itin').style.transform = `translateY(${y5}px)`;
+  const tc = t - 28.4, cine = $('cine');
+  cine.style.opacity = clamp(tc / .4);
+  if (tc > -.1 && CINE.length) {
+    const src = CINE[Math.min(CINE.length - 1, Math.max(0, Math.round(tc * 30)))];
+    if (!cine.src.endsWith(src)) { cine.src = src; await cine.decode().catch(() => {}); }
+  }
+  // 6. Carte de fin
+  $('s6').style.opacity = lin(t, 32.4, 32.9);
+  legende(t);
+}
+window.pret = Promise.all([fetch(`cine-${FMT}.json`).then((r) => r.json()).then((j) => { CINE = j; }),
+  document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]);
+window.rendre = async (t) => { await window.pret; await render(t); window.__ok = true; };
+if (P.has('t')) window.rendre(+P.get('t'));
+</script>
+</body></html>

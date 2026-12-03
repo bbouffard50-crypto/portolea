@@ -35,6 +35,9 @@ Fichiers : `data/admin/corrections.json` (lieux, îles, description, activités)
 La fiche rédigée de Tyrrel Bay garde ses textes et photos dans `site/contenu/lieux/tyrrel-bay.json`. Changer un lieu d'île change l'adresse de sa fiche : relancer ensuite `etl/plan_port.py` et `etl/points_osm.py escales` pour retrouver son plan et ses repères OSM. Le texte d'une île qui partage la page de son pays (Dominique…) se saisit sur le pays.
 
 ## En ligne (D081, GitHub Codespaces)
+Favori à garder : l'éditeur, https://expert-yodel-p7qrpgwp5r6rf9rvr.github.dev/ (pas l'adresse -8003, qui donne 404 quand le
+codespace dort après 4 h sans usage et ne le réveille pas ; serveur fixe écarté le 28/11 : toute machine gratuite
+toujours allumée demande une carte bancaire).
 Ouvrir : github.com/bbouffard50-crypto/portolea → Code → Codespaces → ouvrir (ou créer) le codespace ; l'onglet « Admin »
 s'ouvre seul (sinon onglet Ports → 8003), « Site (aperçu) » sur 8000 une fois le site construit (2 à 3 min).
 Une fois : secrets GitHub → Settings → Codespaces → Secrets, accès au dépôt portolea, noms et rôles listés dans

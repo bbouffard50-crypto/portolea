@@ -36,3 +36,7 @@ data/raw/relief/
 
 # rapports et captures du robot de recette (D087)
 recette/sorties/
+
+# Vidéos de campagne (lourdes, hors Git)
+data/campagne/*.mp4
+data/campagne/video/

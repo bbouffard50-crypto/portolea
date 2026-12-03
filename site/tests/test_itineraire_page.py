@@ -298,7 +298,7 @@ class Page(unittest.TestCase):
         relief = SCRIPT[SCRIPT.index("function relief()"):SCRIPT.index("function tracer()")]
         self.assertIn("racine.getAttribute('data-relief')", relief)
         self.assertIn("dem('mer', 8)", relief)
-        self.assertIn("addSource('relief-terre', dem('terre', 10))", relief)
+        self.assertIn("addSource('relief-terre', dem('terre', 11))", relief)
         self.assertIn("base + 'relief-zero.webp'", relief)
         self.assertIn(".replace('pmtiles://', 'relief://')", relief)
         self.assertIn("carte.setPaintProperty('landuse_park', 'fill-opacity', 0.2)", relief)   # réserves marines : la mer se voit dessous
@@ -334,9 +334,21 @@ class Page(unittest.TestCase):
         self.assertNotIn("e.taillePx = Math.max(", SCRIPT)
         self.assertIn("m.setOpacity('1', '1')", fonction(SCRIPT, "entrer3d"))
         self.assertIn("'icon-ignore-placement': false", fonction(SCRIPT, "temoin3d"))
-        self.assertIn("b.moteur || !s.nm ||", fonction(SCRIPT, "regler3d"))
+        self.assertIn("x = b.moteur || b.auPort ? 1 : 0;", fonction(SCRIPT, "regler3d"))   # lot 2 : ferlées aussi la nuit à l'escale
         self.assertIn("carte.once('style.load', rendreCarte)", fonction(SCRIPT, "quitterCinema"))
         self.assertIn("carte.once('style.load', defaire)", (ICI.parent / "assets/cine3d/scene.js").read_text(encoding="utf-8"))
+
+    def test_cinema_3d_heure_et_relief(self):
+        # V2, lot 2 : la nuit se joue à l'escale (l'heure ne recule plus), horloge du bandeau, zoom 11 du relief en parties.
+        regler = fonction(SCRIPT, "regler3d")
+        self.assertIn("heureSuivie: true", fonction(SCRIPT, "entrer3d"))
+        self.assertIn("!e.heureSuivie &&", (ICI.parent / "assets/cine3d/scene.js").read_text(encoding="utf-8"))
+        self.assertIn("filer3d(n.h, b.lat)", regler)
+        self.assertIn("'Nuit au mouillage, '", regler)
+        self.assertIn("ico(x ? 'moon' : 'sun')", regler)
+        self.assertIn("d.parties", fonction(SCRIPT, "relief"))
+        import fiche_auto
+        self.assertFalse([k for k in fiche_auto.archives()[1] if k.startswith("relief-")])   # les altitudes ne sont pas un fond
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_route_3d_sans_demi_tour(self):

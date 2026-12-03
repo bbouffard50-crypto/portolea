@@ -156,7 +156,8 @@ def archives():
     repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
     groupes = set(repartition.values())
     autres = {c.stem: page_lieu.emprise_fond(c.stem) for c in sorted(FONDS.glob("*.pmtiles"))
-              if c.stem not in groupes and c.stem != "antilles" and c.stat().st_size >= 127}  # antilles : fond de l'accueil, trop peu détaillé
+              if c.stem not in groupes and c.stem != "antilles" and not c.stem.startswith("relief-") and c.stat().st_size >= 127}
+    # antilles : fond de l'accueil, trop peu détaillé ; relief-* : les altitudes du cinéma 3D (D086), pas un fond de carte
     return {k: v for k, v in repartition.items() if (FONDS / f"{v}.pmtiles").exists()}, autres
 
 

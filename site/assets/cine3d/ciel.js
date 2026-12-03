@@ -52,7 +52,7 @@
     S.vrai[0] = x; S.vrai[1] = y; S.vrai[2] = z;
     S.elevation = e; S.azimut = (Math.atan2(x, y) / RAD + 360) % 360;
     S.nuit = lisse(1, -12, e); S.etoiles = lisse(-4, -15, e); S.halo = lisse(-8, 3, e); S.crep = lisse(0, -10, e) * (1 - lisse(-10, -20, e));
-    S.contre = lisse(-12, -2, e) * (1 - lisse(-2, 9, e)); S.vigne = 0.07 + 0.05 * S.nuit;
+    S.contre = lisse(-12, -2, e) * (1 - lisse(-2, 9, e)); S.vigne = 0.07 + 0.15 * S.nuit;
     matin = 0.5 - 0.5 * Math.sin(H);
 
     for (cle = 0; cle < CLES.length - 2 && e > CLES[cle + 1]; cle++) { /* la clé sous le soleil */ }

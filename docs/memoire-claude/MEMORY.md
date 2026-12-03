@@ -1,0 +1,31 @@
+- [Shared checkout: clean test data by entry](shared-checkout-test-cleanup.md) — parallel sessions edit the same files; never delete whole data files after tests
+- [Preview server cannot read ~/Downloads](preview-server-downloads-permission.md) — serve dist/ from Bash, open the pane by URL
+- [ETL downloads go through curl](etl-http-via-curl.md) — system Python urllib fails TLS with overpass-api.de
+- [Python 3.9: no nested f-strings](python39-no-nested-fstrings.md) — same-quote nested f-strings broke the admin; check with ast.parse
+- [Running claude -p from this project](claude-cli-bundled-not-logged-in.md) — app-bundle CLI, logged in; works in Bash only with the sandbox disabled, in the background for long runs
+- [Noonsite formalities are paywalled](noonsite-formalites-payant.md) — 403 for agents; use official customs and port sites for clearance data
+- [Founder pastes provider secrets](user-pastes-secrets-guidance.md) — tab name + screenshot of copy icon, they copy right before pasting; check auth logs for invalid_client
+- [Nothing online before production](ask-before-production.md) — no deploy at all, pages.dev included; localhost:8000 only until the founder launches production; nightly auto-publish approved, PUBLICATION_AUTO=non until launch
+- [Supabase migrations: Claude runs them in Chrome](supabase-migrations-via-chrome.md) — founder's standing wish; one yes bundled with the commit; Monaco setValue + SHA-256 check recipe
+- [Scratch demo build](scratch-demo-build.md) — preview a page from build.assembler() in the scratchpad with symlinked assets, never the project's dist/; fake Supabase by a fetch override for logged-in flows
+- [No commit until the founder validates](no-commit-until-founder-validates.md) — a rejected lot stays uncommitted; calibrate on real references and show it first
+- [No stage without a site page](no-stage-without-site-page.md) — itinerary stops must have a fiche; markers like Young Island or Tobago Cays are excluded
+- [Committing in the shared checkout](shared-checkout-commit.md) — one lot via a detached worktree; HEAD + lot passages; baseline vs HEAD+lot tests with lent data; realign the real index
+- [Running the site tests](site-tests-run.md) — unittest from site/, 80 s build at import; two failures belong to other lots
+- [WebSearch quota shared by agents](websearch-quota-agents.md) — 200 searches per turn for all subagents; few parallel research agents, lots over several turns
+- [Print check with headless Chrome](print-check-headless-chrome.md) — real PDF pages via CDP stream + Swift contact sheets; traps of `--print-to-pdf`
+- [Itinerary review lenses](itinerary-review-lenses.md) — five independent readers found 63 confirmed defects after all my checks passed; cost and when to use
+- [Patched copy of a busy shared file](patched-copy-of-busy-file.md) — anchored insertions in the scratchpad, copy loaded under the real module name; tests, translation state and demo without writing the checkout
+- [Agent output error rate](agent-output-error-rate.md) — sampled review 26/11: ports 6 % false, island texts 8 % false and 65 % talk about their sources
+- [GitHub repo and deploy key](github-repo-deploy-key.md) — private bbouffard50-crypto/portolea; push with ~/.ssh/portolea_deploy; founder only creates accounts and pays
+- [Headless WebGL capture](headless-webgl-capture.md) — headless Chrome renders WebGL2 and the MapLibre map on the GPU; CDP tool + ?t= frames so agents can judge visuals
+- [Online admin pushes main](admin-codespace-pushes-main.md) — codespace saves are commits on origin/main; fetch + ff-only before committing on the Mac; dev deploy via branch deployer-dev (token cannot dispatch)
+- [Founder is not a developer](founder-not-a-developer.md) — do every technical step yourself; ask only sign-ins, codes, payments, their own content
+- [Mobile app after the launch](mobile-app-after-launch.md) — Waze des mers app waits for the site launch; brief in the expert-app-mobile subagent
+- [Souvenir film vision](film-souvenir-vision.md) — paid 3D film of the cruise actually sailed, for social networks; keep the 3D engine deterministic and fixed-size renderable
+- [Keyword research via Google Ads](keyword-research-google-ads.md) — founder's Keyword Planner signed in in the built-in browser; Trends useless; pgrep self-match trap
+- [No billing: admin stays on codespace](no-billing-admin-hosting.md) — founder refuses any card (28/11); -8003 404 = asleep, open the editor URL
+- [Verify a dev deploy](dev-deploy-verify.md) — pushing deployer-dev isn't publishing: check Cloudflare's deployment list; validate workflow YAML with ruby, quote names with « : »
+- [Translation CSVs: one writer at a time](translation-csv-concurrent-writes.md) — concurrent traduire.py runs corrupted de.csv on 02/12; pgrep before translating; repair recipe
+- [Cloudflare dashboard API from the page](cloudflare-dashboard-api-from-page.md) — hidden pane breaks clicks; fetch /api/v4 with x-cross-site-security: dash; secret via copy modal + pbpaste; Pages _headers/index quirks
+- [Scratchpad eaten by the nightly cleaner](scratchpad-tmp-cleaner.md) — /private/tmp files older than ~3 days vanish at night; touch or recopy bench files

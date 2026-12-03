@@ -94,6 +94,15 @@ si `PUBLICATION_DEV=oui`, étiquette `prod` → prod si `PUBLICATION_AUTO=oui`),
 (étiquette `prod` sur le commit de dev, ou un commit donné, puis publication). Branche `donnees` : `maj-fiches.json` (tenu par prod
 seulement), `publie.txt`, `publie-dev.txt`, `dev-commit.txt`. Retour arrière : promouvoir le commit précédent, ou Pages → Deployments → Rollback.
 
+## Adresse du fondateur benoit@portolea.com (2026-12-02, campagne de lancement)
+- **Réception** : Cloudflare Email Routing activé sur portolea.com (MX route1-3.mx.cloudflare.net, SPF racine
+  `v=spf1 include:_spf.mx.cloudflare.net ~all`). Règle `benoit@portolea.com` → Gmail du fondateur ; catch-all : Drop.
+  Destination vérifiée d'office (c'est l'adresse du compte Cloudflare) : aucun e-mail de vérification n'est envoyé.
+- **Envoi** : Gmail « Envoyer des e-mails en tant que » par le SMTP de Resend (`smtp.resend.com`, port 465, SSL,
+  utilisateur `resend`, mot de passe = clé API Resend « Sending access » limitée à portolea.com). Le domaine est déjà
+  vérifié chez Resend (DKIM `resend._domainkey`, SPF sur `send.portolea.com`). Offre gratuite : 100 e-mails par jour, 3 000 par mois.
+- DMARC : `p=none` (inchangé).
+
 ## Liaisons et secrets du projet Pages (03/12/2026)
 KV `RECHERCHES` (465e42e4…) et `CONTACTS` (c422ddc1…), service `COURRIER` → Worker `portolea-courrier`, variable `GITHUB_DEPOT` :
 posés sur production et dev par l'API Cloudflare. Secrets des fonctions : workflow `configurer-pages.yml` (Actions → Run workflow),
