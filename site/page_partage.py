@@ -68,10 +68,11 @@ def construire():
 
 def regles_hebergeur(fichiers):
     """Lignes de _redirects (en tête : la première règle qui correspond gagne) et de _headers des pages de partage.
-    Une langue dont la page n'est pas traduite sert la page française, à la même adresse."""
+    Une langue dont la page n'est pas traduite sert la page française, à la même adresse.
+    Cible en adresse propre (`/fr/i/`) : Pages renvoie `…/index.html` vers `…/` et la réécriture finissait en 404 (recette D087)."""
     redirections, entetes = [], []
     for lg in i18n.LANGUES:
-        cible = f"/{lg}/i/index.html" if f"{lg}/i/index.html" in fichiers else f"/{donnees.LANGUE}/i/index.html"
+        cible = f"/{lg}/i/" if f"{lg}/i/index.html" in fichiers else f"/{donnees.LANGUE}/i/"
         redirections.append(f"/{lg}/i/* {cible} 200")
         entetes.append(f"/{lg}/i/*\n  X-Robots-Tag: noindex\n  Referrer-Policy: no-referrer\n  Cache-Control: no-store")
     return "\n".join(redirections) + "\n", "\n".join(entetes) + "\n"

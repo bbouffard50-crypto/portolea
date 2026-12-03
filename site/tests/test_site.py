@@ -770,10 +770,12 @@ class Photos(unittest.TestCase):
 class Videos(unittest.TestCase):
     def test_vignette_et_lien_vers_youtube(self):
         videos = section(FICHE, "t-videos")
-        for v in CONTENU["videos"]:
+        ecrites = {v["id"] for v in CONTENU["videos"]}  # plus les vidéos validées dans l'admin (page_lieu les ajoute)
+        toutes = CONTENU["videos"] + [v for v in fiche_auto.videos_validees().get(TYRREL["ext_key"], []) if v["id"] not in ecrites]
+        for v in toutes:
             self.assertIn(f'data-video="{v["id"]}"', videos)
             self.assertIn(f'src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg"', videos)
-        self.assertEqual(videos.count('loading="lazy"'), len(CONTENU["videos"]))
+        self.assertEqual(videos.count('loading="lazy"'), len(toutes))
         self.assertIn('href="https://www.youtube.com/shorts/hgEGvYiluWk"', videos)
         self.assertIn("16:54", videos)
         self.assertIn("14 juillet 2026", videos)
@@ -965,7 +967,8 @@ class Monetisation(unittest.TestCase):
         self.assertEqual(FICHE_LOCAL.count('<p class="s-pub__mention">Publicité</p>'), len(emplacements))
         principal = FICHE_LOCAL[FICHE_LOCAL.index('<div class="l-principal">'):]
         self.assertGreater(principal.index("data-pub="), principal.index('id="t-services"'))  # jamais avant règles et mouillage
-        self.assertGreater(FICHE_LOCAL.index('data-pub="colonne"'), FICHE_LOCAL.index("data-meteo="))  # en bas de la colonne
+        if (page_lieu.METEO / "grenade/carriacou/tyrrel-bay.json").exists():  # l'aperçu n'a la météo qu'avec data/meteo/ (hors Git)
+            self.assertGreater(FICHE_LOCAL.index('data-pub="colonne"'), FICHE_LOCAL.index("data-meteo="))  # en bas de la colonne
 
     def test_publicite_seulement_avec_une_regie(self):
         self.assertEqual("data-pub" in FICHE, page_lieu.PUB_ACTIVE)
@@ -1127,6 +1130,7 @@ class Robots(unittest.TestCase):
         self.assertFalse([l for l in FICHIERS["_redirects"].splitlines() if l.startswith("/ ")])  # D043 : la racine est la page x-default
         self.assertIn("Choose your language", FICHIERS["index.html"])
         self.assertIn("X-Robots-Tag: noindex", FICHIERS["_headers"])  # domaine pas encore choisi
+        self.assertEqual(re.findall(r"(?m)^/\*$", FICHIERS["_headers"]), ["/*"])  # un seul bloc `/*` : Pages ne garde que le dernier
         self.assertIn("Cette page n’existe pas encore", FICHIERS["404.html"])
         self.assertNotIn("404", FICHIERS["sitemap-fr.xml"])
         self.assertFalse(any(c.startswith("apercu/404") for c in FICHIERS))
@@ -1317,7 +1321,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 705)  # lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 704)  # osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -1893,7 +1897,7 @@ class CompteEntreprise(unittest.TestCase):
         self.assertNotIn("/fr/i/", FICHIERS["sitemap.xml"])
         self.assertIn("Disallow: /fr/i/", FICHIERS["robots.txt"])
         redirections = FICHIERS["_redirects"].split("\n")
-        self.assertEqual(redirections[0], "/fr/i/* /fr/i/index.html 200")  # en tête : la première règle qui correspond gagne
+        self.assertEqual(redirections[0], "/fr/i/* /fr/i/ 200")  # en tête : la première règle qui correspond gagne
         self.assertIn("/fr/i/*\n  X-Robots-Tag: noindex\n  Referrer-Policy: no-referrer", FICHIERS["_headers"])
         js = FICHIERS["assets/partage.js"]
         self.assertNotIn("innerHTML", js)  # tout ce qui vient de la base est écrit en texte

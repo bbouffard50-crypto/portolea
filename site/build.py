@@ -431,7 +431,8 @@ def assembler():
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
     fichiers["_redirects"] = redirections + fichiers["_redirects"]
-    fichiers["_headers"] = entetes + fichiers.get("_headers", "") + securite(fichiers)
+    # Le noindex d'hebergeur() rejoint le bloc `/*` de securite() : Pages n'applique que le dernier de deux blocs `/*` (D087).
+    fichiers["_headers"] = entetes + securite(fichiers) + fichiers.pop("_headers", "").replace("/*\n", "", 1)
     return fichiers
 
 
