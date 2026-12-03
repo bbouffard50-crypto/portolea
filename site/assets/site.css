@@ -648,6 +648,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-lecteur__titre { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .l-lecteur__fermer { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.16); color: #fff; }
 .l-lecteur__cadre { flex: 1; display: grid; place-items: center; }
+/* Invitation à créer un compte (D088, lieu.js) : fenêtre centrée, fermable */
+.l-invite { position: relative; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: var(--espace-6) var(--espace-5) var(--espace-5);
+  border: 0; border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); box-shadow: var(--ombre-1); }
+.l-invite[open] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-3); }
+.l-invite::backdrop { background: rgb(10 22 29 / 0.55); }
+.l-invite .t-h2, .l-invite p { margin: 0; }
+.l-invite .n-btn { align-self: stretch; justify-content: center; }
+.l-invite__fermer { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--encre-douce); }
+.l-invite__fermer:hover { background: var(--haut-fond); }
+.l-invite__avantages { display: grid; gap: var(--espace-2); margin: 0; padding: 0; list-style: none; }
+.l-invite__avantages li { display: flex; gap: 10px; align-items: flex-start; }
+.l-invite__avantages svg.lucide { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--large); }
+.l-invite__plus-tard { padding: 0; border: 0; background: none; color: var(--large); font: inherit; text-decoration: underline; cursor: pointer; }
 .l-lecteur iframe { width: min(100%, var(--haut) * 16 / 9); aspect-ratio: 16 / 9; border: 0; }
 .l-lecteur--court iframe { width: min(100%, var(--haut) * 9 / 16); aspect-ratio: 9 / 16; }
 @media (min-width: 640px) and (min-height: 500px) {

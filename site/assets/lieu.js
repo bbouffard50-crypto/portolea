@@ -101,6 +101,33 @@
     window.addEventListener('resize', caler);
   }
 
+  // ---------- Invitation à créer un compte (D088) : dès la 2e fiche vue sans être connecté, au plus une fois tous les 7 jours ----------
+  var invite = page.querySelector('.l-invite');
+  if (invite && invite.showModal) {
+    var lire = function (cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } };
+    var ecrire = function (cle, v) { try { localStorage.setItem(cle, v); } catch (e) { /* stockage refusé */ } };
+    var vues = (lire('portolea.fiches') || '').split('|').filter(Boolean);
+    if (vues.indexOf(location.pathname) < 0) vues = vues.concat(location.pathname).slice(-2);
+    ecrire('portolea.fiches', vues.join('|'));
+    var derniere = +lire('portolea.invite') || 0;
+    if (!lire('portolea.session') && vues.length > 1 && Date.now() - derniere > 7 * 864e5) {
+      setTimeout(function () {
+        // Une vidéo ou une photo ouverte, ou le bandeau cookies sans réponse : pas de seconde fenêtre, on réessaie à la fiche suivante
+        if (document.querySelector('dialog[open], .s-cookies')) return;
+        ecrire('portolea.invite', String(Date.now()));
+        invite.showModal();
+        window.portolea.suivre('invite_compte', { action: 'vue' });
+      }, 4000);
+    }
+    invite.addEventListener('click', function (e) {
+      if (e.target === invite || e.target.closest('[data-invite-fermer]')) { invite.close(); window.portolea.suivre('invite_compte', { action: 'fermee' }); return; }
+      if (e.target.closest('a[href*="/compte/"]')) {
+        try { sessionStorage.setItem('portolea.retour', location.pathname); } catch (x) { /* stockage refusé */ }
+        if (e.target.closest('[data-invite-inscription]')) window.portolea.suivre('invite_compte', { action: 'inscription' });
+      }
+    });
+  }
+
   // ---------- Carte ----------
   var figure = page.querySelector('.l-carte[data-fond]');
   var outils = window.portolea && window.portolea.carte;

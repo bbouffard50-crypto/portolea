@@ -38,6 +38,7 @@ Sur localhost, rien ne part sans `?mesure=test`. Dans l'aperçu (artifact), jama
 | Compte | `connexion_debut` | method (fournisseur) | mesure.js |
 | | `login` | | compte.js |
 | | `sign_up` | pro | compte.js |
+| | `invite_compte` | action (vue, fermee, inscription) | lieu.js (D088) |
 | Contribution | `avis_ouverture` | mode, etape (formulaire, connexion, demo) | avis.js |
 | | `avis_envoye` | note, statut, photos_ratees | avis.js |
 | | `suggestion_envoyee` | genre | avis.js |

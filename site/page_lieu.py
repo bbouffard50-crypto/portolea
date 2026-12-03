@@ -1258,6 +1258,20 @@ def bloc_videos(videos, apercu):
             f'<div class="l-lecteur__cadre"></div></dialog>')
 
 
+def bloc_invite() -> str:
+    """Invitation à créer un compte, ouverte par lieu.js dès la 2e fiche consultée sans être connecté ; fermable (D088)."""
+    avantages = [("message-circle", "Donnez votre avis et publiez vos photos."),
+                 ("bookmark", "Gardez vos mouillages et vos ports préférés."),
+                 ("route", "Préparez vos itinéraires, à la mesure de votre bateau.")]
+    return (f'<dialog class="l-invite" aria-labelledby="t-invite"><button class="l-invite__fermer" type="button" data-invite-fermer '
+            f'aria-label="Fermer">{icones.svg("x")}</button><h2 class="t-h2" id="t-invite">Créez votre compte gratuit</h2>'
+            f'<p>Un compte Portolea est gratuit, sans mot de passe : vous vous connectez avec un compte que vous avez déjà.</p>'
+            f'<ul class="l-invite__avantages">' + "".join(f'<li>{icones.svg(i)}<span>{t}</span></li>' for i, t in avantages) + '</ul>'
+            f'<a class="n-btn n-btn--primaire n-btn--large" href="/fr/compte/inscription/" data-invite-inscription>Créer mon compte gratuit</a>'
+            f'<p class="t-petit">Déjà membre ? <a href="/fr/compte/connexion/">Se connecter</a> · '
+            f'<button class="l-invite__plus-tard" type="button" data-invite-fermer>Plus tard</button></p></dialog>')
+
+
 def bloc_affiliation(choisies, ile, mention):
     if not choisies:
         return ""
@@ -1654,7 +1668,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     return {
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": description,
-        "json_ld": json_ld(graphe), "contenu": contenu, "contenu_apercu": rendre(True) if apercu else None,
+        "json_ld": json_ld(graphe), "contenu": contenu + bloc_invite(), "contenu_apercu": rendre(True) + bloc_invite() if apercu else None,
         "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js", "frequentation.js", "avis.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
         "recherche": {k: v for k, v in recherche.items() if v},
