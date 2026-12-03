@@ -20,7 +20,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 ## 1. Version 1 figée [C]
 - [x] D080 commité (d02fa3a).
 - [x] Tests verts le 27/11 : site 363, ETL 248, admin 55 (deux tests recalés sur l'agenda daté).
-- [ ] Build depuis une copie propre de `main` (identique à celui de la tâche de nuit) ; liens internes morts = 0.
+- [x] Build depuis une copie propre de `main` (identique à celui de la tâche de nuit) ; liens internes morts = 0 (robot de recette, 03/12 : 5 016 pages).
 - [ ] Lighthouse mobile ≥ 90 (perf, accessibilité, SEO, bonnes pratiques) sur accueil, île, fiche, carte, itinéraire.
 - [ ] Étiquette Git `v1.0.0` sur le commit publié.
 
@@ -50,23 +50,23 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 ## 4. Services tiers en mode production
 - [ ] [C] Supabase : Site URL `https://portolea.com`, URL de redirection, e-mails d'authentification.
 - [ ] [C/F] Google OAuth publié (domaine vérifié, liens confidentialité/CGU) ; Meta en mode Live (URL de suppression des données) ; Microsoft, LinkedIn.
-- [ ] [C] KV `RECHERCHES`, `CONTACTS`, `ALERTES` liés ; Worker `portolea-courrier` ; Email Routing.
-- [ ] [C/F] Resend : domaine vérifié (SPF, DKIM, DMARC) ; expéditeurs `alertes@`, `verification@`.
-- [ ] [C] Secrets du projet Pages et du dépôt (liste dans `DEPLOIEMENT.md`) ; workflows de nuit au vert.
-- [ ] [C] Météo et AIS planifiés (GitHub Actions) vers `portolea-meteo` ; budget de minutes Actions vérifié (2 000 min/mois en privé).
+- [x] [C] KV `RECHERCHES`, `CONTACTS` liés (production et dev) ; Worker `portolea-courrier` déployé (DESTINATAIRE posé) et lié `COURRIER` ; Email Routing actif, adresse du fondateur vérifiée (03/12). `ALERTES` sans objet : aucune fonction ne le lit.
+- [x] [C/F] Resend : domaine vérifié (DKIM `resend._domainkey`, DMARC `p=none`) ; un envoi de `notifications@portolea.com` accepté le 02/12 (200).
+- [ ] [C] Secrets du projet Pages et du dépôt (liste dans `DEPLOIEMENT.md`) ; workflows de nuit au vert. 03/12 : `SUPABASE_URL`, `SUPABASE_SERVICE`, `RESEND_CLE`, `VERIFICATION_EXPEDITEUR`, `GITHUB_DEPOT` posés sur production et dev par le workflow `configurer-pages.yml` ; reste `GITHUB_JETON` (secret du dépôt `FLOTTE_JETON`, jeton à créer par le fondateur).
+- [ ] [C] Météo et AIS planifiés (GitHub Actions) vers `portolea-meteo` ; budget de minutes Actions vérifié (2 000 min/mois en privé). 03/12 (go du fondateur) : `portolea-meteo` (753 prévisions) et `portolea-frequentation` (78 zones, positions brutes jamais publiées) en ligne ; secret `AISSTREAM_CLE` et variables `PORTOLEA_METEO`, `PORTOLEA_FREQUENTATION` posés ; workflow `meteo-ais.yml` à commiter pour la planification. Budget : l'écoute AIS seule prend ~900 min/mois.
 
 ## 5. Environnement dev et recette — go du fondateur requis pour le premier déploiement
 - [x] Essai à blanc de « Site de nuit » (27/11, exécution n° 3, 3 min 12 s) : dev construit sans publier, prod sautée (pas d'étiquette).
 - [x] [F] Cloudflare Zero Trust activé (offre Free, équipe `divine-limit-12cc`), 27/11.
 - [x] [C] Access (27/11) : application « portolea - Cloudflare Pages » sur `*.portolea.pages.dev` et `dev.portolea.com`, règle « Allow Members » (membres du compte), code à usage unique par e-mail. Vérifié : un inconnu reçoit 302 vers la page de connexion.
-- [ ] [C] Supabase : URL de redirection `https://dev.portolea.com/**` (connexion des membres sur dev).
+- [x] [C] Supabase : URL de redirection `https://dev.portolea.com/**` (connexion des membres sur dev), 03/12.
 - [x] [C] Premier déploiement dev (go du fondateur, 27/11) : « Déployer dev » (6bfa487, 2 min 47 s), domaine `dev.portolea.com` dans Pages, CNAME `dev` → `dev.portolea.pages.dev`, `PUBLICATION_DEV=oui`. Vérifié : 302 vers la connexion Access.
 - [x] [C] Défaut corrigé : une variable de dépôt absente arrive vide sur GitHub ; le build la prenait pour réglée (plus de noindex, canoniques vides, météo lue à la racine). `or` au lieu d'une valeur par défaut, test `test_variables_vides`.
 - [x] [C] `portolea.pages.dev` (production publiée le 27/11 avant D082, public et sans noindex à cause de ce défaut) réservé par Access sur l'accord du fondateur (27/11) ; vérifié : 302 vers la connexion, déploiements par hachage compris. À garder après la bascule (évite un double du site). `portolea-binaires.pages.dev` reste public (photos et fonds de carte lus par le build, D076).
 - [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
-- [ ] Supabase : URL de redirection de dev ajoutées (même base, comptes de test).
-- [ ] [C] Recette outillée (D087, `docs/RECETTE.md`) : robot bloquant dans « Promouvoir en production », agent `recette`, procès-verbal ; jeton Access et compte de test à poser.
+- [x] Supabase : URL de redirection de dev ajoutées (même base, comptes de test), 03/12.
+- [x] [C] Recette outillée (D087, `docs/RECETTE.md`) : robot bloquant dans « Promouvoir en production », agent `recette`, procès-verbal ; jeton Access et compte de test posés (02-03/12).
 - [ ] Déployer la v1 sur dev ; essais : 5 langues, 404, redirections, carte (réponses 206), recherche, fonctions `/api/*`, connexion par chaque fournisseur, avis + photo, contact (e-mail reçu), alerte de modération, itinéraire (PDF, GPX), mobile 375 px.
 - [ ] Procès-verbal de recette dans ce fichier ; le fondateur valide.
 

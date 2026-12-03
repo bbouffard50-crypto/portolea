@@ -35,4 +35,5 @@ Lit le procès-verbal et dit « go » ; Claude lance alors « Promouvoir en prod
 - [x] Compte de test « recette » dans Supabase (02/12, `bbouffard50+recette@gmail.com`, créé par l'API d'administration, sans profil :
       l'agent le crée comme un nouveau membre). Connexion : `python3 recette/connexion.py` donne un lien magique à usage unique, sans
       e-mail ni OAuth. Ses avis restent en modération et sont supprimés en fin de passage.
-- [ ] Supabase → Authentication → URL Configuration : `https://dev.portolea.com/**` dans les URL de redirection (sinon le lien mène au Site URL).
+- [x] Supabase → Authentication → URL Configuration : `https://dev.portolea.com/**` dans les URL de redirection (03/12 ; vérifié : le lien
+      de `recette/connexion.py` arrive connecté sur dev.portolea.com/fr/compte/).

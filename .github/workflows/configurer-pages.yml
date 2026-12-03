@@ -1,0 +1,38 @@
+# Secrets des fonctions /api/* du projet Pages `portolea` (production et dev), recopiés depuis les secrets du dépôt
+# (docs/DEPLOIEMENT.md) : aucune clé ne passe par le Mac. À relancer après chaque changement de clé (Actions → Run workflow,
+# ou push sur la branche configurer-pages). Les espaces KV et GITHUB_DEPOT sont réglés à part (docs/DEPLOIEMENT.md).
+name: Configurer Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [configurer-pages]
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Secrets des fonctions
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
+          SUPABASE_SERVICE: ${{ secrets.PORTOLEA_SUPABASE_SERVICE }}
+          RESEND_CLE: ${{ secrets.RESEND_CLE }}
+          VERIFICATION_EXPEDITEUR: ${{ secrets.VERIFICATION_EXPEDITEUR }}
+          GITHUB_JETON: ${{ secrets.FLOTTE_JETON }}   # GitHub refuse les noms de secret en GITHUB_*
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          noms = ["SUPABASE_URL", "SUPABASE_SERVICE", "RESEND_CLE", "VERIFICATION_EXPEDITEUR", "GITHUB_JETON"]
+          valeurs = {n: {"type": "secret_text", "value": os.environ[n]} for n in noms if os.environ.get(n)}
+          corps = {"deployment_configs": {e: {"env_vars": valeurs} for e in ("production", "preview")}}
+          url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}/pages/projects/portolea"
+          requete = urllib.request.Request(url, data=json.dumps(corps).encode(), method="PATCH", headers={
+              "Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"], "Content-Type": "application/json"})
+          r = json.load(urllib.request.urlopen(requete))
+          if not r["success"]:
+              raise SystemExit(f"::error::{r['errors']}")
+          print("Posés (production et dev) :", ", ".join(valeurs))
+          for n in noms:
+              if n not in valeurs:
+                  print(f"::warning::{n} absent des secrets du dépôt : non posé")
+          EOF

@@ -1,0 +1,61 @@
+# Météo marine (D017) toutes les 6 h et fréquentation AIS (D032) chaque jour à 10 h aux Antilles, publiées à part du site :
+# portolea-meteo.pages.dev et portolea-frequentation.pages.dev, lus par les fiches (variables PORTOLEA_METEO et
+# PORTOLEA_FREQUENTATION du build). Les relevés vieillissent seuls sur la fiche si une exécution manque (docs/DEPLOIEMENT.md).
+# Secrets : CLOUDFLARE_API_TOKEN, AISSTREAM_CLE ; variable CLOUDFLARE_ACCOUNT_ID.
+name: Météo et AIS
+on:
+  schedule:
+    - cron: "15 */6 * * *"   # météo, après chaque passage des modèles
+    - cron: "0 14 * * *"     # AIS, 10 h aux Antilles : les navires de la nuit sont encore au mouillage
+  workflow_dispatch:
+    inputs:
+      quoi:
+        description: "meteo, ais ou les deux"
+        type: string
+        default: meteo
+concurrency:
+  group: meteo-ais-${{ github.event.schedule || inputs.quoi }}
+  cancel-in-progress: false
+jobs:
+  meteo:
+    if: github.event.schedule == '15 */6 * * *' || (github.event_name == 'workflow_dispatch' && inputs.quoi != 'ais')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 etl/meteo.py
+      - name: Publier
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: data/meteo   # depuis la racine, wrangler joindrait functions/ du site
+        run: npx --yes wrangler@4.20.0 pages deploy . --project-name portolea-meteo --branch main --commit-dirty=true
+  ais:
+    if: github.event.schedule == '0 14 * * *' || (github.event_name == 'workflow_dispatch' && inputs.quoi != 'meteo')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet websockets
+      - name: Écouter aisstream.io 30 min
+        env:
+          AISSTREAM_CLE: ${{ secrets.AISSTREAM_CLE }}
+        run: python3 etl/frequentation_ais.py --aisstream
+      - name: Préparer (sans les positions brutes)
+        run: |
+          mkdir -p publie
+          (cd data/frequentation && find . -name '*.json' ! -name '_*' -print0 | cpio -0pdm --quiet ../../publie)
+          printf '/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=600\n' > publie/_headers
+          echo "$(find publie -name '*.json' | wc -l) relevés"
+      - name: Publier
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: publie
+        run: npx --yes wrangler@4.20.0 pages deploy . --project-name portolea-frequentation --branch main --commit-dirty=true

@@ -93,3 +93,11 @@ ne se charge pas sur `dev.*` ni `*.pages.dev`. Workflows : `construire.yml` (ré
 si `PUBLICATION_DEV=oui`, étiquette `prod` → prod si `PUBLICATION_AUTO=oui`), `dev.yml` (dev à la demande), `promouvoir.yml`
 (étiquette `prod` sur le commit de dev, ou un commit donné, puis publication). Branche `donnees` : `maj-fiches.json` (tenu par prod
 seulement), `publie.txt`, `publie-dev.txt`, `dev-commit.txt`. Retour arrière : promouvoir le commit précédent, ou Pages → Deployments → Rollback.
+
+## Liaisons et secrets du projet Pages (03/12/2026)
+KV `RECHERCHES` (465e42e4…) et `CONTACTS` (c422ddc1…), service `COURRIER` → Worker `portolea-courrier`, variable `GITHUB_DEPOT` :
+posés sur production et dev par l'API Cloudflare. Secrets des fonctions : workflow `configurer-pages.yml` (Actions → Run workflow),
+qui les recopie depuis les secrets du dépôt (`PORTOLEA_SUPABASE_URL`, `PORTOLEA_SUPABASE_SERVICE`, `RESEND_CLE`, `VERIFICATION_EXPEDITEUR`,
+`FLOTTE_JETON` → `GITHUB_JETON`). Une liaison ou un secret ne vaut qu'à partir du déploiement suivant.
+Météo et AIS : workflow `meteo-ais.yml` (toutes les 6 h ; AIS à 10 h aux Antilles) vers `portolea-meteo` et `portolea-frequentation`
+(positions brutes `_*.ndjson` jamais publiées) ; secret `AISSTREAM_CLE`, variables `PORTOLEA_METEO` et `PORTOLEA_FREQUENTATION`.
