@@ -944,7 +944,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .m-phrase { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
 .m-plan { position: relative; flex: 1; border-top: 1px solid var(--trait); background: var(--haut-fond); }
 .js .m-plan { min-height: 320px; }
-.s-page:not(.js) .m-plan { height: 96px; }
+/* Mêmes hauteurs dès le premier affichage, sans attendre site.js : l'annuaire ne saute plus sous la carte (CLS 0,6, recette D087). */
+@media (scripting: enabled) {
+  .m-page { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); }
+  .m-plan { min-height: 320px; }
+}
+@media (scripting: none) { .m-plan { height: 96px; } }
 .m-plan__vue { position: absolute; inset: 0; }
 .m-plan__attente { position: absolute; top: 50%; left: 50%; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: var(--rayon-pilule); background: var(--surface); box-shadow: var(--ombre-1); font-size: 14px; line-height: 20px; color: var(--encre-douce); text-align: center; transform: translate(-50%, -50%); }
 .m-plan--prete > .m-plan__attente, .s-page:not(.js) .m-plan > .m-plan__attente { display: none; }

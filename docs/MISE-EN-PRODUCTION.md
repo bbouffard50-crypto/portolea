@@ -91,4 +91,4 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] Code : Git ; binaires : `portolea-binaires` + Mac.
 
 ## 9. Exploitation
-- [ ] [C] `docs/EXPLOITATION.md` : contrôles quotidiens/hebdo/mensuels, procédures d'incident (site en panne, connexion cassée, spam, signalement DSA, fuite de secret), échéances (domaines, jetons, apps OAuth), retour arrière.
+- [x] [C] `docs/EXPLOITATION.md` (03/12) : contrôles quotidiens/hebdo/mensuels, procédures d'incident (site en panne, connexion cassée, spam, signalement DSA, fuite de secret), échéances (domaines, jetons, apps OAuth), retour arrière.
