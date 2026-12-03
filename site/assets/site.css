@@ -53,7 +53,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 639px) {
   .s-entete__rang { flex-wrap: wrap; }
   .s-entete .s-entete__recherche { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 var(--espace-2); }
+  /* Logo, langue, connexion et menu sur une seule ligne dès 320 px (retour du fondateur, 03/12) */
+  .s-marque { gap: 6px; font-size: 19px; }
+  .s-marque__symbole { width: 28px; height: 28px; }
+  .s-entete__actions { flex-wrap: nowrap; }
+  .n-scope .s-entete__actions .n-btn--discret { padding: 0 6px; font-size: 14px; white-space: nowrap; }
+  .s-langues > summary { padding: 0 6px; }
 }
+@media (max-width: 389px) { .n-scope .s-langues > summary svg.lucide { display: none; } }
 /* D039, D060 : destinations, itinéraire, préparer, qui sommes-nous. Dès 900 px l'en-tête collant garde une seule ligne de
    64 px (lieu.js colle la colonne de droite dessous) : icônes seules jusqu'à 1 279 px ; sous 900 px, le menu .s-menu. */
 .s-entete__nav { display: flex; gap: 2px; }
