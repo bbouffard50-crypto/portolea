@@ -89,7 +89,7 @@ jobs:
         run: |
           etapes=tests,site,navigateur
           if [ -n "${{ inputs.recette_url }}" ]; then etapes=$etapes,en_ligne; else echo "::warning::dev ne porte pas ce commit : contrôle en ligne sauté"; fi
-          python3 recette/robot.py --etapes "$etapes" --url "${{ inputs.recette_url }}" --cible dev --sortie recette/sorties/ci
+          python3 recette/robot.py --etapes "$etapes" --url "${{ inputs.recette_url }}" --cible dev --sortie recette/sorties/ci --perf-indicative  # vitesse : bloquante sur le Mac seulement
       - name: Rapport de recette (résumé de l'exécution)
         if: always() && inputs.recette
         run: cat recette/sorties/ci/rapport.md >> "$GITHUB_STEP_SUMMARY" || true

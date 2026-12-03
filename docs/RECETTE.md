@@ -18,6 +18,7 @@ Rapport : `recette/sorties/<date>-<commit>/rapport.md` (hors Git), captures à c
 
 Sur GitHub : « Promouvoir en production » lance le robot sur le commit à promouvoir (build prod, puis les quatre étapes contre
 dev.portolea.com) **avant** de poser l'étiquette `prod` ; rouge = rien n'est étiqueté ni publié. Rapport : artefact `recette` de l'exécution.
+Sur GitHub, la performance Lighthouse est « à voir » (`--perf-indicative`, décision du fondateur du 03/12) : le processeur lent des machines d'Actions fait simuler un téléphone plus lent que la réalité (carte 68 sur GitHub, 92 à 99 sur le Mac) ; elle reste bloquante sur le Mac.
 Le contrôle en ligne ne vaut que si dev porte ce commit (`donnees:dev-commit.txt`) ; sinon il est sauté et signalé.
 
 ## 2. L'agent de recette

@@ -447,7 +447,7 @@ def curl(url, entetes=None, methode="GET", corps=None):
     return int(m.group(1)), entetes_recus, corps_recu
 
 
-def etape_en_ligne(url, cible, sortie, depot):
+def etape_en_ligne(url, cible, sortie, depot, perf_indicative=False):
     url = url.rstrip("/")
     jeton = acces()
     code, entetes, _ = curl(url + "/fr/", jeton)
@@ -491,11 +491,12 @@ def etape_en_ligne(url, cible, sortie, depot):
         if code not in attendus:
             constats.append(constat("en_ligne", "bloquant", f"{chemin} répond {code} (attendu : {', '.join(map(str, attendus))})",
                                     corps[:300].decode("utf-8", "replace") if isinstance(corps, bytes) else corps, page=chemin))
-    constats += lighthouse(url, cible, sortie, jeton)
+    constats += lighthouse(url, cible, sortie, jeton, perf_indicative)
     return constats, [f"{len(PAGES)} pages, {len(API)} fonctions et {len(PAGES_LIGHTHOUSE)} mesures Lighthouse sur {url}"]
 
 
-def lighthouse(url, cible, sortie, jeton):
+def lighthouse(url, cible, sortie, jeton, perf_indicative=False):
+    """perf_indicative : la performance ne bloque pas (GitHub Actions : processeur lent, téléphone simulé plus lent que la réalité)."""
     constats = []
     dossier = sortie / "lighthouse"
     dossier.mkdir(parents=True, exist_ok=True)
@@ -524,7 +525,8 @@ def lighthouse(url, cible, sortie, jeton):
         for cle, valeurs in notes.items():
             note = sorted(valeurs)[len(valeurs) // 2]
             if note < SEUIL_LIGHTHOUSE:
-                constats.append(constat("en_ligne", "bloquant", f"Lighthouse mobile {titres[cle]} : {note} < {SEUIL_LIGHTHOUSE}",
+                gravite = "a_voir" if perf_indicative and cle == "performance" else "bloquant"
+                constats.append(constat("en_ligne", gravite, f"Lighthouse mobile {titres[cle]} : {note} < {SEUIL_LIGHTHOUSE}",
                                         f"mesures {', '.join(map(str, valeurs))} ; rapports : lighthouse/{nom}-*.json", page=chemins[nom]))
     (dossier / "entetes.json").unlink()
     return constats
@@ -596,6 +598,7 @@ def main(argv=None):
     p.add_argument("--cible", choices=("dev", "prod"), default="dev")
     p.add_argument("--sortie")
     p.add_argument("--garder", action="store_true", help="garder la copie propre (pour l'agent de recette)")
+    p.add_argument("--perf-indicative", action="store_true", help="Lighthouse : la performance est « à voir », pas bloquante (CI)")
     a = p.parse_args(argv)
     etapes = [e for e in a.etapes.split(",") if e]
     inconnues = set(etapes) - set(ETAPES)
@@ -619,7 +622,7 @@ def main(argv=None):
             elif etape == "navigateur":
                 c, b = etape_navigateur(depot / "dist", depot, sortie)
             else:
-                c, b = etape_en_ligne(a.url, a.cible, sortie, depot)
+                c, b = etape_en_ligne(a.url, a.cible, sortie, depot, a.perf_indicative)
             constats += c
             bilans[etape] = b
     finally:
