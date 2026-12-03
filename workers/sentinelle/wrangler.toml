@@ -1,0 +1,22 @@
+# Sentinelle (MEP étape 7) : npx wrangler@4.20.0 deploy -c workers/sentinelle/wrangler.toml
+# Secrets, hors Git : NTFY_SUJET (sujet ntfy privé), DESTINATAIRE (adresse vérifiée d'Email Routing),
+# CF_ACCESS_CLIENT_ID et CF_ACCESS_CLIENT_SECRET tant que SITE vise dev (à retirer au lancement).
+name = "portolea-sentinelle"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SITE = "https://dev.portolea.com"   # https://portolea.com au lancement (docs/MISE-EN-PRODUCTION.md, étape 6)
+METEO = "https://portolea-meteo.pages.dev"
+EXPEDITEUR = "sentinelle@portolea.com"
+
+[[kv_namespaces]]
+binding = "ETAT"
+id = "aeb4edea4271410d898eec459e1a03ff"
+
+[[send_email]]
+name = "ENVOI"

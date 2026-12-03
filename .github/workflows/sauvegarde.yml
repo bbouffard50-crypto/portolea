@@ -1,0 +1,65 @@
+# Sauvegarde de nuit (MEP étape 8) : base Supabase (pg_dump 17, schémas public, auth, storage) et fichiers du stockage,
+# chiffrés pour la clé de sauvegarde (certificat public .github/sauvegarde-cert.pem ; clé privée sur le Mac du fondateur,
+# ~/.portolea/sauvegarde-cle.pem, jamais sur GitHub), gardés 30 jours en artefact. Chaque nuit, la base est restaurée dans
+# un Postgres vide et ses lignes recomptées : une sauvegarde qu'on ne sait pas relire n'en est pas une.
+# Restauration : docs/EXPLOITATION.md. Secrets : SUPABASE_DB_MOT_DE_PASSE, PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_SERVICE.
+name: Sauvegarde
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 4 h 30 UTC, 0 h 30 aux Antilles
+  workflow_dispatch:
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      essai:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: essai
+        ports: ["5433:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 12
+    env:
+      BASE: "host=aws-0-eu-west-3.pooler.supabase.com port=5432 user=postgres.muvjxqazvslluhgzyiwm dbname=postgres sslmode=require"
+      ESSAI: "host=localhost port=5433 user=postgres dbname=postgres"
+      TABLES: "select string_agg(format('%s=%s', c.relname, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from %I.%I', n.nspname, c.relname), false, true, '')))[1]::text), ' ' order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exporter la base
+        env:
+          PGPASSWORD: ${{ secrets.SUPABASE_DB_MOT_DE_PASSE }}
+        run: |
+          set -o pipefail
+          psql17() { docker run --rm -i --network host -e PGPASSWORD postgres:17 "$@"; }
+          psql17 psql "$BASE" -At -c "$TABLES" > lignes-source.txt
+          psql17 pg_dump "$BASE" --no-owner --no-privileges -n public -n auth -n storage | gzip -9 > base.sql.gz
+          echo "$(du -h base.sql.gz | cut -f1) ; tables : $(cat lignes-source.txt)"
+      - name: Essai de restauration
+        env:
+          PGPASSWORD: essai
+        run: |
+          psql17() { docker run --rm -i --network host -e PGPASSWORD postgres:17 "$@"; }
+          # rôles et extensions propres à Supabase, absents d'un Postgres vide (les erreurs qui restent sont attendues)
+          psql17 psql "$ESSAI" -q -c "create role anon; create role authenticated; create role service_role; create role supabase_admin; create role supabase_auth_admin; create role supabase_storage_admin; create role authenticator;" || true
+          gunzip -c base.sql.gz | psql17 psql "$ESSAI" -q > /dev/null 2> erreurs.txt || true
+          psql17 psql "$ESSAI" -At -c "$TABLES" > lignes-restaurees.txt
+          echo "Erreurs de restauration (rôles, extensions Supabase) : $(grep -c ERROR erreurs.txt || true)"
+          if ! diff lignes-source.txt lignes-restaurees.txt; then echo "::error::la base restaurée n'a pas les mêmes lignes"; exit 1; fi
+          echo "Restaurée à l'identique : $(cat lignes-restaurees.txt)"
+      - name: Copier les fichiers du stockage
+        env:
+          PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
+          PORTOLEA_SUPABASE_SERVICE: ${{ secrets.PORTOLEA_SUPABASE_SERVICE }}
+        run: python3 etl/sauvegarde_fichiers.py fichiers
+      - name: Chiffrer
+        run: |
+          nom="portolea-$(date -u +%F)"
+          tar czf "$nom.tar.gz" base.sql.gz fichiers lignes-source.txt
+          openssl cms -encrypt -binary -aes256 -in "$nom.tar.gz" -out "$nom.tar.gz.cms" -outform DER .github/sauvegarde-cert.pem
+          rm "$nom.tar.gz" base.sql.gz && rm -r fichiers
+          echo "NOM=$nom" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NOM }}
+          path: ${{ env.NOM }}.tar.gz.cms
+          retention-days: 30

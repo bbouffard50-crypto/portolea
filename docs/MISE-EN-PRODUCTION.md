@@ -28,11 +28,11 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [x] [F] Éditeur anonyme non professionnel (LCEN) ; contact par la page Contact.
 - [x] [F] Responsable du traitement : Benoit Bouffard (politique de confidentialité) ; transferts hors UE (DPF ou clauses types) ; signalements gardés un an après traitement (purge quotidienne, migration 018) ; médiateur sans objet (non professionnel).
 - [ ] [C] À la micro-entreprise : identité dans les mentions légales, médiateur de la consommation.
-- [ ] [C] « Sauvegardes techniques 7 jours » de la politique : à corriger avec l'étape 8 (le plan gratuit de Supabase n'offre pas ces sauvegardes ; ce sera notre sauvegarde chiffrée, 30 jours).
+- [x] [C] « Sauvegardes techniques 7 jours » de la politique : corrigé le 03/12 (30 jours, chiffrées ; GitHub ajouté aux prestataires), 5 langues.
 - [x] [C] Mentions légales (Cloudflare, Inc. ; Supabase Pte. Ltd., contractant d'après supabase.com/terms) et éditeur des CGU.
 - [ ] [C] Date d'entrée en vigueur des CGU : posée le jour de la bascule (étape 6).
 - [ ] [C] Vérifier : bandeau cookies (GA4 seulement après accord), lien « Cookies », export et suppression du compte, point de contact DSA, avertissement de navigation.
-- [ ] [C] Registre RGPD des traitements (`docs/RGPD.md`, usage interne) et liste des sous-traitants.
+- [x] [C] Registre RGPD des traitements (`docs/RGPD.md`, usage interne) et liste des sous-traitants (03/12).
 
 ## 3. Sécurité
 - [ ] [F] Double authentification sur Cloudflare, GitHub, Supabase, Google, Meta, Resend.
@@ -52,7 +52,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C/F] Google OAuth publié (domaine vérifié, liens confidentialité/CGU) ; Meta en mode Live (URL de suppression des données) ; Microsoft, LinkedIn.
 - [x] [C] KV `RECHERCHES`, `CONTACTS` liés (production et dev) ; Worker `portolea-courrier` déployé (DESTINATAIRE posé) et lié `COURRIER` ; Email Routing actif, adresse du fondateur vérifiée (03/12). `ALERTES` sans objet : aucune fonction ne le lit.
 - [x] [C/F] Resend : domaine vérifié (DKIM `resend._domainkey`, DMARC `p=none`) ; un envoi de `notifications@portolea.com` accepté le 02/12 (200).
-- [ ] [C] Secrets du projet Pages et du dépôt (liste dans `DEPLOIEMENT.md`) ; workflows de nuit au vert. 03/12 : `SUPABASE_URL`, `SUPABASE_SERVICE`, `RESEND_CLE`, `VERIFICATION_EXPEDITEUR`, `GITHUB_DEPOT` posés sur production et dev par le workflow `configurer-pages.yml` ; reste `GITHUB_JETON` (secret du dépôt `FLOTTE_JETON`, jeton à créer par le fondateur).
+- [ ] [C] Secrets du projet Pages et du dépôt (liste dans `DEPLOIEMENT.md`) ; workflows de nuit au vert. 03/12 : `SUPABASE_URL`, `SUPABASE_SERVICE`, `RESEND_CLE`, `VERIFICATION_EXPEDITEUR`, `GITHUB_DEPOT` posés sur production et dev par le workflow `configurer-pages.yml`  ; `GITHUB_JETON` aussi (jeton à grain fin « portolea-flotte », dépôt portolea seul, Actions en écriture, expire le 03/12/2027 ; secret `FLOTTE_JETON`). Reste : workflows de nuit au vert.
 - [ ] [C] Météo et AIS planifiés (GitHub Actions) vers `portolea-meteo` ; budget de minutes Actions vérifié (2 000 min/mois en privé). 03/12 (go du fondateur) : `portolea-meteo` (753 prévisions) et `portolea-frequentation` (78 zones, positions brutes jamais publiées) en ligne ; secret `AISSTREAM_CLE` et variables `PORTOLEA_METEO`, `PORTOLEA_FREQUENTATION` posés ; workflow `meteo-ais.yml` à commiter pour la planification. Budget : l'écoute AIS seule prend ~900 min/mois.
 
 ## 5. Environnement dev et recette — go du fondateur requis pour le premier déploiement
@@ -78,7 +78,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] `PUBLICATION_AUTO=oui` ; essai à blanc de retour arrière (Pages → déploiement précédent).
 
 ## 7. Surveillance
-- [ ] [C] Worker `portolea-sentinelle` (cron 5 min, offre gratuite) : accueil, une fiche, une tuile, `/api/*`, âge de la météo ; alerte ntfy + e-mail au 2e échec, message de rétablissement.
+- [x] [C] Worker `portolea-sentinelle` (cron 5 min, offre gratuite) : accueil, une fiche, une tuile, `/api/*`, âge de la météo ; alerte ntfy + e-mail au 2e échec, message de rétablissement. Déployé le 03/12 sur dev (jeton Access) ; `SITE` → portolea.com à la bascule, secrets CF_ACCESS_* à retirer. Sujet ntfy : `~/.portolea/ntfy-sujet.txt`.
 - [ ] [F] Installer l'application ntfy sur le téléphone et s'abonner au sujet privé (2 min, guidé).
 - [ ] [C] Journal d'erreurs : erreurs JavaScript des visiteurs et des fonctions `/api/*` envoyées à `/api/erreur` (sans donnée personnelle, regroupées par empreinte, plafonnées) → KV ; alerte si une erreur nouvelle ou en rafale ; `etl/erreurs.py` les exporte pour que Claude les lise et corrige.
 - [ ] [C] Sonde externe UptimeRobot (compte gratuit, à créer par le fondateur) : voit aussi une panne de Cloudflare.
@@ -86,8 +86,8 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] [C] Quotas surveillés chaque semaine : Supabase (500 Mo base, 1 Go fichiers, 50 000 MAU), KV, Resend, DeepL, minutes Actions.
 
 ## 8. Sauvegardes et reprise
-- [ ] [C] `pg_dump` Supabase chaque nuit, chiffré (age), conservé 30 jours (artefact GitHub) + copie hebdomadaire sur le Mac ; photos du stockage Supabase de même.
-- [ ] [C] Essai de restauration dans un Postgres local ; durée notée.
+- [ ] [C] `pg_dump` Supabase chaque nuit, chiffré, conservé 30 jours (artefact GitHub) + copie hebdomadaire sur le Mac ; photos du stockage Supabase de même. 03/12 : `sauvegarde.yml` (pg_dump 17 par le pooler, fichiers du stockage, chiffrement CMS pour `.github/sauvegarde-cert.pem`, clé privée `~/.portolea/sauvegarde-cle.pem`) ; attend le secret `SUPABASE_DB_MOT_DE_PASSE`. Copie sur le Mac : plus tard.
+- [ ] [C] Essai de restauration dans un Postgres local ; durée notée. Fait chaque nuit par `sauvegarde.yml` (Postgres 17 vide, lignes de chaque table recomptées) dès le premier passage.
 - [ ] Code : Git ; binaires : `portolea-binaires` + Mac.
 
 ## 9. Exploitation
