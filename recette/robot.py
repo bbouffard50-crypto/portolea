@@ -202,7 +202,7 @@ def etape_site(dist, depot):
     if not (dist / "index.html").exists() and not (dist / "fr").exists():
         return [constat("site", "bloquant", "Site non construit", f"{dist} est vide")], ["dist/ absent"]
     site = Site(dist, depot)
-    constats, morts, fuites = [], {}, {}
+    constats, morts, fuites, demo = [], {}, {}, []
     pages = pages_html(site)
     for fichier in ("/robots.txt", "/sitemap.xml", "/404.html", "/_headers", "/_redirects"):
         if fichier not in site.fichiers:
@@ -223,6 +223,8 @@ def etape_site(dist, depot):
             constats.append(constat("site", "bloquant", f"Langue de la page différente de son dossier /{langue}/", page=page))
         if not re.search(r"<title>[^<]+</title>", html):
             constats.append(constat("site", "bloquant", "Page sans titre", page=page))
+        if 'data-supabase-url=""' in html:
+            demo.append(page)
         m = FUITES.search(SCRIPT.sub("", html))
         if m and not (langue == "en" and m.group(0).strip("<> ") == "None"):  # « None » est de l'anglais (Marine services: None)
             fuites.setdefault(m.group(0).strip("<> "), []).append(page)
@@ -242,6 +244,9 @@ def etape_site(dist, depot):
     for chemin, ou in sorted(morts.items(), key=lambda x: -len(x[1])):
         constats.append(constat("site", "bloquant", f"Lien interne mort : {chemin}",
                                 f"{len(ou)} page(s), dont {', '.join(sorted(set(ou))[:3])}", page=ou[0]))
+    if demo:  # build sans PORTOLEA_SUPABASE_URL : comptes, itinéraires et avis en « site de test » (incident du 03/12)
+        constats.append(constat("site", "bloquant", "Site sans Supabase : comptes et itinéraires en mode test",
+                                f"{len(demo)} page(s), dont {', '.join(demo[:3])}", page=demo[0]))
     for texte, ou in fuites.items():
         constats.append(constat("site", "bloquant", f"Texte de remplissage visible : « {texte} »",
                                 f"{len(ou)} page(s), dont {', '.join(ou[:3])}", page=ou[0]))
@@ -540,6 +545,8 @@ def copie_propre(commit):
     import binaires  # noqa: E402
     dossier = Path(tempfile.mkdtemp(prefix="portolea-recette-"))
     subprocess.run(["git", "worktree", "add", "-q", "--detach", str(dossier), commit], cwd=RACINE, check=True)
+    if (RACINE / ".env").exists():  # réglages du Mac (Supabase, fournisseurs) : le build local ressemble à celui de GitHub
+        (dossier / ".env").symlink_to(RACINE / ".env")
     for sous_dossier, motif in binaires.MOTIFS:
         for source in (RACINE / sous_dossier).glob(motif):
             cible = dossier / sous_dossier / source.name

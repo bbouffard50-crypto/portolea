@@ -1706,11 +1706,12 @@ class Compte(unittest.TestCase):
         self.assertFalse(any(c.startswith("apercu/compte") or c.startswith("apercu/connexion") for c in FICHIERS))
 
     def test_fournisseurs_tiers_seulement(self):
-        """Quatre boutons (pas de TikTok pour l'instant), aucun champ de mot de passe."""
+        """Trois boutons (Microsoft retiré le 03/12, pas de TikTok), aucun champ de mot de passe."""
         for page, verbe in ((self.CONNEXION, "Continuer avec"), (self.INSCRIPTION, "S’inscrire avec")):
-            for nom in ("google", "facebook", "azure", "linkedin_oidc"):
+            for nom in ("google", "facebook", "linkedin_oidc"):
                 self.assertIn(f'data-fournisseur="{nom}"', page)
-            self.assertEqual(page.count("k-tiers__logo"), 4)
+            self.assertEqual(page.count("k-tiers__logo"), 3)
+            self.assertNotIn('data-fournisseur="azure"', page)
             self.assertNotIn("tiktok", page.lower())
             self.assertIn(f"{verbe} Google", page)
             self.assertNotIn('type="password"', page)
@@ -1813,16 +1814,16 @@ class Compte(unittest.TestCase):
     def test_verifier_supabase(self):
         """Le rapport de site/verifier_supabase.py : projet injoignable, fournisseur manquant, migration absente, tout prêt."""
         import verifier_supabase as v
-        config = {"url": "https://x.supabase.co", "cle": "k", "fournisseurs": ["google", "azure"]}
+        config = {"url": "https://x.supabase.co", "cle": "k", "fournisseurs": ["google", "linkedin_oidc"]}
         lignes, ok = v.analyser(config, None, 0)
         self.assertFalse(ok)
         self.assertIn("ne répond pas", lignes[0])
-        lignes, ok = v.analyser(config, {"external": {"google": True, "azure": False}, "disable_signup": False}, 404)
+        lignes, ok = v.analyser(config, {"external": {"google": True, "linkedin_oidc": False}, "disable_signup": False}, 404)
         self.assertFalse(ok)
         self.assertIn("✓ Google activé", lignes)
-        self.assertTrue(any(l.startswith("✗ Microsoft pas encore activé") for l in lignes))
+        self.assertTrue(any(l.startswith("✗ LinkedIn pas encore activé") for l in lignes))
         self.assertTrue(any("002_comptes.sql" in l for l in lignes))
-        lignes, ok = v.analyser(config, {"external": {"google": True, "azure": True}}, 200)
+        lignes, ok = v.analyser(config, {"external": {"google": True, "linkedin_oidc": True}}, 200)
         self.assertTrue(ok)
         self.assertNotIn("✗", "".join(lignes))
 

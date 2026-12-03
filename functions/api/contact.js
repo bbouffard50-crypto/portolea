@@ -18,6 +18,15 @@ export async function onRequestPost({ request, env }) {
   let m = null;
   try { m = lire(await request.formData()); } catch (e) { /* corps illisible */ }
   if (!m) return retour('erreur');
+  // Même message renvoyé dans les 10 minutes (double clic, retour arrière) : déjà parti, on ne le renvoie pas.
+  const empreinte = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${m.email}\n${m.message}`)))]
+    .slice(0, 12).map((o) => o.toString(16).padStart(2, '0')).join('');
+  if (env.CONTACTS) {
+    try {
+      if (await env.CONTACTS.get(`doublon:${empreinte}`)) return retour('envoye');
+      await env.CONTACTS.put(`doublon:${empreinte}`, '1', { expirationTtl: 600 });
+    } catch (e) { /* quota atteint : on envoie quand même */ }
+  }
   const date = new Date().toISOString();
   let garde = false, envoye = false;
   if (env.CONTACTS) {

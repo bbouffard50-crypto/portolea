@@ -8,7 +8,7 @@
   <!-- Retour de functions/api/contact.js : la redirection vers #envoye ou #erreur affiche l'un de ces messages (:target). -->
   <p class="i-retour i-retour--ok" id="envoye" role="status">{{icone:check}}Merci, votre message est bien arrivé. La réponse partira vers l’adresse indiquée.</p>
   <p class="i-retour i-retour--erreur" id="erreur" role="alert">{{icone:triangle-alert}}Le message n’est pas parti. Vérifiez votre adresse et votre message, puis réessayez.</p>
-  <form class="i-form" action="/api/contact" method="post">
+  <form class="i-form" action="/api/contact" method="post" data-une-fois>
     <div class="n-champ">
       <label class="n-champ__label" for="contact-nom">Nom ou pseudo <span class="i-facultatif">(facultatif)</span></label>
       <input class="n-champ__saisie" id="contact-nom" name="nom" maxlength="80" autocomplete="name">

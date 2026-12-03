@@ -9,7 +9,7 @@ sys.path.insert(0, str(ICI.parent))
 import panneau_avis  # noqa: E402
 import referentiel  # noqa: E402
 
-CONFIG = {"url": "https://x.supabase.co", "cle": "k", "fournisseurs": ["google", "azure"]}
+CONFIG = {"url": "https://x.supabase.co", "cle": "k", "fournisseurs": ["google", "linkedin_oidc"]}
 MOUILLAGE = panneau_avis.html("Anse Noire", "mq/anse-noire", "mouillage", ["paysage", "roulis"], CONFIG)
 PORT = panneau_avis.html("Le Marin", "mq/marin", "port", [], CONFIG)
 DONNEES = panneau_avis.donnees(CONFIG)
@@ -54,7 +54,7 @@ class Panneau(unittest.TestCase):
         self.assertEqual([v for v, _ in DONNEES["faits"]["fond"]], [v for v, _ in dict((c, val) for c, _, _, val in referentiel.FAITS)["fond"]])
         self.assertEqual([s for _, services in DONNEES["autour"] for s, _ in services], list(referentiel.SERVICES))
         self.assertEqual([u for u, _ in DONNEES["unites"]], ["nuit", "bateau", "metre"])
-        self.assertEqual([(f[0], f[3]) for f in DONNEES["fournisseurs"]], [("google", True), ("facebook", False), ("azure", True), ("linkedin_oidc", False)])
+        self.assertEqual([(f[0], f[3]) for f in DONNEES["fournisseurs"]], [("google", True), ("facebook", False), ("linkedin_oidc", True)])
         self.assertTrue(all(f[2].startswith("<path") for f in DONNEES["fournisseurs"]))
 
     def test_script_coherent_avec_le_html(self):

@@ -58,6 +58,15 @@
     if (inscription) inscription.remove();
   }
 
+  // Formulaire envoyé une seule fois : sans ce verrou, chaque clic pendant le chargement envoyait un message de plus (03/12).
+  page.querySelectorAll('form[data-une-fois]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      if (f.dataset.envoi) { e.preventDefault(); return; }
+      f.dataset.envoi = '1';
+      f.querySelectorAll('[type=submit]').forEach(function (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
+    });
+  });
+
   // suivre(nom, params) : un événement de mesure d’audience (D078), remplacé par mesure.js ; sans lui, rien ne part.
   window.portolea = { apercu: apercu, dire: dire, aller: aller, suivre: function () {} };
 })();

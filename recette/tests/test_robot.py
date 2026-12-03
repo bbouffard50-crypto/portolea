@@ -62,6 +62,10 @@ class TestSite(FauxSite):
         ecrire(self.dist, "_headers", (self.dist / "_headers").read_text() + "/*\n  X-Robots-Tag: noindex\n")
         self.assertEqual(self.titres(), ["Bloc `/*` en double dans _headers"])
 
+    def test_site_sans_supabase(self):
+        self.page("fr/compte/index.html", "fr", "", '<div data-supabase-url="" data-supabase-cle=""></div>')
+        self.assertEqual(self.titres(), ["Site sans Supabase : comptes et itinéraires en mode test"])
+
     def test_lien_mort_relatif_et_srcset(self):
         self.page("fr/ile/index.html", "fr", "", '<a href="../absent/">x</a><img srcset="/a.webp 1x, /assets/carte/a.pmtiles 2x">')
         self.assertEqual(sorted(self.titres()), ["Lien interne mort : /a.webp", "Lien interne mort : /fr/absent/"])

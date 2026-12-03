@@ -75,6 +75,9 @@ jobs:
           PORTOLEA_METEO: ${{ vars.PORTOLEA_METEO }}
           PORTOLEA_FREQUENTATION: ${{ vars.PORTOLEA_FREQUENTATION }}
           PORTOLEA_FOURNISSEURS: ${{ vars.PORTOLEA_FOURNISSEURS }}   # boutons de connexion : seulement les fournisseurs prêts
+          PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}   # sans elles, le site se croit « site de test » (03/12)
+          PORTOLEA_SUPABASE_CLE: ${{ secrets.PORTOLEA_SUPABASE_CLE }}   # clé publique, écrite dans les pages de toute façon
+          PORTOLEA_COURRIELS: "1"   # Resend vérifié : le site promet l'e-mail de fin d'analyse
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
       - name: Node 24 (recette)
         if: inputs.recette

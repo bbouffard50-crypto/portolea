@@ -43,3 +43,12 @@ test('envoyé si gardé ou envoyé, erreur sinon', async () => {
   assert.equal(await ancre({ COURRIER: courrier(false) }), 'erreur');
   assert.equal(await ancre({}), 'erreur');
 });
+
+test('le même message renvoyé aussitôt (clics répétés) ne part qu’une fois', async () => {
+  const cles = new Map();
+  const memoire = { async get(k) { return cles.get(k) ?? null; }, async put(k, v) { cles.set(k, v); } };
+  let envois = 0;
+  const compteur = { async fetch() { envois += 1; return new Response(null, { status: 204 }); } };
+  for (let i = 0; i < 3; i++) assert.equal(await ancre({ CONTACTS: memoire, COURRIER: compteur }), 'envoye');
+  assert.equal(envois, 1);
+});
