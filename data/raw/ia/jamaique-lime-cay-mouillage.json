@@ -1,0 +1,724 @@
+{
+ "empreinte": "0d9a83aba98c4fb274c100ff87fce2d78e8b3c05",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Lime Cay",
+  "zone": "Jamaïque · Lime Cay",
+  "position_wgs84": "17.9182, -76.8199",
+  "connu": {
+   "amarrage": "Ancre (Type de mouillage)",
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "houle_de": "N ; S (Houle venant de)",
+   "fond": "sable ; vase (Nature du fond)",
+   "profondeur": "4–10 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Ancre hors chenaux commerciaux et zones interdites (Détail du statut (texte court))",
+   "activites": "culture et patrimoine ; excursions (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "maree": "Oui, à prendre en compte (Marée ou courant)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_location_voiture": "Sur place (Location de voitures)"
+  },
+  "guide": [
+   "Kingston / Port Royal ; Lime Cay et Pedro Cays",
+   "Amarrage, prix et fond : Royal Jamaica Yacht Club : visiteur sur accord, jusqu’à 9 pi de tirant d’eau à basse mer selon annuaire, différent d’un poste commercial. Lime Cay : excursion de jour selon météo et autorisation ; Pedro Cays : récifs éloignés, aucun poste yacht confirmé. Port Royal : entrée à surveiller. Fonds 4 à 10 m sur vase et sable ; abri des vents et houles du nord, mais brises thermiques et houle de sud/sud-est. Ancre hors chenaux commerciaux et zones interdites.",
+   "Services et visite : Kingston pour eau, carburant et pièces après arrangement, location de voiture et musées. Aucun service attribué aux cays ; pas de levage confirmé au club. Vigilance sur la sécurité à terre ; privilégier marinas et mouillages établis pour formalités et ravitaillement."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/jamaica/kingston-jamaica/view/docking",
+    "justification": "Mouillage abrité très fréquenté par les plaisanciers locaux ; une dizaine de bateaux paraît plausible, sans chiffre confirmé."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Abri classique contre les vents et houles du nord ; brises thermiques et houle de sud-est fréquentes."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Brises thermiques et rafales fréquentes dans la baie de Kingston ; le vent varie selon l'heure de la journée."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Saison cyclonique de juin à novembre ; houle de sud-est fréquente",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique atlantique de juin à novembre ; la houle de sud-est gêne le mouillage en plusieurs périodes de l'année."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu sur cet îlot sans infrastructure ; il faut le quitter en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Îlot inhabité sans infrastructure ; les formalités d'entrée se font à Kingston, côté Port Royal."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Kingston, via Port Royal (environ 3 km de l'îlot)",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "L'îlot est à environ 3 km au large de Port Royal, lui-même rattaché aux formalités de Kingston."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "court",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/place/jamaica/kingston-jamaica/view/docking",
+    "justification": "Le mouillage est adossé à une plage de sable blanc ; le trajet annexe vers la plage est donc court."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Petite plage de sable blanc bordant le mouillage ; débarquement possible directement depuis l'annexe."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot de sable et de corail dans le récif de Port Royal ; les sources ne détaillent pas la vie sous-marine."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "agreable",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot boisé pour moitié, sable blanc, vue dégagée sur la baie de Kingston ; cadre simple sans relief marqué."
+   },
+   {
+    "champ": "plage",
+    "valeur": "petite",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Les sources décrivent une petite plage de sable blanc, sans grande étendue."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Musique, foule et bateaux nombreux en journée les week-ends d'été et à Noël ; plus calme en semaine."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Musique et bateaux nombreux les week-ends d'été et à Noël ; calme en semaine",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Les week-ends de vacances attirent beaucoup de bateaux et de musique sur l'îlot."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot très fréquenté les week-ends d'été et à Noël ; en semaine, le mouillage reste plus calme."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends d'été et vacances de Noël",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Les sources signalent une forte affluence de bateaux sur ces périodes précises."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Vigilance habituelle à l'ancre et à terre dans la baie de Kingston ; aucun incident signalé dans mes sources."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun commerce sur place."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun commerce sur place."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun commerce sur place."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun commerce sur place."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun commerce sur place."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun commerce sur place."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure et sans quai ; aucun point d'eau sur place."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun approvisionnement en eau."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun carburant disponible sur place."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun carburant disponible sur place."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucune collecte de déchets sur place."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun tri sélectif sur place."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucune collecte d'huiles usagées sur place."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun pompage des eaux noires sur place."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucune pharmacie sur place."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun médecin sur place."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ; aucun service d'urgence ni hôpital sur place."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun atelier mécanique sur place."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucune voilerie sur place."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun service électronique sur place."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun gréement sur place."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucun shipchandler sur place."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni chantier ; aucun travel-lift sur place."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucune grue sur place."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni chantier ; aucune cale de halage sur place."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni chantier ; aucune aire de carénage sur place."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucune douche sur place."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucune laverie sur place."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure ni quai ; aucune recharge de gaz sur place."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot inhabité sans route ni arrêt ; aucun taxi ou bus sur place."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot inhabité sans quai de ferry ; aucune liaison régulière sur place."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot inhabité ; aucun aéroport sur place."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Lime_Cay",
+    "justification": "Îlot sans infrastructure, seulement un petit gazebo ouvert ; aucun distributeur sur place."
+   }
+  ],
+  "remarque": "Champs laissés vides faute de source fiable : bouees, tirant_max, longueur_max (le « 9 pi » du guide concerne le club, pas l'îlot), prix_montant, prix_devise, prix_detail, eau, nuisances, surete_note, paysage restant incertain. Le site Noonsite a répondu 403 à la lecture : les détails de mouillage (fond, abri, accueil) ne viennent que d'extraits de recherche. Le statut de fermeture de décembre 2020 n'a pas pu être confirmé comme levé ; à vérifier avant de proposer « statut » à jour. Les services « absent » reposent sur la description d'un îlot sans infrastructure ; les proximités à Port Royal (à environ 3 km) n'ont pas été renseignées.",
+  "_tours": 8,
+  "_cout_usd": 0.05844773
+ }
+}

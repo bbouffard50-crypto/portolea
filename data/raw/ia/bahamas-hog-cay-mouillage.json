@@ -1,0 +1,774 @@
+{
+ "empreinte": "f8c6a512d3cad7ea88b0bc77d93c2ded66119b13",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Hog Cay",
+  "zone": "Bahamas · Hog Cay",
+  "position_wgs84": "22.2526, -75.7479",
+  "connu": {
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "paysage": "Agréable (Paysage)"
+  },
+  "guide": [
+   "Ragged Islands / Jumentos : Water Cay, Flamingo Cay, Hog Cay et Duncan Town",
+   "Escale, fond et limites : Série de mouillages de beau temps sur sable selon côté ; très peu d’abris sûrs et aucun poste automatique par front d’ouest. Duncan Town n’est pas une escale facile de plein pour un bateau profond.",
+   "Services et accès à terre : Autonomie complète et marge de repli ; achats et transport uniquement si arrangeables à Duncan Town, pas de chantier."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Aucune bouée ni quai signalés ; le mouillage se fait à l'ancre sur fond de sable."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Aucune bouée aménagée ; pas de réservation",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Aucune bouée ni gestionnaire signalés ; mouillage libre à l'ancre."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "3–8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "3 à 8 m sur sable. Un point d'entrée indique 7–8 ft (≈2,1–2,4 m) ; sondages à vérifier sur place."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible aux Bahamas du Sud ; courants modestes hors passes (déduction non vérifiée)."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E ; SE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1280/hog-cay-lobster-hole-point",
+    "justification": "Abri relatif contre les alizés dominants d'est ; aucun abri quand le vent tourne à l'ouest."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Fronts froids d'hiver : vent d'ouest, aucun abri",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Un front d'ouest ne laisse aucun abri ; les fronts froids de saison font virer le vent."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone signalé ; l'ouragan Irma a détruit Duncan Town en 2017 ; à quitter en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "La source indique qu'aucun permis n'est requis et qu'aucune bouée n'est obligatoire."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Aucun permis requis ; mouillage libre à l'ancre",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Aucun permis ni bouée obligatoire signalés pour ce mouillage."
+   },
+   {
+    "champ": "approche",
+    "valeur": "delicate",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1280/hog-cay-lobster-hole-point",
+    "justification": "Cartes jugées peu précises autour de Lobster Hole Point ; approche prudente, sondages à vérifier."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_soir",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noforeignland.com/guides/countries/bs/areas/raggeds-jumentos",
+    "justification": "Repas partagés et feux de camp entre plaisanciers signalés sur la plage de Hog Cay."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Rouleur même par beau temps ; peu d'abri contre la houle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1280/hog-cay-lobster-hole-point",
+    "justification": "Roulis fort signalé même par temps établi ; mouillage peu protégé de la houle."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.sailblogs.com/member/finelion/298230",
+    "justification": "Quelques bateaux seulement sur les photos de récits de navigateurs ; pas de flotte fixe."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fond de sable blanc en eaux peu profondes des Bahamas du Sud ; eau généralement très claire."
+   },
+   {
+    "champ": "plage",
+    "valeur": "remarquable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1280/hog-cay-lobster-hole-point",
+    "justification": "Plage décrite comme l'une des plus belles des Bahamas ; cabane de plaisanciers à proximité."
+   },
+   {
+    "champ": "debarque_mouille",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plage de sable accessible en annexe ; débarquement probablement les pieds dans l'eau (déduction)."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Aucun permis ni droit de mouillage signalé ; mouillage gratuit selon la source."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Mouillage gratuit, aucun permis requis",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Aucun permis ni droit de mouillage signalé pour ce mouillage."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; Duncan Town n'offre que des ressources minimales, à plusieurs milles du mouillage."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucune boulangerie signalée à proximité."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucun marché signalé à proximité."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île isolée sans commerce signalé ; glace non disponible (déduction)."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; seule une cabane de plaisanciers existe, pas de restaurant."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de carburant fiable signalé ; ravitaillement en gazole non assuré."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de carburant fiable signalé ; ravitaillement en essence non assuré."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île isolée sans pharmacie signalée ; à vérifier avant le départ."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île isolée sans médecin signalé ; à vérifier avant le départ."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île isolée à 80 nm de la ville la plus proche ; pas d'hôpital signalé."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucun chantier ni mécanicien signalé."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucune voilerie signalée."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucun électricien ni électronicien signalé."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucun gréement signalé."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucun shipchandler signalé."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de chantier ; aucun travel-lift signalé sur l'île."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de chantier ; aucune grue signalée sur l'île."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de chantier ; aucune cale de halage signalée sur l'île."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de chantier ; aucune aire de carénage signalée sur l'île."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune installation sanitaire pour plaisanciers signalée ; cabane sans douche (déduction)."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune laverie signalée sur l'île isolée (déduction)."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune recharge de gaz signalée sur l'île isolée (déduction)."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucune location de voiture signalée sur l'île."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Très peu d'habitants et pas de transport régulier signalé ; taxi non disponible (déduction)."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Presque aucun service ; aucun distributeur signalé sur l'île."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/ragged-island-chain-hog-cay/",
+    "justification": "Pas de quai ni de point d'eau aménagé signalé au mouillage."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'équipement de collecte signalé pour les plaisanciers (déduction)."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de tri sélectif signalé sur l'île (déduction)."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de collecte d'huiles usagées signalée sur l'île (déduction)."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de pompage des eaux noires signalé ; aucun quai ni port aménagé (déduction)."
+   }
+  ],
+  "remarque": "Waterway Guide (page Lobster Hole Point) a répondu 403 à la lecture directe ; ses données (7–8 ft, abri contre les alizés, roulis) viennent des extraits de recherche. Sources divergentes sur la profondeur (7–8 ft contre 3–8 m) : d'où la confiance moyenne. Homonymes écartés (Hog Cay à Long Island et aux Exumas). Non renseignés faute de source : tirant_max, longueur_max, houle_de, vent_irregulier, capacite, clearance, clearance_detail, trajet_annexe, prix_devise, surete, surete_note, nuisances, fonds_marins, svc_bar, svc_eau_bidons, svc_ferry, svc_aeroport, svc_eau_bidons, svc_huiles inclus, svc_traiteur absent. Les services « absent » reposent sur la description d'une île très isolée ; à confirmer localement.",
+  "_tours": 7,
+  "_cout_usd": 0.046792185
+ }
+}

@@ -1,0 +1,896 @@
+{
+ "empreinte": "c891534db71e6f95ff552eeb2db24b84e2331527",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Saba Rock",
+  "zone": "Îles Vierges britanniques · Saba Rock",
+  "position_wgs84": "18.5035, -64.3582",
+  "connu": {
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_supermarche": "Sur place (Supermarché ou épicerie)",
+   "svc_restaurant": "Sur place (Restaurant)",
+   "svc_eau_quai": "Sur place (Plein d’eau au quai)",
+   "nature": "Port de plaisance public (Type d’installation)"
+  },
+  "guide": [
+   "Virgin Gorda : North Sound, Leverick Bay, Bitter End / Saba Rock ; Eustatia, Prickly Pear, Mosquito, Necker et Oil Nut Bay",
+   "Amarrage, fond et prix : Bassin abrité des alizés dans plusieurs secteurs mais accès entre récifs. Bouées ou quais à Leverick/Bitter End/Saba Rock selon opérateur, marina sur accord à Oil Nut Bay. Necker/Mosquito et autres approches privées ou sensibles : pas de débarquement libre. Entrée principale par le chenal balisé au nord-ouest, tirant d’eau profond. Fonds 4 à 12 m sur sable et vase de très bonne tenue ; protection totale contre la houle océanique, plan d’eau plat même par alizés soutenus. Zones d’ancre autour de Prickly Pear et Biras Creek.",
+   "Services et visite : Réserver eau/essence/gazole avant de quitter le ponton, petit avitaillement et restauration dans le Sound. Pas de portique présumé sur chacun des îlots. Leverick Bay Marina : carburant, eau douce, supérettes ; pontons à annexes et restaurants à Bitter End et Saba Rock."
+  ],
+  "manquants": [
+   {
+    "champ": "visiteurs",
+    "libelle": "Accueil des visiteurs",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "reservation": "Sur réservation seulement",
+     "non": "Non (club privé, pêche, commerce)"
+    }
+   },
+   {
+    "champ": "tirant_entree",
+    "libelle": "Tirant d’eau à l’entrée (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "chenal",
+    "libelle": "Chenal",
+    "genre": "choix",
+    "valeurs": {
+     "balise": "Balisé",
+     "non_balise": "Non balisé",
+     "maree": "Assujetti à la marée"
+    }
+   },
+   {
+    "champ": "vhf",
+    "libelle": "Canal VHF",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "pont",
+    "libelle": "Pont, écluse, horaires d’entrée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "poste",
+    "libelle": "Type de poste",
+    "genre": "multi",
+    "valeurs": {
+     "catway": "Catway ou ponton flottant",
+     "pendille": "Pendilles, cul au quai",
+     "couple": "À couple",
+     "quai": "Le long d’un quai",
+     "bouee": "Bouée du port"
+    }
+   },
+   {
+    "champ": "places",
+    "libelle": "Places au total (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "places_visiteurs",
+    "libelle": "Places visiteurs (nombre)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "tirant_poste",
+    "libelle": "Tirant d’eau aux postes (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "catamarans",
+    "libelle": "Catamarans",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Acceptés",
+     "limite": "Places larges limitées",
+     "non": "Refusés"
+    }
+   },
+   {
+    "champ": "reservation",
+    "libelle": "Réservation",
+    "genre": "choix",
+    "valeurs": {
+     "en_ligne": "En ligne",
+     "telephone": "Téléphone ou VHF",
+     "arrivee": "À l’arrivée seulement",
+     "obligatoire": "Obligatoire"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "politique_cyclone",
+    "libelle": "Consigne cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "reste": "Les bateaux restent",
+     "evacuation": "Évacuation imposée",
+     "ferme": "Port fermé en saison"
+    }
+   },
+   {
+    "champ": "tension",
+    "libelle": "Tension au quai",
+    "genre": "multi",
+    "valeurs": {
+     "110": "110 V",
+     "220": "220 V",
+     "380": "380 V"
+    }
+   },
+   {
+    "champ": "frequence",
+    "libelle": "Fréquence",
+    "genre": "choix",
+    "valeurs": {
+     "50": "50 Hz",
+     "60": "60 Hz"
+    }
+   },
+   {
+    "champ": "amperage",
+    "libelle": "Ampérage (16 A, 32 A, 50 A…)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "gardiennage",
+    "libelle": "Gardiennage",
+    "genre": "choix",
+    "valeurs": {
+     "24h": "24 h sur 24",
+     "jour": "De jour",
+     "aucun": "Aucun"
+    }
+   },
+   {
+    "champ": "acces_controle",
+    "libelle": "Accès contrôlé aux pontons",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "aide_amarrage",
+    "libelle": "Aide à l’amarrage",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "langues",
+    "libelle": "Langues parlées",
+    "genre": "multi",
+    "valeurs": {
+     "fr": "français",
+     "en": "anglais",
+     "es": "espagnol",
+     "nl": "néerlandais"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix pour un voilier de 12 m (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_unite",
+    "libelle": "Unité du prix",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Par nuit et par bateau",
+     "pied": "Par pied et par nuit",
+     "metre": "Par mètre et par nuit"
+    }
+   },
+   {
+    "champ": "prix_inclus",
+    "libelle": "Ce que le prix comprend (eau, électricité, wifi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "aeroport_min",
+    "libelle": "Aéroport (minutes en taxi)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "saison_pleine",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_bassin",
+    "libelle": "Abri du bassin",
+    "genre": "choix",
+    "valeurs": {
+     "ferme": "Bassin fermé, calme par tout temps",
+     "calme": "Calme, clapot par vent fort",
+     "ressac": "Ressac par certaines houles",
+     "agite": "Souvent agité",
+     "intenable": "Intenable par certaines houles"
+    }
+   },
+   {
+    "champ": "approche",
+    "libelle": "Approche",
+    "genre": "choix",
+    "valeurs": {
+     "nuit": "Facile, même de nuit",
+     "jour": "Facile de jour",
+     "balise": "Dangers balisés, attention",
+     "delicate": "Délicate, de jour seulement",
+     "technique": "Technique : récifs, casiers"
+    }
+   },
+   {
+    "champ": "installations",
+    "libelle": "État des installations",
+    "genre": "choix",
+    "valeurs": {
+     "neuves": "Neuves ou excellentes",
+     "bonnes": "Bon état",
+     "correctes": "Correctes",
+     "vetustes": "Vétustes",
+     "dangereuses": "Dangereuses"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "sanitaires",
+    "libelle": "Sanitaires",
+    "genre": "choix",
+    "valeurs": {
+     "impeccables": "Impeccables",
+     "corrects": "Corrects",
+     "vetustes": "Vétustes",
+     "sales": "Sales",
+     "sans_objet": "Aucun"
+    }
+   },
+   {
+    "champ": "accueil",
+    "libelle": "Accueil",
+    "genre": "choix",
+    "valeurs": {
+     "chaleureux": "Chaleureux, aide à l’amarrage",
+     "bon": "Bon",
+     "correct": "Correct",
+     "indifferent": "Indifférent",
+     "mauvais": "Mauvais"
+    }
+   },
+   {
+    "champ": "disponibilite",
+    "libelle": "Disponibilité des places",
+    "genre": "choix",
+    "valeurs": {
+     "assuree": "Place presque assurée",
+     "generalement": "Généralement de la place",
+     "reserver": "Réserver en saison",
+     "complet": "Souvent complet",
+     "rarement": "Rarement de place"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "proprete",
+    "libelle": "Propreté du bassin et des quais",
+    "genre": "choix",
+    "valeurs": {
+     "impeccable": "Impeccable",
+     "correcte": "Correcte",
+     "negligee": "Négligée",
+     "polluee": "Polluée : hydrocarbures, déchets"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "libelle": "Plein d’eau au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "libelle": "Électricité au quai : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gazole_tarif",
+    "libelle": "Gazole : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_essence_tarif",
+    "libelle": "Essence : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_douches_tarif",
+    "libelle": "Douches : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_toilettes_tarif",
+    "libelle": "Toilettes : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_wifi_tarif",
+    "libelle": "Wifi : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_laverie_tarif",
+    "libelle": "Laverie : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_eaux_noires_tarif",
+    "libelle": "Pompage des eaux noires : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "libelle": "Poubelles : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_tri_tarif",
+    "libelle": "Tri sélectif : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_huiles_tarif",
+    "libelle": "Huiles usagées : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "libelle": "Glace : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   },
+   {
+    "champ": "svc_gaz_tarif",
+    "libelle": "Recharge de gaz : tarif",
+    "genre": "choix",
+    "valeurs": {
+     "compris": "Compris dans la nuitée",
+     "gratuit": "Gratuit",
+     "payant": "Payant"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_electricite_quai": "Électricité au quai",
+    "svc_douches": "Douches",
+    "svc_toilettes": "Toilettes",
+    "svc_wifi": "Wifi",
+    "svc_laverie": "Laverie",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_glace": "Glace",
+    "svc_gaz": "Recharge de gaz",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_bar": "Bar ou snack",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_stockage_sec": "Stockage à sec",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "visiteurs",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Le resort loue des pontons et des bouées de mouillage aux plaisanciers de passage, sans réservation imposée."
+   },
+   {
+    "champ": "tirant_entree",
+    "valeur": "2.2",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/topics/219345.html",
+    "justification": "Forum : minimum cité de 2,2 m à l'entrée nord, environ 2,3 m par le North Sound ; chiffres anecdotiques, datés."
+   },
+   {
+    "champ": "chenal",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/topics/219345.html",
+    "justification": "Passe balisée en rouge et vert, mais une paire de bouées manque près de Saba Rock et d'anciennes bouées traînent."
+   },
+   {
+    "champ": "vhf",
+    "valeur": "16",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://ilovevirgingorda.squarespace.com/virgin-gorda-marinas",
+    "justification": "Le personnel du dock écoute le canal 16 pour l'assistance ; aucun canal de travail propre au port trouvé."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/topics/219345.html",
+    "justification": "Les profondeurs du chenal entre Saba Rock et Bitter End sont données à marée basse ; marée faible mais à considérer."
+   },
+   {
+    "champ": "poste",
+    "valeur": "catway;bouee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Le port annonce 7 pontons (slips) et 18 bouées de mouillage."
+   },
+   {
+    "champ": "places",
+    "valeur": "25",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Total annoncé : 7 slips et 18 bouées de mouillage."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "24",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Capacité annoncée jusqu'à 80 pieds, soit environ 24 m."
+   },
+   {
+    "champ": "reservation",
+    "valeur": "telephone",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Réservation via le formulaire de contact du port ; téléphone et courriel listés sur la page tarifs."
+   },
+   {
+    "champ": "tension",
+    "valeur": "110;220",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Branchements annoncés en 30 A et 50 A (clim), ce qui correspond aux 110 V et 220 V usuels aux BVI."
+   },
+   {
+    "champ": "frequence",
+    "valeur": "60",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les BVI suivent le réseau électrique américain, en 60 Hz."
+   },
+   {
+    "champ": "amperage",
+    "valeur": "30 A ; 50 A",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Prises annoncées en 30 A (30 $ la nuit) et en 50 A (50 $ la nuit, avec climatisation)."
+   },
+   {
+    "champ": "langues",
+    "valeur": "en",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Langue officielle des Îles Vierges britanniques, parlée par le personnel."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saba Rock n'est pas un port d'entrée ; formalités à faire à Spanish Town ou à Road Town."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Spanish Town (Virgin Gorda) ou Road Town (Tortola)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Ports d'entrée des BVI les plus proches ; Spanish Town pour Virgin Gorda."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "40",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Bouée de mouillage affichée à 40 $ la nuit ; des relevés plus anciens donnaient 30 $ hors réservation le jour même."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Tarifs affichés en dollars américains sur la page du port."
+   },
+   {
+    "champ": "prix_unite",
+    "valeur": "nuit",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Le mouillage est facturé par bateau et par nuit ; les pontons, eux, sont au pied."
+   },
+   {
+    "champ": "saison_pleine",
+    "valeur": "Décembre à juillet ; pic du 16 déc. au 4 janv.",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Tarif pontons valable de décembre à juillet ; tarif de pointe du 16 décembre au 4 janvier."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee;gastronomie",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Plongée dans le North Sound et restauration sur place au resort."
+   },
+   {
+    "champ": "abri_bassin",
+    "valeur": "ferme",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bassin protégé par les récifs du North Sound ; plan d'eau plat même par alizés soutenus, selon le guide."
+   },
+   {
+    "champ": "approche",
+    "valeur": "balise",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.traveltalkonline.com/ubbthreads.php/topics/219345.html",
+    "justification": "Passe balisée mais récifs et têtes de corail à 1,8-2 m près de Saba Rock et Bitter End ; aller doucement."
+   },
+   {
+    "champ": "disponibilite",
+    "valeur": "reserver",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Mouillages très demandés ; réservation conseillée en haute saison, notamment en décembre."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Vue sur le North Sound et les îlots, paysage de carte postale des BVI."
+   },
+   {
+    "champ": "svc_eau_quai_tarif",
+    "valeur": "payant",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Eau facturée 0,25 $ le gallon hors forfait pontons."
+   },
+   {
+    "champ": "svc_electricite_quai_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Électricité facturée 30 $ la nuit en 30 A et 50 $ en 50 A."
+   },
+   {
+    "champ": "svc_glace_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Sac de glace vendu 5 $ sur la page tarifs du port."
+   },
+   {
+    "champ": "svc_poubelles_tarif",
+    "valeur": "payant",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Dépôt des ordures facturé 5 $ le sac."
+   },
+   {
+    "champ": "svc_electricite_quai",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Prises 30 A et 50 A proposées au quai, à la nuitée."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Sacs de glace vendus sur place, 5 $ le sac."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "sur_place",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://sabarock.com/marina-slips-and-moorings",
+    "justification": "Dépôt des ordures sur place, 5 $ le sac."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Restaurant et bar du resort sur l'île, en complément de la restauration déjà connue."
+   }
+  ],
+  "remarque": "Pages lues : sabarock.com (tarifs, capacité, branchements) et un fil de forum traveltalkonline (profondeurs, balisage). La page Noonsite a répondu 403. Le tarif du mouillage (40 $) est confirmé sur la page du port, mais la page n'est pas datée ; un tarif de 2021 indiquait 30 $ hors réservation le jour même. Les tarifs d'eau au quai et de la nuitée sont à vérifier auprès du port (+1-284-393-9220). Champs laissés vides faute de source fiable : houle, cyclone, sanitaires, gardiennage, douches, toilettes, wifi, laverie, tarifs gazole/essence, aéroport, etc. Le champ « approche » s'appuie sur des témoignages de forum, à confirmer sur carte officielle. Pas de canal VHF propre à Saba Rock trouvé : « 16 » provient d'un guide de Virgin Gorda.",
+  "_tours": 7,
+  "_cout_usd": 0.044704465
+ }
+}

@@ -1,0 +1,789 @@
+{
+ "empreinte": "d1fa6a5f0752ebaa70365d584b4be19ccc0bb840",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Isla Culebrita",
+  "zone": "Porto Rico · Isla Culebrita",
+  "position_wgs84": "18.3153, -65.2314",
+  "connu": {
+   "roulis": "Rouleur par certaines houles ou sillages (Houle et roulis)",
+   "fond": "sable (Nature du fond)",
+   "activites": "randonnée ; culture et patrimoine (Activités)",
+   "paysage": "Agréable (Paysage)",
+   "approche": "Délicate, de jour seulement (Approche)"
+  },
+  "guide": [
+   "Culebrita, Cayo Luis Peña, Cayo Norte et petits îlots",
+   "Amarrage, fond et prix : Mouillage de beau temps seulement là où autorisé, sable discontinu, récif, chenaux profonds et changement rapide des fonds. Confirmer la limite de durée et le droit de nuit. Un mouillage cartographié n’autorise pas un débarquement sur un îlot privé ou de refuge.",
+   "Services et visite : Autonomie totale, phare de Culebrita et randonnée si accès ouvert. Pas d’eau, carburant, magasin ou chantier."
+  ],
+  "manquants": [
+   {
+    "champ": "amarrage",
+    "libelle": "Type de mouillage",
+    "genre": "multi",
+    "valeurs": {
+     "ancre": "Ancre",
+     "bouee": "Bouée",
+     "quai": "Quai",
+     "aussiere": "Aussière à terre"
+    }
+   },
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "amarrage",
+    "valeur": "ancre; bouee",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Mouillage à l'ancre permis, et plusieurs bouées DNR disponibles dans la baie nord de Culebrita, selon la page citée."
+   },
+   {
+    "champ": "bouees",
+    "valeur": "Plusieurs bouées DNR, gratuites, usage de jour ; contrôler l'amarre (une bouée a déjà échoué)",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Bouées DNR gratuites, prévues pour la journée ; l'auteur conseille de vérifier chaque bouée après amarrage. Nombre exact inconnu."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Culebrita",
+    "justification": "Grande baie pouvant accueillir beaucoup de bateaux ; très fréquentée le week-end par les plaisanciers de Porto Rico (extrait de recherche, page non lue)."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Marnage faible en mer des Antilles ; aucun courant de marée signalé dans les sources consultées."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "S",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Baie ouverte au nord : l'île protège en principe du vent et de la houle venant du sud. Déduction géographique, non détaillée."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "N",
+    "confiance": "haute",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Mouillage exposé aux houles de fond venant du nord, d'après la page citée, qui le considère comme une escale de jour."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre : saison cyclonique ; houles de nord fréquentes en hiver",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Saison cyclonique des Antilles de juin à novembre ; houles du nord plus fréquentes pendant l'hiver boréal."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu à Culebrita dans les sources consultées : le bateau doit quitter le mouillage en cas d'alerte."
+   },
+   {
+    "champ": "statut",
+    "valeur": "restreint",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Culebrita",
+    "justification": "Île faisant partie du refuge faunique de Culebra ; accès terrestre de jour seulement, autorisation requise pour d'autres zones."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Refuge faunique de Culebra ; randonnée de jour ; munitions non explosées, zones sensibles",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.fws.gov/refuge/culebra/visit-us",
+    "justification": "Les sentiers publics sont ouverts de 6 h à 18 h ; le refuge signale des munitions non explosées et une grande sensibilité écologique."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans bureau d'entrée ; aucun service d'immigration ou de douane mentionné dans les sources consultées."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "Bouées DNR gratuites et mouillage libre selon la page citée ; date de l'information non précisée, tarifs susceptibles de changer."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "USD",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Porto Rico est un territoire américain : la devise de référence est le dollar US."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouées DNR gratuites, prévues de jour ; passer la nuit se fait à ses risques",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.yachtwarriors.com/top-5-culebra-anchorages-in-the-spanish-virgin-islands",
+    "justification": "La page indique que les bouées sont réservées au jour et que l'usage de nuit se fait à ses risques ; règle peu appliquée."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Culebrita",
+    "justification": "Mouillage très fréquenté le week-end par les plaisanciers ; ambiance animée en journée (extrait de recherche, page non lue)."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Culebrita",
+    "justification": "Décrit comme un lieu de week-end très populaire ; il peut être encombré les jours de fête (extrait de recherche, page non lue)."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Week-ends et jours fériés, plaisanciers de Porto Rico",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Culebrita",
+    "justification": "Pic de fréquentation signalé le week-end, par les plaisanciers venus de Porto Rico (extrait de recherche)."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://en.wikipedia.org/wiki/Culebrita",
+    "justification": "Playa Tortuga, sur la côte nord, est la plage principale de l'île et un site de ponte des tortues marines."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "interessants",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/Culebrita",
+    "justification": "Récif au large de la côte sud ; baignade et snorkeling médiocres près du mouillage à cause des herbiers et de la vase."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, « autonomie totale » : aucun magasin sur place, les commerces sont à Culebra."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans commerce ni service ; le plus proche est à Culebra."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans commerce ni service ; aucun marché sur place."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans commerce ni service ; aucune vente de glace sur place."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans commerce ni service ; aucun restaurant sur place."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans commerce ni service ; aucun bar ni snack sur place."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun quai ni point d'eau : le guide indique « pas d'eau » sur l'île."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'eau sur l'île selon le guide ; il faut emporter son eau."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de carburant sur l'île selon le guide ; le plus proche est à Culebra."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de carburant sur l'île selon le guide ; le plus proche est à Culebra."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île sans service de collecte ; les déchets échoués sont signalés, il faut remporter ses ordures."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans infrastructure de tri ; il faut remporter ses déchets."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans chantier ni collecte d'huiles usagées."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans station de pompage des eaux noires."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans service de santé ; la pharmacie la plus proche est à Culebra."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans service médical ; les soins se trouvent à Culebra."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans hôpital ; les urgences se situent à Culebra ou sur l'île principale."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans chantier ni mécanicien ; le guide signale l'absence de chantier."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans voilerie ni service nautique."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans service d'électricité ou d'électronique."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans atelier de gréement."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans shipchandler ; le guide signale l'absence de magasin."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni de travel-lift sur l'île, selon le guide."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni de grue sur l'île, selon le guide."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni de cale de halage sur l'île, selon le guide."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de chantier ni d'aire de carénage sur l'île, selon le guide."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans installations sanitaires ni douches."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans laverie."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée, sans recharge de gaz ; le guide signale l'absence de services."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans route ni location de voitures ; la location se fait à Culebra."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de taxi ni de bus sur l'île ; le transport vers Culebra se fait par bateau."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de ferry sur l'île ; les navettes partent de Culebra."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aéroport sur l'île ; l'aéroport le plus proche est sur l'île principale."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Île inhabitée sans distributeur de billets."
+   }
+  ],
+  "remarque": "La page CruisersWiki a répondu en 403 : les informations tirées de son extrait de recherche (capacité, calme, affluence) n'ont pas été vérifiées sur la page elle-même. La règle de bouées (usage de jour, gratuit) vient d'un guide en ligne non daté ; aucune source officielle DRNA trouvée. Profondeur, tirant, longueur, trajet en annexe et débarquement restent absents faute de source fiable. Les champs svc_* reposent sur la description « autonomie totale » du dossier et sur le fait que l'île est inhabitée ; ils n'ont pas été vérifiés sur le web.",
+  "_tours": 9,
+  "_cout_usd": 0.051316205
+ }
+}

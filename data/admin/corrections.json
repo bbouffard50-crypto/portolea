@@ -1,6 +1,324 @@
 {
  "a_rattacher": [],
  "lieux": {
+  "caraibes-gps/1.07/Honeymoon Harbour": {
+   "description": "Gun Cay est une île étroite et inhabitée au sud de Bimini, à environ 9 milles, juste au nord de North Cat Cay. Son phare, construit en 1836, se dresse à l'extrémité sud. Honeymoon Harbour est la petite anse au nord de l'île, avec une plage et un ponton. On y mouille de jour sur ancre, sur le sable. Les raies de l'anse attirent les visiteurs venus de Bimini. Il n'y a ni eau, ni commerce, ni service : il faut tout apporter et tout remporter. C'est une halte de jour, pas un abri pour la nuit. Les formalités d'entrée se font à Bimini ou à la marina de Cat Cay, toutes deux ports d'entrée.",
+   "lat": 25.5869165,
+   "lon": -79.3019329,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : Wikipedia « Gun Cay » (9 milles au sud de Bimini, phare 1836), bahamas.com/islands/bimini (raies de Honeymoon Harbour), douanes bahamascustoms.gov.bs/about-us, lus le 28/11/2026. Point : OSM way 947774223 (ponton « Honeymoon Harbour Beach », addr:place Gun Cay), identique au repère existant Honeymoon Harbour. Mouillage de jour conformément à la mention du fondateur ; pas de source officielle sur les fonds.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.11/Hoffman’s Cay": {
+   "description": "Hoffman's Cay est une île inhabitée du sud des Berry Islands, entourée d'autres petits cays comme White Cay et les Gaulding Cays. On y vient en bateau, puis en annexe jusqu'à la plage, pour visiter un trou bleu d'environ 600 pieds de large, caché derrière des pins et dominé par une falaise d'environ 20 pieds. Des ruines de pierre se trouvent non loin. Le mouillage se fait sur ancre, sur le sable, par beau temps. L'île n'a ni eau, ni commerce, ni service ; il faut être autonome et remporter ses déchets. L'abri est limité en cas de front : c'est plutôt une halte de jour ou de beau temps. Les formalités d'entrée se font à Chub Cay ou à Great Harbour Cay, ports d'entrée des Berry Islands.",
+   "lat": 25.6354339,
+   "lon": -77.7460952,
+   "modifie_le": "2026-12-03",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : bahamas.com/islands/berry-islands (trou bleu, falaise, ruines), Wikipedia « Chub Cay » (accès par bateau seulement), douanes bahamascustoms.gov.bs/about-us, lus le 28/11/2026. Point : OSM way 1469204796 (plage), dans l'échancrure nord-ouest de l'île en fer à cheval, 0,95 km du repère d'île. Aucune source officielle ne décrit précisément le mouillage : halte d'annexe pour le trou bleu ; côté et fonds à confirmer.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.16/Great Guana Cay": {
+   "description": "Great Guana Cay est une île-barrière étroite d'environ 7 milles, au centre des Abacos, face à Marsh Harbour. Son village d'environ 150 habitants, aux maisons loyalistes, entoure un port naturel bordé de pontons privés et de quais de restaurants. On mouille sur ancre dans ce port en laissant libres les accès aux pontons, ou l'on prend un quai avec l'accord de son exploitant. À pied, on traverse l'île jusqu'à la longue plage côté océan, d'environ 5,5 milles, bordée de récifs coralliens où les tortues viennent pondre. Le nord de l'île est occupé par un club privé de golf et sa marina. Pour les formalités d'entrée, la marina de Baker's Bay et Marsh Harbour sont ports d'entrée.",
+   "modifie_le": "2026-12-03",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : Wikipedia « Great Guana Cay » (lu le 28/11/2026) ; port d'entrée « Baker's Bay Marina, Guana Cay » : bahamascustoms.gov.bs/about-us. Point : repère existant, identique à GeoNames 3572293 (village), à 300 m des pontons du port (OSM ways 623589733 à 623589745). Le fond de sable n'est pas sourcé officiellement (mention du fondateur).",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.17/Fox Town": {
+   "description": "Fox Town est un petit village sur la côte nord de Little Abaco, l'île qui prolonge Great Abaco vers l'ouest. Le front de mer donne sur le banc et compte plusieurs pontons, dont un au centre du village près des stations-service. On mouille devant le village sur ancre en restant à distance des pontons et des hauts-fonds, et l'on débarque en annexe. Le village offre une épicerie, du carburant routier, un restaurant, un loueur de bateaux et une maison d'hôtes. Le ferry vers Grand Bahama part de Crown Haven, le village voisin à l'ouest. Fox Town n'est pas un port d'entrée : les formalités se font à Spanish Cay ou à Green Turtle Cay. Les services nautiques restent minimes : il faut prévoir eau et gazole.",
+   "lat": 26.920126,
+   "lon": -77.7905392,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : Wikipedia « Abaco Islands » (Fox Town, village du nord), OSM API map du 28/11/2026 (pontons, carburant, commerces), douanes bahamascustoms.gov.bs/about-us. Point : OSM way 337441685 (pontons au centre du village, côte nord), 0,4 km du repère existant Fox Town ; Fox Town est à 15 km du repère d'île de Little Abaco, d'où lieu_cle = Fox Town. Aucune source officielle ne décrit le mouillage : à valider.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.17/Grand Cay": {
+   "description": "Grand Cay est un petit cay habité au nord des Abacos, juste au sud de Walker's Cay, long d'environ un mille. Son village de pêcheurs compte quelques centaines d'habitants qui vivent de la pêche et de la langouste. Le bassin du village est bordé de nombreux pontons privés et de quelques quais à carburant ; un chenal balisé y mène. On s'amarre à un quai avec l'accord de son exploitant, ou l'on mouille hors du chenal en laissant le passage libre. Le village a une école, quelques restaurants et des commerces de base. Un bureau des douanes est installé à Grand Cay : il faut le contacter à l'avance pour savoir si l'entrée peut s'y faire, sinon les formalités se font à Spanish Cay ou à Green Turtle Cay. Les petits cays voisins se visitent en annexe.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : Wikipedia « Grand Cay » (lu le 28/11/2026 via l'API extracts) et liste des douanes bahamascustoms.gov.bs/about-us (bureau « Grand Cay »). Point : repère existant, identique à GeoNames 11694815 (siège du district), à 50 m du nœud OSM place=hamlet 14311056507. Pas de quai public identifié dans OSM : le sous-type Port / quai repose sur les quais à carburant cités par Wikipedia.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.26/Cambridge Cay": {
+   "description": "Cambridge Cay, aussi appelé Little Bell Island, est une île inhabitée au sud du parc national des Exuma Cays. Le parc y entretient un champ de bouées, le plus méridional des huit champs du parc ; il est réputé abrité par la plupart des vents. Les bouées ne se réservent pas : on prend une bouée libre, puis on paie la redevance journalière, qui dépend de la longueur du bateau. L'ancre est interdite dans le champ de bouées et sur le corail. Tout le parc est une zone sans prélèvement : ni pêche, ni conques, ni langoustes, ni coquillages. Aucun service à terre et aucune collecte des déchets : tout ce qui entre dans le parc en ressort. Les animaux restent sur les plages, en laisse. En annexe, on rejoint le Sea Aquarium, l'épave d'avion immergée et, par mer calme, les grottes de Rocky Dundas. Le bureau du parc répond sur VHF 09. Formalités d'entrée avant d'arriver, dans un port d'entrée des Bahamas.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Champ de bouées : BNT Quick Guide ECLSP (bnt.bs/storage/2021/12/…pdf, liste nord-sud des 8 champs) ; règles et tarifs : bnt.bs/payexumapark et règlement PDF du parc, lus le 28/11/2026. Point : repère existant, identique à GeoNames 3572070 « Little Bell Island » ; pas de plage cartographiée côté ouest dans OSM (coastline way 22579045), d'où le centre de l'île.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.26/Hawksbill Cay": {
+   "description": "Hawksbill Cay est une île inhabitée du parc national des Exuma Cays, entre Shroud Cay au nord et Warderick Wells au sud. Le parc y entretient deux champs de bouées, l'un au nord, l'autre au sud, tous deux sur la côte ouest qui donne sur le banc, devant de longues plages de sable. Les bouées ne se réservent pas : on prend une bouée libre, puis on paie la redevance journalière, qui dépend de la longueur du bateau. L'ancre est interdite dans les champs de bouées et sur le corail. Tout le parc est sans prélèvement : ni pêche, ni conques, ni langoustes, ni coquillages. Pas de service ni de collecte des déchets. On reste sur les sentiers balisés, les animaux restent sur les plages, en laisse. Hawksbill fait partie des trois îles du parc où le camping est permis, avec un permis. Le bureau du parc répond sur VHF 09. Formalités d'entrée avant d'arriver, dans un port d'entrée des Bahamas.",
+   "lat": 24.4713496,
+   "lon": -76.7711223,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Champs de bouées : BNT Quick Guide ECLSP (« Hawksbill (North) », « Hawksbill (South) »), règlement PDF et bnt.bs/payexumapark, lus le 28/11/2026. Point : OSM way 554978889 (plage, centre des nœuds) sur la côte ouest (vérifiée sur coastline way 22579428), 0,6 km du repère d'île ; position exacte des deux champs non donnée par le parc, d'où un point central à préciser.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.26/O’Brien’s Cay": {
+   "description": "O'Brien's Cay est un petit cay du sud du parc national terrestre et marin des Exumas, entre Hog Cay et Cambridge Cay. Le parc y entretient un champ de bouées, attribué au premier arrivé, sans réservation. On paie ensuite en ligne en fonction de la longueur, à partir de 27,27 BSD plus TVA. L'ancre est interdite dans les champs de bouées et sur le corail. Tout près, l'Aquarium et l'épave d'un avion posée par environ 15 pieds d'eau attirent les nageurs. Le courant peut y être fort : rester dans l'anse ou venir à l'étale, sans toucher le récif. Une redevance de 14 BSD par personne et par jour s'applique à la plongée. Le parc interdit toute pêche et tout prélèvement, et n'a pas de collecte des déchets. Le camping exige un permis. Le parc répond sur la VHF 09. Formalités avant d'entrer dans le parc, dans un port d'entrée des Bahamas.",
+   "lat": 24.3266133,
+   "lon": -76.5573179,
+   "modifie_le": "2026-12-03",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Champ de bouées, site de l'Aquarium et redevances tirés du guide du Bahamas National Trust (PDF ECLSP, texte extrait le 28/11/2026), règles du parc (PDF BNT) et tarifs bnt.bs/payexumapark. Point : OSM node 13247426701 (place=locality, name=The Aquarium), lu dans l'API OSM le 28/11/2026, à 0,8 km du repère ; la position exacte du champ de bouées n'est pas publiée par le parc.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.26/Shroud Cay": {
+   "description": "Shroud Cay marque l'entrée nord du parc national terrestre et marin des Exumas. L'île est faite de nombreux îlots reliés par un dédale de criques et de mangrove. Le parc y entretient un champ de bouées attribué au premier arrivé, sans réservation. On paie en ligne ensuite, en fonction de la longueur, à partir de 27,27 BSD plus TVA. L'ancre reste interdite dans le champ et sur le corail ; ailleurs elle se paie au pied. Les criques se visitent en annexe au ralenti, en kayak ou en paddle. Seule la crique nord est ouverte aux annexes à moteur, sans sillage ; les autres leur sont fermées. Le parc interdit toute pêche et tout prélèvement et ne collecte aucun déchet. Les chiens restent sur les plages. Le parc répond sur la VHF 09. Formalités avant, dans un port d'entrée des Bahamas.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Champ de bouées et criques tirés du guide du Bahamas National Trust (PDF ECLSP) et des règles du parc (PDF BNT), tarifs sur bnt.bs/payexumapark, lus le 28/11/2026. Point : repère existant Shroud Cay, qui porte le nom du champ dans la liste du parc ; la position exacte du champ n'est publiée ni par le parc ni dans OSM (seules des plages sans nom), à affiner.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.28/Black Point": {
+   "description": "Black Point est le village de Great Guana Cay, dans les Exumas, au sud du parc national des Exuma Cays. Le village a une petite piste d'aviation et quelques restaurants. Le mouillage se trouve devant le village, sur la côte ouest qui donne sur le banc, avec un quai public où l'on débarque en annexe. Black Point Public Dock est un port d'entrée des Exumas : mieux vaut prévenir la douane des Exumas avant d'arriver. À terre, on trouve un ravitaillement de base et de quoi manger. Les cays voisins se rejoignent en annexe par beau temps.",
+   "lat": 24.09857,
+   "lon": -76.4010891,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Port d'entrée : bahamascustoms.gov.bs/about-us (« Black Point Public Dock », lu le 28/11/2026) ; population : Wikipedia « Black Point, Bahamas ». Point : OSM way 552709343 (pier sans nom, centre des nœuds), côte ouest vérifiée sur la coastline way 22586254 ; lieu_cle = repère existant Black Point (GeoNames 3572796, 1 km plus à l'est).",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.28/Little Farmer’s Cay": {
+   "description": "Little Farmer's Cay est une petite île habitée des Exumas, avec 66 habitants recensés en 2010. Le Farmer's Cay Yacht Club occupe sa pointe nord-ouest, à 9 milles de Black Point et à 15 milles de Staniel Cay. Il offre des places à quai et des bouées, le courant à quai, un restaurant, un bar et quelques chambres. Le nombre de places n'est pas publié : appeler le club avant de venir. Le gazole, l'eau et le levage ne sont pas annoncés, il faut donc arriver avec son autonomie. Une piste d'aviation dessert l'île. Le premier vendredi de février, l'île fête sa régate annuelle. L'île n'est pas un port d'entrée : faire les formalités avant, dans un port d'entrée des Bahamas, avec le permis de croisière exigé des bateaux étrangers.",
+   "lat": 23.9640953,
+   "lon": -76.3234927,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Farmer's Cay Yacht Club",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Marina et services lus sur la page officielle du tourisme bahaméen (bahamas.com, Farmer's Cay Yacht Club) ; population et fête sur Wikipedia ; ports d'entrée sur bahamas.com/boating-faqs. Point : OSM node 8336222618 (amenity=restaurant, name=Farmer's Cay Yacht Club), lu dans l'API OSM le 28/11/2026, à 1,7 km du repère d'île.",
+   "sous_type": "Marina",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.29/Stocking Island": {
+   "description": "Stocking Island est l'île longue et étroite qui ferme Elizabeth Harbour face à George Town, sur Great Exuma. Les voiliers mouillent sur sable le long de sa côte ouest, devant une suite de plages : Hamburger Beach, Monument Beach, Volleyball Beach et Sand Dollar Beach. Les herbiers sont à épargner, et l'on choisit son coin selon les fronts froids et la houle. Trois anses étroites, les Hurricane Holes, entaillent l'île. Devant Volleyball Beach, un bar de plage accueille les équipages, et des sentiers mènent au monument du sommet et aux plages au vent. George Town est à environ un mille en annexe : douane et immigration, commerces, banques et station-service. Le chenal entre George Town et Stocking Island doit rester libre.",
+   "lat": 23.51939,
+   "lon": -75.75566,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : zones d'ancre sur sable devant Stocking Island d'après le guide (fiche 1.29, vérifié le 20/11/2026). Plages, Hurricane Holes, bar de plage, sentiers, douane, immigration et commerces de George Town : OpenStreetMap (ODbL), lu le 28/11/2026. Point : Volleyball Beach, OSM way 773025468 ; repère à terre.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.33/Conception Island": {
+   "description": "Conception Island est une île inhabitée entre Cat Island et Rum Cay, entièrement protégée par un parc national qui englobe aussi Booby Cay, South Rocks et les eaux autour. On mouille sur la côte ouest, dans West Bay, devant la plage. Le parc a posé 3 bouées pour les grands bateaux ; ailleurs, l'ancre se pose sur le sable, loin des récifs. À terre, il n'y a ni eau, ni commerce, ni sentier aménagé, ni gardien. Entre West Bay et l'embouchure de la crique, des ruines de cinq maisons en pierre dominent la mer. La crique intérieure sert de nurserie aux poissons et de zone d'alimentation aux tortues vertes : on y circule à 4 nœuds au plus, sans déranger la faune. Les oiseaux marins nichent sur l'île et sur Booby Cay. Les formalités d'entrée se font avant, à San Salvador ou à Long Island.",
+   "lat": 23.8312582,
+   "lon": -75.1284822,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Conception Island — West Bay",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et règles : page Conception Island National Park de bnt.bs (lue le 28/11/2026 : « West Bay anchorage », 3 bouées, 4 nœuds dans la crique). Point : OSM relation 7185579 (plage, centre calculé par Overpass), plage la plus à l'ouest de l'île, 1,5 km du repère d'île. Ports d'entrée : bahamascustoms.gov.bs/about-us.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.34/Port Nelson": {
+   "description": "Rum Cay est une île vallonnée de 30 milles carrés, à 20 milles au sud-ouest de San Salvador. Port Nelson, son village principal, est sur la côte sud. L'île comptait 90 habitants en 2022 et dispose d'un aéroport. Un quai existe au sud du village, et d'autres plus à l'est vers Sumner Point. Le quai du village sert de point d'arrivée ; ses fonds et sa longueur ne sont pas publiés : approcher à vue et se renseigner sur place. Aucun service nautique n'est annoncé : prévoir son autonomie en eau et en carburant. Rum Cay n'est pas un port d'entrée. Les formalités se font avant, par exemple à San Salvador, à la Riding Rock Marina ou au quai public.",
+   "lat": 23.6447554,
+   "lon": -74.8369733,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits sur l'île tirés de Wikipedia (Rum Cay), lu le 28/11/2026 ; quai lu dans l'API OSM (way 378472571 name=dock, node 3818842156) à 0,7 km du repère Port Nelson ; ports d'entrée sur bahamas.com/boating-faqs. Aucune source officielle ne décrit le mouillage de Port Nelson : description à relire.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.34/San Salvador Island": {
+   "description": "San Salvador est une île de l'est des Bahamas, peuplée de 824 habitants en 2022, et le lieu probable du premier débarquement de Christophe Colomb, le 12 octobre 1492. La Riding Rock Marina se trouve sur la côte ouest, au bord de la Queen's Highway, juste au nord de Cockburn Town, le principal village. C'est un port d'entrée : on y fait la douane et l'immigration en arrivant, après avoir rempli sa déclaration en ligne sur Click2Clear. Le permis de croisière est obligatoire pour les bateaux étrangers. Le nombre de places et les services ne sont pas publiés : appeler la marina avant l'arrivée. La côte ouest est bordée de tombants : le site de plongée Runway 10, au large de la piste, est à quelques minutes du bassin.",
+   "lat": 24.0538901,
+   "lon": -74.5365357,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Riding Rock Marina",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Port d'entrée et coordonnées de la marina lus sur bahamas.com (boating-faqs, fiche Riding Rock Inn Resort & Marina, Runway 10) ; île sur Wikipedia ; lus le 28/11/2026. Point : OSM node 2083460592, sommet de la marina sans nom way 198177764 (seamark:type=harbour), à 0,6 km de Cockburn Town et 4,7 km du repère d'île ; une seconde marina sans nom (way 198134264) est 400 m plus au nord : l'attribution du nom Riding Rock au bassin sud est à confirmer.",
+   "sous_type": "Marina",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.35/Albert Town": {
+   "description": "Long Cay est une île de 8 milles carrés qui prolonge le bras ouest de Crooked Island, dont la sépare un chenal d'environ un mille. Elle borde à l'ouest la Bight of Acklins, un lagon peu profond. Albert Town, sa ville principale, fut un port de l'éponge et du sel et une escale de paquebots ; elle est aujourd'hui en grande partie abandonnée, avec 29 habitants recensés en 2010. Un quai et une cale existent au sud-est du village, au lieu-dit Long Cay Dock. Aucun service n'y est annoncé : ni carburant, ni eau, ni commerce à compter. Venir en totale autonomie, par temps calme, et reconnaître les fonds à vue. L'île n'est pas un port d'entrée : les formalités et le permis de croisière se règlent avant, dans un port d'entrée de la liste officielle.",
+   "lat": 22.5904077,
+   "lon": -74.334952,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits sur l'île tirés de Wikipedia (Long Cay) ; quai lu dans l'API OSM le 28/11/2026 (node 821819449 leisure=slipway name=Long Cay Dock, et way 68235936 man_made=pier), à 1,4 km du repère d'île ; ports d'entrée sur bahamas.com/boating-faqs. Aucune source officielle ne décrit l'usage du quai par les plaisanciers.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.38/Duncan Town": {
+   "description": "Ragged Island appartient à la chaîne des Jumentos et de Ragged Island, un croissant de plus de 180 km. Duncan Town est le seul village de toute cette chaîne. Il compte 44 habitants en 2022 et a été durement touché par l'ouragan Irma en septembre 2017. Le village borde une baie peu profonde, avec un petit port dont le dragage et le quai datent des travaux lancés en 2006. Le bateau postal y apporte le fret, et une piste relie l'île aux autres îles. La baie étant peu profonde, un quillard doit se renseigner sur place et sonder avant d'entrer. Pas de chantier ni de station de carburant annoncée : arriver avec son autonomie. Ragged Island n'est pas un port d'entrée : formalités et permis de croisière à régler avant d'arriver.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits sur Duncan Town, port, quai et population tirés de Wikipedia (Ragged Island, Bahamas), lu le 28/11/2026 ; ports d'entrée sur bahamas.com/boating-faqs. Point : repère existant Duncan Town du paquet (OSM node 2884005902 à 0,6 km) ; aucun quai n'est cartographié dans OSM.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/1.38/Hog Cay": {
+   "description": "Hog Cay est une île inhabitée juste au nord de Ragged Island, au bout de la longue chaîne des Jumentos, dans le sud des Bahamas. Ses plages de sable accueillent depuis longtemps les bateaux de passage et les habitants de Duncan Town, qui viennent y pique-niquer. On y mouille sur ancre, sur le sable, du côté abrité du vent dominant ; l'abri est faible lors des fronts d'ouest. À terre, rien d'autre que la plage, les oiseaux et des feux de camp. Duncan Town, seul village de l'archipel, se trouve au sud sur Ragged Island, avec un petit port, un phare et une piste d'aviation ; les achats y sont très limités. Ragged Island n'est pas un port d'entrée : les formalités se font avant, par exemple à Long Island. Il faut une autonomie complète en eau et en carburant.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits : bahamas.com/islands/ragged-island (Hog Cay accueillant les plaisanciers, Duncan Town), Wikipedia « Ragged Island, Bahamas », GeoNames (dump BS), douanes bahamascustoms.gov.bs/about-us, lus le 28/11/2026. Point : repère existant, identique à GeoNames 3572183 ; OSM n'a que la côte (way 284699340), pas de plage nommée : côté exact du mouillage à confirmer (Hog Point, GeoNames 3572174, pointe sud-ouest).",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/1.46/South Dock, Grand Turk": {
+   "coord_status": "ok",
+   "description": "Grand Turk est l'île de la capitale des Turks-et-Caïcos, Cockburn Town. South Dock, au sud de la ville, est le port de commerce de l'île et un port d'entrée pour la plaisance. On déclare son arrivée au moins 24 heures à l'avance sur SailClear, puis on fait les formalités sur instruction ; hors des heures ouvrables, une surtaxe s'applique et l'équipage peut devoir rester à bord jusqu'au lendemain. La Border Force délivre le permis de croisière. Ce n'est pas un port de plaisance : les cargos y accostent, et le quai des paquebots est juste au sud. La côte ouest est un parc marin national. On mouille sur sable clair seulement, jamais sur le corail ou les herbiers, et pas à moins de 300 pieds d'une bouée. Les bouées de plongée exigent une licence des parcs ; sans licence, ou au-delà de 60 pieds, on mouille dans la zone d'ancrage désignée. Pêche et jet-ski interdits dans les parcs. À Gibbs Cay, on ne nourrit pas les raies. À terre : la ville et l'aéroport international.",
+   "lat": 21.4340543,
+   "lon": -71.1483793,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "South Dock",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Port d'entrée : Border Force TCI https://borderforce.gov.tc/vessel-clearance et gov.tc/maritime, lus le 28/11/2026 ; port exploité par la PATCI https://www.ports.tc/, lu le 28/11/2026 ; règles de mouillage : DECR https://gov.tc/decr/images/docs/Essential%20Info%20for%20Visitors%20and%20Residents%20-%20GDT.pdf, lu le 28/11/2026. Point : way 171492210 lu le 28/11/2026 via l'API OSM (bbox -71.165,21.405,-71.125,21.440) ; le quai n'a pas de nom dans OSM, son identification comme South Dock (seul grand quai de commerce, voisin des terrains industriels et 700 m au nord du quai des paquebots) est à confirmer. Le repère existant South Dock n'avait pas de coordonnées ; il est à 3 km du repère Cockburn Town.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/2.15/Lime Cay": {
+   "description": "Lime Cay est un petit îlot boisé bordé de plages, au sud de Port Royal, à l'entrée de Kingston Harbour. Il mesure environ 420 m sur 90 m et fait partie de l'aire protégée de Palisadoes–Port Royal. C'est une halte de jour. Les bateaux viennent de Port Royal et se placent sur la côte ouest, à moins de 100 m du rivage, souvent avec une bouée à l'avant et une amarre à terre à l'arrière. Les voiliers mouillent plutôt plus au large, ou sur les bouées les plus éloignées de la plage. Le chenal East Channel, emprunté par les navires de Kingston, passe au nord de l'îlot. Aucune zone de baignade n'est délimitée : nageurs, bateaux-taxis et jet-skis se croisent devant la plage, surtout le week-end et les jours fériés. Les bateaux-taxis abordent au milieu de la côte ouest. Les formalités d'entrée en Jamaïque se font d'abord à Kingston, Montego Bay ou Port Antonio. À Kingston, le Royal Jamaica Yacht Club, dans le parc des Palisadoes, reçoit les bateaux jusqu'à 50 pieds.",
+   "lat": 17.9182418,
+   "lon": -76.8198837,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et usages : étude de capacité Port Royal/Lime Cay faite pour la TPDCo (agence publique du tourisme), novembre 2005, https://www.tpdco.org/wp-content/uploads/2016/07/Port-Royal-Location-Report.pdf, lue le 28/11/2026 ; règles d'entrée : Jamaica Tourist Board, https://www.visitjamaica.com/cruises/sailing-to-jamaica/, lu le 28/11/2026. Point : OSM node 2969915758 lu le 28/11/2026 via l'API map (bbox -76.845,17.900,-76.800,17.935). Distinct de l'escale Kingston Harbour (4,6 km, dans le port ; Lime Cay est en mer ouverte, hors du port). Données d'usage de 2005, antérieures à l'ouragan Melissa (2025) : à revoir.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.25/Cayo Levantado": {
+   "description": "Cayo Levantado est un îlot boisé de la baie de Samaná, au nord-est de la République dominicaine, long d'environ un kilomètre. Il appartient au domaine public, mais un hôtel en occupe une partie et dispose de son propre quai privé. Le mouillage publié se trouve entre l'îlot et Punta Balandra, à l'est : un peu abrité des vents de nord, il reste rouleur pour un voilier quand la houle entre dans la baie. L'accès se fait par le chenal balisé qui longe la rive nord de la baie. À terre, la plage publique et le quai public de la côte ouest reçoivent les navettes de Samaná ; on y trouve restaurants et bars. Il faut laisser libres les accès des navettes. Les formalités d'entrée, l'Armada et les services se trouvent à Samaná, à Puerto Bahía.",
+   "lat": 19.1687312,
+   "lon": -69.2711647,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et chenal : NGA Sailing Directions Pub. 147, 15e éd. 2015, § 7.52, lue dans une copie miroir du PDF officiel (1yachtua.com) faute d'accès à msi.nga.mil (erreur 503 le 28/11/2026) ; à vérifier sur l'édition en cours. Statut public : es.wikipedia. Point : OSM node 2088795678 de la plage nord-est way 1012333791 (API OSM 0.6, 28/11/2026), 0,54 km du repère d'île.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.27/Isla Catalina": {
+   "description": "Catalina est une île basse et inhabitée, à quelques kilomètres de La Romana, sur la côte sud-est de la République dominicaine. On mouille au large de la côte nord-ouest, par 6 à 22 m, sur des fonds de sable choisis hors du corail. Le chenal entre l'île et la côte demande une connaissance locale. À terre, la plage Catalina reçoit chaque jour les bateaux d'excursion de La Romana et les annexes des paquebots ; une partie du rivage est réservée à une compagnie de croisière. Le snorkeling se pratique le long du récif proche de la côte, et l'épave du Quedagh Merchant repose dans une aire marine protégée près du rivage. La halte n'est permise qu'aux endroits indiqués, jamais sur une bouée de plongée. Les formalités, l'eau et le carburant se font à la marina de Casa de Campo, port d'entrée avec Armada, douane et immigration.",
+   "lat": 18.3585319,
+   "lon": -69.0199452,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Playa Catalina",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage : NGA Sailing Directions Pub. 147, 15e éd. 2015, § 7.46, lue dans une copie miroir du PDF officiel (1yachtua.com), msi.nga.mil en erreur 503 le 28/11/2026. Île et épave : Wikipedia (Catalina Island (Dominican Republic)). Point : OSM node 10833407651 de la way 294622181 « Playa Catalina » (API OSM 0.6, 28/11/2026), 1,35 km du repère d'île. Statut exact d'aire protégée non lu sur ambiente.gob.do.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.27/Isla Saona": {
+   "description": "Isla Saona est la grande île basse du sud-est de la République dominicaine, dans le parc national Cotubanamá. Sa côte sud est bordée de récifs et n'offre pour l'essentiel aucun mouillage. On mouille à l'ouest de la pointe Catuano, à l'extrémité nord-ouest de l'île, abrité des vents d'est, par 8 à 9 m de fond. La halte se fait dans le respect des règles du parc, qui encadre l'accès des bateaux ; les plages reçoivent chaque jour les excursions venues de Bayahibe. Le hameau de Catuano occupe la pointe ; Mano Juan, le village de pêcheurs de l'île, est sur la côte sud. Aucun ravitaillement pour la plaisance : formalités, eau et carburant se font à la marina de Casa de Campo, à La Romana, port d'entrée avec Armada, douane et immigration.",
+   "lat": 18.1918778,
+   "lon": -68.7799071,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Catuano",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : mouillage à l'ouest de Punta Catuano, abrité des vents d'est, par 8,2 à 9,1 m ; côte sud sans mouillage (NGA Sailing Directions Pub. 147, 15e éd., § 7.49, copie du PDF officiel lue le 28/11/2026, msi.nga.mil en erreur). Parc national Cotubanamá (Wikipedia). Point : hameau de Catuano, OSM node 4406623082 (ODbL), à 11 km du repère d'île, à l'extrémité ouest de l'île.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.34/Cayo Luis Peña": {
+   "description": "Cayo Luis Peña est une île inhabitée à l'ouest de Culebra, protégée par le refuge national de faune de Culebra. Ses eaux appartiennent à la réserve naturelle du canal Luis Peña, gérée par le DRNA de Porto Rico. On y vient de jour, en bateau, devant la plage de sable de la côte nord, tournée vers Culebra. Les fonds de la réserve sont protégés : l'ancre se pose sur le sable, hors du corail. À terre, on marche, on se baigne et on fait du snorkeling ; il n'y a aucun équipement. Les zones publiques du refuge ouvrent de 6 h à 18 h et la nuit sur l'île est interdite : prévoir de revenir dormir à Culebra. Eau, courses et services se trouvent sur Culebra. Porto Rico étant un territoire des États-Unis, l'arrivée depuis l'étranger se déclare auprès des douanes américaines (CBP) avant toute escale.",
+   "lat": 18.3107949,
+   "lon": -65.3337734,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Playa Luis Peña",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Point : OSM node 4261838487 sur la way 426928532 « Playa Luis Peña » (API OSM 0.6 lue le 28/11/2026), 0,5 km du repère d'île. Règles : Wikipedia (Cayo Luis Peña, Culebra National Wildlife Refuge) et fws.gov/refuge/culebra/visit-us (horaires 6 h–18 h), lus le 28/11/2026 ; aucune source officielle lue ne publie de mouillage nommé ici, c'est une halte de jour. Distinct de Bahía Tamarindo (autre rive du canal, 1,6 km).",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.34/Isla Culebrita": {
+   "description": "Culebrita est une petite île inhabitée à l'est de Culebra, rattachée au refuge national de faune de Culebra géré par l'US Fish and Wildlife Service. Le mouillage se trouve à l'ouest, dans le canal de Culebrita, par environ 60 pieds, ou plus près de l'île en fonction du tirant d'eau. On débarque sur la plage ouest, où accostent les bateaux-taxis de Culebra. À terre, un sentier officiel mène au vieux phare du sommet ; l'île compte six plages, dont Playa Tortuga au nord, et des bassins de marée à l'est. Les zones publiques du refuge ouvrent de 6 h à 18 h ; les tortues pondent sur les plages, il faut les laisser tranquilles. Il n'y a ni eau ni service : tout se fait sur Culebra. Porto Rico étant un territoire des États-Unis, l'arrivée depuis l'étranger se déclare auprès des douanes américaines (CBP) avant toute escale.",
+   "lat": 18.3153236,
+   "lon": -65.231407,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage : NOAA Coast Pilot 5 ch. 13 (édition du 22/11/2026, lu le 28/11/2026), canal de Culebrita et débarcadère ouest. Règles : fws.gov/refuge/culebra/visit-us (6 h–18 h) et Wikipedia (Culebrita). Point : OSM node 4261683358 de la plage ouest way 426915572 (API OSM 0.6, 28/11/2026), 0,24 km du repère d'île.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.36/Isla Caja de Muertos": {
+   "description": "Caja de Muertos est une île inhabitée au large de Ponce, sur la côte sud de Porto Rico. Elle forme, avec Morrillito et Berbería, une réserve naturelle gérée par le DRNA depuis 1980. L'île sert d'abri sous le vent : on mouille à l'ouest et au nord-ouest, par des fonds assez profonds (90 à 115 pieds au point signalé), et l'on débarque sur la côte ouest par temps ordinaire. Des hauts-fonds bordent l'île jusqu'à un demi-mille, et un récif entoure la pointe nord-est. À terre, une jetée près de la plage Pelícano reçoit le ferry de La Guancha ; il y a des toilettes, des kiosques, des plages et un sentier vers le phare du sommet. Aucun ravitaillement : eau, carburant et courses se font à Ponce. Porto Rico étant un territoire des États-Unis, l'arrivée depuis l'étranger se déclare auprès des douanes américaines (CBP).",
+   "lat": 17.8876169,
+   "lon": -66.5277512,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et débarquement : NOAA Coast Pilot 5 ch. 13 (édition du 22/11/2026, lu le 28/11/2026). Réserve, ferry, plages, équipements : Wikipedia (Caja de Muertos Nature Reserve). Point : OSM node 2770896612 de la jetée way 272160504 (API OSM 0.6, 28/11/2026), 1,1 km du repère d'île ; drna.pr.gov injoignable ce jour.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.38/Isla de Mona": {
+   "description": "Mona est une grande île calcaire inhabitée au milieu du passage de la Mona, entre Porto Rico et Hispaniola. Elle forme avec Monito une réserve naturelle gérée par le DRNA, dont les gardes et une police sont les seuls occupants. L'abri est précaire : on ne mouille que par beau temps, sur les côtes ouest et sud, et certains jours aucun mouillage n'est tenable. Anclaje Sardinera, à l'ouest, convient par vent de sud-est ; Anclaje Isabela, plus au sud, par vent de nord-est. On débarque à Sardinera ou à Playa de Pájaros. La visite, la nuit et le campement se préparent avec le DRNA, qui gère l'accès des visiteurs ; il n'y a ni eau ni ravitaillement, tout doit être apporté. Les eaux sont un habitat protégé de la tortue imbriquée. Porto Rico étant un territoire des États-Unis, l'arrivée depuis l'étranger se déclare auprès des douanes américaines (CBP).",
+   "lat": 18.0800243,
+   "lon": -67.937773,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Anclaje Sardinera",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillages, débarquements, courant, occupants : NOAA Coast Pilot 5 ch. 13 (édition du 22/11/2026, lu le 28/11/2026). Réserve DRNA : Wikipedia (Isla de Mona). L'autorisation préalable du DRNA n'a pu être lue sur drna.pr.gov (injoignable le 28/11/2026) : à confirmer. Point : OSM node 1489570518 de la way 135655883 « Playa Sardinera », 4,9 km du repère d'île (la baie « Anclaje Sardinera », node 368381468, est à 5,4 km, hors limite).",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.41/Honeymoon Beach (Water Island)": {
+   "description": "Water Island est une petite île résidentielle au sud de Crown Bay, à St Thomas. Le mouillage se fait devant Honeymoon Beach, au fond de Druif Bay, sur la côte ouest de l'île ; c'est une rade de beau temps sur fond de sable. La plage n'est pas surveillée. Toutes les plages des îles Vierges américaines sont publiques quand on arrive par la mer. L'île compte peu d'habitants et presque aucun commerce : pas d'eau, de carburant ni de chantier à prévoir. À terre, on peut louer une voiturette de golf à Phillips Landing, où arrive le ferry de Crown Bay, et visiter Fort Segarra, un fort de la Seconde Guerre mondiale dont les tunnels se visitent. Courses, carburant et services sont de l'autre côté du chenal, à Crown Bay. Les bateaux venant de l'étranger se déclarent à la douane américaine au terminal Edward Wilmoth Blyden de Charlotte Amalie.",
+   "lat": 18.3171507,
+   "lon": -64.9563409,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Honeymoon Beach (Druif Bay)",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits lus le 28/11/2026 sur Wikipedia (Water Island) et cbp.gov. Rade de sable : ligne du fondateur vérifiée le 20/11/2026 ; aucune règle DPNR propre à Honeymoon Beach trouvée en ligne. Point : OSM way 105817367 (centre Overpass) préféré au repère GeoNames 4795913 (18.31412, -64.9607), qui tombe à environ 500 m à l'ouest, sur l'eau.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.45/Buck Island Reef (St Croix)": {
+   "description": "Buck Island est une île inhabitée du monument national de Buck Island Reef, à environ 2,4 km au nord-est de St Croix. Les plaisanciers jettent l'ancre uniquement dans la zone désignée devant West Beach, à l'ouest de l'île ; aucun permis n'est demandé pour cet ancrage pour l'instant, mais les règles de permis doivent évoluer. Entrer dans le lagon et prendre une bouée du sentier sous-marin, à la pointe est, exige un permis annuel. Le parc ferme la nuit pour protéger les tortues qui pondent : pas de camping et pas de nuit à terre. À terre, des sentiers parcourent la forêt sèche ; la plage de West Beach est en grande partie érodée. Aucun service sur l'île : eau, carburant et courses se trouvent à St Croix. Les bateaux venant de l'étranger font leur déclaration d'arrivée auprès de la douane américaine à Gallows Bay, à Christiansted.",
+   "lat": 17.7882764,
+   "lon": -64.627576,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Buck Island Reef – West Beach",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Règles lues le 28/11/2026 sur nps.gov/buis (basicinfo, conditions : alerte du 20/05/2025). Point : OSM node 356559515 « West Beach », 0,89 km du repère d'île. Île 176 acres et historique : Wikipedia. Pas d'information officielle sur l'ancrage de nuit en dehors de la fermeture nocturne du parc.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.48/Little Jost Van Dyke": {
+   "description": "Little Jost Van Dyke est une île inhabitée à l'est de Jost Van Dyke. Entre les deux, sur leur côté sud, Diamond Cay est un tout petit îlot classé parc national et sanctuaire d'oiseaux ; à marée basse, un banc de sable le relie à Jost Van Dyke. On s'arrête dans l'anse qui le borde, côté sous le vent, où il offre des plages de sable ; un récif étendu entoure l'îlot, et l'ancre n'est permise que hors des zones interdites et à plus de 100 yards d'une bouée. Les sternes, fous bruns et pélicans nichent sur l'îlot : on l'observe sans déranger les oiseaux. Sur la rive de Jost Van Dyke en face se trouvent un bar de plage et ses pontons ; le Bubbly Pool, bassin naturel, est tout proche. Les bateaux étrangers font leur entrée à la douane de Jost Van Dyke, qui vend aussi le permis des parcs nationaux.",
+   "lat": 18.44875,
+   "lon": -64.72411,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Diamond Cay",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Page Diamond Cay du Trust (archive web du 08/06/2026) et Wikipedia lus le 28/11/2026. L'arrêt devant Diamond Cay est déduit de la page du Trust (« haven for sailors », plages sous le vent) et de la ligne du fondateur ; aucune bouée de parc officielle trouvée ici. Point GeoNames 3577662, 0,74 km du repère d'île ; 1,6 km de Sandy Spit.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.48/Sandy Cay": {
+   "description": "Sandy Cay est un petit îlot inhabité au sud de Little Jost Van Dyke, classé parc national. Des bouées de jour du parc sont posées dans une zone dédiée pour protéger le sable et les coraux ; un permis des parcs nationaux est obligatoire et s'achète à la douane ou chez les loueurs. Les bouées acceptent les bateaux jusqu'à 70 pieds ou 35 tonnes, pour 90 minutes au plus, et jamais la nuit. On débarque en annexe sur la grande plage, sans échouer le bateau ; l'accès devient difficile en hiver quand la houle de nord-est rentre. Un sentier fait le tour de l'île, entre forêt sèche, étang salé et mangrove ; tortues et oiseaux marins y pondent. Sont interdits : camping, feux, musique, animaux, pêche et prélèvements. Les bateaux étrangers font leur entrée à la douane de Jost Van Dyke.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Page Sandy Cay du Trust lue le 28/11/2026 via l'archive web (2025). Position exacte de la zone 4 non publiée : point = repère existant GeoNames 3577404 (centre de l'îlot, aucun objet OSM de plage).",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.48/Sandy Spit": {
+   "description": "Sandy Spit est un îlot de sable de moins d'un demi-acre, entre Green Cay et Sandy Cay, à l'est de Little Jost Van Dyke : un anneau de plage autour de quelques arbustes. Il n'y a pas de bouées ; le fond de sable permet de mouiller à l'ancre pour la journée, en restant à plus de 100 yards de toute bouée. On débarque en annexe sur la plage. L'ouragan Irma a emporté la moitié de la plage en 2017. L'îlot fait partie d'un groupe de cays proposé en aire protégée ; Green Cay, juste au nord, accueille la nidification des sternes de Dougall, qu'il ne faut pas déranger. Rien à terre : ni eau, ni ombre aménagée, ni service. Le port le plus proche avec douane et commerces est Great Harbour, sur Jost Van Dyke.",
+   "lat": 18.4499714,
+   "lon": -64.7087147,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Wikipedia (Sandy Spit) et page Diamond Cay du Trust (archive web 08/06/2026) lues le 28/11/2026. Point : OSM way 157997467 (îlot entier = plage), 0,02 km du repère existant. Arrêt de jour : ligne du fondateur (pas de nuit présumée).",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
   "caraibes-gps/2.49/The Baths": {
    "description": "The Baths, à la pointe sud-ouest de Virgin Gorda, fait partie du parc national des Greater Baths : des blocs de granodiorite géants posés sur le sable, entre lesquels on passe à pied, en grimpant et en pataugeant. On n'y vient qu'en escale de jour. Les bouées du National Parks Trust sont interdites la nuit, limitées à 90 minutes et prises dans l'ordre d'arrivée ; l'ancre est interdite pour protéger le corail, et un bateau de 55 à 80 pieds ne prend que les grosses bouées jaunes. Un permis de mouillage du National Parks Trust est obligatoire : un bateau étranger l'achète à la douane en entrant dans le territoire. L'annexe s'amarre à la ligne prévue au large de la plage, puis on rejoint le bord à la nage entre les lignes de baignade ; vitesse limitée à 5 mph dans les chenaux. Par mauvaise mer, surtout quand la houle de nord rentre en hiver, la plage devient dangereuse et l'accès par la mer est fermé : fiez-vous au pavillon hissé à terre, rouge pour « fermé ». À terre, l'entrée du parc coûte 3 US$ par adulte et 2 US$ par enfant ; un sentier à sens unique traverse les blocs entre la plage des Baths et Devil's Bay en 30 à 45 minutes, avec échelles et passages dans l'eau, et un restaurant domine le site. Pour la nuit, Virgin Gorda Yacht Harbour est à 1,3 mille au nord.",
    "modifie_le": "2026-11-28",
@@ -9,10 +327,155 @@
    "sous_type": "Champ de bouées",
    "type": "mouillage"
   },
+  "caraibes-gps/2.50/Saba Rock": {
+   "description": "Saba Rock est un îlot minuscule au cœur du North Sound de Virgin Gorda, tout près de Bitter End, entièrement occupé par un hôtel-restaurant. On y vient sur une bouée ou à quai, selon ce que l'exploitant attribue : rien n'est garanti sans l'avoir appelé. Le North Sound est un vaste plan d'eau abrité des alizés, mais on y entre entre des récifs, par le chenal balisé du nord-ouest, entre Mosquito Island et Colquhoun Reef. Les fonds du bassin sont de sable et de vase. Necker et Mosquito, toutes proches, sont privées : on n'y débarque pas librement. Les formalités d'entrée se font à Spanish Town, sur Virgin Gorda, ou à Road Town.",
+   "lat": 18.5034565,
+   "lon": -64.3581749,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : bouées ou quai à Saba Rock selon l'exploitant, d'après le guide (fiche 2.50, vérifié le 20/11/2026). Point : ponton, OSM way 363100820 (ODbL), lu le 28/11/2026 ; repère à terre.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/2.51/Setting Point": {
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : bouées et ancre sur sable à Setting Point d'après le guide (fiche 2.51, vérifié le 20/11/2026). Point : Setting Point, GeoNames 3577396 (CC BY 4.0), à 190 m des pontons du débarcadère (OSM n6372456410, ODbL) ; repère à terre, pas une bouée.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.52/The Indians": {
+   "description": "The Indians sont un petit groupe de rochers inhabités qui sortent de l'eau à l'ouest de Pelican Island, au sud de Tortola. Il n'y a ni plage ni débarquement : on vient pour le snorkeling et la plongée autour des rochers. On s'amarre à une bouée de jour du parc national : orange pour les bateaux sans plongée, blanche pour la plongée, bleue pour les annexes. Le permis des parcs nationaux est obligatoire ; l'amarrage est limité à 90 minutes, un seul bateau par bouée, sans pêche, et jamais la nuit. Les bouées sont prises dans l'ordre d'arrivée. Pour la nuit, il faut rejoindre un mouillage voisin, par exemple The Bight de Norman Island. Aucun service sur place. Les bateaux étrangers achètent le permis à la douane de Tortola, Virgin Gorda ou Jost Van Dyke lors de l'entrée.",
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Wikipedia (The Indians) et pages du Trust (programme de conservation marine, archive web 2025 ; règlement 2008) lues le 28/11/2026. Point : repère existant GeoNames 3577584. Escales du site The Caves (1,9 km) et The Bight (2,1 km) : sites distincts.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.54/Great Camanoe": {
+   "description": "Great Camanoe est une île surtout résidentielle au nord de Beef Island, accessible seulement par bateau. Sur sa côte est, Cam Bay forme un parc national : un récif peu profond et un lagon y gardent l'eau calme, devant une plage de sable blanc. Un sentier mène à l'étang salé qui sépare Cam Bay de Lee Bay, sur la côte ouest, autre arrêt habituel. Le permis de mouillage des parcs nationaux est obligatoire ; les bouées du parc servent de jour seulement, 90 minutes au plus, et l'ancre n'est permise que là où elle est autorisée, à plus de 100 yards d'une bouée. À terre : randonnée, pique-nique et observation des oiseaux ; des tortues vertes broutent les herbiers du lagon. Aucun service sur place. Les bateaux étrangers achètent le permis à la douane de Tortola, Virgin Gorda ou Jost Van Dyke lors de l'entrée.",
+   "lat": 18.47159,
+   "lon": -64.52927,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "nom": "Cam Bay",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Page du parc Cam Bay du Trust lue le 28/11/2026 via l'archive web (2025) ; loi de 2006 et règlement de 2008 (PDF du Trust archivés). Point : GeoNames 3577708 (baie), 1,34 km du repère d'île, 1,3 km des pontons de Scrub Island. Aucun objet OSM nommé à Cam Bay.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/2.54/Marina Cay": {
+   "description": "Marina Cay est un îlot de 8 acres entre Great Camanoe et Beef Island, à quelques minutes de bateau de Trellis Bay et de Scrub Island. L'écrivain Robb White s'y installa en 1937 et en tira plusieurs livres ; le restaurant et les villas bâtis ensuite ont été détruits par l'ouragan Irma en 2017. Il reste sur la côte ouest un quai avec une station de carburant et un ponton en bois pour les bateaux-taxis. C'est surtout un arrêt pour faire le plein : avant de compter sur un poste au quai ou sur une bouée, renseignez-vous sur place. Des navettes relient l'îlot à Trellis Bay et à Scrub Island, qui a sa marina. Les formalités d'entrée se font à la douane de Tortola, de Virgin Gorda ou de Jost Van Dyke.",
+   "lat": 18.4613606,
+   "lon": -64.5264206,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Wikipedia (Marina Cay) et OSM lus le 28/11/2026 ; liaisons OSM tirées de l'office de tourisme des BVI. Point OSM node 301825040, 0,13 km du repère, 0,63 km des pontons de Scrub Island Marina (autre île, autre quai). Pas de source officielle récente sur un champ de bouées à Marina Cay : à vérifier par le fondateur.",
+   "sous_type": "Port / quai",
+   "type": "port_marina"
+  },
+  "caraibes-gps/3.03/Prickly Pear Cays": {
+   "description": "Les Prickly Pear Cays forment un groupe d'îlots au nord-ouest d'Anguilla, dans le plus grand parc marin de l'île. Prickly Pear East est couvert de broussailles et abrite une colonie de sternes bridées. Une barrière de corail s'étire vers l'est. On mouille autour de Prickly Pear East, sur deux zones de sable où l'ancre est admise et où le parc entretient de petits champs de bouées. Ces bouées servent de jour seulement, de 6 h à 19 h : on n'y passe pas la nuit. Passez votre propre aussière dans l'œil de la bouée. En journée, bateaux d'excursion et nageurs sont nombreux. Deux restaurants sont installés au bord de la plage. Dans le parc, la pêche est interdite aux visiteurs, comme les rejets, les jet-skis, les feux sur la plage et tout prélèvement. Les îlots principaux sont privés. Faites d'abord douane et immigration sur l'île principale : ces papiers sont demandés pour le permis de bouée, dont la redevance dépend du tonnage et de la durée.",
+   "lat": 18.2644102,
+   "lon": -63.173527,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et règles : plan de gestion des parcs marins d'Anguilla 2015-2025 et brochure du Department of Fisheries and Marine Resources (naturalresources.gov.ai), lus le 28/11/2026. Point : nœud OSM 2107882092 de la plage (way 200829133), lu par l'API OSM le 28/11/2026, à 0,7 km du repère d'île.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/3.03/Sandy Island": {
+   "description": "Sandy Island est un petit îlot de sable et de débris de corail, au nord-ouest de la côte d'Anguilla. Il est privé et se trouve au centre d'un parc marin, avec herbiers, récifs et tortues. On mouille du côté ouest, sur l'une des deux zones de sable où l'ancre est admise, ou sur les bouées du parc posées à cet endroit. Ces bouées servent de jour seulement, de 6 h à 19 h. Passez votre propre aussière dans l'œil de la bouée plutôt que d'y amarrer directement le bateau. Dans le parc, la pêche est interdite aux visiteurs, comme les rejets d'eaux usées, les jet-skis, les feux sur la plage et tout prélèvement. La plongée se fait avec un club local. Un restaurant est installé sur l'îlot, et les bateaux d'excursion y passent souvent dans la journée. Avant de demander le permis de bouée, faites douane et immigration à Anguilla : la redevance est perçue à l'entrée en douane et dépend du tonnage et de la durée.",
+   "lat": 18.2129586,
+   "lon": -63.119039,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Mouillage et règles : plan de gestion des parcs marins d'Anguilla 2015-2025 et brochure du Department of Fisheries and Marine Resources, lus le 28/11/2026. Point : nœud OSM 2058205367, le plus à l'ouest du contour de l'îlot (way 195370662), lu par l'API OSM le 28/11/2026. Road Bay (3,1 km) est une autre baie, sur l'île principale.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/3.07/Rocher Créole": {
+   "description": "Le Rocher Créole est un îlot rocheux au nord de la baie de Grand-Case, dans la réserve naturelle nationale de Saint-Martin. Le site est entièrement protégé. Les bateaux peuvent y venir à condition de prendre une bouée de la réserve adaptée à leur taille. Quatre bouées jaunes marquées « 15 tonnes / 50 ft maxi » sont réservées aux bateaux de plaisance de 15 m au plus ou de moins de 15 tonnes. Les six bouées blanches « diving only » vont aux clubs de plongée, les trois « dinghy only » aux annexes. Une grande bouée jaune, à 250 m du rocher, marque la limite de la réserve. L'ancre est interdite, comme le stationnement après 21 h : c'est un arrêt de jour. On reste dans le chenal d'accès et aucun engin à moteur n'entre dans la bande de 30 m devant la plage. Il est interdit de débarquer et d'escalader le rocher, où nichent fous bruns et pailles-en-queue. La plongée en bouteille passe par un club. Un projet examiné en 2026 doit porter le nombre de bouées à 13.",
+   "lat": 18.1180995,
+   "lon": -63.0569875,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Bouées et règles : fiche de site Rocher Créole et page des arrêtés de la Réserve naturelle de Saint-Martin (reservenaturelle-saint-martin.com), avis MRAe Saint-Martin n°2026ASM1 du 20/01/2026, lus le 28/11/2026. Point : nœud OSM 482352557, identique au repère existant à 0,1 m près. Grand-Case (1,9 km) est la baie voisine, distincte de l'îlot.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/3.15/Île Fourchue": {
+   "description": "L'île Fourchue, îlot aride et sans habitant au nord-ouest de Saint-Barthélemy, fait partie de la Réserve naturelle nationale de Saint-Barthélemy. Sa baie est équipée de bouées écologiques, pour les bateaux de 25 m et 20 t au plus, et pour 96 heures consécutives : il faut ensuite rester 96 heures hors de la réserve avant d'y revenir. L'ancre n'est permise que dans les parties de la baie où le règlement l'autorise. Dans toute la réserve, la vitesse est limitée à 5 nœuds à moins de 300 m des côtes et dans les baies ; jet-skis, seabobs et autres engins à moteur sont interdits, comme la pêche sous-marine et le ramassage des coraux et coquillages, et la pêche à la ligne depuis un bateau demande un permis. Ni eau, ni carburant, ni commerce : formalités et avitaillement se font à Gustavia, dont la capitainerie veille la VHF 12.",
+   "lat": 17.95649,
+   "lon": -62.90264,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : bouées écologiques de la Réserve naturelle (ATE, agencedelenvironnement.fr, page « Zones et réglementation », lue le 28/11/2026 : 25 m et 20 t au plus, 96 h consécutives, ancre interdite hors parties des baies de Fourchue et Colombier). Point : plage du fond de l'anse, OSM relation 7580313 (ODbL) ; repère à terre.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.22/Hog Island": {
+   "lat": 11.99994,
+   "lon": -61.74118,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : mouillage au nord-ouest de Hog Island, débarquement en annexe sur la plage, d'après le guide (fiche 4.22, vérifié le 20/11/2026). Point : Roger's Beach Bar, OSM way 436451697 (ODbL), sur la plage ouest ; repère à terre.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.27/Chacachacare": {
+   "description": "Chacachacare est la plus occidentale des îles des Bocas qui appartiennent à Trinité-et-Tobago, entre Trinidad et le Venezuela. Elle couvre 360 ha. Elle a été plantation de coton, station baleinière puis léproserie, et elle est abandonnée depuis 1984. Seul le personnel du phare y vit encore. Les plaisanciers y viennent souvent, pour la journée ou pour camper. On mouille dans la baie intérieure. Un quai se trouve sur sa rive ouest, entre deux petites plages, et sert de débarcadère pour l'annexe. À terre, on visite l'étang salé et les ruines de la léproserie ; l'autorité de développement de Chaguaramas organise des visites guidées et peut renseigner sur l'accès aux bâtiments. L'île n'a aucun commerce. Les formalités se font à l'arrivée à Trinidad. Le pays demande en principe un passage en douane avant de changer de mouillage : renseignez-vous avant de quitter Chaguaramas pour l'île.",
+   "lat": 10.6845926,
+   "lon": -61.7548863,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Faits de l'île : Wikipedia (Chacachacare) et page de visite de la Chaguaramas Development Authority ; règle de douane : politique du yachting du ministère du Commerce (2017), lus le 28/11/2026. Point : nœud OSM 4750965847, racine du quai « Chacachacare Dock », lu par l'API OSM le 28/11/2026, à 0,4 km du repère d'île. Aucune règle officielle propre au mouillage n'a été trouvée.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
   "caraibes-gps/4.29/Man O’ War Bay (Tobago)": {
    "description": "Man O' War Bay (Charlotteville) est le principal mouillage de la côte nord-est de Tobago et l'un des abris les plus sûrs de l'île. Située au fond d'un large fer à cheval entouré de collines verdoyantes, cette baie abrite le village de pêcheurs authentique de Charlotteville et constitue un port d'entrée officiel.",
    "modifie_le": "2026-11-27",
    "nom": "Man O’ War Bay"
+  },
+  "caraibes-gps/4.37/No Name Beach": {
+   "description": "Klein Bonaire est un îlot inhabité à l'ouest de Kralendijk. Le gouvernement l'a racheté en 1999. Il est classé zone protégée et fait partie du parc marin national de Bonaire. L'ancre y est interdite aux bateaux de plaisance. Devant la plage de No Name, quatre bouées sont prévues pour les petites unités, et des bouées blanches délimitent la zone de dépose des bateaux-taxis. Les bouées publiques s'utilisent deux heures au plus, premier arrivé premier servi, jamais la nuit, pour des bateaux de 13 m au plus. Pour la nuit, les voiliers vont sur les bouées visiteurs de la baie de Kralendijk, après enregistrement à la douane. Dans le parc, la vitesse est limitée à 10 km/h, et à 5 km/h dans les champs de bouées. No Name est le principal site de ponte des tortues de l'île : ne marchez pas sur les nids. À terre, quelques abris ouverts, ni eau courante ni toilettes. La redevance nature est obligatoire pour l'année civile.",
+   "lat": 12.1684224,
+   "lon": -68.305365,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Règles et bouées : pages Mooring, Boating et Klein Bonaire de stinapabonaire.org et plan de gestion du parc marin 2022-2028 (STINAPA), lus le 28/11/2026 ; le plan donne 15 m comme limite des bouées publiques, la page Mooring 13 m (valeur retenue, plus récente). Point : nœud OSM 3637980736, débarcadère de No Name, à 25 m du repère existant No Name Beach. Kralendijk (bouées de nuit) reste l'escale de nuit ; ici, arrêt de jour.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.41/Klein Curaçao": {
+   "description": "Klein Curaçao est un îlot plat et inhabité au large de la pointe sud-est de Curaçao, marqué par un ancien phare. Les yachts mouillent devant la côte ouest, sous le vent, face à la plage et à la jetée où accostent les bateaux d'excursion. Le mouillage relève de l'autorité portuaire de Curaçao : le Harbour Master délivre un permis d'ancre, pour une zone et une durée limitées, une fois faites l'immigration et la douane à Willemstad. Aucune bouée de nuit n'est prévue pour les yachts : ne pas prendre les bouées des excursions, et ne jamais ancrer dans le corail. Houle et courant rendent parfois le débarquement en annexe délicat. Aucun service sur l'îlot : ni eau, ni carburant, ni commerce.",
+   "lat": 11.98812,
+   "lon": -68.64582,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : mouillage sous permis d'ancre du Harbour Master, délivré après l'entrée à Willemstad (Curaçao Ports Authority, curports.com/shipping/yachting, lu le 28/11/2026). Point : jetée de la côte ouest, OSM way 1262012759 (ODbL) ; repère à terre.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.45/Crasquí": {
+   "description": "Crasquí est une île du parc national de l'archipel de Los Roques, au sud-ouest de Gran Roque. Le parc existe depuis 1972. Son plan de gestion découpe l'archipel en zones : certaines sont réservées à la recherche, d'autres ouvertes à la navigation le long de routes indiquées, d'autres à la récréation et au camping autorisé. Les yachts mouillent dans les eaux intérieures abritées des cayes. Entre 9 h et 16 h, ces barques déposent des visiteurs à la journée. Avant de venir, il faut passer à Gran Roque, chef-lieu de l'archipel : on s'y présente aux autorités et au service du parc, qui délivre le permis et indique les cayes autorisées. Le camping n'est possible que sur les aires désignées, avec autorisation. Aucun rejet n'est admis dans le parc. Ni eau, ni carburant, ni commerce sur la caye : tout se règle à Gran Roque.",
+   "lat": 11.8816141,
+   "lon": -66.7264187,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Statut et zonage : Wikipedia (Los Roques Archipelago, Cayo Crasquí). Procédure à Gran Roque, permis listant les cayes, rejets, carburant et eau : ligne Los Roques du guide du fondateur (vérifiée le 20/11/2026), aucune page officielle d'Inparques ou de l'INEA n'ayant pu être lue (texte du plan d'usage de 1991 introuvable en ligne). Point : nœud OSM 8260630322 du contour de l'île, au plus près du terminus OSM 1124756368 de la liaison Gran Roque–Crasquí, lu le 28/11/2026, à 0,7 km du repère d'île.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
+  },
+  "caraibes-gps/4.45/Francisquí": {
+   "description": "Francisquí est un groupe de trois cayes, 72 ha au total, au sud-est de Gran Roque, dans le parc national de l'archipel de Los Roques. Le parc existe depuis 1972. Son plan de gestion découpe l'archipel en zones : certaines sont réservées à la recherche, d'autres ouvertes à la navigation le long de routes indiquées, d'autres à la récréation et au camping autorisé. Les yachts mouillent dans les eaux intérieures abritées, entre les cayes. Gran Roque est tout proche : c'est le chef-lieu de l'archipel. On s'y présente aux autorités et au service du parc avant d'aller aux cayes ; le permis du parc indique celles qui sont autorisées. De 9 h à 16 h, des barques amènent des visiteurs depuis Gran Roque. Le camping n'est possible que sur les aires désignées, avec autorisation. Aucun rejet n'est admis dans le parc. Ni eau, ni carburant, ni commerce sur les cayes : tout se règle à Gran Roque.",
+   "lat": 11.9600098,
+   "lon": -66.652664,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026. Statut et zonage : Wikipedia (Cayos de Francisquí, Los Roques Archipelago). Procédure à Gran Roque, permis listant les cayes, rejets, carburant et eau : ligne Los Roques du guide du fondateur (vérifiée le 20/11/2026), aucune page officielle d'Inparques ou de l'INEA n'ayant pu être lue. Point : nœud OSM 7615564433 du contour de Francisqui Arriba, au plus près du nœud de lieu 1123772998, lu le 28/11/2026, à 0,8 km du repère d'île. Gran Roque (3,9 km) est une autre île.",
+   "sous_type": "Point de mouillage publié",
+   "type": "mouillage"
   },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues": {
    "coord_status": "approx",
@@ -304,6 +767,17 @@
      ]
     ]
    ]
+  },
+  "guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets de Petite-Terre": {
+   "coord_status": "ok",
+   "description": "Deux îlets inhabités, Terre de Bas et Terre de Haut, séparés par un lagon peu profond, forment la réserve naturelle nationale des îlets de Petite-Terre, au sud de La Désirade. On n'y vient que sur une bouée réservée auprès des gestionnaires de la réserve : l'ancre est interdite partout, et une bouée réservée ne rend pas la passe praticable quand la houle d'est est forte. Plusieurs secteurs du lagon sont fermés pour protéger coraux et herbiers, et le débarquement est interdit sur Terre de Haut. En annexe, on dépose et reprend passagers et matériel devant la cocoteraie de Terre de Bas, sans échouer l'annexe sur la plage. À terre, la promenade est permise dans les secteurs ouverts de Terre de Bas, autour du phare ; le palmes-masque-tuba se pratique hors des zones fermées. Aucun service sur place : ni eau, ni carburant, ni commerce. Avitaillement et formalités se font à Saint-François ou en Grande-Terre.",
+   "lat": 16.17469,
+   "lon": -61.11078,
+   "modifie_le": "2026-11-28",
+   "nature_repere": "repere",
+   "note": "Zone sans escale (D084), requalifiée le 28/11/2026 : bouée réservée seule, ancre interdite, d'après le guide Guadeloupe (section « Îlets de Petite-Terre », vérifié le 20/11/2026). Point : plage de sable de la côte nord de Terre de Bas, face au lagon, OSM node 5787504731 (ODbL) ; repère à terre, pas une bouée.",
+   "sous_type": "Champ de bouées",
+   "type": "mouillage"
   },
   "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant": {
    "modifie_le": "2026-11-23",

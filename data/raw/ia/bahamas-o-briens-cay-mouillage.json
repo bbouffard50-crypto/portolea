@@ -1,0 +1,594 @@
+{
+ "empreinte": "ba22940b1418e971101ee6c4251b4c846968742b",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "O'Brien's Cay",
+  "zone": "Bahamas · O’Brien’s Cay",
+  "position_wgs84": "24.3266, -76.5573",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "fond": "sable ; corail (Nature du fond)",
+   "profondeur": "2,5–6 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Payer ne réserve pas (Détail du statut (texte court))",
+   "activites": "randonnée ; nature (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)"
+  },
+  "guide": [
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay",
+   "Mouillage et prix : Bouée dans champs aménagés ; ancre payante seulement dans une zone où elle est autorisée. 40 à 49 pi 11 : 36,36 BSD + 10 % = ~40 BSD/jour la bouée ; ancre 0,45 BSD/pi + TVA sous 90 pi, soit 19,80 BSD à 40 pi. À Warderick Wells, appeler VHF 09 ; payer ne réserve pas. Navigation à vue impérative : têtes de corail et hauts-fonds. Fonds 2,5 à 6 m sur sable blanc. Abri des alizés d’est derrière les cayes, mais coups de vent de nord-ouest / ouest hivernaux rendent certains mouillages inconfortables. Shroud Cay : ancre seulement sur larges taches de sable dégagées.",
+   "Services et visite : Pas de courses, carburant, eau ou levage à compter dans le parc. Mangroves, snorkeling et sentier de Boo Boo Hill ; respecter les zones, ne rien prélever. Plusieurs champs, dont North Mooring Field, Emerald Rock et Pirate’s Lair, ne sont pas interchangeables. Labyrinthe de criques et ruisseaux de mangrove à Shroud Cay. Pêche interdite."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "3 bouées pour visiteurs (aquarium) ; non réservables, payer après amarrage",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1127/obriens-cay",
+    "justification": "Trois bouées signalées pour les visiteurs de l'aquarium ; le nombre diverge selon les sources (une bouée parc et deux bouées annexe)."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "petite",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1127/obriens-cay",
+    "justification": "Trois bouées et un ancrage limité à une bande de sable étroite : capacité de quelques bateaux seulement."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1127/obriens-cay",
+    "justification": "Marnage de 2,5 à 3 pieds relevé, sensible sur les hauts-fonds de sable ; courants non documentés."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E ; NE ; SE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Bonne protection contre l'est et le sud-est grâce aux cayes ; ouverture vers le nord-ouest."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NO ; O",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Site exposé au nord-ouest ; les fronts hivernaux de nord-ouest et d'ouest y font rouler la houle."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Hiver : coups de vent NO/O, mouillages inconfortables",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Les fronts d'hiver de nord-ouest et d'ouest rendent certains mouillages du parc peu confortables."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun trou à cyclone reconnu sur ce site ; quitter le mouillage en cas d'alerte."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun service de formalités signalé sur l'île ; les formalités se font dans un port d'entrée."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "40",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/payexumapark/",
+    "justification": "Tarif du parc pour 40 à 49 pieds 11 : 36,36 BSD plus 10 % de TVA ; pas de tarif propre à ce site."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "BSD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/payexumapark/",
+    "justification": "Les redevances du parc national sont facturées en dollars bahaméens (BS$)."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouée 40–49'11\" : 36,36 BSD + TVA 10 % ; ancre 0,45 BSD/pi + TVA",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/payexumapark/",
+    "justification": "Grille tarifaire du parc, payée après avoir obtenu le mouillage ; les réservations ne sont pas acceptées."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le site est exposé aux houles de nord-ouest, qui font rouler certains bateaux."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident grave signalé dans les sources consultées ; vigilance habituelle suffisante."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Petite caye peu fréquentée hors visites de l'aquarium ; ambiance généralement calme."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Trois bouées seulement, avec des visiteurs surtout en journée ; quelques bateaux au plus."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Eaux peu profondes sur fond de sable blanc, typiques des Exumas, très transparentes."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Gênes saisonnières possibles (moustiques, sargasses) selon le vent et la saison."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Bande de sable blanc signalée le long de l'île, accessible depuis le mouillage."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Cayes et eaux turquoise du parc national des Exumas, très typiques."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "CruisersWiki indique qu'aucun service n'est disponible sur l'île ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Pas d'eau disponible sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Pas d'eau disponible sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Pas de carburant sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Pas de carburant sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service de levage sur l'île selon CruisersWiki ; page ancienne (2013)."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.cruiserswiki.org/wiki/O%27Brien%27s_Cay",
+    "justification": "Aucun service de levage sur l'île selon CruisersWiki ; page ancienne (2013)."
+   }
+  ],
+  "remarque": "Pages Waterway Guide, Navily et CruisersWiki renvoyées en 403 : les faits tirés de ces sites viennent des extraits de recherche, d'où des confiances moyennes. Tarif BNT lu sur la page officielle, mais applicable au parc en général, pas spécifiquement à O'Brien's Cay. Nombre de bouées contesté selon les sources ; à vérifier auprès du parc (VHF 09 pour les champs du parc). Champs laissés vides faute de source : tirant_max, longueur_max, vent_irregulier, trajet_annexe, debarque_mouille, clearance_detail, surete_note, calme_note, affluence_periode, et les autres services. Les valeurs de « connu » et « guide » n'ont pas été contredites.",
+  "_tours": 10,
+  "_cout_usd": 0.056303660000000005
+ }
+}

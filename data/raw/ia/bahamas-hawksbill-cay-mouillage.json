@@ -1,0 +1,692 @@
+{
+ "empreinte": "3cc0e56c55d3e1ee7f8db731fab143e31ee3b6a6",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Hawksbill Cay",
+  "zone": "Bahamas · Hawksbill Cay",
+  "position_wgs84": "24.4713, -76.7711",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "fond": "sable ; corail (Nature du fond)",
+   "profondeur": "2,5–6 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Payer ne réserve pas (Détail du statut (texte court))",
+   "activites": "randonnée ; nature (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)"
+  },
+  "guide": [
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay",
+   "Mouillage et prix : Bouée dans champs aménagés ; ancre payante seulement dans une zone où elle est autorisée. 40 à 49 pi 11 : 36,36 BSD + 10 % = ~40 BSD/jour la bouée ; ancre 0,45 BSD/pi + TVA sous 90 pi, soit 19,80 BSD à 40 pi. À Warderick Wells, appeler VHF 09 ; payer ne réserve pas. Navigation à vue impérative : têtes de corail et hauts-fonds. Fonds 2,5 à 6 m sur sable blanc. Abri des alizés d’est derrière les cayes, mais coups de vent de nord-ouest / ouest hivernaux rendent certains mouillages inconfortables. Shroud Cay : ancre seulement sur larges taches de sable dégagées.",
+   "Services et visite : Pas de courses, carburant, eau ou levage à compter dans le parc. Mangroves, snorkeling et sentier de Boo Boo Hill ; respecter les zones, ne rien prélever. Plusieurs champs, dont North Mooring Field, Emerald Rock et Pirate’s Lair, ne sont pas interchangeables. Labyrinthe de criques et ruisseaux de mangrove à Shroud Cay. Pêche interdite."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "10 bouées BNT au champ nord ; premier arrivé, premier servi ; VHF 16 ou 09 ; pas de réservation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1117/hawksbill-cay-north-moorings",
+    "justification": "Fiche du champ nord : 10 bouées installées par le BNT, attribuées au premier arrivé ; le parc ne prend pas de réservation."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1117/hawksbill-cay-north-moorings",
+    "justification": "Le champ nord compte une dizaine de bouées ; le champ sud-ouest n'est pas chiffré dans les extraits consultés."
+   },
+   {
+    "champ": "tirant_max",
+    "valeur": "1,8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1118/hawksbill-cay-southwest-moorings",
+    "justification": "Champ sud-ouest : bateaux jusqu'à 6 pieds de tirant (1,8 m) ; aucun tirant chiffré trouvé pour le champ nord."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "19,8",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1118/hawksbill-cay-southwest-moorings",
+    "justification": "Champ sud-ouest : bateaux jusqu'à 65 pieds (19,8 m) ; aucune limite chiffrée trouvée pour le champ nord."
+   },
+   {
+    "champ": "maree",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Marnage faible aux Exumas ; les courants sont surtout sensibles dans les passes, peu au mouillage."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "NE; E; SE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1117/hawksbill-cay-north-moorings",
+    "justification": "Fiche du champ nord : la zone est bien protégée des vents dominants de nord-est à sud-est."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Vents d'ouest hivernaux : clapot rapide dès 20 nœuds au mouillage nord",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1117/hawksbill-cay-north-anchorage",
+    "justification": "Au mouillage nord, les vents d'ouest creusent vite un clapot inconfortable dès environ 20 nœuds ; tenue bonne hors herbiers."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Le parc n'a pas de bureau de douane ; les formalités se font dans un port d'entrée des Exumas."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Georgetown (Great Exuma)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Principal port d'entrée des Exumas, à vérifier avant le départ selon la route suivie."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Avis de plaisancier ancien : bouées et mouillage largement désertes pendant tout le séjour."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "quelques",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://blog.mailasail.com/anastasia/posts/2013/6/28/312-hawksbill-cay",
+    "justification": "Nombreuses bouées le long de la côte, mais souvent vides selon un récit ancien ; affluence variable selon la saison."
+   },
+   {
+    "champ": "eau",
+    "valeur": "cristalline",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eaux des Exumas réputées très claires au-dessus de fonds de sable clair."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Moustiques possibles près des mangroves et sargasses parfois selon le vent ou la saison."
+   },
+   {
+    "champ": "plage",
+    "valeur": "belle",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Trois plages de sable sur la côte ouest, décrites comme bonnes pour l'ancrage."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Cayes, criques et mangroves du parc des Exumas, avec fonds de sable blanc et coraux."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/hawksbill-cay/",
+    "justification": "Parc sans commerce ni service pour la plaisance ; aucune installation listée sur les fiches consultées."
+   }
+  ],
+  "remarque": "Pages Waterway Guide et BNT lues par le serveur en erreur 403 ou illisibles : les chiffres du champ nord et du champ sud-ouest viennent des extraits de recherche. Non proposés faute de source fiable : prix (le guide donne des tarifs en BS$, un avis de 2023 indique 40 sans devise, un autre indique 20 $ ancien : conflit non tranché), houle_de, vent_irregulier, abri_cyclonique, trajet_annexe, debarque_mouille, surete et surete_note, calme_note, affluence_periode, roulis. Conflit : une fiche indique « pas de champ de bouées » alors que les autres en décrivent deux ; je retiens l'existence des champs. Les champs « calme », « affluence » et « plage » reposent sur un récit de 2013 et sont à revérifier.",
+  "_tours": 10,
+  "_cout_usd": 0.05549766
+ }
+}

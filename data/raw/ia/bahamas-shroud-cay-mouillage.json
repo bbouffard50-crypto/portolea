@@ -1,0 +1,802 @@
+{
+ "empreinte": "fd3fbd1384df9199f4f787f39bca5e46d72d1a64",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Shroud Cay",
+  "zone": "Bahamas · Shroud Cay",
+  "position_wgs84": "24.5363, -76.7829",
+  "connu": {
+   "amarrage": "Ancre ; Bouée (Type de mouillage)",
+   "fond": "sable ; corail (Nature du fond)",
+   "profondeur": "2,5–6 (Profondeur (m, ex. 3–8))",
+   "statut_detail": "Payer ne réserve pas (Détail du statut (texte court))",
+   "activites": "randonnée ; nature (Activités)",
+   "statut": "Restreint (zone, période) (Statut réglementaire)",
+   "fonds_marins": "Intéressants (Fonds marins)",
+   "approche": "Délicate, de jour seulement (Approche)"
+  },
+  "guide": [
+   "Parc des Exumas : Shroud, Hawksbill, Warderick Wells, Cambridge et O’Brien’s Cay",
+   "Mouillage et prix : Bouée dans champs aménagés ; ancre payante seulement dans une zone où elle est autorisée. 40 à 49 pi 11 : 36,36 BSD + 10 % = ~40 BSD/jour la bouée ; ancre 0,45 BSD/pi + TVA sous 90 pi, soit 19,80 BSD à 40 pi. À Warderick Wells, appeler VHF 09 ; payer ne réserve pas. Navigation à vue impérative : têtes de corail et hauts-fonds. Fonds 2,5 à 6 m sur sable blanc. Abri des alizés d’est derrière les cayes, mais coups de vent de nord-ouest / ouest hivernaux rendent certains mouillages inconfortables. Shroud Cay : ancre seulement sur larges taches de sable dégagées.",
+   "Services et visite : Pas de courses, carburant, eau ou levage à compter dans le parc. Mangroves, snorkeling et sentier de Boo Boo Hill ; respecter les zones, ne rien prélever. Plusieurs champs, dont North Mooring Field, Emerald Rock et Pirate’s Lair, ne sont pas interchangeables. Labyrinthe de criques et ruisseaux de mangrove à Shroud Cay. Pêche interdite."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_restaurant": "Restaurant",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_gazole": "Gazole",
+    "svc_essence": "Essence",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "14 bouées, gestion Exuma Park (BNT), premier arrivé, sans réservation",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1116/shroud-cay-moorings",
+    "justification": "Quatorze bouées au sud de la pointe rocheuse, attribuées au premier arrivé ; le parc ne prend pas de réservation."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "moyenne",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1116/shroud-cay-moorings",
+    "justification": "Quatorze bouées plus des taches de sable pour l'ancre : une dizaine de bateaux en simultané."
+   },
+   {
+    "champ": "longueur_max",
+    "valeur": "19,8",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.navily.com/mouillage/shroud-cay/54298",
+    "justification": "Longueur maximale citée par un répertoire de mouillages ; non vérifiée auprès du parc."
+   },
+   {
+    "champ": "maree",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/shroud-cay-the-exuma-land-and-sea-park/",
+    "justification": "Courants dans les criques de mangrove, sensibles au flot et au jusant ; le mouillage lui-même est peu affecté."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "E; SE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-3464/shroud-cay-north",
+    "justification": "Abri des alizés d'est ; les avis récents signalent une protection surtout face à l'est et au sud-est."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "NO; O",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-3464/shroud-cay-north",
+    "justification": "Côté nord ouvert vers le Banc d'Exuma à l'ouest ; la houle de nord-ouest à ouest se fait sentir par vent fort."
+   },
+   {
+    "champ": "vent_irregulier",
+    "valeur": "oui",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.noonsite.com/?p=47696",
+    "justification": "Sur bouée, les bateaux évitent fortement quand le vent forcit et peuvent osciller d'un bord à l'autre."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Hiver (NO à O) ; au-delà de 15 nœuds, houle même aux bouées et au mouillage nord",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1116/shroud-cay-moorings",
+    "justification": "Au-delà d'environ 15 nœuds, la houle gagne le nord et les bouées ; vents du sud à l'ouest moins favorables aux bouées."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le parc n'est pas un port d'entrée : les formalités douanières se font dans un port officiel."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Georgetown (Great Exuma)",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Port d'entrée officiel le plus courant pour les Exumas du centre ; à vérifier avant de partir."
+   },
+   {
+    "champ": "trajet_annexe",
+    "valeur": "moyen",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/shroud-cay-the-exuma-land-and-sea-park/",
+    "justification": "Annexe par des criques de mangrove en chicanes jusqu'à la plage côté Exuma Sound."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "30",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/payexumapark/",
+    "justification": "Bouée jusqu'à 39 pi 11 : 27,27 BSD plus TVA 10 %, tarif du parc ; date de publication non précisée."
+   },
+   {
+    "champ": "prix_devise",
+    "valeur": "BSD",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/payexumapark/",
+    "justification": "Tarifs du parc libellés en dollars bahaméens, TVA de 10 % ajoutée au total."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Bouée ≤39 pi 11 : 27,27 BSD ; 40-49 pi : 36,36 BSD ; TVA 10 % ; ancre 0,45 BSD/pi",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/payexumapark/",
+    "justification": "Grille tarifaire des bouées et de l'ancrage du parc, hors TVA de 10 % ; tarifs à reconfirmer avant la venue."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Hiver (déc.–avril) et week-ends, avec excursions de jour",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Haute saison hivernale et week-ends : les excursions de jour occupent le site en journée."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://www.waterwayguide-data.com/reviews/2-1116/shroud-cay-moorings",
+    "justification": "Les bouées roulent par certaines houles, surtout par vent d'ouest ; un avis relate une nuit agitée."
+   },
+   {
+    "champ": "surete",
+    "valeur": "vigilance",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun incident signalé dans les sources lues ; vigilance habituelle, comme dans tout mouillage isolé."
+   },
+   {
+    "champ": "calme",
+    "valeur": "calme",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Site naturel peu bâti : une fois les excursions parties, le mouillage reste calme la nuit."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "faible",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Quatorze bouées et excursions de jour : affluence régulière en haute saison."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Fonds de sable blanc à 2,5-6 m : eau claire, typique des Exumas, sans pollution connue."
+   },
+   {
+    "champ": "nuisances",
+    "valeur": "ponctuelles",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Moustiques possibles dans les criques de mangrove, selon le vent et la saison."
+   },
+   {
+    "champ": "plage",
+    "valeur": "remarquable",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://yachtway.com/places-to-go/shroud-cay-the-exuma-land-and-sea-park/",
+    "justification": "Driftwood Beach côté Exuma Sound : une chute de sable forme une piscine naturelle au flot."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-1116/shroud-cay-moorings",
+    "justification": "Vues très belles depuis le champ de bouées par temps calme."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Le parc ne propose pas de courses ; aucune épicerie à proximité."
+   },
+   {
+    "champ": "svc_boulangerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun commerce alimentaire sur l'île ou dans un rayon de 3 km."
+   },
+   {
+    "champ": "svc_marche",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun marché sur l'île ou dans un rayon de 3 km."
+   },
+   {
+    "champ": "svc_glace",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun commerce sur l'île ou dans un rayon de 3 km."
+   },
+   {
+    "champ": "svc_restaurant",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun restaurant sur l'île ou dans un rayon de 3 km."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun bar ni snack sur l'île ou dans un rayon de 3 km."
+   },
+   {
+    "champ": "svc_eau_quai",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de plein d'eau dans le parc : aucun quai de service."
+   },
+   {
+    "champ": "svc_eau_bidons",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'eau à compter dans le parc ; prévoir son eau à bord."
+   },
+   {
+    "champ": "svc_gazole",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de carburant à compter dans le parc."
+   },
+   {
+    "champ": "svc_essence",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de carburant à compter dans le parc."
+   },
+   {
+    "champ": "svc_poubelles",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://bnt.bs/storage/2020/01/Exuma-Cays-Land-and-Sea-Park-Rules.pdf",
+    "justification": "Pas de dépôt de déchets dans le parc : tout ce qui est apporté doit repartir à bord."
+   },
+   {
+    "champ": "svc_tri",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun point de tri dans le parc."
+   },
+   {
+    "champ": "svc_huiles",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune collecte d'huiles usagées dans le parc."
+   },
+   {
+    "champ": "svc_eaux_noires",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun pompage d'eaux noires connu dans le parc."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune pharmacie sur l'île ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_medecin",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun médecin sur l'île ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune structure d'urgence sur place ; les soins sont à Georgetown ou Nassau."
+   },
+   {
+    "champ": "svc_mecanique",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun mécanicien sur place ni dans le parc."
+   },
+   {
+    "champ": "svc_voilerie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune voilerie dans le parc ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_electricite",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun électricien ou électronicien dans le parc."
+   },
+   {
+    "champ": "svc_greement",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun gréeur dans le parc ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_shipchandler",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun shipchandler dans le parc ni à proximité immédiate."
+   },
+   {
+    "champ": "svc_travel_lift",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de levage dans le parc."
+   },
+   {
+    "champ": "svc_grue",
+    "valeur": "absent",
+    "confiance": "haute",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de levage dans le parc."
+   },
+   {
+    "champ": "svc_cale",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune cale de halage dans le parc."
+   },
+   {
+    "champ": "svc_carenage",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune aire de carénage dans le parc."
+   },
+   {
+    "champ": "svc_douches",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de sanitaires ni douches à terre ; le parc est un espace naturel."
+   },
+   {
+    "champ": "svc_laverie",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune laverie sur l'île ni à proximité."
+   },
+   {
+    "champ": "svc_gaz",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucune recharge de gaz dans le parc ni à proximité."
+   },
+   {
+    "champ": "svc_location_voiture",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas de véhicule à louer : l'île est un espace naturel sans route."
+   },
+   {
+    "champ": "svc_taxi",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun taxi ni bus sur l'île ou à proximité immédiate."
+   },
+   {
+    "champ": "svc_ferry",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun ferry sur l'île ou à proximité immédiate."
+   },
+   {
+    "champ": "svc_aeroport",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Pas d'aéroport à proximité immédiate."
+   },
+   {
+    "champ": "svc_distributeur",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "url": "",
+    "justification": "Aucun distributeur de billets sur l'île ou à proximité immédiate."
+   }
+  ],
+  "remarque": "Sources web utiles mais hétérogènes : le guide Waterway et le site du parc (BNT) ont bloqué la lecture (HTTP 403), donc plusieurs valeurs viennent des extraits de recherche et non de la page entière. Tarifs à reconfirmer auprès du parc (VHF 09 ou 16). Pas de tirant ni de longueur maximale officiels trouvés : champ tirant_max laissé vide. Les services « absent » reposent surtout sur la nature inhabitée de l'île.",
+  "_tours": 10,
+  "_cout_usd": 0.06972927
+ }
+}

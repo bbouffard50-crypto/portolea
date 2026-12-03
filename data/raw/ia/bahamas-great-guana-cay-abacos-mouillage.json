@@ -1,0 +1,594 @@
+{
+ "empreinte": "fd2e663a04aadfad447d8e9576dd9e9547fcb088",
+ "date": "2026-11-28",
+ "modele": "haiku",
+ "reseau": true,
+ "navigateur": false,
+ "groupes": 0,
+ "dossier": {
+  "nom": "Great Guana Cay",
+  "zone": "Bahamas · Great Guana Cay",
+  "position_wgs84": "26.6666, -77.1078",
+  "connu": {
+   "amarrage": "Ancre ; Quai (Type de mouillage)",
+   "fond": "sable (Nature du fond)",
+   "approche": "Délicate, de jour seulement (Approche)",
+   "svc_gazole": "Sur place (Gazole)",
+   "svc_essence": "Sur place (Essence)",
+   "svc_restaurant": "Sur place (Restaurant)"
+  },
+  "guide": [
+   "Man-O-War Cay / Great Guana Cay / Scotland Cay",
+   "Mouillage et prix : Bassins et mouillages locaux ; faible tirant d’eau aux passages de récif. À Guana, ancre sur sable sous réserve ou quai attribué ; Scotland Cay n’est pas une marina publique affirmée.",
+   "Services et visite : Approvisionnement limité, essence/gazole à vérifier au cas par cas ; tradition de charpente à Man-O-War, plage et restaurants à Guana selon ouverture."
+  ],
+  "manquants": [
+   {
+    "champ": "bouees",
+    "libelle": "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "capacite",
+    "libelle": "Capacité",
+    "genre": "choix",
+    "valeurs": {
+     "petite": "1 à 3 bateaux",
+     "moyenne": "Une dizaine de bateaux",
+     "grande": "Grand plan d’eau"
+    }
+   },
+   {
+    "champ": "profondeur",
+    "libelle": "Profondeur (m, ex. 3–8)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre ou une plage en mètres (ex. 3–8), sans commentaire"
+   },
+   {
+    "champ": "tirant_max",
+    "libelle": "Tirant d’eau maximal (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "longueur_max",
+    "libelle": "Longueur maximale (m)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "maree",
+    "libelle": "Marée ou courant",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui, à prendre en compte",
+     "non": "Non, négligeable"
+    }
+   },
+   {
+    "champ": "abri_de",
+    "libelle": "Secteurs abrités du vent",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "houle_de",
+    "libelle": "Houle venant de",
+    "genre": "multi",
+    "valeurs": {
+     "N": "N",
+     "NE": "NE",
+     "E": "E",
+     "SE": "SE",
+     "S": "S",
+     "SO": "SO",
+     "O": "O",
+     "NO": "NO"
+    }
+   },
+   {
+    "champ": "vent_irregulier",
+    "libelle": "Vent irrégulier (rafales, catabatiques, évitage)",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "saison",
+    "libelle": "Saison défavorable",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "abri_cyclonique",
+    "libelle": "Abri cyclonique",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Trou à cyclone reconnu",
+     "reglemente": "Réglementé en cas d’alerte",
+     "non": "À quitter en cas d’alerte"
+    }
+   },
+   {
+    "champ": "statut",
+    "libelle": "Statut réglementaire",
+    "genre": "choix",
+    "valeurs": {
+     "autorise": "Autorisé",
+     "bouees": "Bouées obligatoires",
+     "restreint": "Restreint (zone, période)",
+     "interdit": "Interdit"
+    }
+   },
+   {
+    "champ": "statut_detail",
+    "libelle": "Détail du statut (texte court)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "clearance",
+    "libelle": "Clearance sur place",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "clearance_detail",
+    "libelle": "Port d’entrée le plus proche",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "trajet_annexe",
+    "libelle": "Trajet en annexe",
+    "genre": "choix",
+    "valeurs": {
+     "court": "Court (moins de 200 m)",
+     "moyen": "Moyen",
+     "long": "Long ou exposé au clapot"
+    }
+   },
+   {
+    "champ": "debarque_mouille",
+    "libelle": "Débarquement les pieds dans l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "oui": "Oui",
+     "non": "Non"
+    }
+   },
+   {
+    "champ": "prix_montant",
+    "libelle": "Prix par nuit (nombre ; 0 = gratuit)",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus, un nombre"
+   },
+   {
+    "champ": "prix_devise",
+    "libelle": "Devise",
+    "genre": "choix",
+    "valeurs": {
+     "EUR": "€",
+     "USD": "US$",
+     "XCD": "EC$",
+     "BSD": "BS$",
+     "BBD": "BB$",
+     "TTD": "TT$",
+     "ANG": "Florin (ANG)",
+     "AWG": "Florin (AWG)",
+     "DOP": "Peso (DOP)"
+    }
+   },
+   {
+    "champ": "prix_detail",
+    "libelle": "Détail du prix",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "activites",
+    "libelle": "Activités",
+    "genre": "multi",
+    "valeurs": {
+     "plongee": "plongée",
+     "randonnee": "randonnée",
+     "glisse": "glisse",
+     "peche": "pêche",
+     "observation": "nature",
+     "visite": "culture et patrimoine",
+     "gastronomie": "marchés et gastronomie",
+     "excursion": "excursions"
+    }
+   },
+   {
+    "champ": "surete_note",
+    "libelle": "Sûreté : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "calme_note",
+    "libelle": "Calme : précision",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "affluence_periode",
+    "libelle": "Période chargée",
+    "genre": "texte",
+    "texte": "libre, 120 caractères au plus"
+   },
+   {
+    "champ": "roulis",
+    "libelle": "Houle et roulis",
+    "genre": "choix",
+    "valeurs": {
+     "calme": "Plan d’eau calme",
+     "leger": "Léger roulis",
+     "certaines": "Rouleur par certaines houles ou sillages",
+     "souvent": "Souvent rouleur",
+     "tres": "Très rouleur"
+    }
+   },
+   {
+    "champ": "surete",
+    "libelle": "Sûreté",
+    "genre": "choix",
+    "valeurs": {
+     "aucun": "Aucun incident connu",
+     "vigilance": "Vigilance habituelle",
+     "vols": "Vols d’annexe signalés",
+     "graves": "Incidents graves"
+    }
+   },
+   {
+    "champ": "calme",
+    "libelle": "Calme",
+    "genre": "choix",
+    "valeurs": {
+     "silencieux": "Silencieux",
+     "calme": "Calme",
+     "anime_jour": "Animé en journée",
+     "anime_soir": "Animé le soir",
+     "bruyant": "Bruyant la nuit"
+    }
+   },
+   {
+    "champ": "affluence",
+    "libelle": "Affluence",
+    "genre": "choix",
+    "valeurs": {
+     "seul": "Souvent seul",
+     "quelques": "Quelques bateaux",
+     "frequente": "Fréquenté",
+     "plein": "Souvent plein",
+     "bonde": "Bondé"
+    }
+   },
+   {
+    "champ": "eau",
+    "libelle": "Qualité de l’eau",
+    "genre": "choix",
+    "valeurs": {
+     "cristalline": "Cristalline",
+     "claire": "Claire",
+     "correcte": "Correcte",
+     "trouble": "Trouble",
+     "polluee": "Polluée"
+    }
+   },
+   {
+    "champ": "nuisances",
+    "libelle": "Nuisances",
+    "genre": "choix",
+    "valeurs": {
+     "aucune": "Aucune",
+     "ponctuelles": "Ponctuelles, selon le vent ou la saison",
+     "frequentes": "Fréquentes : odeurs, sargasses, moustiques"
+    }
+   },
+   {
+    "champ": "plage",
+    "libelle": "Plage",
+    "genre": "choix",
+    "valeurs": {
+     "remarquable": "Plage remarquable",
+     "belle": "Belle plage",
+     "petite": "Petite plage",
+     "peu": "Plage peu engageante",
+     "sans_objet": "Pas de plage"
+    }
+   },
+   {
+    "champ": "fonds_marins",
+    "libelle": "Fonds marins",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnels": "Exceptionnels",
+     "tres_beaux": "Très beaux",
+     "interessants": "Intéressants",
+     "pauvres": "Pauvres",
+     "rien": "Rien à voir"
+    }
+   },
+   {
+    "champ": "paysage",
+    "libelle": "Paysage",
+    "genre": "choix",
+    "valeurs": {
+     "exceptionnel": "Exceptionnel",
+     "tres_beau": "Très beau",
+     "agreable": "Agréable",
+     "ordinaire": "Ordinaire",
+     "urbain": "Urbain ou industriel"
+    }
+   }
+  ],
+  "services_manquants": {
+   "consigne": "autant de champs « manquants » (genre choix), valeurs communes ci-dessous",
+   "valeurs": {
+    "sur_place": "Sur place",
+    "proximite": "À proximité (1 à 3 km)",
+    "absent": "Absent"
+   },
+   "champs": {
+    "svc_supermarche": "Supermarché ou épicerie",
+    "svc_boulangerie": "Boulangerie",
+    "svc_marche": "Marché",
+    "svc_glace": "Glace",
+    "svc_bar": "Bar ou snack",
+    "svc_eau_quai": "Plein d’eau au quai",
+    "svc_eau_bidons": "Eau en bidons",
+    "svc_poubelles": "Poubelles",
+    "svc_tri": "Tri sélectif",
+    "svc_huiles": "Huiles usagées",
+    "svc_eaux_noires": "Pompage des eaux noires",
+    "svc_pharmacie": "Pharmacie",
+    "svc_medecin": "Médecin",
+    "svc_urgences": "Urgences ou hôpital",
+    "svc_mecanique": "Mécanique",
+    "svc_voilerie": "Voilerie",
+    "svc_electricite": "Électricité, électronique",
+    "svc_greement": "Gréement",
+    "svc_shipchandler": "Shipchandler",
+    "svc_travel_lift": "Travel-lift",
+    "svc_grue": "Grue",
+    "svc_cale": "Cale de halage",
+    "svc_carenage": "Aire de carénage",
+    "svc_douches": "Douches",
+    "svc_laverie": "Laverie",
+    "svc_gaz": "Recharge de gaz",
+    "svc_location_voiture": "Location de voitures",
+    "svc_taxi": "Taxi ou bus",
+    "svc_ferry": "Ferry",
+    "svc_aeroport": "Aéroport",
+    "svc_distributeur": "Distributeur"
+   }
+  }
+ },
+ "reponse": {
+  "propositions": [
+   {
+    "champ": "bouees",
+    "valeur": "Settlement Harbour : bouées payantes gérées par Dive Guana ; nombre, tarif et réservation à confirmer",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moorings.com/uk/destinations/americas/bahamas/abacos-yacht-charters/itinerary/7-day-abacos-highlights-sail-itinerary-option-1",
+    "justification": "Des corps morts payants sont proposés par le centre de plongée de Settlement Harbour ; aucun nombre ni tarif publié trouvé."
+   },
+   {
+    "champ": "capacite",
+    "valeur": "grande",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-993/great-guana-cay-fishers-bay",
+    "justification": "Fisher's Bay est décrite comme une grande baie d'ancrage très fréquentée, au nord de Settlement Harbour."
+   },
+   {
+    "champ": "profondeur",
+    "valeur": "2–4",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-992/great-guana-cay-crossing-bay",
+    "justification": "Fonds relevés : 6 pieds à Crossing Bay, 6–8 pieds à Orchid Bay, 7–12 pieds à Bakers Bay (≈2 à 4 m)."
+   },
+   {
+    "champ": "abri_de",
+    "valeur": "N;NE;E;SE",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-993/great-guana-cay-fishers-bay",
+    "justification": "Fisher's Bay est abritée du nord au sud-est ; un vent d'ouest rend le mouillage intenable selon les plaisanciers."
+   },
+   {
+    "champ": "houle_de",
+    "valeur": "E;NE",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Alizés d'est et nord-est dominants sur les Abacos ; déduction, sans source précise pour ce mouillage."
+   },
+   {
+    "champ": "saison",
+    "valeur": "Juin–novembre (cyclones) ; fronts froids d'hiver avec vents d'ouest",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Saison cyclonique de juin à novembre ; les fronts froids de l'hiver apportent des vents d'ouest, défavorables ici."
+   },
+   {
+    "champ": "abri_cyclonique",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Aucun trou à cyclone connu sur la côte sud de Guana ; à quitter en cas d'alerte, déduction faute de source."
+   },
+   {
+    "champ": "statut",
+    "valeur": "autorise",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Mouillage libre hors parcs nationaux aux Bahamas ; aucune interdiction trouvée pour les baies de Guana."
+   },
+   {
+    "champ": "statut_detail",
+    "valeur": "Ancrage libre sur sable ; éviter les récifs, l'ancre y détruit les coraux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.friendsoftheenvironment.org/_files/ugd/04dc81_086bec6c57c3497fb05740b4b0fa3553.pdf",
+    "justification": "Une association de protection des récifs rappelle que l'ancre sur le corail abîme des colonies qui mettent des siècles à repousser."
+   },
+   {
+    "champ": "clearance",
+    "valeur": "non",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://noonsite.com/place/bahamas/abaco-islands/marsh-harbour-great-abaco-island/view/clearance",
+    "justification": "La douane officielle est à Marsh Harbour ; un port d'entrée privé existe à Baker's Bay, statut non confirmé."
+   },
+   {
+    "champ": "clearance_detail",
+    "valeur": "Marsh Harbour (Abaco) ; New Plymouth (Green Turtle Cay), à confirmer",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://noonsite.com/place/bahamas/abaco-islands/marsh-harbour-great-abaco-island/view/clearance",
+    "justification": "Ports d'entrée officiels de l'Abaco les plus proches ; la liste évolue, à vérifier auprès des douanes bahamiennes."
+   },
+   {
+    "champ": "prix_montant",
+    "valeur": "0",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "L'ancrage libre est gratuit aux Bahamas hors parcs nationaux ; seules les bouées de Settlement Harbour sont payantes."
+   },
+   {
+    "champ": "prix_detail",
+    "valeur": "Ancrage gratuit ; bouées payantes à Settlement Harbour, tarif non trouvé",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.moorings.com/uk/destinations/americas/bahamas/abacos-yacht-charters/itinerary/7-day-abacos-highlights-sail-itinerary-option-1",
+    "justification": "Les corps morts de Settlement Harbour sont payants ; aucun montant publié n'a été trouvé pour une nuit."
+   },
+   {
+    "champ": "activites",
+    "valeur": "plongee",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://fodors.fodors.com/world/caribbean/bahamas/the-abacos/things-to-do/sports-activities/great-guana-cay-scuba-diving-169384390",
+    "justification": "Un centre de plongée opère à Settlement Harbour, avec corps morts et sorties vers les récifs voisins."
+   },
+   {
+    "champ": "calme",
+    "valeur": "anime_jour",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Plage et bars de Guana très fréquentés en journée, surtout le week-end ; calme la nuit."
+   },
+   {
+    "champ": "affluence",
+    "valeur": "frequente",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-993/great-guana-cay-fishers-bay",
+    "justification": "Fisher's Bay est décrite comme une grande baie populaire, souvent fréquentée par les charters."
+   },
+   {
+    "champ": "affluence_periode",
+    "valeur": "Haute saison (déc.–avril) et week-ends : mouillage plus chargé",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Saison touristique d'hiver aux Bahamas et week-ends, avec les charters ; déduction générale."
+   },
+   {
+    "champ": "eau",
+    "valeur": "claire",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Eaux turquoise de la mer d'Abaco, fond visible ; herbiers par endroits mais eau claire."
+   },
+   {
+    "champ": "plage",
+    "valeur": "remarquable",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Longues plages de sable blanc de Great Guana, réputées parmi les plus belles des Abacos."
+   },
+   {
+    "champ": "fonds_marins",
+    "valeur": "tres_beaux",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://www.friendsoftheenvironment.org/_files/ugd/04dc81_086bec6c57c3497fb05740b4b0fa3553.pdf",
+    "justification": "Les récifs North Guana et Mermaid Reef, entretenus par une association, sont des sites de plongée réputés."
+   },
+   {
+    "champ": "paysage",
+    "valeur": "tres_beau",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Mer turquoise et côte basse de l'Abaco, paysage typique des Bahamas du nord ; appréciation personnelle."
+   },
+   {
+    "champ": "roulis",
+    "valeur": "certaines",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-990/bakers-bay",
+    "justification": "Des sillages de bateaux de passage sont signalés à Bakers Bay ; baies abritées des vents d'est et nord-est."
+   },
+   {
+    "champ": "calme_note",
+    "valeur": "Sillages fréquents des bateaux de passage à Bakers Bay",
+    "confiance": "moyenne",
+    "source": "web",
+    "url": "https://waterwayguide.com/anchorage/2-990/bakers-bay",
+    "justification": "Les plaisanciers signalent des sillages continus de bateaux de passage dans cette baie."
+   },
+   {
+    "champ": "svc_supermarche",
+    "valeur": "sur_place",
+    "confiance": "faible",
+    "source": "web",
+    "url": "https://waterwayguide.com/goin-ashore/108/great-guana-cay-bahamas",
+    "justification": "Une petite épicerie existe sur l'île, avec un approvisionnement limité ; à vérifier avant la sortie."
+   },
+   {
+    "champ": "svc_bar",
+    "valeur": "sur_place",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "Bars et snacks de plage sur Great Guana, près de la plage principale."
+   },
+   {
+    "champ": "svc_pharmacie",
+    "valeur": "absent",
+    "confiance": "faible",
+    "source": "connaissance",
+    "justification": "Pas de pharmacie connue sur l'île ; recours à Marsh Harbour, sur la Grande Abaco."
+   },
+   {
+    "champ": "svc_urgences",
+    "valeur": "absent",
+    "confiance": "moyenne",
+    "source": "connaissance",
+    "justification": "L'hôpital et les urgences sont à Marsh Harbour, sur la Grande Abaco, et non sur Great Guana."
+   }
+  ],
+  "remarque": "Recherches : 6 au total, dont des pages Waterway Guide, Noonsite et Dive Guana bloquées (HTTP 403) ; les chiffres viennent donc des extraits de recherche et non de la lecture complète des pages. Les sources se contredisent sur les bouées : une source dit qu'il n'en reste plus à Fisher's Bay, une autre que le centre de plongée en pose à Settlement Harbour ; à vérifier. Les coordonnées (26.6666, -77.1078) tombent entre plusieurs baies : profondeur et abris sont des valeurs de la côte sud de l'Abaco, pas d'une baie précise. Champs laissés vides faute de source : tirant_max, longueur_max, maree, vent_irregulier, trajet_annexe, debarque_mouille, surete, surete_note, nuisances, devise, et la plupart des services. Les valeurs « faible » (houle_de, abri_cyclonique, clearance, affluence_periode, svc_supermarche, svc_pharmacie) sont à relire en priorité.",
+  "_tours": 12,
+  "_cout_usd": 0.085088785
+ }
+}

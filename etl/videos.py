@@ -107,7 +107,7 @@ def run():
             except QuotaEpuise:
                 print("Quota YouTube du jour épuisé : relancer après minuit heure du Pacifique (9 h à Paris) pour les escales restantes.")
                 break
-            ids = [x["id"]["videoId"] for x in recherche.get("items", [])]
+            ids = [x["id"]["videoId"] for x in recherche.get("items", []) if "videoId" in x["id"]]  # parfois une chaîne, malgré type=video
             details = appel("videos", {"part": "snippet,contentDetails", "id": ",".join(ids), "key": cle_api}) if ids else {}
             depense += 101
             cache.write_text(json.dumps(details, ensure_ascii=False), encoding="utf-8")
