@@ -626,6 +626,9 @@ def main(argv=None):
         if a.commit and not a.garder:
             subprocess.run(["git", "worktree", "remove", "--force", str(depot)], cwd=RACINE)
     vert = rapport(sortie, commit, bilans, constats, time.time() - debut)
+    for c in constats:  # lisible dans le journal de GitHub Actions sans télécharger le rapport
+        if c["gravite"] == "bloquant":
+            print(f"BLOQUANT [{c['etape']}] {c['titre']} {c['page']} {c['detail'][:300]!r}")
     print(f"{'VERT' if vert else 'ROUGE'} : {sortie / 'rapport.md'}" + (f" (copie propre : {depot})" if a.garder and a.commit else ""))
     return 0 if vert else 1
 
