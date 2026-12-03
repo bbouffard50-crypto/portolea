@@ -447,7 +447,7 @@ class Itineraire(unittest.TestCase):
         self.assertEqual(l["saisies"], ["VC/archipel:Grenadines", "VC/archipel:Grenadines", "GD/archipel:Grenadines", "LC", "GD", "VC/archipel:Grenadines/ile:Mayreau", None])
         self.assertEqual(l["noms"][:2], ["Grenadines (Saint-Vincent-et-les-Grenadines)", "Grenadines (Grenade)"])
         self.assertEqual(l["noms"][2:4], ["Grenade (pays)", "Grenade (île)"])  # le pays compte Carriacou, l'île non
-        self.assertEqual(l["noms"][4:], ["Anguilla", "Anguilla"])  # mêmes escales : un seul libellé à saisir
+        self.assertEqual(l["noms"][4:], ["Anguilla (pays)", "Anguilla (île)"])  # D084 : le pays compte Prickly Pear et Sandy Island, l'île non
         self.assertTrue(l["uniques"])  # un libellé, une zone
         self.assertGreater(l["poids"][0], l["poids"][1])
         self.assertGreater(l["poids"][2], l["poids"][3])

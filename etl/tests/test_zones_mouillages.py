@@ -121,7 +121,8 @@ class ImportGeoJSON(unittest.TestCase):
                f'{pm("Ponton", f"<Point><coordinates>{lo},{la + 0.001},0</coordinates></Point>")}</Folder></Document></kml>')
         geojson = zm.lire_kml(kml)
         self.assertEqual([f["geometry"]["type"] for f in geojson["features"]], ["Polygon", "Polygon", "Point"])
-        self.assertEqual(geojson["features"][2]["geometry"]["coordinates"], [lo, round(la + 0.001, 10)])
+        for obtenu, attendu in zip(geojson["features"][2]["geometry"]["coordinates"], [lo, la + 0.001]):
+            self.assertAlmostEqual(obtenu, attendu, places=7)  # flottants : 25.587916500000002 selon le lieu tiré
         with tempfile.TemporaryDirectory() as tmp:
             chemin = Path(tmp) / "corrections.json"
             chemin.write_text(c.FICHIER.read_text(encoding="utf-8") if c.FICHIER.exists() else "{}", encoding="utf-8")
