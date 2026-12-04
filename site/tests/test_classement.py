@@ -117,7 +117,7 @@ class Classement(unittest.TestCase):
         d = monde(n_mq=3)
         scores = {"mq0": score(6.1, "elevee"), "mq1": score(8.0, "estimee"), "mq2": score(7.3, "estimee")}
         c = classement.calculer(d, scores)
-        self.assertEqual(classement.palmares(d["lieux"], c), ["mq1", "mq2", "mq0"])
+        self.assertEqual(classement.palmares(d["lieux"], c), ["mq0", "mq1", "mq2"])  # classée d'abord, puis les estimées
         self.assertNotIn("mq1", c["rangs"])
         self.assertNotIn("mq2", c["rangs"])
         scores["mq3"] = score(9.0, interdit=True)

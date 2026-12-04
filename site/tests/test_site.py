@@ -684,6 +684,7 @@ class ClassementFiche(unittest.TestCase):
         # D046 : les 10 mieux notés dans la colonne de droite, rang, nom et note, chacun lié à sa fiche
         top = re.search(r'<section class="l-bref" id="palmares".*?<ol class="z-top">(.*?)</ol>', page, re.S).group(1)
         self.assertEqual(top.count("<li>"), 10)
+        self.assertNotIn("z-top__est", top)  # Martinique : dix mouillages classés, aucune estimée dans son palmarès
         self.assertRegex(top, r'<li><span class="z-top__n">1</span><a href="/fr/martinique/[^"]+"><svg class="lucide".*?</svg>'
                               r'<span class="z-top__nom">[^<]+<span class="z-top__ile">[^<]+</span></span></a><span class="z-top__note">\d,\d<small>/10</small></span></li>')
         self.assertIn('<h2 class="t-h2" id="t-palmares">Les meilleurs spots</h2>', page)
@@ -692,16 +693,17 @@ class ClassementFiche(unittest.TestCase):
         self.assertRegex(page, r'"q":\d\.\d')  # la note dans les points de la carte (bulle, zone.js)
 
     def test_zone_palmares_montserrat_inclut_les_estimees(self):
-        """Rendu complet de la page : Montserrat n'a qu'un mouillage à confiance élevée ; le palmarès liste aussi les notes estimées,
-        marquées « estimée » et sans rang, du mieux noté au moins bon (D091)."""
+        """Rendu complet de la page : Montserrat n'a qu'un mouillage à confiance élevée, classé en premier ; le palmarès liste ensuite
+        les notes estimées, marquées « estimée » et sans numéro de rang (D091)."""
         page = FICHIERS["fr/montserrat/index.html"]
         top = re.search(r'<section class="l-bref" id="palmares".*?<ol class="z-top">(.*?)</ol>', page, re.S).group(1)
         items = re.findall(r"<li>(.*?)</li>", top, re.S)
         self.assertEqual([re.search(r'<span class="z-top__nom">([^<]+)', x).group(1) for x in items],
-                         ["Carr’s Bay", "Rendezvous Bay", "Little Bay"])
-        self.assertEqual([x.count('<span class="z-top__est">estimée</span>') for x in items], [1, 1, 0])
-        self.assertRegex(items[0], r'<span class="z-top__note">8,0<small>/10</small><span class="z-top__est">estimée</span></span>')
-        self.assertRegex(items[2], r'<span class="z-top__note">6,1<small>/10</small></span>')
+                         ["Little Bay", "Carr’s Bay", "Rendezvous Bay"])
+        self.assertEqual([x.count('<span class="z-top__est">estimée</span>') for x in items], [0, 1, 1])
+        self.assertEqual([re.search(r'<span class="z-top__n">([^<]+)', x).group(1) for x in items], ["1", "–", "–"])
+        self.assertRegex(items[0], r'<span class="z-top__note">6,1<small>/10</small></span>')
+        self.assertRegex(items[1], r'<span class="z-top__note">8,0<small>/10</small><span class="z-top__est">estimée</span></span>')
         self.assertIn("Une note estimée n’entre pas dans le classement.", page)
 
     def test_recherche_filtre_top(self):

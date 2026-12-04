@@ -5,7 +5,7 @@ et un badge « Top mouillage », calculés par `site/classement.py` à chaque co
 
 ## Règles
 - **Classés** : les mouillages publiés dont la note existe, non interdits, à confiance moyenne ou élevée (au moins la moitié des poids
-  connus). Une note « estimée » (D036, dès 25 %) s'affiche mais n'entre pas dans le classement et ne porte jamais de badge. Le palmarès « Les meilleurs spots » d'une zone (D091) liste toutes les notes admissibles, estimées comprises, marquées « estimée » et sans rang.
+  connus). Une note « estimée » (D036, dès 25 %) s'affiche mais n'entre pas dans le classement et ne porte jamais de badge. Le palmarès « Les meilleurs spots » d'une zone (D091) liste d'abord les classées (leurs rangs), puis les notes estimées du mieux noté au moins bon, marquées « estimée » et sans numéro.
 - **Zone de référence** : l'ancêtre le plus proche de niveau île, archipel ou pays qui compte au moins 10 mouillages classés
   (Martinique, Guadeloupe, Saint-Vincent-et-les-Grenadines…) ; sinon le bassin Antilles. Jamais une sous-zone (Côte sud, Bequia) :
   un « top 10 » sur 6 mouillages n'aurait pas de sens.

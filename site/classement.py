@@ -71,7 +71,7 @@ def calculer(d, scores, genre="mouillage"):
                   "forts": [g["libelle"] for g in s["groupes"] if g["note"] is not None and g["note"] >= 8]} for k, s in classes.items()}
     # Le palmarès (« Les meilleurs spots ») : toutes les notes admissibles, classées ou estimées, du mieux noté au moins bon.
     admissibles = [k for k, s in scores.items() if s and s["note"] is not None and not s["interdit"] and not avis_officiels.hors_classement(s)]
-    ordre_palmares = sorted(admissibles, key=lambda k: (-notes[k], k not in rangs, par_cle[k]["nom"]))
+    ordre_palmares = list(par_zone.get(None, [])) + sorted((k for k in admissibles if k not in rangs), key=lambda k: (-notes[k], par_cle[k]["nom"]))
     return {"notes": notes, "rangs": rangs, "par_zone": par_zone, "bassin": bassin, "fiches": fiches, "palmares": ordre_palmares}
 
 
@@ -82,7 +82,7 @@ def classes(lieux, c):
 
 
 def palmares(lieux, c):
-    """Les escales notées parmi `lieux`, du mieux noté au moins bon : classées, et estimées (hors classement, sans rang)."""
+    """Les escales notées parmi `lieux` : d'abord les classées (ordre du bassin, leurs rangs), puis les estimées du mieux noté au moins bon."""
     cles = {x["ext_key"] for x in lieux}
     return [k for k in c["palmares"] if k in cles]
 

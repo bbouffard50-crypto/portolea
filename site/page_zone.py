@@ -390,11 +390,13 @@ def bloc_mieux_notes(d, lieux, c, z):
     10 au plus : rang, picto (mouillage ou port), nom, son île quand ce n'est pas la zone de la page, Portolea score, lien vers la fiche."""
     par_cle = {x["ext_key"]: x for x in d["lieux"]}
     o = []
-    for i, k in enumerate(classement.palmares(lieux, c)[:MIEUX_NOTES], 1):
+    rang = 0
+    for k in classement.palmares(lieux, c)[:MIEUX_NOTES]:
         lieu, zone = par_cle[k], d["par_cle"][par_cle[k]["zone_key"]]
         ile = f'<span class="z-top__ile">{e(zone["nom"])}</span>' if d["chemins"][zone["ext_key"]] != d["chemins"][z["ext_key"]] else ""
-        est = '<span class="z-top__est">estimée</span>' if k not in c["rangs"] else ""  # hors classement : une note sur peu de critères
-        o.append(f'<li><span class="z-top__n">{i}</span><a href="{d["chemins_lieux"][k]}">{icones.svg(PICTO[lieu["type"]])}'
+        # hors classement (note sur peu de critères) : « estimée », sans numéro de rang
+        num, est = ("–", '<span class="z-top__est">estimée</span>') if k not in c["rangs"] else (str(rang := rang + 1), "")
+        o.append(f'<li><span class="z-top__n">{num}</span><a href="{d["chemins_lieux"][k]}">{icones.svg(PICTO[lieu["type"]])}'
                  f'<span class="z-top__nom">{e(donnees.nom_court(lieu["nom"]))}{ile}</span></a>'
                  f'<span class="z-top__note">{page_lieu._dec(c["notes"][k])}<small>/10</small>{est}</span></li>')
     return (f'<ol class="z-top">{"".join(o)}</ol><p class="l-corriger">Portolea score sur 10, du mieux noté au moins bien. '
