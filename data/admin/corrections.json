@@ -2125,6 +2125,26 @@
    "type": "mouillage",
    "zone": null,
    "zone_key": "VG/ile:Norman Island"
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Richmond Bay / Belmont / Big Sand / Bloody Bay / Anchorage Bay, Union Island": {
+   "nom": "Richmond Bay",
+   "modifie_le": "2026-12-04",
+   "note": "Nom court : Belmont, Big Sand, Bloody Bay et Anchorage Bay sont des plages ou baies de la même côte (guide Grenadines 1, JSON Union Island du 04/12/2026)."
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock": {
+   "nom": "Clifton – Anchorage Yacht Club",
+   "type": "port_marina",
+   "sous_type": "Quai de yacht-club",
+   "autres_noms": "Anchorage Yacht Club ; Bougainvilla ; quai Bougainvilla ; Clifton",
+   "description": "Quai de l’hôtel Anchorage Yacht Club, au fond de Clifton Harbour : une quinzaine de places, VHF 16 ou 68, réservation par téléphone. Eau (payante), électricité, gazole et essence sur place. Tarifs non publiés : appeler avant de s’engager. D’après les présentations publiques de l’hôtel (à vérifier) : une quinzaine de chambres, restaurant, bar et école de kitesurf.",
+   "modifie_le": "2026-12-04",
+   "note": "Lot Union Island v2 (04/12/2026) : quai séparé de la rade Clifton Harbour. Infos Noonsite et sites de charter, non vérifiées sur place."
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island": {
+   "type": "mouillage",
+   "sous_type": "Rade (zone d’ancrage principale)",
+   "modifie_le": "2026-12-04",
+   "note": "Lot Union Island v2 : rade d’entrée (douane) ; le quai Anchorage est un port à part."
   }
  },
  "rattachements": {},

@@ -661,10 +661,10 @@ class ClassementFiche(unittest.TestCase):
         self.assertIn('Mieux noté&nbsp;: <a href="/fr/saint-vincent-et-les-grenadines/mustique/', grenadines)
         self.assertNotIn(">Mustique</a> 6,", grenadines)  # « Mustique : Britannia Bay » -> « Britannia Bay » : l'île titre déjà la carte
         ouvert, replie = grenadines.split('<details class="z-liste">')
-        self.assertIn('<h3 class="t-h3">Grenadines : autres escales</h3>', ouvert)  # Union Island, Palm Island… n'ont pas d'île en base
-        self.assertIn("Chatham Bay, Union Island", ouvert)
-        self.assertNotIn("Chatham Bay, Union Island", replie)
-        self.assertIn("Voir la liste des 20 escales", replie)  # 28 moins les 8 déjà visibles
+        self.assertIn('<h3 class="t-h3">Grenadines : autres escales</h3>', ouvert)  # Palm Island… n'ont pas d'île en base
+        self.assertIn("Union Island</a></h3>", ouvert)  # Union Island a une île en base (lot du 04/12) : sa carte
+        self.assertIn("Chatham Bay, Union Island", replie)  # ses escales vont dans sa liste repliée
+        self.assertIn("Voir la liste des 24 escales", replie)  # 28 moins les 4 déjà visibles
         bahamas = FICHIERS["fr/bahamas/index.html"]
         self.assertIn('<p class="h-ile__zone">Archipel</p>', bahamas)
         # D054 : la carte interactive juste sous « Découvrir », avant les cartes d'îles ; photos et vidéos empruntées aux escales ;

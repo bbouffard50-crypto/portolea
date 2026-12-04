@@ -1,0 +1,102 @@
+{
+  "_note": "Sources : union-island.com (histoire), Ministry of Tourism SVG (festivals), Wikipedia (fêtes), IOM/ACAPS/gouvernement SVG et Noonsite (Béryl). Pâques et Maroon : dates variables ; mois à ajuster. Saisons : dates générales de la saison cyclonique atlantique, à confirmer avec une source météo locale.",
+  "nom_article": "Union Island",
+  "description": [
+    "Union Island est la porte d'entrée des Grenadines du sud et l'île la plus peuplée de ce secteur. Clifton, son bourg principal, réunit le port d'entrée, le marché, les commerces, l'aéroport et le départ des excursions vers les Tobago Cays. Le reste de l'île est tourné vers la mer : Ashton et sa lagune au sud, Chatham Bay et ses plages à l'ouest, Frigate Island en face de la baie d'Ashton.",
+    "Pour un équipage, c'est l'escale de ravitaillement et de formalités avant ou après les Tobago Cays, Mayreau et Carriacou. On y trouve une vie locale vivante, des bars sur la plage, du kitesurf et des mouillages très différents d'une côte à l'autre.",
+    "L'ouragan Béryl a frappé l'île de plein fouet le 1er juillet 2024. Clifton et Ashton ont été très touchées et la reconstruction se poursuit : les installations, les quais et certains commerces peuvent avoir changé depuis les anciens guides."
+  ],
+  "arriver": [
+    [
+      "Formalités",
+      "Clifton est le port d'entrée de l'île : douane et immigration s'y effectuent. Les horaires et la procédure sont à confirmer auprès des autorités avant l'arrivée."
+    ],
+    [
+      "Mouillages d'arrivée",
+      "Clifton Harbour pour les formalités et le ravitaillement ; Chatham Bay à l'ouest et Frigate Island au sud pour les nuits plus tranquilles."
+    ],
+    [
+      "Attention après Béryl",
+      "Des débris de corail se sont accumulés dans les baies de Clifton et d'Ashton, et les anciens appontements ont été détruits. Les profondeurs et les quais doivent être revérifiés sur place."
+    ]
+  ],
+  "histoire": [
+    [
+      "Peuplement ancien",
+      "Des fouilles archéologiques montrent que l'île était habitée bien avant la colonisation européenne, sans permettre de dater précisément l'arrivée des premiers habitants."
+    ],
+    [
+      "Période coloniale et coton",
+      "Le traité de Paris de 1763 place la Grenade et les Grenadines sous contrôle britannique. Dans les décennies suivantes, les plantations de coton dominent l'économie d'Union, bâties sur le travail d'esclaves."
+    ],
+    [
+      "Abolition",
+      "L'abolition de l'esclavage entre en vigueur le 1er août 1834, mais le régime d'apprentissage prolonge le travail contraint jusqu'au 1er août 1838."
+    ],
+    [
+      "Accès à la terre",
+      "En 1910, un programme gouvernemental d'accès à la terre ouvre la voie à la petite propriété, sans garantir immédiatement un titre solide à chaque famille."
+    ],
+    [
+      "Soulèvement de 1979",
+      "Saint-Vincent-et-les-Grenadines devient indépendant le 27 octobre 1979. Le 7 décembre, un soulèvement armé mené par Lennox « Bumba » Charles conteste brièvement l'autorité du gouvernement sur Union. L'état d'urgence est déclaré et, avec l'aide de la Barbade, l'ordre est rétabli."
+    ],
+    [
+      "Ouragan Béryl, 2024",
+      "Béryl touche les Grenadines le 1er juillet 2024. Union est l'île la plus durement atteinte, avec environ 90 % des habitations très endommagées ou détruites, des dégâts estimés à 93,9 millions de dollars US et la destruction des structures d'accostage de Clifton."
+    ]
+  ],
+  "saisons": [
+    {
+      "mois": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "nom": "Saison sèche",
+      "texte": "Période la plus agréable pour naviguer dans les Grenadines, avec un climat plus sec ; fréquentation élevée, surtout autour de Pâques.",
+      "risque": false
+    },
+    {
+      "mois": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "nom": "Saison des ouragans",
+      "texte": "Les cyclones peuvent toucher l'île, comme Béryl en juillet 2024. Prévoir un plan de repli et suivre les bulletins météo.",
+      "risque": true
+    },
+    {
+      "mois": [
+        12
+      ],
+      "nom": "Début de saison",
+      "texte": "Retour des plaisanciers après la saison cyclonique.",
+      "risque": false
+    }
+  ],
+  "evenements": [
+    {
+      "mois": [
+        3,
+        4
+      ],
+      "nom": "Pâques, régates et Easterval",
+      "texte": "Fête majeure de l'île : festivités à Ashton et Clifton pendant la Semaine sainte, avec des courses de voiliers."
+    },
+    {
+      "mois": [
+        5
+      ],
+      "nom": "Maroon ou Big Drum",
+      "texte": "Célébration de fin de saison sèche, désormais propre à Union Island : danses traditionnelles, tambours et repas partagés, de l'aube jusqu'à la nuit."
+    }
+  ],
+  "evenements_note": "Le carnaval annuel d'Union Island existe aussi, avec défilés, musique et danses, mais sa date n'est pas confirmée : à compléter."
+}

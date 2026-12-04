@@ -17,7 +17,7 @@ import import_points_gps as imp
 
 FICHIER = Path(__file__).resolve().parent.parent / "data/admin/corrections.json"
 CHAMPS_LIEU = ("nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
-               "description", "activites", "nature_repere", "zone", "reperes")
+               "description", "activites", "nature_repere", "zone", "reperes", "autres_noms")
 # D026 : le point d'un lieu est soit dans le mouillage, soit un repère à proximité (bourg, quai, pointe, îlet) ; la zone de
 # mouillage, facultative, est un polygone [[lon, lat], …] tracé par le fondateur.
 NATURES = ("mouillage", "repere")
