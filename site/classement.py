@@ -15,7 +15,7 @@ NIVEAUX = ("ile", "archipel", "pays")  # jamais une sous-zone (région)
 TOP = 3  # rangs qui portent le badge
 TOP_LARGE, MIN_LARGE = 10, 30  # top 10 quand la zone de référence compte au moins 30 classés
 BASSIN = ("Antilles", f"/{donnees.LANGUE}/{donnees.BASSIN}/")
-VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
+VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "palmares": [], "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
 
 
 def eligible(score):
@@ -69,13 +69,22 @@ def calculer(d, scores, genre="mouillage"):
                         "url": (d["chemins"][z] + "#palmares" if zone else BASSIN[1] + "mouillages/") if genre == "mouillage" else BASSIN[1] + "ports/"}
     fiches = {k: {"note": s["note"], "libelle": s["libelle"], "confiance": s["confiance"],
                   "forts": [g["libelle"] for g in s["groupes"] if g["note"] is not None and g["note"] >= 8]} for k, s in classes.items()}
-    return {"notes": notes, "rangs": rangs, "par_zone": par_zone, "bassin": bassin, "fiches": fiches}
+    # Le palmarès (« Les meilleurs spots ») : toutes les notes admissibles, classées ou estimées, du mieux noté au moins bon.
+    admissibles = [k for k, s in scores.items() if s and s["note"] is not None and not s["interdit"] and not avis_officiels.hors_classement(s)]
+    ordre_palmares = sorted(admissibles, key=lambda k: (-notes[k], k not in rangs, par_cle[k]["nom"]))
+    return {"notes": notes, "rangs": rangs, "par_zone": par_zone, "bassin": bassin, "fiches": fiches, "palmares": ordre_palmares}
 
 
 def classes(lieux, c):
     """Les clés des mouillages classés parmi `lieux`, du mieux noté au moins bon (l'ordre du bassin, qui les classe tous)."""
     cles = {x["ext_key"] for x in lieux} & set(c["rangs"])
     return [k for k in c["par_zone"].get(None, []) if k in cles]
+
+
+def palmares(lieux, c):
+    """Les escales notées parmi `lieux`, du mieux noté au moins bon : classées, et estimées (hors classement, sans rang)."""
+    cles = {x["ext_key"] for x in lieux}
+    return [k for k in c["palmares"] if k in cles]
 
 
 def libelle(r):

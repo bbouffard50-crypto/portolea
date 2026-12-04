@@ -112,6 +112,18 @@ class Classement(unittest.TestCase):
         self.assertTrue(c["rangs"]["mq9"]["top"])
         self.assertFalse(c["rangs"]["mq10"]["top"])
 
+    def test_palmares_inclut_les_estimees_sans_rang(self):
+        """Le palmarès liste toutes les notes admissibles, estimées comprises, sans rang ; interdit et avis officiel exclus."""
+        d = monde(n_mq=3)
+        scores = {"mq0": score(6.1, "elevee"), "mq1": score(8.0, "estimee"), "mq2": score(7.3, "estimee")}
+        c = classement.calculer(d, scores)
+        self.assertEqual(classement.palmares(d["lieux"], c), ["mq1", "mq2", "mq0"])
+        self.assertNotIn("mq1", c["rangs"])
+        self.assertNotIn("mq2", c["rangs"])
+        scores["mq3"] = score(9.0, interdit=True)
+        c = classement.calculer(d, scores)
+        self.assertNotIn("mq3", classement.palmares(d["lieux"], c))
+
 
 if __name__ == "__main__":
     unittest.main()
