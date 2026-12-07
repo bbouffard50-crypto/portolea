@@ -1,6 +1,7 @@
 # Vidéos du jour (D092, docs/DEPLOIEMENT.md § Vidéos à valider) : applique le choix fait par le fondateur sur la page privée
-# /api/videos, cherche les vidéos YouTube des escales nouvelles (cache des recherches sur la branche donnees), commite sur main,
-# republie la liste des vidéos qui attendent, puis, le matin, envoie le mail « Portolea : N vidéos à valider » s'il en reste.
+# /api/videos (vidéos gardées, mises à jour de fiche acceptées, D093), cherche les vidéos YouTube des escales nouvelles (cache
+# des recherches sur la branche donnees), commite sur main, republie ce qui attend (vidéos, et mises à jour de fiche que
+# l'agent des vidéos a tirées sur le Mac, etl/videos_faits.py --nouvelles), puis, le matin, envoie le mail s'il en reste.
 # Le site de nuit reprend les vidéos validées sur dev ; la production à la promotion suivante.
 # Secrets du dépôt : YOUTUBE_API_KEY, VIDEOS_JETON (aussi posé sur Pages par configurer-pages.yml), RESEND_CLE,
 # VIDEOS_DESTINATAIRE. Lancé par la page après un choix : sans mail.
@@ -50,9 +51,10 @@ jobs:
         run: |
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add site/contenu/videos-escales.json data/review/videos-candidats.json data/admin/executions.jsonl
+          git add site/contenu/videos-escales.json data/review/videos-candidats.json data/admin/executions.jsonl \
+            data/review/attributs-ia.csv data/review/attributs-ports-ia.csv data/review/attributs-mouillages.csv data/review/attributs-ports.csv
           git diff --cached --quiet && exit 0
-          git commit -qm "Vidéos du jour : choix du fondateur et vidéos proposées ($(date -u +%Y-%m-%d))"
+          git commit -qm "Vidéos du jour : choix du fondateur (vidéos, mises à jour de fiche) et vidéos proposées ($(date -u +%Y-%m-%d))"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
       - name: Liste de la page privée

@@ -37,12 +37,31 @@ test('le choix est gardé, le workflow lancé, puis effacé quand il est appliqu
   await appel(env, 'PUT', '', { attente, applique: null });
   assert.equal((await appel(env, 'POST', '', { lot: 'vieux', ecartees: [] })).status, 409);
   const r = await appel(env, 'POST', '', { lot: 'abc', ecartees: [1, 1, 7, 'x'] });
-  assert.deepEqual(await r.json(), { ok: true, gardees: 1, ecartees: 1, lance: true });
+  assert.deepEqual(await r.json(), { ok: true, gardees: 1, ecartees: 1, acceptees: 0, refusees: 0, lance: true });
   assert.match(appels[0][0], /compte\/depot\/actions\/workflows\/videos-jour\.yml\/dispatches$/);
   const lu = await (await appel(env, 'GET', '&quoi=decision')).json();
   assert.deepEqual(lu.decision.ecartees, [1]);
   assert.match(await (await appel(env, 'GET')).text(), /est enregistré/);
   await appel(env, 'PUT', '', { attente: { lot: 'def', videos: [] }, applique: 'abc' });
   assert.equal((await (await appel(env, 'GET', '&quoi=decision')).json()).decision, null);
-  assert.match(await (await appel(env, 'GET')).text(), /Aucune vidéo à valider/);
+  assert.match(await (await appel(env, 'GET')).text(), /Rien à valider/);
+});
+
+test('les mises à jour de fiche (D093) s’affichent et leurs refus sont gardés', async () => {
+  globalThis.fetch = async () => new Response(null, { status: 204 });
+  const env = { VIDEOS_JETON: 'secret', CONTACTS: kv() };
+  const maj = [{ type: 'mouillage', lieu: 'k/a', fiche: 'a', nom: 'Anse A', champ: 'fond', titre: 'Nature du fond', valeur: 'sable',
+    texte: 'sable', url: 'https://www.youtube.com/watch?v=a1&t=30s', justification: 'On voit <du sable>' },
+  { type: 'port', lieu: 'k/b', fiche: 'b', nom: 'Baie B', champ: 'carburant', titre: 'Carburant', valeur: 'oui', texte: 'oui',
+    url: 'javascript:alert(1)', justification: 'J' }];
+  await appel(env, 'PUT', '', { attente: { ...attente, videos: [], maj }, applique: null });
+  const html = await (await appel(env, 'GET')).text();
+  assert.match(html, /Nature du fond : sable/);
+  assert.match(html, /On voit &lt;du sable&gt;/);
+  assert.match(html, /data-maj value="1" checked/);
+  assert.doesNotMatch(html, /javascript:alert/);
+  assert.match(html, /2 mises à jour de fiche/);
+  const r = await appel(env, 'POST', '', { lot: 'abc', ecartees: [], refusees: [1, 9] });
+  assert.deepEqual(await r.json(), { ok: true, gardees: 0, ecartees: 0, acceptees: 1, refusees: 1, lance: false });
+  assert.deepEqual((await (await appel(env, 'GET', '&quoi=decision')).json()).decision.refusees, [1]);
 });

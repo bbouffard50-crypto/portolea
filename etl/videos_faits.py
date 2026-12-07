@@ -5,6 +5,7 @@ Usage : python3 etl/videos_faits.py                    toutes les escales (mouil
         python3 etl/videos_faits.py --limite 5         s'arrêter après 5 escales interrogées
         python3 etl/videos_faits.py --essai            affiche le dossier de la première escale sans rien appeler
         python3 etl/videos_faits.py --relancer         ignore le cache
+        python3 etl/videos_faits.py --nouvelles        ne relit que les escales dont les vidéos ont changé (passage quotidien)
         python3 etl/videos_faits.py --modele sonnet    modèle (défaut : haiku)
 
 Pour chaque escale de site/contenu/videos-escales.json : ses vidéos d'au moins une minute (MAX_VIDEOS au plus) et le dossier
@@ -12,7 +13,7 @@ de etl/completer_ia.py (faits connus, champs vides et valeurs permises) sont sou
 chaque vidéo dans le Chrome du fondateur, lit transcription et description par un script fixe (LECTURE), puis répond par un
 JSON contraint. Trois sorties, toutes vérifiées par code :
   - propositions pour les champs vides → data/review/attributs-ia.csv (ports : attributs-ports-ia.csv), source « video »,
-    URL de la vidéo à la seconde qui le dit ; acceptées sans relecture comme celles de l'agent web (décision du 25/11/2026) ;
+    URL de la vidéo à la seconde qui le dit ; en attente jusqu'au choix du fondateur dans le mail du jour (D093) ;
   - contradictions avec une valeur de la fiche → data/review/videos-contradictions.csv, que le fondateur relit (rien ne change) ;
   - vidéo d'un autre lieu → retirée de site/contenu/videos-escales.json, notée dans data/review/videos-retirees.csv.
 Décision du fondateur (27/11/2026), qui porte le risque : lecture automatisée contraire aux conditions de YouTube ; seules des
@@ -190,7 +191,12 @@ def escales(d, videos, lieu=None):
             yield l
 
 
-def run(lieu=None, limite=None, essai=False, relancer=False, modele="haiku", appel=None):
+def memes_videos(ancien, doss):
+    """--nouvelles (passage quotidien, D092) : l'escale a déjà été lue avec ces vidéos ; une fiche complétée depuis ne la relit pas."""
+    return {v["id"] for v in (ancien or {}).get("videos", [])} == {v["id"] for v in doss["videos"]}
+
+
+def run(lieu=None, limite=None, essai=False, relancer=False, modele="haiku", appel=None, nouvelles=False):
     videos = json.loads(VIDEOS.read_text(encoding="utf-8"))
     d = donnees.charger(brouillons=lieu is not None)
     fiches, passages = ci.redigees(), fiche_auto.passages()
@@ -223,7 +229,7 @@ def run(lieu=None, limite=None, essai=False, relancer=False, modele="haiku", app
         reponse = None
         if fichier.exists() and not relancer:
             cache = json.loads(fichier.read_text(encoding="utf-8"))
-            if cache.get("empreinte") == h:
+            if cache.get("empreinte") == h or (nouvelles and memes_videos(cache.get("dossier"), doss)):
                 reponse = cache["reponse"]
         if reponse is None:
             if limite is not None and interroges >= limite:
@@ -255,11 +261,8 @@ def run(lieu=None, limite=None, essai=False, relancer=False, modele="haiku", app
     for type_, sortie in (("mouillage", ci.SORTIE), ("port_marina", ci.SORTIE_PORT)):
         if traites[type_]:
             ci.ecrire(fusionner(ci.lire(sortie), nouvelles[type_], traites[type_]), sortie)
-    if nouvelles["mouillage"]:
-        import attributs_mouillages  # acceptées sans relecture (décision du fondateur, 25/11/2026)
-        attributs_mouillages.accepter_tout(ci.SORTIE)
-    if nouvelles["port_marina"]:
-        ci.accepter_ports(ci.SORTIE_PORT)
+    # Les propositions restent en attente (relu vide) : le fondateur les valide dans le mail du jour (D093,
+    # etl/videos_validation.py), qui remplace l'acceptation sans relecture du 25/11/2026 pour les vidéos.
     tous = traites["mouillage"] | traites["port_marina"]
     ecrire_csv(CONTRADICTIONS, COL_CONTRADICTIONS, [r for r in lire_csv(CONTRADICTIONS) if r["lieu"] not in tous] + contras)
     deja = {(r["lieu"], r["id"]) for r in lire_csv(RETIREES)}
@@ -290,4 +293,5 @@ if __name__ == "__main__":
         return defaut
 
     lieu_, limite_, modele_ = option("--lieu"), option("--limite"), option("--modele", "haiku")
-    run(lieu=lieu_, limite=int(limite_) if limite_ else None, essai="--essai" in args, relancer="--relancer" in args, modele=modele_)
+    run(lieu=lieu_, limite=int(limite_) if limite_ else None, essai="--essai" in args, relancer="--relancer" in args, modele=modele_,
+        nouvelles="--nouvelles" in args)

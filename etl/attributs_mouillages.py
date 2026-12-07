@@ -189,9 +189,10 @@ def valider(entree):
     return {"valeur": am.attributs(lieu, connus[lieu], fondateur).get(champ, ""), "relu": relu}
 
 
-def accepter_tout(chemin=None):
+def accepter_tout(chemin=None, seulement=None):
     """Accepte d'un coup toutes les propositions de l'agent encore en attente (relu vide), comme un clic « oui » sur chacune
     (décision du fondateur, 25/11/2026) : une ligne écartée (relu = non) le reste ; une valeur hors référentiel reste en attente.
+    `seulement` : {(lieu, champ, valeur)} acceptées par le fondateur dans le mail du jour (D093) ; les autres attendent.
     Renvoie (acceptées, laissées en attente)."""
     chemin = chemin or am.IA
     with chemin.open(encoding="utf-8") as f:
@@ -203,6 +204,8 @@ def accepter_tout(chemin=None):
     for ligne in lignes:
         lieu, champ = ligne["lieu"], ligne["champ"]
         if ligne.get("relu", "").strip() or lieu not in connus:
+            continue
+        if seulement is not None and (lieu, champ, ligne["valeur"]) not in seulement:
             continue
         auto = autos.setdefault(lieu, am.automatique(connus[lieu]))
         try:

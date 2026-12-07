@@ -357,14 +357,17 @@ def empreinte(doss, modele, reseau):
 
 # ---- Parcours ----
 
-def accepter_ports(chemin=SORTIE_PORT, ecrire_csv=None):
+def accepter_ports(chemin=SORTIE_PORT, ecrire_csv=None, seulement=None):
     """Comme attributs_mouillages.accepter_tout, pour les ports (D057) : chaque proposition en attente passe dans la colonne du
     fondateur de attributs-ports.csv, sauf si le fondateur a déjà rempli ce champ ; « relu = non » reste écartée.
-    Les valeurs ont déjà été vérifiées contre le référentiel (verifier). Renvoie (acceptées, laissées en attente)."""
+    Les valeurs ont déjà été vérifiées contre le référentiel (verifier). `seulement` : comme pour accepter_tout (D093).
+    Renvoie (acceptées, laissées en attente)."""
     lignes = lire(chemin)
     fondateur, acceptees = ap.corrections(), 0
     for ligne in lignes:
         if ligne.get("relu", "").strip():
+            continue
+        if seulement is not None and (ligne["lieu"], ligne["champ"], ligne["valeur"]) not in seulement:
             continue
         ligne["relu"] = "oui"
         acceptees += 1

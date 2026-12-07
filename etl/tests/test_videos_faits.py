@@ -30,6 +30,12 @@ class Choix(unittest.TestCase):
         self.assertEqual(d["videos"][0]["url"], vf.WATCH + A)
         self.assertEqual(d["manquants"], DOSS["manquants"])
 
+    def test_nouvelles_seulement_si_les_videos_changent(self):
+        d = vf.dossier(DOSS, vf.retenues(VIDEOS))
+        self.assertTrue(vf.memes_videos({**d, "manquants": []}, d))  # fiche complétée depuis : pas relue
+        self.assertFalse(vf.memes_videos(vf.dossier(DOSS, vf.retenues(VIDEOS)[:1]), d))  # vidéo ajoutée (admin, mail) : relue
+        self.assertFalse(vf.memes_videos(None, d))
+
     def test_lecture_complete(self):
         self.assertNotIn("CARACTERES", vf.LECTURE)
         self.assertIn(vf.LECTURE, vf.SYSTEME)

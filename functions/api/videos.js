@@ -1,7 +1,8 @@
 // Portolea — vidéos à valider par le fondateur (D092, docs/DEPLOIEMENT.md § Vidéos à valider), fonction Cloudflare Pages.
 // /api/videos?t=<VIDEOS_JETON> est le lien du mail quotidien (etl/videos_validation.py, workflow « Vidéos du jour ») :
-//   GET  : la page de choix (vidéos qui attendent, cases « Garder ») ; avec &quoi=decision, le JSON lu par le workflow ;
-//   POST : le choix {lot, ecartees: [rangs]}, gardé dans l'espace KV CONTACTS, puis appliqué aussitôt : le workflow
+//   GET  : la page de choix (vidéos qui attendent, cases « Garder » ; mises à jour de fiche tirées des vidéos, cases
+//          « Accepter », D093) ; avec &quoi=decision, le JSON lu par le workflow ;
+//   POST : le choix {lot, ecartees: [rangs des vidéos], refusees: [rangs des mises à jour]}, gardé dans l'espace KV CONTACTS, puis appliqué aussitôt : le workflow
 //          videos-jour.yml est lancé avec GITHUB_JETON, comme pour /api/flotte-analyse (sinon, au passage du matin) ;
 //   PUT  : la liste du jour, posée par le workflow, qui efface le choix qu'il vient d'appliquer.
 // Sans le bon jeton, la page n'existe pas (404).
@@ -24,8 +25,9 @@ const duree = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export function page(attente, decision) {
   let contenu;
-  if (!attente || !attente.videos.length) {
-    contenu = '<p class="msg">Aucune vidéo à valider pour l’instant.</p>';
+  const maj = (attente && attente.maj) || [];
+  if (!attente || (!attente.videos.length && !maj.length)) {
+    contenu = '<p class="msg">Rien à valider pour l’instant.</p>';
   } else if (decision && decision.lot === attente.lot) {
     contenu = `<p class="msg">Votre choix du ${e(decision.date.slice(0, 10).split('-').reverse().join('/'))} est enregistré : `
       + 'il est en cours d’application. Un nouveau mail arrivera quand d’autres vidéos attendront.</p>';
@@ -45,33 +47,57 @@ export function page(attente, decision) {
         + `<p class="meta">${e(v.chaine)} · ${e(v.date)} · ${duree(v.duree)} · <a href="${yt}" target="_blank" rel="noopener">Voir sur YouTube</a></p>`
         + `<label><input type="checkbox" value="${rang}" checked> Garder</label></li>`);
     });
-    blocs.push('</ul></section>');
-    contenu = `<p class="consigne">Décochez « Garder » sous les vidéos hors sujet (publicité, autre lieu du même nom), puis validez. `
-      + `Rien n’est publié avant votre choix.</p>${blocs.join('')}`
+    if (fiche) blocs.push('</ul></section>');
+    if (maj.length) {
+      blocs.push('<h2 class="partie">Mises à jour de fiche</h2><p class="consigne">D’après les vidéos de vos fiches, l’agent propose '
+        + 'de remplir ces champs. Décochez « Accepter » si c’est faux.</p>');
+      let lieu = null;
+      maj.forEach((m, rang) => {
+        if (m.lieu !== lieu) {
+          if (lieu) blocs.push('</ul></section>');
+          lieu = m.lieu;
+          blocs.push(`<section><h2>${e(m.nom)}</h2><ul class="maj">`);
+        }
+        const voir = /^https:\/\/www\.youtube\.com\//.test(m.url || '')
+          ? ` · <a href="${e(m.url)}" target="_blank" rel="noopener">Voir le passage</a>` : '';
+        blocs.push(`<li><p class="titre">${e(m.titre)} : ${e(m.texte)}</p><p class="meta">${e(m.justification)}${voir}</p>`
+          + `<label><input type="checkbox" data-maj value="${rang}" checked> Accepter</label></li>`);
+      });
+      blocs.push('</ul></section>');
+    }
+    contenu = `<p class="consigne">Décochez « Garder » sous les vidéos hors sujet (publicité, autre lieu du même nom) et « Accepter » `
+      + `sous les mises à jour fausses, puis validez. Rien n’est publié avant votre choix.</p>${blocs.join('')}`
       + `<footer><span id="compte"></span><button type="button" id="valider">Valider mon choix</button></footer>`
       + `<script>const LOT = ${JSON.stringify(attente.lot)};
-const cases = [...document.querySelectorAll('input[type=checkbox]')];
-const compte = () => { const n = cases.filter((c) => !c.checked).length;
-  document.getElementById('compte').textContent = (cases.length - n) + ' gardées, ' + n + ' écartées'; };
-cases.forEach((c) => c.addEventListener('change', compte)); compte();
+const tout = [...document.querySelectorAll('input[type=checkbox]')];
+const cases = tout.filter((c) => !c.hasAttribute('data-maj'));
+const majs = tout.filter((c) => c.hasAttribute('data-maj'));
+const compte = () => { const n = tout.filter((c) => !c.checked).length;
+  document.getElementById('compte').textContent = (tout.length - n) + ' gardées, ' + n + ' écartées'; };
+tout.forEach((c) => c.addEventListener('change', compte)); compte();
 document.getElementById('valider').addEventListener('click', async (ev) => {
   ev.target.disabled = true;
   const ecartees = cases.filter((c) => !c.checked).map((c) => Number(c.value));
+  const refusees = majs.filter((c) => !c.checked).map((c) => Number(c.value));
   const r = await fetch(location.href, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ lot: LOT, ecartees }) }).catch(() => null);
+    body: JSON.stringify({ lot: LOT, ecartees, refusees }) }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
   document.querySelector('main').innerHTML = '<p class="msg">' + (r && r.ok
-    ? 'Merci, c’est enregistré : ' + d.gardees + ' vidéos gardées, ' + d.ecartees + ' écartées. Vous pouvez fermer la page.'
+    ? 'Merci, c’est enregistré : ' + d.gardees + ' vidéos gardées, ' + d.ecartees + ' écartées'
+      + (majs.length ? ', ' + d.acceptees + ' mises à jour acceptées, ' + d.refusees + ' refusées' : '') + '. Vous pouvez fermer la page.'
     : (d.message || 'L’enregistrement a échoué : réessayez dans un instant.')) + '</p>';
 });</script>`;
   }
   const n = attente ? attente.videos.length : 0;
+  const k = maj.length;
+  const sous = [n || !k ? `${n} vidéo${n > 1 ? 's' : ''} YouTube${attente && attente.total > n ? ` aujourd’hui, ${attente.total - n} ensuite` : ''}` : '',
+    k ? `${k} mise${k > 1 ? 's' : ''} à jour de fiche` : ''].filter(Boolean).join(' · ');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Portolea · vidéos à valider</title><style>
 body{margin:0;font:16px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;color:#1b2a33;background:#f4f7f9}
 header{background:#0b4f6c;color:#fff;padding:16px}h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.85}
 main{max-width:1100px;margin:0 auto;padding:12px 12px 96px}.consigne,.msg{background:#fff;border-radius:8px;padding:12px}
-.msg{font-size:18px}h2{font-size:18px;margin:20px 0 8px}ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;
+.msg{font-size:18px}h2{font-size:18px;margin:20px 0 8px}h2.partie{font-size:20px;margin-top:32px}ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;
 grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}li{background:#fff;border-radius:8px;overflow:hidden}
 img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#dfe7ec}
 .titre{margin:8px 10px 2px;font-weight:600}.meta{margin:0 10px;font-size:13px;color:#5b6b75}
@@ -80,7 +106,7 @@ input{width:22px;height:22px}footer{position:fixed;left:0;right:0;bottom:0;displ
 justify-content:space-between;padding:12px 16px;background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.12)}
 button{font:inherit;font-weight:600;color:#fff;background:#0b4f6c;border:0;border-radius:8px;padding:12px 18px;min-height:44px}
 button:disabled{opacity:.6}</style></head><body><header><h1>Vidéos à valider</h1>
-<p>${n} vidéo${n > 1 ? 's' : ''} YouTube${attente && attente.total > n ? ` aujourd’hui, ${attente.total - n} ensuite` : ''}</p></header><main>${contenu}</main></body></html>`;
+<p>${sous}</p></header><main>${contenu}</main></body></html>`;
 }
 
 export async function onRequest({ request, env }) {
@@ -108,9 +134,11 @@ export async function onRequest({ request, env }) {
     if (!corps || !attente || corps.lot !== attente.lot) {
       return json(409, { message: 'Cette liste a changé depuis le mail : rouvrez le lien du dernier mail reçu.' });
     }
-    const ecartees = [...new Set((corps.ecartees || []).map(Number))]
-      .filter((n) => Number.isInteger(n) && n >= 0 && n < attente.videos.length);
-    await env.CONTACTS.put(DECISION, JSON.stringify({ lot: attente.lot, ecartees, date: new Date().toISOString() }));
+    const rangs = (liste, n) => [...new Set((liste || []).map(Number))].filter((r) => Number.isInteger(r) && r >= 0 && r < n);
+    const ecartees = rangs(corps.ecartees, attente.videos.length);
+    const nmaj = (attente.maj || []).length;
+    const refusees = rangs(corps.refusees, nmaj);
+    await env.CONTACTS.put(DECISION, JSON.stringify({ lot: attente.lot, ecartees, refusees, date: new Date().toISOString() }));
     let lance = false;
     if (env.GITHUB_JETON && env.GITHUB_DEPOT) {
       const g = await fetch(`https://api.github.com/repos/${env.GITHUB_DEPOT}/actions/workflows/videos-jour.yml/dispatches`, {
@@ -119,7 +147,8 @@ export async function onRequest({ request, env }) {
         .catch(() => null);
       lance = !!g && g.status === 204;
     }
-    return json(200, { ok: true, gardees: attente.videos.length - ecartees.length, ecartees: ecartees.length, lance });
+    return json(200, { ok: true, gardees: attente.videos.length - ecartees.length, ecartees: ecartees.length,
+      acceptees: nmaj - refusees.length, refusees: refusees.length, lance });
   }
   return new Response(null, { status: 405 });
 }
