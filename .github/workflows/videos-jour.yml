@@ -1,0 +1,76 @@
+# Vidéos du jour (D092, docs/DEPLOIEMENT.md § Vidéos à valider) : applique le choix fait par le fondateur sur la page privée
+# /api/videos, cherche les vidéos YouTube des escales nouvelles (cache des recherches sur la branche donnees), commite sur main,
+# republie la liste des vidéos qui attendent, puis, le matin, envoie le mail « Portolea : N vidéos à valider » s'il en reste.
+# Le site de nuit reprend les vidéos validées sur dev ; la production à la promotion suivante.
+# Secrets du dépôt : YOUTUBE_API_KEY, VIDEOS_JETON (aussi posé sur Pages par configurer-pages.yml), RESEND_CLE,
+# VIDEOS_DESTINATAIRE. Lancé par la page après un choix : sans mail.
+name: Vidéos du jour
+on:
+  schedule:
+    - cron: "30 8 * * *"   # 9 h 30 à Paris : le quota YouTube repart à 9 h
+  workflow_dispatch:
+    inputs:
+      envoyer:
+        description: "Envoyer le mail s'il y a des vidéos à valider"
+        type: boolean
+        default: false
+concurrency:
+  group: videos-jour
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PORTOLEA_URL: https://portolea.com
+      VIDEOS_JETON: ${{ secrets.VIDEOS_JETON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet Pillow
+      - name: Cache des recherches YouTube (branche donnees)
+        run: |
+          mkdir -p data/raw/videos/api
+          git fetch -q --depth 1 origin donnees
+          if git cat-file -e origin/donnees:videos-api 2>/dev/null; then
+            git archive origin/donnees videos-api | tar -x -C data/raw/videos/api --strip-components=1
+          fi
+          echo "$(ls data/raw/videos/api | wc -l) recherches en cache"
+      - name: Choix du fondateur
+        run: python3 etl/videos_validation.py appliquer
+      - name: Recherche des vidéos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 etl/lancer.py videos.py
+      - name: Commit sur main
+        run: |
+          git config user.name "portolea-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add site/contenu/videos-escales.json data/review/videos-candidats.json data/admin/executions.jsonl
+          git diff --cached --quiet && exit 0
+          git commit -qm "Vidéos du jour : choix du fondateur et vidéos proposées ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+      - name: Liste de la page privée
+        run: python3 etl/videos_validation.py publier
+      - name: Mail au fondateur
+        if: ${{ github.event_name == 'schedule' || inputs.envoyer }}
+        env:
+          RESEND_CLE: ${{ secrets.RESEND_CLE }}
+          VIDEOS_DESTINATAIRE: ${{ secrets.VIDEOS_DESTINATAIRE }}
+        run: python3 etl/videos_validation.py envoyer
+      - name: Cache sur la branche donnees
+        run: |
+          git worktree add -q --detach /tmp/donnees origin/donnees
+          mkdir -p /tmp/donnees/videos-api
+          cp data/raw/videos/api/*.json /tmp/donnees/videos-api/
+          cd /tmp/donnees
+          git add videos-api
+          git diff --cached --quiet && exit 0
+          git commit -qm "Vidéos : cache des recherches YouTube du $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git push -q origin HEAD:donnees && exit 0; sleep 10; git fetch -q --depth 1 origin donnees && git rebase -q origin/donnees; done
+          exit 1

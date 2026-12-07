@@ -101,3 +101,10 @@ qui les recopie depuis les secrets du dépôt (`PORTOLEA_SUPABASE_URL`, `PORTOLE
 `FLOTTE_JETON` → `GITHUB_JETON`). Une liaison ou un secret ne vaut qu'à partir du déploiement suivant.
 Météo et AIS : workflow `meteo-ais.yml` (toutes les 6 h ; AIS à 10 h aux Antilles) vers `portolea-meteo` et `portolea-frequentation`
 (positions brutes `_*.ndjson` jamais publiées) ; secret `AISSTREAM_CLE`, variables `PORTOLEA_METEO` et `PORTOLEA_FREQUENTATION`.
+
+## Vidéos à valider (D092, 07/12/2026)
+Workflow `videos-jour.yml` (chaque jour à 8 h 30 UTC ; à la main : Actions → Vidéos du jour → Run workflow, case « Envoyer le
+mail » pour un essai). Secrets du dépôt : `YOUTUBE_API_KEY` (celle de `.env`), `VIDEOS_JETON` (secret du lien, aussi dans `.env`
+et recopié sur Pages par `configurer-pages.yml`), `VIDEOS_DESTINATAIRE` (adresse du fondateur), `RESEND_CLE`. Changer le lien :
+nouveau `VIDEOS_JETON` dans le dépôt et `.env`, relancer `configurer-pages.yml`, puis un déploiement ; l'ancien lien donne 404.
+Cache des recherches YouTube : dossier `videos-api/` de la branche `donnees` (copie de `data/raw/videos/api/` du Mac).

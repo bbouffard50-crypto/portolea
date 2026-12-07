@@ -1242,13 +1242,15 @@ def bloc_videos(videos, apercu):
         sujet = f'<p class="l-video__sujet">{e(v["sujet"])}</p>' if v.get("sujet") else ""
         o.append(f'<li class="l-video{" l-video--court" if court else ""}"><a class="l-video__lien" href="{url}" '
                  f'data-video="{v["id"]}" data-titre="{e(v["titre"])}" target="_blank" rel="noopener" '
-                 f'aria-label="Lire la vidéo « {e(v["titre"])} »">'
+                 f'aria-labelledby="lv-lire lv-{v["id"]}">'
                  f'<img src="{vignette}" width="480" height="360" alt="" loading="lazy" '
                  f'decoding="async"><span class="l-video__lecture">{icones.svg("play")}</span>'
                  f'<span class="l-video__duree">{v["duree"] // 60}:{v["duree"] % 60:02d}</span></a>'
-                 f'<h3 class="l-video__titre"{langue}>{e(v["titre"])}</h3>'
-                 f'<p class="l-video__source">{e(v["chaine"])} · {date_fr(v["date"])}</p>{sujet}</li>')
+                 f'<h3 class="l-video__titre" id="lv-{v["id"]}"{langue}><bdi>{e(v["titre"])}</bdi></h3>'
+                 f'<p class="l-video__source"><bdi>{e(v["chaine"])}</bdi> · {date_fr(v["date"])}</p>{sujet}</li>')
+    # Titre et chaîne en <bdi>, libellé du lien écrit une fois : une vidéo ajoutée n'apporte aucun texte à traduire (D092)
     return (f'<section class="l-section" id="videos" aria-labelledby="t-videos"><h2 class="t-h2" id="t-videos">En vidéo</h2>'
+            f'<span id="lv-lire" hidden>Lire la vidéo</span>'
             f'<p class="l-section__chapo">Des vidéos récentes publiées sur YouTube, choisies pour préparer l’escale.</p>'
             f'<ul class="l-videos">{"".join(o)}</ul><p class="l-videos__note">La vidéo se lit avec le lecteur de YouTube, '
             f'qui peut enregistrer votre visite.</p></section>'

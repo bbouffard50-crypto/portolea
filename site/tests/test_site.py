@@ -313,7 +313,7 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 147),  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 148),  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 106),  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 5),
@@ -801,8 +801,13 @@ class Videos(unittest.TestCase):
         self.assertIn("https://www.youtube-nocookie.com/embed/", FICHIERS["assets/lieu.js"])
 
     def test_titre_etranger_signale(self):
-        self.assertIn('<h3 class="l-video__titre" lang="en">Anchorage tour Tyrrel Bay in Carriacou!</h3>', FICHE)
-        self.assertIn('<h3 class="l-video__titre">0109 Carriacou visite de Tyrrel Bay</h3>', FICHE)
+        self.assertRegex(FICHE, r'<h3 class="l-video__titre" id="lv-[\w-]+" lang="en"><bdi>Anchorage tour Tyrrel Bay in Carriacou!</bdi></h3>')
+        self.assertRegex(FICHE, r'<h3 class="l-video__titre" id="lv-[\w-]+"><bdi>0109 Carriacou visite de Tyrrel Bay</bdi></h3>')
+
+    def test_video_sans_texte_a_traduire(self):  # D092 : titre et chaîne en <bdi>, libellé du lien écrit une fois
+        self.assertEqual(FICHE.count('<span id="lv-lire" hidden>Lire la vidéo</span>'), 1)
+        self.assertNotIn('aria-label="Lire la vidéo', FICHE)
+        self.assertRegex(FICHE, r'aria-labelledby="lv-lire lv-[\w-]+"')
 
 
 def reperes(page):
@@ -1420,7 +1425,7 @@ class FichesAuto(unittest.TestCase):
         contenu = page_lieu.construire(D, fiche_auto.nom_fiche(D, lieu), fiche, apercu=False)["contenu"]
         self.assertIn('id="t-videos"', contenu)
         self.assertIn('data-video="abcdefghijk"', contenu)
-        self.assertIn("Une chaîne · ", contenu)
+        self.assertIn("<bdi>Une chaîne</bdi> · ", contenu)
         self.assertIn("4:13", contenu)
         self.assertNotIn("<iframe", contenu)
         self.assertEqual(contenu.count('<dialog class="l-lecteur"'), 1)  # une seule fenêtre de lecture, remplie au clic
