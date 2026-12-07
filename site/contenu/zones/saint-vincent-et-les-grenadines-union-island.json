@@ -1,5 +1,5 @@
 {
-  "_note": "Sources : union-island.com (histoire), Ministry of Tourism SVG (festivals), Wikipedia (fêtes), IOM/ACAPS/gouvernement SVG et Noonsite (Béryl). Pâques et Maroon : dates variables ; mois à ajuster. Saisons : dates générales de la saison cyclonique atlantique, à confirmer avec une source météo locale.",
+  "_note": "Sources : union-island.com (histoire), Ministry of Tourism SVG (festivals), Wikipedia (fêtes), IOM/ACAPS/gouvernement SVG et Noonsite (Béryl). Pâques et Maroon (pleine lune de mai) : dates variables. Faits de Béryl, Easterval et Maroon vérifiés le 07/12/2026 (Banque mondiale GRADE, gov.vc, Searchlight) ; carnaval retiré (aucune édition datée depuis 2009). Saisons : dates générales de la saison cyclonique atlantique, à confirmer avec une source météo locale.",
   "nom_article": "Union Island",
   "description": [
     "Union Island est la porte d'entrée des Grenadines du sud et l'île la plus peuplée de ce secteur. Clifton, son bourg principal, réunit le port d'entrée, le marché, les commerces, l'aéroport et le départ des excursions vers les Tobago Cays. Le reste de l'île est tourné vers la mer : Ashton et sa lagune au sud, Chatham Bay et ses plages à l'ouest, Frigate Island en face de la baie d'Ashton.",
@@ -43,7 +43,7 @@
     ],
     [
       "Ouragan Béryl, 2024",
-      "Béryl touche les Grenadines le 1er juillet 2024. Union est l'île la plus durement atteinte, avec environ 90 % des habitations très endommagées ou détruites, des dégâts estimés à 93,9 millions de dollars US et la destruction des structures d'accostage de Clifton."
+      "Béryl touche les Grenadines le 1er juillet 2024. Union est l'île la plus durement atteinte, avec environ 90 % des habitations très endommagées ou détruites, des dégâts estimés à 93,9 millions de dollars US (Banque mondiale) et presque toutes les structures d'accostage de l'île endommagées ou détruites. Un nouveau terminal des ferries, avec marché, a ouvert à Clifton en octobre 2025."
     ]
   ],
   "saisons": [
@@ -88,15 +88,14 @@
         4
       ],
       "nom": "Pâques, régates et Easterval",
-      "texte": "Fête majeure de l'île : festivités à Ashton et Clifton pendant la Semaine sainte, avec des courses de voiliers."
+      "texte": "Fête majeure de l'île, le week-end de Pâques depuis plus de 45 ans : courses de voiliers traditionnels, régate et concours."
     },
     {
       "mois": [
         5
       ],
       "nom": "Maroon ou Big Drum",
-      "texte": "Célébration de fin de saison sèche, désormais propre à Union Island : danses traditionnelles, tambours et repas partagés, de l'aube jusqu'à la nuit."
+      "texte": "Fête du début de la saison des plantations, désormais propre à Union Island, à Clifton et Ashton, autour de la pleine lune de mai : offrande à l'aube, repas partagés, puis Big Drum et danses traditionnelles le soir."
     }
-  ],
-  "evenements_note": "Le carnaval annuel d'Union Island existe aussi, avec défilés, musique et danses, mais sa date varie d'une année à l'autre : se renseigner sur place."
+  ]
 }
