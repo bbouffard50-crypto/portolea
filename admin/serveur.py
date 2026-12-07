@@ -51,6 +51,7 @@ import page_lieu  # noqa: E402
 import services_port  # noqa: E402
 import services_ports  # noqa: E402
 import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
+import publications  # noqa: E402
 import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
@@ -68,7 +69,7 @@ SITE = adresse_codespace(8000) or "http://localhost:8000"  # site/serveur.py
 STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.js", "text/javascript"),
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
              "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
-             "/membres.js": (ICI / "membres.js", "text/javascript"),
+             "/membres.js": (ICI / "membres.js", "text/javascript"), "/publications.js": (ICI / "publications.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -948,6 +949,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
                 return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/sources":  # vue « Sources » : collectes, derniers passages, pages touchées, planification
             return self.repondre(200, collectes.mesurer(donnees.charger()))
+        if url.path == "/api/publications":  # vue « Publications » : ce poste, dev, prod, constructions en cours (D095)
+            return self.repondre(200, publications.mesurer(SITE, "force" in parse_qs(url.query)))
         if url.path == "/api/bref":
             try:
                 return self.repondre(200, bref(parse_qs(url.query).get("lieu", [""])[0]))
@@ -985,7 +988,8 @@ class Admin(http.server.BaseHTTPRequestHandler):
                    "/api/bref": enregistrer_bref,
                    "/api/moderation": decider_moderation, "/api/ecart": arbitrer, "/api/membre": membres.agir,
                    "/api/photo-fiche": photo_vers_fiche,
-                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer}
+                   "/api/reporter": proposition.reporter, "/api/completer": proposition.completer,
+                   "/api/promouvoir": publications.promouvoir}
         action = actions.get(urlsplit(self.path).path)
         if not action:
             return self.repondre(404, {"erreur": "Introuvable"})

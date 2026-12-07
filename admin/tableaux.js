@@ -21,12 +21,14 @@ function basculer(vue) {
   $('vue-avis').hidden = vue !== 'avis';
   $('vue-sources').hidden = vue !== 'sources';
   $('vue-membres').hidden = vue !== 'membres';
+  $('vue-publications').hidden = vue !== 'publications';
   $('voir-tableaux').setAttribute('aria-pressed', String(vue === 'tableaux'));
   $('voir-carte').setAttribute('aria-pressed', String(vue === 'carte'));
   $('voir-moderation').setAttribute('aria-pressed', String(vue === 'moderation'));
   $('voir-avis').setAttribute('aria-pressed', String(vue === 'avis'));
   $('voir-sources').setAttribute('aria-pressed', String(vue === 'sources'));
   $('voir-membres').setAttribute('aria-pressed', String(vue === 'membres'));
+  $('voir-publications').setAttribute('aria-pressed', String(vue === 'publications'));
   if (vue !== 'carte' || !carte) return;
   carte.resize();
   if (!carteVue) carte.fitBounds([[-85, 9], [-59, 27.5]], { duration: 0 });
@@ -359,6 +361,7 @@ $('voir-moderation').addEventListener('click', () => { basculer('moderation'); d
 $('voir-avis').addEventListener('click', () => { basculer('avis'); document.dispatchEvent(new Event('avis')); });
 $('voir-sources').addEventListener('click', () => { basculer('sources'); document.dispatchEvent(new Event('sources')); });
 $('voir-membres').addEventListener('click', () => { basculer('membres'); document.dispatchEvent(new Event('membres')); });
+$('voir-publications').addEventListener('click', () => { basculer('publications'); document.dispatchEvent(new Event('publications')); });
 $('ajouter').addEventListener('click', () => basculer('carte'));
 $('t-onglets').addEventListener('click', e => { const b = e.target.closest('[data-table]'); if (b) { table = b.dataset.table; afficherTableau(); } });
 for (const id of ['t-q', 't-pays', 't-niveau']) $(id).addEventListener('input', afficherTableau);

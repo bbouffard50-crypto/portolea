@@ -216,6 +216,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .a-carte--fait { opacity: .5; }
 .a-carte__trad { padding: var(--espace-2) var(--espace-3); border-radius: var(--rayon-s, 6px); background: var(--surface-creux); }
 .a-etoiles { color: var(--lagon, #0a7872); letter-spacing: 2px; }
+.a-postes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--espace-3); max-width: 1400px; margin-bottom: var(--espace-4); }
+.a-poste, .a-promotion { padding: var(--espace-3); border: 1px solid var(--trait-fort); border-radius: var(--rayon-s, 6px); background: var(--surface, #fff); }
+.a-poste h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2); margin: 0 0 var(--espace-2); font-size: 18px; }
+.a-poste p, .a-promotion p { margin: 4px 0 0; }
+.a-promotion { max-width: 1400px; margin-bottom: var(--espace-4); }
+.a-promotion ul { margin: var(--espace-1) 0 var(--espace-2); padding-left: 1.2em; }
+.a-promotion .a-bouton { margin-top: var(--espace-3); }
 .a-sources { max-width: 1400px; }
 .a-sources td { min-width: 12em; }
 .a-sources td:first-child { min-width: 16em; }

@@ -28,6 +28,8 @@ de modération, signalement, itinéraire PDF/GPX, export et suppression du compt
 
 ## 3. Le fondateur
 Lit le procès-verbal et dit « go » ; Claude lance alors « Promouvoir en production ».
+Ou il clique lui-même « Mettre en production » dans l'admin, vue « Publications » (D095) : le bouton reste éteint sans procès-verbal vert
+pour la version qui est sur dev.
 
 ## Mise en place (une fois)
 - [x] Jeton de service Cloudflare Access « portolea-recette » (02/12, expire le 02/12/2027 : le régénérer avant) ; règle

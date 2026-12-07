@@ -17,6 +17,7 @@
   <script src="moderation.js" defer></script>
   <script src="sources.js" defer></script>
   <script src="membres.js" defer></script>
+  <script src="publications.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -29,6 +30,7 @@
       <button type="button" id="voir-moderation" aria-pressed="false">À valider <span id="m-compte" class="a-badge a-badge--brouillon" hidden></span></button>
       <button type="button" id="voir-sources" aria-pressed="false">Sources</button>
       <button type="button" id="voir-membres" aria-pressed="false">Membres</button>
+      <button type="button" id="voir-publications" aria-pressed="false">Publications <span id="p-compte" class="a-badge a-badge--brouillon" hidden></span></button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
     <a class="a-lien" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
@@ -101,6 +103,24 @@
     <div class="a-table-defile"><table class="a-table a-sources">
       <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan</th><th>Pages touchées</th><th>Prochain passage</th></tr></thead>
       <tbody id="s-corps"></tbody>
+    </table></div>
+  </main>
+  <main id="vue-publications" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <p id="p-resume" class="a-aide"></p>
+      <button type="button" id="p-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="p-message" class="a-message" aria-live="polite"></p>
+    <div id="p-postes" class="a-postes"></div>
+    <section class="a-promotion">
+      <h2 class="a-ecarts__titre">Mettre en production</h2>
+      <div id="p-promotion"></div>
+      <button type="button" id="p-promouvoir" class="a-bouton a-bouton--principal" disabled>Mettre en production</button>
+    </section>
+    <h2 class="a-ecarts__titre">Constructions et publications</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead><tr><th>Quoi</th><th>Vers</th><th>État</th><th>Début</th><th>Durée</th><th>Version</th><th>Lancé par</th></tr></thead>
+      <tbody id="p-corps"></tbody>
     </table></div>
   </main>
   <main id="vue-membres" class="a-moderation" hidden>

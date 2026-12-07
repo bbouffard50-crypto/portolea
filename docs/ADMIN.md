@@ -42,6 +42,10 @@ Une fois : secrets GitHub → Settings → Codespaces → Secrets, accès au dé
 codespace, `claude` pour se connecter (traduction, agent). Chaque enregistrement est commité et poussé sur main ;
 journaux `/tmp/admin.log`, `/tmp/site.log`, `data/admin/push.log`. Compte GitHub : clé d'accès ou application de codes.
 
+## Publications (D095)
+Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
+(éteint sans procès-verbal vert, `docs/RECETTE.md`). Demande `gh` connecté (Mac et codespace) ; sans lui, seul l'état Git s'affiche.
+
 ## Choix
 Une petite application web d'admin, séparée du site public, construite avec les mêmes briques gratuites :
 Astro + MapLibre (carte), Supabase (base PostGIS + comptes), hébergée sur Cloudflare Pages à l'adresse `admin.<domaine>`.

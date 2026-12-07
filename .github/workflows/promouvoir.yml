@@ -10,6 +10,10 @@ on:
         description: "Commit à promouvoir (vide : celui qui est sur dev)"
         type: string
         required: false
+  # Bouton « Mettre en production » de l'admin (D095) : il pousse le commit de dev sur cette branche, faute de pouvoir
+  # lancer un workflow depuis le codespace (comme deployer-dev). Le workflow lu est celui de ce commit.
+  push:
+    branches: [promouvoir]
 concurrency:
   group: site
   cancel-in-progress: false
@@ -29,7 +33,7 @@ jobs:
         run: |
           git fetch -q origin donnees
           dev=$(git show origin/donnees:dev-commit.txt)
-          sha="${{ inputs.commit }}"
+          sha="${{ inputs.commit || (github.event_name == 'push' && github.sha) || '' }}"
           sha=$(git rev-parse --verify "${sha:-$dev}^{commit}")
           git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha n'est pas sur main"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
