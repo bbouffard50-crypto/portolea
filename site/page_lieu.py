@@ -1356,8 +1356,9 @@ def bloc_titre(fiche, zone, rang=None, avis=""):
     `avis` : l'avertissement des avis officiels aux voyageurs (D064), sous le nom, avant les photos."""
     top = (f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
            f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
-    return (f'<header class="l-titre"><p class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</p>'
-            f'<h1 class="t-h1" id="t-titre">{e(fiche["nom"])}</h1><p class="l-bref__zone">{e(zone)}</p>{top}{avis}</header>')
+    # Le genre est dans le h1 (« Mouillage Crocus Bay », ce que l'on cherche) ; le nom en <bdi> : une traduction par genre
+    return (f'<header class="l-titre"><h1 class="l-titre__h1" id="t-titre"><span class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</span> '
+            f'<span class="t-h1"><bdi>{e(fiche["nom"])}</bdi></span></h1><p class="l-bref__zone">{e(zone)}</p>{top}{avis}</header>')
 
 
 def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""):
@@ -1506,7 +1507,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     pays = donnees.imp.PAYS[zone["pays"]]
     relatif = d["chemins_lieux"][lieu["ext_key"]]
     url = f"{SITE_URL}{relatif}"
-    zone_nom = f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" else pays
+    zone_nom = f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" and zone["nom"] != pays else pays
     proches = voisins(d, lieu)
     vue, pointes = carte(d, lieu, fiche, proches)
     choisies = offres(d, lieu, affiliation)

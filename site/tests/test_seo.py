@@ -27,6 +27,23 @@ class Descriptions(unittest.TestCase):
         self.assertEqual(fiche_auto.ou_chercher({"nom": "Floride", "niveau": "region", "pays": "US"}), "Floride")
         self.assertEqual(fiche_auto.ou_chercher({"nom": "Carriacou", "niveau": "ile", "pays": "GD"}), "Carriacou")
 
+    def test_lieu_jamais_repete(self):
+        """Audit du 07/12 : ni « Sandy Island (Sandy Island) » en titre, ni « un port de Anguilla, Anguilla » en description."""
+        import fiche_auto
+        self.assertEqual(fiche_auto.de("Anguilla"), "d’Anguilla")
+        self.assertEqual(fiche_auto.de("Carriacou, Grenade"), "de Carriacou, Grenade")
+        self.assertEqual(fiche_auto.de("Îles Vierges britanniques"), "des Îles Vierges britanniques")
+        d = build.donnees.charger()
+        for lieu in d["lieux"]:
+            zone = d["par_cle"].get(lieu.get("zone_key"))
+            if not zone or lieu["type"] not in ("mouillage", "port") or lieu.get("lat") is None:
+                continue
+            fiche = fiche_auto.construire(d, lieu, [], [], [])
+            nom = fiche["nom"]
+            self.assertNotIn(f"{nom} ({nom})", fiche["titre_page"])
+            self.assertNotRegex(fiche["description"], r"de ([^,:]+), \1(?![\w-])")
+            self.assertNotRegex(fiche["description"], r"(?:mouillage|port|marina|bouées) de [AEIOUÉÎ]")
+
     def test_moins_de_deux_faits_garde_le_modele(self):
         with mock.patch.object(page_lieu.attributs_mouillage, "pictos", lambda a: PICTOS[:1]):
             self.assertIsNone(page_lieu.description_faits(FICHE, ZONE, {}, None, [], []))

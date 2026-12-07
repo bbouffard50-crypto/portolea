@@ -156,7 +156,8 @@ def archives():
     repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
     groupes = set(repartition.values())
     autres = {c.stem: page_lieu.emprise_fond(c.stem) for c in sorted(FONDS.glob("*.pmtiles"))
-              if c.stem not in groupes and c.stem != "antilles" and c.stat().st_size >= 127}  # antilles : fond de l'accueil, trop peu détaillé
+              if c.stem not in groupes and c.stem != "antilles" and not c.stem.startswith("relief-") and c.stat().st_size >= 127}
+    # antilles : fond de l'accueil, trop peu détaillé ; relief-* : les altitudes du cinéma 3D (D086), pas un fond de carte
     return {k: v for k, v in repartition.items() if (FONDS / f"{v}.pmtiles").exists()}, autres
 
 
@@ -193,12 +194,19 @@ def couper(texte, longueur):
     return texte[:longueur - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
 
 
+def de(ou):
+    """« d’Anguilla », « des Îles Vierges britanniques », « de Carriacou, Grenade »."""
+    if ou.startswith(("Îles ", "États-Unis")):
+        return f"des {ou}"
+    return f"d’{ou}" if ou[:1] in "AEIOUYÉÈÊÎÔ" else f"de {ou}"
+
+
 def resume(nom, genre, ou, p):
     """Ce qu'est l'escale et, quand la ligne du guide en réunit plusieurs, laquelle la décrit.
 
     La première phrase du guide n'est pas reprise : dans une ligne qui couvre plusieurs baies, elle parle souvent d'une autre.
     """
-    texte = f"{ARTICLE[genre][0].upper()}{ARTICLE[genre][1:]} de {ou}"
+    texte = f"{ARTICLE[genre][0].upper()}{ARTICLE[genre][1:]} {de(ou)}"
     if p and nom.lower() not in p["titre"].lower():
         texte += f", que nos guides traitent avec « {p['titre']} »"
     return texte + "."
@@ -227,19 +235,21 @@ def construire(d, lieu, voisins, photos, videos=()):
     nom = nom_affiche(d, lieu)
     zone = d["par_cle"][lieu["zone_key"]]
     pays = donnees.imp.PAYS[zone["pays"]]
-    ou = pays if zone["niveau"] == "pays" else f'{zone["nom"]}, {pays}'
+    ou = pays if zone["niveau"] == "pays" or zone["nom"] == pays else f'{zone["nom"]}, {pays}'  # pas « Anguilla, Anguilla »
+    de_ou = de(ou)
     genre = etiquette(lieu)
     source = passages().get(lieu["ext_key"])
     p = reecrit(source, descriptions().get(lieu["ext_key"])) if lieu["type"] == "mouillage" else source
     p = textes_uniques.passage(p)  # D036 : aucun texte des guides publié tel quel
     texte_resume = (lieu.get("description")  # rédigée par le fondateur dans l'admin (D015)
                     or attributs_mouillage.intro(p, nom) or resume(nom, genre, ou, p))  # le guide dit plus que « un mouillage de »
-    titre = next(t for t in (f"{nom} ({ou_chercher(zone)}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
+    entre = ou_chercher(zone) if ou_chercher(zone) != nom else pays  # pas « Sandy Island (Sandy Island) »
+    titre = next(t for t in (f"{nom} ({entre}) : {genre.lower()} | Portolea", f"{nom} : {genre.lower()} | Portolea",
                              f"{nom} | Portolea") if len(t) <= 60 or t.endswith(f"{nom} | Portolea"))
     if len(titre) > 60:  # nom trop long même seul : coupé au dernier mot entier
         titre = f"{nom[:60 - len(' … | Portolea')].rsplit(' ', 1)[0]} … | Portolea"
     faq = [{"q": f"Où se trouve {nom} ?",
-            "r": f"{nom} est {ARTICLE[genre]} de {ou}, par {degres_minutes(lieu['lat'], lieu['lon'])}. "
+            "r": f"{nom} est {ARTICLE[genre]} {de_ou}, par {degres_minutes(lieu['lat'], lieu['lon'])}. "
                  "Ce repère situe l’escale ; ce n’est pas un point d’approche."}]
     if voisins:
         liste = ", ".join(f"{donnees.nom_court(v['nom'])} ({dist})" for v, dist in voisins)
@@ -251,7 +261,7 @@ def construire(d, lieu, voisins, photos, videos=()):
         bref.append(["Escale la plus proche", f"{donnees.nom_court(voisins[0][0]['nom'])}, {voisins[0][1]}"])
     return {
         "lieu": lieu["ext_key"], "nom": nom, "verifie_le": VERIFIE_LE, "etiquette": genre, "titre_page": titre,
-        "description": couper(f"{nom}, {ARTICLE[genre]} de {ou} : amarrage, fond, prix et services d’après les guides Portolea, "
+        "description": couper(f"{nom}, {ARTICLE[genre]} {de_ou} : amarrage, fond, prix et services d’après les guides Portolea, "
                               "vérifiés en 2026.", 155), "description_auto": True, "resume": texte_resume, "photos": photos,
         "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
         "activites": lieu.get("activites") or [],

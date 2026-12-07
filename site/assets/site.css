@@ -682,6 +682,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-principal > .l-titre { order: 0; }  /* D031 : le nom du mouillage en tête, sur téléphone aussi */
 .l-principal > .l-media { order: 0; }  /* D037 : photos et vidéos sous le nom */
 .l-titre .t-h1 { margin: 0; }
+.l-titre__h1 { margin: 0; font: inherit; }
+.l-titre__h1 > span { display: block; }
 .l-titre__rang { margin: var(--espace-2) 0 0; }
 .n-badge--top { background: var(--surface-creux); text-decoration: none; color: var(--encre); }
 .n-badge--top svg.lucide { color: var(--note); fill: var(--note); }

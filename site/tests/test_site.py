@@ -396,8 +396,9 @@ class Fiche(unittest.TestCase):
         for absent in ("Position vérifiée", "l-sommaire", 'class="n-filtre" href="#', "l-bref__resume"):
             self.assertNotIn(absent, FICHE)
         principal = FICHE[FICHE.index('<div class="l-principal">'):]
-        self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <header class="l-titre"><p class="t-etiquette l-bref__sur">'
-                                                      'Mouillage · Port d’entrée</p><h1 class="t-h1" id="t-titre">Tyrrel Bay</h1>'), principal[:200])
+        self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <header class="l-titre"><h1 class="l-titre__h1" id="t-titre">'
+                                                      '<span class="t-etiquette l-bref__sur">Mouillage · Port d’entrée</span> '
+                                                      '<span class="t-h1"><bdi>Tyrrel Bay</bdi></span></h1>'), principal[:260])
         self.assertIn('<h2 class="t-h2 u-masque" id="t-mouillage">Le mouillage · <bdi>Tyrrel Bay</bdi></h2>', principal)  # D084
         self.assertIn('<div class="l-fin"><section class="l-section" id="avis"', principal)  # après les vidéos sur téléphone
         carte = section(FICHE, "t-carte")

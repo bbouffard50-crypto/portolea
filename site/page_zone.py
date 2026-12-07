@@ -14,6 +14,7 @@ from pathlib import Path
 import avis_officiels
 import donnees
 import fiche_auto
+import i18n
 import page_lieu
 import classement
 from composants import SITE_URL, e, icones, json_ld, noeuds_site
@@ -479,6 +480,70 @@ def compte(lieux, publiees, d):
     return f'{" et ".join(parts)} répertoriés, dont {fiches} avec leur fiche. Données vérifiées le {donnees.DATE_DONNEES}.'
 
 
+def titre_mouillages(article):
+    """Titre d'une page de zone : « Mouillages de la Floride », « des Abacos », « d’Antigua » (article du nom_article, ou le nom)."""
+    if article.startswith("les "):
+        return "Mouillages des " + article[4:]
+    if article.startswith(("la ", "le ", "l’", "l'")):
+        return "Mouillages de " + article
+    if article[:1] in "AEIOUÉÈÊÂÎÔÛ":
+        return "Mouillages d’" + article
+    return "Mouillages de " + article
+
+
+# Titres des pages de zone dans les autres langues (D0xx) : le nom de la zone, puis le gabarit de la langue.
+TITRE_LG = {"en": "{} anchorages", "de": "Ankerplätze in {}", "es": "Fondeaderos de {}", "pl": "Kotwicowiska: {}"}
+NOM_PAGE_LG = {  # la page du pays et celle de la région Floride parlent de la Floride (Wikidata donne « United States »)
+    "US": {"en": "Florida", "de": "Florida", "es": "Florida", "pl": "Floryda"},
+    "US/region:Floride": {"en": "Florida", "de": "Florida", "es": "Florida", "pl": "Floryda"},
+    "SX": {"en": "Sint Maarten", "de": "Sint Maarten", "es": "Sint Maarten", "pl": "Sint Maarten"},  # Wikidata : « San Martín » pour les deux
+}
+
+
+def nom_lg(z, lg, article):
+    """Le nom de la zone dans la langue : pays d'après Wikidata, sinon le nom français court (îles, archipels)."""
+    if z["ext_key"] in NOM_PAGE_LG:
+        return NOM_PAGE_LG[z["ext_key"]][lg]
+    if z["niveau"] != "pays":
+        return z["nom"]
+    return i18n.libelle(z["ext_key"], lg) or re.sub(r"^(la |le |les |l’|l')", "", article or donnees.nom_zone(z))
+
+
+def titres_zones(d):
+    """{clé de zone : (h1 français, {langue : titre})} des pages de zone, uniques dans chaque langue (D0xx).
+    Quand deux pages portent le même titre, la page non pays reçoit le nom de son parent entre parenthèses."""
+    zones = [z for z in d["zones"] if z["pays"] not in donnees.HORS_ACCUEIL]
+    brut = {}
+    for z in zones:
+        article = contenu_zone(d["chemins"][z["ext_key"]]).get("nom_article")
+        h1 = titre_mouillages(article or donnees.nom_zone(z))
+        brut[z["ext_key"]] = [h1, {lg: TITRE_LG[lg].format(nom_lg(z, lg, article)) for lg in TITRE_LG}]
+    for cle in ["fr", *TITRE_LG]:
+        valeur = (lambda v: v[0]) if cle == "fr" else (lambda v, c=cle: v[1][c])
+        compte = Counter(valeur(v) for v in brut.values())
+        for z in zones:
+            v = brut[z["ext_key"]]
+            if compte[valeur(v)] < 2 or z["niveau"] == "pays" or z.get("parent") not in d["par_cle"]:
+                continue
+            p = d["par_cle"][z["parent"]]
+            nom_p = i18n.libelle(p["ext_key"], cle) or donnees.nom_zone(p)
+            if cle == "fr":
+                v[0] = f"{v[0]} ({nom_p})"
+            else:
+                v[1][cle] = f"{v[1][cle]} ({nom_p})"
+    return {k: (v[0], v[1]) for k, v in brut.items()}
+
+
+def traductions_titres(d):
+    """{langue : {texte français : traduction}} des h1 et <title> des pages de zone, à ranger dans data/traductions (i18n.ecrire)."""
+    out = {lg: {} for lg in TITRE_LG}
+    for h1, lgs in titres_zones(d).values():
+        for lg, t in lgs.items():
+            out[lg][h1] = t
+            out[lg][f"{h1} | Portolea"] = f"{t} | Portolea"
+    return out
+
+
 def description_zone(nom, lieux):
     """« Bahamas : 120 mouillages et 40 ports, … » : sans préposition devant le nom (« de Bahamas ») et avec ses chiffres (D084)."""
     n = Counter(x["type"] for x in lieux)
@@ -504,6 +569,7 @@ def construire(d, publiees, c=None):
     chemins_par_nom = defaultdict(set)
     for z in d["zones"]:
         chemins_par_nom[(donnees.nom_zone(z), z["pays"])].add(d["chemins"][z["ext_key"]])
+    titres = titres_zones(d)
 
     for z in d["zones"]:  # les parents précèdent leurs enfants
         cle, relatif = z["ext_key"], d["chemins"][z["ext_key"]]
@@ -550,8 +616,9 @@ def construire(d, publiees, c=None):
             ou = f'{parent if parent not in (None, nom, ou) else donnees.NIVEAU[z["niveau"]].lower()}, {ou}'
             precis = f" ({ou})"
         drapeau_, puces, chapo, parties, carte = blocs_zone(d, z, nom, relatif, lieux, corps, publiees, sources, c, iles, ouvert)
-        pages.append(page(fil, donnees.NIVEAU[z["niveau"]], nom, chapo, "", relatif,
-                          f"{nom} ({ou}) : mouillages et ports | Portolea",
+        h1 = titres[z["ext_key"]][0]
+        pages.append(page(fil, donnees.NIVEAU[z["niveau"]], h1, chapo, "", relatif,
+                          f"{h1} | Portolea",
                           description_zone(nom + precis, lieux),
                           presentation(z, nom, medias, lieux, c), ["carte.js", "zone.js"] if carte else [], drapeau_, puces, parties))
         # D084 : sans escale ni texte, la page n'est que du gabarit ; hors moteurs et hors plan du site jusqu'à sa première escale
