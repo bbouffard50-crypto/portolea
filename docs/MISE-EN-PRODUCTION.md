@@ -21,7 +21,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [x] D080 commité (d02fa3a).
 - [x] Tests verts le 27/11 : site 363, ETL 248, admin 55 (deux tests recalés sur l'agenda daté).
 - [x] Build depuis une copie propre de `main` (identique à celui de la tâche de nuit) ; liens internes morts = 0 (robot de recette, 03/12 : 5 016 pages).
-- [ ] Lighthouse mobile ≥ 90 (perf, accessibilité, SEO, bonnes pratiques) sur accueil, île, fiche, carte, itinéraire.
+- [x] Lighthouse mobile ≥ 90 (perf, accessibilité, SEO, bonnes pratiques) sur accueil, île, fiche, carte, itinéraire. Recette du 04/12 : 90 à 100 partout (performance 90 au plus bas, itinéraire).
 - [ ] Étiquette Git `v1.0.0` sur le commit publié.
 
 ## 2. Légal et conformité
@@ -37,7 +37,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 ## 3. Sécurité
 - [ ] [F] Double authentification sur Cloudflare, GitHub, Supabase, Google, Meta, Resend.
 - [x] [C] En-têtes écrits par `build.securite` : HSTS (sans preload), nosniff, SAMEORIGIN, Permissions-Policy, CSP en rapport seulement (scripts en ligne par empreinte).
-- [ ] [C] CSP passée en mode bloquant après une recette sans violation dans la console.
+- [x] [C] CSP passée en mode bloquant après une recette sans violation dans la console (07/12/2026 : recette du 04/12 sans violation sur 16 pages, GA4 vérifié sur portolea.com).
 - [x] [C] Cloudflare (27/11, portolea.com et portolea.app) : SSL Full (strict), Always HTTPS, TLS ≥ 1.2, surveillance des certificats émis (e-mail), DNSSEC en attente de l'enregistrement DS (automatique). HSTS de Cloudflare laissé éteint : `_headers` le pose, un doublon serait fusionné.
 - [ ] [C] Jetons API à droits minimaux (revue des jetons Cloudflare et GitHub).
 - [x] [C] Conseiller de sécurité Supabase lu (27/11) : 1 erreur, 52 avertissements, 4 infos. Appel anonyme de `valider_marque` refusé (vérifié). Tables internes sans règle = verrouillées (voulu). Mot de passe compromis : sans objet (connexion OAuth seulement).
@@ -63,7 +63,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [x] [C] Premier déploiement dev (go du fondateur, 27/11) : « Déployer dev » (6bfa487, 2 min 47 s), domaine `dev.portolea.com` dans Pages, CNAME `dev` → `dev.portolea.pages.dev`, `PUBLICATION_DEV=oui`. Vérifié : 302 vers la connexion Access.
 - [x] [C] Défaut corrigé : une variable de dépôt absente arrive vide sur GitHub ; le build la prenait pour réglée (plus de noindex, canoniques vides, météo lue à la racine). `or` au lieu d'une valeur par défaut, test `test_variables_vides`.
 - [x] [C] `portolea.pages.dev` (production publiée le 27/11 avant D082, public et sans noindex à cause de ce défaut) réservé par Access sur l'accord du fondateur (27/11) ; vérifié : 302 vers la connexion, déploiements par hachage compris. À garder après la bascule (évite un double du site). `portolea-binaires.pages.dev` reste public (photos et fonds de carte lus par le build, D076).
-- [ ] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes.
+- [x] [C] Actions en Node 20 dépréciées (checkout, cache, setup-python v4/v5) : passer aux versions suivantes. 07/12 : checkout v7, setup-python v7, setup-node v7, cache v6, upload-artifact v7.
 - [x] Workflows (27/11) : `construire.yml` réutilisable ; nuit = main → dev et `prod` → prod ; `dev.yml` à la demande ; `promouvoir.yml`. Pas de déploiement à chaque push (l'admin en ligne commite à chaque enregistrement ; 2 000 min/mois d'Actions). GA4 coupé sur dev et aperçus (test).
 - [x] Supabase : URL de redirection de dev ajoutées (même base, comptes de test), 03/12.
 - [x] [C] Recette outillée (D087, `docs/RECETTE.md`) : robot bloquant dans « Promouvoir en production », agent `recette`, procès-verbal ; jeton Access et compte de test posés (02-03/12).
@@ -71,11 +71,11 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - [ ] Procès-verbal de recette dans ce fichier ; le fondateur valide.
 
 ## 6. Bascule — go du fondateur requis
-- [ ] Rattacher `portolea.com` et `www` (www → apex en 301), `portolea.app` → `portolea.com` (301).
-- [ ] `PORTOLEA_URL=https://portolea.com` : noindex levé, canoniques, `sitemap.xml`, `robots.txt` ; rebuild et déploiement.
-- [ ] Search Console et Bing Webmaster (DNS TXT), sitemap soumis ; événements clés GA4 marqués.
+- [x] Rattacher `portolea.com` et `www` (www → apex en 301), `portolea.app` → `portolea.com` (301). Vérifié le 07/12.
+- [x] `PORTOLEA_URL=https://portolea.com` : noindex levé, canoniques, `sitemap.xml`, `robots.txt` ; rebuild et déploiement.
+- [ ] Search Console et Bing Webmaster (DNS TXT), sitemap soumis ; événements clés GA4 marqués. GA4 (07/12) : `itineraire_genere`, `sign_up`, `contact_envoye` marqués ; restent `avis_envoye`, `suggestion_envoyee` (jamais reçus par GA4).
 - [ ] IndexNow (Bing, donc ChatGPT) : clé et envoi prêts (`etl/indexnow.py`, étape de `construire.yml` après chaque publication en prod) ; au lancement, un premier envoi complet : `PORTOLEA_URL=https://portolea.com python3 etl/indexnow.py --tout` (D084).
-- [ ] `PUBLICATION_AUTO=oui` ; essai à blanc de retour arrière (Pages → déploiement précédent).
+- [ ] `PUBLICATION_AUTO=oui` ; essai à blanc de retour arrière (Pages → déploiement précédent). `PUBLICATION_AUTO=oui` vérifié le 07/12 (nuit #13 verte) ; reste l'essai de retour arrière.
 
 ## 7. Surveillance
 - [x] [C] Worker `portolea-sentinelle` (cron 5 min, offre gratuite) : accueil, une fiche, une tuile, `/api/*`, âge de la météo ; alerte ntfy + e-mail au 2e échec, message de rétablissement. Déployé le 03/12 sur dev (jeton Access) ; `SITE` → portolea.com à la bascule, secrets CF_ACCESS_* à retirer. Sujet ntfy : `~/.portolea/ntfy-sujet.txt`.

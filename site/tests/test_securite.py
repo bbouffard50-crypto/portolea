@@ -18,7 +18,8 @@ class Securite(unittest.TestCase):
         self.assertTrue(bloc.startswith("/*\n"))
         for entete in ("Strict-Transport-Security: max-age=31536000", "X-Content-Type-Options: nosniff", "X-Frame-Options: SAMEORIGIN"):
             self.assertIn(entete, bloc)
-        csp = next(l for l in bloc.splitlines() if "Content-Security-Policy-Report-Only" in l)
+        csp = next(l for l in bloc.splitlines() if "Content-Security-Policy:" in l)  # bloquante (07/12/2026)
+        self.assertNotIn("Report-Only", bloc)
         self.assertIn(f"'sha256-{h}'", csp)
         self.assertEqual(csp.count("'sha256-"), 1)  # seuls les scripts des pages HTML
         self.assertNotIn("'unsafe-inline' https://www.googletagmanager", csp)  # aucun script en ligne libre

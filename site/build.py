@@ -247,8 +247,9 @@ def hebergeur():
 
 
 def securite(fichiers):
-    """D082 : en-têtes de sécurité de toutes les pages. La CSP est en « rapport seulement » jusqu'à la recette :
-    elle signale dans la console ce qu'elle bloquerait. Scripts en ligne autorisés par leur empreinte."""
+    """D082 : en-têtes de sécurité de toutes les pages. CSP bloquante depuis le 07/12/2026 (recettes sans violation,
+    mesure d'audience vérifiée en production) ; le robot de recette la rejoue en rapport seulement pour en lister les
+    violations. Scripts en ligne autorisés par leur empreinte."""
     en_ligne = sorted({base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode()
                        for c, v in fichiers.items() if c.endswith(".html") and isinstance(v, str)
                        for s in re.findall(r"<script>(.*?)</script>", v, re.S)})
@@ -264,7 +265,7 @@ def securite(fichiers):
     return ("/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n"
             "  X-Frame-Options: SAMEORIGIN\n"  # Referrer-Policy : défaut des navigateurs ; un doublon s'ajouterait au no-referrer des partages
             "  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()\n"
-            f"  Content-Security-Policy-Report-Only: {re.sub(' +', ' ', csp)}\n")
+            f"  Content-Security-Policy: {re.sub(' +', ' ', csp)}\n")
 
 
 def feuille():
