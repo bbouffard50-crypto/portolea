@@ -1,0 +1,53 @@
+{
+  "routes": [
+    {
+      "routePath": "/assets/carte/:nom",
+      "mountPath": "/assets/carte",
+      "method": "GET",
+      "module": [
+        "assets/carte/[nom].js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/contact",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/contact.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/entreprise-verification",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/entreprise-verification.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/flotte-analyse",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/flotte-analyse.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/recherche-vide",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/recherche-vide.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/",
+      "mountPath": "/",
+      "method": "GET",
+      "module": [
+        "index.js:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
