@@ -2,7 +2,7 @@
 # /api/videos (vidéos gardées, mises à jour de fiche acceptées, D093), cherche les vidéos YouTube des escales nouvelles (cache
 # des recherches sur la branche donnees), commite sur main, republie ce qui attend (vidéos, et mises à jour de fiche que
 # l'agent des vidéos a tirées sur le Mac, etl/videos_faits.py --nouvelles), puis, le matin, envoie le mail s'il en reste.
-# Le site de nuit reprend les vidéos validées sur dev ; la production à la promotion suivante.
+# Le site de nuit reprend les vidéos validées sur dev ; « Publier le contenu » (D094), lancé ici, les met en production.
 # Secrets du dépôt : YOUTUBE_API_KEY, VIDEOS_JETON (aussi posé sur Pages par configurer-pages.yml), RESEND_CLE,
 # VIDEOS_DESTINATAIRE. Lancé par la page après un choix : sans mail.
 name: Vidéos du jour
@@ -20,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write   # lancer « Publier le contenu »
 jobs:
   videos:
     runs-on: ubuntu-latest
@@ -48,6 +49,8 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 etl/lancer.py videos.py
       - name: Commit sur main
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "portolea-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -55,7 +58,14 @@ jobs:
             data/review/attributs-ia.csv data/review/attributs-ports-ia.csv data/review/attributs-mouillages.csv data/review/attributs-ports.csv
           git diff --cached --quiet && exit 0
           git commit -qm "Vidéos du jour : choix du fondateur (vidéos, mises à jour de fiche) et vidéos proposées ($(date -u +%Y-%m-%d))"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          contenu=$(git diff --name-only HEAD~1 HEAD -- site/contenu/videos-escales.json data/review/attributs-mouillages.csv data/review/attributs-ports.csv)
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              if [ -n "$contenu" ]; then gh workflow run contenu.yml --ref main; fi   # D094 : le choix du fondateur part en production
+              exit 0
+            fi
+            sleep 10
+          done
           exit 1
       - name: Liste de la page privée
         run: python3 etl/videos_validation.py publier

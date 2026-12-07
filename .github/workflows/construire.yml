@@ -1,5 +1,7 @@
 # Construire et publier un environnement (D082, docs/MISE-EN-PRODUCTION.md) : appelé par « Site de nuit » et « Promouvoir en production ».
 # prod : le commit étiqueté `prod`, branche Pages main (portolea.com) ; tient le registre des dates des fiches.
+#        Le contenu validé par le fondateur (D094, liste CONTENU ci-dessous, la même que dans contenu.yml) y est toujours
+#        celui de main : ses choix dans l'admin et dans le mail du jour n'attendent pas une promotion.
 # dev  : le dernier commit de main, branche Pages dev (dev.portolea.com), noindex, réservé par Cloudflare Access.
 # Registre, empreintes publiées et commit de dev : branche `donnees` (main n'est écrit que depuis le Mac et l'admin en ligne).
 # Photos et fonds de carte : projet Cloudflare Pages `portolea-binaires` (etl/binaires.py), gardés en cache entre deux passages.
@@ -35,10 +37,21 @@ jobs:
     env:
       BRANCHE: ${{ inputs.cible == 'prod' && 'main' || 'dev' }}
       EMPREINTE: ${{ inputs.cible == 'prod' && 'publie.txt' || 'publie-dev.txt' }}
+      CONTENU: >-
+        site/contenu/videos-escales.json site/contenu/photos-escales.json data/admin/corrections.json
+        data/review/attributs-mouillages.csv data/review/attributs-ports.csv
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
+      - name: Contenu validé par le fondateur, pris sur main (prod, D094)
+        if: inputs.cible == 'prod'
+        # Un fichier illisible par le code en production fait échouer la construction : rien n'est publié.
+        run: |
+          git fetch -q --depth 1 origin main
+          git checkout FETCH_HEAD -- $CONTENU
+          python3 -c "import json, sys; [json.load(open(f, encoding='utf-8')) for f in sys.argv[1:] if f.endswith('.json')]" $CONTENU
+          git status --short
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"

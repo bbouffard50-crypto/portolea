@@ -1,0 +1,40 @@
+# Publier le contenu (D094) : ce que le fondateur valide lui-même part en production sans attendre une promotion.
+# À chaque enregistrement d'un fichier de contenu sur main (admin en ligne, Mac), reconstruit le commit étiqueté `prod`
+# avec ce contenu (construire.yml le prend sur main) et publie portolea.com si le site a changé et que PUBLICATION_AUTO
+# vaut « oui ». « Vidéos du jour » le lance après le choix du fondateur dans le mail : un push fait avec le jeton d'un
+# workflow ne déclenche pas celui-ci. Le code, lui, ne passe que par « Promouvoir en production ».
+# Même groupe que les autres publications : une seule à la fois, et une seule en attente (plusieurs enregistrements
+# d'affilée ne coûtent que deux constructions ; une promotion en attente derrière une autre publication serait annulée
+# par un enregistrement : la relancer).
+name: Publier le contenu
+on:
+  push:
+    branches: [main]
+    paths:   # la même liste que CONTENU dans construire.yml
+      - site/contenu/videos-escales.json
+      - site/contenu/photos-escales.json
+      - data/admin/corrections.json
+      - data/review/attributs-mouillages.csv
+      - data/review/attributs-ports.csv
+  workflow_dispatch:
+concurrency:
+  group: site
+  cancel-in-progress: false
+permissions:
+  contents: write   # branche donnees
+jobs:
+  reperer:
+    runs-on: ubuntu-latest
+    outputs:
+      prod: ${{ steps.r.outputs.prod }}
+    steps:
+      - id: r
+        run: echo "prod=$(git ls-remote "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" refs/tags/prod | cut -f1)" >> "$GITHUB_OUTPUT"
+  prod:
+    needs: reperer
+    if: needs.reperer.outputs.prod != ''
+    uses: ./.github/workflows/construire.yml
+    with:
+      cible: prod
+      ref: ${{ needs.reperer.outputs.prod }}
+    secrets: inherit

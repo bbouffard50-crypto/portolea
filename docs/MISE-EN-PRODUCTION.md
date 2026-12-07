@@ -14,6 +14,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 - Deux environnements permanents : **dev** (`dev.portolea.com`, noindex, réservé par Cloudflare Access) reçoit chaque commit de `main` ;
   **prod** (`portolea.com`, référencé) ne reçoit que ce qui a été promu depuis dev (étiquette Git `prod`, sur l'accord du fondateur).
   La tâche de nuit reconstruit le commit étiqueté `prod` avec les données du jour : les données se mettent à jour seules, le code jamais sans promotion.
+  Le contenu que le fondateur valide (admin, mail du jour) part en production à chaque enregistrement (D094).
 - Éditeur : le fondateur à titre personnel (pas encore de société). À revoir avant la première publicité ou affiliation (micro-entreprise).
 - Surveillance : être alerté sur le téléphone si le site tombe ou si des erreurs apparaissent, et que Claude lise ces erreurs pour corriger.
 

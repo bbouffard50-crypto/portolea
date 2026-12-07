@@ -2,7 +2,8 @@
 # données du jour, et publie chacun seulement si son site a changé depuis sa dernière publication.
 # dev  : dernier commit de main → dev.portolea.com, si la variable du dépôt PUBLICATION_DEV vaut « oui ».
 # prod : commit étiqueté `prod` (posé par « Promouvoir en production ») → portolea.com, si PUBLICATION_AUTO vaut « oui ».
-# Le code n'arrive donc en production que par une promotion ; la nuit ne fait qu'y rafraîchir les données.
+# Le code n'arrive donc en production que par une promotion ; la nuit ne fait qu'y rafraîchir les données et le contenu
+# validé par le fondateur (D094, « Publier le contenu » le fait aussi à chaque enregistrement).
 name: Site de nuit
 on:
   schedule:

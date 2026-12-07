@@ -92,7 +92,8 @@ Même build pour les deux (`PORTOLEA_URL` = le vrai domaine) ; dev ajoute seulem
 ne se charge pas sur `dev.*` ni `*.pages.dev`. Workflows : `construire.yml` (réutilisable), `site-nuit.yml` (chaque nuit : main → dev
 si `PUBLICATION_DEV=oui`, étiquette `prod` → prod si `PUBLICATION_AUTO=oui`), `dev.yml` (dev à la demande), `promouvoir.yml`
 (étiquette `prod` sur le commit de dev, ou un commit donné, puis publication). Branche `donnees` : `maj-fiches.json` (tenu par prod
-seulement), `publie.txt`, `publie-dev.txt`, `dev-commit.txt`. Retour arrière : promouvoir le commit précédent, ou Pages → Deployments → Rollback.
+seulement), `publie.txt`, `publie-dev.txt`, `dev-commit.txt`. Contenu validé par le fondateur (D094) : cinq fichiers pris sur main à chaque
+construction de prod, publiés à chaque enregistrement par `contenu.yml` (liste dans `construire.yml` et `contenu.yml`, à tenir identiques). Retour arrière : promouvoir le commit précédent, ou Pages → Deployments → Rollback.
 
 ## Liaisons et secrets du projet Pages (03/12/2026)
 KV `RECHERCHES` (465e42e4…) et `CONTACTS` (c422ddc1…), service `COURRIER` → Worker `portolea-courrier`, variable `GITHUB_DEPOT` :
