@@ -28,8 +28,8 @@ jobs:
       PORTOLEA_URL: https://portolea.com
       VIDEOS_JETON: ${{ secrets.VIDEOS_JETON }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install --quiet Pillow

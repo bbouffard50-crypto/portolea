@@ -36,14 +36,14 @@ jobs:
       BRANCHE: ${{ inputs.cible == 'prod' && 'main' || 'dev' }}
       EMPREINTE: ${{ inputs.cible == 'prod' && 'publie.txt' || 'publie-dev.txt' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Photos et fonds de carte (cache)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             site/contenu/photos/*.webp
@@ -52,7 +52,7 @@ jobs:
           restore-keys: binaires-
       - name: Photos et fonds de carte (ce qui a changé)
         run: python3 etl/binaires.py recuperer
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         continue-on-error: true   # clé déjà en cache : rien à garder
         with:
           path: |
@@ -81,7 +81,7 @@ jobs:
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
       - name: Node 24 (recette)
         if: inputs.recette
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Recette (D087, docs/RECETTE.md)
@@ -99,7 +99,7 @@ jobs:
         run: cat recette/sorties/ci/rapport.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Rapport de recette
         if: always() && inputs.recette
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: recette
           path: recette/sorties/ci

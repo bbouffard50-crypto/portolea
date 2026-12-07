@@ -24,7 +24,7 @@ jobs:
       ESSAI: "host=localhost port=5433 user=postgres dbname=postgres"
       TABLES: "select string_agg(format('%s=%s', c.relname, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from %I.%I', n.nspname, c.relname), false, true, '')))[1]::text), ' ' order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Exporter la base
         env:
           PGPASSWORD: ${{ secrets.SUPABASE_DB_MOT_DE_PASSE }}
@@ -58,7 +58,7 @@ jobs:
           openssl cms -encrypt -binary -aes256 -in "$nom.tar.gz" -out "$nom.tar.gz.cms" -outform DER .github/sauvegarde-cert.pem
           rm "$nom.tar.gz" base.sql.gz && rm -r fichiers
           echo "NOM=$nom" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.NOM }}
           path: ${{ env.NOM }}.tar.gz.cms
