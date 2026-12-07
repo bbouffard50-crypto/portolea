@@ -18,7 +18,7 @@ import sources  # noqa: E402
 ETL = ICI.parent / "etl"
 # scripts qui appellent l'extérieur sans collecter de données : bibliothèques de carte, images générées de l'accueil,
 # signalement des pages publiées à Bing (IndexNow)
-HORS_COLLECTE = {"vendor.py", "illustrations.py", "lancer.py", "indexnow.py"}
+HORS_COLLECTE = {"vendor.py", "illustrations.py", "lancer.py", "indexnow.py", "videos_validation.py"}  # mail Resend, rien de collecté
 HOTES_PROPRES = re.compile(r"https?://(localhost|portolea\.com|www\.exemple\.com|www\.openstreetmap\.org)")
 
 
