@@ -9,7 +9,7 @@ puis l'agent `recette` (`.claude/agents/recette.md`) pour ce qu'un script ne sai
 | `tests` | tests du site, de l'ETL, de l'admin (unittest) et de la fonction des tuiles (`node --test`) |
 | `site` | tout `dist/` : liens, images et hreflang internes (fichiers, `_redirects`, fonctions), langue de chaque page, titre, textes de remplissage (`None`, `à compléter`, `{{`…), sitemaps (page existante, pas de noindex, canonique), `_headers` |
 | `navigateur` | Chrome sans écran, 24 pages types (accueil et fiche dans les 5 langues) en mobile 375 px et ordinateur : réponse, erreurs JavaScript, ressources introuvables, violations de la CSP, débordement en largeur, images cassées, carte dessinée ; une capture par vue |
-| `en_ligne` | le site publié : `/` → `/fr/`, pages types en 200, 404, en-têtes (HSTS, nosniff, SAMEORIGIN, CSP, noindex sur dev seulement), tuiles en 206, `/api/*` qui refusent proprement un envoi vide, Lighthouse mobile ≥ 90 sur 5 pages (médiane de 3 mesures), lien d'itinéraire partagé |
+| `en_ligne` | le site publié : `/` → `/fr/`, pages types en 200, 404, en-têtes (HSTS, nosniff, SAMEORIGIN, CSP, noindex sur dev seulement), tuiles en 206, `/api/*` qui refusent proprement un envoi vide, Lighthouse mobile ≥ 90 sur 5 pages (médiane de 3 mesures, 5 pour la carte, qui varie plus : décision du fondateur du 10/12), lien d'itinéraire partagé |
 
 Sur le Mac (copie propre du commit, photos et fonds de carte liés depuis ce dépôt), environ 15 min :
 `python3 recette/robot.py --commit <sha> --etapes tests,site,navigateur,en_ligne --url https://dev.portolea.com --cible dev`

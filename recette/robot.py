@@ -36,6 +36,8 @@ ETAPES = ("tests", "site", "navigateur", "en_ligne")
 LIGHTHOUSE = "lighthouse@12.6.1"
 SEUIL_LIGHTHOUSE = 90
 MESURES_LIGHTHOUSE = 3
+# La carte varie plus que les autres pages (premier dessin de MapLibre : 84 à 95 sur la même version le 10/12) : médiane de 5.
+MESURES_LIGHTHOUSE_PAGE = {"carte": 5}
 
 # Pages types (chemin français) : vérifiées dans Chrome et en ligne ; l'accueil et la fiche aussi dans les autres langues.
 PAGES = [
@@ -509,7 +511,7 @@ def lighthouse(url, cible, sortie, jeton, perf_indicative=False):
     chemins = dict(PAGES)
     for nom in PAGES_LIGHTHOUSE:
         notes, titres, erreur = {}, {}, ""
-        for essai in range(MESURES_LIGHTHOUSE):  # la performance varie d'un passage à l'autre : médiane de 3
+        for essai in range(MESURES_LIGHTHOUSE_PAGE.get(nom, MESURES_LIGHTHOUSE)):  # la performance varie d'un passage à l'autre : médiane
             rapport = dossier / f"{nom}-{essai + 1}.json"
             commande = ["npx", "--yes", LIGHTHOUSE, url + chemins[nom], "--quiet", "--output=json", f"--output-path={rapport}",
                         "--only-categories=performance,accessibility,best-practices,seo",

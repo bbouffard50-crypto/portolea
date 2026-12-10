@@ -140,5 +140,30 @@ class TestComptesRendus(unittest.TestCase):
         self.assertEqual({c["capture"] for c in constats}, {"captures/a.jpg"})
 
 
+class Lighthouse(unittest.TestCase):
+    def test_carte_mesuree_cinq_fois_et_mediane(self):
+        """La carte varie plus : 5 mesures, médiane ; 84 et 88 sur 5 ne la font plus échouer."""
+        notes = {"carte": iter([84, 95, 88, 95, 94])}
+        lancees = []
+
+        def faux_lighthouse(commande, **_):
+            page = next(n for n, c in robot.PAGES if commande[3].endswith(c))
+            lancees.append(page)
+            note = next(notes[page]) if page in notes else 99
+            sortie = Path(next(x for x in commande if x.startswith("--output-path=")).split("=", 1)[1])
+            sortie.write_text('{"categories": {"performance": {"score": %s, "title": "Performance"}}}' % (note / 100))
+            return type("R", (), {"returncode": 0, "stderr": ""})()
+
+        vrai, robot.subprocess.run = robot.subprocess.run, faux_lighthouse
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                constats = robot.lighthouse("https://exemple.test", "dev", Path(d), {})
+        finally:
+            robot.subprocess.run = vrai
+        self.assertEqual(lancees.count("carte"), 5)
+        self.assertEqual(lancees.count("accueil"), 3)
+        self.assertEqual(constats, [])
+
+
 if __name__ == "__main__":
     unittest.main()
