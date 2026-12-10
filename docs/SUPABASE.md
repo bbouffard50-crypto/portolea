@@ -52,6 +52,7 @@ Puis `db/migrations/015_proposer_autres_noms.sql` (Proposer un lieu : clé `cont
 Puis `db/migrations/017_durcissement.sql` (conseiller de sécurité : `search_path` figé, fonctions de déclencheur retirées de l'API, D082). Exécutée le 27/11/2026 par Claude, vérifiée (9 / 0).
 Puis `db/migrations/018_membres_publics.sql` (vue publique limitée aux auteurs d'un avis publié ; purge des signalements traités depuis un an, tâche pg_cron n° 3, D082). Exécutée le 27/11/2026 par Claude, vérifiée en anonyme.
 Puis `db/migrations/019_partage_apercu.sql` (lien partagé : aperçu sans compte, e-mail à l'expéditeur à la 1re ouverture, colonne `partages.alerte_le`, D089). Exécutée le 03/12/2026 par Claude, empreinte vérifiée, droits anon et authenticated conservés.
+Puis `db/migrations/020_alertes_where.sql` (alerter_moderation() avec WHERE id : un membre ordinaire ne pouvait envoyer ni avis, ni photo, ni suggestion, « UPDATE requires a WHERE clause », trouvé par la recette du 10/12). Exécutée le 10/12/2026 par Claude, empreinte vérifiée ; vérifiée par un avis + photo de test accepté sur dev, puis supprimé.
 
 **Clé de service pour l'admin local** (file « À valider ») : Settings → API → `service_role` (secret) → dans `.env` :
 `PORTOLEA_SUPABASE_SERVICE=…`. Jamais dans le site ni dans `dist/` ; elle passe outre toutes les règles de la base.
