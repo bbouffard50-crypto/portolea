@@ -246,6 +246,9 @@ def pictos(a):
         if presents:
             noms = " · ".join(referentiel.LIBELLE_SERVICE[s] for s, _ in presents) if len(services) > 1 else "Oui"
             tarif = next((t for _, t in presents if t), "")
+            if len({t for _, t in presents if t}) > 1:  # douches gratuites, toilettes payantes : un tarif par service
+                noms = " · ".join(f"{referentiel.LIBELLE_SERVICE[s]}{' (' + t + ')' if t else ''}" for s, t in presents)
+                tarif = ""
             o.append((cle, icone, libelle, f"{noms}{', ' + tarif if tarif else ''}", "bon"))
         elif len(absents) == len(services):
             o.append((cle, icone, libelle, "Non", "moyen"))
