@@ -4,9 +4,27 @@
   'use strict';
   var page = document.querySelector('.s-page');
   if (!page) return;
-  var EN = document.documentElement.lang === 'en';
-  var LOCALE = EN ? 'en-GB' : 'fr-FR';
-  var T = EN ? {
+  var LANGUE = document.documentElement.lang, EN = LANGUE !== 'fr';  // EN : toute autre langue que le français (heures en 05:00)
+  var LOCALE = { en: 'en-GB', de: 'de-DE', es: 'es-ES', pl: 'pl-PL' }[LANGUE] || 'fr-FR';
+  var T = LANGUE === 'de' ? {
+    chapo: function (km, date, h) { return 'Auf See, ' + km + ' km vom Liegeplatz entfernt. Vorhersage vom ' + date + ' um ' + h + ', Ortszeit.'; },
+    retard: 'Aktualisierung überfällig: neuere Vorhersage prüfen.', vers: '· gegen ', a: ' bis ', nds: 'kn',
+    abrite: 'geschützter Sektor', nonAbrite: 'Schutz auf dieser Seite nicht bestätigt',
+    roule: 'am Ankerplatz kann es rollen', calme: 'außerhalb der bekannten Schwell-Sektoren',
+    vent: 'Wind', houle: 'Dünung', houleBas: 'Dünung', mer: 'See', eau: 'Wasser', heure: 'Zeit', air: 'Luft'
+  } : LANGUE === 'es' ? {
+    chapo: function (km, date, h) { return 'Mar adentro, a ' + km + ' km de la escala. Previsión del ' + date + ' a las ' + h + ', hora local.'; },
+    retard: 'Actualización atrasada: consulte una previsión más reciente.', vers: '· hacia las ', a: ' a ', nds: 'kn',
+    abrite: 'sector abrigado', nonAbrite: 'abrigo no confirmado por este lado',
+    roule: 'puede haber balanceo en el fondeadero', calme: 'fuera de los sectores de balanceo conocidos',
+    vent: 'Viento', houle: 'Mar de fondo', mer: 'Mar', eau: 'Agua', heure: 'Hora', air: 'Aire'
+  } : LANGUE === 'pl' ? {
+    chapo: function (km, date, h) { return 'Na morzu, ' + km + ' km od miejsca postoju. Prognoza z ' + date + ', godz. ' + h + ' czasu lokalnego.'; },
+    retard: 'Aktualizacja opóźniona: sprawdź nowszą prognozę.', vers: '· około ', a: ' do ', nds: 'kn',
+    abrite: 'sektor osłonięty', nonAbrite: 'osłona z tej strony niepotwierdzona',
+    roule: 'kotwicowisko może być rozkołysane', calme: 'poza znanymi sektorami rozkołysu',
+    vent: 'Wiatr', houle: 'Martwa fala', mer: 'Morze', eau: 'Woda', heure: 'Godzina', air: 'Powietrze'
+  } : LANGUE === 'en' ? {
     chapo: function (km, date, h) { return 'Offshore, ' + km + ' km from the anchorage. Forecast issued ' + date + ' at ' + h + ', local time.'; },
     retard: 'Update overdue: check a more recent forecast.', vers: '· around ', a: ' to ', nds: 'kn',
     abrite: 'sheltered sector', nonAbrite: 'shelter not confirmed on this side',
@@ -129,7 +147,10 @@
   function secteur(d) { return ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(d / 45) % 8]; }
   function cardinal(d) { return ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'][Math.round(d / 22.5) % 16]; }
   // Les secteurs restent en français (N, SO, O…) pour être comparés aux attributs des fiches ; seul l'affichage change.
-  function afficher(c) { return EN ? c.replace(/O/g, 'W') : c; }
+  function afficher(c) {
+    if (LANGUE === 'de') return c.replace(/[EO]/g, function (x) { return x === 'E' ? 'O' : 'W'; });  // Ost, West
+    return LANGUE === 'en' || LANGUE === 'pl' ? c.replace(/O/g, 'W') : c;  // l'espagnol garde O (oeste)
+  }
   function ventTexte(x) { return x.kt + ' ' + T.nds + ' ' + afficher(cardinal(x.dir)); }
   function houleTexte(x) { return x.houle == null ? '—' : metres(x.houle) + ' · ' + x.periode + ' s ' + afficher(cardinal(x.hdir)); }
 
@@ -148,7 +169,7 @@
     var texte = T.vent + ' ' + (min === max ? min : min + T.a + max) + ' ' + T.nds;
     if (houles.length) {
       var hmin = Math.min.apply(null, houles), hmax = Math.max.apply(null, houles);
-      texte += ' · ' + T.houle.toLowerCase() + ' ' + (hmin === hmax ? metres(hmin) : nombre(hmin, 1) + T.a + metres(hmax));
+      texte += ' · ' + (T.houleBas || T.houle.toLowerCase()) + ' ' + (hmin === hmax ? metres(hmin) : nombre(hmin, 1) + T.a + metres(hmax));
     }
     return texte;
   }

@@ -587,6 +587,19 @@ class Fiche(unittest.TestCase):
         self.assertIn("data-meteo-abri", FICHE)
         self.assertIn("'secteur abrité'", FICHIERS["assets/meteo.js"])
 
+    def test_meteo_et_bouton_d_avis_dans_les_cinq_langues(self):
+        # Recette du 10/12 : bloc météo et « Donnez votre avis » en français sur les fiches allemandes, espagnoles, polonaises.
+        js = FICHIERS["assets/meteo.js"]
+        textes = re.findall(r"\{\n    chapo: .*?\n  \}", js, re.S)
+        self.assertEqual(len(textes), 5)
+        cles = [set(re.findall(r"(\w+): (?:'|function)", x)) - {"houleBas"} for x in textes]
+        self.assertTrue(all(x == cles[0] and len(x) == 15 for x in cles), cles)
+        for lg in ("de", "es", "pl", "en"):
+            self.assertIn(f"LANGUE === '{lg}' ? {{", js)
+        avis = FICHIERS["assets/avis.js"]
+        self.assertNotIn(": 'Donnez votre avis'", avis)  # le libellé de la page, déjà traduit, est gardé
+        self.assertRegex(avis, r"MODIFIER = \{ en: '[^']+', de: '[^']+', es: '[^']+', pl: '[^']+' \}")
+
     def test_carte_centree_et_noms_dans_le_cadre(self):
         self.assertIn(f'translate({page_lieu.LARGEUR / 2:.1f} {page_lieu.HAUTEUR / 2:.1f})', FICHE)
         noms = re.findall(r'<text class="c-nom-(?:eau|terre)" x="([-\d.]+)" y="([-\d.]+)"', FICHE)

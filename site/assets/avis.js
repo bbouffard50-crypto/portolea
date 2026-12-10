@@ -104,6 +104,7 @@
     manque: (racine.getAttribute('data-manque') || '').split(',').filter(Boolean) };
   var LANGUE = document.documentElement.lang || 'fr';
   var URL_ESPACE = '/' + LANGUE + '/compte/';
+  var MODIFIER = { en: 'Edit my review', de: 'Meine Bewertung bearbeiten', es: 'Modificar mi opinión', pl: 'Edytuj moją opinię' }[LANGUE] || 'Modifier mon avis';
   var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.avis.' + cfg.lieu, CLE_OUVRIR = 'portolea.avis.ouvrir';
   var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
   var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
@@ -441,7 +442,9 @@
   function marquerOuvreurs() {
     page.querySelectorAll('.l-score__avis').forEach(function (a) {
       var t = a.lastChild;
-      if (t && t.nodeType === 3) t.textContent = existant ? 'Modifier mon avis' : 'Donnez votre avis';
+      if (!t || t.nodeType !== 3) return;
+      if (a.libelle === undefined) a.libelle = t.textContent;  // « Donnez votre avis », déjà dans la langue de la page
+      t.textContent = existant ? MODIFIER : a.libelle;
     });
   }
 
