@@ -582,7 +582,7 @@
 
   // Photo d'un avis cliquée : en grand dans une fenêtre (plein écran sur téléphone), flèches entre les photos du même avis.
   var visionneuse = null, enCours = [], rang = 0;
-  function montrer(i) {
+  function montrerPhoto(i) {
     rang = i;
     var img = enCours[i], fig = visionneuse.querySelector('img');
     fig.src = img.src; fig.alt = img.alt;
@@ -602,18 +602,18 @@
       document.body.appendChild(visionneuse);
       visionneuse.addEventListener('click', function (e) {
         if (e.target === visionneuse || e.target.closest('[data-fermer]')) visionneuse.close();
-        else if (e.target.closest('[data-prec]')) montrer((rang + enCours.length - 1) % enCours.length);
-        else if (e.target.closest('[data-suiv]')) montrer((rang + 1) % enCours.length);
+        else if (e.target.closest('[data-prec]')) montrerPhoto((rang + enCours.length - 1) % enCours.length);
+        else if (e.target.closest('[data-suiv]')) montrerPhoto((rang + 1) % enCours.length);
       });
       visionneuse.addEventListener('keydown', function (e) {
         if (enCours.length < 2) return;
-        if (e.key === 'ArrowLeft') montrer((rang + enCours.length - 1) % enCours.length);
-        else if (e.key === 'ArrowRight') montrer((rang + 1) % enCours.length);
+        if (e.key === 'ArrowLeft') montrerPhoto((rang + enCours.length - 1) % enCours.length);
+        else if (e.key === 'ArrowRight') montrerPhoto((rang + 1) % enCours.length);
       });
       visionneuse.addEventListener('close', function () { document.documentElement.classList.remove('s-sans-defilement'); });
     }
     enCours = Array.prototype.filter.call(img.closest('ul').querySelectorAll('img'), function (x) { return x.src; });
-    montrer(Math.max(0, enCours.indexOf(img)));
+    montrerPhoto(Math.max(0, enCours.indexOf(img)));
     if (visionneuse.showModal) visionneuse.showModal(); else visionneuse.setAttribute('open', '');
     document.documentElement.classList.add('s-sans-defilement');
   }

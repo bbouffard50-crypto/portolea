@@ -600,6 +600,13 @@ class Fiche(unittest.TestCase):
         self.assertNotIn(": 'Donnez votre avis'", avis)  # le libellé de la page, déjà traduit, est gardé
         self.assertRegex(avis, r"MODIFIER = \{ en: '[^']+', de: '[^']+', es: '[^']+', pl: '[^']+' \}")
 
+    def test_pas_deux_fonctions_du_meme_nom_dans_un_script(self):
+        # Recette du 10/12 : dans avis.js, le « montrer » de la visionneuse de photos remplaçait celui du panneau d'avis,
+        # qui restait vide (erreur JavaScript) pour tout le monde depuis le 27/11.
+        for nom in build.SCRIPTS:
+            noms = re.findall(r"^  function (\w+)\(", FICHIERS[f"assets/{nom}"], re.M)
+            self.assertEqual(sorted(x for x in set(noms) if noms.count(x) > 1), [], nom)
+
     def test_carte_centree_et_noms_dans_le_cadre(self):
         self.assertIn(f'translate({page_lieu.LARGEUR / 2:.1f} {page_lieu.HAUTEUR / 2:.1f})', FICHE)
         noms = re.findall(r'<text class="c-nom-(?:eau|terre)" x="([-\d.]+)" y="([-\d.]+)"', FICHE)
