@@ -1,0 +1,160 @@
+// Admin Portolea sur Cloudflare (D096). Trois verrous avant la moindre donnée :
+// 1. Cloudflare Access (code par e-mail) : le jeton signé qu'Access ajoute à chaque requête est revérifié ici
+//    (signature, audience, expiration, adresse), sans quoi le Worker refuse tout.
+// 2. Le mot de passe de l'admin (le même que sur le Mac, data/admin/acces.json) : le navigateur calcule l'empreinte
+//    PBKDF2 (300 000 tours, trop lourd pour les 10 ms de calcul d'un Worker gratuit) ; le Worker ne garde que le SHA-256 de
+//    cette empreinte, si bien qu'une fuite du secret ne donne pas l'accès.
+// 3. Une session de 12 h : cookie HttpOnly signé (HMAC), lié à l'adresse Access.
+// Secrets (wrangler secret put) : ACCESS_AUD, ACCESS_EQUIPE, ADMIN_COURRIEL, ADMIN_IDENTIFIANT, ADMIN_SEL, ADMIN_EMPREINTE_H,
+// CLE_SESSION.
+
+const DUREE_SESSION = 12 * 3600;
+const COOKIE = "__Host-portolea_admin";
+const PUBLICS = new Set(["/tokens.css"]); // la page de connexion en a besoin
+const STATIQUES = new Set(["/admin.js", "/tableaux.js", "/traces.js", "/moderation.js", "/sources.js", "/membres.js",
+  "/publications.js", "/admin.css", "/tokens.css"]);
+
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+
+function egaux(a, b) {
+  // comparaison à temps constant de deux chaînes
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+async function sha256(texte) {
+  return hex(await crypto.subtle.digest("SHA-256", enc.encode(texte)));
+}
+
+async function hmac(cle, texte) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(cle), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(texte)));
+}
+
+// ---- 1. Cloudflare Access ----
+
+let certificats = null; // { equipe, cles, jusqua }
+
+async function cles(equipe, recharger) {
+  if (!recharger && certificats && certificats.equipe === equipe && certificats.jusqua > Date.now()) return certificats.cles;
+  const r = await fetch(`https://${equipe}.cloudflareaccess.com/cdn-cgi/access/certs`);
+  if (!r.ok) throw new Error(`certificats Access : ${r.status}`);
+  certificats = { equipe, cles: (await r.json()).keys || [], jusqua: Date.now() + 3600_000 };
+  return certificats.cles;
+}
+
+/** L'adresse e-mail que porte un jeton Access valide pour cette admin, sinon null. */
+export async function verifierAccess(jeton, env, maintenant = Date.now() / 1000) {
+  const morceaux = (jeton || "").split(".");
+  if (morceaux.length !== 3) return null;
+  let entete, charge;
+  try {
+    entete = JSON.parse(new TextDecoder().decode(b64url(morceaux[0])));
+    charge = JSON.parse(new TextDecoder().decode(b64url(morceaux[1])));
+  } catch {
+    return null;
+  }
+  if (entete.alg !== "RS256") return null;
+  for (const recharger of [false, true]) { // clé inconnue : Access a peut-être tourné ses clés
+    const cle = (await cles(env.ACCESS_EQUIPE, recharger)).find((k) => k.kid === entete.kid);
+    if (!cle) continue;
+    const k = await crypto.subtle.importKey("jwk", cle, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, b64url(morceaux[2]), enc.encode(`${morceaux[0]}.${morceaux[1]}`)))) return null;
+    const aud = Array.isArray(charge.aud) ? charge.aud : [charge.aud];
+    const courriel = String(charge.email || "").toLowerCase();
+    const autorises = String(env.ADMIN_COURRIEL || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+    if (!aud.includes(env.ACCESS_AUD) || charge.iss !== `https://${env.ACCESS_EQUIPE}.cloudflareaccess.com`
+        || !(charge.exp > maintenant) || !autorises.includes(courriel)) return null;
+    return courriel;
+  }
+  return null;
+}
+
+// ---- 2 et 3. Mot de passe et session ----
+
+export async function signerSession(env, courriel, maintenant = Date.now() / 1000) {
+  const fin = Math.floor(maintenant) + DUREE_SESSION;
+  return `${fin}.${await hmac(env.CLE_SESSION, `${fin}|${courriel}`)}`;
+}
+
+export async function sessionValide(env, valeur, courriel, maintenant = Date.now() / 1000) {
+  const [fin, mac] = (valeur || "").split(".");
+  if (!/^\d+$/.test(fin || "") || Number(fin) <= maintenant) return false;
+  return egaux(mac, await hmac(env.CLE_SESSION, `${fin}|${courriel}`));
+}
+
+export async function motJuste(env, identifiant, empreinte) {
+  const bonId = egaux(String(identifiant || "").trim(), env.ADMIN_IDENTIFIANT);
+  const bonMot = egaux(await sha256(String(empreinte || "")), env.ADMIN_EMPREINTE_H);
+  return bonId && bonMot;
+}
+
+function cookieDe(requete) {
+  const m = (requete.headers.get("Cookie") || "").match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w.-]+)`));
+  return m ? m[1] : null;
+}
+
+// ---- Réponses ----
+
+const ENTETES = {
+  "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", "Strict-Transport-Security": "max-age=31536000",
+};
+
+function repondre(code, corps, type = "application/json", entetes = {}) {
+  const texte = type === "application/json" ? JSON.stringify(corps) : corps;
+  return new Response(texte, { status: code, headers: { ...ENTETES, "Content-Type": `${type}; charset=utf-8`, ...entetes } });
+}
+
+async function statique(env, chemin) {
+  const r = await env.ASSETS.fetch(new Request(`https://assets.local${chemin}`));
+  if (!r.ok) return repondre(404, { erreur: "Introuvable" });
+  return new Response(r.body, { status: 200, headers: { ...ENTETES, "Content-Type": r.headers.get("Content-Type") || "text/plain" } });
+}
+
+async function pageConnexion(env) {
+  const r = await env.ASSETS.fetch(new Request("https://assets.local/connexion.html"));
+  const page = (await r.text()).replace('<html lang="fr">', `<html lang="fr" data-sel="${env.ADMIN_SEL.replace(/[^0-9a-f]/g, "")}">`);
+  return repondre(200, page, "text/html");
+}
+
+export default {
+  async fetch(requete, env) {
+    const url = new URL(requete.url);
+    const courriel = await verifierAccess(requete.headers.get("Cf-Access-Jwt-Assertion"), env).catch(() => null);
+    if (!courriel) return repondre(403, { erreur: "Refusé : passez par https://admin.portolea.com (Cloudflare Access)." });
+
+    if (requete.method === "POST") {
+      // même garde que admin/serveur.py : une page d'un autre site n'envoie ni notre Origin ni du JSON sans requête préalable
+      if (requete.headers.get("Origin") !== url.origin || !(requete.headers.get("Content-Type") || "").startsWith("application/json")) {
+        return repondre(403, { erreur: "Refusé" });
+      }
+      if (url.pathname === "/api/connexion") {
+        const e = await requete.json().catch(() => ({}));
+        if (!(await motJuste(env, e.identifiant, e.empreinte))) return repondre(401, { erreur: "Identifiant ou mot de passe incorrect." });
+        const valeur = await signerSession(env, courriel);
+        return repondre(200, {}, "application/json", { "Set-Cookie": `${COOKIE}=${valeur}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${DUREE_SESSION}` });
+      }
+      if (url.pathname === "/api/deconnexion") {
+        return repondre(200, {}, "application/json", { "Set-Cookie": `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
+      }
+    }
+
+    const connecte = await sessionValide(env, cookieDe(requete), courriel);
+    if (!connecte) {
+      if (requete.method === "GET" && url.pathname === "/") return pageConnexion(env);
+      if (requete.method === "GET" && PUBLICS.has(url.pathname)) return statique(env, url.pathname);
+      return repondre(401, { erreur: "Connexion requise" });
+    }
+    if (requete.method === "GET" && url.pathname === "/") return statique(env, "/index.html");
+    if (requete.method === "GET" && STATIQUES.has(url.pathname)) return statique(env, url.pathname);
+    if (url.pathname.startsWith("/api/")) {
+      return repondre(503, { erreur: "Pas encore disponible dans l'admin en ligne : utilisez l'admin du codespace en attendant (D096)." });
+    }
+    return repondre(404, { erreur: "Introuvable" });
+  },
+};

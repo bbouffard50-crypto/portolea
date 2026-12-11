@@ -1,0 +1,10 @@
+#!/bin/sh
+# Les seuls fichiers que l'admin en ligne sert (jamais les .py ni les données) : la page et ses scripts, comme STATIQUES
+# dans admin/serveur.py.
+set -e
+cd "$(dirname "$0")"
+rm -rf public && mkdir public
+for f in index.html connexion.html admin.js tableaux.js traces.js moderation.js sources.js membres.js publications.js admin.css; do
+  cp "../$f" public/
+done
+cp ../../design-system/tokens.css public/

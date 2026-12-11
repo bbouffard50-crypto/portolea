@@ -42,6 +42,22 @@ Une fois : secrets GitHub → Settings → Codespaces → Secrets, accès au dé
 codespace, `claude` pour se connecter (traduction, agent). Chaque enregistrement est commité et poussé sur main ;
 journaux `/tmp/admin.log`, `/tmp/site.log`, `data/admin/push.log`. Compte GitHub : clé d'accès ou application de codes.
 
+## Admin sur Cloudflare (D096, validé le 11/12)
+Lots, le plus utile d'abord ; l'admin du codespace reste en service jusqu'au dernier. Chaque lot : tests + note dans STATUS.md.
+0. Socle : Worker `portolea-admin` + `admin.portolea.com`, Access (code e-mail, adresse du fondateur), vérification du jeton Access,
+   mot de passe actuel, secrets (Supabase service, jeton GitHub fin à créer par le fondateur). Mesure du coût du mot de passe (10 ms).
+1. À valider, Avis, Membres : `moderation.py` et `membres.py` refaits en JS (Supabase direct), export → « Avis des membres ».
+   Puis la comparaison « avant → après » des notes (`site/evaluation.py` en JS, tests croisés Python/JS).
+2. Édition des fiches : instantané Python dans dev.yml, Tableaux, Carte, Îles et zones, En bref, services, écarts ; commits par l'API.
+3. Publication : « Mettre à jour le site », vue Publications, « Mettre en production », Sources.
+4. Rare et lourd : import/export JSON et KML, tracés à rattacher, photos et vidéos, photo d'avis vers la fiche. Puis arrêt du codespace.
+Lot 0 en service (11/12) : `admin/cloudflare/` (worker.js, wrangler.toml, copier.sh qui ne copie que la page et ses scripts).
+Déployer : `cd admin/cloudflare && npx wrangler@4.20.0 deploy`. Secrets (`wrangler secret put`) : ACCESS_EQUIPE (`divine-limit-12cc`),
+ACCESS_AUD (application Access « Admin Portolea (D096) »), ADMIN_COURRIEL, ADMIN_IDENTIFIANT, ADMIN_SEL, ADMIN_EMPREINTE_H (SHA-256 de
+l'empreinte de `data/admin/acces.json`), CLE_SESSION (changer la clé déconnecte tout le monde). Nouveau mot de passe : refaire
+`acces.json` sur le Mac, puis remettre ADMIN_SEL et ADMIN_EMPREINTE_H. Pas de limite d'essais dans le Worker (pas de stockage) :
+Access ne laisse arriver que l'adresse du fondateur.
+
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
 (éteint sans procès-verbal vert, `docs/RECETTE.md`). Demande `gh` connecté (Mac et codespace) ; sans lui, seul l'état Git s'affiche.
