@@ -6,18 +6,45 @@
 //    cette empreinte, si bien qu'une fuite du secret ne donne pas l'accès.
 // 3. Une session de 12 h : cookie HttpOnly signé (HMAC), lié à l'adresse Access.
 // Secrets (wrangler secret put) : ACCESS_AUD, ACCESS_EQUIPE, ADMIN_COURRIEL, ADMIN_IDENTIFIANT, ADMIN_SEL, ADMIN_EMPREINTE_H,
-// CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE.
+// CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
 import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre, ecartsEnLigne } from "./supabase.js";
+import { media } from "./medias.js";
+import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
-const ROUTES = {
+prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
+
+const aujourdhui = () => new Date().toISOString().slice(0, 10);
+async function tableau(env) { // instantané des tableaux, servi sans être relu (CPU)
+  const r = await env.ASSETS.fetch(new Request("https://assets.local/donnees/tableau.json"));
+  return r.text();
+}
+const json = (texte) => new Response(texte, { headers: { "Content-Type": "application/json; charset=utf-8" } });
+
+export const ROUTES = {
   "GET /api/moderation": (env, inst) => file(env, inst),
   "GET /api/avis": (env, inst, q) => listerAvis(env, inst, q.get("statut")),
   "GET /api/membres": (env) => listerMembres(env),
   "GET /api/ecarts": (env, inst) => ecartsEnLigne(env, inst),
   "POST /api/moderation": (env, inst, e) => decider(env, e),
   "POST /api/membre": (env, inst, e) => agirMembre(env, e),
+  // lot 2a : fiches, îles et zones (data/admin/corrections.json sur GitHub)
+  "GET /api/etat": async (env, inst) => json(etatTexte(inst, (await lire(env)).corr)),
+  "GET /api/tableau": async (env) => json(await tableau(env)),
+  "POST /api/lieu": async (env, inst, e) => {
+    const { res, corr } = await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
+    return json(`{"k":${JSON.stringify(res)},"etat":${etatTexte(inst, corr)}}`);
+  },
+  "POST /api/zone": async (env, inst, e) => {
+    const { res, corr } = await modifier(env, "zone", (c) => enregistrerZone(inst, c, e, aujourdhui()));
+    return json(`{"k":${JSON.stringify(res)},"etat":${etatTexte(inst, corr)}}`);
+  },
+  "POST /api/media": (env, inst, e) => media(env, inst, e),
+  "POST /api/lignes": async (env, inst, e) => {
+    const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
+    return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
+  },
 };
 
 const DUREE_SESSION = 12 * 3600;
@@ -168,10 +195,15 @@ export default {
     if (route) {
       try {
         const entree = requete.method === "POST" ? await requete.json() : url.searchParams;
-        return repondre(200, await route(env, env.INSTANTANE || INSTANTANE, entree));
+        const res = await route(env, env.INSTANTANE || INSTANTANE, entree);
+        if (res instanceof Response) {
+          for (const [k, v] of Object.entries(ENTETES)) res.headers.set(k, v);
+          return res;
+        }
+        return repondre(200, res);
       } catch (err) {
         if (err instanceof RangeError || err instanceof SyntaxError) return repondre(400, { erreur: err.message });
-        if (err instanceof ErreurSupabase) return repondre(503, { erreur: err.message });
+        if (err instanceof ErreurSupabase || err instanceof ErreurGitHub) return repondre(503, { erreur: err.message });
         return repondre(500, { erreur: `Erreur inattendue : ${err.message}` });
       }
     }

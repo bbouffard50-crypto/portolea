@@ -52,6 +52,20 @@ def grilles():
             "nom_fait": {c: f[1] for c, f in R._FAIT.items()}, "plafond_surete": avis_officiels.PLAFOND_SURETE}
 
 
+def edition(d):
+    """Lot 2 : lieux et zones des sources (sans corrections : le Worker applique data/admin/corrections.json lu sur GitHub),
+    adresses des pages, et les tables de l'admin (types, activités, pays, zone couverte)."""
+    zones, lieux = serveur.sources()
+    champs_l = ("ext_key", "nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication")
+    return {"zones": [{k: z[k] for k in ("ext_key", "nom", "niveau", "pays", "parent")} for z in zones.values()],
+            "lieux": [{k: x[k] for k in champs_l} for x in lieux.values()],
+            "chemins_lieux": d["chemins_lieux"], "chemins_zones": d["chemins"],
+            "types": [[libelle, type_] for libelle, type_ in serveur.imp.TYPES.items()], "libelles": serveur.donnees.LIBELLE_TYPE,
+            "activites": [[cle, libelle, icone] for cle, (libelle, icone) in serveur.corrections.ACTIVITES.items()],
+            "genres_repere": {g: v[0] for g, v in serveur.corrections.GENRES_REPERE.items()},
+            "pays": serveur.imp.PAYS, "bbox": serveur.imp.BBOX}
+
+
 def instantane():
     zones, lieux = serveur.imp.load()
     d = serveur.donnees.charger()
@@ -63,6 +77,7 @@ def instantane():
         "lieux": {x["ext_key"]: [x["nom"], d["chemins_lieux"].get(x["ext_key"])] for x in lieux},
         "libelles": moderation.libelles(),
         "fondateur": {k: f for k, v in attributs_mouillage.corrections().items() if (f := {c: x for c, x in v.items() if c in criteres})},
+        "edition": edition(d),
         "fiches": {x["ext_key"]: fiche(x, d, csv_m) for x in lieux},
         "score": grilles(),
         "arbitrages": json.loads(serveur.ARBITRAGES.read_text(encoding="utf-8")) if serveur.ARBITRAGES.exists() else {},
@@ -72,4 +87,6 @@ def instantane():
 
 if __name__ == "__main__":
     (ICI / "genere").mkdir(exist_ok=True)
+    # les tableaux (texte automatique, bref, médias) : servis tels quels par le Worker, sans les relire (CPU)
+    (ICI / "genere/tableau.json").write_text(json.dumps(serveur.tableau(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ICI / "genere/instantane.json").write_text(json.dumps(instantane(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

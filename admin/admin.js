@@ -202,8 +202,9 @@ function choix(id, options, valeur, etiquette) {
 }
 
 async function servicesPort(x) {
-  $('l-services').hidden = typeChoisi() !== 'port_marina';
+  $('l-services').hidden = typeChoisi() !== 'port_marina' || !E.services.length; // admin sur Cloudflare : services au lot 2b
   $('l-services-lignes').replaceChildren();
+  if (!E.services.length) return;
   let s = { auto: {}, fondateur: {} };
   if (x.k) {
     try { s = await api(`api/services?lieu=${encodeURIComponent(x.k)}`); } catch (err) { message('l', err.message, true); }
@@ -496,7 +497,7 @@ for (const b of document.querySelectorAll('[data-retour]')) {
 for (const f of ['form-lieu', 'form-zone']) $(f).addEventListener('input', () => { sale = true; });
 $('form-lieu').addEventListener('submit', enregistrerLieu);
 $('form-zone').addEventListener('submit', enregistrerZone);
-$('l-type').addEventListener('change', () => { $('l-services').hidden = typeChoisi() !== 'port_marina'; });
+$('l-type').addEventListener('change', () => { $('l-services').hidden = typeChoisi() !== 'port_marina' || !E.services.length; });
 $('l-coord').addEventListener('change', () => { aidePosition(); placerRepere(true); });
 $('l-polygone-dessiner').addEventListener('click', () => {
   dessin = !dessin;

@@ -65,6 +65,17 @@ site/evaluation.py). La part « fiche » (critere(), avis officiel, faits, poids
 l'instantané (`fiches`, `score`) ; les avis publiés sont lus en direct dans Supabase. Arrondis de Python reproduits (`arrondi`).
 Restent dans le codespace : Garder / Adopter un écart et accepter un lieu proposé (lot 2), photo d'avis vers la fiche (lot 4).
 Tests croisés JS/Python (13) : mêmes réponses Supabase, et 500 avis au hasard sur des fiches réelles pour le score.
+Lot 2a (12/12) : Tableaux, Carte, Îles et zones en ligne (`fiches.js` = corrections.py + etat/enregistrer_* de serveur.py).
+`data/admin/corrections.json` se lit et s'écrit sur GitHub (main, API contents, secret GITHUB_JETON : jeton fin du fondateur,
+Contents et Actions en écriture sur `portolea` seul, **expire le 11/01/2027** : le recréer, puis `wrangler secret put GITHUB_JETON`).
+Chaque enregistrement est un commit « Admin en ligne : … » : contenu.yml met la production à jour, comme depuis le codespace.
+Sources des lieux, adresses des pages et tableaux (texte automatique, bref, médias) : instantané du déploiement ; une fiche
+publiée après le déploiement n'a son lien « Fiche ↗ » qu'au suivant. Services des ports cachés (lot 2b). Fichier réécrit octet
+pour octet comme le Python (tests `fiches.test.mjs`, 5). Écart repris tel quel du Python : un ancien champ « ponton » donne aussi
+sa position au lieu (corrections.py réutilise lon, lat).
+Vidéos (ajouter par lien, retirer) et ordre des photos (retirer, mettre en tête), avancés du lot 4 à la demande du fondateur
+(12/12) : `medias.js` = medias.py, commits sur site/contenu/{photos,videos}-escales.json, secret YOUTUBE_CLE ; tests
+`medias.test.mjs`. Envoyer une nouvelle photo reste au lot 4 (conversion d'image).
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
