@@ -3,6 +3,7 @@
 # dans admin/serveur.py.
 set -e
 cd "$(dirname "$0")"
+python3 instantane.py  # genere/instantane.json : importé par worker.js, jamais servi
 rm -rf public && mkdir public
 for f in index.html connexion.html admin.js tableaux.js traces.js moderation.js sources.js membres.js publications.js admin.css; do
   cp "../$f" public/

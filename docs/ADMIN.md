@@ -57,6 +57,11 @@ ACCESS_AUD (application Access « Admin Portolea (D096) »), ADMIN_COURRIEL, ADM
 l'empreinte de `data/admin/acces.json`), CLE_SESSION (changer la clé déconnecte tout le monde). Nouveau mot de passe : refaire
 `acces.json` sur le Mac, puis remettre ADMIN_SEL et ADMIN_EMPREINTE_H. Pas de limite d'essais dans le Worker (pas de stockage) :
 Access ne laisse arriver que l'adresse du fondateur.
+Lot 1, première moitié (12/12) : À valider, Avis, Membres en ligne (`supabase.js` = moderation.py + membres.py, secrets SUPABASE_URL et
+SUPABASE_SERVICE). Noms des lieux, libellés et valeurs du fondateur : instantané pris au déploiement (`instantane.py`, lancé par
+copier.sh) ; déployer depuis un dépôt à jour. Un avis publié compte dans les notes après l'export de la nuit (Avis des membres).
+Restent dans le codespace : comparaison « avant → après » et écarts (seconde moitié), accepter un lieu proposé (lot 2), photo d'avis
+vers la fiche (lot 4). Tests croisés JS/Python sur les mêmes réponses Supabase (11 tests).
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »

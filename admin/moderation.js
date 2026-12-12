@@ -14,11 +14,12 @@
   const zoneMsg = () => (!$('vue-avis').hidden ? 'av' : 'm');
 
   const quand = iso => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const lieu = k => parCle[k] || null;
+  // admin en ligne (D096) sans /api/etat : les réponses donnent elles-mêmes nom et adresse complète des lieux cités
+  const lieu = k => parCle[k] || (F && F.lieux || {})[k] || (A && A.lieux || {})[k] || null;
   const lienLieu = k => {
     const x = lieu(k);
     if (!x) return el('span', {}, k || '—');
-    return x.url ? el('a', { href: `${E.site}${x.url}`, target: '_blank', rel: 'noopener' }, x.nom) : el('span', {}, x.nom);
+    return x.url ? el('a', { href: `${E ? E.site : ''}${x.url}`, target: '_blank', rel: 'noopener' }, x.nom) : el('span', {}, x.nom);
   };
   const etoiles = n => el('span', { class: 'a-etoiles', 'aria-label': `${n} sur 5` }, '★'.repeat(n) + '☆'.repeat(5 - n));
 

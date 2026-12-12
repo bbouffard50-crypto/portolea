@@ -6,7 +6,18 @@
 //    cette empreinte, si bien qu'une fuite du secret ne donne pas l'accès.
 // 3. Une session de 12 h : cookie HttpOnly signé (HMAC), lié à l'adresse Access.
 // Secrets (wrangler secret put) : ACCESS_AUD, ACCESS_EQUIPE, ADMIN_COURRIEL, ADMIN_IDENTIFIANT, ADMIN_SEL, ADMIN_EMPREINTE_H,
-// CLE_SESSION.
+// CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE.
+
+import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
+import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+
+const ROUTES = {
+  "GET /api/moderation": (env, inst) => file(env, inst),
+  "GET /api/avis": (env, inst, q) => listerAvis(env, inst, q.get("statut")),
+  "GET /api/membres": (env) => listerMembres(env),
+  "POST /api/moderation": (env, inst, e) => decider(env, e),
+  "POST /api/membre": (env, inst, e) => agirMembre(env, e),
+};
 
 const DUREE_SESSION = 12 * 3600;
 const COOKIE = "__Host-portolea_admin";
@@ -152,6 +163,17 @@ export default {
     }
     if (requete.method === "GET" && url.pathname === "/") return statique(env, "/index.html");
     if (requete.method === "GET" && STATIQUES.has(url.pathname)) return statique(env, url.pathname);
+    const route = ROUTES[`${requete.method} ${url.pathname}`];
+    if (route) {
+      try {
+        const entree = requete.method === "POST" ? await requete.json() : url.searchParams;
+        return repondre(200, await route(env, env.INSTANTANE || INSTANTANE, entree));
+      } catch (err) {
+        if (err instanceof RangeError || err instanceof SyntaxError) return repondre(400, { erreur: err.message });
+        if (err instanceof ErreurSupabase) return repondre(503, { erreur: err.message });
+        return repondre(500, { erreur: `Erreur inattendue : ${err.message}` });
+      }
+    }
     if (url.pathname.startsWith("/api/")) {
       return repondre(503, { erreur: "Pas encore disponible dans l'admin en ligne : utilisez l'admin du codespace en attendant (D096)." });
     }
