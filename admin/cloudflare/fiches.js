@@ -17,7 +17,7 @@ const COORD = ["ok", "approx", "nc"];
 const PUBLICATION = ["publie", "brouillon", "archive"];
 const RANG = { pays: 0, region: 1, archipel: 2, ile: 3 };
 const MAX_NOM = 150, MAX_NOTE = 1000, MAX_TEXTE = 1500;
-const DEPOT = "bbouffard50-crypto/portolea", FICHIER = "data/admin/corrections.json";
+export const DEPOT = "bbouffard50-crypto/portolea", FICHIER = "data/admin/corrections.json";
 
 const erreur = (m) => new RangeError(m);
 const longueur = (t) => [...t].length; // len() de Python : en caractères, pas en unités UTF-16
@@ -341,7 +341,7 @@ export class ErreurGitHub extends Error {}
 
 const BRUT = { absent: true, brut: true, headers: { Accept: "application/vnd.github.raw+json" } }; // le texte, sans base64 ni JSON
 
-async function github(env, chemin, options = {}) {
+export async function github(env, chemin, options = {}) {
   if (!env.GITHUB_JETON) throw new ErreurGitHub("Jeton GitHub manquant (secret GITHUB_JETON).");
   const r = await fetch(`https://api.github.com/repos/${DEPOT}${chemin}`, { ...options, headers: { Authorization: `Bearer ${env.GITHUB_JETON}`,
     Accept: "application/vnd.github+json", "User-Agent": "portolea-admin", "X-GitHub-Api-Version": "2022-11-28", ...(options.headers || {}) } });

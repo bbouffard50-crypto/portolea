@@ -34,7 +34,7 @@
     if (local.modifies) l.push(aide(`${pluriel(local.modifies, 'fichier')} modifié${local.modifies > 1 ? 's' : ''}, pas encore enregistré${local.modifies > 1 ? 's' : ''} dans Git`));
     if (local.a_pousser) l.push(aide(`${pluriel(local.a_pousser, 'version')} à envoyer à GitHub`));
     if (local.en_retard) l.push(aide(`${pluriel(local.en_retard, 'version')} de retard sur GitHub`));
-    l.push(aide(local.construit_le ? `Site construit ici le ${quand(local.construit_le)}` : 'Site pas encore construit ici'));
+    if (!local.en_ligne) l.push(aide(local.construit_le ? `Site construit ici le ${quand(local.construit_le)}` : 'Site pas encore construit ici'));
     const d = [aide(dev.publie_le ? `Publié le ${quand(dev.publie_le)}` : 'Jamais publié')];
     d.push(dev.en_attente.length ? liste(`${pluriel(dev.en_attente.length, 'version')} plus récente${dev.en_attente.length > 1 ? 's' : ''} pas encore sur dev`, dev.en_attente)
       : el('p', {}, badge('à jour', 'modifie')));

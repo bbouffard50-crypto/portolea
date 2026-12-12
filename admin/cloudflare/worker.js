@@ -12,6 +12,7 @@ import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copi
 import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
 import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lireBref, lireServices } from "./bref.js";
 import { media } from "./medias.js";
+import { construire, mesurer, promouvoir } from "./publier.js";
 import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
@@ -48,6 +49,10 @@ export const ROUTES = {
   "POST /api/bref": (env, inst, e) => enregistrerBref(env, inst, e, aujourdhui()),
   "GET /api/services": (env, inst, q) => lireServices(env, inst, q.get("lieu")),
   "POST /api/ecart": (env, inst, e) => arbitrer(env, inst, e),
+  // lot 3 : publication (main → deployer-dev ; dev → promouvoir, recette verte revérifiée)
+  "POST /api/construire": (env) => construire(env),
+  "GET /api/publications": (env) => mesurer(env),
+  "POST /api/promouvoir": (env, inst, e) => promouvoir(env, e),
   "POST /api/lignes": async (env, inst, e) => {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
     return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);

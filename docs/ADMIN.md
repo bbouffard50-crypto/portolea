@@ -84,6 +84,10 @@ ecrire() la refait. Tests `bref.test.mjs` (2, ~20 s) : mêmes réponses et même
 Limites : score et textes du formulaire, fiches des écarts : instantané du déploiement (un écart déjà adopté est masqué).
 `instantane.py` prend ~4 min (753 formulaires).
 « Compléter avec l'agent » est caché en ligne (`etat.agent = false`) : l'agent `claude` tourne avec l'abonnement du fondateur, sur le Mac ou le codespace seulement (0 €).
+Lot 3 (13/12) : « Mettre à jour le site » pousse main sur `deployer-dev` ; vue « Publications » et « Mettre en production »
+(`publier.js` = publications.py par l'API GitHub : dev-commit.txt de `donnees`, étiquette `prod`, docs/recettes sur main,
+Actions). Le Worker revérifie la recette verte du commit de dev, puis refait la branche `promouvoir` (D087 inchangée).
+Lecture comparée au Python sur le vrai dépôt le 13/12 (identique) ; boutons testés sur un faux GitHub (`publier.test.mjs`, 2).
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
