@@ -14,13 +14,48 @@ spec.loader.exec_module(serveur)
 import attributs_mouillage  # noqa: E402  (site/, mis sur le chemin par serveur.py)
 import moderation  # noqa: E402
 import referentiel  # noqa: E402
+import avis_officiels  # noqa: E402
 
+E = serveur.evaluation
+R = referentiel
 SITE = "https://portolea.com"
+
+
+def fiche(lieu, d, csv_m):
+    """Ce que evaluation.js doit savoir d'une fiche (comparer_avis, ecarts) : chaque critère de la fiche (valeur, note, origine,
+    poids face aux avis), l'avis officiel, la fermeture, la nuit forcée, et les faits que les avis peuvent contredire."""
+    a, genre = serveur.fiche_avis(lieu, d, csv_m)
+    g = E.grille(genre)
+    crit = {}
+    for c in g["criteres"]:
+        v, n, origine = E.critere(a, c[0], genre)
+        if origine:
+            crit[c[0]] = [v, n, origine, E.n0_fiche(a, c[0], origine)]
+    officiel = avis_officiels.du_lieu(a["_lieu"]) if a.get("_lieu") else None
+    return {"genre": "port" if genre == "port" else "mouillage", "crit": crit,
+            "officiel": {"niveau": officiel["niveau"], "libelle": officiel["libelle"]} if officiel else None,
+            "ferme": g["ferme"](a), "nuit": a.get("nuit") if a.get("nuit") in ("agreable", "calme", "jour") else None,
+            "abri_cyclonique": a.get("abri_cyclonique"), "remplis": list(a.get("_avis") or ()),
+            "faits": {c: a.get(c) for c in ("fond", "amarrage", "trajet_annexe", "profondeur") if a.get(c)}}
+
+
+def grilles():
+    """Tables du Portolea score (referentiel.py, evaluation.py) pour evaluation.js."""
+    o = {}
+    for nom, g in E.GRILLES.items():
+        o[nom] = {"criteres": [[c, libelle, groupe, [x[0] for x in valeurs]] for c, libelle, groupe, _, valeurs in g["criteres"]],
+                  "groupes": [list(x) for x in g["groupes"]], "usages": [[c, *u] for c, u in g["usages"].items()],
+                  "plafonds": g["plafonds"], "debutant": g["debutant"], "raison_ferme": g["raison_ferme"]}
+    return {"grilles": o, "note_valeur": {f"{c}|{v}": n for (c, v), n in R.NOTE_VALEUR.items()},
+            "libelle_valeur": {f"{c}|{v}": x for (c, v), x in R.LIBELLE_VALEUR.items()},
+            "libelle_fait": {f"{c}|{v}": x for (c, v), x in R.LIBELLE_FAIT.items()},
+            "nom_fait": {c: f[1] for c, f in R._FAIT.items()}, "plafond_surete": avis_officiels.PLAFOND_SURETE}
 
 
 def instantane():
     zones, lieux = serveur.imp.load()
     d = serveur.donnees.charger()
+    csv_m = serveur.lire_csv_mouillages(attributs_mouillage.corrections())
     criteres = {c for c, *_ in referentiel.CRITERES}
     galeries = json.loads(moderation.GALERIES.read_text(encoding="utf-8")) if moderation.GALERIES.exists() else {}
     return {
@@ -28,6 +63,9 @@ def instantane():
         "lieux": {x["ext_key"]: [x["nom"], d["chemins_lieux"].get(x["ext_key"])] for x in lieux},
         "libelles": moderation.libelles(),
         "fondateur": {k: f for k, v in attributs_mouillage.corrections().items() if (f := {c: x for c, x in v.items() if c in criteres})},
+        "fiches": {x["ext_key"]: fiche(x, d, csv_m) for x in lieux},
+        "score": grilles(),
+        "arbitrages": json.loads(serveur.ARBITRAGES.read_text(encoding="utf-8")) if serveur.ARBITRAGES.exists() else {},
         "photos_sur_fiche": sorted({g["avis_photo"] for v in galeries.values() for g in v if g.get("avis_photo")}),
     }
 

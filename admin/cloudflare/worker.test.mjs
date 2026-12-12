@@ -8,6 +8,7 @@ const ICI = new URL(".", import.meta.url).pathname;
 if (!existsSync(`${ICI}genere/instantane.json`)) execFileSync("python3", [`${ICI}instantane.py`]); // copier.sh le fait au déploiement
 const { default: worker, verifierAccess, signerSession, sessionValide, motJuste } = await import("./worker.js");
 const supabase = await import("./supabase.js");
+const evaluation = await import("./evaluation.js");
 const INSTANTANE = JSON.parse(readFileSync(`${ICI}genere/instantane.json`, "utf-8"));
 
 const EQUIPE = "equipe-test";
@@ -120,8 +121,20 @@ test("parcours : sans Access rien ; connexion ; page de l'admin ; déconnexion",
 const PYTHON = `
 import json, sys, datetime
 sys.path.insert(0, ${JSON.stringify(ICI + "..")})
-import moderation, membres
+import moderation, membres, tempfile, importlib.util as u
+sp = u.spec_from_file_location("adm", ${JSON.stringify(ICI + "../serveur.py")}); serveur = u.module_from_spec(sp); sp.loader.exec_module(serveur)
+import avis_membres
 entree = json.load(sys.stdin)
+def lire_publies():  # le chemin de la nuit : etl/avis_membres.py écrit le CSV, evaluation.lire_avis le relit
+    rows = entree["supabase"].get("GET /rest/v1/avis?select=id,ext_key,note,visite,cree_le,criteres,conditions,faits,profils!membre_id(role)&statut=eq.publie&order=id&limit=1000&offset=0", [])
+    roles = {a["id"]: (a.get("profils") or {}).get("role") or "membre" for a in rows}
+    with tempfile.TemporaryDirectory() as d:
+        chemin = __import__("pathlib").Path(d) / "avis.csv"
+        avis_membres.ecrire(avis_membres.lignes([{**a, "membre_id": a["id"]} for a in rows], roles), chemin)
+        return serveur.evaluation.lire_avis(chemin)
+PUBLIES = lire_publies()
+serveur.evaluation._AVIS = serveur.evaluation.lire_avis()  # les fiches gardent l'export de la nuit, comme l'instantané
+serveur.evaluation.lire_avis = lambda *a: PUBLIES
 appels = []
 def appeler(chemin, methode="GET", corps=None, prefer=None, config=None):
     appels.append([methode, chemin, corps])
@@ -133,8 +146,10 @@ moderation.appeler = appeler
 config = {"url": "${SUPA}", "service": "service-test"}
 s = entree["scenario"]
 try:
-    if s == "file": r = moderation.file(config)
-    elif s == "avis": r = moderation.lister_avis(entree["statut"], config)
+    if s == "file": r = moderation.file(config); serveur.comparer_avis(r["avis"])
+    elif s == "avis": r = moderation.lister_avis(entree["statut"], config); serveur.comparer_avis(r["avis"])
+    elif s == "comparer": r = entree["liste"]; serveur.comparer_avis(r)
+    elif s == "ecarts": r = serveur.ecarts_avis()
     elif s == "decider": r = moderation.decider(entree["e"], config)
     elif s == "membres": r = membres.lister(config, datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc))
     elif s == "agir": r = membres.agir(entree["e"], config)
@@ -153,6 +168,7 @@ async function js(appel) {
 }
 const triAppels = (a) => a.map((x) => JSON.stringify(x)).sort();
 
+const PUBLIES = "GET /rest/v1/avis?select=id,ext_key,note,visite,cree_le,criteres,conditions,faits,profils!membre_id(role)&statut=eq.publie&order=id&limit=1000&offset=0";
 const K = "caraibes-gps/3.02/Crocus Bay"; // lieu réel avec des valeurs du fondateur (approche, affluence…)
 const EMBED = "profils!membre_id(pseudo,role)";
 const AVIS = [{ id: 1, ext_key: K, membre_id: "m1", texte: "Nice", langue: "en", statut: "en_relecture", cree_le: "2026-12-10T10:00:00+00:00",
@@ -171,6 +187,7 @@ const BASE = {
   "POST /storage/v1/object/sign/photos/m2/a.jpg": { signedURL: "/object/sign/photos/m2/a.jpg?token=a" }, // le Python signe une à une les photos seules
   [`GET /rest/v1/avis?select=*,${EMBED}&order=cree_le.desc&limit=300&statut=eq.en_relecture`]: AVIS,
   "GET /rest/v1/avis?select=statut": [{ statut: "publie" }, { statut: "publie" }, { statut: "en_relecture" }],
+  [PUBLIES]: [{ id: 20, ext_key: K, note: 2, visite: "2026-06-01", cree_le: "2026-06-10T00:00:00Z", criteres: { approche: "jour", eau: "trouble" }, conditions: {}, faits: {}, profils: { role: "confiance" } }],
 };
 
 test("À valider : même file que le Python, plus les noms des lieux", async () => {
@@ -191,7 +208,7 @@ test("Avis : même liste et mêmes comptes que le Python", async () => {
   const j = await js(() => supabase.listerAvis(env, INSTANTANE, "en_relecture")), p = python("avis", { statut: "en_relecture" });
   delete j.r.lieux;
   assert.deepEqual(j.r, p.r);
-  assert.deepEqual(triAppels(j.appels), triAppels(p.appels));
+  assert.deepEqual(triAppels(j.appels.filter((a) => !a[1].includes("statut=eq.publie&order=id"))), triAppels(p.appels));
   assert.deepEqual(j.r.comptes, { en_relecture: 1, publie: 2, refuse: 0, retire: 0 });
 });
 
@@ -263,5 +280,60 @@ test("routes : la page appelle les mêmes adresses, erreurs lisibles", async () 
   const m = await requete("/api/moderation", { cookie });
   assert.equal(m.status, 503);
   assert.match((await m.json()).erreur, /Supabase répond 404/);
-  assert.equal((await requete("/api/ecarts", { cookie })).status, 503); // lot 1, seconde moitié
+  assert.equal((await requete("/api/ecarts", { cookie })).status, 503); // Supabase absent : message lisible
+  assert.equal((await requete("/api/ecart", { methode: "POST", corps: {}, cookie })).status, 503); // arbitrer : lot 2
+});
+
+// ---- Lot 1, seconde moitié : Portolea score (comparaison avant → après, écarts), croisé avec site/evaluation.py ----
+const { arrondi } = await import("./evaluation.js");
+
+test("arrondi = round() de Python, égalités exactes comprises", () => {
+  const cas = [[2.5, 0], [3.5, 0], [0.25, 1], [0.35, 1], [7.45, 1], [6.05, 1], [1.15, 1], [8.25, 1], [9.95, 1], [0.125, 2], [4.444, 2], [5, 1], [0, 1]];
+  const py = JSON.parse(execFileSync("python3", ["-c", `import json;print(json.dumps([round(x, d) for x, d in ${JSON.stringify(cas)}]))`]).toString());
+  assert.deepEqual(cas.map(([x, d]) => arrondi(x, d)), py);
+});
+
+function hasard(graine) { // suite pseudo-aléatoire reproductible
+  let s = graine;
+  return () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+}
+
+function avisAuHasard(alea, S, cles, n) {
+  const un = (t) => t[Math.floor(alea() * t.length)];
+  const rows = [];
+  for (let i = 0; i < n; i++) {
+    const k = un(cles), g = S.grilles[S.fiches[k].genre];
+    const criteres = {};
+    for (const [c, , , valeurs] of g.criteres) if (alea() < 0.35) criteres[c] = alea() < 0.9 ? un(valeurs) : "nimporte";
+    const faits = {};
+    if (alea() < 0.3) faits.tenue_experience = un(["bonne", "derapages", "autre"]);
+    if (alea() < 0.3) faits.fond = alea() < 0.5 ? un(["sable", "herbier", "roche", "corail"]) : [un(["sable", "vase"]), un(["herbier", "roche"])];
+    if (alea() < 0.2) faits.amarrage = un(["ancre", "bouee", "quai"]);
+    if (alea() < 0.2) faits.trajet_annexe = un(["court", "moyen", "long"]);
+    if (alea() < 0.3) faits.profondeur_m = un([2, 3.5, 4, 8, 12, 25, 0]);
+    const conditions = alea() < 0.3 ? { houle: un(["forte", "faible"]), force: un(["tres_fort", "modere"]) } : {};
+    const mois = Math.floor(alea() * 40), d = new Date(Date.UTC(2026, 11 - mois, 15));
+    rows.push({ id: 1000 + i, ext_key: k, note: 1 + Math.floor(alea() * 5), visite: alea() < 0.1 ? "" : d.toISOString().slice(0, 10),
+      cree_le: d.toISOString(), criteres, conditions, faits, profils: alea() < 0.2 ? { role: un(["confiance", "moderateur", "membre"]) } : null });
+  }
+  return rows;
+}
+
+test("Portolea score : comparaison avant → après et écarts identiques au Python, sur des fiches réelles et des avis au hasard", async () => {
+  const S = { ...INSTANTANE.score, fiches: INSTANTANE.fiches, arbitrages: INSTANTANE.arbitrages };
+  const alea = hasard(42);
+  const toutes = Object.keys(S.fiches);
+  const cles = [...toutes.filter((k) => S.fiches[k].genre === "port").slice(0, 25), ...toutes.filter((k) => S.fiches[k].officiel).slice(0, 10),
+    ...toutes.filter((k) => S.fiches[k].faits.fond).slice(0, 25), ...toutes.filter(() => alea() < 0.05)];
+  const publies = avisAuHasard(alea, S, cles, 500);
+  const attente = avisAuHasard(alea, S, cles, 80).map((a, i) => ({ ...a, id: 5000 + i, role: (a.profils || {}).role || "" })).map(({ profils, ...a }) => a);
+  SUPABASE = { [PUBLIES]: publies };
+  const j = await js(async () => { const l = structuredClone(attente); evaluation.comparer(S, l, await supabase.publies(env)); return l; });
+  const p = python("comparer", { liste: JSON.parse(JSON.stringify(attente)) });
+  for (let i = 0; i < j.r.length; i++) assert.deepEqual(j.r[i].comparaison, p.r[i].comparaison, JSON.stringify({ avis: j.r[i], publies: publies.filter((x) => x.ext_key === j.r[i].ext_key) }));
+  assert.ok(j.r.filter((x) => x.comparaison && x.comparaison.score[0] !== x.comparaison.score[1]).length > 20, "des scores bougent");
+  const je = await js(() => supabase.ecartsEnLigne(env, INSTANTANE)), pe = python("ecarts");
+  assert.deepEqual(je.r, pe.r);
+  const types = new Set(je.r.ecarts.map((e) => e.type));
+  for (const t of ["securite", "fait", "confort", "etoiles"]) assert.ok(types.has(t), `écart ${t} couvert`);
 });

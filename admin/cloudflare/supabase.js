@@ -19,6 +19,10 @@ const CONTRIBUTIONS = { avis: ["avis", "membre_id", "publie"], photos: ["photos"
   suggestions: ["suggestions", "membre_id", "publie"], signalements: ["signalements", "membre_id", null],
   itineraires: ["itineraires", "auteur_id", null], retours: ["itineraire_retours", "membre_id", null] };
 
+import { comparer, ecartsAvis } from "./evaluation.js";
+
+const ROLES_CONFIANCE = ["confiance", "moderateur", "editeur", "admin"];
+
 export class ErreurSupabase extends Error {}
 
 /** JSON de la réponse (null si vide) ; ErreurSupabase avec le message de Supabase sinon. */
@@ -122,6 +126,7 @@ export async function file(env, inst) {
   const signees = await signer(env, photos.map((x) => x.chemin));
   for (const x of photos) x.url = signees[x.chemin] || "";
   await joindrePhotos(env, avis, inst);
+  if (avis.length) comparer(score(inst), avis, await publies(env));
   return { avis, photos, suggestions, signalements, total: avis.length + photos.length + suggestions.length + signalements.length,
     libelles: inst.libelles, lieux: lieux(inst, [avis, photos, suggestions, signalements]) };
 }
@@ -138,7 +143,29 @@ export async function listerAvis(env, inst, statut) {
   auteurs(avis, await historique(env, avis.map((x) => x.membre_id)));
   valeursFiche(avis, inst);
   await joindrePhotos(env, avis, inst);
+  if (avis.length) comparer(score(inst), avis, await publies(env));
   return { avis, comptes, total: Object.values(comptes).reduce((a, b) => a + b, 0), libelles: inst.libelles, lieux: lieux(inst, [avis]) };
+}
+
+const score = (inst) => ({ ...inst.score, fiches: inst.fiches, arbitrages: inst.arbitrages });
+
+/** Les avis publiés par lieu, comme evaluation.lire_avis() les lit dans l'export de la nuit (etl/avis_membres.py), mais à jour. */
+export async function publies(env) {
+  const rows = await tout(env, "/rest/v1/avis?select=id,ext_key,note,visite,cree_le,criteres,conditions,faits,profils!membre_id(role)&statut=eq.publie&order=id");
+  const cle = (a) => [a.ext_key, (a.cree_le || "").slice(0, 10)];
+  rows.sort((a, b) => { const [x, y] = [cle(a), cle(b)]; return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : a.id - b.id; });
+  const o = {};
+  for (const a of rows) {
+    const c = a.criteres;
+    (o[a.ext_key] ||= []).push({ id: a.id, note: a.note, visite: (a.visite || "").slice(0, 7), confiance: ROLES_CONFIANCE.includes((a.profils || {}).role || "membre"),
+      criteres: c && typeof c === "object" && !Array.isArray(c) ? c : {}, conditions: a.conditions || {}, faits: a.faits || {} });
+  }
+  return o;
+}
+
+/** Écarts entre avis et fiches, à arbitrer (lecture seule : « Garder » et « Adopter » écrivent dans le dépôt, lot 2). */
+export async function ecartsEnLigne(env, inst) {
+  return ecartsAvis(score(inst), await publies(env));
 }
 
 /** Une décision {genre, id, action, motif?, texte?, reponse?} → la ligne mise à jour (= moderation.decider()). */

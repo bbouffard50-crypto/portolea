@@ -9,12 +9,13 @@
 // CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
-import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre, ecartsEnLigne } from "./supabase.js";
 
 const ROUTES = {
   "GET /api/moderation": (env, inst) => file(env, inst),
   "GET /api/avis": (env, inst, q) => listerAvis(env, inst, q.get("statut")),
   "GET /api/membres": (env) => listerMembres(env),
+  "GET /api/ecarts": (env, inst) => ecartsEnLigne(env, inst),
   "POST /api/moderation": (env, inst, e) => decider(env, e),
   "POST /api/membre": (env, inst, e) => agirMembre(env, e),
 };

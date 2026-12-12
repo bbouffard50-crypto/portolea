@@ -60,8 +60,11 @@ Access ne laisse arriver que l'adresse du fondateur.
 Lot 1, première moitié (12/12) : À valider, Avis, Membres en ligne (`supabase.js` = moderation.py + membres.py, secrets SUPABASE_URL et
 SUPABASE_SERVICE). Noms des lieux, libellés et valeurs du fondateur : instantané pris au déploiement (`instantane.py`, lancé par
 copier.sh) ; déployer depuis un dépôt à jour. Un avis publié compte dans les notes après l'export de la nuit (Avis des membres).
-Restent dans le codespace : comparaison « avant → après » et écarts (seconde moitié), accepter un lieu proposé (lot 2), photo d'avis
-vers la fiche (lot 4). Tests croisés JS/Python sur les mêmes réponses Supabase (11 tests).
+Lot 1, seconde moitié (12/12) : comparaison « avant → après » et écarts à arbitrer (`evaluation.js`, la part « avis » de
+site/evaluation.py). La part « fiche » (critere(), avis officiel, faits, poids du fondateur) est calculée par le Python dans
+l'instantané (`fiches`, `score`) ; les avis publiés sont lus en direct dans Supabase. Arrondis de Python reproduits (`arrondi`).
+Restent dans le codespace : Garder / Adopter un écart et accepter un lieu proposé (lot 2), photo d'avis vers la fiche (lot 4).
+Tests croisés JS/Python (13) : mêmes réponses Supabase, et 500 avis au hasard sur des fiches réelles pour le score.
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
