@@ -129,7 +129,7 @@ def case(nom, texte, requis=False):
 
 
 def champs_pro(prefixe):
-    """Parcours pro (D055) : nom commercial, site web, accord explicite pour lire le site. Inscription et « Créer mon entreprise »."""
+    """Parcours pro (D055) : nom commercial, site web, accord explicite pour lire le site. Formulaire « Créer mon entreprise »."""
     return "".join([
         champ(f"{prefixe}-nom", "Nom commercial", f'<input class="n-champ__saisie" id="{prefixe}-nom" name="pro_nom" type="text" minlength="2" maxlength="80">'),
         champ(f"{prefixe}-site", "Site web", f'<input class="n-champ__saisie" id="{prefixe}-site" name="pro_site" type="url" maxlength="200" '
@@ -141,26 +141,26 @@ def champs_pro(prefixe):
         'aucune photo de bateau n’est repris, et vous coupez cette lecture quand vous voulez.</span></p>'])
 
 
-def finalisation():
-    """Étape « Finaliser votre inscription » : pseudo, langue, consentements. Affichée au retour du fournisseur sans profil."""
+def champs_inscription(id_pseudo="pseudo"):
+    """Pseudo, case unique (15 ans, conditions, confidentialité) et zone d'erreur (D097) : étape « Finaliser » et fenêtre de
+    bienvenue de la page itinéraire, mêmes textes donc mêmes traductions."""
     lg = donnees.LANGUE
+    return "".join([
+        champ(id_pseudo, "Pseudo", f'<input class="n-champ__saisie" id="{id_pseudo}" name="pseudo" type="text" minlength="3" maxlength="30" '
+              'autocomplete="nickname" required>', "3 à 30 caractères, visible par tous."),
+        case("cgu", f'J’ai 15 ans ou plus et j’accepte les <a href="/{lg}/conditions/" target="_blank" rel="noopener">Conditions d’utilisation</a> et la '
+             f'<a href="/{lg}/confidentialite/" target="_blank" rel="noopener">Politique de confidentialité</a>.', True),
+        '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>'])
+
+
+def finalisation():
+    """Étape « Finaliser votre inscription » : pseudo et une case (conditions, confidentialité, 15 ans). Affichée au retour du
+    fournisseur sans profil ; la page itinéraire la fait sur place (`page_itineraire.bienvenue`)."""
     return "".join([
         '<section class="k-finaliser" data-etat="finaliser" hidden>', '<div class="k-carte">',
         '<p class="t-etiquette">Dernière étape</p>', '<h1 class="t-h1">Finaliser votre inscription</h1>',
         '<p class="t-lead">Connecté avec <span data-identite></span>. Choisissez le nom qui signera vos avis.</p>',
-        '<form class="k-form" data-form-finaliser novalidate>',
-        champ("pseudo", "Pseudo", '<input class="n-champ__saisie" id="pseudo" name="pseudo" type="text" minlength="3" maxlength="30" '
-              'autocomplete="nickname" required>', "3 à 30 caractères, visible par tous."),
-        champ("langue", "Langue", f'<select class="n-champ__saisie" id="langue" name="langue">{options_langues()}</select>'),
-        '<fieldset class="k-groupe" data-choix-pro><legend class="t-h3">Vous êtes</legend>',
-        '<label class="k-case"><input type="radio" name="pro" value="non" checked> <span>Plaisancier, équipier ou voyageur</span></label>',
-        '<label class="k-case"><input type="radio" name="pro" value="oui"> <span>Professionnel du nautisme : loueur, skipper, agence, école</span></label>',
-        f'<div class="k-form" data-pro hidden>{champs_pro("i")}</div>', "</fieldset>",
-        case("cgu", f'J’ai lu et j’accepte les <a href="/{lg}/conditions/" target="_blank" rel="noopener">Conditions d’utilisation</a> et la '
-             f'<a href="/{lg}/confidentialite/" target="_blank" rel="noopener">Politique de confidentialité</a>.', True),
-        case("age", "J’ai 15 ans ou plus.", True),
-        case("alertes", "Me prévenir par e-mail quand mon avis est publié ou refusé (facultatif)."),
-        '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
+        '<form class="k-form" data-form-finaliser novalidate>', champs_inscription(),
         '<div class="k-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit">Créer mon compte</button>'
         '<button class="n-btn n-btn--discret" type="button" data-annuler-inscription>Annuler</button></div>',
         '<p class="t-petit k-legal">Annuler efface la connexion qui vient d’être créée : rien n’est gardé.</p>',

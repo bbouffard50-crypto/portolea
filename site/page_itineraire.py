@@ -145,9 +145,21 @@ def une():
     return f'<figure class="i-une__vue">{image}<figcaption class="l-photo__credit">{page_lieu.credit(photo)}</figcaption></figure>'
 
 
+def bienvenue():
+    """Fenêtre « Bienvenue à bord » (D097) : l'inscription se termine sur la page itinéraire. Elle est dans la page, donc traduite
+    avec elle ; itineraire-page.js l'ouvre au retour du fournisseur quand le membre n'a pas encore de profil."""
+    return ('<dialog class="k-dialogue" data-bienvenue aria-labelledby="bienvenue-titre"><form class="k-form" novalidate>'
+            '<h2 class="t-h2" id="bienvenue-titre">Bienvenue à bord</h2><p>Dernière étape&nbsp;: choisissez le nom qui signera vos avis.</p>'
+            f'{page_compte.champs_inscription("bienvenue-pseudo")}'
+            '<div class="k-actions"><button class="n-btn n-btn--primaire n-btn--large" type="submit">Composer mon itinéraire</button>'
+            '<button class="n-btn n-btn--discret" type="button" data-annuler>Annuler</button></div>'
+            '<p class="t-petit k-legal">Annuler efface la connexion qui vient d’être créée : rien n’est gardé.</p></form></dialog>')
+
+
 def contenu(config):
-    acces = ('<div class="i-acces" data-etat="connexion" hidden><h2 class="t-h2">Connectez-vous pour créer votre itinéraire</h2>'
-             '<p>Gratuit, sans mot de passe. Votre saisie est gardée : le programme s’affiche dès votre retour.</p>'
+    # Le compte à l'entrée (fondateur, 12/12/2026) : sans session, ce bloc tient la place du formulaire ; le reste de la page se lit.
+    acces = ('<div class="i-acces" data-etat="connexion" hidden><h2 class="t-h2">Créez votre compte gratuit pour composer votre croisière</h2>'
+             '<p>Sans mot de passe&nbsp;: choisissez votre compte habituel, vous revenez ici aussitôt. Déjà membre&nbsp;? Les mêmes boutons vous connectent.</p>'
              '<ul class="k-fournisseurs" role="list" data-fournisseurs-liste></ul></div>')  # remplie par le script : aucune page ne nomme un tiers (D036)
     demo = ('<p class="n-alerte" data-demo hidden>Site de test&nbsp;: la connexion n’est pas encore activée, le calcul est ouvert à tous.</p>')
     attente = f'<p class="i-attente" data-etat="attente" hidden>{icones.svg("loader")} Calcul du programme…</p>'
@@ -160,6 +172,7 @@ def contenu(config):
     return (f'<link rel="stylesheet" href="/assets/compte.css?v={page_compte.VERSION}"><link rel="stylesheet" href="/assets/avis.css">'
             f'<link rel="stylesheet" href="/assets/itineraire.css?v={page_compte.VERSION}">'
             f'<div class="s-contenu i-page" data-supabase-url="{e(config["url"])}" data-supabase-cle="{e(config["cle"])}" '
+            f'data-cgu-version="{page_compte.CGU_VERSION}" data-modeles="/assets/modeles-bateaux.json?v={page_compte.VERSION}" '
             f'data-donnees="/assets/itineraire.json?v={page_compte.VERSION}" data-fiches="/assets/itineraire-fiches.json?v={page_compte.VERSION}" data-cotes="/assets/itineraire-cotes.json?v={page_compte.VERSION}" '
             'data-fond="/assets/carte/antilles.pmtiles" data-polices="/assets/carte/polices/" '
             # Cinéma 3D (D086) : relief de toute la zone, moteur 3D et points au large, chargés au clic sur « Dérouler le voyage »
@@ -171,11 +184,11 @@ def contenu(config):
             '<h1 class="t-h1">Composez votre croisière aux Antilles</h1>'
             '<p class="t-lead">Dites d’où vous partez et ce que vous rêvez de voir&nbsp;: Portolea compose le programme jour par jour, '
             'à la mesure de votre bateau et de votre équipage.</p>'
-            f'{demo}<div class="i-saisie" data-saisie>{formulaire()}{acces}</div></div>'
+            f'{demo}<div class="i-saisie" data-saisie>{acces}{formulaire()}</div></div>'
             f'<div class="i-une__cote"><h2 class="t-h3">Idées de croisière</h2>{idees()}{presentation()}</div></div></section>'
             '<div class="i-rappel" data-rappel hidden><p data-rappel-texte></p><div class="i-rappel__reglages" data-rappel-reglages></div>'
             '<button class="n-btn n-btn--secondaire" type="button" data-modifier>Modifier ma demande</button></div>'
-            f'{attente}<noscript><p class="n-alerte">Le calcul de l’itinéraire a besoin de JavaScript.</p></noscript>'
+            f'{attente}{bienvenue()}<noscript><p class="n-alerte">Le calcul de l’itinéraire a besoin de JavaScript.</p></noscript>'
             '<p class="s-masque" role="status" data-annonce></p>'
             '<section class="i-resultat" data-resultat hidden></section>'
             f'{avertissement}{symboles}</div>')

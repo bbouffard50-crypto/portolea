@@ -1,6 +1,7 @@
 /* Portolea — page « Préparer un itinéraire » (D040, docs/ITINERAIRE.md §0, §1 et §8). HTML : site/page_itineraire.py.
-   Après site.js, carte.js et itineraire.js (le moteur : window.portolea.itineraire). Le formulaire est ouvert à tous ; le
-   calcul demande un membre connecté : connexion à la demande, saisie gardée dans sessionStorage, calcul relancé au retour.
+   Après site.js, carte.js et itineraire.js (le moteur : window.portolea.itineraire). Le compte se crée à l'entrée
+   (fondateur, 12/12/2026) : sans session, le bloc de connexion tient la place du formulaire, le fournisseur ramène sur cette
+   page et l'inscription s'y termine (pseudo, une case). Session perdue en route : saisie gardée, calcul relancé au retour.
    Sans configuration Supabase : démonstration, calcul ouvert.
    Rendu du programme : en tête, les destinations hors de portée (pourquoi, et la demande adaptée d'un geste) et les réserves
    (zone déconseillée, nuits en mer) ; couverture (vues, titre, chiffres, pays, envoi et impression), frise des jours, carte du
@@ -14,9 +15,9 @@
   var racine = document.querySelector('.i-page');
   var I = window.portolea && window.portolea.itineraire;
   if (!racine || !I) return;
-  var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle') };
-  var LANGUE = document.documentElement.lang || 'fr', URL_ESPACE = '/' + LANGUE + '/compte/';
-  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.itineraire', CLE_LANCER = 'portolea.itineraire.lancer';
+  var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle'), cgu: racine.getAttribute('data-cgu-version') };
+  var LANGUE = document.documentElement.lang || 'fr';
+  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.itineraire', CLE_LANCER = 'portolea.itineraire.lancer', CLE_ADRESSE = 'portolea.itineraire.adresse';
   var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
   var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
   var VIDE = { escales: {}, ports: {}, zones: {}, lib: { cv: {}, sv: {}, ac: {} } };
@@ -73,12 +74,68 @@
       return api('/rest/v1/profils?select=pseudo,bateau&id=eq.' + sujet(s.access_token));
     }).then(function (rangs) { if (!rangs || !rangs[0]) throw new Error('profil'); return rangs[0]; });
   }
+  /* Le fournisseur ramène sur cette page, sans détour par l'espace membre ; l'adresse d'arrivée (?depart=…) attend dans l'onglet. */
   function connecter(f) {
-    memo('portolea.retour', location.pathname);
-    memo(CLE_LANCER, '1');
-    brouillon();
-    var p = new URLSearchParams({ provider: f, redirect_to: location.origin + URL_ESPACE, scopes: SCOPES[f] || '' });
+    memo(CLE_ADRESSE, location.search);
+    var p = new URLSearchParams({ provider: f, redirect_to: location.origin + location.pathname, scopes: SCOPES[f] || '' });
     location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
+  }
+  /* Retour du fournisseur : jetons dans le fragment (comme compte.js), rangés puis effacés de l'adresse. */
+  function lireRetour() {
+    var p = new URLSearchParams(location.hash.slice(1));
+    if (!p.get('access_token') && !p.get('error')) return;
+    history.replaceState(null, '', location.pathname + (location.search || memo(CLE_ADRESSE) || ''));
+    memo(CLE_ADRESSE, null);
+    if (p.get('error')) {
+      var texte = p.get('error_description') || p.get('error');
+      try { texte = decodeURIComponent(texte); } catch (e) { /* déjà décodé */ }
+      erreur('Connexion refusée : ' + texte);
+      return;
+    }
+    garder({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_at: Math.floor(Date.now() / 1000) + (parseInt(p.get('expires_in'), 10) || 3600) });
+    window.portolea.enteteMembre();
+    window.portolea.suivre('login', {});
+  }
+  /* Le compte à l'entrée : sans session, le bloc de connexion à la place du formulaire (ses boutons viennent avec les données). */
+  function porte() { form.hidden = true; etat('connexion'); demarrer().catch(function () {}); }
+
+  /* ---- bienvenue : l'inscription se termine ici (D038 : conditions, confidentialité et âge acceptés avant toute écriture) ---- */
+  var accueil = null, profilCree = false;
+  function bienvenue() {
+    if (accueil && accueil.open) return;
+    if (!accueil) {
+      accueil = racine.querySelector('[data-bienvenue]');   // dans la page (page_itineraire.bienvenue), donc traduite avec elle
+      accueil.addEventListener('cancel', function (e) { e.preventDefault(); });   // Échap ne ferme pas : on compose ou on annule
+      accueil.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); inscrire(e.target); });
+      accueil.querySelector('[data-annuler]').addEventListener('click', function () {
+        api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () { oublier(); profilCree = false; accueil.close(); porte(); },
+          function (e) { ditAccueil(e.message); });
+      });
+    }
+    api('/auth/v1/user').then(function (u) {   // le nom reçu du fournisseur, proposé en pseudo
+      var d = ((u.identities || [])[0] || {}).identity_data || {}, champ = accueil.querySelector('[name="pseudo"]');
+      var nom = d.name || d.full_name || d.preferred_username || d.user_name || (u.email || '').split('@')[0] || '';
+      if (!champ.value) champ.value = nom.replace(/[^\p{L}\p{N} _.-]/gu, '').trim().slice(0, 30);
+    }, function () { /* pseudo à saisir */ });
+    accueil.showModal();
+  }
+  function ditAccueil(t) { var el = accueil.querySelector('.k-erreur'); el.textContent = t || ''; el.hidden = !t; }
+  function inscrire(f) {
+    var pseudo = f.pseudo.value.trim(), id = sujet(session().access_token);
+    if (!/^[\p{L}\p{N} _.-]{3,30}$/u.test(pseudo)) return ditAccueil('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.');
+    if (!f.cgu.checked) return ditAccueil('Il faut accepter les conditions et confirmer votre âge pour créer le compte.');
+    ditAccueil('');
+    (profilCree ? Promise.resolve() : api('/rest/v1/profils', { method: 'POST', corps: { id: id, pseudo: pseudo, langue: LANGUE, alertes_email: false, cgu_version: cfg.cgu } }))
+      .then(function () {
+        profilCree = true;
+        return api('/rest/v1/consentements', { method: 'POST', corps: [['cgu', cfg.cgu], ['confidentialite', cfg.cgu], ['age', '15']]
+          .map(function (c) { return { membre_id: id, document: c[0], version: c[1] }; }) });
+      }).then(function () {
+        accueil.close();
+        window.portolea.suivre('sign_up', { pro: 'non' });
+        dire('Bienvenue à bord, ' + pseudo + ' !');
+        if (memo(CLE_LANCER)) { memo(CLE_LANCER, null); soumettre(); }
+      }, function (e) { ditAccueil(e.statut === 409 ? 'Ce pseudo est déjà pris, choisissez-en un autre.' : e.message); });
   }
 
   /* ---- petits outils d'écriture ---- */
@@ -640,8 +697,8 @@
     if (!session()) { window.portolea.suivre('itineraire_connexion_demandee', {}); memo(CLE_LANCER, '1'); etat('connexion'); racine.querySelector('[data-etat="connexion"]').scrollIntoView({ block: 'center' }); return; }
     etat('attente');
     membre().then(function () { calculer(); }, function (e) {
-      if (e.message === 'anonyme' || e.statut === 401) { oublier(); etat('connexion'); }
-      else if (e.message === 'profil') { memo('portolea.retour', location.pathname); memo(CLE_LANCER, '1'); location.href = URL_ESPACE; }
+      if (e.message === 'anonyme' || e.statut === 401) { oublier(); memo(CLE_LANCER, '1'); etat('connexion'); }
+      else if (e.message === 'profil') { memo(CLE_LANCER, '1'); etat(''); bienvenue(); }
       else { etat(''); erreur('Connexion à votre compte impossible pour l’instant : réessayez dans un moment.'); }
     });
   }
@@ -2642,6 +2699,7 @@
   // Le formulaire tel qu'on l'a laissé, tout de suite (il ne lit que sessionStorage) : une saisie commencée avant l'arrivée
   // des données n'est pas écrasée. « Pas encore de dates » part du mois en cours ; le brouillon et ?mois= passent après.
   form.mois.value = new Date().getMonth() + 1;
+  lireRetour();
   var repris = restaurer();
   if (!form.debut.value && !form.fin.value) datesParDefaut();
   caleRetour(); basculerQuand(); heureParDefaut();
@@ -2654,4 +2712,9 @@
       if (document.readyState === 'complete') apres(); else window.addEventListener('load', apres);
     }
   }
+  if (cfg.url && !session()) porte();
+  else if (cfg.url) membre().catch(function (e) {   // session sans profil : l'inscription se termine ici ; session morte : la porte
+    if (e.message === 'profil') bienvenue();
+    else if (e.message === 'anonyme' || e.statut === 401) { oublier(); porte(); }
+  });
 })();

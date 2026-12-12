@@ -152,11 +152,9 @@
     var form = zone.querySelector('[data-form-finaliser]');
     zone.querySelector('[data-identite]').textContent = (NOMS[identitePrincipale().provider] || identitePrincipale().provider) + ' (' + (utilisateur.email || 'sans e-mail') + ')';
     if (profil) { // nouvelle version des CGU : pseudo et langue déjà connus
-      form.pseudo.value = profil.pseudo; form.langue.value = profil.langue; form.pseudo.readOnly = true;
-      zone.querySelector('[data-choix-pro]').hidden = true;
+      form.pseudo.value = profil.pseudo; form.pseudo.readOnly = true;
       zone.querySelector('.t-lead').textContent = 'Nos conditions d’utilisation ont changé. Merci de les accepter pour continuer.';
     } else if (!form.pseudo.value) form.pseudo.value = nomRecu();
-    form.langue.value = form.langue.value || LANGUE;
     montrer('finaliser');
     form.pseudo.focus();
   }
@@ -164,24 +162,22 @@
   function enregistrerInscription(form) {
     var pseudo = form.pseudo.value.trim();
     if (!pseudoValide(pseudo)) return erreur('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.', form);
-    if (!form.cgu.checked || !form.age.checked) return erreur('Il faut accepter les conditions et confirmer votre âge pour créer le compte.', form);
-    var pro = !profil && form.pro.value === 'oui' ? lirePro(form) : null;
-    if (pro && pro.erreur) return erreur(pro.erreur, form);
+    if (!form.cgu.checked) return erreur('Il faut accepter les conditions et confirmer votre âge pour créer le compte.', form);
     erreur('', form);
-    var donnees = { pseudo: pseudo, langue: form.langue.value, alertes_email: form.alertes.checked, cgu_version: cfg.cgu };
+    // Inscription allégée (fondateur, 12/12/2026) : la langue est celle du site, l'alerte e-mail se règle dans « Mon profil »,
+    // l'entreprise se crée au premier envoi d'un itinéraire ou dans « Mon entreprise ».
+    var donnees = { pseudo: pseudo, langue: profil ? profil.langue : LANGUE, alertes_email: profil ? profil.alertes_email : false, cgu_version: cfg.cgu };
     var requete = profil
       ? api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: donnees, prefer: 'return=representation' })
       : api('/rest/v1/profils', { method: 'POST', corps: Object.assign({ id: utilisateur.id }, donnees), prefer: 'return=representation' });
     requete.then(function (rows) {
       profil = rows[0];
       var consentements = [{ document: 'cgu', version: cfg.cgu }, { document: 'confidentialite', version: cfg.cgu }, { document: 'age', version: '15' }];
-      if (form.alertes.checked) consentements.push({ document: 'alertes_email', version: cfg.cgu });
       return api('/rest/v1/consentements', { method: 'POST', corps: consentements.map(function (c) { c.membre_id = utilisateur.id; return c; }) });
-    }).then(function () { return pro ? creerPro(pro) : null; })
-      .then(function () {
-        history.replaceState(null, '', location.pathname + (pro ? '#entreprise' : ''));
-        window.portolea.suivre('sign_up', { pro: pro ? 'oui' : 'non' });
-        dire(pro && pro.accord ? 'Bienvenue à bord, ' + profil.pseudo + ' ! ' + messageAnalyse() : 'Bienvenue à bord, ' + profil.pseudo + ' !');
+    }).then(function () {
+        history.replaceState(null, '', location.pathname);
+        window.portolea.suivre('sign_up', { pro: 'non' });
+        dire('Bienvenue à bord, ' + profil.pseudo + ' !');
         membre();
       })
       .catch(function (e) { erreur(e.code === '23505' ? 'Ce pseudo est déjà pris, choisissez-en un autre.' : e.message, form); });
@@ -517,6 +513,8 @@
     var ancien = entreprise.logo_chemin, avant = entreprise.verifiee_le, envoi = Promise.resolve(retirerLogo ? null : logoPropose || ancien);
     var propose = entreprise.marque_proposee;
     if (propose) corps.marque_proposee = null;
+    // Un logo téléversé par le pro s'affiche aussitôt sur ses liens ; la marque reprise de son site attend la vérification (migration 022).
+    if (logoEnAttente) corps.marque_du_site = false; else if (propose) corps.marque_du_site = true;
     if (logoEnAttente) {
       var chemin = entreprise.id + '/logo-' + Date.now() + (logoEnAttente.type === 'image/png' ? '.png' : '.webp');
       envoi = stockage(chemin, { method: 'POST', corps: logoEnAttente }).then(function (r) {
@@ -969,7 +967,6 @@
     });
     racine.addEventListener('change', function (e) {
       if (e.target.name === 'confirmer') racine.querySelector('[data-supprimer-compte]').disabled = !e.target.checked;
-      if (e.target.name === 'pro') e.target.form.querySelector('[data-pro]').hidden = e.target.value !== 'oui';
       if (e.target.name === 'analyse_site') {
         var accord = e.target.checked;   // l'accord et son retrait sont gardés en preuve
         api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'analyse_site', version: cfg.cgu, accepte: accord } })

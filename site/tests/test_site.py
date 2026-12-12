@@ -1779,14 +1779,14 @@ class Compte(unittest.TestCase):
             self.assertEqual(page_compte.configuration()["url"], "")  # ni variable ni .env : démo
 
     def test_consentement_a_la_finalisation(self):
-        """CGU, confidentialité et âge obligatoires ; e-mails facultatifs ; annuler efface la connexion créée."""
+        """Une seule case obligatoire : 15 ans, CGU et confidentialité (D097) ; annuler efface la connexion créée."""
         form = re.search(r'<form class="k-form" data-form-finaliser.*?</form>', self.ESPACE, re.S).group(0)
         self.assertIn('name="pseudo" type="text" minlength="3" maxlength="30"', form)
         self.assertIn('<input type="checkbox" name="cgu" required>', form)
         self.assertIn('href="/fr/conditions/"', form)
         self.assertIn('href="/fr/confidentialite/"', form)
-        self.assertIn('<input type="checkbox" name="age" required>', form)
-        self.assertIn('<input type="checkbox" name="alertes">', form)
+        self.assertEqual(form.count('type="checkbox"'), 1)  # D097 : ni case d'âge à part, ni alerte e-mail (réglée dans « Mon profil »)
+        self.assertIn("J’ai 15 ans ou plus", form)
         self.assertIn("data-annuler-inscription", form)
         self.assertNotIn("CGV", self.ESPACE)  # rien n'est vendu au membre
 
@@ -1797,7 +1797,7 @@ class Compte(unittest.TestCase):
         self.assertNotIn('id="profil"', self.ESPACE)  # pas d'ancre : le navigateur ne saute pas au panneau
         self.assertIn('name="bateau_tirant"', self.ESPACE)
         for lg, nom in (("fr", "Français"), ("en", "English"), ("de", "Deutsch"), ("es", "Español"), ("pl", "Polski")):
-            self.assertEqual(self.ESPACE.count(f'<option value="{lg}" translate="no">{nom}</option>'), 2)  # finalisation et profil (D043)
+            self.assertEqual(self.ESPACE.count(f'<option value="{lg}" translate="no">{nom}</option>'), 1)  # profil seul : l'inscription prend la langue du site (D097)
         self.assertIn("data-exporter", self.ESPACE)
         self.assertIn("data-supprimer-compte disabled", self.ESPACE)
         self.assertIn("membre supprimé", self.ESPACE)
@@ -2045,21 +2045,19 @@ class Flotte(unittest.TestCase):
                 self.assertTrue(8 <= m["longueur_m"] <= 25, m)
 
     def test_parcours_pro(self):
-        """Inscription : « Vous êtes » pro ou non ; le pro donne son nom commercial, son site, et autorise ou non la lecture du site."""
+        """Plus de question pro à l'inscription (D097) : l'entreprise se crée au premier envoi ou dans « Créer mon entreprise », où le
+        pro donne son nom commercial, son site, et autorise ou non la lecture du site."""
         e = FICHIERS["fr/compte/index.html"]
         form = re.search(r'<form class="k-form" data-form-finaliser.*?</form>', e, re.S).group(0)
-        self.assertIn('<input type="radio" name="pro" value="non" checked>', form)
-        self.assertIn('<input type="radio" name="pro" value="oui">', form)
-        pro = re.search(r'data-pro hidden>.*?</fieldset>', form, re.S).group(0)
+        for absent in ('name="pro"', 'name="pro_nom"', "data-pro"):
+            self.assertNotIn(absent, form)
+        pro = re.search(r'<form class="k-groupe" data-form-creer-entreprise.*?</form>', e, re.S).group(0)
         for champ in ('name="pro_nom"', 'name="pro_site" type="url"', '<input type="checkbox" name="pro_analyse">'):
             self.assertIn(champ, pro)
         self.assertNotIn('name="pro_analyse" checked', e)  # accord explicite : jamais coché d'avance
         self.assertNotIn('name="pro_analyse" required', e)  # et jamais exigé pour créer le compte
         self.assertIn("Rien n’est publié sans votre validation", pro)
         self.assertIn("vous coupez cette lecture quand vous voulez", pro)
-        self.assertLess(form.index('name="pro"'), form.index('name="cgu"'))  # avant les conditions
-        creer = re.search(r'<form class="k-groupe" data-form-creer-entreprise.*?</form>', e, re.S).group(0)
-        self.assertIn('name="pro_analyse"', creer)  # même accord pour un membre déjà inscrit
         for attr in ("data-marque-proposee hidden", "data-ignorer-marque", "data-bases hidden", "data-valider-bases hidden"):
             self.assertIn(attr, e)
         self.assertNotIn("data-trouve", e)  # un seul bloc logo et couleurs : la proposition du site le préremplit

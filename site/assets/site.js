@@ -48,15 +48,18 @@
 
   // Membre connecté (D038, compte.js garde la session) : l'en-tête mène à l'espace plutôt qu'à la connexion. Le lien « Mon
   // espace » est dans la page (caché), donc traduit avec elle (D043).
+  // Rappelé par la page itinéraire au retour du fournisseur : la session y arrive après ce premier passage (D097).
   var entete = page.querySelector('.s-entete__actions');
-  var connecte = false;
-  try { connecte = !!localStorage.getItem('portolea.session'); } catch (e) { /* stockage refusé */ }
-  if (entete && connecte) {
+  function enteteMembre() {
+    var connecte = false;
+    try { connecte = !!localStorage.getItem('portolea.session'); } catch (e) { /* stockage refusé */ }
+    if (!entete || !connecte) return;
     var connexion = entete.querySelector('a[href$="/compte/connexion/"]'), inscription = entete.querySelector('a[href$="/compte/inscription/"]');
     var espace = entete.querySelector('a[data-membre]');
     if (connexion && espace) { connexion.remove(); espace.hidden = false; }
     if (inscription) inscription.remove();
   }
+  enteteMembre();
 
   // Formulaire envoyé une seule fois : sans ce verrou, chaque clic pendant le chargement envoyait un message de plus (03/12).
   page.querySelectorAll('form[data-une-fois]').forEach(function (f) {
@@ -68,5 +71,5 @@
   });
 
   // suivre(nom, params) : un événement de mesure d’audience (D078), remplacé par mesure.js ; sans lui, rien ne part.
-  window.portolea = { apercu: apercu, dire: dire, aller: aller, suivre: function () {} };
+  window.portolea = { apercu: apercu, dire: dire, aller: aller, enteteMembre: enteteMembre, suivre: function () {} };
 })();
