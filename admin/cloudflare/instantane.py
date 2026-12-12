@@ -1,6 +1,6 @@
 """Instantané du dépôt pour l'admin sur Cloudflare (D096, lot 1), pris au déploiement (copier.sh) : noms et adresses des
 lieux, libellés de la file, valeurs du fondateur sur les critères des avis, photos d'avis déjà sur une fiche.
-Écrit genere/instantane.json, importé par worker.js (jamais servi tel quel)."""
+Écrit genere/instantane.json, importé par worker.js (jamais servi tel quel), et genere/bref/ (formulaires « En bref », lot 2b)."""
 import importlib.util
 import json
 import sys
@@ -66,6 +66,64 @@ def edition(d):
             "pays": serveur.imp.PAYS, "bbox": serveur.imp.BBOX}
 
 
+def bref(d):
+    """Lot 2b : le formulaire « En bref » de chaque mouillage (etl/attributs_mouillages.py) et de chaque port (etl/attributs_ports.py),
+    rendu ici tel que le codespace l'envoie, avec ce que le Worker doit savoir pour l'enregistrer : valeurs sans le fondateur (`base`,
+    le Worker y pose les colonnes du fondateur lues sur GitHub), valeurs automatiques (colonne_fondateur), colonnes « _auto » de sa
+    ligne du CSV. Un fichier par lieu dans genere/bref/ (servi au Worker seul) ; renvoie {index, regles}."""
+    import attributs_mouillages as amf
+    import attributs_ports as apf
+    import attributs_port as ap
+    import passages
+    import services_port
+    fiche_auto = serveur.fiche_auto
+    am = amf.am
+    dossier = ICI / "genere/bref"
+    dossier.mkdir(parents=True, exist_ok=True)
+    for f in dossier.glob("*.json"):
+        f.unlink()
+    propre = lambda h: (h.replace('href="http://localhost:8000', f'href="{SITE}')
+                        .replace(f'<a href="{amf.ADMIN}" target="_blank">localhost:8003</a>', "admin"))
+    valeurs = lambda a: {k: v for k, v in a.items() if not k.startswith("_") and isinstance(v, str)}
+    index = {}
+
+    def ecrire(cle, genre, i, contenu):
+        index[cle] = [genre, i]
+        (dossier / f"{genre[0]}-{i}.json").write_text(json.dumps(contenu, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    fondateur, ia, lieux = am.corrections(), am.ia_lignes(), amf.lieux_courants()
+    for i, (cle, nom, zone, chemin, passage) in enumerate(amf.mouillages()):
+        auto = am.automatique(passage)
+        ecrire(cle, "mouillage", i, {
+            "html": propre(amf.carte(cle, nom, zone, chemin, passage, fondateur, ia.get(cle, {}), lieux.get(cle) or {})),
+            "base": valeurs(am.attributs(cle, passage, {})), "auto": auto, "nom": nom, "zone": zone,
+            "autos": {f"{k}_auto": v for k, v in auto.items() if f"{k}_auto" in amf.COLONNES},
+            "empreinte": fiche_auto.empreinte(passage) if passage else ""})
+    fp, officiels = ap.corrections(services_port.CORRECTIONS), services_port.officiels()
+    clearance_, avitaillement_ = passages.clearance(), passages.avitaillement()
+    for i, (cle, nom, zone, nom_fiche, passage, x) in enumerate(apf.ports()):
+        auto = ap.automatique(x, passage, nom_fiche, officiels.get(cle), nom=nom)
+        autos = ap.automatique(x, passage, nom_fiche, officiels.get(cle), clearance_=clearance_, avitaillement_=avitaillement_, nom=nom)
+        ecrire(cle, "port", i, {
+            "html": propre(apf.carte(cle, nom, zone, nom_fiche, passage, x, fp, d["chemins_lieux"].get(cle, ""))),
+            "base": valeurs(ap.attributs(cle, passage, x, nom_fiche, {}, nom=nom)), "auto": auto, "nom": nom, "zone": zone,
+            "autos": {f"{k}_auto": v for k, v in autos.items() if k in apf.AUTO}})
+    regle = lambda m: {"colonnes": m.COLONNES, "champs": m.CHAMPS, "permis": m.PERMIS}
+    return {"index": index, "regles": {"mouillage": regle(amf), "port": regle(apf)}, "multiples": list(referentiel.MULTIPLES),
+            "modes": list(am.MODES), "desc_colonnes": fiche_auto.COLONNES_DESC}
+
+
+def services_auto(d, lieux):
+    """Les cinq services du bandeau proposés par les sources pour chaque port (serveur.services, « auto »)."""
+    import services_port
+    publies, officiels = {x["ext_key"] for x in d["lieux"]}, services_port.officiels()
+    passages_ = serveur.fiche_auto.passages()
+    return {x["ext_key"]: services_port.automatique(passages_.get(x["ext_key"]),
+                                                    serveur.fiche_auto.nom_fiche(d, x) if x["ext_key"] in publies else "",
+                                                    officiels.get(x["ext_key"]))
+            for x in lieux if x["type"] == "port_marina"}
+
+
 def instantane():
     zones, lieux = serveur.imp.load()
     d = serveur.donnees.charger()
@@ -81,6 +139,9 @@ def instantane():
         "fiches": {x["ext_key"]: fiche(x, d, csv_m) for x in lieux},
         "score": grilles(),
         "arbitrages": json.loads(serveur.ARBITRAGES.read_text(encoding="utf-8")) if serveur.ARBITRAGES.exists() else {},
+        "bref": bref(d),
+        "services": [[cle, libelle, tarif] for cle, libelle, _, tarif in serveur.services_port.SERVICES],
+        "services_auto": services_auto(d, lieux),
         "photos_sur_fiche": sorted({g["avis_photo"] for v in galeries.values() for g in v if g.get("avis_photo")}),
     }
 

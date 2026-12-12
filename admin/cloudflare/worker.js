@@ -9,7 +9,8 @@
 // CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
-import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre, ecartsEnLigne } from "./supabase.js";
+import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lireBref, lireServices } from "./bref.js";
 import { media } from "./medias.js";
 import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
@@ -33,7 +34,8 @@ export const ROUTES = {
   "GET /api/etat": async (env, inst) => json(etatTexte(inst, (await lire(env)).corr)),
   "GET /api/tableau": async (env) => json(await tableau(env)),
   "POST /api/lieu": async (env, inst, e) => {
-    const { res, corr } = await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
+    const { res, corr } = e.services !== undefined ? await enregistrerLieuServices(env, inst, e, enregistrerLieu, aujourdhui())
+      : await modifier(env, "lieu", (c) => enregistrerLieu(inst, c, e, aujourdhui()));
     return json(`{"k":${JSON.stringify(res)},"etat":${etatTexte(inst, corr)}}`);
   },
   "POST /api/zone": async (env, inst, e) => {
@@ -41,6 +43,11 @@ export const ROUTES = {
     return json(`{"k":${JSON.stringify(res)},"etat":${etatTexte(inst, corr)}}`);
   },
   "POST /api/media": (env, inst, e) => media(env, inst, e),
+  // lot 2b : En bref, services des ports, écarts des avis
+  "GET /api/bref": (env, inst, q) => lireBref(env, inst, q.get("lieu")),
+  "POST /api/bref": (env, inst, e) => enregistrerBref(env, inst, e, aujourdhui()),
+  "GET /api/services": (env, inst, q) => lireServices(env, inst, q.get("lieu")),
+  "POST /api/ecart": (env, inst, e) => arbitrer(env, inst, e),
   "POST /api/lignes": async (env, inst, e) => {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
     return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);

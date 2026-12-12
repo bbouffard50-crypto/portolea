@@ -202,7 +202,7 @@ function choix(id, options, valeur, etiquette) {
 }
 
 async function servicesPort(x) {
-  $('l-services').hidden = typeChoisi() !== 'port_marina' || !E.services.length; // admin sur Cloudflare : services au lot 2b
+  $('l-services').hidden = typeChoisi() !== 'port_marina' || !E.services.length;
   $('l-services-lignes').replaceChildren();
   if (!E.services.length) return;
   let s = { auto: {}, fondateur: {} };

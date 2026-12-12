@@ -223,7 +223,11 @@ export function poser(corr, rubrique, cle, valeurs, source, aujourdhui) {
 
 // ---- serveur.py : etat(), preparer_*, enregistrer_* ----
 
-const parCle = (t) => Object.fromEntries(t.map((x) => [x.ext_key, x]));
+const PAR_CLE = new WeakMap(); // une table par liste (les listes de l'instantané ne changent pas : calculée une fois)
+export const parCle = (t) => {
+  if (!PAR_CLE.has(t)) PAR_CLE.set(t, Object.fromEntries(t.map((x) => [x.ext_key, x])));
+  return PAR_CLE.get(t);
+};
 const nomZone = (edition, z) => (z.niveau === "pays" ? edition.pays[z.pays] : z.nom);
 
 const ligneEtat = (E, corr) => (x) => ({ k: x.ext_key, nom: x.nom, type: x.type, sous_type: x.sous_type || "", zone: x.zone_key, lat: x.lat ?? null,
@@ -240,7 +244,8 @@ export function etat(inst, corr) {
     zones: zones.map((z) => ({ k: z.ext_key, nom: nomZone(E, z), niveau: z.niveau, pays: z.pays, parent: z.parent, texte: z.texte || "",
       activites: z.activites || [], url: E.chemins_zones[z.ext_key], modifie_le: (corr.zones[z.ext_key] || {}).modifie_le ?? null })),
     types: E.types, libelles: E.libelles,
-    services: [], // services des ports : lot 2b (la page cache alors le cadre)
+    services: inst.services,
+    agent: false, // « Compléter avec l'agent » : `claude` sur le Mac ou le codespace seulement (D096), le bouton est caché
     activites: E.activites, site: inst.site, a_rattacher: corr.a_rattacher,
   };
 }
@@ -291,10 +296,9 @@ function preparerZone(inst, entree, courantes) {
   return [cle, verifierZone(inst.edition, e, zones[cle], zones), zones[cle]];
 }
 
-const courants = (inst, corr) => appliquer(inst.edition.zones, inst.edition.lieux, corr).map(parCle);
+export const courants = (inst, corr) => appliquer(inst.edition.zones, inst.edition.lieux, corr).map(parCle);
 
 export function enregistrerLieu(inst, corr, entree, aujourdhui) {
-  if (entree.services && Object.keys(entree.services).length) throw erreur("Services des ports : pas encore dans l'admin en ligne (lot 2b), utilisez le codespace.");
   const [, lieux] = courants(inst, corr);
   const [cle, valeurs, source] = preparerLieu(inst, entree, corr, lieux);
   poser(corr, "lieux", cle, valeurs, source, aujourdhui);
@@ -330,19 +334,22 @@ export function enregistrerLignes(inst, corr, entree, aujourdhui) {
 
 const b64 = { // base64 d'un texte UTF-8, dans les deux sens
   vers: (t) => { const o = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < o.length; i += 0x8000) s += String.fromCharCode(...o.subarray(i, i + 0x8000)); return btoa(s); },
-  depuis: (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0))),
+  depuis: (b) => { const s = atob(b.replace(/\s/g, "")), o = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return new TextDecoder().decode(o); },
 };
 
 export class ErreurGitHub extends Error {}
+
+const BRUT = { absent: true, brut: true, headers: { Accept: "application/vnd.github.raw+json" } }; // le texte, sans base64 ni JSON
 
 async function github(env, chemin, options = {}) {
   if (!env.GITHUB_JETON) throw new ErreurGitHub("Jeton GitHub manquant (secret GITHUB_JETON).");
   const r = await fetch(`https://api.github.com/repos/${DEPOT}${chemin}`, { ...options, headers: { Authorization: `Bearer ${env.GITHUB_JETON}`,
     Accept: "application/vnd.github+json", "User-Agent": "portolea-admin", "X-GitHub-Api-Version": "2022-11-28", ...(options.headers || {}) } });
   if (r.status === 409 || r.status === 422) return { conflit: true };
+  if (r.status === 404 && options.absent) return null;
   if (r.status === 401) throw new ErreurGitHub("GitHub refuse le jeton (expiré ?) : recréez-le, docs/ADMIN.md « Admin sur Cloudflare ».");
   if (!r.ok) throw new ErreurGitHub(`GitHub répond ${r.status} : ${(await r.text()).slice(0, 200)}`);
-  return r.json();
+  return options.brut ? r.text() : r.json();
 }
 
 /** medias.ecrire / json.dumps(..., ensure_ascii=False, indent=1, sort_keys=True) + "\n" (sans règle de coordonnées). */
@@ -373,6 +380,32 @@ export async function modifierJSON(env, chemin, quoi, modifier_, lireTexte = JSO
     if (!r.conflit) return { res, donnees };
   }
   throw new ErreurGitHub(`${chemin} a changé deux fois pendant l'enregistrement : réessayez.`);
+}
+
+/** Plusieurs fichiers du dépôt en un seul commit (API Git de GitHub) : lit `chemins` sur main (null : absent), puis
+ * `fn({chemin: texte})` renvoie {res, fichiers: {chemin: nouveau texte}} ; seuls les fichiers changés partent. Si main a bougé
+ * entre-temps, tout est relu et recommencé une fois. */
+export async function commitFichiers(env, quoi, chemins, fn) {
+  for (let essai = 0; essai < 2; essai++) {
+    const base = (await github(env, "/git/ref/heads/main")).object.sha;
+    const lus = await Promise.all(chemins.map((c) => github(env, `/contents/${c}?ref=${base}`, BRUT)));
+    const textes = Object.fromEntries(chemins.map((c, i) => [c, lus[i]]));
+    const { res, fichiers = {} } = await fn({ ...textes });
+    const changes = Object.entries(fichiers).filter(([c, x]) => x !== null && x !== undefined && x !== textes[c]);
+    if (!changes.length) return res;
+    const arbre = (await github(env, `/git/commits/${base}`)).tree.sha;
+    const t = await github(env, "/git/trees", { method: "POST", body: JSON.stringify({ base_tree: arbre,
+      tree: changes.map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }) });
+    const c = await github(env, "/git/commits", { method: "POST", body: JSON.stringify({ message: `Admin en ligne : ${quoi}`, tree: t.sha, parents: [base] }) });
+    const m = await github(env, "/git/refs/heads/main", { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) });
+    if (!m.conflit) return res;
+  }
+  throw new ErreurGitHub("Le dépôt a changé deux fois pendant l'enregistrement : réessayez.");
+}
+
+/** Un fichier texte de main, ou null s'il n'existe pas. */
+export async function lireTexte(env, chemin) {
+  return github(env, `/contents/${chemin}?ref=main`, BRUT);
 }
 
 export async function lire(env) {

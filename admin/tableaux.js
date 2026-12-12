@@ -129,7 +129,7 @@ function ligneLieu(x) {
     celluleActivites(v.activites),
     el('td', {}, bref, t.relu ? el('span', { class: 'a-badge a-badge--modifie' }, 'relu') : null,
       t.bref_editable ? el('button', { type: 'button', class: 'a-lien', 'data-bref': x.k }, 'Modifier') : null,
-      ['mouillage', 'port_marina'].includes(x.type) && v.lat ? el('button', { type: 'button', class: 'a-lien', 'data-completer': x.k,
+      E.agent !== false && ['mouillage', 'port_marina'].includes(x.type) && v.lat ? el('button', { type: 'button', class: 'a-lien', 'data-completer': x.k,
         title: 'etl/completer_ia.py sur cette fiche, même en brouillon' }, 'Compléter avec l’agent') : null),
     el('td', {}, liste('statut_publication', [['publie', 'Publié'], ['brouillon', 'Brouillon'], ['archive', 'Archivé']], v.statut_publication,
       { 'aria-label': 'Publication' })));
@@ -286,13 +286,30 @@ async function ouvrirBref(k) {
   const x = parCle[k], corps = $('db-corps');
   $('db-titre').textContent = `${x.type === 'mouillage' ? 'Le mouillage en bref' : 'Le port en bref'} : ${x.nom}`;
   $('db-message').textContent = '';
+  $('db-completer').hidden = E.agent === false; // admin sur Cloudflare : l'agent tourne sur le Mac (D096)
   corps.replaceChildren(el('p', { class: 'a-aide' }, 'Chargement…'));
   $('d-bref').showModal();
   try {
-    corps.innerHTML = (await api(`api/bref?lieu=${encodeURIComponent(k)}`)).html; // HTML de notre propre serveur (mouillage D016, port D052)
+    const r = await api(`api/bref?lieu=${encodeURIComponent(k)}`);
+    corps.innerHTML = r.html; // HTML de notre propre serveur (mouillage D016, port D052)
+    if (r.valeurs) poserBref(corps, r.valeurs);
   } catch (err) {
     corps.replaceChildren(el('p', { class: 'a-message a-message--erreur' }, err.message));
   }
+}
+
+// Admin sur Cloudflare (D096) : le formulaire vient de l'instantané du déploiement ; `v` donne ce que chaque champ montre maintenant.
+function poserBref(c, v) {
+  for (const x of c.querySelectorAll('[data-c]')) {
+    if (!(x.dataset.c in v)) continue;
+    if (x.type === 'checkbox') x.checked = v[x.dataset.c] === 'oui'; else x.value = v[x.dataset.c];
+  }
+  for (const x of c.querySelectorAll('[data-m]')) if (x.dataset.m in v) x.checked = v[x.dataset.m].split(';').includes(x.value);
+  if ('amarrage' in v) {
+    const l = v.amarrage.split(';');
+    for (const x of c.querySelectorAll('[data-mode]')) x.value = l.includes(x.dataset.mode) ? 'oui' : l.includes(`${x.dataset.mode}?`) ? '?' : '';
+  }
+  c.querySelector('article')?.classList.toggle('relu', v.relu === 'oui');
 }
 
 function valeursBref(c) { // même lecture que le formulaire de etl/attributs_mouillages.py

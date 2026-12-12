@@ -112,14 +112,14 @@ test("éditions : mêmes réponses et même fichier de corrections que le Python
   const j = js(CORR, OPS), p = python(CORR, OPS, true);
   assert.deepEqual(j.res, p.res);
   if (j.corr !== p.corr) { const i = [...j.corr].findIndex((c, n) => c !== p.corr[n]); assert.fail(JSON.stringify([j.corr.slice(i - 300, i + 80), p.corr.slice(i - 300, i + 80)])); }
-  assert.deepEqual({ ...j.etat, site: null, services: null }, { ...p.etat, site: null, services: null });
+  assert.deepEqual({ ...j.etat, site: null, services: null, agent: false }, { ...p.etat, site: null, services: null, agent: false });
   assert.ok(j.res.filter((r) => r && r.erreur).length >= 12, "les refus sont couverts");
 });
 
 test("etat() sans modification : le même que le Python, et etatTexte() (rapide) le même que etat()", () => {
   assert.deepEqual(JSON.parse(F.etatTexte(INST, F.lireCorrections(CORR))), etat0);
   const p = python(CORR, [], true);
-  assert.deepEqual({ ...etat0, site: null, services: null }, { ...p.etat, site: null, services: null }); // services : lot 2b
+  assert.deepEqual({ ...etat0, site: null, services: null, agent: false }, { ...p.etat, site: null, services: null, agent: false }); // services : lot 2b
 });
 
 test("le fichier relu puis réécrit sans changement reste identique (pas de commit vide)", () => {
@@ -155,7 +155,7 @@ test("GitHub : lecture, commit avec le sha lu, nouvel essai après un conflit", 
   assert.equal(commits.length, 1, "rien de changé : pas de commit");
 });
 
-test("routes du Worker : /api/etat lu sur GitHub, /api/lieu commité, services refusés, /api/tableau servi tel quel", async () => {
+test("routes du Worker : /api/etat lu sur GitHub, /api/lieu commité, /api/tableau servi tel quel", async () => {
   let fichier = CORR, commits = 0;
   const ancien = globalThis.fetch;
   globalThis.fetch = async (url, o = {}) => {
@@ -175,7 +175,6 @@ test("routes du Worker : /api/etat lu sur GitHub, /api/lieu commité, services r
   assert.equal(r.k, port.k);
   assert.equal(r.etat.lieux.find((x) => x.k === port.k).note, "Par le Worker");
   assert.equal(commits, 1);
-  await assert.rejects(routes["POST /api/lieu"](env, INST, formulaire(port, { services: { eau: "oui" } })), /lot 2b/);
   assert.equal(await (await routes["GET /api/tableau"](env)).text(), '{"lieux":{},"zones":{}}');
   globalThis.fetch = ancien;
 });

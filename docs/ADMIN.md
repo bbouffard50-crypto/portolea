@@ -76,6 +76,14 @@ sa position au lieu (corrections.py réutilise lon, lat).
 Vidéos (ajouter par lien, retirer) et ordre des photos (retirer, mettre en tête), avancés du lot 4 à la demande du fondateur
 (12/12) : `medias.js` = medias.py, commits sur site/contenu/{photos,videos}-escales.json, secret YOUTUBE_CLE ; tests
 `medias.test.mjs`. Envoyer une nouvelle photo reste au lot 4 (conversion d'image).
+Lot 2b (13/12) : En bref, services des ports, écarts Garder / Adopter / Attendre (`bref.js`, `csv.js`). Le formulaire
+« En bref » de chaque fiche est rendu par le Python au déploiement (`genere/bref/`, servi au Worker seul) ; le Worker y pose les
+valeurs du moment (colonnes du fondateur des CSV, descriptions, corrections lues sur GitHub). Un enregistrement = un commit
+(API Git : CSV, descriptions.csv, corrections.json, arbitrages.json ensemble) ; seule la ligne touchée est réécrite, comme
+ecrire() la refait. Tests `bref.test.mjs` (2, ~20 s) : mêmes réponses et mêmes fichiers que le Python sur des CSV normalisés.
+Limites : score et textes du formulaire, fiches des écarts : instantané du déploiement (un écart déjà adopté est masqué).
+`instantane.py` prend ~4 min (753 formulaires).
+« Compléter avec l'agent » est caché en ligne (`etat.agent = false`) : l'agent `claude` tourne avec l'abonnement du fondateur, sur le Mac ou le codespace seulement (0 €).
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »

@@ -281,7 +281,7 @@ test("routes : la page appelle les mêmes adresses, erreurs lisibles", async () 
   assert.equal(m.status, 503);
   assert.match((await m.json()).erreur, /Supabase répond 404/);
   assert.equal((await requete("/api/ecarts", { cookie })).status, 503); // Supabase absent : message lisible
-  assert.equal((await requete("/api/ecart", { methode: "POST", corps: {}, cookie })).status, 503); // arbitrer : lot 2
+  assert.equal((await requete("/api/ecart", { methode: "POST", corps: {}, cookie })).status, 400); // décision inconnue (lot 2b)
 });
 
 // ---- Lot 1, seconde moitié : Portolea score (comparaison avant → après, écarts), croisé avec site/evaluation.py ----

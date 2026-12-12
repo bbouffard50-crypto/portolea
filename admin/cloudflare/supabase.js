@@ -147,7 +147,7 @@ export async function listerAvis(env, inst, statut) {
   return { avis, comptes, total: Object.values(comptes).reduce((a, b) => a + b, 0), libelles: inst.libelles, lieux: lieux(inst, [avis]) };
 }
 
-const score = (inst) => ({ ...inst.score, fiches: inst.fiches, arbitrages: inst.arbitrages });
+export const score = (inst) => ({ ...inst.score, fiches: inst.fiches, arbitrages: inst.arbitrages });
 
 /** Les avis publiés par lieu, comme evaluation.lire_avis() les lit dans l'export de la nuit (etl/avis_membres.py), mais à jour. */
 export async function publies(env) {
