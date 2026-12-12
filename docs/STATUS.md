@@ -352,3 +352,4 @@
 - 2026-12-10 : migration 021 exécutée (accord du fondateur) : les avis, photos et signalements `[recette]` du robot n'envoient plus « … à valider » au fondateur (le mail du 10/12 sur Tyrrel Bay venait de là).
 - 2026-12-10 : recette VERTE de ac62e99 (docs/recettes/2026-12-10-ac62e99.md) ; la production y était déjà passée à la main à 18:08 UTC et sert les correctifs météo, bouton et panneau d'avis.
 - 2026-12-10 : recette : la carte est mesurée 5 fois par Lighthouse (médiane, seuil 90 inchangé), décision du fondateur ; elle variait de 84 à 95 sur une même version. Test ajouté.
+- 2026-12-12 : une page n'affiche plus jamais deux fois la même vidéo (Union Island montrait 2× PsFokB7w7Dk, partagée par deux escales) : la zone prend la vidéo suivante de l'escale, `bloc_videos` dédoublonne. `test_videos_uniques` (2 tests). Commité, sur dev.

@@ -420,7 +420,12 @@ def presentation(zone, nom, medias, lieux=(), c=None):
         ordre = sorted(lieux, key=lambda x: (x["ext_key"] not in classes, classes.index(x["ext_key"]) if x["ext_key"] in classes else 0,
                                              -(x["lat"] if x.get("lat") is not None else -90)))
         photos = [p for x in ordre for p in photos_.get(x["ext_key"], [])[:1] if p["id"] in dims][:PHOTOS_ZONE]
-        videos = [v for x in ordre for v in videos_.get(x["ext_key"], [])[:1]][:VIDEOS_ZONE]
+        vues, videos = set(), []
+        for x in ordre:  # une vidéo par escale, jamais deux fois la même : deux escales voisines partagent souvent la même vidéo
+            v = next((v for v in videos_.get(x["ext_key"], []) if v["id"] not in vues), None)
+            if v:
+                vues.add(v["id"]), videos.append(v)
+        videos = videos[:VIDEOS_ZONE]
     galerie = page_lieu.bloc_galerie(nom, photos, dims, False) if photos else ""
     return (paragraphes + page_lieu.bloc_activites(zone.get("activites")), galerie, page_lieu.bloc_videos(videos, False),
             photos[0]["id"] if photos else None)  # image de partage (D084)

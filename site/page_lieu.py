@@ -1228,6 +1228,8 @@ def bloc_media(nom, photos, dims, apercu, videos):
 
 
 def bloc_videos(videos, apercu):
+    vues = set()
+    videos = [v for v in videos if not (v["id"] in vues or vues.add(v["id"]))]  # une page n'affiche jamais deux fois la même vidéo
     if not videos:
         return ""
     o = []
