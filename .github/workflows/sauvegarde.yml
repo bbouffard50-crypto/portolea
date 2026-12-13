@@ -40,7 +40,7 @@ jobs:
         run: |
           psql17() { docker run --rm -i --network host -e PGPASSWORD postgres:17 "$@"; }
           # rôles et extensions propres à Supabase, absents d'un Postgres vide (les erreurs qui restent sont attendues)
-          psql17 psql "$ESSAI" -q -c "create role anon; create role authenticated; create role service_role; create role supabase_admin; create role supabase_auth_admin; create role supabase_storage_admin; create role authenticator;" || true
+          psql17 psql "$ESSAI" -q -c "create role anon; create role authenticated; create role service_role; create role supabase_admin; create role supabase_auth_admin; create role supabase_storage_admin; create role authenticator; create schema extensions; create extension pgcrypto schema extensions;" || true
           gunzip -c base.sql.gz | psql17 psql "$ESSAI" -q > /dev/null 2> erreurs.txt || true
           psql17 psql "$ESSAI" -At -c "$TABLES" > lignes-restaurees.txt
           echo "Erreurs de restauration (rôles, extensions Supabase) : $(grep -c ERROR erreurs.txt || true)"
