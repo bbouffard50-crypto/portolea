@@ -256,7 +256,7 @@
   }
   function partager() {
     var lien = location.href.split('#')[0];
-    if (navigator.share) { navigator.share({ title: it.titre, url: lien }).catch(function () {}); return; }
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: it.titre, url: lien }).catch(function () {}); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(lien) : Promise.reject()).then(function () { dire(T('Lien copié.')); },
       function () { window.prompt(T('Copiez le lien :'), lien); });
   }

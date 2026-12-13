@@ -189,7 +189,8 @@
     if (bouton) { copier(bouton.getAttribute('data-copier'), T('Copié : {texte}', { texte: bouton.getAttribute('data-copier') })); return; }
 
     if (e.target.closest('[data-partager]')) {
-      if (navigator.share) {
+      // Menu de partage natif sur écran tactile seulement : sur ordinateur (Safari Mac), il n'offre pas « Copier le lien ».
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
         navigator.share({ title: document.title, url: location.href }).catch(function () {});
       } else {
         copier(location.href, T('Lien de la page copié.'));
