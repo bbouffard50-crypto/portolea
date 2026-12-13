@@ -36,9 +36,21 @@
       <label for="contact-site">Ne pas remplir</label>
       <input id="contact-site" name="site" tabindex="-1" autocomplete="off">
     </div>
-    <!-- Anti-robots Cloudflare Turnstile (audit D100) : le script insère le champ cf-turnstile-response, vérifié par la fonction. -->
+    <!-- Anti-robots Cloudflare Turnstile (audit D100) : le script insère le champ cf-turnstile-response, vérifié par la fonction.
+         En local (robot de recette, build sur le Mac), le widget refuserait le domaine : rien n'est chargé, l'envoi est signalé en ligne seulement. -->
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtB8O72omWkQNQu" data-language="auto"></div>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script>(function () {
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var zone = document.querySelector('.cf-turnstile');
+  if (local) {
+    zone.className = 'n-champ__aide';
+    zone.textContent = 'Envoi possible sur le site en ligne seulement (vérification anti-robots).';
+    document.addEventListener('DOMContentLoaded', function () { zone.closest('form').querySelector('[type=submit]').disabled = true; });
+    return;
+  }
+  var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true; s.defer = true;
+  document.head.appendChild(s);
+})();</script>
     <p class="n-champ__aide">Votre adresse sert uniquement à vous répondre. Les messages sont effacés au bout d’un an. Voir la page <a href="/fr/confidentialite/">Confidentialité</a>.</p>
     <p><button class="n-btn n-btn--primaire" type="submit">Envoyer</button></p>
   </form>
