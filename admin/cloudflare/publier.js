@@ -49,9 +49,8 @@ export function verdict(texte) {
   return m ? m[1] : null;
 }
 
-async function recette(env, sha) { // le dernier procès-verbal de ce commit (docs/recettes/<date>-<7 caractères>.md, sur main)
-  const l = await github(env, "/contents/docs/recettes?ref=main", { absent: true });
-  const pv = (l || []).map((x) => x.name).filter((n) => n.endsWith(`-${sha.slice(0, 7)}.md`)).sort();
+async function recette(env, sha, noms) { // le dernier procès-verbal de ce commit (docs/recettes/<date>-<7 caractères>.md, sur main)
+  const pv = noms.filter((n) => n.endsWith(`-${sha.slice(0, 7)}.md`)).sort();
   if (!pv.length) return null;
   const fichier = pv[pv.length - 1];
   const texte = await github(env, `/contents/docs/recettes/${encodeURIComponent(fichier)}?ref=main`, BRUT);
@@ -62,10 +61,20 @@ async function recette(env, sha) { // le dernier procès-verbal de ce commit (do
 const etatDe = (x) => (["queued", "waiting", "pending", "requested"].includes(x.status) ? "en file"
   : x.status !== "completed" ? "en cours" : ETATS[x.conclusion] || x.conclusion || "?");
 
+// Promotion lancée à la main : head_sha est la tête de main, le commit promu est dans le titre (run-name de promouvoir.yml).
+const commitPromu = (run) => run.event === "push" ? run.head_sha.slice(0, 7)
+  : ((run.display_title || "").match(/\b([0-9a-f]{7,40})$/) || [])[1]?.slice(0, 7) || null;
+
 const resumer = (run) => ({ id: run.id, nom: run.name, cible: WORKFLOWS[run.name], etat: etatDe(run),
   debut: run.run_started_at || run.created_at, fin: run.status === "completed" ? run.updated_at : null,
-  commit: run.name === "Promouvoir en production" && run.event !== "push" ? null : run.head_sha.slice(0, 7), lien: run.html_url,
+  commit: run.name === "Promouvoir en production" ? commitPromu(run) : run.head_sha.slice(0, 7), lien: run.html_url,
   par: { schedule: "la nuit", push: "l'admin", workflow_dispatch: "à la main" }[run.event] || run.event });
+
+async function raisons(env, jobs) { // annotations d'erreur des étapes en échec (BLOQUANT du robot de recette, recette/robot.py)
+  const l = await Promise.all(jobs.filter((j) => j.conclusion === "failure").map((j) => github(env, `/check-runs/${j.id}/annotations`, { absent: true })));
+  return l.flat().filter((a) => a && a.annotation_level === "failure" && !/^Process completed with exit code/.test(a.message))
+    .map((a) => a.message.trim()).slice(0, 8);
+}
 
 async function executions(env) {
   try {
@@ -73,7 +82,9 @@ async function executions(env) {
     const res = runs.map(resumer);
     const promotion = res.find((x) => x.nom === "Promouvoir en production");
     await Promise.all(res.filter((x) => x.etat === "en cours" || x.etat === "en file" || x === promotion).map(async (x) => {
-      x.etapes = (await github(env, `/actions/runs/${x.id}/jobs`)).jobs.map((j) => ({ nom: j.name, etat: etatDe(j) }));
+      const jobs = (await github(env, `/actions/runs/${x.id}/jobs`)).jobs;
+      x.etapes = jobs.map((j) => ({ nom: j.name, etat: etatDe(j) }));
+      if (x === promotion && x.etat === "échec") x.raisons = await raisons(env, jobs);
     }));
     return res;
   } catch (err) {
@@ -97,8 +108,14 @@ export async function mesurer(env) {
   const shaDev = ((await github(env, "/contents/dev-commit.txt?ref=donnees", BRUT)) || "").trim();
   const [tete, dev, prod, runs, devLe, prodLe] = await Promise.all([commit(env, "main"), shaDev ? commit(env, shaDev) : null,
     commit(env, "prod"), executions(env), publieLe(env, "dev-commit.txt"), publieLe(env, "publie.txt")]);
-  const [pv, attenteDev, attenteProd] = await Promise.all([dev ? recette(env, dev.sha) : null, dev ? ecart(env, dev.sha, "main") : [],
+  const noms = ((await github(env, "/contents/docs/recettes?ref=main", { absent: true })) || []).map((x) => x.name);
+  const [pv, attenteDev, attenteProd] = await Promise.all([dev ? recette(env, dev.sha, noms) : null, dev ? ecart(env, dev.sha, "main") : [],
     dev && prod ? ecart(env, prod.sha, dev.sha) : []]);
+  // La file de mise en production : chaque version en attente avec le verdict de sa recette (null : pas faite).
+  await Promise.all(attenteProd.slice(0, 30).map(async (c) => {
+    const r = c.court === dev.court ? pv : await recette(env, c.court, noms);
+    c.recette = r ? r.verdict : null;
+  }));
   return {
     a_jour: true, depot: DEPOT, main: tete,
     local: { commit: tete, adresse: `https://github.com/${DEPOT}/commits/main`, en_ligne: true, modifies: 0, a_pousser: 0, en_retard: 0, construit_le: null },

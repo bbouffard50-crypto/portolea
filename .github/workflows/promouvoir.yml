@@ -3,6 +3,8 @@
 # Puis pose l'étiquette `prod` sur ce commit (la tâche de nuit reconstruit ensuite toujours ce commit-là) et publie.
 # Retour arrière : relancer avec le commit précédent, ou Cloudflare Pages → portolea → Deployments → « Rollback ».
 name: Promouvoir en production
+# Le commit promu dans le titre de l'exécution : l'admin (vue Publications) le lit, head_sha ne le dit pas sur un lancement à la main.
+run-name: "Promouvoir en production ${{ inputs.commit || (github.event_name == 'push' && github.sha) || 'dev' }}"
 on:
   workflow_dispatch:
     inputs:

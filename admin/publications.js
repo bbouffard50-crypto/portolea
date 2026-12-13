@@ -45,14 +45,41 @@
       poste('Dev', dev, d, 'dev'), poste('Production', prod, p, 'prod'));
   }
 
+  // Où en est la file de mise en production, en une phrase : en cours, refusée (et pourquoi), à jour, ou en attente.
+  function file(derniere) {
+    const { dev, prod } = etat, n = prod.en_attente.length;
+    if (derniere && actif(derniere)) {
+      const etape = (derniere.etapes || []).find(actif);
+      return [el('p', {}, badge(derniere.etat), ` Mise en production${derniere.commit ? ` de ${derniere.commit}` : ''} depuis ${duree(derniere.debut)}`,
+        etape ? ` — étape : ${etape.nom}` : '', '. Elle dure 15 à 25 min ; cette page se relit seule.')];
+    }
+    if (!n) return [el('p', {}, badge('à jour', 'modifie'), ' Tout ce qui est sur dev est en production.')];
+    const r = [el('p', {}, el('strong', {}, pluriel(n, 'changement')), ` attend${n > 1 ? 'ent' : ''} la production (en ligne : ${prod.commit ? prod.commit.court : '?'}, dev : ${dev.commit ? dev.commit.court : '?'}).`)];
+    if (derniere && derniere.etat === 'échec' && prod.commit && derniere.commit !== prod.commit.court) {
+      r.push(el('p', {}, badge('refusée', 'archive'), ` La dernière mise en production (${derniere.commit || '?'}, ${quand(derniere.debut)}) a été arrêtée par la recette : rien n'a été publié.`));
+      if ((derniere.raisons || []).length) r.push(el('ul', {}, ...derniere.raisons.map(x => el('li', {}, x))));
+      else r.push(aide('Raison : voir le lien « détail » ci-dessous.'));
+    }
+    return r;
+  }
+
+  function attente(commits) { // la file : version par version, celle qui est sur dev et le verdict de sa recette
+    const sur = etat.dev.commit && etat.dev.commit.court;
+    const v = { VERT: badge('recette verte', 'modifie'), ROUGE: badge('recette rouge', 'archive') };
+    return el('details', { open: commits.length <= 25 ? '' : null }, el('summary', {}, `Versions en attente, de la plus récente à la plus ancienne (${commits.length})`),
+      el('ul', {}, ...commits.map(c => el('li', {}, ...version(c), ...(c.court === sur ? [' ', badge('sur dev', 'brouillon')] : []),
+        ...(c.recette !== undefined ? [' ', v[c.recette] || badge('recette pas faite')] : [])))));
+  }
+
   function promotion() {
     const { dev, prod, recette, blocages } = etat, bloc = [];
+    const derniere = (etat.executions || []).find(x => x.nom === 'Promouvoir en production');
+    bloc.push(...file(derniere));
     if (dev.commit) bloc.push(el('p', {}, 'Version qui partirait : ', ...version(dev.commit)));
-    if (prod.en_attente.length) bloc.push(liste(`Ce qu'elle apporte (${pluriel(prod.en_attente.length, 'changement')})`, prod.en_attente));
+    if (prod.en_attente.length) bloc.push(attente(prod.en_attente));
     bloc.push(el('p', {}, 'Recette : ', recette ? badge(recette.verdict === 'VERT' ? 'verte' : 'rouge', recette.verdict === 'VERT' ? 'modifie' : 'archive') : badge('pas faite'),
       recette ? ` ${recette.fichier}` : ''));
     if (recette && recette.resume) bloc.push(aide(recette.resume));
-    const derniere = (etat.executions || []).find(x => x.nom === 'Promouvoir en production');
     if (derniere && derniere.etapes) {
       bloc.push(el('p', {}, `Dernière mise en production (${quand(derniere.debut)}${derniere.commit ? `, version ${derniere.commit}` : ''}) : `, badge(derniere.etat), ' ',
         el('a', { href: derniere.lien, target: '_blank', rel: 'noopener' }, 'détail')));

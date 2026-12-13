@@ -641,6 +641,8 @@ def main(argv=None):
     for c in constats:  # lisible dans le journal de GitHub Actions sans télécharger le rapport
         if c["gravite"] == "bloquant":
             print(f"BLOQUANT [{c['etape']}] {c['titre']} {c['page']} {c['detail'][:300]!r}")
+            if os.environ.get("GITHUB_ACTIONS"):  # annotation : l'admin (vue Publications) la lit sans ouvrir le journal
+                print(f"::error title=Recette rouge::{c['titre']} {c['page']}".replace("\n", " ")[:400])
     print(f"{'VERT' if vert else 'ROUGE'} : {sortie / 'rapport.md'}" + (f" (copie propre : {depot})" if a.garder and a.commit else ""))
     return 0 if vert else 1
 

@@ -23,7 +23,11 @@ function faux({ pv = null, branches = {}, runs = [] } = {}) {
     if (chemin === "/contents/docs/recettes?ref=main") return Response.json(pv ? [{ name: "2026-12-12-autre00.md" }, { name: `2026-12-13-${DEV.slice(0, 7)}.md` }] : []);
     if (chemin.startsWith("/contents/docs/recettes/") && raw) return new Response(`# Recette\n**VERDICT : ${pv}** — tout passe\n`);
     if (chemin === "/actions/runs?per_page=100") return Response.json({ workflow_runs: runs });
+    if (chemin === "/actions/runs/9/jobs") return Response.json({ jobs: [{ id: 91, name: "recette / construire", status: "completed", conclusion: "failure" },
+      { id: 92, name: "publier", status: "completed", conclusion: "skipped" }] });
     if (chemin.match(/^\/actions\/runs\/\d+\/jobs$/)) return Response.json({ jobs: [{ name: "construire", status: "in_progress" }] });
+    if (chemin === "/check-runs/91/annotations") return Response.json([{ annotation_level: "failure", message: "Test site en échec : test_x " },
+      { annotation_level: "failure", message: "Process completed with exit code 1." }, { annotation_level: "warning", message: "Node 20" }]);
     if (chemin === "/git/ref/heads/main") return Response.json({ object: { sha: MAIN } });
     const b = chemin.match(/^\/git\/refs\/heads\/(.+)$/);
     if (b && m === "PATCH") { if (!(b[1] in branches)) return new Response("{}", { status: 422 }); branches[b[1]] = JSON.parse(o.body).sha; return Response.json({}); }
@@ -68,5 +72,18 @@ test("Mettre en production : seulement sur recette verte du commit de dev, branc
     assert.equal(f.branches.promouvoir, DEV);
     const i = f.appels.indexOf("DELETE /git/refs/heads/promouvoir");
     assert.ok(i >= 0 && f.appels[i + 1] === "POST /git/refs");
+  } finally { f.fin(); }
+});
+
+test("File de mise en production : commit promu lu dans le titre, raisons d'une recette rouge, verdict par version", async () => {
+  const f = faux({ pv: "VERT", runs: [{ id: 9, name: "Promouvoir en production", display_title: "Promouvoir en production 0332676abc",
+    status: "completed", conclusion: "failure", head_sha: MAIN, event: "workflow_dispatch", created_at: "2026-12-13T08:10:00Z", updated_at: "x", html_url: "u" }] });
+  try {
+    const m = await P.mesurer(f.env);
+    const r = m.executions[0];
+    assert.equal(r.commit, "0332676");
+    assert.equal(r.etat, "échec");
+    assert.deepEqual(r.raisons, ["Test site en échec : test_x"]);
+    assert.deepEqual(m.prod.en_attente, [{ court: "aaaaaaa", titre: "Un", recette: null }]);
   } finally { f.fin(); }
 });
