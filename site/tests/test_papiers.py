@@ -60,6 +60,9 @@ class Script(unittest.TestCase):
         r = json.loads(node(f"console.log(JSON.stringify(P.lireMrz({json.dumps(abime)})))"))
         self.assertEqual(r["doutes"], ["date de naissance"])
         self.assertIn("erreur", json.loads(node("console.log(JSON.stringify(P.lireMrz('n importe quoi')))")))
+        mal_lu = TD3.replace("P<FRAERIKSSON", "P<FPRERIKSSON")  # code pays sans clé de contrôle, mal lu
+        r = json.loads(node(f"console.log(JSON.stringify(P.lireMrz({json.dumps(mal_lu)})))"))
+        self.assertEqual(r["doutes"], ["pays de délivrance"])
 
     def test_fichier_sailclear(self):
         equipage = [{"prenom": "Anna", "autres_prenoms": "Maria", "nom": "Eriksson", "sexe": "F", "nationalite": "FR", "naissance": "1974-08-12",

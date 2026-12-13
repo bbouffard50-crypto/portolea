@@ -380,3 +380,4 @@
 - 2026-12-13 : noyau JS unique (D102) : `site.js` expose `window.portolea` (T, esc, creer, date, modale, client Supabase `sb` à délai de 15 s) ; avis, compte,
   proposer, envoi, partage, fréquentation, recherche, zone reprennent le noyau et leurs textes passent par `T('…')` → catalogue `assets/textes.{lg}.json` et
   bloc `#textes` par page (traduction automatique D043) ; plus de copies de scripts par langue. Reste : `itineraire-page.js` (283 chaînes), carte, météo, papiers.
+- 2026-12-13 : recette de d52ab1f (D099 OK sous la CSP de dev) → un code pays inconnu dans la bande du passeport (pays de délivrance, nationalité, sans clé de contrôle) est signalé au lieu de « Passeport lu » ; test ajouté, spécimen allemand « D<< » sans fausse alerte.

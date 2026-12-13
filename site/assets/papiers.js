@@ -64,6 +64,8 @@
     if (controle(numero) !== cn) doutes.push('numéro');
     if (controle(ddn) !== cddn) doutes.push('date de naissance');
     if (controle(exp) !== cexp) doutes.push('date d’expiration');
+    if (!pays(emetteur)) doutes.push('pays de délivrance');  // sans clé de contrôle : un code inconnu trahit une lettre mal lue
+    if (!pays(nat)) doutes.push('nationalité');
     return {
       personne: { document: doc, numero: numero.replace(/</g, ''), pays_emission: pays(emetteur), nationalite: pays(nat),
         naissance: dateMrz(ddn, true), expiration: dateMrz(exp, false), sexe: sexe === 'F' ? 'F' : sexe === 'M' ? 'M' : 'X',
