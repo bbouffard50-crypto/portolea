@@ -176,6 +176,7 @@ class Traducteur:
     def __init__(self, lg):
         self.lg, self.table, self.manquants = lg, lire(lg), {}
         self.page, self.vus, self.rates = None, 0, 0
+        self.memo, self.journal = {}, None  # fragments déjà traduits (audit F-P5) ; blocs consultés par le fragment en cours
 
     def bloc(self, source):
         """La traduction d'un texte marqué, ou None (alors relevé comme manquant)."""
@@ -189,13 +190,34 @@ class Traducteur:
                 nouveaux = dict(zip(ns, NOMBRE.findall(source)))
                 t = NOMBRE.sub(lambda m: nouveaux.get(m.group(), m.group()), modele)
         if t is None:
-            self.rates += 1
-            m = self.manquants.setdefault(source, {"n": 0, "exemple": self.page})
-            m["n"] += 1
+            self.manque(source)
+        if self.journal is not None:
+            self.journal.append((source, t is None))
         return t
 
+    def manque(self, source):
+        self.rates += 1
+        m = self.manquants.setdefault(source, {"n": 0, "exemple": self.page})
+        m["n"] += 1
+
     def fragment(self, fragment, attribut=False):
-        """Un contenu de bloc (balises en ligne comprises) traduit, ou None. Les espaces des bords sont conservés."""
+        """Un contenu de bloc (balises en ligne comprises) traduit, ou None. Les espaces des bords sont conservés. Un fragment
+        déjà vu (libellés, menus, pied de page : la plupart reviennent sur chaque page) n'est pas retraduit ; ses blocs comptent
+        comme s'il l'était (vus, ratés, manquants), la page est jugée de même."""
+        cle = (fragment, attribut)
+        if cle in self.memo:
+            t, blocs = self.memo[cle]
+            for source, rate in blocs:
+                self.vus += 1
+                if rate:
+                    self.manque(source)
+            return t
+        self.journal = []
+        t = self._fragment(fragment, attribut)
+        self.memo[cle], self.journal = (t, self.journal), None
+        return t
+
+    def _fragment(self, fragment, attribut):
         gauche = fragment[:len(fragment) - len(fragment.lstrip())]
         droite = fragment[len(fragment.rstrip()):]
         coeur = fragment.strip()
@@ -485,7 +507,8 @@ def multilingue(fichiers, d, site, scripts):
     de la langue ; un seul jeu de scripts, D102) ;
     page racine x-default ; 404 par langue ; redirections des pages omises vers le français.
     """
-    pages_fr = {c: t for c, t in fichiers.items() if (c.startswith("fr/") or c == "404.html") and c.endswith(".html")}
+    pages_fr = [c for c in fichiers if (c.startswith("fr/") or c == "404.html") and c.endswith(".html")]  # lues une à une (audit P-E1)
+    brouillons = type(fichiers)() if not isinstance(fichiers, dict) else {}  # versions traduites avant la passe 2, sur disque comme `fichiers`
     versions = defaultdict(dict)  # chemin fr -> {lg : chemin lg}
     for c in pages_fr:
         versions[chemin_de(c)][PIVOT] = chemin_de(c)
@@ -496,9 +519,9 @@ def multilingue(fichiers, d, site, scripts):
         tr.page, sources = "assets/textes.json", {nom: textes_js(script) for nom, script in scripts.items()}
         textes = {x: t for x in dict.fromkeys(y for v in sources.values() for y in v) for t in [tr.bloc(x)] if t is not None}
         fichiers[f"assets/textes.{lg}.json"] = json.dumps(textes, ensure_ascii=False, separators=(",", ":"))
-        for c, texte in pages_fr.items():
+        for c in pages_fr:
             tr.page = c
-            t = tr.html(texte)
+            t = tr.html(fichiers[c])
             if t is None:
                 omises.append(chemin_de(c))
                 continue
@@ -513,7 +536,8 @@ def multilingue(fichiers, d, site, scripts):
             t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
             t = t.replace('data-zones="/assets/zones.json', f'data-zones="/assets/zones.{lg}.json')  # carte du bassin (D060 lot B)
             versions[chemin_de(c)][lg] = cible
-            traduites[(lg, c)] = (cible, t)
+            traduites[(lg, c)] = cible
+            brouillons[f"{lg}/{c}"] = t
         rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,
                        "manquants": tr.manquants}
         for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), ("zones", set())):  # zones : noms de zones et chemins seulement
@@ -536,14 +560,14 @@ def multilingue(fichiers, d, site, scripts):
                 fichiers[f"{lg}/llms.txt"] = traduire_chemins(html.unescape("\n".join(lignes)), lg, corr)  # texte brut, pas HTML
     # Passe 2 : hreflang, liens de langue, liens vers une page omise -> français, écriture
     publiees = {c for v in versions.values() for c in v.values()}
-    for c, texte in pages_fr.items():
-        v = versions[chemin_de(c)]
+    for c in pages_fr:
+        texte, v = fichiers[c], versions[chemin_de(c)]
         if c != "404.html":
             texte = texte.replace('<link rel="canonical"', hreflang(v, chemin_de(c), site) + '\n<link rel="canonical"', 1)
         fichiers[c] = bascule(texte, PIVOT, v, publiees)
     fichiers["fr/404.html"] = fichiers["404.html"]
-    for (lg, c), (cible, t) in traduites.items():
-        v = versions[chemin_de(c)]
+    for (lg, c), cible in traduites.items():
+        t, v = brouillons.pop(f"{lg}/{c}"), versions[chemin_de(c)]
         if c != "404.html":
             t = t.replace('<link rel="canonical"', hreflang(v, chemin_de(c), site) + '\n<link rel="canonical"', 1)
         t = bascule(t, lg, v, publiees)

@@ -28,6 +28,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 sys.path.insert(0, str(ICI))
+import disque  # noqa: E402  (audit P-E1 : fichiers construits sur disque)
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import page_accueil  # noqa: E402
@@ -346,7 +347,7 @@ def assembler():
     # Calendrier des événements (D039) : le générateur d'itinéraire le lit au premier calcul
     agenda = json.dumps(evenements.publics(evenements.lire(), d["chemins_lieux"]), ensure_ascii=False, separators=(",", ":"))
     itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(d, a_construire, rangs)
-    fichiers = {"assets/site.css": styles, "assets/recherche.json": index, "assets/evenements.json": agenda,
+    fichiers = disque.Fichiers({"assets/site.css": styles, "assets/recherche.json": index, "assets/evenements.json": agenda,
                 "assets/compte.css": (ICI / "assets/compte.css").read_text(encoding="utf-8"),  # pages du compte seulement (D038)
                 "assets/papiers.css": (ICI / "assets/papiers.css").read_text(encoding="utf-8"),  # onglet Bateau et équipage (D099)
                 "assets/avis.css": (ICI / "assets/avis.css").read_text(encoding="utf-8"),  # panneau d'avis des fiches (D042)
@@ -359,7 +360,7 @@ def assembler():
                 "assets/itineraire-fiches.json": json.dumps(itineraire_fiches, ensure_ascii=False, separators=(",", ":")),
                 "assets/itineraire-cotes.json": (ICI / "contenu/cotes.json").read_text(encoding="utf-8"),  # côtes des planches (etl/portes_passage.py --cotes)
                 "assets/itineraire-large.json": itineraire_large(itineraire_moteur), "assets/cine3d.js": cine3d(),  # D086 : cinéma 3D
-                "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))}  # D060 lot B : zones de la carte du bassin
+                "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))})  # D060 lot B : zones de la carte du bassin ; sur disque (audit P-E1)
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
     # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui
     # garde l'ancienne feuille en cache ne l'applique plus au nouveau HTML.
@@ -466,10 +467,13 @@ def binaires():
 def ecrire(fichiers):
     if DIST.exists():
         shutil.rmtree(DIST)
-    for chemin, texte in fichiers.items():
+    for chemin in fichiers:
         cible = DIST / chemin
         cible.parent.mkdir(parents=True, exist_ok=True)
-        cible.write_text(texte, encoding="utf-8")
+        if isinstance(fichiers, disque.Fichiers):
+            fichiers.copier_vers(chemin, cible)  # sans repasser par la mémoire
+        else:
+            cible.write_text(fichiers[chemin], encoding="utf-8")
     for chemin, source in binaires().items():
         (DIST / chemin).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, DIST / chemin)
