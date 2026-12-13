@@ -107,6 +107,7 @@ contenu ». 2 à 3 min. Photo illisible : `data/admin/photos-refusees.jsonl`. `e
 est en ligne et absent ici : une publication du Mac ou du codespace ne retire plus une photo préparée en ligne. Vignettes de
 l'admin en ligne : `/vignette/<id>.webp` relayé depuis portolea-binaires. Test `photos.test.mjs` (dépôt par le Worker, puis
 photos_attente.py sur les mêmes fichiers, images réelles).
+Vue « Campagnes » (D098) en ligne aussi (`campagnes.js` du Worker, secret `CAMPAGNE_URL`) : même résumé que campagnes.py (`campagnes.test.mjs`).
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
