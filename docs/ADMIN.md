@@ -69,7 +69,8 @@ Restent dans le codespace : Garder / Adopter un écart et accepter un lieu propo
 Tests croisés JS/Python (13) : mêmes réponses Supabase, et 500 avis au hasard sur des fiches réelles pour le score.
 Lot 2a (12/12) : Tableaux, Carte, Îles et zones en ligne (`fiches.js` = corrections.py + etat/enregistrer_* de serveur.py).
 `data/admin/corrections.json` se lit et s'écrit sur GitHub (main, API contents, secret GITHUB_JETON : jeton fin du fondateur,
-Contents et Actions en écriture sur `portolea` seul, **expire le 11/01/2027** : le recréer, puis `wrangler secret put GITHUB_JETON`).
+Contents et Actions en écriture sur `portolea` seul ; régénéré le 13/12/2026 sans date d'expiration, révocable sur
+github.com/settings/personal-access-tokens « Admin Portolea Cloudflare » ; en cas de fuite : Regenerate, puis `wrangler secret put GITHUB_JETON`).
 Chaque enregistrement est un commit « Admin en ligne : … » : contenu.yml met la production à jour, comme depuis le codespace.
 Sources des lieux, adresses des pages et tableaux (texte automatique, bref, médias) : instantané du déploiement ; une fiche
 publiée après le déploiement n'a son lien « Fiche ↗ » qu'au suivant. Services des ports cachés (lot 2b). Fichier réécrit octet
