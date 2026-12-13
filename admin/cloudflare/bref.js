@@ -44,7 +44,7 @@ export function colonneFondateur(inst, genre, champ, valeur, auto) {
 
 /** La ligne du CSV d'un lieu, telle qu'ecrire() la refait : nom, zone et « _auto » de l'instantané, colonnes du fondateur ;
  * un lieu sans formulaire garde {lieu, colonnes du fondateur}, ou disparaît s'il n'en a plus (comme dans ecrire()). */
-function poserLigne(inst, csv, genre, cle, fondateur, f) {
+export function poserLigne(inst, csv, genre, cle, fondateur, f) {
   const idx = inst.bref.index;
   const rang = (k) => (a(idx, k) && idx[k][0] === genre ? idx[k][1] : Infinity);
   if (genre === "port") fondateur = Object.fromEntries(Object.entries(fondateur).filter(([k]) => inst.bref.regles.port.champs.includes(k)));
@@ -184,7 +184,7 @@ export function poserServices(inst, csv, cle, choix) {
 }
 
 /** Le formulaire de l'instantané si `cle` en a un de ce genre (sa ligne du CSV est alors refaite en entier), sinon null. */
-async function formulaireDu(env, inst, cle, genre) {
+export async function formulaireDu(env, inst, cle, genre) {
   const idx = inst.bref.index;
   return a(idx, cle) && idx[cle][0] === genre ? formulaire(env, inst, cle) : null;
 }

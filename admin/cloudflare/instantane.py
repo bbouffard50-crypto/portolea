@@ -142,6 +142,7 @@ def instantane():
         "bref": bref(d),
         "services": [[cle, libelle, tarif] for cle, libelle, _, tarif in serveur.services_port.SERVICES],
         "services_auto": services_auto(d, lieux),
+        "noms_traces": serveur.zones_mouillages.lire_noms(),
         "photos_sur_fiche": sorted({g["avis_photo"] for v in galeries.values() for g in v if g.get("avis_photo")}),
     }
 
@@ -150,4 +151,7 @@ if __name__ == "__main__":
     (ICI / "genere").mkdir(exist_ok=True)
     # les tableaux (texte automatique, bref, médias) : servis tels quels par le Worker, sans les relire (CPU)
     (ICI / "genere/tableau.json").write_text(json.dumps(serveur.tableau(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # vue « Sources » (lot 4a) : l'état des collectes au déploiement
+    (ICI / "genere/sources.json").write_text(json.dumps(serveur.collectes.mesurer(serveur.donnees.charger()), ensure_ascii=False,
+                                                        separators=(",", ":")), encoding="utf-8")
     (ICI / "genere/instantane.json").write_text(json.dumps(instantane(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -88,6 +88,11 @@ Lot 3 (13/12) : « Mettre à jour le site » pousse main sur `deployer-dev` ; vu
 (`publier.js` = publications.py par l'API GitHub : dev-commit.txt de `donnees`, étiquette `prod`, docs/recettes sur main,
 Actions). Le Worker revérifie la recette verte du commit de dev, puis refait la branche `promouvoir` (D087 inchangée).
 Lecture comparée au Python sur le vrai dépôt le 13/12 (identique) ; boutons testés sur un faux GitHub (`publier.test.mjs`, 2).
+Lot 4a (13/12) : import Google Earth (.kml, .kmz dézippé par DecompressionStream), « À rattacher » (rattacher, créer, écarter),
+lieu proposé → colonnes du fondateur (`reporter`), vue « Sources » (instantané du déploiement, `genere/sources.json`) : `traces.js`.
+Tests `traces.test.mjs` (2) : mêmes aperçus et mêmes fichiers que zones_mouillages.py, serveur.trace et proposition.reporter.
+Écart connu : un sommet sur un degré rond s'écrit -61 (JS) au lieu de -61.0 (Python), même valeur.
+Restent : export et import JSON (lot 4b), envoi de photos (lot 4c) ; en ligne, un message renvoie au codespace.
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »

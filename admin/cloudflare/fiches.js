@@ -5,7 +5,7 @@
 
 import { arrondi } from "./evaluation.js";
 
-const CHAMPS_LIEU = ["nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
+export const CHAMPS_LIEU = ["nom", "type", "sous_type", "zone_key", "lat", "lon", "coord_status", "note", "statut_publication",
   "description", "activites", "nature_repere", "zone", "reperes", "autres_noms"];
 const CHAMPS_ZONE = ["nom", "parent", "texte", "activites"];
 const NATURES = ["mouillage", "repere"];
@@ -85,7 +85,7 @@ function coord(edition, valeur, axe) {
   return arrondi(v, 7);
 }
 
-function anneau(edition, valeur) {
+export function anneau(edition, valeur) {
   if (!Array.isArray(valeur) || valeur.some((p) => !Array.isArray(p) || p.length !== 2)) throw erreur("Zone : une liste de sommets [longitude, latitude].");
   const sommets = valeur.map(([lon, lat]) => [coord(edition, lon, "lon"), coord(edition, lat, "lat")]);
   if (sommets.length > 1 && sommets[0][0] === sommets.at(-1)[0] && sommets[0][1] === sommets.at(-1)[1]) sommets.pop();
@@ -93,14 +93,14 @@ function anneau(edition, valeur) {
   return sommets;
 }
 
-function zone(edition, valeur) {
+export function zone(edition, valeur) {
   if (!valeur || (Array.isArray(valeur) && !valeur.length)) return null;
   if (!Array.isArray(valeur)) throw erreur("Zone : une liste de sommets [longitude, latitude].");
   const anneaux = Array.isArray(valeur[0]) && valeur[0].length && Array.isArray(valeur[0][0]) ? valeur : [valeur];
   return anneaux.map((a) => anneau(edition, a));
 }
 
-function ponton(edition, valeur) {
+export function ponton(edition, valeur) {
   if (!valeur || (Array.isArray(valeur) && !valeur.length)) return null;
   if (!Array.isArray(valeur) || valeur.length !== 2) throw erreur("Ponton : un point [longitude, latitude].");
   return [coord(edition, valeur[0], "lon"), coord(edition, valeur[1], "lat")];
@@ -111,7 +111,7 @@ export function genreRepere(nom) {
   return (MOTS_GENRE.find(([, motif]) => motif.test(t)) || ["repere"])[0];
 }
 
-function reperes(edition, valeur) {
+export function reperes(edition, valeur) {
   if (!valeur || (Array.isArray(valeur) && !valeur.length)) return null;
   if (!Array.isArray(valeur) || valeur.some((r) => !r || typeof r !== "object" || Array.isArray(r))) throw erreur("Repères : une liste de {nom, genre, lon, lat}.");
   return valeur.map((r) => {
@@ -276,7 +276,7 @@ export function etatTexte(inst, corr) {
   return `{"lieux":[${morceaux.join(",")}],${JSON.stringify(reste).slice(1)}`;
 }
 
-function preparerLieu(inst, entree, corr, courants) {
+export function preparerLieu(inst, entree, corr, courants) {
   const E = inst.edition, sources = parCle(E.lieux);
   let cle = entree.k, source;
   if (!cle) { cle = nouvelleCle(); source = null; }

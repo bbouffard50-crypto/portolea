@@ -13,15 +13,18 @@ import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre } 
 import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lireBref, lireServices } from "./bref.js";
 import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
+import { importerKML, reporter, trace } from "./traces.js";
+const LOT_4B = "Export et import de fiches (JSON) : pas encore dans l'admin en ligne (lot 4b), utilisez le codespace. Les fichiers Google Earth (.kml, .kmz) s'importent ici.";
 import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
-async function tableau(env) { // instantané des tableaux, servi sans être relu (CPU)
-  const r = await env.ASSETS.fetch(new Request("https://assets.local/donnees/tableau.json"));
+async function tableau(env, fichier = "tableau") { // instantané des tableaux (ou des sources), servi sans être relu (CPU)
+  const r = await env.ASSETS.fetch(new Request(`https://assets.local/donnees/${fichier}.json`));
   return r.text();
 }
+const avecEtat = async (env, inst, cle, corr, autres = "") => json(`{"k":${JSON.stringify(cle)},${autres}"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
 const json = (texte) => new Response(texte, { headers: { "Content-Type": "application/json; charset=utf-8" } });
 
 export const ROUTES = {
@@ -53,6 +56,19 @@ export const ROUTES = {
   "POST /api/construire": (env) => construire(env),
   "GET /api/publications": (env) => mesurer(env),
   "POST /api/promouvoir": (env, inst, e) => promouvoir(env, e),
+  // lot 4a : import de Google Earth, tracés à rattacher, lieu proposé, vue « Sources » (état au déploiement)
+  "GET /api/export": () => { throw new RangeError(LOT_4B); },
+  "POST /api/export": () => { throw new RangeError(LOT_4B); },
+  "GET /api/sources": async (env) => json(await tableau(env, "sources")),
+  "POST /api/import": async (env, inst, e) => {
+    if (!e.kml) throw new RangeError(LOT_4B);
+    const r = await importerKML(env, inst, e, aujourdhui());
+    if (!r.corr) return r;
+    const { corr, ...res } = r;
+    return json(`${JSON.stringify(res).slice(0, -1)},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
+  },
+  "POST /api/trace": async (env, inst, e) => { const r = await trace(env, inst, e, aujourdhui()); return avecEtat(env, inst, r.k, r.corr); },
+  "POST /api/reporter": (env, inst, e) => reporter(env, inst, e),
   "POST /api/lignes": async (env, inst, e) => {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
     return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
