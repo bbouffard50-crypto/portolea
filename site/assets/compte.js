@@ -2,6 +2,7 @@
    Parle à Supabase par son API REST (auth/v1, rest/v1) sans bibliothèque. Sans configuration : démo. */
 (function () {
   'use strict';
+  var P = window.portolea, T = P.T, sb = P.sb;
   var racine = document.querySelector('.k-compte');
   if (!racine) return;
   var cfg = {
@@ -11,17 +12,8 @@
   };
   var LANGUE = document.documentElement.lang || 'fr';
   var URL_ESPACE = '/' + LANGUE + '/compte/', URL_CONNEXION = URL_ESPACE + 'connexion/';
-  var CLE_SESSION = 'portolea.session';
-  var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn', email: 'e-mail' };
-  // Le minimum utile (docs/ESPACE-USER.md §2) : identité, e-mail, nom. Rien d'autre n'est demandé.
-  var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
   var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
   var utilisateur = null, profil = null;
-
-  /* ---- session ---- */
-  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
-  function garder(s) { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); }
-  function oublier() { localStorage.removeItem(CLE_SESSION); }
 
   function lireFragment() {
     // Retour du fournisseur : jetons dans le fragment, jamais envoyés à un serveur ; le jeton du fournisseur est ignoré.
@@ -36,7 +28,7 @@
       try { texte = decodeURIComponent(texte); } catch (e) { /* déjà décodé */ }  // Supabase encode deux fois
       return { erreur: texte };
     }
-    garder({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'),
+    sb.garder({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'),
       expires_at: Math.floor(Date.now() / 1000) + (parseInt(p.get('expires_in'), 10) || 3600) });
     history.replaceState(null, '', location.pathname + ancre);
     window.portolea.enteteMembre();  // site.js est passé avant que la session soit gardée : l'en-tête affichait encore « Se connecter »
@@ -44,57 +36,15 @@
     return { ok: true };
   }
 
-  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
-    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
-  }
-  function api(chemin, options) {
-    options = options || {};
-    var s = session();
-    var entetes = { apikey: cfg.cle, 'Content-Type': 'application/json' };
-    if (s) entetes.Authorization = 'Bearer ' + s.access_token;
-    if (options.prefer) entetes.Prefer = options.prefer;
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, signal: delai(),
-      body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
-      .then(function (r) {
-        if (r.status === 204) return null;
-        return r.text().then(function (t) {
-          var json = t ? JSON.parse(t) : null;
-          if (!r.ok) {
-            var absent = json && (json.code === 'PGRST202' || json.code === 'PGRST205');  // table ou fonction pas encore créée (migration à exécuter)
-            var e = new Error(absent ? 'Cette fonction n’est pas encore activée sur Portolea : sa migration n’a pas été exécutée sur la base.'
-              : (json && (json.message || json.msg || json.error_description)) || ('Erreur ' + r.status));
-            e.code = json && json.code; e.statut = r.status; throw e;
-          }
-          return json;
-        });
-      });
-  }
-
-  function rafraichir() {
-    var s = session();
-    if (!s) return Promise.reject(new Error('anonyme'));
-    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
-    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } })
-      .then(function (j) {
-        garder({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in });
-        return session();
-      }, function () { oublier(); throw new Error('anonyme'); });
-  }
-
-  function connecter(fournisseur) {
-    var p = new URLSearchParams({ provider: fournisseur, redirect_to: location.origin + URL_ESPACE, scopes: SCOPES[fournisseur] || '' });
-    location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
-  }
-
   function lier(fournisseur) {
     var p = new URLSearchParams({ provider: fournisseur, redirect_to: location.origin + URL_ESPACE + '#connexions',
-      scopes: SCOPES[fournisseur] || '', skip_http_redirect: 'true' });
-    return api('/auth/v1/user/identities/authorize?' + p.toString()).then(function (j) { location.href = j.url; });
+      scopes: sb.SCOPES[fournisseur] || '', skip_http_redirect: 'true' });
+    return sb.api('/auth/v1/user/identities/authorize?' + p.toString()).then(function (j) { location.href = j.url; });
   }
 
   function deconnecter(partout) {
-    var fin = function () { oublier(); location.href = URL_CONNEXION; };
-    api('/auth/v1/logout?scope=' + (partout ? 'global' : 'local'), { method: 'POST' }).then(fin, fin);
+    var fin = function () { sb.oublier(); location.href = URL_CONNEXION; };
+    sb.api('/auth/v1/logout?scope=' + (partout ? 'global' : 'local'), { method: 'POST' }).then(fin, fin);
   }
 
   /* ---- affichage ---- */
@@ -108,7 +58,6 @@
     el.hidden = !texte;
   }
   function texte(sel, valeur) { racine.querySelectorAll(sel).forEach(function (el) { el.textContent = valeur; }); }
-  function dateFr(iso) { return new Date(iso).toLocaleDateString(LANGUE, { day: 'numeric', month: 'long', year: 'numeric' }); }
   function identitePrincipale() {
     var ids = (utilisateur && utilisateur.identities) || [];
     return ids[0] || { provider: 'email', identity_data: {} };
@@ -124,25 +73,25 @@
   /* ---- pages connexion / inscription ---- */
   function pageAcces() {
     if (!cfg.url) racine.querySelectorAll('.k-demo').forEach(function (el) { el.hidden = false; });
-    if (location.hash === '#supprime') { erreur('Votre compte a été supprimé. À bientôt sur l’eau.'); history.replaceState(null, '', location.pathname); }
-    else if (session() && cfg.url) { location.replace(URL_ESPACE); return; }
+    if (location.hash === '#supprime') { erreur(T('Votre compte a été supprimé. À bientôt sur l’eau.')); history.replaceState(null, '', location.pathname); }
+    else if (sb.session() && cfg.url) { location.replace(URL_ESPACE); return; }
     racine.addEventListener('click', function (e) {
       var b = e.target.closest('[data-fournisseur]');
       if (!b) return;
       var f = b.getAttribute('data-fournisseur');
-      if (!cfg.url) { dire('La connexion n’est pas encore activée sur ce site de test.'); return; }
-      if (b.hasAttribute('data-bientot')) { dire(NOMS[f] + ' arrive bientôt. Utilisez un autre compte en attendant.'); return; }
-      connecter(f);
+      if (!cfg.url) { dire(T('La connexion n’est pas encore activée sur ce site de test.')); return; }
+      if (b.hasAttribute('data-bientot')) { dire(T('{nom} arrive bientôt. Utilisez un autre compte en attendant.', { nom: sb.NOMS[f] })); return; }
+      sb.connecter(f);
     });
   }
 
   /* ---- espace membre ---- */
   function charger() {
-    return rafraichir()
-      .then(function () { return api('/auth/v1/user'); })
+    return sb.rafraichir()
+      .then(function () { return sb.api('/auth/v1/user'); })
       .then(function (u) {
         utilisateur = u;
-        return api('/rest/v1/profils?select=*&id=eq.' + u.id);
+        return sb.api('/rest/v1/profils?select=*&id=eq.' + u.id);
       })
       .then(function (rows) {
         profil = rows && rows[0] ? rows[0] : null;
@@ -154,10 +103,10 @@
   function finaliser() {
     var zone = racine.querySelector('[data-etat="finaliser"]');
     var form = zone.querySelector('[data-form-finaliser]');
-    zone.querySelector('[data-identite]').textContent = (NOMS[identitePrincipale().provider] || identitePrincipale().provider) + ' (' + (utilisateur.email || 'sans e-mail') + ')';
+    zone.querySelector('[data-identite]').textContent = (sb.NOMS[identitePrincipale().provider] || identitePrincipale().provider) + ' (' + (utilisateur.email || T('sans e-mail')) + ')';
     if (profil) { // nouvelle version des CGU : pseudo et langue déjà connus
       form.pseudo.value = profil.pseudo; form.pseudo.readOnly = true;
-      zone.querySelector('.t-lead').textContent = 'Nos conditions d’utilisation ont changé. Merci de les accepter pour continuer.';
+      zone.querySelector('.t-lead').textContent = T('Nos conditions d’utilisation ont changé. Merci de les accepter pour continuer.');
     } else if (!form.pseudo.value) form.pseudo.value = nomRecu();
     montrer('finaliser');
     form.pseudo.focus();
@@ -165,31 +114,31 @@
 
   function enregistrerInscription(form) {
     var pseudo = form.pseudo.value.trim();
-    if (!pseudoValide(pseudo)) return erreur('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.', form);
-    if (!form.cgu.checked) return erreur('Il faut accepter les conditions et confirmer votre âge pour créer le compte.', form);
+    if (!pseudoValide(pseudo)) return erreur(T('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.'), form);
+    if (!form.cgu.checked) return erreur(T('Il faut accepter les conditions et confirmer votre âge pour créer le compte.'), form);
     erreur('', form);
     // Inscription allégée (fondateur, 12/12/2026) : la langue est celle du site, l'alerte e-mail se règle dans « Mon profil »,
     // l'entreprise se crée au premier envoi d'un itinéraire ou dans « Mon entreprise ».
     var donnees = { pseudo: pseudo, langue: profil ? profil.langue : LANGUE, alertes_email: profil ? profil.alertes_email : false, cgu_version: cfg.cgu };
     var requete = profil
-      ? api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: donnees, prefer: 'return=representation' })
-      : api('/rest/v1/profils', { method: 'POST', corps: Object.assign({ id: utilisateur.id }, donnees), prefer: 'return=representation' });
+      ? sb.api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: donnees, prefer: 'return=representation' })
+      : sb.api('/rest/v1/profils', { method: 'POST', corps: Object.assign({ id: utilisateur.id }, donnees), prefer: 'return=representation' });
     requete.then(function (rows) {
       profil = rows[0];
       var consentements = [{ document: 'cgu', version: cfg.cgu }, { document: 'confidentialite', version: cfg.cgu }, { document: 'age', version: '15' }];
-      return api('/rest/v1/consentements', { method: 'POST', corps: consentements.map(function (c) { c.membre_id = utilisateur.id; return c; }) });
+      return sb.api('/rest/v1/consentements', { method: 'POST', corps: consentements.map(function (c) { c.membre_id = utilisateur.id; return c; }) });
     }).then(function () {
         history.replaceState(null, '', location.pathname);
         window.portolea.suivre('sign_up', { pro: 'non' });
-        dire('Bienvenue à bord, ' + profil.pseudo + ' !');
+        dire(T('Bienvenue à bord, {pseudo} !', { pseudo: profil.pseudo }));
         membre();
       })
-      .catch(function (e) { erreur(e.code === '23505' ? 'Ce pseudo est déjà pris, choisissez-en un autre.' : e.message, form); });
+      .catch(function (e) { erreur(e.code === '23505' ? T('Ce pseudo est déjà pris, choisissez-en un autre.') : e.message, form); });
   }
 
   function annulerInscription() {
     // Le fournisseur a créé la connexion avant le consentement : on l'efface, rien n'est gardé.
-    api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () { oublier(); location.href = URL_CONNEXION; },
+    sb.api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () { sb.oublier(); location.href = URL_CONNEXION; },
       function (e) { erreur(e.message); });
   }
 
@@ -199,8 +148,8 @@
     if (retour && /^\/[^/\\]/.test(retour)) { sessionStorage.removeItem('portolea.retour'); location.replace(retour); return; }
     montrer('membre');
     texte('[data-pseudo]', profil.pseudo);
-    texte('[data-role]', { membre: 'membre', confiance: 'contributeur de confiance', moderateur: 'modérateur', editeur: 'éditeur', admin: 'administrateur' }[profil.role] || profil.role);
-    texte('[data-depuis]', dateFr(profil.cree_le));
+    texte('[data-role]', { membre: T('membre'), confiance: T('contributeur de confiance'), moderateur: T('modérateur'), editeur: T('éditeur'), admin: T('administrateur') }[profil.role] || profil.role);
+    texte('[data-depuis]', P.date(profil.cree_le));
     remplirProfil();
     remplirConnexions();
     remplirDonnees();
@@ -213,7 +162,7 @@
 
   // Mes avis et mes suggestions (D042) : statut de relecture, motif d'un refus, lien vers la fiche créée.
   function chargerContributions() {
-    var STATUTS = { en_relecture: 'En relecture', publie: 'Publié', refuse: 'Refusé', retire: 'Retiré' };
+    var STATUTS = { en_relecture: T('En relecture'), publie: T('Publié'), refuse: T('Refusé'), retire: T('Retiré') };
     var ligne = function (titre, statut, motif, detail) {
       var li = document.createElement('li');
       var t = document.createElement('strong'); t.textContent = titre;
@@ -221,7 +170,7 @@
       s.textContent = STATUTS[statut] || statut;
       li.appendChild(t); li.appendChild(document.createTextNode(' ')); li.appendChild(s);
       if (detail) { var d = document.createElement('span'); d.className = 't-petit'; d.textContent = ' ' + detail; li.appendChild(d); }
-      if (motif) { var m = document.createElement('p'); m.className = 't-petit'; m.textContent = 'Motif : ' + motif; li.appendChild(m); }
+      if (motif) { var m = document.createElement('p'); m.className = 't-petit'; m.textContent = T('Motif : {motif}', { motif: motif }); li.appendChild(m); }
       return li;
     };
     var remplirListe = function (zone, lignes) {
@@ -230,20 +179,20 @@
       lignes.forEach(function (l) { ul.appendChild(l); });
       zone.replaceChildren(ul);
     };
-    api('/rest/v1/avis?select=id,ext_key,note,visite,statut,motif_refus&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
+    sb.api('/rest/v1/avis?select=id,ext_key,note,visite,statut,motif_refus&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
       texte('[data-compteur="avis"]', String(rows.length));
       remplirListe(racine.querySelector('[data-liste="avis"]'), rows.map(function (a) {
-        return ligne(a.ext_key.split('/').pop(), a.statut, a.motif_refus, a.note + '/5 · séjour ' + (a.visite || '').slice(0, 7));
+        return ligne(a.ext_key.split('/').pop(), a.statut, a.motif_refus, T('{note}/5 · séjour {mois}', { note: a.note, mois: a.visite ? P.mois(a.visite) : '' }));
       }));
     }, function () {});
-    api('/rest/v1/suggestions?select=id,genre,nom,ext_key,statut,motif_refus,place_ext_key,cree_le&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
-      var GENRES = { ajout: 'Lieu proposé', modification: 'Modification', erreur: 'Erreur signalée' };
+    sb.api('/rest/v1/suggestions?select=id,genre,nom,ext_key,statut,motif_refus,place_ext_key,cree_le&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
+      var GENRES = { ajout: T('Lieu proposé'), modification: T('Modification'), erreur: T('Erreur signalée') };
       remplirListe(racine.querySelector('[data-liste="suggestions"]'), rows.map(function (s) {
-        return ligne((GENRES[s.genre] || s.genre) + ' : ' + (s.nom || (s.ext_key || '').split('/').pop()), s.statut === 'publie' ? 'publie' : s.statut, s.motif_refus,
-          s.statut === 'publie' ? (s.genre === 'ajout' ? 'fiche créée' : 'fiche corrigée') : dateFr(s.cree_le));
+        return ligne(T('{genre} : {nom}', { genre: GENRES[s.genre] || s.genre, nom: s.nom || (s.ext_key || '').split('/').pop() }), s.statut === 'publie' ? 'publie' : s.statut, s.motif_refus,
+          s.statut === 'publie' ? (s.genre === 'ajout' ? T('fiche créée') : T('fiche corrigée')) : P.date(s.cree_le));
       }));
     }, function () {});
-    api('/rest/v1/photos?select=id&membre_id=eq.' + utilisateur.id + '&limit=200').then(function (rows) { texte('[data-compteur="photos"]', String(rows.length)); }, function () {});
+    sb.api('/rest/v1/photos?select=id&membre_id=eq.' + utilisateur.id + '&limit=200').then(function (rows) { texte('[data-compteur="photos"]', String(rows.length)); }, function () {});
   }
 
   function onglet() {
@@ -268,7 +217,7 @@
 
   function enregistrerProfil(f) {
     var pseudo = f.pseudo.value.trim();
-    if (!pseudoValide(pseudo)) return erreur('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.', f);
+    if (!pseudoValide(pseudo)) return erreur(T('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.'), f);
     var bateau = null;
     if (f.bateau_nom.value || f.bateau_type.value || f.bateau_longueur.value || f.bateau_tirant.value) {
       bateau = { nom: f.bateau_nom.value.trim() || null, type: f.bateau_type.value || null,
@@ -278,13 +227,13 @@
     var corps = { pseudo: pseudo, langue: f.langue.value, bateau: bateau, unites: { longueur: f.unite_longueur.value, vitesse: 'nd' },
       avatar_url: f.avatar.checked ? avatarRecu() : null, alertes_email: f.alertes.checked, courriels_voyage: f.voyages.checked };
     var alertesChange = corps.alertes_email !== !!profil.alertes_email;
-    api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
+    sb.api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
       .then(function (rows) {
         profil = rows[0];
-        if (alertesChange) return api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'alertes_email', version: cfg.cgu, accepte: corps.alertes_email } });
+        if (alertesChange) return sb.api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'alertes_email', version: cfg.cgu, accepte: corps.alertes_email } });
       })
-      .then(function () { erreur('', f); texte('[data-pseudo]', profil.pseudo); dire('Profil enregistré.'); })
-      .catch(function (e) { erreur(e.code === '23505' ? 'Ce pseudo est déjà pris.' : e.message, f); });
+      .then(function () { erreur('', f); texte('[data-pseudo]', profil.pseudo); dire(T('Profil enregistré.')); })
+      .catch(function (e) { erreur(e.code === '23505' ? T('Ce pseudo est déjà pris.') : e.message, f); });
   }
 
   function remplirConnexions() {
@@ -293,17 +242,17 @@
     liste.innerHTML = '';
     (utilisateur.identities || []).forEach(function (i) {
       var li = document.createElement('li');
-      var nom = document.createElement('strong'); nom.textContent = NOMS[i.provider] || i.provider;
+      var nom = document.createElement('strong'); nom.textContent = sb.NOMS[i.provider] || i.provider;
       var detail = document.createElement('span'); detail.className = 't-petit';
-      detail.textContent = ((i.identity_data && i.identity_data.email) || '') + ' · lié le ' + dateFr(i.created_at);
+      detail.textContent = T('{email} · lié le {date}', { email: (i.identity_data && i.identity_data.email) || '', date: P.date(i.created_at) });
       li.appendChild(nom); li.appendChild(detail); liste.appendChild(li);
     });
     lierZone.innerHTML = '';
     var restants = cfg.fournisseurs.filter(function (f) { return lies.indexOf(f) < 0; });
-    if (!restants.length) { lierZone.textContent = 'Tous les fournisseurs disponibles sont déjà liés.'; return; }
+    if (!restants.length) { lierZone.textContent = T('Tous les fournisseurs disponibles sont déjà liés.'); return; }
     restants.forEach(function (f) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'n-btn n-btn--secondaire'; b.textContent = 'Lier ' + NOMS[f];
+      b.type = 'button'; b.className = 'n-btn n-btn--secondaire'; b.textContent = T('Lier {nom}', { nom: sb.NOMS[f] });
       b.addEventListener('click', function () { lier(f).catch(function (e) { dire(e.message); }); });
       lierZone.appendChild(b);
     });
@@ -311,15 +260,15 @@
 
   function remplirDonnees() {
     var zone = racine.querySelector('[data-consentements]');
-    api('/rest/v1/consentements?select=document,version,accepte,date&order=date.desc&limit=20').then(function (rows) {
-      var noms = { cgu: 'Conditions d’utilisation', confidentialite: 'Politique de confidentialité', age: 'Âge (15 ans ou plus)', alertes_email: 'E-mails sur mes avis' };
-      zone.textContent = rows.length ? rows.map(function (c) { return (noms[c.document] || c.document) + ' v' + c.version + (c.accepte ? ' acceptée' : ' retirée') + ' le ' + dateFr(c.date); }).join(' ; ') : 'aucun enregistré.';
-    }, function () { zone.textContent = 'indisponibles pour l’instant.'; });
+    sb.api('/rest/v1/consentements?select=document,version,accepte,date&order=date.desc&limit=20').then(function (rows) {
+      var noms = { cgu: T('Conditions d’utilisation'), confidentialite: T('Politique de confidentialité'), age: T('Âge (15 ans ou plus)'), alertes_email: T('E-mails sur mes avis') };
+      zone.textContent = rows.length ? rows.map(function (c) { var v = { document: noms[c.document] || c.document, version: c.version, date: P.date(c.date) }; return c.accepte ? T('{document} v{version} acceptée le {date}', v) : T('{document} v{version} retirée le {date}', v); }).join(' ; ') : T('aucun enregistré.');
+    }, function () { zone.textContent = T('indisponibles pour l’instant.'); });
   }
 
   function chargerListes() {
     var zone = racine.querySelector('[data-liste="lieux"]');
-    api('/rest/v1/listes?select=nom,lieux_sauvegardes(ext_key,note,ajoute_le)&order=cree_le').then(function (listes) {
+    sb.api('/rest/v1/listes?select=nom,lieux_sauvegardes(ext_key,note,ajoute_le)&order=cree_le').then(function (listes) {
       var n = 0;
       listes.forEach(function (l) { n += l.lieux_sauvegardes.length; });
       texte('[data-compteur="lieux"]', String(n));
@@ -337,7 +286,7 @@
   }
 
   function exporter() {
-    api('/rest/v1/rpc/mes_donnees', { method: 'POST', corps: {} }).then(function (d) {
+    sb.api('/rest/v1/rpc/mes_donnees', { method: 'POST', corps: {} }).then(function (d) {
       d = d || {};
       d.compte = { email: utilisateur.email, cree_le: utilisateur.created_at,
         connexions: (utilisateur.identities || []).map(function (i) { return { fournisseur: i.provider, lie_le: i.created_at }; }) };
@@ -349,20 +298,20 @@
   }
 
   function supprimerCompte() {
-    if (!window.confirm('Supprimer définitivement votre compte Portolea ? Cette action ne peut pas être annulée.')) return;
+    if (!window.confirm(T('Supprimer définitivement votre compte Portolea ? Cette action ne peut pas être annulée.'))) return;
     // Seul dans son entreprise, le propriétaire l'emporte avec son compte (migration 023) : son logo part d'abord, la base ne vide
     // pas le stockage. S'il reste un membre, l'entreprise et son logo restent.
     var logo = entreprise && monRole === 'proprietaire' && entreprise.logo_chemin;
     (logo ? rpc('mon_equipe').then(function (rows) { return rows.length === 1 ? stockage(logo, { method: 'DELETE' }) : null; }).catch(function () {})
           : Promise.resolve())
-      .then(function () { return api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }); })
-      .then(function () { oublier(); location.href = URL_CONNEXION + '#supprime'; }, function (e) { dire(e.message); });
+      .then(function () { return sb.api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }); })
+      .then(function () { sb.oublier(); location.href = URL_CONNEXION + '#supprime'; }, function (e) { dire(e.message); });
   }
 
   /* ---- Mon entreprise (D048, docs/COMPTE-ENTREPRISE.md) ---- */
   var entreprise = null, monRole = null, logoEnAttente = null, retirerLogo = false, logoPropose = null;
   var CLE_INVITATION = 'portolea.invitation', CHAMPS_MARQUE = ['nom', 'site_web', 'telephone', 'email_contact', 'ville', 'texte_accueil'];
-  function rpc(nom, corps) { return api('/rest/v1/rpc/' + nom, { method: 'POST', corps: corps || {} }); }
+  function rpc(nom, corps) { return sb.api('/rest/v1/rpc/' + nom, { method: 'POST', corps: corps || {} }); }
   function sel(s) { return racine.querySelector(s); }
   function bouton(libelle, action, genre) {
     var b = document.createElement('button');
@@ -370,7 +319,7 @@
     b.addEventListener('click', action);
     return b;
   }
-  function copier(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { dire('Lien copié.'); }, function () { window.prompt('Copiez le lien :', t); }); }
+  function copier(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { dire(T('Lien copié.')); }, function () { window.prompt(T('Copiez le lien :'), t); }); }
 
   // Blanc lisible sur la couleur (contraste AA 4,5) : sinon elle est assombrie pas à pas. Même calcul sur la page de partage.
   function luminance(hex) {
@@ -392,27 +341,27 @@
   /* ---- Parcours pro (D055) : nom commercial, site web, accord explicite pour lire le site ---- */
   function lirePro(f) {
     var nom = f.pro_nom.value.trim(), site = f.pro_site.value.trim(), accord = f.pro_analyse.checked;
-    if (nom.length < 2) return { erreur: 'Indiquez le nom commercial de votre entreprise (2 caractères au moins).' };
+    if (nom.length < 2) return { erreur: T('Indiquez le nom commercial de votre entreprise (2 caractères au moins).') };
     if (site && !/^https?:\/\//i.test(site)) site = 'https://' + site;
-    if (site && !/^https?:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(site)) return { erreur: 'Adresse du site web non reconnue (exemple : https://www.exemple.com).' };
-    if (accord && !site) return { erreur: 'Indiquez votre site web pour que nous puissions le lire, ou décochez la case.' };
+    if (site && !/^https?:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(site)) return { erreur: T('Adresse du site web non reconnue (exemple : https://www.exemple.com).') };
+    if (accord && !site) return { erreur: T('Indiquez votre site web pour que nous puissions le lire, ou décochez la case.') };
     return { nom: nom, site: site || null, accord: accord };
   }
   function messageAnalyse() {
-    return 'L’analyse de votre site est en cours. ' + (racine.hasAttribute('data-courriel')
-      ? 'Vous recevrez un e-mail dès qu’elle sera terminée.' : 'Ce que nous aurons trouvé vous attendra dans « Mon entreprise ».');
+    return T('L’analyse de votre site est en cours.') + ' ' + (racine.hasAttribute('data-courriel')
+      ? T('Vous recevrez un e-mail dès qu’elle sera terminée.') : T('Ce que nous aurons trouvé vous attendra dans « Mon entreprise ».'));
   }
   // Crée l'entreprise, enregistre le site et l'accord (preuve dans consentements), puis réveille le robot d'analyse.
   function creerPro(pro) {
     return rpc('creer_entreprise', { p_nom: pro.nom }).then(function (id) {
       if (!pro.site) return null;
-      return api('/rest/v1/entreprises?id=eq.' + id, { method: 'PATCH', corps: { site_web: pro.site, analyse_site: pro.accord } });
+      return sb.api('/rest/v1/entreprises?id=eq.' + id, { method: 'PATCH', corps: { site_web: pro.site, analyse_site: pro.accord } });
     }).then(function () {
       if (!pro.accord) return null;
-      return api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'analyse_site', version: cfg.cgu, accepte: true } });
+      return sb.api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'analyse_site', version: cfg.cgu, accepte: true } });
     }).then(function () {
       if (!pro.accord) return null;
-      return rafraichir().then(function (s) {   // la demande est déjà en file (base) : ceci lance le robot sans attendre la nuit
+      return sb.rafraichir().then(function (s) {   // la demande est déjà en file (base) : ceci lance le robot sans attendre la nuit
         return fetch('/api/flotte-analyse', { method: 'POST', headers: { Authorization: 'Bearer ' + s.access_token } });
       }).catch(function () {});
     });
@@ -426,16 +375,16 @@
   function etatEntreprise(etat) { racine.querySelectorAll('[data-ent]').forEach(function (el) { el.hidden = el.getAttribute('data-ent') !== etat; }); }
 
   function chargerEntreprise() {
-    return api('/rest/v1/entreprise_membres?select=role,entreprises(*)&membre_id=eq.' + utilisateur.id).then(function (rows) {
+    return sb.api('/rest/v1/entreprise_membres?select=role,entreprises(*)&membre_id=eq.' + utilisateur.id).then(function (rows) {
       entreprise = rows[0] ? rows[0].entreprises : null; monRole = rows[0] ? rows[0].role : null;
       var jeton = localStorage.getItem(CLE_INVITATION);
       if (entreprise) {
-        if (jeton) { localStorage.removeItem(CLE_INVITATION); dire('Vous faites déjà partie de ' + entreprise.nom + ' : quittez-la avant d’en rejoindre une autre.'); }
+        if (jeton) { localStorage.removeItem(CLE_INVITATION); dire(T('Vous faites déjà partie de {nom} : quittez-la avant d’en rejoindre une autre.', { nom: entreprise.nom })); }
         return afficherEntreprise();
       }
       if (!jeton) return etatEntreprise('aucune');
       return rpc('invitation', { p_jeton: jeton }).then(function (nom) {
-        if (!nom) { localStorage.removeItem(CLE_INVITATION); etatEntreprise('aucune'); dire('Ce lien d’invitation n’est plus valable : demandez-en un nouveau.'); return; }
+        if (!nom) { localStorage.removeItem(CLE_INVITATION); etatEntreprise('aucune'); dire(T('Ce lien d’invitation n’est plus valable : demandez-en un nouveau.')); return; }
         texte('[data-ent-invite]', nom);
         etatEntreprise('invitation');
       });
@@ -446,7 +395,7 @@
     var proprio = monRole === 'proprietaire', e = entreprise;
     etatEntreprise('membre');
     texte('[data-ent-nom]', e.nom);
-    texte('[data-ent-role]', proprio ? 'propriétaire' : 'membre');
+    texte('[data-ent-role]', proprio ? T('propriétaire') : T('membre'));
     sel('[data-ent-verifiee]').hidden = !e.verifiee_le;
     racine.querySelectorAll('[data-proprio]').forEach(function (el) { el.hidden = !proprio; });
     racine.querySelectorAll('[data-invitation]').forEach(function (el) { el.hidden = true; });
@@ -478,10 +427,10 @@
     var f = sel('[data-form-marque]'), zone = sel('[data-marque-apercu]'), img = zone.querySelector('img');
     var p = lisible(f.couleur_principale.value), a = lisible(f.couleur_accent.value);
     zone.style.setProperty('--marque', p);
-    texte('[data-apercu-nom]', f.nom.value.trim() || 'Votre entreprise');
+    texte('[data-apercu-nom]', f.nom.value.trim() || T('Votre entreprise'));
     sel('[data-contraste]').textContent = p !== f.couleur_principale.value.toLowerCase() || a !== f.couleur_accent.value.toLowerCase()
-      ? 'Couleur trop claire pour un texte blanc : elle sera assombrie (' + p + ', ' + a + ') pour rester lisible.'
-      : 'Contraste vérifié : les textes restent lisibles sur vos couleurs.';
+      ? T('Couleur trop claire pour un texte blanc : elle sera assombrie ({principale}, {accent}) pour rester lisible.', { principale: p, accent: a })
+      : T('Contraste vérifié : les textes restent lisibles sur vos couleurs.');
     var u = logoEnAttente ? URL.createObjectURL(logoEnAttente) : retirerLogo ? null : urlLogo(logoPropose || entreprise.logo_chemin);
     img.hidden = !u;
     if (u) img.src = u;
@@ -490,21 +439,21 @@
 
   // Le logo repasse par un canevas : recadré (600 × 240 au plus), réencodé en WebP (PNG si le navigateur ne sait pas), rien d'autre ne passe.
   function preparerLogo(fichier) {
-    if (!/^image\/(png|webp)$/.test(fichier.type)) return Promise.reject(new Error('Logo en PNG ou WebP seulement.'));
-    if (fichier.size > 8e6) return Promise.reject(new Error('Image trop lourde : 8 Mo au plus avant allègement.'));
+    if (!/^image\/(png|webp)$/.test(fichier.type)) return Promise.reject(new Error(T('Logo en PNG ou WebP seulement.')));
+    if (fichier.size > 8e6) return Promise.reject(new Error(T('Image trop lourde : 8 Mo au plus avant allègement.')));
     return createImageBitmap(fichier).then(function (img) {
       var k = Math.min(1, 600 / img.width, 240 / img.height), c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       return new Promise(function (ok) { c.toBlob(ok, 'image/webp', 0.9); });
     }).then(function (b) {
-      if (!b || !/^image\/(png|webp)$/.test(b.type)) throw new Error('Image illisible.');
-      if (b.size > 1048576) throw new Error('Logo trop lourd même allégé : essayez une image plus simple.');
+      if (!b || !/^image\/(png|webp)$/.test(b.type)) throw new Error(T('Image illisible.'));
+      if (b.size > 1048576) throw new Error(T('Logo trop lourd même allégé : essayez une image plus simple.'));
       return b;
     });
   }
   function stockage(chemin, options) {
-    return rafraichir().then(function (s) {
+    return sb.rafraichir().then(function (s) {
       var h = { apikey: cfg.cle, Authorization: 'Bearer ' + s.access_token };
       if (options.corps) h['Content-Type'] = options.corps.type;
       return fetch(cfg.url + '/storage/v1/object/logos/' + chemin, { method: options.method, headers: h, body: options.corps });
@@ -514,7 +463,7 @@
   function enregistrerMarque(f) {
     var corps = {};
     CHAMPS_MARQUE.forEach(function (k) { corps[k] = f[k].value.trim() || null; });
-    if (!corps.nom || corps.nom.length < 2) return erreur('Le nom commercial fait 2 caractères au moins.', f);
+    if (!corps.nom || corps.nom.length < 2) return erreur(T('Le nom commercial fait 2 caractères au moins.'), f);
     if (corps.site_web && !/^https?:\/\//i.test(corps.site_web)) corps.site_web = 'https://' + corps.site_web;
     corps.couleur_principale = lisible(f.couleur_principale.value);
     corps.couleur_accent = lisible(f.couleur_accent.value);
@@ -526,13 +475,13 @@
     if (logoEnAttente) {
       var chemin = entreprise.id + '/logo-' + Date.now() + (logoEnAttente.type === 'image/png' ? '.png' : '.webp');
       envoi = stockage(chemin, { method: 'POST', corps: logoEnAttente }).then(function (r) {
-        if (!r.ok) throw new Error('Le logo n’a pas pu être envoyé (' + r.status + ').');
+        if (!r.ok) throw new Error(T('Le logo n’a pas pu être envoyé ({statut}).', { statut: r.status }));
         return chemin;
       });
     }
     envoi.then(function (logo) {
       corps.logo_chemin = logo;
-      return api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' });
+      return sb.api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' });
     }).then(function (rows) {
       [ancien, propose && propose.logo_chemin].forEach(function (c) {   // logos qui ne servent plus : l'ancien, la proposition non retenue
         if (c && c !== corps.logo_chemin) stockage(c, { method: 'DELETE' }).catch(function () {});
@@ -542,36 +491,36 @@
       erreur('', f);
       afficherEntreprise();
       if (siteChange && entreprise.site_web && entreprise.analyse_site === true) relancerAnalyse(true);  // nouveau site : nouvelle analyse
-      dire(avant && !entreprise.verifiee_le ? 'Marque enregistrée. Nom ou site web changé : vérifiez de nouveau votre adresse.' : 'Marque enregistrée.');
+      dire(avant && !entreprise.verifiee_le ? T('Marque enregistrée. Nom ou site web changé : vérifiez de nouveau votre adresse.') : T('Marque enregistrée.'));
     }).catch(function (e) {
-      erreur(e.code === '23514' ? 'Une valeur n’est pas acceptée : vérifiez le site web (https://…), le téléphone et l’e-mail.' : e.message, f);
+      erreur(e.code === '23514' ? T('Une valeur n’est pas acceptée : vérifiez le site web (https://…), le téléphone et l’e-mail.') : e.message, f);
     });
   }
 
   function envoyerCode(f) {
     var zone = sel('[data-ent-verif]'), email = f.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erreur('Adresse e-mail invalide.', zone);
-    rafraichir().then(function (s) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erreur(T('Adresse e-mail invalide.'), zone);
+    sb.rafraichir().then(function (s) {
       return fetch('/api/entreprise-verification', { method: 'POST', body: JSON.stringify({ email: email }),
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token } });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.status === 404 || r.status === 405 || r.status === 501) throw new Error('Envoi non configuré sur ce site : l’équipe Portolea peut valider votre entreprise à la main (page Contact).');
-        if (!r.ok) throw new Error(j.message || ('Erreur ' + r.status));
+        if (r.status === 404 || r.status === 405 || r.status === 501) throw new Error(T('Envoi non configuré sur ce site : l’équipe Portolea peut valider votre entreprise à la main (page Contact).'));
+        if (!r.ok) throw new Error(j.message || (T('Erreur') + ' ' + r.status));
         erreur('', zone);
         sel('[data-form-code-verifier]').hidden = false;
         sel('#v-code').focus();
-        dire('Code envoyé à ' + email + '.');
+        dire(T('Code envoyé à {email}.', { email: email }));
       });
     }).catch(function (e) { erreur(e.message, zone); });
   }
   function verifierCode(f) {
     var zone = sel('[data-ent-verif]'), code = f.code.value.replace(/\s/g, '');
-    if (!/^[0-9]{6}$/.test(code)) return erreur('Le code a 6 chiffres.', zone);
+    if (!/^[0-9]{6}$/.test(code)) return erreur(T('Le code a 6 chiffres.'), zone);
     rpc('verifier_code', { p_code: code }).then(function (ok) {
-      if (!ok) return erreur('Code incorrect.', zone);
+      if (!ok) return erreur(T('Code incorrect.'), zone);
       erreur('', zone);
-      dire('Adresse vérifiée : votre marque s’affiche désormais sur les itinéraires envoyés.');
+      dire(T('Adresse vérifiée : votre marque s’affiche désormais sur les itinéraires envoyés.'));
       chargerEntreprise();
     }, function (e) { erreur(e.message, zone); });
   }
@@ -582,21 +531,21 @@
       ul.innerHTML = '';
       rows.forEach(function (m) {
         var li = document.createElement('li'), nom = document.createElement('strong'), detail = document.createElement('span');
-        nom.textContent = m.pseudo + (m.membre_id === utilisateur.id ? ' (vous)' : '');
+        nom.textContent = m.membre_id === utilisateur.id ? T('{pseudo} (vous)', { pseudo: m.pseudo }) : m.pseudo;
         detail.className = 't-petit';
-        detail.textContent = (m.role === 'proprietaire' ? 'propriétaire' : 'membre') + ' depuis le ' + dateFr(m.ajoute_le);
+        detail.textContent = m.role === 'proprietaire' ? T('propriétaire depuis le {date}', { date: P.date(m.ajoute_le) }) : T('membre depuis le {date}', { date: P.date(m.ajoute_le) });
         li.appendChild(nom); li.appendChild(detail);
         if (proprio && m.membre_id !== utilisateur.id) {
           var actions = document.createElement('span');
           actions.className = 'k-equipe-actions';
           var role = m.role === 'proprietaire' ? 'membre' : 'proprietaire';
-          actions.appendChild(bouton(role === 'membre' ? 'Rendre membre' : 'Nommer propriétaire', function () {
-            api('/rest/v1/entreprise_membres?entreprise_id=eq.' + entreprise.id + '&membre_id=eq.' + m.membre_id, { method: 'PATCH', corps: { role: role } })
+          actions.appendChild(bouton(role === 'membre' ? T('Rendre membre') : T('Nommer propriétaire'), function () {
+            sb.api('/rest/v1/entreprise_membres?entreprise_id=eq.' + entreprise.id + '&membre_id=eq.' + m.membre_id, { method: 'PATCH', corps: { role: role } })
               .then(chargerEquipe, function (e) { dire(e.message); });
           }));
-          actions.appendChild(bouton('Retirer', function () {
-            if (!window.confirm('Retirer ' + m.pseudo + ' de l’équipe ? Ses itinéraires au nom de l’entreprise restent à l’entreprise.')) return;
-            api('/rest/v1/entreprise_membres?entreprise_id=eq.' + entreprise.id + '&membre_id=eq.' + m.membre_id, { method: 'DELETE' })
+          actions.appendChild(bouton(T('Retirer'), function () {
+            if (!window.confirm(T('Retirer {pseudo} de l’équipe ? Ses itinéraires au nom de l’entreprise restent à l’entreprise.', { pseudo: m.pseudo }))) return;
+            sb.api('/rest/v1/entreprise_membres?entreprise_id=eq.' + entreprise.id + '&membre_id=eq.' + m.membre_id, { method: 'DELETE' })
               .then(chargerEquipe, function (e) { dire(e.message); });
           }));
           li.appendChild(actions);
@@ -605,8 +554,8 @@
       });
     }, function () {});
     if (proprio) {
-      api('/rest/v1/invitations?select=id&utilisee_le=is.null&expire_le=gt.' + encodeURIComponent(new Date().toISOString())).then(function (rows) {
-        texte('[data-invitations-attente]', rows.length ? rows.length + ' invitation' + (rows.length > 1 ? 's' : '') + ' en attente (7 jours).' : '');
+      sb.api('/rest/v1/invitations?select=id&utilisee_le=is.null&expire_le=gt.' + encodeURIComponent(new Date().toISOString())).then(function (rows) {
+        texte('[data-invitations-attente]', rows.length ? (rows.length > 1 ? T('{n} invitations en attente (7 jours).', { n: rows.length }) : T('1 invitation en attente (7 jours).')) : '');
       }, function () {});
     }
   }
@@ -618,29 +567,29 @@
     }, function (e) { dire(e.message); });
   }
   function quitterEntreprise() {
-    if (!window.confirm('Quitter ' + entreprise.nom + ' ? Vos itinéraires au nom de l’entreprise lui restent.')) return;
-    api('/rest/v1/entreprise_membres?membre_id=eq.' + utilisateur.id, { method: 'DELETE' })
-      .then(function () { dire('Vous avez quitté l’entreprise.'); chargerEntreprise(); chargerItineraires(); }, function (e) { dire(e.message); });
+    if (!window.confirm(T('Quitter {nom} ? Vos itinéraires au nom de l’entreprise lui restent.', { nom: entreprise.nom }))) return;
+    sb.api('/rest/v1/entreprise_membres?membre_id=eq.' + utilisateur.id, { method: 'DELETE' })
+      .then(function () { dire(T('Vous avez quitté l’entreprise.')); chargerEntreprise(); chargerItineraires(); }, function (e) { dire(e.message); });
   }
   function supprimerEntreprise() {
-    if (!window.confirm('Supprimer ' + entreprise.nom + ' ? Les liens envoyés en son nom cesseront de fonctionner.')) return;
+    if (!window.confirm(T('Supprimer {nom} ? Les liens envoyés en son nom cesseront de fonctionner.', { nom: entreprise.nom }))) return;
     var logo = entreprise.logo_chemin;
     (logo ? stockage(logo, { method: 'DELETE' }).catch(function () {}) : Promise.resolve())
-      .then(function () { return api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'DELETE' }); })
-      .then(function () { dire('Entreprise supprimée.'); chargerEntreprise(); chargerItineraires(); }, function (e) { dire(e.message); });
+      .then(function () { return sb.api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'DELETE' }); })
+      .then(function () { dire(T('Entreprise supprimée.')); chargerEntreprise(); chargerItineraires(); }, function (e) { dire(e.message); });
   }
 
   /* ---- Ma flotte (D055) : bateaux trouvés sur le site ou ajoutés à la main, validés par le propriétaire ---- */
-  var TYPES = { cata: 'Catamaran', mono: 'Voilier monocoque', moteur_lent: 'Moteur, trawler', moteur_semi: 'Moteur, vedette', moteur_rapide: 'Moteur rapide' };
+  var TYPES = { cata: T('Catamaran'), mono: T('Voilier monocoque'), moteur_lent: T('Moteur, trawler'), moteur_semi: T('Moteur, vedette'), moteur_rapide: T('Moteur rapide') };
   var modeles = null;
   function chiffre(x, unite) { return String(x).replace('.', ',') + (unite ? ' ' + unite : ''); }
   function resumeBateau(b) {
     var f = b.fiche || {}, o = [TYPES[b.type] || b.type];
     if (b.longueur_m) o.push(chiffre(b.longueur_m, 'm'));
-    if (b.tirant_m) o.push('tirant d’eau ' + chiffre(b.tirant_m, 'm'));
-    if (f.cabines) o.push(f.cabines + ' cabines');
-    if (f.couchettes) o.push(f.couchettes + ' couchettes');
-    if (f.salles_eau) o.push(f.salles_eau + ' salles d’eau');
+    if (b.tirant_m) o.push(T('tirant d’eau {valeur}', { valeur: chiffre(b.tirant_m, 'm') }));
+    if (f.cabines) o.push(T('{n} cabines', { n: f.cabines }));
+    if (f.couchettes) o.push(T('{n} couchettes', { n: f.couchettes }));
+    if (f.salles_eau) o.push(T('{n} salles d’eau', { n: f.salles_eau }));
     if (f.moteurs) o.push(f.moteurs);
     return o.join(' · ');
   }
@@ -665,31 +614,31 @@
     zone.querySelector('[name="analyse_site"]').checked = entreprise.analyse_site === true;
     sel('[data-relancer-analyse]').hidden = entreprise.analyse_site !== true || !entreprise.site_web;
     if (proprio) chargerModeles();
-    api('/rest/v1/flotte_analyses?select=demande_le,statut,fini_le,pages,trouves,message&order=demande_le.desc&limit=1').then(function (rows) {
+    sb.api('/rest/v1/flotte_analyses?select=demande_le,statut,fini_le,pages,trouves,message&order=demande_le.desc&limit=1').then(function (rows) {
       var a = rows[0], t = '';
-      if (!entreprise.site_web) t = 'Indiquez le site web de l’entreprise pour y chercher votre flotte.';
-      else if (entreprise.analyse_site !== true) t = 'Lecture de votre site non autorisée : cochez la case ci-dessus, ou ajoutez vos bateaux à la main.';
-      else if (!a) t = 'Aucune analyse de votre site pour l’instant.';
+      if (!entreprise.site_web) t = T('Indiquez le site web de l’entreprise pour y chercher votre flotte.');
+      else if (entreprise.analyse_site !== true) t = T('Lecture de votre site non autorisée : cochez la case ci-dessus, ou ajoutez vos bateaux à la main.');
+      else if (!a) t = T('Aucune analyse de votre site pour l’instant.');
       else if (a.statut === 'a_faire' || a.statut === 'en_cours') t = messageAnalyse();
-      else if (a.statut === 'erreur') t = 'La dernière analyse n’a pas abouti (' + (a.message || 'site injoignable') + ').';
-      else t = 'Dernière analyse le ' + dateFr(a.fini_le || a.demande_le) + ' : ' + (a.pages || 0) + ' pages lues. ' + (a.message || '');
+      else if (a.statut === 'erreur') t = T('La dernière analyse n’a pas abouti ({raison}).', { raison: a.message || T('site injoignable') });
+      else t = T('Dernière analyse le {date} : {pages} pages lues.', { date: P.date(a.fini_le || a.demande_le), pages: a.pages || 0 }) + ' ' + (a.message || '');
       texte('[data-analyse-etat]', t);
     }, function () { texte('[data-analyse-etat]', ''); });
-    api('/rest/v1/flotte?select=*&order=statut,modele,annee').then(function (rows) {
+    sb.api('/rest/v1/flotte?select=*&order=statut,modele,annee').then(function (rows) {
       var ul = sel('[data-flotte-liste]');
       ul.innerHTML = '';
       var attente = rows.filter(function (b) { return b.statut !== 'valide'; }).length, tout = sel('[data-valider-flotte]');
       tout.hidden = !attente;
-      tout.textContent = attente > 1 ? 'Valider les ' + attente + ' bateaux' : 'Valider ce bateau';
+      tout.textContent = attente > 1 ? T('Valider les {n} bateaux', { n: attente }) : T('Valider ce bateau');
       sel('[data-flotte-aide]').hidden = !attente || !proprio;
-      if (!rows.length) { ul.appendChild(el('li', 'k-vide', 'Aucun bateau pour l’instant.')); return; }
+      if (!rows.length) { ul.appendChild(el('li', 'k-vide', T('Aucun bateau pour l’instant.'))); return; }
       rows.forEach(function (b) { ul.appendChild(ligneBateau(b, proprio)); });
     }, function () {});
   }
   // Tout valider d'un coup (retour du fondateur, 26/11) : le pro retire ce qu'il ne propose pas, puis valide le reste.
   function validerFlotte() {
-    api('/rest/v1/flotte?entreprise_id=eq.' + entreprise.id + '&statut=eq.propose', { method: 'PATCH', corps: { statut: 'valide' } })
-      .then(function () { dire('Votre flotte est validée : elle est prête dans le générateur d’itinéraire.'); chargerFlotte(); },
+    sb.api('/rest/v1/flotte?entreprise_id=eq.' + entreprise.id + '&statut=eq.propose', { method: 'PATCH', corps: { statut: 'valide' } })
+      .then(function () { dire(T('Votre flotte est validée : elle est prête dans le générateur d’itinéraire.')); chargerFlotte(); },
         function (e) { erreur(e.message, sel('[data-flotte]')); });
   }
 
@@ -697,25 +646,25 @@
   function ignorerMarque() {
     var p = entreprise.marque_proposee;
     if (p.logo_chemin && p.logo_chemin !== entreprise.logo_chemin) stockage(p.logo_chemin, { method: 'DELETE' }).catch(function () {});
-    api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: { marque_proposee: null }, prefer: 'return=representation' })
+    sb.api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: { marque_proposee: null }, prefer: 'return=representation' })
       .then(function (rows) { entreprise = rows[0]; remplirMarque(); }, function (e) { dire(e.message); });
   }
   function chargerBases() {
     var zone = sel('[data-bases]'), proprio = monRole === 'proprietaire';
     if (proprio) chargerPorts();
-    api('/rest/v1/entreprise_bases?select=*&order=statut,nom').then(function (rows) {
+    sb.api('/rest/v1/entreprise_bases?select=*&order=statut,nom').then(function (rows) {
       zone.hidden = !rows.length && !proprio;   // le propriétaire ajoute ses bases à la main (D066)
       sel('[data-bases-non-verifiee]').hidden = !rows.length || !!entreprise.verifiee_le;
       var ul = sel('[data-bases-liste]');
       ul.innerHTML = '';
       sel('[data-valider-bases]').hidden = !rows.some(function (b) { return b.statut !== 'valide'; });
-      if (!rows.length) ul.appendChild(el('li', 'k-vide', 'Aucune base pour l’instant.'));
+      if (!rows.length) ul.appendChild(el('li', 'k-vide', T('Aucune base pour l’instant.')));
       rows.forEach(function (b) { ul.appendChild(ligneBase(b, proprio)); });
     }, function () { zone.hidden = true; });
   }
   function validerBases() {
-    api('/rest/v1/entreprise_bases?entreprise_id=eq.' + entreprise.id + '&statut=eq.propose', { method: 'PATCH', corps: { statut: 'valide' } })
-      .then(function () { dire('Bases validées.'); chargerBases(); }, function (e) { dire(e.message); });
+    sb.api('/rest/v1/entreprise_bases?entreprise_id=eq.' + entreprise.id + '&statut=eq.propose', { method: 'PATCH', corps: { statut: 'valide' } })
+      .then(function () { dire(T('Bases validées.')); chargerBases(); }, function (e) { dire(e.message); });
   }
   /* Embarquement à la base (D066) : où et comment, repris par le générateur, le lien envoyé et son PDF. */
   var PRISES = [30, 45, 60, 90, 120, 150, 180, 240], ports = null;
@@ -724,9 +673,9 @@
   function resumeBase(b) {
     var o = [];
     if (b.ponton) o.push(b.ponton);
-    if (b.accueil_heure) o.push('accueil à ' + heureFr(b.accueil_heure));
-    if (b.prise_en_main_min) o.push('prise en main ' + dureeFr(b.prise_en_main_min));
-    if (b.retour_heure) o.push('bateau rendu avant ' + heureFr(b.retour_heure));
+    if (b.accueil_heure) o.push(T('accueil à {heure}', { heure: heureFr(b.accueil_heure) }));
+    if (b.prise_en_main_min) o.push(T('prise en main {duree}', { duree: dureeFr(b.prise_en_main_min) }));
+    if (b.retour_heure) o.push(T('bateau rendu avant {heure}', { heure: heureFr(b.retour_heure) }));
     if (b.telephone) o.push(b.telephone);
     if (b.vhf) o.push('VHF ' + b.vhf);
     return o.join(' · ');
@@ -735,17 +684,17 @@
     var li = el('li'), tete = el('div', 'k-itin__tete'), nom = el(/^\/[a-z]{2}\/[a-z0-9\/-]+$/.test(b.chemin || '') ? 'a' : 'strong', null, b.nom);
     if (nom.tagName === 'A') { nom.href = b.chemin; nom.target = '_blank'; nom.rel = 'noopener'; }
     tete.appendChild(nom);
-    tete.appendChild(el('span', 'n-badge' + (b.statut === 'valide' ? ' n-badge--succes' : ''), b.statut === 'valide' ? 'validée' : 'à valider'));
-    if (proprio) tete.appendChild(bouton('Retirer', function () {   // une base validée demande confirmation, une proposition non
-      if (b.statut === 'valide' && !window.confirm('Retirer ' + b.nom + ' de vos bases ?')) return;
-      api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'DELETE' }).then(chargerBases, function (e) { dire(e.message); });
+    tete.appendChild(el('span', 'n-badge' + (b.statut === 'valide' ? ' n-badge--succes' : ''), b.statut === 'valide' ? T('validée') : T('à valider')));
+    if (proprio) tete.appendChild(bouton(T('Retirer'), function () {   // une base validée demande confirmation, une proposition non
+      if (b.statut === 'valide' && !window.confirm(T('Retirer {nom} de vos bases ?', { nom: b.nom }))) return;
+      sb.api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'DELETE' }).then(chargerBases, function (e) { dire(e.message); });
     }));
     li.appendChild(tete);
     if (resumeBase(b)) li.appendChild(el('span', 't-petit', resumeBase(b)));
     if (b.consignes) li.appendChild(el('p', 't-petit', b.consignes)).style.whiteSpace = 'pre-line';   // compte.css reste sous 8 Ko
     if (!proprio) return li;
     var fiche = el('details', 'k-corriger'), grille = el('div', 'k-grille');
-    fiche.appendChild(el('summary', null, resumeBase(b) || b.consignes ? 'Modifier l’embarquement' : 'Renseigner l’embarquement'));
+    fiche.appendChild(el('summary', null, resumeBase(b) || b.consignes ? T('Modifier l’embarquement') : T('Renseigner l’embarquement')));
     var ajouter = function (zone, nomChamp, libelle, saisie, valeur) {
       var lab = el('label', 'n-champ');
       lab.appendChild(el('span', 'n-champ__label', libelle));
@@ -754,23 +703,22 @@
       return saisie;
     };
     var entree = function (type, max) { var i = document.createElement('input'); i.type = type; if (max) i.maxLength = max; return i; };
-    ajouter(grille, 'ponton', 'Ponton ou quai', entree('text', 80), b.ponton).placeholder = 'Ponton D, devant la capitainerie';
-    ajouter(grille, 'accueil_heure', 'Accueil des équipages à', entree('time'), (b.accueil_heure || '').slice(0, 5));
+    ajouter(grille, 'ponton', T('Ponton ou quai'), entree('text', 80), b.ponton).placeholder = T('Ponton D, devant la capitainerie');
+    ajouter(grille, 'accueil_heure', T('Accueil des équipages à'), entree('time'), (b.accueil_heure || '').slice(0, 5));
     var prise = document.createElement('select');
     [''].concat(PRISES.indexOf(b.prise_en_main_min) < 0 && b.prise_en_main_min ? [b.prise_en_main_min] : [], PRISES).forEach(function (m) {
-      var o = document.createElement('option'); o.value = String(m); o.textContent = m ? dureeFr(m) : 'Non précisée'; prise.appendChild(o);
+      var o = document.createElement('option'); o.value = String(m); o.textContent = m ? dureeFr(m) : T('Non précisée'); prise.appendChild(o);
     });
-    ajouter(grille, 'prise_en_main_min', 'Durée de la prise en main', prise, b.prise_en_main_min ? String(b.prise_en_main_min) : '');
-    ajouter(grille, 'retour_heure', 'Bateau rendu avant', entree('time'), (b.retour_heure || '').slice(0, 5));
-    ajouter(grille, 'telephone', 'Téléphone de la base', entree('tel', 30), b.telephone);
-    ajouter(grille, 'vhf', 'Canal VHF', entree('text', 5), b.vhf).placeholder = '72';
+    ajouter(grille, 'prise_en_main_min', T('Durée de la prise en main'), prise, b.prise_en_main_min ? String(b.prise_en_main_min) : '');
+    ajouter(grille, 'retour_heure', T('Bateau rendu avant'), entree('time'), (b.retour_heure || '').slice(0, 5));
+    ajouter(grille, 'telephone', T('Téléphone de la base'), entree('tel', 30), b.telephone);
+    ajouter(grille, 'vhf', T('Canal VHF'), entree('text', 5), b.vhf).placeholder = '72';
     fiche.appendChild(grille);
     var consignes = document.createElement('textarea');
     consignes.maxLength = 500; consignes.rows = 3;
-    ajouter(fiche, 'consignes', 'Consignes : parking, bureau, caution, avitaillement', consignes, b.consignes).className += ' k-zone';
-    fiche.appendChild(el('p', 't-petit k-legal', 'L’accueil plus la prise en main donnent l’heure de départ proposée par le générateur, '
-      + 'l’heure de restitution celle du retour. 500 caractères au plus pour les consignes.'));
-    fiche.appendChild(bouton('Enregistrer', function () { enregistrerBase(b, fiche); }, 'secondaire'));
+    ajouter(fiche, 'consignes', T('Consignes : parking, bureau, caution, avitaillement'), consignes, b.consignes).className += ' k-zone';
+    fiche.appendChild(el('p', 't-petit k-legal', T('L’accueil plus la prise en main donnent l’heure de départ proposée par le générateur, l’heure de restitution celle du retour. 500 caractères au plus pour les consignes.')));
+    fiche.appendChild(bouton(T('Enregistrer'), function () { enregistrerBase(b, fiche); }, 'secondaire'));
     li.appendChild(fiche);
     return li;
   }
@@ -778,12 +726,12 @@
     var zone = sel('[data-bases]'), v = function (n) { var x = fiche.querySelector('[name="' + n + '"]').value.trim(); return x === '' ? null : x; };
     var corps = { ponton: v('ponton'), accueil_heure: v('accueil_heure'), prise_en_main_min: v('prise_en_main_min') && +v('prise_en_main_min'),
       retour_heure: v('retour_heure'), telephone: v('telephone'), vhf: v('vhf') && v('vhf').toUpperCase(), consignes: v('consignes') };
-    if (corps.telephone && !/^[0-9 +().-]+$/.test(corps.telephone)) return erreur('Téléphone : des chiffres, des espaces et + ( ) . - seulement.', zone);
-    if (corps.vhf && !/^[0-9]{1,4}[A-Z]?$/.test(corps.vhf)) return erreur('Canal VHF : un numéro, suivi au besoin d’une lettre (72, 78A).', zone);
-    api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'PATCH', corps: corps }).then(function () {
-      erreur('', zone); dire('Embarquement enregistré pour ' + b.nom + '.'); chargerBases();
+    if (corps.telephone && !/^[0-9 +().-]+$/.test(corps.telephone)) return erreur(T('Téléphone : des chiffres, des espaces et + ( ) . - seulement.'), zone);
+    if (corps.vhf && !/^[0-9]{1,4}[A-Z]?$/.test(corps.vhf)) return erreur(T('Canal VHF : un numéro, suivi au besoin d’une lettre (72, 78A).'), zone);
+    sb.api('/rest/v1/entreprise_bases?id=eq.' + b.id, { method: 'PATCH', corps: corps }).then(function () {
+      erreur('', zone); dire(T('Embarquement enregistré pour {nom}.', { nom: b.nom })); chargerBases();
     }, function (e) {
-      erreur(e.code === 'PGRST204' || e.code === '42703' ? 'Cette fonction n’est pas encore activée sur Portolea : sa migration n’a pas été exécutée sur la base.' : e.message, zone);
+      erreur(e.code === 'PGRST204' || e.code === '42703' ? T('Cette fonction n’est pas encore activée sur Portolea : sa migration n’a pas été exécutée sur la base.') : e.message, zone);
     });
   }
   // Les ports de Portolea, pris dans l'index de recherche de la page (sa langue) : une base ajoutée est une escale du générateur.
@@ -807,51 +755,51 @@
     chargerPorts().then(function (liste) {
       var memeNom = liste.filter(function (p) { return p.n.toLowerCase() === saisie; });
       var p = liste.filter(function (x) { return x.libelle.toLowerCase() === saisie; })[0] || (memeNom.length === 1 ? memeNom[0] : null);
-      if (!p) return erreur('Choisissez le port ou la marina dans la liste.', zone);
+      if (!p) return erreur(T('Choisissez le port ou la marina dans la liste.'), zone);
       var corps = { entreprise_id: entreprise.id, ext_key: p.k, nom: p.n.slice(0, 120), chemin: /^\/[a-z]{2}\/[a-z0-9\/-]{1,200}$/.test(p.u) ? p.u : null, statut: 'valide' };
-      return api('/rest/v1/entreprise_bases', { method: 'POST', corps: corps }).then(function () {
-        f.reset(); erreur('', zone); dire(p.n + ' ajouté à vos bases : renseignez l’embarquement.'); chargerBases();
-      }, function (e) { erreur(e.code === '23505' ? 'Ce port est déjà dans vos bases.' : e.message, zone); });
+      return sb.api('/rest/v1/entreprise_bases', { method: 'POST', corps: corps }).then(function () {
+        f.reset(); erreur('', zone); dire(T('{nom} ajouté à vos bases : renseignez l’embarquement.', { nom: p.n })); chargerBases();
+      }, function (e) { erreur(e.code === '23505' ? T('Ce port est déjà dans vos bases.') : e.message, zone); });
     });
   }
   function el(balise, classe, contenu) { var n = document.createElement(balise); if (classe) n.className = classe; if (contenu != null) n.textContent = contenu; return n; }
   function ligneBateau(b, proprio) {
     var li = el('li'), tete = el('div', 'k-itin__tete');
     tete.appendChild(el('strong', null, b.modele + (b.annee ? ' · ' + b.annee : '')));
-    tete.appendChild(el('span', 'n-badge' + (b.statut === 'valide' ? ' n-badge--succes' : ''), b.statut === 'valide' ? 'validé' : 'à valider'));
+    tete.appendChild(el('span', 'n-badge' + (b.statut === 'valide' ? ' n-badge--succes' : ''), b.statut === 'valide' ? T('validé') : T('à valider')));
     li.appendChild(tete);
     li.appendChild(el('span', 't-petit', resumeBateau(b)));
     if (b.source === 'site' && /^https?:\/\//.test(b.source_url || '')) {
-      var a = el('a', 't-petit', 'Trouvé sur votre site');
+      var a = el('a', 't-petit', T('Trouvé sur votre site'));
       a.href = b.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       li.appendChild(a);
     }
     if (!proprio) return li;
     var maj = function (corps, message) {
-      api('/rest/v1/flotte?id=eq.' + b.id, { method: 'PATCH', corps: corps }).then(function () { if (message) dire(message); chargerFlotte(); },
+      sb.api('/rest/v1/flotte?id=eq.' + b.id, { method: 'PATCH', corps: corps }).then(function () { if (message) dire(message); chargerFlotte(); },
         function (e) { erreur(e.message, sel('[data-flotte]')); });
     };
     var actions = el('div', 'k-actions');
-    var corriger = el('details', 'k-corriger'), resume = el('summary', null, 'Corriger');
+    var corriger = el('details', 'k-corriger'), resume = el('summary', null, T('Corriger'));
     corriger.appendChild(resume);
     var grille = el('div', 'k-grille'), f = b.fiche || {};
-    [['annee', 'Année', b.annee], ['longueur_m', 'Longueur (m)', b.longueur_m], ['tirant_m', 'Tirant d’eau (m)', b.tirant_m],
-      ['cabines', 'Cabines', f.cabines], ['couchettes', 'Couchettes', f.couchettes], ['salles_eau', 'Salles d’eau', f.salles_eau]].forEach(function (c) {
+    [['annee', T('Année'), b.annee], ['longueur_m', T('Longueur (m)'), b.longueur_m], ['tirant_m', T('Tirant d’eau (m)'), b.tirant_m],
+      ['cabines', T('Cabines'), f.cabines], ['couchettes', T('Couchettes'), f.couchettes], ['salles_eau', T('Salles d’eau'), f.salles_eau]].forEach(function (c) {
       var lab = el('label', 'n-champ'), s = el('span', 'n-champ__label', c[1]), i = document.createElement('input');
       i.className = 'n-champ__saisie'; i.type = 'number'; i.step = 'any'; i.name = c[0]; i.value = c[2] == null ? '' : c[2];
       lab.appendChild(s); lab.appendChild(i); grille.appendChild(lab);
     });
     corriger.appendChild(grille);
-    corriger.appendChild(bouton('Enregistrer', function () {
+    corriger.appendChild(bouton(T('Enregistrer'), function () {
       var v = function (n) { var x = corriger.querySelector('[name="' + n + '"]').value; return x === '' ? null : parseFloat(x); };
       var fiche = Object.assign({}, b.fiche || {});
       ['cabines', 'couchettes', 'salles_eau'].forEach(function (k) { if (v(k) == null) delete fiche[k]; else fiche[k] = Math.round(v(k)); });
-      maj({ annee: v('annee') && Math.round(v('annee')), longueur_m: v('longueur_m'), tirant_m: v('tirant_m'), fiche: fiche, statut: 'valide' }, 'Bateau corrigé et validé.');
+      maj({ annee: v('annee') && Math.round(v('annee')), longueur_m: v('longueur_m'), tirant_m: v('tirant_m'), fiche: fiche, statut: 'valide' }, T('Bateau corrigé et validé.'));
     }, 'secondaire'));
     actions.appendChild(corriger);
-    actions.appendChild(bouton('Retirer', function () {   // un bateau validé demande confirmation, une proposition non
-      if (b.statut === 'valide' && !window.confirm('Retirer ' + b.modele + ' de votre flotte ?')) return;
-      api('/rest/v1/flotte?id=eq.' + b.id, { method: 'DELETE' }).then(chargerFlotte, function (e) { dire(e.message); });
+    actions.appendChild(bouton(T('Retirer'), function () {   // un bateau validé demande confirmation, une proposition non
+      if (b.statut === 'valide' && !window.confirm(T('Retirer {modele} de votre flotte ?', { modele: b.modele }))) return;
+      sb.api('/rest/v1/flotte?id=eq.' + b.id, { method: 'DELETE' }).then(chargerFlotte, function (e) { dire(e.message); });
     }));
     li.appendChild(actions);
     return li;
@@ -859,23 +807,23 @@
   function ajouterBateau(f) {
     var zone = sel('[data-flotte]'), nom = f.modele.value.trim(), m = modeleDe(nom);
     var nombre = function (x) { return x === '' ? null : parseFloat(x); };
-    if (nom.length < 2) return erreur('Indiquez le modèle du bateau.', zone);
+    if (nom.length < 2) return erreur(T('Indiquez le modèle du bateau.'), zone);
     var corps = { entreprise_id: entreprise.id, modele: m ? m.nom : nom, modele_cle: m ? m.cle : null, annee: f.annee.value ? parseInt(f.annee.value, 10) : null,
       type: f.type.value, longueur_m: nombre(f.longueur_m.value), tirant_m: nombre(f.tirant_m.value),
       fiche: m && m.largeur_m ? { largeur_m: m.largeur_m } : {}, statut: 'valide' };
-    api('/rest/v1/flotte', { method: 'POST', corps: corps }).then(function () {
-      f.reset(); erreur('', zone); dire(corps.modele + ' ajouté à votre flotte.'); chargerFlotte();
-    }, function (e) { erreur(e.code === '23505' ? 'Ce modèle et cette année sont déjà dans votre flotte.' : e.message, zone); });
+    sb.api('/rest/v1/flotte', { method: 'POST', corps: corps }).then(function () {
+      f.reset(); erreur('', zone); dire(T('{modele} ajouté à votre flotte.', { modele: corps.modele })); chargerFlotte();
+    }, function (e) { erreur(e.code === '23505' ? T('Ce modèle et cette année sont déjà dans votre flotte.') : e.message, zone); });
   }
   // Met l'analyse en file et réveille le robot (fonction Cloudflare) ; sans fonction, la file seule : traitée la nuit.
   function relancerAnalyse(discret) {
     var zone = sel('[data-flotte]');
-    return rafraichir().then(function (s) {
+    return sb.rafraichir().then(function (s) {
       return fetch('/api/flotte-analyse', { method: 'POST', headers: { Authorization: 'Bearer ' + s.access_token } });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if ([404, 405, 501, 503].indexOf(r.status) >= 0) return rpc('demander_analyse_flotte').then(function () { return { lance: false }; });
-        if (!r.ok) throw new Error(j.message || ('Erreur ' + r.status));
+        if (!r.ok) throw new Error(j.message || (T('Erreur') + ' ' + r.status));
         return j;
       });
     }).then(function (j) {
@@ -891,7 +839,7 @@
   function chargerItineraires() {
     var zone = sel('[data-liste="itineraires"]');
     if (videItineraires === null) videItineraires = zone.innerHTML;
-    api('/rest/v1/itineraires?select=id,titre,langue,auteur_id,entreprise_id,cree_le,entreprises(nom),partages(id,jeton,expire_le,revoque_le,vues)'
+    sb.api('/rest/v1/itineraires?select=id,titre,langue,auteur_id,entreprise_id,cree_le,entreprises(nom),partages(id,jeton,expire_le,revoque_le,vues)'
       + '&order=cree_le.desc&limit=100').then(function (rows) {
       texte('[data-compteur="itineraires"]', String(rows.length));
       if (!rows.length) { zone.innerHTML = videItineraires; return; }
@@ -907,8 +855,8 @@
     tete.className = 'k-itin__tete';
     titre.textContent = it.titre;
     info.className = 't-petit';
-    info.textContent = 'le ' + dateFr(it.cree_le) + ' · ' + (it.entreprise_id ? 'au nom de ' + ((it.entreprises && it.entreprises.nom) || 'l’entreprise') : 'en mon nom')
-      + (it.auteur_id && it.auteur_id !== utilisateur.id ? ' · par un collègue' : '');
+    info.textContent = T('le {date}', { date: P.date(it.cree_le) }) + ' · ' + (it.entreprise_id ? T('au nom de {nom}', { nom: (it.entreprises && it.entreprises.nom) || T('l’entreprise') }) : T('en mon nom'))
+      + (it.auteur_id && it.auteur_id !== utilisateur.id ? ' · ' + T('par un collègue') : '');
     tete.appendChild(titre); tete.appendChild(info); li.appendChild(tete);
     var maintenant = new Date().toISOString(), liens = document.createElement('ul');
     liens.className = 'k-itin__liens';
@@ -916,27 +864,27 @@
       var l = document.createElement('li'), code = document.createElement('code'), vues = document.createElement('span');
       code.textContent = lienPartage(it, p);
       vues.className = 't-petit';
-      vues.textContent = p.vues + ' vue' + (p.vues > 1 ? 's' : '') + (p.expire_le ? ', expire le ' + dateFr(p.expire_le) : '');
+      vues.textContent = (p.vues > 1 ? T('{n} vues', { n: p.vues }) : T('{n} vue', { n: p.vues })) + (p.expire_le ? T(', expire le {date}', { date: P.date(p.expire_le) }) : '');
       l.appendChild(code); l.appendChild(vues);
-      l.appendChild(bouton('Copier', function () { copier(lienPartage(it, p)); }, 'secondaire'));
-      l.appendChild(bouton('Ouvrir', function () { window.open(lienPartage(it, p), '_blank', 'noopener'); }));
-      l.appendChild(bouton('Révoquer', function () {
-        if (!window.confirm('Révoquer ce lien ? Il cessera aussitôt de fonctionner.')) return;
-        api('/rest/v1/partages?id=eq.' + p.id, { method: 'PATCH', corps: { revoque_le: new Date().toISOString() } }).then(chargerItineraires, function (e) { dire(e.message); });
+      l.appendChild(bouton(T('Copier'), function () { copier(lienPartage(it, p)); }, 'secondaire'));
+      l.appendChild(bouton(T('Ouvrir'), function () { window.open(lienPartage(it, p), '_blank', 'noopener'); }));
+      l.appendChild(bouton(T('Révoquer'), function () {
+        if (!window.confirm(T('Révoquer ce lien ? Il cessera aussitôt de fonctionner.'))) return;
+        sb.api('/rest/v1/partages?id=eq.' + p.id, { method: 'PATCH', corps: { revoque_le: new Date().toISOString() } }).then(chargerItineraires, function (e) { dire(e.message); });
       }));
       liens.appendChild(l);
     });
     li.appendChild(liens);
     var actions = document.createElement('div');
     actions.className = 'k-actions';
-    actions.appendChild(bouton('Nouveau lien', function () {
-      api('/rest/v1/partages', { method: 'POST', corps: { itineraire_id: it.id, cree_par: utilisateur.id }, prefer: 'return=representation' })
+    actions.appendChild(bouton(T('Nouveau lien'), function () {
+      sb.api('/rest/v1/partages', { method: 'POST', corps: { itineraire_id: it.id, cree_par: utilisateur.id }, prefer: 'return=representation' })
         .then(function (rows) { copier(lienPartage(it, rows[0])); chargerItineraires(); }, function (e) { dire(e.message); });
     }, 'secondaire'));
     if (it.auteur_id === utilisateur.id || (it.entreprise_id && monRole === 'proprietaire')) {
-      actions.appendChild(bouton('Supprimer', function () {
-        if (!window.confirm('Supprimer « ' + it.titre + ' » ? Ses liens cesseront de fonctionner.')) return;
-        api('/rest/v1/itineraires?id=eq.' + it.id, { method: 'DELETE' }).then(chargerItineraires, function (e) { dire(e.message); });
+      actions.appendChild(bouton(T('Supprimer'), function () {
+        if (!window.confirm(T('Supprimer « {titre} » ? Ses liens cesseront de fonctionner.', { titre: it.titre }))) return;
+        sb.api('/rest/v1/itineraires?id=eq.' + it.id, { method: 'DELETE' }).then(chargerItineraires, function (e) { dire(e.message); });
       }));
     }
     li.appendChild(actions);
@@ -944,13 +892,13 @@
   }
 
   function pageEspace() {
-    if (!cfg.url) { montrer('anonyme'); erreur('La connexion n’est pas encore activée sur ce site de test.'); return; }
+    if (!cfg.url) { montrer('anonyme'); erreur(T('La connexion n’est pas encore activée sur ce site de test.')); return; }
     var invite = lireInvitation();
     var retour = lireFragment();
-    if (retour && retour.erreur) { montrer('anonyme'); erreur('Connexion refusée : ' + retour.erreur); return; }
-    if (!session()) { montrer('anonyme'); if (invite) dire('Connectez-vous (ou créez votre compte) pour rejoindre l’équipe qui vous invite.'); return; }
+    if (retour && retour.erreur) { montrer('anonyme'); erreur(T('Connexion refusée : {erreur}', { erreur: retour.erreur })); return; }
+    if (!sb.session()) { montrer('anonyme'); if (invite) dire(T('Connectez-vous (ou créez votre compte) pour rejoindre l’équipe qui vous invite.')); return; }
     charger().catch(function (e) {
-      if (e.message === 'anonyme' || e.statut === 401) { oublier(); montrer('anonyme'); } else { montrer('anonyme'); erreur(e.message); }
+      if (e.message === 'anonyme' || e.statut === 401) { sb.oublier(); montrer('anonyme'); } else { montrer('anonyme'); erreur(e.message); }
     });
     window.addEventListener('hashchange', function () { if (profil) onglet(); });
     racine.addEventListener('submit', function (e) {
@@ -966,12 +914,12 @@
         var f = e.target, pro = lirePro(f);
         if (pro.erreur) return erreur(pro.erreur, f);
         creerPro(pro).then(function () {
-          dire(pro.accord ? 'Entreprise créée. ' + messageAnalyse() : 'Entreprise créée. Complétez la marque, puis vérifiez votre adresse professionnelle.');
+          dire(pro.accord ? T('Entreprise créée.') + ' ' + messageAnalyse() : T('Entreprise créée. Complétez la marque, puis vérifiez votre adresse professionnelle.'));
           chargerEntreprise();
         }, function (x) { erreur(x.message, f); });
       } else if (e.target.hasAttribute('data-form-rejoindre')) {
         var m = /([0-9a-f]{36})/.exec(e.target.lien.value);
-        if (!m) return erreur('Lien d’invitation non reconnu.', e.target);
+        if (!m) return erreur(T('Lien d’invitation non reconnu.'), e.target);
         localStorage.setItem(CLE_INVITATION, m[1]); chargerEntreprise();
       }
     });
@@ -979,8 +927,8 @@
       if (e.target.name === 'confirmer') racine.querySelector('[data-supprimer-compte]').disabled = !e.target.checked;
       if (e.target.name === 'analyse_site') {
         var accord = e.target.checked;   // l'accord et son retrait sont gardés en preuve
-        api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'analyse_site', version: cfg.cgu, accepte: accord } })
-          .then(function () { return api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: { analyse_site: accord }, prefer: 'return=representation' }); })
+        sb.api('/rest/v1/consentements', { method: 'POST', corps: { membre_id: utilisateur.id, document: 'analyse_site', version: cfg.cgu, accepte: accord } })
+          .then(function () { return sb.api('/rest/v1/entreprises?id=eq.' + entreprise.id, { method: 'PATCH', corps: { analyse_site: accord }, prefer: 'return=representation' }); })
           .then(function (rows) { entreprise = rows[0]; if (entreprise.analyse_site) { relancerAnalyse(true); dire(messageAnalyse()); } chargerFlotte(); },
             function (x) { e.target.checked = !e.target.checked; erreur(x.message, sel('[data-flotte]')); });
       }
@@ -1006,7 +954,7 @@
       else if (e.target.closest('[data-copier-invitation]')) copier(sel('[data-invitation-lien]').value);
       else if (e.target.closest('[data-accepter-invitation]')) {
         rpc('rejoindre_entreprise', { p_jeton: localStorage.getItem(CLE_INVITATION) }).then(function () {
-          localStorage.removeItem(CLE_INVITATION); dire('Bienvenue dans l’équipe.'); chargerEntreprise(); chargerItineraires();
+          localStorage.removeItem(CLE_INVITATION); dire(T('Bienvenue dans l’équipe.')); chargerEntreprise(); chargerItineraires();
         }, function (x) { erreur(x.message, sel('[data-ent="invitation"]')); });
       } else if (e.target.closest('[data-ignorer-invitation]')) { localStorage.removeItem(CLE_INVITATION); etatEntreprise('aucune'); }
       else if (e.target.closest('[data-quitter-entreprise]')) quitterEntreprise();
@@ -1020,5 +968,5 @@
 
   if (cfg.etat === 'espace') pageEspace(); else pageAcces();
   window.portolea = window.portolea || {};
-  window.portolea.compte = { session: session, pseudoValide: pseudoValide, lisible: lisible };
+  window.portolea.compte = { session: sb.session, pseudoValide: pseudoValide, lisible: lisible };
 })();

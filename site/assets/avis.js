@@ -4,8 +4,8 @@
    dans le navigateur, sans métadonnées. Sans configuration : démo. */
 (function () {
   'use strict';
+  var P = window.portolea, T = P.T, esc = P.esc, sb = P.sb;
   /* ---- constructeurs du formulaire, depuis /assets/avis.json ; partagés avec proposer.js (window.portolea.avisFormulaire) ---- */
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function pastilles(nom, valeurs, multiple, decochable) {
     var genre = multiple ? 'checkbox' : 'radio';
     return '<div class="v-pastilles" role="group"' + (decochable !== false && !multiple ? ' data-decochable' : '') + '>' + valeurs.map(function (v) {
@@ -14,7 +14,7 @@
   }
   function critere(c, manque) {
     return '<fieldset class="v-critere' + (manque ? ' v-critere--manque' : '') + '"><legend>' + esc(c.libelle)
-      + (manque ? '<span class="n-badge">Personne ne l’a encore dit</span>' : '') + '</legend>' + pastilles('crit_' + c.cle, c.valeurs) + '</fieldset>';
+      + (manque ? '<span class="n-badge">' + T('Personne ne l’a encore dit') + '</span>' : '') + '</legend>' + pastilles('crit_' + c.cle, c.valeurs) + '</fieldset>';
   }
   function bloc(titre, contenu, classe) {
     return '<fieldset class="v-bloc' + (classe ? ' ' + classe : '') + '"><legend class="t-h3">' + esc(titre) + '</legend>' + contenu + '</fieldset>';
@@ -30,40 +30,40 @@
     manque = manque || [];
     var g = grille(ref, genre);
     var options = function (liste) { return liste.map(function (v) { return '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>'; }).join(''); };
-    var prix = '<fieldset class="v-critere"><legend>Prix payé</legend><div class="v-prix">'
-      + '<label class="v-pastille v-pastille--case"><input type="checkbox" name="gratuit"><span>Gratuit</span></label>'
-      + '<input class="n-champ__saisie" type="number" name="fait_prix_montant" min="0" step="0.01" inputmode="decimal" aria-label="Montant" placeholder="Montant">'
-      + '<select class="n-champ__saisie" name="fait_prix_devise" aria-label="Devise">' + options(ref.faits.prix_devise) + '</select>'
-      + '<select class="n-champ__saisie" name="fait_prix_unite" aria-label="Unité">' + options(ref.unites) + '</select></div></fieldset>';
+    var prix = '<fieldset class="v-critere"><legend>' + T('Prix payé') + '</legend><div class="v-prix">'
+      + '<label class="v-pastille v-pastille--case"><input type="checkbox" name="gratuit"><span>' + T('Gratuit') + '</span></label>'
+      + '<input class="n-champ__saisie" type="number" name="fait_prix_montant" min="0" step="0.01" inputmode="decimal" aria-label="' + esc(T('Montant')) + '" placeholder="' + esc(T('Montant')) + '">'
+      + '<select class="n-champ__saisie" name="fait_prix_devise" aria-label="' + esc(T('Devise')) + '">' + options(ref.faits.prix_devise) + '</select>'
+      + '<select class="n-champ__saisie" name="fait_prix_unite" aria-label="' + esc(T('Unité')) + '">' + options(ref.unites) + '</select></div></fieldset>';
     if (genre !== 'mouillage' && !g.criteres.length) return prix;
-    var o = [bloc('Conditions pendant votre séjour', ref.conditions.map(function (c) {
+    var o = [bloc(T('Conditions pendant votre séjour'), ref.conditions.map(function (c) {
       return '<fieldset class="v-critere"><legend>' + esc(c[1]) + '</legend>' + pastilles('cond_' + c[0], c[2]) + '</fieldset>';
     }).join(''))];
     var manquants = g.criteres.filter(function (c) { return manque.indexOf(c.cle) >= 0; });
-    if (manquants.length) o.push(bloc('Ce qui manque sur cette fiche', manquants.map(function (c) { return critere(c, true); }).join(''), 'v-bloc--manque'));
+    if (manquants.length) o.push(bloc(T('Ce qui manque sur cette fiche'), manquants.map(function (c) { return critere(c, true); }).join(''), 'v-bloc--manque'));
     g.groupes.forEach(function (gr) {
       var du = g.criteres.filter(function (c) { return c.groupe === gr[0] && manque.indexOf(c.cle) < 0; });
       if (du.length) o.push(bloc(gr[1], du.map(function (c) { return critere(c, false); }).join('')));
     });
     if (genre !== 'mouillage') {
-      o.push(bloc('Ce que vous avez constaté',
-        '<fieldset class="v-critere"><legend>Poste occupé</legend>' + pastilles('fait_poste', ref.faits_port.poste) + '</fieldset>'
-        + '<fieldset class="v-critere"><legend>Électricité au quai</legend>' + pastilles('fait_tension', ref.faits_port.tension, true) + '</fieldset>'
+      o.push(bloc(T('Ce que vous avez constaté'),
+        '<fieldset class="v-critere"><legend>' + T('Poste occupé') + '</legend>' + pastilles('fait_poste', ref.faits_port.poste) + '</fieldset>'
+        + '<fieldset class="v-critere"><legend>' + T('Électricité au quai') + '</legend>' + pastilles('fait_tension', ref.faits_port.tension, true) + '</fieldset>'
         + prix));
-      o.push('<details class="v-plus"><summary>Services vus au ponton et autour</summary>' + g.autour.map(function (a) {
+      o.push('<details class="v-plus"><summary>' + T('Services vus au ponton et autour') + '</summary>' + g.autour.map(function (a) {
         return '<fieldset class="v-critere"><legend>' + esc(a[0]) + '</legend>' + pastilles('services', a[1], true) + '</fieldset>';
       }).join('') + '</details>');
       return o.join('');
     }
-    o.push(bloc('Ce que vous avez constaté',
-      '<fieldset class="v-critere"><legend>Amarrage utilisé</legend>' + pastilles('fait_amarrage', ref.faits.amarrage) + '</fieldset>'
-      + '<fieldset class="v-critere"><legend>Fond trouvé</legend>' + pastilles('fait_fond', ref.faits.fond, true) + '</fieldset>'
-      + '<fieldset class="v-critere"><legend>Profondeur où vous avez mouillé</legend><div class="v-prix">'
-      + '<input class="n-champ__saisie" type="number" name="fait_profondeur_m" min="0" max="60" step="0.1" inputmode="decimal" aria-label="Profondeur en mètres" placeholder="m"></div></fieldset>'
-      + '<fieldset class="v-critere"><legend>L’ancre a-t-elle tenu ?</legend>' + pastilles('fait_tenue_experience', ref.faits.tenue_experience) + '</fieldset>'
+    o.push(bloc(T('Ce que vous avez constaté'),
+      '<fieldset class="v-critere"><legend>' + T('Amarrage utilisé') + '</legend>' + pastilles('fait_amarrage', ref.faits.amarrage) + '</fieldset>'
+      + '<fieldset class="v-critere"><legend>' + T('Fond trouvé') + '</legend>' + pastilles('fait_fond', ref.faits.fond, true) + '</fieldset>'
+      + '<fieldset class="v-critere"><legend>' + T('Profondeur où vous avez mouillé') + '</legend><div class="v-prix">'
+      + '<input class="n-champ__saisie" type="number" name="fait_profondeur_m" min="0" max="60" step="0.1" inputmode="decimal" aria-label="' + esc(T('Profondeur en mètres')) + '" placeholder="m"></div></fieldset>'
+      + '<fieldset class="v-critere"><legend>' + T('L’ancre a-t-elle tenu ?') + '</legend>' + pastilles('fait_tenue_experience', ref.faits.tenue_experience) + '</fieldset>'
       + prix
-      + '<fieldset class="v-critere"><legend>Trajet en annexe</legend>' + pastilles('fait_trajet_annexe', ref.faits.trajet_annexe) + '</fieldset>'));
-    o.push('<details class="v-plus"><summary>Services vus à terre</summary>' + ref.autour.map(function (a) {
+      + '<fieldset class="v-critere"><legend>' + T('Trajet en annexe') + '</legend>' + pastilles('fait_trajet_annexe', ref.faits.trajet_annexe) + '</fieldset>'));
+    o.push('<details class="v-plus"><summary>' + T('Services vus à terre') + '</summary>' + ref.autour.map(function (a) {
       return '<fieldset class="v-critere"><legend>' + esc(a[0]) + '</legend>' + pastilles('services', a[1], true) + '</fieldset>';
     }).join('') + '</details>');
     return o.join('');
@@ -71,8 +71,8 @@
   function fournisseursHtml(ref) {
     return ref.fournisseurs.map(function (f) {  // logos : SVG du build (page_compte.FOURNISSEURS), pas une saisie
       return '<li><button class="n-btn n-btn--secondaire n-btn--large k-tiers" type="button" data-fournisseur="' + esc(f[0]) + '"' + (f[3] ? '' : ' data-bientot="1"') + '>'
-        + '<svg class="k-tiers__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + f[2] + '</svg><span>Continuer avec ' + esc(f[1]) + '</span>'
-        + (f[3] ? '' : ' <span class="n-badge k-bientot">bientôt</span>') + '</button></li>';
+        + '<svg class="k-tiers__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + f[2] + '</svg><span>' + T('Continuer avec {nom}', { nom: esc(f[1]) }) + '</span>'
+        + (f[3] ? '' : ' <span class="n-badge k-bientot">' + T('bientôt') + '</span>') + '</button></li>';
     }).join('');
   }
   // Ce que le formulaire dit, bloc par bloc : {conditions, criteres, faits, services} depuis les champs cond_/crit_/fait_/services.
@@ -94,7 +94,7 @@
     return d;
   }
   window.portolea = window.portolea || {};
-  window.portolea.avisFormulaire = { niveau2: niveau2Html, fournisseurs: fournisseursHtml, lireBlocs: lireBlocs, esc: esc };
+  window.portolea.avisFormulaire = { niveau2: niveau2Html, fournisseurs: fournisseursHtml, lireBlocs: lireBlocs };
 
   var racine = document.querySelector('.v-avis');
   if (!racine) return;
@@ -102,60 +102,15 @@
   var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle'),
     lieu: racine.getAttribute('data-lieu'), genre: racine.getAttribute('data-genre'), photosMax: parseInt(racine.getAttribute('data-photos-max'), 10) || 5,
     manque: (racine.getAttribute('data-manque') || '').split(',').filter(Boolean) };
-  var LANGUE = document.documentElement.lang || 'fr';
+  var LANGUE = P.LANGUE;
   var URL_ESPACE = '/' + LANGUE + '/compte/';
-  var MODIFIER = { en: 'Edit my review', de: 'Meine Bewertung bearbeiten', es: 'Modificar mi opinión', pl: 'Edytuj moją opinię' }[LANGUE] || 'Modifier mon avis';
-  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.avis.' + cfg.lieu, CLE_OUVRIR = 'portolea.avis.ouvrir';
-  var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
-  var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
-  var LIBELLES_NOTE = ['', 'À éviter', 'Décevant', 'Correct', 'Très bien', 'Exceptionnel'];
+  var MODIFIER = T('Modifier mon avis');
+  var CLE_BROUILLON = 'portolea.avis.' + cfg.lieu, CLE_OUVRIR = 'portolea.avis.ouvrir';
+  var LIBELLES_NOTE = ['', T('À éviter'), T('Décevant'), T('Correct'), T('Très bien'), T('Exceptionnel')];
   var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
   var form = racine.querySelector('form'), volet = racine.querySelector('.v-avis__volet');
   page.appendChild(racine);  // hors des colonnes de la fiche (la colonne « En bref », collante, a son propre empilement) : le volet passe au-dessus de tout
   var uid = null, profil = null, existant = null, photos = [], ouvreur = null, envoiEnCours = false, referentielPromesse = null;
-
-  /* ---- session Supabase (même rangement que compte.js) ---- */
-  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
-  function garder(s) { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); }
-  function oublier() { localStorage.removeItem(CLE_SESSION); }
-  function sujet(jeton) {
-    try { return JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) { return null; }
-  }
-  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
-    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
-  }
-  function api(chemin, options) {
-    options = options || {};
-    var s = session();
-    var entetes = { apikey: cfg.cle };
-    if (!(options.corps instanceof Blob)) entetes['Content-Type'] = 'application/json';
-    else entetes['Content-Type'] = options.corps.type;
-    if (s) entetes.Authorization = 'Bearer ' + s.access_token;
-    if (options.prefer) entetes.Prefer = options.prefer;
-    var corps = options.corps === undefined ? undefined : (options.corps instanceof Blob ? options.corps : JSON.stringify(options.corps));
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: corps, signal: delai() }).then(function (r) {
-      if (r.status === 204) return null;
-      return r.text().then(function (t) {
-        var json = null;
-        try { json = t ? JSON.parse(t) : null; } catch (e) { json = null; }
-        if (!r.ok) {
-          var e = new Error((json && (json.message || json.msg || json.error_description || json.error)) || ('Erreur ' + r.status));
-          e.code = json && json.code; e.statut = r.status; throw e;
-        }
-        return json;
-      });
-    });
-  }
-  function rafraichir() {
-    var s = session();
-    if (!s) return Promise.reject(new Error('anonyme'));
-    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
-    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } })
-      .then(function (j) {
-        garder({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in });
-        return session();
-      }, function () { oublier(); throw new Error('anonyme'); });
-  }
 
   /* ---- panneau ---- */
   function montrer(etat) {
@@ -167,27 +122,27 @@
     if (texte) el.scrollIntoView({ block: 'nearest' });
   }
   function ouvrir(mode, declencheur) {
-    window.portolea.suivre('avis_ouverture', { mode: mode || 'avis', etape: !cfg.url ? 'demo' : session() ? 'formulaire' : 'connexion' });  // D078
+    window.portolea.suivre('avis_ouverture', { mode: mode || 'avis', etape: !cfg.url ? 'demo' : sb.session() ? 'formulaire' : 'connexion' });  // D078
     ouvreur = declencheur || null;
     racine.hidden = false;
     document.body.classList.add('v-avis-ouvert');
     volet.scrollTop = 0;
     if (!cfg.url) { montrer('demo'); volet.focus(); return; }
-    if (!session()) { montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); connexionPrete(); volet.focus(); return; }
+    if (!sb.session()) { montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); connexionPrete(); volet.focus(); return; }
     montrer('attente');
     Promise.all([charger(), referentiel()]).then(function (r) {
       if (mode === 'modification' || mode === 'erreur') { formulaireSuggestion(mode, r[1]); return; }
       construireNiveau2(r[1]); formulaire(mode);
     }, function (e) {
-      if (e.message === 'anonyme' || e.statut === 401) { oublier(); montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); }
+      if (e.message === 'anonyme' || e.statut === 401) { sb.oublier(); montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); }
       else if (e.message === 'profil') { sessionStorage.setItem('portolea.retour', location.pathname); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); location.href = URL_ESPACE; }
-      else if (e.message === 'referentiel') { montrer('demo'); racine.querySelector('[data-etat="demo"] p').textContent = 'Le formulaire est indisponible hors ligne : réessayez une fois connecté à Internet.'; }
+      else if (e.message === 'referentiel') { montrer('demo'); racine.querySelector('[data-etat="demo"] p').textContent = T('Le formulaire est indisponible hors ligne : réessayez une fois connecté à Internet.'); }
       else { montrer('formulaire'); erreur(traduire(e)); }
     });
   }
   function connexionPrete() {
     referentiel().then(construireFournisseurs, function () {
-      racine.querySelector('[data-fournisseurs-liste]').innerHTML = '<li class="t-petit">Connexion indisponible hors ligne.</li>';
+      racine.querySelector('[data-fournisseurs-liste]').innerHTML = '<li class="t-petit">' + T('Connexion indisponible hors ligne.') + '</li>';
     });
   }
   function fermer() {
@@ -195,22 +150,21 @@
     document.body.classList.remove('v-avis-ouvert');
     if (ouvreur && ouvreur.focus) ouvreur.focus();
   }
-  function connecter(fournisseur) {
+  function versFournisseur(fournisseur) {
     sessionStorage.setItem('portolea.retour', location.pathname);
-    var p = new URLSearchParams({ provider: fournisseur, redirect_to: location.origin + URL_ESPACE, scopes: SCOPES[fournisseur] || '' });
-    location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
+    sb.connecter(fournisseur);
   }
 
   /* ---- données du membre ---- */
   function charger() {
-    return rafraichir().then(function (s) {
-      uid = sujet(s.access_token);
+    return sb.rafraichir().then(function (s) {
+      uid = sb.sujet(s.access_token);
       if (!uid) throw new Error('anonyme');
-      return api('/rest/v1/profils?select=pseudo,langue,bateau,role&id=eq.' + uid);
+      return sb.api('/rest/v1/profils?select=pseudo,langue,bateau,role&id=eq.' + uid);
     }).then(function (rows) {
       profil = rows && rows[0];
       if (!profil) throw new Error('profil');
-      return api('/rest/v1/avis?select=*&ext_key=eq.' + encodeURIComponent(cfg.lieu) + '&membre_id=eq.' + uid);
+      return sb.api('/rest/v1/avis?select=*&ext_key=eq.' + encodeURIComponent(cfg.lieu) + '&membre_id=eq.' + uid);
     }).then(function (rows) { existant = rows && rows[0] ? rows[0] : null; });
   }
   function bateauTexte(b) {
@@ -218,7 +172,7 @@
     var o = [];
     if (b.type) o.push(b.type);
     if (b.longueur_m) o.push(b.longueur_m + ' m');
-    if (b.tirant_eau_m) o.push('tirant d’eau ' + b.tirant_eau_m + ' m');
+    if (b.tirant_eau_m) o.push(T('tirant d’eau {m} m', { m: b.tirant_eau_m }));
     return o.join(', ');
   }
 
@@ -247,8 +201,8 @@
     var texteBateau = bateauTexte(profil.bateau);
     racine.querySelector('[data-bateau]').hidden = !texteBateau;
     racine.querySelector('[data-bateau-texte]').textContent = texteBateau;
-    racine.querySelector('[data-titre]').textContent = existant ? 'Modifier mon avis' : 'Votre avis';
-    racine.querySelector('[data-envoyer-texte]').textContent = existant ? 'Mettre à jour mon avis' : 'Publier mon avis';
+    racine.querySelector('[data-titre]').textContent = existant ? T('Modifier mon avis') : T('Votre avis');
+    racine.querySelector('[data-envoyer-texte]').textContent = existant ? T('Mettre à jour mon avis') : T('Publier mon avis');
     racine.querySelector('[data-supprimer]').hidden = !existant;
     form.reset(); photos = []; rendrePhotos(); erreur('');
     if (existant) ecrire(depuisBase(existant));
@@ -306,7 +260,7 @@
     }
     formSugg.reset();
     formSugg.elements.genre.value = mode;
-    racine.querySelector('[data-titre]').textContent = mode === 'erreur' ? 'Signaler une erreur' : 'Proposer une modification';
+    racine.querySelector('[data-titre]').textContent = mode === 'erreur' ? T('Signaler une erreur') : T('Proposer une modification');
     racine.querySelectorAll('[data-si-modification]').forEach(function (el) { el.hidden = mode !== 'modification'; });
     montrer('suggestion');
     (mode === 'modification' ? champ : formSugg.elements.texte).focus();
@@ -317,22 +271,22 @@
     var champ = formSugg.elements.champ.value, valeur = formSugg.elements.valeur.value.trim();
     var err = racine.querySelector('[data-erreur-suggestion]');
     var erreurS = function (t) { err.textContent = t || ''; err.hidden = !t; };
-    if (genre === 'modification' && !champ) return erreurS('Choisissez l’information à corriger.');
-    if (genre === 'modification' && !valeur) return erreurS('Indiquez la valeur que vous proposez.');
-    if (genre === 'erreur' && texte.length < 10) return erreurS('Décrivez l’erreur en quelques mots.');
-    if (texte.length > 1000) return erreurS('Mille caractères au plus.');
+    if (genre === 'modification' && !champ) return erreurS(T('Choisissez l’information à corriger.'));
+    if (genre === 'modification' && !valeur) return erreurS(T('Indiquez la valeur que vous proposez.'));
+    if (genre === 'erreur' && texte.length < 10) return erreurS(T('Décrivez l’erreur en quelques mots.'));
+    if (texte.length > 1000) return erreurS(T('Mille caractères au plus.'));
     erreurS('');
     var corps = { genre: genre, ext_key: cfg.lieu, texte: texte || null,
       contenu: genre === 'modification' ? { modification: { champ: champ, valeur: valeur.slice(0, 200) } } : {} };
     var bouton = formSugg.querySelector('button[type="submit"]');
     envoiEnCours = true; bouton.disabled = true;
-    api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
-      racine.querySelector('[data-merci-texte]').textContent = genre === 'erreur' ? 'Merci ! Un modérateur vérifie et corrige la fiche.'
-        : 'Merci ! Un modérateur vérifie votre proposition avant de corriger la fiche.';
+    sb.api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
+      racine.querySelector('[data-merci-texte]').textContent = genre === 'erreur' ? T('Merci ! Un modérateur vérifie et corrige la fiche.')
+        : T('Merci ! Un modérateur vérifie votre proposition avant de corriger la fiche.');
       window.portolea.suivre('suggestion_envoyee', { genre: genre });
       montrer('merci');
     }).catch(function (e) {
-      if (e.statut === 401) { oublier(); montrer('connexion'); return; }
+      if (e.statut === 401) { sb.oublier(); montrer('connexion'); return; }
       erreurS(traduire(e));
     }).then(function () { envoiEnCours = false; bouton.disabled = false; });
   }
@@ -341,9 +295,9 @@
   /* ---- photos : réduites en WebP dans le navigateur, sans métadonnées ---- */
   function ajouterPhotos(fichiers) {
     var place = cfg.photosMax - photos.length;
-    if (fichiers.length > place) dire(place <= 0 ? 'Cinq photos au plus par avis.' : 'Seules les ' + place + ' premières photos sont gardées (cinq au plus).');
+    if (fichiers.length > place) dire(place <= 0 ? T('Cinq photos au plus par avis.') : T('Seules les {n} premières photos sont gardées (cinq au plus).', { n: place }));
     Array.prototype.slice.call(fichiers, 0, Math.max(place, 0)).forEach(function (f) {
-      reduire(f).then(function (p) { photos.push(p); rendrePhotos(); }, function () { dire('Photo illisible : ' + f.name); });
+      reduire(f).then(function (p) { photos.push(p); rendrePhotos(); }, function () { dire(T('Photo illisible : {nom}', { nom: f.name })); });
     });
   }
   function reduire(fichier) {
@@ -372,9 +326,9 @@
       var li = document.createElement('li');
       var img = document.createElement('img'); img.src = p.apercu; img.alt = ''; img.width = 96; img.height = 72;
       var legende = document.createElement('input'); legende.type = 'text'; legende.className = 'n-champ__saisie'; legende.maxLength = 200;
-      legende.placeholder = 'Légende (facultatif)'; legende.value = p.legende; legende.setAttribute('aria-label', 'Légende de la photo ' + (i + 1));
+      legende.placeholder = T('Légende (facultatif)'); legende.value = p.legende; legende.setAttribute('aria-label', T('Légende de la photo {n}', { n: i + 1 }));
       legende.addEventListener('input', function () { p.legende = legende.value; });
-      var retirer = document.createElement('button'); retirer.type = 'button'; retirer.className = 'n-btn n-btn--discret'; retirer.textContent = 'Retirer';
+      var retirer = document.createElement('button'); retirer.type = 'button'; retirer.className = 'n-btn n-btn--discret'; retirer.textContent = T('Retirer');
       retirer.addEventListener('click', function () { URL.revokeObjectURL(p.apercu); photos.splice(i, 1); rendrePhotos(); });
       li.appendChild(img); li.appendChild(legende); li.appendChild(retirer); ul.appendChild(li);
     });
@@ -384,31 +338,30 @@
   /* ---- envoi ---- */
   function traduire(e) {
     var m = e.message || '';
-    if (/schema cache|Could not find the table/i.test(m)) return 'La base n’est pas encore prête pour les avis (migration 004 à exécuter, docs/SUPABASE.md §3).';
-    if (/quota_atteint/.test(m)) return 'Vous avez atteint la limite du jour (10 avis, 20 photos, 10 suggestions). Revenez demain.';
-    if (/inscription_non_finalisee/.test(m)) return 'Finalisez d’abord votre inscription dans votre espace membre.';
-    if (/date_de_visite_invalide/.test(m)) return 'Le mois du séjour doit être passé ou en cours.';
-    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return 'Une valeur n’est pas reconnue : rechargez la page et réessayez.';
-    if (/chemin_invalide|avis_inconnu/.test(m)) return 'L’envoi de la photo a été refusé.';
-    if (e.statut === 401) return 'Votre session a expiré : reconnectez-vous.';
-    if (e.statut === 403) return 'La base a refusé l’envoi : ' + (m || 'droits insuffisants') + '.';
-    if (e.statut === 413 || /too large|exceeded/i.test(m)) return 'Une photo est trop lourde après réduction : essayez une autre.';
-    return m || 'Envoi impossible pour l’instant.';
+    if (/schema cache|Could not find the table/i.test(m)) return T('La base n’est pas encore prête pour les avis (migration 004 à exécuter, docs/SUPABASE.md §3).');
+    if (/quota_atteint/.test(m)) return T('Vous avez atteint la limite du jour (10 avis, 20 photos, 10 suggestions). Revenez demain.');
+    if (/inscription_non_finalisee/.test(m)) return T('Finalisez d’abord votre inscription dans votre espace membre.');
+    if (/date_de_visite_invalide/.test(m)) return T('Le mois du séjour doit être passé ou en cours.');
+    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return T('Une valeur n’est pas reconnue : rechargez la page et réessayez.');
+    if (/chemin_invalide|avis_inconnu/.test(m)) return T('L’envoi de la photo a été refusé.');
+    if (e.statut === 403) return T('La base a refusé l’envoi : {raison}.', { raison: m || T('droits insuffisants') });
+    if (e.statut === 413 || /too large|exceeded/i.test(m)) return T('Une photo est trop lourde après réduction : essayez une autre.');
+    return sb.erreur(e);
   }
   function envoyer() {
     if (envoiEnCours) return;
     var d = lire();
-    if (!d.note) return erreur('Choisissez une note, de une à cinq étoiles de mer.');
-    if (!/^\d{4}-\d{2}$/.test(d.visite) || d.visite > moisCourant()) return erreur('Indiquez le mois de votre séjour (passé ou en cours).');
-    if (d.texte.length > 2000) return erreur('Votre avis dépasse 2 000 caractères.');
+    if (!d.note) return erreur(T('Choisissez une note, de une à cinq étoiles de mer.'));
+    if (!/^\d{4}-\d{2}$/.test(d.visite) || d.visite > moisCourant()) return erreur(T('Indiquez le mois de votre séjour (passé ou en cours).'));
+    if (d.texte.length > 2000) return erreur(T('Votre avis dépasse 2 000 caractères.'));
     erreur('');
     var corps = { ext_key: cfg.lieu, note: parseInt(d.note, 10), texte: d.texte || null, visite: d.visite + '-01',
       conditions: d.conditions, criteres: d.criteres, faits: d.faits, services: d.services, langue: profil.langue || LANGUE };
     var bouton = form.querySelector('[data-envoyer]');
     envoiEnCours = true; bouton.disabled = true;
     var requete = existant
-      ? api('/rest/v1/avis?id=eq.' + existant.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
-      : api('/rest/v1/avis', { method: 'POST', corps: corps, prefer: 'return=representation' });
+      ? sb.api('/rest/v1/avis?id=eq.' + existant.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
+      : sb.api('/rest/v1/avis', { method: 'POST', corps: corps, prefer: 'return=representation' });
     var avis = null, ratees = 0;
     requete.then(function (rows) {
       avis = rows[0]; existant = avis;
@@ -418,28 +371,28 @@
     }).then(function () {
       sessionStorage.removeItem(CLE_BROUILLON);
       photos.forEach(function (p) { URL.revokeObjectURL(p.apercu); }); photos = [];
-      var texte = avis.statut === 'publie' ? 'Merci ! Votre avis est publié.' : 'Merci ! Votre avis est en relecture, il paraîtra sous 48 h.';
-      if (ratees) texte += ' ' + ratees + (ratees > 1 ? ' photos n’ont pas pu être envoyées.' : ' photo n’a pas pu être envoyée.');
+      var texte = avis.statut === 'publie' ? T('Merci ! Votre avis est publié.') : T('Merci ! Votre avis est en relecture, il paraîtra sous 48 h.');
+      if (ratees) texte += ' ' + (ratees > 1 ? T('{n} photos n’ont pas pu être envoyées.', { n: ratees }) : T('1 photo n’a pas pu être envoyée.'));
       racine.querySelector('[data-merci-texte]').textContent = texte;
       window.portolea.suivre('avis_envoye', { note: parseInt(d.note, 10), statut: avis.statut, photos_ratees: ratees });
       montrer('merci');
       marquerOuvreurs();
     }).catch(function (e) {
-      if (e.statut === 401) { oublier(); montrer('connexion'); return; }
+      if (e.statut === 401) { sb.oublier(); montrer('connexion'); return; }
       erreur(traduire(e));
     }).then(function () { envoiEnCours = false; bouton.disabled = false; });
   }
   function envoyerPhoto(p, avisId) {
     var chemin = uid + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + '.webp';
-    return api('/storage/v1/object/photos/' + chemin, { method: 'POST', corps: p.blob }).then(function () {
-      return api('/rest/v1/photos', { method: 'POST', corps: { ext_key: cfg.lieu, avis_id: avisId, chemin: chemin,
+    return sb.api('/storage/v1/object/photos/' + chemin, { method: 'POST', corps: p.blob }).then(function () {
+      return sb.api('/rest/v1/photos', { method: 'POST', corps: { ext_key: cfg.lieu, avis_id: avisId, chemin: chemin,
         largeur: p.largeur, hauteur: p.hauteur, legende: p.legende.trim() || null } });
     });
   }
   function supprimer() {
-    if (!existant || !window.confirm('Supprimer votre avis sur ce lieu ? Les photos jointes restent, retirez-les depuis Mes photos.')) return;
-    api('/rest/v1/avis?id=eq.' + existant.id, { method: 'DELETE' }).then(function () {
-      existant = null; dire('Avis supprimé.'); fermer(); marquerOuvreurs();
+    if (!existant || !window.confirm(T('Supprimer votre avis sur ce lieu ? Les photos jointes restent, retirez-les depuis Mes photos.'))) return;
+    sb.api('/rest/v1/avis?id=eq.' + existant.id, { method: 'DELETE' }).then(function () {
+      existant = null; dire(T('Avis supprimé.')); fermer(); marquerOuvreurs();
     }, function (e) { erreur(traduire(e)); });
   }
   function marquerOuvreurs() {
@@ -467,8 +420,8 @@
     if (e.target.closest('[data-fermer]')) { fermer(); return; }
     var f = e.target.closest('[data-fournisseur]');
     if (f) {
-      if (f.hasAttribute('data-bientot')) { dire(NOMS[f.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.'); return; }
-      connecter(f.getAttribute('data-fournisseur')); return;
+      if (f.hasAttribute('data-bientot')) { dire(T('{nom} arrive bientôt. Utilisez un autre compte en attendant.', { nom: sb.NOMS[f.getAttribute('data-fournisseur')] })); return; }
+      versFournisseur(f.getAttribute('data-fournisseur')); return;
     }
     if (e.target.closest('[data-supprimer]')) { supprimer(); return; }
     // Pastille déjà cochée : un second clic l'efface (« Je ne sais pas »)
@@ -499,11 +452,7 @@
 
   /* ---- avis publiés : lus en direct par tout le monde (RLS : statut publié), photos du bucket privé via la clé publique ---- */
   function etoilesHtml(note5) {
-    return '<span class="n-etoiles" role="img" aria-label="' + note5 + ' étoiles de mer sur 5"><span style="--n:' + Math.round(note5 * 20) + '%"></span></span>';
-  }
-  function moisFr(iso) {
-    var d = new Date(iso.slice(0, 7) + '-15T12:00:00Z');
-    return isNaN(d) ? iso.slice(0, 7) : d.toLocaleDateString(LANGUE, { month: 'long', year: 'numeric' });
+    return '<span class="n-etoiles" role="img" aria-label="' + T('{n} étoiles de mer sur 5', { n: note5 }) + '"><span style="--n:' + Math.round(note5 * 20) + '%"></span></span>';
   }
   function chargerImage(img, chemin) {
     fetch(cfg.url + '/storage/v1/object/authenticated/photos/' + chemin, { headers: { apikey: cfg.cle, Authorization: 'Bearer ' + cfg.cle } })
@@ -513,8 +462,8 @@
   function photosHtml(liste) {
     if (!liste.length) return '';
     return '<ul class="l-avis-item__photos">' + liste.map(function (p) {
-      return '<li><button type="button" class="l-avis-item__agrandir" data-agrandir aria-label="Agrandir la photo">'
-        + '<img width="160" height="120" alt="' + esc(p.legende || 'Photo d’un membre') + '" loading="lazy" data-chemin="' + esc(p.chemin) + '"></button>'
+      return '<li><button type="button" class="l-avis-item__agrandir" data-agrandir aria-label="' + esc(T('Agrandir la photo')) + '">'
+        + '<img width="160" height="120" alt="' + esc(p.legende || T('Photo d’un membre')) + '" loading="lazy" data-chemin="' + esc(p.chemin) + '"></button>'
         + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -523,8 +472,8 @@
     var pseudo = {}, role = {};
     membres.forEach(function (m) { pseudo[m.id] = m.pseudo; role[m.id] = m.role; });
     var html = liste.map(function (a) {
-      var qui = a.membre_id && pseudo[a.membre_id] ? pseudo[a.membre_id] : 'membre supprimé';
-      var badge = a.membre_id && role[a.membre_id] && role[a.membre_id] !== 'membre' ? ' <span class="n-badge">contributeur de confiance</span>' : '';
+      var qui = a.membre_id && pseudo[a.membre_id] ? pseudo[a.membre_id] : T('membre supprimé');
+      var badge = a.membre_id && role[a.membre_id] && role[a.membre_id] !== 'membre' ? ' <span class="n-badge">' + T('contributeur de confiance') + '</span>' : '';
       var bateau = bateauTexte(a.bateau);
       var crits = [];
       if (ref) Object.keys(a.criteres || {}).forEach(function (c) {
@@ -533,21 +482,21 @@
         if (def && val) crits.push('<li><span>' + esc(def.libelle) + '</span> ' + esc(val[1]) + '</li>');
       });
       return '<li class="l-avis-item"><p class="l-avis-item__tete"><strong>' + esc(qui) + '</strong>' + badge
-        + ' <span>· séjour ' + esc(moisFr(a.visite)) + (bateau ? ' · ' + esc(bateau) : '') + '</span></p>'
+        + ' <span>· ' + T('séjour {mois}', { mois: esc(P.mois(a.visite)) }) + (bateau ? ' · ' + esc(bateau) : '') + '</span></p>'
         + etoilesHtml(a.note) + texteAvis(a, trad[a.id])
         + (crits.length ? '<ul class="l-avis-item__crits">' + crits.join('') + '</ul>' : '')
         + photosHtml(photos.filter(function (p) { return p.avis_id === a.id; }))
-        + '<p class="l-avis-item__pied"><a href="/' + LANGUE + '/contact/">Signaler</a></p></li>';
+        + '<p class="l-avis-item__pied"><a href="/' + LANGUE + '/contact/">' + T('Signaler') + '</a></p></li>';
     }).join('');
     var seules = photos.filter(function (p) { return !liste.some(function (a) { return a.id === p.avis_id; }); });
     section.querySelector('[data-avis-liste]').innerHTML = '<ul class="l-avis-liste">' + html + '</ul>'
-      + (seules.length ? '<p class="l-avis-item__tete"><strong>Photos des marins</strong></p>' + photosHtml(seules) : '');
+      + (seules.length ? '<p class="l-avis-item__tete"><strong>' + T('Photos des marins') + '</strong></p>' + photosHtml(seules) : '');
     var total = liste.reduce(function (s, a) { return s + a.note; }, 0);
     var resume = section.querySelector('[data-avis-resume]');
     if (resume && liste.length) {
       var moy = Math.round(total / liste.length * 10) / 10;
       resume.className = 'l-avis l-avis--resume';
-      resume.querySelector('span').innerHTML = '<strong>' + liste.length + ' avis</strong> de marins, note moyenne ' + String(moy).replace('.', ',') + ' sur 5 ' + etoilesHtml(moy);
+      resume.querySelector('span').innerHTML = '<strong>' + T('{n} avis', { n: liste.length }) + '</strong> ' + T('de marins, note moyenne {note} sur 5', { note: String(moy).replace('.', ',') }) + ' ' + etoilesHtml(moy);
     }
     section.querySelectorAll('img[data-chemin]').forEach(function (img) { chargerImage(img, img.getAttribute('data-chemin')); });
   }
@@ -557,23 +506,23 @@
     var original = '<p class="l-avis-item__texte" lang="' + esc(a.langue) + '"' + (traduction ? ' hidden' : '') + '>' + esc(a.texte) + '</p>';
     if (!traduction) return original;
     return '<p class="l-avis-item__texte" lang="' + esc(LANGUE) + '">' + esc(traduction) + '</p>' + original
-      + '<p class="l-avis-item__trad"><button type="button" class="n-btn n-btn--discret" data-original aria-pressed="false">Traduit automatiquement · voir l’original</button></p>';
+      + '<p class="l-avis-item__trad"><button type="button" class="n-btn n-btn--discret" data-original aria-pressed="false">' + T('Traduit automatiquement · voir l’original') + '</button></p>';
   }
   function afficherAvisPublies() {
     var section = document.getElementById('avis');
     if (!section || !cfg.url || !section.querySelector('[data-avis-liste]')) return;
     var lieu = encodeURIComponent(cfg.lieu);
-    api('/rest/v1/avis?select=id,membre_id,note,texte,langue,visite,criteres,bateau,cree_le&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
+    sb.api('/rest/v1/avis?select=id,membre_id,note,texte,langue,visite,criteres,bateau,cree_le&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
       .then(function (liste) {
         liste = liste || [];
         var ids = liste.map(function (a) { return a.membre_id; }).filter(function (m, i, l) { return m && l.indexOf(m) === i; });
         var avecCriteres = liste.some(function (a) { return a.criteres && Object.keys(a.criteres).length; });
         var autres = liste.filter(function (a) { return a.texte && a.langue !== LANGUE; }).map(function (a) { return a.id; });
         return Promise.all([
-          ids.length ? api('/rest/v1/membres_publics?select=id,pseudo,role&id=in.(' + ids.join(',') + ')') : [],
-          api('/rest/v1/photos?select=id,avis_id,chemin,legende&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=30'),
+          ids.length ? sb.api('/rest/v1/membres_publics?select=id,pseudo,role&id=in.(' + ids.join(',') + ')') : [],
+          sb.api('/rest/v1/photos?select=id,avis_id,chemin,legende&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=30'),
           avecCriteres ? referentiel().catch(function () { return null; }) : null,
-          autres.length ? api('/rest/v1/avis_traductions?select=avis_id,texte&langue=eq.' + LANGUE + '&avis_id=in.(' + autres.join(',') + ')').catch(function () { return []; }) : []
+          autres.length ? sb.api('/rest/v1/avis_traductions?select=avis_id,texte&langue=eq.' + LANGUE + '&avis_id=in.(' + autres.join(',') + ')').catch(function () { return []; }) : []
         ]).then(function (r) {
           var trad = {};
           (r[3] || []).forEach(function (t) { trad[t.avis_id] = t.texte; });
@@ -584,7 +533,7 @@
   afficherAvisPublies();
 
   // Photo d'un avis cliquée : en grand dans une fenêtre (plein écran sur téléphone), flèches entre les photos du même avis.
-  var visionneuse = null, enCours = [], rang = 0;
+  var visionneuse = null, fenetre = null, enCours = [], rang = 0;
   function montrerPhoto(i) {
     rang = i;
     var img = enCours[i], fig = visionneuse.querySelector('img');
@@ -597,15 +546,15 @@
     if (!visionneuse) {
       visionneuse = document.createElement('dialog');
       visionneuse.className = 'l-lecteur l-visionneuse';
-      visionneuse.setAttribute('aria-label', 'Photo d’un membre');
+      visionneuse.setAttribute('aria-label', T('Photo d’un membre'));
       visionneuse.innerHTML = '<div class="l-lecteur__tete"><p class="l-lecteur__titre"></p>'
-        + '<button class="l-lecteur__fermer" type="button" data-fermer aria-label="Fermer la photo">×</button></div>'
-        + '<div class="l-lecteur__cadre"><button type="button" class="l-visionneuse__nav" data-prec aria-label="Photo précédente">‹</button>'
-        + '<img alt=""><button type="button" class="l-visionneuse__nav" data-suiv aria-label="Photo suivante">›</button></div>';
+        + '<button class="l-lecteur__fermer" type="button" data-fermer aria-label="' + esc(T('Fermer la photo')) + '">×</button></div>'
+        + '<div class="l-lecteur__cadre"><button type="button" class="l-visionneuse__nav" data-prec aria-label="' + esc(T('Photo précédente')) + '">‹</button>'
+        + '<img alt=""><button type="button" class="l-visionneuse__nav" data-suiv aria-label="' + esc(T('Photo suivante')) + '">›</button></div>';
       document.body.appendChild(visionneuse);
+      fenetre = P.modale(visionneuse, { fermeture: '[data-fermer]', fermee: function () { document.documentElement.classList.remove('s-sans-defilement'); } });
       visionneuse.addEventListener('click', function (e) {
-        if (e.target === visionneuse || e.target.closest('[data-fermer]')) visionneuse.close();
-        else if (e.target.closest('[data-prec]')) montrerPhoto((rang + enCours.length - 1) % enCours.length);
+        if (e.target.closest('[data-prec]')) montrerPhoto((rang + enCours.length - 1) % enCours.length);
         else if (e.target.closest('[data-suiv]')) montrerPhoto((rang + 1) % enCours.length);
       });
       visionneuse.addEventListener('keydown', function (e) {
@@ -613,11 +562,10 @@
         if (e.key === 'ArrowLeft') montrerPhoto((rang + enCours.length - 1) % enCours.length);
         else if (e.key === 'ArrowRight') montrerPhoto((rang + 1) % enCours.length);
       });
-      visionneuse.addEventListener('close', function () { document.documentElement.classList.remove('s-sans-defilement'); });
     }
     enCours = Array.prototype.filter.call(img.closest('ul').querySelectorAll('img'), function (x) { return x.src; });
     montrerPhoto(Math.max(0, enCours.indexOf(img)));
-    if (visionneuse.showModal) visionneuse.showModal(); else visionneuse.setAttribute('open', '');
+    fenetre.ouvrir(img.closest('button'));
     document.documentElement.classList.add('s-sans-defilement');
   }
   document.addEventListener('click', function (e) {
@@ -634,13 +582,13 @@
     var original = b.getAttribute('aria-pressed') !== 'true';
     textes[0].hidden = original; textes[1].hidden = !original;
     b.setAttribute('aria-pressed', String(original));
-    b.textContent = original ? 'Texte original · voir la traduction' : 'Traduit automatiquement · voir l’original';
+    b.textContent = original ? T('Texte original · voir la traduction') : T('Traduit automatiquement · voir l’original');
   });
 
   // Retour de la connexion (compte.js nous a ramenés ici) : on rouvre le panneau là où le membre en était.
   var reprise = sessionStorage.getItem(CLE_OUVRIR);
-  if (reprise && cfg.url && session()) { sessionStorage.removeItem(CLE_OUVRIR); ouvrir(reprise, page.querySelector('.l-score__avis')); }
-  else if (cfg.url && session()) {
+  if (reprise && cfg.url && sb.session()) { sessionStorage.removeItem(CLE_OUVRIR); ouvrir(reprise, page.querySelector('.l-score__avis')); }
+  else if (cfg.url && sb.session()) {
     // Membre connecté : « Modifier mon avis » si un avis existe déjà, sans ouvrir le panneau.
     charger().then(marquerOuvreurs, function () { /* anonyme ou profil incomplet : rien à changer */ });
   }

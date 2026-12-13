@@ -8,49 +8,14 @@
   var racine = document.querySelector('.w-proposer');
   var F = window.portolea && window.portolea.avisFormulaire;
   if (!racine || !F) return;
-  var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle') };
-  var LANGUE = document.documentElement.lang || 'fr';
-  var URL_ESPACE = '/' + LANGUE + '/compte/';
-  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.proposer', CLE_OUVRIR = 'portolea.proposer.ouvrir';
-  var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
-  var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
-  var REFUS_M = 200, VOISINS_M = 1000, ETAPES = ['Le genre', 'La position', 'Le nom', 'Les détails'];
-  var GENRES = { mouillage: 'Mouillage', port_marina: 'Port ou marina', quai: 'Quai ou ponton' };
+  var P = window.portolea, T = P.T, esc = P.esc, sb = P.sb;
+  var URL_ESPACE = '/' + P.LANGUE + '/compte/';
+  var CLE_BROUILLON = 'portolea.proposer', CLE_OUVRIR = 'portolea.proposer.ouvrir';
+  var REFUS_M = 200, VOISINS_M = 1000, ETAPES = [T('Le genre'), T('La position'), T('Le nom'), T('Les détails')];
+  var GENRES = { mouillage: T('Mouillage'), port_marina: T('Port ou marina'), quai: T('Quai ou ponton') };
   var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
   var form = racine.querySelector('form'), etape = 1, lieux = [], position = null, carte = null, repere = null, envoiEnCours = false, refPromesse = null;
 
-  /* ---- session (même rangement que compte.js) ---- */
-  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
-  function garder(s) { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); }
-  function oublier() { localStorage.removeItem(CLE_SESSION); }
-  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
-    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
-  }
-  function api(chemin, options) {
-    options = options || {};
-    var s = session(), entetes = { apikey: cfg.cle, 'Content-Type': 'application/json' };
-    if (s) entetes.Authorization = 'Bearer ' + s.access_token;
-    if (options.prefer) entetes.Prefer = options.prefer;
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, signal: delai(), body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
-      .then(function (r) {
-        if (r.status === 204) return null;
-        return r.text().then(function (t) {
-          var json = null;
-          try { json = t ? JSON.parse(t) : null; } catch (e) { json = null; }
-          if (!r.ok) { var e2 = new Error((json && (json.message || json.msg || json.error_description)) || ('Erreur ' + r.status)); e2.statut = r.status; throw e2; }
-          return json;
-        });
-      });
-  }
-  function rafraichir() {
-    var s = session();
-    if (!s) return Promise.reject(new Error('anonyme'));
-    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
-    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } })
-      .then(function (j) { garder({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in }); return session(); },
-        function () { oublier(); throw new Error('anonyme'); });
-  }
-  function sujet(jeton) { try { return JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) { return null; } }
   function referentiel() {
     if (!refPromesse) refPromesse = fetch('/assets/avis.json').then(function (r) { if (!r.ok) throw new Error('referentiel'); return r.json(); })
       .catch(function () { refPromesse = null; throw new Error('referentiel'); });
@@ -58,12 +23,11 @@
   }
   function montrer(etat) { racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== etat; }); }
   function erreur(t) { var el = form.querySelector('[data-erreur]'); el.textContent = t || ''; el.hidden = !t; if (t) el.scrollIntoView({ block: 'nearest' }); }
-  function connecter(f) {
+  function seConnecter(f) {
     sessionStorage.setItem('portolea.retour', location.pathname);
     sessionStorage.setItem(CLE_OUVRIR, '1');
     brouillon();
-    var p = new URLSearchParams({ provider: f, redirect_to: location.origin + URL_ESPACE, scopes: SCOPES[f] || '' });
-    location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
+    sb.connecter(f);
   }
 
   /* ---- coordonnées et doublons ---- */
@@ -108,11 +72,11 @@
     if (!v.length) return;
     var refus = v[0].d < REFUS_M;
     zone.className = 'w-doublons' + (refus ? ' w-doublons--refus' : '');
-    zone.innerHTML = '<p><strong>' + (refus ? 'Ce lieu existe déjà sur Portolea.' : 'Est-ce l’un de ceux-ci ?') + '</strong>'
-      + (refus ? ' À moins de 200 m, on complète la fiche plutôt que d’en créer une autre.' : ' S’il y est, complétez sa fiche plutôt que d’en créer une autre.') + '</p><ul>'
+    zone.innerHTML = '<p><strong>' + (refus ? T('Ce lieu existe déjà sur Portolea.') : T('Est-ce l’un de ceux-ci ?')) + '</strong>'
+      + (refus ? ' ' + T('À moins de 200 m, on complète la fiche plutôt que d’en créer une autre.') : ' ' + T('S’il y est, complétez sa fiche plutôt que d’en créer une autre.')) + '</p><ul>'
       + v.map(function (x) {
-        return '<li><a href="' + F.esc(x.lieu.u) + '">' + F.esc(x.lieu.n) + '</a> <span>· ' + Math.round(x.d) + ' m</span>'
-          + (refus && x === v[0] ? ' · <a href="' + F.esc(x.lieu.u) + '#avis">Compléter ou corriger ce lieu</a>' : '') + '</li>';
+        return '<li><a href="' + esc(x.lieu.u) + '">' + esc(x.lieu.n) + '</a> <span>· ' + Math.round(x.d) + ' m</span>'
+          + (refus && x === v[0] ? ' · <a href="' + esc(x.lieu.u) + '#avis">' + T('Compléter ou corriger ce lieu') + '</a>' : '') + '</li>';
       }).join('') + '</ul>';
   }
 
@@ -135,7 +99,7 @@
         if (position) placer(position, false);
       });
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { carte.setStyle(outils.style(racine)); });
-    }).catch(function () { conteneur.textContent = 'Carte indisponible : écrivez les coordonnées.'; });
+    }).catch(function () { conteneur.textContent = T('Carte indisponible : écrivez les coordonnées.'); });
   }
 
   /* ---- étapes ---- */
@@ -144,25 +108,25 @@
   }
   function recap() {
     var t = GENRES[form.elements.type_lieu.value] || '', proche = position && lePlusProche(position);
-    if (position) t += ' · ' + position.lat + ', ' + position.lon + (proche ? ' · près de ' + proche.n : '');
+    if (position) t += ' · ' + position.lat + ', ' + position.lon + (proche ? ' · ' + T('près de {nom}', { nom: proche.n }) : '');
     if (etape === 4 && form.elements.nom.value.trim()) t += ' · ' + form.elements.nom.value.trim();
     racine.querySelectorAll('[data-recap]').forEach(function (el) { el.textContent = t; });
   }
   function verifier(n) {  // ce qu'il faut pour quitter l'étape n vers la suivante (ou pour envoyer, n = 3)
-    if (n === 1 && !form.elements.type_lieu.value) return 'Choisissez le genre de lieu.';
+    if (n === 1 && !form.elements.type_lieu.value) return T('Choisissez le genre de lieu.');
     if (n === 2) {
-      if (!position) return 'Placez le lieu sur la carte ou écrivez ses coordonnées.';
+      if (!position) return T('Placez le lieu sur la carte ou écrivez ses coordonnées.');
       var v = voisins(position);
-      if (v.length && v[0].d < REFUS_M) return 'Ce lieu existe déjà (' + v[0].lieu.n + ', à ' + Math.round(v[0].d) + ' m) : complétez sa fiche.';
+      if (v.length && v[0].d < REFUS_M) return T('Ce lieu existe déjà ({nom}, à {distance} m) : complétez sa fiche.', { nom: v[0].lieu.n, distance: Math.round(v[0].d) });
     }
     var nom = form.elements.nom.value.trim();
-    if (n === 3 && (nom.length < 3 || nom.length > 80)) return 'Le nom fait 3 à 80 caractères.';
+    if (n === 3 && (nom.length < 3 || nom.length > 80)) return T('Le nom fait 3 à 80 caractères.');
     return '';
   }
   function aller(n) {
     etape = Math.max(1, Math.min(ETAPES.length, n));
     racine.querySelectorAll('[data-etape]').forEach(function (el) { el.hidden = +el.getAttribute('data-etape') !== etape; });
-    racine.querySelector('[data-progression]').textContent = 'Étape ' + etape + ' sur ' + ETAPES.length + ' · ' + ETAPES[etape - 1];
+    racine.querySelector('[data-progression]').textContent = T('Étape {n} sur {total} · {titre}', { n: etape, total: ETAPES.length, titre: ETAPES[etape - 1] });
     racine.querySelector('[data-barre]').style.width = Math.round(100 * etape / ETAPES.length) + '%';
     erreur('');
     recap();
@@ -214,41 +178,41 @@
     aller(etape);
   }
   function demarrer() {
-    if (!cfg.url) { montrer('demo'); return; }
-    if (!session()) {
+    if (!racine.getAttribute('data-supabase-url')) { montrer('demo'); return; }
+    if (!sb.session()) {
       montrer('connexion');
       referentiel().then(function (ref) { racine.querySelector('[data-fournisseurs-liste]').innerHTML = F.fournisseurs(ref); },
-        function () { racine.querySelector('[data-fournisseurs-liste]').innerHTML = '<li class="t-petit">Connexion indisponible hors ligne.</li>'; });
+        function () { racine.querySelector('[data-fournisseurs-liste]').innerHTML = '<li class="t-petit">' + T('Connexion indisponible hors ligne.') + '</li>'; });
       return;
     }
     montrer('attente');
-    Promise.all([rafraichir().then(function (s) {
-      var uid = sujet(s.access_token);
-      return api('/rest/v1/profils?select=pseudo&id=eq.' + uid).then(function (rows) { if (!rows || !rows[0]) throw new Error('profil'); });
+    Promise.all([sb.rafraichir().then(function (s) {
+      var uid = sb.sujet(s.access_token);
+      return sb.api('/rest/v1/profils?select=pseudo&id=eq.' + uid).then(function (rows) { if (!rows || !rows[0]) throw new Error('profil'); });
     }), referentiel()]).then(function (r) { formulaire(r[1]); }, function (e) {
-      if (e.message === 'anonyme' || e.statut === 401) { oublier(); demarrer(); }
+      if (e.message === 'anonyme' || e.statut === 401) { sb.oublier(); demarrer(); }
       else if (e.message === 'profil') { sessionStorage.setItem('portolea.retour', location.pathname); sessionStorage.setItem(CLE_OUVRIR, '1'); location.href = URL_ESPACE; }
-      else { montrer('demo'); racine.querySelector('[data-etat="demo"] p').textContent = 'Formulaire indisponible hors ligne : réessayez une fois connecté à Internet.'; }
+      else { montrer('demo'); racine.querySelector('[data-etat="demo"] p').textContent = T('Formulaire indisponible hors ligne : réessayez une fois connecté à Internet.'); }
     });
   }
 
   /* ---- envoi ---- */
   function traduire(e) {
     var m = e.message || '';
-    if (/schema cache|Could not find the table/i.test(m)) return 'La base n’est pas encore prête pour les propositions (migration 004 à exécuter, docs/SUPABASE.md §3).';
-    if (/quota_atteint/.test(m)) return 'Vous avez atteint la limite de 10 propositions par jour. Revenez demain.';
-    if (/inscription_non_finalisee/.test(m)) return 'Finalisez d’abord votre inscription dans votre espace membre.';
-    if (/type_hors_mvp/.test(m)) return 'Ce type de lieu n’est pas encore accepté.';
-    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return 'Une valeur n’est pas reconnue : rechargez la page et réessayez.';
-    if (e.statut === 401) return 'Votre session a expiré : reconnectez-vous.';
-    if (e.statut === 403) return 'La base a refusé l’envoi : ' + (m || 'droits insuffisants') + '.';
-    return m || 'Envoi impossible pour l’instant.';
+    if (/schema cache|Could not find the table/i.test(m)) return T('La base n’est pas encore prête pour les propositions (migration 004 à exécuter, docs/SUPABASE.md §3).');
+    if (/quota_atteint/.test(m)) return T('Vous avez atteint la limite de 10 propositions par jour. Revenez demain.');
+    if (/inscription_non_finalisee/.test(m)) return T('Finalisez d’abord votre inscription dans votre espace membre.');
+    if (/type_hors_mvp/.test(m)) return T('Ce type de lieu n’est pas encore accepté.');
+    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return T('Une valeur n’est pas reconnue : rechargez la page et réessayez.');
+    if (e.statut === 401) return T('Votre session a expiré : reconnectez-vous.');
+    if (e.statut === 403) return T('La base a refusé l’envoi : {motif}.', { motif: m || T('droits insuffisants') });
+    return m ? sb.erreur(e) : T('Envoi impossible pour l’instant.');
   }
   function envoyer() {
     if (envoiEnCours) return;
     var nom = form.elements.nom.value.trim(), texte = form.elements.texte.value.trim();
     for (var n = 1; n <= 3; n++) { var t = verifier(n); if (t) { aller(n); return erreur(t); } }
-    if (texte.length > 1000) return erreur('Mille caractères au plus pour « Pourquoi y aller ».');
+    if (texte.length > 1000) return erreur(T('Mille caractères au plus pour « Pourquoi y aller ».'));
     erreur('');
     var blocs = F.lireBlocs(form), contenu = {}, genre = form.elements.type_lieu.value, type = genre === 'quai' ? 'port_marina' : genre;
     ['conditions', 'criteres', 'faits'].forEach(function (b) { if (Object.keys(blocs[b]).length && type === 'mouillage') contenu[b] = blocs[b]; });
@@ -266,12 +230,12 @@
       zone_ext_key: proche ? proche.u.split('/').slice(0, -2).join('/') + '/' : null };  // la page de l'île ou du pays du lieu le plus proche
     var boutons = form.querySelectorAll('[data-envoyer]');
     envoiEnCours = true; boutons.forEach(function (b) { b.disabled = true; });
-    api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
+    sb.api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
       sessionStorage.removeItem(CLE_BROUILLON);
       montrer('merci');
       window.scrollTo({ top: 0 });
     }).catch(function (e) {
-      if (e.statut === 401) { oublier(); demarrer(); return; }
+      if (e.statut === 401) { sb.oublier(); demarrer(); return; }
       erreur(traduire(e));
     }).then(function () { envoiEnCours = false; boutons.forEach(function (b) { b.disabled = false; }); });
   }
@@ -280,15 +244,15 @@
   racine.addEventListener('click', function (e) {
     var f = e.target.closest('[data-fournisseur]');
     if (f) {
-      if (f.hasAttribute('data-bientot')) { dire(NOMS[f.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.'); return; }
-      connecter(f.getAttribute('data-fournisseur')); return;
+      if (f.hasAttribute('data-bientot')) { dire(T('{nom} arrive bientôt. Utilisez un autre compte en attendant.', { nom: sb.NOMS[f.getAttribute('data-fournisseur')] })); return; }
+      seConnecter(f.getAttribute('data-fournisseur')); return;
     }
     if (e.target.closest('[data-suivant]')) { suivant(); return; }
     if (e.target.closest('[data-retour]')) { aller(etape - 1); return; }
     if (e.target.closest('[data-ma-position]')) {
-      if (!navigator.geolocation) { dire('Votre navigateur ne donne pas la position.'); return; }
+      if (!navigator.geolocation) { dire(T('Votre navigateur ne donne pas la position.')); return; }
       navigator.geolocation.getCurrentPosition(function (p) { placer({ lat: p.coords.latitude, lon: p.coords.longitude }, false); },
-        function () { dire('Position indisponible : écrivez les coordonnées.'); }, { enableHighAccuracy: true, timeout: 10000 });
+        function () { dire(T('Position indisponible : écrivez les coordonnées.')); }, { enableHighAccuracy: true, timeout: 10000 });
       return;
     }
     var radio = e.target.matches('input[type="radio"]') && e.target.closest('[data-decochable]') ? e.target : null;
@@ -308,7 +272,7 @@
     if (e.target.name !== 'position') brouillon();
   });
   form.addEventListener('change', function (e) {
-    if (e.target.name === 'position') { var p = lireCoordonnees(e.target.value); if (p) placer(p, false); else if (e.target.value.trim()) erreur('Coordonnées illisibles : 14°28.5\'N 61°05\'W ou 14.475, -61.083.'); }
+    if (e.target.name === 'position') { var p = lireCoordonnees(e.target.value); if (p) placer(p, false); else if (e.target.value.trim()) erreur(T('Coordonnées illisibles : 14°28.5\'N 61°05\'W ou 14.475, -61.083.')); }
     if (e.target.name === 'type_lieu') { typeChange(); aller(2); return; }  // un clic sur le genre passe à la position
     brouillon();
   });

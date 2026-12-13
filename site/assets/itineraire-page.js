@@ -17,9 +17,8 @@
   if (!racine || !I) return;
   var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle'), cgu: racine.getAttribute('data-cgu-version') };
   var LANGUE = document.documentElement.lang || 'fr';
-  var CLE_SESSION = 'portolea.session', CLE_BROUILLON = 'portolea.itineraire', CLE_LANCER = 'portolea.itineraire.lancer', CLE_ADRESSE = 'portolea.itineraire.adresse';
-  var SCOPES = { google: 'openid email profile', facebook: 'public_profile email', azure: 'openid email profile', linkedin_oidc: 'openid profile email' };
-  var NOMS = { google: 'Google', facebook: 'Facebook', azure: 'Microsoft', linkedin_oidc: 'LinkedIn' };
+  var CLE_BROUILLON = 'portolea.itineraire', CLE_LANCER = 'portolea.itineraire.lancer', CLE_ADRESSE = 'portolea.itineraire.adresse';
+  var sb = window.portolea.sb, NOMS = sb.NOMS;   // D102 : client Supabase du noyau (site.js), session « portolea.session »
   var VIDE = { escales: {}, ports: {}, zones: {}, lib: { cv: {}, sv: {}, ac: {} } };
   var dire = window.portolea.dire || function (t) { window.alert(t); };
   var form = racine.querySelector('[data-form]'), resultat = racine.querySelector('[data-resultat]');
@@ -33,10 +32,8 @@
   function calme() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function annoncer(texte) { var el = racine.querySelector('[data-annonce]'); if (el) el.textContent = texte; }
 
-  /* ---- session (même rangement que compte.js) ; un navigateur qui refuse le stockage du site ne bloque pas le calcul ---- */
-  function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
-  function garder(s) { try { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); } catch (e) { /* stockage refusé */ } }
-  function oublier() { try { localStorage.removeItem(CLE_SESSION); } catch (e) { /* stockage refusé */ } }
+  /* ---- session, appels Supabase : le noyau (site.js, D102) ; un navigateur qui refuse le stockage du site ne bloque pas le calcul ---- */
+  var session = sb.session, garder = sb.garder, oublier = sb.oublier, api = sb.api, rafraichir = sb.rafraichir, sujet = sb.sujet;
   /* sessionStorage : `valeur` absente, on lit ; null, on efface ; sinon on écrit. Refusé : rien, et la lecture rend null. */
   function memo(cle, valeur) {
     try {
@@ -45,29 +42,6 @@
     } catch (e) { /* stockage refusé */ }
     return null;
   }
-  function api(chemin, options) {
-    options = options || {};
-    var s = session(), entetes = { apikey: cfg.cle, 'Content-Type': 'application/json' };
-    if (s) entetes.Authorization = 'Bearer ' + s.access_token;
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
-      .then(function (r) {
-        return r.text().then(function (t) {
-          var json = null;
-          try { json = t ? JSON.parse(t) : null; } catch (e) { json = null; }
-          if (!r.ok) { var e2 = new Error((json && (json.message || json.msg || json.error_description)) || ('Erreur ' + r.status)); e2.statut = r.status; throw e2; }
-          return json;
-        });
-      });
-  }
-  function rafraichir() {
-    var s = session();
-    if (!s) return Promise.reject(new Error('anonyme'));
-    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s);
-    return api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', corps: { refresh_token: s.refresh_token } })
-      .then(function (j) { garder({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + j.expires_in }); return session(); },
-        function () { oublier(); throw new Error('anonyme'); });
-  }
-  function sujet(jeton) { try { return JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) { return null; } }
   /* Le membre a-t-il fini son inscription ? Rend son profil (pseudo, bateau). */
   function membre() {
     return rafraichir().then(function (s) {
@@ -75,10 +49,9 @@
     }).then(function (rangs) { if (!rangs || !rangs[0]) throw new Error('profil'); return rangs[0]; });
   }
   /* Le fournisseur ramène sur cette page, sans détour par l'espace membre ; l'adresse d'arrivée (?depart=…) attend dans l'onglet. */
-  function connecter(f) {
+  function versFournisseur(f) {
     memo(CLE_ADRESSE, location.search);
-    var p = new URLSearchParams({ provider: f, redirect_to: location.origin + location.pathname, scopes: SCOPES[f] || '' });
-    location.href = cfg.url + '/auth/v1/authorize?' + p.toString();
+    sb.connecter(f, location.origin + location.pathname);
   }
   /* Retour du fournisseur : jetons dans le fragment (comme compte.js), rangés puis effacés de l'adresse. */
   function lireRetour() {
@@ -140,7 +113,7 @@
   }
 
   /* ---- petits outils d'écriture ---- */
-  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var esc = window.portolea.esc;
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', ',').replace(/,0$/, ''); }
   function milles(x, decimales) { return nombre(x, decimales) + (x < 2 ? ' mille' : ' milles'); }
@@ -151,7 +124,7 @@
   function dateLongue(iso, annee) {
     var o = { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' };
     if (annee) o.year = 'numeric';
-    return new Intl.DateTimeFormat('fr-FR', o).format(new Date(iso + 'T00:00:00Z'));
+    return window.portolea.date(iso, o);
   }
   function capitale(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function enumere(liste) { return liste.length < 2 ? liste.join('') : liste.slice(0, -1).join(', ') + ' et ' + liste[liste.length - 1]; }
@@ -1871,7 +1844,7 @@
     if (getComputedStyle(racine).colorScheme === 'dark') {
       if (!CLAIR3D.fond) {
         CLAIR3D.fond = true;
-        basemaps.layers('protomaps', basemaps.namedFlavor('light'), { lang: 'fr' }).forEach(function (l) {
+        basemaps.layers('protomaps', basemaps.namedFlavor('light'), { lang: LANGUE.slice(0, 2) }).forEach(function (l) {
           if (/^(landcover|landuse_park|landuse_urban_green)$/.test(l.id)) CLAIR3D.push([l.id, 'fill-color', l.paint['fill-color']]);
         });
       }
@@ -2632,7 +2605,7 @@
     else if ((b = c('[data-idee]'))) quandPret(function () { idee(b); });
     else if ((b = c('[data-fournisseur]'))) {
       if (b.hasAttribute('data-bientot')) dire(NOMS[b.getAttribute('data-fournisseur')] + ' arrive bientôt. Utilisez un autre compte en attendant.');
-      else connecter(b.getAttribute('data-fournisseur'));
+      else versFournisseur(b.getAttribute('data-fournisseur'));
     }
     else if ((b = c('[data-video]')) && window.HTMLDialogElement) { e.preventDefault(); video(b); }   // le lecteur ne se charge qu'au clic
     else if ((b = c('.l-galerie__prec, .l-galerie__suiv'))) {

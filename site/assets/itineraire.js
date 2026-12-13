@@ -180,7 +180,7 @@
     return ('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + ('0' + m % 60).slice(-2);
   }
 
-  function creer(D) {
+  function moteur(D) {
     var lieux = D.lieux, parCle = {}, voisins = D.noeuds.map(function () { return []; }), arbres = {}, etapes = {}, courant = {};
     lieux.forEach(function (l, i) { l.i = i; parCle[l.k] = l; });
     /* Pays fermés : ils ont des ports d'entrée, mais aucun où dormir d'après les fiches (tous « de jour », réglementés sans avis…). */
@@ -1504,5 +1504,5 @@
 
   var racine = typeof window !== 'undefined' ? window : globalThis;
   racine.portolea = racine.portolea || {};
-  racine.portolea.itineraire = { creer: creer, soleil: soleil, vitesses: vitesses, decalage: decalage, hhmm: hhmm, REGLES: REGLES, libelles: libelles, trouver: trouver };
+  racine.portolea.itineraire = { creer: moteur, soleil: soleil, vitesses: vitesses, decalage: decalage, hhmm: hhmm, REGLES: REGLES, libelles: libelles, trouver: trouver };
 })();

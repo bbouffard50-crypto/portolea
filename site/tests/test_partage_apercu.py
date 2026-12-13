@@ -52,8 +52,8 @@ class Page(unittest.TestCase):
 
     def test_script(self):
         self.assertIn("sessionStorage.setItem('portolea.retour', location.pathname)", JS)  # compte.js ramène au lien
-        self.assertIn("h.Authorization = 'Bearer ' + jeton", JS)
-        self.assertIn("if (r.status === 401 && jeton) return lire(null);", JS)
+        self.assertIn("anonyme: !jeton", JS)  # D102 : le client Supabase du noyau ; sans jeton, l'aperçu
+        self.assertIn("if (e.statut === 401 && jeton) return lire(null);", JS)
         self.assertIn("it.apercu && e.target.closest('[data-voir-tout], [data-imprimer], [data-gpx], [data-carte]')", JS)
         self.assertNotIn("innerHTML", JS)
 

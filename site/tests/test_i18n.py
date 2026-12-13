@@ -5,6 +5,7 @@ Tout tourne hors ligne : la table de traduction est posée dans le test, aucun a
 """
 import sys
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -212,7 +213,8 @@ class Site(unittest.TestCase):
     AUTRE = PAGE.replace("Tyrrel Bay", "Hillsborough").replace("tyrrel-bay", "hillsborough").replace("<li>Bouées</li>", "<li>Quai</li>")
 
     def fichiers(self):
-        return {"fr/grenade/carriacou/tyrrel-bay/index.html": PAGE, "fr/grenade/carriacou/hillsborough/index.html": self.AUTRE,
+        return {"fr/grenade/carriacou/tyrrel-bay/index.html": PAGE.replace("</body>", i18n.BLOC_TEXTES + '<script src="/assets/site.js?v=1" defer></script></body>'),
+                "fr/grenade/carriacou/hillsborough/index.html": self.AUTRE,
                 "fr/index.html": PAGE.replace("/fr/grenade/carriacou/tyrrel-bay/", "/fr/"), "404.html": "<html lang=\"fr\"><p>Bouées</p></html>",
                 "assets/site.js": "x.href = '/fr/compte/';", "assets/recherche.json": '[{"n": "Grenade", "s": "Pays", "u": "/fr/grenade/", "t": "zone"}]',
                 "llms.txt": "# Portolea\n\n- [Tyrrel Bay](https://portolea.example/fr/grenade/carriacou/tyrrel-bay/)",
@@ -226,10 +228,10 @@ class Site(unittest.TestCase):
                                "- [Tyrrel Bay](https://portolea.example/fr/grenade/carriacou/tyrrel-bay/)": "- [Tyrrel Bay](https://portolea.example/fr/grenade/carriacou/tyrrel-bay/)"})
         with mock.patch.object(i18n, "lire", lambda lg: {i18n.empreinte(k): v for k, v in table.items()} if lg == "en" else {}), \
                 mock.patch.object(i18n, "noms_zones", lambda: Chemins.NOMS):
-            fichiers, rapport = i18n.multilingue(self.fichiers(), Chemins.D, self.SITE, {"site.js": "x.href = '/fr/compte/';"})
+            fichiers, rapport = i18n.multilingue(self.fichiers(), Chemins.D, self.SITE, {"site.js": "x.href = '/fr/compte/'; T('Bouées'); T(\"Quai\");"})
         self.assertEqual(rapport["en"]["publiees"], 3)  # accueil, Tyrrel Bay, 404 ; Hillsborough omise (« Quai » manque)
         self.assertEqual(rapport["en"]["omises"], ["/fr/grenade/carriacou/hillsborough/"])
-        self.assertEqual(rapport["en"]["manquants"]["Quai"]["n"], 1)
+        self.assertEqual(rapport["en"]["manquants"]["Quai"]["n"], 2)  # la page de Hillsborough et le script (D102)
         self.assertEqual(rapport["de"]["publiees"], 0)
         en = fichiers["en/grenada/carriacou/tyrrel-bay/index.html"]
         self.assertIn('<html lang="en">', en)
@@ -251,7 +253,13 @@ class Site(unittest.TestCase):
         self.assertIn('<a href="/en/" lang="en" hreflang="en">English</a>', fichiers["index.html"])
         self.assertNotIn('hreflang="de"', fichiers["index.html"])
         self.assertIn("Disallow: /en/compte/", fichiers["robots.txt"])
-        self.assertEqual(fichiers["assets/en/site.js"], "x.href = '/en/compte/';")
+        # D102 : un seul jeu de scripts ; le catalogue des textes des scripts par langue, et celui de la page dans la page
+        self.assertNotIn("assets/en/site.js", fichiers)
+        self.assertEqual(json.loads(fichiers["assets/textes.en.json"]), {"Bouées": "Buoys"})  # « Quai » manque : absent, le français restera
+        self.assertEqual(rapport["en"]["manquants"]["Quai"]["n"], 2)  # la page de Hillsborough et le script
+        en = fichiers["en/grenada/carriacou/tyrrel-bay/index.html"]
+        self.assertIn('<script type="application/json" id="textes">{"Bouées":"Buoys"}</script><script src="/assets/site.js?v=1" defer></script>', en)
+        self.assertEqual(i18n.textes_js("T('a\\'b'); T(\"c\"); T('a\\'b'); T(x)"), ["a'b", "c"])
         self.assertIn('"n":"Grenada","s":"Country","u":"/en/grenada/"', fichiers["assets/recherche.en.json"])
         self.assertIn("(https://portolea.example/en/grenada/carriacou/tyrrel-bay/)", fichiers["en/llms.txt"])
         self.assertEqual(fichiers["llms.txt"], fichiers["en/llms.txt"])  # racine : version anglaise

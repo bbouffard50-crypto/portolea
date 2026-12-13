@@ -31,6 +31,89 @@ import services_port  # noqa: E402
 
 D = donnees.charger()
 FICHIERS = build.assembler()
+NOYAU = FICHIERS["assets/site.js"]  # D102 : les scripts lisent window.portolea (T, esc, sb…) : les harnais Node l'évaluent d'abord
+
+
+def avec_noyau(source):
+    return NOYAU + "\n" + source
+
+
+def _sans_litteraux(js):
+    """Le script sans chaînes, gabarits, regex ni commentaires (remplacés par des espaces, les retours à la ligne gardés) et la
+    liste des chaînes quotées trouvées : (ligne, texte)."""
+    sortie, chaines, i, n, ligne = [], [], 0, len(js), 1
+    while i < n:
+        c = js[i]
+        if c == "\n":
+            ligne += 1
+        if js.startswith("//", i):
+            j = js.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if js.startswith("/*", i):
+            j = js.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            ligne += js.count("\n", i, j)
+            sortie.append(" " * (j - i))
+            i = j
+            continue
+        if c in "'\"`":
+            j = i + 1
+            while j < n and js[j] != c:
+                j += 2 if js[j] == "\\" else 1
+            if c != "`":
+                chaines.append((ligne, js[i + 1:j]))
+            ligne += js.count("\n", i, j)
+            sortie.append(" " * (j + 1 - i))
+            i = j + 1
+            continue
+        if c == "/":
+            avant = "".join(sortie).rstrip()
+            if not avant or avant[-1] in "(,=:[!&|?{};" or re.search(r"\b(return|typeof|case)$", avant):
+                j, crochet = i + 1, False
+                while j < n and (js[j] != "/" or crochet) and js[j] != "\n":
+                    if js[j] == "\\":
+                        j += 1
+                    elif js[j] == "[":
+                        crochet = True
+                    elif js[j] == "]":
+                        crochet = False
+                    j += 1
+                sortie.append(" " * (j + 1 - i))
+                i = j + 1
+                continue
+        sortie.append(c)
+        i += 1
+    return "".join(sortie), chaines
+
+
+def fonctions_premier_niveau(js):
+    """Les noms des fonctions déclarées hors de toute autre fonction (la fermeture du script mise à part), dans l'ordre."""
+    code, _ = _sans_litteraux(js)
+    noms, pile, i = [], [], 0  # pile : True pour un bloc de fonction
+    m0 = re.match(r"\s*\(function\s*\(\)\s*\{", code)
+    if m0:
+        i = m0.end()
+    for m in re.finditer(r"[{}]|\bfunction\b\s*(\w+)?\s*\(|\b(?:var|let|const)\s+(\w+)\s*=\s*function\b|\b(\w+)\s*=\s*function\b", code[i:]):
+        t = m.group(0)
+        if t == "{":
+            avant = code[i:i + m.start()].rstrip()
+            pile.append(bool(re.search(r"\)\s*$", avant) and re.search(r"\bfunction\b[^{};]*$", avant)))
+        elif t == "}":
+            if pile:
+                pile.pop()
+        elif not any(pile):
+            nom = m.group(1) or m.group(2) or m.group(3)
+            if nom:
+                noms.append(nom)
+    return noms
+
+
+def francais_hors_t(js):
+    """Les chaînes accentuées d'un script qui ne sont pas la source d'un T('…') : (ligne, texte)."""
+    accent = re.compile(r"[àâäéèêëîïôöùûüçœÀÂÄÉÈÊËÎÏÔÖÙÛÜÇŒ’«»]")
+    sans_t = re.sub(r"\bT\(\s*('(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\")", "T(''", js)
+    return [(i, t) for i, t in _sans_litteraux(sans_t)[1] if accent.search(t)]
 PAGE = FICHIERS["fr/index.html"]
 LOCAL = FICHIERS["apercu/accueil.html"]
 ARTIFACT = FICHIERS["apercu/accueil-artifact.html"]
@@ -316,7 +399,7 @@ class Accueil(unittest.TestCase):
         for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 148),  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 106),  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
-                                ("assets/site.js", 5),
+                                ("assets/site.js", 13),  # D102 : le noyau (textes, client Supabase, modale)
                                 ("assets/lieu.js", 18),  # D088 : + invitation à créer un compte ≈ 1,9 Ko (17,1 Ko)  # + lecteur vidéo en fenêtre ≈ 0,9 Ko
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
                                 ("assets/zone.js", 6)):
@@ -598,14 +681,75 @@ class Fiche(unittest.TestCase):
             self.assertIn(f"LANGUE === '{lg}' ? {{", js)
         avis = FICHIERS["assets/avis.js"]
         self.assertNotIn(": 'Donnez votre avis'", avis)  # le libellé de la page, déjà traduit, est gardé
-        self.assertRegex(avis, r"MODIFIER = \{ en: '[^']+', de: '[^']+', es: '[^']+', pl: '[^']+' \}")
+        self.assertIn("T('Modifier mon avis')", avis)  # D102 : traduit par le catalogue de la page
 
     def test_pas_deux_fonctions_du_meme_nom_dans_un_script(self):
         # Recette du 10/12 : dans avis.js, le « montrer » de la visionneuse de photos remplaçait celui du panneau d'avis,
-        # qui restait vide (erreur JavaScript) pour tout le monde depuis le 27/11.
+        # qui restait vide (erreur JavaScript) pour tout le monde depuis le 27/11. Toutes les fonctions déclarées hors d'une
+        # autre fonction comptent (dans un if, un try… aussi), quelle que soit l'indentation.
         for nom in build.SCRIPTS:
-            noms = re.findall(r"^  function (\w+)\(", FICHIERS[f"assets/{nom}"], re.M)
+            noms = fonctions_premier_niveau(FICHIERS[f"assets/{nom}"])
             self.assertEqual(sorted(x for x in set(noms) if noms.count(x) > 1), [], nom)
+        self.assertEqual(fonctions_premier_niveau("(function () { function a() { function b() {} } if (x) { function c() {} }\n"
+                                                  "var d = function () { function e() {} }; try { function f() {} } catch (e) {} })();"), ["a", "c", "d", "f"])
+
+    TRAITES = ["site.js", "avis.js", "compte.js", "proposer.js", "itineraire-envoi.js", "partage.js", "frequentation.js", "recherche.js", "zone.js", "lieu.js"]
+
+    def test_noyau_unique(self):
+        """D102 : un seul esc, un seul creer, un seul client Supabase (session, api, connecter), dans site.js."""
+        for nom in build.SCRIPTS:
+            if nom in ("site.js", "papiers.js"):  # papiers.js : lot D099 en cours dans une autre session, à reprendre sur le noyau ensuite
+                continue
+            js = FICHIERS[f"assets/{nom}"]
+            self.assertEqual(re.findall(r"function (esc|creer|session|api|connecter)\(", js), [], nom)
+            self.assertEqual(re.findall(r"(?:var|,)\s*(esc|creer|session|api|connecter)\s*=\s*function", js), [], nom)
+            self.assertNotIn("localStorage.getItem('portolea.session')", js.replace("lire('portolea.session')", ""), nom)
+        for cle in ("esc", "creer", "date", "mois", "modale", "T", "sb"):
+            self.assertIn(f"{cle}: {cle}", NOYAU)
+
+    def test_scripts_sans_francais_en_dur(self):
+        """D102 : les textes des scripts traités passent par T('…') ; aucune chaîne accentuée hors d'un T (les regex, les noms de
+        langues et les commentaires ne comptent pas). itineraire-page.js n'est pas encore traité (STATUS)."""
+        for nom in self.TRAITES:
+            restes = [(i, t) for i, t in francais_hors_t(FICHIERS[f"assets/{nom}"]) if t not in i18n.NOMS.values()]
+            self.assertEqual(restes, [], nom)
+        self.assertEqual(francais_hors_t("var a = T('Déjà') + 'ok'; /* à */ var b = 'été';  // l'été\nvar c = /[é']/;"), [(1, "été")])
+
+    def test_catalogue_des_textes(self):
+        """D102 : la page française porte un catalogue vide, chaque page traduite le catalogue des textes de ses scripts, et
+        assets/textes.{lg}.json tout le catalogue de la langue ; plus aucun script par langue."""
+        self.assertIn(i18n.BLOC_TEXTES, PAGE)
+        self.assertNotIn(i18n.BLOC_TEXTES, LOCAL)  # l'aperçu : scripts en ligne, français
+        self.assertEqual([c for c in FICHIERS if re.match(r"assets/(en|de|es|pl)/", c)], [])
+        for lg in i18n.AUTRES:
+            self.assertIn(f"assets/textes.{lg}.json", FICHIERS)
+        sources = i18n.textes_js(FICHIERS["assets/compte.js"])
+        self.assertIn("Modifier mon avis", i18n.textes_js(FICHIERS["assets/avis.js"]))
+        self.assertGreater(len(sources), 100)
+        en = FICHIERS.get("en/index.html")
+        if en:  # publiée dès que les textes des scripts sont traduits
+            m = re.search(r'<script type="application/json" id="textes">(.*?)</script>', en)
+            catalogue = json.loads(m.group(1))
+            self.assertTrue(set(catalogue) <= set(json.loads(FICHIERS["assets/textes.en.json"])))
+            self.assertIn('<script src="/assets/site.js?v=', en)
+            self.assertNotIn('src="/assets/en/', en)
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_sb_api_echoue_apres_le_delai(self):
+        """portolea.sb.api : l'appel porte AbortSignal.timeout(15000) ; quand il expire, l'erreur TimeoutError devient le message commun."""
+        harnais = ("const source = require('fs').readFileSync(0, 'utf8'); const journal = {};"
+                   "global.window = {alert: () => {}}; global.document = {documentElement: {lang: 'fr'}, querySelector: () => null, getElementById: () => null};"
+                   "global.localStorage = {getItem: () => null, setItem: () => {}, removeItem: () => {}};"
+                   "global.AbortSignal = {timeout: ms => ({ms})};"
+                   "global.fetch = (url, o) => { journal.url = url; journal.ms = o.signal.ms; return new Promise((_, rejette) => setTimeout(() => {"
+                   "  const e = new Error('signal timed out'); e.name = 'TimeoutError'; rejette(e); }, 5)); };"
+                   "eval(source); const sb = window.portolea.sb; sb.configurer({url: 'https://x.supabase.co', cle: 'k'});"
+                   "sb.api('/rest/v1/profils').then(() => console.log('{}'), e => console.log(JSON.stringify({nom: e.name, message: sb.erreur(e), ...journal})));")
+        sortie = json.loads(subprocess.run(["node", "-e", harnais], input=NOYAU, capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(sortie["nom"], "TimeoutError")
+        self.assertEqual(sortie["ms"], 15000)
+        self.assertEqual(sortie["url"], "https://x.supabase.co/rest/v1/profils")
+        self.assertIn("ne répond pas", sortie["message"])
 
     def test_carte_centree_et_noms_dans_le_cadre(self):
         self.assertIn(f'translate({page_lieu.LARGEUR / 2:.1f} {page_lieu.HAUTEUR / 2:.1f})', FICHE)
@@ -974,7 +1118,7 @@ class Carte(unittest.TestCase):
         autorises.add("www.googletagmanager.com")  # D078 : gtag.js, chargé par mesure.js après « Accepter » seulement
         scripts = {nom: texte for nom, texte in FICHIERS.items() if nom.startswith("assets/") and nom.endswith(".js")}
         self.assertIn("assets/carte-zones.js", scripts)
-        self.assertIn("assets/en/carte-zones.js", scripts)
+        self.assertEqual([n for n in scripts if re.match(r"assets/[a-z]{2}/", n)], [])  # D102 : plus de copie par langue
         for nom, texte in scripts.items():
             self.assertNotIn("cdn.jsdelivr.net", texte, nom)
             self.assertEqual(set(re.findall(r"https://([a-z0-9.-]+\.[a-z]{2,})", texte)) - autorises, set(), nom)
@@ -1273,13 +1417,14 @@ class Recherche(unittest.TestCase):
     def lancer(self, requetes):
         """recherche.js, lancé par node sur l'index construit : {requête: noms trouvés, ou position et lieux proches}."""
         harnais = ("const [index, source, requetes] = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
-                   "global.window = {portolea: {}, PORTOLEA_INDEX: index};"
-                   "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.s-page' ? {querySelector: () => null} : null};"
+                   "global.window = {portolea: {}, PORTOLEA_INDEX: index, alert: () => {}};"
+                   "const page = {hasAttribute: () => false, classList: {add: () => {}}, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {}};"
+                   "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.s-page' ? page : null};"
                    "eval(source);"
                    "const R = window.portolea.recherche, f = x => x.f === 1;"
                    "R.charger().then(() => console.log(JSON.stringify(requetes.map(q => { const p = R.coordonnees(q);"
                    "  return p ? [p.la, p.lo, R.proches(p, f, 1)[0].x.n] : R.chercher(q, f).map(x => [x.n, x.s, x.g || []]); }))));")
-        entree = json.dumps([json.loads(FICHIERS["assets/recherche.json"]), FICHIERS["assets/recherche.js"], requetes])
+        entree = json.dumps([json.loads(FICHIERS["assets/recherche.json"]), avec_noyau(FICHIERS["assets/recherche.js"]), requetes])
         sortie = subprocess.run(["node", "-e", harnais], input=entree, capture_output=True, text=True, check=True).stdout
         return dict(zip(requetes, json.loads(sortie)))
 
@@ -1362,7 +1507,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 753)  # 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 753)  # doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 
@@ -1813,14 +1958,14 @@ class Compte(unittest.TestCase):
                    "const racine = {getAttribute: k => attrs[k], addEventListener: () => {},"
                    "  querySelector: s => s === '.k-erreur' ? erreur : null,"
                    "  querySelectorAll: s => s === '.k-demo' ? [demo] : s === '[data-etat]' ? [{getAttribute: () => 'anonyme', set hidden(v) { etats.push(v); }}] : []};"
-                   "global.window = {portolea: {dire: () => {}}, addEventListener: () => {}}; global.localStorage = {getItem: () => null};"
+                   "global.window = {portolea: {dire: () => {}}, addEventListener: () => {}, alert: () => {}}; global.localStorage = {getItem: () => null};"
                    "global.location = {hash: '', pathname: '/fr/compte/'};"
                    "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.k-compte' ? racine : null};"
                    "eval(source);"
                    "console.log(JSON.stringify({demo: demo.hidden, erreur: erreur.textContent, etats,"
                    "  pseudos: ['Benoît B.', 'ab', 'Marin_des-Îles.2', 'x'.repeat(31), 'a<b>c'].map(window.portolea.compte.pseudoValide)}));")
         def lancer(etat):
-            entree = json.dumps([FICHIERS["assets/compte.js"], etat])
+            entree = json.dumps([avec_noyau(FICHIERS["assets/compte.js"]), etat])
             return json.loads(subprocess.run(["node", "-e", harnais], input=entree, capture_output=True, text=True, check=True).stdout)
         connexion = lancer("connexion")
         self.assertFalse(connexion["demo"])  # la démo est montrée
@@ -1837,7 +1982,7 @@ class Compte(unittest.TestCase):
                    "  'data-fournisseurs': 'google', 'data-cgu-version': '2026-11'};"
                    "const stock = {}, adresses = [];"
                    "const racine = {getAttribute: k => attrs[k], addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => []};"
-                   "global.window = {addEventListener: () => {}}; window.portolea = window.nootic = {dire: () => {}, suivre: () => {}, enteteMembre: () => {}};"
+                   "global.window = {addEventListener: () => {}, alert: () => {}};"
                    "global.localStorage = {getItem: k => stock[k] || null, setItem: (k, v) => { stock[k] = v; }, removeItem: k => { delete stock[k]; }};"
                    "global.sessionStorage = {getItem: () => null, setItem: () => {}, removeItem: () => {}};"
                    "global.history = {replaceState: (a, b, url) => adresses.push(url)};"
@@ -1846,7 +1991,7 @@ class Compte(unittest.TestCase):
                    "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.k-compte' ? racine : null};"
                    "eval(source);"
                    "console.log(JSON.stringify({session: JSON.parse(stock['portolea.session'] || stock['nootic.session'] || 'null'), adresses}));")
-        entree = json.dumps([FICHIERS["assets/compte.js"], "#connexions#access_token=abc&refresh_token=r&expires_in=3600"])
+        entree = json.dumps([avec_noyau(FICHIERS["assets/compte.js"]), "#connexions#access_token=abc&refresh_token=r&expires_in=3600"])
         sortie = json.loads(subprocess.run(["node", "-e", harnais], input=entree, capture_output=True, text=True, check=True).stdout)
         self.assertEqual(sortie["session"]["access_token"], "abc")
         self.assertEqual(sortie["session"]["refresh_token"], "r")
@@ -1953,13 +2098,13 @@ class CompteEntreprise(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_contraste_des_couleurs(self):
-        harnais = ("const src = require('fs').readFileSync(0, 'utf8'); global.window = {portolea: {}};"
+        harnais = ("const src = require('fs').readFileSync(0, 'utf8'); global.window = {portolea: {}, alert: () => {}};"
                    "const racine = {getAttribute: () => '', querySelector: () => ({textContent: ''}), querySelectorAll: () => [], addEventListener: () => {}};"
                    "global.document = {documentElement: {lang: 'fr'}, querySelector: s => s === '.p-partage' ? racine : null};"
                    "global.location = {pathname: '/fr/i/'}; eval(src);"
                    "const l = window.portolea.partage.lisible;"
                    "console.log(JSON.stringify(['#0b4f6c', '#ffff00', '#FFFFFF', 'rouge', '#ff7f50'].map(l)));")
-        sortie = json.loads(subprocess.run(["node", "-e", harnais], input=FICHIERS["assets/partage.js"], capture_output=True, text=True, check=True).stdout)
+        sortie = json.loads(subprocess.run(["node", "-e", harnais], input=avec_noyau(FICHIERS["assets/partage.js"]), capture_output=True, text=True, check=True).stdout)
         self.assertEqual(sortie[0], "#0b4f6c")  # déjà lisible : inchangée
         self.assertIsNone(sortie[3])
 
@@ -2079,7 +2224,7 @@ class Flotte(unittest.TestCase):
     def test_choix_et_dossier(self):
         envoi = FICHIERS["assets/itineraire-envoi.js"]
         self.assertIn("/rest/v1/flotte?statut=eq.valide", envoi)  # seuls les bateaux validés sont proposés
-        self.assertIn("'Bateau de la flotte de ' + entreprise.nom", envoi)  # libellé raccourci par D070
+        self.assertIn("T('Bateau de la flotte de {nom}', { nom: entreprise.nom })", envoi)  # libellé raccourci par D070, traduit (D102)
         self.assertIn("['largeur_m', 'cabines', 'couchettes', 'salles_eau', 'moteurs', 'eau_l', 'gasoil_l']", envoi)  # fiche : faits choisis
         self.assertIn("bateau: ficheBateau(bateauChoisi)", envoi)
         partage = FICHIERS["fr/i/index.html"]

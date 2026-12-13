@@ -7,35 +7,14 @@
   var page = document.querySelector('.s-page');
   if (!page || !window.portolea) return;
 
+  var P = window.portolea, T = P.T, creer = P.creer;
   var SVG = 'http://www.w3.org/2000/svg';
   var apercu = window.portolea.apercu;
   var dire = window.portolea.dire;
   var aller = window.portolea.aller;
   var LANGUE = (document.documentElement.lang || 'fr').slice(0, 2);
-  // Textes de l'interface par langue : le site est en français pour l'instant, les autres langues s'ajoutent ici.
-  var TEXTES = {
-    fr: {
-      suggestions: 'Suggestions', recentes: 'Recherches récentes', phares: 'Destinations phares', effacer: 'Effacer',
-      aucun: 'Aucun lieu à ce nom. Essayez une île ou une baie.', autour: 'Autour de moi',
-      autourDetail: 'Les escales les plus proches de votre position', autourTitre: 'Autour de vous', pres: 'Près de {q}',
-      milles: '{n} M', position: 'Position indisponible : autorisez la localisation ou saisissez des coordonnées.',
-      introuvable: 'Aucune fiche pour « {q} » : essayez un autre nom.',
-      apercu: '« {q} » trouvé : la page s’ouvre sur le site complet, cet aperçu ne contient que l’accueil.',
-      resultats: ['Aucun résultat', '1 résultat', '{n} résultats'], pour: '{compte} pour « {q} »', note: 'Portolea score',
-      top: 'Top mouillage', tops: 'Les mouillages les mieux notés'
-    }
-  };
-  var T = TEXTES[LANGUE] || TEXTES.fr;
-  function dit(modele, valeurs) {
-    return modele.replace(/\{(\w+)\}/g, function (_, k) { return valeurs[k]; });
-  }
   function nombre(n, decimales) { return n.toLocaleString(LANGUE, { maximumFractionDigits: decimales }); }
-  function creer(balise, classe, texte) {
-    var el = document.createElement(balise);
-    if (classe) el.className = classe;
-    if (texte) el.textContent = texte;
-    return el;
-  }
+  function libelleResultats(n) { return n === 0 ? T('Aucun résultat') : n === 1 ? T('1 résultat') : T('{n} résultats', { n: nombre(n, 0) }); }
   function icone(nom) {
     var s = document.createElementNS(SVG, 'svg');
     s.setAttribute('class', 'lucide');
@@ -306,12 +285,12 @@
     return index.filter(function (x) { return (!filtre || filtre(x)) && (zones ? x.ce : x.la !== undefined); })
       .map(function (x) { return { x: x, d: milles(pos, zones ? { la: x.ce[0], lo: x.ce[1] } : x) }; })
       .sort(function (a, b) { return a.d - b.d; }).slice(0, combien)
-      .map(function (p) { return { x: p.x, detail: dit(T.milles, { n: nombre(p.d, p.d < 10 ? 1 : 0) }) + ' · ' + p.x.s }; });
+      .map(function (p) { return { x: p.x, detail: T('{n} M', { n: nombre(p.d, p.d < 10 ? 1 : 0) }) + ' · ' + p.x.s }; });
   }
   function localiser(suite) {
-    if (!navigator.geolocation) { dire(T.position); return; }
+    if (!navigator.geolocation) { dire(T('Position indisponible : autorisez la localisation ou saisissez des coordonnées.')); return; }
     navigator.geolocation.getCurrentPosition(function (p) { suite({ la: p.coords.latitude, lo: p.coords.longitude }); },
-      function () { dire(T.position); }, { timeout: 10000, maximumAge: 300000 });
+      function () { dire(T('Position indisponible : autorisez la localisation ou saisissez des coordonnées.')); }, { timeout: 10000, maximumAge: 300000 });
   }
 
   // ---------- Recherches récentes : adresses des dernières pages ouvertes, dans ce navigateur seulement ----------
@@ -357,7 +336,7 @@
     var actif = -1;
     var choisi = null;
     var minuterie = null;
-    var AUTOUR = { t: 'autour', n: T.autour, s: T.autourDetail };
+    var AUTOUR = { t: 'autour', n: T('Autour de moi'), s: T('Les escales les plus proches de votre position') };
     liste.id = champ.id + '-liste';
     liste.setAttribute('role', 'listbox');
     liste.hidden = true;
@@ -383,7 +362,7 @@
     }
     function prendre(x) {
       if (x === AUTOUR) {
-        localiser(function (pos) { remplir([{ titre: T.autourTitre }].concat(proches(pos, options.filtre, 7))); });
+        localiser(function (pos) { remplir([{ titre: T('Autour de vous') }].concat(proches(pos, options.filtre, 7))); });
         return;
       }
       choisi = x;
@@ -396,7 +375,7 @@
     function propositions() {
       var deja = recentes(options.filtre);
       var o = navigator.geolocation ? [{ x: AUTOUR }] : [];
-      o.push(deja.length ? { titre: T.recentes, effacer: true } : { titre: T.phares });
+      o.push(deja.length ? { titre: T('Recherches récentes'), effacer: true } : { titre: T('Destinations phares') });
       return o.concat((deja.length ? deja : phares(options.filtre)).map(function (x) { return { x: x }; }));
     }
     function afficherSuggestions() {
@@ -404,7 +383,7 @@
       charger().then(function () {
         if (document.activeElement !== champ) return;
         var saisi = champ.value.trim(), pos = coordonnees(saisi);
-        if (saisi.length >= 2 && pos) remplir([{ titre: dit(T.pres, { q: saisi }) }].concat(proches(pos, options.filtre, 7)));
+        if (saisi.length >= 2 && pos) remplir([{ titre: T('Près de {q}', { q: saisi }) }].concat(proches(pos, options.filtre, 7)));
         else if (saisi.length >= 2) {
           var trouves = chercher(saisi, options.filtre);
           remplir(trouves.map(function (x) { return { x: x }; }), saisi);
@@ -417,14 +396,14 @@
     function remplir(lignes, saisi) {
       resultats = [];
       liste.textContent = '';
-      liste.setAttribute('aria-label', (lignes[0] && lignes[0].titre) || T.suggestions);
+      liste.setAttribute('aria-label', (lignes[0] && lignes[0].titre) || T('Suggestions'));
       lignes.forEach(function (l) {
         if (l.titre) {
           var tete = creer('li', 'h-liste__titre');
           tete.setAttribute('role', 'presentation');
           tete.appendChild(creer('span', null, l.titre));
           if (l.effacer) {
-            var effacer = creer('button', 'h-liste__effacer', T.effacer);
+            var effacer = creer('button', 'h-liste__effacer', T('Effacer'));
             effacer.type = 'button';
             effacer.tabIndex = -1;
             tete.appendChild(effacer);
@@ -445,7 +424,7 @@
         liste.appendChild(li);
       });
       if (!resultats.length) {
-        var vide = creer('li', 'h-option h-option--vide', T.aucun);
+        var vide = creer('li', 'h-option h-option--vide', T('Aucun lieu à ce nom. Essayez une île ou une baie.'));
         vide.setAttribute('role', 'option');
         vide.setAttribute('aria-disabled', 'true');
         liste.appendChild(vide);
@@ -491,7 +470,7 @@
 
   // L'aperçu ne contient que l'accueil : il dit que la page existe plutôt que « page à construire ».
   function ouvrir(x) {
-    if (apercu) dire(dit(T.apercu, { q: x.n }));
+    if (apercu) dire(T('« {q} » trouvé : la page s’ouvre sur le site complet, cet aperçu ne contient que l’accueil.', { q: x.n }));
     else aller(x.u);
   }
   function choisir(x) { retenir(x); ouvrir(x); }
@@ -513,7 +492,7 @@
         if (exact || trouves.length === 1) choisir(exact || trouves[0]);
         else if (!apercu) aller(formulaire.getAttribute('action') + '?q=' + encodeURIComponent(saisi));
         else if (trouves.length) choisir(trouves[0]);
-        else { signaler(saisi); dire(dit(T.introuvable, { q: saisi })); }
+        else { signaler(saisi); dire(T('Aucune fiche pour « {q} » : essayez un autre nom.', { q: saisi })); }
       });
     });
   }
@@ -538,13 +517,13 @@
       lien.addEventListener('click', function () { retenir(x); });
       texte.appendChild(nommer(lien, x, saisi));
       texte.appendChild(creer('p', 'r-ligne__zone', l.detail || x.s));
-      if (x.tp) texte.appendChild(creer('span', 'n-badge n-badge--top r-ligne__top', T.top));
+      if (x.tp) texte.appendChild(creer('span', 'n-badge n-badge--top r-ligne__top', T('Top mouillage')));
       li.appendChild(signe(x));
       li.appendChild(texte);
       if (x.q) {
         var note = creer('span', 'r-ligne__note', nombre(x.q, 1));
         note.appendChild(creer('small', null, '/10'));
-        note.title = T.note;
+        note.title = T('Portolea score');
         li.appendChild(note);
       }
       return li;
@@ -559,9 +538,9 @@
         else lignes = phares(garder).map(function (x) { return { x: x }; });
         liste.textContent = '';
         lignes.forEach(function (l) { liste.appendChild(ligne(l, pos ? '' : saisi)); });
-        var n = dit(T.resultats[Math.min(lignes.length, 2)], { n: nombre(lignes.length, 0) });
-        compte.textContent = position ? T.autourDetail : pos ? dit(T.pres, { q: saisi })
-          : saisi.length >= 2 ? dit(T.pour, { compte: n, q: saisi }) : type === 'top' ? T.tops : T.phares;
+        var n = libelleResultats(lignes.length);
+        compte.textContent = position ? T('Les escales les plus proches de votre position') : pos ? T('Près de {q}', { q: saisi })
+          : saisi.length >= 2 ? T('{compte} pour « {q} »', { compte: n, q: saisi }) : type === 'top' ? T('Les mouillages les mieux notés') : T('Destinations phares');
         if (!lignes.length && !pos) attenteVide = setTimeout(function () { signaler(saisi); }, 2000); // saisie finie
         try { history.replaceState(null, '', saisi ? '?q=' + encodeURIComponent(saisi) : location.pathname); } catch (e) { /* aperçu */ }
       });

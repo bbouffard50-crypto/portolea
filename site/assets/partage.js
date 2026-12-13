@@ -8,11 +8,9 @@
   'use strict';
   var racine = document.querySelector('.p-partage');
   if (!racine) return;
-  var URL_SB = racine.getAttribute('data-supabase-url'), CLE = racine.getAttribute('data-supabase-cle');
-  var LANGUE = document.documentElement.lang || 'fr';
-  var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
-  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-  var FORMALITES = { sortie: 'Clearance de sortie', entree: 'Clearance d’entrée', interne: 'Formalités au port' };
+  var P = window.portolea, T = P.T, sb = P.sb, dire = P.dire;
+  var URL_SB = racine.getAttribute('data-supabase-url');
+  var FORMALITES = { sortie: T('Clearance de sortie'), entree: T('Clearance d’entrée'), interne: T('Formalités au port') };
   var it = null, carte = null;
 
   function etat(nom) { racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== nom; }); }
@@ -31,10 +29,7 @@
   function nombre(x, d) { return Number(x).toFixed(d == null ? 1 : d).replace('.', ',').replace(/,0$/, ''); }
   function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) : '') : mm + ' min'; }
   function heure(hhmm) { var p = String(hhmm).split(':'); return +p[0] + ' h' + (p[1] && p[1] !== '00' ? ' ' + p[1] : ''); }
-  function date(iso, annee) {
-    var d = new Date(iso + 'T12:00:00Z');
-    return isNaN(d) ? '' : d.toLocaleDateString(LANGUE, { weekday: 'long', day: 'numeric', month: 'long', year: annee ? 'numeric' : undefined, timeZone: 'UTC' });
-  }
+  function date(iso, annee) { return P.date(iso, { weekday: 'long', day: 'numeric', month: 'long', year: annee ? 'numeric' : undefined, timeZone: 'UTC' }); }
   function capitale(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
   // Blanc lisible sur la couleur (contraste AA 4,5), sinon assombrie : même calcul que l'espace membre (compte.js).
@@ -58,8 +53,20 @@
 
   function lieu(cle) { return (it.resultat.lieux || {})[cle] || { n: cle }; }
   /* Un nom derrière « à » ou « de » : « au Marin », « aux Saintes », « du Marin », « d’Admiralty Bay » (comme itineraire-page.js). */
-  function aLieu(n) { return /^les /i.test(n) ? 'aux ' + n.slice(4) : /^le /i.test(n) ? 'au ' + n.slice(3) : 'à ' + n; }
-  function deLieu(n) { return /^les /i.test(n) ? 'des ' + n.slice(4) : /^le /i.test(n) ? 'du ' + n.slice(3) : /^(la |l’|l')/i.test(n) ? 'de ' + n : (/^[aeiouéèîh]/i.test(n) ? 'd’' : 'de ') + n; }
+  /* « au Marin », « aux Saintes », « d’Admiralty Bay » : la contraction est française ; les autres langues reçoivent « à {lieu} », « de {lieu} » traduits. */
+  function aLieu(n) {
+    if (P.LANGUE === 'fr' && /^les /i.test(n)) return 'aux ' + n.slice(4);
+    if (P.LANGUE === 'fr' && /^le /i.test(n)) return 'au ' + n.slice(3);
+    return T('à {lieu}', { lieu: n });
+  }
+  function deLieu(n) {
+    if (P.LANGUE === 'fr') {
+      if (/^les /i.test(n)) return 'des ' + n.slice(4);
+      if (/^le /i.test(n)) return 'du ' + n.slice(3);
+      if (!/^(la |l’|l')/i.test(n) && /^[aeiouéèîh]/i.test(n)) return T('d’{lieu}', { lieu: n });
+    }
+    return T('de {lieu}', { lieu: n });
+  }
   function lienLieu(cle) {
     var l = lieu(cle);
     if (!l.u || !/^\/[a-z]{2}\/[^\s"'<>]*$/.test(l.u)) return el('strong', null, l.n);
@@ -73,7 +80,7 @@
     if (!m) {
       zone.classList.add('p-marque--portolea');
       zone.appendChild(el('strong', 'p-marque__nom', 'Portolea'));
-      if (it.auteur) zone.appendChild(el('span', 'p-marque__ligne', 'Préparé par ' + it.auteur));
+      if (it.auteur) zone.appendChild(el('span', 'p-marque__ligne', T('Préparé par {auteur}', { auteur: it.auteur })));
       return;
     }
     var doc = racine.querySelector('.p-doc'), p = lisible(m.couleur_principale), a = lisible(m.couleur_accent);
@@ -101,14 +108,14 @@
   }
 
   // La fiche du bateau (D055) : chaque valeur contrôlée, écrite en texte.
-  var TYPES = { cata: 'Catamaran', mono: 'Voilier monocoque', moteur_lent: 'Bateau à moteur (trawler)', moteur_semi: 'Vedette', moteur_rapide: 'Bateau à moteur rapide' };
+  var TYPES = { cata: T('Catamaran'), mono: T('Voilier monocoque'), moteur_lent: T('Bateau à moteur (trawler)'), moteur_semi: T('Vedette'), moteur_rapide: T('Bateau à moteur rapide') };
   function bateau(b) {
     if (!b || typeof b.modele !== 'string') return;
     var f = b.fiche || {}, dl = racine.querySelector('[data-bateau-fiche]'), m = function (x) { return nombre(x, 2) + ' m'; };
     racine.querySelector('[data-bateau-modele]').textContent = b.modele + (b.annee ? ', ' + b.annee : '') + (TYPES[b.type] ? ' · ' + TYPES[b.type] : '');
-    [['Longueur', b.longueur_m, m], ['Largeur', f.largeur_m, m], ['Tirant d’eau', b.tirant_m, m], ['Cabines', f.cabines], ['Couchettes', f.couchettes],
-      ['Salles d’eau', f.salles_eau], ['Moteurs', f.moteurs], ['Eau douce', f.eau_l, function (x) { return x + ' l'; }],
-      ['Gasoil', f.gasoil_l, function (x) { return x + ' l'; }]].forEach(function (c) {
+    [[T('Longueur'), b.longueur_m, m], [T('Largeur'), f.largeur_m, m], [T('Tirant d’eau'), b.tirant_m, m], [T('Cabines'), f.cabines], [T('Couchettes'), f.couchettes],
+      [T('Salles d’eau'), f.salles_eau], [T('Moteurs'), f.moteurs], [T('Eau douce'), f.eau_l, function (x) { return x + ' l'; }],
+      [T('Gasoil'), f.gasoil_l, function (x) { return x + ' l'; }]].forEach(function (c) {
       if (c[1] == null || c[1] === '' || (typeof c[1] !== 'number' && typeof c[1] !== 'string')) return;
       var d = el('div');
       d.appendChild(el('dt', null, c[0]));
@@ -120,12 +127,12 @@
 
   function titreJour(f, x, dernier) {
     var vers = lieu(f.nuit || f.vers).n;
-    if (f.type === 'nuit_en_mer') return (f.nuitsEnMer > 1 ? 'Traversée de ' + f.nuitsEnMer + ' nuits vers ' : 'Nuit en mer vers ') + vers;
-    if (f.type === 'en_mer') return 'En mer vers ' + vers;
-    if (f.type === 'repos') return 'Journée ' + aLieu(vers);
-    if (f.type === 'arrivee') return 'Fin de croisière ' + aLieu(vers);
-    if (f.type === 'embarquement' || (x === 0 && !f.nm)) return 'Embarquement ' + aLieu(vers);
-    if (dernier) return 'Retour ' + aLieu(vers);
+    if (f.type === 'nuit_en_mer') return f.nuitsEnMer > 1 ? T('Traversée de {n} nuits vers {lieu}', { n: f.nuitsEnMer, lieu: vers }) : T('Nuit en mer vers {lieu}', { lieu: vers });
+    if (f.type === 'en_mer') return T('En mer vers {lieu}', { lieu: vers });
+    if (f.type === 'repos') return T('Journée {a_lieu}', { a_lieu: aLieu(vers) });
+    if (f.type === 'arrivee') return T('Fin de croisière {a_lieu}', { a_lieu: aLieu(vers) });
+    if (f.type === 'embarquement' || (x === 0 && !f.nm)) return T('Embarquement {a_lieu}', { a_lieu: aLieu(vers) });
+    if (dernier) return T('Retour {a_lieu}', { a_lieu: aLieu(vers) });
     return f.nm ? lieu(f.de).n + ' → ' + vers : vers;
   }
 
@@ -134,21 +141,23 @@
   function baseDe(cle) { return it.marque && Array.isArray(it.bases) ? it.bases.filter(function (b) { return b && b.ext_key === cle; })[0] || null : null; }
   function accueil(e, soir) {
     var h = /^\d\d:\d\d$/.test(e.accueil || '') ? e.accueil : null, prise = typeof e.prise === 'number' && e.prise >= 15 && e.prise <= 480 ? e.prise : null;
-    var t = h ? 'Accueil à ' + heure(h) + (prise ? ', puis ' + duree(prise / 60) + ' de prise en main du bateau.' : '.') : prise ? 'Prise en main du bateau : ' + duree(prise / 60) + '.' : '';
-    return t && soir ? t + ' Première nuit à bord, au port : on appareille le lendemain matin.' : t;
+    var t = h ? (prise ? T('Accueil à {heure}, puis {duree} de prise en main du bateau.', { heure: heure(h), duree: duree(prise / 60) }) : T('Accueil à {heure}.', { heure: heure(h) }))
+      : prise ? T('Prise en main du bateau : {duree}.', { duree: duree(prise / 60) }) : '';
+    return t && soir ? t + ' ' + T('Première nuit à bord, au port : on appareille le lendemain matin.') : t;
   }
   function blocBase(titre, cle, b, quand, consignes) {
     var bloc = el('section', 'p-base'), tete = el('h3', 'p-base__titre'), ul = el('ul', 'p-base__faits'), ou = el('span'), contact = el('span');
     var ligne = function (icone, contenu) { var li = el('li'); li.appendChild(ico(icone)); li.appendChild(contenu); ul.appendChild(li); };
     tete.appendChild(ico('map-pin'));
-    tete.appendChild(el('span', null, titre + ' ' + it.marque.nom));
+    // titre : 'Rendez-vous chez' ou 'Retour chez' (code de l'appelant), traduit ici avec le nom du loueur
+    tete.appendChild(el('span', null, titre === 'Retour chez' ? T('Retour chez {nom}', { nom: it.marque.nom }) : T('Rendez-vous chez {nom}', { nom: it.marque.nom })));
     bloc.appendChild(tete);
     if (b.ponton) ou.appendChild(document.createTextNode(b.ponton + ', '));
     ou.appendChild(lienLieu(cle));
     ligne('anchor', ou);
     if (quand) ligne('clock', el('span', null, quand));
     if (b.telephone && /^[0-9 +().-]+$/.test(b.telephone)) { var t = el('a', null, b.telephone); t.href = 'tel:' + b.telephone.replace(/[^0-9+]/g, ''); contact.appendChild(t); }
-    if (b.vhf) contact.appendChild(document.createTextNode((contact.firstChild ? ' · ' : '') + 'VHF canal ' + b.vhf));
+    if (b.vhf) contact.appendChild(document.createTextNode((contact.firstChild ? ' · ' : '') + T('VHF canal {canal}', { canal: b.vhf })));
     if (contact.firstChild) ligne(b.telephone ? 'phone' : 'radio', contact);
     bloc.appendChild(ul);
     if (consignes && b.consignes) bloc.appendChild(el('p', 'p-base__consignes', b.consignes));
@@ -160,11 +169,11 @@
     var depart = baseDe(r.depart), retour = baseDe(r.retour || r.depart);
     r.jours.forEach(function (f, x) {
       var li = el('li', 'p-jour'), tete = el('header', 'p-jour__tete'), dernier = x === r.jours.length - 1;
-      tete.appendChild(el('p', 'p-jour__date', 'Jour ' + (x + 1) + (f.date ? ' · ' + capitale(date(f.date)) : '')));
+      tete.appendChild(el('p', 'p-jour__date', f.date ? T('Jour {n} · {date}', { n: x + 1, date: capitale(date(f.date)) }) : T('Jour {n}', { n: x + 1 })));
       tete.appendChild(el('h2', 't-h3 p-jour__titre', titreJour(f, x, dernier)));
       li.appendChild(tete);
       if (it.apercu && x > 0) {
-        var voir = el('button', 'n-btn n-btn--discret p-jour__voir', 'Voir le détail');
+        var voir = el('button', 'n-btn n-btn--discret p-jour__voir', T('Voir le détail'));
         voir.type = 'button'; voir.setAttribute('data-voir-tout', '');
         voir.insertBefore(ico('lock'), voir.firstChild);
         li.className += ' p-jour--ferme'; li.appendChild(voir); ol.appendChild(li);
@@ -173,9 +182,11 @@
       if (x === 0 && depart) li.appendChild(blocBase('Rendez-vous chez', r.depart, depart, accueil(e, !f.nm), true));
       if (f.nm) {
         var faits = el('ul', 'p-faits');
-        [['route', 'Distance', nombre(f.nm, f.nm < 10 ? 1 : 0) + (f.nm < 2 ? ' mille' : ' milles')], ['clock', 'En mer', f.heures ? duree(f.heures) : null],
-          ['sailboat', 'Départ', f.depart ? heure(f.depart) : null],
-          ['anchor', 'Arrivée', f.arrivee ? heure(f.arrivee) + (f.type !== 'nuit_en_mer' ? '' : f.nuitsEnMer > 1 ? ', après ' + f.nuitsEnMer + ' nuits en mer' : ', le lendemain') : null]].forEach(function (t) {
+        var distance = nombre(f.nm, f.nm < 10 ? 1 : 0);
+        [['route', T('Distance'), f.nm < 2 ? T('{n} mille', { n: distance }) : T('{n} milles', { n: distance })], ['clock', T('En mer'), f.heures ? duree(f.heures) : null],
+          ['sailboat', T('Départ'), f.depart ? heure(f.depart) : null],
+          ['anchor', T('Arrivée'), f.arrivee ? (f.type !== 'nuit_en_mer' ? heure(f.arrivee) : f.nuitsEnMer > 1 ? T('{heure}, après {n} nuits en mer', { heure: heure(f.arrivee), n: f.nuitsEnMer })
+            : T('{heure}, le lendemain', { heure: heure(f.arrivee) })) : null]].forEach(function (t) {
           if (!t[2]) return;
           var i = el('li'); i.appendChild(ico(t[0])); i.appendChild(el('span', 'p-faits__nom', t[1])); i.appendChild(el('strong', null, t[2]));
           faits.appendChild(i);
@@ -185,19 +196,19 @@
       (f.formalites || []).forEach(function (fo) {
         var p = el('p', 'p-formalite');
         p.appendChild(ico('stamp'));
-        p.appendChild(el('span', null, (FORMALITES[fo.type] || 'Formalités') + ' ' + aLieu(lieu(fo.lieu).n) + (fo.bureau ? ' (' + fo.bureau + ')' : '')));
+        p.appendChild(el('span', null, (FORMALITES[fo.type] || T('Formalités')) + ' ' + aLieu(lieu(fo.lieu).n) + (fo.bureau ? ' (' + fo.bureau + ')' : '')));
         li.appendChild(p);
       });
       if (f.nuit) {
         var n = el('p', 'p-nuit'), l = lieu(f.nuit);
         n.appendChild(ico('moon'));
-        n.appendChild(el('span', null, 'Nuit : '));
+        n.appendChild(el('span', null, T('Nuit : ')));
         n.appendChild(lienLieu(f.nuit));
         if (l.i || l.p) n.appendChild(el('span', 'p-nuit__ile', ' · ' + [l.i, l.i !== l.p ? l.p : null].filter(Boolean).join(', ')));
         li.appendChild(n);
       }
       if (dernier && retour) li.appendChild(blocBase('Retour chez', r.retour || r.depart, retour,
-        /^\d\d:\d\d$/.test(e.retour || '') ? 'Bateau rendu avant ' + heure(e.retour) + ', pour l’état des lieux.' : '', false));
+        /^\d\d:\d\d$/.test(e.retour || '') ? T('Bateau rendu avant {heure}, pour l’état des lieux.', { heure: heure(e.retour) }) : '', false));
       ol.appendChild(li);
     });
   }
@@ -208,15 +219,19 @@
     marque(it.marque);
     racine.querySelector('[data-titre]').textContent = it.titre;
     var premier = r.jours[0] && r.jours[0].date, fin = r.jours.length && r.jours[r.jours.length - 1].date;
-    var quand = premier && fin ? 'du ' + date(premier) + ' au ' + date(fin, true) : r.mois ? 'en ' + MOIS[r.mois - 1] + ', dates à préciser' : '';
-    racine.querySelector('[data-resume]').textContent = r.nuits + ' nuit' + (r.nuits > 1 ? 's' : '') + ', ' + nombre(r.nm, 0) + ' milles, '
-      + (r.heures ? duree(r.heures) + ' de mer, ' : '') + 'au départ ' + deLieu(lieu(r.depart).n)
-      + (r.retour && r.retour !== r.depart ? ', arrivée ' + aLieu(lieu(r.retour).n) : ', retour au départ') + (quand ? ', ' + quand : '') + '.';
+    var quand = premier && fin ? T('du {debut} au {fin}', { debut: date(premier), fin: date(fin, true) })
+      : r.mois ? T('en {mois}, dates à préciser', { mois: P.date('2026-' + ('0' + r.mois).slice(-2) + '-01', { month: 'long' }) }) : '';
+    var resume = [r.nuits > 1 ? T('{n} nuits', { n: r.nuits }) : T('{n} nuit', { n: r.nuits }), T('{n} milles', { n: nombre(r.nm, 0) })];
+    if (r.heures) resume.push(T('{duree} de mer', { duree: duree(r.heures) }));
+    resume.push(T('au départ {de_lieu}', { de_lieu: deLieu(lieu(r.depart).n) }));
+    resume.push(r.retour && r.retour !== r.depart ? T('arrivée {a_lieu}', { a_lieu: aLieu(lieu(r.retour).n) }) : T('retour au départ'));
+    if (quand) resume.push(quand);
+    racine.querySelector('[data-resume]').textContent = resume.join(', ') + '.';
     (r.reserves || []).forEach(function (texte) { racine.querySelector('.p-tete').appendChild(el('p', 'p-reserve', texte)); });
     if (it.message) {
       racine.querySelector('[data-message]').hidden = false;
       racine.querySelector('[data-message-texte]').textContent = it.message;
-      racine.querySelector('[data-message-auteur]').textContent = '— ' + (it.marque ? it.marque.nom : it.auteur || 'l’auteur de l’itinéraire');
+      racine.querySelector('[data-message-auteur]').textContent = '— ' + (it.marque ? it.marque.nom : it.auteur || T('l’auteur de l’itinéraire'));
     }
     racine.querySelector('[data-apercu]').hidden = !it.apercu;
     bateau(r.bateau);
@@ -232,7 +247,7 @@
   function gpx() {
     var x = function (t) { return String(t).replace(/[<>&"']/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]; }); };
     var texte = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Portolea" xmlns="http://www.topografix.com/GPX/1/1">\n'
-      + '<metadata><name>' + x(it.titre) + '</name><desc>Repères indicatifs, pas des points d’approche.</desc></metadata>\n'
+      + '<metadata><name>' + x(it.titre) + '</name><desc>' + x(T('Repères indicatifs, pas des points d’approche.')) + '</desc></metadata>\n'
       + points().map(function (l) { return '<wpt lat="' + l.la + '" lon="' + l.lo + '"><name>' + x(l.n) + '</name></wpt>'; }).join('\n') + '\n</gpx>\n';
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([texte], { type: 'application/gpx+xml' }));
@@ -242,8 +257,8 @@
   function partager() {
     var lien = location.href.split('#')[0];
     if (navigator.share) { navigator.share({ title: it.titre, url: lien }).catch(function () {}); return; }
-    (navigator.clipboard ? navigator.clipboard.writeText(lien) : Promise.reject()).then(function () { dire('Lien copié.'); },
-      function () { window.prompt('Copiez le lien :', lien); });
+    (navigator.clipboard ? navigator.clipboard.writeText(lien) : Promise.reject()).then(function () { dire(T('Lien copié.')); },
+      function () { window.prompt(T('Copiez le lien :'), lien); });
   }
 
   function tracer(bouton) {
@@ -275,44 +290,30 @@
         });
         carte.fitBounds(bornes, { padding: 48, maxZoom: 11, duration: 0 });
       });
-    }).catch(function () { bouton.disabled = false; dire('Carte indisponible pour l’instant : le programme reste complet.'); });
+    }).catch(function () { bouton.disabled = false; dire(T('Carte indisponible pour l’instant : le programme reste complet.')); });
   }
 
   var m = /^\/[a-z]{2}\/i\/([0-9a-f]{36})\/?$/.exec(location.pathname);
   if (!m || !URL_SB) {
-    if (!URL_SB) racine.querySelector('[data-introuvable]').textContent = 'Site de test : les itinéraires partagés ne sont pas encore activés.';
+    if (!URL_SB) racine.querySelector('[data-introuvable]').textContent = T('Site de test : les itinéraires partagés ne sont pas encore activés.');
     etat('introuvable');
     return;
   }
   // Membre connecté : jeton de sa session (rafraîchi s'il expire) ; sans session valable, l'aperçu.
   function jetonMembre() {
-    var s;
-    try { s = JSON.parse(localStorage.getItem('portolea.session')); } catch (e) { s = null; }
-    if (!s || !s.access_token) return Promise.resolve(null);
-    if (s.expires_at - Date.now() / 1000 > 60) return Promise.resolve(s.access_token);
-    return fetch(URL_SB + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: s.refresh_token }) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) {
-        localStorage.setItem('portolea.session', JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token,
-          expires_at: Math.floor(Date.now() / 1000) + j.expires_in }));
-        return j.access_token;
-      })
-      .catch(function () { return null; });
+    return sb.rafraichir().then(function (s) { return s.access_token; }, function () { return null; });
   }
   function lire(jeton) {
-    var h = { apikey: CLE, 'Content-Type': 'application/json' };
-    if (jeton) h.Authorization = 'Bearer ' + jeton;
-    return fetch(URL_SB + '/rest/v1/rpc/itineraire_partage', { method: 'POST', headers: h, body: JSON.stringify({ p_jeton: m[1] }) })
-      .then(function (r) {
-        if (r.status === 401 && jeton) return lire(null);   // session refusée : l'aperçu
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
+    return sb.api('/rest/v1/rpc/itineraire_partage', { method: 'POST', corps: { p_jeton: m[1] }, anonyme: !jeton })
+      .catch(function (e) {
+        if (e.statut === 401 && jeton) return lire(null);   // session refusée : l'aperçu
+        throw e;
       });
   }
   var invite = racine.querySelector('.p-invite');
+  var fenetre = P.modale(invite, { fermeture: '[data-invite-fermer]' });
   function inviter() {
-    if (invite.showModal) invite.showModal();
+    if (invite.showModal) fenetre.ouvrir();
     else location.href = invite.querySelector('[data-invite-compte]').href;
   }
 
@@ -323,13 +324,12 @@
       afficher();
     })
     .catch(function () {
-      racine.querySelector('[data-introuvable]').textContent = 'L’itinéraire ne peut pas être chargé pour l’instant. Réessayez dans quelques minutes.';
+      racine.querySelector('[data-introuvable]').textContent = T('L’itinéraire ne peut pas être chargé pour l’instant. Réessayez dans quelques minutes.');
       etat('introuvable');
     });
 
   racine.addEventListener('click', function (e) {
     if (!it) return;
-    if (e.target === invite || e.target.closest('[data-invite-fermer]')) { invite.close(); return; }
     if (e.target.closest('[data-invite-compte]')) {
       try { sessionStorage.setItem('portolea.retour', location.pathname); } catch (x) { /* stockage refusé : retour à l'espace */ }
       return;

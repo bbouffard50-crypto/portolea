@@ -82,6 +82,27 @@ def lire(lg):
 
 NOMBRE = re.compile(r"(?<![\d⟦,.])\d+(?![\d⟧]|[,.]\d)")  # un entier isolé, hors marqueurs et décimales
 
+# D102 : textes des scripts. Un script écrit T('texte français') (window.portolea.T, site.js) ; le texte source est la clé, traduit
+# comme un bloc de page ; la page pose son catalogue dans <script type="application/json" id="textes">.
+TEXTE_JS = re.compile(r"\bT\(\s*(?:'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\")")
+BLOC_TEXTES = '<script type="application/json" id="textes">{}</script>'
+
+
+def textes_js(script):
+    """Les textes français d'un script, dans l'ordre, sans doublon (échappements JavaScript résolus)."""
+    vus = []
+    for m in TEXTE_JS.finditer(script):
+        brut = m.group(1) if m.group(1) is not None else m.group(2)
+        texte = re.sub(r"\\(.)", lambda e: {"n": "\n", "t": "\t"}.get(e.group(1), e.group(1)), brut)
+        if texte and texte not in vus:
+            vus.append(texte)
+    return vus
+
+
+def bloc_textes(catalogue):
+    """Le bloc JSON du catalogue d'une page (« </ » protégé : il est dans un <script>)."""
+    return BLOC_TEXTES.replace("{}", json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1)
+
 
 def gabarit(texte):
     return NOMBRE.sub("#", " ".join(texte.split()))
@@ -460,7 +481,8 @@ def multilingue(fichiers, d, site, scripts):
 
     Renvoie (fichiers, rapport) ; rapport = {lg : {"publiees": n, "omises": [chemins], "manquants": {source : {n, exemple}}}}.
     Pages omises : un bloc sans traduction. hreflang réciproque sur toutes les versions publiées ; sitemap par langue et index
-    de sitemaps ; scripts, index de recherche et agenda par langue (les chemins /fr/ y deviennent ceux de la langue) ;
+    de sitemaps ; index de recherche, agenda et catalogue des textes des scripts par langue (les chemins /fr/ y deviennent ceux
+    de la langue ; un seul jeu de scripts, D102) ;
     page racine x-default ; 404 par langue ; redirections des pages omises vers le français.
     """
     pages_fr = {c: t for c, t in fichiers.items() if (c.startswith("fr/") or c == "404.html") and c.endswith(".html")}
@@ -471,6 +493,9 @@ def multilingue(fichiers, d, site, scripts):
     for lg in AUTRES:
         corr = corrs[lg] = correspondances(d, lg)
         tr, omises, partielles = Traducteur(lg), [], []
+        tr.page, sources = "assets/textes.json", {nom: textes_js(script) for nom, script in scripts.items()}
+        textes = {x: t for x in dict.fromkeys(y for v in sources.values() for y in v) for t in [tr.bloc(x)] if t is not None}
+        fichiers[f"assets/textes.{lg}.json"] = json.dumps(textes, ensure_ascii=False, separators=(",", ":"))
         for c, texte in pages_fr.items():
             tr.page = c
             t = tr.html(texte)
@@ -481,7 +506,9 @@ def multilingue(fichiers, d, site, scripts):
                 partielles.append(chemin_de(c))
             cible = f"/{lg}/404.html" if c == "404.html" else traduire_chemin(chemin_de(c), lg, corr)
             t = traduire_chemins(t, lg, corr)
-            t = re.sub(r'(src="/assets/)([a-z0-9_-]+\.js)', rf"\1{lg}/\2", t)
+            # D102 : le catalogue des textes des scripts de la page (un seul jeu de scripts, la langue vient de la page)
+            noms = re.findall(r'src="/assets/([a-z0-9_-]+\.js)', t)
+            t = t.replace(BLOC_TEXTES, bloc_textes({x: textes[x] for n in noms for x in sources.get(n, ()) if x in textes}), 1)
             t = t.replace('data-index="/assets/recherche.json', f'data-index="/assets/recherche.{lg}.json')
             t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
             t = t.replace('data-zones="/assets/zones.json', f'data-zones="/assets/zones.{lg}.json')  # carte du bassin (D060 lot B)
@@ -489,8 +516,6 @@ def multilingue(fichiers, d, site, scripts):
             traduites[(lg, c)] = (cible, t)
         rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,
                        "manquants": tr.manquants}
-        for nom, texte in scripts.items():
-            fichiers[f"assets/{lg}/{nom}"] = texte.replace("/fr/", f"/{lg}/")
         for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), ("zones", set())):  # zones : noms de zones et chemins seulement
             if f"assets/{nom}.json" in fichiers:
                 tr.page = f"assets/{nom}.json"

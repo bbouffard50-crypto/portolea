@@ -24,6 +24,8 @@ MIGRATION = (RACINE / "db/migrations/013_bases_embarquement.sql").read_text(enco
 COMPTE = (ASSETS / "compte.js").read_text(encoding="utf-8")
 ENVOI = (ASSETS / "itineraire-envoi.js").read_text(encoding="utf-8")
 PARTAGE = (ASSETS / "partage.js").read_text(encoding="utf-8")
+# D102 : les fonctions extraites lisent T et P.LANGUE du noyau ; en français, T rend sa source avec les {clés} remplacées
+NOYAU_FACTICE = ("var P = {LANGUE: 'fr'}; function T(s, v) { return v ? s.replace(/\\{(\\w+)\\}/g, function (m, k) { return k in v ? v[k] : m; }) : s; }")
 COLONNES = ("ponton", "accueil_heure", "prise_en_main_min", "retour_heure", "telephone", "vhf", "consignes")
 
 
@@ -77,7 +79,7 @@ class MonEntreprise(unittest.TestCase):
         self.assertIn("x.t === 'port' && x.f && x.k", fonction(COMPTE, "chargerPorts"))  # ports publiés : les escales du générateur
         ajout = fonction(COMPTE, "ajouterBase")
         self.assertIn("statut: 'valide'", ajout)  # ajoutée par le propriétaire : validée d'emblée
-        self.assertIn("e.code === '23505' ? 'Ce port est déjà dans vos bases.'", ajout)
+        self.assertIn("e.code === '23505' ? T('Ce port est déjà dans vos bases.')", ajout)
         self.assertIn("zone.hidden = !rows.length && !proprio;", fonction(COMPTE, "chargerBases"))  # sans base, le propriétaire en ajoute
 
     def test_saisie_de_l_embarquement(self):
@@ -116,7 +118,7 @@ class LienPartage(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_heures_du_rendez_vous(self):
-        code = "\n".join([fonction(PARTAGE, n) for n in ("duree", "heure", "accueil")] + [
+        code = "\n".join([NOYAU_FACTICE] + [fonction(PARTAGE, n) for n in ("duree", "heure", "accueil")] + [
             "console.log(JSON.stringify([accueil({accueil: '17:00', prise: 120}, true), accueil({accueil: '09:00', prise: 90}, false),",
             "  accueil({prise: 45}, false), accueil({accueil: '<b>', prise: 'x'}, true), accueil({accueil: '08:30', prise: 600}, false)]));"])
         sortie = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
@@ -129,7 +131,7 @@ class LienPartage(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_libelles_du_lien_au_marin(self):
-        code = "\n".join([fonction(PARTAGE, "aLieu"), fonction(PARTAGE, "deLieu"),
+        code = "\n".join([NOYAU_FACTICE, fonction(PARTAGE, "aLieu"), fonction(PARTAGE, "deLieu"),
             "console.log(JSON.stringify(['Le Marin', 'Les Saintes', 'La Trinité', 'Admiralty Bay', 'Rodney Bay'].map(function (n) { return [aLieu(n), deLieu(n)]; })));"])
         sortie = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
         self.assertEqual(sortie, [["au Marin", "du Marin"], ["aux Saintes", "des Saintes"], ["à La Trinité", "de La Trinité"],

@@ -21,7 +21,7 @@ class ParcoursCompte(unittest.TestCase):
     def test_compte_a_l_entree(self):
         # Le bloc de connexion précède le formulaire ; le fournisseur ramène sur la page, plus par l'espace membre.
         self.assertIn("{acces}{formulaire()}", PY)
-        self.assertIn("redirect_to: location.origin + location.pathname", PAGE)
+        self.assertIn("sb.connecter(f, location.origin + location.pathname)", PAGE)  # D102 : le fournisseur ramène sur cette page
         self.assertNotIn("portolea.retour", PAGE)
         self.assertIn("if (cfg.url && !session()) porte();", PAGE)
         self.assertIn("window.portolea.enteteMembre();", PAGE)  # l'en-tête passe à « Mon espace » dès le retour

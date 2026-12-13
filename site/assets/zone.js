@@ -7,22 +7,17 @@
   var escales = JSON.parse(figure.querySelector('[data-points]').textContent);
   var pictos = JSON.parse(figure.querySelector('[data-icones]').textContent);
 
-  function creer(balise, classe, texte) {
-    var el = document.createElement(balise);
-    if (classe) el.className = classe;
-    if (texte) el.textContent = texte;
-    return el;
-  }
+  var P = window.portolea, T = P.T, creer = P.creer;
   function bulle(x) {
     var boite = creer('div', 'l-repere__bulle');
     boite.appendChild(creer('p', 'l-repere__type', x.s));
     boite.appendChild(creer('p', 'l-repere__nom', x.n));
     if (x.q) boite.appendChild(creer('p', null, x.q.toLocaleString(document.documentElement.lang || 'fr', { minimumFractionDigits: 1 }) + '/10'));
     if (x.u) {
-      var lien = creer('a', 'n-btn n-btn--secondaire', 'Ouvrir la fiche');
+      var lien = creer('a', 'n-btn n-btn--secondaire', T('Ouvrir la fiche'));
       lien.href = x.u;
       boite.appendChild(lien);
-    } else boite.appendChild(creer('p', 'l-repere__type', 'Fiche à venir'));
+    } else boite.appendChild(creer('p', 'l-repere__type', T('Fiche à venir')));
     return boite;
   }
 

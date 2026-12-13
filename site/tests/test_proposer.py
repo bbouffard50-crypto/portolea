@@ -145,7 +145,7 @@ class EspaceMembre(unittest.TestCase):
         self.assertIn('href="/fr/compte/../proposer-un-lieu/"'.replace("compte/../", ""), page)
         js = (ICI.parent / "assets/compte.js").read_text(encoding="utf-8")
         for attendu in ("chargerContributions()", "/rest/v1/suggestions?select=id,genre,nom,ext_key,statut,motif_refus,place_ext_key", "/rest/v1/avis?select=id,ext_key,note,visite,statut,motif_refus",
-                        "[data-compteur=\"avis\"]", "'Motif : '"):
+                        "[data-compteur=\"avis\"]", "T('Motif : {motif}'"):
             self.assertIn(attendu, js, attendu)
 
 

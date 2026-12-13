@@ -414,6 +414,7 @@ class BaseDuLoueur(unittest.TestCase):
         self.assertEqual(evenements.jours_semaine("tous les soirs, surtout le vendredi"), list(range(7)))
         self.assertEqual(evenements.jours_semaine("fin juin – début juillet"), [])
         code = "\n".join(["var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];",
+                          "var window = {portolea: {date: (iso, o) => new Intl.DateTimeFormat('fr-FR', o).format(new Date(iso + 'T00:00:00Z'))}};",  # D102
                           fonction(SCRIPT, "dateLongue"), fonction(SCRIPT, "cetteNuit"),
                           "const date = {n: 'Carnaval', m: [2], q: 'février', p: ['2027-02-06', '2027-02-10']},",
                           "  hebdo = {n: 'Fish Friday', m: [1, 2, 3], q: 'tous les vendredis soir', j: [4]}, mois = {n: 'Fête', m: [2], q: 'en février'};",

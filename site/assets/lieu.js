@@ -37,7 +37,7 @@
       if (!lien) return;
       e.preventDefault();
       var titre = lien.getAttribute('data-titre');
-      cadre.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + lien.getAttribute('data-video')
+      cadre.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(lien.getAttribute('data-video'))
         + '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
       cadre.firstChild.title = lecteur.querySelector('.l-lecteur__titre').textContent = titre;
       lecteur.classList.toggle('l-lecteur--court', !!lien.closest('.l-video--court'));

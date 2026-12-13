@@ -86,10 +86,15 @@ class Scripts(unittest.TestCase):
         self.assertNotIn("lang: 'fr'", (ASSETS / "carte.js").read_text(encoding="utf-8"))
 
     def test_appels_supabase_avec_delai(self):
-        for nom in ["compte.js", "avis.js", "proposer.js", "itineraire-envoi.js"]:
+        # D102 : un seul client Supabase, dans le noyau ; les scripts passent par sb.api
+        t = (ASSETS / "site.js").read_text(encoding="utf-8")
+        self.assertIn("signal: delai()", t)
+        self.assertIn("AbortSignal.timeout(15000)", t)
+        for nom in ["compte.js", "avis.js", "proposer.js", "itineraire-envoi.js", "partage.js", "itineraire-page.js"]:
             t = (ASSETS / nom).read_text(encoding="utf-8")
-            self.assertIn("signal: delai()", t, nom)
-            self.assertIn("AbortSignal.timeout(15000)", t, nom)
+            self.assertNotIn("/auth/v1/authorize", t, nom)
+            self.assertNotIn("grant_type=refresh_token", t, nom)
+            self.assertIn("sb.", t, nom)
 
     def test_consentement_refuse_par_defaut_puis_accorde(self):
         t = (ASSETS / "mesure.js").read_text(encoding="utf-8")

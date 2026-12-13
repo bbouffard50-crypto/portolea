@@ -9,7 +9,7 @@
   var figure = document.querySelector('.l-carte[data-ais]');
   if (!figure) return;
   var ligne = figure.querySelector('.l-carte__ais');
-  var LANGUE = document.documentElement.lang || 'fr';
+  var P = window.portolea, T = P.T;
   var ICONES = JSON.parse(figure.querySelector('.l-carte__ais-icones').textContent);  // catégorie → tracés SVG (24 × 24)
   var integre = figure.querySelector('.l-carte__ais-donnees');
   if (integre) afficher(JSON.parse(integre.textContent));
@@ -19,10 +19,10 @@
   }
 
   // Catégories dans l'ordre d'affichage : [clé, singulier, pluriel]. Taille : classe → libellé.
-  var CATEGORIES = [['voilier', 'voilier', 'voiliers'], ['moteur', 'bateau à moteur', 'bateaux à moteur'],
-    ['passagers', 'navire à passagers', 'navires à passagers'], ['peche', 'bateau de pêche', 'bateaux de pêche'],
-    ['commerce', 'navire de commerce ou de service', 'navires de commerce ou de service'], [null, 'de type inconnu', 'de type inconnu']];
-  var TAILLES = { petit: 'moins de 12 m', moyen: '12 à 18 m', grand: 'plus de 18 m' };
+  var CATEGORIES = [['voilier', T('voilier'), T('voiliers')], ['moteur', T('bateau à moteur'), T('bateaux à moteur')],
+    ['passagers', T('navire à passagers'), T('navires à passagers')], ['peche', T('bateau de pêche'), T('bateaux de pêche')],
+    ['commerce', T('navire de commerce ou de service'), T('navires de commerce ou de service')], [null, T('de type inconnu'), T('de type inconnu')]];
+  var TAILLES = { petit: T('moins de 12 m'), moyen: T('12 à 18 m'), grand: T('plus de 18 m') };
 
   function picto(cle) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -51,21 +51,22 @@
     var releve = new Date(r.releve);
     var age = (Date.now() - releve.getTime()) / 3600000;
     if (!(age < 7 * 24)) return; // trop ancien pour parler du mouillage : la ligne reste cachée
-    var jour = new Intl.DateTimeFormat(LANGUE, { timeZone: r.fuseau, day: 'numeric', month: 'long' }).format(releve);
-    var heure = new Intl.DateTimeFormat(LANGUE, { timeZone: r.fuseau, hour: 'numeric', minute: '2-digit' }).format(releve);
-    var quand = ' le ' + jour + ' à ' + heure + ' (heure locale)';
+    var jour = P.date(r.releve, { timeZone: r.fuseau, day: 'numeric', month: 'long' });
+    var heure = P.date(r.releve, { timeZone: r.fuseau, hour: 'numeric', minute: '2-digit' });
+    var quand = ' ' + T('le {jour} à {heure} (heure locale)', { jour: jour, heure: heure });
     ligne.textContent = '';
     var fort = ligne.appendChild(document.createElement('strong'));
     if (r.navires === 0) {
-      fort.textContent = 'Aucun navire AIS détecté';
+      fort.textContent = T('Aucun navire AIS détecté');
       ligne.classList.add('l-carte__ais--vide');
     } else {
-      fort.textContent = r.navires + (r.navires > 1 ? ' navires AIS détectés' : ' navire AIS détecté');
+      fort.textContent = r.navires > 1 ? T('{n} navires AIS détectés', { n: r.navires }) : T('{n} navire AIS détecté', { n: r.navires });
     }
-    ligne.appendChild(document.createTextNode((r.zone === 'approx' ? ' dans le secteur approximatif' : ' dans la zone de mouillage') + quand
+    ligne.appendChild(document.createTextNode(' ' + (r.zone === 'approx' ? T('dans le secteur approximatif') : T('dans la zone de mouillage')) + quand
       + (r.navires ? ' : ' : '')));
     if (r.navires) ligne.appendChild(detail(r.positions));
-    ligne.appendChild(document.createTextNode(' — estimation partielle : les bateaux sans émetteur AIS ne sont pas comptés' + (age > 36 ? ' ; relevé ancien.' : '.')));
+    ligne.appendChild(document.createTextNode(' — ' + (age > 36 ? T('estimation partielle : les bateaux sans émetteur AIS ne sont pas comptés ; relevé ancien.')
+      : T('estimation partielle : les bateaux sans émetteur AIS ne sont pas comptés.'))));
     ligne.hidden = false;
 
     if (!r.positions.length) return;
@@ -114,10 +115,10 @@
           el.className = 'l-repere__bulle';
           var type = el.appendChild(document.createElement('p'));
           type.className = 'l-repere__type';
-          type.textContent = 'Navire AIS, relevé du jour';
+          type.textContent = T('Navire AIS, relevé du jour');
           var nom = el.appendChild(document.createElement('p'));
           nom.className = 'l-repere__nom';
-          nom.textContent = (cat ? cat[1].charAt(0).toUpperCase() + cat[1].slice(1) : 'Navire') + (TAILLES[p.t] ? ', ' + TAILLES[p.t] : '');
+          nom.textContent = (cat ? cat[1].charAt(0).toUpperCase() + cat[1].slice(1) : T('Navire')) + (TAILLES[p.t] ? ', ' + TAILLES[p.t] : '');
           new maplibregl.Popup({ offset: 14, maxWidth: '240px' }).setLngLat(e.features[0].geometry.coordinates).setDOMContent(el).addTo(carte);
         });
       };
