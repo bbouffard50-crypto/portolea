@@ -258,18 +258,28 @@ def traduire_langue(cli, lg, manquants, modele, taille, mots, limite=0):
     print(f"{lg} : {acceptees} traductions écrites, {refusees} refusées (data/review/traductions-defauts.csv)")
 
 
-def auto(modele, taille, mots):
-    """Traduction automatique (D043), lancée en arrière-plan par site/build.py quand des blocs neufs attendent : traduit dans
-    toutes les langues ce qu'aucun passage n'a refusé, recommence si le site a changé entre-temps (3 tours au plus), puis
-    reconstruit dist/ s'il y a du nouveau. Une seule à la fois (verrou) ; quota épuisé ou Claude injoignable : arrêt."""
+def verrouiller():
+    """Le fichier verrou (flock), ou None si une autre traduction écrit déjà les CSV. Pris par --auto comme par l'appel
+    manuel : deux traductions à la fois ont corrompu de.csv le 02/12/2026. Garder la valeur rendue tant qu'on écrit."""
     import fcntl
-    import build
-    global ECRITES
-    ECRITES = 0
     verrou = VERROU.open("w")
     try:
         fcntl.flock(verrou, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
+        verrou.close()
+        return None
+    return verrou
+
+
+def auto(modele, taille, mots):
+    """Traduction automatique (D043), lancée en arrière-plan par site/build.py quand des blocs neufs attendent : traduit dans
+    toutes les langues ce qu'aucun passage n'a refusé, recommence si le site a changé entre-temps (3 tours au plus), puis
+    reconstruit dist/ s'il y a du nouveau. Une seule à la fois (verrou) ; quota épuisé ou Claude injoignable : arrêt."""
+    import build
+    global ECRITES
+    ECRITES = 0
+    verrou = verrouiller()
+    if verrou is None:
         return print("Une traduction automatique est déjà en cours.")
     print(time.strftime("%d/%m/%Y %H:%M"), "traduction automatique")
     cli = trouver_cli()
@@ -310,6 +320,9 @@ def main():
     cli = None if essai else trouver_cli()
     if not essai and not cli:
         sys.exit("Claude Code introuvable : installer le CLI `claude` (ou l'application de bureau Claude) et s'y connecter.")
+    verrou = None if essai else verrouiller()
+    if not essai and verrou is None:
+        sys.exit("Une autre traduction écrit déjà les fichiers de traduction : réessayer quand elle aura fini.")
     for lg in langues:
         if essai:
             serie = lots(rapport[lg]["manquants"], taille, mots)

@@ -834,11 +834,18 @@ def construire():
     return {"ok": ok and r.returncode == 0, "duree": round(time.time() - debut), "sortie": (sortie + r.stdout + r.stderr)[-3000:]}
 
 
+# Ce que l'admin écrit, et donc tout ce que l'enregistrement en Codespace commite (audit du 13/12/2026 : `git add -A` emportait
+# tout fichier traînant dans le checkout, un export, une sauvegarde `.ancien`…).
+DOSSIERS_ADMIN = ["data", "site/contenu", "docs"]
+CORPS_MAX = 64 * 1024 * 1024  # une photo en base64 tient dans 60 Mo (medias.MAX_OCTETS) ; au-delà, refus avant lecture
+
+
 def sauvegarder(chemin):
     """Codespaces (D081) : ce poste n'a pas d'autre copie, l'enregistrement devient donc un commit sur main, poussé en
     arrière-plan. Rien ne change (lecture, export) : rien n'est commité."""
     git = ["git", "-C", str(RACINE)]
-    subprocess.run(git + ["add", "-A"], check=True, capture_output=True)
+    dossiers = [p for p in DOSSIERS_ADMIN if (RACINE / p).exists()]
+    subprocess.run(git + ["add", "-A", "--", *dossiers], check=True, capture_output=True)  # jamais tout le checkout
     if subprocess.run(git + ["diff", "--cached", "--quiet"]).returncode == 0:
         return False
     subprocess.run(git + ["commit", "-q", "-m", f"Admin en ligne : {chemin.rsplit('/', 1)[-1]}"], check=True, capture_output=True)
@@ -974,10 +981,16 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if not (self.hote_connu() and self.origine_ok() and self.headers.get("Content-Type", "").startswith("application/json")):
             return self.repondre(403, {"erreur": "Refusé"})
         chemin = urlsplit(self.path).path
+        try:
+            taille = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return self.repondre(400, {"erreur": "Content-Length invalide"})
+        if taille > CORPS_MAX:
+            return self.repondre(413, {"erreur": "Envoi trop volumineux"})
         if chemin == "/api/connexion":
             try:
                 with VERROU:
-                    jeton = connexion(json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}"))
+                    jeton = connexion(json.loads(self.corps() or b"{}"))
             except PermissionError as err:
                 return self.repondre(429, {"erreur": str(err)})
             except ValueError as err:
@@ -1001,7 +1014,7 @@ class Admin(http.server.BaseHTTPRequestHandler):
         if not action:
             return self.repondre(404, {"erreur": "Introuvable"})
         try:
-            entree = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+            entree = json.loads(self.corps() or b"{}")
             with VERROU:
                 res = action(entree)
                 if CODESPACE:
@@ -1011,6 +1024,9 @@ class Admin(http.server.BaseHTTPRequestHandler):
         except Exception as err:  # noqa: BLE001 : la page affiche le message plutôt qu'une connexion coupée
             return self.repondre(500, {"erreur": f"Erreur inattendue : {err!r}"})
         self.repondre(200, res if isinstance(res, dict) else {"k": res, "etat": etat()})
+
+    def corps(self):
+        return self.rfile.read(int(self.headers.get("Content-Length") or 0))
 
     def log_message(self, *args):
         pass  # le terminal reste lisible

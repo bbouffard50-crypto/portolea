@@ -44,13 +44,16 @@
     return { ok: true };
   }
 
+  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
+    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
+  }
   function api(chemin, options) {
     options = options || {};
     var s = session();
     var entetes = { apikey: cfg.cle, 'Content-Type': 'application/json' };
     if (s) entetes.Authorization = 'Bearer ' + s.access_token;
     if (options.prefer) entetes.Prefer = options.prefer;
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes,
+    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, signal: delai(),
       body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
       .then(function (r) {
         if (r.status === 204) return null;
@@ -105,7 +108,7 @@
     el.hidden = !texte;
   }
   function texte(sel, valeur) { racine.querySelectorAll(sel).forEach(function (el) { el.textContent = valeur; }); }
-  function dateFr(iso) { return new Date(iso).toLocaleDateString(LANGUE === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function dateFr(iso) { return new Date(iso).toLocaleDateString(LANGUE, { day: 'numeric', month: 'long', year: 'numeric' }); }
   function identitePrincipale() {
     var ids = (utilisateur && utilisateur.identities) || [];
     return ids[0] || { provider: 'email', identity_data: {} };

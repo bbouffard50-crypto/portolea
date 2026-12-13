@@ -33,7 +33,7 @@
   function heure(hhmm) { var p = String(hhmm).split(':'); return +p[0] + ' h' + (p[1] && p[1] !== '00' ? ' ' + p[1] : ''); }
   function date(iso, annee) {
     var d = new Date(iso + 'T12:00:00Z');
-    return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: annee ? 'numeric' : undefined, timeZone: 'UTC' });
+    return isNaN(d) ? '' : d.toLocaleDateString(LANGUE, { weekday: 'long', day: 'numeric', month: 'long', year: annee ? 'numeric' : undefined, timeZone: 'UTC' });
   }
   function capitale(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 

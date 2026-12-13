@@ -23,6 +23,7 @@ attributs_mouillage (guides < web < fiche rédigée < fondateur).
 """
 import base64
 import csv
+import functools
 import json
 import math
 import os
@@ -145,16 +146,38 @@ def distance(lieu, autre):
     return f"{m:.1f} M".replace(".", ",")
 
 
+def grille(d):
+    """Mouillages et ports placés, par cellule d'un degré (audit du 13/12/2026) : voisins() ne parcourt que les cellules
+    autour du lieu au lieu de tous les lieux (O(n²) à 50 000 lieux). Construite une fois par jeu de données, gardée dans `d`."""
+    g = d.get("_grille")
+    if g is None:
+        g = d["_grille"] = {}
+        for autre in d["lieux"]:
+            if autre["lat"] is not None and autre["type"] in ("mouillage", "port_marina"):
+                g.setdefault((math.floor(autre["lat"]), math.floor(autre["lon"])), []).append(autre)
+    return g
+
+
 def voisins(d, lieu):
-    """Mouillages et ports placés à moins de RAYON milles, du plus proche au plus lointain."""
-    res = []
-    for autre in d["lieux"]:
-        if autre is lieu or autre["lat"] is None or autre["type"] not in ("mouillage", "port_marina"):
-            continue
-        m = milles((lieu["lat"], lieu["lon"]), (autre["lat"], autre["lon"]))
-        if m <= RAYON:
-            res.append((m, autre))
-    return [autre for _, autre in sorted(res, key=lambda x: x[0])][:NB_VOISINS]
+    """Mouillages et ports placés à moins de RAYON milles, du plus proche au plus lointain. Mémorisé par lieu : la fiche
+    automatique et la page le demandent tous deux."""
+    memo = d.setdefault("_voisins", {})
+    if lieu["ext_key"] in memo:
+        return memo[lieu["ext_key"]]
+    g, res = grille(d), []
+    la, lo = math.floor(lieu["lat"]), math.floor(lieu["lon"])
+    portee_lat = math.ceil(RAYON / 60)  # un degré de latitude = 60 milles
+    portee_lon = math.ceil(RAYON / max(60 * math.cos(math.radians(lieu["lat"])), 1))
+    for i in range(-portee_lat, portee_lat + 1):
+        for j in range(-portee_lon, portee_lon + 1):
+            for autre in g.get((la + i, (lo + j + 180) % 360 - 180), ()):
+                if autre is lieu:
+                    continue
+                m = milles((lieu["lat"], lieu["lon"]), (autre["lat"], autre["lon"]))
+                if m <= RAYON:
+                    res.append((m, autre))
+    memo[lieu["ext_key"]] = [autre for _, autre in sorted(res, key=lambda x: x[0])][:NB_VOISINS]
+    return memo[lieu["ext_key"]]
 
 
 def offres(d, lieu, affiliation):
@@ -1180,9 +1203,26 @@ def evenements_json_ld(liste, url, lieu):
 # ---------- Photos et vidéos ----------
 
 def index_photos():
-    """Dimensions des photos préparées par etl/photos.py, par identifiant."""
+    """Dimensions des photos préparées par etl/photos.py, par identifiant. Lu une fois par construction (une copie par appel :
+    les pages ne le modifient pas, mais un test peut)."""
+    return dict(_index_photos())
+
+
+@functools.lru_cache(maxsize=None)
+def _index_photos():
     chemin = PHOTOS / "index.json"
     return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+
+
+@functools.lru_cache(maxsize=None)
+def _affiliation():
+    """Offres d'affiliation (site/contenu/affiliation.json), lues une fois par construction et non à chaque fiche."""
+    return typo(json.loads((CONTENU / "affiliation.json").read_text(encoding="utf-8")))
+
+
+@functools.lru_cache(maxsize=None)
+def _modele():
+    return (ICI / "pages/lieu.html").read_text(encoding="utf-8")
 
 
 def image(photo, dims, apercu, tailles, prioritaire=False, taille_apercu=960):
@@ -1486,7 +1526,7 @@ def score_du_lieu(d, nom, fiche=None):
     """(clé du lieu, Portolea score ou None) d'une fiche avant sa construction : le classement (D045) les veut tous d'abord ;
     un port est noté sur sa grille (D052), le score dit son genre."""
     fiche = charger_fiche(nom, fiche)
-    lieu = next(x for x in d["lieux"] if x["ext_key"] == fiche["lieu"])
+    lieu = d["lieux_par_cle"][fiche["lieu"]]
     attributs = attributs_du_lieu(lieu, fiche)
     if attributs is not None:
         return lieu["ext_key"], evaluation.evaluer(attributs)
@@ -1502,9 +1542,8 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     """
     fiche = charger_fiche(nom, fiche)
     classement_ = classement_ or classement.VIDE
-    affiliation = typo(json.loads((CONTENU / "affiliation.json").read_text(encoding="utf-8")))
-    modele = (ICI / "pages/lieu.html").read_text(encoding="utf-8")
-    lieu = next(x for x in d["lieux"] if x["ext_key"] == fiche["lieu"])
+    affiliation, modele = _affiliation(), _modele()
+    lieu = d["lieux_par_cle"][fiche["lieu"]]
     zone = d["par_cle"][lieu["zone_key"]]
     pays = donnees.imp.PAYS[zone["pays"]]
     relatif = d["chemins_lieux"][lieu["ext_key"]]

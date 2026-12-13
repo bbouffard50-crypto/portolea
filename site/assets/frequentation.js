@@ -9,6 +9,7 @@
   var figure = document.querySelector('.l-carte[data-ais]');
   if (!figure) return;
   var ligne = figure.querySelector('.l-carte__ais');
+  var LANGUE = document.documentElement.lang || 'fr';
   var ICONES = JSON.parse(figure.querySelector('.l-carte__ais-icones').textContent);  // catégorie → tracés SVG (24 × 24)
   var integre = figure.querySelector('.l-carte__ais-donnees');
   if (integre) afficher(JSON.parse(integre.textContent));
@@ -50,8 +51,8 @@
     var releve = new Date(r.releve);
     var age = (Date.now() - releve.getTime()) / 3600000;
     if (!(age < 7 * 24)) return; // trop ancien pour parler du mouillage : la ligne reste cachée
-    var jour = new Intl.DateTimeFormat('fr-FR', { timeZone: r.fuseau, day: 'numeric', month: 'long' }).format(releve);
-    var heure = new Intl.DateTimeFormat('fr-FR', { timeZone: r.fuseau, hour: 'numeric', minute: '2-digit' }).format(releve);
+    var jour = new Intl.DateTimeFormat(LANGUE, { timeZone: r.fuseau, day: 'numeric', month: 'long' }).format(releve);
+    var heure = new Intl.DateTimeFormat(LANGUE, { timeZone: r.fuseau, hour: 'numeric', minute: '2-digit' }).format(releve);
     var quand = ' le ' + jour + ' à ' + heure + ' (heure locale)';
     ligne.textContent = '';
     var fort = ligne.appendChild(document.createElement('strong'));

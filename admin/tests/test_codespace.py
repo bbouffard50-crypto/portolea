@@ -87,8 +87,12 @@ class Sauvegarde(unittest.TestCase):
             subprocess.run(["git", "init", "-q", d], check=True)
             subprocess.run(["git", "-C", d, "config", "user.name", "essai"], check=True)
             subprocess.run(["git", "-C", d, "config", "user.email", "essai@example.com"], check=True)
-            (Path(d) / "corrections.json").write_text("{}", encoding="utf-8")
+            (Path(d) / "data").mkdir()
+            (Path(d) / "data/corrections.json").write_text("{}", encoding="utf-8")
+            (Path(d) / "export.html").write_text("", encoding="utf-8")  # un fichier qui traîne hors des dossiers de l'admin
             self.assertTrue(serveur.sauvegarder("/api/lieu"))
+            suivis = subprocess.run(git + ["ls-files"], capture_output=True, text=True).stdout.split()
+            self.assertEqual(suivis, ["data/corrections.json"])  # jamais `git add -A` du checkout entier (audit du 13/12)
             dernier = subprocess.run(git + ["log", "-1", "--format=%s"], capture_output=True, text=True).stdout.strip()
             self.assertEqual(dernier, "Admin en ligne : lieu")
             fil.assert_called_once()  # poussée en arrière-plan

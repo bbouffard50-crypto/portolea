@@ -279,5 +279,13 @@ def photos_validees():
     return json.loads(PHOTOS_VALIDEES.read_text(encoding="utf-8")) if PHOTOS_VALIDEES.exists() else {}
 
 
+ID_YOUTUBE = re.compile(r"[A-Za-z0-9_-]{11}")  # la seule forme admise dans href, data-video et aria-labelledby de la page
+
+
 def videos_validees():
-    return json.loads(VIDEOS_VALIDEES.read_text(encoding="utf-8")) if VIDEOS_VALIDEES.exists() else {}
+    """{lieu : [vidéo]} ; une vidéo dont l'identifiant n'a pas la forme YouTube est écartée : il vient d'un robot
+    (videos-jour.yml) et finit tel quel dans le HTML (audit du 13/12/2026)."""
+    if not VIDEOS_VALIDEES.exists():
+        return {}
+    brut = json.loads(VIDEOS_VALIDEES.read_text(encoding="utf-8"))
+    return {lieu: [v for v in videos if ID_YOUTUBE.fullmatch(str(v.get("id", "")))] for lieu, videos in brut.items()}

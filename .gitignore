@@ -36,3 +36,8 @@ data/raw/relief/
 
 # rapports et captures du robot de recette (D087)
 recette/sorties/
+
+# valeurs de critères tirées des avis collectés au lancement (D028) : jamais dans Git
+data/raw/avis/
+# sauvegardes de fichiers sensibles faites à la main
+*.ancien

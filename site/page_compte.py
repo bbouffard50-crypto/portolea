@@ -72,7 +72,7 @@ def boutons(config, verbe, lier=False):
 def _page(nom, chemin, titre, description, contenu, etat, config):
     return {"nom": nom, "chemin": chemin, "url": f"{SITE_URL}/{chemin.rsplit('/', 1)[0]}/", "titre": f"{titre} | Portolea",
             "description": description, "json_ld": json_ld(noeuds_site()), "contenu": typo(racine(config, etat, contenu)),
-            "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "compte.js"] + (["papiers.js"] if nom == "compte" else []), "index": False}
+            "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "compte.js"] + (["papiers.js"] if nom == "compte" else []), "index": False, "noindex": True}
 
 
 def confidentialite():

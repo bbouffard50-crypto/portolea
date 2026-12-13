@@ -1,0 +1,16 @@
+{
+  "name": "Portolea",
+  "short_name": "Portolea",
+  "description": "Mouillages, ports et marinas : le guide nautique collaboratif.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f8fa",
+  "theme_color": "#f5f8fa",
+  "icons": [
+    { "src": "/assets/marque/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/marque/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/marque/portolea-symbole.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -28,6 +28,7 @@ LANGUES = ("fr", "en", "de", "es", "pl")
 PIVOT = "fr"
 AUTRES = tuple(lg for lg in LANGUES if lg != PIVOT)
 X_DEFAULT = "en"
+SITEMAP_MAX = 40_000  # URL par fichier de sitemap (limite des moteurs : 50 000)
 NOMS = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "pl": "Polski"}
 LOCALES = {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "pl": "pl_PL"}
 # Segments d'URL traduits (D003, D058) : bassin et ses pages mouillages / ports. Les autres segments fixes restent en français.
@@ -523,21 +524,22 @@ def multilingue(fichiers, d, site, scripts):
     plans = []
     for lg in LANGUES:
         urls = [(site + versions[u[len(site):]][lg], m) for u, m in entrees if lg in versions.get(u[len(site):], {})]
-        if urls:
-            plans.append(lg)
-            fichiers[f"sitemap-{lg}.xml"] = "\n".join(
+        for n in range(0, len(urls), SITEMAP_MAX):  # un sitemap ne dépasse pas 50 000 URL : sitemap-en.xml, sitemap-en-2.xml…
+            nom = f"sitemap-{lg}.xml" if n == 0 else f"sitemap-{lg}-{n // SITEMAP_MAX + 1}.xml"
+            plans.append(nom)
+            fichiers[nom] = "\n".join(
                 ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-                + [f"  <url><loc>{html.escape(u)}</loc><lastmod>{m}</lastmod></url>" for u, m in urls] + ["</urlset>", ""])
+                + [f"  <url><loc>{html.escape(u)}</loc><lastmod>{m}</lastmod></url>" for u, m in urls[n:n + SITEMAP_MAX]] + ["</urlset>", ""])
     if plans:
         fichiers["sitemap.xml"] = "\n".join(
             ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-            + [f"  <sitemap><loc>{site}/sitemap-{lg}.xml</loc></sitemap>" for lg in plans] + ["</sitemapindex>", ""])
+            + [f"  <sitemap><loc>{site}/{nom}</loc></sitemap>" for nom in plans] + ["</sitemapindex>", ""])
     if "robots.txt" in fichiers:
         lignes = fichiers["robots.txt"].split("\n")
         for lg in AUTRES:
             if rapport[lg]["publiees"] and "Disallow: /fr/recherche/" in lignes:
                 i = lignes.index("Disallow: /fr/recherche/") + 1
-                lignes[i:i] = [f"Disallow: /{lg}/compte/", f"Disallow: /{lg}/recherche/"]
+                lignes[i:i] = [f"Disallow: /{lg}/compte/", f"Disallow: /{lg}/recherche/", f"Disallow: /{lg}/proposer-un-lieu/"]
         fichiers["robots.txt"] = "\n".join(lignes)
     fichiers["index.html"] = racine(site, publiees)
     for c in [c for c in fichiers if c.startswith(f"{PIVOT}/") and c.endswith(".html")]:  # après traduction : les clés restent

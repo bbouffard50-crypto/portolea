@@ -151,14 +151,16 @@ def escale(lieu, noeud, url, a, score=None):
 def _voisines(lieux, sieges):
     """{clé d'escale : (clé du siège, milles)} : chaque siège lui-même, puis les escales du même pays à moins de BUREAU_MAX
     milles du siège le plus proche (on y va en annexe ou à pied)."""
-    par_cle, sortie = {e["k"]: e for e in lieux}, {}
+    par_cle, sortie, par_pays = {e["k"]: e for e in lieux}, {}, {}
+    for e in lieux:  # seules les escales du pays du siège sont candidates : on ne mesure que celles-là
+        par_pays.setdefault(e["p"], []).append(e)
     for cle in sieges:
         siege = par_cle.get(cle)
         if not siege:
             continue
-        for e in lieux:
+        for e in par_pays.get(siege["p"], ()):
             ecart = 0.0 if e is siege else _milles(e, siege)
-            if e["p"] == siege["p"] and ecart <= BUREAU_MAX and ecart < sortie.get(e["k"], (None, 99))[1]:
+            if ecart <= BUREAU_MAX and ecart < sortie.get(e["k"], (None, 99))[1]:
                 sortie[e["k"]] = (cle, ecart)
     for cle in sieges:  # le bureau ou le port de sa propre escale passe avant celui d'une voisine
         if cle in par_cle:

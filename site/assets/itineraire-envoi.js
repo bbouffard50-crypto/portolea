@@ -24,13 +24,16 @@
       return s;
     });
   }
+  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
+    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
+  }
   function api(chemin, options, sansJeton) {
     options = options || {};
     var appel = function (s) {
       var h = { apikey: CLE, 'Content-Type': 'application/json' };
       if (s) h.Authorization = 'Bearer ' + s.access_token;
       if (options.prefer) h.Prefer = options.prefer;
-      return fetch(URL_SB + chemin, { method: options.method || 'GET', headers: h, body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
+      return fetch(URL_SB + chemin, { method: options.method || 'GET', headers: h, signal: delai(), body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
         .then(function (r) {
           return r.text().then(function (t) {
             var j = t ? JSON.parse(t) : null;

@@ -62,7 +62,8 @@
   function charger() {
     if (charge) return;
     charge = true;
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'update', { analytics_storage: 'granted' });  // charger() n'est appelé qu'après le « oui » du visiteur
     gtag('js', new Date());
     gtag('set', contexte);
     var reglages = {

@@ -181,7 +181,7 @@ def charger(brouillons=False):
     chemins = chemins_zones(zones)
     total, par_type = compter(par_cle, lieux)
     return {
-        "zones": zones, "lieux": lieux, "par_cle": par_cle,
+        "zones": zones, "lieux": lieux, "par_cle": par_cle, "lieux_par_cle": {x["ext_key"]: x for x in lieux},
         "chemins": chemins, "chemins_lieux": chemins_lieux(lieux, chemins, par_cle),
         "total": total, "par_type": par_type,
     }

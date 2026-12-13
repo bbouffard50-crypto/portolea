@@ -23,8 +23,8 @@ export async function onRequestPost({ request, env }) {
   if (env.GITHUB_JETON && env.GITHUB_DEPOT) {
     const g = await fetch(`https://api.github.com/repos/${env.GITHUB_DEPOT}/actions/workflows/flotte.yml/dispatches`, {
       method: 'POST', body: JSON.stringify({ ref: env.GITHUB_BRANCHE || 'main' }),
-      headers: { Authorization: `Bearer ${env.GITHUB_JETON}`, Accept: 'application/vnd.github+json', 'User-Agent': 'Portolea' } });
-    lance = g.status === 204;
+      headers: { Authorization: `Bearer ${env.GITHUB_JETON}`, Accept: 'application/vnd.github+json', 'User-Agent': 'Portolea' } }).catch(() => null);
+    lance = !!g && g.status === 204;  // GitHub en panne : la demande reste en file, le workflow de la nuit la traite
   }
   return reponse(200, { ok: true, id, lance });
 }

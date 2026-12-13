@@ -121,6 +121,9 @@
   function sujet(jeton) {
     try { return JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub || null; } catch (e) { return null; }
   }
+  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
+    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
+  }
   function api(chemin, options) {
     options = options || {};
     var s = session();
@@ -130,7 +133,7 @@
     if (s) entetes.Authorization = 'Bearer ' + s.access_token;
     if (options.prefer) entetes.Prefer = options.prefer;
     var corps = options.corps === undefined ? undefined : (options.corps instanceof Blob ? options.corps : JSON.stringify(options.corps));
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: corps }).then(function (r) {
+    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: corps, signal: delai() }).then(function (r) {
       if (r.status === 204) return null;
       return r.text().then(function (t) {
         var json = null;
@@ -500,7 +503,7 @@
   }
   function moisFr(iso) {
     var d = new Date(iso.slice(0, 7) + '-15T12:00:00Z');
-    return isNaN(d) ? iso.slice(0, 7) : d.toLocaleDateString(LANGUE === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' });
+    return isNaN(d) ? iso.slice(0, 7) : d.toLocaleDateString(LANGUE, { month: 'long', year: 'numeric' });
   }
   function chargerImage(img, chemin) {
     fetch(cfg.url + '/storage/v1/object/authenticated/photos/' + chemin, { headers: { apikey: cfg.cle, Authorization: 'Bearer ' + cfg.cle } })

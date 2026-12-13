@@ -71,6 +71,10 @@ class Serveur(unittest.TestCase):
         corps = r.read()
         return r.status, json.loads(corps or b"{}") if r.getheader("Content-Type", "").startswith("application/json") else corps, r.headers
 
+    def test_corps_trop_volumineux_refuse_avant_lecture(self):
+        code, corps, _ = self.requete_brute("POST", "/api/connexion", None, **{"Content-Length": str(serveur.CORPS_MAX + 1)})
+        self.assertEqual((code, corps["erreur"]), (413, "Envoi trop volumineux"))
+
     def requete(self, methode, chemin, corps=None, **entetes):
         code, corps, _ = self.requete_brute(methode, chemin, corps, **entetes)
         return code, corps if isinstance(corps, dict) or corps is None else None

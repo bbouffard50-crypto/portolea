@@ -399,7 +399,7 @@
       o.push(deja.length ? { titre: T.recentes, effacer: true } : { titre: T.phares });
       return o.concat((deja.length ? deja : phares(options.filtre)).map(function (x) { return { x: x }; }));
     }
-    function afficher() {
+    function afficherSuggestions() {
       clearTimeout(minuterie);
       charger().then(function () {
         if (document.activeElement !== champ) return;
@@ -455,10 +455,10 @@
       champ.setAttribute('aria-expanded', 'true');
     }
 
-    champ.addEventListener('input', function () { choisi = null; afficher(); });
+    champ.addEventListener('input', function () { choisi = null; afficherSuggestions(); });
     champ.addEventListener('focus', function () {
       charger();
-      if (!choisi && (champ.value.trim().length >= 2 || options.recentes)) afficher();
+      if (!choisi && (champ.value.trim().length >= 2 || options.recentes)) afficherSuggestions();
     });
     champ.addEventListener('blur', function () { setTimeout(fermer, 150); });
     champ.addEventListener('keydown', function (e) {
@@ -549,7 +549,7 @@
       }
       return li;
     }
-    function afficher() {
+    function afficherResultats() {
       clearTimeout(attenteVide);
       charger().then(function () {
         var saisi = champ.value.trim(), pos = position || coordonnees(saisi), lignes;
@@ -567,23 +567,23 @@
       });
     }
 
-    formulaire.addEventListener('submit', function (e) { e.preventDefault(); position = null; afficher(); });
+    formulaire.addEventListener('submit', function (e) { e.preventDefault(); position = null; afficherResultats(); });
     champ.addEventListener('input', function () {
       position = null;
       clearTimeout(minuterie);
-      minuterie = setTimeout(afficher, 150);
+      minuterie = setTimeout(afficherResultats, 150);
     });
     [].forEach.call(filtres, function (bouton) {
       bouton.addEventListener('click', function () {
         type = bouton.getAttribute('data-filtre');
         [].forEach.call(filtres, function (b) { b.setAttribute('aria-pressed', String(b === bouton)); });
-        afficher();
+        afficherResultats();
       });
     });
     racine.querySelector('[data-autour]').addEventListener('click', function () {
-      localiser(function (pos) { position = pos; champ.value = ''; afficher(); });
+      localiser(function (pos) { position = pos; champ.value = ''; afficherResultats(); });
     });
-    afficher();
+    afficherResultats();
   }
 
   var entete = page.querySelector('[data-recherche-entete]');

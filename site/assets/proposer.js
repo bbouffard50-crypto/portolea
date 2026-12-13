@@ -23,12 +23,15 @@
   function session() { try { return JSON.parse(localStorage.getItem(CLE_SESSION)); } catch (e) { return null; } }
   function garder(s) { localStorage.setItem(CLE_SESSION, JSON.stringify(s)); }
   function oublier() { localStorage.removeItem(CLE_SESSION); }
+  function delai() {  // 15 s sans réponse : l'appel échoue au lieu de tourner sans fin (anciens navigateurs : pas de délai)
+    return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
+  }
   function api(chemin, options) {
     options = options || {};
     var s = session(), entetes = { apikey: cfg.cle, 'Content-Type': 'application/json' };
     if (s) entetes.Authorization = 'Bearer ' + s.access_token;
     if (options.prefer) entetes.Prefer = options.prefer;
-    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
+    return fetch(cfg.url + chemin, { method: options.method || 'GET', headers: entetes, signal: delai(), body: options.corps === undefined ? undefined : JSON.stringify(options.corps) })
       .then(function (r) {
         if (r.status === 204) return null;
         return r.text().then(function (t) {

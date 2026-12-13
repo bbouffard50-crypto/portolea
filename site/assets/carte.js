@@ -108,7 +108,7 @@
       sources: { protomaps: { type: 'vector', url: 'pmtiles://fond', attribution:
         '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>' } },
       // Les repères OpenStreetMap du fond demandent des icônes : chaque carte pose les siens.
-      layers: basemaps.layers('protomaps', palette, { lang: 'fr' }).filter(function (l) { return !(l.layout && l.layout['icon-image']); })
+      layers: basemaps.layers('protomaps', palette, { lang: (document.documentElement.lang || 'fr').slice(0, 2) }).filter(function (l) { return !(l.layout && l.layout['icon-image']); })
     };
   }
 
