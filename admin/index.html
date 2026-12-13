@@ -18,6 +18,7 @@
   <script src="sources.js" defer></script>
   <script src="membres.js" defer></script>
   <script src="publications.js" defer></script>
+  <script src="campagnes.js" defer></script>
 </head>
 <body>
   <header class="a-tete">
@@ -31,6 +32,7 @@
       <button type="button" id="voir-sources" aria-pressed="false">Sources</button>
       <button type="button" id="voir-membres" aria-pressed="false">Membres</button>
       <button type="button" id="voir-publications" aria-pressed="false">Publications <span id="p-compte" class="a-badge a-badge--brouillon" hidden></span></button>
+      <button type="button" id="voir-campagnes" aria-pressed="false">Campagnes</button>
     </div>
     <button type="button" id="exporter" class="a-bouton" title="Exporte les fiches de la liste affichée, filtres compris">Exporter</button>
     <a class="a-lien" href="api/export" download title="Toutes les fiches, sans filtre">tout exporter</a>
@@ -103,6 +105,20 @@
     <div class="a-table-defile"><table class="a-table a-sources">
       <thead><tr><th>Source</th><th>Dernier passage</th><th>Bilan</th><th>Pages touchées</th><th>Prochain passage</th></tr></thead>
       <tbody id="s-corps"></tbody>
+    </table></div>
+  </main>
+  <main id="vue-campagnes" class="a-moderation" hidden>
+    <div class="a-moderation__barre">
+      <p id="c-resume" class="a-aide"></p>
+      <button type="button" id="c-rafraichir" class="a-bouton">Rafraîchir</button>
+    </div>
+    <p id="c-message" class="a-message" aria-live="polite"></p>
+    <h2 class="a-ecarts__titre">Prochains envois</h2>
+    <ul id="c-prochains"></ul>
+    <h2 class="a-ecarts__titre">Par contact</h2>
+    <div class="a-table-defile"><table class="a-table a-sources">
+      <thead id="c-tete"></thead>
+      <tbody id="c-corps"></tbody>
     </table></div>
   </main>
   <main id="vue-publications" class="a-moderation" hidden>

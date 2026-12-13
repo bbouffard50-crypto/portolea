@@ -52,6 +52,7 @@ import services_port  # noqa: E402
 import services_ports  # noqa: E402
 import sources as collectes  # noqa: E402  (sources() plus bas : zones et lieux des sources)
 import publications  # noqa: E402
+import campagnes  # noqa: E402
 import zones_mouillages  # noqa: E402
 
 imp = donnees.imp
@@ -70,6 +71,7 @@ STATIQUES = {"/": (ICI / "index.html", "text/html"), "/admin.js": (ICI / "admin.
              "/tableaux.js": (ICI / "tableaux.js", "text/javascript"), "/traces.js": (ICI / "traces.js", "text/javascript"),
              "/moderation.js": (ICI / "moderation.js", "text/javascript"), "/sources.js": (ICI / "sources.js", "text/javascript"),
              "/membres.js": (ICI / "membres.js", "text/javascript"), "/publications.js": (ICI / "publications.js", "text/javascript"),
+             "/campagnes.js": (ICI / "campagnes.js", "text/javascript"),
              "/admin.css": (ICI / "admin.css", "text/css"), "/tokens.css": (RACINE / "design-system/tokens.css", "text/css")}
 VALEURS_SERVICE = ("", "oui", "non", "?")
 TARIFS = ("", "gratuit", "payant")
@@ -951,6 +953,11 @@ class Admin(http.server.BaseHTTPRequestHandler):
             return self.repondre(200, collectes.mesurer(donnees.charger()))
         if url.path == "/api/publications":  # vue « Publications » : ce poste, dev, prod, constructions en cours (D095)
             return self.repondre(200, publications.mesurer(SITE, "force" in parse_qs(url.query)))
+        if url.path == "/api/campagnes":  # vue « Campagnes » : envois et relances du programme de Gmail (D098)
+            try:
+                return self.repondre(200, campagnes.lire())
+            except ValueError as err:
+                return self.repondre(503, {"erreur": str(err)})
         if url.path == "/api/bref":
             try:
                 return self.repondre(200, bref(parse_qs(url.query).get("lieu", [""])[0]))

@@ -46,6 +46,9 @@ journaux `/tmp/admin.log`, `/tmp/site.log`, `data/admin/push.log`. Compte GitHub
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »
 (éteint sans procès-verbal vert, `docs/RECETTE.md`). Demande `gh` connecté (Mac et codespace) ; sans lui, seul l'état Git s'affiche.
 
+## Campagnes (D098)
+Vue « Campagnes » : un contact par ligne (premier message, relances : envoyé, prévu, annulé parce que le contact a écrit, non envoyé), les prochains envois et les comptes. Lue chez le programme d'envoi de Gmail (application web du script, `admin/campagnes.py`) ; adresse et clé dans `PORTOLEA_CAMPAGNE_URL` (.env, secret Codespaces). Sans elle, la vue dit quoi ajouter.
+
 ## Choix
 Une petite application web d'admin, séparée du site public, construite avec les mêmes briques gratuites :
 Astro + MapLibre (carte), Supabase (base PostGIS + comptes), hébergée sur Cloudflare Pages à l'adresse `admin.<domaine>`.

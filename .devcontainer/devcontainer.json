@@ -21,6 +21,7 @@
     "PORTOLEA_SUPABASE_CLE": { "description": "Clé publique Supabase (.env)." },
     "PORTOLEA_SUPABASE_SERVICE": { "description": "Clé de service Supabase (.env) : modération, membres." },
     "PORTOLEA_FOURNISSEURS": { "description": "Fournisseurs de connexion actifs (.env)." },
+    "PORTOLEA_CAMPAGNE_URL": { "description": "Adresse de l'application web du programme d'envoi de Gmail, clé comprise (.env) : vue Campagnes." },
     "DEEPL_CLE": { "description": "Clé DeepL (.env) : traduction des avis." },
     "YOUTUBE_API_KEY": { "description": "Clé YouTube (.env) : vérification des vidéos ajoutées." },
     "CLOUDFLARE_API_TOKEN": { "description": "Jeton Cloudflare (Pages : modifier) : envoi des photos ajoutées vers portolea-binaires." },
