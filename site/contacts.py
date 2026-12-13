@@ -5,7 +5,7 @@ Chaque contact prend pour nom ce qui le précède dans sa proposition (« Appele
 """
 import re
 
-VHF = re.compile(r"VHF\s*(?:canal\s*)?(\d{1,2}(?:\s*(?:/|ou|et)\s*\d{1,2})*)")
+VHF = re.compile(r"VHF\s*(?:canal\s*)?(\d{1,2}(?:A\b)?(?:\s*(?:/|ou|et)\s*\d{1,2}(?:A\b)?)*)")  # « 79A » : canal américain
 TEL = re.compile(r"\+\d{1,3}(?:[  .-]?\(?\d{2,4}\)?){2,5}")
 # Fin de phrase, sauf après un jour abrégé (« sam. 8 h–12 h »).
 PHRASE = re.compile(r"(?<!\blun)(?<!\bmar)(?<!\bmer)(?<!\bjeu)(?<!\bven)(?<!\bsam)(?<!\bdim)[.;]\s")
@@ -20,6 +20,9 @@ AVANT = re.compile(r"^(?:(?:appeler|appel|contacter|joindre|réserver|puis|ou|g�
 APRES = re.compile(r"(?:\s+(?:sur|au|à|par|en|via|le|la))+$", re.I)
 # Sans nom lisible (trop long, chiffré), le premier mot s'il désigne un guichet : « Station au ponton 3 » → « Station ».
 GUICHETS = {"capitainerie", "bureau", "bureaux", "station", "douane", "immigration", "marina", "club", "chantier"}
+# Une phrase qui commence par un nom propre suivi de deux-points (précision entre parenthèses admise)
+ENTETE = re.compile(r"\s*([A-ZÀ-Ý][\w’'.-]*(?:\s+[\w’'.-]+){0,4}?)\s*(?:\([^)]*\))?\s*:\s")
+LIAISONS = {"de", "du", "des", "la", "le", "les", "del", "of", "the", "d’", "d'"}
 MAX = 5  # VHF et téléphones ; horaires : trois noms au plus
 
 
@@ -34,6 +37,12 @@ def _nom(texte):
     return texte[0].upper() + texte[1:]
 
 
+def _propre(nom):
+    """« Port La Royale », « Puerto del Rey » : un nom propre (pas « Quai dans le port ouest » ni « Carburant à l'entrée »)."""
+    mots = nom.split()
+    return not re.search(r"\d", nom) and all(m[0].isupper() or m.lower() in LIAISONS for m in mots) and mots[0][0].isupper()
+
+
 def contacts(passage):
     """[(genre, nom, valeur, lien)] : genre « vhf », « tel » ou « horaire », lien tel: pour les téléphones.
 
@@ -42,15 +51,22 @@ def contacts(passage):
         return []
     res, horaires, vus = [], [], set()
     for _, texte in passage["colonnes"]:
-        dernier = None
+        dernier, entete = None, ""
         for phrase in PHRASE.split((texte or "").replace("**", "")):
+            # « Nanny Cay (côte sud) : … » : les contacts sans nom qui suivent sont ceux de Nanny Cay
+            m = ENTETE.match(phrase)
+            entete = m.group(1) if m and _propre(m.group(1)) else entete
             trouves = sorted([(m, "vhf") for m in VHF.finditer(phrase)] + [(m, "tel") for m in TEL.finditer(phrase)]
                              + [(m, "horaire") for m in HORAIRE.finditer(phrase)], key=lambda x: x[0].start())
             nom, fin = "", 0
+            if any(g != "horaire" for _, g in trouves):
+                entete, nom_entete = "", entete  # le groupe de cet en-tête s'arrête à ses VHF et téléphones
+            else:
+                nom_entete = entete
             for m, genre in trouves:
                 avant = PROPOSITION.split(phrase[fin:m.start()])
                 # « Station au ponton 3, 8 h–17 h » : la proposition d'avant nomme le guichet
-                nom = _nom(avant[-1]) or nom or (len(avant) > 1 and _nom(avant[-2])) or ""
+                nom = _nom(avant[-1]) or nom or (len(avant) > 1 and _nom(avant[-2])) or nom_entete
                 fin = m.end()
                 if genre == "horaire":
                     valeur = re.sub(r"\s+", " ", m.group(0))

@@ -2145,6 +2145,24 @@
    "sous_type": "Rade (zone d’ancrage principale)",
    "modifie_le": "2026-12-04",
    "note": "Lot Union Island v2 : rade d’entrée (douane) ; le quai Anchorage est un port à part."
+  },
+  "osm/n3213289768": {
+   "modifie_le": "2026-12-13",
+   "note": "Doublon OSM de caraibes-gps/2.27/Marina Casa de Campo (même marina, à 300 m) : la fiche affichait sa jumelle comme escale la plus proche. Archivé le 13/12/2026 avant la campagne « vérifiez votre fiche ».",
+   "statut_publication": "archive"
+  },
+  "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Tyrell Bay Marina & Boatyard": {
+   "coord_status": "ok",
+   "lat": 12.46195,
+   "lon": -61.48423,
+   "modifie_le": "2026-12-13",
+   "note": "Sans coordonnées, la fiche n'était pas construite (404 depuis la recherche). Point : carte du site officiel https://www.tyrellbaymarinacarriacou.com/ (12.4619498, -61.48423), concordant avec le nœud OSM 5557752642 « Tyrell Bay Marina Carriacou » (12.46229, -61.48418), lus le 13/12/2026."
+  },
+  "caraibes-gps/3.25/Antigua Yacht Club Marina": {
+   "autres_noms": "Antigua Yacht Club Marina ; AYC Marina",
+   "modifie_le": "2026-12-13",
+   "nom": "Antigua Superyacht Marina",
+   "note": "Renommée Antigua Superyacht Marina & Resort : aycmarinaresort.com renvoie vers https://www.asmarinaresort.com, lu le 13/12/2026 (VHF 68/09, +1 268 460 1544). L'adresse de la page garde l'ancien nom."
   }
  },
  "rattachements": {},
