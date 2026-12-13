@@ -65,10 +65,10 @@
 
   function attente(commits) { // la file : version par version, celle qui est sur dev et le verdict de sa recette
     const sur = etat.dev.commit && etat.dev.commit.court;
-    const v = { VERT: badge('recette verte', 'modifie'), ROUGE: badge('recette rouge', 'archive') };
+    const v = { VERT: () => badge('recette verte', 'modifie'), ROUGE: () => badge('recette rouge', 'archive') }; // un badge neuf par ligne
     return el('details', { open: commits.length <= 25 ? '' : null }, el('summary', {}, `Versions en attente, de la plus récente à la plus ancienne (${commits.length})`),
       el('ul', {}, ...commits.map(c => el('li', {}, ...version(c), ...(c.court === sur ? [' ', badge('sur dev', 'brouillon')] : []),
-        ...(c.recette !== undefined ? [' ', v[c.recette] || badge('recette pas faite')] : [])))));
+        ...(c.recette !== undefined ? [' ', (v[c.recette] || (() => badge('recette pas faite')))()] : [])))));
   }
 
   function promotion() {
