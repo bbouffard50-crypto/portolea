@@ -138,7 +138,7 @@ export async function enregistrerBref(env, inst, e, aujourdhui) {
 // ---- Les cinq services du bandeau d'un port ----
 
 /** attributs_port.services_legacy d'une ligne du fondateur, comme services_port.corrections(). */
-function servicesLegacy(F) {
+export function servicesLegacy(F) {
   const o = {};
   for (const [cle, svc] of Object.entries(LEGACY)) {
     const valeur = ({ sur_place: "oui", absent: "non" })[F[`svc_${svc}`]] || "";

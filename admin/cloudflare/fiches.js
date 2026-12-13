@@ -288,7 +288,7 @@ export function preparerLieu(inst, entree, corr, courants) {
   return [cle, verifierLieu(E, e, source, parCle(E.zones)), source];
 }
 
-function preparerZone(inst, entree, courantes) {
+export function preparerZone(inst, entree, courantes) {
   const zones = parCle(inst.edition.zones);
   const cle = entree.k;
   if (!Object.hasOwn(zones, cle ?? "")) throw erreur("Zone inconnue.");

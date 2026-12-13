@@ -14,7 +14,7 @@ import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lire
 import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
 import { importerKML, reporter, trace } from "./traces.js";
-const LOT_4B = "Export et import de fiches (JSON) : pas encore dans l'admin en ligne (lot 4b), utilisez le codespace. Les fichiers Google Earth (.kml, .kmz) s'importent ici.";
+import { exporter, importer } from "./echange.js";
 import { ErreurGitHub, etatTexte, prechauffer, lire, modifier, enregistrerLieu, enregistrerZone, enregistrerLignes } from "./fiches.js";
 
 prechauffer(INSTANTANE); // au démarrage de l'instance, hors du temps de calcul des requêtes
@@ -57,12 +57,11 @@ export const ROUTES = {
   "GET /api/publications": (env) => mesurer(env),
   "POST /api/promouvoir": (env, inst, e) => promouvoir(env, e),
   // lot 4a : import de Google Earth, tracés à rattacher, lieu proposé, vue « Sources » (état au déploiement)
-  "GET /api/export": () => { throw new RangeError(LOT_4B); },
-  "POST /api/export": () => { throw new RangeError(LOT_4B); },
+  "GET /api/export": () => { throw new RangeError("Export : utilisez le lien « tout exporter » de la page (les fiches viennent par parties)."); },
+  "POST /api/export": async (env, inst, e) => json(await exporter(env, inst, e.partie, Array.isArray(e.cles) ? e.cles : null)),
   "GET /api/sources": async (env) => json(await tableau(env, "sources")),
   "POST /api/import": async (env, inst, e) => {
-    if (!e.kml) throw new RangeError(LOT_4B);
-    const r = await importerKML(env, inst, e, aujourdhui());
+    const r = await (e.kml ? importerKML : importer)(env, inst, e, aujourdhui());
     if (!r.corr) return r;
     const { corr, ...res } = r;
     return json(`${JSON.stringify(res).slice(0, -1)},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);

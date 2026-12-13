@@ -429,11 +429,34 @@ function majExport() {
   $('exporter').disabled = !n;
 }
 
-async function exporterListe() {
-  const { cles, nom } = selection(), bouton = $('exporter');
+async function fichierExport(cles) { // le codespace rend le fichier entier ; l'admin en ligne, des parties à assembler (cles null : tout)
+  let r = await api('api/export', { cles, partie: 0 });
+  if (r.format) return r;
+  const res = { format: 'portolea-fiches', version: 1, exporte_le: new Date().toLocaleString('sv-SE').slice(0, 16), aide: null, zones: [], lieux: [] };
+  for (;;) {
+    res.zones.push(...r.zones);
+    res.lieux.push(...r.lieux);
+    if (r.aide) res.aide = r.aide;
+    if (r.a_rattacher) res.a_rattacher = r.a_rattacher;
+    if (r.suivante === null) return res;
+    r = await api('api/export', { cles, partie: r.suivante });
+  }
+}
+
+async function exporterListe(evenement) {
+  const tout = evenement && evenement.currentTarget === $('tout-exporter');
+  if (tout) {
+    if (E.agent !== false) return; // codespace : le lien sert GET /api/export
+    evenement.preventDefault();
+  }
+  const { cles, nom } = tout ? { cles: null, nom: `portolea-fiches-${new Date().toISOString().slice(0, 10)}.json` } : selection();
+  const bouton = $('exporter');
   bouton.disabled = true;
+  $('t-etat').className = 'a-message';
+  $('t-etat').textContent = 'Export en cours…';
   try {
-    const contenu = JSON.stringify(await api('api/export', { cles }), null, 1);
+    const contenu = JSON.stringify(await fichierExport(cles), null, 1);
+    $('t-etat').textContent = '';
     const url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
     const lienFichier = el('a', { href: url, download: nom });
     document.body.append(lienFichier);
@@ -448,6 +471,7 @@ async function exporterListe() {
 }
 
 $('exporter').addEventListener('click', exporterListe);
+$('tout-exporter').addEventListener('click', exporterListe);
 for (const id of ['q', 'f-pays', 'f-type', 'f-coord', 'f-pub', 'q-zones']) $(id).addEventListener('input', majExport);
 for (const id of ['onglet-lieux', 'onglet-zones', 'voir-tableaux', 'voir-carte']) $(id).addEventListener('click', majExport);
 

@@ -151,7 +151,7 @@ function appliquerTraces(inst, parLieu, aRattacher, corr, cour, aujourdhui) {
   corr.a_rattacher.push(...aRattacher);
 }
 
-const montrer = (v) => { // serveur._montrer
+export const montrer = (v) => { // serveur._montrer
   if (Array.isArray(v)) v = v.map(String).join(", ");
   v = v === null || v === undefined || v === "" ? "—" : String(v);
   return [...v].length <= 60 ? v : [...v].slice(0, 57).join("") + "…";

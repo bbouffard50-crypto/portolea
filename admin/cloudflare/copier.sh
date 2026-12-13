@@ -9,4 +9,4 @@ for f in index.html connexion.html admin.js tableaux.js traces.js moderation.js 
   cp "../$f" public/
 done
 cp ../../design-system/tokens.css public/
-mkdir public/donnees && cp genere/tableau.json genere/sources.json public/donnees/ && cp -R genere/bref public/donnees/  # lu par le Worker seulement (pas dans STATIQUES)
+mkdir public/donnees && cp genere/tableau.json genere/sources.json public/donnees/ && cp -R genere/bref genere/export public/donnees/  # lu par le Worker seulement (pas dans STATIQUES)

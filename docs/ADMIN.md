@@ -92,7 +92,14 @@ Lot 4a (13/12) : import Google Earth (.kml, .kmz dézippé par DecompressionStre
 lieu proposé → colonnes du fondateur (`reporter`), vue « Sources » (instantané du déploiement, `genere/sources.json`) : `traces.js`.
 Tests `traces.test.mjs` (2) : mêmes aperçus et mêmes fichiers que zones_mouillages.py, serveur.trace et proposition.reporter.
 Écart connu : un sommet sur un degré rond s'écrit -61 (JS) au lieu de -61.0 (Python), même valeur.
-Restent : export et import JSON (lot 4b), envoi de photos (lot 4c) ; en ligne, un message renvoie au codespace.
+Lot 4b (13/12) : export et import d'un fichier de fiches (`echange.js`). L'export part de l'instantané (`genere/export/`, parties
+d'une soixantaine de fiches : texte des guides et contenu des pages en lecture seule) ; formulaire, vidéos, crédits, services et bref
+sont relus sur GitHub (bref et services repris de l'instantané si la ligne du CSV n'a pas bougé). La page demande les parties une à
+une (10 ms de CPU par requête) et assemble le fichier ; le codespace rend toujours le fichier entier. L'import : un commit
+(corrections, deux CSV, vidéos). Tests `echange.test.mjs` (2) : même export, mêmes aperçus, mêmes erreurs et mêmes fichiers que le
+Python. Écart connu : un lieu créé depuis le déploiement n'a pas « texte_des_guides » dans l'export.
+Mesuré sur Cloudflare le 13/12 (wrangler tail) : 29 parties, toutes « ok », CPU jusqu'à 18 ms (tolérées au-delà des 10 ms).
+Reste : envoi de photos (lot 4c) ; en ligne, un message renvoie au codespace.
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »

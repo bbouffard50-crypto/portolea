@@ -1,6 +1,7 @@
 """Instantané du dépôt pour l'admin sur Cloudflare (D096, lot 1), pris au déploiement (copier.sh) : noms et adresses des
 lieux, libellés de la file, valeurs du fondateur sur les critères des avis, photos d'avis déjà sur une fiche.
 Écrit genere/instantane.json, importé par worker.js (jamais servi tel quel), et genere/bref/ (formulaires « En bref », lot 2b)."""
+import csv
 import importlib.util
 import json
 import sys
@@ -124,6 +125,64 @@ def services_auto(d, lieux):
             for x in lieux if x["type"] == "port_marina"}
 
 
+def lignes_csv(chemin):
+    """{clé : ligne brute} d'un CSV écrit par Python, découpé comme FichierCSV (csv.js) : le Worker y voit ce qui a changé."""
+    with open(chemin, encoding="utf-8", newline="") as f:
+        brut, res = f.read().split("\r\n"), {}
+    if brut and brut[-1] == "":
+        brut.pop()
+    i = 1
+    while i < len(brut):
+        r = brut[i]
+        while r.count('"') % 2 and i + 1 < len(brut):
+            i += 1
+            r += "\r\n" + brut[i]
+        res[next(csv.reader([r]))[0]] = r
+        i += 1
+    return res
+
+
+def export():
+    """Lot 4b : serveur.exporter() au déploiement, en lignes « l|z, clé, … » séparées par des tabulations (valeurs JSON) : le Worker
+    garde la partie en lecture seule (texte des guides, fiche) et refait le reste (formulaire, vidéos, crédits) d'après GitHub ;
+    bref et services d'un lieu dont la ligne de CSV n'a pas changé depuis sont repris tels quels, sinon recalculés sur `bref0`
+    (le bref sans le fondateur). genere/export/aide.json, puis des parties d'une soixantaine de fiches (n.txt, une requête du Worker
+    chacune : 10 ms de CPU) ; renvoie {parties, partie : {clé : n}}."""
+    import attributs_mouillages as amf
+    import attributs_ports as apf
+    e = serveur.exporter()
+    csv_m = serveur.lire_csv_mouillages(attributs_mouillage.corrections())
+    passages = {cle: p for cle, *_, p in amf.mouillages()}
+    brut_m, brut_p = lignes_csv(amf.am.CORRECTIONS), lignes_csv(serveur.services_port.CORRECTIONS)
+    j = lambda v: "" if v is None else json.dumps(v, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
+    lignes = []
+    for z in e["zones"]:
+        lignes.append("\t".join(["z", z["cle"], "", "", "", "", "", "", j(z["fiche"])]))
+    for x in e["lieux"]:
+        cle = x["cle"]
+        bref0 = None
+        if "bref" in x:
+            a = attributs_mouillage.attributs(cle, passages[cle], **{**csv_m, "fondateur": {}})
+            bref0 = {c: str(a.get(c, "")) for c in amf.CHAMPS}
+        lignes.append("\t".join(["l", cle, j(brut_m.get(cle)), j(x.get("bref")), j(bref0), j(brut_p.get(cle)), j(x.get("services")),
+                                  j(x["info"].get("texte_des_guides")), j(x.get("fiche"))]))
+    dossier = ICI / "genere/export"
+    dossier.mkdir(parents=True, exist_ok=True)
+    for f in dossier.glob("*"):
+        f.unlink()
+    (dossier / "aide.json").write_text(j(e["aide"]), encoding="utf-8")
+    parties, partie, morceau, taille = 0, {}, [], 0
+    for i, ligne in enumerate(lignes + [None]):
+        if ligne is None or len(morceau) >= 60 or taille > 250_000:
+            (dossier / f"{parties}.txt").write_text("\n".join(morceau) + "\n", encoding="utf-8")
+            parties, morceau, taille = parties + 1, [], 0
+        if ligne is not None:
+            morceau.append(ligne)
+            taille += len(ligne.encode("utf-8"))
+            partie[ligne.split("\t", 2)[1]] = parties
+    return {"parties": parties, "partie": partie}
+
+
 def instantane():
     zones, lieux = serveur.imp.load()
     d = serveur.donnees.charger()
@@ -154,4 +213,6 @@ if __name__ == "__main__":
     # vue « Sources » (lot 4a) : l'état des collectes au déploiement
     (ICI / "genere/sources.json").write_text(json.dumps(serveur.collectes.mesurer(serveur.donnees.charger()), ensure_ascii=False,
                                                         separators=(",", ":")), encoding="utf-8")
-    (ICI / "genere/instantane.json").write_text(json.dumps(instantane(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    parties = export()  # lot 4b
+    (ICI / "genere/instantane.json").write_text(json.dumps({**instantane(), "export": parties}, ensure_ascii=False, separators=(",", ":")),
+                                                encoding="utf-8")
