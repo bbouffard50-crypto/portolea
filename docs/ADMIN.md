@@ -107,6 +107,8 @@ contenu ». 2 à 3 min. Photo illisible : `data/admin/photos-refusees.jsonl`. `e
 est en ligne et absent ici : une publication du Mac ou du codespace ne retire plus une photo préparée en ligne. Vignettes de
 l'admin en ligne : `/vignette/<id>.webp` relayé depuis portolea-binaires. Test `photos.test.mjs` (dépôt par le Worker, puis
 photos_attente.py sur les mêmes fichiers, images réelles).
+Essai réel le 13/12 (photo envoyée sur Anse Mabouyas, brouillon) : action verte au premier passage, WebP en ligne, vignette, puis
+retirée. La fenêtre « Photos et vidéos » relit en ligne les galeries du moment (`action: lire`), sinon elle montrait l'instantané.
 Vue « Campagnes » (D098) en ligne aussi (`campagnes.js` du Worker, secret `CAMPAGNE_URL`) : même résumé que campagnes.py (`campagnes.test.mjs`).
 
 ## Publications (D095)

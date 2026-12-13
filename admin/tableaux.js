@@ -236,6 +236,13 @@ function ouvrirMedias(k) {
   try { $('dm-auteur').value = localStorage.getItem('portolea-auteur') || $('dm-auteur').value; } catch { /* stockage indisponible */ }
   afficherMedias();
   $('d-medias').showModal();
+  if (E.agent === false) { // admin en ligne (D096) : les galeries du moment, photos préparées depuis le déploiement comprises
+    api('api/media', { k, action: 'lire' }).then(r => {
+      if (mediasDe !== k) return;
+      (T.lieux[k] ? T.lieux : T.zones)[k] = { ...medias(k), ...r };
+      afficherMedias();
+    }).catch(() => { /* la fenêtre garde l'instantané */ });
+  }
 }
 
 async function agir(corps, attente) {

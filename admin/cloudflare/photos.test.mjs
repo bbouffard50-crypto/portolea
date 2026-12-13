@@ -58,6 +58,7 @@ test("photo du fondateur et photo d'avis : déposées par le Worker, ajoutées a
     await assert.rejects(M.media(f.env, INST, { k: cle, action: "ajouter_photo", contenu: "data:image/jpeg;base64,", auteur: "B" }), /Photo vide/);
     const r = await M.media(f.env, INST, { k: cle, action: "ajouter_photo", contenu: `data:image/jpeg;base64,${IMAGES.jpeg}`, auteur: " Benoit   B. " });
     assert.equal(r.message, M.EN_PREPARATION);
+    assert.deepEqual(await M.media(f.env, INST, { k: cle, action: "lire" }), M.mediasDe(cle, JSON.parse(f.depot[PHOTOS]), {}));
     const supabase = async (env, chemin, methode = "GET", corps) => (await fetch(`${env.SUPABASE_URL}${chemin}`, { method: methode, body: corps && JSON.stringify(corps) })).json();
     const publier = async (env, e) => { f.publies.push(e); };
     await assert.rejects(M.photoVersFiche(f.env, INST, { id: 41, mode: "danser" }, supabase, publier), /Choix inconnu/);

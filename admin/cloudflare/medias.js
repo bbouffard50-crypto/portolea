@@ -103,6 +103,10 @@ export async function photoVersFiche(env, inst, e, appeler, publier) {
 /** serveur.media(entree) : {k, action, lien? id?} → {photos, videos} de la fiche. */
 export async function media(env, inst, e) {
   const cle = await cleConnue(env, inst, e.k), action = e.action;
+  if (action === "lire") { // la fenêtre de la page s'ouvre sur les galeries du moment (les tableaux sont l'instantané du déploiement)
+    const [photos, videos] = await Promise.all([lireJSON(env, PHOTOS), lireJSON(env, VIDEOS)]);
+    return mediasDe(cle, photos.donnees, videos.donnees);
+  }
   if (action === "ajouter_photo") {
     await deposerPhoto(env, cle, await nomDe(env, inst, cle), e.contenu, e.auteur, e.alt);
     const [photos, videos] = await Promise.all([lireJSON(env, PHOTOS), lireJSON(env, VIDEOS)]);
