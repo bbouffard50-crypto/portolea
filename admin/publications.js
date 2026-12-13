@@ -75,9 +75,10 @@
     const { dev, prod, recette, blocages } = etat, bloc = [];
     const derniere = (etat.executions || []).find(x => x.nom === 'Promouvoir en production');
     bloc.push(...file(derniere));
-    if (dev.commit) bloc.push(el('p', {}, 'Version qui partirait : ', ...version(dev.commit)));
+    const rien = prod.commit && !prod.en_attente.length; // tout ce que montre dev est déjà en production
+    if (dev.commit && !rien) bloc.push(el('p', {}, 'Version qui partirait : ', ...version(dev.commit)));
     if (prod.en_attente.length) bloc.push(attente(prod.en_attente));
-    bloc.push(el('p', {}, 'Recette : ', recette ? badge(recette.verdict === 'VERT' ? 'verte' : 'rouge', recette.verdict === 'VERT' ? 'modifie' : 'archive') : badge('pas faite'),
+    if (!rien) bloc.push(el('p', {}, 'Recette : ', recette ? badge(recette.verdict === 'VERT' ? 'verte' : 'rouge', recette.verdict === 'VERT' ? 'modifie' : 'archive') : badge('pas faite'),
       recette ? ` ${recette.fichier}` : ''));
     if (recette && recette.resume) bloc.push(aide(recette.resume));
     if (derniere && derniere.etapes) {
