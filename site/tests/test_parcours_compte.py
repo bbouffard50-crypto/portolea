@@ -55,6 +55,13 @@ class ParcoursCompte(unittest.TestCase):
         self.assertIn("'logo_chemin', CASE WHEN m_saisie THEN m.logo_chemin END", M022)
         self.assertIn("CASE WHEN m.id IS NULL OR NOT m_verifiee THEN NULL ELSE (", M022)  # bases : entreprises vérifiées seulement
 
+    def test_suppression_du_compte_d_un_pro(self):
+        # Recette du 13/12/2026 : un pro seul dans son entreprise ne pouvait plus supprimer son compte (23514). Les itinéraires
+        # personnels s'effacent après le sort de l'entreprise, pour emporter ceux qu'elle vient de rendre à leur auteur.
+        m = (RACINE / "db/migrations/023_suppression_compte_pro.sql").read_text(encoding="utf-8")
+        self.assertLess(m.index("DELETE FROM entreprises WHERE id = e;"),
+                        m.index("DELETE FROM itineraires WHERE auteur_id = OLD.id AND entreprise_id IS NULL;"))
+
 
 if __name__ == "__main__":
     unittest.main()
