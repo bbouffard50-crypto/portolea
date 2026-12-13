@@ -150,6 +150,12 @@ class LienPartage(unittest.TestCase):
             source = inspect.getsource(f)
             self.assertNotRegex(source, r"Microsoft ou LinkedIn|Facebook, Microsoft ou")  # fournisseurs réellement proposés
 
+    def test_bloc_d_acces_tient_sur_telephone(self):
+        # recette du 13/12 : à 375 px, « Continuer avec Facebook » + « bientôt » élargissait la colonne (page de 389 px)
+        css = (ASSETS / "itineraire.css").read_text(encoding="utf-8")
+        self.assertIn(".i-acces { min-width: 0; }", css)
+        self.assertRegex(css, r"\.i-acces \.k-tiers > span \{ white-space: normal;")
+
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):
         for nom in ("compte.js", "itineraire-envoi.js", "partage.js"):

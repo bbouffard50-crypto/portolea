@@ -72,6 +72,10 @@
 .i-acces { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); border: 2px solid var(--large); border-radius: var(--rayon-l); }
 .n-scope .i-acces > * { margin: 0; }
 .i-acces .k-fournisseurs { max-width: 360px; }
+/* Téléphone : « Continuer avec Facebook » + « bientôt » élargissait la colonne (356 px dans 309 à 375 px, recette du 13/12) ;
+   le libellé passe à la ligne. */
+.i-acces { min-width: 0; }
+.i-acces .k-tiers > span { white-space: normal; text-align: left; }
 .n-scope .i-attente { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--encre-douce); }
 .n-scope .i-feuille > .n-alerte { padding: 10px 14px; border-radius: var(--rayon-m); }
 .n-scope .i-avertissement { display: flex; gap: 8px; align-items: flex-start; max-width: var(--mesure); margin: 0; color: var(--encre-douce); }
