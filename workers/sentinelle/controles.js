@@ -8,7 +8,9 @@ export const CONTROLES = [
   ['Fonction /api', '/api/recherche-vide', [204], { 'Content-Type': 'application/json' }, 'POST', '{"q":""}'],
 ];
 // Santé de l'authentification Supabase (connexion des membres), hors du site : adresse complète (audit D100).
-export const CONTROLES_AILLEURS = [['Authentification Supabase', (env) => env.SUPABASE_URL.replace(/\/$/, '') + '/auth/v1/health', [200]]];
+// La clé anon (publique) est exigée par /auth/v1/health (401 sans elle).
+export const CONTROLES_AILLEURS = [['Authentification Supabase', (env) => env.SUPABASE_URL.replace(/\/$/, '') + '/auth/v1/health', [200],
+  (env) => ({ apikey: env.SUPABASE_CLE || '' })]];
 export const METEO_MAX_H = 18;  // au-delà, la fiche signale déjà une prévision ancienne : le workflow météo a calé
 
 export async function verifier(env, f) {
@@ -24,9 +26,9 @@ export async function verifier(env, f) {
       echecs.push(`${nom} : ${e.message}`);
     }
   }
-  for (const [nom, adresse, attendus] of env.SUPABASE_URL ? CONTROLES_AILLEURS : []) {
+  for (const [nom, adresse, attendus, entetes] of env.SUPABASE_URL ? CONTROLES_AILLEURS : []) {
     try {
-      const r = await f(adresse(env), { redirect: 'manual' });
+      const r = await f(adresse(env), { redirect: 'manual', headers: entetes ? entetes(env) : {} });
       if (!attendus.includes(r.status)) echecs.push(`${nom} : réponse ${r.status}`);
     } catch (e) {
       echecs.push(`${nom} : ${e.message}`);

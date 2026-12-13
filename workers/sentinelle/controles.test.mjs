@@ -3,11 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { courriel, decider, verifier } from './controles.js';
 
-const env = { SITE: 'https://dev.portolea.com/', METEO: 'https://portolea-meteo.pages.dev', SUPABASE_URL: 'https://x.supabase.co/',
+const env = { SITE: 'https://dev.portolea.com/', METEO: 'https://portolea-meteo.pages.dev', SUPABASE_URL: 'https://x.supabase.co/', SUPABASE_CLE: 'anon',
   CF_ACCESS_CLIENT_ID: 'id', CF_ACCESS_CLIENT_SECRET: 's' };
 const faux = (statuts, produite) => async (url, o = {}) => {
   if (url.startsWith(env.METEO)) return { json: async () => ({ produite }) };
-  if (url.startsWith(env.SUPABASE_URL)) return { status: statuts[url] ?? 200 };
+  if (url.startsWith(env.SUPABASE_URL)) { assert.equal(o.headers.apikey, 'anon'); return { status: statuts[url] ?? 200 }; }
   assert.equal(o.headers['CF-Access-Client-Id'], 'id');
   return { status: statuts[new URL(url).pathname] ?? 200 };
 };
