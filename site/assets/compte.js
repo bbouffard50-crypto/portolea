@@ -266,23 +266,51 @@
     }, function () { zone.textContent = T('indisponibles pour l’instant.'); });
   }
 
+  // Lieux sauvegardés : une carte par lieu (photo, nom, zone, Portolea score, lien), retrouvée dans l'index de recherche par sa clé.
   function chargerListes() {
     var zone = racine.querySelector('[data-liste="lieux"]');
-    sb.api('/rest/v1/listes?select=nom,lieux_sauvegardes(ext_key,note,ajoute_le)&order=cree_le').then(function (listes) {
-      var n = 0;
+    var page = document.querySelector('[data-index]');
+    var index = fetch(page ? page.getAttribute('data-index') : '/assets/recherche.json').then(function (r) { return r.ok ? r.json() : []; }, function () { return []; });
+    Promise.all([sb.api('/rest/v1/listes?select=id,nom,lieux_sauvegardes(ext_key,ajoute_le)&order=cree_le'), index]).then(function (r) {
+      var listes = r[0], parCle = {}, n = 0;
+      r[1].forEach(function (x) { if (x.k && x.f) parCle[x.k] = x; });
       listes.forEach(function (l) { n += l.lieux_sauvegardes.length; });
       texte('[data-compteur="lieux"]', String(n));
       if (!n) return;
+      if (!zone.hasAttribute('data-vide')) zone.setAttribute('data-vide', zone.innerHTML);
       zone.innerHTML = '';
       listes.forEach(function (l) {
-        var h = document.createElement('h2'); h.className = 't-h3'; h.textContent = l.nom + ' (' + l.lieux_sauvegardes.length + ')';
-        var ul = document.createElement('ul'); ul.className = 'k-puces';
-        l.lieux_sauvegardes.forEach(function (s) {
-          var li = document.createElement('li'); li.textContent = s.ext_key + (s.note ? ' — ' + s.note : ''); ul.appendChild(li);
+        if (!l.lieux_sauvegardes.length) return;
+        if (listes.length > 1) zone.appendChild(el('h2', 't-h3', l.nom + ' (' + l.lieux_sauvegardes.length + ')'));
+        var ul = el('ul', 'k-lieux');
+        l.lieux_sauvegardes.sort(function (a, b) { return a.ajoute_le < b.ajoute_le ? 1 : -1; }).forEach(function (s) {
+          ul.appendChild(carteLieu(l, s, parCle[s.ext_key]));
         });
-        zone.appendChild(h); zone.appendChild(ul);
+        zone.appendChild(ul);
       });
     }, function () {});
+  }
+  function carteLieu(liste, s, x) {
+    var li = el('li', 'k-lieu');
+    var a = el('a', 'k-lieu__lien'); a.href = x ? x.u : '#';
+    if (x && x.p) { var img = el('img', 'k-lieu__photo'); img.src = '/assets/photos/' + x.p + '-480.webp'; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
+    else a.appendChild(el('span', 'k-lieu__photo k-lieu__photo--vide'));
+    var corps = el('span', 'k-lieu__corps');
+    corps.appendChild(el('strong', 'k-lieu__nom', x ? x.n : s.ext_key));
+    if (x) corps.appendChild(el('span', 'k-lieu__zone', x.s));
+    if (x && x.q) corps.appendChild(el('span', 'k-lieu__note', T('Portolea score') + ' ' + x.q.toLocaleString(P.LANGUE, { maximumFractionDigits: 1 }) + '/10'));
+    a.appendChild(corps);
+    li.appendChild(a);
+    li.appendChild(bouton(T('Retirer'), function () {
+      sb.api('/rest/v1/lieux_sauvegardes?liste_id=eq.' + liste.id + '&ext_key=eq.' + encodeURIComponent(s.ext_key), { method: 'DELETE' }).then(function () {
+        dire(T('Lieu retiré de vos lieux sauvegardés.'));
+        var zone = racine.querySelector('[data-liste="lieux"]');
+        if (zone.hasAttribute('data-vide')) zone.innerHTML = zone.getAttribute('data-vide');
+        texte('[data-compteur="lieux"]', '0');
+        chargerListes();
+      }, function (e) { dire(sb.erreur(e)); });
+    }, 'secondaire'));
+    return li;
   }
 
   function exporter() {

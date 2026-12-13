@@ -1411,7 +1411,8 @@ def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""
     appels = f"<dl>{bloc_contacts(contacts)}</dl>" if contacts else ""
     lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
     itineraire = f"/fr/itineraires/nouveau/?arrivee={quote(relatif, safe='')}"
-    actions = (f'<div class="n-rang l-bref__actions"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">{icones.svg("bookmark")}Enregistrer</a>'
+    actions = (f'<div class="n-rang l-bref__actions"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/" '
+               f'data-enregistrer="{e(lieu["ext_key"])}">{icones.svg("bookmark")}Enregistrer</a>'
                f'<button class="n-btn n-btn--secondaire" type="button" data-partager>{icones.svg("share-2")}Partager</button>'
                + ("" if lieu["type"] == "mouillage" else
                   f'<a class="n-btn n-btn--secondaire" href="{itineraire}">{icones.svg("route")}Itinéraire</a>') + "</div>")
@@ -1611,6 +1612,9 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         recherche["g"].append("entree")  # clearance possible sur place
     if score and score["note"] is not None:
         recherche["q"] = score["note"]
+    recherche["k"] = lieu["ext_key"]  # lieux sauvegardés : l'espace membre retrouve la fiche par sa clé (compte.js)
+    if photos:
+        recherche["p"] = photos[0]["id"]  # et sa première photo (vignette 480)
     if rang and rang["top"]:
         recherche["tp"] = rang["rang"]  # badge « Top mouillage » dans la ligne de résultat (D045)
     if agenda:

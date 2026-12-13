@@ -593,3 +593,78 @@
     charger().then(marquerOuvreurs, function () { /* anonyme ou profil incomplet : rien à changer */ });
   }
 })();
+
+/* Portolea — « Enregistrer » des fiches : ajoute le lieu à la liste « Mes lieux » du membre (créée au premier enregistrement),
+   puis le bouton devient « Lieu sauvegardé » ; un clic l'en retire. Sans session : connexion, puis retour sur la fiche qui
+   termine l'enregistrement (portolea.retour, compte.js). Les lieux se retrouvent dans l'espace membre, onglet Lieux sauvegardés. */
+(function () {
+  'use strict';
+  var P = window.portolea, T = P.T, sb = P.sb;
+  var boutons = document.querySelectorAll('[data-enregistrer]');
+  if (!boutons.length || !document.querySelector('[data-supabase-url]')) return;
+  var cle = boutons[0].getAttribute('data-enregistrer'), CLE_ATTENTE = 'portolea.enregistrer';
+  var dire = P.dire || function (t) { window.alert(t); };
+  var liste = null, enregistre = false, occupe = false;
+  var LIBELLE = boutons[0].lastChild.textContent;
+
+  function afficher() {
+    Array.prototype.forEach.call(boutons, function (b) {
+      b.lastChild.textContent = enregistre ? T('Lieu sauvegardé') : LIBELLE;
+      b.classList.toggle('n-btn--primaire', enregistre);
+      b.classList.toggle('n-btn--secondaire', !enregistre);
+      b.setAttribute('aria-pressed', enregistre ? 'true' : 'false');
+      b.title = enregistre ? T('Retirer de mes lieux sauvegardés') : '';
+    });
+  }
+  function maListe() {
+    if (liste) return Promise.resolve(liste);
+    return sb.api('/rest/v1/listes?select=id&order=cree_le&limit=1').then(function (rows) {
+      if (rows.length) return (liste = rows[0].id);
+      var uid = sb.sujet(sb.session().access_token);
+      return sb.api('/rest/v1/listes', { method: 'POST', corps: { membre_id: uid, nom: T('Mes lieux') }, prefer: 'return=representation' })
+        .then(function (r) { return (liste = r[0].id); });
+    });
+  }
+  function enregistrer() {
+    return maListe().then(function (id) {
+      return sb.api('/rest/v1/lieux_sauvegardes', { method: 'POST', corps: { liste_id: id, ext_key: cle }, prefer: 'return=minimal,resolution=ignore-duplicates' });
+    }).then(function () {
+      enregistre = true; afficher();
+      dire(T('Lieu sauvegardé : retrouvez-le dans votre espace membre, onglet Lieux sauvegardés.'));
+      if (P.suivre) P.suivre('lieu_sauvegarde', { action: 'ajout' });
+    });
+  }
+  function retirer() {
+    return sb.api('/rest/v1/lieux_sauvegardes?ext_key=eq.' + encodeURIComponent(cle), { method: 'DELETE' }).then(function () {
+      enregistre = false; afficher();
+      dire(T('Lieu retiré de vos lieux sauvegardés.'));
+      if (P.suivre) P.suivre('lieu_sauvegarde', { action: 'retrait' });
+    });
+  }
+  function versConnexion() {
+    try { sessionStorage.setItem('portolea.retour', location.pathname); sessionStorage.setItem(CLE_ATTENTE, cle); } catch (x) { /* stockage refusé */ }
+    location.href = '/' + P.LANGUE + '/compte/connexion/';
+  }
+
+  Array.prototype.forEach.call(boutons, function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (occupe) return;
+      if (!sb.session()) { versConnexion(); return; }
+      occupe = true;
+      (enregistre ? retirer() : enregistrer()).catch(function (x) {
+        if (x.statut === 401 || x.message === 'anonyme') { sb.oublier(); versConnexion(); return; }
+        dire(sb.erreur(x));
+      }).then(function () { occupe = false; });
+    });
+  });
+
+  if (!sb.session()) return;
+  // État du bouton ; retour de la connexion : on termine l'enregistrement demandé.
+  sb.api('/rest/v1/lieux_sauvegardes?select=liste_id&ext_key=eq.' + encodeURIComponent(cle)).then(function (rows) {
+    enregistre = rows.length > 0; afficher();
+    var attente = null;
+    try { attente = sessionStorage.getItem(CLE_ATTENTE); sessionStorage.removeItem(CLE_ATTENTE); } catch (x) { /* stockage refusé */ }
+    if (attente === cle && !enregistre) enregistrer().catch(function (x) { dire(sb.erreur(x)); });
+  }, function () { /* session expirée : le bouton reste « Enregistrer » */ });
+})();

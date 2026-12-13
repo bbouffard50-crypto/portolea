@@ -92,7 +92,7 @@ class MonEntreprise(unittest.TestCase):
         self.assertNotIn("innerHTML", ligne)  # ce que saisit le loueur s'écrit en texte
         self.assertIn("consignes.maxLength = 500", ligne)
         self.assertIn("b.consignes)).style.whiteSpace = 'pre-line'", ligne)  # ses retours à la ligne, sans grossir compte.css (8 Ko)
-        self.assertLess(len((ASSETS / "compte.css").read_bytes()) / 1024, 8)
+        self.assertLess(len((ASSETS / "compte.css").read_bytes()) / 1024, 9)  # 9 Ko depuis les cartes des lieux sauvegardés (13/12)
 
     def test_index_porte_la_cle_des_ports_publies(self):
         d = donnees.charger()
