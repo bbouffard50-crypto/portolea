@@ -293,9 +293,11 @@ class Itineraire(unittest.TestCase):
                     self.assertTrue(sortie, f["de"])  # aucun de ces pays ne dispense de la sortie
                     # À l'entrée (court séjour), au bureau de l'escale, ou la veille à un bureau avant une dernière nuit au mouillage.
                     self.assertTrue(sortie["quand"] == "groupee" or (sortie["lieu"] if sortie["quand"] == "faite" else f["de"]) in self.D["clearance"], f["de"])
-        # De Sainte-Lucie, on rentre en Martinique par un point de clearance : le bourg des Anses-d'Arlet, ou l'anse voisine
-        # d'où l'on va au bureau en annexe (moins de 1,5 mille) ; pas par une anse plus lointaine.
-        for programme in (self.R["arletBourg"], self.R["petiteAnse"]):
+        # De Sainte-Lucie, on rentre en Martinique par un point de clearance : l'anse voisine du bourg des Anses-d'Arlet,
+        # d'où l'on va au bureau en annexe (moins de 1,5 mille) ; pas par une anse plus lointaine. Le bourg lui-même est fermé
+        # au mouillage (ZMO, arrêté 2026.00033, jusqu'au 31/12/2026 au moins) : y passer la nuit est refusé.
+        self.assertIn("erreur", self.R["arletBourg"])
+        for programme in (self.R["petiteAnse"],):
             entree = programme["jours"][0]["formalites"][-1]
             self.assertEqual((entree["type"], entree["bureau"]), ("entree", "Les Anses-d'Arlet, Cyberbase"))
             self.assertIn(entree["quand"], ("arrivee", "lendemain"))  # 16 h 30 par le nord de Sainte-Lucie : le bureau a pu fermer

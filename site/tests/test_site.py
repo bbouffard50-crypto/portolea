@@ -1441,7 +1441,7 @@ class Recherche(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_synonymes_usages_et_coordonnees(self):
         r = self.lancer(["grenada", "curazao", "bvi", "anchorage grenada", "saint lucia", "bahia honda", "snorkeling martinique", "gazole grenadines",
-                         "14°28.5'N 61°05'W", "N12 27.5 W061 29", "12,45 ; -61,48", "14.47 61.08"])
+                         "14°28.5'N 61°05'W", "N12 27.5 W061 29.2", "12,45 ; -61,48", "14.47 61.08"])
         self.assertEqual([r[q][0][0] for q in ("grenada", "curazao", "bvi")], ["Grenade", "Curaçao", "Îles Vierges britanniques"])
         self.assertTrue(all("Grenade" in ou for _, ou, _ in r["anchorage grenada"][:5]))  # autres noms du pays, pour ses lieux
         self.assertEqual(r["saint lucia"][0][0], "Sainte-Lucie")  # saint = sainte (synonymes de toutes les langues)
@@ -1451,7 +1451,8 @@ class Recherche(unittest.TestCase):
         self.assertTrue(r["gazole grenadines"] and all("gazole" in g and "Grenadines" in s for _, s, g in r["gazole grenadines"]))
         self.assertAlmostEqual(r["14°28.5'N 61°05'W"][0], 14.475)
         self.assertAlmostEqual(r["14°28.5'N 61°05'W"][1], -61.08333, places=4)
-        self.assertEqual(r["N12 27.5 W061 29"][2], "Tyrrel Bay")
+        # À W061 29, la marina de Tyrell Bay (placée le 13/12) est aussi proche que le mouillage : point pris dans la baie
+        self.assertEqual(r["N12 27.5 W061 29.2"][2], "Tyrrel Bay")
         self.assertEqual(r["12,45 ; -61,48"][2], "Tyrrel Bay")  # virgule décimale
         self.assertEqual(r["14.47 61.08"][:2], [14.47, -61.08])  # sans signe ni lettre : nord et ouest (Antilles)
 
