@@ -117,6 +117,31 @@ def formalites():
     return sortie
 
 
+STATUTS_FORMULAIRE = ("obligatoire", "conseille")
+# bateau_equipage : déclaration du bateau et de l'équipage avant l'arrivée ; personne : fiche d'entrée de chaque personne ; port : déclaration du port
+TYPES_FORMULAIRE = ("bateau_equipage", "personne", "port")
+
+
+def formulaires():
+    """Formulaires de clearance en ligne (D099), une ligne par formulaire officiel. `lieu` vide : vaut pour tout le pays ;
+    sinon clé d'un bureau de clearance.csv dont le port a son propre formulaire (Gustavia). `profil` : oui quand le service
+    garde le bateau et l'équipage d'une fois sur l'autre. Pays sans ligne : aucun formulaire en ligne connu, tout se fait au bureau."""
+    bureaux = {c["cle"] for c in _lire("clearance.csv")}
+    sortie = _lire("formulaires-clearance.csv")
+    for r in sortie:
+        _fiable(r, "nom")
+        if r["statut"] not in STATUTS_FORMULAIRE or r["type"] not in TYPES_FORMULAIRE or r["profil"] not in ("oui", "non", ""):
+            raise ValueError(f"formulaire illisible : {r['pays']} {r['nom']}")
+        if not r["url"].startswith("https://") or (r["lieu"] and r["lieu"] not in bureaux):
+            raise ValueError(f"adresse ou bureau inconnu : {r['pays']} {r['nom']}")
+    return sortie
+
+
+def formulaires_du_lieu(pays, bureau="", table=None):
+    """Les formulaires d'un spot : ceux de son pays, puis ceux du bureau de clearance où il fait ses formalités."""
+    return [r for r in (formulaires() if table is None else table) if r["pays"] == pays and r["lieu"] in ("", bureau)]
+
+
 def avitaillement():
     """Avitaillement par port : une ligne par service. `lieu` : l'escale où l'on débarque (ses voisines en profitent, voir
     site/itineraire_donnees.py) ; `type` : voir AVITAILLEMENTS ; `fiabilite` porte sur le service lui-même ; `detail` et

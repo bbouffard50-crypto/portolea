@@ -51,7 +51,7 @@ import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 DIST = RACINE / "dist"
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
-SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js", "compte.js", "avis.js", "proposer.js",
+SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js", "compte.js", "papiers.js", "avis.js", "proposer.js",
            "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js", "mesure.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage ; D078 : mesure d'audience
 SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
@@ -65,6 +65,7 @@ RECHERCHE_ENTETE = (
 # Fichiers binaires copiés tels quels : (dossier source, dossier dans dist/, motif).
 COPIES = [(ICI / "contenu/photos", "assets/photos", "*.webp"), (ICI / "assets/carte", "assets/carte", "*"),
           (ICI / "assets/vendor", "assets/vendor", "*.js"),  # bibliothèques de carte (etl/vendor.py), chargées par carte.js
+          (ICI / "assets/vendor/tesseract", "assets/vendor/tesseract", "*"),  # D099 : lecture des photos de papiers, sur l’appareil
           (ICI / "assets/polices", "assets/polices", "*.woff2"),
           (ICI / "assets/photos-fondateur", "assets/photos-fondateur", "*.webp"),  # D039 : qui sommes-nous, licence Portolea
           (ICI / "contenu/illustrations", "assets/illustrations", "*.webp"),  # D060 : héros de l'accueil (etl/illustrations.py)
@@ -258,7 +259,7 @@ def securite(fichiers):
                                 if u.startswith("https://")}))
     ga = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
     csp = "; ".join([
-        "default-src 'self'", "script-src 'self' " + " ".join(f"'sha256-{h}'" for h in en_ligne) + f" {ga}",
+        "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval' " + " ".join(f"'sha256-{h}'" for h in en_ligne) + f" {ga}",
         "style-src 'self' 'unsafe-inline'", f"img-src 'self' data: blob: https://i.ytimg.com {ailleurs} {ga}",
         f"connect-src 'self' {ailleurs} {ga}", "worker-src 'self' blob:", "frame-src https://www.youtube-nocookie.com",
         "font-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"])
@@ -329,6 +330,7 @@ def assembler():
     itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(d, a_construire, rangs)
     fichiers = {"assets/site.css": styles, "assets/recherche.json": index, "assets/evenements.json": agenda,
                 "assets/compte.css": (ICI / "assets/compte.css").read_text(encoding="utf-8"),  # pages du compte seulement (D038)
+                "assets/papiers.css": (ICI / "assets/papiers.css").read_text(encoding="utf-8"),  # onglet Bateau et équipage (D099)
                 "assets/avis.css": (ICI / "assets/avis.css").read_text(encoding="utf-8"),  # panneau d'avis des fiches (D042)
                 "assets/avis.json": json.dumps(panneau_avis.donnees(), ensure_ascii=False, separators=(",", ":")),  # son niveau 2
                 # Générateur d'itinéraire (D040) : sa feuille, les données du moteur et le contenu des étapes, lus par sa seule page

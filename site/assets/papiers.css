@@ -1,0 +1,12 @@
+/* Portolea — onglet « Bateau et équipage » de l’espace membre (D099), chargé avec lui seulement */
+.k-form--large { max-width: 760px; }
+.k-rassure { display: flex; gap: var(--espace-3); align-items: flex-start; }
+.k-rassure p { margin: 0 0 var(--espace-2); }
+.k-rassure p:last-child { margin: 0; }
+.k-equipage { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--espace-2); max-width: 760px; }
+.k-personne { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--espace-2); padding: var(--espace-3); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); }
+.k-mrz { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 0.04em; }
+.k-fichier { cursor: pointer; }
+.k-photo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-2); }
+.k-texte-lu { width: 100%; }
+.k-texte-lu pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 12px; padding: var(--espace-2); border: 1px solid var(--trait); border-radius: var(--rayon-s, 6px); }

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 
 import donnees
+import page_papiers
 import i18n
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, typo
 
@@ -71,7 +72,7 @@ def boutons(config, verbe, lier=False):
 def _page(nom, chemin, titre, description, contenu, etat, config):
     return {"nom": nom, "chemin": chemin, "url": f"{SITE_URL}/{chemin.rsplit('/', 1)[0]}/", "titre": f"{titre} | Portolea",
             "description": description, "json_ld": json_ld(noeuds_site()), "contenu": typo(racine(config, etat, contenu)),
-            "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "compte.js"], "index": False}
+            "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "compte.js"] + (["papiers.js"] if nom == "compte" else []), "index": False}
 
 
 def confidentialite():
@@ -302,7 +303,7 @@ def espace():
     """L'espace membre : navigation + un panneau par onglet, remplis par compte.js."""
     lg = donnees.LANGUE
     onglets = [("apercu", "layout-dashboard", "Vue d’ensemble"), ("avis", "message-circle", "Mes avis"), ("photos", "image", "Mes photos"),
-               ("lieux", "bookmark", "Lieux sauvegardés"), ("itineraires", "route", "Mes itinéraires"), ("entreprise", "users", "Mon entreprise"), ("suggestions", "map-pin-plus", "Mes suggestions"),
+               ("lieux", "bookmark", "Lieux sauvegardés"), ("itineraires", "route", "Mes itinéraires"), ("papiers", "ship-wheel", "Bateau et équipage"), ("entreprise", "users", "Mon entreprise"), ("suggestions", "map-pin-plus", "Mes suggestions"),
                ("profil", "user", "Profil"), ("connexions", "link", "Connexions"), ("donnees", "shield-check", "Données et confidentialité")]
     nav = ('<nav class="k-nav" aria-label="Espace membre"><ul>'
            + "".join(f'<li><a href="#{i}" data-onglet="{i}">{icones.svg(ic)}<span>{e(n)}</span></a></li>' for i, ic, n in onglets)
@@ -332,6 +333,7 @@ def espace():
                               (f"/{lg}/itineraires/nouveau/", "Préparer un itinéraire")) + "</div>"
                        + '<p class="t-petit k-legal">' + icones.svg("link") + 'Un lien envoyé s’ouvre sans compte ; « Révoquer » le coupe aussitôt.</p>',
         "entreprise": panneau_entreprise(),
+        "papiers": page_papiers.panneau(),  # D099 : papiers gardés sur l’appareil seulement
         "suggestions": '<h1 class="t-h1">Mes suggestions</h1>'  # D077 : le bouton reste quand la liste se remplit
                        + f'<p><a class="n-btn n-btn--primaire" href="/{lg}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>'
                        + '<div data-liste="suggestions">'

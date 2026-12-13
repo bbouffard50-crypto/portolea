@@ -88,6 +88,26 @@ class Tables(unittest.TestCase):
         self.assertEqual(len(lies), len(set(lies)))  # un bureau par escale
         self.assertGreater(len(lies), 70)
 
+    def test_formulaires_en_ligne(self):
+        table, pays = passages.formulaires(), passages.formalites()
+        bureaux = {c["cle"]: c for c in passages.clearance()}
+        self.assertEqual(len({(r["pays"], r["lieu"], r["nom"]) for r in table}), len(table))
+        for r in table:
+            self.assertIn(r["pays"], pays, r["nom"])
+            self.assertTrue(r["source"].startswith("https://") and r["verifie_le"], r["nom"])
+            if r["lieu"]:
+                self.assertEqual(bureaux[r["lieu"]]["pays"], r["pays"], r["nom"])
+        # Une seule démarche de la douane pour les quatre îles françaises ; Gustavia ajoute celle de son port.
+        francais = {r["url"] for r in table if r["pays"] in ("MQ", "GP", "MF", "BL") and r["type"] == "bateau_equipage"}
+        self.assertEqual(len(francais), 1)
+        self.assertEqual(len(passages.formulaires_du_lieu("BL", "gustavia", table)), 2)
+        self.assertEqual(len(passages.formulaires_du_lieu("BL", "", table)), 1)
+        self.assertTrue(any(r["nom"] == "SailClear" and r["statut"] == "obligatoire" for r in passages.formulaires_du_lieu("MS", "", table)))
+        for sans in ("CU", "DO", "JM", "KY", "HT", "VE", "AI"):  # tout au bureau, ou système en ligne non confirmé pour un voilier
+            self.assertEqual(passages.formulaires_du_lieu(sans, "", table), [], sans)
+        spots = [x for x in LIEUX.values() if x["type"] in ("mouillage", "port_marina")]
+        self.assertGreater(sum(1 for x in spots if passages.formulaires_du_lieu(x["zone_key"][:2], "", table)), 550)
+
     def test_formalites_et_territoires(self):
         table = passages.formalites()
         escales = {x["zone_key"][:2] for x in LIEUX.values() if x["type"] in ("mouillage", "port_marina", "reparation")}
