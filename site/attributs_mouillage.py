@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 import evaluation  # noqa: E402
+import lecture  # noqa: E402  (audit F-P5)
 import referentiel  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "etl"))
@@ -399,16 +400,16 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
     res = automatique(passage)
     res["_web"], res["_fondateur"] = set(), set()
     res["_lieu"] = lieu  # pour les avis des membres (evaluation.avis_du_lieu, D042)
-    du_web = referentiel.depuis_ancien((web() if faits_web is None else faits_web).get(lieu, {}))
-    textes = [v for r in ("services", "terre") for v, _ in (web_rubriques() if rubriques_web is None else rubriques_web).get(lieu, {}).get(r, [])]
+    du_web = referentiel.depuis_ancien((lecture.une_fois(web) if faits_web is None else faits_web).get(lieu, {}))
+    textes = [v for r in ("services", "terre") for v, _ in (lecture.une_fois(web_rubriques) if rubriques_web is None else rubriques_web).get(lieu, {}).get(r, [])]
     for k, v in referentiel.services_du_web(textes).items():
         du_web.setdefault(k, v)
-    for k, v in (ia() if faits_ia is None else faits_ia).get(lieu, {}).items():
+    for k, v in (lecture.une_fois(ia) if faits_ia is None else faits_ia).get(lieu, {}).items():
         du_web.setdefault(k, v)
     if relus is not None:  # `relus` : champs_relus_par_lieu(), lu une fois pour tous les lieux
         relus = relus.get(lieu, set())
     else:
-        relus = champs_relus(lieu) if faits_web is None and faits_ia is None else set()  # D036 : relu = plus « à confirmer »
+        relus = lecture.une_fois(champs_relus_par_lieu, WEB, IA).get(lieu, set()) if faits_web is None and faits_ia is None else set()  # D036 : relu = plus « à confirmer »
     for k, v in du_web.items():
         if k not in res and v != "-":  # le web complète les guides, il ne les contredit pas
             res[k] = v
@@ -421,7 +422,7 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
             res["_avis"].add(k)
             if not confirme:
                 res["_web"].add(k)
-    fondateur = (corrections() if fondateur is None else fondateur).get(lieu, {})
+    fondateur = (lecture.une_fois(corrections) if fondateur is None else fondateur).get(lieu, {})
     for source, marque in ((referentiel.depuis_ancien(redige or {}), False), (fondateur, True)):
         for k, v in source.items():
             res["_web"].discard(k)

@@ -14,6 +14,8 @@ import json
 import re
 from pathlib import Path
 
+import lecture  # audit F-P5
+
 ICI = Path(__file__).resolve().parent
 CORRECTIONS = ICI.parent / "data/review/attributs-ports.csv"  # D052 : le CSV des ports, au référentiel
 OFFICIELS = ICI.parent / "data/review/services-officiels.csv"
@@ -148,8 +150,8 @@ def automatique(passage, nom_fiche, officiel=None):
 
 def services(lieu, passage, nom_fiche, fondateur=None, officiel=None):
     """[(clé, libellé, icône, valeur, tarif)], la connaissance du fondateur primant sur le reste."""
-    auto = automatique(passage, nom_fiche, (officiels() if officiel is None else officiel).get(lieu))
-    fondateur = (corrections() if fondateur is None else fondateur).get(lieu, {})
+    auto = automatique(passage, nom_fiche, (lecture.une_fois(officiels, OFFICIELS) if officiel is None else officiel).get(lieu))
+    fondateur = (lecture.une_fois(corrections) if fondateur is None else fondateur).get(lieu, {})
     o = []
     for cle, libelle, icone, avec_tarif in SERVICES:
         valeur, tarif = auto[cle]

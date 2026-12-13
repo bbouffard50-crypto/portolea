@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 import contacts
+import lecture  # audit F-P5
 import referentiel
 import services_port
 
@@ -173,7 +174,7 @@ def attributs(cle, passage, lieu=None, nom_fiche="", fondateur=None, auto=None, 
     « _auto » ceux qui ne tiennent qu'aux sources automatiques, « _lieu » sert aux avis des membres (evaluation.avis_du_lieu)."""
     res = dict(automatique(lieu, passage, nom_fiche, nom=nom) if auto is None else auto)
     res["_auto"], res["_fondateur"], res["_lieu"] = set(res), set(), cle
-    for k, v in (corrections() if fondateur is None else fondateur).get(cle, {}).items():
+    for k, v in (lecture.une_fois(corrections) if fondateur is None else fondateur).get(cle, {}).items():
         if k == "relu" or k not in CLES:
             continue
         res["_auto"].discard(k)
