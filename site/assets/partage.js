@@ -57,6 +57,9 @@
   window.portolea.partage = { lisible: lisible };
 
   function lieu(cle) { return (it.resultat.lieux || {})[cle] || { n: cle }; }
+  /* Un nom derrière « à » ou « de » : « au Marin », « aux Saintes », « du Marin », « d’Admiralty Bay » (comme itineraire-page.js). */
+  function aLieu(n) { return /^les /i.test(n) ? 'aux ' + n.slice(4) : /^le /i.test(n) ? 'au ' + n.slice(3) : 'à ' + n; }
+  function deLieu(n) { return /^les /i.test(n) ? 'des ' + n.slice(4) : /^le /i.test(n) ? 'du ' + n.slice(3) : /^(la |l’|l')/i.test(n) ? 'de ' + n : (/^[aeiouéèîh]/i.test(n) ? 'd’' : 'de ') + n; }
   function lienLieu(cle) {
     var l = lieu(cle);
     if (!l.u || !/^\/[a-z]{2}\/[^\s"'<>]*$/.test(l.u)) return el('strong', null, l.n);
@@ -119,10 +122,10 @@
     var vers = lieu(f.nuit || f.vers).n;
     if (f.type === 'nuit_en_mer') return (f.nuitsEnMer > 1 ? 'Traversée de ' + f.nuitsEnMer + ' nuits vers ' : 'Nuit en mer vers ') + vers;
     if (f.type === 'en_mer') return 'En mer vers ' + vers;
-    if (f.type === 'repos') return 'Journée à ' + vers;
-    if (f.type === 'arrivee') return 'Fin de croisière à ' + vers;
-    if (f.type === 'embarquement' || (x === 0 && !f.nm)) return 'Embarquement à ' + vers;
-    if (dernier) return 'Retour à ' + vers;
+    if (f.type === 'repos') return 'Journée ' + aLieu(vers);
+    if (f.type === 'arrivee') return 'Fin de croisière ' + aLieu(vers);
+    if (f.type === 'embarquement' || (x === 0 && !f.nm)) return 'Embarquement ' + aLieu(vers);
+    if (dernier) return 'Retour ' + aLieu(vers);
     return f.nm ? lieu(f.de).n + ' → ' + vers : vers;
   }
 
@@ -182,7 +185,7 @@
       (f.formalites || []).forEach(function (fo) {
         var p = el('p', 'p-formalite');
         p.appendChild(ico('stamp'));
-        p.appendChild(el('span', null, (FORMALITES[fo.type] || 'Formalités') + ' à ' + lieu(fo.lieu).n + (fo.bureau ? ' (' + fo.bureau + ')' : '')));
+        p.appendChild(el('span', null, (FORMALITES[fo.type] || 'Formalités') + ' ' + aLieu(lieu(fo.lieu).n) + (fo.bureau ? ' (' + fo.bureau + ')' : '')));
         li.appendChild(p);
       });
       if (f.nuit) {
@@ -207,8 +210,8 @@
     var premier = r.jours[0] && r.jours[0].date, fin = r.jours.length && r.jours[r.jours.length - 1].date;
     var quand = premier && fin ? 'du ' + date(premier) + ' au ' + date(fin, true) : r.mois ? 'en ' + MOIS[r.mois - 1] + ', dates à préciser' : '';
     racine.querySelector('[data-resume]').textContent = r.nuits + ' nuit' + (r.nuits > 1 ? 's' : '') + ', ' + nombre(r.nm, 0) + ' milles, '
-      + (r.heures ? duree(r.heures) + ' de mer, ' : '') + 'au départ ' + (/^[aeiouéèh]/i.test(lieu(r.depart).n) ? 'd’' : 'de ') + lieu(r.depart).n
-      + (r.retour && r.retour !== r.depart ? ', arrivée à ' + lieu(r.retour).n : ', retour au départ') + (quand ? ', ' + quand : '') + '.';
+      + (r.heures ? duree(r.heures) + ' de mer, ' : '') + 'au départ ' + deLieu(lieu(r.depart).n)
+      + (r.retour && r.retour !== r.depart ? ', arrivée ' + aLieu(lieu(r.retour).n) : ', retour au départ') + (quand ? ', ' + quand : '') + '.';
     (r.reserves || []).forEach(function (texte) { racine.querySelector('.p-tete').appendChild(el('p', 'p-reserve', texte)); });
     if (it.message) {
       racine.querySelector('[data-message]').hidden = false;

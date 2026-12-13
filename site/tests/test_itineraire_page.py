@@ -398,11 +398,11 @@ class BaseDuLoueur(unittest.TestCase):
         self.assertIn("blocBase('Rendez-vous chez', demande.depart, base, quand, true)", fonction(SCRIPT, "embarquement"))
         self.assertIn("fil(f, x) + (dernier ? restitution() : '')", SCRIPT)
         self.assertIn("' avec ' + esc(pro.nom)", fonction(SCRIPT, "couverture"))
-        self.assertIn("embarquement: rendezVous()", SCRIPT)  # gelé dans la copie envoyée
+        self.assertIn("embarquement: rendezVous(true)", SCRIPT)  # gelé dans la copie envoyée, même avant la vérification
         bloc = fonction(SCRIPT, "blocBase")
         for champ in ("esc(b.ponton)", "esc(b.consignes)", "esc(b.vhf)", "esc(b.telephone)", "esc(pro.nom)"):  # saisi par le loueur
             self.assertIn(champ, bloc)
-        self.assertIn("pro && pro.verifiee && demande.loue !== false", fonction(SCRIPT, "vitrine"))  # marque vérifiée seulement (D048)
+        self.assertIn("pro && (tous || pro.verifiee) && demande.loue !== false", fonction(SCRIPT, "vitrine"))  # marque vérifiée seulement (D048), sauf pour geler
         self.assertRegex(STYLES, r"\.i-base__consignes \{[^}]*white-space: pre-line")
 
     @unittest.skipUnless(shutil.which("node"), "node absent")

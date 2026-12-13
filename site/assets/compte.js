@@ -879,12 +879,14 @@
 
   /* ---- Mes itinéraires : liens privés, révocables ---- */
   function lienPartage(it, p) { return location.origin + '/' + it.langue + '/i/' + p.jeton + '/'; }
+  var videItineraires = null;   // le message « aucun itinéraire » de la page, remis quand le dernier est supprimé
   function chargerItineraires() {
     var zone = sel('[data-liste="itineraires"]');
+    if (videItineraires === null) videItineraires = zone.innerHTML;
     api('/rest/v1/itineraires?select=id,titre,langue,auteur_id,entreprise_id,cree_le,entreprises(nom),partages(id,jeton,expire_le,revoque_le,vues)'
       + '&order=cree_le.desc&limit=100').then(function (rows) {
       texte('[data-compteur="itineraires"]', String(rows.length));
-      if (!rows.length) return;
+      if (!rows.length) { zone.innerHTML = videItineraires; return; }
       var ul = document.createElement('ul');
       ul.className = 'k-itin';
       rows.forEach(function (it) { ul.appendChild(ligneItineraire(it)); });

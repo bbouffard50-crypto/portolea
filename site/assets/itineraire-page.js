@@ -527,12 +527,13 @@
   function enMinutes(hhmm) { var p = String(hhmm).split(':'); return +p[0] * 60 + (+p[1] || 0); }
   /* La base validée de mon entreprise au port saisi, une fois les escales chargées. */
   function baseSaisie(champ) { var cle = pro && D && champ.value.trim() ? trouver(champ.value, escales, true) : null; return cle ? pro.bases[cle] || null : null; }
-  /* Ce que le programme montre d'une base : pour un bateau loué et une entreprise vérifiée seulement, comme la marque (D048). */
-  function vitrine(cle) { return pro && pro.verifiee && demande.loue !== false && cle ? pro.bases[cle] || null : null; }
+  /* Ce que le programme montre d'une base : pour un bateau loué et une entreprise vérifiée seulement, comme la marque (D048).
+     `tous` : vérifiée ou non, pour geler le rendez-vous dans le lien envoyé (la page partagée ne le montre qu'une fois la marque vérifiée). */
+  function vitrine(cle, tous) { return pro && (tous || pro.verifiee) && demande.loue !== false && cle ? pro.bases[cle] || null : null; }
   /* Rendez-vous à la base : l'accueil (heure à bord moins la prise en main) et la restitution, si la base les donne ;
      gelés dans le lien envoyé (itineraire-envoi.js). */
-  function rendezVous() {
-    var d = vitrine(demande.depart), r = vitrine(demande.retour || demande.depart), e = programme.embarquement;
+  function rendezVous(tous) {
+    var d = vitrine(demande.depart, tous), r = vitrine(demande.retour || demande.depart, tous), e = programme.embarquement;
     if (!d && !r) return null;
     return { accueil: d && d.accueil_heure ? I.hhmm(Math.max(0, enMinutes(e.heure) - (d.prise_en_main_min || 0))) : null,
       prise: d && d.prise_en_main_min || null, retour: r && r.retour_heure ? e.retour : null };
@@ -545,7 +546,7 @@
     visites = bouton.getAttribute('data-visiter').split(',').filter(function (z) { return D.zones[z]; });
     form.quand.value = 'duree'; form.nuits.value = bouton.getAttribute('data-nuits');
     form.mois.value = new Date().getMonth() + 1;
-    dessinerVisites(); basculerQuand();
+    dessinerVisites(); basculerQuand(); heureParDefaut();   // heures de la base de mon entreprise au port de l'idée
     soumettre();
   }
 
@@ -2664,7 +2665,7 @@
     else if (c('[data-gpx]')) gpx();
     else if (c('[data-enregistrer]') && window.portolea.envoyerItineraire) {  // D048 : itineraire-envoi.js
       window.portolea.envoyerItineraire({ demande: demande, programme: programme, titre: titreVoyage(programme), lieu: lieu, court: court, ile: ile, pays: pays,
-        reserves: reservesDe(programme).map(function (q) { return q.titre + ' ' + q.texte; }), embarquement: rendezVous() });
+        reserves: reservesDe(programme).map(function (q) { return q.titre + ' ' + q.texte; }), embarquement: rendezVous(true) });
     }
     else if (c('[data-imprimer]')) imprimer();
     else if (c('[data-avis-connexion]')) connexionAvis();

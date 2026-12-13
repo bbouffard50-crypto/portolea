@@ -185,7 +185,7 @@
       + '<div class="k-actions"><button class="n-btn n-btn--primaire" type="submit">Enregistrer et créer le lien</button>'
       + '<button class="n-btn n-btn--discret" type="button" data-fermer>Annuler</button></div></form>'
       + '<div class="k-form" data-envoi-fait hidden><h2 class="t-h2">Lien prêt</h2>'
-      + '<p>Votre client l’ouvre sans compte, le télécharge en PDF ou en GPX. « Révoquer », dans Mes itinéraires, le coupe aussitôt.</p>'
+      + '<p>Votre client l’ouvre sans compte et lit le premier jour en entier ; un compte gratuit lui ouvre la suite, le PDF et le GPX. « Révoquer », dans Mes itinéraires, le coupe aussitôt.</p>'
       + '<div class="k-ligne"><input class="n-champ__saisie" type="text" readonly aria-label="Lien de l’itinéraire" data-envoi-lien>'
       + '<button class="n-btn n-btn--secondaire" type="button" data-copier>Copier</button></div>'
       + '<div class="k-actions"><a class="n-btn n-btn--secondaire" data-envoi-ouvrir target="_blank" rel="noopener">Ouvrir</a>'

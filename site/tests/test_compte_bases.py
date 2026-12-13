@@ -4,6 +4,7 @@ Embarquement à la base du loueur (D066, docs/COMPTE-ENTREPRISE.md § Bases) : m
 dans « Mon entreprise », clé des ports dans l'index de recherche, copie envoyée et page partagée. Sans assemblage du site.
 Le générateur (heures par défaut, blocs du programme) est testé dans test_itineraire_page.py.
 """
+import inspect
 import json
 import re
 import shutil
@@ -125,6 +126,29 @@ class LienPartage(unittest.TestCase):
             "Prise en main du bateau : 45 min.",
             "",  # copie altérée : rien plutôt qu'une heure fausse
             "Accueil à 8 h 30."])
+
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_libelles_du_lien_au_marin(self):
+        code = "\n".join([fonction(PARTAGE, "aLieu"), fonction(PARTAGE, "deLieu"),
+            "console.log(JSON.stringify(['Le Marin', 'Les Saintes', 'La Trinité', 'Admiralty Bay', 'Rodney Bay'].map(function (n) { return [aLieu(n), deLieu(n)]; })));"])
+        sortie = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(sortie, [["au Marin", "du Marin"], ["aux Saintes", "des Saintes"], ["à La Trinité", "de La Trinité"],
+                                  ["à Admiralty Bay", "d’Admiralty Bay"], ["à Rodney Bay", "de Rodney Bay"]])
+        for brut in ("'Embarquement à ' +", "'Retour à ' +", "'Journée à ' +", "'Fin de croisière à ' +", "', arrivée à ' +", "' à ' + lieu("):
+            self.assertNotIn(brut, PARTAGE)
+
+    def test_recette_loueur_du_11_12(self):
+        page = (ASSETS / "itineraire-page.js").read_text(encoding="utf-8")
+        # rendez-vous gelé à l'envoi même avant la vérification ; la page partagée ne le montre qu'avec la marque (baseDe)
+        self.assertIn("embarquement: rendezVous(true)", page)
+        self.assertIn("(tous || pro.verifiee)", fonction(page, "vitrine"))
+        self.assertIn("heureParDefaut();", fonction(page, "idee"))  # une idée prend les heures de la base
+        self.assertIn("zone.innerHTML = videItineraires", fonction(COMPTE, "chargerItineraires"))  # dernier itinéraire supprimé
+        self.assertIn("lit le premier jour en entier ; un compte gratuit lui ouvre la suite, le PDF et le GPX", ENVOI)  # D089
+        self.assertNotIn("le télécharge en PDF", ENVOI)
+        for f in (page_compte.page_inscription, page_compte.page_connexion):
+            source = inspect.getsource(f)
+            self.assertNotRegex(source, r"Microsoft ou LinkedIn|Facebook, Microsoft ou")  # fournisseurs réellement proposés
 
     @unittest.skipUnless(shutil.which("node"), "node absent")
     def test_syntaxe_des_scripts(self):

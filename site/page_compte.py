@@ -1,6 +1,6 @@
 """Pages du compte membre (D038, docs/ESPACE-USER.md) : connexion, inscription, espace membre.
 
-Connexion uniquement par un fournisseur tiers (Google, Facebook, Microsoft, LinkedIn) : aucun mot de passe.
+Connexion uniquement par un fournisseur tiers (Google, Facebook, LinkedIn) : aucun mot de passe.
 Le HTML est assemblé ici ; compte.js parle à Supabase (adresse et clé publique lues sur l'élément racine, posées au build par
 PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_CLE, PORTOLEA_FOURNISSEURS, lues dans l'environnement puis dans .env, docs/SUPABASE.md).
 Sans elles : pages en démo, boutons explicatifs.
@@ -87,16 +87,16 @@ def page_connexion(config):
         '<p class="t-lead">Pas de mot de passe à retenir : utilisez un compte que vous avez déjà.</p>',
         boutons(config, "Continuer avec"),
         '<p class="n-alerte k-demo" hidden>La connexion n’est pas encore activée sur ce site de test : les boutons seront reliés '
-        'à Google, Facebook, Microsoft et LinkedIn à la mise en ligne.</p>',
+        'à Google, Facebook et LinkedIn à la mise en ligne.</p>',
         '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
         f'<p class="k-autre">Première visite ? <a href="/{donnees.LANGUE}/compte/inscription/">Créer un compte</a> prend une minute.</p>',
         confidentialite(), "</div>", "</section></div>"])
     return _page("connexion", f"{donnees.LANGUE}/compte/connexion/index.html", "Se connecter",
-                 "Connectez-vous à Portolea avec votre compte Google, Facebook, Microsoft ou LinkedIn.", contenu, "connexion", config)
+                 "Connectez-vous à Portolea avec votre compte Google ou LinkedIn.", contenu, "connexion", config)
 
 
 def page_inscription(config):
-    etapes = [("user", "Choisissez un compte", "Google, Facebook, Microsoft ou LinkedIn : il nous dit qui vous êtes, nous ne demandons rien d’autre."),
+    etapes = [("user", "Choisissez un compte", "Google ou LinkedIn : il nous dit qui vous êtes, nous ne demandons rien d’autre."),
               ("pencil", "Choisissez votre pseudo", "C’est lui qui signe vos avis et vos photos. Votre e-mail reste privé."),
               ("list-checks", "Acceptez les conditions", "Conditions d’utilisation et politique de confidentialité, puis c’est tout.")]
     contenu = "".join([
@@ -111,7 +111,7 @@ def page_inscription(config):
         '<ol class="k-etapes">' + "".join(f'<li>{icones.svg(i)}<h2 class="t-h3">{e(t)}</h2><p>{e(x)}</p></li>' for i, t, x in etapes) + "</ol>",
         "</section></div>"])
     return _page("inscription", f"{donnees.LANGUE}/compte/inscription/index.html", "Créer un compte",
-                 "Créez votre compte Portolea en une minute avec Google, Facebook, Microsoft ou LinkedIn.", contenu, "inscription", config)
+                 "Créez votre compte Portolea en une minute avec Google ou LinkedIn.", contenu, "inscription", config)
 
 
 def options_langues():
