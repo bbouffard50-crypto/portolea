@@ -26,8 +26,8 @@ function faux({ pv = null, branches = {}, runs = [] } = {}) {
     if (chemin === "/actions/runs/9/jobs") return Response.json({ jobs: [{ id: 91, name: "recette / construire", status: "completed", conclusion: "failure" },
       { id: 92, name: "publier", status: "completed", conclusion: "skipped" }] });
     if (chemin.match(/^\/actions\/runs\/\d+\/jobs$/)) return Response.json({ jobs: [{ name: "construire", status: "in_progress" }] });
-    if (chemin === "/check-runs/91/annotations") return Response.json([{ annotation_level: "failure", message: "Test site en échec : test_x " },
-      { annotation_level: "failure", message: "Process completed with exit code 1." }, { annotation_level: "warning", message: "Node 20" }]);
+    if (chemin === "/actions/jobs/91/logs") return new Response("2026-12-13T08:30:20.08Z BLOQUANT [tests] Test site en échec : test_x  'Traceback (most recent'\n"
+      + "2026-12-13T08:30:20.09Z ROUGE : recette/sorties/ci/rapport.md\n2026-12-13T08:30:20.10Z ##[error]Process completed with exit code 1.\n");
     if (chemin === "/git/ref/heads/main") return Response.json({ object: { sha: MAIN } });
     const b = chemin.match(/^\/git\/refs\/heads\/(.+)$/);
     if (b && m === "PATCH") { if (!(b[1] in branches)) return new Response("{}", { status: 422 }); branches[b[1]] = JSON.parse(o.body).sha; return Response.json({}); }
@@ -83,7 +83,7 @@ test("File de mise en production : commit promu lu dans le titre, raisons d'une 
     const r = m.executions[0];
     assert.equal(r.commit, "0332676");
     assert.equal(r.etat, "échec");
-    assert.deepEqual(r.raisons, ["Test site en échec : test_x"]);
+    assert.deepEqual(r.raisons, ["[tests] Test site en échec : test_x"]);
     assert.deepEqual(m.prod.en_attente, [{ court: "aaaaaaa", titre: "Un", recette: null }]);
   } finally { f.fin(); }
 });

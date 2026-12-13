@@ -70,10 +70,19 @@ const resumer = (run) => ({ id: run.id, nom: run.name, cible: WORKFLOWS[run.name
   commit: run.name === "Promouvoir en production" ? commitPromu(run) : run.head_sha.slice(0, 7), lien: run.html_url,
   par: { schedule: "la nuit", push: "l'admin", workflow_dispatch: "à la main" }[run.event] || run.event });
 
-async function raisons(env, jobs) { // annotations d'erreur des étapes en échec (BLOQUANT du robot de recette, recette/robot.py)
-  const l = await Promise.all(jobs.filter((j) => j.conclusion === "failure").map((j) => github(env, `/check-runs/${j.id}/annotations`, { absent: true })));
-  return l.flat().filter((a) => a && a.annotation_level === "failure" && !/^Process completed with exit code/.test(a.message))
-    .map((a) => a.message.trim()).slice(0, 8);
+// Les défauts bloquants d'une promotion refusée, lus dans le journal des étapes en échec (lignes BLOQUANT de
+// recette/robot.py, sinon ##[error]). Jamais d'erreur : sans journal lisible, la vue montre le lien « détail ».
+export async function raisons(env, jobs) {
+  try {
+    const journaux = await Promise.all(jobs.filter((j) => j.conclusion === "failure")
+      .map((j) => github(env, `/actions/jobs/${j.id}/logs`, { absent: true, brut: true })));
+    const lignes = journaux.flatMap((t) => (t || "").split("\n")).map((l) => l.replace(/^\S+Z\s/, "").trim());
+    const bloquants = lignes.filter((l) => l.startsWith("BLOQUANT ")).map((l) => l.slice(9).split(/\s+['"]/)[0].trim());
+    const erreurs = lignes.filter((l) => l.startsWith("##[error]") && !/exit code/.test(l)).map((l) => l.slice(9).trim());
+    return [...new Set(bloquants.length ? bloquants : erreurs)].slice(0, 8);
+  } catch {
+    return [];
+  }
 }
 
 async function executions(env) {
