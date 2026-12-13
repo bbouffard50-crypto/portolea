@@ -14,8 +14,8 @@ import page_lieu  # noqa: E402
 from page_lieu import b64  # noqa: E402
 from composants import SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site, remplir, rose  # noqa: E402
 
-TITRE = "Guide nautique des Antilles : mouillages et ports | Portolea"
-DESCRIPTION = ("Où mouiller aux Antilles ? {n} mouillages, ports et repères de Miami au Venezuela : "
+TITRE = f"Guide nautique {donnees.DU_BASSIN} : mouillages et ports | Portolea"
+DESCRIPTION = (f"Où mouiller {donnees.AU_BASSIN} ? {{n}} mouillages, ports et repères {donnees.ETENDUE} : "
                "fond, abri, règles et services de chaque escale. Gratuit.")
 CHOIX = ICI / "contenu/accueil-photos.json"  # photos choisies à l'œil ; à défaut, la règle automatique
 COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos jugées à l'œil comme montrant vraiment l'escale
@@ -33,7 +33,7 @@ def lire(chemin):
 
 
 def bloc_regions(d):
-    """L'annuaire du bassin (/fr/antilles/, page_zone) : chaque région de donnees.REGIONS, sa présentation et ses destinations
+    """L'annuaire du bassin (/fr/<bassin>/, page_zone) : chaque région de donnees.REGIONS, sa présentation et ses destinations
     en pilules comptées. L'accueil ne l'affiche plus (D060) : il garde l'index « Par région » sans texte ni compteur."""
     o = []
     for region, texte, destinations in donnees.destinations(d):
@@ -264,16 +264,16 @@ def construire(d, url_exemple, c=None):
         valeurs = {"n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
                    "mosaique": mosaique, "destinations": destinations, "index_regions": bloc_index(d), "tops": tops,
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
-                   "rose": rose({"NE", "E", "SE"}, "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés.")}
+                   "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}
         return remplir(modele, valeurs), premiere, largeurs, taille, liste
 
     contenu, premiere, largeurs, taille, liste = page(False)
     contenu_apercu = page(True)[0]
     page_web = {"@type": "WebPage", "@id": url, "url": url, "name": TITRE, "description": description, "inLanguage": donnees.LANGUE,
-                "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": "Antilles", "description": "De Miami au Venezuela"}}
+                "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": donnees.NOM_BASSIN, "description": donnees.ETENDUE_MAJ}}
     graphe = noeuds_site() + [page_web]
     if liste:
-        graphe.append({"@type": "ItemList", "@id": f"{url}#mieux-notes", "name": "Les mouillages les mieux notés des Antilles",
+        graphe.append({"@type": "ItemList", "@id": f"{url}#mieux-notes", "name": f"Les mouillages les mieux notés {donnees.DU_BASSIN}",
                        "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(liste), "itemListElement": liste})
     meta_image = ""
     if premiere:

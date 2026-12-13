@@ -52,7 +52,7 @@ def contenu(config):
         f'<p class="t-petit p-avertissement">{icones.svg("triangle-alert")}<span>Informations indicatives, non destinées à la navigation. '
         'Durées, heures, formalités et services sont des estimations ; les escales sont des repères, pas des points d’approche. '
         'Consultez toujours les cartes et les bulletins officiels, et vérifiez les formalités auprès des autorités.</span></p>',
-        f'<footer class="p-pied t-petit"><span>Réalisé avec <a href="/{lg}/">Portolea</a>, le guide nautique des Antilles</span>'
+        f'<footer class="p-pied t-petit"><span>Réalisé avec <a href="/{lg}/">Portolea</a>, le guide nautique {donnees.DU_BASSIN}</span>'
         f'<a href="/{lg}/contact/" data-imprimer-non>Signaler cette page</a></footer>',
         "</article>",
         # Ouverte par « Voir tout l'itinéraire », la carte, le PDF, le GPX ou un jour fermé ; partage.js ramène ici après l'inscription.
@@ -71,7 +71,7 @@ def construire():
     config = page_compte.configuration()
     return [{"nom": "partage", "chemin": CHEMIN.strip("/") + "/index.html", "url": f"{SITE_URL}{CHEMIN}",
              "titre": "Itinéraire de croisière | Portolea",
-             "description": "Un itinéraire de croisière aux Antilles préparé avec Portolea.",
+             "description": f"Un itinéraire de croisière {donnees.AU_BASSIN} préparé avec Portolea.",
              "json_ld": json_ld(noeuds_site()), "contenu": typo(contenu(config)), "contenu_apercu": None, "symboles": "",
              "scripts": ["site.js", "carte.js", "partage.js"], "index": False}]
 

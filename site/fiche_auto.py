@@ -20,8 +20,8 @@ import donnees
 from composants import degres_minutes
 
 ICI = Path(__file__).resolve().parent
-GUIDES = ICI.parent / "data/raw/caraibes/guides"
-INDEX_GPS = ICI.parent / "data/raw/caraibes/points-gps.csv"
+GUIDES = donnees.imp.RAW / "guides"  # les guides du bassin (D101)
+INDEX_GPS = donnees.imp.CSV_POINTS
 FONDS = ICI / "assets/carte"
 REPARTITION = ICI / "contenu/fonds.json"  # {lieu : archive}, écrit par etl/fond_carte.py
 PHOTOS_VALIDEES = ICI / "contenu/photos-escales.json"  # {lieu : [photo]}, photos libres validées par le fondateur
@@ -139,13 +139,13 @@ def passages():
             continue
         for (numero, spots), (ligne, section, h2) in zip(par_fiche.items(), lignes):
             for spot in spots:
-                res[f"caraibes-gps/{numero}/{spot}"] = passage(ligne, section, h2)
+                res[f"{donnees.imp.DATASET}/{numero}/{spot}"] = passage(ligne, section, h2)
     for chemin in sorted(GUIDES.glob("[gm]*.md")):  # Guadeloupe, Grenadines, Martinique
         h2 = None
         for s in lire_guide(chemin):
             h2 = s if s["niveau"] == 2 or h2 is None else h2
             for ligne in s["lignes"]:
-                res.setdefault(f"guides-gp-vc-gd/{chemin.name}/{ligne['nom']}", passage(ligne, s, h2))
+                res.setdefault(f"{donnees.imp.DATASET_GUIDES}/{chemin.name}/{ligne['nom']}", passage(ligne, s, h2))
     return res
 
 
@@ -156,8 +156,8 @@ def archives():
     repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
     groupes = set(repartition.values())
     autres = {c.stem: page_lieu.emprise_fond(c.stem) for c in sorted(FONDS.glob("*.pmtiles"))
-              if c.stem not in groupes and c.stem != "antilles" and not c.stem.startswith("relief-") and c.stat().st_size >= 127}
-    # antilles : fond de l'accueil, trop peu détaillé ; relief-* : les altitudes du cinéma 3D (D086), pas un fond de carte
+              if c.stem not in groupes and c.stem != donnees.B["fond"] and not c.stem.startswith("relief-") and c.stat().st_size >= 127}
+    # le fond du bassin : celui de l'accueil, trop peu détaillé ; relief-* : les altitudes du cinéma 3D (D086), pas un fond de carte
     return {k: v for k, v in repartition.items() if (FONDS / f"{v}.pmtiles").exists()}, autres
 
 

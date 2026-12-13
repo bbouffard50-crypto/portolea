@@ -24,7 +24,7 @@ from page_lieu import ancetres, bloc_fil
 ESCALES = ("mouillage", "port_marina")
 LIBELLE = {"mouillage": "Mouillage", "port_marina": "Port"}
 imp = donnees.imp
-BASSIN = ("Antilles", f"/{donnees.LANGUE}/{donnees.BASSIN}/")
+BASSIN = (donnees.NOM_BASSIN, f"/{donnees.LANGUE}/{donnees.BASSIN}/")
 ICI = Path(__file__).resolve().parent
 CONTENU = ICI / "contenu/zones"
 FAITS = donnees.RACINE / "data/raw/wikidata/pays.json"
@@ -614,7 +614,7 @@ def construire(d, publiees, c=None):
         if not lieux and enfants:
             corps += '<ul class="h-liens">' + "".join(
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
-        ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else "Antilles"
+        ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else donnees.NOM_BASSIN
         precis = ""
         if len(chemins_par_nom[(nom, z["pays"])]) > 1:
             parent = donnees.nom_zone(d["par_cle"][z["parent"]]) if z.get("parent") in d["par_cle"] else None
@@ -635,10 +635,11 @@ def construire(d, publiees, c=None):
     corps = (f'<ul class="h-liens"><li><a class="h-lien" href="{BASSIN[1]}mouillages/">Tous les mouillages</a></li>'
              f'<li><a class="h-lien" href="{BASSIN[1]}ports/">Tous les ports et marinas</a></li></ul>'
              f'<div class="h-regions">{bloc_regions(d)}</div>')
-    pages.append(page(fil + [("Antilles", None)], "Bassin", "Toutes les destinations des Antilles",
+    du = donnees.DU_BASSIN
+    pages.append(page(fil + [(BASSIN[0], None)], "Bassin", f"Toutes les destinations {du}",
                       e(compte(escales, publiees, d)), corps, BASSIN[1],
-                      "Destinations des Antilles : mouillages et ports par pays | Portolea",
-                      "De Miami au Venezuela : les pays, îles et archipels des Antilles, et leurs mouillages et ports."))
+                      f"Destinations {du} : mouillages et ports par pays | Portolea",
+                      f"{donnees.ETENDUE_MAJ} : les pays, îles et archipels {du}, et leurs mouillages et ports."))
 
     for type_ in ESCALES:
         pluriel = donnees.TYPES[type_][2]
@@ -651,8 +652,8 @@ def construire(d, publiees, c=None):
             chapo_ = f"{n} mouillages classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. {chapo_}"
             corps_ = (bloc_classement(d, c["par_zone"][None], c, bassin=True)
                       + f'<h2 class="t-h2">Tous les mouillages, pays par pays</h2>{corps_}')
-        pages.append(page(fil + [BASSIN, (pluriel.capitalize(), None)], "Bassin", f"{pluriel.capitalize()} des Antilles",
+        pages.append(page(fil + [BASSIN, (pluriel.capitalize(), None)], "Bassin", f"{pluriel.capitalize()} {du}",
                           e(chapo_), corps_,
-                          f"{BASSIN[1]}{donnees.TYPES[type_][0]}/", f"{pluriel.capitalize()} des Antilles | Portolea",
-                          f"Tous les {pluriel} des Antilles répertoriés par Portolea, pays par pays."))
+                          f"{BASSIN[1]}{donnees.TYPES[type_][0]}/", f"{pluriel.capitalize()} {du} | Portolea",
+                          f"Tous les {pluriel} {du} répertoriés par Portolea, pays par pays."))
     return pages

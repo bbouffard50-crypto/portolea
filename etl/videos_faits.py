@@ -61,7 +61,7 @@ a.innerText = 'TITRE : ' + document.title.replace(/^\(\d+\) /, '') + '\nDESCRIPT
 document.body.replaceChildren(a);
 'prêt : ' + lignes.length + ' lignes de transcription'""".replace("CARACTERES", str(CARACTERES))
 
-SYSTEME = """Tu es le documentaliste nautique de Portolea, guide collaboratif des mouillages et ports des Antilles.
+SYSTEME = """Tu es le documentaliste nautique de Portolea, guide collaboratif des mouillages et ports DU_BASSIN.
 On te donne le dossier d'un lieu (ce que la fiche sait déjà : « connu », « guide » ; les champs vides : « manquants », avec leurs
 valeurs permises) et les vidéos YouTube rattachées à ce lieu. Lis chaque vidéo dans le Chrome du fondateur (outils claude-in-chrome) :
 ouvre un onglet (tabs_create_mcp) ; pour chaque vidéo, navigate vers son adresse, javascript_tool avec le script ci-dessous,
@@ -85,7 +85,7 @@ Réponds ensuite :
 Une vidéo sans parole utile (musique, « Heat. ») ne donne rien : c'est normal.
 Réponds uniquement par le JSON demandé.
 Script :
-""" + LECTURE
+""".replace("DU_BASSIN", donnees.DU_BASSIN) + LECTURE
 
 _P = {"type": "object", "additionalProperties": False, "required": ["champ", "valeur", "confiance", "url", "justification"],
       "properties": {"champ": {"type": "string"}, "valeur": {"type": "string"}, "confiance": {"type": "string", "enum": list(ci.CONFIANCES)},

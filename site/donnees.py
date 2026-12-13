@@ -11,11 +11,19 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "etl"))
+import bassin  # noqa: E402
 import import_points_gps as imp  # noqa: E402
 from corrections import ACTIVITES  # noqa: E402,F401 : catalogue des activités cochées dans l'admin
 
 LANGUE = "fr"
-BASSIN = "antilles"
+# Le bassin courant (D101, data/bassins/<slug>.json) : slug d'URL, nom, étendue et compléments de nom (« du bassin », « au bassin »).
+B = bassin.courant()
+BASSIN = B["slug"][LANGUE]
+NOM_BASSIN = B["nom"][LANGUE]
+DU_BASSIN = B["complement"][LANGUE]["de"]
+AU_BASSIN = B["complement"][LANGUE]["a"]
+ETENDUE = B["etendue"][LANGUE]
+ETENDUE_MAJ = ETENDUE[:1].upper() + ETENDUE[1:]
 DATE_DONNEES = "20 novembre 2026"  # date de vérification des guides
 DATE_DONNEES_ISO = "2026-11-20"
 SEUIL_AUTRES = 3  # D058 : l'accueil cite les autres zones à partir de 3 escales
@@ -25,47 +33,13 @@ TYPES = {
     "port_marina": ("ports", "port", "ports"),
 }
 
-# Destinations de l'accueil, du nord au sud : (région, présentation, zones). Clé de zone : le pays, ou une île
+# Destinations de l'accueil, du nord au sud : (région, présentation, zones), lues dans le bassin. Clé de zone : le pays, ou une île
 # quand le pays ISO n'est qu'un regroupement administratif (Pays-Bas caribéens, États-Unis).
-# Les présentations s'appuient sur les guides du fondateur (data/raw/caraibes/guides).
-REGIONS = [
-    ("Floride, Bahamas et Turks-et-Caïcos",
-     "Depuis Miami, la traversée du Gulf Stream mène aux bancs peu profonds des Bahamas : Bimini, les Abacos, "
-     "les Exumas et leur parc marin. Les Turks-et-Caïcos ferment la route au sud-est.",
-     ["US/region:Floride", "BS", "TC"]),
-    ("Grandes Antilles",
-     "Les marinas et les ports d’entrée de Cuba, des Caïmans, de la Jamaïque, de la République dominicaine "
-     "et de Porto Rico. Portolea ne conseille pas d’escale en Haïti.",
-     ["CU", "KY", "JM", "HT", "DO", "PR"]),
-    ("Îles Vierges",
-     "Deux pays à quelques milles l’un de l’autre, chacun avec ses formalités. Baies abritées, champs de bouées "
-     "et sites protégés : le parc national de St John, The Baths, l’épave du RMS Rhone.",
-     ["VI", "VG"]),
-    ("Petites Antilles du nord",
-     "D’Anguilla à la Dominique : le lagon de Saint-Martin, Gustavia, English Harbour à Antigua, la Guadeloupe "
-     "et ses archipels. Saint-Martin réunit deux pays sur une même île.",
-     ["AI", "MF", "SX", "BL", "BQ/ile:Saba", "BQ/ile:Saint-Eustache", "KN", "AG", "MS", "GP", "DM"]),
-    ("Petites Antilles du sud",
-     "La Martinique et ses marinas du Marin et de la Pointe du Bout ouvrent le sud. Sainte-Lucie, la Barbade et Trinité-et-Tobago entourent les Grenadines, de Bequia aux Tobago Cays et à "
-     "Carriacou. Les grands chantiers de la zone sont à Chaguaramas et dans le sud de la Grenade.",
-     ["MQ", "LC", "BB", "VC", "GD", "TT"]),
-    ("Îles ABC et Venezuela",
-     "Aruba, Bonaire et Curaçao ont chacune leurs formalités ; à Bonaire, le parc marin interdit l’ancre. "
-     "Les îles vénézuéliennes figurent comme repères, sans escale conseillée.",
-     ["AW", "BQ/ile:Bonaire", "CW", "VE"]),
-]
-HORS_ACCUEIL = {"UM"}  # La Navasse : refuge fermé au public
-PAYS_COURT = {"VC": "Saint-Vincent"}  # pour départager deux zones de même nom sans allonger le lien
-
-# Lieux proposés sous le champ de recherche (clés d'import).
-EXEMPLES = [
-    "caraibes-gps/4.03/Marigot Bay",
-    "caraibes-gps/3.24/Nelson’s Dockyard",
-    "caraibes-gps/3.13/Anse du Colombier",
-    "caraibes-gps/3.36/Prince Rupert Bay",
-]
-# Destinations de l'accueil en cartes-photo (D060) : les grandes bases de croisière, dans l'ordre voulu par le fondateur.
-DESTINATIONS_ACCUEIL = ["MQ", "GP", "VC", "GD", "BS", "VG", "AG", "LC"]
+REGIONS = [(x["nom"], x["texte"], x["zones"]) for x in B["regions"]]
+HORS_ACCUEIL = set(B["hors_accueil"])  # pays présents dans les données mais absents de l'accueil (La Navasse : refuge fermé au public)
+PAYS_COURT = B["pays_court"]  # pour départager deux zones de même nom sans allonger le lien
+EXEMPLES = B["exemples"]  # lieux proposés sous le champ de recherche (clés d'import)
+DESTINATIONS_ACCUEIL = B["destinations_accueil"]  # cartes-photo de l'accueil (D060), dans l'ordre voulu par le fondateur
 
 REPERE_ILE = "Repère d’île / îlot"
 LIBELLE_SOUS_TYPE = {
@@ -181,7 +155,7 @@ def charger(brouillons=False):
     chemins = chemins_zones(zones)
     total, par_type = compter(par_cle, lieux)
     return {
-        "zones": zones, "lieux": lieux, "par_cle": par_cle, "lieux_par_cle": {x["ext_key"]: x for x in lieux},
+        "bassin": B, "zones": zones, "lieux": lieux, "par_cle": par_cle, "lieux_par_cle": {x["ext_key"]: x for x in lieux},
         "chemins": chemins, "chemins_lieux": chemins_lieux(lieux, chemins, par_cle),
         "total": total, "par_type": par_type,
     }

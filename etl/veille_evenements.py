@@ -50,7 +50,7 @@ USER_AGENT = "portolea-etl/0.1 (guide nautique Portolea ; calendrier des escales
 PAUSE_S = 2
 MAX_ICS = 30  # fichiers .ics lus par page
 ECHECS_SIGNAL = 2
-DECALAGE_H = 4  # heure des Antilles (UTC-4) pour dater un instant UTC
+DECALAGE_H = -calendrier.donnees.B["decalage_utc_h"]  # heure locale du bassin (D101) pour dater un instant UTC
 SEUIL_NOM = 0.85
 ECART_J = 7  # une édition annoncée que la source déplace de plus d'une semaine est signalée
 

@@ -103,7 +103,7 @@ def _coord(valeur, axe):
         v = float(valeur)
     except (TypeError, ValueError):
         raise ValueError("Latitude et longitude en degrés décimaux, ou statut « sans position ».") from None
-    lo, hi = imp.BBOX[axe]
+    lo, hi = imp.bassin.emprise(imp.B)[axe]  # l'emprise du bassin des données ; sans bassin, le monde (D101)
     if not lo <= v <= hi:
         raise ValueError(f"{'Latitude' if axe == 'lat' else 'Longitude'} {v} hors de la zone couverte ({lo} à {hi}).")
     return round(v, 7)  # précision des sources OSM : relire une position ne la modifie pas

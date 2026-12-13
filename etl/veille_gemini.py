@@ -16,6 +16,8 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+import bassin  # même dossier (D101)
+
 RACINE = Path(__file__).resolve().parent.parent
 CACHE = RACINE / "data/review/veille-ia.json"
 MODELE = os.environ.get("GEMINI_MODELE", "gemini-3.5-flash-lite")
@@ -131,7 +133,7 @@ def schema_redaction(genres):
 
 
 def consigne_redaction(c, texte):
-    return ("Tu rédiges pour Portolea, guide nautique des Antilles, la présentation d'un événement nouveau. Écris avec tes mots "
+    return (f"Tu rédiges pour Portolea, guide nautique {bassin.courant()['complement']['fr']['de']}, la présentation d'un événement nouveau. Écris avec tes mots "
             "à partir des faits ci-dessous : ce qui s'y passe et l'ambiance, sans recopier ni paraphraser la page, sans citer de "
             "source, de site, d'organisateur ni de date précise, sans superlatif publicitaire. N'affirme que ce que les faits disent.\n"
             f"Faits : {json.dumps(c, ensure_ascii=False)}\n\n--- Page ---\n{texte}")

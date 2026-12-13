@@ -21,7 +21,8 @@ from composants import milles  # noqa: E402
 
 FONDATEUR = ("texte", "conseil", "quand", "prochaine", "relu", "nom", "genre", "mois")  # colonnes gardées telles quelles
 MAX_LIEUX = 8
-EMPRISE = (8.0, 28.0, -88.0, -58.0)  # lat min, lat max, lon min, lon max : Antilles, Floride, Venezuela
+_E = donnees.bassin.emprise(donnees.B, "emprise_evenements")  # l'emprise des événements du bassin (D101)
+EMPRISE = (*_E["lat"], *_E["lon"])  # lat min, lat max, lon min, lon max
 
 
 def identifiant(ev, zone):

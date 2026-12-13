@@ -14,7 +14,7 @@ MIN_ZONE = 10  # mouillages classés pour qu'une île, un archipel ou un pays se
 NIVEAUX = ("ile", "archipel", "pays")  # jamais une sous-zone (région)
 TOP = 3  # rangs qui portent le badge
 TOP_LARGE, MIN_LARGE = 10, 30  # top 10 quand la zone de référence compte au moins 30 classés
-BASSIN = ("Antilles", f"/{donnees.LANGUE}/{donnees.BASSIN}/")
+BASSIN = (donnees.NOM_BASSIN, f"/{donnees.LANGUE}/{donnees.BASSIN}/")
 VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "palmares": [], "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
 
 
@@ -48,7 +48,7 @@ def calculer(d, scores, genre="mouillage"):
     # Une zone qui ne garde pas MIN_ZONE membres (ses mouillages partis vers une sous-zone de référence) rend les siens au bassin.
     for z in [z for z, cles in membres.items() if z and len(cles) < MIN_ZONE]:
         membres[None].extend(membres.pop(z))
-    membres[None] = list(classes)  # le bassin classe tous les mouillages : l'accueil y lit le top des Antilles
+    membres[None] = list(classes)  # le bassin classe tous les mouillages : l'accueil y lit le top du bassin
     rangs, par_zone, bassin = {}, {}, {}
     for z, cles in sorted(membres.items(), key=lambda zc: zc[0] is None):
         valeur = {k: (classes[k]["note"], classes[k]["part_connue"]) for k in cles}

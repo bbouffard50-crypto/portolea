@@ -181,7 +181,7 @@ def contenu(config):
             # La une : la photo, puis la feuille qui mord dessus (titre et formulaire), et les idées de croisière à côté.
             f'<section class="i-une{"" if vue else " i-une--sans"}" data-une>{vue}<div class="i-une__corps">'
             '<div class="i-feuille"><p class="i-surtitre">Itinéraire de croisière</p>'
-            '<h1 class="t-h1">Composez votre croisière aux Antilles</h1>'
+            f'<h1 class="t-h1">Composez votre croisière {donnees.AU_BASSIN}</h1>'
             '<p class="t-lead">Dites d’où vous partez et ce que vous rêvez de voir&nbsp;: Portolea compose le programme jour par jour, '
             'à la mesure de votre bateau et de votre équipage.</p>'
             f'{demo}<div class="i-saisie" data-saisie>{acces}{formulaire()}</div></div>'
@@ -207,8 +207,8 @@ def donnees_page(d, a_construire=None, rangs=None):
 def construire():
     config = page_compte.configuration()
     return [{"nom": "itineraire", "chemin": CHEMIN.strip("/") + "/index.html", "url": f"{SITE_URL}{CHEMIN}",
-             "titre": "Itinéraire de croisière aux Antilles, jour par jour | Portolea",
-             "description": "Composez votre itinéraire de croisière aux Antilles : programme jour par jour selon votre bateau, votre équipage, "
+             "titre": f"Itinéraire de croisière {donnees.AU_BASSIN}, jour par jour | Portolea",
+             "description": f"Composez votre itinéraire de croisière {donnees.AU_BASSIN} : programme jour par jour selon votre bateau, votre équipage, "
                             "le vent de la saison, les heures de jour, les formalités et l’avitaillement.",
              "json_ld": json_ld(noeuds_site()), "contenu": typo(contenu(config)), "contenu_apercu": None, "symboles": "",
              "scripts": ["site.js", "carte.js", "itineraire.js", "itineraire-page.js", "itineraire-envoi.js"], "index": False}]

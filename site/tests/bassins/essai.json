@@ -1,0 +1,25 @@
+{
+  "_source": "Bassin fictif des tests (D101) : un pays, aucun lieu, aucune donnée brute. Il doit se charger sans erreur.",
+  "slug": {"fr": "essai", "en": "trial", "de": "probe", "es": "ensayo", "pl": "proba"},
+  "nom": {"fr": "Essai", "en": "Trial", "de": "Probe", "es": "Ensayo", "pl": "Próba"},
+  "etendue": {"fr": "de Brest à Lorient", "en": "from Brest to Lorient"},
+  "complement": {"fr": {"de": "de l’Essai", "a": "à l’Essai"}, "en": {"de": "to the Trial"}},
+  "pays": ["FR"],
+  "hors_accueil": [],
+  "pays_court": {},
+  "emprise": {"lat": [47.0, 49.0], "lon": [-5.5, -2.0]},
+  "emprise_evenements": {"lat": [47.0, 49.0], "lon": [-5.5, -2.0]},
+  "decalage_utc_h": 1,
+  "fond": "essai",
+  "sources": {"dossier": "data/raw/essai", "jeu_points": "essai-gps", "jeu_guides": "guides-essai"},
+  "rose_des_vents": {"O": 40, "SO": 30, "NO": 15, "N": 5, "NE": 4, "E": 3, "SE": 2, "S": 1},
+  "regions": [{"nom": "Bretagne sud", "texte": "Un bassin de démonstration.", "zones": ["FR"]}],
+  "exemples": [],
+  "destinations_accueil": [],
+  "textes": {
+    "preparer": "Marées et coefficients, abris par vent d’ouest",
+    "abri_tempete": "Abri de tempête",
+    "abri_tempete_reglemente": "Abri de tempête réglementé",
+    "rose_exemple": {"secteurs": ["O", "SO"], "texte": "Abritée des vents d’ouest. Autres secteurs non confirmés."}
+  }
+}

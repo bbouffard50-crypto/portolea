@@ -6,12 +6,16 @@ Code pur : barèmes et règles en tables (referentiel.py). Un critère sans vale
 import csv
 import json
 import re
+import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
 
 import avis_officiels
 import referentiel as R
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "etl"))
+import bassin  # noqa: E402
 
 # Avis publiés des membres (D042, etl/avis_membres.py) : jamais de texte, seulement notes, dates et critères.
 AVIS_CSV = Path(__file__).resolve().parent.parent / "data/review/avis-membres.csv"
@@ -30,7 +34,7 @@ _AVIS = None
 
 TENUE_FOND = {"sable": 10, "vase_compacte": 9, "sable_vaseux": 8, "vase": 7, "vase_molle": 5, "gravier": 4, "galets": 3,
               "herbier": 2, "corail": 1, "roche": 1, "dalle": 0}  # barème du fondateur (24/11), corail ajouté
-POIDS_VENT = {"E": 35, "NE": 25, "SE": 20, "N": 7, "S": 5, "NO": 3, "SO": 3, "O": 2}  # part du vent annuel aux Antilles (à recalculer, ERA5)
+POIDS_VENT = bassin.courant()["rose_des_vents"]  # part du vent annuel par secteur dans le bassin (D101 ; à recalculer, ERA5)
 PRESENT = ("sur_place", "proximite")
 
 USAGES = {  # libellé, exclusions (critère, note maximale qui exclut, raison), poids

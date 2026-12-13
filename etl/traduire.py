@@ -43,7 +43,7 @@ SCHEMA = {"type": "object", "required": ["traductions"],
           "properties": {"traductions": {"type": "array", "items": {
               "type": "object", "required": ["i", "texte"],
               "properties": {"i": {"type": "integer"}, "texte": {"type": "string"}}}}}}
-SYSTEME = """Tu es le traducteur de Portolea, guide nautique des Antilles pour les marins. Tu traduis du français vers le {langue}
+SYSTEME = """Tu es le traducteur de Portolea, guide nautique DU_BASSIN pour les marins. Tu traduis du français vers le {langue}
 des blocs de texte d'un site web (titres, phrases, libellés, questions-réponses). Réponds uniquement par le JSON demandé.
 
 Règles :
@@ -58,7 +58,7 @@ Règles :
 - Garde la syntaxe Markdown ou les symboles (·, —, ›) tels quels s'il y en a.
 - Glossaire (français → {langue}) :
 {glossaire}
-"""
+""".replace("DU_BASSIN", i18n.bassin.courant()["complement"]["fr"]["de"])
 
 
 def glossaire(lg):

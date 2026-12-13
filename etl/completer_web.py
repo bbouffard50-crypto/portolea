@@ -40,7 +40,7 @@ CACHE = RACINE / "data/raw/web"
 SORTIE = am.WEB
 COLONNES = ["lieu", "champ", "valeur", "source", "url", "date", "relu"]
 AGENT = "portolea-etl/0.1"  # sans parenthèses : le miroir français d'Overpass les refuse (403)
-OVERPASS = ["https://overpass.openstreetmap.fr/api/interpreter",  # couvre les Antilles françaises, peu chargé
+OVERPASS = ["https://overpass.openstreetmap.fr/api/interpreter",  # couvre les Antilles françaises, peu chargé (bassin antilles)
             "https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 WIKIDATA = "https://query.wikidata.org/sparql"
 EMODNET = "https://rest.emodnet-bathymetry.eu/depth_sample"

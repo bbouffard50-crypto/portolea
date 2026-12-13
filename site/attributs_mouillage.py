@@ -14,10 +14,14 @@ La provenance reste interne (CLAUDE.md §5) : la fiche n'affiche que la valeur.
 """
 import csv
 import re
+import sys
 from pathlib import Path
 
 import evaluation  # noqa: E402
 import referentiel  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "etl"))
+import bassin  # noqa: E402
 
 ICI = Path(__file__).resolve().parent
 CORRECTIONS = ICI.parent / "data/review/attributs-mouillages.csv"
@@ -543,9 +547,9 @@ def pastilles(a):
     elif nuit == "jour":
         o.append(("alerte", "sun", "Mouillage de jour"))
     if a.get("abri_cyclonique") == "oui":
-        o.append(("succes", "wind", "Trou à cyclone"))
+        o.append(("succes", "wind", bassin.courant()["textes"]["abri_tempete"]))
     elif a.get("abri_cyclonique") == "reglemente":
-        o.append(("reglement", "wind", "Abri cyclonique réglementé"))
+        o.append(("reglement", "wind", bassin.courant()["textes"]["abri_tempete_reglemente"]))
     if a.get("clearance") == "oui":
         o.append(("reglement", "stamp", "Clearance sur place"))
     return o

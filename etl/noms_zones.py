@@ -18,12 +18,13 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "etl"))
 sys.path.insert(0, str(RACINE / "site"))
+import bassin  # noqa: E402
 import donnees  # noqa: E402
 from wikidata_zones import appel  # noqa: E402
 
 SORTIE = RACINE / "data/raw/wikidata/noms-zones.json"
 PAYS = RACINE / "data/raw/wikidata/pays.json"
-LANGUES = ("fr", "en", "es", "nl", "de", "it", "pap", "pl")  # langues prévues du site (D043 : pl), plus le néerlandais et le papiamento des îles ABC
+LANGUES = tuple(bassin.langues()["site"] + bassin.langues()["zones_en_plus"])  # data/ref/langues.json (D101) : les langues du site, plus celles des îles
 RAYON_KM = {"ile": 25, "archipel": 80, "region": 50}  # écart toléré entre la position Wikidata et le centre des escales
 ALIAS_MAX = 6
 # Alias écartés : codes (« GRN », « ISO 3166-1:CW », « Mart. »), articles liés (« Culture saintoise », « History of… »).

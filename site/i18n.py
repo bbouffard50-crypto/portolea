@@ -13,6 +13,7 @@ import hashlib
 import html
 import json
 import re
+import sys
 from collections import defaultdict
 from datetime import date
 from functools import lru_cache
@@ -20,20 +21,25 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
+sys.path.insert(0, str(RACINE / "etl"))
+import bassin  # noqa: E402
+
 DOSSIER = RACINE / "data/traductions"
 COLONNES = ["cle", "source", "texte", "date", "relu"]
 DEFAUTS = RACINE / "data/review/traductions-defauts.csv"  # traductions refusées par etl/traduire.py (à revoir à la main)
 
-LANGUES = ("fr", "en", "de", "es", "pl")
-PIVOT = "fr"
+_LANGUES = bassin.langues()  # data/ref/langues.json (D101) : la même liste que etl/noms_zones.py
+LANGUES = tuple(_LANGUES["site"])
+PIVOT = _LANGUES["pivot"]
 AUTRES = tuple(lg for lg in LANGUES if lg != PIVOT)
-X_DEFAULT = "en"
+X_DEFAULT = _LANGUES["x_default"]
 SITEMAP_MAX = 40_000  # URL par fichier de sitemap (limite des moteurs : 50 000)
-NOMS = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "pl": "Polski"}
-LOCALES = {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "pl": "pl_PL"}
-# Segments d'URL traduits (D003, D058) : bassin et ses pages mouillages / ports. Les autres segments fixes restent en français.
+NOMS = _LANGUES["noms"]
+LOCALES = _LANGUES["locales"]
+# Segments d'URL traduits (D003, D058) : chaque bassin (son slug par langue, D101) et ses pages mouillages / ports.
+# Les autres segments fixes restent en français.
 SEGMENTS = {
-    "antilles": {"en": "caribbean", "de": "karibik", "es": "caribe", "pl": "karaiby"},
+    **{b["slug"][PIVOT]: {lg: b["slug"][lg] for lg in AUTRES} for b in bassin.tous()},
     "mouillages": {"en": "anchorages", "de": "ankerplaetze", "es": "fondeaderos", "pl": "kotwicowiska"},
     "ports": {"en": "ports", "de": "haefen", "es": "puertos", "pl": "porty"},
 }
@@ -408,11 +414,13 @@ def bascule(texte, lg, versions, publiees=None):
 def racine(site, publiees):
     """La page x-default à la racine : choix de langue, en anglais, vers les accueils publiés."""
     langues = [lg for lg in LANGUES if f"/{lg}/" in publiees]
+    b = bassin.courant()
+    guide, etendue = f"nautical guide {b['complement']['en']['de']}", b["etendue"]["en"]  # la page racine est en anglais
     return "\n".join([
         "<!doctype html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        "<title>Portolea — nautical guide to the Caribbean</title>",
-        '<meta name="description" content="Anchorages, ports and marinas from Miami to Venezuela: seabed, shelter, rules and '
+        f"<title>Portolea — {guide}</title>",
+        f'<meta name="description" content="Anchorages, ports and marinas {etendue}: seabed, shelter, rules and '
         'services ashore. Choose your language.">',
         f'<link rel="canonical" href="{site}/">',
         *(f'<link rel="alternate" hreflang="{lg}" href="{site}/{lg}/">' for lg in langues),
@@ -420,7 +428,7 @@ def racine(site, publiees):
         '<link rel="stylesheet" href="/assets/site.css">', "</head>", "<body>",
         '<div class="n-scope s-page"><main id="contenu"><div class="s-contenu"><section class="s-section">',
         '<h1 class="t-h1">Portolea</h1>',
-        '<p class="t-lead">Nautical guide to the Caribbean, from Miami to Venezuela: anchorages, ports and marinas, with the '
+        f'<p class="t-lead">{guide[:1].upper()}{guide[1:]}, {etendue}: anchorages, ports and marinas, with the '
         "seabed, the shelter, the rules and the services ashore.</p>",
         '<h2 class="t-h2">Choose your language</h2>', '<ul class="s-pied__liens">',
         *(f'  <li><a href="/{lg}/" lang="{lg}" hreflang="{lg}">{NOMS[lg]}</a></li>' for lg in langues),
@@ -476,7 +484,7 @@ def multilingue(fichiers, d, site, scripts):
             t = re.sub(r'(src="/assets/)([a-z0-9_-]+\.js)', rf"\1{lg}/\2", t)
             t = t.replace('data-index="/assets/recherche.json', f'data-index="/assets/recherche.{lg}.json')
             t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
-            t = t.replace('data-zones="/assets/zones.json', f'data-zones="/assets/zones.{lg}.json')  # carte des Antilles (D060 lot B)
+            t = t.replace('data-zones="/assets/zones.json', f'data-zones="/assets/zones.{lg}.json')  # carte du bassin (D060 lot B)
             versions[chemin_de(c)][lg] = cible
             traduites[(lg, c)] = (cible, t)
         rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,

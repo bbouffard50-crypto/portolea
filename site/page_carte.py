@@ -1,7 +1,7 @@
-"""Page « Carte des Antilles » (D060, lot B) : /fr/carte/.
+"""Page « Carte du bassin » (D060, lot B ; D101) : /fr/carte/.
 
 Une barre fine (H1, une phrase), puis la carte MapLibre des zones sur toute la hauteur de l'écran (carte-zones.js, fond
-site/assets/carte/antilles.pmtiles servi par carte.js) : les pays de loin, les îles de près, un clic ou un toucher sur un nom
+site/assets/carte/<fond du bassin>.pmtiles servi par carte.js) : les pays de loin, les îles de près, un clic ou un toucher sur un nom
 ouvre sa page. Sous la carte, pour les robots et le clavier, l'annuaire des régions de /fr/antilles/ (page_accueil.bloc_regions).
 Les zones (nom, page, niveau d'affichage, centre) sont dans /assets/zones.json, tiré de page_zone.zones_carte ; i18n en fait
 une version par langue (noms et chemins).
@@ -12,8 +12,8 @@ from composants import SITE_URL, e, json_ld, noeuds_site
 from page_accueil import bloc_regions
 
 CHEMIN = f"/{donnees.LANGUE}/carte/"
-TITRE = "Carte des Antilles"
-DESCRIPTION = ("Toutes les destinations de Portolea sur une carte, de Miami au Venezuela : choisissez une île ou un pays "
+TITRE = f"Carte {donnees.DU_BASSIN}"
+DESCRIPTION = (f"Toutes les destinations de Portolea sur une carte, {donnees.ETENDUE} : choisissez une île ou un pays "
                "pour ouvrir sa page, ses mouillages et ses ports.")
 
 
@@ -39,10 +39,10 @@ def construire(d):
         '<div class="m-page">',
         '<div class="s-contenu m-barre">',
         f'<h1 class="m-titre">{TITRE}</h1>',
-        '<p class="m-phrase">De Miami au Venezuela, les pays de loin et les îles de près&nbsp;: un clic sur un nom ouvre sa page.</p>',
+        f'<p class="m-phrase">{donnees.ETENDUE_MAJ}, les pays de loin et les îles de près&nbsp;: un clic sur un nom ouvre sa page.</p>',
         "</div>",
-        '<div class="m-plan" data-fond="/assets/carte/antilles.pmtiles" data-polices="/assets/carte/polices/" data-zones="/assets/zones.json" '
-        'role="region" aria-label="Carte des Antilles : les pays de loin, les îles de près ; un clic sur un nom ouvre la page de la destination">',
+        f'<div class="m-plan" data-fond="/assets/carte/{donnees.B["fond"]}.pmtiles" data-polices="/assets/carte/polices/" data-zones="/assets/zones.json" '
+        f'role="region" aria-label="{TITRE} : les pays de loin, les îles de près ; un clic sur un nom ouvre la page de la destination">',
         '<div class="m-plan__vue"></div>',
         '<p class="m-plan__attente" aria-hidden="true">Chargement de la carte…</p>',
         '<noscript><p class="m-plan__attente">La carte a besoin de JavaScript. Les destinations sont listées ci-dessous.</p></noscript>',
@@ -56,7 +56,7 @@ def construire(d):
         "</section>", "</div>"])
     graphe = noeuds_site() + [
         {"@type": "WebPage", "@id": url, "url": url, "name": TITRE, "description": DESCRIPTION, "inLanguage": donnees.LANGUE,
-         "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": "Antilles", "description": "De Miami au Venezuela"}},
+         "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": donnees.NOM_BASSIN, "description": donnees.ETENDUE_MAJ}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Portolea", "item": f"{SITE_URL}/{donnees.LANGUE}/"},
             {"@type": "ListItem", "position": 2, "name": TITRE, "item": url}]}]

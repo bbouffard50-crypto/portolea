@@ -54,7 +54,7 @@ META = re.compile(r"\b(?:une|des|les|aucune|plusieurs|certaines|d['’]autres) s
                   r"|(?:^|[\s«(])(?:je\s|j[’'](?:ai|avais|en|y)\b)|\bcitée?s? comme\b|\brécits?\b|comptes? rendus|\bpas trouvé\b", re.I)
 GENERIQUES = {"ile", "isla", "island", "los", "las", "les", "the", "st", "saint", "cay", "cays", "cote", "baie", "de", "du", "et"}
 
-SYSTEME = """Tu es rédacteur de Portolea, guide nautique collaboratif des Antilles, pour des équipages de voiliers de croisière.
+SYSTEME = """Tu es rédacteur de Portolea, guide nautique collaboratif DU_BASSIN, pour des équipages de voiliers de croisière.
 On te donne le dossier d'une île (ou d'un archipel, d'une région) : son pays, la zone qui la contient, ses mouillages et ports
 connus et ce que les guides en disent. Cherche d'abord sur le web (6 recherches et 6 pages au plus, en français, en anglais ou en
 espagnol : sites officiels, parcs et réserves marines, douanes, autorités portuaires, offices du tourisme, Wikipédia en suivant
@@ -83,7 +83,7 @@ Règles :
 - Noms exacts des lieux (pas « Cooper » pour Cooper Island) ; distances et directions vérifiées sur la carte.
 - Aucune coordonnée GPS, aucune adresse web dans les textes, aucune date de mise à jour. Pas de formule répétée
   (« sans garantie », « à vérifier ») : un chiffre douteux n'est pas donné.
-Réponds uniquement par le JSON demandé."""
+Réponds uniquement par le JSON demandé.""".replace("DU_BASSIN", donnees.DU_BASSIN)
 
 VERIFICATEUR = """Tu vérifies, avant publication, la page d'une île écrite pour des équipages de voiliers de croisière. On te donne
 la page (nom, paragraphes, arrivée par la mer, histoire, fêtes) et le dossier qui a servi à l'écrire. Vérifie sur le web (8 recherches

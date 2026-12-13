@@ -1,0 +1,9 @@
+{
+  "_source": "Langues du site (D043, D101). `site` : langues publiées, dans l'ordre du sélecteur ; `pivot` : langue de rédaction ; `x_default` : langue de la page racine ; `zones_en_plus` : langues demandées à Wikidata pour les noms de zones sans être publiées (néerlandais, italien, papiamento des îles ABC).",
+  "site": ["fr", "en", "de", "es", "pl"],
+  "pivot": "fr",
+  "x_default": "en",
+  "noms": {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español", "pl": "Polski"},
+  "locales": {"fr": "fr_FR", "en": "en_US", "de": "de_DE", "es": "es_ES", "pl": "pl_PL"},
+  "zones_en_plus": ["nl", "it", "pap"]
+}

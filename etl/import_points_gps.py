@@ -1,4 +1,4 @@
-"""Import idempotent des lieux Antilles dans PostGIS.
+"""Import idempotent des lieux du bassin (D101, data/bassins) dans PostGIS.
 
 Sources : data/raw/caraibes/points-gps.csv (649 points) et
 georef-guadeloupe-grenadines.csv (escales des guides placées via OSM).
@@ -20,7 +20,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data/raw/caraibes"
+sys.path.insert(0, str(ROOT / "etl"))
+import bassin  # noqa: E402
+
+B = bassin.courant()  # le bassin des données importées (D101)
+RAW = ROOT / B["sources"]["dossier"]
 CSV_POINTS = RAW / "points-gps.csv"
 CSV_PROVENANCE = RAW / "_provenance/provenance.csv"
 CSV_ZONES = RAW / "zones-points.csv"
@@ -29,11 +33,8 @@ CSV_GEOREF_MQ = RAW / "georef-martinique.csv"  # etl/georef_osm.py martinique
 CSV_OSM = RAW / "osm-escales.csv"  # etl/escales_osm.py : mouillages, ports et marinas OpenStreetMap absents des guides
 CSV_RECLASSEMENT = RAW / "reperes-mouillages.csv"  # etl/escales_osm.py : repères des guides devenus mouillages (mouillage OSM à côté)
 DATASET_OSM = "osm"
-DATASET = "caraibes-gps"
-DATASET_GUIDES = "guides-gp-vc-gd"
-
-# Emprise de contrôle : de Miami au Venezuela, Cuba ouest à la Barbade.
-BBOX = {"lat": (5.0, 30.0), "lon": (-90.0, -55.0)}
+DATASET = B["sources"]["jeu_points"]
+DATASET_GUIDES = B["sources"]["jeu_guides"]
 
 TYPES = {
     "Marina": "port_marina",
@@ -47,17 +48,7 @@ TYPES = {
     "Point distinct non confirmé": "poi",
 }
 
-PAYS = {
-    "AG": "Antigua-et-Barbuda", "AI": "Anguilla", "AW": "Aruba", "BB": "Barbade",
-    "BL": "Saint-Barthélemy", "BQ": "Pays-Bas caribéens", "BS": "Bahamas", "CU": "Cuba",
-    "CW": "Curaçao", "DM": "Dominique", "DO": "République dominicaine", "GD": "Grenade", "GP": "Guadeloupe",
-    "HT": "Haïti", "JM": "Jamaïque", "KN": "Saint-Kitts-et-Nevis", "KY": "Îles Caïmans",
-    "LC": "Sainte-Lucie", "MF": "Saint-Martin", "MQ": "Martinique", "MS": "Montserrat", "PR": "Porto Rico",
-    "SX": "Sint Maarten", "TC": "Turks-et-Caïcos", "TT": "Trinité-et-Tobago",
-    "UM": "Îles mineures éloignées des États-Unis", "US": "États-Unis",
-    "VC": "Saint-Vincent-et-les-Grenadines", "VE": "Venezuela",
-    "VG": "Îles Vierges britanniques", "VI": "Îles Vierges américaines",
-}
+PAYS = bassin.noms_pays("fr", B["pays"])  # {code ISO: nom français} des pays du bassin (data/ref/pays.csv)
 NIVEAUX = ("region", "archipel", "ile")  # sous le pays, du plus large au plus précis
 
 
@@ -65,9 +56,7 @@ def parse_coord(value, axis, ext_key):
     if value.strip() == "":
         return None
     v = float(value)
-    lo, hi = BBOX[axis]
-    if not lo <= v <= hi:
-        raise ValueError(f"{ext_key}: {axis}={v} hors emprise {lo}..{hi}")
+    bassin.verifier_position(v if axis == "lat" else None, v if axis == "lon" else None, B, ext_key)
     return v
 
 

@@ -10,6 +10,8 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent / "design-system"))
+sys.path.insert(0, str(ICI.parent / "etl"))
+import bassin  # noqa: E402
 import build_icones as icones  # noqa: E402
 
 SITE_URL = os.environ.get("PORTOLEA_URL") or "https://portolea.example"  # nom de domaine à choisir (vide sur GitHub = non réglé)
@@ -87,7 +89,7 @@ def noeuds_site():
     site = f"{SITE_URL}/"
     return [
         {"@type": "Organization", "@id": f"{site}#organisation", "name": "Portolea", "url": site,
-         "description": "Guide nautique collaboratif des Antilles : mouillages, ports et marinas.",
+         "description": f"Guide nautique collaboratif {bassin.courant()['complement'][LANGUE]['de']} : mouillages, ports et marinas.",
          "logo": {"@type": "ImageObject", "url": f"{site}assets/marque/apple-touch-icon.png", "width": 180, "height": 180},
          "sameAs": ["https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036"],
          "founder": {"@type": "Person", "name": "Benoit Bouffard", "sameAs": "https://www.linkedin.com/in/benoit-bouffard-19587b1b/"}},

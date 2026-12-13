@@ -1,4 +1,4 @@
-"""python3 etl/escales_osm.py            trie les mouillages, ports et marinas OpenStreetMap des Antilles (D035)
+"""python3 etl/escales_osm.py            trie les mouillages, ports et marinas OpenStreetMap du bassin (D035)
    python3 etl/escales_osm.py --telecharger   télécharge d'abord les régions manquantes (Overpass, cache data/raw/osm/)
 
 À partir des réponses Overpass en cache (data/raw/osm/escales-<région>.json : seamark:type anchorage ou harbour,

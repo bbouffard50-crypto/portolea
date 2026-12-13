@@ -35,7 +35,7 @@ import page_compte  # noqa: E402
 import panneau_avis  # noqa: E402
 import page_proposer  # noqa: E402
 import page_itineraire  # noqa: E402  (D040 : générateur d'itinéraire)
-import page_carte  # noqa: E402  (D060 lot B : carte des Antilles)
+import page_carte  # noqa: E402  (D060 lot B : carte du bassin)
 import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
 import classement  # noqa: E402
 import page_lieu  # noqa: E402
@@ -105,19 +105,19 @@ def plan_du_site(pages):
 def resume_pour_ia(d, t, pages_lieux):
     """llms.txt : présentation du site, de ses destinations et de ses fiches, en Markdown, pour les assistants d'IA."""
     o = ["# Portolea", "",
-         f"> Guide nautique collaboratif des Antilles, de Miami au Venezuela : mouillages, ports et marinas. Pour chaque "
+         f"> Guide nautique collaboratif {donnees.DU_BASSIN}, {donnees.ETENDUE} : mouillages, ports et marinas. Pour chaque "
          f"lieu, le fond, l’abri, les règles et les services à terre. {t['lieux']} lieux dans {t['pays']} pays et "
          f"territoires, données vérifiées le {donnees.DATE_DONNEES}.", "",
          "Informations indicatives, non destinées à la navigation : les coordonnées sont des repères, pas des points "
          "d’approche. Consultez les cartes marines et les bulletins officiels.", "",
-         f"- [Carte des Antilles]({SITE_URL}{page_carte.CHEMIN}) : toutes les destinations sur une carte, un clic ouvre la page d’une île ou d’un pays.", ""]
+         f"- [{page_carte.TITRE}]({SITE_URL}{page_carte.CHEMIN}) : toutes les destinations sur une carte, un clic ouvre la page d’une île ou d’un pays.", ""]
     for region, texte, destinations in donnees.destinations(d):
         o += [f"## {region}", "", texte, ""]
         o += [f"- [{x['nom']}]({SITE_URL}{x['url']}) : {x['n']} {'lieu' if x['n'] == 1 else 'lieux'}" for x in destinations]
         o.append("")
     if pages_lieux:
         o += ["## Fiches", ""] + [f"- [{p['titre'].split(' | ')[0]}]({p['url']}) : {p['description']}" for p in pages_lieux] + [""]
-    o += ["## Informations", "", f"- [Préparer sa croisière aux Antilles]({SITE_URL}/fr/preparer-sa-croisiere/)",
+    o += ["## Informations", "", f"- [Préparer sa croisière {donnees.AU_BASSIN}]({SITE_URL}/fr/preparer-sa-croisiere/)",
           f"- [Questions fréquentes]({SITE_URL}/fr/questions-frequentes/)", f"- [Avertissement de navigation]({SITE_URL}/fr/avertissement/)",
           f"- [Crédits et sources]({SITE_URL}/fr/credits/)", ""]
     return "\n".join(o)
@@ -161,7 +161,7 @@ def page_recherche():
         + "".join(f'<symbol id="i-{n}" viewBox="0 0 24 24">{icones.chemins(n)}</symbol>' for n in SYMBOLES_RECHERCHE) + "</svg>",
         "</section>", "</div>"])
     return {"nom": "recherche", "chemin": f"{donnees.LANGUE}/recherche/index.html", "url": f"{SITE_URL}/{donnees.LANGUE}/recherche/",
-            "titre": "Recherche | Portolea", "description": "Chercher un mouillage, un port ou une île des Antilles sur Portolea.",
+            "titre": "Recherche | Portolea", "description": f"Chercher un mouillage, un port ou une île {donnees.DU_BASSIN} sur Portolea.",
             "json_ld": json_ld(noeuds_site()), "contenu": contenu, "contenu_apercu": None, "symboles": "", "scripts": ["site.js"],
             "index": False}
 
@@ -231,7 +231,7 @@ def itineraire_large(moteur):
     if actuel.get("cle") != cle:
         try:
             import points_au_large
-            actuel = dict(points_au_large.calculer(moteur, ICI / "assets/carte/antilles.pmtiles"), cle=cle)
+            actuel = dict(points_au_large.calculer(moteur, ICI / f"assets/carte/{donnees.B['fond']}.pmtiles"), cle=cle)
             chemin.write_text(json.dumps(actuel, separators=(",", ":")) + "\n", encoding="utf-8")
         except (ImportError, OSError) as err:
             print(f"Points au large non recalculés ({err}) : le cinéma reste en 2D", file=sys.stderr)
@@ -298,8 +298,25 @@ def rubrique_active(html, chemin, cartes):
     return re.sub(rf'(<a class="n-btn n-btn--discret") (href="/{donnees.LANGUE}/(?:{motif})/)', r'\1 aria-current="page" \2', entete) + fin + reste
 
 
+def liens_bassins(gabarit):
+    """Nav et pied du gabarit : un lien par bassin (D101). Avec un seul bassin, les libellés restent génériques."""
+    bassins = donnees.bassin.tous()
+    seul = len(bassins) == 1
+    lg = donnees.LANGUE
+    menu, destinations, hubs = [], [], []
+    for b in bassins:
+        chemin, nom, du = donnees.bassin.chemin(b, lg), b["nom"][lg], b["complement"][lg]["de"]
+        menu.append(f'<a class="n-btn n-btn--discret" href="{chemin}">{{{{icone:map}}}}<span>{"Destinations" if seul else nom}</span></a>')
+        destinations.append(f'<li><a href="{chemin}">{"Toutes les destinations" if seul else f"Destinations {du}"}</a></li>')
+        hubs += [f'<li><a href="{chemin}{donnees.TYPES["mouillage"][0]}/">Mouillages {du}</a></li>',
+                 f'<li><a href="{chemin}{donnees.TYPES["port_marina"][0]}/">Ports et marinas {du}</a></li>']
+    carte = f'<li><a href="{page_carte.CHEMIN}">{page_carte.TITRE}</a></li>'
+    return (gabarit.replace("{{nav_bassins}}", "\n            ".join(menu)).replace("{{carte_titre}}", page_carte.TITRE)
+            .replace("{{pied_bassins}}", "\n          ".join(destinations + [carte] + hubs)))
+
+
 def assembler():
-    gabarit = (ICI / "pages/gabarit.html").read_text(encoding="utf-8")
+    gabarit = liens_bassins((ICI / "pages/gabarit.html").read_text(encoding="utf-8"))
     corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
     d = donnees.charger()
     a_construire = [(nom, None, True) for nom in fiches()]  # (nom de fiche, fiche automatique ou None, aperçu)
@@ -342,7 +359,7 @@ def assembler():
                 "assets/itineraire-fiches.json": json.dumps(itineraire_fiches, ensure_ascii=False, separators=(",", ":")),
                 "assets/itineraire-cotes.json": (ICI / "contenu/cotes.json").read_text(encoding="utf-8"),  # côtes des planches (etl/portes_passage.py --cotes)
                 "assets/itineraire-large.json": itineraire_large(itineraire_moteur), "assets/cine3d.js": cine3d(),  # D086 : cinéma 3D
-                "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))}  # D060 lot B : zones de la carte des Antilles
+                "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))}  # D060 lot B : zones de la carte du bassin
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
     # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui
     # garde l'ancienne feuille en cache ne l'applique plus au nouveau HTML.
@@ -364,9 +381,9 @@ def assembler():
              page_fixe("contact", "Contact", "Écrire à Portolea : une question, une erreur sur une fiche, un lieu à ajouter "
                        "ou une proposition de partenariat.")]
     fixes += [  # D060 : le guide et les questions quittent l'accueil ; avertissement et crédits, exigés par CLAUDE.md §6 et §8
-        page_fixe("preparer-sa-croisiere", "Préparer sa croisière aux Antilles",
-                  "Saison des alizés et des cyclones, clearance pays par pays, bouées et redevances, monnaies : ce qu’un équipage "
-                  "vérifie avant une croisière aux Antilles.", graphe=questions("Préparer sa croisière aux Antilles")),
+        page_fixe("preparer-sa-croisiere", f"Préparer sa croisière {donnees.AU_BASSIN}",
+                  f"{donnees.B['textes']['preparer']} : ce qu’un équipage "
+                  f"vérifie avant une croisière {donnees.AU_BASSIN}.", graphe=questions(f"Préparer sa croisière {donnees.AU_BASSIN}")),
         page_fixe("questions-frequentes", "Questions fréquentes",
                   "Portolea est-il gratuit, d’où viennent les informations, peut-on naviguer avec ses coordonnées : les réponses "
                   "aux questions des équipages.", graphe=questions("Questions fréquentes")),
@@ -390,7 +407,7 @@ def assembler():
         page_fixe("mentions-legales", "Mentions légales", "Éditeur, directeur de la publication et hébergeur du site Portolea.",
                   graphe=lambda c, u: [ariane("Mentions légales", u)])]
     itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
-    carte = [page_carte.construire(d)]  # D060 lot B : la carte des Antilles, dans le plan du site
+    carte = [page_carte.construire(d)]  # D060 lot B : la carte du bassin, dans le plan du site
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches

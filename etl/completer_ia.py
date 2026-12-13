@@ -88,7 +88,8 @@ LONGUEUR_TEXTE, LONGUEUR_JUSTIFICATION = 120, 160
 TOURS, TOURS_NAVIGATEUR, TOURS_FACEBOOK, PAUSE, DELAI = 20, 40, 12, 2.0, 900  # tours par appel (web, Chrome, + Facebook), pause, délai
 BUNDLE = Path.home() / "Library/Application Support/Claude/claude-code"  # le CLI livré avec l'application de bureau
 
-SYSTEME = """Tu es le documentaliste nautique de Portolea, guide collaboratif des mouillages des Antilles.
+DU_BASSIN = donnees.DU_BASSIN  # le complément de nom du bassin (D101)
+SYSTEME = """Tu es le documentaliste nautique de Portolea, guide collaboratif des mouillages DU_BASSIN.
 On te donne le dossier d'un mouillage : ce que les guides en disent déjà (« connu », « guide ») et la liste des champs vides
 (« manquants »), chacun avec ses valeurs permises. Propose une valeur pour chaque champ vide que tu peux renseigner avec une
 bonne probabilité, d'après tes recherches sur le web (sites officiels, capitaineries et gestionnaires de bouées, arrêtés,
@@ -105,8 +106,8 @@ Règles :
 - justification : une phrase courte (160 caractères au plus), en français, des faits en tes mots ; jamais une phrase copiée
   d'un site, jamais un nom de personne ni de pseudonyme ; un prix sans date connue le dit.
 - Cherche en français et en anglais ; 6 recherches au plus, 4 pages lues au plus.
-Réponds uniquement par le JSON demandé."""
-SYSTEME_PORT = (SYSTEME.replace("des mouillages des Antilles", "des mouillages, ports et marinas des Antilles")
+Réponds uniquement par le JSON demandé.""".replace("DU_BASSIN", DU_BASSIN)
+SYSTEME_PORT = (SYSTEME.replace(f"des mouillages {DU_BASSIN}", f"des mouillages, ports et marinas {DU_BASSIN}")
                 .replace("le dossier d'un mouillage", "le dossier d'un port ou d'une marina")
                 .replace("capitaineries et gestionnaires de bouées, arrêtés", "capitainerie, tarifs publiés, plans du port, autorités portuaires"))
 RECHERCHE = """

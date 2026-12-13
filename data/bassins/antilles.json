@@ -1,0 +1,205 @@
+{
+  "_source": "Bassin de navigation (D101) : tout ce que le site et l'ETL savent de la zone couverte. Textes en français (langue pivot), traduits ensuite par le mécanisme i18n ; `complement` : les formes « des Antilles » / « aux Antilles » que les titres composent.",
+  "slug": {
+    "fr": "antilles",
+    "en": "caribbean",
+    "de": "karibik",
+    "es": "caribe",
+    "pl": "karaiby"
+  },
+  "nom": {
+    "fr": "Antilles",
+    "en": "Caribbean",
+    "de": "Karibik",
+    "es": "Caribe",
+    "pl": "Karaiby"
+  },
+  "etendue": {
+    "fr": "de Miami au Venezuela",
+    "en": "from Miami to Venezuela"
+  },
+  "complement": {
+    "fr": {
+      "de": "des Antilles",
+      "a": "aux Antilles"
+    },
+    "en": {
+      "de": "to the Caribbean"
+    }
+  },
+  "pays": [
+    "AG",
+    "AI",
+    "AW",
+    "BB",
+    "BL",
+    "BQ",
+    "BS",
+    "CU",
+    "CW",
+    "DM",
+    "DO",
+    "GD",
+    "GP",
+    "HT",
+    "JM",
+    "KN",
+    "KY",
+    "LC",
+    "MF",
+    "MQ",
+    "MS",
+    "PR",
+    "SX",
+    "TC",
+    "TT",
+    "UM",
+    "US",
+    "VC",
+    "VE",
+    "VG",
+    "VI"
+  ],
+  "hors_accueil": [
+    "UM"
+  ],
+  "pays_court": {
+    "VC": "Saint-Vincent"
+  },
+  "emprise": {
+    "lat": [
+      5.0,
+      30.0
+    ],
+    "lon": [
+      -90.0,
+      -55.0
+    ]
+  },
+  "emprise_evenements": {
+    "lat": [
+      8.0,
+      28.0
+    ],
+    "lon": [
+      -88.0,
+      -58.0
+    ]
+  },
+  "decalage_utc_h": -4,
+  "fond": "antilles",
+  "sources": {
+    "dossier": "data/raw/caraibes",
+    "jeu_points": "caraibes-gps",
+    "jeu_guides": "guides-gp-vc-gd"
+  },
+  "rose_des_vents": {
+    "E": 35,
+    "NE": 25,
+    "SE": 20,
+    "N": 7,
+    "S": 5,
+    "NO": 3,
+    "SO": 3,
+    "O": 2
+  },
+  "regions": [
+    {
+      "nom": "Floride, Bahamas et Turks-et-Caïcos",
+      "texte": "Depuis Miami, la traversée du Gulf Stream mène aux bancs peu profonds des Bahamas : Bimini, les Abacos, les Exumas et leur parc marin. Les Turks-et-Caïcos ferment la route au sud-est.",
+      "zones": [
+        "US/region:Floride",
+        "BS",
+        "TC"
+      ]
+    },
+    {
+      "nom": "Grandes Antilles",
+      "texte": "Les marinas et les ports d’entrée de Cuba, des Caïmans, de la Jamaïque, de la République dominicaine et de Porto Rico. Portolea ne conseille pas d’escale en Haïti.",
+      "zones": [
+        "CU",
+        "KY",
+        "JM",
+        "HT",
+        "DO",
+        "PR"
+      ]
+    },
+    {
+      "nom": "Îles Vierges",
+      "texte": "Deux pays à quelques milles l’un de l’autre, chacun avec ses formalités. Baies abritées, champs de bouées et sites protégés : le parc national de St John, The Baths, l’épave du RMS Rhone.",
+      "zones": [
+        "VI",
+        "VG"
+      ]
+    },
+    {
+      "nom": "Petites Antilles du nord",
+      "texte": "D’Anguilla à la Dominique : le lagon de Saint-Martin, Gustavia, English Harbour à Antigua, la Guadeloupe et ses archipels. Saint-Martin réunit deux pays sur une même île.",
+      "zones": [
+        "AI",
+        "MF",
+        "SX",
+        "BL",
+        "BQ/ile:Saba",
+        "BQ/ile:Saint-Eustache",
+        "KN",
+        "AG",
+        "MS",
+        "GP",
+        "DM"
+      ]
+    },
+    {
+      "nom": "Petites Antilles du sud",
+      "texte": "La Martinique et ses marinas du Marin et de la Pointe du Bout ouvrent le sud. Sainte-Lucie, la Barbade et Trinité-et-Tobago entourent les Grenadines, de Bequia aux Tobago Cays et à Carriacou. Les grands chantiers de la zone sont à Chaguaramas et dans le sud de la Grenade.",
+      "zones": [
+        "MQ",
+        "LC",
+        "BB",
+        "VC",
+        "GD",
+        "TT"
+      ]
+    },
+    {
+      "nom": "Îles ABC et Venezuela",
+      "texte": "Aruba, Bonaire et Curaçao ont chacune leurs formalités ; à Bonaire, le parc marin interdit l’ancre. Les îles vénézuéliennes figurent comme repères, sans escale conseillée.",
+      "zones": [
+        "AW",
+        "BQ/ile:Bonaire",
+        "CW",
+        "VE"
+      ]
+    }
+  ],
+  "exemples": [
+    "caraibes-gps/4.03/Marigot Bay",
+    "caraibes-gps/3.24/Nelson’s Dockyard",
+    "caraibes-gps/3.13/Anse du Colombier",
+    "caraibes-gps/3.36/Prince Rupert Bay"
+  ],
+  "destinations_accueil": [
+    "MQ",
+    "GP",
+    "VC",
+    "GD",
+    "BS",
+    "VG",
+    "AG",
+    "LC"
+  ],
+  "textes": {
+    "preparer": "Saison des alizés et des cyclones, clearance pays par pays, bouées et redevances, monnaies",
+    "abri_tempete": "Trou à cyclone",
+    "abri_tempete_reglemente": "Abri cyclonique réglementé",
+    "rose_exemple": {
+      "secteurs": [
+        "NE",
+        "E",
+        "SE"
+      ],
+      "texte": "Abritée des vents de nord-est à sud-est. Autres secteurs non confirmés."
+    }
+  }
+}

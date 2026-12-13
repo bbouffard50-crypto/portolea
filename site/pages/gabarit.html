@@ -34,7 +34,7 @@
       <a class="s-marque" href="/fr/"><img class="s-marque__symbole" src="/assets/marque/portolea-symbole.svg" width="36" height="36" alt=""><span class="s-marque__nom">Portolea<small class="s-marque__baseline">Chaque mouillage, cartographié ensemble</small></span></a>
       {{recherche_entete}}
       <nav class="s-entete__nav" aria-label="Portolea">
-        <a class="n-btn n-btn--discret" href="/fr/carte/" title="Carte des Antilles">{{icone:map}}<span>Cartes</span></a>
+        <a class="n-btn n-btn--discret" href="/fr/carte/" title="{{carte_titre}}">{{icone:map}}<span>Cartes</span></a>
         <a class="n-btn n-btn--discret" href="/fr/itineraires/nouveau/" title="Créer mon itinéraire">{{icone:route}}<span>Créer mon itinéraire</span></a>
         <a class="n-btn n-btn--discret" href="/fr/preparer-sa-croisiere/" title="Préparer ma croisière">{{icone:list-checks}}<span>Préparer ma croisière</span></a>
         <a class="n-btn n-btn--discret" href="/fr/qui-sommes-nous/" title="Qui sommes-nous">{{icone:users}}<span>Qui sommes-nous</span></a>
@@ -56,8 +56,8 @@
         <details class="s-menu">
           <summary aria-label="Menu">{{icone:menu}}</summary>
           <nav class="s-menu__liens" aria-label="Menu">
-            <a class="n-btn n-btn--discret" href="/fr/antilles/">{{icone:map}}<span>Destinations</span></a>
-            <a class="n-btn n-btn--discret" href="/fr/carte/">{{icone:map-pinned}}<span>Carte des Antilles</span></a>
+            {{nav_bassins}}
+            <a class="n-btn n-btn--discret" href="/fr/carte/">{{icone:map-pinned}}<span>{{carte_titre}}</span></a>
             <a class="n-btn n-btn--discret" href="/fr/itineraires/nouveau/">{{icone:route}}<span>Créer mon itinéraire</span></a>
             <a class="n-btn n-btn--discret" href="/fr/preparer-sa-croisiere/">{{icone:list-checks}}<span>Préparer ma croisière</span></a>
             <a class="n-btn n-btn--discret" href="/fr/qui-sommes-nous/">{{icone:users}}<span>Qui sommes-nous</span></a>
@@ -86,10 +86,7 @@
       <nav aria-label="Explorer">
         <h2 class="t-etiquette s-pied__titre">Explorer</h2>
         <ul class="s-pied__liens">
-          <li><a href="/fr/antilles/">Toutes les destinations</a></li>
-          <li><a href="/fr/carte/">Carte des Antilles</a></li>
-          <li><a href="/fr/antilles/mouillages/">Mouillages des Antilles</a></li>
-          <li><a href="/fr/antilles/ports/">Ports et marinas des Antilles</a></li>
+          {{pied_bassins}}
           <li><a href="/fr/itineraires/nouveau/">Itinéraire de croisière</a></li>
           <li><a href="/fr/preparer-sa-croisiere/">Préparer sa croisière</a></li>
         </ul>
@@ -130,6 +127,7 @@
   {{symboles}}
 </div>
 <!-- /corps -->
+<script type="application/json" id="textes">{}</script>
 {{scripts}}
 </body>
 </html>
