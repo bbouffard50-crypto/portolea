@@ -109,9 +109,11 @@ async function executions(env) {
   }
 }
 
-export function blocages(dev, prod, pv, runs) { // publications.blocages : pourquoi « Mettre en production » reste éteint
+export function blocages(dev, prod, pv, runs, enAttente) { // publications.blocages : pourquoi « Mettre en production » reste éteint
   if (!dev) return ["Aucune version connue sur dev.portolea.com."];
   if (prod && dev.sha === prod.sha) return ["La production porte déjà ce que montre dev : rien à mettre en production."];
+  // dev en retard sur la production (son commit y est déjà)
+  if (prod && Array.isArray(enAttente) && !enAttente.length) return [`La production contient déjà la version ${dev.court} de dev : rien à mettre en production.`];
   const raisons = [];
   if (!pv) raisons.push(`La recette de la version ${dev.court} n'est pas faite (aucun procès-verbal).`);
   else if (pv.verdict !== "VERT") raisons.push(`La recette de la version ${dev.court} n'est pas verte (${pv.fichier}).`);
@@ -137,7 +139,7 @@ export async function mesurer(env) {
     local: { commit: tete, adresse: `https://github.com/${DEPOT}/commits/main`, en_ligne: true, modifies: 0, a_pousser: 0, en_retard: 0, construit_le: null },
     dev: { commit: dev, adresse: "https://dev.portolea.com", publie_le: devLe, en_attente: attenteDev },
     prod: { commit: prod, adresse: "https://portolea.com", publie_le: prodLe, en_attente: attenteProd },
-    recette: pv, executions: runs, blocages: blocages(dev, prod, pv, runs),
+    recette: pv, executions: runs, blocages: blocages(dev, prod, pv, runs, dev && prod ? attenteProd : undefined),
   };
 }
 

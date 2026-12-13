@@ -112,13 +112,15 @@ def executions():
         return None
 
 
-def blocages(dev, prod, pv, runs):
+def blocages(dev, prod, pv, runs, en_attente=None):
     """Pourquoi le bouton « Mettre en production » reste éteint. Liste vide : prêt.
     La règle (D087) ne change pas : jamais de production sans recette terminée et verte sur le commit qui est sur dev."""
     if not dev:
         return ["Aucune version connue sur dev.portolea.com."]
     if prod and dev["sha"] == prod["sha"]:
         return ["La production porte déjà ce que montre dev : rien à mettre en production."]
+    if prod and en_attente == []:  # dev en retard sur la production (son commit y est déjà)
+        return [f"La production contient déjà la version {dev['court']} de dev : rien à mettre en production."]
     raisons = []
     if not pv:
         raisons.append(f"La recette de la version {dev['court']} n'est pas faite (aucun procès-verbal).")
@@ -154,6 +156,7 @@ def mesurer(site_local="http://localhost:8000", force=False):
     runs = executions()
     pv = recette(dev["sha"]) if dev else None
     construit = RACINE / "dist/fr/index.html"
+    attente_prod = ecart(prod["sha"], dev["sha"]) if dev and prod else []
     return {
         "a_jour": a_jour, "depot": depot(), "main": tete,
         "local": {"commit": ici, "adresse": site_local,
@@ -163,8 +166,8 @@ def mesurer(site_local="http://localhost:8000", force=False):
         "dev": {"commit": dev, "adresse": "https://dev.portolea.com", "publie_le": publie_le("dev-commit.txt"),
                 "en_attente": ecart(dev["sha"], "origin/main") if dev else []},
         "prod": {"commit": prod, "adresse": "https://portolea.com", "publie_le": publie_le("publie.txt"),
-                 "en_attente": ecart(prod["sha"], dev["sha"]) if dev and prod else []},
-        "recette": pv, "executions": runs, "blocages": blocages(dev, prod, pv, runs),
+                 "en_attente": attente_prod},
+        "recette": pv, "executions": runs, "blocages": blocages(dev, prod, pv, runs, attente_prod if dev and prod else None),
     }
 
 

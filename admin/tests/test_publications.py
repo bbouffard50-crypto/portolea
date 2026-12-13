@@ -32,6 +32,10 @@ class Garde(unittest.TestCase):
         self.assertEqual(len(p.blocages(DEV, DEV, VERT, [])), 1)
         self.assertEqual(len(p.blocages(None, PROD, VERT, [])), 1)
 
+    def test_dev_en_retard_sur_la_production(self):  # dev déjà contenu dans prod : pas de recette réclamée
+        self.assertIn("contient déjà", p.blocages(DEV, PROD, None, [], [])[0])
+        self.assertIn("pas faite", p.blocages(DEV, PROD, None, [], [{"court": "aaaaaaa"}])[0])
+
     def test_attendre_une_publication_de_prod_en_cours(self):
         self.assertIn("attendre", p.blocages(DEV, PROD, VERT, [p.resumer(RUN)])[0])
         self.assertEqual(p.blocages(DEV, PROD, VERT, [p.resumer({**RUN, "name": "Déployer dev"})]), [])

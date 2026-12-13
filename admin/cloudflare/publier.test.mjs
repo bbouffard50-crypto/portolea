@@ -89,3 +89,9 @@ test("File de mise en production : commit promu lu dans le titre, raisons d'une 
     assert.deepEqual(m.prod.en_attente, [{ court: "aaaaaaa", titre: "Un", recette: null }]);
   } finally { f.fin(); }
 });
+
+test("Dev en retard sur la production : rien à mettre en production, pas de recette réclamée", () => {
+  const dev = { sha: "a".repeat(40), court: "aaaaaaa" }, prod = { sha: "b".repeat(40), court: "bbbbbbb" };
+  assert.match(P.blocages(dev, prod, null, [], [])[0], /contient déjà/);
+  assert.match(P.blocages(dev, prod, null, [], [{ court: "aaaaaaa" }])[0], /pas faite/);
+});
