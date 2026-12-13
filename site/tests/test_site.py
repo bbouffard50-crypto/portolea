@@ -515,7 +515,7 @@ class Fiche(unittest.TestCase):
                 continue
             t = re.sub(r"<script.*?</script>|<head>.*?</head>|<figcaption class=\"l-carte__legende\">.*?</figcaption>"
                        r"|<p class=\"l-corriger n-avis-officiel\">.*?</p>|<div class=\"n-alerte[^\"]*n-avis-officiel\".*?avant de partir\.</p></div></div>"  # D064 : avis officiels datés, organisme cité
-                       r"|<div class=\"s-pied__bas\">.*?</div>|<ul class=\"s-pied__reseaux[^\"]*\"[^>]*>.*?</ul>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"|data-lieu=\"[^\"]*\"", "", texte, flags=re.S)
+                       r"|<div class=\"s-pied__bas\">.*?</div>|<ul class=\"s-pied__reseaux[^\"]*\"[^>]*>.*?</ul>|<section [^>]*id=\"videos\".*?</section>|data-titre=\"[^\"]*\"|data-lieu=\"[^\"]*\"|data-enregistrer=\"[^\"]*\"", "", texte, flags=re.S)
             fautes += [(chemin, m.group(0)) for m in motif.finditer(t)]  # « Doyle » seul est la voilerie : seul le guide est visé
         self.assertEqual(fautes[:10], [])
 
@@ -1889,7 +1889,7 @@ class Compte(unittest.TestCase):
             self.assertRegex(page, r'<link rel="stylesheet" href="/assets/compte\.css\?v=[0-9a-f]{8}">')  # feuille propre, hors site.css
             self.assertNotIn("{{", page)
         self.assertNotIn(".k-", FICHIERS["assets/site.css"])
-        self.assertLess(len(FICHIERS["assets/compte.css"].encode("utf-8")) / 1024, 8)
+        self.assertLess(len(FICHIERS["assets/compte.css"].encode("utf-8")) / 1024, 9)  # 9 Ko depuis les cartes des lieux sauvegardés (13/12)
         self.assertFalse(any(c.startswith("apercu/compte") or c.startswith("apercu/connexion") for c in FICHIERS))
 
     def test_fournisseurs_tiers_seulement(self):
