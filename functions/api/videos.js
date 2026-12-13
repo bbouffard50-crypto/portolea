@@ -5,15 +5,16 @@
 //   POST : le choix {lot, ecartees: [rangs des vidéos], refusees: [rangs des mises à jour]}, gardé dans l'espace KV CONTACTS, puis appliqué aussitôt : le workflow
 //          videos-jour.yml est lancé avec GITHUB_JETON, comme pour /api/flotte-analyse (sinon, au passage du matin) ;
 //   PUT  : la liste du jour, posée par le workflow, qui efface le choix qu'il vient d'appliquer.
-// Sans le bon jeton, la page n'existe pas (404).
+// Sans le bon jeton, la page n'existe pas (404). Le jeton passe par ?t= (lien du mail) ou par « Authorization: Bearer »
+// (PUT du workflow, POST de la page : jamais dans l'URL ni les journaux, audit D100).
 const ATTENTE = 'videos:attente';
 const DECISION = 'videos:decision';
 const json = (statut, corps) => new Response(JSON.stringify(corps), {
   status: statut, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export function autorise(url, env) {
-  const t = url.searchParams.get('t') || '';
+export function autorise(url, env, entete) {
+  const t = (entete || '').replace(/^Bearer /, '') || url.searchParams.get('t') || '';
   const j = env.VIDEOS_JETON || '';
   if (!j || t.length !== j.length) return false;
   let d = 0;
@@ -79,7 +80,7 @@ document.getElementById('valider').addEventListener('click', async (ev) => {
   ev.target.disabled = true;
   const ecartees = cases.filter((c) => !c.checked).map((c) => Number(c.value));
   const refusees = majs.filter((c) => !c.checked).map((c) => Number(c.value));
-  const r = await fetch(location.href, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const r = await fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + new URLSearchParams(location.search).get('t') },
     body: JSON.stringify({ lot: LOT, ecartees, refusees }) }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
   document.querySelector('main').innerHTML = '<p class="msg">' + (r && r.ok
@@ -111,7 +112,7 @@ button:disabled{opacity:.6}</style></head><body><header><h1>Vidéos à valider</
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
-  if (!autorise(url, env) || !env.CONTACTS) return new Response('Introuvable', { status: 404 });
+  if (!autorise(url, env, request.headers.get('Authorization')) || !env.CONTACTS) return new Response('Introuvable', { status: 404 });
   const lire = async (cle) => JSON.parse((await env.CONTACTS.get(cle)) || 'null');
 
   if (request.method === 'GET') {

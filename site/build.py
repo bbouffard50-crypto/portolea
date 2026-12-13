@@ -258,10 +258,11 @@ def securite(fichiers):
                                 (page_compte.configuration()["url"], page_lieu.METEO_URL, page_lieu.FREQUENTATION_URL)
                                 if u.startswith("https://")}))
     ga = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+    turnstile = "https://challenges.cloudflare.com"  # anti-robots du formulaire de contact (audit D100)
     csp = "; ".join([
-        "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval' " + " ".join(f"'sha256-{h}'" for h in en_ligne) + f" {ga}",
+        "default-src 'self'", "script-src 'self' 'wasm-unsafe-eval' " + " ".join(f"'sha256-{h}'" for h in en_ligne) + f" {ga} {turnstile}",
         "style-src 'self' 'unsafe-inline'", f"img-src 'self' data: blob: https://i.ytimg.com {ailleurs} {ga}",
-        f"connect-src 'self' {ailleurs} {ga}", "worker-src 'self' blob:", "frame-src https://www.youtube-nocookie.com",
+        f"connect-src 'self' {ailleurs} {ga} {turnstile}", "worker-src 'self' blob:", f"frame-src https://www.youtube-nocookie.com {turnstile}",
         "font-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"])
     return ("/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n"
             "  X-Frame-Options: SAMEORIGIN\n"  # Referrer-Policy : défaut des navigateurs ; un doublon s'ajouterait au no-referrer des partages

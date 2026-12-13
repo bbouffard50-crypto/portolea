@@ -3,9 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { courriel, decider, verifier } from './controles.js';
 
-const env = { SITE: 'https://dev.portolea.com/', METEO: 'https://portolea-meteo.pages.dev', CF_ACCESS_CLIENT_ID: 'id', CF_ACCESS_CLIENT_SECRET: 's' };
+const env = { SITE: 'https://dev.portolea.com/', METEO: 'https://portolea-meteo.pages.dev', SUPABASE_URL: 'https://x.supabase.co/',
+  CF_ACCESS_CLIENT_ID: 'id', CF_ACCESS_CLIENT_SECRET: 's' };
 const faux = (statuts, produite) => async (url, o = {}) => {
   if (url.startsWith(env.METEO)) return { json: async () => ({ produite }) };
+  if (url.startsWith(env.SUPABASE_URL)) return { status: statuts[url] ?? 200 };
   assert.equal(o.headers['CF-Access-Client-Id'], 'id');
   return { status: statuts[new URL(url).pathname] ?? 200 };
 };
@@ -19,6 +21,12 @@ test('page en panne et météo vieille', async () => {
   const vieux = new Date(Date.now() - 30 * 3600e3).toISOString();
   const e = await verifier(env, faux({ '/assets/carte/carriacou.pmtiles': 206, '/api/recherche-vide': 204, '/fr/': 502 }, vieux));
   assert.deepEqual(e, ['Accueil : réponse 502', 'Météo vieille de 30 h']);
+});
+
+test('authentification Supabase en panne (audit D100)', async () => {
+  const e = await verifier(env, faux({ '/assets/carte/carriacou.pmtiles': 206, '/api/recherche-vide': 204, 'https://x.supabase.co/auth/v1/health': 503 }, recent));
+  assert.deepEqual(e, ['Authentification Supabase : réponse 503']);
+  assert.deepEqual(await verifier({ ...env, SUPABASE_URL: undefined }, faux({ '/assets/carte/carriacou.pmtiles': 206, '/api/recherche-vide': 204 }, recent)), []);
 });
 
 test('alerte au 2e échec, une seule fois, puis rétablissement', () => {

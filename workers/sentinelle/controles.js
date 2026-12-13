@@ -7,6 +7,8 @@ export const CONTROLES = [
   ['Tuile de carte', '/assets/carte/carriacou.pmtiles', [206], { Range: 'bytes=0-15' }],
   ['Fonction /api', '/api/recherche-vide', [204], { 'Content-Type': 'application/json' }, 'POST', '{"q":""}'],
 ];
+// Santé de l'authentification Supabase (connexion des membres), hors du site : adresse complète (audit D100).
+export const CONTROLES_AILLEURS = [['Authentification Supabase', (env) => env.SUPABASE_URL.replace(/\/$/, '') + '/auth/v1/health', [200]]];
 export const METEO_MAX_H = 18;  // au-delà, la fiche signale déjà une prévision ancienne : le workflow météo a calé
 
 export async function verifier(env, f) {
@@ -17,6 +19,14 @@ export async function verifier(env, f) {
   for (const [nom, chemin, attendus, entetes, methode, corps] of CONTROLES) {
     try {
       const r = await f(base + chemin, { method: methode || 'GET', headers: { ...acces, ...(entetes || {}) }, body: corps, redirect: 'manual' });
+      if (!attendus.includes(r.status)) echecs.push(`${nom} : réponse ${r.status}`);
+    } catch (e) {
+      echecs.push(`${nom} : ${e.message}`);
+    }
+  }
+  for (const [nom, adresse, attendus] of env.SUPABASE_URL ? CONTROLES_AILLEURS : []) {
+    try {
+      const r = await f(adresse(env), { redirect: 'manual' });
       if (!attendus.includes(r.status)) echecs.push(`${nom} : réponse ${r.status}`);
     } catch (e) {
       echecs.push(`${nom} : ${e.message}`);

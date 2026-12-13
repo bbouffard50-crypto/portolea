@@ -37,6 +37,12 @@ def lien():
     return f"{base}/api/videos?t={urllib.parse.quote(os.environ['VIDEOS_JETON'])}"
 
 
+def api():
+    """Adresse et en-tête du workflow : le jeton part en « Authorization: Bearer », jamais dans l'URL (audit D100)."""
+    base = os.environ.get("PORTOLEA_URL", "https://portolea.com").rstrip("/")
+    return f"{base}/api/videos", {"Authorization": "Bearer " + os.environ["VIDEOS_JETON"]}
+
+
 def appel(methode, url, corps=None, entetes=None):
     donnees = None if corps is None else json.dumps(corps, ensure_ascii=False).encode()
     requete = urllib.request.Request(url, data=donnees, method=methode,
@@ -178,9 +184,9 @@ def courriel(att, adresse):
 
 
 def main(action):
-    adresse = lien()
+    adresse, jeton = api()
     if action == "appliquer":
-        r = appel("GET", adresse + "&quoi=decision")
+        r = appel("GET", adresse + "?quoi=decision", entetes=jeton)
         decision, att = r.get("decision"), r.get("attente")
         if not decision or not att or decision["lot"] != att["lot"]:
             print("Aucun choix à appliquer.")
@@ -193,14 +199,14 @@ def main(action):
     elif action == "publier":
         att = attente()
         applique = APPLIQUE.read_text(encoding="utf-8") if APPLIQUE.exists() else None
-        appel("PUT", adresse, {"attente": att, "applique": applique})
+        appel("PUT", adresse, {"attente": att, "applique": applique}, entetes=jeton)
         print(f"Page privée : {len(att['videos'])} vidéos et {len(att['maj'])} mises à jour à valider (lot {att['lot']}).")
     elif action == "envoyer":
         att = attente()
         if not att["videos"] and not att["maj"]:
             print("Rien à valider : pas de mail.")
             return
-        objet, corps, texte = courriel(att, adresse)
+        objet, corps, texte = courriel(att, lien())
         appel("POST", "https://api.resend.com/emails",
               {"from": EXPEDITEUR, "to": [os.environ["VIDEOS_DESTINATAIRE"]], "subject": objet, "html": corps, "text": texte},
               {"Authorization": "Bearer " + os.environ["RESEND_CLE"]})

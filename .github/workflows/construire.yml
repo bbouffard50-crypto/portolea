@@ -41,7 +41,7 @@ jobs:
         site/contenu/videos-escales.json site/contenu/photos-escales.json data/admin/corrections.json
         data/review/attributs-mouillages.csv data/review/attributs-ports.csv
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.ref }}
       - name: Contenu validé par le fondateur, pris sur main (prod, D094)
@@ -52,11 +52,11 @@ jobs:
           git checkout FETCH_HEAD -- $CONTENU
           python3 -c "import json, sys; [json.load(open(f, encoding='utf-8')) for f in sys.argv[1:] if f.endswith('.json')]" $CONTENU
           git status --short
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Photos et fonds de carte (cache)
-        uses: actions/cache/restore@v6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             site/contenu/photos/*.webp
@@ -65,7 +65,7 @@ jobs:
           restore-keys: binaires-
       - name: Photos et fonds de carte (ce qui a changé)
         run: python3 etl/binaires.py recuperer
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         continue-on-error: true   # clé déjà en cache : rien à garder
         with:
           path: |
@@ -94,7 +94,7 @@ jobs:
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
       - name: Node 24 (recette)
         if: inputs.recette
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "24"
       - name: Recette (D087, docs/RECETTE.md)
@@ -103,16 +103,17 @@ jobs:
           PORTOLEA_TRADUCTION_AUTO: "0"
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          RECETTE_URL: ${{ inputs.recette_url }}   # par env, jamais interpolé dans le script (audit D100)
         run: |
           etapes=tests,site,navigateur
-          if [ -n "${{ inputs.recette_url }}" ]; then etapes=$etapes,en_ligne; else echo "::warning::dev ne porte pas ce commit : contrôle en ligne sauté"; fi
-          python3 recette/robot.py --etapes "$etapes" --url "${{ inputs.recette_url }}" --cible dev --sortie recette/sorties/ci --perf-indicative  # vitesse : bloquante sur le Mac seulement
+          if [ -n "$RECETTE_URL" ]; then etapes=$etapes,en_ligne; else echo "::warning::dev ne porte pas ce commit : contrôle en ligne sauté"; fi
+          python3 recette/robot.py --etapes "$etapes" --url "$RECETTE_URL" --cible dev --sortie recette/sorties/ci --perf-indicative  # vitesse : bloquante sur le Mac seulement
       - name: Rapport de recette (résumé de l'exécution)
         if: always() && inputs.recette
         run: cat recette/sorties/ci/rapport.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Rapport de recette
         if: always() && inputs.recette
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: recette
           path: recette/sorties/ci

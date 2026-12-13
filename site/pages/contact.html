@@ -36,6 +36,9 @@
       <label for="contact-site">Ne pas remplir</label>
       <input id="contact-site" name="site" tabindex="-1" autocomplete="off">
     </div>
+    <!-- Anti-robots Cloudflare Turnstile (audit D100) : le script insère le champ cf-turnstile-response, vérifié par la fonction. -->
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtB8O72omWkQNQu" data-language="auto"></div>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <p class="n-champ__aide">Votre adresse sert uniquement à vous répondre. Les messages sont effacés au bout d’un an. Voir la page <a href="/fr/confidentialite/">Confidentialité</a>.</p>
     <p><button class="n-btn n-btn--primaire" type="submit">Envoyer</button></p>
   </form>

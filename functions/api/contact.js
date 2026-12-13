@@ -1,6 +1,8 @@
 // Portolea — formulaire de contact (D039), fonction Cloudflare Pages : POST /api/contact (formulaire HTML, sans JavaScript).
 // Garde le message un an dans l'espace Workers KV « CONTACTS » lié au projet Pages (docs/DEPLOIEMENT.md), sans adresse IP
 // ni cookie. Répond par une redirection vers /fr/contact/#envoye ou #erreur, que la feuille de styles affiche (:target).
+// Anti-robots (audit D100) : champ piège, anti-doublon, et Cloudflare Turnstile (jeton cf-turnstile-response vérifié auprès de
+// siteverify avec la variable TURNSTILE_SECRET du projet Pages ; sans elle, 503 explicite plutôt qu'un formulaire sans garde).
 const SUJETS = new Set(['question', 'fiche', 'partenariat', 'presse', 'autre']);
 const UN_AN = 365 * 24 * 3600;
 
@@ -13,11 +15,21 @@ export function lire(champs) {
   return m;
 }
 
+export async function turnstile(jeton, secret, f = fetch) {
+  if (!jeton) return false;
+  const r = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ secret, response: jeton }) }).catch(() => null);
+  const d = r && r.ok ? await r.json().catch(() => null) : null;
+  return !!(d && d.success);
+}
+
 export async function onRequestPost({ request, env }) {
   const retour = (ancre) => Response.redirect(new URL(`/fr/contact/#${ancre}`, request.url).toString(), 303);
-  let m = null;
-  try { m = lire(await request.formData()); } catch (e) { /* corps illisible */ }
+  if (!env.TURNSTILE_SECRET) return new Response('Formulaire indisponible : vérification anti-robots non configurée (TURNSTILE_SECRET).', { status: 503 });
+  let m = null, champs = null;
+  try { champs = await request.formData(); m = lire(champs); } catch (e) { /* corps illisible */ }
   if (!m) return retour('erreur');
+  if (!(await turnstile(champs.get('cf-turnstile-response'), env.TURNSTILE_SECRET))) return retour('erreur');
   // Même message renvoyé dans les 10 minutes (double clic, retour arrière) : déjà parti, on ne le renvoie pas.
   const empreinte = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${m.email}\n${m.message}`)))]
     .slice(0, 12).map((o) => o.toString(16).padStart(2, '0')).join('');

@@ -2,7 +2,8 @@
 // POST /api/entreprise-verification {email}, avec le jeton de session du membre (Authorization: Bearer …).
 // Contrôle le jeton auprès de Supabase, fait enregistrer le haché d'un code par la base (demander_code, 006 : rôle, domaine,
 // débit), puis envoie le code par Resend. Variables du projet Cloudflare, jamais dans le dépôt : SUPABASE_URL, SUPABASE_SERVICE,
-// RESEND_CLE, VERIFICATION_EXPEDITEUR. Sans elles : 503 « envoi non configuré » (l'admin valide alors à la main, valider_marque).
+// RESEND_CLE, VERIFICATION_EXPEDITEUR ; SUPABASE_CLE (clé anon) sert à vérifier la session du membre, la clé service seulement
+// à la RPC (audit D100 ; sans SUPABASE_CLE, repli sur la clé service). Sans elles : 503 « envoi non configuré » (l'admin valide alors à la main, valider_marque).
 const reponse = (statut, corps) => new Response(JSON.stringify(corps), { status: statut, headers: { 'Content-Type': 'application/json' } });
 
 function entetesService(env) {
@@ -30,7 +31,7 @@ export async function onRequestPost({ request, env }) {
   try { email = String((await request.json()).email || '').trim().slice(0, 120); } catch (e) { /* corps illisible */ }
   if (!jeton || !email) return reponse(400, { message: 'Adresse e-mail manquante.' });
 
-  const u = await fetch(`${url}/auth/v1/user`, { headers: { apikey: env.SUPABASE_SERVICE, Authorization: `Bearer ${jeton}` } });
+  const u = await fetch(`${url}/auth/v1/user`, { headers: { apikey: env.SUPABASE_CLE || env.SUPABASE_SERVICE, Authorization: `Bearer ${jeton}` } });
   if (!u.ok) return reponse(401, { message: 'Session expirée : reconnectez-vous.' });
   const membre = await u.json();
 

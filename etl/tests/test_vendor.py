@@ -28,6 +28,17 @@ class Vendor(unittest.TestCase):
             self.assertRegex(chemin, r"^(@[\w-]+/)?[\w-]+@\d+\.\d+\.\d+/dist/[\w.-]+\.js$")
             self.assertRegex(e, r"^sha256-[A-Za-z0-9+/]{43}=$")
 
+    def test_tesseract_fige_par_version_et_empreinte(self):  # audit D100
+        self.assertEqual(len(vendor.TESSERACT), 6)
+        for adresse, nom, e in vendor.TESSERACT:
+            self.assertRegex(adresse, r"^https://.+(@\d+\.\d+\.\d+/|/\d+\.\d+\.\d+/)")
+            self.assertRegex(e, r"^sha256-[A-Za-z0-9+/]{43}=$")
+        with tempfile.TemporaryDirectory() as tmp:  # une empreinte différente : rien n'est écrit
+            with self.assertRaises(ValueError):
+                vendor.run(Path(tmp), SCRIPT % (empreinte(b"aaa"), empreinte(b"ccc")), lambda a: b"x",
+                           tesseract=[("https://x/t@1.0.0/t.js", "t.js", "sha256-" + empreinte(b"y"))])
+            self.assertFalse((Path(tmp) / "tesseract/t.js").exists())
+
     def test_ecrit_les_fichiers_conformes_et_refuse_les_autres(self):
         script = SCRIPT % (empreinte(b"aaa"), empreinte(b"ccc"))
         appels = []
@@ -38,12 +49,12 @@ class Vendor(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             sortie = Path(tmp)
-            self.assertEqual(vendor.run(sortie, script, telecharger), {"a@1.0.0/dist/a.js": "écrit", "@b/c@2.0.0/dist/c.js": "écrit"})
+            self.assertEqual(vendor.run(sortie, script, telecharger, tesseract=()), {"a@1.0.0/dist/a.js": "écrit", "@b/c@2.0.0/dist/c.js": "écrit"})
             self.assertEqual((sortie / "@b/c@2.0.0/dist/c.js").read_bytes(), b"ccc")
-            self.assertEqual(vendor.run(sortie, script, telecharger), {"a@1.0.0/dist/a.js": "gardé", "@b/c@2.0.0/dist/c.js": "gardé"})
+            self.assertEqual(vendor.run(sortie, script, telecharger, tesseract=()), {"a@1.0.0/dist/a.js": "gardé", "@b/c@2.0.0/dist/c.js": "gardé"})
             self.assertEqual(len(appels), 2)  # un fichier conforme n'est pas retéléchargé
             with self.assertRaises(ValueError):  # empreinte différente : rien n'est écrit
-                vendor.run(sortie, SCRIPT % (empreinte(b"aaa"), empreinte(b"autre")), telecharger)
+                vendor.run(sortie, SCRIPT % (empreinte(b"aaa"), empreinte(b"autre")), telecharger, tesseract=())
             self.assertEqual((sortie / "@b/c@2.0.0/dist/c.js").read_bytes(), b"ccc")
 
 

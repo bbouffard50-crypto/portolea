@@ -3,6 +3,8 @@
 # ~/.portolea/sauvegarde-cle.pem, jamais sur GitHub), gardés 30 jours en artefact. Chaque nuit, la base est restaurée dans
 # un Postgres vide et ses lignes recomptées : une sauvegarde qu'on ne sait pas relire n'en est pas une.
 # Restauration : docs/EXPLOITATION.md. Secrets : SUPABASE_DB_MOT_DE_PASSE, PORTOLEA_SUPABASE_URL, PORTOLEA_SUPABASE_SERVICE.
+# Copie hors GitHub (audit D100) : si la variable du dépôt R2_SEAU est posée (seau R2 créé par le fondateur, docs/EXPLOITATION.md),
+# le .cms est aussi déposé dans ce seau avec CLOUDFLARE_API_TOKEN (modèle « Workers R2 Storage : modifier »).
 name: Sauvegarde
 on:
   schedule:
@@ -24,7 +26,7 @@ jobs:
       ESSAI: "host=localhost port=5433 user=postgres dbname=postgres"
       TABLES: "select string_agg(format('%s=%s', c.relname, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from %I.%I', n.nspname, c.relname), false, true, '')))[1]::text), ' ' order by c.relname) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Exporter la base
         env:
           PGPASSWORD: ${{ secrets.SUPABASE_DB_MOT_DE_PASSE }}
@@ -58,8 +60,15 @@ jobs:
           openssl cms -encrypt -binary -aes256 -in "$nom.tar.gz" -out "$nom.tar.gz.cms" -outform DER .github/sauvegarde-cert.pem
           rm "$nom.tar.gz" base.sql.gz && rm -r fichiers
           echo "NOM=$nom" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ env.NOM }}
           path: ${{ env.NOM }}.tar.gz.cms
           retention-days: 30
+      - name: Copie dans le seau R2 (si R2_SEAU est posée)
+        if: vars.R2_SEAU != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          R2_SEAU: ${{ vars.R2_SEAU }}
+        run: npx wrangler@4.20.0 r2 object put "$R2_SEAU/$NOM.tar.gz.cms" --file "$NOM.tar.gz.cms" --remote

@@ -20,10 +20,12 @@ jobs:
           VERIFICATION_EXPEDITEUR: ${{ secrets.VERIFICATION_EXPEDITEUR }}
           GITHUB_JETON: ${{ secrets.FLOTTE_JETON }}   # GitHub refuse les noms de secret en GITHUB_*
           VIDEOS_JETON: ${{ secrets.VIDEOS_JETON }}   # lien du mail des vidéos à valider (D092)
+          SUPABASE_CLE: ${{ secrets.PORTOLEA_SUPABASE_CLE }}   # clé anon : session du membre et RPC en son nom (audit D100)
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}   # formulaire de contact (audit D100)
         run: |
           python3 - <<'EOF'
           import json, os, urllib.request
-          noms = ["SUPABASE_URL", "SUPABASE_SERVICE", "RESEND_CLE", "VERIFICATION_EXPEDITEUR", "GITHUB_JETON", "VIDEOS_JETON"]
+          noms = ["SUPABASE_URL", "SUPABASE_SERVICE", "RESEND_CLE", "VERIFICATION_EXPEDITEUR", "GITHUB_JETON", "VIDEOS_JETON", "SUPABASE_CLE", "TURNSTILE_SECRET"]
           valeurs = {n: {"type": "secret_text", "value": os.environ[n]} for n in noms if os.environ.get(n)}
           corps = {"deployment_configs": {e: {"env_vars": valeurs} for e in ("production", "preview")}}
           url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}/pages/projects/portolea"

@@ -12,6 +12,7 @@ crons = ["*/5 * * * *"]
 [vars]
 SITE = "https://dev.portolea.com"   # https://portolea.com au lancement (docs/MISE-EN-PRODUCTION.md, étape 6)
 METEO = "https://portolea-meteo.pages.dev"
+SUPABASE_URL = "https://muvjxqazvslluhgzyiwm.supabase.co"   # /auth/v1/health (audit D100)
 EXPEDITEUR = "sentinelle@portolea.com"
 
 [[kv_namespaces]]
