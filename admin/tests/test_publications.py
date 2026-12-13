@@ -82,6 +82,10 @@ class Lecture(unittest.TestCase):
         self.assertEqual(p.resumer({**RUN, "status": "queued"})["etat"], "en file")
         self.assertIsNone(p.resumer({**RUN, "event": "workflow_dispatch"})["commit"])
         self.assertEqual(p.resumer({**RUN, "status": "completed", "conclusion": "success"})["etat"], "réussi")
+        # run-name de promouvoir.yml : le commit promu au bout du nom, lancée à la main comme par le bouton
+        titre = {**RUN, "name": "Promouvoir en production f181472a9cb3", "event": "workflow_dispatch"}
+        self.assertEqual((p.resumer(titre)["nom"], p.resumer(titre)["commit"]), ("Promouvoir en production", "f181472"))
+        self.assertIn("attendre", p.blocages(DEV, PROD, VERT, [p.resumer(titre)])[0])
 
     def test_workflows_suivis_existent(self):
         noms = {re.search(r"^name: (.+)$", f.read_text(encoding="utf-8"), re.M).group(1).strip()

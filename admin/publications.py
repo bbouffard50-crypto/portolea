@@ -62,12 +62,25 @@ def etat_de(x):
     return "en cours" if x["status"] != "completed" else ETATS.get(x.get("conclusion"), x.get("conclusion") or "?")
 
 
+def nom_de(run):
+    """Le nom du workflow : promouvoir.yml ajoute le commit promu à son titre (run-name), « Promouvoir en production <sha> »."""
+    return "Promouvoir en production" if run["name"].startswith("Promouvoir en production") else run["name"]
+
+
+def commit_promu(run):
+    """Lancée à la main, une promotion part de main : le commit publié est à la fin du titre (None s'il n'y est pas)."""
+    if run["event"] == "push":
+        return run["head_sha"][:7]
+    m = re.search(r" ([0-9a-f]{7,40})$", run.get("display_title") or run["name"])
+    return m.group(1)[:7] if m else None
+
+
 def resumer(run):
     """Une exécution GitHub Actions, réduite à ce que la console affiche."""
-    return {"id": run["id"], "nom": run["name"], "cible": WORKFLOWS[run["name"]], "etat": etat_de(run),
+    nom = nom_de(run)
+    return {"id": run["id"], "nom": nom, "cible": WORKFLOWS[nom], "etat": etat_de(run),
             "debut": run.get("run_started_at") or run["created_at"], "fin": run["updated_at"] if run["status"] == "completed" else None,
-            # lancée à la main, une promotion part de main : son commit n'est pas celui qu'elle publie
-            "commit": None if run["name"] == "Promouvoir en production" and run["event"] != "push" else run["head_sha"][:7],
+            "commit": commit_promu(run) if nom == "Promouvoir en production" else run["head_sha"][:7],
             "lien": run["html_url"],
             "par": {"schedule": "la nuit", "push": "l'admin", "workflow_dispatch": "à la main"}.get(run["event"], run["event"])}
 
@@ -88,7 +101,7 @@ def executions():
     """Les 12 dernières constructions du site, avec les étapes de celles qui tournent et de la dernière promotion.
     None si GitHub ne répond pas (pas de `gh`, pas de réseau)."""
     try:
-        runs = [x for x in gh("actions/runs?per_page=100")["workflow_runs"] if x["name"] in WORKFLOWS][:12]
+        runs = [x for x in gh("actions/runs?per_page=100")["workflow_runs"] if nom_de(x) in WORKFLOWS][:12]
         res = [resumer(x) for x in runs]
         promotion = next((x for x in res if x["nom"] == "Promouvoir en production"), None)
         for x in res:

@@ -61,21 +61,28 @@ async function recette(env, sha, noms) { // le dernier procès-verbal de ce comm
 const etatDe = (x) => (["queued", "waiting", "pending", "requested"].includes(x.status) ? "en file"
   : x.status !== "completed" ? "en cours" : ETATS[x.conclusion] || x.conclusion || "?");
 
-// Promotion lancée à la main : head_sha est la tête de main, le commit promu est dans le titre (run-name de promouvoir.yml).
+// promouvoir.yml met le commit promu au bout du titre (run-name), que GitHub donne aussi comme nom : on l'enlève.
+const nomDe = (run) => run.name.startsWith("Promouvoir en production") ? "Promouvoir en production" : run.name;
+// Promotion lancée à la main : head_sha est la tête de main, le commit promu est dans le titre.
 const commitPromu = (run) => run.event === "push" ? run.head_sha.slice(0, 7)
-  : ((run.display_title || "").match(/\b([0-9a-f]{7,40})$/) || [])[1]?.slice(0, 7) || null;
+  : ((run.display_title || run.name).match(/ ([0-9a-f]{7,40})$/) || [])[1]?.slice(0, 7) || null;
 
-const resumer = (run) => ({ id: run.id, nom: run.name, cible: WORKFLOWS[run.name], etat: etatDe(run),
+const resumer = (run) => ({ id: run.id, nom: nomDe(run), cible: WORKFLOWS[nomDe(run)], etat: etatDe(run),
   debut: run.run_started_at || run.created_at, fin: run.status === "completed" ? run.updated_at : null,
-  commit: run.name === "Promouvoir en production" ? commitPromu(run) : run.head_sha.slice(0, 7), lien: run.html_url,
+  commit: nomDe(run) === "Promouvoir en production" ? commitPromu(run) : run.head_sha.slice(0, 7), lien: run.html_url,
   par: { schedule: "la nuit", push: "l'admin", workflow_dispatch: "à la main" }[run.event] || run.event });
 
 // Les défauts bloquants d'une promotion refusée, lus dans le journal des étapes en échec (lignes BLOQUANT de
 // recette/robot.py, sinon ##[error]). Jamais d'erreur : sans journal lisible, la vue montre le lien « détail ».
 export async function raisons(env, jobs) {
   try {
-    const journaux = await Promise.all(jobs.filter((j) => j.conclusion === "failure")
-      .map((j) => github(env, `/actions/jobs/${j.id}/logs`, { absent: true, brut: true })));
+    // GitHub renvoie (302) vers un stockage signé qui refuse l'en-tête Authorization (401) : on suit à la main, sans jeton.
+    const journaux = await Promise.all(jobs.filter((j) => j.conclusion === "failure").map(async (j) => {
+      const r = await fetch(`https://api.github.com/repos/${DEPOT}/actions/jobs/${j.id}/logs`, { redirect: "manual",
+        headers: { Authorization: `Bearer ${env.GITHUB_JETON}`, "User-Agent": "portolea-admin", "X-GitHub-Api-Version": "2022-11-28" } });
+      const lieu = r.headers.get("location");
+      return lieu ? (await fetch(lieu)).text() : r.ok ? r.text() : "";
+    }));
     const lignes = journaux.flatMap((t) => (t || "").split("\n")).map((l) => l.replace(/^\S+Z\s/, "").trim());
     const bloquants = lignes.filter((l) => l.startsWith("BLOQUANT ")).map((l) => l.slice(9).split(/\s+['"]/)[0].trim());
     const erreurs = lignes.filter((l) => l.startsWith("##[error]") && !/exit code/.test(l)).map((l) => l.slice(9).trim());
@@ -87,7 +94,7 @@ export async function raisons(env, jobs) {
 
 async function executions(env) {
   try {
-    const runs = (await github(env, "/actions/runs?per_page=100")).workflow_runs.filter((x) => Object.hasOwn(WORKFLOWS, x.name)).slice(0, 12);
+    const runs = (await github(env, "/actions/runs?per_page=100")).workflow_runs.filter((x) => Object.hasOwn(WORKFLOWS, nomDe(x))).slice(0, 12);
     const res = runs.map(resumer);
     const promotion = res.find((x) => x.nom === "Promouvoir en production");
     await Promise.all(res.filter((x) => x.etat === "en cours" || x.etat === "en file" || x === promotion).map(async (x) => {
