@@ -249,7 +249,7 @@ async function agir(corps, attente) {
     afficherTableau();
     rappeler();
     m.className = 'a-message a-message--ok';
-    m.textContent = 'Enregistré.';
+    m.textContent = r.message || 'Enregistré.';
     return true;
   } catch (err) {
     m.className = 'a-message a-message--erreur';
@@ -265,12 +265,26 @@ const lireFichier = f => new Promise((ok, ko) => {
   r.readAsDataURL(f);
 });
 
+// Admin en ligne (D096) : la photo part réduite (1920 px au plus, JPEG redressé), WebP faits sur GitHub ; un HEIC que le
+// navigateur ne sait pas lire part tel quel.
+async function reduire(f) {
+  try {
+    const img = await createImageBitmap(f, { imageOrientation: 'from-image' });
+    const r = Math.min(1, 1920 / Math.max(img.width, img.height));
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * r), height: Math.round(img.height * r) });
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return await lireFichier(await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.92)));
+  } catch {
+    return lireFichier(f);
+  }
+}
+
 async function envoyerPhotos() {
   const fichiers = [...$('dm-fichiers').files], auteur = $('dm-auteur').value.trim();
   if (!fichiers.length) return;
   try { localStorage.setItem('portolea-auteur', auteur); } catch { /* stockage indisponible */ }
   for (const [i, f] of fichiers.entries()) {
-    const ok = await agir({ action: 'ajouter_photo', contenu: await lireFichier(f), auteur },
+    const ok = await agir({ action: 'ajouter_photo', contenu: await (E.agent === false ? reduire(f) : lireFichier(f)), auteur },
       `Envoi de ${f.name} (${i + 1} sur ${fichiers.length})…`);
     if (!ok) return;
   }

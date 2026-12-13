@@ -394,8 +394,10 @@ export async function commitFichiers(env, quoi, chemins, fn) {
     const changes = Object.entries(fichiers).filter(([c, x]) => x !== null && x !== undefined && x !== textes[c]);
     if (!changes.length) return res;
     const arbre = (await github(env, `/git/commits/${base}`)).tree.sha;
-    const t = await github(env, "/git/trees", { method: "POST", body: JSON.stringify({ base_tree: arbre,
-      tree: changes.map(([path, content]) => ({ path, mode: "100644", type: "blob", content })) }) });
+    const tree = await Promise.all(changes.map(async ([path, content]) => (typeof content === "object" // {base64} : un fichier binaire
+      ? { path, mode: "100644", type: "blob", sha: (await github(env, "/git/blobs", { method: "POST", body: JSON.stringify({ content: content.base64, encoding: "base64" }) })).sha }
+      : { path, mode: "100644", type: "blob", content })));
+    const t = await github(env, "/git/trees", { method: "POST", body: JSON.stringify({ base_tree: arbre, tree }) });
     const c = await github(env, "/git/commits", { method: "POST", body: JSON.stringify({ message: `Admin en ligne : ${quoi}`, tree: t.sha, parents: [base] }) });
     const m = await github(env, "/git/refs/heads/main", { method: "PATCH", body: JSON.stringify({ sha: c.sha, force: false }) });
     if (!m.conflit) return res;

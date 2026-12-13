@@ -101,9 +101,7 @@ test("vidéos et ordre des photos : mêmes réponses et mêmes fichiers que le P
   ];
   const j = await js(ops);
   const p = JSON.parse(execFileSync("python3", ["-c", PYTHON], { input: JSON.stringify({ ops, photos: PHOTOS, videos: VIDEOS, yt: YT }), maxBuffer: 64e6 }).toString());
-  const sansPhotoEnvoi = (r) => r.map((x, i) => (ops[i].action === "ajouter_photo" ? "photo" : x)); // envoyer une photo : lot 4
-  assert.deepEqual(sansPhotoEnvoi(j.res), sansPhotoEnvoi(p.res));
-  assert.match(j.res[ops.findIndex((o) => o.action === "ajouter_photo")].erreur, /lot 4/);
+  assert.deepEqual(j.res, p.res); // une photo sans auteur : même refus (l'envoi lui-même : photos.test.mjs)
   assert.equal(j.videos, p.videos);
   assert.equal(j.photos, p.photos);
   assert.ok(j.res.filter((r) => r.erreur).length >= 9);

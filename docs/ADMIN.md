@@ -99,7 +99,14 @@ une (10 ms de CPU par requête) et assemble le fichier ; le codespace rend toujo
 (corrections, deux CSV, vidéos). Tests `echange.test.mjs` (2) : même export, mêmes aperçus, mêmes erreurs et mêmes fichiers que le
 Python. Écart connu : un lieu créé depuis le déploiement n'a pas « texte_des_guides » dans l'export.
 Mesuré sur Cloudflare le 13/12 (wrangler tail) : 29 parties, toutes « ok », CPU jusqu'à 18 ms (tolérées au-delà des 10 ms).
-Reste : envoi de photos (lot 4c) ; en ligne, un message renvoie au codespace.
+Lot 4c (13/12) : envoyer une photo et « photo d'un avis → fiche » en ligne. La page réduit la photo (1920 px, JPEG redressé ;
+un HEIC illisible par le navigateur part tel quel) ; le Worker la dépose dans `data/admin/photos-attente/` (un commit : .json +
+image) ; l'action « Photos de l'admin » (`photos-admin.yml`) la passe par `admin/photos_attente.py` → medias.ajouter_photo (même
+code que le codespace), publie les WebP sur portolea-binaires, pousse photos-escales.json et l'index puis lance « Publier le
+contenu ». 2 à 3 min. Photo illisible : `data/admin/photos-refusees.jsonl`. `etl/binaires.py publier` télécharge d'abord ce qui
+est en ligne et absent ici : une publication du Mac ou du codespace ne retire plus une photo préparée en ligne. Vignettes de
+l'admin en ligne : `/vignette/<id>.webp` relayé depuis portolea-binaires. Test `photos.test.mjs` (dépôt par le Worker, puis
+photos_attente.py sur les mêmes fichiers, images réelles).
 
 ## Publications (D095)
 Vue « Publications » : version de ce poste, de dev et de prod, constructions GitHub en cours, recette, bouton « Mettre en production »

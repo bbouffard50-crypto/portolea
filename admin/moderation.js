@@ -67,10 +67,10 @@
       if (choix.value === 'remplacer' && !confirm('Retirer les photos actuelles de la fiche et ne garder que celle-ci ?')) return;
       ok.disabled = choix.disabled = true;
       try {
-        await api('api/photo-fiche', { id: p.id, mode: choix.value });
+        const r = await api('api/photo-fiche', { id: p.id, mode: choix.value });
         choix.replaceWith(el('span', { class: 'a-aide' }, 'Sur la fiche')); ok.remove();
         rappeler();
-        message(zoneMsg(), 'Photo ajoutée à la fiche : « Mettre à jour le site » pour la voir en ligne.');
+        message(zoneMsg(), r.message || 'Photo ajoutée à la fiche : « Mettre à jour le site » pour la voir en ligne.');
       } catch (err) { ok.disabled = choix.disabled = false; message(zoneMsg(), err.message, true); }
     });
     return el('div', { class: 'a-carte__fiche-photo' }, choix, ok);

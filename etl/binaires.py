@@ -51,9 +51,23 @@ def distant():
     return json.loads(r.stdout) if r.returncode == 0 else {}
 
 
+def telecharger(chemins):
+    config = "".join(f'url = "{URL}/{c}"\noutput = "{RACINE / c}"\n' for c in chemins)
+    for c in chemins:
+        (RACINE / c).parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["curl", "-fsSL", "--retry", "3", "--parallel", "--parallel-max", "16", "-K", "-"], input=config, text=True)
+    if r.returncode:
+        sys.exit(f"Téléchargement incomplet ({r.returncode})")
+
+
 def publier():
+    dist = distant()
+    manque = sorted(c for c in dist if not (RACINE / c).is_file())
+    if manque:  # une publication remplace tout : ce qui est en ligne et pas ici (photo préparée par l'admin en ligne, D096) reste
+        telecharger(manque)
+        print(f"{len(manque)} fichiers en ligne absents ici : téléchargés avant de publier.")
     inv = inventaire()
-    if inv == distant():
+    if inv == dist:
         print("Inventaire inchangé : rien à publier.")
         return
     with tempfile.TemporaryDirectory() as tmp:
@@ -79,13 +93,7 @@ def recuperer():
             local[c] = empreinte(RACINE / c)
     manque = a_telecharger(local, dist)
     if manque:
-        config = "".join(f'url = "{URL}/{c}"\noutput = "{RACINE / c}"\n' for c in manque)
-        for c in manque:
-            (RACINE / c).parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(["curl", "-fsSL", "--retry", "3", "--parallel", "--parallel-max", "16", "-K", "-"],
-                           input=config, text=True)
-        if r.returncode:
-            sys.exit(f"Téléchargement incomplet ({r.returncode})")
+        telecharger(manque)
     print(f"{len(manque)} fichiers téléchargés, {len(dist) - len(manque)} déjà là.")
 
 

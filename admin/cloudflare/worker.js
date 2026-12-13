@@ -9,7 +9,8 @@
 // CLE_SESSION ; lot 1 (À valider, Avis, Membres) : SUPABASE_URL, SUPABASE_SERVICE ; lot 2 (fiches) : GITHUB_JETON ; vidéos : YOUTUBE_CLE.
 
 import INSTANTANE from "./genere/instantane.json" with { type: "json" }; // copier.sh → instantane.py
-import { ErreurSupabase, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+import { ErreurSupabase, appeler, file, listerAvis, decider, listerMembres, agirMembre } from "./supabase.js";
+import { photoVersFiche } from "./medias.js";
 import { arbitrer, ecartsEnLigne, enregistrerBref, enregistrerLieuServices, lireBref, lireServices } from "./bref.js";
 import { media } from "./medias.js";
 import { construire, mesurer, promouvoir } from "./publier.js";
@@ -68,6 +69,7 @@ export const ROUTES = {
   },
   "POST /api/trace": async (env, inst, e) => { const r = await trace(env, inst, e, aujourdhui()); return avecEtat(env, inst, r.k, r.corr); },
   "POST /api/reporter": (env, inst, e) => reporter(env, inst, e),
+  "POST /api/photo-fiche": (env, inst, e) => photoVersFiche(env, inst, e, appeler, decider), // lot 4c
   "POST /api/lignes": async (env, inst, e) => {
     const { res, corr } = await modifier(env, "lignes", (c) => enregistrerLignes(inst, c, e, aujourdhui()));
     return json(`{"n":${res},"etat":${etatTexte(inst, corr)},"tableau":${await tableau(env)}}`);
@@ -218,6 +220,11 @@ export default {
     }
     if (requete.method === "GET" && url.pathname === "/") return statique(env, "/index.html");
     if (requete.method === "GET" && STATIQUES.has(url.pathname)) return statique(env, url.pathname);
+    const vignette = requete.method === "GET" && url.pathname.match(/^\/vignette\/([a-z0-9-]+)\.webp$/);
+    if (vignette) { // photo préparée, en 480 px : sur portolea-binaires (etl/binaires.py), comme la construction du site la prend
+      const r = await fetch(`https://portolea-binaires.pages.dev/site/contenu/photos/${vignette[1]}-480.webp`);
+      return new Response(r.ok ? r.body : null, { status: r.ok ? 200 : 404, headers: { ...ENTETES, "Content-Type": "image/webp", "Cache-Control": "private, max-age=86400" } });
+    }
     const route = ROUTES[`${requete.method} ${url.pathname}`];
     if (route) {
       try {
