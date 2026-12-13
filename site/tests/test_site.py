@@ -1837,7 +1837,7 @@ class Compte(unittest.TestCase):
                    "  'data-fournisseurs': 'google', 'data-cgu-version': '2026-11'};"
                    "const stock = {}, adresses = [];"
                    "const racine = {getAttribute: k => attrs[k], addEventListener: () => {}, querySelector: () => null, querySelectorAll: () => []};"
-                   "global.window = {addEventListener: () => {}}; window.portolea = window.nootic = {dire: () => {}, suivre: () => {}};"
+                   "global.window = {addEventListener: () => {}}; window.portolea = window.nootic = {dire: () => {}, suivre: () => {}, enteteMembre: () => {}};"
                    "global.localStorage = {getItem: k => stock[k] || null, setItem: (k, v) => { stock[k] = v; }, removeItem: k => { delete stock[k]; }};"
                    "global.sessionStorage = {getItem: () => null, setItem: () => {}, removeItem: () => {}};"
                    "global.history = {replaceState: (a, b, url) => adresses.push(url)};"
