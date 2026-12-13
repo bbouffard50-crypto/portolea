@@ -22,9 +22,19 @@ Sur GitHub, la performance Lighthouse est « à voir » (`--perf-indicative`, d�
 Le contrôle en ligne ne vaut que si dev porte ce commit (`donnees:dev-commit.txt`) ; sinon il est sauté et signalé.
 
 ## 2. L'agent de recette
-Lance le robot, regarde les captures, fait les parcours réels sur dev.portolea.com (connexion, avis + photo, contact, alerte
-de modération, signalement, itinéraire PDF/GPX, export et suppression du compte, bandeau cookies), nettoie ses données de test et
-écrit le procès-verbal `docs/recettes/<date>-<commit>.md`. Il ne corrige rien et ne publie rien.
+Lance le robot, regarde les captures, fait les parcours réels sur dev.portolea.com (connexion, bienvenue du nouveau membre,
+itinéraire envoyé sans puis avec personnalisation, lien ouvert sans compte, avis + photo, contact, alerte de modération,
+signalement, PDF/GPX, export et suppression du compte, bandeau cookies), nettoie ses données de test et écrit le procès-verbal
+`docs/recettes/<date>-<commit>.md`. Il ne corrige rien et ne publie rien.
+
+Depuis D097 l'itinéraire demande un compte : sans session, la page montre le bloc de connexion (c'est lui que le robot capture et
+que Lighthouse mesure). Les parcours réels écrivent dans la base commune à dev et à la production : il leur faut le oui du
+fondateur pour ce passage (compte de test recréé, envois, e-mails « vient d'être ouvert »), cité tel quel à l'agent, et un
+navigateur sans la session du fondateur. Si dev est fermé au navigateur intégré (Cloudflare Access), la recette du 13/12 a servi :
+copie locale du commit reliée à la vraie base sur le port 8001 (`http://localhost:8001/fr/compte/**` est une adresse de retour
+autorisée), lien validé par curl puis rejoué sur la page voulue ; le détail est dans `docs/recettes/2026-12-13-60b6908.md`.
+Finir par « Supprimer mon compte » sur les données créées, puis compter par SQL ce qui reste (c'est ainsi que le défaut de la
+migration 023 a été trouvé).
 
 ## 3. Le fondateur
 Lit le procès-verbal et dit « go » ; Claude lance alors « Promouvoir en production ».
@@ -35,8 +45,8 @@ pour la version qui est sur dev.
 - [x] Jeton de service Cloudflare Access « portolea-recette » (02/12, expire le 02/12/2027 : le régénérer avant) ; règle
       « Robot de recette (D087) » (Service Auth) sur l'application « portolea - Cloudflare Pages » ; secrets du dépôt
       `CF_ACCESS_CLIENT_ID` et `CF_ACCESS_CLIENT_SECRET` ; sur le Mac, `.env.recette` (hors Git).
-- [x] Compte de test « recette » dans Supabase (02/12, `bbouffard50+recette@gmail.com`, créé par l'API d'administration, sans profil :
-      l'agent le crée comme un nouveau membre). Connexion : `python3 recette/connexion.py` donne un lien magique à usage unique, sans
-      e-mail ni OAuth. Ses avis restent en modération et sont supprimés en fin de passage.
+- [x] Compte de test « recette » dans Supabase (02/12, `bbouffard50+recette@gmail.com`, sans profil : l'agent le crée comme un nouveau
+      membre). Il est supprimé à chaque fin de passage ; `python3 recette/connexion.py [site] [page]` le recrée et donne un lien
+      magique à usage unique, sans e-mail ni OAuth, vers l'espace membre ou la page donnée. Ses avis restent en modération.
 - [x] Supabase → Authentication → URL Configuration : `https://dev.portolea.com/**` dans les URL de redirection (03/12 ; vérifié : le lien
       de `recette/connexion.py` arrive connecté sur dev.portolea.com/fr/compte/).

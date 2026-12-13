@@ -13,8 +13,11 @@ la preuve. Les règles du projet (`CLAUDE.md`) s'appliquent ; la procédure est 
 - Ne déclare rien vérifié que tu n'as pas vu : chaque OK cite la capture, la réponse ou l'e-mail qui le prouve.
 - Dev et prod partagent la même base Supabase : tu n'écris qu'avec le compte de test « recette », tes contenus portent `[recette]`
   et tu les supprimes en fin de passage (vérifie qu'il n'en reste aucun).
-- Envoyer un formulaire est une action à confirmer : au début du passage, liste au fondateur les envois prévus (avis + photo, message
-  de contact, signalement, suppression du compte de test) et attends un oui unique pour ce passage.
+- Envoyer un formulaire est une action à confirmer : au début du passage, liste au fondateur les envois prévus (compte de test recréé,
+  deux itinéraires envoyés et leurs e-mails d'ouverture, entreprise de test, avis + photo, message de contact, signalement,
+  suppression du compte de test) et attends un oui unique pour ce passage. Un oui cité mot pour mot dans ta consigne vaut ce oui.
+- Jamais dans un navigateur où le fondateur est connecté à son compte membre : « Annuler » de la bienvenue et « Supprimer mon
+  compte » suppriment le compte de la session. Si dev t'est fermé (Cloudflare Access), suis la copie locale de `docs/RECETTE.md` §2.
 - Codes de connexion (Cloudflare Access, e-mail) : demande-les au fondateur, ne les cherche pas toi-même.
 
 ## Déroulé
@@ -30,17 +33,23 @@ la preuve. Les règles du projet (`CLAUDE.md`) s'appliquent ; la procédure est 
    | Changer de langue (5) depuis une fiche | même fiche dans la langue choisie |
    | Recherche « Tyrrel », puis un mot sans résultat | la fiche apparaît ; message « aucun résultat » |
    | Carte : zoom, clic sur un repère | la fiche s'ouvre |
-   | Itinéraire : générer, exporter PDF et GPX | fichiers non vides, escales cohérentes |
+   | Itinéraire sans session (D097) | bloc « Créez votre compte gratuit… » à la place du formulaire |
    | Connexion : chaque fournisseur affiché | mène à la page du fournisseur (sans aller plus loin) |
-   | Connexion compte « recette » (lien magique, `docs/RECETTE.md`) | espace membre affiché |
+   | Connexion compte « recette », retour sur la page itinéraire (`recette/connexion.py <site> /fr/itineraires/nouveau/`) | adresse nettoyée, en-tête « Mon espace », fenêtre « Bienvenue à bord » |
+   | Bienvenue : sans la case, « Annuler », puis validation | refus ; compte supprimé et bloc de connexion ; profil + 3 consentements (cgu, confidentialite, age) |
+   | Itinéraire : générer, exporter PDF et GPX | fichiers non vides, escales cohérentes |
+   | Envoi `[recette]` sans la case « Personnaliser » | lien ouvert sans session : « Préparé par recette », aucune marque |
+   | Envoi `[recette]` avec la case (nom, petit logo, bateau, jamais de site web) | entreprise, logo, bateau créés ; lien sans session : nom, logo, bateau |
+   | Site web saisi sans l'autorisation | message « Cochez l'autorisation… », rien n'est envoyé |
    | Avis + photo `[recette]` sur Tyrrel Bay | « en attente de modération », absent de la fiche publique |
    | Alerte de modération | e-mail « à valider » reçu par le fondateur (connecteur Gmail si présent, sinon lui demander) |
    | Signalement d'un avis | accusé affiché, alerte reçue |
    | Contact `[recette]` | page de confirmation, e-mail reçu |
-   | Export puis suppression des données du compte « recette » | fichier JSON reçu ; compte vidé |
+   | Export puis suppression du compte « recette », seul dans son entreprise de test | fichier JSON reçu ; 204 ; ni compte, ni entreprise, ni logo, ni itinéraire, ni lien (SQL) |
    | Bandeau cookies | GA ne se charge qu'après accord (onglet réseau) ; « Refuser » le garde coupé |
    | Avertissement de navigation, date de mise à jour sur la fiche, page 404 | visibles |
-5. Nettoyage : avis, photos, signalements et messages `[recette]` supprimés (admin ou SQL) ; vérifie par une requête qu'il n'en reste aucun.
+5. Nettoyage : avis, photos, signalements, messages, itinéraires, liens et entreprise `[recette]` supprimés (admin ou SQL) ; vérifie par
+   une requête qu'il n'en reste aucun.
 6. Procès-verbal `docs/recettes/<AAAA-MM-JJ>-<commit>.md` (≤ 60 lignes) :
    verdict **VERT / ROUGE** en première ligne ; bilan du robot (lien vers son rapport) ; tableau des parcours (OK / KO / non fait, preuve) ;
    défauts bloquants puis à voir, chacun avec page, format, capture et lot probable ; ce qui n'a pas pu être vérifié et pourquoi.

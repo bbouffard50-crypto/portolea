@@ -39,6 +39,7 @@
     garder({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'),
       expires_at: Math.floor(Date.now() / 1000) + (parseInt(p.get('expires_in'), 10) || 3600) });
     history.replaceState(null, '', location.pathname + ancre);
+    window.portolea.enteteMembre();  // site.js est passé avant que la session soit gardée : l'en-tête affichait encore « Se connecter »
     window.portolea.suivre('login', {});  // D078 : retour du fournisseur (connexion_debut porte le fournisseur)
     return { ok: true };
   }
@@ -346,9 +347,13 @@
 
   function supprimerCompte() {
     if (!window.confirm('Supprimer définitivement votre compte Portolea ? Cette action ne peut pas être annulée.')) return;
-    api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () {
-      oublier(); location.href = URL_CONNEXION + '#supprime';
-    }, function (e) { dire(e.message); });
+    // Seul dans son entreprise, le propriétaire l'emporte avec son compte (migration 023) : son logo part d'abord, la base ne vide
+    // pas le stockage. S'il reste un membre, l'entreprise et son logo restent.
+    var logo = entreprise && monRole === 'proprietaire' && entreprise.logo_chemin;
+    (logo ? rpc('mon_equipe').then(function (rows) { return rows.length === 1 ? stockage(logo, { method: 'DELETE' }) : null; }).catch(function () {})
+          : Promise.resolve())
+      .then(function () { return api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }); })
+      .then(function () { oublier(); location.href = URL_CONNEXION + '#supprime'; }, function (e) { dire(e.message); });
   }
 
   /* ---- Mon entreprise (D048, docs/COMPTE-ENTREPRISE.md) ---- */

@@ -61,6 +61,15 @@ class ParcoursCompte(unittest.TestCase):
         m = (RACINE / "db/migrations/023_suppression_compte_pro.sql").read_text(encoding="utf-8")
         self.assertLess(m.index("DELETE FROM entreprises WHERE id = e;"),
                         m.index("DELETE FROM itineraires WHERE auteur_id = OLD.id AND entreprise_id IS NULL;"))
+        # Son logo part avant le compte, s'il est seul : la base ne vide pas le stockage.
+        self.assertIn("rows.length === 1 ? stockage(logo, { method: 'DELETE' }) : null", COMPTE)
+
+    def test_l_en_tete_suit_la_session(self):
+        # L'en-tête restait « Mon espace » après « Annuler » (recette du 13/12/2026) : la page repart de zéro.
+        self.assertIn("supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () { oublier(); location.reload(); }", PAGE)
+        # Et « Se connecter » dans l'espace membre au retour du fournisseur : site.js passe avant que la session soit gardée.
+        self.assertLess(COMPTE.index("expires_at: Math.floor(Date.now() / 1000) + (parseInt(p.get('expires_in'), 10) || 3600) });"),
+                        COMPTE.index("window.portolea.enteteMembre();"))
 
 
 if __name__ == "__main__":

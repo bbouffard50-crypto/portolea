@@ -108,7 +108,8 @@
       accueil.addEventListener('cancel', function (e) { e.preventDefault(); });   // Échap ne ferme pas : on compose ou on annule
       accueil.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); inscrire(e.target); });
       accueil.querySelector('[data-annuler]').addEventListener('click', function () {
-        api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () { oublier(); profilCree = false; accueil.close(); porte(); },
+        // La page se recharge : bloc de connexion, en-tête de visiteur (site.js a retiré ses liens à la connexion) et fenêtre remise à neuf.
+        api('/rest/v1/rpc/supprimer_mon_compte', { method: 'POST', corps: {} }).then(function () { oublier(); location.reload(); },
           function (e) { ditAccueil(e.message); });
       });
     }
