@@ -38,7 +38,7 @@ await db.exec(sql);
 const anon = () => q(`SELECT set_config('app.uid', '', false)`);
 const membre = () => q(`SELECT set_config('app.uid', '${uid1}', false)`);
 const signaler = (email) => q(`INSERT INTO signalements (objet, objet_id, motif, texte, email) VALUES ('avis', '1', 'faux', ' x ', $1)`, [email]);
-const refuse = async (f, code) => { try { await f(); assert.fail('attendu ' + code); } catch (e) { assert.match(String(e.message), new RegExp(code)); } };
+const refuse = async (f, code) => { let e = null; try { await f(); } catch (x) { e = x; } assert.ok(e, 'aurait dû être refusé : ' + code); assert.match(String(e.message), new RegExp(code)); };
 const envois = async () => (await q('SELECT count(*)::int AS n FROM envois')).rows[0].n;
 
 // 1. anonyme : 3 par e-mail et par heure
@@ -71,6 +71,9 @@ await anon(); await q(`UPDATE alertes_etat SET dernier_urgent = NULL`); await si
 // 7. index
 const idx = (await q(`SELECT indexname FROM pg_indexes WHERE schemaname = 'public'`)).rows.map(r => r.indexname);
 for (const i of ['photos_membre_idx', 'photos_avis_idx', 'suggestions_membre_idx', 'signalements_membre_idx', 'signalements_email_idx', 'signalements_objet_idx', 'avis_modere_par_idx', 'signalements_modere_par_idx']) assert.ok(idx.includes(i), i);
-// 8. e-mail trop long refusé par la contrainte
-await refuse(() => signaler('x'.repeat(115) + '@x.fr'), 'signalements_email_longueur');
+// 8. e-mail trop long refusé par la contrainte : visiteur (l'adresse saisie par un membre est ignorée), quotas remis à zéro,
+//    121 caractères refusés, 120 acceptés
+await q('DELETE FROM signalements'); await anon();
+await refuse(() => signaler('x'.repeat(116) + '@x.fr'), 'signalements_email_longueur');
+await signaler('x'.repeat(115) + '@x.fr');
 console.log('024 : 8 scénarios verts');

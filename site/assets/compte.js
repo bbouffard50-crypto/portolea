@@ -179,16 +179,16 @@
       lignes.forEach(function (l) { ul.appendChild(l); });
       zone.replaceChildren(ul);
     };
-    sb.api('/rest/v1/avis?select=id,ext_key,note,visite,statut,motif_refus&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
+    sb.api('/rest/v1/avis?select=id,ext_key,lieux(nom),note,visite,statut,motif_refus&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
       texte('[data-compteur="avis"]', String(rows.length));
       remplirListe(racine.querySelector('[data-liste="avis"]'), rows.map(function (a) {
-        return ligne(a.ext_key.split('/').pop(), a.statut, a.motif_refus, T('{note}/5 · séjour {mois}', { note: a.note, mois: a.visite ? P.mois(a.visite) : '' }));
+        return ligne(a.lieux ? a.lieux.nom : a.ext_key.split('/').pop(), a.statut, a.motif_refus, T('{note}/5 · séjour {mois}', { note: a.note, mois: a.visite ? P.mois(a.visite) : '' }));
       }));
     }, function () {});
-    sb.api('/rest/v1/suggestions?select=id,genre,nom,ext_key,statut,motif_refus,place_ext_key,cree_le&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
+    sb.api('/rest/v1/suggestions?select=id,genre,nom,ext_key,lieux(nom),statut,motif_refus,place_ext_key,cree_le&membre_id=eq.' + utilisateur.id + '&order=cree_le.desc&limit=50').then(function (rows) {
       var GENRES = { ajout: T('Lieu proposé'), modification: T('Modification'), erreur: T('Erreur signalée') };
       remplirListe(racine.querySelector('[data-liste="suggestions"]'), rows.map(function (s) {
-        return ligne(T('{genre} : {nom}', { genre: GENRES[s.genre] || s.genre, nom: s.nom || (s.ext_key || '').split('/').pop() }), s.statut === 'publie' ? 'publie' : s.statut, s.motif_refus,
+        return ligne(T('{genre} : {nom}', { genre: GENRES[s.genre] || s.genre, nom: s.nom || (s.lieux ? s.lieux.nom : (s.ext_key || '').split('/').pop()) }), s.statut === 'publie' ? 'publie' : s.statut, s.motif_refus,
           s.statut === 'publie' ? (s.genre === 'ajout' ? T('fiche créée') : T('fiche corrigée')) : P.date(s.cree_le));
       }));
     }, function () {});
@@ -271,7 +271,7 @@
     var zone = racine.querySelector('[data-liste="lieux"]');
     var page = document.querySelector('[data-index]');
     var index = fetch(page ? page.getAttribute('data-index') : '/assets/recherche.json').then(function (r) { return r.ok ? r.json() : []; }, function () { return []; });
-    Promise.all([sb.api('/rest/v1/listes?select=id,nom,lieux_sauvegardes(ext_key,ajoute_le)&order=cree_le'), index]).then(function (r) {
+    Promise.all([sb.api('/rest/v1/listes?select=id,nom,lieux_sauvegardes(ext_key,lieu_id,ajoute_le,lieux(ext_key,nom))&order=cree_le'), index]).then(function (r) {
       var listes = r[0], parCle = {}, n = 0;
       r[1].forEach(function (x) { if (x.k && x.f) parCle[x.k] = x; });
       listes.forEach(function (l) { n += l.lieux_sauvegardes.length; });
@@ -284,7 +284,7 @@
         if (listes.length > 1) zone.appendChild(el('h2', 't-h3', l.nom + ' (' + l.lieux_sauvegardes.length + ')'));
         var ul = el('ul', 'k-lieux');
         l.lieux_sauvegardes.sort(function (a, b) { return a.ajoute_le < b.ajoute_le ? 1 : -1; }).forEach(function (s) {
-          ul.appendChild(carteLieu(l, s, parCle[s.ext_key]));
+          ul.appendChild(carteLieu(l, s, parCle[s.lieux ? s.lieux.ext_key : s.ext_key]));
         });
         zone.appendChild(ul);
       });
@@ -296,13 +296,13 @@
     if (x && x.p) { var img = el('img', 'k-lieu__photo'); img.src = '/assets/photos/' + x.p + '-480.webp'; img.alt = ''; img.loading = 'lazy'; a.appendChild(img); }
     else a.appendChild(el('span', 'k-lieu__photo k-lieu__photo--vide'));
     var corps = el('span', 'k-lieu__corps');
-    corps.appendChild(el('strong', 'k-lieu__nom', x ? x.n : s.ext_key));
+    corps.appendChild(el('strong', 'k-lieu__nom', x ? x.n : s.lieux ? s.lieux.nom : s.ext_key));
     if (x) corps.appendChild(el('span', 'k-lieu__zone', x.s));
     if (x && x.q) corps.appendChild(el('span', 'k-lieu__note', T('Portolea score') + ' ' + x.q.toLocaleString(P.LANGUE, { maximumFractionDigits: 1 }) + '/10'));
     a.appendChild(corps);
     li.appendChild(a);
     li.appendChild(bouton(T('Retirer'), function () {
-      sb.api('/rest/v1/lieux_sauvegardes?liste_id=eq.' + liste.id + '&ext_key=eq.' + encodeURIComponent(s.ext_key), { method: 'DELETE' }).then(function () {
+      sb.api('/rest/v1/lieux_sauvegardes?liste_id=eq.' + liste.id + '&lieu_id=eq.' + encodeURIComponent(s.lieu_id), { method: 'DELETE' }).then(function () {
         dire(T('Lieu retiré de vos lieux sauvegardés.'));
         var zone = racine.querySelector('[data-liste="lieux"]');
         if (zone.hasAttribute('data-vide')) zone.innerHTML = zone.getAttribute('data-vide');

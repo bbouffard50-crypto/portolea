@@ -100,7 +100,7 @@
   if (!racine) return;
   var page = document.querySelector('.s-page');
   var cfg = { url: racine.getAttribute('data-supabase-url'), cle: racine.getAttribute('data-supabase-cle'),
-    lieu: racine.getAttribute('data-lieu'), genre: racine.getAttribute('data-genre'), photosMax: parseInt(racine.getAttribute('data-photos-max'), 10) || 5,
+    lieu: racine.getAttribute('data-lieu'), id: racine.getAttribute('data-lieu-id'), genre: racine.getAttribute('data-genre'), photosMax: parseInt(racine.getAttribute('data-photos-max'), 10) || 5,
     manque: (racine.getAttribute('data-manque') || '').split(',').filter(Boolean) };
   var LANGUE = P.LANGUE;
   var URL_ESPACE = '/' + LANGUE + '/compte/';
@@ -164,7 +164,7 @@
     }).then(function (rows) {
       profil = rows && rows[0];
       if (!profil) throw new Error('profil');
-      return sb.api('/rest/v1/avis?select=*&ext_key=eq.' + encodeURIComponent(cfg.lieu) + '&membre_id=eq.' + uid);
+      return sb.api('/rest/v1/avis?select=*&lieu_id=eq.' + encodeURIComponent(cfg.id) + '&membre_id=eq.' + uid);
     }).then(function (rows) { existant = rows && rows[0] ? rows[0] : null; });
   }
   function bateauTexte(b) {
@@ -341,6 +341,7 @@
     if (/schema cache|Could not find the table/i.test(m)) return T('La base n’est pas encore prête pour les avis (migration 004 à exécuter, docs/SUPABASE.md §3).');
     if (/quota_atteint/.test(m)) return T('Vous avez atteint la limite du jour (10 avis, 20 photos, 10 suggestions). Revenez demain.');
     if (/inscription_non_finalisee/.test(m)) return T('Finalisez d’abord votre inscription dans votre espace membre.');
+    if (/lieu_inconnu/.test(m)) return T('Cette fiche a changé depuis l’ouverture de la page : rechargez-la, puis réessayez.');
     if (/date_de_visite_invalide/.test(m)) return T('Le mois du séjour doit être passé ou en cours.');
     if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return T('Une valeur n’est pas reconnue : rechargez la page et réessayez.');
     if (/chemin_invalide|avis_inconnu/.test(m)) return T('L’envoi de la photo a été refusé.');
@@ -511,8 +512,8 @@
   function afficherAvisPublies() {
     var section = document.getElementById('avis');
     if (!section || !cfg.url || !section.querySelector('[data-avis-liste]')) return;
-    var lieu = encodeURIComponent(cfg.lieu);
-    sb.api('/rest/v1/avis?select=id,membre_id,note,texte,langue,visite,criteres,bateau,cree_le&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
+    var lieu = encodeURIComponent(cfg.id);
+    sb.api('/rest/v1/avis?select=id,membre_id,note,texte,langue,visite,criteres,bateau,cree_le&lieu_id=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
       .then(function (liste) {
         liste = liste || [];
         var ids = liste.map(function (a) { return a.membre_id; }).filter(function (m, i, l) { return m && l.indexOf(m) === i; });
@@ -520,7 +521,7 @@
         var autres = liste.filter(function (a) { return a.texte && a.langue !== LANGUE; }).map(function (a) { return a.id; });
         return Promise.all([
           ids.length ? sb.api('/rest/v1/membres_publics?select=id,pseudo,role&id=in.(' + ids.join(',') + ')') : [],
-          sb.api('/rest/v1/photos?select=id,avis_id,chemin,legende&ext_key=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=30'),
+          sb.api('/rest/v1/photos?select=id,avis_id,chemin,legende&lieu_id=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=30'),
           avecCriteres ? referentiel().catch(function () { return null; }) : null,
           autres.length ? sb.api('/rest/v1/avis_traductions?select=avis_id,texte&langue=eq.' + LANGUE + '&avis_id=in.(' + autres.join(',') + ')').catch(function () { return []; }) : []
         ]).then(function (r) {
@@ -602,7 +603,7 @@
   var P = window.portolea, T = P.T, sb = P.sb;
   var boutons = document.querySelectorAll('[data-enregistrer]');
   if (!boutons.length || !document.querySelector('[data-supabase-url]')) return;
-  var cle = boutons[0].getAttribute('data-enregistrer'), CLE_ATTENTE = 'portolea.enregistrer';
+  var cle = boutons[0].getAttribute('data-enregistrer'), idLieu = boutons[0].getAttribute('data-lieu-id'), CLE_ATTENTE = 'portolea.enregistrer';
   var dire = P.dire || function (t) { window.alert(t); };
   var liste = null, enregistre = false, occupe = false;
   var LIBELLE = boutons[0].lastChild.textContent;
@@ -635,7 +636,7 @@
     });
   }
   function retirer() {
-    return sb.api('/rest/v1/lieux_sauvegardes?ext_key=eq.' + encodeURIComponent(cle), { method: 'DELETE' }).then(function () {
+    return sb.api('/rest/v1/lieux_sauvegardes?lieu_id=eq.' + encodeURIComponent(idLieu), { method: 'DELETE' }).then(function () {
       enregistre = false; afficher();
       dire(T('Lieu retiré de vos lieux sauvegardés.'));
       if (P.suivre) P.suivre('lieu_sauvegarde', { action: 'retrait' });
@@ -661,7 +662,7 @@
 
   if (!sb.session()) return;
   // État du bouton ; retour de la connexion : on termine l'enregistrement demandé.
-  sb.api('/rest/v1/lieux_sauvegardes?select=liste_id&ext_key=eq.' + encodeURIComponent(cle)).then(function (rows) {
+  sb.api('/rest/v1/lieux_sauvegardes?select=liste_id&lieu_id=eq.' + encodeURIComponent(idLieu)).then(function (rows) {
     enregistre = rows.length > 0; afficher();
     var attente = null;
     try { attente = sessionStorage.getItem(CLE_ATTENTE); sessionStorage.removeItem(CLE_ATTENTE); } catch (x) { /* stockage refusé */ }

@@ -52,6 +52,7 @@ import fiche_auto  # noqa: E402
 import services_port  # noqa: E402
 import evenements  # noqa: E402
 import panneau_avis  # noqa: E402
+import lieux_ids  # noqa: E402  (D103)
 from composants import (SITE_URL, date_fr, degres_minutes, e, icones, icones_du_modele, json_ld,  # noqa: E402
                         milles, noeuds_site, questions_reponses, remplir, rose, typo)
 
@@ -1412,7 +1413,7 @@ def bloc_en_bref(fiche, lieu, badges, bandeau, relatif, contacts=(), services=""
     lignes = "".join(f"<div><dt>{e(c)}</dt><dd>{e(v)}</dd></div>" for c, v in fiche["en_bref"])
     itineraire = f"/fr/itineraires/nouveau/?arrivee={quote(relatif, safe='')}"
     actions = (f'<div class="n-rang l-bref__actions"><a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/" '
-               f'data-enregistrer="{e(lieu["ext_key"])}">{icones.svg("bookmark")}Enregistrer</a>'
+               f'data-enregistrer="{e(lieu["ext_key"])}" data-lieu-id="{lieux_ids.identifiant(lieu["ext_key"])}">{icones.svg("bookmark")}Enregistrer</a>'
                f'<button class="n-btn n-btn--secondaire" type="button" data-partager>{icones.svg("share-2")}Partager</button>'
                + ("" if lieu["type"] == "mouillage" else
                   f'<a class="n-btn n-btn--secondaire" href="{itineraire}">{icones.svg("route")}Itinéraire</a>') + "</div>")

@@ -130,6 +130,14 @@ jobs:
           echo "valeur=$e" >> "$GITHUB_OUTPUT"
           if [ "$e" = "$(cat /tmp/publie.txt 2>/dev/null)" ]; then echo "change=non" >> "$GITHUB_OUTPUT"; else echo "change=oui" >> "$GITHUB_OUTPUT"; fi
           echo "Empreinte $e (dernière publication : $(cat /tmp/publie.txt 2>/dev/null || echo aucune))"
+      - name: Lieux en base (D103, avant la publication en production)
+        if: >-
+          inputs.cible == 'prod' && !inputs.recette && (inputs.publier == 'toujours' ||
+          (steps.empreinte.outputs.change == 'oui' && vars.PUBLICATION_AUTO == 'oui'))
+        env:
+          PORTOLEA_SUPABASE_URL: ${{ secrets.PORTOLEA_SUPABASE_URL }}
+          PORTOLEA_SUPABASE_SERVICE: ${{ secrets.PORTOLEA_SUPABASE_SERVICE }}
+        run: python3 etl/lieux_base.py --envoyer   # un nouveau lieu existe en base avant sa page : les membres peuvent y écrire
       - name: Publier
         id: publier
         if: >-

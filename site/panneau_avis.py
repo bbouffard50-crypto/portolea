@@ -7,6 +7,7 @@ Pour garder les fiches légères, le niveau 2 et les boutons de connexion sont c
 site/referentiel.py : la base les contrôle avec les mêmes (db/seeds/valeurs_permises.sql). avis.css habille le panneau.
 Un port a sa grille depuis D052 : critères, poste et tension constatés, prix, services au ponton et autour (`criteres_port`…).
 """
+import lieux_ids
 import page_compte
 import referentiel
 from composants import e, icones
@@ -107,7 +108,7 @@ def html(nom, ext_key, genre, manquants=(), config=None):
              f'il paraîtra sous 48 h.</span></p><p>Vous le retrouvez dans <a href="/fr/compte/#avis">Mes avis</a>.</p>'
              f'<button class="n-btn n-btn--secondaire" type="button" data-fermer>Fermer</button></div>')
     return ('<link rel="stylesheet" href="/assets/avis.css">'  # version et aperçu autonome : build.py
-            f'<div class="v-avis" data-lieu="{e(ext_key)}" data-genre="{genre}" data-manque="{",".join(manquants)}" data-supabase-url="{e(config["url"])}" '
+            f'<div class="v-avis" data-lieu="{e(ext_key)}" data-lieu-id="{lieux_ids.identifiant(ext_key)}" data-genre="{genre}" data-manque="{",".join(manquants)}" data-supabase-url="{e(config["url"])}" '
             f'data-supabase-cle="{e(config["cle"])}" data-photos-max="{PHOTOS_MAX}" hidden>'
             f'<div class="v-avis__fond" data-fermer></div>'
             f'<aside class="v-avis__volet" role="dialog" aria-modal="true" aria-labelledby="t-avis-panneau" tabindex="-1">'

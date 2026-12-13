@@ -35,7 +35,7 @@ def telecharger(config):
     """(avis publiés, {membre_id : role}) : pages de 1 000, puis les rôles publics des auteurs."""
     avis, depuis = [], 0
     while True:
-        page = appeler(f"/rest/v1/avis?select=id,ext_key,note,visite,cree_le,membre_id,criteres,conditions,faits&statut=eq.publie"
+        page = appeler(f"/rest/v1/avis?select=id,ext_key,lieux(ext_key),note,visite,cree_le,membre_id,criteres,conditions,faits&statut=eq.publie"
                        f"&order=id&limit={PAGE}&offset={depuis}", config)
         avis += page
         if len(page) < PAGE:
@@ -54,7 +54,7 @@ def lignes(avis, roles):
     o = []
     compact = lambda x: json.dumps(x or {}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))  # noqa: E731
     for a in avis:
-        o.append({"id": a["id"], "lieu": a["ext_key"], "note": a["note"], "visite": (a.get("visite") or "")[:7],
+        o.append({"id": a["id"], "lieu": (a.get("lieux") or {}).get("ext_key") or a["ext_key"], "note": a["note"], "visite": (a.get("visite") or "")[:7],
                   "cree_le": (a.get("cree_le") or "")[:10], "confiance": "oui" if roles.get(a.get("membre_id")) in ROLES_CONFIANCE else "non",
                   "criteres": compact(a.get("criteres")), "conditions": compact(a.get("conditions")), "faits": compact(a.get("faits"))})
     return sorted(o, key=lambda r: (r["lieu"], r["cree_le"], r["id"]))
