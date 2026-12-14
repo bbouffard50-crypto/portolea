@@ -118,7 +118,11 @@
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ',').replace(/[.,]0$/, ''); }
   function milles(x, decimales) { return x < 2 ? T('{n} mille', { n: nombre(x, decimales) }) : T('{n} milles', { n: nombre(x, decimales) }); }
-  function pluriel(n, mot, mots) { return n + ' ' + (n > 1 ? mots || mot + 's' : mot); }
+  /* « noce|nocy » (polonais) : 2 à 4 (sauf 12 à 14), puis les autres nombres. */
+  function pluriel(n, mot, mots) {
+    var m = n > 1 ? mots || mot + 's' : mot, f = m.split('|'), d = n % 10, c = n % 100;
+    return n + ' ' + (f.length < 2 ? m : d >= 2 && d <= 4 && (c < 12 || c > 14) ? f[0] : f[1]);
+  }
   function heure(hhmm) { var p = hhmm.split(':'); return LANGUE.slice(0, 2) !== 'fr' ? +p[0] + ':' + p[1] : +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
   function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60, fr = LANGUE.slice(0, 2) === 'fr'; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) + (fr ? '' : ' min') : '') : mm + ' min'; }   // « 1 h 30 », hors français « 1 h 30 min »
   function enJours(h) { var t = Math.round(h); return t < 36 ? duree(h) : Math.floor(t / 24) + ' j' + (t % 24 ? ' ' + t % 24 + ' h' : ''); }   // une traversée : « 3 j 20 h »
@@ -165,7 +169,10 @@
     return D.zones[l.p] || '';
   }
   /* Le nom d'un pays dans la langue de la page (D.np, Wikidata) ; en français, celui des zones. */
-  function nomLocal(code) { return LANGUE.slice(0, 2) !== 'fr' && D.np && D.np[code] && D.np[code][LANGUE.slice(0, 2)]; }
+  function nomLocal(code) {
+    if (LANGUE.slice(0, 2) === 'fr') return '';
+    return (D.np && D.np[code] && D.np[code][LANGUE.slice(0, 2)]) || D.zones[code] || '';
+  }
   function pays(code) { return nomLocal(code) || D.zones[code] || code; }
   function nomLieu(cle, lien) {
     var l = lieu(cle);
@@ -176,6 +183,7 @@
   }
   /* Nom d'une destination avec son article : « les Grenadines », « la Martinique », « Bequia ». */
   function avecArticle(cle) {
+    var local = nomLocal(cle); if (local) return local;   // hors français : le nom de la langue, sans article français
     var z = F.zones[cle], nom = D.zones[cle] || (lieu(cle) ? court(cle) : cle), m = z && z.n && /^(les |le |la |l’|l')/i.exec(z.n);
     if (/^(les |le |la |l’|l')/i.test(nom)) return nom.charAt(0).toLowerCase() + nom.slice(1);   // « Les Saintes » porte déjà son article
     // « la Martinique » pour « Martinique » ; mais ni « la États-Unis » (nom long : la Floride) ni « l’Sucre » (l’État de Sucre).
@@ -1133,7 +1141,8 @@
 
   /* ---- rendu du voyage ---- */
   function titreVoyage(p) {
-    var atteints = p.souhaits.filter(function (s) { return s.atteint; }).map(function (s) { return avecArticle(s.cle); });
+    var atteints = p.souhaits.filter(function (s) { return s.atteint; }).map(function (s) { return avecArticle(s.cle); })
+      .filter(function (nom, i, tous) { return tous.indexOf(nom) === i; });   // « Grenadines » des deux pays : une fois
     if (atteints.length) return T('Cap sur {lieux}', { lieux: enumere(atteints) });
     var vus = [];
     p.pays.forEach(function (q) { if (vus.indexOf(pays(q.p)) < 0) vus.push(pays(q.p)); });

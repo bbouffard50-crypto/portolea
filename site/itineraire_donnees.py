@@ -419,8 +419,10 @@ def construire(d, a_construire=None, rangs=None):
                     textes[cle] = texte
     moteur = {
         "lieux": lieux, "zones": dict(sorted(zones.items())),
-        # noms des pays dans les autres langues (Wikidata) : « Clearance out of Grenada », pas « of de la Grenade »
-        "np": {c: {lg: i18n.libelle(c, lg) for lg in i18n.AUTRES if i18n.libelle(c, lg)} for c in sorted(zones) if "/" not in c}, "liees": {z: l for z, l in LIEES.items() if z in zones},
+        # noms des pays et des zones dans les autres langues (Wikidata), quand ils diffèrent du français :
+        # « Clearance out of Grenada », pas « of de la Grenade » ; « Kurs na Grenadyny », pas « na Grenadines »
+        "np": {c: n for c in sorted(zones) for n in [{lg: i18n.libelle(c, lg) for lg in i18n.AUTRES
+                                                      if i18n.libelle(c, lg) and i18n.libelle(c, lg) != zones[c]}] if n}, "liees": {z: l for z, l in LIEES.items() if z in zones},
         "vaut": {z: v for z, v in VAUT.items() if z in zones and v in zones},
         "noeuds": graphe["noeuds"], "aretes": graphe["aretes"],
         "ponts": {p["cle"]: {"nom": p["nom"], "e": p["entree"], "s": p["sortie"], "j": p["jours"], "etat": p["etat"]} for p in passages.ponts()},
