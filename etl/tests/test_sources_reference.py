@@ -63,6 +63,15 @@ class Inventaire(unittest.TestCase):
         self.assertEqual([(x["url"], x["statut"]) for x in r], [("https://riviere-sens.fr", "verifie")])
 
 
+class Recherche(unittest.TestCase):
+    def test_adresses_des_agents(self):
+        recherche = [{"niveau": "ile", "cle": ILE2["ext_key"], "nom": "Grande-Terre", "genre": "tourisme", "url": "https://gt.gp"},
+                     {"niveau": "lieu", "cle": "inconnu", "nom": "?", "genre": "port", "url": "https://x.gp"},
+                     {"niveau": "lieu", "cle": ANSE["ext_key"], "nom": "Anse", "genre": "zmel", "url": "https://www.navily.com/x"}]
+        r = s.inventaire(D, [PORT, ANSE], [], [], [], {}, {}, recherche)
+        self.assertEqual([(x["cle"], x["origine"]) for x in r], [(ILE2["ext_key"], "recherche")])
+
+
 class Couverture(unittest.TestCase):
     def test_heritage_de_l_ile(self):
         lignes = [{"niveau": "lieu", "cle": PORT["ext_key"]}, {"niveau": "ile", "cle": ILE2["ext_key"]}]

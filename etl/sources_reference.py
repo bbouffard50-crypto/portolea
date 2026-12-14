@@ -7,6 +7,7 @@ Usage : python3 etl/sources_reference.py [--verifier]
     - Wikidata (CC0, une requête) : ports, parcs et aires protégées, communes et municipalités, îles, avec leur site officiel ;
     - sites cités par les agents de collecte (attributs-ia, attributs-ports-ia), sans les agrégateurs ni les concurrents :
       un domaine cité pour deux îles ou plus est un agrégateur ; les formalités (douane, clearance) remontent au pays ; un article daté d'avant 2024 est écarté.
+  Ajoute les adresses trouvées par les agents de recherche (data/review/sources-reference-recherche.csv).
   Trois niveaux : lieu, île (zone) et pays ; une fiche hérite des sources de son île et de son pays.
   Écrit data/review/sources-reference.csv et affiche la couverture par type de lieu et par pays.
   --verifier : ouvre chaque adresse (curl, 8 à la fois) et note le code HTTP et si la page cite le lieu.
@@ -28,6 +29,7 @@ sys.path.insert(0, str(RACINE / "site"))
 
 SORTIE = RACINE / "data/review/sources-reference.csv"
 WIKIDATA = RACINE / "data/raw/wikidata/sites-officiels.csv"
+RECHERCHE = RACINE / "data/review/sources-reference-recherche.csv"  # trouvées par les agents de recherche, zone par zone
 COLONNES = ["niveau", "cle", "nom", "genre", "url", "origine", "statut", "code", "cite_le_lieu", "vu_le"]
 AGENT = "PortoleaBot/0.1 (guide nautique ; inventaire des sites officiels)"
 SPARQL = """SELECT ?item ?label ?site ?coord ?classe WHERE {
@@ -126,7 +128,7 @@ def proches(lieu, objets, genre, rayon, seul=True):
     return p[:1] if seul else p
 
 
-def inventaire(d, lieux, objets_osm, objets_wd, agents, reservations, documents):
+def inventaire(d, lieux, objets_osm, objets_wd, agents, reservations, documents, recherche=()):
     """Lignes de sources-reference.csv (sans les colonnes de vérification), une adresse par cle et par url."""
     lignes, deja = [], set()
 
@@ -169,6 +171,11 @@ def inventaire(d, lieux, objets_osm, objets_wd, agents, reservations, documents)
                 ajoute("lieu", cle, nom, "administration", x["url"], "agents")
             elif len(iles_par_domaine.get(dom, ())) == 1:
                 ajoute("lieu", cle, nom, "web", x["url"], "agents")
+    # Recherche par agents (lieu, île ou pays) : la clé doit exister, l'adresse passe les mêmes exclusions.
+    for x in recherche:
+        connue = x["cle"] in (d["lieux_par_cle"] if x["niveau"] == "lieu" else d["par_cle"])
+        if connue and x["niveau"] in ("lieu", "ile", "pays"):
+            ajoute(x["niveau"], x["cle"], x["nom"], x["genre"], x["url"], "recherche")
     # Îles : l'objet Wikidata « île » qui porte le nom de la zone, à moins de 60 km d'un de ses lieux.
     for z in d["par_cle"].values():
         if z["niveau"] != "ile":
@@ -186,10 +193,17 @@ def couverture(d, lieux, lignes):
     vivantes = [x for x in lignes if x.get("statut") not in ("mort", "ecarte")]
     propres = {x["cle"] for x in vivantes if x["niveau"] == "lieu"}
     zones = {x["cle"] for x in vivantes if x["niveau"] in ("ile", "pays")}
+    parents = {}
+    for z in d["par_cle"].values():  # une région ou un archipel couvre les îles qu'il contient
+        parents[z["ext_key"]] = z.get("parent")
     par_type, par_pays = {}, {}
     for l in lieux:
         pays = d["par_cle"][l["zone_key"]]["pays"]
-        herite = l["ext_key"] in propres or l["zone_key"] in zones or pays in zones
+        chaine, z = set(), l["zone_key"]
+        while z:
+            chaine.add(z)
+            z = parents.get(z)
+        herite = l["ext_key"] in propres or bool(chaine & zones) or pays in zones
         for cle, table in ((l["type"], par_type), (pays, par_pays)):
             c = table.setdefault(cle, [0, 0, 0])
             c[0] += 1
@@ -249,7 +263,8 @@ def main():
         documents.setdefault(x["lieu"], []).append(x["url"])
     agents = [x for f in ("attributs-ia.csv", "attributs-ports-ia.csv")
               for x in lire_csv(RACINE / "data/review" / f) if x.get("url", "").startswith("http")]
-    lignes = inventaire(d, lieux, osm(), wikidata(emprise), agents, reservations, documents)
+    recherche = lire_csv(RECHERCHE)
+    lignes = inventaire(d, lieux, osm(), wikidata(emprise), agents, reservations, documents, recherche)
 
     anciennes = {(x["cle"], x["url"]): x for x in lire_csv(SORTIE)}
     for x in lignes:  # une vérification passée reste tant que l'adresse est la même

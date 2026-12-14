@@ -1,8 +1,48 @@
 niveau,cle,nom,genre,url,origine,statut,code,cite_le_lieu,vu_le
 pays,BS,Bahamas,douane,https://www.bahamascustoms.gov.bs/?p=5024,agents,actif,200,,2026-12-14
+pays,GP,Guadeloupe,administration,https://meteofrance.gp/fr/sargasses,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,administration,https://www.guadeloupe.developpement-durable.gouv.fr/previsions-d-echouement-de-sargasses-a4017.html,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,evenements,https://traditour.fr/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,evenements,https://www.lesilesdeguadeloupe.com/agenda/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,evenements,https://www.lesilesdeguadeloupe.com/agenda/les-temps-forts/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,evenements,https://www.routedurhum.com/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/arrete-sur-la-protection-des-herbiers-a462.html,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/plaisanciers-r156.html,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/reglementation-nautique-r180.html,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/zone-de-mouillage-r183.html,recherche,mort,0,,2026-12-14
+pays,GP,Guadeloupe,parc,https://sanctuaire-agoa.fr/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,parc,https://www.guadeloupe-parcnational.fr/agenda,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,port,https://guadeloupe-portcaraibes.com/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,port,https://guadeloupe-portcaraibes.com/avis-aux-usagers/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,prefecture,https://www.guadeloupe.gouv.fr/,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,prefecture,https://www.guadeloupe.gouv.fr/Actions-de-l-Etat/Securite/Risques-naturels-et-technologiques/Dossier-sargasses,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,sante,https://baignades.sante.gouv.fr/baignades/navigMap.do?idCarte=dep&dptddass=971,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,sante,https://www.guadeloupe.ars.sante.fr/qualite-des-eaux-de-baignade-1,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,sante,https://www.guadeloupe.ars.sante.fr/sargasses,recherche,actif,200,,2026-12-14
+pays,GP,Guadeloupe,tourisme,https://www.lesilesdeguadeloupe.com/,recherche,actif,200,,2026-12-14
 pays,LC,Sainte-Lucie,douane,https://stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/,agents,actif,200,,2026-12-14
 pays,LC,Sainte-Lucie,douane,https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/,agents,actif,200,,2026-12-14
 pays,MQ,Martinique,douane,https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf,agents,actif,200,,2026-12-14
+pays,MQ,Martinique,evenements,https://www.dm.martinique.developpement-durable.gouv.fr/arrete-no-r02-2026-06-19-00004-reglementant-le-a790.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,evenements,https://www.dm.martinique.developpement-durable.gouv.fr/calendrier-des-manifestations-nautiques-a589.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,evenements,https://www.martinique.org/fr/agenda,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,evenements,https://www.martinique.org/fr/tout-savoir/culture/tour-de-martinique-des-yoles-rondes,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/alerte-de-securite-plaisance-r337.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/application-regionale-r198.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/cartographie-des-zones-reglementees-r330.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/mouillage-navigation-et-loisirs-nautiques-r183.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/reglementation-du-mouillage-des-navires-le-long-du-a454.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,parc,https://ofb.gouv.fr/le-parc-naturel-marin-de-martinique,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,parc,https://pnr-martinique.com/les-reserves-naturelles/,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,port,https://www.dm.martinique.developpement-durable.gouv.fr/reglement-particulier-de-police-portuaire-du-grand-a557.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,port,https://www.martinique.port.fr/,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,prefecture,https://www.martinique.developpement-durable.gouv.fr/les-bulletins-de-prevision-des-echouages-r414.html,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,prefecture,https://www.martinique.gouv.fr/index.php/actions-de-letat/mer-littoral-et-securite-maritime,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,sante,https://baignades.sante.gouv.fr/baignades/navigMap.do?idCarte=mar&objectId=972,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,sante,https://www.martinique.ars.sante.fr/algues-sargasses,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,sante,https://www.martinique.ars.sante.fr/eaux-de-baignade-4,recherche,actif,200,,2026-12-14
+pays,MQ,Martinique,tourisme,https://www.martinique.org/fr,recherche,actif,200,,2026-12-14
 pays,TC,Turks-et-Caïcos,douane,https://borderforce.gov.tc/vessel-clearance,agents,actif,200,,2026-12-14
 pays,VC,Saint-Vincent-et-les-Grenadines,douane,https://tourism.gov.vc/tourism/index.php/clearance-procedures,agents,actif,200,,2026-12-14
 ile,AG/ile:Barbuda,Barbuda,ile,http://www.antigua-barbuda.org/Agbar01.htm,wikidata,actif,200,,2026-12-14
@@ -10,9 +50,49 @@ ile,BQ/ile:Saba,Saba,ile,https://www.sabagov.com/,wikidata,mort,0,,2026-12-14
 ile,BQ/ile:Saint-Eustache,Saint-Eustache,ile,https://www.statiagovernment.com/,wikidata,actif,200,,2026-12-14
 ile,BS/archipel:Berry Islands/ile:Chub Cay,Chub Cay,ile,http://www.chubcay.com,wikidata,actif,200,,2026-12-14
 ile,BS/archipel:Eleuthera/ile:Harbour Island,Harbour Island,ile,https://www.bahamas.com/islands/eleuthera-harbour-island,wikidata,actif,200,,2026-12-14
+ile,GP/archipel:Les Saintes/ile:Terre-de-Bas,Terre-de-Bas,commune,http://www.terredebas-lessaintes.com,recherche,actif,200,,2026-12-14
+ile,GP/archipel:Les Saintes/ile:Terre-de-Bas,Terre-de-Bas,tourisme,https://www.lesilesdeguadeloupe.com/iles/les-saintes/terre-de-bas/,recherche,actif,200,,2026-12-14
+ile,GP/archipel:Les Saintes/ile:Terre-de-Haut,Terre-de-Haut,commune,https://mairiedeterredehaut.fr/,recherche,actif,200,,2026-12-14
+ile,GP/archipel:Les Saintes/ile:Terre-de-Haut,Terre-de-Haut,tourisme,https://www.lesilesdeguadeloupe.com/iles/les-saintes/terre-de-haut/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Basse-Terre,Basse-Terre,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/arrete-no2021-504-reglementant-la-navigation-a352.html,recherche,actif,200,,2026-12-14
+ile,GP/ile:Basse-Terre,Basse-Terre,port,https://marina-rivieresens.com/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Basse-Terre,Basse-Terre,tourisme,https://www.lesilesdeguadeloupe.com/iles/basse-terre/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Basse-Terre,Basse-Terre,zmel,https://www.dm.guadeloupe.developpement-durable.gouv.fr/zone-de-mouillage-et-d-equipements-legers-zmel-a416.html,recherche,actif,200,,2026-12-14
+ile,GP/ile:Grande-Terre,Grande-Terre,port,https://www.marinaguadeloupe.com/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Grande-Terre,Grande-Terre,port,https://www.marinaguadeloupe.com/tarifs,recherche,actif,200,,2026-12-14
+ile,GP/ile:Grande-Terre,Grande-Terre,tourisme,https://www.lesilesdeguadeloupe.com/iles/grande-terre/,recherche,actif,200,,2026-12-14
+ile,GP/ile:La Désirade,La Désirade,parc,https://www.mairie-ladesirade.fr/vivre-a-la-desirade/article/les-reserves-naturelles-nationales-de-la-desirade,recherche,actif,200,,2026-12-14
+ile,GP/ile:La Désirade,La Désirade,tourisme,https://www.lesilesdeguadeloupe.com/iles/la-desirade/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Marie-Galante,Marie-Galante,administration,https://paysmariegalante.fr/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Marie-Galante,Marie-Galante,tourisme,https://www.lesilesdeguadeloupe.com/iles/marie-galante/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Marie-Galante,Marie-Galante,tourisme,https://www.ot-mariegalante.com/,recherche,actif,200,,2026-12-14
+ile,GP/ile:Petite-Terre,Petite-Terre,commune,https://www.mairie-ladesirade.fr/cadre-de-vie/article/iles-de-la-petite-terre,recherche,actif,200,,2026-12-14
+ile,GP/ile:Petite-Terre,Petite-Terre,parc,https://reserves-naturelles.org/reserves/iles-de-la-petite-terre/,recherche,actif,200,,2026-12-14
 ile,KN/ile:Nevis,Nevis,ile,https://nia.gov.kn/,wikidata,actif,200,,2026-12-14
 ile,KY/ile:Cayman Brac,Cayman Brac,ile,http://www.itsyourstoexplore.com,wikidata,mort,0,,2026-12-14
 ile,KY/ile:Grand Cayman,Grand Cayman,ile,http://www.grandcayman.ky,wikidata,mort,0,,2026-12-14
+ile,MQ/region:Anses-d’Arlet et Diamant,Anses-d’Arlet et Diamant,mer,https://www.dm.martinique.developpement-durable.gouv.fr/anses-d-arlets-r208.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Anses-d’Arlet et Diamant,Anses-d’Arlet et Diamant,zmel,https://espacesud.fr/actualite/zone-de-mouillage-des-anses-darlet-fermeture-prorogee-jusquau-31-decembre-2026/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Baie de Fort-de-France,Baie de Fort-de-France,mer,https://www.dm.martinique.developpement-durable.gouv.fr/fort-de-france-r209.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Baie de Fort-de-France,Baie de Fort-de-France,mer,https://www.dm.martinique.developpement-durable.gouv.fr/mouillage-de-navires-sur-le-domaine-maritime-a484.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Baie de Fort-de-France,Baie de Fort-de-France,mer,https://www.dm.martinique.developpement-durable.gouv.fr/schoelcher-r205.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Baie de Fort-de-France,Baie de Fort-de-France,mer,https://www.dm.martinique.developpement-durable.gouv.fr/trois-ilets-r207.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte Atlantique,Côte Atlantique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/francois-r202.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte Atlantique,Côte Atlantique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/robert-r342.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte Atlantique,Côte Atlantique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/trinite-r203.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte Atlantique,Côte Atlantique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/vauclin-r204.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte Atlantique,Côte Atlantique,parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-nationale-de-la-caravelle/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte sud,Côte sud,administration,https://espacesud.fr/lespace-sud/lutte-contre-les-sargasses-au-sud-martinique-une-mobilisation-au-service-des-communes-2/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte sud,Côte sud,mer,https://www.dm.martinique.developpement-durable.gouv.fr/marin-r201.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte sud,Côte sud,mer,https://www.dm.martinique.developpement-durable.gouv.fr/sainte-anne-r210.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte sud,Côte sud,mer,https://www.dm.martinique.developpement-durable.gouv.fr/sainte-luce-r199.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte sud,Côte sud,parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-nationale-des-ilets-de-sainte-anne/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Côte sud,Côte sud,zmel,https://baiedumarin.marina-martinique.fr/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Nord Caraïbe,Nord Caraïbe,mer,https://www.dm.martinique.developpement-durable.gouv.fr/carbet-r206.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Nord Caraïbe,Nord Caraïbe,mer,https://www.dm.martinique.developpement-durable.gouv.fr/saint-pierre-r200.html,recherche,actif,200,,2026-12-14
+ile,MQ/region:Nord Caraïbe,Nord Caraïbe,parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-albert-falco/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Nord Caraïbe,Nord Caraïbe,tourisme,https://tourismenordmartinique.fr/agenda-de-peyi-nord/,recherche,actif,200,,2026-12-14
+ile,MQ/region:Nord Caraïbe,Nord Caraïbe,zmel,https://saint-pierre.marina-martinique.fr/,recherche,actif,200,,2026-12-14
 ile,US/region:Floride/archipel:Florida Keys/ile:Bahia Honda Key,Bahia Honda Key,ile,http://www.bahiahondapark.com,wikidata,actif,200,,2026-12-14
 ile,US/region:Floride/ile:Virginia Key,Virginia Key,ile,https://virginiakeybeachpark.net,wikidata,actif,200,,2026-12-14
 ile,VC/archipel:Grenadines/ile:Canouan,Canouan,ile,http://www.canouan.com/,wikidata,actif,200,,2026-12-14
@@ -439,6 +519,7 @@ lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St Geor
 lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",port,https://cnmarinas.com/marinas/port-louis-marina/,osm,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",web,https://www.cnmarinas.com/port-louis-marina/,agents,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Accul / plage de la Caravelle,Anse Accul / plage de la Caravelle,commune,http://www.ville-sainteanne.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Champagne / Anse du Mancenillier,Anse Champagne / Anse du Mancenillier,commune,https://www.villesaintfrancois.fr/,recherche,actif,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Fidelin / Fideling, Terre-de-Bas","Anse Fidelin / Fideling, Terre-de-Bas",commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Galet,Anse Galet,commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Marigot,Anse Marigot,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
@@ -447,12 +528,15 @@ lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,web,https://wildopenwater.com/swimspot/anse-a-la-gourde-canton-de-saint-fran%C3%A7ois-grande-terre-guadeloupe,agents,bloque,403,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,web,https://www.avygeo.com/fr/guide/lieux-interet/46897-anse-a-la-gourde,agents,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,commune,http://www.mairie-lemoule.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,commune,https://www.ansebertrand.fr,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Baie de Pompierre,Baie de Pompierre,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg / Coquelet / Anse Mire,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg / Coquelet / Anse Mire,plongee,https://www.dive-bouteille.com/,osm,a_verifier,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg / Coquelet / Anse Mire,plongee,https://www.pisquettes.com/,recherche,a_verifier,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet","Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet",commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas","Grande-Anse, Terre-de-Bas",commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier",Anse Tabarin,commune,http://www.villedugosier.fr,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier",Anse Tabarin,zmel,https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/20251119-dec-art_prescr_part_modif-def_signe.pdf,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Le Moule : port de pêche,Le Moule : port de pêche,commune,http://www.mairie-lemoule.fr,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Le Moule : port de pêche,Le Moule : port de pêche,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",commune,https://www.pointeapitre.fr,wikidata,mort,0,non,2026-12-14
@@ -464,6 +548,7 @@ lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse �
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,plongee,https://www.dive-bouteille.com/,osm,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas","Petite-Anse / Bord de Mer, Terre-de-Bas",commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bleu,Pointe Fouillole / Lagon Bleu,commune,https://www.pointeapitre.fr,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bleu,Pointe Fouillole / Lagon Bleu,zmel,https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/20260722_dec_art_prescr_part_vdefsigne.pdf,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : marina de la Grande Saline,Saint-François : marina de la Grande Saline,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre,Saint-Félix / Pointe de la Saline / Petit-Havre,commune,http://www.ville-sainteanne.fr,wikidata,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre,Saint-Félix / Pointe de la Saline / Petit-Havre,web,https://wannasurf.com/spot/Central_America/Guadeloupe/petit_havre,agents,actif,200,oui,2026-12-14
@@ -475,6 +560,7 @@ lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot,Anse Canot,web,
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",commune,http://villepointenoire.fr/,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",parc,http://www.guadeloupe-parcnational.com,wikidata,bloque,403,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",plongee,https://www.anbadlola.fr/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis","Anse de Mays / Moustique, au nord de Saint-Louis",administration,https://paysmariegalante.fr/,recherche,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis","Anse de Mays / Moustique, au nord de Saint-Louis",commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis","Anse de Mays / Moustique, au nord de Saint-Louis",web,https://guide971.goodbarber.com/en-marie-galante/i/29134054/anse-de-mays-beach,agents,mort,410,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse des Galets / Pointe des Colibris,Anse des Galets / Pointe des Colibris,commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,non,2026-12-14
@@ -486,7 +572,9 @@ lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouill
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",parc,http://www.guadeloupe-parcnational.fr/,wikidata,actif,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",plongee,http://gitesduborddemer.com/plongee.htm,osm,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / Pointe Doublé, est de La Désirade","Baie-Mahault / Pointe Doublé, est de La Désirade",commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / Pointe Doublé, est de La Désirade","Baie-Mahault / Pointe Doublé, est de La Désirade",parc,https://www.mairie-ladesirade.fr/vivre-a-la-desirade/article/les-reserves-naturelles-nationales-de-la-desirade,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / port du bourg,Baie-Mahault / port du bourg,commune,https://www.baiemahault.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / port du bourg,Baie-Mahault / port du bourg,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/arrete-no2021-552-dm-mico-dpm-du-15-novembre-2021-a378.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baillif / Bologne / Pointe des Pères,Baillif,commune,https://ville-baillif.fr,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baillif / Bologne / Pointe des Pères,Baillif,parc,http://www.guadeloupe-parcnational.fr/,wikidata,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Beauséjour / port de La Désirade (secteur Grande Anse),Beauséjour / port de La Désirade (secteur Grande Anse),commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,oui,2026-12-14
@@ -523,23 +611,35 @@ lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Saint-Louis : baie, bourg
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Sainte-Rose : port / Morne Rouge,Sainte-Rose : port / Morne Rouge,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort / Anse Bambou / secteur des Irois,Vieux-Fort / Anse Bambou / secteur des Irois,commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,oui,2026-12-14
 lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort,Anse Dupuy,commune,http://www.ville-gourbeyre.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort,Anse Dupuy,commune,https://ville-vieux-fort.com/,recherche,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",commune,https://www.ville-bouillante.fr,wikidata,actif,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",parc,http://www.guadeloupe-parcnational.com,wikidata,bloque,403,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",plongee,http://www.centredesilets.fr/,osm,a_verifier,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",plongee,https://www.heures-saines.gp,osm,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",plongee,https://www.larandeau.com/,osm,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets de Petite-Terre,Îlets de Petite-Terre,commune,https://www.mairie-ladesirade.fr/cadre-de-vie/article/iles-de-la-petite-terre,recherche,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets de Petite-Terre,Îlets de Petite-Terre,parc,https://reserves-naturelles.org/reserves/iles-de-la-petite-terre/,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant,Anse Cafard / Grande Anse du Diamant,commune,https://villedudiamant.fr,wikidata,bloque,403,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan,Anse Caritan,commune,http://www.sainte-anne972.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan,Anse Caritan,mer,https://www.dm.martinique.developpement-durable.gouv.fr/nouveau-plan-de-balisage-de-la-commune-de-sainte-a666.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière,Anse Chaudière,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière,Anse Chaudière,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote,Anse Figuier / rade de Rivière-Pilote,commune,http://www.sainteluce.fr,wikidata,actif,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique","Anse Meunier, dite Anse Moustique",commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique","Anse Meunier, dite Anse Moustique",mer,https://www.dm.martinique.developpement-durable.gouv.fr/nouveau-plan-de-balisage-de-la-commune-de-sainte-a666.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel,Anse Michel,commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel,Anse Michel,mer,https://www.dm.martinique.developpement-durable.gouv.fr/nouveau-plan-de-balisage-de-la-commune-de-sainte-a666.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,zmel,https://espacesud.fr/actualite/zone-de-mouillage-des-anses-darlet-fermeture-prorogee-jusquau-31-decembre-2026/,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,commune,http://www.trois-ilets.com,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-de-la-commune-des-trois-ilets-a474.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,plongee,https://corailclubcaraibes.com/fr/accueil/,osm,a_verifier,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron,Anse à Voile / Anse Couleuvre / Anse Céron,commune,https://www.grand-riviere.com,wikidata,mort,0,non,2026-12-14
@@ -547,20 +647,32 @@ lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,plongee,https://corailclubcaraibes.com/fr/accueil/,osm,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier","Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",commune,http://www.sainte-anne972.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier","Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",mer,https://www.dm.martinique.developpement-durable.gouv.fr/nouveau-plan-de-balisage-de-la-commune-de-sainte-a666.html,recherche,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier","Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-nationale-des-ilets-de-sainte-anne/,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,web,https://uk.trip.com/hotels/le-vauclin-hotel-detail-130002196/villa-cacyli-private-heated-pool-and-jacuzzi-view-of-baie-des-mulets,agents,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion / Spoutourne,commune,http://www.mairie-latrinite.fr/,wikidata,mort,404,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion / Spoutourne,mer,https://www.dm.martinique.developpement-durable.gouv.fr/creation-d-une-reserve-naturelle-marine-nationale-a770.html,recherche,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion / Spoutourne,parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-nationale-de-la-caravelle/,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,commune,https://www.ville-bellefontaine.fr,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,web,https://www.plages.mq/plage/fond-boucher,agents,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,commune,http://www.trois-ilets.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-de-la-commune-des-trois-ilets-a474.html,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier,Cap Chevalier / îlet Chevalier,commune,http://www.marin-martinique.fr,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier,Cap Chevalier / îlet Chevalier,mer,https://www.dm.martinique.developpement-durable.gouv.fr/nouveau-plan-de-balisage-de-la-commune-de-sainte-a666.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon,Cap Salomon,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon,Cap Salomon,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,commune,https://mairiecasepilote.fr/,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",commune,http://www.marin-martinique.fr,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",mer,https://www.dm.martinique.developpement-durable.gouv.fr/arrete-no-r02-2023-09-04-00005-reglementant-le-a661.html,recherche,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",mer,https://www.dm.martinique.developpement-durable.gouv.fr/reglementation-de-police-de-la-zmel-de-la-baie-du-a554.html,recherche,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",mer,https://www.dm.martinique.developpement-durable.gouv.fr/reglementation-du-mouillage-dans-les-trous-a-a453.html,recherche,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",zmel,https://baiedumarin.marina-martinique.fr/,recherche,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands / Fort Saint-Louis",commune,http://www.fortdefrance.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands / Fort Saint-Louis",mer,https://www.dm.martinique.developpement-durable.gouv.fr/mouillage-de-la-baie-des-flamands-a468.html,recherche,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands / Fort Saint-Louis",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML","Fort-de-France, centre de carénage des Tourelles / station CAP DCML",commune,http://www.fortdefrance.fr,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML","Fort-de-France, centre de carénage des Tourelles / station CAP DCML",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
@@ -571,7 +683,10 @@ lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z�
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots",Étang Z’Abricots,port,https://portail.alizee-soft.com/production/index.php?ID_PO=ZABRIC,reservations-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,administration,https://www.martinique.gouv.fr/index.php/contenu/telechargement/21388/169242/file/RAA%2002-2023-365.pdf,agents,mort,404,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,mer,https://www.dm.martinique.developpement-durable.gouv.fr/nouveau-plan-de-balisage-de-la-commune-de-sainte-a666.html,recherche,actif,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure","Grande Anse d’Arlet, incluant la rade extérieure",commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure","Grande Anse d’Arlet, incluant la rade extérieure",mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure","Grande Anse d’Arlet, incluant la rade extérieure",zmel,https://espacesud.fr/actualite/zone-de-mouillage-des-anses-darlet-fermeture-prorogee-jusquau-31-decembre-2026/,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grand’Rivière,Grand’Rivière,commune,https://www.grand-riviere.com,wikidata,mort,0,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grand’Rivière,Grand’Rivière,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly,Havre du François / Dostaly,commune,https://www.ville-francois.fr/,wikidata,actif,200,oui,2026-12-14
@@ -594,12 +709,14 @@ lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisan
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",port,https://portail.alizee-soft.com/SUDNAUTIQUE,reservations-ports,verifie,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",port,https://www.marina-martinique.fr/fr/,osm,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse,Le Prêcheur / La Charmeuse,commune,https://www.mairie-precheur.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse,Le Prêcheur / La Charmeuse,parc,https://pnr-martinique.com/explorer/la-reserve-naturelle-albert-falco/,recherche,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg","Le Robert, havre / bourg",commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux","Le Robert, marina Jennifer Évasion / Four à Chaux",commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux","Le Robert, marina Jennifer Évasion / Four à Chaux",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Vauclin, port de pêche / Pointe Faula","Le Vauclin, port de pêche / Pointe Faula",commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Vauclin, port de pêche / Pointe Faula","Le Vauclin, port de pêche / Pointe Faula",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet,Petite Anse d’Arlet,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet,Petite Anse d’Arlet,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-des-anses-d-arlet-a472.html,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade,Petite Grenade / cul-de-sac de Petite Grenade,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan","Pointe du Bout, rade extérieure / Anse Mitan",commune,http://www.trois-ilets.com,wikidata,actif,200,oui,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan","Pointe du Bout, rade extérieure / Anse Mitan",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
@@ -619,6 +736,7 @@ lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / B
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe,Sainte-Marie / Marigot / Basse-Pointe,commune,https://ville-saintemarie.com,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,administration,https://martinique.gouv.fr/contenu/telechargement/22131/173845/file/RAA-02-2024-105.pdf,agents,mort,404,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,commune,http://www.mairie-schoelcher.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-de-la-commune-de-schoelcher-a471.html,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,web,https://beachsearcher.fr/fr/beach/474201003/plage-de-case-navire,agents,bloque,403,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,web,https://beachsearcher.frfr/beach/474201003/plage-de-case-navire,agents,mort,0,non,2026-12-14
@@ -628,10 +746,14 @@ lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de l
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",port,https://portail.alizee-soft.com/production/index.php?ID_PO=3ILETS,reservations-ports,verifie,200,non,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel,Îlet Chancel,commune,https://www.ville-robert.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel,Îlet Chancel,mer,https://www.dm.martinique.developpement-durable.gouv.fr/arrete-portant-reglementation-de-la-baignade-et-a694.html,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte / fond blanc Trapèze,commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte / fond blanc Trapèze,web,https://crabitoo.azmartinique.com/en/where-to-go/islets/ilet-la-grotte,agents,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose,Îlet Madame / Pointe La Rose,commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose,Îlet Madame / Pointe La Rose,mer,https://www.dm.martinique.developpement-durable.gouv.fr/arrete-portant-reglementation-de-la-baignade-et-a694.html,recherche,actif,200,oui,2026-12-14
 lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,commune,https://www.ville-francois.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,mer,https://www.dm.martinique.developpement-durable.gouv.fr/interdiction-d-organisation-d-evenement-sur-les-a772.html,recherche,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,mer,https://www.dm.martinique.developpement-durable.gouv.fr/reglementation-des-usages-au-sein-du-perimetre-du-a552.html,recherche,actif,200,oui,2026-12-14
 lieu,nootic/33c9ac7b,"Sainte-Luce, devant le bourg",commune,http://www.sainteluce.fr,wikidata,actif,200,oui,2026-12-14
 lieu,nootic/33c9ac7b,"Sainte-Luce, devant le bourg",plongee,https://www.karibaplongee.com/,osm,actif,200,oui,2026-12-14
 lieu,nootic/33e6ebeb,Baie de Saint-Pée,commune,https://www.ville-francois.fr/,wikidata,actif,200,,2026-12-14
@@ -642,8 +764,11 @@ lieu,nootic/7b45f201,Baie des Raisiniers,commune,http://www.mairie-latrinite.fr/
 lieu,nootic/b71fdbd9,Cul-de-sac de Paquemar,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
 lieu,nootic/b7f3ef26,Caye Pariade,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
 lieu,nootic/f85ea8eb,Pointe Étienne,commune,http://www.trois-ilets.com,wikidata,actif,200,non,2026-12-14
+lieu,nootic/f85ea8eb,Pointe Étienne,mer,https://www.dm.martinique.developpement-durable.gouv.fr/plan-de-balisage-de-la-commune-des-trois-ilets-a474.html,recherche,actif,200,non,2026-12-14
 lieu,nootic/f85ea8eb,Pointe Étienne,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,osm/n10166376244,Port de Blachon,commune,http://villelamentin971.fr/,wikidata,mort,0,non,2026-12-14
+lieu,osm/n10166376244,Port de Blachon,commune,https://www.ville-lamentin.fr/,recherche,actif,200,oui,2026-12-14
+lieu,osm/n10166376244,Port de Blachon,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/arrete-no2021-552-dm-mico-dpm-du-15-novembre-2021-a378.html,recherche,actif,200,non,2026-12-14
 lieu,osm/n1023922233,Port de pêche de Petit-Canal,commune,http://petit-canal.fr,wikidata,actif,200,oui,2026-12-14
 lieu,osm/n1023922668,Marina de Port-Louis,commune,http://www.mairie-portlouis.fr,wikidata,actif,200,oui,2026-12-14
 lieu,osm/n1023922668,Marina de Port-Louis,plongee,https://www.edenplongee.fr,osm,actif,200,oui,2026-12-14
@@ -713,6 +838,8 @@ lieu,osm/n355216885,Asiento Marina,parc,https://www.mangrovepark.org/,wikidata,a
 lieu,osm/n355216885,Asiento Marina,plongee,https://thelittlegreenboat.eco/,osm,a_verifier,200,non,2026-12-14
 lieu,osm/n355216885,Asiento Marina,plongee,https://www.janthieldiving.com,osm,a_verifier,200,non,2026-12-14
 lieu,osm/n3660700768,Port de pêche de Vieux-Bourg,commune,http://petit-canal.fr,wikidata,actif,200,non,2026-12-14
+lieu,osm/n3660700768,Port de pêche de Vieux-Bourg,commune,https://www.ville-mornealeau.com/,recherche,actif,200,non,2026-12-14
+lieu,osm/n3660700768,Port de pêche de Vieux-Bourg,mer,https://www.dm.guadeloupe.developpement-durable.gouv.fr/arrete-no2021-552-dm-mico-dpm-du-15-novembre-2021-a378.html,recherche,actif,200,non,2026-12-14
 lieu,osm/n3666487431,Base de Pesca,port,http://www.hemingwayyachtclub.org/,osm,actif,200,oui,2026-12-14
 lieu,osm/n3766966878,Captain Marvin's,web,https://www.closestairportto.com/city/cayman-islands/west-bay/,agents,bloque,403,non,2026-12-14
 lieu,osm/n3766966878,Captain Marvin's,web,https://www.visitcaymanislands.com/es-ar/things-to-do/our-local-business/Capt-Marvin-s-Watersports-Ltd-2637,agents,bloque,403,non,2026-12-14
@@ -735,7 +862,9 @@ lieu,osm/n4595655983,Gate B East,administration,https://www.miami.gov/Parks-Publ
 lieu,osm/n4595655983,Gate B East,port,http://www.miamidade.gov/portmiami,wikidata,bloque,403,non,2026-12-14
 lieu,osm/n4602482630,Sunsail Tortola,web,https://www.sunsail.com/yacht-charter/caribbean/bvi/useful-information,agents,actif,200,oui,2026-12-14
 lieu,osm/n4622719025,Marina Chapelín,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,non,2026-12-14
+lieu,osm/n4695097169,Port de Pêche de Saint-François,commune,https://www.villesaintfrancois.fr/,recherche,actif,200,oui,2026-12-14
 lieu,osm/n4748755337,Yacht Club de la Martinique,commune,http://www.fortdefrance.fr,wikidata,actif,200,non,2026-12-14
+lieu,osm/n4748755337,Yacht Club de la Martinique,mer,https://www.dm.martinique.developpement-durable.gouv.fr/mouillage-de-la-baie-des-flamands-a468.html,recherche,actif,200,oui,2026-12-14
 lieu,osm/n4748755337,Yacht Club de la Martinique,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
 lieu,osm/n5465481321,Base Náutica Pesca Fly Avaloncuba,web,https://www.aardvarkmcleod.com/destination/isle-of-youth/,agents,actif,200,oui,2026-12-14
 lieu,osm/n5489297548,Newfound Harbor,web,https://www.floridastateparks.org/parks-and-trails/bahia-honda-state-park/experiences-amenities,agents,bloque,403,non,2026-12-14
@@ -773,6 +902,7 @@ lieu,osm/n9193924972,Port de Pêche de Bergevin,commune,https://www.pointeapitre
 lieu,osm/n9194749920,Port de L'Anse des Muries,commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,non,2026-12-14
 lieu,osm/n9194755814,Port de Pêche de Saint Felix,commune,http://www.villedugosier.fr,wikidata,mort,0,non,2026-12-14
 lieu,osm/n9275528032,Port de Basse-Terre,commune,http://ville-basseterre.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n9275528032,Port de Basse-Terre,port,https://guadeloupe-portcaraibes.com/nos-sites-portuaires/,recherche,actif,200,oui,2026-12-14
 lieu,osm/n9310643534,Port du Fond Curé,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
 lieu,osm/n9310643534,Port du Fond Curé,plongee,https://www.dive-bouteille.com/,osm,actif,200,oui,2026-12-14
 lieu,osm/r13328791,Sandyport Marina Village & Resort,web,https://sandyportmanagement.zendesk.com/hc/en-us/articles/360000112903-Marina-slips,agents,actif,200,oui,2026-12-14
