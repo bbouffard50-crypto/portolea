@@ -116,11 +116,11 @@
   /* ---- petits outils d'écriture ---- */
   var esc = window.portolea.esc;
   function ico(nom) { return '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + nom + '"></use></svg>'; }
-  function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', ',').replace(/,0$/, ''); }
+  function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', LANGUE.slice(0, 2) === 'en' ? '.' : ',').replace(/[.,]0$/, ''); }
   function milles(x, decimales) { return x < 2 ? T('{n} mille', { n: nombre(x, decimales) }) : T('{n} milles', { n: nombre(x, decimales) }); }
   function pluriel(n, mot, mots) { return n + ' ' + (n > 1 ? mots || mot + 's' : mot); }
   function heure(hhmm) { var p = hhmm.split(':'); return LANGUE.slice(0, 2) !== 'fr' ? +p[0] + ':' + p[1] : +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
-  function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) : '') : mm + ' min'; }
+  function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60, fr = LANGUE.slice(0, 2) === 'fr'; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) + (fr ? '' : ' min') : '') : mm + ' min'; }   // « 1 h 30 », hors français « 1 h 30 min »
   function enJours(h) { var t = Math.round(h); return t < 36 ? duree(h) : Math.floor(t / 24) + ' j' + (t % 24 ? ' ' + t % 24 + ' h' : ''); }   // une traversée : « 3 j 20 h »
   function dateLongue(iso, annee) {
     var o = { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' };
@@ -709,16 +709,16 @@
       details.push(T('{ou} : comptez {duree}.', { ou: ou, duree: duree(fo.duree / 60) }));
       if (fo.anticipee) details.push(T('Elle vaut {h} h : le temps d’une dernière nuit au mouillage avant la traversée.', { h: fo.valide }));
       if (ouvert) details.push(ouvert);
-      if (c && c.n) details.push(esc(c.n) + '.');
+      if (c && c.n) details.push(esc(T(c.n)) + '.');
       if (doute) details.push(doute);
       return [T('Sortie {pays} {quand}', { pays: deLe(l.p), quand: quand }), details.join(' ')];
     }
     quand = fo.quand === 'arrivee' ? T('à l’arrivée') : T('le lendemain matin, dès l’ouverture');
     details.push(T('{ou} : comptez {duree}{heure}.', { ou: ou, duree: duree(fo.duree / 60), heure: fo.debut ? T(', vers {heure}', { heure: heure(heureLocale(fo.debut, l)) }) : '' }));
     if (ouvert) details.push(ouvert);
-    if (c && c.n) details.push(esc(c.n) + '.');
-    if (fo.declaration) details.push(esc(fo.declaration) + (fo.preavis && !/avant/.test(fo.declaration) ? ' ' + T('({h} h avant)', { h: fo.preavis }) : '') + '.');
-    if (regle.frais) details.push(T('Frais : {frais}.', { frais: esc(regle.frais) }));
+    if (c && c.n) details.push(esc(T(c.n)) + '.');
+    if (fo.declaration) details.push(esc(T(fo.declaration)) + (fo.preavis && !/avant/.test(fo.declaration) ? ' ' + T('({h} h avant)', { h: fo.preavis }) : '') + '.');
+    if (regle.frais) details.push(T('Frais : {frais}.', { frais: esc(T(regle.frais)) }));
     if (doute) details.push(doute);
     return [T('Entrée {pays} {quand}', { pays: auLa(l.p), quand: quand }), details.join(' ')];
   }
@@ -806,9 +806,9 @@
         : [fo.debut ? T('Vers {heure}.', { heure: heure(heureLocale(fo.debut, l)) }) : '', heuresBureau(c, fo.debut, l),
            fo.inconnu ? T('Heures du bureau à confirmer par téléphone.') : fo.fiabilite && fo.fiabilite !== 'officiel' ? T('Heures à confirmer sur place.') : ''].filter(Boolean).join(' ');
       if (fo.anticipee) savoir.push(T('Elle vaut {h} h : le temps d’une dernière nuit au mouillage avant la traversée.', { h: fo.valide }));
-      if (c && c.n) savoir.push(esc(c.n) + '.');
-      if (fo.declaration) savoir.push(esc(fo.declaration) + (fo.preavis && !/avant/.test(fo.declaration) ? ' ' + T('({h} h avant)', { h: fo.preavis }) : '') + '.');
-      if (fo.type === 'entree' && regle.frais) savoir.push(T('Frais : {frais}.', { frais: esc(regle.frais) }));
+      if (c && c.n) savoir.push(esc(T(c.n)) + '.');
+      if (fo.declaration) savoir.push(esc(T(fo.declaration)) + (fo.preavis && !/avant/.test(fo.declaration) ? ' ' + T('({h} h avant)', { h: fo.preavis }) : '') + '.');
+      if (fo.type === 'entree' && regle.frais) savoir.push(T('Frais : {frais}.', { frais: esc(T(regle.frais)) }));
       return '<li class="i-clearance"><strong>' + t[1] + '</strong><dl>'
         + [[T('Où'), esc(fo.bureau || T('Bureau du port')) + (c && c.a ? T(', à {distance} du mouillage', { distance: milles(c.a) }) : '') + '.'], [T('Quand'), quand], [T('Durée'), T('Comptez {duree}.', { duree: duree(fo.duree / 60) })], [T('À savoir'), savoir.join(' ')]]
           .filter(function (q) { return q[1]; }).map(function (q) { return '<div><dt>' + q[0] + '</dt><dd>' + q[1] + '</dd></div>'; }).join('') + '</dl>'
@@ -1357,7 +1357,7 @@
       h += '<ol class="i-pas">' + passages.map(function (fo) {
         var l = lieu(fo.lieu), t = formalite(fo);
         if (fo.type === 'entree' && fo.quand === 'lendemain' && fo.inconnu) t = [desLArrivee(fo)];   // heures inconnues : on s'y présente en arrivant
-        if (fo.type === 'entree' && !vus[l.p]) { vus[l.p] = 1; var r = D.formalites[l.p] || {}; if (r.note) regles.push('<li><strong>' + esc(pays(l.p)) + '.</strong> ' + esc(r.note) + '.</li>'); }
+        if (fo.type === 'entree' && !vus[l.p]) { vus[l.p] = 1; var r = D.formalites[l.p] || {}; if (r.note) regles.push('<li><strong>' + esc(pays(l.p)) + '.</strong> ' + esc(T(r.note)) + '.</li>'); }
         return '<li><button type="button" class="i-pas__jour" data-voir="' + fo.jour + '">' + jour(fo.jour) + '</button><span><strong>' + t[0] + '</strong>'
           + (fo.bureau ? ' · ' + esc(fo.bureau) : '') + (fo.type === 'entree' && groupees.indexOf(l.p) >= 0 ? ' · ' + T('sortie faite en même temps') : '') + '</span></li>';
       }).join('') + '</ol>';

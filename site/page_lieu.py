@@ -1005,6 +1005,15 @@ RUBRIQUES_BREF = ("Réglementation", "Accès", "Plage et annexe", "Douane", "Cyc
 FACULTATIVES = ("Douane", "Cyclones")  # affichées seulement quand elles sont connues
 
 
+LIEN_CLEARANCE = '<small class="l-bref__lien"><a href="#clearance">Démarches et formulaires</a></small>'
+
+
+def ligne_douane(bureau):
+    """D099 : ligne Douane d'une fiche qui n'en a pas (ports, mouillages sans fait rédigé) quand elle porte le module :
+    le bureau, ou les formalités en ligne du pays, et le renvoi au module."""
+    return ligne_attribut("Douane", bureau["nom"] if bureau else "Formalités en ligne", "", LIEN_CLEARANCE)
+
+
 def bloc_rubriques_bref(fiche, rubriques, clearance=False):
     """« En bref » (D022, relu le 23/11) : réglementation, accès, plage et annexe, que la fiche rédigée peut préciser.
     Fond, profondeur, amarrage, abri et prix sont déjà dans les pictos et la rose. Sans donnée, « Non renseigné »."""
@@ -1019,8 +1028,10 @@ def bloc_rubriques_bref(fiche, rubriques, clearance=False):
         if valeur or libelle not in FACULTATIVES:
             # D099 : la douane renvoie au module « Faire sa clearance ici » au lieu de le répéter
             # dans son propre bloc (<small>) : une seule traduction par langue, la même sur toutes les fiches
-            lien = '<small class="l-bref__lien"><a href="#clearance">Démarches et formulaires</a></small>' if clearance and libelle == "Douane" else ""
+            lien = LIEN_CLEARANCE if clearance and libelle == "Douane" else ""
             o.append(ligne_attribut(libelle, valeur, nuance, lien))
+    if clearance and not any("#clearance" in x for x in o):  # pas de ligne Douane : on la pose, avec le renvoi
+        o.append(ligne_douane(clearance if isinstance(clearance, dict) else None))
     return f'<dl class="n-attributs l-bref__rubriques">{"".join(o)}</dl>' if o else ""
 
 
@@ -1711,9 +1722,11 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     # Colonne de droite d'un mouillage : pictos, rose d'abri, puis réglementation, accès, plage et annexe (relecture du 23/11).
     bandeau_bref = ""
     if attributs is not None:
-        bandeau_bref = bloc_score(attributs, rang) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques, bool(formulaires))
+        bandeau_bref = bloc_score(attributs, rang) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques, (bureau or True) if formulaires else False)
     elif a_port is not None:  # port (D052) : score et pictos du référentiel port ; les chiffres du guide sont dans les pictos
         bandeau_bref = bloc_score(a_port, rang, "port") + bloc_pictos(a_port, "port") + (bloc_abri(fiche, abrites, exposes) if fiche.get("abri") else "")
+        if formulaires:  # D099 : la ligne Douane du port renvoie au module « Faire sa clearance ici »
+            bandeau_bref += f'<dl class="n-attributs l-bref__rubriques">{ligne_douane(bureau)}</dl>'
     elif fiche.get("abri"):
         bandeau_bref = bloc_abri(fiche, abrites, exposes)
 

@@ -103,6 +103,18 @@ def textes_js(script):
     return vus
 
 
+def textes_donnees(fichiers):
+    """Textes français des données de l'itinéraire (D099) : notes des bureaux de clearance, déclarations, frais et règles
+    des pays. Traduits comme ceux du script (le script les passe à T), sans toucher assets/itineraire.json, commun aux langues."""
+    brut = fichiers.get("assets/itineraire.json") if hasattr(fichiers, "get") else None
+    if not brut:
+        return []
+    moteur = json.loads(brut)
+    textes = [c.get("n") for c in moteur.get("clearance", {}).values()]
+    textes += [r.get(k) for r in moteur.get("formalites", {}).values() for k in ("d", "frais", "note")]
+    return list(dict.fromkeys(t for t in textes if t and LETTRE.search(t)))
+
+
 def bloc_textes(catalogue):
     """Le bloc JSON du catalogue d'une page (« </ » protégé : il est dans un <script>)."""
     return BLOC_TEXTES.replace("{}", json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1)
@@ -607,6 +619,8 @@ def multilingue(fichiers, d, site, scripts):
         corr = corrs[lg] = correspondances(d, lg)
         tr, omises, partielles = Traducteur(lg), [], []
         tr.page, sources = "assets/textes.json", {nom: textes_js(script) for nom, script in scripts.items()}
+        if "itineraire-page.js" in sources:
+            sources["itineraire-page.js"] += [t for t in textes_donnees(fichiers) if t not in sources["itineraire-page.js"]]
         textes = {x: t for x in dict.fromkeys(y for v in sources.values() for y in v) for t in [tr.bloc(x)] if t is not None}
         fichiers[f"assets/textes.{lg}.json"] = json.dumps(textes, ensure_ascii=False, separators=(",", ":"))
         for c in pages_fr:

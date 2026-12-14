@@ -63,6 +63,11 @@ class ClearanceFiche(unittest.TestCase):
         rubriques = [("Douane", "Clearance sur place", "")]
         self.assertIn('href="#clearance"', page_lieu.bloc_rubriques_bref(fiche, rubriques, True))
         self.assertNotIn('href="#clearance"', page_lieu.bloc_rubriques_bref(fiche, rubriques))
+        # sans ligne Douane (ports, fiches sans fait rédigé) : elle est posée, avec le bureau et le renvoi (14/12)
+        h = page_lieu.bloc_rubriques_bref(fiche, [("Accès", "Annexe", "")], {"nom": "Marigot, port de commerce de Galisbay"})
+        self.assertIn("Galisbay", h)
+        self.assertEqual(h.count('href="#clearance"'), 1)
+        self.assertIn("Formalités en ligne", page_lieu.ligne_douane(None))
 
 
 if __name__ == "__main__":
