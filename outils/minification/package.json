@@ -1,0 +1,8 @@
+{
+  "name": "portolea-minification",
+  "private": true,
+  "description": "Minification des scripts et feuilles de dist/ (D105) : site/build.py l'appelle à l'écriture de dist/.",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

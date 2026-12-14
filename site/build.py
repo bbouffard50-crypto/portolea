@@ -51,6 +51,7 @@ from composants import SITE_URL, e, icones, json_ld, noeuds_site, questions_repo
 import build_tokens as tokens  # noqa: E402  (chemin ajouté par composants)
 
 DIST = RACINE / "dist"
+ESBUILD = RACINE / "outils/minification/node_modules/.bin/esbuild"  # D105 : minification de dist/
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
 SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js", "compte.js", "papiers.js", "avis.js", "proposer.js",
@@ -505,6 +506,21 @@ def ecrire(fichiers):
     for chemin, source in binaires().items():
         (DIST / chemin).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, DIST / chemin)
+    minifier([DIST / c for c in fichiers if re.fullmatch(r"assets/[^/]+\.(?:js|css)", c)])
+
+
+def minifier(chemins):
+    """Scripts et feuilles de dist/ minifiés en place par esbuild (D105, audit : 132 à 433 Ko de JS par page). Seul dist/
+    l'est : les tests, les aperçus et le catalogue des textes (D102) lisent les sources. Les noms de premier niveau ne sont
+    pas renommés (scripts classiques, sans regroupement). Sans esbuild (`npm ci --prefix outils/minification`), dist/ part
+    tel quel, avec un avertissement."""
+    if not chemins:
+        return
+    if not ESBUILD.exists():
+        print("esbuild absent (npm ci --prefix outils/minification) : scripts et feuilles publiés sans minification", file=sys.stderr)
+        return
+    subprocess.run([str(ESBUILD), *map(str, chemins), "--minify", "--charset=utf8", "--log-level=error", "--allow-overwrite",
+                    f"--outdir={DIST / 'assets'}"], check=True)
 
 
 if __name__ == "__main__":
