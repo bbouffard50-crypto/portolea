@@ -3,7 +3,7 @@
 Usage : python3 etl/fraicheur.py [--envoyer]
   Chaque info a une durée de vie. Le rapport liste ce qui l'a dépassée : flux rapides arrêtés (météo, sargasses),
   événements dont la prochaine édition est passée, sources de la veille qui ne répondent plus, pays sans aucune source
-  d'événements, fiches inchangées depuis 18 mois. Aucun LLM, une seule requête réseau (le flux météo publié).
+  d'événements, fiches inchangées depuis 18 mois, sites de référence qui ont changé (D107). Aucun LLM, une seule requête réseau (le flux météo publié).
   --envoyer : envoie le rapport par mail au fondateur s'il contient une alerte (RESEND_CLE, VIDEOS_DESTINATAIRE).
   Lancé chaque lundi après la veille des événements (.github/workflows/veille-evenements.yml).
 """
@@ -18,6 +18,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
 import evenements  # noqa: E402
+sys.path.insert(0, str(RACINE / "etl"))
+import surveillance_sources  # noqa: E402
 
 SOURCES = RACINE / "data/review/sources-evenements.csv"
 ETAT_VEILLE = RACINE / "data/review/veille-evenements.json"
@@ -69,6 +71,16 @@ def sources(registre, etat, escales_par_pays):
     return mortes, sans
 
 
+def surveillance_arretee(etat, aujourdhui):
+    """Alerte si la surveillance des sites de référence (D107) n'a pas tourné depuis 3 jours."""
+    vu = (etat.get("passage") or {}).get("date")
+    if not vu:
+        return ["Surveillance des sites de référence : aucun passage connu (workflow « Surveillance des sites de référence »)."]
+    if aujourdhui - date.fromisoformat(vu) > timedelta(days=3):
+        return [f"Surveillance des sites de référence arrêtée : dernier passage le {vu}."]
+    return []
+
+
 def fiches_figees(registre, aujourdhui):
     limite = (aujourdhui - FICHE_MAX).isoformat()
     return sorted(chemin for chemin, x in registre.items() if x["date"] < limite)
@@ -89,8 +101,12 @@ def rapport(maintenant, lire_flux=None):
     etat = json.loads(ETAT_VEILLE.read_text(encoding="utf-8"))["sources"] if ETAT_VEILLE.exists() else {}
     mortes, sans = sources(registre, etat, par_pays)
     figees = fiches_figees(json.loads(MAJ_FICHES.read_text(encoding="utf-8")), maintenant.date()) if MAJ_FICHES.exists() else []
+    surveillance = surveillance_sources.lire_etat()
     return {
-        "Flux rapides": flux(maintenant, lire_flux),
+        "Flux rapides": flux(maintenant, lire_flux) + surveillance_arretee(surveillance, maintenant.date()),
+        "Sites de référence qui ont changé (à relire)": [
+            f"{c['fiches'][0][2]} · {c['url']} : « {c['extraits'][0]} »"
+            for c in surveillance_sources.recents(surveillance, maintenant.date())],
         "Événements à redater": evenements_passes(evenements.lire(), maintenant.date()),
         "Sources d'événements mortes": mortes,
         "Pays sans aucune source d'événements": sans,

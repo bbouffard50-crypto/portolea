@@ -49,6 +49,12 @@ jobs:
           git commit -qm "Veille des événements : passage du $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
+      - name: État de la surveillance des sites de référence (D107)
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          git fetch -q --depth 1 origin donnees
+          mkdir -p data/raw/surveillance
+          git show origin/donnees:surveillance/etat.json > data/raw/surveillance/etat.json 2>/dev/null || rm -f data/raw/surveillance/etat.json
       - name: Alarme de fraîcheur (D104)
         if: ${{ github.event_name == 'schedule' }}
         env:

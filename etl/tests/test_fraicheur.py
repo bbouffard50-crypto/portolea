@@ -31,6 +31,13 @@ class Flux(unittest.TestCase):
         self.assertIn("illisible", f.flux(MAINTENANT, panne)[0])
 
 
+class Surveillance(unittest.TestCase):
+    def test_surveillance_arretee(self):
+        self.assertEqual(f.surveillance_arretee({"passage": {"date": "2026-12-12"}}, date(2026, 12, 13)), [])
+        self.assertIn("arrêtée", f.surveillance_arretee({"passage": {"date": "2026-12-09"}}, date(2026, 12, 13))[0])
+        self.assertIn("aucun passage", f.surveillance_arretee({}, date(2026, 12, 13))[0])
+
+
 class Evenements(unittest.TestCase):
     def test_a_venir(self):
         aujourdhui = date(2026, 12, 13)

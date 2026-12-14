@@ -1,0 +1,42 @@
+# Surveillance des sites de référence des fiches (D107, etl/surveillance_sources.py) : chaque jour, les pages dues sont relues
+# poliment (robots.txt, 2 s entre deux requêtes), sans LLM ; l'état (empreintes et changements à relire) vit sur la branche
+# `donnees` (surveillance/etat.json). Les changements pertinents partent dans le mail du lundi (etl/fraicheur.py).
+name: Surveillance des sites de référence
+on:
+  schedule:
+    - cron: "30 7 * * *"   # 7 h 30 UTC, 3 h 30 aux Antilles
+  workflow_dispatch:
+concurrency:
+  group: surveillance-sources
+  cancel-in-progress: false
+permissions:
+  contents: write   # branche donnees
+jobs:
+  surveiller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: État du dernier passage
+        run: |
+          git fetch -q --depth 1 origin donnees
+          mkdir -p data/raw/surveillance
+          git show origin/donnees:surveillance/etat.json > data/raw/surveillance/etat.json 2>/dev/null || rm -f data/raw/surveillance/etat.json
+      - name: Relire les pages dues
+        run: python3 etl/surveillance_sources.py
+      - name: Garder l'état sur la branche donnees
+        run: |
+          git config user.name "portolea-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git worktree add -q --detach /tmp/donnees origin/donnees
+          mkdir -p /tmp/donnees/surveillance
+          cp data/raw/surveillance/etat.json /tmp/donnees/surveillance/etat.json
+          cd /tmp/donnees
+          git add surveillance/etat.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Surveillance des sites de référence : passage du $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git push -q origin HEAD:donnees && exit 0; sleep 10; git fetch -q --depth 1 origin donnees && git rebase -q origin/donnees; done
+          exit 1
