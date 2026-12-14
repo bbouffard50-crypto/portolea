@@ -450,6 +450,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-plan__cle--aplat { height: 12px; background: color-mix(in srgb, var(--c) 25%, transparent); border: 1.5px dashed var(--c); }
 .l-plan__note { flex-basis: 100%; }
 .l-documents { margin-top: var(--espace-5); display: flex; flex-direction: column; gap: var(--espace-2); }
+/* D099 : module « Faire sa clearance ici », en tête de « Accès, clearance et formalités » */
+.l-clearance { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); margin-bottom: var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: var(--surface); scroll-margin-top: 96px; }
+.l-clearance__bureau, .l-clearance__heures { display: flex; gap: var(--espace-2); align-items: center; margin: 0; }
+.l-clearance__heures { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
+.n-scope .l-clearance__bureau svg.lucide, .n-scope .l-clearance__heures svg.lucide { flex: none; color: var(--large); }
+.l-clearance__etapes { margin: 0; padding: 0; list-style: none; counter-reset: etape; display: flex; flex-direction: column; }
+.l-clearance__etapes li { counter-increment: etape; display: flex; gap: var(--espace-3); align-items: center; padding: var(--espace-3) 0; border-top: 1px solid var(--trait); }
+.l-clearance__etapes li::before { content: counter(etape); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--haut-fond); color: var(--large); font-weight: 600; font-size: 14px; }
+.l-clearance__quoi { flex: 1; min-width: 0; font-size: 15px; line-height: 22px; }
+.l-clearance__statut { display: block; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-clearance__etapes .n-btn { flex: none; }
+.l-clearance__papiers { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--espace-3); padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-m); background: var(--succes-fond); }
+.n-scope .l-clearance__papiers > svg.lucide { margin-top: 2px; color: var(--large); }
+.l-clearance__papiers p { margin: 0 0 var(--espace-3); font-size: 15px; line-height: 22px; }
+.l-clearance__details summary { display: flex; gap: var(--espace-2); align-items: center; cursor: pointer; list-style: none; font-size: 15px; color: var(--encre-douce); }
+.l-clearance__details summary::-webkit-details-marker { display: none; }
+.l-clearance__details[open] summary svg.lucide { transform: rotate(180deg); }
+.l-clearance__details ul, .l-clearance__details p { margin: var(--espace-2) 0 0; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
+.l-clearance__details ul { padding-left: var(--espace-4); }
+.l-bref__lien { display: block; font-size: 14px; line-height: 20px; }
+@media (max-width: 639px) {
+  .l-clearance { padding: var(--espace-3); }
+  .l-clearance__etapes li { flex-wrap: wrap; row-gap: var(--espace-2); }
+  .l-clearance__quoi { flex-basis: calc(100% - 28px - var(--espace-3)); }
+  .l-clearance__etapes .n-btn { margin-left: calc(28px + var(--espace-3)); }
+}
 .l-essentiel { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--espace-2); }
 .l-essentiel__item { display: flex; flex-direction: column; align-items: center; gap: var(--espace-1); padding: var(--espace-3) var(--espace-2); border-radius: var(--rayon-m); background: var(--surface-creux); text-align: center; }
 .n-scope .l-essentiel svg.lucide { width: 28px; height: 28px; color: var(--encre-douce); }

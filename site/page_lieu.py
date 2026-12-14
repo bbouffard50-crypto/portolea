@@ -468,6 +468,73 @@ def bloc_documents(docs):
             '<p class="l-plan__note">Publiés par l’exploitant ou l’autorité, sur leur site. Vérifiez leur date.</p></div>')
 
 
+TYPES_FORMULAIRE = {"bateau_equipage": "Bateau et équipage", "personne": "Chaque personne à bord", "port": "Déclaration au port"}
+BUREAU_PROCHE = 2  # milles : une escale de la même baie que le bureau reçoit aussi ses formulaires propres (Marigot, Gustavia)
+
+
+def formulaires_fiche(d, lieu, pays):
+    """(bureau de clearance de la baie ou None, formulaires en ligne) (D099) : ceux du pays, plus ceux du bureau quand il a les siens."""
+    import passages  # tables de l'itinéraire, lues ici seulement
+    bureau, ecart = None, BUREAU_PROCHE
+    for c in passages.clearance():
+        siege = d["lieux_par_cle"].get(c["lieu"]) if c["pays"] == pays and c["lieu"] and c["sens"] != "sortie" else None
+        if siege is None or siege["lat"] is None or lieu["lat"] is None:
+            continue
+        m = 0.0 if siege is lieu else milles((lieu["lat"], lieu["lon"]), (siege["lat"], siege["lon"]))
+        if m <= ecart:
+            bureau, ecart = c, m
+    if bureau:  # horaires lisibles : le texte de la table, pas les minutes de passages.horaires()
+        bureau = dict(bureau, horaires_texte=next(r["horaires"] for r in passages._lire("clearance.csv") if r["cle"] == bureau["cle"]))
+    return bureau, passages.formulaires_du_lieu(pays, bureau["cle"] if bureau else "")
+
+
+def texte_horaires(brut):
+    """« lun-ven 08:00-12:00,14:00-17:00; sam-dim 08:00-12:00 » → « Lun–ven 8 h–12 h, 14 h–17 h · sam–dim 8 h–12 h »."""
+    def heure(h):
+        hh, mm = h.split(":")
+        return f"{int(hh)} h" + (f" {mm}" if mm != "00" else "")
+    groupes = []
+    for g in filter(None, (x.strip() for x in brut.split(";"))):
+        quand, _, plages = g.partition(" ")
+        quand = "tous les jours" if quand == "tlj" else quand.replace("-", "–").replace(",", ", ")
+        groupes.append(f'{quand} {", ".join("–".join(heure(h) for h in p.split("-")) for p in plages.split(","))}')
+    texte = " · ".join(groupes)
+    return texte[:1].upper() + texte[1:]
+
+
+def bloc_clearance(bureau, formulaires):
+    """Module « Clearance » (D099, revu le 14/12) : où et quand, puis les démarches dans l'ordre, chacune avec son bouton,
+    puis Bateau et équipage. Les conseils de chaque formulaire et les rappels se replient sous « Détails »."""
+    if not formulaires:
+        return ""
+    formulaires = sorted(formulaires, key=lambda f: f["statut"] != "obligatoire")
+    tete = ""
+    if bureau:
+        heures = (f'<p class="l-clearance__heures">{icones.svg("clock")}Clearance : {e(texte_horaires(bureau["horaires_texte"]))}</p>'
+                  if bureau.get("horaires_texte") else "")
+        tete = f'<p class="l-clearance__bureau">{icones.svg("stamp")}<strong>{e(bureau["nom"])}</strong></p>{heures}'
+    etapes = "".join(
+        f'<li><span class="l-clearance__quoi"><strong>{e(f["nom"])}</strong>'
+        f'<span class="l-clearance__statut">{"Obligatoire" if f["statut"] == "obligatoire" else "Conseillé"} · '
+        f'{e(TYPES_FORMULAIRE[f["type"]].lower())}{" · service privé" if f["fiabilite"] != "officiel" else ""}</span></span>'
+        f'<a class="n-btn n-btn--secondaire" href="{e(f["url"])}" rel="noopener nofollow" target="_blank">Remplir'
+        f'{icones.svg("external-link")}</a></li>' for f in formulaires)
+    etapes += ('<li><span class="l-clearance__quoi"><strong>Au bureau</strong><span class="l-clearance__statut">Pavillon Q hissé, '
+               'le capitaine présente les papiers du bateau et les passeports</span></span></li>')
+    verifie = max(f["verifie_le"] for f in formulaires)
+    date = f"{verifie[8:10]}/{verifie[5:7]}/{verifie[:4]}" if len(verifie) == 10 else verifie
+    notes = "".join(f'<li><strong>{e(f["nom"])}</strong> : {e(f["note"])}</li>' for f in formulaires if f["note"])
+    return (f'<div class="l-clearance" id="clearance"><h3 class="t-h3">Faire sa clearance ici</h3>{tete}'
+            f'<ol class="l-clearance__etapes">{etapes}</ol>'
+            '<div class="l-clearance__papiers">' + icones.svg("ship-wheel")
+            + '<div><p><strong>Saisissez vos papiers une fois, servez-vous-en à chaque port.</strong> Bateau et équipage enregistrés '
+              'dans Portolea : fichier d’import SailClear et liste d’équipage prêts en un geste. Gardés sur votre téléphone, jamais sur nos serveurs.</p>'
+              '<a class="n-btn n-btn--primaire" href="/fr/compte/#papiers">Préparer mes papiers</a></div></div>'
+            f'<details class="l-clearance__details"><summary>Détails des démarches{icones.svg("chevron-down")}</summary>'
+            f'<ul>{notes}</ul><p>Liens vers les sites officiels, vérifiés le {date}. Un formulaire en ligne ne dispense pas '
+            'du passage au bureau.</p></details></div>')
+
+
 COURSES = {"livraison": ("Courses livrées", "ship"), "drive": ("Drive", "shopping-cart")}  # libellés du programme d'itinéraire
 
 
@@ -931,7 +998,7 @@ RUBRIQUES_BREF = ("Réglementation", "Accès", "Plage et annexe", "Douane", "Cyc
 FACULTATIVES = ("Douane", "Cyclones")  # affichées seulement quand elles sont connues
 
 
-def bloc_rubriques_bref(fiche, rubriques):
+def bloc_rubriques_bref(fiche, rubriques, clearance=False):
     """« En bref » (D022, relu le 23/11) : réglementation, accès, plage et annexe, que la fiche rédigée peut préciser.
     Fond, profondeur, amarrage, abri et prix sont déjà dans les pictos et la rose. Sans donnée, « Non renseigné »."""
     propres = {x["label"]: x for x in fiche["attributs"]}
@@ -943,7 +1010,9 @@ def bloc_rubriques_bref(fiche, rubriques):
         if redige and not redige["valeur"].lower().startswith("non "):  # « Non confirmée » : rien de plus que les critères
             valeur, nuance = redige["valeur"], redige.get("nuance", "")
         if valeur or libelle not in FACULTATIVES:
-            o.append(ligne_attribut(libelle, valeur, nuance))
+            # D099 : la douane renvoie au module « Faire sa clearance ici » au lieu de le répéter
+            lien = '<a class="l-bref__lien" href="#clearance">Démarches et formulaires</a>' if clearance and libelle == "Douane" else ""
+            o.append(ligne_attribut(libelle, valeur, nuance, lien))
     return f'<dl class="n-attributs l-bref__rubriques">{"".join(o)}</dl>' if o else ""
 
 
@@ -1552,6 +1621,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     url = f"{SITE_URL}{relatif}"
     zone_nom = f'{zone["nom"]}, {pays}' if zone["niveau"] != "pays" and zone["nom"] != pays else pays
     proches = voisins(d, lieu)
+    bureau, formulaires = formulaires_fiche(d, lieu, zone["pays"])
     vue, pointes = carte(d, lieu, fiche, proches)
     choisies = offres(d, lieu, affiliation)
     dims = index_photos()
@@ -1620,7 +1690,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         recherche["tp"] = rang["rang"]  # badge « Top mouillage » dans la ligne de résultat (D045)
     if agenda:
         recherche["ev"] = sorted({m for ev in agenda for m in ev["mois"]})
-    icones.ensure_files({"stamp", "circle-check"} | {icone_web(v) for faits in faits_web.values() for v, _ in faits})
+    icones.ensure_files({"stamp", "circle-check", "clock", "external-link", "ship-wheel", "chevron-down"} | {icone_web(v) for faits in faits_web.values() for v, _ in faits})
     if attributs is not None:
         icones.ensure_files({p[1] for p in attributs_mouillage.pictos(attributs)} | {p[1] for p in attributs_mouillage.pastilles(attributs)})
         badges += "".join(f'<span class="n-badge n-badge--{classe}">{icones.svg(icone)}{texte}</span>'
@@ -1633,7 +1703,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
     # Colonne de droite d'un mouillage : pictos, rose d'abri, puis réglementation, accès, plage et annexe (relecture du 23/11).
     bandeau_bref = ""
     if attributs is not None:
-        bandeau_bref = bloc_score(attributs, rang) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques)
+        bandeau_bref = bloc_score(attributs, rang) + bloc_pictos(attributs) + bloc_abri(fiche, abrites, exposes) + bloc_rubriques_bref(fiche, rubriques, bool(formulaires))
     elif a_port is not None:  # port (D052) : score et pictos du référentiel port ; les chiffres du guide sont dans les pictos
         bandeau_bref = bloc_score(a_port, rang, "port") + bloc_pictos(a_port, "port") + (bloc_abri(fiche, abrites, exposes) if fiche.get("abri") else "")
     elif fiche.get("abri"):
@@ -1650,7 +1720,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         nom_mouillage = "Le mouillage" if genre == "mouillage" else "La marina" if fiche["etiquette"] == "Marina" else "Le port"
         du_lieu = f' · <bdi>{e(fiche["nom"])}</bdi>'  # D084 : un passage repris seul (moteur, IA) garde le nom du lieu
         s = {
-            "acces": section("acces", f"Accès, clearance et formalités{du_lieu}", bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
+            "acces": section("acces", f"Accès, clearance et formalités{du_lieu}", bloc_clearance(bureau, formulaires) + bloc_regles(fiche) + guide["secteur"] + bloc_documents(documents)),
             # D037 : ni titre visible ni chapeau au-dessus de la carte
             "carte": section("carte", "Carte", bloc_coord(lieu) + figure).replace(
                 '<h2 class="t-h2" id="t-carte">', '<h2 class="t-h2 u-masque" id="t-carte">'),
