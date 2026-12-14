@@ -183,15 +183,21 @@
   }
   /* Nom d'une destination avec son article : « les Grenadines », « la Martinique », « Bequia ». */
   function avecArticle(cle) {
-    var local = nomLocal(cle); if (local) return local;   // hors français : le nom de la langue, sans article français
+    return nomLocal(cle) || articleFr(cle);   // hors français : le nom de la langue, sans article français
+  }
+  function articleFr(cle) {
     var z = F.zones[cle], nom = D.zones[cle] || (lieu(cle) ? court(cle) : cle), m = z && z.n && /^(les |le |la |l’|l')/i.exec(z.n);
     if (/^(les |le |la |l’|l')/i.test(nom)) return nom.charAt(0).toLowerCase() + nom.slice(1);   // « Les Saintes » porte déjà son article
-    // « la Martinique » pour « Martinique » ; mais ni « la États-Unis » (nom long : la Floride) ni « l’Sucre » (l’État de Sucre).
-    return m && z.n.slice(m[1].length).toLowerCase() === nom.toLowerCase() ? m[1].toLowerCase() + nom : nom;
+    // « la Martinique » pour « Martinique », « les Grenadines » (les Grenadines de Saint-Vincent) ; mais ni « la États-Unis »
+    // (nom long : la Floride) ni « l’Sucre » (l’État de Sucre).
+    var reste = m ? z.n.slice(m[1].length).toLowerCase() : '';
+    return m && (reste === nom.toLowerCase() || reste.indexOf(nom.toLowerCase() + ' ') === 0) ? m[1].toLowerCase() + nom : nom;
   }
-  /* Un nom derrière « à » ou « de » : « au Marin », « aux Saintes », « du Marin », « d’Admiralty Bay ». */
-  function a(n) { return /^les /i.test(n) ? T('aux {n}', { n: n.slice(4) }) : /^le /i.test(n) ? T('au {n}', { n: n.slice(3) }) : T('à {n}', { n: n }); }
-  function de(n) { return /^les /i.test(n) ? T('des {n}', { n: n.slice(4) }) : /^le /i.test(n) ? T('du {n}', { n: n.slice(3) }) : /^(la |l’|l')/i.test(n) ? T('de {n}', { n: n }) : /^[aeiouéèî]/i.test(n) ? T('d’{n}', { n: n }) : T('de {n}', { n: n }); }
+  /* Un nom derrière « à » ou « de » : « au Marin », « aux Saintes », « du Marin », « d’Admiralty Bay ». En français seulement :
+     hors français, la préposition est dans la phrase traduite (« Arrival at {lieu} »), le nom vient seul. */
+  var FR = LANGUE.slice(0, 2) === 'fr';
+  function a(n) { return !FR ? n : /^les /i.test(n) ? T('aux {n}', { n: n.slice(4) }) : /^le /i.test(n) ? T('au {n}', { n: n.slice(3) }) : T('à {n}', { n: n }); }
+  function de(n) { return !FR ? n : /^les /i.test(n) ? T('des {n}', { n: n.slice(4) }) : /^le /i.test(n) ? T('du {n}', { n: n.slice(3) }) : /^(la |l’|l')/i.test(n) ? T('de {n}', { n: n }) : /^[aeiouéèî]/i.test(n) ? T('d’{n}', { n: n }) : T('de {n}', { n: n }); }
   /* Le message d'erreur du formulaire ; `action` : [libellé, geste] d'un bouton qui le règle. */
   function erreur(t, action) {
     var el = form.querySelector('[data-erreur]');
@@ -1141,7 +1147,10 @@
 
   /* ---- rendu du voyage ---- */
   function titreVoyage(p) {
-    var atteints = p.souhaits.filter(function (s) { return s.atteint; }).map(function (s) { return avecArticle(s.cle); })
+    // un archipel au pluriel garde son article en anglais et en allemand : « the Grenadines », « die Grenadinen »
+    var pluriel = { en: 'the ', de: 'die ' }[LANGUE.slice(0, 2)];
+    var atteints = p.souhaits.filter(function (s) { return s.atteint; })
+      .map(function (s) { var n = avecArticle(s.cle); return pluriel && /^les /.test(articleFr(s.cle)) && !/^(the|die) /i.test(n) ? pluriel + n : n; })
       .filter(function (nom, i, tous) { return tous.indexOf(nom) === i; });   // « Grenadines » des deux pays : une fois
     if (atteints.length) return T('Cap sur {lieux}', { lieux: enumere(atteints) });
     var vus = [];
