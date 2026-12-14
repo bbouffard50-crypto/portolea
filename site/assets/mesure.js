@@ -12,14 +12,7 @@
   if (!page || !window.portolea) return;
 
   var LANGUE = (document.documentElement.lang || 'fr').slice(0, 2);
-  var T = {
-    fr: { titre: 'Mesure d’audience', texte: 'Portolea aimerait mesurer la fréquentation du site avec Google Analytics, pour voir ce qui aide les marins et ce qui les gêne. Cela dépose des cookies. Vous pouvez refuser : le site marche pareil.', plus: 'En savoir plus', oui: 'Accepter', non: 'Refuser', lien: 'Cookies' },
-    en: { titre: 'Audience measurement', texte: 'Portolea would like to measure site traffic with Google Analytics, to see what helps sailors and what gets in their way. This sets cookies. You can decline: the site works just the same.', plus: 'Learn more', oui: 'Accept', non: 'Decline', lien: 'Cookies' },
-    de: { titre: 'Reichweitenmessung', texte: 'Portolea möchte die Nutzung der Website mit Google Analytics messen, um zu sehen, was Seglern hilft und was sie stört. Dabei werden Cookies gesetzt. Sie können ablehnen: Die Website funktioniert genauso.', plus: 'Mehr erfahren', oui: 'Akzeptieren', non: 'Ablehnen', lien: 'Cookies' },
-    es: { titre: 'Medición de audiencia', texte: 'Portolea quiere medir el uso del sitio con Google Analytics, para ver qué ayuda a los navegantes y qué les estorba. Esto instala cookies. Puede rechazarlo: el sitio funciona igual.', plus: 'Más información', oui: 'Aceptar', non: 'Rechazar', lien: 'Cookies' },
-    pl: { titre: 'Pomiar ruchu', texte: 'Portolea chciałaby mierzyć ruch na stronie za pomocą Google Analytics, aby sprawdzić, co pomaga żeglarzom, a co im przeszkadza. Wiąże się to z zapisaniem plików cookie. Możesz odmówić: strona działa tak samo.', plus: 'Więcej informacji', oui: 'Akceptuję', non: 'Odmawiam', lien: 'Pliki cookie' }
-  }[LANGUE] || null;
-  if (!T) return;
+  var T = window.portolea.T;
 
   function lire(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
   function ecrire(cle, v) { try { if (v == null) localStorage.removeItem(cle); else localStorage.setItem(cle, v); } catch (e) { /* stockage refusé */ } }
@@ -114,15 +107,15 @@
     if (page.querySelector('.s-cookies')) return;
     var b = document.createElement('section');
     b.className = 's-cookies';
-    b.setAttribute('aria-label', T.titre);
-    b.innerHTML = '<p>' + T.texte + (confidentialite ? ' <a href="' + confidentialite.getAttribute('href') + '#mesure">' + T.plus + '</a>' : '') + '</p>'
-      + '<div class="s-cookies__choix"><button type="button" class="n-btn n-btn--secondaire" data-cookies="non">' + T.non + '</button>'
-      + '<button type="button" class="n-btn n-btn--secondaire" data-cookies="oui">' + T.oui + '</button></div>';
+    b.setAttribute('aria-label', T('Mesure d’audience'));
+    b.innerHTML = '<p>' + T('Portolea aimerait mesurer la fréquentation du site avec Google Analytics, pour voir ce qui aide les marins et ce qui les gêne. Cela dépose des cookies. Vous pouvez refuser : le site marche pareil.') + (confidentialite ? ' <a href="' + confidentialite.getAttribute('href') + '#mesure">' + T('En savoir plus') + '</a>' : '') + '</p>'
+      + '<div class="s-cookies__choix"><button type="button" class="n-btn n-btn--secondaire" data-cookies="non">' + T('Refuser') + '</button>'
+      + '<button type="button" class="n-btn n-btn--secondaire" data-cookies="oui">' + T('Accepter') + '</button></div>';
     page.appendChild(b);
   }
   if (confidentialite) {
     var li = document.createElement('li');
-    li.innerHTML = '<button type="button" class="s-cookies-lien" data-cookies="gerer">' + T.lien + '</button>';
+    li.innerHTML = '<button type="button" class="s-cookies-lien" data-cookies="gerer">' + T('Cookies') + '</button>';
     confidentialite.parentNode.parentNode.insertBefore(li, confidentialite.parentNode.nextSibling);
   }
   function decider(c) {

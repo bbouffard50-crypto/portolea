@@ -5,7 +5,7 @@
   var plan = document.querySelector('.m-plan[data-fond]');
   var outils = window.portolea && window.portolea.carte;
   if (!plan || !outils) return;
-  var aller = window.portolea.aller;
+  var aller = window.portolea.aller, T = window.portolea.T;
   var attente = plan.querySelector('.m-plan__attente');
   var COUCHES = ['zones-pays', 'zones-iles', 'halo-pays', 'halo-iles'];
   var PAYS = ['in', ['get', 'nv'], ['literal', ['pays', 'seul']]];  // nommés de loin, en capitales
@@ -92,7 +92,7 @@
   }
 
   function echec() {
-    if (attente) attente.textContent = 'La carte n’a pas pu se charger. Les destinations sont listées ci-dessous.';
+    if (attente) attente.textContent = T('La carte n’a pas pu se charger. Les destinations sont listées ci-dessous.');
   }
   function zonesJson(url) {
     return fetch(url).then(function (r) {

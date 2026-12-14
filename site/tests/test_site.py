@@ -668,17 +668,19 @@ class Fiche(unittest.TestCase):
         meteo = re.search(r'<section class="l-meteo"[^>]*>', FICHE).group(0)
         self.assertIn(' data-abri="NE;E;SE"', meteo)  # secteurs abrités de la fiche rédigée
         self.assertIn("data-meteo-abri", FICHE)
-        self.assertIn("'secteur abrité'", FICHIERS["assets/meteo.js"])
+        self.assertIn("T('secteur abrité')", FICHIERS["assets/meteo.js"])
 
     def test_meteo_et_bouton_d_avis_dans_les_cinq_langues(self):
         # Recette du 10/12 : bloc météo et « Donnez votre avis » en français sur les fiches allemandes, espagnoles, polonaises.
+        # D102 : le dictionnaire par langue de meteo.js (et celui de mesure.js) est versé dans les CSV ; les scripts lisent le catalogue
         js = FICHIERS["assets/meteo.js"]
-        textes = re.findall(r"\{\n    chapo: .*?\n  \}", js, re.S)
-        self.assertEqual(len(textes), 5)
-        cles = [set(re.findall(r"(\w+): (?:'|function)", x)) - {"houleBas"} for x in textes]
-        self.assertTrue(all(x == cles[0] and len(x) == 18 for x in cles), cles)  # D104 : + sargasses, vu, source
+        self.assertNotIn("chapo:", js)  # plus de dictionnaire par langue (la conversion E/O des points cardinaux reste par langue)
+        self.assertIn("T('Au large, à {km} km de l’escale. Prévision du {date} à {h}, heure locale.'", js)
         for lg in ("de", "es", "pl", "en"):
-            self.assertIn(f"LANGUE === '{lg}' ? {{", js)
+            catalogue = json.loads(FICHIERS[f"assets/textes.{lg}.json"])
+            for nom in ("meteo.js", "mesure.js"):
+                manquants = [s for s in i18n.textes_js(FICHIERS[f"assets/{nom}"]) if s not in catalogue]
+                self.assertLessEqual(len(manquants), 2, (lg, nom, manquants))  # les textes neufs attendent la traduction automatique
         avis = FICHIERS["assets/avis.js"]
         self.assertNotIn(": 'Donnez votre avis'", avis)  # le libellé de la page, déjà traduit, est gardé
         self.assertIn("T('Modifier mon avis')", avis)  # D102 : traduit par le catalogue de la page
@@ -693,12 +695,14 @@ class Fiche(unittest.TestCase):
         self.assertEqual(fonctions_premier_niveau("(function () { function a() { function b() {} } if (x) { function c() {} }\n"
                                                   "var d = function () { function e() {} }; try { function f() {} } catch (e) {} })();"), ["a", "c", "d", "f"])
 
-    TRAITES = ["site.js", "avis.js", "compte.js", "proposer.js", "itineraire-envoi.js", "partage.js", "frequentation.js", "recherche.js", "zone.js", "lieu.js"]
+    TRAITES = ["site.js", "avis.js", "compte.js", "proposer.js", "itineraire-envoi.js", "partage.js", "frequentation.js", "recherche.js", "zone.js", "lieu.js",
+               "meteo.js", "carte.js", "carte-zones.js", "mesure.js", "papiers.js", "itineraire-page.js"]
+    HORS_T = {"Itinéraire partagé", "«", "»"}  # mesure.js : page_title envoyé à la mesure d'audience, jamais affiché ; papiers.js : regex MRZ
 
     def test_noyau_unique(self):
         """D102 : un seul esc, un seul creer, un seul client Supabase (session, api, connecter), dans site.js."""
         for nom in build.SCRIPTS:
-            if nom in ("site.js", "papiers.js"):  # papiers.js : lot D099 en cours dans une autre session, à reprendre sur le noyau ensuite
+            if nom == "site.js":
                 continue
             js = FICHIERS[f"assets/{nom}"]
             self.assertEqual(re.findall(r"function (esc|creer|session|api|connecter)\(", js), [], nom)
@@ -711,7 +715,7 @@ class Fiche(unittest.TestCase):
         """D102 : les textes des scripts traités passent par T('…') ; aucune chaîne accentuée hors d'un T (les regex, les noms de
         langues et les commentaires ne comptent pas). itineraire-page.js n'est pas encore traité (STATUS)."""
         for nom in self.TRAITES:
-            restes = [(i, t) for i, t in francais_hors_t(FICHIERS[f"assets/{nom}"]) if t not in i18n.NOMS.values()]
+            restes = [(i, t) for i, t in francais_hors_t(FICHIERS[f"assets/{nom}"]) if t not in i18n.NOMS.values() and t not in self.HORS_T]
             self.assertEqual(restes, [], nom)
         self.assertEqual(francais_hors_t("var a = T('Déjà') + 'ok'; /* à */ var b = 'été';  // l'été\nvar c = /[é']/;"), [(1, "été")])
 
@@ -2092,7 +2096,7 @@ class CompteEntreprise(unittest.TestCase):
         self.assertIn("rel = 'noopener noreferrer nofollow'", js)
 
     def test_bouton_enregistrer_envoyer(self):
-        self.assertIn("data-enregistrer>' + ico('send') + 'Enregistrer / Envoyer", FICHIERS["assets/itineraire-page.js"])
+        self.assertIn("data-enregistrer>' + ico('send') + T('Enregistrer / Envoyer')", FICHIERS["assets/itineraire-page.js"])
         self.assertIn("/assets/itineraire-envoi.js?v=", FICHIERS["fr/itineraires/nouveau/index.html"])
         envoi = FICHIERS["assets/itineraire-envoi.js"]
         self.assertIn("parametres: courant.demande, resultat: copiePublique(courant)", envoi)

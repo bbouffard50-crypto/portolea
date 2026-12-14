@@ -3,6 +3,8 @@
    ici, sans bibliothèque), liste d'équipage imprimable, copie de sauvegarde en JSON. */
 (function () {
   'use strict';
+  // Textes dans la langue de la page (noyau site.js) ; sous Node (tests), repli identité.
+  var T = (typeof window !== 'undefined' && window.portolea && window.portolea.T) || function (s) { return s; };
 
   var CLE = 'portolea.papiers';
   // ISO 3166 alpha-3 (bande MRZ) → alpha-2 (noms des pays par le navigateur). « D » : Allemagne sur ses passeports.
@@ -58,14 +60,14 @@
       ddn = chiffres(t[1].slice(0, 6)); cddn = chiffres(t[1].charAt(6)); sexe = t[1].charAt(7); exp = chiffres(t[1].slice(8, 14)); cexp = chiffres(t[1].charAt(14));
       nat = t[1].slice(15, 18); ident = noms(t[2]);
     } else {
-      return { erreur: 'Lignes illisibles : il faut les deux lignes de 44 caractères du passeport (ou les trois de 30 d’une carte d’identité).' };
+      return { erreur: T('Lignes illisibles : il faut les deux lignes de 44 caractères du passeport (ou les trois de 30 d’une carte d’identité).') };
     }
     var doutes = [];
-    if (controle(numero) !== cn) doutes.push('numéro');
-    if (controle(ddn) !== cddn) doutes.push('date de naissance');
-    if (controle(exp) !== cexp) doutes.push('date d’expiration');
-    if (!pays(emetteur)) doutes.push('pays de délivrance');  // sans clé de contrôle : un code inconnu trahit une lettre mal lue
-    if (!pays(nat)) doutes.push('nationalité');
+    if (controle(numero) !== cn) doutes.push(T('numéro'));
+    if (controle(ddn) !== cddn) doutes.push(T('date de naissance'));
+    if (controle(exp) !== cexp) doutes.push(T('date d’expiration'));
+    if (!pays(emetteur)) doutes.push(T('pays de délivrance'));  // sans clé de contrôle : un code inconnu trahit une lettre mal lue
+    if (!pays(nat)) doutes.push(T('nationalité'));
     return {
       personne: { document: doc, numero: numero.replace(/</g, ''), pays_emission: pays(emetteur), nationalite: pays(nat),
         naissance: dateMrz(ddn, true), expiration: dateMrz(exp, false), sexe: sexe === 'F' ? 'F' : sexe === 'M' ? 'M' : 'X',
@@ -256,18 +258,18 @@
     Array.prototype.forEach.call(form.elements, function (el) { if (el.name && el.value.trim()) o[el.name] = el.value.trim(); });
     return o;
   }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var ROLES = { capitaine: 'Capitaine', equipier: 'Équipier', passager: 'Passager' };
+  var esc = window.portolea.esc;
+  var ROLES = { capitaine: T('Capitaine'), equipier: T('Équipier'), passager: T('Passager') };
 
   function afficher() {
     var d = lire();
     remplir(formBateau, d.bateau);
     liste.innerHTML = d.equipage.map(function (p, i) {
-      var alerte = bientotExpire(p) ? ' <span class="n-badge n-badge--attention">Pièce valable moins de 6 mois</span>' : '';
-      return '<li class="k-personne"><div><strong>' + esc([p.prenom, p.nom].filter(Boolean).join(' ') || 'Sans nom') + '</strong> · ' +
-        esc(ROLES[p.role] || 'Équipier') + (p.nationalite ? ' · ' + esc(nomPays(p.nationalite)) : '') + alerte + '</div>' +
-        '<div class="k-actions"><button class="n-btn n-btn--discret" type="button" data-modifier="' + i + '">Modifier</button>' +
-        '<button class="n-btn n-btn--discret" type="button" data-retirer="' + i + '">Retirer</button></div></li>';
+      var alerte = bientotExpire(p) ? ' <span class="n-badge n-badge--attention">' + T('Pièce valable moins de 6 mois') + '</span>' : '';
+      return '<li class="k-personne"><div><strong>' + esc([p.prenom, p.nom].filter(Boolean).join(' ') || T('Sans nom')) + '</strong> · ' +
+        esc(ROLES[p.role] || T('Équipier')) + (p.nationalite ? ' · ' + esc(nomPays(p.nationalite)) : '') + alerte + '</div>' +
+        '<div class="k-actions"><button class="n-btn n-btn--discret" type="button" data-modifier="' + i + '">' + T('Modifier') + '</button>' +
+        '<button class="n-btn n-btn--discret" type="button" data-retirer="' + i + '">' + T('Retirer') + '</button></div></li>';
     }).join('');
     vide.hidden = d.equipage.length > 0;
   }
@@ -276,7 +278,7 @@
     enCours = i;
     formPersonne.reset();
     remplir(formPersonne, i >= 0 ? d.equipage[i] : { role: d.equipage.length ? 'equipier' : 'capitaine', document: 'passeport' });
-    racine.querySelector('[data-titre-personne]').textContent = i >= 0 ? 'Modifier une personne' : 'Ajouter une personne';
+    racine.querySelector('[data-titre-personne]').textContent = i >= 0 ? T('Modifier une personne') : T('Ajouter une personne');
     retourMrz.hidden = true; racine.querySelector('[data-retour-passeport]').hidden = true;
     formPersonne.hidden = false;
     formPersonne.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -285,7 +287,7 @@
   formBateau.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var d = lire(); d.bateau = relever(formBateau); ecrire(d);
-    dire('Bateau enregistré sur cet appareil.');
+    dire(T('Bateau enregistré sur cet appareil.'));
   });
   racine.querySelector('[data-ajouter-personne]').addEventListener('click', function () { ouvrirPersonne(-1); });
   racine.querySelector('[data-annuler-personne]').addEventListener('click', function () { formPersonne.hidden = true; });
@@ -293,7 +295,7 @@
     var b = ev.target.closest('button');
     if (!b) return;
     if (b.hasAttribute('data-modifier')) ouvrirPersonne(+b.getAttribute('data-modifier'));
-    if (b.hasAttribute('data-retirer') && window.confirm('Retirer cette personne de cet appareil ?')) {
+    if (b.hasAttribute('data-retirer') && window.confirm(T('Retirer cette personne de cet appareil ?'))) {
       var d = lire(); d.equipage.splice(+b.getAttribute('data-retirer'), 1); ecrire(d); afficher();
     }
   });
@@ -304,23 +306,23 @@
     if (r.erreur) { retourMrz.textContent = r.erreur; return; }
     var garde = relever(formPersonne);
     remplir(formPersonne, Object.assign(garde, r.personne));
-    retourMrz.textContent = r.doutes.length ? 'Lu, mais à vérifier : ' + r.doutes.join(', ') + ' (un caractère a sans doute été mal lu).'
-      : 'Passeport lu. Vérifiez les champs, puis enregistrez.';
+    retourMrz.textContent = r.doutes.length ? T('Lu, mais à vérifier : {doutes} (un caractère a sans doute été mal lu).', { doutes: r.doutes.join(', ') })
+      : T('Passeport lu. Vérifiez les champs, puis enregistrez.');
   });
   formPersonne.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var p = relever(formPersonne), d = lire();
-    if (!p.nom && !p.prenom) { dire('Il faut au moins un nom.'); return; }
+    if (!p.nom && !p.prenom) { dire(T('Il faut au moins un nom.')); return; }
     if (enCours >= 0) d.equipage[enCours] = p; else d.equipage.push(p);
     ecrire(d); formPersonne.hidden = true; afficher();
-    dire('Enregistré sur cet appareil.');
+    dire(T('Enregistré sur cet appareil.'));
   });
 
   /* ---- lecture des photos, sur l'appareil (Tesseract.js, chargé au premier usage) ---- */
   var LECTEUR = '/assets/vendor/tesseract', lecteur = null;
   function ocr(etat) {
     if (!lecteur) {
-      etat('Préparation du lecteur (la première fois : environ 8 Mo à télécharger)…');
+      etat(T('Préparation du lecteur (la première fois : environ 8 Mo à télécharger)…'));
       lecteur = new Promise(function (ok, ko) {
         var s = document.createElement('script'); s.src = LECTEUR + '/tesseract.min.js'; s.onload = ok; s.onerror = ko; document.head.appendChild(s);
       }).then(function () {
@@ -390,15 +392,15 @@
   }
   function imageDe(fichier, basSeulement) { return bitmapDe(fichier).then(function (b) { return vue(b, { rot: 0, bas: basSeulement ? 0.45 : 0 }); }); }
   function illisible(f) {
-    return /hei[cf]/i.test(f.type + ' ' + f.name) ? 'Photo au format HEIC (iPhone) : ce navigateur ne sait pas l’ouvrir. Faites la photo depuis le téléphone, ou enregistrez-la en JPEG.'
-      : 'Cette image ne s’ouvre pas sur cet appareil. Essayez une photo JPEG ou PNG.';
+    return /hei[cf]/i.test(f.type + ' ' + f.name) ? T('Photo au format HEIC (iPhone) : ce navigateur ne sait pas l’ouvrir. Faites la photo depuis le téléphone, ou enregistrez-la en JPEG.')
+      : T('Cette image ne s’ouvre pas sur cet appareil. Essayez une photo JPEG ou PNG.');
   }
   function retour(el, texte, genre) { el.hidden = false; el.className = 'n-alerte k-photo-retour' + (genre ? ' n-alerte--' + genre : ''); el.textContent = texte; }
   function choisiPhoto(input, lire) {
     input.addEventListener('change', function () {
       var f = input.files[0]; input.value = '';
       if (!f) return;
-      if (!/^image\//.test(f.type)) { lire(null, 'Choisissez une photo ou une image (JPEG, PNG). Les PDF ne sont pas encore lus.'); return; }
+      if (!/^image\//.test(f.type)) { lire(null, T('Choisissez une photo ou une image (JPEG, PNG). Les PDF ne sont pas encore lus.')); return; }
       lire(f);
     });
   }
@@ -414,7 +416,7 @@
       return ESSAIS.reduce(function (suite, o, n) {
         return suite.then(function (fini) {
           if (fini) return true;
-          dit('Lecture de la photo… (essai ' + (n + 1) + ' sur ' + ESSAIS.length + ')');
+          dit(T('Lecture de la photo… (essai {n} sur {total})', { n: n + 1, total: ESSAIS.length }));
           if (!(o.rot in pentes)) pentes[o.rot] = inclinaison(bmp, o.rot);
           var vu = vue(bmp, Object.assign({ incl: pentes[o.rot] }, o));
           return w.setParameters({ tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<', tessedit_pageseg_mode: o.psm || '6' })
@@ -428,32 +430,32 @@
       }, Promise.resolve(false));
     }).then(function () {
       var detail = racine.querySelector('[data-texte-lu-passeport]');
-      detail.hidden = !textes.join('').trim(); detail.querySelector('pre').textContent = textes.map(function (x, n) { return '— essai ' + (n + 1) + ' —\n' + x.trim(); }).join('\n\n');
-      if (!meilleur) { dit('Bande du passeport introuvable sur la photo. Reprenez-la à plat, sans reflet, les deux lignes du bas bien nettes, ou saisissez à la main.', 'attention'); return; }
+      detail.hidden = !textes.join('').trim(); detail.querySelector('pre').textContent = textes.map(function (x, n) { return T('— essai {n} —', { n: n + 1 }) + '\n' + x.trim(); }).join('\n\n');
+      if (!meilleur) { dit(T('Bande du passeport introuvable sur la photo. Reprenez-la à plat, sans reflet, les deux lignes du bas bien nettes, ou saisissez à la main.'), 'attention'); return; }
       formPersonne.querySelector('.k-mrz').value = meilleur.mrz;
       remplir(formPersonne, Object.assign(relever(formPersonne), meilleur.lu.personne));
-      if (meilleur.lu.doutes.length) dit('Lu, mais à vérifier : ' + meilleur.lu.doutes.join(', ') + '. Corrigez le champ, ou les deux lignes ci-dessous puis « Lire ».', 'attention');
-      else dit('Passeport lu. Vérifiez les champs, puis enregistrez.', 'succes');
-    }).catch(function (x) { dit(x && x.message === 'format' ? illisible(f) : 'La lecture n’a pas pu se faire sur cet appareil. Saisissez à la main.', 'danger'); });
+      if (meilleur.lu.doutes.length) dit(T('Lu, mais à vérifier : {doutes}. Corrigez le champ, ou les deux lignes ci-dessous puis « Lire ».', { doutes: meilleur.lu.doutes.join(', ') }), 'attention');
+      else dit(T('Passeport lu. Vérifiez les champs, puis enregistrez.'), 'succes');
+    }).catch(function (x) { dit(x && x.message === 'format' ? illisible(f) : T('La lecture n’a pas pu se faire sur cet appareil. Saisissez à la main.'), 'danger'); });
   });
   var retourBateau = racine.querySelector('[data-retour-bateau]'), texteLu = racine.querySelector('[data-texte-lu-bateau]');
-  var NOMS_CHAMPS = { nom: 'nom', immatriculation: 'immatriculation', port_attache: 'port d’attache', hin: 'numéro de coque', mmsi: 'MMSI',
-    indicatif: 'indicatif', longueur: 'longueur', largeur: 'largeur', tirant: 'tirant d’eau', jauge: 'jauge', annee: 'année', proprietaire: 'propriétaire' };
+  var NOMS_CHAMPS = { nom: T('nom'), immatriculation: T('immatriculation'), port_attache: T('port d’attache'), hin: T('numéro de coque'), mmsi: 'MMSI',
+    indicatif: T('indicatif'), longueur: T('longueur'), largeur: T('largeur'), tirant: T('tirant d’eau'), jauge: T('jauge'), annee: T('année'), proprietaire: T('propriétaire') };
   choisiPhoto(racine.querySelector('[data-photo-bateau]'), function (f, erreur) {
     var dit = function (x, g) { retour(retourBateau, x, g); };
     if (!f) { dit(erreur, 'attention'); return; }
     ocr(dit).then(function (w) {
-      dit('Lecture de la photo…');
+      dit(T('Lecture de la photo…'));
       return w.setParameters({ tessedit_char_whitelist: '', tessedit_pageseg_mode: '3' })
         .then(function () { return imageDe(f, false); }).then(function (c) { return w.recognize(c); });
     }).then(function (r) {
       var trouve = extraireBateau(r.data.text), cles = Object.keys(trouve);
       texteLu.hidden = !r.data.text.trim(); texteLu.querySelector('pre').textContent = r.data.text;
       cles.forEach(function (k) { if (formBateau.elements[k]) formBateau.elements[k].value = trouve[k]; });
-      if (cles.length) dit('Rempli : ' + cles.map(function (k) { return NOMS_CHAMPS[k]; }).join(', ') + '. Vérifiez, complétez, puis enregistrez.', 'succes');
-      else dit('Aucun champ reconnu. Le texte lu est ci-dessous, pour le recopier ; ou reprenez la photo bien à plat.', 'attention');
+      if (cles.length) dit(T('Rempli : {champs}. Vérifiez, complétez, puis enregistrez.', { champs: cles.map(function (k) { return NOMS_CHAMPS[k]; }).join(', ') }), 'succes');
+      else dit(T('Aucun champ reconnu. Le texte lu est ci-dessous, pour le recopier ; ou reprenez la photo bien à plat.'), 'attention');
     }).catch(function () {
-      bitmapDe(f).then(function () { dit('La lecture n’a pas pu se faire sur cet appareil. Saisissez à la main.', 'danger'); }, function () { dit(illisible(f), 'danger'); });
+      bitmapDe(f).then(function () { dit(T('La lecture n’a pas pu se faire sur cet appareil. Saisissez à la main.'), 'danger'); }, function () { dit(illisible(f), 'danger'); });
     });
   });
 
@@ -466,18 +468,18 @@
 
   racine.querySelector('[data-sailclear]').addEventListener('click', function () {
     var d = lire();
-    if (!d.equipage.length) { dire('Ajoutez d’abord l’équipage.'); return; }
+    if (!d.equipage.length) { dire(T('Ajoutez d’abord l’équipage.')); return; }
     telecharger(nomFichier(d, 'Individuals') + 'xlsx', xlsx('Individuals', lignesSailClear(d.equipage)),
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   });
 
   racine.querySelector('[data-imprimer-liste]').addEventListener('click', function () {
     var d = lire(), b = d.bateau;
-    if (!d.equipage.length) { dire('Ajoutez d’abord l’équipage.'); return; }
+    if (!d.equipage.length) { dire(T('Ajoutez d’abord l’équipage.')); return; }
     var ordre = d.equipage.slice().sort(function (x, y) { return (x.role === 'capitaine' ? 0 : 1) - (y.role === 'capitaine' ? 0 : 1); });
-    var bateau = [['Vessel / Bateau', b.nom], ['Flag / Pavillon', nomAnglais(b.pavillon)], ['Registration / Immatriculation', b.immatriculation],
-      ['Home port / Port d’attache', b.port_attache], ['Type', b.type], ['LOA / Longueur (m)', b.longueur], ['Gross tonnage / Jauge', b.jauge],
-      ['MMSI', b.mmsi], ['Call sign / Indicatif', b.indicatif], ['Owner / Propriétaire', b.proprietaire]]
+    var bateau = [[T('Vessel / Bateau'), b.nom], [T('Flag / Pavillon'), nomAnglais(b.pavillon)], [T('Registration / Immatriculation'), b.immatriculation],
+      [T('Home port / Port d’attache'), b.port_attache], ['Type', b.type], [T('LOA / Longueur (m)'), b.longueur], [T('Gross tonnage / Jauge'), b.jauge],
+      ['MMSI', b.mmsi], [T('Call sign / Indicatif'), b.indicatif], [T('Owner / Propriétaire'), b.proprietaire]]
       .filter(function (x) { return x[1]; }).map(function (x) { return '<tr><th>' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('');
     var lignes = ordre.map(function (p, i) {
       return '<tr><td>' + (i + 1) + '</td><td>' + esc(p.nom || '') + '</td><td>' + esc([p.prenom, p.autres_prenoms].filter(Boolean).join(' ')) + '</td><td>' +
@@ -488,13 +490,13 @@
       'body{font:12px/1.4 system-ui,sans-serif;margin:24px;color:#000}h1{font-size:20px;margin:0 0 12px}table{border-collapse:collapse;width:100%;margin:0 0 16px}' +
       'th,td{border:1px solid #444;padding:4px 6px;text-align:left;vertical-align:top}.b th{width:34%;background:#eee}thead th{background:#eee}' +
       '.s{display:flex;gap:48px;margin-top:32px}.s div{flex:1;border-top:1px solid #000;padding-top:4px}@media print{body{margin:0}}</style></head><body>' +
-      '<h1>Crew list / Liste d’équipage</h1><table class="b">' + bateau + '</table>' +
-      '<table><thead><tr><th>#</th><th>Surname / Nom</th><th>Given names / Prénoms</th><th>Rank</th><th>Nationality</th><th>Date of birth</th>' +
+      '<h1>' + T('Crew list / Liste d’équipage') + '</h1><table class="b">' + bateau + '</table>' +
+      '<table><thead><tr><th>#</th><th>' + T('Surname / Nom') + '</th><th>' + T('Given names / Prénoms') + '</th><th>Rank</th><th>Nationality</th><th>Date of birth</th>' +
       '<th>Place of birth</th><th>Passport No.</th><th>Expiry</th></tr></thead><tbody>' + lignes + '</tbody></table>' +
-      '<p>Total persons on board / Personnes à bord : ' + ordre.length + '</p>' +
-      '<div class="s"><div>Date, port</div><div>Master’s signature / Signature du capitaine</div></div></body></html>';
+      '<p>' + T('Total persons on board / Personnes à bord : {n}', { n: ordre.length }) + '</p>' +
+      '<div class="s"><div>Date, port</div><div>' + T('Master’s signature / Signature du capitaine') + '</div></div></body></html>';
     var f = window.open('', '_blank');
-    if (!f) { dire('Autorisez l’ouverture d’une fenêtre pour imprimer la liste.'); return; }
+    if (!f) { dire(T('Autorisez l’ouverture d’une fenêtre pour imprimer la liste.')); return; }
     f.document.write(page); f.document.close(); f.focus(); setTimeout(function () { f.print(); }, 300);
   });
 
@@ -508,14 +510,14 @@
     f.text().then(function (t) {
       var d = JSON.parse(t);
       if (d.portolea !== 'papiers' || !Array.isArray(d.equipage)) throw new Error('format');
-      if (!window.confirm('Remplacer les papiers de cet appareil par ceux de la copie ?')) return;
-      ecrire({ bateau: d.bateau || {}, equipage: d.equipage }); afficher(); dire('Copie ouverte.');
-    }).catch(function () { dire('Ce fichier n’est pas une copie de papiers Portolea.'); });
+      if (!window.confirm(T('Remplacer les papiers de cet appareil par ceux de la copie ?'))) return;
+      ecrire({ bateau: d.bateau || {}, equipage: d.equipage }); afficher(); dire(T('Copie ouverte.'));
+    }).catch(function () { dire(T('Ce fichier n’est pas une copie de papiers Portolea.')); });
     ev.target.value = '';
   });
   racine.querySelector('[data-papiers-effacer]').addEventListener('click', function () {
-    if (!window.confirm('Effacer de cet appareil le bateau et tout l’équipage ? Gardez une copie si vous en aurez encore besoin.')) return;
-    localStorage.removeItem(CLE); formBateau.reset(); formPersonne.hidden = true; afficher(); dire('Papiers effacés de cet appareil.');
+    if (!window.confirm(T('Effacer de cet appareil le bateau et tout l’équipage ? Gardez une copie si vous en aurez encore besoin.'))) return;
+    localStorage.removeItem(CLE); formBateau.reset(); formPersonne.hidden = true; afficher(); dire(T('Papiers effacés de cet appareil.'));
   });
 
   afficher();

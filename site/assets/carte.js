@@ -10,14 +10,15 @@
     ['pmtiles@4.5.0/dist/pmtiles.js', 'sha256-yvmBvEb2Mn7n5l1dyWTYnTimn2DtyivUxciQwhtVTGw='],
     ['@protomaps/basemaps@5.7.2/dist/basemaps.js', 'sha256-VRhk8B2hv+MAXpmYcZfyL1bQw1+aEPoXJ6iJ4kNK8W0=']
   ];
+  var T = window.portolea.T;
   var TEXTES = {
-    'AttributionControl.ToggleAttribution': 'Sources de la carte', 'Popup.Close': 'Fermer',
-    'FullscreenControl.Enter': 'Plein écran', 'FullscreenControl.Exit': 'Quitter le plein écran',
-    'NavigationControl.ZoomIn': 'Zoomer', 'NavigationControl.ZoomOut': 'Dézoomer',
-    'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + molette pour zoomer la carte',
-    'CooperativeGesturesHandler.MacHelpText': '⌘ + molette pour zoomer la carte',
-    'CooperativeGesturesHandler.MobileHelpText': 'Deux doigts pour déplacer la carte',
-    'Map.Title': 'Carte'
+    'AttributionControl.ToggleAttribution': T('Sources de la carte'), 'Popup.Close': T('Fermer'),
+    'FullscreenControl.Enter': T('Plein écran'), 'FullscreenControl.Exit': T('Quitter le plein écran'),
+    'NavigationControl.ZoomIn': T('Zoomer'), 'NavigationControl.ZoomOut': T('Dézoomer'),
+    'CooperativeGesturesHandler.WindowsHelpText': T('Ctrl + molette pour zoomer la carte'),
+    'CooperativeGesturesHandler.MacHelpText': T('⌘ + molette pour zoomer la carte'),
+    'CooperativeGesturesHandler.MobileHelpText': T('Deux doigts pour déplacer la carte'),
+    'Map.Title': T('Carte')
   };
   var chargees = null;
 

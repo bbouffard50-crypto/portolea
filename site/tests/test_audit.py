@@ -81,7 +81,7 @@ class Scripts(unittest.TestCase):
         self.assertEqual(sorted(x for x in set(noms) if noms.count(x) > 1), [])
 
     def test_dates_dans_la_langue_de_la_page(self):
-        for nom in ["frequentation.js", "partage.js", "compte.js", "avis.js", "carte.js", "recherche.js"]:  # meteo.js : LOCALE par langue, repli fr-FR
+        for nom in ["frequentation.js", "partage.js", "compte.js", "avis.js", "carte.js", "recherche.js", "meteo.js"]:
             self.assertNotIn("'fr-FR'", (ASSETS / nom).read_text(encoding="utf-8"), nom)
         self.assertNotIn("lang: 'fr'", (ASSETS / "carte.js").read_text(encoding="utf-8"))
 

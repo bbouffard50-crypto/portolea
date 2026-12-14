@@ -6,6 +6,10 @@
    que la demande peut régler (`reglages` : voile, moteur, marge, seuilMoteur ; seuilMoteur à 0 : toujours à la voile). Un programme n'est pas une route de navigation. */
 (function () {
   'use strict';
+  // Libellés montrés dans la langue de la page (noyau site.js) ; sous Node (tests), le français avec ses {valeurs}.
+  var T = (typeof window !== 'undefined' && window.portolea && window.portolea.T) || function (s, v) {
+    return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }) : s;
+  };
   var RAD = Math.PI / 180, MIN = 60000, H = 3600000, JOUR = 86400000;
 
   var REGLES = {
@@ -338,15 +342,17 @@
 
     function programme(demande, options) {
       var o = options || {}, depart = parCle[demande.depart], retour = parCle[demande.retour || demande.depart];
-      if (!depart || !retour) return { erreur: 'Escale de départ ou de retour inconnue.' };
+      if (!depart || !retour) return { erreur: T('Escale de départ ou de retour inconnue.') };
       // Port derrière un pont dont l'ouverture n'est pas sûre (Marina Royale, pont de Sandy Ground) : le dire, et le port voisin.
       var bloque = [depart, retour].filter(function (l) { return ponts(l) === null; })[0];
       if (bloque) {
         var voisin = lieux.filter(function (l) { return l.t === 'p' && l.p === bloque.p && ponts(l) !== null; })
           .sort(function (x, y) { return milles([x.lo, x.la], [bloque.lo, bloque.la]) - milles([y.lo, y.la], [bloque.lo, bloque.la]); })[0];
         var pont = D.ponts[D.acces[bloque.k][0][0]];
-        return { erreur: bloque.n + ' est derrière le ' + pont.nom.charAt(0).toLowerCase() + pont.nom.slice(1) + ', dont les ouvertures ne sont pas sûres en ce moment'
-          + (voisin ? ' : choisissez ' + voisin.n + ', tout près.' : '.') };
+        var nomPont = pont.nom.charAt(0).toLowerCase() + pont.nom.slice(1);
+        return { erreur: voisin
+          ? T('{escale} est derrière le {pont}, dont les ouvertures ne sont pas sûres en ce moment : choisissez {voisin}, tout près.', { escale: bloque.n, pont: nomPont, voisin: voisin.n })
+          : T('{escale} est derrière le {pont}, dont les ouvertures ne sont pas sûres en ce moment.', { escale: bloque.n, pont: nomPont }) };
       }
       var jourDe = function (texte) { var x = texte.split('-'); return Date.UTC(+x[0], x[1] - 1, +x[2]); };
       var base, suppose = !demande.debut;
@@ -357,7 +363,7 @@
         base += (6 - new Date(base).getUTCDay() + 7) % 7 * JOUR;
       }
       var nuits = demande.fin ? Math.round((jourDe(demande.fin) - base) / JOUR) : +demande.nuits;
-      if (!(nuits >= 1 && nuits <= 30) || nuits % 1) return { erreur: 'La croisière doit durer de 1 à 30 nuits, en nuits entières.' };
+      if (!(nuits >= 1 && nuits <= 30) || nuits % 1) return { erreur: T('La croisière doit durer de 1 à 30 nuits, en nuits entières.') };
       var bateau = demande.bateau || { type: 'cata', longueur: 12.8, tirant: 1.3 };
       // Avec un skipper professionnel à bord, c'est lui qui fixe ce qui est possible : étapes d'un équipage expert, navigation de nuit.
       var skipper = !!demande.skipper;
@@ -1261,9 +1267,9 @@
       }
 
       if (!res.finis.length) {
-        var echec = { erreur: versRetour[depart.nd] === Infinity ? 'Aucune route entre le départ et le retour.'
-          : !faisable(depart, nuits, 0) ? 'Le retour est hors de portée dans ces dates pour ce niveau : étapes trop longues ou formalités impossibles.'
-          : 'Aucun programme ne tient dans ces dates avec ces réglages : allonger la croisière, changer le retour ou prendre un style plus soutenu.' };
+        var echec = { erreur: versRetour[depart.nd] === Infinity ? T('Aucune route entre le départ et le retour.')
+          : !faisable(depart, nuits, 0) ? T('Le retour est hors de portée dans ces dates pour ce niveau : étapes trop longues ou formalités impossibles.')
+          : T('Aucun programme ne tient dans ces dates avec ces réglages : allonger la croisière, changer le retour ou prendre un style plus soutenu.') };
         if (versRetour[depart.nd] < Infinity && !o.besoin && !o.sansRepli && o.suite == null) echec.piste = pisteRetour();
         return echec;
       }

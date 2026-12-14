@@ -110,7 +110,7 @@ class Page(unittest.TestCase):
 
     def test_robustesse_du_calcul(self):
         # Une exception du moteur ne laisse pas « Calcul du programme… » à l'écran ; un recalcul qui échoue garde le programme affiché.
-        self.assertRegex(SCRIPT, r"try \{ p = moteur\.programme\(demande\); \} catch \(e\) \{ p = \{ erreur: 'Calcul impossible pour cette demande\.' \}; \}")
+        self.assertRegex(SCRIPT, r"try \{ p = moteur\.programme\(demande\); \} catch \(e\) \{ p = \{ erreur: T\('Calcul impossible pour cette demande\.'\) \}; \}")
         self.assertIn("if (avant && programme && !resultat.hidden) { revenir(avant);", SCRIPT)
         self.assertIn("'Revenir aux vitesses de Portolea'", SCRIPT)  # des vitesses réglées qui font échouer la demande : un bouton les remet
         for appel in ("calculer(avant)", "membre().then(function () { calculer(); }"):  # le profil n'est pas une « demande d'avant »
@@ -228,7 +228,7 @@ class Page(unittest.TestCase):
 
     def test_avis_sur_le_programme(self):
         # D065 : à la fin du programme, une note, des raisons à choix fixes, des jours ; envoi par l'API REST, membres seulement.
-        self.assertIn("data-modifier>Modifier ma demande</button></div>' + blocAvis() + '</div>'", SCRIPT)
+        self.assertIn("data-modifier>' + T('Modifier ma demande') + '</button></div>' + blocAvis() + '</div>'", SCRIPT)
         self.assertIn("api('/rest/v1/itineraire_retours', { method: 'POST', corps: corps })", SCRIPT)
         for champ in ("note:", "raisons:", "jours:", "commentaire:", "parametres: demande", "programme: resumeAvis(note)", "signaux: gestesAvis()"):
             self.assertIn(champ, SCRIPT[SCRIPT.index("function envoyerAvis"):SCRIPT.index("function connexionAvis")], champ)
@@ -397,7 +397,7 @@ class BaseDuLoueur(unittest.TestCase):
         self.assertIn("retourChoisi: retourChoisi", fonction(SCRIPT, "brouillon"))
         self.assertIn("blocBase('Rendez-vous chez', demande.depart, base, quand, true)", fonction(SCRIPT, "embarquement"))
         self.assertIn("fil(f, x) + (dernier ? restitution() : '')", SCRIPT)
-        self.assertIn("' avec ' + esc(pro.nom)", fonction(SCRIPT, "couverture"))
+        self.assertIn("T('Votre croisière avec {nom}', { nom: esc(pro.nom) })", fonction(SCRIPT, "couverture"))
         self.assertIn("embarquement: rendezVous(true)", SCRIPT)  # gelé dans la copie envoyée, même avant la vérification
         bloc = fonction(SCRIPT, "blocBase")
         for champ in ("esc(b.ponton)", "esc(b.consignes)", "esc(b.vhf)", "esc(b.telephone)", "esc(pro.nom)"):  # saisi par le loueur
@@ -415,6 +415,7 @@ class BaseDuLoueur(unittest.TestCase):
         self.assertEqual(evenements.jours_semaine("fin juin – début juillet"), [])
         code = "\n".join(["var JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];",
                           "var window = {portolea: {date: (iso, o) => new Intl.DateTimeFormat('fr-FR', o).format(new Date(iso + 'T00:00:00Z'))}};",  # D102
+                          "function T(s, v) { return v ? s.replace(/\\{(\\w+)\\}/g, function (m, k) { return k in v ? v[k] : m; }) : s; }",  # D102
                           fonction(SCRIPT, "dateLongue"), fonction(SCRIPT, "cetteNuit"),
                           "const date = {n: 'Carnaval', m: [2], q: 'février', p: ['2027-02-06', '2027-02-10']},",
                           "  hebdo = {n: 'Fish Friday', m: [1, 2, 3], q: 'tous les vendredis soir', j: [4]}, mois = {n: 'Fête', m: [2], q: 'en février'};",
