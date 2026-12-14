@@ -80,6 +80,12 @@ jobs:
           fi
       - name: "Pillow (points au large du cinéma 3D, D086 : recalculés quand le graphe de navigation change)"
         run: pip install --quiet Pillow
+      - name: Pages déjà traduites (cache, D105)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .cache/traductions.sqlite
+          key: traductions-${{ github.run_id }}
+          restore-keys: traductions-
       - name: Construire
         env:
           PORTOLEA_TRADUCTION_AUTO: "0"
@@ -92,6 +98,12 @@ jobs:
           PORTOLEA_SUPABASE_CLE: ${{ secrets.PORTOLEA_SUPABASE_CLE }}   # clé publique, écrite dans les pages de toute façon
           PORTOLEA_COURRIELS: "1"   # Resend vérifié : le site promet l'e-mail de fin d'analyse
         run: python3 site/build.py > /tmp/build.log && tail -3 /tmp/build.log
+      - name: Garder les pages traduites (cache, D105)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        continue-on-error: true
+        with:
+          path: .cache/traductions.sqlite
+          key: traductions-${{ github.run_id }}
       - name: Node 24 (recette)
         if: inputs.recette
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7

@@ -23,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
@@ -316,6 +317,26 @@ def liens_bassins(gabarit):
             .replace("{{pied_bassins}}", "\n          ".join(destinations + [carte] + hubs)))
 
 
+class _Brouillon(str):
+    """Marque d'un texte de page rangé sur disque (sa clé dans les brouillons) ; jamais None, pour les tests `is None`."""
+
+
+def ranger(page, brouillons):
+    """La page, ses textes longs (contenu, aperçu, JSON-LD, symboles) rangés dans `brouillons` (audit P-E1)."""
+    for cle in ("contenu", "contenu_apercu", "json_ld", "symboles"):
+        if isinstance(page.get(cle), str):
+            brouillons[f"{len(brouillons)}"] = page[cle]
+            page[cle] = _Brouillon(len(brouillons) - 1)
+    return page
+
+
+def sortir(page, cle, brouillons):
+    """Le texte `cle` de la page, relu des brouillons s'il y a été rangé : lu une fois par l'assemblage, il en sort et ne
+    revient pas en mémoire."""
+    v = page[cle]
+    return brouillons.pop(str(v)) if isinstance(v, _Brouillon) else v
+
+
 def assembler():
     gabarit = liens_bassins((ICI / "pages/gabarit.html").read_text(encoding="utf-8"))
     corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
@@ -333,9 +354,15 @@ def assembler():
     rangs = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "mouillage"})
     rangs["ports"] = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "port"}, "port")  # D052 : « Top port » à part
     rangs["notes"].update(rangs["ports"]["notes"])  # la note d'un port voisin, sur la carte et dans la liste
-    pages_lieux = [page_lieu.construire(d, nom, fiche, apercu=apercu, classement_=rangs) for nom, fiche, apercu in a_construire]
+    # Audit P-E1 : chaque fiche est datée (D076) dès sa construction, puis son HTML attend sur disque l'assemblage final ;
+    # seuls ses titre, chemin et données de recherche restent en mémoire.
+    registre, maj_fiches.NOUVEAU, brouillons = maj_fiches.lire(), {}, disque.Fichiers()
+    pages_lieux = []
+    for nom, fiche, apercu in a_construire:
+        page = page_lieu.construire(d, nom, fiche, apercu=apercu, classement_=rangs)
+        maj_fiches.NOUVEAU.update(maj_fiches.dater([page], registre, date.today()))
+        pages_lieux.append(ranger(page, brouillons))
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
-    maj_fiches.appliquer(pages_lieux)  # D076 : avant les aperçus et les traductions
     pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux}, rangs)
     pages = [page_accueil.construire(d, exemple, rangs)] + pages_lieux + pages_zones
 
@@ -419,7 +446,8 @@ def assembler():
         valeurs = {
             "titre": e(page["titre"]), "description": e(page["description"]), "url_canonique": page["url"],
             "polices": POLICES, "couleur_jour": tokens.color("fond", "light"), "couleur_nuit": tokens.color("fond", "dark"),
-            "json_ld": page["json_ld"], "contenu": page["contenu"], "symboles": page["symboles"], "attribut_apercu": "",
+            "json_ld": sortir(page, "json_ld", brouillons), "contenu": sortir(page, "contenu", brouillons),
+            "symboles": sortir(page, "symboles", brouillons), "attribut_apercu": "",
             "meta_image": ('<meta name="robots" content="noindex, follow">\n' if page.get("noindex") else "") + (page.get("meta_image") or image_defaut),
             "recherche_entete": "" if page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
@@ -429,7 +457,7 @@ def assembler():
         if page.get("contenu_apercu", True) is None:
             continue
         # Aperçus : la page avec ses styles, ses données et ses scripts, sans dépendre d'aucun autre fichier.
-        corps_apercu = [vers_apercus(remplir(corps, {**valeurs, "contenu": page["contenu_apercu"], "attribut_apercu": " data-apercu"}))
+        corps_apercu = [vers_apercus(remplir(corps, {**valeurs, "contenu": sortir(page, "contenu_apercu", brouillons), "attribut_apercu": " data-apercu"}))
                         .replace('<link rel="stylesheet" href="/assets/avis.css">', f'<style>{fichiers["assets/avis.css"]}</style>')
                         .replace(f'src="/{SYMBOLE}"', f'src="data:image/svg+xml;base64,{base64.b64encode((ICI / SYMBOLE).read_bytes()).decode("ascii")}"')]
         if page["index"]:

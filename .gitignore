@@ -41,3 +41,6 @@ recette/sorties/
 data/raw/avis/
 # sauvegardes de fichiers sensibles faites à la main
 *.ancien
+
+# pages traduites gardées d’une construction à l’autre (site/i18n.py, D105)
+/.cache/

@@ -12,12 +12,15 @@ import csv
 import hashlib
 import html
 import json
+import os
 import re
+import sqlite3
 import sys
 from collections import defaultdict
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
+import zlib
 
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
@@ -25,6 +28,7 @@ sys.path.insert(0, str(RACINE / "etl"))
 import bassin  # noqa: E402
 
 DOSSIER = RACINE / "data/traductions"
+CACHE = RACINE / ".cache/traductions.sqlite"  # pages traduites d'une construction à l'autre (D105, hors Git)
 COLONNES = ["cle", "source", "texte", "date", "relu"]
 DEFAUTS = RACINE / "data/review/traductions-defauts.csv"  # traductions refusées par etl/traduire.py (à revoir à la main)
 
@@ -177,23 +181,34 @@ class Traducteur:
         self.lg, self.table, self.manquants = lg, lire(lg), {}
         self.page, self.vus, self.rates = None, 0, 0
         self.memo, self.journal = {}, None  # fragments déjà traduits (audit F-P5) ; blocs consultés par le fragment en cours
+        self.trace = None  # blocs consultés par la page en cours : [(source, traduction ou None)] (cache, D105)
 
     def bloc(self, source):
         """La traduction d'un texte marqué, ou None (alors relevé comme manquant)."""
         if not traduisible(source):
             return source
-        self.vus += 1
+        t = self.chercher(source)
+        self.noter(source, t)
+        return t
+
+    def chercher(self, source):
+        """La traduction d'un texte traduisible, ou None, sans rien relever."""
         t = self.table.get(empreinte(source))
         if t is None and NOMBRE.search(source):
             ns, modele = gabarits(self.lg).get(gabarit(source), (None, None))
             if modele is not None:
                 nouveaux = dict(zip(ns, NOMBRE.findall(source)))
                 t = NOMBRE.sub(lambda m: nouveaux.get(m.group(), m.group()), modele)
+        return t
+
+    def noter(self, source, t):
+        """Un bloc consulté : compté, relevé s'il manque, inscrit au journal du fragment et à la trace de la page."""
+        self.vus += 1
         if t is None:
             self.manque(source)
-        if self.journal is not None:
-            self.journal.append((source, t is None))
-        return t
+        for liste in (self.journal, self.trace):
+            if liste is not None:
+                liste.append((source, t))
 
     def manque(self, source):
         self.rates += 1
@@ -207,10 +222,8 @@ class Traducteur:
         cle = (fragment, attribut)
         if cle in self.memo:
             t, blocs = self.memo[cle]
-            for source, rate in blocs:
-                self.vus += 1
-                if rate:
-                    self.manque(source)
+            for source, traduction in blocs:
+                self.noter(source, traduction)
             return t
         self.journal = []
         t = self._fragment(fragment, attribut)
@@ -333,6 +346,83 @@ class Traducteur:
         if isinstance(obj, list):
             return [self.valeurs_json(v, cles) for v in obj]
         return obj
+
+
+class Cache:
+    """Pages traduites gardées d'une construction à l'autre (D105) : {(langue, empreinte de la page française) : (page traduite
+    ou None, trace)}. La trace liste les blocs que la traduction a consultés avec leur traduction d'alors ; la page n'est
+    reprise que si chacun se traduit encore de même, ses compteurs (vus, ratés, manquants) sont alors rejoués : la sortie et
+    le rapport sont ceux d'une traduction refaite. L'empreinte couvre aussi le code de ce module. Une entrée inutilisée
+    depuis RETENTION jours est effacée. PORTOLEA_CACHE_TRADUCTION=0 le coupe ; une base verrouillée par une autre
+    construction aussi (on traduit alors tout, comme avant)."""
+    RETENTION = 14
+
+    def __init__(self, chemin=CACHE):
+        self.base, self.repris, self.refaits = None, 0, 0
+        self.code = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        if os.environ.get("PORTOLEA_CACHE_TRADUCTION") == "0":
+            return
+        try:
+            chemin.parent.mkdir(parents=True, exist_ok=True)
+            self.base = sqlite3.connect(chemin, timeout=30)
+            self.base.execute("PRAGMA journal_mode=WAL")  # une autre construction lit pendant qu'on écrit
+            self.base.execute("CREATE TABLE IF NOT EXISTS pages (lg TEXT, cle TEXT, texte BLOB, trace BLOB, vu INTEGER, "
+                              "PRIMARY KEY (lg, cle))")
+        except sqlite3.Error:
+            self.base = None
+
+    def traduire(self, tr, page):
+        """`tr.html(page)`, repris du cache quand c'est possible."""
+        if self.base is None:
+            return tr.html(page)
+        cle = hashlib.sha256((self.code + page).encode("utf-8")).hexdigest()
+        try:
+            ligne = self.base.execute("SELECT texte, trace FROM pages WHERE lg = ? AND cle = ?", (tr.lg, cle)).fetchone()
+        except sqlite3.Error:
+            ligne = None
+        if ligne is not None:
+            trace = json.loads(zlib.decompress(ligne[1]))
+            if all(tr.chercher(source) == t for source, t in trace):
+                tr.vus = tr.rates = 0
+                for source, t in trace:
+                    tr.noter(source, t)
+                self._ecrire("UPDATE pages SET vu = ? WHERE lg = ? AND cle = ?", (date.today().toordinal(), tr.lg, cle))
+                self.repris += 1
+                return None if ligne[0] is None else zlib.decompress(ligne[0]).decode("utf-8")
+        tr.trace = []
+        texte = tr.html(page)
+        trace, tr.trace = tr.trace, None
+        self.refaits += 1
+        self._ecrire("INSERT OR REPLACE INTO pages VALUES (?, ?, ?, ?, ?)",
+                     (tr.lg, cle, None if texte is None else zlib.compress(texte.encode("utf-8")),
+                      zlib.compress(json.dumps(trace, ensure_ascii=False).encode("utf-8")), date.today().toordinal()))
+        return texte
+
+    def _ecrire(self, sql, valeurs):
+        try:
+            self.base.execute(sql, valeurs)
+        except sqlite3.Error:  # verrou d'une autre construction : on continue sans cache
+            self.base = None
+
+    def valider(self):
+        """Enregistre les pages d’une langue : le verrou d’écriture ne dure pas toute la construction."""
+        if self.base is None:
+            return
+        try:
+            self.base.commit()
+        except sqlite3.Error:
+            self.base = None
+
+    def fermer(self):
+        if self.base is None:
+            return
+        try:
+            self.base.execute("DELETE FROM pages WHERE vu < ?", (date.today().toordinal() - self.RETENTION,))
+            self.base.commit()
+            self.base.close()
+        except sqlite3.Error:
+            pass
+        self.base = None
 
 
 # ---- Chemins par langue ----
@@ -512,7 +602,7 @@ def multilingue(fichiers, d, site, scripts):
     versions = defaultdict(dict)  # chemin fr -> {lg : chemin lg}
     for c in pages_fr:
         versions[chemin_de(c)][PIVOT] = chemin_de(c)
-    traduites, rapport, corrs = {}, {}, {}
+    traduites, rapport, corrs, cache = {}, {}, {}, Cache()
     for lg in AUTRES:
         corr = corrs[lg] = correspondances(d, lg)
         tr, omises, partielles = Traducteur(lg), [], []
@@ -521,7 +611,7 @@ def multilingue(fichiers, d, site, scripts):
         fichiers[f"assets/textes.{lg}.json"] = json.dumps(textes, ensure_ascii=False, separators=(",", ":"))
         for c in pages_fr:
             tr.page = c
-            t = tr.html(fichiers[c])
+            t = cache.traduire(tr, fichiers[c])
             if t is None:
                 omises.append(chemin_de(c))
                 continue
@@ -538,6 +628,7 @@ def multilingue(fichiers, d, site, scripts):
             versions[chemin_de(c)][lg] = cible
             traduites[(lg, c)] = cible
             brouillons[f"{lg}/{c}"] = t
+        cache.valider()
         rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,
                        "manquants": tr.manquants}
         for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), ("zones", set())):  # zones : noms de zones et chemins seulement
@@ -559,6 +650,8 @@ def multilingue(fichiers, d, site, scripts):
             if all(ligne is not None for ligne in lignes):
                 fichiers[f"{lg}/llms.txt"] = traduire_chemins(html.unescape("\n".join(lignes)), lg, corr)  # texte brut, pas HTML
     # Passe 2 : hreflang, liens de langue, liens vers une page omise -> français, écriture
+    cache.fermer()
+    print(f"Traductions : {cache.repris} pages reprises du cache, {cache.refaits} traduites", file=sys.stderr)
     publiees = {c for v in versions.values() for c in v.values()}
     for c in pages_fr:
         texte, v = fichiers[c], versions[chemin_de(c)]
