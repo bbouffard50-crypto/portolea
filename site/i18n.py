@@ -6,7 +6,8 @@ change pas n'est jamais retraduit ; un texte modifié redevient « à traduire �
 n'est pas publiée dans cette langue (D003) : ses liens entrants mènent à la version française.
 
 Chemins : /{lg}/{pays}/{zone}/{lieu}/ ; pays, zones (Wikidata, data/raw/wikidata/noms-zones.json), bassin et segments de type
-sont traduits par table, le slug du lieu ne change pas. Les pages fixes (contact, compte…) gardent leur segment français.
+sont traduits par table, le slug du lieu ne change pas. Cinq pages fixes cherchées sur les moteurs ont leur adresse traduite
+(PAGES_TRADUITES, D108) ; les autres (contact, compte…) gardent leur segment français.
 """
 import csv
 import hashlib
@@ -46,6 +47,16 @@ SEGMENTS = {
     **{b["slug"][PIVOT]: {lg: b["slug"][lg] for lg in AUTRES} for b in bassin.tous()},
     "mouillages": {"en": "anchorages", "de": "ankerplaetze", "es": "fondeaderos", "pl": "kotwicowiska"},
     "ports": {"en": "ports", "de": "haefen", "es": "puertos", "pl": "porty"},
+}
+# Pages fixes cherchées sur les moteurs (D108) : leur adresse est traduite, l'ancienne (segment français) redirige en 301.
+# Les autres (compte, contact, pages légales…) gardent leur segment français.
+PAGES_TRADUITES = {
+    "preparer-sa-croisiere": {"en": "plan-your-cruise", "de": "toern-vorbereiten", "es": "preparar-su-crucero",
+                              "pl": "przygotowanie-rejsu"},
+    "questions-frequentes": {"en": "faq", "de": "haeufige-fragen", "es": "preguntas-frecuentes", "pl": "czeste-pytania"},
+    "itineraires/nouveau": {"en": "itineraries/new", "de": "toernrouten/neu", "es": "itinerarios/nuevo", "pl": "trasy/nowa"},
+    "carte": {"en": "map", "de": "karte", "es": "mapa", "pl": "mapa"},
+    "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
 }
 NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
 RAPPORT = {}  # dernier rapport de multilingue(), lu par etl/traduire.py et les tests
@@ -508,6 +519,12 @@ def correspondances(d, lg):
         corr[f"{bassin}{segment}/"] = f"{corr[bassin]}{SEGMENTS[segment][lg]}/"
     for cle, chemin in donnees.chemins_lieux(d["lieux"], zones, d["par_cle"]).items():
         corr[d["chemins_lieux"][cle]] = chemin
+    pris = set(corr.values())
+    for fr, traduits in PAGES_TRADUITES.items():
+        cible = f"/{lg}/{traduits[lg]}/"
+        if cible in pris:
+            raise ValueError(f"{cible} : adresse déjà prise par une zone ou un lieu")
+        corr[f"/{PIVOT}/{fr}/"] = cible
     return corr
 
 
@@ -713,6 +730,13 @@ def multilingue(fichiers, d, site, scripts):
         if not rapport[lg]["publiees"]:
             redirections.append(f"/{lg}/* /fr/:splat 302")
             continue
+        for fr in PAGES_TRADUITES:  # D108 : l'ancienne adresse (segment français) vers la traduite, avec ou sans « / » final
+            if f"/{PIVOT}/{fr}/" not in versions:
+                continue
+            cible, code = versions[f"/{PIVOT}/{fr}/"].get(lg), 301
+            if not cible:  # page omise dans la langue : vers le français, comme les autres pages omises
+                cible, code = f"/{PIVOT}/{fr}/", 302
+            redirections += [f"/{lg}/{fr}/ {cible} {code}", f"/{lg}/{fr} {cible} {code}"]
         for o in rapport[lg]["omises"][:1900 // len(AUTRES)]:
             redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
     fichiers["_redirects"] = "\n".join(redirections) + "\n"

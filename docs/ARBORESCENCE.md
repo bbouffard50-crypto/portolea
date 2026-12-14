@@ -50,7 +50,7 @@ Règles :
 - Bibliothèques (MapLibre GL, pmtiles, basemaps Protomaps) servies par le site depuis `/assets/vendor/` (`etl/vendor.py`) : aucune ressource extérieure.
 
 ## Pages hors hiérarchie
-`/{lg}/carte/` (D060 lot B), `/{lg}/recherche/`, `/{lg}/itineraires/` et `/{lg}/itineraires/nouveau/`, `/{lg}/compte/` (`connexion/`, `inscription/`), `/{lg}/preparer-sa-croisiere/`, `/{lg}/questions-frequentes/`, `/{lg}/qui-sommes-nous/`, `/{lg}/contact/`, `/{lg}/avertissement/`, `/{lg}/credits/` (D060 : les quatre dernières et le guide sont des pages fixes, segment français dans toutes les langues), `/{lg}/conditions/`, `/{lg}/confidentialite/`, `/{lg}/mentions-legales/` (à construire).
+`/{lg}/carte/` (D060 lot B), `/{lg}/recherche/`, `/{lg}/itineraires/` et `/{lg}/itineraires/nouveau/`, `/{lg}/compte/` (`connexion/`, `inscription/`), `/{lg}/preparer-sa-croisiere/`, `/{lg}/questions-frequentes/`, `/{lg}/qui-sommes-nous/`, `/{lg}/contact/`, `/{lg}/avertissement/`, `/{lg}/credits/` (D060 : les quatre dernières et le guide sont des pages fixes ; D108 : guide, questions fréquentes, itinéraire, carte et qui sommes-nous ont une adresse traduite, `/en/plan-your-cruise/`, `/en/faq/`, `/en/itineraries/new/`, `/en/map/`, `/en/about-us/`…, les autres gardent leur segment français), `/{lg}/conditions/`, `/{lg}/confidentialite/`, `/{lg}/mentions-legales/` (à construire).
 
 ## Fiche île
 - Fil d'Ariane (pays › archipel › île), carte de l'île avec ses spots.

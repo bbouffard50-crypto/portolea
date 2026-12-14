@@ -191,6 +191,11 @@ class Chemins(unittest.TestCase):
         self.assertEqual(corr["/fr/antilles/ports/"], "/en/caribbean/ports/")
         self.assertEqual(corr["/fr/grenade/carriacou/tyrrel-bay/"], "/en/grenada/carriacou/tyrrel-bay/")
         self.assertEqual(i18n.traduire_chemin("/fr/contact/", "en", corr), "/en/contact/")
+        # D108 : cinq pages fixes ont une adresse traduite, ancres comprises
+        self.assertEqual(i18n.traduire_chemins('href="/fr/preparer-sa-croisiere/#formalites"', "en", corr), 'href="/en/plan-your-cruise/#formalites"')
+        self.assertEqual(corr["/fr/itineraires/nouveau/"], "/en/itineraries/new/")
+        with mock.patch.object(i18n, "noms_zones", lambda: self.NOMS):
+            self.assertEqual(i18n.correspondances(self.D, "de")["/fr/carte/"], "/de/karte/")
         texte = 'href="/fr/grenade/" et https://portolea.example/fr/grenade/carriacou/tyrrel-bay/#carte'
         self.assertEqual(i18n.traduire_chemins(texte, "en", corr),
                          'href="/en/grenada/" et https://portolea.example/en/grenada/carriacou/tyrrel-bay/#carte')
@@ -265,6 +270,23 @@ class Site(unittest.TestCase):
         self.assertEqual(fichiers["llms.txt"], fichiers["en/llms.txt"])  # racine : version anglaise
         self.assertTrue(fichiers["fr/llms.txt"].startswith("# Portolea"))
         self.assertIn("<p>Buoys</p>", fichiers["en/404.html"])
+
+    def test_page_fixe_traduite(self):
+        """D108 : la carte a son adresse traduite (/en/map/), liée par hreflang ; l'ancienne (/en/carte/) redirige en 301."""
+        fichiers = self.fichiers()
+        fichiers["fr/carte/index.html"] = PAGE.replace("/fr/grenade/carriacou/tyrrel-bay/", "/fr/carte/")
+        fichiers["fr/index.html"] += '<a href="/fr/carte/">'
+        with mock.patch.object(i18n, "lire", lambda lg: {i18n.empreinte(k): v for k, v in TABLE.items()} if lg == "en" else {}), \
+                mock.patch.object(i18n, "noms_zones", lambda: Chemins.NOMS):
+            fichiers, _ = i18n.multilingue(fichiers, Chemins.D, self.SITE, {})
+        self.assertNotIn("en/carte/index.html", fichiers)
+        carte = fichiers["en/map/index.html"]
+        self.assertIn('<link rel="canonical" href="https://portolea.example/en/map/">', carte)
+        self.assertIn('hreflang="fr" href="https://portolea.example/fr/carte/"', carte)
+        self.assertIn('href="/en/map/"', fichiers["en/index.html"])
+        self.assertIn("/en/carte/ /en/map/ 301", fichiers["_redirects"])
+        self.assertIn("/en/carte /en/map/ 301", fichiers["_redirects"])
+        self.assertNotIn("/en/faq", fichiers["_redirects"])  # page absente du site : aucune règle
 
 
 class Verification(unittest.TestCase):

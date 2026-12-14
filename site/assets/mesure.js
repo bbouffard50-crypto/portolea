@@ -38,7 +38,10 @@
     var conteneurs = [['.p-partage', 'itineraire_partage'], ['.i-page', 'itineraire'], ['.m-page', 'carte'], ['.k-compte', 'compte'], ['.w-proposer', 'proposer']];
     for (var i = 0; i < conteneurs.length; i++) if (page.querySelector(conteneurs[i][0])) return conteneurs[i][1];
     if (segments.length <= 1) return 'accueil';
-    return page.querySelector('.l-fil') ? 'zone' : segments[1];  // pages fixes : contact, preparer-sa-croisiere…
+    if (page.querySelector('.l-fil')) return 'zone';
+    // pages fixes : contact, preparer-sa-croisiere… ; nom français (lien hreflang="fr") même quand l'adresse est traduite (D108)
+    var fr = document.querySelector('link[rel="alternate"][hreflang="fr"]');
+    return fr ? new URL(fr.href).pathname.split('/')[2] : segments[1];
   }
   var TYPE = typePage();
   var contexte = { langue: LANGUE, type_page: TYPE, connecte: lire('portolea.session') ? 'oui' : 'non' };
