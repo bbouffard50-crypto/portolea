@@ -206,4 +206,14 @@
       f.querySelectorAll('[type=submit]').forEach(function (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
     });
   });
+
+  // Lien collé avec le mot suivant (Facebook, 14/12 : « …/igy-rodney-bay-marina/Amounts ») : nos pages finissent toutes
+  // par « / », donc une adresse introuvable sans « / » final renvoie vers la page parente si elle existe.
+  var canon = (document.querySelector && document.querySelector('link[rel="canonical"]') || {}).href || '';
+  var parente = location.pathname.replace(/\/[^/]+$/, '/');
+  if (/\/404$/.test(canon) && parente !== location.pathname && parente.split('/').length > 3 && window.fetch) {
+    fetch(parente, { method: 'HEAD' }).then(function (r) {
+      if (r.ok) location.replace(parente + location.search + location.hash);
+    }).catch(function () {});
+  }
 })();
