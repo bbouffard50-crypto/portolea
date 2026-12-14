@@ -1,0 +1,922 @@
+niveau,cle,nom,genre,url,origine,statut,code,cite_le_lieu,vu_le
+pays,BS,Bahamas,douane,https://www.bahamascustoms.gov.bs/?p=5024,agents,actif,200,,2026-12-14
+pays,LC,Sainte-Lucie,douane,https://stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/,agents,actif,200,,2026-12-14
+pays,LC,Sainte-Lucie,douane,https://www.stlucia.org/en/plan-your-saint-lucia-trip/navigation-clearance/,agents,actif,200,,2026-12-14
+pays,MQ,Martinique,douane,https://www.douane.gouv.fr/sites/default/files/2026-01/30/liste-points-clearance-agrees-mise-a-jour.pdf,agents,actif,200,,2026-12-14
+pays,TC,Turks-et-Caïcos,douane,https://borderforce.gov.tc/vessel-clearance,agents,actif,200,,2026-12-14
+pays,VC,Saint-Vincent-et-les-Grenadines,douane,https://tourism.gov.vc/tourism/index.php/clearance-procedures,agents,actif,200,,2026-12-14
+ile,AG/ile:Barbuda,Barbuda,ile,http://www.antigua-barbuda.org/Agbar01.htm,wikidata,actif,200,,2026-12-14
+ile,BQ/ile:Saba,Saba,ile,https://www.sabagov.com/,wikidata,mort,0,,2026-12-14
+ile,BQ/ile:Saint-Eustache,Saint-Eustache,ile,https://www.statiagovernment.com/,wikidata,actif,200,,2026-12-14
+ile,BS/archipel:Berry Islands/ile:Chub Cay,Chub Cay,ile,http://www.chubcay.com,wikidata,actif,200,,2026-12-14
+ile,BS/archipel:Eleuthera/ile:Harbour Island,Harbour Island,ile,https://www.bahamas.com/islands/eleuthera-harbour-island,wikidata,actif,200,,2026-12-14
+ile,KN/ile:Nevis,Nevis,ile,https://nia.gov.kn/,wikidata,actif,200,,2026-12-14
+ile,KY/ile:Cayman Brac,Cayman Brac,ile,http://www.itsyourstoexplore.com,wikidata,mort,0,,2026-12-14
+ile,KY/ile:Grand Cayman,Grand Cayman,ile,http://www.grandcayman.ky,wikidata,mort,0,,2026-12-14
+ile,US/region:Floride/archipel:Florida Keys/ile:Bahia Honda Key,Bahia Honda Key,ile,http://www.bahiahondapark.com,wikidata,actif,200,,2026-12-14
+ile,US/region:Floride/ile:Virginia Key,Virginia Key,ile,https://virginiakeybeachpark.net,wikidata,actif,200,,2026-12-14
+ile,VC/archipel:Grenadines/ile:Canouan,Canouan,ile,http://www.canouan.com/,wikidata,actif,200,,2026-12-14
+lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,administration,https://miami.gov/Parks-Public-Places/Marinas/Dinner-Key-Marina-Mooring-Facility,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,document,http://archive.miamigov.com/marinas/doc/DKMF%20Diagram%2015OCT09.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.01/Dinner Key Marina,Dinner Key Marina,port,https://www.miamiandbeaches.com/thing-to-do/water-activities/dinner-key-marina/2917,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.01/Dinner Key Mooring Facility,Dinner Key Mooring Facility,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,document,https://charts.noaa.gov/OnLineViewer/11468.shtml,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,port,https://seaislemarina.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,port,https://www.igymarinas.com/reserve-a-slip/?marina_id=1101,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,web,https://iyba.org/news-detail/watson-island-deep-harbour-marine-coming-alive,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,web,https://www.2luxury2.com/tag/island-gardens,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Island Gardens Deep Harbour,Island Gardens Deep Harbour,web,https://www.boatinternational.com/destinations/new-superyacht-marina-officially-opens-in-miami--27771,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Miamarina at Bayside,Miamarina at Bayside,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Miamarina at Bayside,Miamarina at Bayside,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Miamarina-at-Bayside,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.02/Miamarina at Bayside,Miamarina at Bayside,document,https://charts.noaa.gov/OnLineViewer/11468.shtml,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.02/Miamarina at Bayside,Miamarina at Bayside,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.02/Miamarina at Bayside,Miamarina at Bayside,port,https://miamigov.com/Government/Departments-Organizations/Real-Estate-Asset-Management-DREAM/Marinas/Miamarina-at-Bayside,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.03/Crandon Marina,Crandon Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.03/Crandon Marina,Crandon Marina,port,https://marinalife.com/marinas/crandon-park-marina/,osm,mort,0,non,2026-12-14
+lieu,caraibes-gps/1.04/No Name Harbor,No Name Harbor,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.1/Miami Beach Marina,Miami Beach Marina,port,https://miamibeachmarina.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.1/Miami Beach Marina,Miami Beach Marina,port,https://miamibeachmarina.com/slips/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.1/Miami Beach Marina,Miami Beach Marina,web,https://miamibeachmarina.com/?p=8769,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.2/Key West Bight,Key West Bight,administration,https://cityofkeywest-fl.gov/275/Rates,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.2/Key West Bight,Key West Bight,port,https://conchharbormarina.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.2/Key West Bight,Key West Bight,port,https://keywestbightmarina.com/reservations/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.05.3/Boot Key Harbor,Boot Key Harbor,plongee,https://www.hallsdiving.com/,osm,mort,0,non,2026-12-14
+lieu,caraibes-gps/1.05/Black Point Marina,Black Point Marina,administration,https://miamidade.gov/parks/black-point-marina.asp,agents,bloque,403,oui,2026-12-14
+lieu,caraibes-gps/1.05/Black Point Marina,Black Point Marina,administration,https://www.miamidade.gov/parks/library/marina-fees.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/1.05/Black Point Marina,Black Point Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.05/Black Point Marina,Black Point Marina,port,https://loggerheadmarina.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.05/Boca Chita Harbor,Boca Chita Harbor,administration,https://www.nps.gov/bisc/planyourvisit/bocachita.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Boca Chita Harbor,Boca Chita Harbor,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.05/Boca Chita Harbor,Boca Chita Harbor,parc,https://nps.gov/bisc,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Elliott Key Harbor,Elliott Key Harbor,administration,https://www.nps.gov/bisc/planyourvisit/elliottkey.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Elliott Key Harbor,Elliott Key Harbor,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.05/Elliott Key Harbor,Elliott Key Harbor,parc,https://nps.gov/bisc,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/1.05/Marine Stadium Basin,Marine Stadium Basin,web,https://cruisersnet.net/93665,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marine-Stadium-Marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.05/Marine Stadium Marina,Marine Stadium Marina,port,https://www.rmimarina.com/about,osm,mort,404,non,2026-12-14
+lieu,caraibes-gps/1.06/Bimini Big Game Club Marina,Bimini Big Game Club Marina,port,https://www.biggameclubbimini.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.06/Bimini Big Game Club Marina,Bimini Big Game Club Marina,web,https://biggameclubbimini.com/?p=10312,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.08/Old Bahama Bay Marina,Old Bahama Bay Marina,web,https://oldbahamabayresorts.com/marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.08/Old Bahama Bay Marina,Old Bahama Bay Marina,web,https://oldbahamabayresorts.com/marina-rates,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.09/Port Lucaya Marina,Port Lucaya Marina,port,https://www.grandbahamayachtclub.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.10/Great Harbour Cay Marina,Great Harbour Cay Marina,port,https://greatharbourcay.com/marina,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.10/Great Harbour Cay Marina,Great Harbour Cay Marina,web,https://greatharbourcay.com/index.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.11/Chub Cay Marina,Chub Cay Marina,web,https://chubcay.com/marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.11/Chub Cay Marina,Chub Cay Marina,web,https://chubcay.com/visit,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.12/Boat Harbour Marina,Boat Harbour Marina,port,https://www.abacobahamasmarina.com/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.12/Boat Harbour Marina,Boat Harbour Marina,port,https://www.conchinn.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.12/Boat Harbour Marina,Boat Harbour Marina,web,https://www.hotelplanner.com/Hotels/159606/Reservations-Abaco-Beach-Resort-Boat-Harbour-Marina-Marsh-Harbour-Bay-St-20669,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.14/Green Turtle Club Marina,Green Turtle Club Marina,port,https://greenturtleclub.com/marina/#form,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.14/Green Turtle Club Marina,Green Turtle Club Marina,web,https://greenturtleclub.com/?p=1421,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.15/Hope Town Harbour,Hope Town Harbour,web,https://discoverbahamas.com/directory/best-marinas-in-abaco-full-boaters-guide-to-fees-fuel-approaches-and-docking-article-928.aspx,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/1.16/Great Guana Cay,Great Guana Cay,web,https://fodors.fodors.com/world/caribbean/bahamas/the-abacos/things-to-do/sports-activities/great-guana-cay-scuba-diving-169384390,agents,bloque,403,oui,2026-12-14
+lieu,caraibes-gps/1.16/Great Guana Cay,Great Guana Cay,web,https://www.friendsoftheenvironment.org/_files/ugd/04dc81_086bec6c57c3497fb05740b4b0fa3553.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.17/Spanish Cay Marina,Spanish Cay Marina,web,https://www.spanishcay.com/marina.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.17/Walker’s Cay Marina,Walker’s Cay Marina,web,https://walkerscay.com/marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.22/Romora Bay Marina,Romora Bay Marina,port,https://www.romorabay.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.22/Romora Bay Marina,Romora Bay Marina,port,https://www.romorabay.com/marina/reservations,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.22/Valentines Marina,Valentines Marina,port,https://www.romorabay.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.24/Cape Eleuthera Marina,Cape Eleuthera Marina,document,https://capeeleuthera.com/wp-content/uploads/2024/05/cape-eluethera-marina-map-scaled.jpg,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/1.24/Cape Eleuthera Marina,Cape Eleuthera Marina,port,https://capeeleuthera.com/marina/#!/book-slip,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.25/Norman’s Cay Marina,Norman’s Cay Marina,web,https://www.normanscay.com,agents,actif,200,oui,2026-12-14
+lieu,"caraibes-gps/1.26/North Mooring Field, Warderick Wells","North Mooring Field, Warderick Wells",parc,http://www.exumapark.org/,wikidata,actif,200,non,2026-12-14
+lieu,"caraibes-gps/1.26/Pirate’s Lair, Warderick Wells","Pirate’s Lair, Warderick Wells",parc,http://www.exumapark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/1.27/Staniel Cay Yacht Club,Staniel Cay Yacht Club,document,https://stanielcay.com/staniel-cay-yacht-club-property-map/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.27/Staniel Cay Yacht Club,Staniel Cay Yacht Club,port,https://www.stanielcay.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.34/San Salvador Island,Riding Rock Marina,web,https://www.myoutislands.com/bahamas-resorts/resort/riding-rock-resort-and-marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.34/San Salvador Island,Riding Rock Marina,web,https://www.scubadiving.com/riding-rock-resort-and-marina-san-salvador,agents,bloque,403,oui,2026-12-14
+lieu,caraibes-gps/1.39/Blue Haven Marina,Blue Haven Marina,port,https://www.bluehavenmarina.com/contactus,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.39/Blue Haven Marina,Blue Haven Marina,web,https://bhm.whml.com,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.39/Blue Haven Marina,Blue Haven Marina,web,https://bhm.whml.com/?p=21,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.39/Blue Haven Marina,Blue Haven Marina,web,https://wherewhenhow.com/turks-caicos-islands/general-information/marinas.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.39/Leeward Passage,Leeward Passage,web,https://gov.tc/decr/images/docs/Essential%20Info%20for%20Visitors%20and%20Residents%20-%20PLS.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.40/South Bank Marina,South Bank Marina,port,https://southbank.tc,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/1.40/South Bank Marina,South Bank Marina,port,https://www.southbank.tc/reserve,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/1.41/Long Bay,Long Bay,web,https://gov.tc/decr/images/docs/Essential%20Info%20for%20Visitors%20and%20Residents%20-%20PLS.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/1.45/Cockburn Harbour,Cockburn Harbour,web,https://rccpf.org.uk/notice-item/5403,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/2.01/Marina Hemingway,Marina Hemingway,port,https://hemingwaycuba.com/marina-hemingway-cuba.html,osm,mort,0,non,2026-12-14
+lieu,caraibes-gps/2.02/Marina Gaviota Varadero,Marina Gaviota Varadero,port,https://marinasgaviota.cu,osm,mort,0,non,2026-12-14
+lieu,caraibes-gps/2.06/Marina Cayo Largo,Marina Cayo Largo,plongee,https://www.cayolargo.net/scubadiving.html,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.06/Marina Cayo Largo,Marina Cayo Largo,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.06/Marina Cayo Largo,Marina Cayo Largo,web,https://cayolargo.net/marina.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.06/Marina El Colony,Marina El Colony,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.09/Marina Santiago de Cuba,Marina Santiago de Cuba,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,document,https://www.caymanport.com/navigational-aids/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.10/George Town Harbour,George Town Harbour,web,https://gov.ky/en/web/cbc/trade/ocean-vessel,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.10/Spotts Port Terminal,Spotts Port Terminal,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,web,https://camanabay.com/things-to-do-grand-cayman/the-harbour-watersports,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,web,https://www.camanabay.com/media/ldvpvbs0/camana-bay_dock_slip_2025.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.11/Camana Bay,Camana Bay,web,https://www.camanabay.com/media/ncththul/dock_slip_2026.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.12/Cayman Brac Port of Entry,Cayman Brac Port of Entry,document,https://www.caymanport.com/mariners-notice-and-warnings/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.12/Cayman Brac Port of Entry,Cayman Brac Port of Entry,document,https://www.caymanport.com/navigational-aids/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.13/Bloody Bay,Bloody Bay,web,https://scubadiverlife.com/bloody-bay-marine-park-little-caymans-biggest-attraction/,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/2.14/Errol Flynn Marina,Errol Flynn Marina,web,https://powerandmotoryacht.com/voyaging/errol-flynn-marina-jamaica/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.14/Errol Flynn Marina,Errol Flynn Marina,web,https://theculturetrip.com/north-america/caribbean/jamaica/articles/exploring-jamaicas-errol-flynn-marina-through-17-instagrams,agents,mort,0,non,2026-12-14
+lieu,caraibes-gps/2.14/Errol Flynn Marina,Errol Flynn Marina,web,https://www.moonjamaica.com/node/728,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.14/West Harbour,West Harbour,web,https://www.moonjamaica.com/node/728,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/2.16/Bogue Lagoon,Bogue Lagoon,web,https://www.moonjamaica.com/node/1047,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.16/Montego Bay,Montego Bay,web,https://www.workandjam.com/bl/were-to-go/montego-bay-yacht-club.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.18.1/Black River Bay,Black River Bay,web,https://www.jamaicaobserver.com/2026/10/29/300-m-black-river-hospital-reopened/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.18.1/Black River Bay,Black River Bay,web,https://yatmo.com/world/en/jm/saint-elizabeth,agents,mort,410,non,2026-12-14
+lieu,caraibes-gps/2.18/Oracabessa,Oracabessa,web,https://www.jamaicaexperiences.com/blogs/details/article/important-information-about-boating-into-jamaican-waters,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.18/Port Morant,Port Morant,web,https://www.moonjamaica.com/node/1367,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.19/Golfe de la Gonâve,Golfe de la Gonâve,web,https://www.aircaraibes.com/destinations/haiti/faire-plongee,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/2.22/Puerto de Manzanillo,Puerto de Manzanillo,administration,https://portuaria.gob.do/puertos/puerto-de-manzanillo,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.23/Luperón champ de bouées,Luperón champ de bouées,web,https://www.diariolibre.com/actualidad/medioambiente/la-bahia-de-luperon-un-refugio-para-el-turismo-nautico-de-vela-en-la-region-BF14333763,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.24/Ocean World Marina,Ocean World Marina,port,https://oceanworldmarina.com/reservations/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.24/Ocean World Marina,Ocean World Marina,web,https://www.godominicanrepublic.com/que-hacer/ocean-world-marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.25/Marina Puerto Bahía,Marina Puerto Bahía,port,https://www.puertobahia.do/#contact,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.25/Marina Puerto Bahía,Marina Puerto Bahía,web,https://www.godominicanrepublic.com/things-to-do/marina-puerto-bahia,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.25/Marina Puerto Bahía,Marina Puerto Bahía,web,https://www.puertobahia.do,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.26/Marina Cap Cana,Marina Cap Cana,port,https://marinacapcana.com/contact-us/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.27/Isla Catalina,Playa Catalina,web,https://undercurrent.org/UCnow/dive_reviews/Dominican_Republic/Scubaquatic_CatalinaIsland_report_9719.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.27/Marina Casa de Campo,Marina Casa de Campo,port,https://www.casadecampo.com.do/marina/slip-reservation/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.28/Puerto de Santo Domingo,Puerto de Santo Domingo,port,http://www.sansouci.com.do/en/index.html,wikidata,mort,404,non,2026-12-14
+lieu,caraibes-gps/2.29/Bahía de Ocoa,Bahía de Ocoa,web,https://es.hispanopedia.com/wiki/Bah%C3%ADa_de_Ocoa,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.29/Bahía de las Calderas,Bahía de las Calderas,web,https://www.diariolibre.com/actualidad/dos-bahas-en-espera-MODL174822,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.30/Puerto de San Juan,Puerto de San Juan,administration,https://docs.pr.gov/files/Puertos/Avisos/Avisos%20Generales/Reglamento%20para%20Regular%20el%20Tr%C3%A1fico%20Mar%C3%ADtimo%20-%20Borrador.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.30/Puerto de San Juan,Puerto de San Juan,parc,https://www.nps.gov/saju/index.htm,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.31/Marina Puerto Chico,Marina Puerto Chico,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.31/Marina Puerto Chico,Marina Puerto Chico,port,https://www.gcmarinas.com/reserve-now/?b_marina=Puerto+Chico,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.31/Marina Puerto Chico,Marina Puerto Chico,web,https://www.yachtdigest.com/en/ports-port-rico/marina-puerto-chico,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.31/Safe Harbor Puerto del Rey,Safe Harbor Puerto del Rey,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.31/Safe Harbor Puerto del Rey,Safe Harbor Puerto del Rey,web,https://shmarinas.com/locations/safe-harbor-puerto-del-rey,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/2.31/Safe Harbor Puerto del Rey,Safe Harbor Puerto del Rey,web,https://shmarinas.com/wp-content/uploads/2025/05/SHM-PDR-Harbor-Regulations.pdf,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/2.31/SunBay Marina,SunBay Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.31/SunBay Marina,SunBay Marina,web,https://sunbaymarina.com,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.33/Bahía Tamarindo,Bahía Tamarindo,web,https://www.theoutbound.com/puerto-rico/diving/snorkel-at-tamarindo-beach,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.33/Dakity,Dakity,administration,https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.33/Dakity,Dakity,plongee,https://culebradivers.com,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.33/Dakity,Dakity,plongee,https://culebrasnorkelingcenter.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.33/Ensenada Honda (Culebra),Ensenada Honda (Culebra),plongee,https://culebrasnorkelingcenter.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.34/Cayo Luis Peña,Playa Luis Peña,web,https://www.puertoricodaytrips.com/cayo-luis-pena,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.34/Isla Culebrita,Isla Culebrita,administration,https://www.fws.gov/refuge/culebra/visit-us,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/2.35/Green Beach,Green Beach,web,https://vieques.com/?p=258374,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.36/Bahía de Jobos,Bahía de Jobos,administration,https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.36/Isla Caja de Muertos,Isla Caja de Muertos,administration,https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.36/Salinas,Salinas,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.36/The Yacht Club Marina at Palmas del Mar,The Yacht Club Marina at Palmas del Mar,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.36/The Yacht Club Marina at Palmas del Mar,The Yacht Club Marina at Palmas del Mar,web,https://palmasdelmar.com/v2/?p=51,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.37/Bahía de Guánica,Bahía de Guánica,administration,https://repository.library.noaa.gov/view/noaa/30649/noaa_30649_DS1.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.37/Bahía de Guánica,Bahía de Guánica,administration,https://www.nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C13_WEB.pdf,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.37/La Parguera,La Parguera,web,https://www.researchsquare.com/article/rs-3628663/latest,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.37/Puerto Real (Cabo Rojo),Puerto Real (Cabo Rojo),administration,https://cbp.gov/travel/pleasure-boats-private-flyers/pleasure-boat-locations/pr-us-vi,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.39/Charlotte Amalie Harbor,Charlotte Amalie Harbor,administration,https://cbp.gov/contact/ports/charlotte-amalie-area-port-st-thomas-virgin-islands-5101,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.39/Charlotte Amalie Harbor,Charlotte Amalie Harbor,parc,https://www.nps.gov/viis/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.39/Crown Bay Marina,Crown Bay Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.39/Crown Bay Marina,Crown Bay Marina,parc,https://www.nps.gov/viis/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.39/Crown Bay Marina,Crown Bay Marina,port,https://crownbay.com/reservations/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.39/Yacht Haven Grande (St Thomas),Yacht Haven Grande (St Thomas),document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.39/Yacht Haven Grande (St Thomas),Yacht Haven Grande (St Thomas),parc,https://www.nps.gov/viis/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.39/Yacht Haven Grande (St Thomas),Yacht Haven Grande (St Thomas),port,https://www.igymarinas.com/reserve-a-slip/?marina_id=1091,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.40/American Yacht Harbor,American Yacht Harbor,document,https://www.igymarinas.com/wp-content/uploads/2022/01/2019_AYH-Marina-Map.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.40/American Yacht Harbor,American Yacht Harbor,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.40/American Yacht Harbor,American Yacht Harbor,parc,https://www.nps.gov/viis/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.40/American Yacht Harbor,American Yacht Harbor,port,https://www.igymarinas.com/reserve-a-slip/?marina_id=1089,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.40/Benner Bay,Benner Bay,parc,https://www.nps.gov/viis/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.41/Honeymoon Beach (Water Island),Honeymoon Beach (Druif Bay),parc,https://www.nps.gov/viis/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.42/Caneel Bay,Caneel Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.42/Cruz Bay,Cruz Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.42/Hawksnest Bay,Hawksnest Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.43/Cinnamon Bay,Cinnamon Bay,administration,https://www.nps.gov/viis/learn/management/upload/VIIS-Superintendent-Compendium-2025-09-18-final.pdf,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/2.43/Cinnamon Bay,Cinnamon Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.43/Francis Bay,Francis Bay,administration,https://www.nps.gov/viis/planyourvisit/quick-mooring-information.htm,agents,mort,0,non,2026-12-14
+lieu,caraibes-gps/2.43/Francis Bay,Francis Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.43/Leinster Bay,Leinster Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.43/Maho Bay,Maho Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.43/Trunk Bay,Trunk Bay,administration,https://cbp.gov/contact/ports/cruz-bay-st-john-virgin-islands-5102,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.43/Trunk Bay,Trunk Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.43/Trunk Bay,Trunk Bay,administration,https://www.recreation.gov/camping/poi/10214380,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.44/Coral Bay,Coral Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.44/Great Lameshur Bay,Great Lameshur Bay,administration,https://www.nps.gov/viis/planyourvisit/snorkeling.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.44/Great Lameshur Bay,Great Lameshur Bay,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.44/Hurricane Hole,Hurricane Hole,administration,https://www.nps.gov/viis/learn/news/2026-04-10-hurricane-hole-storm-mooring-permits.htm,agents,mort,0,non,2026-12-14
+lieu,caraibes-gps/2.44/Hurricane Hole,Hurricane Hole,administration,https://www.nps.gov/viis/planyourvisit/virgin-islands-marine-visitor-use-information.htm,agents,actif,200,non,2026-12-14
+lieu,caraibes-gps/2.45/Buck Island Reef (St Croix),Buck Island Reef – West Beach,administration,https://www.nps.gov/buis/planyourvisit/know-before-you-go.htm,agents,mort,504,non,2026-12-14
+lieu,caraibes-gps/2.45/Buck Island Reef (St Croix),Buck Island Reef – West Beach,administration,https://www.nps.gov/buis/planyourvisit/permits.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Buck Island Reef (St Croix),Buck Island Reef – West Beach,parc,https://www.nps.gov/chri/index.htm,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Christiansted Harbor,Christiansted Harbor,parc,https://www.nps.gov/chri/index.htm,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Christiansted Harbor,Christiansted Harbor,web,https://www.gotostcroix.com/boaters-cruisers/moorings-anchoring-sites,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Christiansted Harbor,Christiansted Harbor,web,https://www.gotostcroix.com/getting-around/moorings-anchoring-sites-on-st-croix/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,document,https://www.navcen.uscg.gov/local-notices-to-mariners,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,parc,https://www.nps.gov/chri/index.htm,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.45/Green Cay Marina,Green Cay Marina,web,https://www.gotostcroix.com/boaters-cruisers/green-cay-marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,document,https://nannycay.com/interactive-map/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,document,https://nannycay.com/wp-content/uploads/2026/10/Nanny-cay-marina-entrance-102126.png,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,web,https://nannycay.com/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,web,https://nannycay.com/marina/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,web,https://nannycay.com/media/amgg4rxi/marina-rules-and-regulations-2025.pdf,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,web,https://nannycay.com/media/kiwpsi3m/marina-rules-regs-2025.pdf,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/2.46/Nanny Cay Marina,Nanny Cay Marina,web,https://nannycay.com/yacht-services/amenities-other-services/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.47/Cane Garden Bay,Cane Garden Bay,web,https://www.sunsail.com/blog/boaty-ball-tips-in-the-bvi,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.48/Great Harbour (Jost Van Dyke),Great Harbour (Jost Van Dyke),port,https://northlatitudemarina.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.49/The Baths,The Baths,web,https://web.archive.org/web/20260110181035/https://www.bvinationalparkstrust.org/the-greater-baths,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.49/The Baths,The Baths,web,https://web.archive.org/web/20260113204524/https://www.bvinationalparkstrust.org/marine-conservation-programme,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.49/The Baths,The Baths,web,https://web.archive.org/web/20260217212205/https://www.bvinationalparkstrust.org/events/the-baths-national-park,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.49/Virgin Gorda Yacht Harbour,Virgin Gorda Yacht Harbour,port,https://www.vgyh.vg/booknow,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.50/Leverick Bay,Leverick Bay,web,https://leverickbay.com/the-marina/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.50/North Sound (Virgin Gorda),North Sound (Virgin Gorda),web,https://leverickbay.com/the-marina/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.50/North Sound (Virgin Gorda),North Sound (Virgin Gorda),web,https://oilnutbay.com/marina-village,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.50/North Sound (Virgin Gorda),North Sound (Virgin Gorda),web,https://www.gov.vg/sites/default/files/2026-02/vigilance_as_north_sound_sees_rising_marine_activity.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,web,https://oilnutbay.com/wp-content/uploads/2025/04/ONB_Marina-Rates.pdf,agents,mort,404,,2026-12-14
+lieu,caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,web,https://www.oilnutbay.com/marina-village?pop=0,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/2.50/Oil Nut Bay,Oil Nut Bay,web,https://www.oilnutbay.com/onb-luxury-marina-boating-in-the-bvi/,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/2.50/Saba Rock,Saba Rock,web,https://sabarock.com/marina-slips-and-moorings,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.51/Setting Point,Setting Point,web,https://bvipirate.com/NavToAnegada.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.52/The Indians,The Indians,web,https://bvivacation.com/yachts/moorings-anchorage.php,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.53/Deadman’s Bay,Deadman’s Bay,web,https://www.peterisland.com/yacht-club/marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.53/Great Harbour (Peter Island),Great Harbour (Peter Island),web,https://assets.moorings.com/uploads/2026/04/BVI_Flotilla-Mooring-Fees_UK-only_CMA-requirement_March-2026-1.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/2.53/Little Harbour (Peter Island),Little Harbour (Peter Island),web,https://bvinews.com/govt-grants-permission-for-39-commercial-moorings-to-be-installed-at-peter-island,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.53/RMS Rhone,RMS Rhone,web,https://www.moontravelguides.com/travel/trip-ideas/salt-island-wreck-of-the-rms-rhone/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.54/Great Camanoe,Cam Bay,web,https://www.bvitourism.com/about/national-parks,agents,bloque,403,,2026-12-14
+lieu,caraibes-gps/2.54/Manchioneel Bay,Manchioneel Bay,web,https://cooperislandbeachclub.com/?p=25,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.54/Scrub Island Marina,Scrub Island Marina,port,https://www.scrubisland.com/marina-reservation/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/2.54/Scrub Island Marina,Scrub Island Marina,web,https://scrubisland.com/marina-reservation,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/2.54/Scrub Island Marina,Scrub Island Marina,web,https://www.scrubisland.com/marina/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.01/Road Bay,Road Bay,web,https://theanguillian.com/?p=56615,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.02/Crocus Bay,Crocus Bay,web,https://theanguillian.com/?p=47830,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.03/Sandy Island,Sandy Island,web,https://axanewz.com/ecocorner/03081.php,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.04/Blowing Point,Blowing Point,web,https://distantshores.ca/news_files/category-anguilla.html,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.04/Blowing Point,Blowing Point,web,https://www.cruisingearth.com/port-tracker/caribbean/blowing-point-anguilla/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.04/Shoal Bay East,Shoal Bay East,web,https://anguillafocus.com/safety-fears-spark-prosecution-warning-for-anguillas-reckless-boat-operators/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.04/Shoal Bay East,Shoal Bay East,web,https://www.zentacle.com/Beach/9419/shoal-bay-reef,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/3.05/Baie de Marigot,Baie de Marigot,web,https://www.karibinfo.com/wp-content/uploads/2025/07/Protocole_Lagune_Cyclone_Complet.pdf,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,document,https://www.marinafortlouis.com/conti/marina-fort-louis-access-map.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,port,https://www.marinafortlouis.com,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,port,https://www.marinafortlouis.com/dockage-price.html,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/3.05/Marina Fort Louis,Marina Fort Louis,web,https://www.st-martin.org/us/activity/marina-fort-louis/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.05/Marina Royale,Marina Royale,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/3.05/Marina Royale,Marina Royale,port,https://www.marinafortlouis.com,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.06/Baie de Grand-Case,Baie de Grand-Case,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.06/Port de l’Anse Marcel,Port de l’Anse Marcel,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/3.06/Port de l’Anse Marcel,Port de l’Anse Marcel,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.07/Baie Orientale,Baie Orientale,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.07/Petite Clef,Petite Clef,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.07/Rocher Créole,Rocher Créole,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.07/Île Tintamarre,Île Tintamarre,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.07/Îlet Pinel,Îlet Pinel,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.08/Baie Longue,Baie Longue,web,https://www.st-martin.org/us/activity/baie-longue/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.08/Baie Rouge,Baie Rouge,plongee,https://www.blue-odyssey-diving.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.09/Simpson Bay,Simpson Bay,web,https://portstmaarten.com/slac/,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.09/Simpson Bay,Simpson Bay,web,https://yachtingstmaarten.com/?p=1247,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.10/Cole Bay,Cole Bay,web,https://www.sxm-talks.com/the-daily-herald/pre-storm-protocol-for-simpson-bay-bridges/,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.10/Cole Bay,Cole Bay,web,https://yachtingstmaarten.com/?p=1247,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.10/Lagoon Marina (Island Water World),Lagoon Marina (Island Water World),web,https://www.lagoon-marina.com/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.10/Port de Plaisance,Port de Plaisance,port,https://www.portdeplaisancemarina.com/reservation/,reservations-ports,bloque,403,oui,2026-12-14
+lieu,caraibes-gps/3.10/Simpson Bay Lagoon,Simpson Bay Lagoon,web,https://portstmaarten.com/slac/,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.10/Simpson Bay Lagoon,Simpson Bay Lagoon,web,https://yachtingstmaarten.com/?p=1247,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.10/Simpson Bay Marina,Simpson Bay Marina,document,https://www.igymarinas.com/wp-content/uploads/2023/01/2019_SBM-Marina-Map.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/3.10/Simpson Bay Marina,Simpson Bay Marina,port,https://www.igymarinas.com/reserve-a-slip/?marina_id=1084,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/3.11/Great Bay,Great Bay,web,https://yachtingstmaarten.com/?p=1247,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.11/Little Bay,Little Bay,web,https://www.st-maarten.com/little-bay-beach-sint-maarten/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.12/Port de Gustavia,Port de Gustavia,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/3.12/Port de Gustavia,Port de Gustavia,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.12/Port de Gustavia,Port de Gustavia,web,https://www.access.sb/fr/le-mag/le-port-de-st-barthelemy/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.12/Port de Gustavia,Port de Gustavia,web,https://www.portdegustavia.fr,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.12/Rade de Gustavia,Rade de Gustavia,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.13/Anse du Colombier,Anse du Colombier,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.14/Anse de Corossol,Anse de Corossol,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.14/Anse de Corossol,Anse de Corossol,web,https://anchorages.co/groups/saint-barthelemy/forum/topic/anchoring-in-st-barth/,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.14/Anse des Cayes,Anse des Cayes,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.14/Anse des Flamands,Anse des Flamands,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.14/Baie de Saint-Jean,Baie de Saint-Jean,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.15.1/Anse du Gouverneur,Anse du Gouverneur,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.15.2/Anse de Public,Anse de Public,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.15.2/Anse de Public,Anse de Public,web,https://cdnc.heyzine.com/flip-book/pdf/786faa986d5eae4d4869aff844b6d90663861330.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.15/Île Fourchue,Île Fourchue,parc,http://reservenaturellestbarth.com/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.16/Fort Bay Harbour,Fort Bay Harbour,port,https://www.sabaport.com/,wikidata,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.16/Fort Bay Harbour,Fort Bay Harbour,web,https://sabagov.nl/units-directorates/fort-bay-harbor/moorings,agents,mort,0,non,2026-12-14
+lieu,caraibes-gps/3.16/Fort Bay Harbour,Fort Bay Harbour,web,https://sabapark.org/yachting-mooring/check-in-procedure-coming-ashore/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.17/Ladder Bay,Ladder Bay,web,https://sabapark.org/yachting-mooring/cost-of-mooring/,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.17/Ladder Bay,Ladder Bay,web,https://www.sabapark.org/marine_park/yachting/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.17/Wells Bay,Wells Bay,web,https://sabapark.org/yachting-mooring/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.17/Wells Bay,Wells Bay,web,https://sabapark.org/yachting-mooring/cost-of-mooring/,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.17/Wells Bay,Wells Bay,web,https://www.sabapark.org/marine_park/yachting/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.18/Oranje Bay,Oranje Bay,web,https://statiapark.org/yachting/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.19/Tumble Down Dick Bay,Tumble Down Dick Bay,web,https://statiapark.org/yachting/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.20/Basseterre Road,Basseterre Road,web,https://blog.getboat.com/news/st-kitts-anchorages-nevis-sailing-guide,agents,mort,410,non,2026-12-14
+lieu,caraibes-gps/3.20/Basseterre Road,Basseterre Road,web,https://www.sknvibes.com/news/newsdetails.cfm/9606,agents,a_verifier,302,non,2026-12-14
+lieu,caraibes-gps/3.20/Port Zante Marina,Port Zante Marina,web,https://www.visitstkitts.com/plan-your-trip/st-kitts-yacht-charter,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.21/Frigate Bay,Frigate Bay,web,https://blog.getboat.com/news/st-kitts-anchorages-nevis-sailing-guide,agents,mort,410,non,2026-12-14
+lieu,caraibes-gps/3.21/Frigate Bay,Frigate Bay,web,https://blog.getexperience.com/st-kitts-southwest-anchorages-tips,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.21/Shitten Bay,Shitten Bay,web,https://blog.getexperience.com/st-kitts-southwest-anchorages-tips,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.21/South Friars Bay,South Friars Bay,web,https://blog.getboat.com/news/st-kitts-anchorages-nevis-sailing-guide,agents,mort,410,non,2026-12-14
+lieu,caraibes-gps/3.21/South Friars Bay,South Friars Bay,web,https://www.seabourn.com/en_US/ports/carambola-beach-saint-kitts-and-nevis.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.21/White House Bay,White House Bay,web,https://blog.getexperience.com/st-kitts-southwest-anchorages-tips,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.21/White House Bay,White House Bay,web,https://www.sknvibes.com/news/newsdetails.cfm/9606,agents,a_verifier,302,non,2026-12-14
+lieu,caraibes-gps/3.21/White House Bay,White House Bay,web,https://www.visitstkitts.com/plan-your-trip/st-kitts-yacht-charter,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.22/Banana Bay,Banana Bay,web,https://blog.getexperience.com/st-kitts-southwest-anchorages-tips,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.22/Christophe Harbour Marina,Christophe Harbour Marina,port,https://www.christopheharbour.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.22/Christophe Harbour Marina,Christophe Harbour Marina,web,https://charterworld.com/news/?p=167774,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.22/Christophe Harbour Marina,Christophe Harbour Marina,web,https://www.charterworld.com/news/?p=175880,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.22/Christophe Harbour Marina,Christophe Harbour Marina,web,https://www.superyachtinvestor.com/news/christophe-harbour-celebrates-new-season-with-special-rates-716/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.22/Cockleshell Bay,Cockleshell Bay,web,https://blog.getboat.com/news/st-kitts-anchorages-nevis-sailing-guide,agents,mort,410,non,2026-12-14
+lieu,caraibes-gps/3.22/Cockleshell Bay,Cockleshell Bay,web,https://blog.getexperience.com/st-kitts-southwest-anchorages-tips,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.22/Cockleshell Bay,Cockleshell Bay,web,https://www.superyachtinvestor.com/news/christophe-harbour-celebrates-new-season-with-special-rates-716/,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.23/Charlestown Harbour,Charlestown Harbour,web,https://www.naspakn.com/yachtmooring,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.24/English Harbour,English Harbour,web,https://sailingweek.com/island-guide/marinas,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.24/Nelson’s Dockyard,Nelson’s Dockyard,port,http://nationalparksantigua.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.24/Nelson’s Dockyard,Nelson’s Dockyard,web,https://sailingweek.com/island-guide/marinas,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Antigua Yacht Club Marina,Antigua Superyacht Marina,port,http://nationalparksantigua.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Antigua Yacht Club Marina,Antigua Superyacht Marina,port,https://www.asmarinaresort.com/marina,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Antigua Yacht Club Marina,Antigua Superyacht Marina,web,https://caribbean600.rorc.org/Competitor-Information/berthing-information.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,document,https://antigua-marina.com/map-contact/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,port,http://nationalparksantigua.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,port,https://antigua-marina.com/book-a-berth/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,web,https://sailingweek.com/island-guide/marinas,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.25/Falmouth Harbour Marina,Falmouth Harbour Marina,web,https://www.antigua-marina.com,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.26/Jolly Harbour Marina,Jolly Harbour Marina,web,https://sailingweek.com/island-guide/marinas,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.27/Heritage Quay,Heritage Quay,web,https://antiguanice.com/page.php?page=40,agents,bloque,403,non,2026-12-14
+lieu,caraibes-gps/3.30/Low Bay,Low Bay,web,https://barbudaful.net/visiting/your-journey/anchorages,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/3.31/Gravenor Bay,Gravenor Bay,web,https://barbudaful.net/visiting/your-journey/anchorages,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/3.31/Two Foot Bay,Two Foot Bay,web,https://barbudaful.net/visiting/your-journey/anchorages,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.36/Prince Rupert Bay,Prince Rupert Bay,plongee,http://jcpceanadventures.com,osm,mort,0,non,2026-12-14
+lieu,caraibes-gps/3.37/Douglas Bay,Douglas Bay,plongee,http://jcpceanadventures.com,osm,mort,0,non,2026-12-14
+lieu,caraibes-gps/3.38.1/Massacre,Massacre,web,https://massacre.omeka.net/exhibits/show/places-where-kalinago-massacre/massacre,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/3.40/Champagne Beach,Champagne Beach,parc,http://www.avirtualdominica.com/worldheritagesite.cfm,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.40/Soufrière Bay,Soufrière Bay,parc,http://www.avirtualdominica.com/worldheritagesite.cfm,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/3.40/Soufrière Bay,Soufrière Bay,web,https://www.nature-island.com/places-to-go/the-soufriere-scotts-head-marine-reserve/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.01/IGY Rodney Bay Marina,IGY Rodney Bay Marina,document,https://www.igymarinas.com/wp-content/uploads/2021/02/IGY_Rodney-Bay-Marina-St.-Lucia.pdf,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/4.01/IGY Rodney Bay Marina,IGY Rodney Bay Marina,port,https://www.igymarinas.com/reserve-a-slip/?marina_id=1082,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/4.03/Marigot Bay Yacht Haven,Marigot Bay Yacht Haven,web,https://travmedia.com/showPRPreview/100073680,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.06/Anse Chastanet,Anse Chastanet,web,https://www.stlucia.org/fr/?p=26402,agents,mort,404,oui,2026-12-14
+lieu,caraibes-gps/4.08/Bridgetown Deep Water Harbour,Bridgetown Deep Water Harbour,document,https://barbadosport.com/barbados-yacht-masters-guide/,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/4.08/Bridgetown Deep Water Harbour,Bridgetown Deep Water Harbour,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,caraibes-gps/4.08/Bridgetown Deep Water Harbour,Bridgetown Deep Water Harbour,port,http://www.barbadosport.com/,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.08/Bridgetown Deep Water Harbour,Bridgetown Deep Water Harbour,web,https://barbadosport.com/marine-services/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.08/Careenage,Careenage,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,caraibes-gps/4.08/Careenage,Careenage,plongee,https://freedivingbarbados.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.08/Careenage,Careenage,plongee,https://www.divebarbadosblue.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.08/Careenage,Careenage,web,https://barbadosport.com/marine-services/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.08/Careenage,Careenage,web,https://www.yachtingworld.com/features/reinventing-barbados-caribbean-island-works-welcome-back-cruisers-71257,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.09/Carlisle Bay,Carlisle Bay,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,caraibes-gps/4.09/Carlisle Bay,Carlisle Bay,plongee,https://freedivingbarbados.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.09/Carlisle Bay,Carlisle Bay,plongee,https://www.divebarbadosblue.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,plongee,https://freedivingbarbados.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,plongee,https://www.divebarbadosblue.com/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.09/Pebbles Beach,Pebbles Beach,web,https://www.barbados.org/pebbles-beach-barbados.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.10/Port St Charles Marina,Port St Charles Marina,document,https://www.portstcharles.com/sites/default/files/file-attachments/psc-entrance.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,caraibes-gps/4.10/Port St Charles Marina,Port St Charles Marina,web,https://www.barbadospocketguide.com/component/content/article/1255-port-st-charles.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.11/Paynes Bay,Paynes Bay,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,caraibes-gps/4.11/Paynes Bay,Paynes Bay,web,https://barbados.org/bcpaynesbay.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.11/Port Ferdinand Marina,Port Ferdinand Marina,web,https://barbadospocketguide.com/barbados-accommodation/marinas/port-ferdinand.html,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.16/Kingstown Harbour,Kingstown Harbour,web,https://searates.com/port/frame/kingstown_st_vincent_vc,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/4.16/Kingstown Harbour,Kingstown Harbour,web,https://www.whatsinport.com/Kingstown.htm,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.20/Molinère Bay,Molinère Bay,web,https://forums.sailboatowners.com/goto/post?id=1562730,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.21/Grand Anse Bay,Grand Anse Bay,plongee,https://www.ecodiveandtrek.com,osm,actif,200,,2026-12-14
+lieu,caraibes-gps/4.21/Morne Rouge Bay,Morne Rouge Bay,plongee,https://www.ecodiveandtrek.com,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.22/Hog Island,Hog Island,web,https://drealfmgrenada.com/?p=9256,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/4.23/Clarkes Court Boatyard and Marina,Clarkes Court Boatyard and Marina,port,https://www.clarkescourtmarina.com/haulout-form/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/4.23/Clarkes Court Boatyard and Marina,Clarkes Court Boatyard and Marina,web,http://www.clarkescourtmarina.com/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.24/Le Phare Bleu Marina,Le Phare Bleu Marina,document,https://www.grenadaports.com/index.php/ports-of-entry/le-phare-bleu-marina,documents-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/4.24/Le Phare Bleu Marina,Le Phare Bleu Marina,web,http://www.lepharebleu.com/le-phare-bleu-marina,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.26/CrewsInn Marina,CrewsInn Marina,web,https://form.jotform.com/242955028587064,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.26/CrewsInn Marina,CrewsInn Marina,web,https://www.crewsinn.com/our-marina/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.27/Chacachacare,Chacachacare,web,https://justalittlefurther.com/just-a-little-further/north-america/unwinding-at-chacachacare-island,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.28/Las Cuevas Bay,Las Cuevas Bay,web,https://www.surf-forecast.com/breaks/Las-Cuevas_1,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.28/Maracas Bay,Maracas Bay,web,https://www.worldnomads.com/travel-safety/trinidad-and-tobago/Trinidad-and-Tobago-High-Crime,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.30/Bloody Bay,Bloody Bay,web,https://www.roughguides.com/trinidad-tobago/tobago/leeward-coast/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.31/Scarborough Harbour,Scarborough Harbour,administration,https://www.tha.gov.tt/office-of-the-chief-secretary/tobago-welcomes-back-direct-berthing-of-yachts-after-pandemic-pause/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.31/Store Bay,Store Bay,administration,https://www.tha.gov.tt/food-security-natural-resources-the-environment-and-sustainable-development/prohibited-use-of-the-buccoo-reef-marine-protected-area/,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.33/Bucuti,Bucuti,web,https://aruba-cruisingguide.com/?p=105,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.33/Bucuti,Bucuti,web,https://aruba-cruisingguide.com/?p=54,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.33/Bucuti,Bucuti,web,https://aruba-cruisingguide.com/?p=86,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.33/Port de Barcadera,Port de Barcadera,web,https://aruba-cruisingguide.com/?p=86,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.34/Oranjestad Harbour,Oranjestad Harbour,web,https://aruba-cruisingguide.com/?p=86,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.34/Oranjestad Harbour,Oranjestad Harbour,web,https://windcreekmarina.com,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.34/Wind Creek Marina,Wind Creek Marina,port,https://www.windcreekmarina.com/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,document,https://stinapabonaire.org/rules-and-regulations/mooring/,documents-ports,verifie,200,,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,plongee,https://bonairescubaschool.com/,osm,actif,200,,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,plongee,https://deepseabonaire.com/,osm,actif,200,,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,plongee,https://www.divefriendsbonaire.com/,osm,actif,200,,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,port,https://www.harbourvillage.com/bonaire-marina,reservations-ports,verifie,200,,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,web,https://infobonaire.com/yachting-cruising/,agents,actif,200,,2026-12-14
+lieu,caraibes-gps/4.36/Harbour Village Marina,Harbour Village Marina,web,https://www.harbourvillage.com/marina,agents,actif,200,,2026-12-14
+lieu,"caraibes-gps/4.36/Kralendijk, bouées visiteurs","Kralendijk, bouées visiteurs",plongee,https://deepseabonaire.com/,osm,actif,200,oui,2026-12-14
+lieu,"caraibes-gps/4.36/Kralendijk, bouées visiteurs","Kralendijk, bouées visiteurs",plongee,https://vipdiving.com/,osm,a_verifier,200,non,2026-12-14
+lieu,"caraibes-gps/4.36/Kralendijk, bouées visiteurs","Kralendijk, bouées visiteurs",web,https://diveagainstdebris.org/node/93602,agents,bloque,403,non,2026-12-14
+lieu,"caraibes-gps/4.36/Kralendijk, bouées visiteurs","Kralendijk, bouées visiteurs",web,https://infobonaire.com/yachting-cruising/,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.37/No Name Beach,No Name Beach,plongee,https://www.divefriendsbonaire.com/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.38/Caracasbaai,Caracasbaai,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/4.38/Caracasbaai,Caracasbaai,plongee,https://thelittlegreenboat.eco/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.38/Caracasbaai,Caracasbaai,plongee,https://www.janthieldiving.com,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.38/Caracasbaai,Caracasbaai,web,https://www.curacaochronicle.com/post/local/yachts-in-spanish-waters-yield-minimal-returns-for-curacao,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.38/Jan Thiel Bay,Jan Thiel Bay,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/4.38/Jan Thiel Bay,Jan Thiel Bay,plongee,https://thelittlegreenboat.eco/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.38/Jan Thiel Bay,Jan Thiel Bay,plongee,https://www.janthieldiving.com,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.38/Spanish Water,Spanish Water,plongee,https://thelittlegreenboat.eco/,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.39/Schottegat,Schottegat,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/4.39/Schottegat,Schottegat,plongee,https://www.scubalodge.com/en/PADI-Dive-Center-Curacao/,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.40/Blue Bay,Blue Bay,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/4.40/Blue Bay,Blue Bay,plongee,https://www.diveshopcuracao.com,osm,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.40/Blue Bay,Blue Bay,web,https://www.curacao.com/fr/activity/blue-bay-beach,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.40/Piscadera Bay,Piscadera Bay,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/4.40/Piscadera Bay,Piscadera Bay,plongee,https://www.diveshopcuracao.com,osm,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.40/Santa Martha Bay,Santa Martha Bay,parc,http://www.christoffelpark.org/,wikidata,actif,200,non,2026-12-14
+lieu,caraibes-gps/4.40/Santa Martha Bay,Santa Martha Bay,parc,https://hofimango.com,wikidata,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.41/Fuik Bay,Fuik Bay,web,https://www.curacaochronicle.com/post/local/authorities-announce-strict-controls-at-sea-and-along-coast-during-fuikdag-2026,agents,actif,200,oui,2026-12-14
+lieu,caraibes-gps/4.45/Crasquí,Crasquí,web,https://tropicalstudies.org/rbt/attachments/suppls/sup51-4%20ALMC30/24-Zubillaga-Eval.PDF,agents,a_verifier,200,non,2026-12-14
+lieu,caraibes-gps/4.45/Francisquí,Francisquí,web,https://venezuelatuya.com/losroques/francisquieng.htm,agents,mort,404,non,2026-12-14
+lieu,caraibes-gps/4.46.1/Marina Américo Vespucio,Marina Américo Vespucio,commune,https://lecheria.gov.ve/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/grenadines-1-bequia-union.md/Baradal / réserve des tortues,Baradal / réserve des tortues,web,https://www.sailworldcruising.com/news/210392/The-Tobago-Cays-A-Caribbean-Galapagos,agents,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-1-bequia-union.md/Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef","Canouan : côte est, Carenage Bay / Windward Bay / Godahl Beach et Grand Cols Reef",web,https://photos.mandarinoriental.com/is/content/MandarinOriental/canouan-resort-map,agents,mort,410,non,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Anchorage Yacht Club, Bougainvilla et Lambi’s Dock",Clifton – Anchorage Yacht Club,web,https://www.kitesurfgrenadines.com/?p=3924,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/grenadines-1-bequia-union.md/Palm Island / Prune Island,Palm Island / Prune Island,web,https://protectedplanet.net/26480,agents,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-1-bequia-union.md/Petit-Saint-Vincent (PSV), côte sous le vent","Petit-Saint-Vincent (PSV), côte sous le vent",web,https://www.petitstvincent.com/activities/sailing/,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/grenadines-1-bequia-union.md/Twassante Bay et côte au vent de Mayreau,Twassante Bay et côte au vent de Mayreau,web,https://beaches-searcher.com/en/beach/670201031/twassante-bay-beach,agents,bloque,403,oui,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",document,https://cnmarinas.com/marinas/port-louis-marina/details/,documents-ports,verifie,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",port,https://cnmarinas.com/book-a-berth/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",port,https://cnmarinas.com/marinas/port-louis-marina/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade","Port Louis Marina, St George’s, Grenade",web,https://www.cnmarinas.com/port-louis-marina/,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Accul / plage de la Caravelle,Anse Accul / plage de la Caravelle,commune,http://www.ville-sainteanne.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Fidelin / Fideling, Terre-de-Bas","Anse Fidelin / Fideling, Terre-de-Bas",commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Galet,Anse Galet,commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Marigot,Anse Marigot,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse Marigot,Anse Marigot,plongee,https://www.dive-bouteille.com/,osm,a_verifier,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,web,https://vvanat.fr/blog/anse-a-la-gourde-snorkeling/,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,web,https://wildopenwater.com/swimspot/anse-a-la-gourde-canton-de-saint-fran%C3%A7ois-grande-terre-guadeloupe,agents,bloque,403,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,Anse à la Gourde / Le Helleux–Gros Sable / Pointe des Châteaux,web,https://www.avygeo.com/fr/guide/lieux-interet/46897-anse-a-la-gourde,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,Anse-Bertrand : Bourg / Porte d’Enfer / Grande Vigie,commune,http://www.mairie-lemoule.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Baie de Pompierre,Baie de Pompierre,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg / Coquelet / Anse Mire,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Bourg / Coquelet / Anse Mire,Bourg / Coquelet / Anse Mire,plongee,https://www.dive-bouteille.com/,osm,a_verifier,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet","Figuier, Rodrigue, Grande Anse de Terre-de-Haut et Grand Îlet",commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Grande-Anse, Terre-de-Bas","Grande-Anse, Terre-de-Bas",commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/La Datcha / Anse Tabarin, Le Gosier",Anse Tabarin,commune,http://www.villedugosier.fr,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Le Moule : port de pêche,Le Moule : port de pêche,commune,http://www.mairie-lemoule.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Le Moule : port de pêche,Le Moule : port de pêche,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",commune,https://www.pointeapitre.fr,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",document,https://www.marinaguadeloupe.com/pr%C3%A9sentation,documents-ports,verifie,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",web,https://www.marinaguadeloupe.com,agents,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Marina Bas-du-Fort, Le Gosier","Marina Bas-du-Fort, Le Gosier",web,https://www.marinaguadeloupe.com/tarifs,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,Pain de Sucre / Anse à Cointe / Petite Anse de Terre-de-Haut,plongee,https://www.dive-bouteille.com/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Petite-Anse / Bord de Mer, Terre-de-Bas","Petite-Anse / Bord de Mer, Terre-de-Bas",commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Pointe Fouillole / Lagon Bleu,Pointe Fouillole / Lagon Bleu,commune,https://www.pointeapitre.fr,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-François : marina de la Grande Saline,Saint-François : marina de la Grande Saline,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre,Saint-Félix / Pointe de la Saline / Petit-Havre,commune,http://www.ville-sainteanne.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Saint-Félix / Pointe de la Saline / Petit-Havre,Saint-Félix / Pointe de la Saline / Petit-Havre,web,https://wannasurf.com/spot/Central_America/Guadeloupe/petit_havre,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet à Cabrit / Anse Sous-le-Vent,Îlet à Cabrit / Anse Sous-le-Vent,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-1-saintes-grande-terre.md/Îlet à Cabrit / Anse Sous-le-Vent,Îlet à Cabrit / Anse Sous-le-Vent,plongee,https://www.dive-bouteille.com/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Ballet, au sud","Anse Ballet, au sud",commune,https://grand-bourg.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot,Anse Canot,commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Canot,Anse Canot,web,https://www.tropicalement-votre.com/destinations/plage-anse-canot-marie-galante-guadeloupe.php,agents,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",commune,http://villepointenoire.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",parc,http://www.guadeloupe-parcnational.com,wikidata,bloque,403,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse Caraïbe, Pointe-Noire","Anse Caraïbe, Pointe-Noire",plongee,https://www.anbadlola.fr/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis","Anse de Mays / Moustique, au nord de Saint-Louis",commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse de Mays / Moustique, au nord de Saint-Louis","Anse de Mays / Moustique, au nord de Saint-Louis",web,https://guide971.goodbarber.com/en-marie-galante/i/29134054/anse-de-mays-beach,agents,mort,410,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse des Galets / Pointe des Colibris,Anse des Galets / Pointe des Colibris,commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Bourg de Bouillante / Source chaude du Curé,Anse de Bouillante,commune,https://www.ville-bouillante.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Bourg de Bouillante / Source chaude du Curé,Anse de Bouillante,parc,http://www.guadeloupe-parcnational.com,wikidata,bloque,403,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse du Bourg de Bouillante / Source chaude du Curé,Anse de Bouillante,web,https://info.fr/bouillante-installe-63-mouillages-ecologiques-coquilles-lambis/,agents,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",commune,https://www.ville-bouillante.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",parc,http://www.guadeloupe-parcnational.com,wikidata,bloque,403,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",parc,http://www.guadeloupe-parcnational.fr/,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Anse à la Barque, Bouillante / Vieux-Habitants","Anse à la Barque, Bouillante / Vieux-Habitants",plongee,http://gitesduborddemer.com/plongee.htm,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / Pointe Doublé, est de La Désirade","Baie-Mahault / Pointe Doublé, est de La Désirade",commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baie-Mahault / port du bourg,Baie-Mahault / port du bourg,commune,https://www.baiemahault.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baillif / Bologne / Pointe des Pères,Baillif,commune,https://ville-baillif.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Baillif / Bologne / Pointe des Pères,Baillif,parc,http://www.guadeloupe-parcnational.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Beauséjour / port de La Désirade (secteur Grande Anse),Beauséjour / port de La Désirade (secteur Grande Anse),commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Beauséjour / port de La Désirade (secteur Grande Anse),Beauséjour / port de La Désirade (secteur Grande Anse),document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-de-Marie-Galante : port local / La Feuillère,Capesterre-de-Marie-Galante : port local / La Feuillère,commune,https://www.capesterredemariegalante.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Capesterre-de-Marie-Galante : port local / La Feuillère,Capesterre-de-Marie-Galante : port local / La Feuillère,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg,Deshaies : baie et quai du bourg,commune,http://www.villededeshaies.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg,Deshaies : baie et quai du bourg,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Deshaies : baie et quai du bourg,Deshaies : baie et quai du bourg,plongee,http://www.pitonbungalows.com/plongee.php?,osm,mort,404,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Ferry / Leroux / Petite Anse de Deshaies,Anse Ferry,commune,http://www.villededeshaies.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Folle Anse / Trois-Îlets (plage) et quai sucrier,Folle Anse / Trois-Îlets (plage) et quai sucrier,commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Folle Anse / Trois-Îlets (plage) et quai sucrier,Folle Anse / Trois-Îlets (plage) et quai sucrier,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grand-Bourg : bassin plaisance / port de pêche et de navettes,Grand-Bourg : bassin plaisance / port de pêche et de navettes,commune,https://grand-bourg.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grand-Bourg : bassin plaisance / port de pêche et de navettes,Grand-Bourg : bassin plaisance / port de pêche et de navettes,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Deshaies / Rifflet,Grande Anse de Deshaies / Rifflet,commune,http://www.villededeshaies.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Grande Anse de Trois-Rivières,Grande Anse de Trois-Rivières,commune,https://villetroisrivieres.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec,Petit-Bourg : port communal et port à sec,commune,http://www.ville-petitbourg.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec,Petit-Bourg : port communal et port à sec,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Bourg : port communal et port à sec,Petit-Bourg : port communal et port à sec,web,https://www.boatindustry.com/news/47968/petit-bourg-inaugurates-guadeloupes-first-dry-port,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Canal : port local,Petit-Canal : port local,administration,https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/ORT_Navettes_maritimes_Rrapport_complet.pdf,agents,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Canal : port local,Petit-Canal : port local,commune,http://petit-canal.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Petit-Canal : port local,Petit-Canal : port local,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Plage du Souffleur / Anse Petite-Rivière,Plage du Souffleur / Anse Petite-Rivière,commune,https://www.mairie-ladesirade.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,administration,https://www.dm.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/annexe_iii_coordonnees_et_caracteristiques_des_mouillages-2.pdf,agents,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,commune,http://www.mairie-portlouis.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,plongee,https://www.edenplongee.fr,osm,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,Port-Louis : bassin du port / anse de la Guérite / anse du Souffleur,plongee,https://www.gwadiveplongee.com/,osm,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage",Marina Rivière-Sens,commune,http://ville-basseterre.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage",Marina Rivière-Sens,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage",Marina Rivière-Sens,plongee,https://www.infiniplongee.com,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Rivière-Sens, Gourbeyre : marina Sud Ancrage",Marina Rivière-Sens,port,https://marina-rivieresens.com/reservation/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Saint-Louis : baie, bourg et port","Saint-Louis : baie, bourg et port",commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Saint-Louis : baie, bourg et port","Saint-Louis : baie, bourg et port",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Sainte-Rose : port / Morne Rouge,Sainte-Rose : port / Morne Rouge,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort / Anse Bambou / secteur des Irois,Vieux-Fort / Anse Bambou / secteur des Irois,commune,https://paysmariegalante.fr/saint-louis.html,wikidata,mort,404,oui,2026-12-14
+lieu,guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Vieux-Fort : Anse Dupuy / pointe du Vieux-Fort,Anse Dupuy,commune,http://www.ville-gourbeyre.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",commune,https://www.ville-bouillante.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",parc,http://www.guadeloupe-parcnational.com,wikidata,bloque,403,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",plongee,http://www.centredesilets.fr/,osm,a_verifier,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",plongee,https://www.heures-saines.gp,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/guadeloupe-2-basse-terre-iles.md/Îlets Pigeon / Réserve Cousteau, cœur marin","Îlets Pigeon / Réserve Cousteau, cœur marin",plongee,https://www.larandeau.com/,osm,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Cafard / Grande Anse du Diamant,Anse Cafard / Grande Anse du Diamant,commune,https://villedudiamant.fr,wikidata,bloque,403,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Caritan,Anse Caritan,commune,http://www.sainte-anne972.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Chaudière,Anse Chaudière,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Dufour,Anse Dufour,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Figuier / rade de Rivière-Pilote,Anse Figuier / rade de Rivière-Pilote,commune,http://www.sainteluce.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Meunier, dite Anse Moustique","Anse Meunier, dite Anse Moustique",commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Michel,Anse Michel,commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse Noire,Anse Noire,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse du Bourg des Anses-d’Arlet,Anse du Bourg des Anses-d’Arlet,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,commune,http://www.trois-ilets.com,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Bœuf / secteur vers l’îlet à Ramiers,Îlet à Ramiers,plongee,https://corailclubcaraibes.com/fr/accueil/,osm,a_verifier,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à Voile / Anse Couleuvre / Anse Céron,Anse à Voile / Anse Couleuvre / Anse Céron,commune,https://www.grand-riviere.com,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,commune,http://www.trois-ilets.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Anse à l’Âne,Anse à l’Âne,plongee,https://corailclubcaraibes.com/fr/accueil/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier","Baie des Anglais / îlets Hardy, Percé, Burgaux et Poirier",commune,http://www.sainte-anne972.fr,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie des Mulets,Baie des Mulets,web,https://uk.trip.com/hotels/le-vauclin-hotel-detail-130002196/villa-cacyli-private-heated-pool-and-jacuzzi-view-of-baie-des-mulets,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Baie du Galion / Spoutourne,Baie du Galion / Spoutourne,commune,http://www.mairie-latrinite.fr/,wikidata,mort,404,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,commune,https://www.ville-bellefontaine.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bellefontaine,Bellefontaine,web,https://www.plages.mq/plage/fond-boucher,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,commune,http://www.trois-ilets.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Bourg des Trois-Îlets,Bourg des Trois-Îlets,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Chevalier / îlet Chevalier,Cap Chevalier / îlet Chevalier,commune,http://www.marin-martinique.fr,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cap Salomon,Cap Salomon,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,commune,https://mairiecasepilote.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Case-Pilote,Case-Pilote,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur","Cul-de-Sac du Marin : rade, La Duprey et secteur intérieur",commune,http://www.marin-martinique.fr,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands / Fort Saint-Louis",commune,http://www.fortdefrance.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, baie des Flamands / Fort Saint-Louis","Fort-de-France, baie des Flamands / Fort Saint-Louis",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML","Fort-de-France, centre de carénage des Tourelles / station CAP DCML",commune,http://www.fortdefrance.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML","Fort-de-France, centre de carénage des Tourelles / station CAP DCML",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, centre de carénage des Tourelles / station CAP DCML","Fort-de-France, centre de carénage des Tourelles / station CAP DCML",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots",Étang Z’Abricots,commune,http://www.fortdefrance.fr,wikidata,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots",Étang Z’Abricots,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots",Étang Z’Abricots,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Fort-de-France, Étang Z’Abricots",Étang Z’Abricots,port,https://portail.alizee-soft.com/production/index.php?ID_PO=ZABRIC,reservations-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,administration,https://www.martinique.gouv.fr/index.php/contenu/telechargement/21388/169242/file/RAA%2002-2023-365.pdf,agents,mort,404,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse des Salines,Grande Anse des Salines,commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grande Anse d’Arlet, incluant la rade extérieure","Grande Anse d’Arlet, incluant la rade extérieure",commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grand’Rivière,Grand’Rivière,commune,https://www.grand-riviere.com,wikidata,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Grand’Rivière,Grand’Rivière,document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly,Havre du François / Dostaly,commune,https://www.ville-francois.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Havre du François / Dostaly,Havre du François / Dostaly,web,https://www.everand.com/book/386801758/Marinas-and-Anchorages-of-the-Windward-Islands-Martinique-St-Lucia-St-Vincent-and-the-Genadines-Grenada,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Cherry / Taupinière,La Cherry / Taupinière,commune,https://villedudiamant.fr,wikidata,bloque,403,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy","La Trinité, baie du bourg / port du Cosmy",administration,https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20260529_decision_ap-am_plan_bal_autre_bord_ocr_compressed.pdf,agents,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/La Trinité, baie du bourg / port du Cosmy","La Trinité, baie du bourg / port du Cosmy",commune,http://www.mairie-latrinite.fr/,wikidata,mort,404,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin,Le Carbet : Grande Anse et Le Coin,administration,https://www.martinique.developpement-durable.gouv.fr/IMG/pdf/17mag136_daeu_zmo_nordcaraibe_resume-non-technique_v2.pdf,agents,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Carbet : Grande Anse et Le Coin,Le Carbet : Grande Anse et Le Coin,commune,https://www.villeducarbet.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le François, marina de Pointe Bateau","Le François, marina de Pointe Bateau",commune,https://www.ville-francois.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le François, marina de Pointe Bateau","Le François, marina de Pointe Bateau",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé","Le Lamentin, Port Cohé",commune,http://www.mairie-lelamentin.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé","Le Lamentin, Port Cohé",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Lamentin, Port Cohé","Le Lamentin, Port Cohé",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",commune,http://www.marin-martinique.fr,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",document,https://services.data.shom.fr/static/catalog/4A/004-ZKA.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",document,https://sudnautique.fr/download/7_381_1e030ee7543d06b2129e9fb086ff1b94.pdf,documents-ports,verifie,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",document,https://sudnautique.fr/download/7_792_05afccd1f2fae78a3129005ad6856192.pdf,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",port,https://portail.alizee-soft.com/SUDNAUTIQUE,reservations-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance","Le Marin, port de plaisance",port,https://www.marina-martinique.fr/fr/,osm,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Prêcheur / La Charmeuse,Le Prêcheur / La Charmeuse,commune,https://www.mairie-precheur.com,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, havre / bourg","Le Robert, havre / bourg",commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux","Le Robert, marina Jennifer Évasion / Four à Chaux",commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Robert, marina Jennifer Évasion / Four à Chaux","Le Robert, marina Jennifer Évasion / Four à Chaux",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Vauclin, port de pêche / Pointe Faula","Le Vauclin, port de pêche / Pointe Faula",commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Vauclin, port de pêche / Pointe Faula","Le Vauclin, port de pêche / Pointe Faula",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Anse d’Arlet,Petite Anse d’Arlet,commune,http://www.ville-ansesdarlet.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Petite Grenade / cul-de-sac de Petite Grenade,Petite Grenade / cul-de-sac de Petite Grenade,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan","Pointe du Bout, rade extérieure / Anse Mitan",commune,http://www.trois-ilets.com,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan","Pointe du Bout, rade extérieure / Anse Mitan",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Pointe du Bout, rade extérieure / Anse Mitan","Pointe du Bout, rade extérieure / Anse Mitan",plongee,https://corailclubcaraibes.com/fr/accueil/,osm,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Rivière-Pilote, Poirier","Rivière-Pilote, Poirier",administration,https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/rapport_ports_2017_-_partie_plaisance.pdf,agents,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Rivière-Pilote, Poirier","Rivière-Pilote, Poirier",commune,https://rivierepilote.fr/accueil.php,wikidata,mort,404,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Rivière-Pilote, Poirier","Rivière-Pilote, Poirier",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage","Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",commune,http://www.saintpierre-mq.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage","Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",web,https://saintpierre.smartwaters.com,agents,a_verifier,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage","Saint-Pierre : Quartier du Fort, Poudrière, Le Mouillage",web,https://www.etablissementsdesante.fr/etablissement/93004-c-h-nord-caraibe-site-saint-pierre,agents,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg","Sainte-Anne, Pointe Marin / Les Boucaniers / bourg",administration,https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/20210120_bilan_consultationpubliquezmelbaiemarin_vf.pdf,agents,actif,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Anne, Pointe Marin / Les Boucaniers / bourg","Sainte-Anne, Pointe Marin / Les Boucaniers / bourg",commune,http://www.sainte-anne972.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse","Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse",commune,http://www.sainteluce.fr,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse","Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse","Sainte-Luce, bourg / Corps de Garde / Pointe Borgnèse",plongee,https://www.karibaplongee.com/,osm,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe,Sainte-Marie / Marigot / Basse-Pointe,administration,https://www.dm.martinique.developpement-durable.gouv.fr/IMG/pdf/rapport_apit_peche_2017_-_tr26062017-2.pdf,agents,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Sainte-Marie / Marigot / Basse-Pointe,Sainte-Marie / Marigot / Basse-Pointe,commune,https://ville-saintemarie.com,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,administration,https://martinique.gouv.fr/contenu/telechargement/22131/173845/file/RAA-02-2024-105.pdf,agents,mort,404,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,commune,http://www.mairie-schoelcher.fr,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,web,https://beachsearcher.fr/fr/beach/474201003/plage-de-case-navire,agents,bloque,403,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Schœlcher : Case-Navire / Fond Lahayé,Schœlcher : Case-Navire / Fond Lahayé,web,https://beachsearcher.frfr/beach/474201003/plage-de-case-navire,agents,mort,0,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Tartane / La Crique,Tartane / La Crique,commune,http://www.mairie-latrinite.fr/,wikidata,mort,404,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",commune,http://www.trois-ilets.com,wikidata,actif,200,oui,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",document,https://gan.shom.fr/diffusion/gan,documents-ports,verifie,200,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,"guides-gp-vc-gd/martinique-1-ports-mouillages.md/Trois-Îlets, marina de la Pointe du Bout","Trois-Îlets, marina de la Pointe du Bout",port,https://portail.alizee-soft.com/production/index.php?ID_PO=3ILETS,reservations-ports,verifie,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Chancel,Îlet Chancel,commune,https://www.ville-robert.fr/,wikidata,actif,200,non,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte / fond blanc Trapèze,commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet La Grotte / fond blanc Trapèze,Îlet La Grotte / fond blanc Trapèze,web,https://crabitoo.azmartinique.com/en/where-to-go/islets/ilet-la-grotte,agents,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlet Madame / Pointe La Rose,Îlet Madame / Pointe La Rose,commune,https://www.ville-robert.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,guides-gp-vc-gd/martinique-1-ports-mouillages.md/Îlets Oscar et Thierry / Baignoire de Joséphine,Îlets Oscar et Thierry / Baignoire de Joséphine,commune,https://www.ville-francois.fr/,wikidata,actif,200,non,2026-12-14
+lieu,nootic/33c9ac7b,"Sainte-Luce, devant le bourg",commune,http://www.sainteluce.fr,wikidata,actif,200,oui,2026-12-14
+lieu,nootic/33c9ac7b,"Sainte-Luce, devant le bourg",plongee,https://www.karibaplongee.com/,osm,actif,200,oui,2026-12-14
+lieu,nootic/33e6ebeb,Baie de Saint-Pée,commune,https://www.ville-francois.fr/,wikidata,actif,200,,2026-12-14
+lieu,nootic/3d9f36ad,Pointe Rose,commune,https://www.ville-francois.fr/,wikidata,actif,200,non,2026-12-14
+lieu,nootic/6086d347,Îlet Lavigne,commune,https://www.ville-francois.fr/,wikidata,actif,200,non,2026-12-14
+lieu,nootic/6086d347,Îlet Lavigne,web,https://crabitoo.azmartinique.com/en/taxonomy/term/226,agents,actif,200,oui,2026-12-14
+lieu,nootic/7b45f201,Baie des Raisiniers,commune,http://www.mairie-latrinite.fr/,wikidata,mort,404,non,2026-12-14
+lieu,nootic/b71fdbd9,Cul-de-sac de Paquemar,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
+lieu,nootic/b7f3ef26,Caye Pariade,commune,http://ville-vauclin.fr/,wikidata,mort,0,non,2026-12-14
+lieu,nootic/f85ea8eb,Pointe Étienne,commune,http://www.trois-ilets.com,wikidata,actif,200,non,2026-12-14
+lieu,nootic/f85ea8eb,Pointe Étienne,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,osm/n10166376244,Port de Blachon,commune,http://villelamentin971.fr/,wikidata,mort,0,non,2026-12-14
+lieu,osm/n1023922233,Port de pêche de Petit-Canal,commune,http://petit-canal.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n1023922668,Marina de Port-Louis,commune,http://www.mairie-portlouis.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n1023922668,Marina de Port-Louis,plongee,https://www.edenplongee.fr,osm,actif,200,oui,2026-12-14
+lieu,osm/n1023922668,Marina de Port-Louis,plongee,https://www.gwadiveplongee.com/,osm,mort,0,non,2026-12-14
+lieu,osm/n1023922745,Port Autonome de Pointe-à-Pitre,commune,https://www.pointeapitre.fr,wikidata,mort,0,non,2026-12-14
+lieu,osm/n1023922745,Port Autonome de Pointe-à-Pitre,web,https://atlas-caraibe.certic.unicaen.fr/en/study/113/,agents,actif,200,oui,2026-12-14
+lieu,osm/n1023922846,Port de pêche d'Anse-Bertrand,commune,https://www.ansebertrand.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n1023922846,Port de pêche d'Anse-Bertrand,web,https://archimer.ifremer.fr/doc/00912/102382/113644.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n1026960317,Port de Goyave,commune,https://villedegoyave.fr/fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n1382988171,Marina De Salinas,web,https://au.hotels.com/ho749116832/marina-de-salinas-salinas-puerto-rico,agents,mort,0,non,2026-12-14
+lieu,osm/n1382988171,Marina De Salinas,web,https://marinadesalinas.com,agents,actif,200,oui,2026-12-14
+lieu,osm/n1545998150,Marlin Marina Trinidad,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n1545998150,Marlin Marina Trinidad,port,https://www.nauticamarlin.com/es/marina/marlin-trinidad,osm,mort,0,non,2026-12-14
+lieu,osm/n1743869204,Club Nautico Haina,web,https://diariolibre.com/deportes/mas-deportes/2024/06/14/club-nautico-de-haina-hara-clasico-de-pesca-pedro-aguirre/2754996,agents,actif,200,oui,2026-12-14
+lieu,osm/n2079367915,Key Biscayne Yacht Club,port,https://www.kbyc.org/,osm,actif,200,oui,2026-12-14
+lieu,osm/n2079367915,Key Biscayne Yacht Club,web,https://keybiscayneyc.clubhouseonline-e3.com/Our_Club/Marina,agents,actif,200,oui,2026-12-14
+lieu,osm/n2080483222,Club Náutico de San Juan,parc,https://www.nps.gov/saju/index.htm,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n2080483222,Club Náutico de San Juan,port,https://clubnauticodesanjuan.com/V2/request-dockage/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n2274307400,Libertalia,web,https://haitiwonderland.com/haiti-destination/en/touristic-place/haiti--les-cayemites/4,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n2274307400,Libertalia,web,https://lenouvelliste.com/en/article/256358/iles-cayemites-une-commune-sans-policier-avec-un-seul-juge,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n2397309723,The Careenage,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,osm/n2397309723,The Careenage,plongee,https://freedivingbarbados.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2397309723,The Careenage,plongee,https://www.divebarbadosblue.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2397309723,The Careenage,web,https://barbadosport.com/marine-services/,agents,actif,200,oui,2026-12-14
+lieu,osm/n2397309843,Shallow Draft,parc,http://www.nccbarbados.gov.bb/queens-park,wikidata,mort,0,non,2026-12-14
+lieu,osm/n2397309843,Shallow Draft,port,http://www.barbadosport.com/,wikidata,a_verifier,200,non,2026-12-14
+lieu,osm/n2397309843,Shallow Draft,web,https://barbadosport.com/?p=988168,agents,actif,200,oui,2026-12-14
+lieu,osm/n2397309843,Shallow Draft,web,https://barbadostoday.bb/2025/12/31/marina-facility-upgrades-attract-global-yachting-community/,agents,mort,0,non,2026-12-14
+lieu,osm/n2415285913,Atlantis Marina,port,https://hurricaneholemarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n2415285913,Atlantis Marina,port,https://www.atlantisbahamas.com/atlantis-marina-reservation-form,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n2529713489,Errol Flynn Marina Boatyard,web,https://www.moonjamaica.com/node/728,agents,actif,200,oui,2026-12-14
+lieu,osm/n2583867188,Marina Las Brujas,port,https://www.gaviota-grupo.com,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2583867188,Marina Las Brujas,web,https://cayosantamaria.info/marina.html,agents,actif,200,oui,2026-12-14
+lieu,osm/n2688938516,Kleine werf,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,osm/n2688938516,Kleine werf,plongee,https://www.groovediving.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2688938516,Kleine werf,plongee,https://www.scubalodge.com/en/PADI-Dive-Center-Curacao/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2712743730,Loggerhead Marina Aventura,port,https://www.loggerheadaventura.com,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2841958136,Suntex Marina at Hollywood,port,https://www.suntex.com/marina/hollywood,osm,mort,404,non,2026-12-14
+lieu,osm/n288869612,The Carenage,port,https://www.grenadayachtclub.com,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n2946368555,Muelle de la Marina de Guerra Revolucionariaa,web,https://www.cubanet.org/noticias/suspenden-transporte-en-bahia-de-la-habana-por-acumulacion-de-desechos-solidos/,agents,bloque,403,non,2026-12-14
+lieu,osm/n2947870628,Almendares,plongee,https://www.techdivingcuba.com/,osm,mort,0,non,2026-12-14
+lieu,osm/n3058029130,Port of Miami Cruise Terminals,administration,https://www.miami.gov/Parks-Public-Places/Marinas,agents,actif,200,oui,2026-12-14
+lieu,osm/n3058029130,Port of Miami Cruise Terminals,port,http://www.miamidade.gov/portmiami,wikidata,bloque,403,oui,2026-12-14
+lieu,osm/n3059042376,Duck Key Marina,plongee,https://brmscuba.com,osm,mort,0,non,2026-12-14
+lieu,osm/n3059042376,Duck Key Marina,port,https://marinaduckkey.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3060410048,Grassy Key Marina,web,https://grassykeymarinaflorida.com,agents,actif,200,oui,2026-12-14
+lieu,osm/n3060410108,Captain Hook's Marina & Dive Center,port,https://captainhooks.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3060410108,Captain Hook's Marina & Dive Center,web,https://www.captainhooks.com,agents,actif,200,oui,2026-12-14
+lieu,osm/n3060499556,Sea Dog Charters Marina,port,https://seadogcharters.net,osm,bloque,403,non,2026-12-14
+lieu,osm/n3060595241,Murray Marine,web,https://www.mapquest.com/us/florida/murray-marine-4312883,agents,a_verifier,202,non,2026-12-14
+lieu,osm/n3060595253,Hurricane Hole Marina,port,http://www.sunsetmarinakw.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n3060595253,Hurricane Hole Marina,web,http://hurricaneholekeywest.com,agents,actif,200,oui,2026-12-14
+lieu,osm/n3060595253,Hurricane Hole Marina,web,https://keywesttourist.com/marinas-boatyards/hurricane-hole-marina,agents,actif,200,oui,2026-12-14
+lieu,osm/n3067883937,Stock Island Yacht Club & Marina - Key West Harbour,port,https://spottswoodmarinas.com/stock-island-yacht-club/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3067883937,Stock Island Yacht Club & Marina - Key West Harbour,web,https://www.perrykeywest.com/?p=1832,agents,actif,200,oui,2026-12-14
+lieu,osm/n3101301760,Aquamania,web,https://www.simpsonbayresort.com/aqua-mania.asp,agents,actif,200,oui,2026-12-14
+lieu,osm/n3254873600,Marina Tarará,web,https://holiadventure.com/en/tour/52286/tour-pesca-a-fondo-en-tarara,agents,bloque,429,non,2026-12-14
+lieu,osm/n3291957080,Club Nautico Internacional Hemingway de La Habana,port,http://www.hemingwayyachtclub.org/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3358983501,Scouts BSA Florida Sea Base,port,https://caloosacove.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3358983501,Scouts BSA Florida Sea Base,web,https://seabaseha.org/,agents,actif,200,oui,2026-12-14
+lieu,osm/n3358983501,Scouts BSA Florida Sea Base,web,https://seabaseha.org/about-sea-base/,agents,actif,200,oui,2026-12-14
+lieu,osm/n3425101793,Conch Inn & Marina,port,https://www.conchinn.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3425101793,Conch Inn & Marina,web,https://familyvacationcritic.com/?p=577102,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n3447269396,Bay Street Marina,port,https://hurricaneholemarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3447269396,Bay Street Marina,port,https://www.baystreetmarina.com/reservations,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n355216885,Asiento Marina,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,osm/n355216885,Asiento Marina,plongee,https://thelittlegreenboat.eco/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n355216885,Asiento Marina,plongee,https://www.janthieldiving.com,osm,a_verifier,200,non,2026-12-14
+lieu,osm/n3660700768,Port de pêche de Vieux-Bourg,commune,http://petit-canal.fr,wikidata,actif,200,non,2026-12-14
+lieu,osm/n3666487431,Base de Pesca,port,http://www.hemingwayyachtclub.org/,osm,actif,200,oui,2026-12-14
+lieu,osm/n3766966878,Captain Marvin's,web,https://www.closestairportto.com/city/cayman-islands/west-bay/,agents,bloque,403,non,2026-12-14
+lieu,osm/n3766966878,Captain Marvin's,web,https://www.visitcaymanislands.com/es-ar/things-to-do/our-local-business/Capt-Marvin-s-Watersports-Ltd-2637,agents,bloque,403,non,2026-12-14
+lieu,osm/n4013157848,James Young Marina,web,https://bvitraveller.com/?p=3421,agents,actif,200,oui,2026-12-14
+lieu,osm/n4013157848,James Young Marina,web,https://www.navigare-yachting.com/documents/Navigare_Yachting_BVI_Base_info.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n4115456554,Bell Channel Club & Marina,port,https://www.grandbahamayachtclub.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n4115456554,Bell Channel Club & Marina,web,https://sarlesrealty.com/?p=261634,agents,mort,404,oui,2026-12-14
+lieu,osm/n4509681294,Cruise Ship Dock,web,https://www.cruisehive.com/aruba-cruise-port/132372,agents,actif,200,oui,2026-12-14
+lieu,osm/n4556357357,Terminal Amber Cove,web,https://cruzely.com/visiting-amber-cove-on-a-cruise-things-to-do-prices-map-and-more,agents,actif,200,oui,2026-12-14
+lieu,osm/n4595645711,Watson Island Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas,agents,actif,200,oui,2026-12-14
+lieu,osm/n4595645711,Watson Island Marina,administration,https://www.miami.gov/Parks-Public-Places/Marinas/Marina-Rates,agents,actif,200,oui,2026-12-14
+lieu,osm/n4595655909,Gate D East,port,http://www.miamidade.gov/portmiami,wikidata,bloque,403,non,2026-12-14
+lieu,osm/n4595655912,Gate G West,administration,https://www.miamidade.gov/portmiami/cruise-terminals.page,agents,bloque,403,non,2026-12-14
+lieu,osm/n4595655912,Gate G West,port,https://miamigov.com/Government/Departments-Organizations/Real-Estate-Asset-Management-DREAM/Marinas/Miamarina-at-Bayside,osm,actif,200,oui,2026-12-14
+lieu,osm/n4595655944,Gate J West,administration,https://www.miamidade.gov/portmiami/capital-improvements.page,agents,bloque,403,non,2026-12-14
+lieu,osm/n4595655944,Gate J West,administration,https://www.miamidade.gov/portmiami/library/portmiami-cruise-guide-street-map.pdf,agents,mort,404,non,2026-12-14
+lieu,osm/n4595655944,Gate J West,port,http://www.miamidade.gov/portmiami,wikidata,bloque,403,non,2026-12-14
+lieu,osm/n4595655944,Gate J West,port,https://miamigov.com/Government/Departments-Organizations/Real-Estate-Asset-Management-DREAM/Marinas/Miamarina-at-Bayside,osm,actif,200,oui,2026-12-14
+lieu,osm/n4595655983,Gate B East,administration,https://www.miami.gov/Parks-Public-Places/Marinas,agents,actif,200,oui,2026-12-14
+lieu,osm/n4595655983,Gate B East,port,http://www.miamidade.gov/portmiami,wikidata,bloque,403,non,2026-12-14
+lieu,osm/n4602482630,Sunsail Tortola,web,https://www.sunsail.com/yacht-charter/caribbean/bvi/useful-information,agents,actif,200,oui,2026-12-14
+lieu,osm/n4622719025,Marina Chapelín,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,non,2026-12-14
+lieu,osm/n4748755337,Yacht Club de la Martinique,commune,http://www.fortdefrance.fr,wikidata,actif,200,non,2026-12-14
+lieu,osm/n4748755337,Yacht Club de la Martinique,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,osm/n5465481321,Base Náutica Pesca Fly Avaloncuba,web,https://www.aardvarkmcleod.com/destination/isle-of-youth/,agents,actif,200,oui,2026-12-14
+lieu,osm/n5489297548,Newfound Harbor,web,https://www.floridastateparks.org/parks-and-trails/bahia-honda-state-park/experiences-amenities,agents,bloque,403,non,2026-12-14
+lieu,osm/n5577062183,Lonjamar Pesquera,commune,http://alcaldiademarcano.com.ve,wikidata,mort,0,non,2026-12-14
+lieu,osm/n622753000,Royal Marine Services,parc,https://www.mangrovepark.org/,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n6869955843,Groot Baai Marina,port,https://www.portstmaarten.com,wikidata,bloque,403,non,2026-12-14
+lieu,osm/n7039940533,Marlin Boca de Samá (Marina Samá),port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n7039940533,Marlin Boca de Samá (Marina Samá),web,https://www.holguincuba.net/marinas.html,agents,actif,200,oui,2026-12-14
+lieu,osm/n776041203,Governors Creek,port,https://www.ciyachtclub.ky/reservation,reservations-ports,verifie,200,non,2026-12-14
+lieu,osm/n776041203,Governors Creek,web,https://ciyachtclub.ky,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n776041203,Governors Creek,web,https://www.luxurytravelmagazine.com/news-articles/cayman-islands-yacht-club-is-relaunched-by-dart-realty,agents,a_verifier,200,non,2026-12-14
+lieu,osm/n821820418,Portland Harbour,web,https://fishbox.com/spot/bahamas/crooked-island-and-long-cay-district,agents,actif,200,oui,2026-12-14
+lieu,osm/n8420221834,Centro Marítimo de Oriente,commune,https://lecheria.gov.ve/,wikidata,actif,200,non,2026-12-14
+lieu,osm/n8420221834,Centro Marítimo de Oriente,web,https://cogoport.com/es-ES/knowledge-center/resources/port-info/puerto-la-cruz,agents,actif,200,oui,2026-12-14
+lieu,osm/n8768782729,Resorts World Bimini Mega Marina,port,https://biminibaymarina.com/reservation-request,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n8768782729,Resorts World Bimini Mega Marina,port,https://rwbimini.com/marina,osm,actif,200,oui,2026-12-14
+lieu,osm/n8768782729,Resorts World Bimini Mega Marina,web,https://www.rwbimini.com/transportation/marina/,agents,actif,200,oui,2026-12-14
+lieu,osm/n8913511624,Bahia Mar Resort and Yachting Center,port,https://bahiamaryachtingcenter.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n8913511624,Bahia Mar Resort and Yachting Center,port,https://bahiamaryachtingcenter.com/dockage-and-slips/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n8914015433,Port Royale Marina,parc,http://www.museumsinthesea.com/copenhagen/index.htm,wikidata,mort,0,non,2026-12-14
+lieu,osm/n8922500078,15th Street Marina Marathon (at Boot Key Harbor),port,https://www.bootkeymarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n8922500078,15th Street Marina Marathon (at Boot Key Harbor),web,https://bootkeymarina.com/dockage-rates-marathon-fl,agents,actif,200,oui,2026-12-14
+lieu,osm/n8922500078,15th Street Marina Marathon (at Boot Key Harbor),web,https://theboatgalley.com/things-to-know-before-entering-boot-key-harbor,agents,bloque,403,non,2026-12-14
+lieu,osm/n8922857152,Hawks Cay Resort Marina,plongee,https://brmscuba.com,osm,mort,0,non,2026-12-14
+lieu,osm/n8922857152,Hawks Cay Resort Marina,port,https://www.hawkscay.com/amenities/hawks-cay-marina,osm,actif,200,oui,2026-12-14
+lieu,osm/n8922857152,Hawks Cay Resort Marina,web,https://www.hawkscay.com/amenities/marina/,agents,actif,200,oui,2026-12-14
+lieu,osm/n8928599380,Banana Bay Resort & Marina,plongee,https://www.hallsdiving.com/,osm,mort,0,non,2026-12-14
+lieu,osm/n8928599380,Banana Bay Resort & Marina,port,https://www.bhotelsandresorts.com/banana-bay/,osm,actif,200,oui,2026-12-14
+lieu,osm/n8928610265,Marlin Bay Resort & Marina,plongee,https://www.hallsdiving.com/,osm,mort,0,non,2026-12-14
+lieu,osm/n8928610265,Marlin Bay Resort & Marina,port,https://www.marlinbay.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/n8928610265,Marlin Bay Resort & Marina,port,https://www.marlinbay.com/marina,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/n8928610265,Marlin Bay Resort & Marina,web,https://fla-keys.com/link/6421/18/bn/,agents,mort,404,oui,2026-12-14
+lieu,osm/n8928610265,Marlin Bay Resort & Marina,web,https://marlinbay.com,agents,actif,200,oui,2026-12-14
+lieu,osm/n9193924972,Port de Pêche de Bergevin,commune,https://www.pointeapitre.fr,wikidata,mort,0,non,2026-12-14
+lieu,osm/n9194749920,Port de L'Anse des Muries,commune,http://www.terredebas-lessaintes.com,wikidata,actif,200,non,2026-12-14
+lieu,osm/n9194755814,Port de Pêche de Saint Felix,commune,http://www.villedugosier.fr,wikidata,mort,0,non,2026-12-14
+lieu,osm/n9275528032,Port de Basse-Terre,commune,http://ville-basseterre.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/n9310643534,Port du Fond Curé,commune,https://www.mairiedeterredehaut.fr/,wikidata,actif,200,non,2026-12-14
+lieu,osm/n9310643534,Port du Fond Curé,plongee,https://www.dive-bouteille.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/r13328791,Sandyport Marina Village & Resort,web,https://sandyportmanagement.zendesk.com/hc/en-us/articles/360000112903-Marina-slips,agents,actif,200,oui,2026-12-14
+lieu,osm/r15741992,Oasis Marina,port,https://www.integramarinas.com/marinas/the-perry-marina/,reservations-ports,verifie,200,non,2026-12-14
+lieu,osm/r15741992,Oasis Marina,port,https://www.oasismarinas.com/,osm,mort,0,non,2026-12-14
+lieu,osm/r5263514,Aruba Nautical Club,web,https://aruba-cruisingguide.com/?p=78,agents,actif,200,oui,2026-12-14
+lieu,osm/r5263514,Aruba Nautical Club,web,https://aruba-cruisingguide.com/?p=86,agents,actif,200,oui,2026-12-14
+lieu,osm/r5972693,Dry Dock Marina,parc,http://www.brimstonehillfortress.org,wikidata,actif,200,non,2026-12-14
+lieu,osm/r9589206,Captain Oliver's Marina,parc,http://reservenaturelle-saint-martin.com/,wikidata,actif,200,non,2026-12-14
+lieu,osm/w1004992400,Blue Marlin Cove,port,https://bluemarlincove.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w1004992400,Blue Marlin Cove,port,https://bluemarlincove.com/blue-marlin-cove-marina/marina-reservation.shtml,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w1033568763,Marina Marlin Cayo Guillermo,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w1033568763,Marina Marlin Cayo Guillermo,web,https://www.lonelyplanet.fr/poi/cuba-provincedeciegodeavicg-marina-marlin-cayo-guillermo,agents,actif,200,oui,2026-12-14
+lieu,osm/w1067766711,Boynton Harbor Marina,parc,http://www.museumsinthesea.com/lofthus/index.htm,wikidata,mort,0,non,2026-12-14
+lieu,osm/w1067766711,Boynton Harbor Marina,web,https://boynton-beach.org/255/Marina-Waterfront,agents,actif,200,oui,2026-12-14
+lieu,osm/w1067766711,Boynton Harbor Marina,web,https://boynton.prod-as.govaccess.org/boynton-harbor-marina/marina-information/transient-dockage,agents,mort,0,non,2026-12-14
+lieu,osm/w1103929865,Seahaven Marina,port,https://seahavenmarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w1103929865,Seahaven Marina,port,https://seahavenmarina.com/boats/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w118031229,Pelican Harbor Marina,port,https://www.miamidade.gov/parks/pelican-harbor.asp,osm,bloque,403,oui,2026-12-14
+lieu,osm/w1187017153,Xquisite Catamaran Center,port,https://xquisite.center/,osm,actif,200,oui,2026-12-14
+lieu,osm/w1562762808,Port de Pêche de Sainte-Anne,commune,http://www.ville-sainteanne.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w1572061035,Fisherman's Village,port,https://biminibaymarina.com/reservation-request,reservations-ports,verifie,200,non,2026-12-14
+lieu,osm/w1572061035,Fisherman's Village,port,https://rwbimini.com/marina,osm,actif,200,oui,2026-12-14
+lieu,osm/w1572061035,Fisherman's Village,web,https://rwbimini.com/?p=4385,agents,actif,200,oui,2026-12-14
+lieu,osm/w174002280,Puerto Sans Souci,port,http://www.sansouci.com.do/en/index.html,wikidata,mort,404,non,2026-12-14
+lieu,osm/w174002280,Puerto Sans Souci,web,https://sansouci.com.do/en/marina/bartolome_colon_marina.html,agents,mort,404,non,2026-12-14
+lieu,osm/w174002280,Puerto Sans Souci,web,https://sansouci.com.do/en/port/sansouci-port-of-santo-domingo/technical-data.html,agents,mort,404,non,2026-12-14
+lieu,osm/w175467578,Coral Harbour Marina & Canal,plongee,https://stuartcove.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w182372729,Dr. A. C. Wathey Cruise Facility,port,https://www.portstmaarten.com,wikidata,bloque,403,non,2026-12-14
+lieu,osm/w182372729,Dr. A. C. Wathey Cruise Facility,web,https://portstmaarten.com/?p=945,agents,bloque,403,non,2026-12-14
+lieu,osm/w198597383,Sea Spray Marina,port,https://seasprayresort.com/marina/book-a-slip,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w222217794,Albany Resort Marina,port,https://www.albanymarina.com/booking-request-form,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w222217794,Albany Resort Marina,web,https://albanybahamas.com/marina,agents,actif,200,oui,2026-12-14
+lieu,osm/w225635697,Marigot Port and Fisheries Complex,web,https://dom767.com/dompages/marigot-fisheries-complex,agents,actif,200,oui,2026-12-14
+lieu,osm/w225635697,Marigot Port and Fisheries Complex,web,https://www.dom767.com/news/27-million-roseau-and-marigot-fisheries-rehabilitation-nearing-completion/,agents,actif,200,oui,2026-12-14
+lieu,osm/w263075237,Sea Isle Marina,port,https://seaislemarina.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/w263075237,Sea Isle Marina,web,https://www.marinadockage.com/?p=15511,agents,actif,200,oui,2026-12-14
+lieu,osm/w273006984,Hilton Fort Lauderdale Marina,port,https://17thstreetyachtbasin.com/dockwa-reservation/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w273006984,Hilton Fort Lauderdale Marina,port,https://www.hilton.com/en/hotels/fllgrhh-hilton-fort-lauderdale-marina/,osm,bloque,403,oui,2026-12-14
+lieu,osm/w273006984,Hilton Fort Lauderdale Marina,web,https://www.hilton.com/en/hotels/fllgrhh-hilton-fort-lauderdale-marina/hotel-info,agents,bloque,403,oui,2026-12-14
+lieu,osm/w273006984,Hilton Fort Lauderdale Marina,web,https://www.roomertravel.com/article/the-fort-lauderdale-marina-hotel-that-actually-earns-the-view.a6659,agents,bloque,403,oui,2026-12-14
+lieu,osm/w314353852,Marina del Venetur,commune,http://www.alcaldiasantiagomarino.gob.ve/,wikidata,mort,0,non,2026-12-14
+lieu,osm/w314353852,Marina del Venetur,port,http://www.venetur.gob.ve/index.php/Marinas/marinas.html,osm,mort,0,non,2026-12-14
+lieu,osm/w314665160,Marina Residencias Isla Paraiso,commune,https://lecheria.gov.ve/,wikidata,actif,200,non,2026-12-14
+lieu,osm/w314665160,Marina Residencias Isla Paraiso,port,http://www.venetur.gob.ve/index.php/Marinas/marinas.html,osm,mort,0,non,2026-12-14
+lieu,osm/w314665160,Marina Residencias Isla Paraiso,web,https://aroundus.com/p/165109198-isla-paraiso,agents,actif,200,oui,2026-12-14
+lieu,osm/w314937169,Marina Hotel VENETUR Maremares,commune,https://lecheria.gov.ve/,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w314937169,Marina Hotel VENETUR Maremares,port,http://www.venetur.gob.ve/index.php/Marinas/marinas.html,osm,mort,0,non,2026-12-14
+lieu,osm/w314937569,Marina Venetur Puerto La Cruz,commune,https://lecheria.gov.ve/,wikidata,actif,200,non,2026-12-14
+lieu,osm/w314937569,Marina Venetur Puerto La Cruz,port,http://www.venetur.gob.ve/index.php/Marinas/marinas.html,osm,mort,0,non,2026-12-14
+lieu,osm/w314937569,Marina Venetur Puerto La Cruz,web,https://www.meetings-conventions.com/Meeting-Event-Venues/Puerto-La-Cruz-Venezuela/Convention-Hotel/Hotel-Venetur-Maremares-p2822372,agents,bloque,403,oui,2026-12-14
+lieu,osm/w323507973,Bahia Honda Marina,web,https://www.floridastateparks.org/parks-and-trails/bahia-honda-state-park/experiences-amenities-0,agents,bloque,403,non,2026-12-14
+lieu,osm/w362793636,Ocean Reef Club Marina,port,https://www.oceanreef.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w362793636,Ocean Reef Club Marina,web,https://www.oceanreef.com/dockmaster-services/,agents,actif,200,oui,2026-12-14
+lieu,osm/w362883494,Key Largo Anglers Club,port,https://klac.org/,osm,actif,200,oui,2026-12-14
+lieu,osm/w365931027,St. Maarten Ship Yard,web,https://portstmaarten.com/slac/,agents,bloque,403,oui,2026-12-14
+lieu,osm/w365932286,Gateway Marina,plongee,https://www.blue-odyssey-diving.com/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/w365932286,Gateway Marina,web,https://www.visitstmaarten.com/?p=11577,agents,actif,200,oui,2026-12-14
+lieu,osm/w376395430,Kima Kalki Marina,parc,https://www.mangrovepark.org/,wikidata,actif,200,non,2026-12-14
+lieu,osm/w376395430,Kima Kalki Marina,plongee,https://thelittlegreenboat.eco/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/w376395430,Kima Kalki Marina,web,https://www.naarcuracao.com/en/tour-item/klein-curacao-catamaran-yacht/,agents,actif,200,oui,2026-12-14
+lieu,osm/w377040861,The Village Marina,parc,https://www.mangrovepark.org/,wikidata,actif,200,,2026-12-14
+lieu,osm/w377040861,The Village Marina,plongee,https://thelittlegreenboat.eco/,osm,actif,200,,2026-12-14
+lieu,osm/w377040861,The Village Marina,plongee,https://www.janthieldiving.com,osm,actif,200,,2026-12-14
+lieu,osm/w377040861,The Village Marina,web,https://spurexperiences.com/experiences/spanish-waters-sunset-cruise,agents,mort,404,,2026-12-14
+lieu,osm/w377040861,The Village Marina,web,https://www.curacao.com/en/questions/electricity/do-i-need-special-plugs-adaptors-for-my-devices-in-curacao,agents,actif,200,,2026-12-14
+lieu,osm/w382946788,Sands Harbor Resort & Marina,parc,http://www.museumsinthesea.com/copenhagen/index.htm,wikidata,mort,0,non,2026-12-14
+lieu,osm/w382946788,Sands Harbor Resort & Marina,port,https://www.sandsharbor.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w382946788,Sands Harbor Resort & Marina,port,https://www.sandsharbor.com/pompano-beach-marina-hotel,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w382958804,Lighthouse Point Marina,parc,http://www.museumsinthesea.com/copenhagen/index.htm,wikidata,mort,0,non,2026-12-14
+lieu,osm/w382958804,Lighthouse Point Marina,port,https://lhpmarina.com/,osm,bloque,403,non,2026-12-14
+lieu,osm/w382958804,Lighthouse Point Marina,port,https://www.port32marinas.com/p32marinas/lighthouse-point,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w396013568,Bayside Marina,commune,http://www.islamorada.fl.us,wikidata,actif,200,non,2026-12-14
+lieu,osm/w396013568,Bayside Marina,port,https://stores.basspro.com/us/fl/islamorada/81576-overseas-highway-22264191.html,osm,mort,404,non,2026-12-14
+lieu,osm/w41423678,Port de pêche de Trois-Rivières,commune,https://villetroisrivieres.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w435578463,Grove Harbour Marina,port,https://groveharbourmarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w435844296,Coral Reef Yacht Club,port,https://www.coralreefyachtclub.org/,osm,actif,200,oui,2026-12-14
+lieu,osm/w435844296,Coral Reef Yacht Club,web,https://coralreefyacht.clubhouseonline-e3.com/ABOUT/Visitors,agents,actif,200,oui,2026-12-14
+lieu,osm/w436265225,Delray Harbor Club Marina,parc,https://discover.pbcgov.org/waterutilities/Pages/Wetlands.aspx,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w436265225,Delray Harbor Club Marina,port,http://dhcmarina.com/index.html,osm,mort,404,oui,2026-12-14
+lieu,osm/w473381568,Marina de Baie-Mahault,commune,https://www.baiemahault.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w473381568,Marina de Baie-Mahault,web,https://www.marfret.com/en/ports/Pointe-a-Pitre,agents,actif,200,oui,2026-12-14
+lieu,osm/w474942781,Club Nautico La Parguera,plongee,https://www.paradisescubasnorkelingpr.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w474942781,Club Nautico La Parguera,web,https://www.discoverpuertorico.com/index.php/es/profile/la-parguera-bioluminescent-bay/9054,agents,bloque,403,oui,2026-12-14
+lieu,osm/w474942781,Club Nautico La Parguera,web,https://www.plateapr.com/en/directory/oeste/lajas/restaurantes/restaurante-el-turrumote-club-nautico-de-la-parguera,agents,a_verifier,202,non,2026-12-14
+lieu,osm/w481554270,Port de Morne Rouge,commune,http://villelamentin971.fr/,wikidata,mort,0,non,2026-12-14
+lieu,osm/w481554270,Port de Morne Rouge,web,https://archimer.ifremer.fr/doc/00912/102382/113644.pdf,agents,a_verifier,200,non,2026-12-14
+lieu,osm/w481554270,Port de Morne Rouge,web,https://la1ere.franceinfo.fr/economie/peche?r=guadeloupe,agents,actif,200,oui,2026-12-14
+lieu,osm/w481807869,Port de Péche Baillargent,commune,http://villepointenoire.fr/,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w481807869,Port de Péche Baillargent,plongee,https://lesbaillantestortues.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w48232717,Marina Marlin,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w489494924,NSU Vessel Basin,port,https://www.porteverglades.net/,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w489494924,NSU Vessel Basin,web,https://handwiki.org/wiki/Organization:Nova_Southeastern_University_Oceanographic_Center,agents,actif,200,oui,2026-12-14
+lieu,osm/w491885487,Santa Barbara Marina,plongee,https://thelittlegreenboat.eco/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/w491885487,Santa Barbara Marina,port,https://www.serubocamarina.com/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w491941323,Seru Boca Marina,port,https://www.serubocamarina.com/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w493483962,Old Wooden Bridge Guest Cottages & Marina LLC,web,https://www.floridarambler.com/?p=30167,agents,actif,200,oui,2026-12-14
+lieu,osm/w494903704,Sunshine Key Marina,port,http://www.rvonthego.com/florida/sunshine-key-rv-resort-marina/,osm,actif,200,oui,2026-12-14
+lieu,osm/w494903704,Sunshine Key Marina,web,https://www.rvonthego.com/sunshine-key-rv-resort.html,agents,actif,200,oui,2026-12-14
+lieu,osm/w522138607,Hawksbill Marina,web,https://century21tci.com/en/d/hawksbill-marina-land-for-sale-turks-caicos-1153036,agents,bloque,403,non,2026-12-14
+lieu,osm/w522512644,Hawks Nest Marina,web,https://www.hawks-nest.com/contact-us,agents,actif,200,oui,2026-12-14
+lieu,osm/w522613051,Nassau Harbour Club Marina,port,https://hurricaneholemarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w522947109,Marinas & Náutica Marlin Isabela,port,https://www.marinasmarlin.com/marine/reservation,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w549421670,Cocoplum Yacht Club,port,https://www.cocoplumyachtclub.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w583234855,Ambergris Cay Marina,port,https://www.ambergriscay.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w583234855,Ambergris Cay Marina,web,https://www.hautelivingsf.com/2026/09/02/ambergris-cay-the-luxurious-and-private-side-of-turks-and-caicos/,agents,bloque,403,oui,2026-12-14
+lieu,osm/w583234855,Ambergris Cay Marina,web,https://www.upgradedpoints.com/travel/hotels/ambergris-cay-private-island-resort-turks-and-caicos-review/,agents,actif,200,oui,2026-12-14
+lieu,osm/w593998193,Hurricane Hole Marina,port,https://hurricaneholemarina.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w593998193,Hurricane Hole Marina,port,https://hurricaneholemarina.com/reservations/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w593998193,Hurricane Hole Marina,web,https://superyachtnews.com/business/installation-of-floating-docks-at-hurricane-hole,agents,actif,200,oui,2026-12-14
+lieu,osm/w593998193,Hurricane Hole Marina,web,https://yachtbuyer.com/en/news/hurricane-hole-marina-reopens-following-refurbishment,agents,actif,200,oui,2026-12-14
+lieu,osm/w62186626,Spanish Bay Reef,web,https://dive.site/pt/explore/site/spanish-bay-reef-4RKV,agents,bloque,403,oui,2026-12-14
+lieu,osm/w639831094,Morne Cabri,commune,http://www.mairie-lelamentin.fr,wikidata,actif,200,oui,2026-12-14
+lieu,osm/w639831094,Morne Cabri,parc,http://www.pnr-martinique.com/,wikidata,actif,301,non,2026-12-14
+lieu,osm/w669015263,Budget Marine,web,https://budgetmarine.com/locations/budget-marine-st-kitts/,agents,actif,200,oui,2026-12-14
+lieu,osm/w73928595,Palm Cay Marina,port,https://palmcay.com/call-to-action/marina-reservations/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w73928596,Blue Water Cay Marina,port,https://legendarybluewatercay.com/reserve-online/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w76692192,Sunset Harbour Yacht Club,port,https://sunsetharbouryc.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w77431514,Coral Harbour Canal,plongee,https://stuartcove.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w80397059,Venice Bay Canal & Marina,web,https://www.bettermcrbahamas.com/sold/detail/585-l-586-2012070532225215/oceanfront-venice-bay-lot-venice-bay-south-ocean-np,agents,actif,200,oui,2026-12-14
+lieu,osm/w828589972,Coast Guard Basin,port,https://www.faroblancoresort.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w88096686,Pier 66 Marina,port,https://www.piersixtysixmarina.com/,reservations-ports,verifie,200,oui,2026-12-14
+lieu,osm/w88096686,Pier 66 Marina,web,https://iyba.org/event/september-2026-sales-charter-open-house,agents,actif,200,oui,2026-12-14
+lieu,osm/w958982447,Bill Bird Marina,administration,https://www.miamidade.gov/parks/wet-slips.asp,agents,bloque,403,non,2026-12-14
+lieu,osm/w958982447,Bill Bird Marina,port,https://www.miamiandbeaches.com/thing-to-do/water-activities/bill-bird-marina/2914,osm,actif,200,oui,2026-12-14
+lieu,osm/w961585508,Grandview Palace Marina,port,https://grandviewpalacemarina.com,osm,actif,200,oui,2026-12-14
+lieu,osm/w961585508,Grandview Palace Marina,web,https://www.denisonyachtsales.com/marina-search/find-marinas-in-Florida/Grandview-Palace-Yacht-Club-in-North-Bay-Village/1573,agents,actif,200,oui,2026-12-14
+lieu,osm/w961607051,Sunset Marina,port,http://www.sunsetmarinakw.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w962279125,Marathon Marina & Boat Yard,port,https://marathonmarinaresort.com,osm,bloque,403,non,2026-12-14
+lieu,osm/w963468881,Browns Marina,port,https://www.brownsmarinabimini.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w963468881,Browns Marina,web,https://brownsmarinabimini.com,agents,actif,200,oui,2026-12-14
+lieu,osm/w963636207,Sunrise Marina,parc,http://www.museumsinthesea.com/copenhagen/index.htm,wikidata,mort,0,non,2026-12-14
+lieu,osm/w963636207,Sunrise Marina,port,https://www.sunrisemarina.com,osm,actif,200,oui,2026-12-14
+lieu,osm/w965364676,Bud n'Mary's Marina,commune,http://www.islamorada.fl.us,wikidata,actif,200,non,2026-12-14
+lieu,osm/w965364676,Bud n'Mary's Marina,plongee,https://www.keydives.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w965364676,Bud n'Mary's Marina,port,https://www.budnmarys.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w965364676,Bud n'Mary's Marina,web,https://budnmarys.com/events/boat-dockage,agents,actif,200,oui,2026-12-14
+lieu,osm/w965364676,Bud n'Mary's Marina,web,https://www.budnmarys.com/about-bud-n-marys/,agents,actif,200,oui,2026-12-14
+lieu,osm/w965369753,Plantation Yacht Harbor Marina,commune,http://www.islamorada.fl.us,wikidata,actif,200,non,2026-12-14
+lieu,osm/w965369753,Plantation Yacht Harbor Marina,port,https://www.islamorada.fl.us/,osm,a_verifier,200,non,2026-12-14
+lieu,osm/w965369753,Plantation Yacht Harbor Marina,web,https://islamorada.fl.us/427/Plantation-Yacht-Harbor-Marina,agents,actif,200,oui,2026-12-14
+lieu,osm/w965374081,IslaMarina,commune,http://www.islamorada.fl.us,wikidata,actif,200,non,2026-12-14
+lieu,osm/w965374081,IslaMarina,port,https://islamarinakeys.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w965392909,Caribee Boat Sales & Marina,commune,http://www.islamorada.fl.us,wikidata,actif,200,non,2026-12-14
+lieu,osm/w965392909,Caribee Boat Sales & Marina,port,https://www.caribeeboats.com/,osm,actif,200,oui,2026-12-14
+lieu,osm/w985663079,Salt River Marina,administration,https://dpnr.vi.gov/press_releases/hurricane-preparation-guidelines-for-boaters-in-the-u-s-virgin-islands,agents,actif,200,oui,2026-12-14
+lieu,osm/w985663079,Salt River Marina,parc,https://www.nps.gov/chri/index.htm,wikidata,actif,200,non,2026-12-14
