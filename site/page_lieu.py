@@ -504,6 +504,10 @@ def texte_horaires(brut):
     return texte[:1].upper() + texte[1:]
 
 
+# Un formulaire payant le dit sur sa ligne (SailClear, abonnement annuel) : Portolea n'est pas rémunéré pour cette mise en relation.
+MENTION_PAYANT = " · solution payante : Portolea n’est pas rémunéré, simple mise en relation"
+
+
 def bloc_clearance(bureau, formulaires):
     """Module « Clearance » (D099, revu le 14/12) : où et quand, puis les démarches dans l'ordre, chacune avec son bouton,
     puis Bateau et équipage. Les conseils de chaque formulaire et les rappels se replient sous « Détails »."""
@@ -518,7 +522,8 @@ def bloc_clearance(bureau, formulaires):
     etapes = "".join(
         f'<li><span class="l-clearance__quoi"><strong>{e(f["nom"])}</strong>'
         f'<span class="l-clearance__statut">{"Obligatoire" if f["statut"] == "obligatoire" else "Conseillé"} · '
-        f'{e(TYPES_FORMULAIRE[f["type"]].lower())}{" · service privé" if f["fiabilite"] != "officiel" else ""}</span></span>'
+        f'{e(TYPES_FORMULAIRE[f["type"]].lower())}{" · service privé" if f["fiabilite"] != "officiel" else ""}'
+        f'{MENTION_PAYANT if "payant" in (f["note"] or "").lower() else ""}</span></span>'
         f'<a class="n-btn n-btn--secondaire" href="{e(f["url"])}" rel="noopener nofollow" target="_blank">Remplir'
         f'{icones.svg("external-link")}</a></li>' for f in formulaires)
     etapes += ('<li><span class="l-clearance__quoi"><strong>Au bureau</strong><span class="l-clearance__statut">Pavillon Q hissé, '
