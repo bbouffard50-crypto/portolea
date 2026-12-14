@@ -676,7 +676,7 @@ class Fiche(unittest.TestCase):
         textes = re.findall(r"\{\n    chapo: .*?\n  \}", js, re.S)
         self.assertEqual(len(textes), 5)
         cles = [set(re.findall(r"(\w+): (?:'|function)", x)) - {"houleBas"} for x in textes]
-        self.assertTrue(all(x == cles[0] and len(x) == 15 for x in cles), cles)
+        self.assertTrue(all(x == cles[0] and len(x) == 18 for x in cles), cles)  # D104 : + sargasses, vu, source
         for lg in ("de", "es", "pl", "en"):
             self.assertIn(f"LANGUE === '{lg}' ? {{", js)
         avis = FICHIERS["assets/avis.js"]

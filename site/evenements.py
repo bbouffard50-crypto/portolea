@@ -6,6 +6,7 @@ calendrier en JSON (/assets/evenements.json). Rien n'affiche la source (D036) : 
 """
 import csv
 import re
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -73,6 +74,13 @@ def jours_semaine(quand):
     return [x for x, j in enumerate(JOURS) if re.search(rf"\b(tous les|chaque) {j}s?\b", q)]
 
 
+def a_venir(prochaine, aujourdhui=None):
+    """La prochaine édition « début/fin » si elle n'est pas finie, sinon "" : une date passée ne s'affiche plus (D104),
+    la fiche retombe sur la phrase « quand » jusqu'à ce que la veille (D073) lise la nouvelle édition."""
+    fin = (prochaine or "").split("/")[-1]
+    return prochaine if fin and fin >= (aujourdhui or date.today()).isoformat() else ""
+
+
 def publics(evenements, chemins_lieux):
     """Le calendrier pour le navigateur (générateur d'itinéraire) : clés courtes, pas de source ni de texte long. `p` : dates de
     la prochaine édition (début, fin) ; `j` : jours d'un rendez-vous hebdomadaire ; `c` : son effet sur le mouillage (D074)."""
@@ -80,7 +88,7 @@ def publics(evenements, chemins_lieux):
     for ev in evenements:
         item = {"i": ev["id"], "n": ev["nom"], "g": ev["genre"], "m": ev["mois"], "q": ev["quand"], "v": ev["ville"],
                 "la": round(ev["lat"], 4), "lo": round(ev["lon"], 4)}
-        if ev.get("prochaine") and "/" in ev["prochaine"]:
+        if "/" in a_venir(ev.get("prochaine")):
             item["p"] = ev["prochaine"].split("/")[:2]
         jours = jours_semaine(ev.get("quand", ""))
         if jours:

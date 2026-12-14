@@ -4,6 +4,7 @@ Usage : python3 etl/meteo.py
   Deux requêtes sur toute la zone pilote auprès de l'ERDDAP de PacIOOS (Université d'Hawaï), qui redistribue
   les modèles de la NOAA : WaveWatch III (houle et mer, maille de 0,5°) et GFS (vent à 10 m, air à 2 m,
   température de surface de la mer, maille de 0,5°). Données libres d'usage et de redistribution, sans garantie.
+  Y ajoute le risque de sargasses de la côte la plus proche (etl/sargasses.py, NOAA/AOML), observé la veille.
   Écrit data/meteo/<chemin de la fiche>.json, servi par le site sous /meteo/ (build.py) et lu par lieu.js.
   À relancer après chaque passage du modèle (toutes les 6 h) ; la page signale une prévision trop ancienne.
 """
@@ -149,12 +150,20 @@ def main():
     url_vagues, url_gfs = requetes(t0)
     vagues, gfs = lire(telecharger(url_vagues)), lire(telecharger(url_gfs))
     produite = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    import sargasses  # importé ici : sargasses.py reprend km() de ce module
+    try:
+        sarg = sargasses.releves()  # (date d'observation, index) ; une panne de la NOAA ne prive pas de la météo
+    except Exception as ex:  # noqa: BLE001
+        print(f"Sargasses indisponibles : {ex}")
+        sarg = None
     ecrites, sans = set(), []
     for lieu in fiche_auto.escales(d, set()):
         p = prevision(lieu, d["par_cle"][lieu["zone_key"]]["pays"], vagues, gfs, produite)
         if p is None:
             sans.append(lieu["nom"])
             continue
+        if sarg and (n := sargasses.niveau(sarg[1], lieu["lat"], lieu["lon"])) is not None:
+            p["sargasses"] = {"niveau": n, "observe": sarg[0]}
         cible = SORTIE / fichier(d, lieu)
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -11,31 +11,36 @@
     retard: 'Aktualisierung überfällig: neuere Vorhersage prüfen.', vers: '· gegen ', a: ' bis ', nds: 'kn',
     abrite: 'geschützter Sektor', nonAbrite: 'Schutz auf dieser Seite nicht bestätigt',
     roule: 'am Ankerplatz kann es rollen', calme: 'außerhalb der bekannten Schwell-Sektoren',
-    vent: 'Wind', houle: 'Dünung', houleBas: 'Dünung', mer: 'See', eau: 'Wasser', heure: 'Zeit', air: 'Luft'
+    vent: 'Wind', houle: 'Dünung', houleBas: 'Dünung', mer: 'See', eau: 'Wasser', heure: 'Zeit', air: 'Luft',
+    sargasses: 'Sargassum', niveaux: ['gering', 'beobachten', 'mittel', 'hoch'], vu: 'Satellit, ', source: 'Anlandungsrisiko an der nächsten Küste, per Satellit beobachtet (NOAA/AOML). Keine Vorhersage.'
   } : LANGUE === 'es' ? {
     chapo: function (km, date, h) { return 'Mar adentro, a ' + km + ' km de la escala. Previsión del ' + date + ' a las ' + h + ', hora local.'; },
     retard: 'Actualización atrasada: consulte una previsión más reciente.', vers: '· hacia las ', a: ' a ', nds: 'kn',
     abrite: 'sector abrigado', nonAbrite: 'abrigo no confirmado por este lado',
     roule: 'puede haber balanceo en el fondeadero', calme: 'fuera de los sectores de balanceo conocidos',
-    vent: 'Viento', houle: 'Mar de fondo', mer: 'Mar', eau: 'Agua', heure: 'Hora', air: 'Aire'
+    vent: 'Viento', houle: 'Mar de fondo', mer: 'Mar', eau: 'Agua', heure: 'Hora', air: 'Aire',
+    sargasses: 'Sargazo', niveaux: ['bajo', 'a vigilar', 'medio', 'alto'], vu: 'satélite, ', source: 'Riesgo de varamiento en la costa más cercana, observado por satélite (NOAA/AOML). No es una previsión.'
   } : LANGUE === 'pl' ? {
     chapo: function (km, date, h) { return 'Na morzu, ' + km + ' km od miejsca postoju. Prognoza z ' + date + ', godz. ' + h + ' czasu lokalnego.'; },
     retard: 'Aktualizacja opóźniona: sprawdź nowszą prognozę.', vers: '· około ', a: ' do ', nds: 'kn',
     abrite: 'sektor osłonięty', nonAbrite: 'osłona z tej strony niepotwierdzona',
     roule: 'kotwicowisko może być rozkołysane', calme: 'poza znanymi sektorami rozkołysu',
-    vent: 'Wiatr', houle: 'Martwa fala', mer: 'Morze', eau: 'Woda', heure: 'Godzina', air: 'Powietrze'
+    vent: 'Wiatr', houle: 'Martwa fala', mer: 'Morze', eau: 'Woda', heure: 'Godzina', air: 'Powietrze',
+    sargasses: 'Sargasy', niveaux: ['niskie', 'do obserwacji', 'średnie', 'wysokie'], vu: 'satelita, ', source: 'Ryzyko wyrzucenia na najbliższy brzeg, obserwowane z satelity (NOAA/AOML). To nie prognoza.'
   } : LANGUE === 'en' ? {
     chapo: function (km, date, h) { return 'Offshore, ' + km + ' km from the anchorage. Forecast issued ' + date + ' at ' + h + ', local time.'; },
     retard: 'Update overdue: check a more recent forecast.', vers: '· around ', a: ' to ', nds: 'kn',
     abrite: 'sheltered sector', nonAbrite: 'shelter not confirmed on this side',
     roule: 'the anchorage may roll', calme: 'outside known rolly sectors',
-    vent: 'Wind', houle: 'Swell', mer: 'Sea', eau: 'Water', heure: 'Time', air: 'Air'
+    vent: 'Wind', houle: 'Swell', mer: 'Sea', eau: 'Water', heure: 'Time', air: 'Air',
+    sargasses: 'Sargassum', niveaux: ['low', 'watch', 'medium', 'high'], vu: 'satellite, ', source: 'Risk of strandings on the nearest coast, observed by satellite (NOAA/AOML). Not a forecast.'
   } : {
     chapo: function (km, date, h) { return 'Au large, à ' + km + ' km de l’escale. Prévision du ' + date + ' à ' + h + ', heure locale.'; },
     retard: 'Mise à jour en retard : vérifiez une prévision plus récente.', vers: '· vers ', a: ' à ', nds: 'nds',
     abrite: 'secteur abrité', nonAbrite: 'abri non confirmé de ce côté',
     roule: 'le mouillage peut rouler', calme: 'hors des secteurs rouleurs connus',
-    vent: 'Vent', houle: 'Houle', mer: 'Mer', eau: 'Eau', heure: 'Heure', air: 'Air'
+    vent: 'Vent', houle: 'Houle', mer: 'Mer', eau: 'Eau', heure: 'Heure', air: 'Air',
+    sargasses: 'Sargasses', niveaux: ['faible', 'à surveiller', 'moyen', 'fort'], vu: 'satellite, ', source: 'Risque d’échouage sur la côte la plus proche, observé par satellite (NOAA/AOML). Pas une prévision.'
   };
   var meteo = page.querySelector('[data-meteo]');
   if (meteo) {
@@ -88,6 +93,18 @@
       bloc.appendChild(el('dd', '', c[1]));
       resume.appendChild(bloc);
     });
+    // Sargasses (etl/sargasses.py) : constat satellite de la veille, retiré au-delà de 3 jours (D104).
+    var sg = p.sargasses;
+    if (sg && T.niveaux[sg.niveau] && (maintenant - new Date(sg.observe + 'T12:00:00Z').getTime()) / 86400000 < 3) {
+      var cellule = el('div', 'l-meteo__sargasses');
+      cellule.title = T.source;
+      cellule.appendChild(el('dt', '', T.sargasses));
+      var dd = el('dd');
+      dd.appendChild(el('span', ['n-badge n-badge--succes', 'n-badge', 'n-badge n-badge--alerte', 'n-badge n-badge--danger'][sg.niveau], T.niveaux[sg.niveau]));
+      dd.appendChild(el('small', '', ' ' + T.vu + new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(sg.observe + 'T12:00:00Z'))));
+      cellule.appendChild(dd);
+      resume.appendChild(cellule);
+    }
 
     var jours = [], parJour = {};
     pas.forEach(function (x) {

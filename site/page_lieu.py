@@ -1173,7 +1173,7 @@ def bloc_agenda(lieu, liste):
     for ev in liste:
         libelle, icone = evenements.GENRES[ev["genre"]]
         prochaine = ""
-        if ev["prochaine"]:
+        if evenements.a_venir(ev["prochaine"]):
             debut, _, fin = ev["prochaine"].partition("/")
             prochaine = f' <span class="l-agenda__dates">Prochaine édition : {"du " + date_fr(debut) + " au " + date_fr(fin) if fin and fin != debut else "le " + date_fr(debut)}.</span>'
         conseil = f'<p class="l-agenda__conseil">{icones.svg("anchor")}{e(ev["conseil"])}</p>' if ev["conseil"] else ""
@@ -1190,7 +1190,7 @@ def evenements_json_ld(liste, url, lieu):
     """Les éditions datées, en Event schema.org : les moteurs les lient à la fiche."""
     graphe = []
     for ev in liste:
-        if not ev["prochaine"]:
+        if not evenements.a_venir(ev["prochaine"]):
             continue
         debut, _, fin = ev["prochaine"].partition("/")
         graphe.append({"@type": "Event", "name": ev["nom"], "startDate": debut, "endDate": fin or debut, "description": ev["texte"],

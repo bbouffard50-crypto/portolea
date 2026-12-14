@@ -3,6 +3,7 @@
 # Le site de nuit reprend le calendrier sur dev ; la production à la promotion suivante.
 # Secret du dépôt : GEMINI_API_KEY (sans lui, la veille tourne sans LLM). Lancé à la main, « essai » ne commite rien ;
 # un push sur la branche veille-essai lance aussi un essai (pour éprouver un changement du script avant de le mettre sur main).
+# Le lundi, l'alarme de fraîcheur (etl/fraicheur.py, D104) suit et envoie son rapport au fondateur s'il contient une alerte.
 name: Veille des événements
 on:
   push:
@@ -48,3 +49,9 @@ jobs:
           git commit -qm "Veille des événements : passage du $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
+      - name: Alarme de fraîcheur (D104)
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          RESEND_CLE: ${{ secrets.RESEND_CLE }}
+          VIDEOS_DESTINATAIRE: ${{ secrets.VIDEOS_DESTINATAIRE }}
+        run: python3 etl/fraicheur.py --envoyer
