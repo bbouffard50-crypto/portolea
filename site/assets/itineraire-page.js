@@ -119,7 +119,7 @@
   function nombre(x, decimales) { return x.toFixed(decimales == null ? 1 : decimales).replace('.', ',').replace(/,0$/, ''); }
   function milles(x, decimales) { return x < 2 ? T('{n} mille', { n: nombre(x, decimales) }) : T('{n} milles', { n: nombre(x, decimales) }); }
   function pluriel(n, mot, mots) { return n + ' ' + (n > 1 ? mots || mot + 's' : mot); }
-  function heure(hhmm) { var p = hhmm.split(':'); return +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
+  function heure(hhmm) { var p = hhmm.split(':'); return LANGUE.slice(0, 2) !== 'fr' ? +p[0] + ':' + p[1] : +p[0] + ' h' + (p[1] === '00' ? '' : ' ' + p[1]); }
   function duree(h) { var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60; return hh ? hh + ' h' + (mm ? ' ' + ('0' + mm).slice(-2) : '') : mm + ' min'; }
   function enJours(h) { var t = Math.round(h); return t < 36 ? duree(h) : Math.floor(t / 24) + ' j' + (t % 24 ? ' ' + t % 24 + ' h' : ''); }   // une traversée : « 3 j 20 h »
   function dateLongue(iso, annee) {
@@ -164,7 +164,9 @@
     for (var n = m.length; n > 0; n--) if (m[n - 1].indexOf('ile:') === 0) return D.zones[m.slice(0, n).join('/')] || D.zones[l.p] || '';
     return D.zones[l.p] || '';
   }
-  function pays(code) { return D.zones[code] || code; }
+  /* Le nom d'un pays dans la langue de la page (D.np, Wikidata) ; en français, celui des zones. */
+  function nomLocal(code) { return LANGUE.slice(0, 2) !== 'fr' && D.np && D.np[code] && D.np[code][LANGUE.slice(0, 2)]; }
+  function pays(code) { return nomLocal(code) || D.zones[code] || code; }
   function nomLieu(cle, lien) {
     var l = lieu(cle);
     return lien && l.u ? '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(court(cle)) + '</a>' : esc(court(cle));
@@ -721,8 +723,8 @@
     return [T('Entrée {pays} {quand}', { pays: auLa(l.p), quand: quand }), details.join(' ')];
   }
   /* « de la Martinique », « de Sainte-Lucie » ; « à la Martinique », « à Sainte-Lucie ». */
-  function deLe(code) { return de(avecArticle(code)); }
-  function auLa(code) { return a(avecArticle(code)); }
+  function deLe(code) { return nomLocal(code) || de(avecArticle(code)); }   // hors français, la préposition est dans la phrase traduite
+  function auLa(code) { return nomLocal(code) || a(avecArticle(code)); }
   /* ---- traversées de plusieurs jours : une journée de départ (nuit_en_mer), des journées au large (en_mer), l'atterrissage ---- */
   /* La traversée dont la journée x fait partie : le rang de sa journée de départ, sinon -1. */
   function passage(x) {
@@ -789,7 +791,7 @@
     return '<div class="i-formulaires"><p class="i-formulaires__titre">' + T('Formulaires en ligne') + '</p><ul>' + liste.map(function (f) {
       return '<li><a class="n-btn n-btn--secondaire" href="' + esc(f.u) + '" target="_blank" rel="noopener nofollow">' + esc(f.n) + ico('external-link') + '</a>'
         + '<span>' + (f.s ? T('Obligatoire') : T('Conseillé')) + (f.o ? '' : ' · ' + T('service privé')) + '</span></li>';
-    }).join('') + '</ul><p class="i-formulaires__papiers">' + ico('ship-wheel') + '<span><a href="/fr/compte/#papiers">' + T('Préparer mes papiers') + '</a> '
+    }).join('') + '</ul><p class="i-formulaires__papiers">' + ico('ship-wheel') + '<span><a href="/' + LANGUE.slice(0, 2) + '/compte/#papiers">' + T('Préparer mes papiers') + '</a> '
       + T('une fois pour toutes : fichier SailClear et liste d’équipage, gardés sur votre appareil.') + '</span></p></div>';
   }
   /* Clearance : où elle se fait, quand, en combien de temps, ce qu'il faut savoir. Le fil de la journée la replace à son heure. */

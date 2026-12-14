@@ -25,6 +25,7 @@ import donnees as donnees_site  # noqa: E402
 import evaluation  # noqa: E402
 import evenements  # noqa: E402
 import fiche_auto  # noqa: E402
+import i18n  # noqa: E402
 import passages  # noqa: E402
 import referentiel  # noqa: E402
 from meteo import FUSEAUX  # noqa: E402
@@ -417,7 +418,9 @@ def construire(d, a_construire=None, rangs=None):
                 if texte:
                     textes[cle] = texte
     moteur = {
-        "lieux": lieux, "zones": dict(sorted(zones.items())), "liees": {z: l for z, l in LIEES.items() if z in zones},
+        "lieux": lieux, "zones": dict(sorted(zones.items())),
+        # noms des pays dans les autres langues (Wikidata) : « Clearance out of Grenada », pas « of de la Grenade »
+        "np": {c: {lg: i18n.libelle(c, lg) for lg in i18n.AUTRES if i18n.libelle(c, lg)} for c in sorted(zones) if "/" not in c}, "liees": {z: l for z, l in LIEES.items() if z in zones},
         "vaut": {z: v for z, v in VAUT.items() if z in zones and v in zones},
         "noeuds": graphe["noeuds"], "aretes": graphe["aretes"],
         "ponts": {p["cle"]: {"nom": p["nom"], "e": p["entree"], "s": p["sortie"], "j": p["jours"], "etat": p["etat"]} for p in passages.ponts()},
