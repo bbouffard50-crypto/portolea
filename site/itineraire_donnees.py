@@ -196,12 +196,17 @@ def bureaux(lieux, graphe):
     escale hors de la baie du bureau (MEME_BAIE, ou nommée par la table : colonne aussi). La sortie, elle, se fait en voisin."""
     par_lieu = {c["lieu"]: c for c in passages.clearance() if c["lieu"]}
     par_cle = {e["k"]: e for e in lieux}
+    # Bureau de marina (sens « marina », Fort Louis) : il ne sert que son escale, les voisines vont au bureau du port.
+    marinas = {cle for cle, c in par_lieu.items() if c["sens"] == "marina"}
     directe = {pays for pays, r in passages.formalites().items() if r["entree_directe"] == "oui"}
     colle, vol, mer = MEME_BAIE
     sortie, mers = {}, {}
-    for cle, (siege, ecart) in _voisines(lieux, list(par_lieu)).items():
+    voisines = _voisines(lieux, [cle for cle in par_lieu if cle not in marinas])
+    voisines.update({cle: (cle, 0.0) for cle in marinas if cle in par_cle})
+    for cle, (siege, ecart) in voisines.items():
         c, e, s = par_lieu[siege], par_cle[cle], par_cle[siege]
-        sortie[cle] = {"nom": c["nom"], "h": {str(j): plages for j, plages in c["horaires"].items()}, "d": c["duree_h"], "f": c["fiabilite"]}
+        sortie[cle] = {"nom": c["nom"], "h": {str(j): plages for j, plages in c["horaires"].items()}, "d": c["duree_h"], "f": c["fiabilite"],
+                       "b": c["cle"]}  # D099 : le bureau, pour ses formulaires en ligne propres (Marigot, Gustavia)
         if c["note"]:
             sortie[cle]["n"] = c["note"]
         if ecart:
@@ -418,6 +423,9 @@ def construire(d, a_construire=None, rangs=None):
         "ponts": {p["cle"]: {"nom": p["nom"], "e": p["entree"], "s": p["sortie"], "j": p["jours"], "etat": p["etat"]} for p in passages.ponts()},
         "acces": {lieu: suites for lieu, suites in passages.acces_ponts().items() if lieu in presents},
         "clearance": bureaux(lieux, graphe),
+        # D099 : formulaires en ligne (p : pays, b : bureau qui a le sien, s : 1 obligatoire, t : type, o : 1 service officiel)
+        "formulaires": [{"n": f["nom"], "u": f["url"], "p": f["pays"], "b": f["lieu"], "s": int(f["statut"] == "obligatoire"),
+                         "t": f["type"], "o": int(f["fiabilite"] == "officiel")} for f in passages.formulaires()],
         "formalites": {pays: {"t": r["territoire"], "s": r["sortie"], "g": r["groupee_h"], "i": r["interne"], "d": r["declaration"],
                               "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"],
                               "sec": r.get("securite") or None}

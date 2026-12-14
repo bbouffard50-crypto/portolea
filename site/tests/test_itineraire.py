@@ -171,7 +171,13 @@ class Itineraire(unittest.TestCase):
         self.assertEqual((arlet["nuit"], arlet["t"], arlet["p"]), ("jour", "m", "MQ"))
         self.assertIn("famille", arlet["ex"])
         self.assertEqual({k for c in list(d["clearance"].values()) + list(d["formalites"].values()) for k in c} & {"source", "verifie_le"}, set())
-        for nom, contenu in (("moteur", d), ("fiches", self.F)):
+        # D099 : les liens des formulaires en ligne sont des boutons pour le marin, pas une provenance
+        self.assertEqual({k for f in d["formulaires"] for k in f} & {"source", "verifie_le"}, set())
+        marigot = d["clearance"]["caraibes-gps/3.05/Baie de Marigot"]  # au mouillage : le port de commerce, pas Fort Louis (14/12)
+        self.assertEqual(marigot["b"], "marigot-galisbay")
+        self.assertTrue([f for f in d["formulaires"] if f["p"] == "MF" and f["b"] == marigot["b"]])  # sa clairance en ligne
+        self.assertEqual(d["clearance"]["caraibes-gps/3.05/Marina Fort Louis"]["b"], "marigot-fort-louis")
+        for nom, contenu in (("moteur", {k: v for k, v in d.items() if k != "formulaires"}), ("fiches", self.F)):
             public = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"))
             self.assertFalse("https://" in public or "verifie_le" in public, nom)  # ni provenance ni date de vérification (CLAUDE.md §5 et §8)
             self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 180, nom)  # ce que le réseau transporte

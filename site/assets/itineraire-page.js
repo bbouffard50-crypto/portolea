@@ -781,6 +781,17 @@
     ((demain && demain.formalites) || []).forEach(function (fo) { if (sortieLaVeille(fo, x + 1)) liste.push([fo, pourDemain(fo)]); });
     return liste;
   }
+  /* D099 : les formulaires en ligne du pays (et du bureau qui a le sien), obligatoires d'abord, puis Bateau et équipage. */
+  function formulairesEnLigne(l, c) {
+    var liste = (D.formulaires || []).filter(function (f) { return f.p === l.p && (!f.b || (c && f.b === c.b)); })
+      .sort(function (a, b) { return b.s - a.s; });
+    if (!liste.length) return '';
+    return '<div class="i-formulaires"><p class="i-formulaires__titre">' + T('Formulaires en ligne') + '</p><ul>' + liste.map(function (f) {
+      return '<li><a class="n-btn n-btn--secondaire" href="' + esc(f.u) + '" target="_blank" rel="noopener nofollow">' + esc(f.n) + ico('external-link') + '</a>'
+        + '<span>' + (f.s ? T('Obligatoire') : T('Conseillé')) + (f.o ? '' : ' · ' + T('service privé')) + '</span></li>';
+    }).join('') + '</ul><p class="i-formulaires__papiers">' + ico('ship-wheel') + '<span><a href="/fr/compte/#papiers">' + T('Préparer mes papiers') + '</a> '
+      + T('une fois pour toutes : fichier SailClear et liste d’équipage, gardés sur votre appareil.') + '</span></p></div>';
+  }
   /* Clearance : où elle se fait, quand, en combien de temps, ce qu'il faut savoir. Le fil de la journée la replace à son heure. */
   function blocClearance(x) {
     var liste = clearances(x);
@@ -798,7 +809,8 @@
       if (fo.type === 'entree' && regle.frais) savoir.push(T('Frais : {frais}.', { frais: esc(regle.frais) }));
       return '<li class="i-clearance"><strong>' + t[1] + '</strong><dl>'
         + [[T('Où'), esc(fo.bureau || T('Bureau du port')) + (c && c.a ? T(', à {distance} du mouillage', { distance: milles(c.a) }) : '') + '.'], [T('Quand'), quand], [T('Durée'), T('Comptez {duree}.', { duree: duree(fo.duree / 60) })], [T('À savoir'), savoir.join(' ')]]
-          .filter(function (q) { return q[1]; }).map(function (q) { return '<div><dt>' + q[0] + '</dt><dd>' + q[1] + '</dd></div>'; }).join('') + '</dl></li>';
+          .filter(function (q) { return q[1]; }).map(function (q) { return '<div><dt>' + q[0] + '</dt><dd>' + q[1] + '</dd></div>'; }).join('') + '</dl>'
+        + formulairesEnLigne(l, c) + '</li>';
     }).join('') + '</ul></section>';
   }
   /* Ce qu'on trouve à l'escale : la table d'avitaillement du port quand elle existe, sinon les services de la fiche. */

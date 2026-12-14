@@ -292,6 +292,16 @@
 .i-clearance dl > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; }
 .n-scope .i-clearance dt { font: 600 13px/22px var(--font-texte); letter-spacing: 0.04em; text-transform: uppercase; color: var(--reglement); }
 .n-scope .i-clearance dd { margin: 0; font-size: 15px; line-height: 22px; }
+/* D099 : formulaires en ligne sous la clearance du jour */
+.i-formulaires { margin-top: var(--espace-2); display: flex; flex-direction: column; gap: var(--espace-2); }
+.n-scope .i-formulaires__titre { margin: 0; font: 600 13px/22px var(--font-texte); letter-spacing: 0.04em; text-transform: uppercase; color: var(--reglement); }
+.i-formulaires ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-3); }
+.i-formulaires li { display: flex; flex-direction: column; gap: 2px; }
+.i-formulaires li > span { font-size: 13px; line-height: 18px; color: var(--encre-douce); }
+.n-scope .i-formulaires__papiers { display: flex; gap: var(--espace-2); align-items: flex-start; margin: 0; font-size: 14px; line-height: 20px; }
+.n-scope .i-formulaires__papiers svg.lucide { flex: none; margin-top: 2px; }
+.n-scope .i-formulaires__papiers svg.lucide { color: var(--reglement); }
+@media print { .i-formulaires__papiers { display: none; } }
 /* Le fil de la journée : l'heure, un nœud sur le trait, le fait */
 .i-fil { display: grid; }
 .i-fil__pas { position: relative; display: grid; grid-template-columns: 62px 28px minmax(0, 1fr); gap: 0 10px; padding-bottom: var(--espace-3); }

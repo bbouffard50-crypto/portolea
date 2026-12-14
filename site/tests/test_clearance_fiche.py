@@ -24,15 +24,19 @@ class ClearanceFiche(unittest.TestCase):
         self.assertEqual(page_lieu.texte_horaires("tlj 07:00-18:30"), "Tous les jours 7 h–18 h 30")
 
     def test_bureau_de_la_baie(self):
-        fort_louis = next(c for c in passages.clearance() if c["cle"] == "marigot-fort-louis")
-        siege = lieu(fort_louis["lieu"], 18.07, -63.085)
-        baie = lieu("baie", 18.068, -63.088)  # à 0,2 mille : même baie
+        clearance = {c["cle"]: c for c in passages.clearance()}
+        fort_louis, galisbay = clearance["marigot-fort-louis"], clearance["marigot-galisbay"]
+        marina = lieu(fort_louis["lieu"], 18.0695, -63.08769)
+        baie = lieu(galisbay["lieu"], 18.06733, -63.09024)
+        voisin = lieu("voisin", 18.069, -63.089)  # dans la baie, plus près de la marina que du mouillage
         loin = lieu("loin", 18.0, -63.0)
-        d = {"lieux_par_cle": {siege["ext_key"]: siege}}
-        bureau, formulaires = page_lieu.formulaires_fiche(d, baie, "MF")
-        self.assertEqual(bureau["cle"], "marigot-fort-louis")
-        self.assertTrue(bureau["horaires_texte"])
-        self.assertTrue(any(f["type"] == "port" for f in formulaires))  # la clairance du port de Marigot
+        d = {"lieux_par_cle": {marina["ext_key"]: marina, baie["ext_key"]: baie}}
+        self.assertEqual(page_lieu.formulaires_fiche(d, marina, "MF")[0]["cle"], "marigot-fort-louis")
+        for escale in (baie, voisin):  # au mouillage : le port de commerce, jamais le bureau de la marina (14/12)
+            bureau, formulaires = page_lieu.formulaires_fiche(d, escale, "MF")
+            self.assertEqual(bureau["cle"], "marigot-galisbay")
+            self.assertTrue(bureau["horaires_texte"])
+            self.assertTrue(any(f["type"] == "port" for f in formulaires))  # la clairance du port de Marigot
         bureau, formulaires = page_lieu.formulaires_fiche(d, loin, "MF")
         self.assertIsNone(bureau)
         self.assertFalse(any(f["type"] == "port" for f in formulaires))  # le pays seulement

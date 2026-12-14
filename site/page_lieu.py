@@ -480,6 +480,8 @@ def formulaires_fiche(d, lieu, pays):
         siege = d["lieux_par_cle"].get(c["lieu"]) if c["pays"] == pays and c["lieu"] and c["sens"] != "sortie" else None
         if siege is None or siege["lat"] is None or lieu["lat"] is None:
             continue
+        if c["sens"] == "marina" and siege is not lieu:
+            continue  # Fort Louis : seulement pour les bateaux de la marina ; au mouillage, le bureau du port
         m = 0.0 if siege is lieu else milles((lieu["lat"], lieu["lon"]), (siege["lat"], siege["lon"]))
         if m <= ecart:
             bureau, ecart = c, m
@@ -1011,7 +1013,8 @@ def bloc_rubriques_bref(fiche, rubriques, clearance=False):
             valeur, nuance = redige["valeur"], redige.get("nuance", "")
         if valeur or libelle not in FACULTATIVES:
             # D099 : la douane renvoie au module « Faire sa clearance ici » au lieu de le répéter
-            lien = '<a class="l-bref__lien" href="#clearance">Démarches et formulaires</a>' if clearance and libelle == "Douane" else ""
+            # dans son propre bloc (<small>) : une seule traduction par langue, la même sur toutes les fiches
+            lien = '<small class="l-bref__lien"><a href="#clearance">Démarches et formulaires</a></small>' if clearance and libelle == "Douane" else ""
             o.append(ligne_attribut(libelle, valeur, nuance, lien))
     return f'<dl class="n-attributs l-bref__rubriques">{"".join(o)}</dl>' if o else ""
 

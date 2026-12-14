@@ -94,7 +94,7 @@ def clearance():
     sortie = []
     for r in _lire("clearance.csv"):
         _fiable(r, "cle")
-        if r["sens"] not in ("", "sortie"):
+        if r["sens"] not in ("", "sortie", "marina"):  # marina : seulement pour les bateaux amarrés à la marina (Fort Louis)
             raise ValueError(f"sens inconnu : {r['cle']} {r['sens']!r}")
         sortie.append(dict(r, horaires=horaires(r["horaires"]), duree_h=float(r["duree_h"]), aussi=[c.strip() for c in r["aussi"].split("|") if c.strip()]))
     return sortie

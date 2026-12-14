@@ -469,7 +469,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-clearance__details[open] summary svg.lucide { transform: rotate(180deg); }
 .l-clearance__details ul, .l-clearance__details p { margin: var(--espace-2) 0 0; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 .l-clearance__details ul { padding-left: var(--espace-4); }
-.l-bref__lien { display: block; font-size: 14px; line-height: 20px; }
+.l-bref__lien { display: block; font-size: 14px; line-height: 20px; font-weight: 400; }
 @media (max-width: 639px) {
   .l-clearance { padding: var(--espace-3); }
   .l-clearance__etapes li { flex-wrap: wrap; row-gap: var(--espace-2); }
