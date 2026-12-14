@@ -12,3 +12,4 @@
 {"script": "videos.py", "args": [], "debut": "2026-12-12T13:25:13.804281+00:00", "duree_s": 0.3, "code": 0, "fichiers": 1, "exemples": ["data/review/videos-candidats.json"]}
 {"script": "videos.py", "args": [], "debut": "2026-12-13T10:00:06.860549+00:00", "duree_s": 1.3, "code": 0, "fichiers": 2, "exemples": ["data/raw/videos/api/grenade-carriacou-tyrell-bay-marina-boatyard.json", "data/review/videos-candidats.json"]}
 {"script": "videos.py", "args": [], "debut": "2026-12-13T10:27:22.126822+00:00", "duree_s": 0.5, "code": 0, "fichiers": 1, "exemples": ["data/review/videos-candidats.json"]}
+{"script": "videos.py", "args": [], "debut": "2026-12-14T10:38:22.813995+00:00", "duree_s": 0.3, "code": 0, "fichiers": 1, "exemples": ["data/review/videos-candidats.json"]}
