@@ -194,7 +194,8 @@ class Accueil(unittest.TestCase):
             self.assertIn(texte, hero)
         self.assertIn(f"{t['pays']} pays et territoires, {t['iles']} îles.", PAGE)
         description = re.search(r'<meta name="description" content="([^"]+)"', PAGE).group(1)
-        self.assertIn(f"{t['lieux']} mouillages, ports et repères", description)
+        n = sum(donnees.totaux(donnees.vue(D, b))["lieux"] for b in donnees.bassins_publies(D))  # D109 : tous les bassins
+        self.assertIn(f"{n} mouillages, ports et repères aux Antilles et en Méditerranée", description)
         self.assertNotIn("hors ligne", description)
         self.assertNotIn("Données du", PAGE)  # CLAUDE.md §8 : la date des données n'est publique que sur la page Crédits
 
@@ -213,7 +214,9 @@ class Accueil(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<input ', hero)), 1)
         self.assertEqual(hero.count('type="search"'), 1)
         self.assertIn('<button class="n-btn n-btn--primaire h-pilule__btn" type="submit">Chercher</button>', hero)
-        self.assertRegex(hero, r'<h1 class="h-titre" id="titre">Guide nautique des Antilles&nbsp;: <span[^>]*>où mouiller ce soir&nbsp;\?</span></h1>')
+        # D109 : un guide de plusieurs bassins, le titre n'en nomme aucun ; le chapeau les nomme tous
+        self.assertRegex(hero, r'<h1 class="h-titre" id="titre">Guide nautique&nbsp;: <span[^>]*>où mouiller ce soir&nbsp;\?</span></h1>')
+        self.assertIn("pour chaque mouillage, port et marina aux Antilles et en Méditerranée.</p>", hero)
         photos = re.findall(r'<img [^>]+>', hero)
         self.assertIn(len(photos), (1, 3))  # trois photos, ou une seule illustration à étiquettes (fondateur, 26/11)
         self.assertIn('fetchpriority="high"', photos[0])
@@ -1099,6 +1102,10 @@ class Carte(unittest.TestCase):
         self.assertIn(f"{build.SITE_URL}/fr/carte/", FICHIERS.get("sitemap-fr.xml", FICHIERS["sitemap.xml"]))
         self.assertIn("/fr/carte/", FICHIERS.get("fr/llms.txt", FICHIERS["llms.txt"]))
         self.assertNotIn("apercu/carte.html", FICHIERS)
+
+    def test_carte_de_zone_sur_le_fond_de_son_bassin(self):
+        """D109 : des escales sur plusieurs archives de groupe prennent le fond de leur bassin, pas celui des Antilles."""
+        self.assertIn('data-zone-fond="/assets/carte/mediterranee.pmtiles"', FICHIERS["fr/france/corse/index.html"])
 
     def test_zones(self):
         """zones.json : nom, page, niveau d'affichage et centre de chaque zone placée. L'île principale d'un pays « seul » n'est pas

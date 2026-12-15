@@ -164,7 +164,165 @@ def ecrire_faits(res):
         ci.ecrire(gardees + res[genre], chemin)
 
 
+ZOOM_EAU = 15      # terre dessinée du fond de l'escale (archive de groupe, D074) : ≈ 3,5 m le pixel à 42° N
+DEGAGE = {"mouillage": 40, "port_marina": 10}  # m d'eau voulus autour du repère
+PONTONS = 400      # m : les pontons de ce rayon dessinent le bassin du port
+
+
+def terre_autour(archive, lat, lon):
+    """(masque 0/1 des 3 × 3 tuiles du zoom ZOOM_EAU autour du point, fonction (lat, lon) -> (i, j), inverse, m par pixel)."""
+    import points_au_large as pal
+    from PIL import Image, ImageDraw
+    n = 1 << ZOOM_EAU
+
+    def px(la, lo):
+        s = math.sin(math.radians(la))
+        return (lo + 180) / 360 * n * 256, (0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * n * 256
+
+    X, Y = px(lat, lon)
+    tx, ty = int(X // 256), int(Y // 256)
+    x0, y0 = (tx - 1) * 256, (ty - 1) * 256
+    im = Image.new("1", (768, 768), 0)
+    d = ImageDraw.Draw(im)
+    for x, y, b in pal.tuiles(str(archive), ZOOM_EAU):
+        if abs(x - tx) > 1 or abs(y - ty) > 1:
+            continue
+        for no, _, couche in pal.champs(b):
+            if no != 3:
+                continue
+            nom, ext, feats = None, 4096, []
+            for k, _, v in pal.champs(couche):
+                nom = v.decode() if k == 1 else nom
+                ext = v if k == 5 else ext
+                if k == 2:
+                    feats.append(dict((kk, vv) for kk, _, vv in pal.champs(v) if kk in (3, 4)))
+            if nom != "earth":
+                continue
+            for f in feats:
+                if f.get(3) != 3:
+                    continue
+                for a in pal.anneaux(f.get(4, b"")):
+                    if len(a) > 2:
+                        d.polygon([(x * 256 + u * 256 / ext - x0, y * 256 + w * 256 / ext - y0) for u, w in a],
+                                  fill=1 if pal.aire(a) > 0 else 0)
+    pix = im.load()
+    masque = [[pix[i, j] for i in range(768)] for j in range(768)]
+
+    def case(la, lo):
+        u, w = px(la, lo)
+        return min(767, max(0, int(u - x0))), min(767, max(0, int(w - y0)))
+
+    def lieu(i, j):
+        u, w = (x0 + i + 0.5) / (n * 256), (y0 + j + 0.5) / (n * 256)
+        return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * w)))), u * 360 - 180
+
+    return masque, case, lieu, 40075016.686 * math.cos(math.radians(lat)) / (n * 256)
+
+
+def sur_l_eau(masque, depart, degage_px):
+    """La case d'eau la plus proche de `depart`, par l'eau, qui a `degage_px` pixels d'eau autour d'elle (à défaut la plus
+    dégagée rencontrée) ; `depart` lui-même s'il les a. None si toute la fenêtre est à terre."""
+    import heapq
+    import points_au_large as pal
+    dg = pal.degagements(masque)
+    i0, j0 = depart
+    if dg[j0][i0] >= degage_px:
+        return depart
+    eau = [(abs(i - i0) + abs(j - j0), i, j) for j in range(0, 768, 2) for i in range(0, 768, 2) if not masque[j][i]]
+    if not eau:
+        return None
+    _, i, j = min(eau)
+    vu, tas, meil = {(i, j): 0.0}, [(0.0, (i, j))], (i, j)
+    while tas:
+        c, (i, j) = heapq.heappop(tas)
+        if c > vu.get((i, j), 1e9):
+            continue
+        if dg[j][i] >= degage_px:
+            return i, j
+        meil = (i, j) if dg[j][i] > dg[meil[1]][meil[0]] else meil
+        for di, dj, w in ((0, 1, 1), (1, 0, 1), (0, -1, 1), (-1, 0, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+            q = (i + di, j + dj)
+            if 0 <= q[0] < 768 and 0 <= q[1] < 768 and not masque[q[1]][q[0]] and c + w < vu.get(q, 1e9):
+                vu[q] = c + w
+                heapq.heappush(tas, (c + w, q))
+    return meil
+
+
+def centre_pontons(lat, lon, pontons):
+    """(lat, lon) moyen des pontons (man_made=pier) à moins de PONTONS m, None s'il y en a moins de trois."""
+    pres = [(p["lat"], p["lon"]) for p in pontons if distance(lat, lon, p["lat"], p["lon"]) <= PONTONS]
+    if len(pres) < 3:
+        return None
+    return sum(a for a, _ in pres) / len(pres), sum(b for _, b in pres) / len(pres)
+
+
+HOMONYME = 3500    # m : un mouillage posé à terre part de la plage ou de la baie OSM de même nom à cette distance au plus
+
+
+def homonyme(lieu, objets, plus_loin=HOMONYME):
+    """(lat, lon) de la plage ou de la baie OSM la plus proche qui porte un mot du nom du mouillage, à moins de HOMONYME m ;
+    les golfes, trop vastes pour situer un mouillage, sont écartés. None sinon."""
+    noms = mots(lieu["escale"])
+    c = sorted((distance(float(lieu["lat"]), float(lieu["lon"]), o["lat"], o["lon"]), o["lat"], o["lon"]) for o in objets
+               if o["nature"].startswith(NATURES["mouillage"]) and noms & mots(o["nom"]) and "golfe" not in o["nom"].lower())
+    return (c[0][1], c[0][2]) if c and c[0][0] <= plus_loin else None
+
+
+def sur_l_eau_lieux(lignes_, jeu, fonds, pontons, objets, archive):
+    """Ramène sur l'eau les repères mal posés (D109) : un port au milieu de ses pontons OSM, puis sur l'eau la plus proche
+    s'il le faut ; un mouillage posé à terre près de la plage ou de la baie OSM de même nom (homonyme), sinon de lui-même, sur
+    l'eau la plus proche, par l'eau, dégagée de DEGAGE m. La ligne garde la trace du déplacement."""
+    for r in lignes_:
+        cle = f"{jeu}/{r['guide']}/{r['escale']}"
+        if cle not in fonds:
+            continue
+        lat, lon = float(r["lat"]), float(r["lon"])
+        masque, case, lieu, m_px = terre_autour(archive(fonds[cle]), lat, lon)
+        cible, pourquoi = (lat, lon), "eau la plus proche"
+        if r["type"] == "port_marina" and (c := centre_pontons(lat, lon, pontons)):
+            cible, pourquoi = c, "milieu des pontons OSM"
+        elif r["type"] == "mouillage" and masque[case(lat, lon)[1]][case(lat, lon)[0]] and (c := homonyme(r, objets)):
+            cible, pourquoi = c, "plage ou baie OSM de même nom"
+        if distance(lat, lon, *cible) > 1000:  # hors de la fenêtre : la terre autour de la cible
+            masque, case, lieu, m_px = terre_autour(archive(fonds[cle]), *cible)
+        res = sur_l_eau(masque, case(*cible), DEGAGE[r["type"]] / m_px)
+        if res is None and r["type"] == "mouillage" and (c := homonyme(r, objets, 4 * HOMONYME)):
+            cible, pourquoi = c, "plage ou baie OSM de même nom"  # à plus d'un kilomètre dans les terres : le nom seul situe le lieu
+            masque, case, lieu, m_px = terre_autour(archive(fonds[cle]), *cible)
+            res = sur_l_eau(masque, case(*cible), DEGAGE[r["type"]] / m_px)
+        if res is None:
+            continue
+        la, lo = cible if res == case(*cible) else lieu(*res)
+        d = distance(lat, lon, la, lo)
+        if d < 5:
+            continue
+        r["lat"], r["lon"] = f"{la:.4f}", f"{lo:.4f}"
+        note = f"déplacé de {d:.0f} m ({pourquoi}) depuis {lat:.4f},{lon:.4f}"
+        r["autres_candidats"] = "; ".join(x for x in (r["autres_candidats"], note) if x)
+        yield r["escale"], d, pourquoi
+
+
 def main(argv):
+    if argv[0] == "--eau":
+        # --eau georef.csv pontons.json osm.json : après fond_carte.py escales (les archives de groupe donnent la terre dessinée)
+        b = bassin.charger("mediterranee")
+        chemin = RACINE / b["sources"]["dossier"] / argv[1]
+        req = "[out:json][timeout:180];(" + "".join(
+            f'way["man_made"="pier"](around:{PONTONS},{r["lat"]},{r["lon"]});' for r in csv.DictReader(chemin.open(encoding="utf-8"))
+            if r["type"] == "port_marina") + ");out center;"
+        import georef_osm
+        pontons = objets_osm(georef_osm.overpass(req, RACINE / b["sources"]["dossier"] / argv[2], "pontons"))
+        rangs = list(csv.DictReader(chemin.open(encoding="utf-8")))
+        fonds = json.loads((RACINE / "site/contenu/fonds.json").read_text(encoding="utf-8"))
+        objets = objets_osm(json.loads((RACINE / b["sources"]["dossier"] / argv[3]).read_text(encoding="utf-8")))
+        for nom, d, pourquoi in sur_l_eau_lieux(rangs, b["sources"]["jeu_guides"], fonds, pontons, objets,
+                                                lambda a: RACINE / f"site/assets/carte/{a}.pmtiles"):
+            print(f"{nom} : {d:.0f} m ({pourquoi})")
+        with chemin.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, COLONNES)
+            w.writeheader()
+            w.writerows(rangs)
+        return
     if argv[0] == "--faits":
         import datetime
         b = bassin.charger("mediterranee")

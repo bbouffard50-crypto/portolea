@@ -1,7 +1,7 @@
 """Fréquentation des mouillages : les navires AIS présents dans chaque zone, un instantané par jour (D032).
 
 Usage : python3 etl/frequentation_ais.py positions.ndjson [--emprise OUEST,SUD,EST,NORD] [--source "récepteur Le Marin"]
-        python3 etl/frequentation_ais.py --aisstream           écoute aisstream.io 30 min sur la zone pilote (clé : AISSTREAM_CLE)
+        python3 etl/frequentation_ais.py --aisstream           écoute aisstream.io 30 min sur chaque bassin (clé : AISSTREAM_CLE)
 
 Entrée : un fichier de positions AIS, une par ligne (JSON), tel que le produit le collecteur du jour : messages bruts
 d'aisstream.io (PositionReport), lignes JSON d'AIS-catcher (récepteur local RTL-SDR), ou lignes déjà normalisées
@@ -36,7 +36,7 @@ from meteo import FUSEAUX  # noqa: E402
 SORTIE = RACINE / "data/frequentation"
 VITESSE_MAX = 1.0  # nœuds : au-delà, le navire fait route (à l'ancre, l'évitage et le bruit GPS donnent jusqu'à ~1 nd)
 DERIVE_MAX = 50  # m : sans vitesse reçue, des positions plus dispersées trahissent un navire en route
-PILOTE = (-82.0, 10.0, -59.0, 27.5)  # ouest, sud, est, nord : Floride au Venezuela (CLAUDE.md §11)
+MARGE = 0.5  # degrés autour des escales d'un bassin : le cadre d'écoute (D109)
 PORTEE = 30_000  # m : une zone n'est tenue pour couverte que si un navire a été reçu à moins de 30 km (portée d'un récepteur)
 PRECISION = 4  # décimales gardées (≈ 10 m) : assez pour placer un point, pas pour suivre quelqu'un
 TAILLES = ((12, "petit"), (18, "moyen"), (None, "grand"))  # longueur hors tout, en mètres
@@ -207,8 +207,18 @@ def secteur(lieu):
     return {"type": "Feature", "properties": {"genre": "approx"}, "geometry": {"type": "Polygon", "coordinates": [anneau + anneau[:1]]}}
 
 
+def emprises(lieux):
+    """[(ouest, sud, est, nord)] : le cadre des escales de chaque bassin (lieux avec « pays »), élargi de MARGE (D109)."""
+    import bassin
+    par_pays, cadres = bassin.par_pays(), {}
+    for l in lieux:
+        cadres.setdefault(par_pays[l["pays"]], []).append((l["lon"], l["lat"]))
+    return [(min(x for x, _ in c) - MARGE, min(y for _, y in c) - MARGE, max(x for x, _ in c) + MARGE, max(y for _, y in c) + MARGE)
+            for c in cadres.values()]
+
+
 def relever(lieux, positions, emprise, source, statiques=None, fuseaux=FUSEAUX):
-    """{ext_key: relevé} pour chaque lieu (dict + "pays") dont la zone est dans l'emprise de collecte et à portée d'un récepteur
+    """{ext_key: relevé} pour chaque lieu (dict + "pays") dont la zone est dans l'emprise de collecte (ou l'une d'elles) et à portée d'un récepteur
     (un navire reçu à moins de PORTEE) ; {} si rien n'a été reçu. Sans cette portée constatée, un flux muet sur une île sans
     récepteur donnerait un faux « mouillage vide »."""
     if not positions:
@@ -219,10 +229,10 @@ def relever(lieux, positions, emprise, source, statiques=None, fuseaux=FUSEAUX):
     heures = [p["t"] for p in positions if p["t"]]
     fin = max(heures) if heures else datetime.now(timezone.utc)
     fenetre = round((fin - min(heures)).total_seconds() / 60) if heures else None
-    releves = {}
+    releves, cadres = {}, [emprise] if isinstance(emprise[0], (int, float)) else emprise
     for lieu in lieux:
         forme = secteur(lieu)
-        if not forme or not se_recouvrent(forme, emprise):
+        if not forme or not any(se_recouvrent(forme, c) for c in cadres):
             continue
         centre = (lieu["lon"], lieu["lat"])
         if not any(metres(centre, r) <= PORTEE for r in recus):
@@ -239,14 +249,14 @@ def fichier(d, lieu):
     return d["chemins_lieux"][lieu["ext_key"]].strip("/").split("/", 1)[1] + ".json"
 
 
-def collecter_aisstream(cle, minutes, emprise, sortie):
-    """Écoute aisstream.io (WebSocket, clé gratuite) `minutes` minutes sur l'emprise et écrit les messages bruts dans `sortie`.
+def collecter_aisstream(cle, minutes, cadres, sortie):
+    """Écoute aisstream.io (WebSocket, clé gratuite) `minutes` minutes sur les cadres (ouest, sud, est, nord) et écrit les messages bruts dans `sortie`.
     Dépendance facultative : pip install websockets."""
     import asyncio
 
     import websockets  # noqa: F401  (import tardif : seul le collecteur en a besoin)
 
-    abonnement = {"APIKey": cle, "BoundingBoxes": [[[emprise[1], emprise[0]], [emprise[3], emprise[2]]]],
+    abonnement = {"APIKey": cle, "BoundingBoxes": [[[c[1], c[0]], [c[3], c[2]]] for c in cadres],
                   "FilterMessageTypes": ["PositionReport", "ShipStaticData", "StaticDataReport"]}
 
     async def ecouter():
@@ -284,15 +294,17 @@ def main():
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("positions", nargs="?", help="fichier NDJSON de positions AIS (aisstream.io, AIS-catcher ou normalisé)")
     a.add_argument("--aisstream", type=int, nargs="?", const=30, metavar="MINUTES", help="collecter d'abord sur aisstream.io, 30 min par défaut (clé dans AISSTREAM_CLE)")
-    a.add_argument("--emprise", help="OUEST,SUD,EST,NORD couverts par le collecteur ; défaut : zone pilote (aisstream) ou étendue des positions")
+    a.add_argument("--emprise", help="OUEST,SUD,EST,NORD couverts par le collecteur ; défaut : le cadre de chaque bassin (aisstream) ou étendue des positions")
     a.add_argument("--source", help="libellé du collecteur, gardé dans chaque relevé (défaut : aisstream.io ou nom du fichier)")
     args = a.parse_args()
     emprise = tuple(float(x) for x in args.emprise.split(",")) if args.emprise else None
+    d = donnees.charger()
+    lieux = [dict(l, pays=d["par_cle"][l["zone_key"]]["pays"]) for l in fiche_auto.escales(d, set())]
     if args.aisstream:
         cle = cle_aisstream()
         SORTIE.mkdir(parents=True, exist_ok=True)
         brut = SORTIE / "_positions.ndjson"
-        emprise = emprise or PILOTE
+        emprise = [emprise] if emprise else emprises(lieux)
         n = collecter_aisstream(cle, args.aisstream, emprise, brut)
         print(f"{n} messages reçus en {args.aisstream} min → {brut.relative_to(RACINE)}")
         args.positions, args.source = str(brut), args.source or "aisstream.io"
@@ -303,8 +315,6 @@ def main():
         sys.exit("Aucune position AIS reçue : rien n'est écrit (un flux muet n'est pas un mouillage vide).")
     if not emprise:
         emprise = (min(p["lon"] for p in positions), min(p["lat"] for p in positions), max(p["lon"] for p in positions), max(p["lat"] for p in positions))
-    d = donnees.charger()
-    lieux = [dict(l, pays=d["par_cle"][l["zone_key"]]["pays"]) for l in fiche_auto.escales(d, set())]
     releves = relever(lieux, positions, emprise, args.source or Path(args.positions).name, statiques)
     par_cle = {l["ext_key"]: l for l in lieux}
     for cle, r in releves.items():

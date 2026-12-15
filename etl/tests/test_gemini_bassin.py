@@ -40,5 +40,35 @@ class Zones(unittest.TestCase):
                          ("Provence-Alpes-Côte d’Azur", "", "", "Port Vauban (Antibes)"))
 
 
+class SurLEau(unittest.TestCase):
+    """D109 : un repère posé à terre revient sur l'eau la plus proche, par l'eau, avec de l'eau autour de lui."""
+
+    def masque(self):  # terre à gauche de la colonne 400, une jetée en terre (ligne 300, colonnes 400 à 500)
+        return [[1 if i < 400 or (j == 300 and i < 500) else 0 for i in range(768)] for j in range(768)]
+
+    def test_a_terre_vers_l_eau_degagee(self):
+        i, j = g.sur_l_eau(self.masque(), (390, 100), 10)
+        self.assertEqual((i, j), (409, 100))  # 10 pixels de la dernière case de terre (399)
+
+    def test_deja_sur_l_eau(self):
+        self.assertEqual(g.sur_l_eau(self.masque(), (600, 600), 10), (600, 600))
+
+    def test_tout_a_terre(self):
+        self.assertIsNone(g.sur_l_eau([[1] * 768 for _ in range(768)], (10, 10), 5))
+
+    def test_pontons(self):
+        p = [{"lat": 41.3890 + k * 1e-4, "lon": 9.1600} for k in range(3)] + [{"lat": 41.5, "lon": 9.16}]
+        la, lo = g.centre_pontons(41.3875, 9.1583, p)
+        self.assertAlmostEqual(la, 41.3891, places=4)
+        self.assertIsNone(g.centre_pontons(41.3875, 9.1583, p[:2]))
+
+    def test_homonyme(self):
+        objets = [objet("Golfe de Girolata", "natural=bay", 42.36, 8.61), objet("Première Courtade", "natural=beach", 43.0039, 6.2112),
+                  objet("Port de Porquerolles", "leisure=marina", 43.0, 6.2)]
+        self.assertEqual(g.homonyme({"escale": "Baie de la Courtade", "lat": "43.0058", "lon": "6.2389"}, objets), (43.0039, 6.2112))
+        self.assertIsNone(g.homonyme({"escale": "Anse de Girolata", "lat": "42.3458", "lon": "8.6119"}, objets))  # golfe : trop vaste
+        self.assertIsNone(g.homonyme({"escale": "Baie de la Courtade", "lat": "43.1", "lon": "6.2389"}, objets))  # 11 km
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -171,12 +171,12 @@ def bloc_puces(z, f, c, dr):
 
 
 def bloc_carte(d, nom, lieux, publiees, notes=None):
-    """Carte interactive des escales (zone.js), sur le fond de carte commun à ses escales, sinon celui de l'accueil."""
+    """Carte interactive des escales (zone.js), sur le fond de carte commun à ses escales, sinon celui du bassin (D109)."""
     places = [x for x in lieux if x.get("lat") is not None]
     if not places:
         return ""
     fonds = Counter(fiche_auto.fond(x) for x in places)
-    fond = next(iter(fonds)) if len(fonds) == 1 and None not in fonds else "antilles"
+    fond = next(iter(fonds)) if len(fonds) == 1 and None not in fonds else (d.get("bassin") or donnees.B)["fond"]
     points = [{"n": x["nom"], "t": "port" if x["type"] == "port_marina" else "mouillage",
                "s": donnees.LIBELLE_SOUS_TYPE.get(x["sous_type"], LIBELLE[x["type"]]),
                "u": d["chemins_lieux"][x["ext_key"]] if d["chemins_lieux"][x["ext_key"]] in publiees else "",

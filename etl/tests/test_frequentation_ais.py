@@ -139,6 +139,16 @@ class Releve(unittest.TestCase):
     def test_flux_muet(self):
         self.assertEqual(fa.relever([ZONE], [], EMPRISE, "test"), {})
 
+    def test_plusieurs_cadres(self):
+        """D109 : une écoute par bassin ; un lieu compte s'il est dans l'un des cadres."""
+        loin = (100.0, 40.0, 101.0, 41.0)
+        self.assertEqual(set(fa.relever([ZONE], self.POSITIONS, [loin, EMPRISE], "test", self.STATIQUES)), {"k/zone"})
+        self.assertEqual(fa.relever([ZONE], self.POSITIONS, [loin], "test", self.STATIQUES), {})
+
+    def test_cadre_de_chaque_bassin(self):
+        lieux = [{"pays": "MQ", "lon": -61.0, "lat": 14.5}, {"pays": "GD", "lon": -61.7, "lat": 12.0}, {"pays": "FR", "lon": 9.2, "lat": 41.4}]
+        self.assertEqual(sorted(fa.emprises(lieux)), [(-62.2, 11.5, -60.5, 15.0), (8.7, 40.9, 9.7, 41.9)])
+
 
 if __name__ == "__main__":
     unittest.main()

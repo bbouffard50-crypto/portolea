@@ -14,9 +14,9 @@ import page_lieu  # noqa: E402
 from page_lieu import b64  # noqa: E402
 from composants import SITE_URL, e, icones, icones_du_modele, json_ld, noeuds_site, remplir, rose  # noqa: E402
 
-TITRE = f"Guide nautique {donnees.DU_BASSIN} : mouillages et ports | Portolea"
-DESCRIPTION = (f"Où mouiller {donnees.AU_BASSIN} ? {{n}} mouillages, ports et repères {donnees.ETENDUE} : "
-               "fond, abri, règles et services de chaque escale. Gratuit.")
+# Portolea couvre plusieurs bassins (D109) : le titre et le H1 n'en nomment aucun, la description et le chapeau les nomment tous.
+TITRE = "Guide nautique : mouillages, ports et marinas | Portolea"
+DESCRIPTION = "Où mouiller ce soir ? {n} mouillages, ports et repères {ou} : fond, abri, règles et services de chaque escale. Gratuit."
 CHOIX = ICI / "contenu/accueil-photos.json"  # photos choisies à l'œil ; à défaut, la règle automatique
 COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos jugées à l'œil comme montrant vraiment l'escale
 PORTRAIT = ICI / "assets/photos-fondateur/fondateur-2.webp"  # celui de qui-sommes-nous, licence Portolea
@@ -26,6 +26,12 @@ PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}  # pictos des escales
 TAILLES = {"grande": "(min-width: 900px) 440px, 100vw", "petite": "(min-width: 900px) 216px, 50vw",
            "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw",
            "plein": "100vw"}  # une seule illustration : le héros en plein cadre
+
+
+def ou(vues):
+    """« aux Antilles et en Méditerranée » : les bassins publiés, dans leur ordre."""
+    a = [donnees.libelles(v["bassin"])["au"] for v in vues]
+    return a[0] if len(a) == 1 else f'{", ".join(a[:-1])} et {a[-1]}'
 
 
 def lire(chemin):
@@ -273,14 +279,15 @@ def construire(d, url_exemple, c=None, bassins=()):
     t = donnees.totaux(d)
     relatif = f"/{donnees.LANGUE}/"
     url = f"{SITE_URL}{relatif}"
-    description = DESCRIPTION.format(n=t["lieux"])
+    vues = list(bassins) or [dict(d, bassin=d.get("bassin") or donnees.B)]
+    description = DESCRIPTION.format(n=sum(donnees.totaux(v)["lieux"] for v in vues), ou=ou(vues))
 
     def page(apercu):
         sauf = set()
         mosaique, premiere, largeurs, taille = bloc_heros(d, c, P, apercu, sauf)
         destinations = bloc_destinations(d, c, P, apercu, sauf)
         tops, liste = bloc_tops(d, c, P, apercu, sauf)
-        valeurs = {"n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
+        valeurs = {"bassins_ou": ou(vues), "n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
                    "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(d), "tops": tops,
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}

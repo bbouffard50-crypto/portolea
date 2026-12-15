@@ -61,6 +61,17 @@ class Prevision(unittest.TestCase):
                                     ["2026-11-22T21", 10, 180, None, None, None, 1.3, 27.0]])  # sans vent : pas ignoré
         self.assertEqual(len(p["colonnes"]), len(p["pas"][0]))
 
+    def test_maille_a_l_est_du_meridien(self):  # D109 : Méditerranée, longitudes positives
+        vagues = m.lire(VAGUES.replace("298.5", "8.5").replace("299.0", "9.0"))
+        gfs = m.lire(GFS.replace("299.0", "9.0"))
+        self.assertEqual(m.prevision({"lat": 12.4, "lon": 9.1}, "FR", vagues, gfs, "x")["maille"], [12.5, 9.0])
+
+    def test_une_emprise_par_bassin(self):
+        """D109 : le cadre des escales de chaque bassin, élargi d'un degré, calé sur la maille ; coupé en deux au méridien 0."""
+        self.assertEqual(m.emprises([("a", 14.0, -61.0), ("a", 25.7, -80.2), ("m", 41.4, 9.2), ("m", 43.3, 5.4)]),
+                         ["[(13):(27)][(278.5):(300)]", "[(40):(44.5)][(4):(10.5)]"])
+        self.assertEqual(m.emprises([("x", 36.1, -5.4), ("x", 39.5, 3.0)]), ["[(35):(40.5)][(353.5):(359.5)]", "[(35):(40.5)][(0):(4)]"])
+
     def test_chaque_pays_a_son_fuseau(self):
         import import_points_gps
         self.assertEqual(set(import_points_gps.PAYS) - set(m.FUSEAUX), set())

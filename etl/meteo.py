@@ -1,7 +1,7 @@
 """Météo marine des escales : vent, houle, mer, température de l'air et de l'eau, sur 6 à 7 jours.
 
 Usage : python3 etl/meteo.py
-  Deux requêtes sur toute la zone pilote auprès de l'ERDDAP de PacIOOS (Université d'Hawaï), qui redistribue
+  Deux requêtes par bassin (D109 : le cadre de ses escales) auprès de l'ERDDAP de PacIOOS (Université d'Hawaï), qui redistribue
   les modèles de la NOAA : WaveWatch III (houle et mer, maille de 0,5°) et GFS (vent à 10 m, air à 2 m,
   température de surface de la mer, maille de 0,5°). Données libres d'usage et de redistribution, sans garantie.
   Y ajoute le risque de sargasses de la côte la plus proche (etl/sargasses.py, NOAA/AOML), observé la veille.
@@ -20,21 +20,22 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
+import bassin  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 
 SORTIE = RACINE / "data/meteo"
 ERDDAP = "https://pae-paha.pacioos.hawaii.edu/erddap/griddap"
 AGENT = "PortoleaBot/0.1 (guide nautique ; meteo des escales, 4 requetes par jour)"
-EMPRISE = "[(10):(27.5)][(275):(301)]"  # Floride au Venezuela, longitudes 0-360 comme les grilles
 MAILLE = 0.5
+MARGE = 1.0  # degrés autour des escales d'un bassin : plus que DISTANCE_MAX
 DISTANCE_MAX = 60  # km : au-delà, aucune maille de mer n'est assez proche pour parler de l'escale
 NOEUDS = 1.943844  # m/s → nœuds
 ECART_TERRE = 1.5  # K : au-dessus, la température de surface varie avec le jour, c'est de la terre
 
 # Fuseau de chaque pays (heure affichée sur la fiche).
 FUSEAUX = {
-    "FR": "Europe/Paris",  # D109 : Corse et Côte d'Azur (hors de la grille Caraïbes : pas encore de prévision)
+    "FR": "Europe/Paris",  # D109 : Corse et Côte d'Azur
     "AG": "America/Antigua", "AI": "America/Anguilla", "AW": "America/Aruba", "BB": "America/Barbados",
     "BL": "America/St_Barthelemy", "BQ": "America/Kralendijk", "BS": "America/Nassau", "CU": "America/Havana",
     "CW": "America/Curacao", "DM": "America/Dominica", "DO": "America/Santo_Domingo", "GD": "America/Grenada",
@@ -52,10 +53,27 @@ def debut(maintenant):
     return t - timedelta(hours=t.hour % 3)
 
 
-def requetes(t0):
+def emprises(points):
+    """Les emprises ERDDAP « [(sud):(nord)][(ouest):(est)] » du cadre des `points` (lat, lon) de chaque bassin, élargi de MARGE
+    et calé sur la maille, en longitudes 0-360 comme les grilles ; un cadre qui coupe le méridien 0 en donne deux."""
+    par_bassin = {}
+    for b, lat, lon in points:
+        par_bassin.setdefault(b, []).append((lat, lon))
+    res = []
+    for pts in par_bassin.values():
+        s = math.floor((min(p[0] for p in pts) - MARGE) / MAILLE) * MAILLE
+        n = math.ceil((max(p[0] for p in pts) + MARGE) / MAILLE) * MAILLE
+        o = math.floor((min(p[1] for p in pts) - MARGE) / MAILLE) * MAILLE
+        e = math.ceil((max(p[1] for p in pts) + MARGE) / MAILLE) * MAILLE
+        bandes = [(o % 360, e % 360)] if (o < 0) == (e < 0) else [(o % 360, 360 - MAILLE), (0, e)]
+        res += [f"[({s:g}):({n:g})][({a:g}):({z:g})]" for a, z in bandes]
+    return res
+
+
+def requetes(t0, emprise):
     t = t0.strftime("%Y-%m-%dT%H:%M:%SZ")
-    vagues = ",".join(f"{v}[({t}):3:(last)][(0)]{EMPRISE}" for v in ("Thgt", "shgt", "sper", "sdir"))
-    gfs = ",".join(f"{v}[({t}):1:(last)]{EMPRISE}" for v in ("ugrd10m", "vgrd10m", "tmp2m", "tmpsfc"))
+    vagues = ",".join(f"{v}[({t}):3:(last)][(0)]{emprise}" for v in ("Thgt", "shgt", "sper", "sdir"))
+    gfs = ",".join(f"{v}[({t}):1:(last)]{emprise}" for v in ("ugrd10m", "vgrd10m", "tmp2m", "tmpsfc"))
     return f"{ERDDAP}/ww3_global.csv?{vagues}", f"{ERDDAP}/ncep_global.csv?{gfs}"
 
 
@@ -135,7 +153,7 @@ def prevision(lieu, pays, vagues, gfs, produite):
         force, direction = vent(a["ugrd10m"], a["vgrd10m"])
         pas.append([t, force, direction, arrondi(h.get("shgt")), arrondi(h.get("sper"), 0), arrondi(h.get("sdir"), 0),
                     arrondi(h.get("Thgt")), arrondi(a["tmp2m"] and a["tmp2m"] - 273.15, 0)])
-    return {"produite": produite, "fuseau": FUSEAUX[pays], "maille": [la, round(lo - 360, 1)], "distance_km": round(dist),
+    return {"produite": produite, "fuseau": FUSEAUX[pays], "maille": [la, round((lo + 180) % 360 - 180, 1)], "distance_km": round(dist),
             "eau": eau, "colonnes": ["t", "vent_kt", "vent_dir", "houle_m", "houle_s", "houle_dir", "mer_m", "air_c"],
             "pas": pas}
 
@@ -148,8 +166,13 @@ def fichier(d, lieu):
 def main():
     d = donnees.charger()
     t0 = debut(datetime.now(timezone.utc))
-    url_vagues, url_gfs = requetes(t0)
-    vagues, gfs = lire(telecharger(url_vagues)), lire(telecharger(url_gfs))
+    escales = fiche_auto.escales(d, set())
+    bassins = bassin.par_pays()
+    vagues, gfs = {}, {}
+    for emprise in emprises([(bassins[d["par_cle"][l["zone_key"]]["pays"]], l["lat"], l["lon"]) for l in escales]):
+        url_vagues, url_gfs = requetes(t0, emprise)
+        vagues.update(lire(telecharger(url_vagues)))
+        gfs.update(lire(telecharger(url_gfs)))
     produite = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     import sargasses  # importé ici : sargasses.py reprend km() de ce module
     try:
@@ -158,7 +181,7 @@ def main():
         print(f"Sargasses indisponibles : {ex}")
         sarg = None
     ecrites, sans = set(), []
-    for lieu in fiche_auto.escales(d, set()):
+    for lieu in escales:
         p = prevision(lieu, d["par_cle"][lieu["zone_key"]]["pays"], vagues, gfs, produite)
         if p is None:
             sans.append(lieu["nom"])
