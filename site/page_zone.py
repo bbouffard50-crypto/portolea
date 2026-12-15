@@ -178,7 +178,7 @@ def bloc_carte(d, nom, lieux, publiees, notes=None):
     fonds = Counter(fiche_auto.fond(x) for x in places)
     fond = next(iter(fonds)) if len(fonds) == 1 and None not in fonds else "antilles"
     points = [{"n": x["nom"], "t": reperes.cle(x), "p": int(reperes.FAMILLE[reperes.cle(x)] == "port"),
-               "s": donnees.LIBELLE_SOUS_TYPE.get(x["sous_type"], LIBELLE[x["type"]]),
+               "s": reperes.libelle(x) or donnees.LIBELLE_SOUS_TYPE.get(x["sous_type"], LIBELLE[x["type"]]),
                "u": d["chemins_lieux"][x["ext_key"]] if d["chemins_lieux"][x["ext_key"]] in publiees else "",
                "la": round(x["lat"], 5), "lo": round(x["lon"], 5),
                **({"q": notes[x["ext_key"]]} if notes and x["ext_key"] in notes else {})} for x in places]
@@ -290,13 +290,15 @@ def blocs_zone(d, z, nom, relatif, lieux, escales, publiees, sources, c=None, il
 
 def lien(lieu, url, publiees, notes=None):
     """Une escale : pilule vers sa fiche (avec son Portolea score, D045), ou pilule pointillée quand la fiche reste à écrire."""
-    libelle = donnees.LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE[lieu["type"]])
+    libelle = reperes.libelle(lieu) or donnees.LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE[lieu["type"]])
     note = (notes or {}).get(lieu["ext_key"])
+    # D115 : « libellé · note » forme un bloc commun à toutes les pages (quelques centaines de couples, traduits une fois)
+    type_ = e(libelle)
     if note is not None:
-        libelle += f" · {page_lieu._dec(note)}/10"
+        type_ += f" · {page_lieu._dec(note)}/10"
     if url in publiees:
-        return f'<li><a class="h-lien" href="{url}">{e(lieu["nom"])}<span class="h-lien__n">{e(libelle)}</span></a></li>'
-    return (f'<li><span class="h-lien h-lien--sans">{e(lieu["nom"])}<span class="h-lien__n">{e(libelle)} · '
+        return f'<li><a class="h-lien" href="{url}">{e(lieu["nom"])}<span class="h-lien__n">{type_}</span></a></li>'
+    return (f'<li><span class="h-lien h-lien--sans">{e(lieu["nom"])}<span class="h-lien__n">{type_} · '
             'fiche à venir</span></span></li>')
 
 
@@ -351,7 +353,7 @@ def bloc_iles(d, enfants, lieux, enfant, c, publiees):
             p, url = ports[0], d["chemins_lieux"][ports[0]["ext_key"]]
             nom_ = f'<a href="{url}">{e(court(p))}</a>' if url in publiees else e(court(p))
             reste = f" et {len(ports) - 1} autre{'s' if len(ports) > 2 else ''}" if len(ports) > 1 else ""
-            lignes += f'<p class="h-ile__top">{"Marina" if p["sous_type"] in MARINAS else "Port"}&nbsp;: {nom_}{reste}</p>'
+            lignes += f'<p class="h-ile__top">{reperes.libelle(p) or "Port"}&nbsp;: {nom_}{reste}</p>'
         types = ""
         for t in ESCALES:
             n = sum(x["type"] == t for x in membres)

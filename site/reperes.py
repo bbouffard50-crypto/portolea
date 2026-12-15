@@ -100,6 +100,7 @@ DESSINS = {
 }
 
 _CLES = {}  # ext_key -> repère calculé avec les attributs de la fiche (page_lieu.score_du_lieu)
+_NATURES = {}  # ext_key -> type d'installation retenu (D115), pour le libellé
 
 
 def classer(lieu, nature=None, amarrage=None):
@@ -125,7 +126,26 @@ def enregistrer(lieu, attributs=None, attributs_port=None):
     c = classer(lieu, nature=nature, amarrage=(attributs or {}).get("amarrage"))
     if c:
         _CLES[lieu["ext_key"]] = c
+        _NATURES[lieu["ext_key"]] = nature or ""
     return c
+
+
+# Le repère « port » (phare) sert au port public et au port de commerce : le libellé les distingue (D115).
+LIBELLE_PORT = {"plaisance_public": "Port de plaisance public", "commerce": "Port de commerce"}
+
+
+def libelle(lieu):
+    """Ce que dit l'escale partout où l'on nomme son genre (bulle, étiquettes, en-tête de fiche) : le libellé de son repère, pour
+    que le mot et l'icône disent la même chose ; None hors escales."""
+    c = cle(lieu)
+    if c == "port":
+        return LIBELLE_PORT.get(_NATURES.get(lieu["ext_key"], ""), LIBELLE[c])
+    return LIBELLE.get(c) if c else None
+
+
+def connu(lieu):
+    """Vrai quand le repère du lieu a été calculé avec ses attributs (page_lieu.score_du_lieu)."""
+    return lieu["ext_key"] in _CLES
 
 
 def cle(lieu):

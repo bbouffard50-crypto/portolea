@@ -126,6 +126,14 @@ def textes_donnees(fichiers):
     return list(dict.fromkeys(t for t in textes if t and LETTRE.search(t)))
 
 
+def libelles_escales():
+    """Les libellés fixes du genre d'une escale (repères D112/D115, sous-types, genres) : la bulle des cartes de zone les traduit."""
+    import donnees  # noqa: PLC0415
+    import reperes  # noqa: PLC0415
+    return list(dict.fromkeys([*reperes.LIBELLE.values(), *reperes.LIBELLE_PORT.values(), *donnees.LIBELLE_SOUS_TYPE.values(),
+                               *donnees.LIBELLE_TYPE.values()]))
+
+
 def bloc_textes(catalogue):
     """Le bloc JSON du catalogue d'une page (« </ » protégé : il est dans un <script>)."""
     return BLOC_TEXTES.replace("{}", json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"), 1)
@@ -636,6 +644,8 @@ def multilingue(fichiers, d, site, scripts):
         corr = corrs[lg] = correspondances(d, lg)
         tr, omises, partielles = Traducteur(lg), [], []
         tr.page, sources = "assets/textes.json", {nom: textes_js(script) for nom, script in scripts.items()}
+        if "zone.js" in sources:  # D115 : le genre des escales dans la bulle de la carte (x.s), libellés fixes traduits une fois
+            sources["zone.js"] += [t for t in libelles_escales() if t not in sources["zone.js"]]
         if "itineraire-page.js" in sources:
             sources["itineraire-page.js"] += [t for t in textes_donnees(fichiers) if t not in sources["itineraire-page.js"]]
         textes = {x: t for x in dict.fromkeys(y for v in sources.values() for y in v) for t in [tr.bloc(x)] if t is not None}
