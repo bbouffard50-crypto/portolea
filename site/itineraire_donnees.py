@@ -28,6 +28,7 @@ import fiche_auto  # noqa: E402
 import i18n  # noqa: E402
 import passages  # noqa: E402
 import referentiel  # noqa: E402
+import reperes  # noqa: E402
 from meteo import FUSEAUX  # noqa: E402
 
 GRAPHE = ICI / "contenu/passages.json"
@@ -128,6 +129,7 @@ def escale(lieu, noeud, url, a, score=None):
          "la": round(lieu["lat"], 4), "lo": round(lieu["lon"], 4), "nd": noeud[0], "ec": noeud[1]}
     if url:
         e["u"] = url
+    e["r"] = reperes.cle(lieu) or ("ancre" if e["t"] == "m" else "port")  # repère de carte (D112), le même que sur les cartes de zone
     if lieu["type"] == "poi":
         e["rep"] = 1  # un repère où l'on mouille : étape de nuit seulement si les faits le disent (moteur : refusNuit)
     if lieu["ext_key"].startswith("osm/"):
@@ -437,6 +439,8 @@ def construire(d, a_construire=None, rangs=None):
                        for pays, r in passages.formalites().items()},
         "ev": [{k: ev[k] for k in ("i", "g", "m", "p", "j") if k in ev} for ev in agenda],
         "vent": vent, "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
+        # Repères de carte (D112) : les images des repères présents, avec (`cle`) et sans (`cle-s`) rose des vents, pour la carte du tracé
+        "reperes": {c: s for c, s in reperes.images().items() if c.split("-")[0] in {e["r"] for e in lieux}},
     }
     return moteur, {"escales": contenus, "ports": ports, "zones": textes, "lib": libelles()}
 

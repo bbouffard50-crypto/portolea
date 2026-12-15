@@ -9,6 +9,7 @@ import donnees
 import fiche_auto
 import page_compte
 import page_lieu
+import reperes
 from composants import SITE_URL, e, icones, json_ld, noeuds_site, typo
 
 CHEMIN = f"/{donnees.LANGUE}/itineraires/nouveau/"
@@ -190,6 +191,9 @@ def contenu(config):
             '<button class="n-btn n-btn--secondaire" type="button" data-modifier>Modifier ma demande</button></div>'
             f'{attente}{bienvenue()}<noscript><p class="n-alerte">Le calcul de l’itinéraire a besoin de JavaScript.</p></noscript>'
             '<p class="s-masque" role="status" data-annonce></p>'
+            # Légende des repères de carte (D112) : les sept, traduits avec la page ; le script la copie sous la carte du tracé
+            # et n'y laisse que les repères des escales du programme.
+            f'<div class="i-legende" data-legende hidden>{reperes.legende(reperes.CLES)}</div>'
             '<section class="i-resultat" data-resultat hidden></section>'
             f'{avertissement}{symboles}</div>')
 

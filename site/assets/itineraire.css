@@ -185,9 +185,12 @@
 .i-carte__apercu { position: absolute; inset: 0; }
 .i-planche__num { fill: var(--large); font: 700 11px var(--font-texte); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .i-lire { align-self: flex-start; }
-.i-repere { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border: 2px solid var(--surface); border-radius: var(--rayon-pilule); background: var(--large); color: var(--sur-large); font: 600 13px/1 var(--font-texte); cursor: pointer; box-shadow: var(--ombre-1); }
-.i-repere::after { content: ""; position: absolute; inset: -10px; }  /* zone de toucher de 48 px ; le repère reste en position absolue (MapLibre), jamais relative */
-.i-repere--actif { z-index: 2; min-width: 36px; height: 36px; background: var(--encre); color: var(--fond); font-size: 15px; }
+/* Le numéro du jour, en pastille au coin du repère de carte (couche MapLibre `etapes`, D112) */
+.i-repere { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border: 2px solid var(--surface); border-radius: var(--rayon-pilule); background: var(--large); color: var(--sur-large); font: 600 11px/1 var(--font-texte); cursor: pointer; box-shadow: var(--ombre-1); }
+.i-repere::after { content: ""; position: absolute; inset: -10px; }  /* zone de toucher de 40 px, qui déborde sur le repère ; la pastille reste en position absolue (MapLibre), jamais relative */
+.i-repere--actif { z-index: 2; min-width: 26px; height: 26px; background: var(--encre); color: var(--fond); font-size: 13px; }
+.i-legende { margin-top: -2px; }
+.i-cote--cinema .i-legende { display: none; }
 /* Le bateau sur la carte, vu de dessus : au-dessus des repères, sans prendre leurs touchers ; position laissée à MapLibre */
 .i-bateau { z-index: 3; width: 40px; height: 40px; pointer-events: none; }
 .i-bateau svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -474,6 +477,7 @@
 .i-cine__nom > span:not(.i-cine__pictos) { color: var(--encre-douce); }
 .i-cine__pictos { display: flex; gap: 6px; margin-top: 2px; color: var(--large); }
 .n-scope .i-cine__pictos svg.lucide { width: 15px; height: 15px; }
+.i-cine__pictos .n-repere--liste { width: 18px; height: 18px; }
 .i-cine__fin { position: absolute; top: 50%; left: 50%; display: grid; gap: var(--espace-3); width: min(520px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow-y: auto;
   padding: var(--espace-5); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-1); transform: translate(-50%, -50%); }
 .n-scope .i-cine__fin p, .n-scope .i-cine__fin h2 { margin: 0; }
