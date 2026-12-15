@@ -17,6 +17,7 @@ from pathlib import Path
 import attributs_mouillage
 import textes_uniques  # noqa: E402
 import donnees
+import reperes
 from composants import degres_minutes
 
 ICI = Path(__file__).resolve().parent
@@ -28,7 +29,14 @@ PHOTOS_VALIDEES = ICI / "contenu/photos-escales.json"  # {lieu : [photo]}, photo
 VIDEOS_VALIDEES = ICI / "contenu/videos-escales.json"  # {lieu : [vidéo]}, vidéos YouTube validées par le fondateur
 VERIFIE_LE = "2026-11-20"  # vérification des guides (CLAUDE.md §12)
 TYPES = ("mouillage", "port_marina")
-ARTICLE = {"Marina": "une marina", "Champ de bouées": "un champ de bouées", "Mouillage": "un mouillage", "Port": "un port"}
+ARTICLE = {"Marina": "une marina", "Champ de bouées": "un champ de bouées", "Mouillage": "un mouillage", "Port": "un port",
+           "Mouillage à l’ancre": "un mouillage à l’ancre", "Mouillage sur bouées": "un mouillage sur bouées",
+           "Ancre ou bouées": "un mouillage sur ancre ou bouées", "Port de plaisance public": "un port de plaisance public",
+           "Port de commerce": "un port de commerce", "Port de pêche": "un port de pêche", "Quai, ponton": "un quai"}
+
+
+def article(genre):
+    return ARTICLE.get(genre, "un mouillage")
 
 
 def lire_guide(chemin):
@@ -181,6 +189,10 @@ def nom_fiche(d, lieu):
 
 
 def etiquette(lieu):
+    """Le genre affiché de l'escale : celui de son repère de carte une fois ses attributs lus (reperes.enregistrer, D115),
+    sinon d'après son sous-type."""
+    if lieu["type"] == "port_marina" and reperes.connu(lieu):  # un mouillage reste « Mouillage » : ses phrases sont déjà traduites
+        return reperes.libelle(lieu)
     if lieu["sous_type"] in ("Marina", "leisure=marina"):
         return "Marina"
     if lieu["sous_type"] == "Champ de bouées":
@@ -206,7 +218,7 @@ def resume(nom, genre, ou, p):
 
     La première phrase du guide n'est pas reprise : dans une ligne qui couvre plusieurs baies, elle parle souvent d'une autre.
     """
-    texte = f"{ARTICLE[genre][0].upper()}{ARTICLE[genre][1:]} {de(ou)}"
+    texte = f"{article(genre)[0].upper()}{article(genre)[1:]} {de(ou)}"
     if p and nom.lower() not in p["titre"].lower():
         texte += f", que nos guides traitent avec « {p['titre']} »"
     return texte + "."
@@ -249,7 +261,7 @@ def construire(d, lieu, voisins, photos, videos=()):
     if len(titre) > 60:  # nom trop long même seul : coupé au dernier mot entier
         titre = f"{nom[:60 - len(' … | Portolea')].rsplit(' ', 1)[0]} … | Portolea"
     faq = [{"q": f"Où se trouve {nom} ?",
-            "r": f"{nom} est {ARTICLE[genre]} {de_ou}, par {degres_minutes(lieu['lat'], lieu['lon'])}. "
+            "r": f"{nom} est {article(genre)} {de_ou}, par {degres_minutes(lieu['lat'], lieu['lon'])}. "
                  "Ce repère situe l’escale ; ce n’est pas un point d’approche."}]
     if voisins:
         liste = ", ".join(f"{donnees.nom_court(v['nom'])} ({dist})" for v, dist in voisins)
@@ -261,7 +273,7 @@ def construire(d, lieu, voisins, photos, videos=()):
         bref.append(["Escale la plus proche", f"{donnees.nom_court(voisins[0][0]['nom'])}, {voisins[0][1]}"])
     return {
         "lieu": lieu["ext_key"], "nom": nom, "verifie_le": VERIFIE_LE, "etiquette": genre, "titre_page": titre,
-        "description": couper(f"{nom}, {ARTICLE[genre]} {de_ou} : amarrage, fond, prix et services d’après les guides Portolea, "
+        "description": couper(f"{nom}, {article(genre)} {de_ou} : amarrage, fond, prix et services d’après les guides Portolea, "
                               "vérifiés en 2026.", 155), "description_auto": True, "resume": texte_resume, "photos": photos,
         "regles": [], "arriver": [], "attributs": [], "services": [], "a_terre": [], "a_voir": [], "videos": list(videos),
         "activites": lieu.get("activites") or [],

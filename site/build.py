@@ -353,6 +353,11 @@ def assembler():
         a_construire.append((nom, fiche, nom in ECHANTILLONS))
     # Classement des mouillages (D045) : tous les scores d'abord, chaque fiche connaît ensuite son rang et la note de ses voisins
     scores = dict(page_lieu.score_du_lieu(d, nom, fiche) for nom, fiche, _ in a_construire)
+    # D115 : le genre affiché (en-tête, titre, questions) suit le repère, connu seulement maintenant ; fiches automatiques refaites
+    for i, (nom, fiche, apercu) in enumerate(a_construire):
+        if fiche and fiche["etiquette"] != fiche_auto.etiquette(lieu := d["lieux_par_cle"][fiche["lieu"]]):
+            proches = [(v, page_lieu.distance(lieu, v)) for v in page_lieu.voisins(d, lieu)]
+            a_construire[i] = (nom, fiche_auto.construire(d, lieu, proches, photos.get(lieu["ext_key"], []), videos.get(lieu["ext_key"], [])), apercu)
     rangs = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "mouillage"})
     rangs["ports"] = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "port"}, "port")  # D052 : « Top port » à part
     rangs["notes"].update(rangs["ports"]["notes"])  # la note d'un port voisin, sur la carte et dans la liste
