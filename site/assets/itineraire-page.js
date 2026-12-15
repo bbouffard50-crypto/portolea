@@ -389,7 +389,12 @@
   function trouver(saisie, table, strict) { return I.trouver(saisie, table, poids, strict); }
 
   /* ---- listes de suggestions : picto, nom, île, les meilleures réponses en tête (huit au plus) ---- */
-  var SIGNES = { p: ['n-marqueur n-marqueur--petit n-marqueur--port', 'sailboat'], m: ['n-marqueur n-marqueur--petit', 'anchor'], pays: ['', 'flag'], zone: ['', 'map-pin'] };
+  var SIGNES = { pays: 'flag', zone: 'map-pin' };
+  /* Le repère de carte d'une escale (reperes.py, D112), renvoi au sprite : listes de suggestions, autres escales, étiquette du cinéma. */
+  function repereDe(l, taille) {
+    return '<svg class="n-repere__svg n-repere--liste" width="' + taille + '" height="' + taille + '" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+      + '<use href="/assets/reperes.svg#' + (l.r || (l.t === 'm' ? 'ancre' : 'port')) + (taille >= 30 ? '-r' : '-s') + '"/></svg>';
+  }
   function simple(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   /* Rang d'un texte pour une saisie déjà simplifiée : 0 le même, 1 la contient en mots entiers (« marin » : Le Marin avant les
      marinas), 2 commence par elle, 3 un mot commence par elle ; 99 sinon (« le marin » n'est pas « Isle Marina »). */
@@ -433,9 +438,9 @@
       lignes = D ? classer(champ.value, liste(), portsDabord) : [];
       if (!lignes.length) { fermer(); return; }
       ul.innerHTML = lignes.map(function (c, i) {
-        var signe = SIGNES[c.g], svg = '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + signe[1] + '"></use></svg>';
+        var svg = SIGNES[c.g] ? '<svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + SIGNES[c.g] + '"></use></svg>' : repereDe(lieu(c.k), 22);
         return '<li class="h-option" role="option" id="' + ul.id + '-' + i + '" aria-selected="false" data-i="' + i + '">'
-          + '<span class="h-option__signe">' + (signe[0] ? '<span class="' + signe[0] + '">' + svg + '</span>' : svg) + '</span>'
+          + '<span class="h-option__signe">' + svg + '</span>'
           + '<span><span class="h-option__nom">' + esc(c.n) + '</span>' + (c.z ? '<span class="h-option__zone">' + esc(c.z) + '</span>' : '') + '</span></li>';
       }).join('');
       actif = -1; ul.hidden = false; champ.setAttribute('aria-expanded', 'true');
@@ -1633,7 +1638,8 @@
     navire = new maplibregl.Marker({ element: coque, rotationAlignment: 'map' }).setLngLat([lieu(demande.depart).lo, lieu(demande.depart).la]).addTo(carte);
     reperes.forEach(function (m) { m.remove(); });
     reperes = [];
-    var vues = {};
+    // Chaque escale : son repère de carte (D112, couche `etapes`) et, en pastille à son coin, le numéro du premier jour qu'on y passe.
+    var vues = {}, etapes = { type: 'FeatureCollection', features: [] };
     programme.jours.forEach(function (f, x) {
       var cle = f.nuit || (x === programme.jours.length - 1 ? f.vers : null);
       if (!cle) return;
@@ -1642,11 +1648,52 @@
       var el = document.createElement('button');
       el.type = 'button'; el.className = 'i-repere'; el.textContent = x + 1; el.title = court(cle); el.setAttribute('data-voir', x); el.setAttribute('data-jours', x);
       vues[cle] = el;
-      reperes.push(new maplibregl.Marker({ element: el }).setLngLat([l.lo, l.la]).addTo(carte));
+      reperes.push(new maplibregl.Marker({ element: el, offset: [13, -13] }).setLngLat([l.lo, l.la]).addTo(carte));
+      etapes.features.push({ type: 'Feature', id: etapes.features.length, geometry: { type: 'Point', coordinates: [l.lo, l.la] },
+                             properties: { t: l.r || (l.t === 'm' ? 'ancre' : 'port'), j: x } });
     });
+    poserReperes(etapes);
     cadrer(lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]));
     relief();
     if (apresCarte) { var suite = apresCarte; apresCarte = null; suite(); }
+  }
+  /* Les repères de carte (D112) sous les numéros des étapes : les mêmes images que les cartes de zone (reperes.py, `D.reperes`),
+     80 px à pixelRatio 2, grossissent avec le zoom, sans rose des vents sous le zoom 9.5. Un repère touché ouvre son jour,
+     comme sa pastille. La légende (copiée du gabarit de la page) ne montre que les repères du programme. */
+  function poserReperes(points) {
+    var cles = {}, attente = 0;
+    points.features.forEach(function (f) { cles[f.properties.t] = 1; cles[f.properties.t + '-s'] = 1; });
+    function pret() {
+      if (--attente > 0 || !carte) return;
+      if (carte.getSource('etapes')) { carte.getSource('etapes').setData(points); return; }
+      carte.addSource('etapes', { type: 'geojson', data: points });
+      carte.addLayer({ id: 'etapes', type: 'symbol', source: 'etapes', layout: {
+        'icon-image': ['step', ['zoom'], ['concat', ['get', 't'], '-s'], 9.5, ['get', 't']],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.7, 12, 1, 15, 1.2],
+        'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+      carte.on('click', 'etapes', function (e) { var j = e.features[0].properties.j; if (cine) aller(j); else { arreter(); voir(j, true); } });
+      carte.on('mouseenter', 'etapes', function () { carte.getCanvas().style.cursor = 'pointer'; });
+      carte.on('mouseleave', 'etapes', function () { carte.getCanvas().style.cursor = ''; });
+    }
+    Object.keys(cles).forEach(function (cle) {
+      if (carte.hasImage(cle) || !(D.reperes || {})[cle]) return;
+      attente++;
+      var image = new Image(80, 80);
+      image.onload = function () { if (carte && !carte.hasImage(cle)) carte.addImage(cle, image, { pixelRatio: 2 }); pret(); };
+      image.onerror = pret;
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(D.reperes[cle]);
+    });
+    if (!attente) { attente = 1; pret(); }
+    var cote = racine.querySelector('.i-cote'), gabarit = racine.querySelector('[data-legende]'), ancienne = cote && cote.querySelector('.i-legende');
+    if (ancienne) ancienne.remove();
+    if (!cote || !gabarit) return;
+    var legende = gabarit.cloneNode(true);
+    legende.hidden = false; legende.removeAttribute('data-legende');
+    legende.querySelectorAll('li').forEach(function (li) {
+      var u = li.querySelector('use'), c = u ? (u.getAttribute('href') || '').split('#')[1] || '' : '';
+      li.hidden = !cles[c.replace(/-[rs]$/, '')];
+    });
+    cote.insertBefore(legende, cote.querySelector('.i-carte__mention'));
   }
   /* Relief (prototype, fondateur 27/11/2026 : « la mer est plate, il n'y a pas de dénivelé ») : tuiles d'altitude Terrarium
      (AWS Terrain Tiles, ouvertes) servies par la page sous `data-relief` ; sans cet attribut, rien ne change. La mer prend la
@@ -2142,10 +2189,11 @@
       centre: [c.lng, c.lat], zoom: carte.getZoom(), cap: carte.getBearing(), cible: null, etiquette: null, fin: false };
     if (!carte.getSource('sillage')) {
       carte.addSource('sillage', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] } } });
+      var sous = carte.getLayer('etapes') ? 'etapes' : undefined;   // le sillage passe sous les repères des escales (D112)
       carte.addLayer({ id: 'sillage-ecume', type: 'line', source: 'sillage', paint: { 'line-color': '#ffffff', 'line-width': 12, 'line-blur': 6, 'line-opacity': 0.75 },
-        layout: { 'line-cap': 'round', 'line-join': 'round' } });
+        layout: { 'line-cap': 'round', 'line-join': 'round' } }, sous);
       carte.addLayer({ id: 'sillage', type: 'line', source: 'sillage', paint: { 'line-color': getComputedStyle(racine).getPropertyValue('--lagon').trim() || '#0b8a9c', 'line-width': 5 },
-        layout: { 'line-cap': 'round', 'line-join': 'round' } });
+        layout: { 'line-cap': 'round', 'line-join': 'round' } }, sous);
     }
     var el = cine.el = document.createElement('div');
     el.className = 'i-cine';
@@ -2255,7 +2303,7 @@
         + drapeau(l.p) + '<span>' + esc(pays(l.p)) + '</span></li>');
     }
     if (!anime || (!trajet(x).nm && x)) return;   // un jour sur place : l'escale est déjà nommée
-    var p = photoDe(cle), pictos = [ico(l.t === 'm' ? 'anchor' : 'ship')], e = document.createElement('div');
+    var p = photoDe(cle), pictos = [repereDe(l, 18)], e = document.createElement('div');
     if (f.avit && f.avit.ici) pictos.push(ico('shopping-basket'));
     if (entrees(x).some(function (fo) { return fo.type === 'entree'; })) pictos.push(ico('stamp'));
     e.className = 'i-cine__etiquette';
@@ -2487,7 +2535,7 @@
     liste.innerHTML = choix.length ? choix.map(function (a) {
       var l = lieu(a.lieu), e = a.journee.etape, p = photoDe(a.lieu);
       return '<li><button type="button" class="i-autre" data-choisir="' + esc(a.lieu) + '" data-nuit="' + j + '">'
-        + (p && !p.de ? '<span class="i-autre__vue">' + image(p.photo, '96px', '') + '</span>' : '<span class="i-autre__vue i-autre__vue--sans">' + ico(l.t === 'm' ? 'anchor' : 'ship') + '</span>')
+        + (p && !p.de ? '<span class="i-autre__vue">' + image(p.photo, '96px', '') + '</span>' : '<span class="i-autre__vue i-autre__vue--sans">' + repereDe(l, 32) + '</span>')
         + '<span class="i-autre__texte"><strong>' + esc(court(a.lieu)) + '</strong>'
         + (l.note != null ? ' <span class="n-note"><span class="n-note__nombre">' + nombre(l.note) + '</span></span>' : '')
         + '<span class="t-petit">' + esc(ile(l)) + ' · ' + (e ? milles(e.nm) + ', ' + duree(e.heures) : T('rester sur place')) + '</span></span></button></li>';

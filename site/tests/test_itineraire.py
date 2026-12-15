@@ -186,6 +186,15 @@ class Itineraire(unittest.TestCase):
         self.assertFalse([e["n"] for e in d["lieux"] if e["n"].startswith("Young Island")])  # repère sans page (exemple du fondateur)
 
     # --- soleil et vitesses ---
+    def test_reperes_de_carte(self):
+        # D112 : chaque escale porte son repère (`r`), les images de ceux présents voyagent avec les données (avec et sans rose)
+        import reperes
+        cles = {e["r"] for e in self.D["lieux"]}
+        self.assertTrue(cles <= set(reperes.CLES), cles)
+        self.assertEqual({c for c in cles if reperes.FAMILLE[c] == "mouillage"} - {e["r"] for e in self.D["lieux"] if e["t"] == "m"}, set())
+        self.assertEqual(set(self.D["reperes"]), {c + v for c in cles for v in ("", "-s")})
+        self.assertTrue(all(s.startswith('<svg xmlns="http://www.w3.org/2000/svg"') and 'width="80"' in s for s in self.D["reperes"].values()))
+
     def test_soleil(self):
         lever, coucher, juin = self.R["soleil"]
         self.assertIn(lever, ("06:32", "06:33", "06:34"))

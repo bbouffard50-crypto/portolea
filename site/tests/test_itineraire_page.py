@@ -170,6 +170,38 @@ class Page(unittest.TestCase):
         regle = re.search(r"\.i-repere \{([^}]*)\}", STYLES).group(1)
         self.assertNotRegex(regle, r"(?<![-\w])position\s*:")
 
+    def test_reperes_d112_des_etapes(self):
+        # D112 : les étapes portent les repères des cartes de zone (reperes.py), chargés depuis D.reperes à pixelRatio 2 ; le numéro du
+        # jour reste en pastille à leur coin ; la légende des sept, traduite avec la page, est copiée sous la carte.
+        import reperes
+        legende = re.search(r'<div class="i-legende" data-legende hidden>(.*?)</div>', HTML).group(1)
+        self.assertEqual(legende, reperes.legende(reperes.CLES))
+        for cle in reperes.CLES:
+            self.assertIn(f'href="{reperes.SPRITE}#{cle}-s"', legende)
+        self.assertEqual(HTML.index("data-legende"), HTML.rindex("data-legende"))  # un seul gabarit
+        poser = fonction(SCRIPT, "poserReperes")
+        for morceau in ("carte.addImage(cle, image, { pixelRatio: 2 })", "encodeURIComponent(D.reperes[cle])",
+                        "'icon-image': ['step', ['zoom'], ['concat', ['get', 't'], '-s'], 9.5, ['get', 't']]",  # comme zone.js
+                        "'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.7, 12, 1, 15, 1.2]",
+                        "carte.on('click', 'etapes'", "gabarit.cloneNode(true)", "cote.insertBefore(legende"):
+            self.assertIn(morceau, poser)
+        self.assertIn("properties: { t: l.r || (l.t === 'm' ? 'ancre' : 'port'), j: x }", fonction(SCRIPT, "poser"))
+        self.assertIn("new maplibregl.Marker({ element: el, offset: [13, -13] })", fonction(SCRIPT, "poser"))  # la pastille au coin du repère
+        self.assertIn(".i-cote--cinema .i-legende { display: none; }", STYLES)
+        # Plus d'ancre ni de voilier pour dire le genre d'une escale : suggestions, autres escales et étiquette du cinéma montrent son repère
+        for nom in ("suggestions", "montrerAutres", "allumer"):
+            self.assertNotIn("'anchor'", fonction(SCRIPT, nom), nom)
+        self.assertNotIn("n-marqueur", SCRIPT)
+        self.assertIn("reperes.svg#' + (l.r || (l.t === 'm' ? 'ancre' : 'port'))", fonction(SCRIPT, "repereDe"))
+        for appel in ("repereDe(lieu(c.k), 22)", "repereDe(l, 32)", "pictos = [repereDe(l, 18)]"):
+            self.assertIn(appel, SCRIPT)
+        # Côté données : chaque escale porte son repère ; un port de plaisance sans fiche garde le phare, une marina OSM sa barre à roue
+        import itineraire_donnees
+        lieu = {"ext_key": "osm/x", "nom": "X", "type": "port_marina", "sous_type": "leisure=marina", "zone_key": "MQ/ile:Martinique", "lat": 14.5, "lon": -61}
+        self.assertEqual(itineraire_donnees.escale(lieu, (0, 0), "", None)["r"], "marina")
+        lieu.update(sous_type="", type="mouillage")
+        self.assertEqual(itineraire_donnees.escale(lieu, (0, 0), "", None)["r"], "ancre")
+
     def test_regles_du_systeme_de_design(self):
         self.assertNotRegex(STYLES, r"gradient\(")  # pas de dégradé
         self.assertNotRegex(STYLES, r"color:\s*#fff|color:\s*white")  # pas de blanc en dur : le thème Nuit inverse les couleurs
