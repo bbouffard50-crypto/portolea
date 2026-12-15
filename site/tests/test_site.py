@@ -835,7 +835,7 @@ class ClassementFiche(unittest.TestCase):
         self.assertIn('<h3 class="t-h3">Grenadines : autres escales</h3>', ouvert)  # Palm Island… n'ont pas d'île en base
         self.assertIn("Union Island</a></h3>", ouvert)  # Union Island a une île en base (lot du 04/12) : sa carte
         self.assertIn("Chatham Bay, Union Island", replie)  # ses escales vont dans sa liste repliée
-        self.assertIn("Voir la liste des 24 escales", replie)  # 28 moins les 4 déjà visibles
+        self.assertIn("Voir la liste des 25 escales", replie)  # 29 moins les 4 déjà visibles ; Bougainvilla Dock ajouté (15/12)
         bahamas = FICHIERS["fr/bahamas/index.html"]
         self.assertIn('<p class="h-ile__zone">Archipel</p>', bahamas)
         # D054 : la carte interactive juste sous « Découvrir », avant les cartes d'îles ; photos et vidéos empruntées aux escales ;
@@ -1514,7 +1514,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 753)  # doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 754)  # Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

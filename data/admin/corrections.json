@@ -2135,10 +2135,18 @@
    "nom": "Clifton – Anchorage Yacht Club",
    "type": "port_marina",
    "sous_type": "Quai de yacht-club",
-   "autres_noms": "Anchorage Yacht Club ; Bougainvilla ; quai Bougainvilla ; Clifton",
+   "autres_noms": "Anchorage Yacht Club ; Clifton",
    "description": "Quai de l’hôtel Anchorage Yacht Club, au fond de Clifton Harbour : une quinzaine de places, VHF 16 ou 68, réservation par téléphone. Eau (payante), électricité, gazole et essence sur place. Tarifs non publiés : appeler avant de s’engager. D’après les présentations publiques de l’hôtel (à vérifier) : une quinzaine de chambres, restaurant, bar et école de kitesurf.",
    "modifie_le": "2026-12-04",
    "note": "Lot Union Island v2 (04/12/2026) : quai séparé de la rade Clifton Harbour. Infos Noonsite et sites de charter, non vérifiées sur place."
+  },
+  "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton : Bougainvilla Dock": {
+   "nom": "Clifton – Bougainvilla Dock",
+   "type": "port_marina",
+   "sous_type": "Quai d’hôtel",
+   "autres_noms": "Bougainvilla ; Bougainvillea ; quai Bougainvilla ; Clifton",
+   "modifie_le": "2026-12-15",
+   "note": "Ajout du 15/12/2026 à la demande du fondateur : quai où l’on fait de l’eau, séparé de l’Anchorage Yacht Club. Faits tirés de la page services de l’hôtel (grenadines-bougainvilla.com/yacht-services), position = ponton OSM w25000681 devant l’hôtel, à vérifier."
   },
   "guides-gp-vc-gd/grenadines-1-bequia-union.md/Clifton Harbour, Union Island": {
    "type": "mouillage",
