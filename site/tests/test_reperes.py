@@ -31,6 +31,12 @@ class Classement(unittest.TestCase):
         self.assertEqual(reperes.classer(dict(P, sous_type="leisure=marina"), nature="peche"), "peche")  # la fiche l'emporte
         self.assertEqual(reperes.classer(dict(P, sous_type="leisure=marina"), nature="commerce"), "port")
 
+    def test_type_d_installation_pour_tous(self):
+        """Le type d'installation (liste commune, 15/12) donne le repère d'un port comme d'un mouillage, avant l'amarrage."""
+        self.assertEqual(reperes.classer(dict(P, sous_type="leisure=marina"), nature="bouee"), "bouee")  # champ de bouées
+        self.assertEqual(reperes.classer(M, nature="quai", amarrage="ancre"), "quai")
+        self.assertEqual(reperes.classer(M, nature="ancre_bouee"), "ancre_bouee")
+
     def test_hors_escales(self):
         self.assertIsNone(reperes.classer({"type": "poi", "sous_type": "place=town"}))
 
@@ -44,10 +50,20 @@ class Classement(unittest.TestCase):
         self.assertEqual(reperes.cle(port), "marina")
 
     def test_vocabulaire_du_referentiel(self):
-        """Chaque nature de port a son repère ; « quai » et « peche » sont deux cases."""
-        natures = {v for c, _, _, valeurs in referentiel.FAITS_PORT if c == "nature" for v, _ in valeurs}
-        self.assertEqual(natures, set(reperes.PAR_NATURE))
-        self.assertIn("peche", natures)
+        """Chaque type d'installation a son repère, le même pour les ports et les mouillages ; huit valeurs (fondateur, 15/12)."""
+        for faits in (referentiel.FAITS, referentiel.FAITS_PORT):
+            natures = [v for c, _, _, valeurs in faits if c == "nature" for v, _ in valeurs]
+            self.assertEqual(natures, ["marina", "ancre", "bouee", "ancre_bouee", "plaisance_public", "quai", "peche", "commerce"])
+        self.assertEqual(set(natures), set(reperes.PAR_NATURE))
+        self.assertTrue(set(reperes.PAR_NATURE.values()) <= set(reperes.CLES))
+
+
+class NatureDuMouillage(unittest.TestCase):
+    def test_d_apres_le_type_de_mouillage(self):
+        import attributs_mouillage as am
+        cas = {"ancre": "ancre", "bouee?": "bouee", "ancre;bouee?": "ancre_bouee", "aussiere": "ancre", "quai": "quai",
+               "ancre;quai": "ancre", "": "", "-": ""}
+        self.assertEqual({a: am.nature_auto(a) for a in cas}, cas)
 
 
 class Dessin(unittest.TestCase):

@@ -317,7 +317,18 @@ def automatique(passage):
         res["roulis"] = "certaines"
     for k, v in nouveaux.items():
         res.setdefault(k, v)
+    if nature_auto(res.get("amarrage")):
+        res["nature"] = nature_auto(res.get("amarrage"))
     return res
+
+
+def nature_auto(amarrage):
+    """Type d'installation d'un mouillage d'après son type de mouillage (« ancre;bouee? ») : bouée et ancre, bouée, ancre
+    (ou aussière), quai seul ; "" sans mode connu. Les modes « à confirmer » comptent, comme pour le repère de carte."""
+    modes = {m.strip("? ") for m in str(amarrage or "").split(";")} - {"", "-"}
+    if "bouee" in modes:
+        return "ancre_bouee" if "ancre" in modes else "bouee"
+    return "ancre" if modes & {"ancre", "aussiere"} else "quai" if "quai" in modes else ""
 
 
 def corrections(chemin=CORRECTIONS):
@@ -433,6 +444,9 @@ def attributs(lieu, passage, fondateur=None, redige=None, faits_web=None, rubriq
                 if marque:
                     res["_fondateur"].add(k)
     res["_avis"] -= res["_fondateur"]
+    if "nature" not in res["_fondateur"] and nature_auto(res.get("amarrage")):  # suit le type de mouillage, sauf choix du fondateur
+        res["nature"] = nature_auto(res.get("amarrage"))
+        res["_web"].discard("nature")
     for k in referentiel.TEXTES:  # aucune source citée sur les pages (25/11)
         if res.get(k):
             res[k] = referentiel.sans_source(res[k])

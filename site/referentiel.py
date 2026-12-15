@@ -10,8 +10,15 @@ SECTEURS = ("N", "NE", "E", "SE", "S", "SO", "O", "NO")
 OUI_NON = (("oui", "Oui"), ("non", "Non"))
 PRESENCE = (("sur_place", "Sur place"), ("proximite", "À proximité (1 à 3 km)"), ("absent", "Absent"))
 
+# Type d'installation, commun aux ports et aux mouillages (fondateur, 15/12/2026) : une valeur = un repère de carte (reperes.PAR_NATURE).
+# Un mouillage le reçoit d'office de son type de mouillage (attributs_mouillage.nature_auto), le fondateur peut le forcer.
+NATURES = (("marina", "Marina"), ("ancre", "Mouillage à l’ancre"), ("bouee", "Mouillage sur bouée"),
+           ("ancre_bouee", "Mouillage sur bouée ou à l’ancre"), ("plaisance_public", "Port de plaisance public"), ("quai", "Quai, ponton"),
+           ("peche", "Port de pêche"), ("commerce", "Port de commerce"))
+
 # Faits : (clé, libellé, genre, valeurs). genre : choix (une valeur), multi (plusieurs, séparées par « ; »), texte.
 FAITS = [
+    ("nature", "Type d’installation", "choix", NATURES),
     ("amarrage", "Type de mouillage", "multi", (("ancre", "Ancre"), ("bouee", "Bouée"), ("quai", "Quai"), ("aussiere", "Aussière à terre"))),
     ("bouees", "Bouées : nombre, gestionnaire, réservation, longueur ou tonnage maximal", "texte", ()),
     ("capacite", "Capacité", "choix", (("petite", "1 à 3 bateaux"), ("moyenne", "Une dizaine de bateaux"), ("grande", "Grand plan d’eau"))),
@@ -126,9 +133,7 @@ LIBELLE_FAIT = {(c, v): libelle for c, _, _, valeurs in FAITS for v, libelle in 
 _FAIT = {c: (c, libelle, genre, valeurs) for c, libelle, genre, valeurs in FAITS}
 TARIF_PONTON = (("compris", "Compris dans la nuitée"), ("gratuit", "Gratuit"), ("payant", "Payant"))
 FAITS_PORT = [
-    ("nature", "Type d’installation", "choix", (("marina", "Marina"), ("plaisance_public", "Port de plaisance public"),
-                                                ("peche", "Port de pêche"), ("quai", "Quai, ponton"), ("bouees", "Champ de bouées géré"),
-                                                ("commerce", "Port de commerce"))),
+    ("nature", "Type d’installation", "choix", NATURES),
     ("visiteurs", "Accueil des visiteurs", "choix", (("oui", "Oui"), ("reservation", "Sur réservation seulement"),
                                                      ("non", "Non (club privé, pêche, commerce)"))),
     ("tirant_entree", "Tirant d’eau à l’entrée (m)", "texte", ()),
