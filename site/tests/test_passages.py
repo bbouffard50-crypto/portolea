@@ -12,10 +12,13 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 import donnees  # noqa: E402
+import itineraire_donnees  # noqa: E402
 import passages  # noqa: E402
 
 LIEUX = {x["ext_key"]: x for x in donnees.charger()["lieux"]}
-GRAPHE = json.loads((ICI.parent / "contenu/passages.json").read_text(encoding="utf-8"))
+GRAPHE = itineraire_donnees.graphe_monde()  # D116 : les graphes des cinq bassins
+# Escales que le graphe ne relie pas encore : port au fond d'une rivière ou d'une rade que le fond au zoom 7 ferme (D116)
+SANS_ACCES = {"pacifique-guides/australie/Brisbane", "pacifique-guides/australie/Sydney"}
 
 
 class Horaires(unittest.TestCase):
@@ -76,7 +79,8 @@ class Tables(unittest.TestCase):
             self.assertTrue(c["source"].startswith("https://") and c["verifie_le"], c["cle"])
             if c["lieu"]:
                 self.assertEqual(LIEUX[c["lieu"]]["zone_key"][:2], c["pays"], c["cle"])
-                self.assertIn(c["lieu"], GRAPHE["lieux"], c["cle"])
+                if c["lieu"] not in SANS_ACCES:
+                    self.assertIn(c["lieu"], GRAPHE["lieux"], c["cle"])
         self.assertEqual({c["cle"] for c in points if c["sens"] == "sortie"}, {"prickly-bay"})  # Grenade : on entre à St George's ou à Tyrrel Bay
         self.assertTrue(par_cle["le-marin"]["lieu"].endswith("/Le Marin, port de plaisance"))  # la capitainerie est au port, pas au mouillage
         self.assertEqual(len(par_cle["nelsons-dockyard"]["aussi"]), 3)  # Falmouth Harbour : on va au bureau à pied
@@ -111,7 +115,7 @@ class Tables(unittest.TestCase):
     def test_formalites_et_territoires(self):
         table = passages.formalites()
         escales = {x["zone_key"][:2] for x in LIEUX.values() if x["type"] in ("mouillage", "port_marina", "reparation")}
-        escales &= set(donnees.B["pays"])  # l'itinéraire ne couvre que le bassin courant (D109) : formalités de la Méditerranée au lot 4
+        # D116 : l'itinéraire couvre les cinq bassins, chaque pays a sa ligne (sinon le moteur prend des valeurs « à confirmer »)
         self.assertEqual(escales - set(table), set())  # chaque pays qui a une escale a sa ligne
         self.assertTrue({c["pays"] for c in passages.clearance()} <= set(table))
         # Entre îles françaises, la douane n'a pas tranché par écrit : chaque île reste un territoire, par prudence.
@@ -121,9 +125,11 @@ class Tables(unittest.TestCase):
         self.assertEqual(table["DM"]["groupee_h"], 14 * 24)
         self.assertIsNone(table["VC"]["groupee_h"])
         self.assertEqual((table["BS"]["sortie"], table["US"]["sortie"], table["KY"]["sortie"]), ("non", "non", ""))
-        self.assertEqual({p for p, r in table.items() if r["interne"] == "port"}, {"TT", "CU", "DO", "JM"})
+        self.assertEqual({p for p, r in table.items() if r["interne"] == "port"}, {"TT", "CU", "DO", "JM", "MA", "CV", "LK"})
         # Partout il faut aller droit au port d'entrée, sauf là où la déclaration se fait en ligne ou par application.
-        self.assertEqual({p for p, r in table.items() if r["entree_directe"] == "non"}, {"MQ", "GP", "MF", "BL", "US", "PR", "VI"})
+        self.assertEqual({p for p, r in table.items() if r["entree_directe"] == "non"}, {"MQ", "GP", "MF", "BL", "US", "PR", "VI", "GB", "IE"})
+        # D116 : entre pays de l'Union européenne, ni douane ni Schengen ; l'Irlande, hors Schengen, garde son territoire
+        self.assertEqual({p for p, r in table.items() if r["territoire"] == "UE"}, {"FR", "ES", "IT", "PT"})
         self.assertFalse([p for p, r in table.items() if re.search(r"(?i)non trouv|non document|arrêté du", r["note"])])
         self.assertEqual(table["MS"]["preavis_h"], 24)
         for pays, r in table.items():

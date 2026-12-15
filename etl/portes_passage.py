@@ -1,6 +1,7 @@
 """Graphe de navigation des itinéraires (D040, docs/ITINERAIRE.md §6-7) : portes de passage et arêtes en eau libre.
 
-Usage : .venv/bin/python etl/portes_passage.py            calcule et écrit site/contenu/passages.json
+Usage : .venv/bin/python etl/portes_passage.py            calcule et écrit site/contenu/passages.json (Antilles)
+        .venv/bin/python etl/portes_passage.py --bassin B calcule le graphe d'un autre bassin (D116) : passages-B.json
         .venv/bin/python etl/portes_passage.py A B        route et distance entre deux lieux (morceaux de nom ou de clé)
 Le trait de côte vient de la couche « earth » des fonds de carte déjà découpés (etl/fond_carte.py, © contributeurs
 OpenStreetMap, ODbL, schéma Protomaps) : la zone entière au zoom 7, puis les abords des escales au zoom ZOOM_FIN.
@@ -24,6 +25,8 @@ CARTES = RACINE / "site/assets/carte"
 CORRECTIONS = RACINE / "data/raw/passages/corrections.csv"
 SORTIE = RACINE / "site/contenu/passages.json"
 COTES = RACINE / "site/contenu/cotes.json"  # contours de terre des planches de l'itinéraire (--cotes)
+# Archives qui ne sont pas des abords d'escales : fonds des bassins (lus au zoom 7), monde et relief (D116).
+FONDS = ("antilles", "atlantique", "mediterranee", "ocean-indien", "pacifique", "monde", "terre", "nuages", "relief-mer", "relief-terre")
 
 EMPRISE = (-86.0, 9.0, -58.5, 28.0)  # ouest, sud, est, nord : celle de la carte « antilles »
 MAILLE = 0.003  # degrés par case, environ 0,18 mille
@@ -169,6 +172,22 @@ def lire_archive(chemin, z, emprise=EMPRISE):
         return sortie
 
 
+def continu(lon, emprise):
+    """Longitude ramenée dans le cadre continu d'une emprise qui franchit l'antiméridien (Pacifique : 110 → 215)."""
+    return lon + 360 if emprise[2] > 180 and lon < emprise[0] else lon
+
+
+def lire(chemin, z, emprise=EMPRISE):
+    """lire_archive, aussi pour une emprise qui franchit l'antiméridien : ses deux moitiés, longitudes dans le cadre continu."""
+    if emprise[2] <= 180:
+        return lire_archive(chemin, z, emprise)
+    ouest, sud, est, nord = emprise
+    sortie = lire_archive(chemin, z, (ouest, sud, 180, nord))
+    for z_, x, y, polys in lire_archive(chemin, z, (-180, sud, est - 360, nord)):
+        sortie.append((z_, x, y, [[[(lon + 360, lat, d) for lon, lat, d in a] for a in p] for p in polys]))
+    return sortie
+
+
 # --- Trame terre / mer ---
 
 class Trame:
@@ -275,23 +294,25 @@ class Trame:
         return touches < 2, massifs >= 2
 
 
-def tramer(trame, cartes=CARTES, journal=print):
-    """Remplit la trame et rend les anneaux de côte (lon, lat, dans la tuile) : zoom 7 partout, ZOOM_FIN autour des escales."""
+def tramer(trame, cartes=CARTES, journal=print, fond="antilles"):
+    """Remplit la trame et rend les anneaux de côte (lon, lat, dans la tuile) : zoom 7 partout (archive `fond`), ZOOM_FIN
+    autour des escales."""
     anneaux, fines = [], set()
+    emprise = (trame.ouest, trame.sud, trame.est, trame.nord)
     for chemin in sorted(cartes.glob("*.pmtiles")):
-        if chemin.stem != "antilles":
-            for z, x, y, polys in lire_archive(chemin, ZOOM_FIN):
+        if chemin.stem not in FONDS and not chemin.stem.startswith("relief-"):
+            for z, x, y, polys in lire(chemin, ZOOM_FIN, emprise):
                 if (x, y) not in fines:
                     fines.add((x, y))
                     anneaux.append((z, x, y, polys))
-    grosses = lire_archive(cartes / "antilles.pmtiles", 7)
+    grosses = lire(cartes / f"{fond}.pmtiles", 7, emprise)
     for _, _, _, polys in grosses:
         for p in polys:
             trame.remplir(p)
     for z, x, y, polys in anneaux:
         ouest, nord = lonlat(z, x, y, 0, 0, 1)[:2]
         est, sud = lonlat(z, x + 1, y + 1, 0, 0, 1)[:2]
-        trame.vider(ouest, sud, est, nord)
+        trame.vider(continu(ouest, emprise), sud, continu(est, emprise), nord)
     for _, _, _, polys in anneaux:
         for p in polys:
             trame.remplir(p)
@@ -301,7 +322,8 @@ def tramer(trame, cartes=CARTES, journal=print):
     for _, _, _, polys in grosses:
         for p in polys:
             for a in p:
-                cotes.append([(lon, lat, dedans and tuile_de(lon, lat, ZOOM_FIN) not in fines) for lon, lat, dedans in a])
+                cotes.append([(lon, lat, dedans and tuile_de(lon - 360 if lon > 180 else lon, lat, ZOOM_FIN) not in fines)
+                              for lon, lat, dedans in a])
     return cotes
 
 
@@ -437,7 +459,7 @@ def relier(noeuds, trame, terminaux=frozenset(), paliers=PALIERS):
     Chaque palier (portée en milles, côté de case) relie moins de portes sur de plus longues distances."""
     aretes, deja = set(), 0
     for portee, cote in paliers:
-        haut, large = portee * MILLE, portee * MILLE / math.cos(math.radians(trame.nord))
+        haut, large = portee * MILLE, portee * MILLE / math.cos(math.radians(max(abs(trame.nord), abs(trame.sud))))
         grille = defaultdict(list)
         actifs = choisir(noeuds, terminaux, cote)
         for n in actifs:
@@ -649,11 +671,26 @@ def exporter(noeuds, aretes, rattache):
             "lieux": {cle: list(v) for cle, v in sorted(rattache.items())}}
 
 
-def lieux_escales():
-    """Les escales possibles d'un itinéraire : la même liste que le moteur (site/itineraire_donnees.py)."""
+def lieux_escales(cle="antilles", emprise=EMPRISE):
+    """Les escales possibles d'un itinéraire dans le bassin `cle` : la même liste que le moteur (site/itineraire_donnees.py),
+    longitudes dans le cadre continu de l'emprise (D116)."""
     import donnees
     import itineraire_donnees
-    return [x for x, _ in itineraire_donnees.escales_possibles(donnees.charger())]
+    d = donnees.charger()
+    return [dict(x, lon=continu(x["lon"], emprise)) for x, _ in itineraire_donnees.escales_possibles(d) if donnees.bassin_du_lieu(d, x) == cle]
+
+
+def emprise_bassin(cle):
+    """(ouest, sud, est, nord) du bassin `cle` (data/bassins/), celle de son fond de carte ; EMPRISE pour les Antilles."""
+    if cle == "antilles":
+        return EMPRISE
+    import bassin
+    b = bassin.charger(cle)["emprise"]
+    return b["lon"][0], b["lat"][0], b["lon"][1], b["lat"][1]
+
+
+def sortie_bassin(cle):
+    return SORTIE if cle == "antilles" else SORTIE.with_name(f"passages-{cle}.json")
 
 
 def charger(chemin_json=SORTIE):
@@ -671,13 +708,13 @@ def route(a, b, graphe=None):
     return (None, []) if d is None else (d + ea + eb, [noeuds[n] for n in pas])
 
 
-def cotes_planches(lieux, cartes=CARTES, tolerance=MAILLE, rayon=0.5):
+def cotes_planches(lieux, cartes=CARTES, tolerance=MAILLE, rayon=0.5, fond="antilles", emprise=EMPRISE):
     """Contours de terre pour les planches de l'itinéraire (site/assets/itineraire-page.js) : anneaux du zoom 7, tels que
     découpés par tuile (îles et, rarement, lacs : la planche les remplit tous), simplifiés à une case de la trame près,
     gardés à moins de `rayon` degrés d'une escale. Chaque anneau : liste plate d'entiers [lon × 1000, lat × 1000, …]."""
     points = [(x["lon"], x["lat"]) for x in lieux]
     sortie = []
-    for _, _, _, polys in lire_archive(cartes / "antilles.pmtiles", 7):
+    for _, _, _, polys in lire(cartes / f"{fond}.pmtiles", 7, emprise):
         for brut in (a for p in polys for a in p):
             etendue = max(max(q[0] for q in brut) - min(q[0] for q in brut), max(q[1] for q in brut) - min(q[1] for q in brut))
             anneau = simplifier(brut, max(tolerance, etendue / 200))  # une grande terre se dessine à plus gros traits
@@ -696,28 +733,38 @@ def cotes_planches(lieux, cartes=CARTES, tolerance=MAILLE, rayon=0.5):
 
 
 def main(args):
-    if args == ["--cotes"]:
-        anneaux = cotes_planches(lieux_escales())
+    if args == ["--cotes"]:  # D116 : les côtes de tous les bassins, les Antilles d'abord
+        import bassin
+        anneaux = []
+        for cle in ["antilles"] + [c for c in bassin.slugs() if c != "antilles"]:
+            emprise = emprise_bassin(cle)
+            anneaux += cotes_planches(lieux_escales(cle, emprise), fond=bassin.charger(cle)["fond"], emprise=emprise)
         COTES.write_text(json.dumps({"anneaux": anneaux}, separators=(",", ":")) + "\n", encoding="utf-8")
         print(f"{COTES.relative_to(RACINE)} : {len(anneaux)} anneaux, {sum(len(a) for a in anneaux) // 2} points, {COTES.stat().st_size // 1024} Ko")
         return
-    if len(args) == 2:
+    if len(args) == 2 and args[0] != "--bassin":
         graphe = charger()
         cles = [next(c for c in graphe[2] if m.lower() in c.lower()) for m in args]
         d, pas = route(cles[0], cles[1], graphe)
         print(f"{cles[0]} → {cles[1]} : " + ("pas de route" if d is None else f"{d:.1f} milles en {len(pas) - 1} segments"))
         return
-    trame = Trame()
-    cotes = tramer(trame)
-    noeuds, aretes, rattache, sans_acces = construire(lieux_escales(), trame, cotes, corrections(trame))
+    import bassin
+    cle = args[1] if args[:1] == ["--bassin"] and len(args) == 2 else "antilles"
+    emprise = emprise_bassin(cle)
+    trame = Trame(emprise)
+    cotes = tramer(trame, fond=bassin.charger(cle)["fond"])
+    ajoutees = corrections(trame)
+    noeuds, aretes, rattache, sans_acces = construire(lieux_escales(cle, emprise), trame, cotes,
+                                                      [p for p in ajoutees if trame.ouest < p[0] < trame.est and trame.sud < p[1] < trame.nord])
     groupes = composantes(voisinage(noeuds, aretes), len(noeuds))
     principal = set(groupes[0])
-    isoles = sorted(cle for cle, (n, _) in rattache.items() if n not in principal)
+    isoles = sorted(c for c, (n, _) in rattache.items() if n not in principal)
     print(f"{len(noeuds)} nœuds, {len(aretes)} arêtes, {len(groupes)} composantes ; {len(isoles)} lieux hors de la plus grande")
-    for cle in sans_acces + isoles:
-        print("  à vérifier :", cle)
-    SORTIE.write_text(json.dumps(exporter(noeuds, aretes, rattache), separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{SORTIE.relative_to(RACINE)} : {SORTIE.stat().st_size // 1024} Ko")
+    for c in sans_acces + isoles:
+        print("  à vérifier :", c)
+    sortie = sortie_bassin(cle)
+    sortie.write_text(json.dumps(exporter(noeuds, aretes, rattache), separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{sortie.relative_to(RACINE)} : {sortie.stat().st_size // 1024} Ko")
 
 
 if __name__ == "__main__":

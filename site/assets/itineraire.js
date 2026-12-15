@@ -144,6 +144,7 @@
 
   /* Lever et coucher du soleil (ms UTC) pour la date civile dont `minuit` est le minuit UTC : formules de la NOAA. */
   function soleil(la, lo, minuit) {
+    if (lo > 180) lo -= 360;   // Pacifique : longitudes continues au-delà de l'antiméridien (D116)
     var d = new Date(minuit), n = Math.floor((minuit - Date.UTC(d.getUTCFullYear(), 0, 1)) / JOUR);
     var g = 2 * Math.PI / 365 * (n + 0.2);   // vers midi aux Antilles
     var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
@@ -261,7 +262,7 @@
 
     /* Temps (heures) et nature d'un tronçon, en trois parts calculées à part : exposée à la mer du large (mer formée,
        courant), déventée sous une terre large (vent réduit), abritée de la mer mais dans le vent (mer plate, vent entier). */
-    function troncon(nm, route, expo, devente, v, w, bateau, r) {
+    function troncon(nm, route, expo, devente, v, w, bateau, r, alize) {
       var angle = ecart(route, w.dir), voilier = v.voile > 0, coque = bateau.type === 'mono' ? 'mono' : 'cata';
       var allure = angle < REGLES.pres[coque] ? 'louvoyage' : angle < 60 ? 'pres' : angle <= 150 ? 'travers' : 'arriere';
       var res = { heures: 0, parcouru: 0, moteur: 0, allure: allure };
@@ -270,7 +271,7 @@
         var d = nm * p[0], force = w.force * p[2], vit, moteur = !voilier, fd = 1;
         if (voilier) {
           var porte = v.voile * Math.min(1, force / REGLES.ventPlein);   // ce que le vent permet, toutes allures confondues
-          vit = porte * REGLES.coef[allure] * (p[1] ? REGLES.canal : 1);
+          vit = porte * REGLES.coef[allure] * (p[1] && alize ? REGLES.canal : 1);
           fd = allure === 'louvoyage' ? REGLES.louvoyage[coque] : REGLES.detour[allure] || 1;
           // Au moteur par petit temps ou dans le dévent, et au près quand la voile avance de moins de `seuilMoteur` nœuds vers le but.
           if (porte < r.seuilMoteur || ((allure === 'louvoyage' || allure === 'pres') && vit / fd < r.seuilMoteur)) moteur = true;
@@ -280,7 +281,7 @@
           vit = bateau.type === 'moteur_rapide' && p[1] ? Math.min(v.moteur, REGLES.rapideExpose) : v.moteur;
           if (p[1] && angle < 60) vit *= REGLES.faceMer;
         }
-        if (p[1]) vit += REGLES.courant * Math.cos((route - 270) * RAD);
+        if (p[1] && alize) vit += REGLES.courant * Math.cos((route - 270) * RAD);   // canal et courant : l'alizé des Antilles (D116)
         var h = d * fd / Math.max(vit, 1);
         res.heures += h; res.parcouru += d * fd;
         if (moteur) res.moteur += h;
@@ -311,7 +312,7 @@
       for (var i = 0; i + 1 < noeuds.length; i++) {
         var p = D.noeuds[noeuds[i]], q = D.noeuds[noeuds[i + 1]];
         var arete = voisins[noeuds[i]].filter(function (x) { return x[0] === noeuds[i + 1]; })[0];
-        var s = troncon(arete[1], cap(p, q), arete[2], arete[3], v, w, bateau, r);
+        var s = troncon(arete[1], cap(p, q), arete[2], arete[3], v, w, bateau, r, !a.bs);
         res.nm += arete[1]; res.parcouru += s.parcouru; res.brut += s.heures; res.moteur += s.moteur;
         res.expose += arete[1] * arete[2]; res.devente += arete[1] * arete[3];
         res.allures[s.allure] = (res.allures[s.allure] || 0) + s.heures;
@@ -327,6 +328,11 @@
       res.nm = Math.round(res.nm * 10) / 10; res.parcouru = Math.round(res.parcouru * 10) / 10;
       etapes_.set(cle, res);
       return res;
+    }
+
+    /* La saison cyclonique couvre-t-elle ce mois à cette escale ? `cy` : ses saisons [début, fin] (D116) ; sans `cy`, juin à novembre. */
+    function cyclones(l, mois) {
+      return (l.cy || [[6, 11]]).some(function (s) { return s[0] <= s[1] ? s[0] <= mois && mois <= s[1] : mois >= s[0] || mois <= s[1]; });
     }
 
     function territoire(pays) { return D.formalites[pays] ? D.formalites[pays].t : pays; }
@@ -400,7 +406,7 @@
         var m = /^(\d{1,2}):(\d\d)$/.exec(texte || '');
         return m ? +m[1] * 60 + +m[2] : defaut;
       }
-      function zone(l) { return D.fuseaux[l.p] || 'America/Martinique'; }
+      function zone(l) { return l.fz || D.fuseaux[l.p] || 'America/Martinique'; }   // fz : fuseau de la région (D116)
       function instant(j, min, l) { var t = base + j * JOUR + min * MIN; return t - decalage(zone(l), t) * MIN; }
       function local(ms, j, l) { return (ms + decalage(zone(l), ms) * MIN - base - j * JOUR) / MIN; }  // minutes depuis le minuit du jour j
       function semaine(j) { return (new Date(base + j * JOUR).getUTCDay() + 6) % 7; }                  // 0 = lundi
@@ -546,7 +552,7 @@
       /* Vivres et eau : la table d'avitaillement du port quand elle existe (`av` : vivres 0 à 2, eau, carburant), sinon ce que
          disent la fiche du mouillage ou les services du port. */
       function commerces(l) { return l.av ? l.av[0] >= 2 : (l.t === 'p' && !l.osm) || ((l.cr || {}).avitaillement >= 8); }   // un port connu par son seul nom : rien de sûr
-      function pointEau(l) { return l.av ? l.av[1] === 1 : !!l.eau; }
+      function pointEau(l) { return l.av ? l.av[1] === 1 : !!l.eau || (!!l.bs && l.t === 'p' && !l.osm); }   // hors Antilles, sans table : un port a son eau, comme ses commerces (D116)
       function margeNuit(l) {
         var approche = (l.cr || {}).approche;
         if (niveau === 'junior' || famille || (approche != null && approche <= 6)) return REGLES.margeNuit.large;
@@ -1367,7 +1373,7 @@
           else pays.push({ p: p, nuits: 1 });
         });
         var alertes = [];
-        if (mois >= 6 && mois <= 11) alertes.push('saison_cyclonique');
+        if (nuitees.some(function (f) { return cyclones(parCle[f.nuit], mois); })) alertes.push('saison_cyclonique');
         if (noel) alertes.push('vents_de_noel');
         if (tendu || traversees >= 3) alertes.push('programme_tendu');
         if (sansEauMax > REGLES.eau) alertes.push('eau_a_prevoir');

@@ -30,6 +30,10 @@
 .i-idee__texte strong { font: 600 16px/22px var(--font-display); }
 .i-idee__texte span { color: var(--encre-douce); font-size: 14px; line-height: 20px; }
 .n-scope .i-idee__credit { margin: 0; color: var(--encre-douce); font-size: 12px; line-height: 16px; }
+/* Idées de croisière, un volet par bassin (D116) ; une idée sans photo garde la hauteur d'une carte. */
+.i-bassin { border-top: 1px solid var(--trait); }
+.i-bassin > summary { padding: var(--espace-2) 0; font: 600 16px/22px var(--font-display); cursor: pointer; }
+.i-idee__carte--sans .i-idee__texte { min-height: 96px; justify-content: flex-end; background: var(--haut-fond); }
 .i-points { display: grid; gap: var(--espace-4); }
 .i-points li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
 .n-scope .i-points svg.lucide { width: 24px; height: 24px; color: var(--large); }

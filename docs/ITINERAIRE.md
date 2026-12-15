@@ -229,6 +229,23 @@ Sucre ; le texte public ne porte ni date ni source). Le programme qui y dort (`d
 moins de 50 milles d'une de ses escales (`longes` : Bonaire, Aruba) porte l'alerte `zone_deconseillee` ; la page la dit en
 tête, comme pour la destination demandée et pour la traversée d'une piste.
 
+**Hors des Antilles (D116, 15/12/2026).** 27 pays de plus dans `formalites-pays.csv`, 100 bureaux dans `clearance.csv`, 7
+formulaires en ligne, tous lus sur des sites officiels (douanes, capitaineries, gouvernements ; Noonsite est payant).
+France, Espagne, Italie et Portugal partagent le `territoire` « UE » : pas de clearance entre eux pour un bateau européen. Le Royaume-Uni
+et l'Irlande sont chacun un territoire, sans entrée directe obligatoire (déclaration en ligne). La Réunion et Mayotte sont
+des territoires à part, comme les îles françaises des Antilles. Un pays sans ligne recevrait des valeurs prudentes « à
+confirmer » (`itineraire_donnees.formalites`) ; un pays sans bureau en table (Espagne, Italie, Portugal, Royaume-Uni) voit
+chaque port compter pour port d'entrée, bureau supposé ouvert de 9 h à 12 h en semaine, 2 h de démarches (`DUREE_INCONNUE`),
+fiabilité `non_verifie`. Doutes à lever : ports d'entrée espagnols, italiens et portugais ; Port des Galets à La Réunion
+(pas une escale du site : on n'y entre pas) ; page de l'Australian Border Force illisible ; délai de sortie de
+48 h en Nouvelle-Calédonie ; piraterie de Milne Bay (Papouasie) sans alerte en attendant le fondateur ; à Hawaï, un équipier
+sous visa se présente en personne. Saisons cycloniques par zone (`CYCLONES`) : Cap-Vert et Açores de juin à novembre ;
+sud-ouest de l'océan Indien et Pacifique sud de novembre à avril ; Sri Lanka et Maldives d'avril à juin et d'octobre à
+décembre ; Hawaï de juin à novembre ; aucune en Méditerranée, en Manche, sur les côtes atlantiques d'Europe et du Maroc.
+Fuseaux régionaux (`FUSEAUX_ZONES`) : Australie (Perth, Darwin, Sydney, Hobart), Papouasie indonésienne, Hawaï, Canaries,
+Açores, Madère. Hors des Antilles, le moteur n'ajoute ni le courant d'ouest ni l'accélération des canaux (propres à
+l'alizé des Antilles), et un port sans table d'avitaillement compte comme point d'eau.
+
 ### 5.3 Navigation de nuit
 - Loueur sans dérogation : interdite du coucher au lever (Moorings, Sunsail, loueurs locaux via assurance) ; le programme ne
   propose jamais d'étape dont l'arrivée dépasse la limite du §4.
@@ -393,6 +410,12 @@ tendu, escales peu documentées) calculés à la fin.
   attendant, une escale nouvelle est rattachée au nœud le plus proche. Corrections à la main :
   `data/raw/passages/corrections.csv` (action `porte` ou `mur`, lat, lon, lat2, lon2), à créer au premier cas faux.
   `--cotes` écrit `site/contenu/cotes.json` : 542 contours de terre près des escales, pour les planches de la page (52 Ko servis).
+  **Cinq bassins (D116)** : `--bassin mediterranee|atlantique|ocean-indien|pacifique` écrit `passages-<bassin>.json` sur
+  l'emprise du fond de carte du bassin (2 à 4 minutes chacun, 19 à 43 Ko) ; `itineraire_donnees.graphe_monde()` les met
+  bout à bout avec les Antilles. Le Pacifique garde des longitudes continues de 110 à 215 (Fidji, Tonga, Samoa de part et
+  d'autre de 180°) ; `soleil()` les ramène dans −180..180. Deux portes à la main dans `corrections.csv` (pointe de la
+  Revellata, baie d'Andratx). Sans accès à moins de 3 milles : Brisbane, Sydney, Vale de Cavaleiros ; Hawaï reste à part du Pacifique.
+  `--cotes` couvre tous les bassins (1 189 contours, 141 Ko servis).
   **Arêtes du large** (26/11, `au_large`) : au-delà du dernier palier (130 milles) et jusqu'à 700 milles, entre les sorties
   vers le large des lieux (une par case d'un quart de degré) et la porte la plus aiguë de chaque degré, quand la ligne droite
   ne touche aucune terre ; ajoutées après les raccords, elles ne peuvent que raccourcir (vérifié sur les 546 121 paires de

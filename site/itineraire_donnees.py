@@ -31,7 +31,7 @@ import referentiel  # noqa: E402
 import reperes  # noqa: E402
 from meteo import FUSEAUX  # noqa: E402
 
-GRAPHE = ICI / "contenu/passages.json"
+GRAPHE = ICI / "contenu/passages.json"  # Antilles ; les autres bassins : contenu/passages-<bassin>.json (D116)
 COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos qui montrent l'escale, choisies à l'œil, dans l'ordre voulu
 TYPES = {"mouillage": "m", "port_marina": "p", "reparation": "r", "poi": "m"}  # un repère retenu est un mouillage pour le moteur
 GUIDES = "guides-gp-vc-gd/"  # guides détaillés : un passage par lieu, donc des faits qui valent pour ce lieu précis
@@ -41,6 +41,26 @@ BUREAU_MAX = 1.5  # milles : un bureau de clearance ou les commerces d'un port s
 # sinon à vol d'oiseau et par la mer, les deux (la même baie, pas l'anse d'à côté ni l'autre versant de l'île).
 MEME_BAIE = (0.35, 0.75, 1.3)
 LONGUEUR_MIN = 6  # mètres : une « longueur maximale » plus courte est une erreur de lecture du guide, on l'ignore
+# Fuseau d'une région quand ce n'est pas celui du pays (FUSEAUX de etl/meteo.py, un par pays) : heures du jour et des bureaux (D116).
+FUSEAUX_ZONES = {"AU/region:Australie-Occidentale": "Australia/Perth", "AU/region:Territoire du Nord": "Australia/Darwin",
+                 "AU/region:Nouvelle-Galles du Sud": "Australia/Sydney", "AU/region:Tasmanie": "Australia/Hobart",
+                 "ID/region:Papouasie du Sud-Ouest": "Asia/Jayapura", "US/region:Hawaï": "Pacific/Honolulu",
+                 "ES/region:Îles Canaries": "Atlantic/Canary", "PT/region:Açores": "Atlantic/Azores", "PT/region:Madère": "Atlantic/Madeira"}
+# Saisons cycloniques hors des Antilles (D116), mois de début et de fin : Atlantique nord (comme aux Antilles, juin à novembre)
+# au Cap-Vert, où naissent les ouragans, et aux Açores, qu'ils atteignent en fin de saison (Canaries et Madère : tempêtes rares,
+# pas d'alerte) ; sud-ouest de l'océan Indien et Pacifique sud, de novembre à avril ; nord de
+# l'océan Indien, deux saisons (avril-juin, octobre-décembre) ; Pacifique central (Hawaï), juin à novembre. Méditerranée, Manche,
+# côtes atlantiques de l'Europe et du Maroc, Australie du sud : aucune. Les Antilles gardent juin à novembre (moteur).
+CYCLONES = {"CV": [[6, 11]], "PT/region:Açores": [[6, 11]],
+            "MU": [[11, 4]], "RE": [[11, 4]], "YT": [[11, 4]], "SC": [[11, 4]], "LK": [[4, 6], [10, 12]], "MV": [[4, 6], [10, 12]],
+            "ID/region:Bali": [[11, 4]], "ID/region:Petites îles de la Sonde occidentales": [[11, 4]],
+            "ID/region:Petites îles de la Sonde orientales": [[11, 4]], "AU/region:Queensland": [[11, 4]], "AU/region:Territoire du Nord": [[11, 4]],
+            "NC": [[11, 4]], "VU": [[11, 4]], "FJ": [[11, 4]], "TO": [[11, 4]], "WS": [[11, 4]], "AS": [[11, 4]], "NU": [[11, 4]], "CK": [[11, 4]],
+            "SB": [[11, 4]], "PG": [[11, 4]], "US/region:Hawaï": [[6, 11]]}
+# Pays sans ligne dans formalites-pays.csv (D116) : valeurs prudentes, « à confirmer » ; leurs ports passent pour ports d'entrée
+# (toutes leurs escales s'ils n'ont pas de port sur le site), bureau supposé ouvert 9 h-12 h en semaine, DUREE_INCONNUE heures.
+DUREE_INCONNUE = 2
+NOTE_INCONNUE = "Formalités de ce pays à confirmer auprès de ses autorités avant le départ : ports d'entrée, heures et démarches supposés."
 # Zones qu'une destination souhaitée entraîne avec elle : pour un équipage, les Tobago Cays font partie des Grenadines.
 LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"],
          # Qui clique « Grenadines », même celles de la Grenade, veut les Grenadines (fondateur, 03/12/2026, D090).
@@ -73,6 +93,23 @@ def _nombre(texte):
     """Premier nombre d'un attribut (« 4–10 », « 2,5 m ») ou None."""
     m = _NOMBRE.search(str(texte or ""))
     return float(m[0].replace(",", ".")) if m else None
+
+
+def graphe_monde():
+    """Les graphes de navigation de tous les bassins réunis (D116) : nœuds à la suite, arêtes et lieux renumérotés."""
+    sortie = {"noeuds": [], "aretes": [], "lieux": {}}
+    for chemin in [GRAPHE] + sorted(GRAPHE.parent.glob("passages-*.json")):
+        g, n = json.loads(chemin.read_text(encoding="utf-8")), len(sortie["noeuds"])
+        sortie["noeuds"] += g["noeuds"]
+        sortie["aretes"] += [[a + n, b + n] + reste for a, b, *reste in g["aretes"]]
+        sortie["lieux"].update({cle: [nd + n, ec] for cle, (nd, ec) in g["lieux"].items()})
+    return sortie
+
+
+def continu(lieu, b):
+    """La longitude du lieu dans le cadre continu de son bassin : au-delà de 180° dans le Pacifique, comme son graphe (D116)."""
+    lo, hi = b["emprise"]["lon"]
+    return lieu["lon"] + 360 if hi > 180 and lieu["lon"] < lo else lieu["lon"]
 
 
 def _milles(a, b):
@@ -221,6 +258,13 @@ def bureaux(lieux, graphe):
             entree = ecart <= vol and mers[siege].get(e["nd"], 99) + e["ec"] + s["ec"] <= mer
         if not entree:
             sortie[cle]["en"] = 0
+    connus, par_pays = {c["pays"] for c in passages.clearance()}, {}
+    for e in lieux:  # D116 : pays sans bureau connu, ses ports passent pour ports d'entrée, à confirmer
+        par_pays.setdefault(e["p"], []).append(e)
+    for pays, escales_ in sorted(par_pays.items()):
+        if pays not in connus:
+            for e in [e for e in escales_ if e["t"] == "p"] or escales_:
+                sortie[e["k"]] = {"nom": e["n"], "h": {}, "d": DUREE_INCONNUE, "f": "non_verifie"}
     return sortie
 
 
@@ -270,7 +314,7 @@ def rattacher(lieu, noeuds):
 
 def hors_graphe(d):
     """Clés des escales possibles que le graphe ne connaît pas : relancer etl/portes_passage.py quand il y en a."""
-    connues = json.loads(GRAPHE.read_text(encoding="utf-8"))["lieux"]
+    connues = graphe_monde()["lieux"]
     return [x["ext_key"] for x, _ in escales_possibles(d) if x["ext_key"] not in connues]
 
 
@@ -351,6 +395,19 @@ def contenu(lieu, fiche, a, score, rangs, dims, web, choisies=None):
     return {k: v for k, v in o.items() if v not in (None, [], {}, "")}
 
 
+def formalites(lieux):
+    """{pays : règles} de formalites-pays.csv ; un pays des escales sans ligne a des valeurs prudentes, montrées « à confirmer »
+    (D116) : sortie à faire, pas de court séjour ni de formalité interne, départ dans les 24 h."""
+    sortie = {pays: {"t": r["territoire"], "s": r["sortie"], "g": r["groupee_h"], "i": r["interne"], "d": r["declaration"],
+                     "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"],
+                     "sec": r.get("securite") or None}
+              for pays, r in passages.formalites().items()}
+    for pays in sorted({e["p"] for e in lieux} - set(sortie)):
+        sortie[pays] = {"t": pays, "s": "oui", "g": None, "i": "", "d": "", "pr": None, "v": None, "frais": "", "note": NOTE_INCONNUE,
+                        "f": "non_verifie", "sec": None}
+    return sortie
+
+
 def libelles():
     """Libellés que le script affiche pour les codes des escales : critères de nature, services, activités (libellé, icône)."""
     return {"cv": {c: [nom, {v: l for v, l, _ in valeurs}] for c, nom, _, _, valeurs in referentiel.CRITERES if c in NATURE},
@@ -363,7 +420,7 @@ def construire(d, a_construire=None, rangs=None):
     import classement
     import page_lieu
     import page_zone
-    graphe = json.loads(GRAPHE.read_text(encoding="utf-8"))
+    graphe = graphe_monde()
     fiches = fiches_publiees(d, a_construire)
     possibles = escales_possibles(d, fiches=fiches)
     scores = {x["ext_key"]: evaluation.evaluer(a) for x, a in possibles if a is not None}
@@ -374,10 +431,20 @@ def construire(d, a_construire=None, rangs=None):
         cle = x["ext_key"]
         if cle not in fiches or cle not in d["chemins_lieux"]:
             continue  # pas de page sur le site : pas une étape (Tobago Cays, Young Island… tant qu'ils restent des repères)
-        noeud = graphe["lieux"].get(cle) or rattacher(x, graphe["noeuds"])
+        b = donnees_site.bassin.charger(donnees_site.bassin_du_lieu(d, x))
+        xc = dict(x, lon=continu(x, b))
+        noeud = graphe["lieux"].get(cle) or rattacher(xc, graphe["noeuds"])
         if not noeud:
             continue
-        e = escale(x, noeud, d["chemins_lieux"][cle], a, scores.get(cle))
+        e = escale(xc, noeud, d["chemins_lieux"][cle], a, scores.get(cle))
+        if b["cle"] != donnees_site.bassin.DEFAUT:
+            e["bs"] = b["cle"]  # hors des Antilles : ni canal renforcé par l'alizé ni courant portant à l'ouest (moteur)
+        fz = next((f for z, f in FUSEAUX_ZONES.items() if x["zone_key"] == z or x["zone_key"].startswith(z + "/")), None)
+        if fz:
+            e["fz"] = fz
+        cy = next((m for z, m in CYCLONES.items() if x["zone_key"] == z or x["zone_key"].startswith(z + "/")), None)
+        if b["cle"] != donnees_site.bassin.DEFAUT:
+            e["cy"] = cy or []  # mois de la saison cyclonique ([] : aucune) ; sans `cy`, celle des Antilles
         if cle in classiques:
             e["cl"] = round(classiques[cle], 2)
         if cle in deux_nuits:
@@ -405,9 +472,13 @@ def construire(d, a_construire=None, rangs=None):
         proches = [x for x, ev in enumerate(agenda) if _milles(ev, e) <= EV_RAYON]
         if proches:
             e["ev"] = proches
-    vent = {}
+    # D116 : les cases voisines d'une escale ou d'un nœud du graphe (le moteur lit la case du milieu d'une étape, ou une voisine) ; dans le
+    # Pacifique, une case à l'ouest de -145° vaut aussi en longitude continue, au-delà de 180° (comme les escales)
+    vent, pres = {}, {(round(la / 2), round(lo / 2)) for la, lo in [(e["la"], e["lo"]) for e in lieux] + [(n[1], n[0]) for n in graphe["noeuds"]]}
     for (lat, lon, mois), (direction, force) in sorted(passages.vent().items()):
-        vent.setdefault(f"{lat:g},{lon:g}", [None] * 12)[mois - 1] = [direction, force]
+        for lo in (lon, lon + 360) if lon < -145 else (lon,):
+            if any((round(lat / 2) + a, round(lo / 2) + o) in pres for a in (-1, 0, 1) for o in (-1, 0, 1)):
+                vent.setdefault(f"{lat:g},{lo:g}", [None] * 12)[mois - 1] = [direction, force]
     zones, textes = {}, {}  # pays, archipels et îles qui ont une escale : ce que l'équipage peut vouloir visiter
     for e in lieux:
         morceaux = e["z"].split("/")
@@ -433,10 +504,7 @@ def construire(d, a_construire=None, rangs=None):
         # D099 : formulaires en ligne (p : pays, b : bureau qui a le sien, s : 1 obligatoire, t : type, o : 1 service officiel)
         "formulaires": [{"n": f["nom"], "u": f["url"], "p": f["pays"], "b": f["lieu"], "s": int(f["statut"] == "obligatoire"),
                          "t": f["type"], "o": int(f["fiabilite"] == "officiel")} for f in passages.formulaires()],
-        "formalites": {pays: {"t": r["territoire"], "s": r["sortie"], "g": r["groupee_h"], "i": r["interne"], "d": r["declaration"],
-                              "pr": r["preavis_h"], "v": r["depart_sous_h"], "frais": r["frais"], "note": r["note"], "f": r["fiabilite"],
-                              "sec": r.get("securite") or None}
-                       for pays, r in passages.formalites().items()},
+        "formalites": formalites(lieux),
         "ev": [{k: ev[k] for k in ("i", "g", "m", "p", "j") if k in ev} for ev in agenda],
         "vent": vent, "fuseaux": {pays: FUSEAUX[pays] for pays in sorted({e["p"] for e in lieux})},
         # Repères de carte (D112) : les images des repères présents, avec (`cle`) et sans (`cle-s`) rose des vents, pour la carte du tracé

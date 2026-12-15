@@ -142,7 +142,7 @@
                 nuit_en_mer: T('Nuit en mer'), en_mer: T('En mer'), atterrissage: T('Atterrissage'), retour: T('Retour au port'), arrivee: T('Fin de croisière') };
   var ICONES = { navigation: 'sailboat', traversee: 'sailboat', repos: 'anchor', attente: 'anchor', embarquement: 'ship', nuit_en_mer: 'moon', en_mer: 'waves', atterrissage: 'anchor', retour: 'flag', arrivee: 'flag' };
   var ALERTES = {
-    saison_cyclonique: T('Saison cyclonique (juin à novembre) : suivez les bulletins et repérez les abris.'),
+    saison_cyclonique: T('Saison cyclonique : suivez les bulletins et repérez les abris.'),
     vents_de_noel: T('Vents de Noël : alizé renforcé de la mi-décembre à la fin janvier, mer formée dans les canaux.'),
     programme_tendu: T('Programme soutenu : plusieurs grandes étapes rapprochées. Allongez la croisière pour plus de marge.'),
     escales_peu_documentees: T('Peu d’escales documentées dans ce secteur : le guide s’enrichit, le programme aussi.'),
@@ -211,7 +211,8 @@
     if (t) el.scrollIntoView({ block: 'nearest' });
   }
   function etat(nom) { racine.querySelectorAll('[data-etat]').forEach(function (el) { el.hidden = el.getAttribute('data-etat') !== nom; }); }
-  function heureLocale(ms, l) { return I.hhmm(((ms + I.decalage(D.fuseaux[l.p] || 'America/Martinique', ms) * 60000) % 86400000 + 86400000) % 86400000 / 60000); }
+  function fuseau(l) { return l.fz || D.fuseaux[l.p] || 'America/Martinique'; }   // fz : fuseau de la région (D116)
+  function heureLocale(ms, l) { return I.hhmm(((ms + I.decalage(fuseau(l), ms) * 60000) % 86400000 + 86400000) % 86400000 / 60000); }
 
   /* ---- images : photos libres des fiches, créditées ; sans photo, une planche de carte ---- */
   function lienLicence(photo) {
@@ -539,7 +540,7 @@
     var depart = bouton.getAttribute('data-depart');
     if (!noms[depart]) { dire(T('Cette idée attend que son port de départ soit publié.')); return; }
     form.depart.value = noms[depart]; form.retour.value = '';
-    visites = bouton.getAttribute('data-visiter').split(',').filter(function (z) { return D.zones[z]; });
+    visites = bouton.getAttribute('data-visiter').split(',').filter(function (z) { return D.zones[z] || lieu(z); });   // une zone ou une escale (D116)
     form.quand.value = 'duree'; form.nuits.value = bouton.getAttribute('data-nuits');
     form.mois.value = new Date().getMonth() + 1;
     dessinerVisites(); basculerQuand(); heureParDefaut();   // heures de la base de mon entreprise au port de l'idée
@@ -709,7 +710,7 @@
   var JOURS = [T('lundi'), T('mardi'), T('mercredi'), T('jeudi'), T('vendredi'), T('samedi'), T('dimanche')];
   function heuresBureau(c, ms, l) {
     if (!c || !Object.keys(c.h).length || !ms) return '';
-    var locale = ms + I.decalage(D.fuseaux[l.p] || 'America/Martinique', ms) * 60000, jour = (new Date(locale).getUTCDay() + 6) % 7, plages = c.h[jour];
+    var locale = ms + I.decalage(fuseau(l), ms) * 60000, jour = (new Date(locale).getUTCDay() + 6) % 7, plages = c.h[jour];
     var nomme = programme && programme.datesSupposees ? T('le {jour}', { jour: JOURS[jour] }) + ' ' : '';
     if (!plages || !plages.length) return T('Fermé {quand}.', { quand: (nomme || T('ce jour-là')).trim() });
     return T('Ouvert {quand}{plages}.', { quand: nomme, plages: plages.map(function (p) { return heure(I.hhmm(p[0])) + '-' + heure(I.hhmm(p[1])); }).join(', ') });
@@ -753,7 +754,7 @@
     return jours[x].type === 'nuit_en_mer' ? x : -1;
   }
   function route(f) { return [[lieu(f.de).lo, lieu(f.de).la]].concat(f.etape.trace, [[lieu(f.vers).lo, lieu(f.vers).la]]); }
-  function minuit(x, l) { var t = Date.parse(programme.jours[x].date + 'T00:00:00Z'); return t - I.decalage(D.fuseaux[l.p] || 'America/Martinique', t) * 60000; }
+  function minuit(x, l) { var t = Date.parse(programme.jours[x].date + 'T00:00:00Z'); return t - I.decalage(fuseau(l), t) * 60000; }
   /* Part d'une traversée faite au début et à la fin de la journée x (de 0 à 1), d'après ses heures de départ et d'arrivée. */
   function avancement(m, x) {
     var t = minuit(x, lieu(m.de)), part = function (q) { return Math.min(1, Math.max(0, (q - m.depart) / (m.arrivee - m.depart))); };
@@ -777,7 +778,7 @@
     return (f.formalites || []).filter(function (fo) { return fo.type !== 'sortie'; });
   }
   /* Le jour (AAAA-MM-JJ) où débute une formalité, à l'heure de son bureau. */
-  function jourDe(fo) { return new Date(fo.debut + I.decalage(D.fuseaux[lieu(fo.lieu).p] || 'America/Martinique', fo.debut) * 60000).toISOString().slice(0, 10); }
+  function jourDe(fo) { return new Date(fo.debut + I.decalage(fuseau(lieu(fo.lieu)), fo.debut) * 60000).toISOString().slice(0, 10); }
   /* La sortie portée par la journée x se fait-elle la veille ? Dite telle par le moteur, ou « avant d'appareiller » quand le
      bureau n'ouvre pas à temps le matin du départ (embarquement à midi, clearance l'après-midi, pont de 8 h 30 le lendemain). */
   function sortieLaVeille(fo, x) {
@@ -1306,7 +1307,7 @@
         + ' ' + T('entre {de} et {vers}', { de: court(gros.f.de), vers: court(gros.f.vers) }) + (plein ? '' : T(', sans carburant connu au départ de cette traversée'))
         + ' : ' + T('vérifiez l’autonomie du bateau') + (p.vitesses.voile ? T(', ou prévoyez plus long à la voile.') : T(', avec une marge.')) });
     }
-    if (p.meteo.mois >= 6 && p.meteo.mois <= 11) liste.push({ icone: 'wind', titre: T('Saison cyclonique.'),
+    if (p.alertes.indexOf('saison_cyclonique') >= 0) liste.push({ icone: 'wind', titre: T('Saison cyclonique.'),   // D116 : selon le bassin
       texte: T('Avant une traversée de plusieurs jours, consultez la prévision cyclonique à cinq jours et gardez un moyen de recevoir la météo au large.') });
     return liste;
   }
@@ -1492,6 +1493,7 @@
     form.depart.focus();
   }
   function afficher() {
+    if (carte && carte.portoleaFond !== fondDe(lieu(demande.depart))) { carte.remove(); carte = null; navire = null; reperes = []; }   // D116 : autre bassin, autre fond
     var p = programme, garde = carte ? carte.getContainer() : null;
     if (question && questionPour !== programme && question.classList.contains('i-question--flottante')) fermerQuestion();
     photos = {};
@@ -1654,7 +1656,7 @@
     });
     poserReperes(etapes);
     cadrer(lignes().features.reduce(function (r, f) { return r.concat(f.geometry.coordinates); }, [[lieu(demande.depart).lo, lieu(demande.depart).la]]));
-    relief();
+    if (!sansRelief()) relief();
     if (apresCarte) { var suite = apresCarte; apresCarte = null; suite(); }
   }
   /* Les repères de carte (D112) sous les numéros des étapes : les mêmes images que les cartes de zone (reperes.py, `D.reperes`),
@@ -1752,11 +1754,13 @@
     });
     return true;
   }
+  function fondDe(l) { var f = racine.getAttribute('data-fond'); return l && l.bs ? f.replace(/[^/]+\.pmtiles$/, l.bs + '.pmtiles') : f; }
+  function sansRelief() { return !!lieu(demande.depart).bs; }   // relief 3D des Antilles seulement (fondateur, 15/12/2026, D116)
   function tracer() {
-    var outils = window.portolea.carte, conteneur = document.getElementById('i-carte');
+    var outils = window.portolea.carte, conteneur = document.getElementById('i-carte'), fondUrl = fondDe(lieu(demande.depart));
     if (!outils || !conteneur || !window.fetch || carte) return;   // une seule carte : afficher() la remet en place à chaque programme
     var police = outils.polices(racine.getAttribute('data-polices'));
-    Promise.all([outils.bibliotheques(), outils.fond(racine.getAttribute('data-fond'))]).then(function (r) {
+    Promise.all([outils.bibliotheques(), outils.fond(fondUrl)]).then(function (r) {
       if (!document.body.contains(conteneur) || carte) return;   // un nouveau programme a remplacé celui-ci
       conteneur.innerHTML = '';   // la planche du voyage laisse la place
       resultat.querySelector('[data-carte]').hidden = true;
@@ -1765,6 +1769,7 @@
       carte = new maplibregl.Map({ container: conteneur, style: outils.style(racine), locale: outils.TEXTES, attributionControl: { compact: true },
         center: [lieu(demande.depart).lo, lieu(demande.depart).la], zoom: 7, minZoom: 4, maxZoom: 13, cooperativeGestures: true,
         dragRotate: false, pitchWithRotate: false, touchPitch: false });
+      carte.portoleaFond = fondUrl;
       carte.addControl(new maplibregl.NavigationControl({ showCompass: false }));
       carte.on('load', poser);
     }).catch(function () {   // hors ligne, ou carte refusée par le navigateur : la planche du voyage reprend sa place
@@ -2068,7 +2073,7 @@
     r.vire = r.km && !s.de && !cine.saut3d && cine.t < 0.05;
     i = f.date ? Date.parse(f.date + 'T12:00:00Z') : Date.now();
     cine.jour3d = Math.floor((i - Date.UTC(new Date(i).getUTCFullYear(), 0, 0)) / 864e5);
-    cine.decal3d = m.etape && m.depart != null ? I.decalage(D.fuseaux[lieu(m.de).p] || 'America/Martinique', m.depart) * 60000 : 0;
+    cine.decal3d = m.etape && m.depart != null ? I.decalage(fuseau(lieu(m.de)), m.depart) * 60000 : 0;
   }
   // La part de la route 3D au temps t du jour (cine.t) : rien tant que l'étrave vire (t0), puis départ et arrivée en douceur.
   function part3d(t) {
@@ -2216,7 +2221,7 @@
     });
     document.documentElement.classList.add('i-sans-defilement');
     if (navire && navire.setPitchAlignment) navire.setPitchAlignment('viewport');   // vu de dessus et face à la caméra : pas écrasé par l'inclinaison
-    cine.relief = relief() && !calme();
+    cine.relief = !sansRelief() && relief() && !calme();
     if (cine.relief) try {   // un relief qui ne se charge pas laisse le voyage à plat
       carte.setTerrain({ source: 'relief-terre', exaggeration: 1.8 });
       carte.setSky({ 'sky-color': '#5fb4e6', 'horizon-color': '#e4f4fb', 'fog-color': '#e4f4fb', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.7, 'fog-ground-blend': 0.4, 'atmosphere-blend': 0 });

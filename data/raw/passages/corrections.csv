@@ -2,3 +2,5 @@ action,lon,lat,lon2,lat2,note,source,verifie_le
 mur,-63.1415,18.0615,-63.0875,18.0615,"Lagon de Simpson Bay, côté français : le pont de Sandy Ground (incertain) ne se compte pas ; la trame de 0,18 mille ouvre un faux passage entre la baie de Marigot et le lagon",https://www.openstreetmap.org/#map=15/18.06/-63.09,2026-11-25
 mur,-63.1415,18.0615,-63.1265,18.0465,"Lagon de Simpson Bay, rive ouest (Terres Basses) : pas de passage vers la mer",https://www.openstreetmap.org/#map=15/18.05/-63.13,2026-11-25
 mur,-63.1265,18.0465,-63.1265,18.0405,"Lagon de Simpson Bay, entre la rive ouest et la piste de l'aéroport",https://www.openstreetmap.org/#map=15/18.04/-63.12,2026-11-25
+porte,8.722,42.595,,,"Pointe de la Revellata (Calvi) : les portes de part et d'autre de la pointe ne se voient pas, Girolata - Calvi faisait le tour de la Corse (D116)",https://www.openstreetmap.org/#map=14/42.585/8.725,2026-12-15
+porte,2.365,39.537,,,"Entrée de la baie de Port d'Andratx : la sortie du port ne voyait que le large, Palma - Andratx faisait le tour de Majorque (D116)",https://www.openstreetmap.org/#map=14/39.54/2.37,2026-12-15

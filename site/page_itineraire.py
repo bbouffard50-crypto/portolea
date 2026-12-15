@@ -30,8 +30,9 @@ MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 UNES = ("saint-vincent-et-les-grenadines-mustique-mustique-britannia-bay-lovell-2",
         "guadeloupe-terre-de-haut-pain-de-sucre-anse-a-cointe-petite-anse-de-terre-de-haut-2", "sainte-lucie-marigot-bay-2")
 _MARIN = "guides-gp-vc-gd/martinique-1-ports-mouillages.md/Le Marin, port de plaisance"
-# Idées de croisière : (titre, sous-titre, port de départ, destinations souhaitées, nuits, photo). Le script remplit le formulaire et lance.
-IDEES = (("Les Grenadines", "14 nuits depuis Le Marin", _MARIN, "VC/archipel:Grenadines", 14,
+# Idées de croisière par bassin (D116), dans l'ordre de data/bassins/ (Antilles d'abord) : (titre, sous-titre, port de départ,
+# destinations souhaitées, nuits, photo ou None). Le script remplit le formulaire et lance.
+_ANTILLES = (("Les Grenadines", "14 nuits depuis Le Marin", _MARIN, "VC/archipel:Grenadines", 14,
           "saint-vincent-et-les-grenadines-bequia-port-elizabeth-admiralty-bay-mouillage-principal-2"),
          ("Sainte-Lucie et les Pitons", "7 nuits depuis Le Marin", _MARIN, "LC", 7, "sainte-lucie-malgretoute-2"),
          ("Les Saintes et Marie-Galante", "7 nuits depuis Pointe-à-Pitre",
@@ -40,6 +41,57 @@ IDEES = (("Les Grenadines", "14 nuits depuis Le Marin", _MARIN, "VC/archipel:Gre
          ("Carriacou et les Grenadines", "7 nuits depuis la Grenade",
           "guides-gp-vc-gd/grenadines-2-carriacou-ilots.md/Port Louis Marina, St George’s, Grenade", "GD/archipel:Grenadines,VC/archipel:Grenadines", 7,
           "grenade-carriacou-hillsborough-bay-1"))
+_MED, _ATL, _IND, _PAC = "mediterranee-guides/", "atlantique-guides/", "ocean-indien-guides/", "pacifique-guides/"
+IDEES = {
+    "antilles": _ANTILLES,
+    "mediterranee": (
+        ("Le sud de la Corse", "7 nuits depuis Propriano", _MED + "corse/Port de Plaisance de Propriano",
+         "mediterranee-guides/corse/Cala Giunco (Îles Lavezzi),mediterranee-guides/corse/Baie de Rondinara", 7, None),
+        ("Majorque et Cabrera", "7 nuits depuis Palma", _MED + "baleares/Palma",
+         "ES/region:Îles Baléares/ile:Cabrera,mediterranee-guides/baleares/Port de Sóller", 7, None),
+        ("Porquerolles et Port-Cros", "5 nuits depuis Hyères", _MED + "provence-cote-d-azur/Port d'Hyères (Port Saint-Pierre)",
+         "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères", 5, None),
+        ("Capri, Ischia et les îles Pontines", "7 nuits depuis Procida", _MED + "italie-tyrrhenienne/Marina di Procida",
+         "IT/region:Campanie/ile:Capri,IT/region:Latium/archipel:Îles Pontines", 7, None),
+        ("L’île d’Elbe et Giglio", "6 nuits depuis Portoferraio", _MED + "italie-tyrrhenienne/Portoferraio",
+         "IT/region:Toscane/archipel:Archipel toscan/ile:Giglio", 6, None),
+        ("Le golfe de Marmaris", "5 nuits depuis Marmaris", _MED + "turquie/Marmaris Limanı",
+         "mediterranee-guides/turquie/Bozukkale Koyu,mediterranee-guides/turquie/Bencik Koyu", 5, None)),
+    "atlantique": (
+        ("La Bretagne sud", "7 nuits depuis Concarneau", _ATL + "bretagne/Concarneau",
+         "FR/region:Bretagne/archipel:Archipel des Glénan,FR/region:Bretagne/ile:Belle-Île-en-Mer", 7, None),
+        ("Faial, Pico et São Jorge", "4 nuits depuis Horta", _ATL + "acores/Horta",
+         "atlantique-guides/acores/Velas,atlantique-guides/acores/Lajes do Pico", 4, None),
+        ("Lanzarote et La Graciosa", "5 nuits depuis Puerto Calero", _ATL + "canaries/Puerto Calero",
+         "ES/region:Îles Canaries/ile:La Graciosa", 5, None),
+        ("Les îles du Cap-Vert", "7 nuits depuis Mindelo", _ATL + "cap-vert/Mindelo",
+         "CV/archipel:Îles de Barlavento/ile:Santo Antão,CV/archipel:Îles de Barlavento/ile:São Nicolau", 7, None),
+        ("Les rías de Galice", "5 nuits depuis Baiona", _ATL + "galice/Baiona",
+         "ES/region:Galice/ile:Îles Cíes,atlantique-guides/galice/Sanxenxo", 5, None),
+        ("Le Devon et la Cornouailles", "7 nuits depuis Dartmouth", _ATL + "angleterre/Dartmouth",
+         "GB/region:Cornouailles", 7, None)),
+    "ocean-indien": (
+        ("Les Seychelles", "7 nuits depuis Mahé", _IND + "seychelles/Eden Island / Port Victoria",
+         "SC/ile:Praslin,SC/ile:La Digue", 7, None),
+        ("Le tour de Maurice", "5 nuits depuis Port-Louis", _IND + "maurice/Port Louis",
+         _IND + "maurice/Mahébourg / Blue Bay", 5, None),
+        ("Le lagon de Mayotte", "5 nuits depuis Dzaoudzi", _IND + "mayotte/Dzaoudzi",
+         _IND + "mayotte/Bouéni", 5, None)),
+    "pacifique": (
+        ("L’île des Pins", "7 nuits depuis Nouméa", _PAC + "nouvelle-caledonie/Port Moselle",
+         "NC/ile:Île des Pins", 7, None),
+        ("Les îles Mamanuca", "4 nuits depuis Port Denarau", _PAC + "fidji/Port Denarau",
+         "FJ/archipel:Îles Mamanuca", 4, None),
+        ("Les Whitsundays", "4 nuits depuis Airlie Beach", _PAC + "australie/Airlie Beach",
+         _PAC + "australie/Hamilton Island", 4, None),
+        ("Éfaté", "4 nuits depuis Port-Vila", _PAC + "vanuatu/Port Vila",
+         _PAC + "vanuatu/Havannah Harbour", 4, None))
+}
+
+
+def toutes_idees():
+    """Les idées de tous les bassins, à plat."""
+    return [i for idees_ in IDEES.values() for i in idees_]
 
 
 def _pastilles(nom, choix, defaut):
@@ -60,13 +112,13 @@ def formulaire():
     return (
         '<form class="v-form i-demande" data-form novalidate>'
         '<div class="i-grille">'
-        + _champ("i-depart", "Port de départ", 'name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Le Marin" required', combo=True)
+        + _champ("i-depart", "Port de départ", 'name="depart" autocomplete="off" spellcheck="false" placeholder="Ex. Le Marin, Ajaccio, Las Palmas" required', combo=True)
         + _champ("i-retour", 'Port de retour <span class="v-facultatif">le même si vide</span>',
                  'name="retour" autocomplete="off" spellcheck="false" placeholder="Le même que le départ"', combo=True)
         + "</div>"
         '<div class="n-champ"><label class="n-champ__label" for="i-visiter">Ce que vous souhaitez visiter <span class="v-facultatif">facultatif</span></label>'
         '<div class="i-ajout"><div class="h-combo"><input class="n-champ__saisie" id="i-visiter" autocomplete="off" spellcheck="false" '
-        'placeholder="Une île, un archipel, un mouillage : les Grenadines, Bequia…"></div>'
+        'placeholder="Une île, un archipel, un mouillage : les Grenadines, la Corse, les Açores…"></div>'
         '<button class="n-btn n-btn--secondaire" type="button" data-ajouter-visite>Ajouter</button></div>'
         '<ul class="i-visites" data-visites></ul><p class="i-portee" data-portee hidden></p></div>'
         '<fieldset class="v-champ i-champ"><legend>Quand&nbsp;?</legend>'
@@ -113,15 +165,25 @@ def _photos():
 
 
 def idees():
-    """Idées de croisière : une carte remplit le formulaire et lance le calcul ; le crédit de sa photo est écrit dessous."""
+    """Idées de croisière, un volet par bassin (D116 ; les Antilles ouvertes) : une carte remplit le formulaire et lance le
+    calcul ; le crédit de sa photo est écrit dessous."""
     photos, dims = _photos()
+    volets = []
+    for b in donnees.bassin.tous():
+        if IDEES.get(b["cle"]):
+            volets.append(f'<details class="i-bassin" name="idees"{" open" if b["cle"] == donnees.bassin.DEFAUT else ""}>'
+                          f'<summary>{e(b["nom"][donnees.LANGUE])}</summary>{_cartes(IDEES[b["cle"]], photos, dims)}</details>')
+    return "".join(volets)
+
+
+def _cartes(liste, photos, dims):
     cartes = []
-    for titre, sous_titre, depart, visiter, nuits, ident in IDEES:
+    for titre, sous_titre, depart, visiter, nuits, ident in liste:
         photo = photos.get(ident) if ident in dims else None
         image = (f'<img src="/assets/photos/{ident}-480.webp" width="{dims[ident]["largeur"]}" height="{dims[ident]["hauteur"]}" alt="" loading="lazy" decoding="async">'
                  if photo else "")
         cartes.append(
-            f'<li class="i-idee"><button class="i-idee__carte" type="button" data-idee data-depart="{e(depart)}" data-visiter="{e(visiter)}" data-nuits="{nuits}">'
+            f'<li class="i-idee"><button class="i-idee__carte{"" if image else " i-idee__carte--sans"}" type="button" data-idee data-depart="{e(depart)}" data-visiter="{e(visiter)}" data-nuits="{nuits}">'
             f'{image}<span class="i-idee__texte"><strong>{e(titre)}</strong><span>{e(sous_titre)}</span></span></button>'
             + (f'<p class="i-idee__credit">{page_lieu.credit(photo)}</p>' if photo else "") + "</li>")
     return '<ul class="i-idees">' + "".join(cartes) + "</ul>"
@@ -182,7 +244,7 @@ def contenu(config):
             # La une : la photo, puis la feuille qui mord dessus (titre et formulaire), et les idées de croisière à côté.
             f'<section class="i-une{"" if vue else " i-une--sans"}" data-une>{vue}<div class="i-une__corps">'
             '<div class="i-feuille"><p class="i-surtitre">Itinéraire de croisière</p>'
-            f'<h1 class="t-h1">Composez votre croisière {donnees.AU_BASSIN}</h1>'
+            '<h1 class="t-h1">Composez votre croisière</h1>'
             '<p class="t-lead">Dites d’où vous partez et ce que vous rêvez de voir&nbsp;: Portolea compose le programme jour par jour, '
             'à la mesure de votre bateau et de votre équipage.</p>'
             f'{demo}<div class="i-saisie" data-saisie>{acces}{formulaire()}</div></div>'
@@ -211,8 +273,9 @@ def donnees_page(d, a_construire=None, rangs=None):
 def construire():
     config = page_compte.configuration()
     return [{"nom": "itineraire", "chemin": CHEMIN.strip("/") + "/index.html", "url": f"{SITE_URL}{CHEMIN}",
-             "titre": f"Itinéraire de croisière {donnees.AU_BASSIN}, jour par jour | Portolea",
-             "description": f"Composez votre itinéraire de croisière {donnees.AU_BASSIN} : programme jour par jour selon votre bateau, votre équipage, "
-                            "le vent de la saison, les heures de jour, les formalités et l’avitaillement.",
+             # D116 : la page couvre tous les bassins ; le port de départ choisit le sien
+             "titre": "Itinéraire de croisière, jour par jour | Portolea",
+             "description": "Votre croisière jour par jour, des Antilles au Pacifique : escales selon votre bateau, le vent de la saison, "
+                            "les heures de jour, les formalités et l’avitaillement.",
              "json_ld": json_ld(noeuds_site()), "contenu": typo(contenu(config)), "contenu_apercu": None, "symboles": "",
              "scripts": ["site.js", "carte.js", "itineraire.js", "itineraire-page.js", "itineraire-envoi.js"], "index": False}]

@@ -22,7 +22,7 @@ import passages  # noqa: E402
 import referentiel  # noqa: E402
 
 HARNAIS = r"""
-const [D, source] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const [D, source, monde] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 global.window = {portolea: {}};
 eval(source);
 const I = window.portolea.itineraire, M = I.creer(D);
@@ -99,6 +99,9 @@ console.log(JSON.stringify({
   noel: leger(M.programme({...marin, debut: '2026-12-26', fin: '2027-01-02', niveau: 'junior', rythme: 'equilibre'})),
   bimini: leger(M.programme({...marin, depart: k('Bimini Big Game'), fin: '2027-02-11', bateau: {type: 'moteur_rapide', longueur: 11, tirant: 0.9}})),
   inconnu: M.programme({...marin, depart: 'nulle part'}),
+  // D116 : les idées de croisière des quatre autres bassins, en septembre (en juin, les jours de l'hiver austral ne mènent pas à l'île des Pins) ; une étape et un coucher de soleil de l'autre côté de 180°.
+  monde: monde.map(i => leger(M.programme({depart: i[2], visiter: i[3].split(','), nuits: i[4], mois: 9, bateau: cata}))),
+  antimeridien: {tonga: etape('Savusavu', 'Neiafu'), soleil: [I.soleil(-18.65, 186.02, juin).coucher, I.soleil(-18.65, -173.98, juin).coucher]},
   // Sans heure : à bord à 17 h sur un bateau loué (nuit au port), 9 h sur son propre bateau.
   // Sous le vent : la plus grande longitude atteinte par la route à la latitude d'une île (côte au vent = plus à l'est).
   routesAbritees: [['Baliceaux', '4.06/Malgretoute', 13.13, 13.38], ['4.06/Malgretoute', 'Kingstown', 13.13, 13.38], ['Mount Hartman', 'L’Esterre', 11.98, 12.24],
@@ -152,7 +155,8 @@ class Itineraire(unittest.TestCase):
     def setUpClass(cls):
         cls.D, cls.F = itineraire_donnees.construire(donnees.charger())
         cls.lieux = {e["k"]: e for e in cls.D["lieux"]}
-        entree = json.dumps([cls.D, (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8")])
+        cls.monde = [i for b, idees in page_itineraire.IDEES.items() if b != "antilles" for i in idees]
+        entree = json.dumps([cls.D, (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8"), cls.monde])
         cls.R = json.loads(subprocess.run(["node", "-e", HARNAIS], input=entree, capture_output=True, text=True, check=True).stdout)
 
     def territoire(self, cle):
@@ -180,7 +184,7 @@ class Itineraire(unittest.TestCase):
         for nom, contenu in (("moteur", {k: v for k, v in d.items() if k != "formulaires"}), ("fiches", self.F)):
             public = json.dumps(contenu, ensure_ascii=False, separators=(",", ":"))
             self.assertFalse("https://" in public or "verifie_le" in public, nom)  # ni provenance ni date de vérification (CLAUDE.md §5 et §8)
-            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 180, nom)  # ce que le réseau transporte
+            self.assertLess(len(gzip.compress(public.encode("utf-8"))) / 1024, 250, nom)  # ce que le réseau transporte (D116 : cinq bassins, 180 Ko aux Antilles seules)
         # Une étape existe sur le site (fondateur, 25/11/2026) : ni repère ni chantier sans fiche, donc ni Young Island ni Tobago Cays pour l'instant.
         self.assertEqual([e["k"] for e in d["lieux"] if not e.get("u") or e.get("rep") or e["t"] == "r"], [])
         self.assertFalse([e["n"] for e in d["lieux"] if e["n"].startswith("Young Island")])  # repère sans page (exemple du fondateur)
@@ -672,11 +676,22 @@ class Itineraire(unittest.TestCase):
         bequia = [a for a in cotes if any(-61300 <= a[i] <= -61150 and 12950 <= a[i + 1] <= 13100 for i in range(0, len(a), 2))]
         self.assertTrue(bequia)
 
+    def test_idees_des_cinq_bassins(self):
+        # D116 : chaque idée hors des Antilles se calcule, atteint sa destination et passe par plusieurs escales dès cinq nuits.
+        for idee, p in zip(self.monde, self.R["monde"]):
+            self.assertNotIn("erreur", p, idee[0])
+            self.assertEqual([s["cle"] for s in p["souhaits"] if not s["atteint"]], [], idee[0])
+            self.assertGreaterEqual(len({f["nuit"] for f in p["jours"] if f.get("nuit")} - {idee[2]}), 2 if idee[4] >= 5 else 1, idee[0])  # le Pacifique : une ou deux escales par île
+            self.assertNotIn("souhait_non_atteint", p["alertes"], idee[0])
+        tonga = self.R["antimeridien"]["tonga"]  # Vanua Levu - Vava'u : la route passe 180° sans faire le tour de la Terre
+        self.assertTrue(tonga and 398 < tonga["nm"] < 450, tonga)  # 398 milles à vol d’oiseau
+        self.assertEqual(*self.R["antimeridien"]["soleil"])
+
     def test_idees_de_croisiere_et_sources(self):
         cles, zones = {e["k"] for e in self.D["lieux"]}, self.D["zones"]
-        for titre, _, depart, visiter, nuits, _ in page_itineraire.IDEES:
+        for titre, _, depart, visiter, nuits, _ in page_itineraire.toutes_idees():
             self.assertIn(depart, cles, titre)
-            self.assertTrue(all(z in zones for z in visiter.split(",")), titre)
+            self.assertTrue(all(z in zones or z in cles for z in visiter.split(",")), titre)  # une zone ou une escale (D116)
             self.assertTrue(1 <= nuits <= 30)
         # D036 : aucun texte montré par le script ne nomme une source (les titres de vidéos restent ceux de leur auteur).
         montre = json.dumps([{k: v for k, v in fiche.items() if k != "vi"} for fiche in self.F["escales"].values()]

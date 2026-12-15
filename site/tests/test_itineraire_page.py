@@ -158,7 +158,7 @@ class Page(unittest.TestCase):
         self.assertIn('class="i-feuille"', HTML)  # le titre et le formulaire sur une feuille qui mord sur la photo
         self.assertLess(HTML.index('class="i-feuille"'), HTML.index("<h1"))
         idees = re.findall(r'data-idee data-depart="([^"]+)" data-visiter="([^"]+)" data-nuits="(\d+)"', HTML)
-        self.assertEqual(len(idees), len(page_itineraire.IDEES))
+        self.assertEqual(len(idees), len(page_itineraire.toutes_idees()))
         self.assertEqual(HTML.count('class="i-idee__credit"'), HTML.count('-480.webp" width='))  # une photo, son crédit dessous
         if 'class="i-une__vue"' in HTML:  # la photo de une, seule image prioritaire, créditée
             une = HTML[HTML.index('class="i-une__vue"'):HTML.index("</figure>")]
@@ -301,7 +301,7 @@ class Page(unittest.TestCase):
         self.assertIn("boutonsReglages(programme)", SCRIPT[SCRIPT.index("function rappel"):])
         self.assertIn('data-reglages-ouvrir="vitesse"', SCRIPT[SCRIPT.index("function couverture"):SCRIPT.index("function actions")])
         self.assertIn('data-reglages-ouvrir="style"', SCRIPT[SCRIPT.index("function frise"):SCRIPT.index("function preparer")])
-        debut = SCRIPT.index("function afficher() {\n    var p = programme")
+        debut = SCRIPT.index("function afficher() {\n    if (carte && carte.portoleaFond")  # D116 : la carte d'un autre bassin part d'abord
         affichage = SCRIPT[debut:SCRIPT.index("resultat.hidden = false;", debut)]
         self.assertNotIn("reglagesVitesse(", affichage)
         self.assertIn("couverture(p) + variantes()", affichage)
