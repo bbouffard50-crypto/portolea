@@ -44,6 +44,7 @@ import referentiel  # noqa: E402
 import textes_uniques  # noqa: E402
 import carte_hero  # noqa: E402
 import geometrie  # noqa: E402
+import reperes  # noqa: E402
 import maj_fiches  # noqa: E402  (D076)
 import contacts as contacts_guide  # noqa: E402
 import donnees  # noqa: E402
@@ -81,8 +82,17 @@ ORDRE = {"mouillage": ("mouillage", "carte", "services", "terre", "voir", "agend
          "port": ("mouillage", "carte", "services", "acces", "terre", "voir", "agenda", "pub1", "corrections", "|",
                   "avis", "questions", "proximite", "pub2")}
 LIBELLE_TYPE = {"mouillage": "Mouillage", "port_marina": "Port", "reparation": "Chantier", "poi": "Repère"}
-MARQUEUR = {"mouillage": ("", "anchor"), "port_marina": (" n-marqueur--port", "sailboat"),
-            "reparation": (" n-marqueur--port", "hammer"), "poi": (" n-marqueur--repere", None)}
+# Marqueurs du design system des lieux qui ne sont pas des escales ; les escales ont leur repère (reperes.py, D112).
+MARQUEUR = {"reparation": (" n-marqueur--port", "hammer"), "poi": (" n-marqueur--repere", None)}
+
+
+def marqueur(lieu, taille=30, classe=""):
+    """(classes, dessin) du marqueur HTML d'un lieu : repère D112 d'une escale (`taille` px), marqueur du design system sinon."""
+    c = reperes.cle(lieu)
+    if c:
+        return f"n-repere{classe}", reperes.svg(c, taille)
+    cl, picto = MARQUEUR[lieu["type"]]
+    return f"n-marqueur n-marqueur--petit{cl}{classe}", icones.svg(picto) if picto else ""
 LARGEUR, HAUTEUR, DEMI_HAUTEUR = 400, 300, 2.7  # carte : unités SVG ; demi-hauteur en milles
 # Repères de la carte interactive : filtre, icône du filtre, classe du marqueur, zoom d'apparition, affichés d'emblée.
 CATEGORIES = {
@@ -254,10 +264,7 @@ def carte(d, lieu, fiche, proches):
     o.append(f'<g class="c-echelle"><path d="M{ex - mille:.1f} {ey - 3}v3h{mille:.1f}v-3"/>'
              f'<text x="{ex - mille / 2:.1f}" y="{ey - 6}" text-anchor="middle">1 M</text></g>')
     x, y = xy(lieu["lat"], lieu["lon"])
-    _, picto = MARQUEUR[lieu["type"]]
-    famille = "mouillage" if lieu["type"] == "mouillage" else "port"
-    o.append(f'<g class="c-marque c-marque--{famille}" transform="translate({x:.1f} {y:.1f})"><circle class="c-anneau" r="20"/>'
-             f'<circle class="c-marque__fond" r="15"/>{carte_hero.pictogramme(picto, 17)}</g>')
+    o.append(f'<g transform="translate({x:.1f} {y:.1f})"><circle class="c-anneau" r="22"/>{reperes.svg(reperes.cle(lieu), 36, x=-18, y=-18)}</g>')
     return "".join(o) + "</svg>", pointes
 
 
@@ -327,9 +334,8 @@ def points_carte(d, lieu, fiche, nom_fiche, proches, notes=None):
                            "lat": cible["lat"], "lon": cible["lon"], "approx": cible["coord_status"] == "approx",
                            "lien": d["chemins_lieux"][cible["ext_key"]] if cible["type"] in fiche_auto.TYPES else None})  # un repère n'a pas de fiche
     for autre in proches:
-        classe, picto = MARQUEUR[autre["type"]]
         note = (notes or {}).get(autre["ext_key"])
-        points.append({"c": "mouillages", "nom": donnees.nom_court(autre["nom"]), "icone": picto, "classe": classe,
+        points.append({"c": "mouillages", "nom": donnees.nom_court(autre["nom"]), "icone": None, "lieu": autre,
                        "texte": f'{LIBELLE_TYPE[autre["type"]]} à {distance(lieu, autre)}' + (f" · {_dec(note)}/10" if note is not None else ""),
                        "lat": autre["lat"],
                        "lon": autre["lon"], "approx": autre["coord_status"] == "approx",
@@ -681,13 +687,17 @@ def bloc_pictos(attributs, genre="mouillage"):
 
 def bloc_repere(p):
     libelle, _, classe, zoom, _ = CATEGORIES[p["c"]]
-    classe = p.get("classe", classe) + (" n-marqueur--approx" if p.get("approx") else "")
+    approx = " n-marqueur--approx" if p.get("approx") else ""
+    if p.get("lieu"):  # une escale voisine : son repère (D112)
+        classes, dessin = marqueur(p["lieu"], classe=approx)
+    else:
+        classes, dessin = f"n-marqueur n-marqueur--petit{classe}{approx}", icones.svg(p["icone"])
     texte = f'<p>{e(p["texte"])}</p>' if p.get("texte") else ""
     note = ""
     lien = f'<a href="{p["lien"]}">Voir la fiche</a>' if p.get("lien") else ""
     return (f'<div class="l-repere" data-c="{p["c"]}" data-zoom="{zoom}" data-lat="{p["lat"]:.5f}" data-lon="{p["lon"]:.5f}">'
-            f'<button class="n-marqueur n-marqueur--petit{classe}" type="button" aria-label="{e(p["nom"])}">'
-            f'{icones.svg(p["icone"])}</button><div class="l-repere__bulle"><p class="l-repere__type">{libelle}</p>'
+            f'<button class="{classes}" type="button" aria-label="{e(p["nom"])}">'
+            f'{dessin}</button><div class="l-repere__bulle"><p class="l-repere__type">{libelle}</p>'
             f'<p class="l-repere__nom">{e(p["nom"])}</p>{texte}{note}{lien}</div></div>')
 
 
@@ -718,8 +728,9 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, 
     (frequentation.js, D032), pour tout lieu géolocalisé : zone tracée, secteur, ou 250 m autour d'un simple point."""
     voisins = typo(f" Voisins pointés : {', '.join(donnees.nom_court(x['nom']) for x in pointes)}.") if pointes else ""
     fixe = f'<div class="l-carte__fixe" role="img" aria-label="Carte de {e(fiche["nom"])} et de ses environs.{e(voisins)}">{vue}</div>'
-    legende = ('<figcaption class="l-carte__legende">Repères indicatifs, pas des points d’approche. '
-               'Fond de carte © <a href="/fr/credits/">OpenStreetMap</a>.</figcaption>')
+    cles = {reperes.cle(lieu)} | {reperes.cle(p["lieu"]) for p in points if p.get("lieu")}
+    legende = (f'<figcaption class="l-carte__legende">{reperes.legende(cles - {None})}'
+               'Repères indicatifs, pas des points d’approche. Fond de carte © <a href="/fr/credits/">OpenStreetMap</a>.</figcaption>')
     releve, ais_json = "", ""
     if ais and lieu.get("lat") is not None:  # navires AIS du relevé du jour (zone, secteur, ou 250 m autour d'un simple point) ; l'aperçu l'intègre tel quel
         releve = f' data-ais="{e(FREQUENTATION_URL)}/{e(ais)}"'
@@ -730,10 +741,10 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, 
     nom_fond = fiche["carte"].get("fond")
     if not nom_fond:  # sans fond de carte : la carte reste fixe, la ligne AIS s'affiche quand même sous elle
         return f'<figure class="l-carte"{releve}><div class="l-carte__vue">{fixe}</div>{legende}{ais_json}</figure>'
-    classe, picto = MARQUEUR[lieu["type"]]
+    classes, dessin = marqueur(lieu, 48, " n-repere--actif")
     centre = (f'<div class="l-repere" data-c="lieu" data-lat="{lieu["lat"]:.5f}" data-lon="{lieu["lon"]:.5f}">'
-              f'<button class="n-marqueur n-marqueur--actif{classe}" type="button" aria-label="{e(fiche["nom"])}">'
-              f'{icones.svg(picto)}</button><div class="l-repere__bulle"><p class="l-repere__type">{LIBELLE_TYPE[lieu["type"]]}</p>'
+              f'<button class="{classes.replace("n-marqueur--petit", "n-marqueur--actif")}" type="button" aria-label="{e(fiche["nom"])}">'
+              f'{dessin}</button><div class="l-repere__bulle"><p class="l-repere__type">{LIBELLE_TYPE[lieu["type"]]}</p>'
               f'<p class="l-repere__nom">{e(fiche["nom"])}</p><p>{degres_minutes(lieu["lat"], lieu["lon"])}</p></div></div>')
     for r in lieu.get("reperes") or []:  # repères placés par le fondateur (Google Earth, admin), toujours visibles
         genre, icone = corrections.GENRES_REPERE[r["genre"]]
@@ -1424,14 +1435,12 @@ def bloc_voisins(d, lieu, proches, notes=None):
     o = []
     for autre in proches:
         note = (notes or {}).get(autre["ext_key"])
-        classe, picto = MARQUEUR[autre["type"]]
-        if autre["coord_status"] == "approx":
-            classe += " n-marqueur--approx"
+        classes, dessin = marqueur(autre, 30, " n-marqueur--approx" if autre["coord_status"] == "approx" else "")
         zone = d["par_cle"][autre["zone_key"]]
         ou = donnees.nom_zone(zone) if zone["niveau"] == "pays" else f'{zone["nom"]}, {donnees.imp.PAYS[zone["pays"]]}'
         position = f' · <span class="l-voisins__note">{_dec(note)}/10</span>' if note is not None else ""
         o.append(f'<li><a class="n-lieu n-lieu--plat" href="{d["chemins_lieux"][autre["ext_key"]]}">'
-                 f'<span class="n-marqueur n-marqueur--petit{classe}">{icones.svg(picto) if picto else ""}</span>'
+                 f'<span class="{classes}">{dessin}</span>'
                  f'<span><span class="n-lieu__nom">{e(donnees.nom_court(autre["nom"]))}</span>'
                  f'<span class="n-lieu__zone">{LIBELLE_TYPE[autre["type"]]} · {e(ou)}{position}</span></span>'
                  f'<span class="l-voisins__distance">{distance(lieu, autre)}</span></a></li>')
@@ -1621,8 +1630,10 @@ def score_du_lieu(d, nom, fiche=None):
     lieu = d["lieux_par_cle"][fiche["lieu"]]
     attributs = attributs_du_lieu(lieu, fiche)
     if attributs is not None:
+        reperes.enregistrer(lieu, attributs)  # le repère de carte (D112) se décide ici, avant toute page
         return lieu["ext_key"], evaluation.evaluer(attributs)
     a_port = attributs_du_port(lieu, fiche, nom)
+    reperes.enregistrer(lieu, attributs_port=a_port)
     return lieu["ext_key"], (evaluation.evaluer(a_port, genre="port") if a_port is not None else None)
 
 
@@ -1681,7 +1692,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
                         | {ic for s in fiche["services"] for ic, *_ in s["faits"] + s["contacts"]}
                         | {ic for ic, _ in fiche["a_terre"]} | {x["icone"] for x in fiche["a_voir"]} | {ic for _, ic in ICONES_WEB}
                         | {o["icone"] for o in choisies} | {p for _, p in MARQUEUR.values() if p}
-                        | {p["icone"] for p in points} | {c[1] for c in CATEGORIES.values()}
+                        | {p["icone"] for p in points if p["icone"]} | {c[1] for c in CATEGORIES.values()}
                         | {s[2] for s in services} | ({"map"} if port else set()) | {GENRES_DOCUMENTS[d["genre"]][1] for d in documents}
                         | ({"calendar-check"} if reservation else set()))
 

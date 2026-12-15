@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import carte_hero
+import reperes
 
 ICI = Path(__file__).resolve().parent
 COTES = ICI / "contenu/cotes.json"
@@ -25,7 +26,7 @@ def anneaux():
     return res
 
 
-def planche(lat, lon, picto="anchor", largeur=400, hauteur=300, demi=2.5 / 60):
+def planche(lat, lon, repere="ancre", largeur=400, hauteur=300, demi=2.5 / 60):
     """SVG centré sur (lat, lon), `demi` degrés de latitude de part et d’autre (2,5 milles par défaut) : eau et terre aux
     jetons, repère au centre. Chaîne vide quand aucune côte ne tombe dans le cadre (la planche ne serait que de l'eau)."""
     k = hauteur / (2 * demi)
@@ -50,5 +51,4 @@ def planche(lat, lon, picto="anchor", largeur=400, hauteur=300, demi=2.5 / 60):
     return (f'<svg class="h-planche" viewBox="0 0 {largeur} {hauteur}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" '
             f'focusable="false"><rect class="n-carte__eau" width="{largeur}" height="{hauteur}"/>'
             f'<path class="n-carte__terre" d="{carte_hero.trace_terre(contours)}"/>'
-            f'<g class="c-marque" transform="translate({largeur // 2} {hauteur // 2})"><circle class="c-marque__fond" r="13"/>'
-            f'{carte_hero.pictogramme(picto, 15)}</g></svg>')
+            f'{reperes.svg(repere, 40, x=largeur // 2 - 20, y=hauteur // 2 - 20, rose=False)}</svg>')
