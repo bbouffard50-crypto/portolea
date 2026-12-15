@@ -1,0 +1,1033 @@
+{
+ "bassin": "pacifique",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Australie",
+    "pays": "AU"
+   },
+   "places": [
+    {
+     "nom": "Darwin",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Territoire du Nord",
+     "archipel": "",
+     "lat": -12.47,
+     "lon": 130.845,
+     "coord_status": "approx",
+     "autres_noms": "Darwin — Cullen Bay / Frances Bay (Port d'Entrée Nord)",
+     "gemini_id": "au-nt-darwin",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cairns",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Queensland",
+     "archipel": "",
+     "lat": -16.923,
+     "lon": 145.78,
+     "coord_status": "approx",
+     "autres_noms": "Queensland — Cairns / Marlin Marina (Port d'Entrée)",
+     "gemini_id": "au-qld-cairns",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Lizard Island",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Queensland",
+     "archipel": "",
+     "lat": -14.67,
+     "lon": 145.46,
+     "coord_status": "approx",
+     "autres_noms": "Grande Barrière — Lizard Island (Watson's Bay)",
+     "gemini_id": "au-qld-lizard-island",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "5–15",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Townsville",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Queensland",
+     "archipel": "",
+     "lat": -19.25,
+     "lon": 146.829,
+     "coord_status": "approx",
+     "autres_noms": "Queensland — Townsville (Breakwater Marina)",
+     "gemini_id": "au-qld-townsville-breakwater",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Airlie Beach",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Queensland",
+     "archipel": "",
+     "lat": -20.282,
+     "lon": 148.712,
+     "coord_status": "ok",
+     "autres_noms": "Whitsundays — Coral Sea Marina (Airlie Beach, Port d'Entrée)",
+     "gemini_id": "au-qld-airlie-coral-sea",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "500",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Hamilton Island",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Queensland",
+     "archipel": "",
+     "lat": -20.349,
+     "lon": 148.962,
+     "coord_status": "ok",
+     "autres_noms": "Whitsundays — Hamilton Island Marina",
+     "gemini_id": "au-qld-hamilton-island",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "285",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Brisbane",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Queensland",
+     "archipel": "",
+     "lat": -27.44,
+     "lon": 153.09,
+     "coord_status": "approx",
+     "autres_noms": "Queensland — Brisbane (Rivergate Marina, Port d'Entrée)",
+     "gemini_id": "au-qld-brisbane-rivergate",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Sydney",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Nouvelle-Galles du Sud",
+     "archipel": "",
+     "lat": -33.86,
+     "lon": 151.21,
+     "coord_status": "approx",
+     "autres_noms": "NSW — Sydney Harbour (Port d'Entrée)",
+     "gemini_id": "au-nsw-sydney",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1000",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Pittwater",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Nouvelle-Galles du Sud",
+     "archipel": "",
+     "lat": -33.633,
+     "lon": 151.305,
+     "coord_status": "approx",
+     "autres_noms": "NSW — Pittwater (Broken Bay)",
+     "gemini_id": "au-nsw-pittwater",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "O",
+      "NO"
+     ],
+     "profondeur": "3–15",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Hobart",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Tasmanie",
+     "archipel": "",
+     "lat": -42.885,
+     "lon": 147.33,
+     "coord_status": "approx",
+     "autres_noms": "Tasmanie — Hobart (Constitution Dock & Derwent)",
+     "gemini_id": "au-tas-hobart",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Fremantle",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Australie-Occidentale",
+     "archipel": "",
+     "lat": -32.056,
+     "lon": 115.747,
+     "coord_status": "approx",
+     "autres_noms": "WA — Fremantle (Challenger Harbour, Port d'Entrée)",
+     "gemini_id": "au-wa-fremantle",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cullen Bay",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Territoire du Nord",
+     "archipel": "",
+     "lat": -12.4525,
+     "lon": 130.8215,
+     "coord_status": "ok",
+     "autres_noms": "Darwin — Cullen Bay Marina & Fannie Bay (Port d'Entrée)",
+     "gemini_id": "au-nt-darwin-cullen-bay-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "260",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Fremantle (Success Harbour)",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Australie-Occidentale",
+     "archipel": "",
+     "lat": -32.0665,
+     "lon": 115.7445,
+     "coord_status": "ok",
+     "autres_noms": "Fremantle — Fremantle Sailing Club & Fishing Boat Harbour (Port d'Entrée)",
+     "gemini_id": "au-wa-fremantle-sailing-club-rottnest",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "650",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Îles Cook",
+    "pays": "CK"
+   },
+   "places": [
+    {
+     "nom": "Avatiu Harbour",
+     "type": "port_marina",
+     "ile": "Rarotonga",
+     "region": "",
+     "archipel": "",
+     "lat": -21.2035,
+     "lon": -159.7845,
+     "coord_status": "ok",
+     "autres_noms": "Rarotonga — Avatiu Harbour (Port d'Entrée)",
+     "gemini_id": "ck-rar-avatiu-harbour-rarotonga",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "20",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Niue",
+    "pays": "NU"
+   },
+   "places": [
+    {
+     "nom": "Alofi",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -19.0545,
+     "lon": -169.9235,
+     "coord_status": "ok",
+     "autres_noms": "Niue — Alofi Wharf & Champ de Bouées (Port d'Entrée)",
+     "gemini_id": "nu-niu-alofi-mooring-field",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "15–35",
+     "fond": [
+      "corail",
+      "roche"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Samoa",
+    "pays": "WS"
+   },
+   "places": [
+    {
+     "nom": "Apia Harbour",
+     "type": "port_marina",
+     "ile": "Upolu",
+     "region": "",
+     "archipel": "",
+     "lat": -13.8265,
+     "lon": -171.7585,
+     "coord_status": "ok",
+     "autres_noms": "Upolu — Apia Marina & Harbour (Port d'Entrée)",
+     "gemini_id": "ws-upo-apia-marina",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "40",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Samoa américaines",
+    "pays": "AS"
+   },
+   "places": [
+    {
+     "nom": "Pago Pago",
+     "type": "mouillage",
+     "ile": "Tutuila",
+     "region": "",
+     "archipel": "",
+     "lat": -14.2765,
+     "lon": -170.6845,
+     "coord_status": "ok",
+     "autres_noms": "Tutuila — Pago Pago Harbour (Port d'Entrée US)",
+     "gemini_id": "as-tut-pago-pago-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "8–25",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Îles Salomon",
+    "pays": "SB"
+   },
+   "places": [
+    {
+     "nom": "Point Cruz",
+     "type": "mouillage",
+     "ile": "Guadalcanal",
+     "region": "",
+     "archipel": "",
+     "lat": -9.4265,
+     "lon": 159.9565,
+     "coord_status": "ok",
+     "autres_noms": "Guadalcanal — Honiara / Point Cruz Yacht Club (Port d'Entrée)",
+     "gemini_id": "sb-gua-honiara-point-cruz",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "6–18",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Gizo Harbour",
+     "type": "mouillage",
+     "ile": "Ghizo",
+     "region": "",
+     "archipel": "",
+     "lat": -8.1045,
+     "lon": 156.8425,
+     "coord_status": "ok",
+     "autres_noms": "Western Province — Gizo Harbour & Logha Island",
+     "gemini_id": "sb-wes-gizo-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "5–18",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Papouasie-Nouvelle-Guinée",
+    "pays": "PG"
+   },
+   "places": [
+    {
+     "nom": "Bwagaoia",
+     "type": "mouillage",
+     "ile": "Misima",
+     "region": "",
+     "archipel": "Archipel des Louisiades",
+     "lat": -10.6885,
+     "lon": 152.8465,
+     "coord_status": "approx",
+     "autres_noms": "Louisiades — Bwagaoia Harbour (Misima Island)",
+     "gemini_id": "pg-lou-misima-bwagaoia-louisiades",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "6–20",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "quelques",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Hawaï",
+    "pays": "US"
+   },
+   "places": [
+    {
+     "nom": "Ala Wai Boat Harbor",
+     "type": "port_marina",
+     "ile": "Oahu",
+     "region": "Hawaï",
+     "archipel": "",
+     "lat": 21.2865,
+     "lon": -157.8445,
+     "coord_status": "ok",
+     "autres_noms": "Oahu — Ala Wai Small Boat Harbor & Waikiki Yacht Club (Port d'Entrée)",
+     "gemini_id": "us-hi-honolulu-ala-wai-harbor",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "690",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Hanalei Bay",
+     "type": "mouillage",
+     "ile": "Kauai",
+     "region": "Hawaï",
+     "archipel": "",
+     "lat": 22.2085,
+     "lon": -159.5035,
+     "coord_status": "ok",
+     "autres_noms": "Kauai — Hanalei Bay",
+     "gemini_id": "us-hi-kauai-hanalei-bay",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Nouvelle-Calédonie",
+    "pays": "NC"
+   },
+   "places": [
+    {
+     "nom": "Port Moselle",
+     "type": "port_marina",
+     "ile": "Grande Terre",
+     "region": "",
+     "archipel": "",
+     "lat": -22.2755,
+     "lon": 166.4385,
+     "coord_status": "ok",
+     "autres_noms": "Nouméa — Port Moselle & Port du Sud (Port d'Entrée)",
+     "gemini_id": "nc-nou-port-moselle-noumea",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "650",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Baie de Prony",
+     "type": "mouillage",
+     "ile": "Grande Terre",
+     "region": "",
+     "archipel": "",
+     "lat": -22.335,
+     "lon": 166.835,
+     "coord_status": "approx",
+     "autres_noms": "Grand Sud — Baie de Prony (Baie de la Somme / Bonne Anse)",
+     "gemini_id": "nc-sud-baie-de-prony",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "6–22",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Baie de Kuto",
+     "type": "mouillage",
+     "ile": "Île des Pins",
+     "region": "",
+     "archipel": "",
+     "lat": -22.6585,
+     "lon": 167.4365,
+     "coord_status": "ok",
+     "autres_noms": "Île des Pins — Baie de Kuto & Kanuméra",
+     "gemini_id": "nc-idp-baie-de-kuto",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "3.5–9",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Fidji",
+    "pays": "FJ"
+   },
+   "places": [
+    {
+     "nom": "Port Denarau",
+     "type": "port_marina",
+     "ile": "Viti Levu",
+     "region": "",
+     "archipel": "",
+     "lat": -17.7715,
+     "lon": 177.3815,
+     "coord_status": "ok",
+     "autres_noms": "Viti Levu — Port Denarau Marina (Port d'Entrée)",
+     "gemini_id": "fj-vit-port-denarau-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Musket Cove",
+     "type": "mouillage",
+     "ile": "Malolo Lailai",
+     "region": "",
+     "archipel": "Îles Mamanuca",
+     "lat": -17.7765,
+     "lon": 177.1865,
+     "coord_status": "ok",
+     "autres_noms": "Mamanuca — Musket Cove Marina & Lagoon Anchorage",
+     "gemini_id": "fj-mam-musket-cove-malolo-lailai",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "3–12",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Savusavu",
+     "type": "mouillage",
+     "ile": "Vanua Levu",
+     "region": "",
+     "archipel": "",
+     "lat": -16.7765,
+     "lon": 179.3325,
+     "coord_status": "ok",
+     "autres_noms": "Vanua Levu — Savusavu Bay & Nakama Creek (Port d'Entrée)",
+     "gemini_id": "fj-van-savusavu-nakama-creek",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–18",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Tonga",
+    "pays": "TO"
+   },
+   "places": [
+    {
+     "nom": "Neiafu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "Vavaʻu",
+     "lat": -18.6515,
+     "lon": -173.9845,
+     "coord_status": "ok",
+     "autres_noms": "Vava'u — Neiafu & Port of Refuge (Port d'Entrée)",
+     "gemini_id": "to-vav-neiafu-port-of-refuge",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "8–28",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Vanuatu",
+    "pays": "VU"
+   },
+   "places": [
+    {
+     "nom": "Port Vila",
+     "type": "mouillage",
+     "ile": "Éfaté",
+     "region": "",
+     "archipel": "",
+     "lat": -17.7415,
+     "lon": 168.3125,
+     "coord_status": "ok",
+     "autres_noms": "Efate — Port Vila Harbour & Yachting World (Port d'Entrée)",
+     "gemini_id": "vu-efa-port-vila-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ],
+     "profondeur": "4–18",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Havannah Harbour",
+     "type": "mouillage",
+     "ile": "Éfaté",
+     "region": "",
+     "archipel": "",
+     "lat": -17.5685,
+     "lon": 168.2525,
+     "coord_status": "ok",
+     "autres_noms": "Efate — Havannah Harbour (Moso / Lelepa)",
+     "gemini_id": "vu-efa-havannah-harbour",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ],
+     "profondeur": "6–20",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Luganville / Segond Channel",
+     "type": "mouillage",
+     "ile": "Espiritu Santo",
+     "region": "",
+     "archipel": "",
+     "lat": -15.5185,
+     "lon": 167.1785,
+     "coord_status": "ok",
+     "autres_noms": "Espiritu Santo — Luganville & Canal du Segond (Port d'Entrée)",
+     "gemini_id": "vu-san-luganville-segond-channel",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "6–22",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : portolea_australie.json, gemini-code-1797333237622.json, gemini-code-1797333124924.json, gemini-code-1797333176611.json."
+}

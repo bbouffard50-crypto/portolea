@@ -229,11 +229,10 @@ def verifier_lieu(entree, source, zones):
     if zone and nature != "repere" and type_ == "mouillage":
         lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026) ; un port garde son quai
         coord = "ok"
-    cle = imp.bassin.par_pays().get(entree["zone_key"].split("/")[0])
-    for v, axe in ((lat, "lat"), (lon, "lon")) if cle and lat is not None else ():  # D109 : dans le bassin de son pays, pas un autre
-        lo, hi = imp.bassin.emprise(imp.bassin.charger(cle))[axe]
-        if not lo <= v <= hi:
-            raise ValueError(f"{'Latitude' if axe == 'lat' else 'Longitude'} {v} hors du bassin de ce lieu ({lo} à {hi}).")
+    cles = imp.bassin.par_pays().get(entree["zone_key"].split("/")[0], [])
+    if cles and lat is not None and not any(imp.bassin.contient(imp.bassin.charger(c), lat, lon) for c in cles):
+        # D109, D114 : dans l'emprise d'un des bassins de son pays, pas ailleurs
+        raise ValueError(f"Position {lat}, {lon} hors des bassins de ce pays ({', '.join(cles)}).")
     return {"nom": nom, "type": type_, "sous_type": sous_type, "zone_key": entree["zone_key"], "lat": lat, "lon": lon,
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),
             "statut_publication": entree["statut_publication"],

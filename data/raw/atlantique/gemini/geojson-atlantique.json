@@ -1,0 +1,2181 @@
+{
+ "bassin": "atlantique",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Bretagne",
+    "pays": "FR"
+   },
+   "places": [
+    {
+     "nom": "Saint-Malo",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.633,
+     "lon": -2.023,
+     "coord_status": "approx",
+     "autres_noms": "Saint-Malo — Port des Bas-Sablons & Vauban",
+     "gemini_id": "fr-bzh-saint-malo-bas-sablons",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Bréhat",
+     "type": "mouillage",
+     "ile": "Île de Bréhat",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.845,
+     "lon": -3.0,
+     "coord_status": "approx",
+     "autres_noms": "Bréhat — Mouillage du Kerpont & Port-Clos",
+     "gemini_id": "fr-bzh-brehat-port-clos",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "1–8",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Lézardrieux",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.785,
+     "lon": -3.109,
+     "coord_status": "approx",
+     "autres_noms": "Lézardrieux — Port de plaisance (rivière du Trieux)",
+     "gemini_id": "fr-bzh-lezardrieux-port",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Perros-Guirec",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.81,
+     "lon": -3.44,
+     "coord_status": "approx",
+     "autres_noms": "Perros-Guirec — Port & Ploumanac'h (Côte de Granit Rose)",
+     "gemini_id": "fr-bzh-perros-guirec-port",
+     "houle_de": [
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "700",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Aber Wrac'h",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.59,
+     "lon": -4.565,
+     "coord_status": "ok",
+     "autres_noms": "Aber Wrac'h — Port de plaisance & bouées",
+     "gemini_id": "fr-bzh-aber-wrach-landeda",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "222",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Brest / Moulin Blanc",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.392,
+     "lon": -4.43,
+     "coord_status": "approx",
+     "autres_noms": "Brest — Marina du Moulin Blanc",
+     "gemini_id": "fr-bzh-brest-moulin-blanc",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1650",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Camaret",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.279,
+     "lon": -4.59,
+     "coord_status": "ok",
+     "autres_noms": "Camaret-sur-Mer — Port & mouillage",
+     "gemini_id": "fr-bzh-camaret-sur-mer",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "750",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Tréboul",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 48.1,
+     "lon": -4.33,
+     "coord_status": "approx",
+     "autres_noms": "Douarnenez — Port de plaisance de Tréboul",
+     "gemini_id": "fr-bzh-douarnenez-treboul",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "550",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Glénan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "Archipel des Glénan",
+     "lat": 47.721,
+     "lon": -3.999,
+     "coord_status": "approx",
+     "autres_noms": "Glénan — Mouillage de Saint-Nicolas (Le Cheval Blanc)",
+     "gemini_id": "fr-bzh-glenan-saint-nicolas",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "2–8",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Concarneau",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.873,
+     "lon": -3.916,
+     "coord_status": "approx",
+     "autres_noms": "Concarneau — Port & Ville Close",
+     "gemini_id": "fr-bzh-concarneau-ville-close",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "550",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port-Tudy",
+     "type": "port_marina",
+     "ile": "Île de Groix",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.642,
+     "lon": -3.45,
+     "coord_status": "approx",
+     "autres_noms": "Groix — Port-Tudy",
+     "gemini_id": "fr-bzh-groix-port-tudy",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Le Palais",
+     "type": "port_marina",
+     "ile": "Belle-Île-en-Mer",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.349,
+     "lon": -3.15,
+     "coord_status": "approx",
+     "autres_noms": "Belle-Île — Le Palais",
+     "gemini_id": "fr-bzh-belle-ile-le-palais",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Sauzon",
+     "type": "port_marina",
+     "ile": "Belle-Île-en-Mer",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.36,
+     "lon": -3.223,
+     "coord_status": "approx",
+     "autres_noms": "Belle-Île — Sauzon",
+     "gemini_id": "fr-bzh-belle-ile-sauzon",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Morbihan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Bretagne",
+     "archipel": "",
+     "lat": 47.59,
+     "lon": -2.85,
+     "coord_status": "approx",
+     "autres_noms": "Golfe du Morbihan — Île-aux-Moines & mouillages",
+     "gemini_id": "fr-bzh-golfe-morbihan-ile-aux-moines",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "2–10",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Angleterre",
+    "pays": "GB"
+   },
+   "places": [
+    {
+     "nom": "Dartmouth",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Devon",
+     "archipel": "",
+     "lat": 50.351,
+     "lon": -3.578,
+     "coord_status": "approx",
+     "autres_noms": "Dartmouth — Dart Harbour, pontons & bouées",
+     "gemini_id": "uk-eng-dartmouth-dart-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "400",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Salcombe",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Devon",
+     "archipel": "",
+     "lat": 50.233,
+     "lon": -3.77,
+     "coord_status": "approx",
+     "autres_noms": "Salcombe — Mouillage d'Ager Point & ponton visiteurs",
+     "gemini_id": "uk-eng-salcombe-ager-point",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "profondeur": "2–8",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Plymouth",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Devon",
+     "archipel": "",
+     "lat": 50.36,
+     "lon": -4.125,
+     "coord_status": "approx",
+     "autres_noms": "Plymouth — Mayflower, Yacht Haven & Sutton Harbour",
+     "gemini_id": "uk-eng-plymouth-sound-marinas",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1000",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Fowey",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Cornouailles",
+     "archipel": "",
+     "lat": 50.334,
+     "lon": -4.635,
+     "coord_status": "approx",
+     "autres_noms": "Fowey — Port & bouées visiteurs",
+     "gemini_id": "uk-eng-fowey-harbour",
+     "houle_de": [
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Falmouth",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Cornouailles",
+     "archipel": "",
+     "lat": 50.152,
+     "lon": -5.066,
+     "coord_status": "ok",
+     "autres_noms": "Falmouth — Haven visiteurs & bouées Carrick Roads",
+     "gemini_id": "uk-eng-falmouth-carrick-roads",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "700",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Newlyn",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Cornouailles",
+     "archipel": "",
+     "lat": 50.103,
+     "lon": -5.543,
+     "coord_status": "approx",
+     "autres_noms": "Newlyn — Port de pêche & ponton visiteurs",
+     "gemini_id": "uk-eng-newlyn-harbour",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "quai",
+     "places": "30",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Beaulieu River",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Hampshire",
+     "archipel": "",
+     "lat": 50.787,
+     "lon": -1.41,
+     "coord_status": "approx",
+     "autres_noms": "Solent — Rivière Beaulieu & Buckler's Hard",
+     "gemini_id": "uk-eng-beaulieu-river",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "2–8",
+     "fond": [
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Newtown Creek",
+     "type": "mouillage",
+     "ile": "Île de Wight",
+     "region": "",
+     "archipel": "",
+     "lat": 50.727,
+     "lon": -1.417,
+     "coord_status": "approx",
+     "autres_noms": "Solent — Newtown Creek (National Trust)",
+     "gemini_id": "uk-eng-newtown-creek",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "1.5–5",
+     "fond": [
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Yarmouth",
+     "type": "port_marina",
+     "ile": "Île de Wight",
+     "region": "",
+     "archipel": "",
+     "lat": 50.706,
+     "lon": -1.5,
+     "coord_status": "approx",
+     "autres_noms": "Solent — Yarmouth Harbour",
+     "gemini_id": "uk-eng-yarmouth-iow",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "250",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cowes",
+     "type": "port_marina",
+     "ile": "Île de Wight",
+     "region": "",
+     "archipel": "",
+     "lat": 50.762,
+     "lon": -1.298,
+     "coord_status": "ok",
+     "autres_noms": "Solent — Cowes Yacht Haven & Shepards",
+     "gemini_id": "uk-eng-cowes-yacht-haven",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "360",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Irlande",
+    "pays": "IE"
+   },
+   "places": [
+    {
+     "nom": "Crosshaven / Cork Harbour",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Comté de Cork",
+     "archipel": "",
+     "lat": 51.807,
+     "lon": -8.3,
+     "coord_status": "approx",
+     "autres_noms": "Irlande — Crosshaven & Port de Cork",
+     "gemini_id": "ie-cork-crosshaven",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "600",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Kinsale",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Comté de Cork",
+     "archipel": "",
+     "lat": 51.705,
+     "lon": -8.503,
+     "coord_status": "approx",
+     "autres_noms": "Irlande — Kinsale Yacht Club Marina",
+     "gemini_id": "ie-cork-kinsale",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Baltimore",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Comté de Cork",
+     "archipel": "",
+     "lat": 51.484,
+     "lon": -9.375,
+     "coord_status": "approx",
+     "autres_noms": "Irlande — Baltimore & Roaringwater Bay",
+     "gemini_id": "ie-cork-baltimore",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "3–12",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Dún Laoghaire",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Comté de Dublin",
+     "archipel": "",
+     "lat": 53.295,
+     "lon": -6.133,
+     "coord_status": "approx",
+     "autres_noms": "Irlande — Dún Laoghaire Marina",
+     "gemini_id": "ie-dublin-dun-laoghaire",
+     "houle_de": [
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "800",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Dingle",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Comté de Kerry",
+     "archipel": "",
+     "lat": 52.138,
+     "lon": -10.277,
+     "coord_status": "approx",
+     "autres_noms": "Irlande — Dingle Marina",
+     "gemini_id": "ie-kerry-dingle",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "60",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Açores",
+    "pays": "PT"
+   },
+   "places": [
+    {
+     "nom": "Horta",
+     "type": "port_marina",
+     "ile": "Faial",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 38.533,
+     "lon": -28.625,
+     "coord_status": "ok",
+     "autres_noms": "Faial — Marina da Horta (Port d'Entrée)",
+     "gemini_id": "az-fai-horta",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Ponta Delgada",
+     "type": "port_marina",
+     "ile": "São Miguel",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 37.735,
+     "lon": -25.667,
+     "coord_status": "ok",
+     "autres_noms": "São Miguel — Marina de Ponta Delgada (Port d'Entrée)",
+     "gemini_id": "az-smg-ponta-delgada",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "640",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Praia da Vitória",
+     "type": "port_marina",
+     "ile": "Terceira",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 38.73,
+     "lon": -27.05,
+     "coord_status": "approx",
+     "autres_noms": "Terceira — Marina da Praia da Vitória (Port d'Entrée)",
+     "gemini_id": "az-ter-praia-da-vitoria",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Angra do Heroísmo",
+     "type": "port_marina",
+     "ile": "Terceira",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 38.652,
+     "lon": -27.218,
+     "coord_status": "approx",
+     "autres_noms": "Terceira — Marina d'Angra do Heroísmo (Port d'Entrée)",
+     "gemini_id": "az-ter-angra-do-heroismo",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Vila do Porto",
+     "type": "port_marina",
+     "ile": "Santa Maria",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 36.945,
+     "lon": -25.153,
+     "coord_status": "approx",
+     "autres_noms": "Santa Maria — Marina de Vila do Porto",
+     "gemini_id": "az-sma-vila-do-porto",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "50",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Lajes do Pico",
+     "type": "port_marina",
+     "ile": "Pico",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 38.387,
+     "lon": -28.26,
+     "coord_status": "approx",
+     "autres_noms": "Pico — Marina de Lajes do Pico",
+     "gemini_id": "az-pic-lajes-do-pico",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "52",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Madalena",
+     "type": "mouillage",
+     "ile": "Pico",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 38.534,
+     "lon": -28.529,
+     "coord_status": "approx",
+     "autres_noms": "Pico — Madalena (face à Horta)",
+     "gemini_id": "az-pic-madalena",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "NO"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Velas",
+     "type": "port_marina",
+     "ile": "São Jorge",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 38.683,
+     "lon": -28.206,
+     "coord_status": "ok",
+     "autres_noms": "São Jorge — Marina das Velas",
+     "gemini_id": "az-sjo-velas",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "78",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Vila Franca do Campo",
+     "type": "port_marina",
+     "ile": "São Miguel",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 37.714,
+     "lon": -25.43,
+     "coord_status": "approx",
+     "autres_noms": "São Miguel — Vila Franca do Campo (îlot & marina)",
+     "gemini_id": "az-smg-vila-franca-campo",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Praia",
+     "type": "port_marina",
+     "ile": "Graciosa",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 39.052,
+     "lon": -27.969,
+     "coord_status": "approx",
+     "autres_noms": "Graciosa — Praia (marina)",
+     "gemini_id": "az-gra-praia-graciosa",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "40",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Lajes das Flores",
+     "type": "mouillage",
+     "ile": "Flores",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 39.375,
+     "lon": -31.167,
+     "coord_status": "approx",
+     "autres_noms": "Flores — Lajes das Flores & Santa Cruz",
+     "gemini_id": "az-flo-santa-cruz-lajes",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "moyenne",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Corvo",
+     "type": "mouillage",
+     "ile": "Corvo",
+     "region": "Açores",
+     "archipel": "",
+     "lat": 39.673,
+     "lon": -31.109,
+     "coord_status": "approx",
+     "autres_noms": "Corvo — Porto da Casa",
+     "gemini_id": "az-cor-porto-da-casa",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "moyenne",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Portugal",
+    "pays": "PT"
+   },
+   "places": [
+    {
+     "nom": "Leixões",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Région Nord",
+     "archipel": "",
+     "lat": 41.185,
+     "lon": -8.7,
+     "coord_status": "approx",
+     "autres_noms": "Nord — Leixões (marina & mouillage extérieur)",
+     "gemini_id": "pt-nor-leixoes",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Figueira da Foz",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Région Centre",
+     "archipel": "",
+     "lat": 40.147,
+     "lon": -8.856,
+     "coord_status": "approx",
+     "autres_noms": "Centre — Figueira da Foz",
+     "gemini_id": "pt-cen-figueira-da-foz",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "350",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cascais",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Lisbonne",
+     "archipel": "",
+     "lat": 38.691,
+     "lon": -9.416,
+     "coord_status": "approx",
+     "autres_noms": "Lisbonne — Marina de Cascais",
+     "gemini_id": "pt-lis-cascais",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "650",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Parque das Nações",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Lisbonne",
+     "archipel": "",
+     "lat": 38.766,
+     "lon": -9.098,
+     "coord_status": "approx",
+     "autres_noms": "Lisbonne — Marina Parque das Nações (Tage)",
+     "gemini_id": "pt-lis-lisboa-parque-nacoes",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "600",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Sines",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Alentejo",
+     "archipel": "",
+     "lat": 37.956,
+     "lon": -8.869,
+     "coord_status": "approx",
+     "autres_noms": "Alentejo — Sines (marina dans le port)",
+     "gemini_id": "pt-ale-sines",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Lagos",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Algarve",
+     "archipel": "",
+     "lat": 37.109,
+     "lon": -8.67,
+     "coord_status": "approx",
+     "autres_noms": "Algarve — Marina de Lagos (Port d'Entrée)",
+     "gemini_id": "pt-alg-lagos",
+     "houle_de": [
+      "S",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "474",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Portimão",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Algarve",
+     "archipel": "",
+     "lat": 37.117,
+     "lon": -8.522,
+     "coord_status": "approx",
+     "autres_noms": "Algarve — Marina de Portimão (Port d'Entrée)",
+     "gemini_id": "pt-alg-portimao",
+     "houle_de": [
+      "S",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "620",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Vilamoura",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Algarve",
+     "archipel": "",
+     "lat": 37.077,
+     "lon": -8.126,
+     "coord_status": "approx",
+     "autres_noms": "Algarve — Marina de Vilamoura",
+     "gemini_id": "pt-alg-vilamoura",
+     "houle_de": [
+      "S",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "825",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Culatra",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Algarve",
+     "archipel": "",
+     "lat": 36.993,
+     "lon": -7.842,
+     "coord_status": "approx",
+     "autres_noms": "Algarve — Ria Formosa (Culatra, Faro-Olhão; Port d'Entrée)",
+     "gemini_id": "pt-alg-ria-formosa-culatra",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "1.5–5",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Madère",
+    "pays": "PT"
+   },
+   "places": [
+    {
+     "nom": "Funchal",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Madère",
+     "archipel": "",
+     "lat": 32.648,
+     "lon": -16.91,
+     "coord_status": "approx",
+     "autres_noms": "Madère — Marina do Funchal",
+     "gemini_id": "pt-mad-funchal",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Galice",
+    "pays": "ES"
+   },
+   "places": [
+    {
+     "nom": "Vigo",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Galice",
+     "archipel": "",
+     "lat": 42.24,
+     "lon": -8.727,
+     "coord_status": "approx",
+     "autres_noms": "Galice — Vigo (Real Club Náutico & marinas)",
+     "gemini_id": "es-gal-vigo-rcn",
+     "houle_de": [
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "700",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Baiona",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Galice",
+     "archipel": "",
+     "lat": 42.117,
+     "lon": -8.85,
+     "coord_status": "approx",
+     "autres_noms": "Galice — Baiona (Monte Real Club de Yates)",
+     "gemini_id": "es-gal-baiona",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "220",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cíes / Rodas",
+     "type": "mouillage",
+     "ile": "Îles Cíes",
+     "region": "Galice",
+     "archipel": "",
+     "lat": 42.223,
+     "lon": -8.902,
+     "coord_status": "approx",
+     "autres_noms": "Galice — Îles Cíes (Playa de Rodas, parc national)",
+     "gemini_id": "es-gal-cies-rodas",
+     "houle_de": [
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "NO"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Sanxenxo",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Galice",
+     "archipel": "",
+     "lat": 42.398,
+     "lon": -8.811,
+     "coord_status": "approx",
+     "autres_noms": "Galice — Sanxenxo / Portonovo (Ría de Pontevedra)",
+     "gemini_id": "es-gal-sanxenxo-portonovo",
+     "houle_de": [
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "800",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "A Coruña",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Galice",
+     "archipel": "",
+     "lat": 43.37,
+     "lon": -8.388,
+     "coord_status": "approx",
+     "autres_noms": "Galice — A Coruña (Marina Coruña)",
+     "gemini_id": "es-gal-a-coruna",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Canaries",
+    "pays": "ES"
+   },
+   "places": [
+    {
+     "nom": "Santa Cruz de Tenerife",
+     "type": "port_marina",
+     "ile": "Tenerife",
+     "region": "Îles Canaries",
+     "archipel": "",
+     "lat": 28.473,
+     "lon": -16.237,
+     "coord_status": "approx",
+     "autres_noms": "Tenerife — Marina Santa Cruz",
+     "gemini_id": "es-can-marina-santa-cruz-tenerife",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Las Palmas",
+     "type": "port_marina",
+     "ile": "Grande Canarie",
+     "region": "Îles Canaries",
+     "archipel": "",
+     "lat": 28.145,
+     "lon": -15.413,
+     "coord_status": "approx",
+     "autres_noms": "Gran Canaria — Las Palmas (Muelle Deportivo & mouillage)",
+     "gemini_id": "es-can-las-palmas",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "400",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Puerto Calero",
+     "type": "port_marina",
+     "ile": "Lanzarote",
+     "region": "Îles Canaries",
+     "archipel": "",
+     "lat": 28.924,
+     "lon": -13.51,
+     "coord_status": "ok",
+     "autres_noms": "Lanzarote — Puerto Calero",
+     "gemini_id": "es-can-puerto-calero-lanzarote",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "438",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Rubicón",
+     "type": "port_marina",
+     "ile": "Lanzarote",
+     "region": "Îles Canaries",
+     "archipel": "",
+     "lat": 28.861,
+     "lon": -13.825,
+     "coord_status": "ok",
+     "autres_noms": "Lanzarote — Marina Rubicón",
+     "gemini_id": "es-can-marina-rubicon-lanzarote",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "550",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "San Sebastián",
+     "type": "port_marina",
+     "ile": "La Gomera",
+     "region": "Îles Canaries",
+     "archipel": "",
+     "lat": 28.091,
+     "lon": -17.109,
+     "coord_status": "approx",
+     "autres_noms": "La Gomera — Marina San Sebastián",
+     "gemini_id": "es-can-gomera-san-sebastian",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Playa Francesa",
+     "type": "mouillage",
+     "ile": "La Graciosa",
+     "region": "Îles Canaries",
+     "archipel": "",
+     "lat": 29.222,
+     "lon": -13.503,
+     "coord_status": "approx",
+     "autres_noms": "La Graciosa — Playa Francesa",
+     "gemini_id": "es-can-la-graciosa-playa-francesa",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ],
+     "profondeur": "3–8",
+     "fond": [
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Cap-Vert",
+    "pays": "CV"
+   },
+   "places": [
+    {
+     "nom": "Mindelo",
+     "type": "port_marina",
+     "ile": "São Vicente",
+     "region": "",
+     "archipel": "Îles de Barlavento",
+     "lat": 16.889,
+     "lon": -24.997,
+     "coord_status": "ok",
+     "autres_noms": "São Vicente — Marina Mindelo & Porto Grande (Port d'Entrée)",
+     "gemini_id": "cv-sv-mindelo-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "144",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Palmeira",
+     "type": "mouillage",
+     "ile": "Sal",
+     "region": "",
+     "archipel": "Îles de Barlavento",
+     "lat": 16.758,
+     "lon": -22.979,
+     "coord_status": "approx",
+     "autres_noms": "Sal — Palmeira (Port d'Entrée)",
+     "gemini_id": "cv-sal-palmeira",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "3–8",
+     "fond": [
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Praia",
+     "type": "mouillage",
+     "ile": "Santiago",
+     "region": "",
+     "archipel": "Îles de Sotavento",
+     "lat": 14.92,
+     "lon": -23.517,
+     "coord_status": "approx",
+     "autres_noms": "Santiago — Porto da Praia (Port d'Entrée Sud)",
+     "gemini_id": "cv-sti-praia-porto",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Sal Rei",
+     "type": "mouillage",
+     "ile": "Boa Vista",
+     "region": "",
+     "archipel": "Îles de Barlavento",
+     "lat": 16.178,
+     "lon": -22.917,
+     "coord_status": "approx",
+     "autres_noms": "Boa Vista — Sal Rei",
+     "gemini_id": "cv-bv-sal-rei",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Tarrafal SN",
+     "type": "mouillage",
+     "ile": "São Nicolau",
+     "region": "",
+     "archipel": "Îles de Barlavento",
+     "lat": 16.575,
+     "lon": -24.368,
+     "coord_status": "approx",
+     "autres_noms": "São Nicolau — Tarrafal",
+     "gemini_id": "cv-sn-tarrafal-sao-nicolau",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "5–14",
+     "fond": [
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Porto Novo",
+     "type": "port_marina",
+     "ile": "Santo Antão",
+     "region": "",
+     "archipel": "Îles de Barlavento",
+     "lat": 17.015,
+     "lon": -24.01,
+     "coord_status": "approx",
+     "autres_noms": "Santo Antão — Porto Novo",
+     "gemini_id": "cv-sa-porto-novo",
+     "houle_de": [
+      "N",
+      "NE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "places": "15",
+     "svc_eau_quai": "absent",
+     "svc_electricite_quai": "absent"
+    },
+    {
+     "nom": "Tarrafal",
+     "type": "mouillage",
+     "ile": "Santiago",
+     "region": "",
+     "archipel": "Îles de Sotavento",
+     "lat": 15.28,
+     "lon": -23.75,
+     "coord_status": "approx",
+     "autres_noms": "Santiago — Baie de Tarrafal",
+     "gemini_id": "cv-sti-tarrafal-santiago",
+     "houle_de": [
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Furna",
+     "type": "mouillage",
+     "ile": "Brava",
+     "region": "",
+     "archipel": "Îles de Sotavento",
+     "lat": 14.867,
+     "lon": -24.697,
+     "coord_status": "approx",
+     "autres_noms": "Brava — Porto da Furna",
+     "gemini_id": "cv-bra-furna",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "profondeur": "4–15",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "moyenne",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Vale de Cavaleiros",
+     "type": "mouillage",
+     "ile": "Fogo",
+     "region": "",
+     "archipel": "Îles de Sotavento",
+     "lat": 14.917,
+     "lon": -24.435,
+     "coord_status": "approx",
+     "autres_noms": "Fogo — Porto Vale de Cavaleiros",
+     "gemini_id": "cv-fo-vale-cavaleiros",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "NO"
+     ],
+     "profondeur": "5–15",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "moyenne",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Maroc atlantique",
+    "pays": "MA"
+   },
+   "places": [
+    {
+     "nom": "Rabat",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Rabat-Salé-Kénitra",
+     "archipel": "",
+     "lat": 34.03,
+     "lon": -6.825,
+     "coord_status": "approx",
+     "autres_noms": "Atlantique — Marina Bouregreg (Rabat-Salé, Port d'Entrée)",
+     "gemini_id": "ma-rab-bouregreg",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "250",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Mohammedia",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Casablanca-Settat",
+     "archipel": "",
+     "lat": 33.71,
+     "lon": -7.39,
+     "coord_status": "approx",
+     "autres_noms": "Atlantique — Mohammedia (Yacht Club du Maroc, Port d'Entrée)",
+     "gemini_id": "ma-moh-mohammedia",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Casablanca",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Casablanca-Settat",
+     "archipel": "",
+     "lat": 33.605,
+     "lon": -7.62,
+     "coord_status": "approx",
+     "autres_noms": "Atlantique — Casablanca (Marina & Port, Port d'Entrée)",
+     "gemini_id": "ma-cas-casablanca",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Essaouira",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Marrakech-Safi",
+     "archipel": "",
+     "lat": 31.512,
+     "lon": -9.77,
+     "coord_status": "approx",
+     "autres_noms": "Atlantique — Essaouira (Port & Plage)",
+     "gemini_id": "ma-ess-essaouira",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "3–8",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Agadir",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Souss-Massa",
+     "archipel": "",
+     "lat": 30.42,
+     "lon": -9.63,
+     "coord_status": "approx",
+     "autres_noms": "Atlantique — Marina d'Agadir (Port d'Entrée Sud)",
+     "gemini_id": "ma-aga-marina-agadir",
+     "houle_de": [
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "330",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Dakhla",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Dakhla-Oued Ed-Dahab",
+     "archipel": "",
+     "lat": 23.7,
+     "lon": -15.93,
+     "coord_status": "approx",
+     "autres_noms": "Atlantique — Baie de Dakhla (Port d'Entrée Sud)",
+     "gemini_id": "ma-dak-baie-dakhla",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "O",
+      "NO"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : portolea_bretagne.json, portolea_uk_ireland.json, portolea_acores.json, portolea_portugal.json, portolea_espagne.json, portolea_cap_vert.json, portolea_maroc.json."
+}

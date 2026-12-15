@@ -1,6 +1,6 @@
 """Lieux d'un nouveau bassin tirés des fichiers Gemini du fondateur (format docs/structure-iles-ports-mouillages.json), D109.
 
-Usage : python3 etl/gemini_bassin.py georef-corse-cote-azur.csv osm.json fichier.json[:zone] …
+Usage : python3 etl/gemini_bassin.py [--bassin <slug>] georef-corse-cote-azur.csv osm.json fichier.json[:zone] …
   Écrit data/raw/<dossier du bassin>/<sortie> au format des georef-*.csv, que l'import lit. Chaque lieu est rapproché de
   l'objet OpenStreetMap de même nature (réponse Overpass `osm.json` : marinas, ports, mouillages, baies, plages) à moins de
   PROCHE m qui porte un mot de son nom (un port peut aussi tomber sur une marina sans nom) : la position est alors « vérifiée »
@@ -18,6 +18,7 @@ import json
 import math
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -26,6 +27,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bassin  # noqa: E402
 
 PROCHE = 300  # m
+LOIN = 1500  # m : un objet OSM de même nom jusque-là donne sa position au lieu (D114)
+RAYON_OSM = 2500  # m autour de chaque lieu Gemini : les objets OSM candidats au rapprochement (--osm)
+PAQUET_OSM = 8  # lieux par requête Overpass
+# Le serveur principal d'Overpass sature souvent (502 « at capacity ») : son miroir z. répond, il passe en premier.
+MIROIRS_OSM = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter",  # miroir planète à jour, seul à répondre le 15/12
+               "https://z.overpass-api.de/api/interpreter", "https://overpass-api.de/api/interpreter"]
 COLONNES = ["guide", "section", "escale", "pays", "region", "archipel", "ile", "statut", "type", "osm_nom", "osm_nature", "osm_id",
             "lat", "lon", "autres_candidats"]
 # Île ou archipel nommés entre parenthèses dans le nom d'un lieu : (archipel, île)
@@ -35,6 +42,14 @@ REGIONS = {"Côte d'Azur & Provence": "Provence-Alpes-Côte d’Azur"}
 GUIDES = {"Corse": "corse", "Côte d'Azur & Provence": "provence-cote-d-azur"}  # nom de zone Gemini -> région (nom officiel, Wikidata)
 NATURES = {"port_marina": ("leisure=marina", "harbour", "seamark:type=harbour"),
            "mouillage": ("seamark:type=anchorage", "seamark:type=mooring", "natural=bay", "natural=beach")}
+
+
+def guide(zone_nom):
+    """Le « guide » (segment de la clé des lieux) d'une zone Gemini : la table GUIDES, sinon le nom de la zone en minuscules sans accents."""
+    if zone_nom in GUIDES:
+        return GUIDES[zone_nom]
+    t = unicodedata.normalize("NFKD", zone_nom).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
 def distance(a, b, c, d):
@@ -84,12 +99,23 @@ def rapprocher(lieu, objets):
             break
         if noms & mots(o["nom"]) or (lieu["type"] == "port_marina" and not mots(o["nom"])):  # « Vieux Port », « Port de plaisance »
             return o, d, True
+    for d, o in proches:  # D114 : un objet de même nom jusqu'à LOIN m : la position Gemini (deux décimales) est moins bonne que la sienne
+        if d > LOIN:
+            break
+        if noms & mots(o["nom"]):
+            return o, d, "deplace"
     d, o = proches[0]
     return o, d, False
 
 
-def zone_du_lieu(nom, zone):
-    """(région, archipel, île, nom nettoyé) : la Corse est une île ; ailleurs la région, et l'île citée entre parenthèses."""
+def zone_du_lieu(x, zone):
+    """(région, archipel, île, nom nettoyé) : la Corse est une île ; ailleurs la région, et l'île citée entre parenthèses.
+    Un lieu converti d'un GeoJSON (gemini_geojson.py, D114) porte déjà sa région, son archipel et son île."""
+    if isinstance(x, str):
+        x = {"nom": x}
+    nom = x["nom"]
+    if "region" in x:
+        return x.get("region", ""), x.get("archipel", ""), x.get("ile", ""), nom
     if zone["nom"] == "Corse":
         return "", "", "Corse", nom
     region, archipel, ile = REGIONS.get(zone["nom"], zone["nom"]), "", ""
@@ -107,14 +133,17 @@ def lignes(fichier, filtre, objets):
         if filtre and zone["nom"] != filtre:
             continue
         for x in lieux:
-            region, archipel, ile, nom = zone_du_lieu(x["nom"], zone)
+            region, archipel, ile, nom = zone_du_lieu(x, zone)
             lieu = {"type": x["type"], "lat": float(x["lat"]), "lon": float(x["lon"]), "nom": f'{x["nom"]} {x.get("autres_noms") or ""}'}
             o, d, verifie = rapprocher(lieu, objets)
-            yield {"guide": GUIDES.get(zone["nom"], zone["nom"]), "section": zone["nom"], "escale": nom.strip(), "pays": zone["pays"], "region": region,
+            if verifie == "deplace":  # la position devient celle de l'objet OSM de même nom
+                note, lieu["lat"], lieu["lon"] = f"position prise sur l'objet OSM de même nom, à {d:.0f} m de celle du fichier", o["lat"], o["lon"]
+            else:
+                note = "" if verifie or not o else f"plus proche objet OSM à {d:.0f} m : {o['nom'] or 'sans nom'} ({o['nature']})"
+            yield {"guide": guide(zone["nom"]), "section": zone["nom"], "escale": nom.strip(), "pays": zone["pays"], "region": region,
                    "archipel": archipel, "ile": ile, "statut": "auto" if verifie else "a_verifier", "type": x["type"],
                    "osm_nom": o["nom"] if o else "", "osm_nature": o["nature"] if o and verifie else "", "osm_id": o["id"] if o and verifie else "",
-                   "lat": f"{lieu['lat']:.4f}", "lon": f"{lieu['lon']:.4f}",
-                   "autres_candidats": "" if verifie or not o else f"plus proche objet OSM à {d:.0f} m : {o['nom'] or 'sans nom'} ({o['nature']})"}
+                   "lat": f"{lieu['lat']:.4f}", "lon": f"{lieu['lon']:.4f}", "autres_candidats": note}
 
 
 SOURCE = "gemini"
@@ -128,7 +157,7 @@ def propositions(x):
     for champ, v in x.items():
         if isinstance(v, list):
             v = ";".join(str(i) for i in v)
-        if v not in (None, "") and champ not in ("nom", "type", "ile", "lat", "lon", "coord_status", "autres_noms") and champ not in CYCLONES:
+        if v not in (None, "") and champ not in ("nom", "type", "ile", "region", "archipel", "gemini_id", "lat", "lon", "coord_status", "autres_noms") and champ not in CYCLONES:
             o.append({"champ": champ, "valeur": str(v), "confiance": "moyenne", "source": SOURCE, "justification": JUSTIFICATION})
     return o
 
@@ -150,7 +179,7 @@ def faits(fichiers, jeu, date):
                 props = propositions(x)
                 bonnes = ci.verifier(props, cibles, cibles=cibles, sources=(SOURCE,))
                 ecartees += len(props) - len(bonnes)
-                cle = f'{jeu}/{GUIDES.get(zone["nom"], zone["nom"])}/{zone_du_lieu(x["nom"], zone)[3].strip()}'
+                cle = f'{jeu}/{guide(zone["nom"])}/{zone_du_lieu(x, zone)[3].strip()}'
                 res[genre] += [dict(b, lieu=cle, date=date, relu="") for b in bonnes]
     return res, ecartees
 
@@ -303,15 +332,51 @@ def sur_l_eau_lieux(lignes_, jeu, fonds, pontons, objets, archive):
 
 
 def main(argv):
+    slug = "mediterranee"
+    if argv[0] == "--bassin":  # D114 : le bassin des lieux, mediterranee par défaut
+        slug, argv = argv[1], argv[2:]
+    if argv[0] == "--osm":
+        # --osm osm.json fichier.json… : les objets OpenStreetMap (marinas, ports, mouillages, baies, plages) à RAYON_OSM m des lieux
+        # des fichiers Gemini, pour le rapprochement ; réponse Overpass mise en cache dans data/raw/<dossier du bassin>/osm.json (D114)
+        import georef_osm
+        b = bassin.charger(slug)
+        lieux = []
+        for f in argv[2:]:
+            j = json.loads(Path(f).read_text(encoding="utf-8"))
+            for zone, places in ([(j["zone"], j["places"])] if "places" in j else [(z["zone"], z["places"]) for z in j["zones"]]):
+                lieux += [(float(x["lat"]), float(x["lon"])) for x in places]
+        # Une requête par paquet de PAQUET_OSM lieux (une seule pour tout un bassin dépasse le délai d'Overpass), réponses réunies
+        chemin = RACINE / b["sources"]["dossier"] / argv[1]
+        if chemin.exists():
+            rep = json.loads(chemin.read_text(encoding="utf-8"))
+        else:
+            import tempfile
+            cache = Path(tempfile.gettempdir()) / f"overpass-{slug}"
+            elements, vus = [], set()
+            for i in range(0, len(lieux), PAQUET_OSM):
+                autour = "".join(f'nwr["leisure"="marina"](around:{RAYON_OSM},{la},{lo});nwr["harbour"](around:{RAYON_OSM},{la},{lo});'
+                                 f'nwr["seamark:type"~"^(harbour|anchorage|mooring)$"](around:{RAYON_OSM},{la},{lo});'
+                                 f'nwr["natural"~"^(bay|beach)$"](around:{RAYON_OSM},{la},{lo});' for la, lo in lieux[i:i + PAQUET_OSM])
+                r = georef_osm.overpass(f"[out:json][timeout:180];({autour});out center;", cache / f"{i}.json", f"{slug} {i}", endpoints=MIROIRS_OSM)
+                time.sleep(2)  # un souffle entre deux requêtes
+                for el in r["elements"]:
+                    if (el["type"], el["id"]) not in vus:
+                        vus.add((el["type"], el["id"]))
+                        elements.append(el)
+                print(f"  {slug} : lieux {i + 1} à {min(i + PAQUET_OSM, len(lieux))}, {len(elements)} objets", flush=True)
+            rep = {"elements": elements}
+            chemin.write_text(json.dumps(rep, ensure_ascii=False), encoding="utf-8")
+        print(f"{len(lieux)} lieux, {len(objets_osm(rep))} objets OSM -> {b['sources']['dossier']}/{argv[1]}")
+        return
     if argv[0] == "--eau":
         # --eau georef.csv pontons.json osm.json : après fond_carte.py escales (les archives de groupe donnent la terre dessinée)
-        b = bassin.charger("mediterranee")
+        b = bassin.charger(slug)
         chemin = RACINE / b["sources"]["dossier"] / argv[1]
         req = "[out:json][timeout:180];(" + "".join(
             f'way["man_made"="pier"](around:{PONTONS},{r["lat"]},{r["lon"]});' for r in csv.DictReader(chemin.open(encoding="utf-8"))
             if r["type"] == "port_marina") + ");out center;"
         import georef_osm
-        pontons = objets_osm(georef_osm.overpass(req, RACINE / b["sources"]["dossier"] / argv[2], "pontons"))
+        pontons = objets_osm(georef_osm.overpass(req, RACINE / b["sources"]["dossier"] / argv[2], "pontons", endpoints=MIROIRS_OSM))
         rangs = list(csv.DictReader(chemin.open(encoding="utf-8")))
         fonds = json.loads((RACINE / "site/contenu/fonds.json").read_text(encoding="utf-8"))
         objets = objets_osm(json.loads((RACINE / b["sources"]["dossier"] / argv[3]).read_text(encoding="utf-8")))
@@ -325,13 +390,13 @@ def main(argv):
         return
     if argv[0] == "--faits":
         import datetime
-        b = bassin.charger("mediterranee")
+        b = bassin.charger(slug)
         res, ecartees = faits(argv[1:], b["sources"]["jeu_guides"], datetime.date.today().isoformat())
         ecrire_faits(res)
         print(f"{len(res['mouillage'])} faits de mouillage, {len(res['port'])} faits de port ; {ecartees} valeurs hors référentiel écartées")
         return
     sortie, osm, *fichiers = argv
-    b = bassin.charger("mediterranee")
+    b = bassin.charger(slug)
     objets = objets_osm(json.loads(Path(osm).read_text(encoding="utf-8")))
     res = []
     for f in fichiers:
@@ -343,8 +408,9 @@ def main(argv):
         w = csv.DictWriter(f, COLONNES)
         w.writeheader()
         w.writerows(res)
-    n = sum(r["statut"] == "auto" for r in res)
-    print(f"{len(res)} lieux, {n} vérifiés à moins de {PROCHE} m d'un objet OSM, {len(res) - n} à vérifier -> {chemin.relative_to(RACINE)}")
+    n, deplaces = sum(r["statut"] == "auto" for r in res), sum(r["autres_candidats"].startswith("position prise") for r in res)
+    print(f"{len(res)} lieux, {n} vérifiés (dont {deplaces} mis sur l'objet OSM de même nom à moins de {LOIN} m), {len(res) - n} à vérifier"
+          f" -> {chemin.relative_to(RACINE)}")
 
 
 if __name__ == "__main__":

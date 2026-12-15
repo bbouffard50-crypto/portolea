@@ -31,8 +31,13 @@ USER_AGENT = "portolea-etl/0.1"
 ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 15)},
          # Carte de l'accueil, de Miami au Venezuela : zoom 7 au plus (2,6 Mo ; le zoom 8 en ajoute 3,2).
          "antilles": {"emprise": (-86.0, 9.0, -58.5, 28.0), "zooms": (0, 7)},
-         # Méditerranée (D109) : la Corse et la Côte d'Azur et leurs abords ; à élargir avec les pays qui s'ajoutent au bassin.
-         "mediterranee": {"emprise": (2.5, 39.5, 11.5, 45.0), "zooms": (0, 7)},
+         # Méditerranée (D109, élargie en D114 : Espagne, Baléares, Italie, Turquie, Maroc) : 16 Mo au zoom 7, lue par plages d'octets.
+         "mediterranee": {"emprise": (-6.0, 30.0, 37.0, 46.5), "zooms": (0, 7)},
+         # D114 : Atlantique (8,6 Mo), océan Indien (7,6 Mo) et Pacifique (10,3 Mo, une emprise de chaque côté de l'antiméridien
+         # dans la même archive ; son en-tête annonce alors le monde entier en longitude).
+         "atlantique": {"emprise": (-35.0, 14.0, 2.0, 61.0), "zooms": (0, 7)},
+         "ocean-indien": {"emprise": (40.0, -30.0, 135.0, 12.0), "zooms": (0, 7)},
+         "pacifique": {"emprises": [(110.0, -48.0, 179.999, 25.0), (-179.999, -48.0, -145.0, 25.0)], "zooms": (0, 7)},
          # Carte du monde (globe de /fr/carte/) : la Terre entière jusqu'au zoom 4 (6 Mo ; le zoom 5 en ajoute 9, le 6 encore 30).
          # Au-delà, chaque bassin prend le relais avec son propre fond. La photo de la Terre est faite par etl/terre.py.
          "monde": {"emprise": (-180.0, -85.0, 179.999, 85.0), "zooms": (0, 4)}}
@@ -130,7 +135,9 @@ def groupes():
 def decouper(zone, date, emprise=None, zooms=(8, ZOOM_ESCALES), centres=None):
     url = SOURCE.format(date=date)
     if emprise is None:
-        emprise, zooms = ZONES[zone]["emprise"], ZONES[zone]["zooms"]
+        emprise, zooms = ZONES[zone].get("emprises") or ZONES[zone]["emprise"], ZONES[zone]["zooms"]
+    emprises = emprise if isinstance(emprise, list) else [emprise]  # plusieurs emprises : de part et d'autre de l'antiméridien (D114)
+    emprise = (min(e[0] for e in emprises), min(e[1] for e in emprises), max(e[2] for e in emprises), max(e[3] for e in emprises))
     zmin, zmax = zooms
     entete = deserialize_header(lire(url, 0, 127))
 
@@ -151,7 +158,7 @@ def decouper(zone, date, emprise=None, zooms=(8, ZOOM_ESCALES), centres=None):
         if centres and z >= ZOOM_PROCHE:
             voulues = {t for lon, lat in centres for t in tuiles((lon - MARGE, lat - MARGE, lon + MARGE, lat + MARGE), z)}
         else:
-            voulues = tuiles(emprise, z)
+            voulues = {t for e in emprises for t in tuiles(e, z)}
         for x, y in sorted(voulues):
             tid = zxy_to_tileid(z, x, y)
             p = trouver(tid)

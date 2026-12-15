@@ -111,7 +111,7 @@ def monnaie(f, c):
 def codes_langues(f, c):
     """Codes des drapeaux de langue (etl/drapeaux.LANGUES) : le texte rédigé d'abord (sa première clause, celle des langues
     officielles), sinon Wikidata. Créoles et papiamento n'ont pas de drapeau et sont laissés au texte."""
-    DRAPEAU = {"anglais": "EN", "français": "FR", "espagnol": "ES", "néerlandais": "NL"}
+    DRAPEAU = {"anglais": "EN", "français": "FR", "espagnol": "ES", "néerlandais": "NL", "portugais": "PT", "italien": "IT", "turc": "TR", "indonésien": "ID"}
     texte = (c.get("langues") or "").split(";")[0].lower() or " ".join(f.get("langues", []))
     return [code for mot, code in DRAPEAU.items() if mot in texte]
 

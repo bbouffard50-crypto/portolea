@@ -53,6 +53,10 @@ ISO2 = {
     "HND": "HN", "JAM": "JM", "MTQ": "MQ", "MEX": "MX", "MSR": "MS", "NIC": "NI", "PAN": "PA", "PRI": "PR",
     "KNA": "KN", "LCA": "LC", "VCT": "VC", "BLM": "BL", "SXM": "SX", "SUR": "SR", "TTO": "TT", "TCA": "TC",
     "USA": "US", "VIR": "VI", "VEN": "VE", "GBR": "GB", "FRA": "FR", "NLD": "NL",
+    # D114 : Atlantique, Méditerranée, océan Indien, Pacifique
+    "ESP": "ES", "PRT": "PT", "IRL": "IE", "MAR": "MA", "CPV": "CV", "ITA": "IT", "TUR": "TR", "ESH": "EH",
+    "SYC": "SC", "MDV": "MV", "MUS": "MU", "REU": "RE", "MYT": "YT", "LKA": "LK", "IDN": "ID",
+    "AUS": "AU", "PNG": "PG", "SLB": "SB", "VUT": "VU", "NCL": "NC", "FJI": "FJ", "TON": "TO", "WSM": "WS", "ASM": "AS", "NIU": "NU", "COK": "CK",
 }
 # Territoires sans code ISO chez Marine Regions, nommés par `territory1`.
 TERRITOIRES_SANS_ISO = {"Navassa Island": "UM"}  # revendiquée par Haïti ; le projet la range avec les îles mineures des États-Unis

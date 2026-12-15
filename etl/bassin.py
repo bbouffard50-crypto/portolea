@@ -84,24 +84,48 @@ def tous():
 
 
 def par_pays():
-    """{code ISO: clé du bassin} de tous les bassins ; un pays n'appartient qu'à un bassin."""
+    """{code ISO: [clés des bassins]} : un pays peut avoir une côte dans plusieurs bassins (D114 : la France en Méditerranée et
+    dans l'Atlantique, les États-Unis aux Antilles et dans le Pacifique)."""
     res = {}
     for b in tous():
         for code in b["pays"]:
-            if code in res:
-                raise ValueError(f"pays {code} dans deux bassins : {res[code]} et {b['cle']}")
-            res[code] = b["cle"]
+            res.setdefault(code, []).append(b["cle"])
     return res
 
 
+def dans_axe(v, lo, hi):
+    """`v` dans [lo, hi] ; une emprise qui franchit l'antiméridien compte ses longitudes ouest au-delà de 180° (hi > 180)."""
+    v = float(v)
+    return lo <= v <= hi or (hi > 180 and lo <= v + 360 <= hi)
+
+
+def contient(b, lat, lon):
+    return dans_axe(lat, *emprise(b)["lat"]) and dans_axe(lon, *emprise(b)["lon"])
+
+
+def du_lieu(pays, lat=None, lon=None):
+    """La clé du bassin d'un lieu : celui des bassins de son pays dont l'emprise contient sa position (la plus petite si
+    plusieurs se recouvrent : la Méditerranée dans le cadre de l'Atlantique) ; sans position, ou hors de toute emprise, le
+    premier bassin du pays. None si aucun bassin n'a ce pays."""
+    cles = par_pays().get(pays, [])
+    if len(cles) > 1 and lat is not None and lon is not None:
+        dedans = [charger(c) for c in cles if contient(charger(c), lat, lon)]
+        if dedans:
+            return min(dedans, key=lambda b: (b["emprise"]["lat"][1] - b["emprise"]["lat"][0]) * (b["emprise"]["lon"][1] - b["emprise"]["lon"][0]))["cle"]
+    return cles[0] if cles else None
+
+
 def de_pays(code):
-    """Le bassin d'un pays (code ISO)."""
-    return charger(par_pays()[code])
+    """Le bassin d'un pays (code ISO) quand il n'en a qu'un ; ValueError sinon (préférer du_lieu)."""
+    cles = par_pays()[code]
+    if len(cles) > 1:
+        raise ValueError(f"pays {code} dans plusieurs bassins : {cles}")
+    return charger(cles[0])
 
 
 def dans_un_bassin(v, axe):
     """Vrai si la valeur `v` de l'axe (« lat » ou « lon ») tombe dans l'emprise d'au moins un bassin ; sans bassin, le monde."""
-    return any(lo <= v <= hi for lo, hi in (emprise(b)[axe] for b in tous() or [None]))
+    return any(dans_axe(v, lo, hi) for lo, hi in (emprise(b)[axe] for b in tous() or [None]))
 
 
 def chemin(b, lg):
@@ -120,5 +144,5 @@ def verifier_position(lat, lon, b=None, ext_key=""):
         if v is None:
             continue
         lo, hi = emprise(b)[axe]
-        if not lo <= float(v) <= hi:
+        if not dans_axe(v, lo, hi):
             raise ValueError(f"{ext_key}: {axe}={v} hors emprise {lo}..{hi}".lstrip(": "))

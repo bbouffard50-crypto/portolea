@@ -22,7 +22,6 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "site"))
-import bassin  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
 import grib2  # noqa: E402
@@ -51,6 +50,13 @@ FUSEAUX = {
     "MS": "America/Montserrat", "PA": "America/Panama", "PR": "America/Puerto_Rico", "SX": "America/Lower_Princes", "TC": "America/Grand_Turk",
     "TT": "America/Port_of_Spain", "UM": "America/Port-au-Prince", "US": "America/New_York", "VC": "America/St_Vincent",
     "VE": "America/Caracas", "VG": "America/Tortola", "VI": "America/St_Thomas",
+    # D114 : Atlantique, Méditerranée élargie, océan Indien, Pacifique (un fuseau par pays : celui de la côte principale)
+    "ES": "Europe/Madrid", "PT": "Europe/Lisbon", "GB": "Europe/London", "IE": "Europe/Dublin", "MA": "Africa/Casablanca",
+    "CV": "Atlantic/Cape_Verde", "IT": "Europe/Rome", "TR": "Europe/Istanbul",
+    "SC": "Indian/Mahe", "MV": "Indian/Maldives", "MU": "Indian/Mauritius", "RE": "Indian/Reunion", "YT": "Indian/Mayotte",
+    "LK": "Asia/Colombo", "ID": "Asia/Makassar",
+    "AU": "Australia/Brisbane", "PG": "Pacific/Port_Moresby", "SB": "Pacific/Guadalcanal", "VU": "Pacific/Efate", "NC": "Pacific/Noumea",
+    "FJ": "Pacific/Fiji", "TO": "Pacific/Tongatapu", "WS": "Pacific/Apia", "AS": "Pacific/Pago_Pago", "NU": "Pacific/Niue", "CK": "Pacific/Rarotonga",
 }
 
 
@@ -66,6 +72,10 @@ def cadres(points):
     par_bassin = {}
     for b, lat, lon in points:
         par_bassin.setdefault(b, []).append((lat, lon))
+    for b, pts in list(par_bassin.items()):  # D114 : un bassin qui franchit l'antiméridien (Pacifique) a un cadre de chaque côté
+        if max(p[1] for p in pts) - min(p[1] for p in pts) > 180:
+            par_bassin[b] = [p for p in pts if p[1] >= 0]
+            par_bassin[(b, "ouest")] = [p for p in pts if p[1] < 0]
     res = []
     for pts in par_bassin.values():
         s = math.floor((min(p[0] for p in pts) - MARGE) / MAILLE) * MAILLE
@@ -240,8 +250,7 @@ def main():
     d = donnees.charger()
     t0 = debut(datetime.now(timezone.utc))
     escales = fiche_auto.escales(d, set())
-    bassins = bassin.par_pays()
-    cadres_ = cadres([(bassins[d["par_cle"][l["zone_key"]]["pays"]], l["lat"], l["lon"]) for l in escales])
+    cadres_ = cadres([(donnees.bassin_du_lieu(d, l), l["lat"], l["lon"]) for l in escales])
     gfs = {}
     for cadre in cadres_:
         gfs.update(lire(telecharger(requete_gfs(t0, emprise(cadre))).decode("latin-1")))

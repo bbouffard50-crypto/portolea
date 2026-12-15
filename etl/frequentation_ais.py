@@ -210,9 +210,11 @@ def secteur(lieu):
 def emprises(lieux):
     """[(ouest, sud, est, nord)] : le cadre des escales de chaque bassin (lieux avec « pays »), élargi de MARGE (D109)."""
     import bassin
-    par_pays, cadres = bassin.par_pays(), {}
+    cadres = {}
     for l in lieux:
-        cadres.setdefault(par_pays[l["pays"]], []).append((l["lon"], l["lat"]))
+        cle = bassin.du_lieu(l["pays"], l["lat"], l["lon"])
+        # D114 : un bassin qui franchit l'antiméridien (Pacifique) a un cadre de chaque côté, aisstream veut des longitudes -180..180
+        cadres.setdefault((cle, l["lon"] < 0 and bassin.charger(cle)["emprise"]["lon"][1] > 180), []).append((l["lon"], l["lat"]))
     return [(min(x for x, _ in c) - MARGE, min(y for _, y in c) - MARGE, max(x for x, _ in c) + MARGE, max(y for _, y in c) + MARGE)
             for c in cadres.values()]
 

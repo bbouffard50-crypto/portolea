@@ -15,6 +15,22 @@
   "nom_courtoisie": "Red Ensign britannique",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Anguilla.svg"
  },
+ "AS": {
+  "auteur": "by Tobias Jakobs",
+  "courtoisie": "US",
+  "fichier": "Flag of American Samoa.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Drapeau américain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_American_Samoa.svg"
+ },
+ "AU": {
+  "auteur": "Unknown  (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)",
+  "courtoisie": "AU",
+  "fichier": "Flag of Australia (converted).svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg"
+ },
  "AW": {
   "auteur": "Original: Whitney Smith Vector:  Wester",
   "courtoisie": "AW",
@@ -51,6 +67,14 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Bahamas.svg"
  },
+ "CK": {
+  "auteur": null,
+  "courtoisie": "CK",
+  "fichier": "Flag of the Cook Islands.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Cook_Islands.svg"
+ },
  "CU": {
   "auteur": "Miguel Teurbe Tolón and Narciso López",
   "courtoisie": "CU",
@@ -58,6 +82,14 @@
   "licence": "Public domain",
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg"
+ },
+ "CV": {
+  "auteur": "Original: Pedro Gregório Vector:  SKopp",
+  "courtoisie": "CV",
+  "fichier": "Flag of Cape Verde (10-17).svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_(10-17).svg"
  },
  "CW": {
   "auteur": "Original: Unknown Vector:  David Benbennick",
@@ -83,6 +115,38 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg"
  },
+ "ES": {
+  "auteur": "RelShot 263, Echando una mano; earlier version was Pedro A. Gracia Fajardo, escudo de Manual de Imagen Institucional de la Administración General del Estado",
+  "courtoisie": "ES",
+  "fichier": "Flag of Spain.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg"
+ },
+ "FJ": {
+  "auteur": "Tessa Mackenzie",
+  "courtoisie": "FJ",
+  "fichier": "Flag of Fiji.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg"
+ },
+ "FR": {
+  "auteur": "Original: Unknown Vector:  SKopp",
+  "courtoisie": "FR",
+  "fichier": "Flag of France.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Drapeau français",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+ },
+ "GB": {
+  "auteur": null,
+  "courtoisie": "GB",
+  "fichier": "Civil Ensign of the United Kingdom.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Red Ensign britannique",
+  "page": "https://commons.wikimedia.org/wiki/File:Civil_ensign_of_the_United_Kingdom.svg"
+ },
  "GD": {
   "auteur": "See file history below for details.",
   "courtoisie": "GD",
@@ -106,6 +170,30 @@
   "licence": "Public domain",
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg"
+ },
+ "ID": {
+  "auteur": "Jayakatwang",
+  "courtoisie": "ID",
+  "fichier": "Flag of Indonesia.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg"
+ },
+ "IE": {
+  "auteur": "Éire",
+  "courtoisie": "IE",
+  "fichier": "Flag of Ireland.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg"
+ },
+ "IT": {
+  "auteur": "See below.",
+  "courtoisie": "IT",
+  "fichier": "Flag of Italy.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg"
  },
  "JM": {
   "auteur": "The SVG code is valid. This vector image was created with Inkscape by SKopp, and then manually edited by Zscout370, Madden and others.",
@@ -139,6 +227,22 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg"
  },
+ "LK": {
+  "auteur": "Original:  Sri Lanka\nVectorization:  Zscout370, Mike Rohsopht",
+  "courtoisie": "LK",
+  "fichier": "Flag of Sri Lanka.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg"
+ },
+ "MA": {
+  "auteur": "Denelson83, Zscout370",
+  "courtoisie": "MA",
+  "fichier": "Flag of Morocco.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
+ },
  "MF": {
   "auteur": "Original: Unknown Vector:  SKopp",
   "courtoisie": "FR",
@@ -163,6 +267,38 @@
   "nom_courtoisie": "Red Ensign britannique",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montserrat.svg"
  },
+ "MU": {
+  "auteur": "Zscout370",
+  "courtoisie": "MU",
+  "fichier": "Flag of Mauritius.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mauritius.svg"
+ },
+ "MV": {
+  "auteur": "See File history, below, for details.",
+  "courtoisie": "MV",
+  "fichier": "Flag of Maldives.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Maldives.svg"
+ },
+ "NC": {
+  "auteur": "User:WarX",
+  "courtoisie": "FR",
+  "fichier": "Flag of FLNKS.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Drapeau français",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_FLNKS.svg"
+ },
+ "NU": {
+  "auteur": "SKopp",
+  "courtoisie": "NU",
+  "fichier": "Flag of Niue.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Niue.svg"
+ },
  "PA": {
   "auteur": "Zscout370 et al.",
   "courtoisie": "PA",
@@ -171,6 +307,14 @@
   "nom_courtoisie": null,
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg"
  },
+ "PG": {
+  "auteur": "User:Nightstallion",
+  "courtoisie": "PG",
+  "fichier": "Flag of Papua New Guinea.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg"
+ },
  "PR": {
   "auteur": "Original: Unknown Vector:  Cerejota",
   "courtoisie": "US",
@@ -178,6 +322,38 @@
   "licence": "Public domain",
   "nom_courtoisie": "Drapeau américain",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Puerto_Rico.svg"
+ },
+ "PT": {
+  "auteur": "Original: Columbano Bordalo Pinheiro (1910; generic design) Vector:  Vítor Luís Rodrigues; António Martins-Tuválkin (2004; this specific vector set: see sources)",
+  "courtoisie": "PT",
+  "fichier": "Flag of Portugal.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg"
+ },
+ "RE": {
+  "auteur": "Original: Unknown Vector:  SKopp",
+  "courtoisie": "FR",
+  "fichier": "Flag of France.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": "Drapeau français",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
+ },
+ "SB": {
+  "auteur": "User:SKopp",
+  "courtoisie": "SB",
+  "fichier": "Flag of the Solomon Islands.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Solomon_Islands.svg"
+ },
+ "SC": {
+  "auteur": "User:Vxb83",
+  "courtoisie": "SC",
+  "fichier": "Flag of Seychelles.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Seychelles.svg"
  },
  "SX": {
   "auteur": "User:Shervinafshar, based on work of User:Washiucho. Earlier non-PD versions by User:SiBr4, User:Fry1989, and User:Andrwsc.",
@@ -194,6 +370,22 @@
   "licence": "Public domain",
   "nom_courtoisie": "Red Ensign britannique",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turks_and_Caicos_Islands.svg"
+ },
+ "TO": {
+  "auteur": "Uelingatoni Ngu Tupoumalohi",
+  "courtoisie": "TO",
+  "fichier": "Flag of Tonga.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tonga.svg"
+ },
+ "TR": {
+  "auteur": "David Benbennick (original author)",
+  "courtoisie": "TR",
+  "fichier": "Flag of Turkey.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg"
  },
  "TT": {
   "auteur": "See File history, below, for details.",
@@ -251,6 +443,30 @@
   "nom_courtoisie": "Drapeau américain",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_Virgin_Islands.svg"
  },
+ "VU": {
+  "auteur": "Kalontas Mahlon",
+  "courtoisie": "VU",
+  "fichier": "Flag of Vanuatu.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg"
+ },
+ "WS": {
+  "auteur": "Original: Malietoa Tanumafili II and Tupua Tamasese Meaʻole Vector:  See the file history below for details.",
+  "courtoisie": "WS",
+  "fichier": "Flag of Samoa.svg",
+  "licence": "Public domain",
+  "nom_courtoisie": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Samoa.svg"
+ },
+ "YT": {
+  "auteur": "Germenfer",
+  "courtoisie": "FR",
+  "fichier": "Flag of Mayotte (Local).svg",
+  "licence": "CC0",
+  "nom_courtoisie": "Drapeau français",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mayotte_(Local).svg"
+ },
  "_courtoisie": {
   "FR": {
    "auteur": "Original: Unknown Vector:  SKopp",
@@ -296,11 +512,35 @@
    "licence": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg"
   },
+  "ID": {
+   "auteur": "Jayakatwang",
+   "fichier": "Flag of Indonesia.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg"
+  },
+  "IT": {
+   "auteur": "See below.",
+   "fichier": "Flag of Italy.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg"
+  },
   "NL": {
    "auteur": "Zscout370",
    "fichier": "Flag of the Netherlands.svg",
    "licence": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg"
+  },
+  "PT": {
+   "auteur": "Original: Columbano Bordalo Pinheiro (1910; generic design) Vector:  Vítor Luís Rodrigues; António Martins-Tuválkin (2004; this specific vector set: see sources)",
+   "fichier": "Flag of Portugal.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg"
+  },
+  "TR": {
+   "auteur": "David Benbennick (original author)",
+   "fichier": "Flag of Turkey.svg",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg"
   }
  }
 }

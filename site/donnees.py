@@ -36,7 +36,7 @@ TYPES = {
 # Destinations de l'accueil, du nord au sud : (région, présentation, zones), lues dans le bassin. Clé de zone : le pays, ou une île
 # quand le pays ISO n'est qu'un regroupement administratif (Pays-Bas caribéens, États-Unis).
 REGIONS = [(x["nom"], x["texte"], x["zones"]) for x in B["regions"]]
-# Un pays n'appartient qu'à un bassin (D109) : ces deux tables valent pour tous les bassins à la fois.
+# Ces deux tables réunissent tous les bassins (D109) ; un pays présent dans deux bassins (D114) y figure une fois.
 HORS_ACCUEIL = {c for b in bassin.tous() for c in b["hors_accueil"]}  # pays présents dans les données mais absents de l'accueil (La Navasse : refuge fermé au public)
 PAYS_COURT = {c: v for b in bassin.tous() for c, v in b["pays_court"].items()}  # pour départager deux zones de même nom sans allonger le lien
 EXEMPLES = B["exemples"]  # lieux proposés sous le champ de recherche (clés d'import)
@@ -148,15 +148,25 @@ def libelles(b):
 def vue(d, b):
     """Les données réduites au bassin `b` (D109) : ses zones et ses lieux. Chemins, comptes et tables de recherche restent ceux du
     site entier : une page du bassin peut toujours nommer un voisin d'un autre bassin."""
-    pays = set(b["pays"])
-    return {**d, "bassin": b, "zones": [z for z in d["zones"] if z["pays"] in pays],
-            "lieux": [x for x in d["lieux"] if d["par_cle"][x["zone_key"]]["pays"] in pays]}
+    lieux = [x for x in d["lieux"] if bassin_du_lieu(d, x) == b["cle"]]
+    cles = set()
+    for x in lieux:  # les zones du bassin : celles qui contiennent un de ses lieux, et leurs parents (D114 : un pays peut
+        cle = x["zone_key"]  # avoir une côte dans deux bassins, la France en Méditerranée et dans l'Atlantique)
+        while cle:
+            cles.add(cle)
+            cle = d["par_cle"][cle]["parent"]
+    return {**d, "bassin": b, "zones": [z for z in d["zones"] if z["ext_key"] in cles], "lieux": lieux}
+
+
+def bassin_du_lieu(d, x):
+    """La clé du bassin d'un lieu : celle de son dossier source (import), sinon celle que sa position donne (lieu ajouté dans l'admin)."""
+    return x.get("bassin") or bassin.du_lieu(d["par_cle"][x["zone_key"]]["pays"], x.get("lat"), x.get("lon"))
 
 
 def bassins_publies(d):
     """Les bassins qui ont au moins un lieu publié, dans l'ordre de data/bassins/ (D109). `d` : les données du site entier."""
-    pays = {d["par_cle"][x["zone_key"]]["pays"] for x in d["lieux"]}
-    return [b for b in bassin.tous() if pays & set(b["pays"])]
+    cles = {bassin_du_lieu(d, x) for x in d["lieux"]}
+    return [b for b in bassin.tous() if b["cle"] in cles]
 
 
 def compter(par_cle, lieux):

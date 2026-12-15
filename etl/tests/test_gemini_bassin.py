@@ -25,6 +25,12 @@ class Rapprochement(unittest.TestCase):
         self.assertFalse(ok)
         self.assertGreater(d, 300)
 
+    def test_meme_nom_jusqu_a_1500_m_donne_sa_position(self):
+        lieu = {"type": "port_marina", "lat": -19.2500, "lon": 146.8290, "nom": "Townsville "}  # position Gemini à deux décimales
+        o, d, etat = g.rapprocher(lieu, [objet("Breakwater Marina Townsville", "leisure=marina", -19.2530, 146.8330)])
+        self.assertEqual(etat, "deplace")  # D114 : la position de l'objet OSM remplace celle du fichier
+        self.assertTrue(300 < d < 1500)
+
     def test_port_sans_nom_propre_et_autre_nature(self):
         lieu = {"type": "port_marina", "lat": 43.2951, "lon": 5.3745, "nom": "Vieux-Port de Marseille "}
         self.assertTrue(g.rapprocher(lieu, [objet("Vieux Port", "seamark:type=harbour", 43.2955, 5.3740)])[2])

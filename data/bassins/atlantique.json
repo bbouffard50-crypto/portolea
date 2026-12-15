@@ -1,0 +1,35 @@
+{
+  "_source": "Bassin de navigation (D101, D114) : l'Atlantique de l'Europe et de l'Afrique de l'Ouest, de l'Irlande au Cap-Vert, ouvert avec les fichiers Gemini du fondateur (positions rapprochées d'OpenStreetMap, faits « à confirmer »). Un pays peut être dans plusieurs bassins (D114) : la France, l'Espagne et le Maroc ont une côte ici et une en Méditerranée ; un lieu appartient au bassin dont l'emprise le contient. La rose des vents est une estimation (vents d'ouest dominants), à recalculer comme celle des Antilles (ERA5).",
+  "slug": {"fr": "atlantique", "en": "atlantic", "de": "atlantik", "es": "atlantico", "pl": "atlantyk"},
+  "nom": {"fr": "Atlantique", "en": "Atlantic", "de": "Atlantik", "es": "Atlántico", "pl": "Atlantyk"},
+  "etendue": {"fr": "de l’Irlande au Cap-Vert", "en": "from Ireland to Cape Verde"},
+  "complement": {"fr": {"de": "de l’Atlantique", "a": "dans l’Atlantique"}, "en": {"de": "to the Atlantic"}},
+  "pays": ["FR", "ES", "PT", "GB", "IE", "MA", "CV"],
+  "hors_accueil": [],
+  "pays_court": {},
+  "emprise": {"lat": [14.0, 61.0], "lon": [-35.0, 2.0]},
+  "emprise_evenements": {"lat": [14.0, 61.0], "lon": [-35.0, 2.0]},
+  "carte": {"vue": [[-31.0, 14.0], [0.0, 54.0]], "limites": [[-36.0, 12.0], [4.0, 62.0]]},
+  "decalage_utc_h": 0,
+  "date_donnees": "15 décembre 2026",
+  "fond": "atlantique",
+  "sources": {"dossier": "data/raw/atlantique", "jeu_points": "atlantique-points", "jeu_guides": "atlantique-guides"},
+  "rose_des_vents": {"O": 25, "SO": 22, "NO": 15, "N": 10, "NE": 10, "S": 8, "E": 6, "SE": 4},
+  "regions": [
+    {"nom": "Royaume-Uni et Irlande", "texte": "Le Solent et les rias du Devon et des Cornouailles, puis la côte sud et ouest de l’Irlande : marées fortes, ports à seuil et mouillages d’estuaire.", "zones": ["GB", "IE"]},
+    {"nom": "Bretagne", "texte": "De Saint-Malo au golfe du Morbihan : marnage jusqu’à douze mètres, courants violents aux passages, abers, îles et archipels à l’abri desquels on mouille.", "zones": ["FR/region:Bretagne"]},
+    {"nom": "Galice et Portugal", "texte": "Les rías de Galice, puis la côte portugaise jusqu’à l’Algarve : nortada d’été, houle d’ouest, grands ports d’escale avant la descente vers Madère.", "zones": ["ES/region:Galice", "PT/region:Région Nord", "PT/region:Région Centre", "PT/region:Lisbonne", "PT/region:Alentejo", "PT/region:Algarve", "PT/region:Madère"]},
+    {"nom": "Açores", "texte": "Neuf îles volcaniques au milieu de l’Atlantique, Horta en tête : l’escale des traversées, entre dépressions et anticyclone.", "zones": ["PT/region:Açores"]},
+    {"nom": "Canaries", "texte": "Alizé de nord-est établi, accéléré entre les îles : le point de départ des transatlantiques, de Lanzarote à La Gomera.", "zones": ["ES/region:Îles Canaries"]},
+    {"nom": "Maroc atlantique", "texte": "De Rabat à Dakhla : marinas récentes, houle d’ouest sur une côte basse, alizé qui forcit vers le sud.", "zones": ["MA/region:Rabat-Salé-Kénitra", "MA/region:Casablanca-Settat", "MA/region:Marrakech-Safi", "MA/region:Souss-Massa", "MA/region:Dakhla-Oued Ed-Dahab"]},
+    {"nom": "Cap-Vert", "texte": "Mindelo et les îles au vent, puis Santiago, Fogo et Brava sous le vent : la dernière escale avant les Antilles.", "zones": ["CV"]}
+  ],
+  "exemples": [],
+  "destinations_accueil": [],
+  "textes": {
+    "preparer": "Marées et courants, dépressions atlantiques, ports à seuil et écluses, formalités hors Schengen au Royaume-Uni et au Cap-Vert",
+    "abri_tempete": "Abri de tempête",
+    "abri_tempete_reglemente": "Abri de tempête réglementé",
+    "rose_exemple": {"secteurs": ["O", "SO"], "texte": "Abritée des vents d’ouest et de sud-ouest. Autres secteurs non confirmés."}
+  }
+}

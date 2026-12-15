@@ -235,7 +235,10 @@ def load_bassin(b, zones):
     z2, r2 = build_georef_records([r for p in sorted(raw.glob("georef-*.csv")) for r in read_csv(p)], b)
     for z in z1 + z2:
         zones.setdefault(z["ext_key"], z)
-    return zones, r1 + r2 + build_osm_records(lire(CSV_OSM.name), zones, b)
+    records = r1 + r2 + build_osm_records(lire(CSV_OSM.name), zones, b)
+    for r in records:
+        r["bassin"] = b["cle"]  # D114 : le bassin d'un lieu est celui de son dossier source, pas celui de son pays
+    return zones, records
 
 
 INSERT_ZONE = """

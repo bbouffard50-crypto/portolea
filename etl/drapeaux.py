@@ -28,7 +28,10 @@ AUTRES = {"FR": "Flag of France.svg", "US": "Flag of the United States.svg", "NL
 NOM_AUTRES = {"FR": "Drapeau français", "US": "Drapeau américain", "NL": "Drapeau néerlandais", "GB": "Red Ensign britannique"}
 # Langue -> (code du drapeau qui la figure, fichier Commons). Les créoles et le papiamento n'ont pas de drapeau : texte seul.
 LANGUES = {"anglais": ("EN", "Flag of the United Kingdom.svg"), "français": ("FR", "Flag of France.svg"),
-           "espagnol": ("ES", "Flag of Spain.svg"), "néerlandais": ("NL", "Flag of the Netherlands.svg")}
+           "espagnol": ("ES", "Flag of Spain.svg"), "néerlandais": ("NL", "Flag of the Netherlands.svg"),
+           # D114 : langues des nouveaux bassins qui ont un drapeau d'État (celui du pays, même fichier)
+           "portugais": ("PT", "Flag of Portugal.svg"), "italien": ("IT", "Flag of Italy.svg"), "turc": ("TR", "Flag of Turkey.svg"),
+           "indonésien": ("ID", "Flag of Indonesia.svg")}
 
 
 def drapeau_actuel(element):

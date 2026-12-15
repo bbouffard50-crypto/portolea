@@ -106,8 +106,9 @@ class DeuxBassins(unittest.TestCase):
         shutil.rmtree(self.tmp)
 
     def test_un_pays_un_bassin(self):
-        self.assertEqual((bassin.par_pays()["MQ"], bassin.par_pays()["FR"]), ("antilles", "essai"))
+        self.assertEqual((bassin.par_pays()["MQ"], bassin.par_pays()["FR"]), (["antilles"], ["essai"]))
         self.assertEqual(bassin.de_pays("FR")["cle"], "essai")
+        self.assertEqual(bassin.du_lieu("FR", 47.7, -3.0), "essai")
         self.assertTrue(bassin.dans_un_bassin(47.7, "lat") and bassin.dans_un_bassin(14.6, "lat"))
         self.assertFalse(bassin.dans_un_bassin(40.0, "lat"))  # ni les Antilles ni l'essai
 

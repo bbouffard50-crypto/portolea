@@ -195,7 +195,8 @@ class Accueil(unittest.TestCase):
         self.assertIn(f"{t['pays']} pays et territoires, {t['iles']} îles.", PAGE)
         description = re.search(r'<meta name="description" content="([^"]+)"', PAGE).group(1)
         n = sum(donnees.totaux(donnees.vue(D, b))["lieux"] for b in donnees.bassins_publies(D))  # D109 : tous les bassins
-        self.assertIn(f"{n} mouillages, ports et repères aux Antilles et en Méditerranée", description)
+        ou = page_accueil.ou([donnees.vue(D, b) for b in donnees.bassins_publies(D)])  # D114 : « aux Antilles, dans l'Atlantique, … »
+        self.assertIn(f"{n} mouillages, ports et repères {ou}", description)
         self.assertNotIn("hors ligne", description)
         self.assertNotIn("Données du", PAGE)  # CLAUDE.md §8 : la date des données n'est publique que sur la page Crédits
 
@@ -216,7 +217,8 @@ class Accueil(unittest.TestCase):
         self.assertIn('<button class="n-btn n-btn--primaire h-pilule__btn" type="submit">Chercher</button>', hero)
         # D109 : un guide de plusieurs bassins, le titre n'en nomme aucun ; le chapeau les nomme tous
         self.assertRegex(hero, r'<h1 class="h-titre" id="titre">Guide nautique&nbsp;: <span[^>]*>où mouiller ce soir&nbsp;\?</span></h1>')
-        self.assertIn("pour chaque mouillage, port et marina aux Antilles et en Méditerranée.</p>", hero)
+        ou = page_accueil.ou([donnees.vue(D, b) for b in donnees.bassins_publies(D)])
+        self.assertIn(f"pour chaque mouillage, port et marina {ou}.</p>", hero)
         photos = re.findall(r'<img [^>]+>', hero)
         self.assertIn(len(photos), (1, 3))  # trois photos, ou une seule illustration à étiquettes (fondateur, 26/11)
         self.assertIn('fetchpriority="high"', photos[0])
@@ -280,7 +282,7 @@ class Accueil(unittest.TestCase):
         connus |= {"/" + c[:-len("index.html")] for c in FICHIERS if c.endswith("index.html")}  # D043 : accueils des autres langues
         liens = re.findall(r'<a [^>]*href="([^"]+)"', PAGE)
         internes = [l.split("#")[0] for l in liens if not l.startswith(("#", "http"))]
-        self.assertTrue(60 < len(internes) < 130, len(internes))
+        self.assertTrue(60 < len(internes) < 140, len(internes))  # D114 : cinq bassins au menu et au pied (133)
         self.assertEqual([l for l in internes if l not in connus], [])
         self.assertEqual([l for l in liens if l.startswith("http") and l not in RESEAUX
                           and not l.startswith(("https://commons.wikimedia.org/", "https://creativecommons.org/", "https://www.flickr.com/"))], [])
@@ -370,8 +372,9 @@ class Accueil(unittest.TestCase):
             nav_page = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', FICHIERS[chemin], re.S).group(1)
             self.assertEqual(re.findall(r'aria-current="page" href="([^"]+)"', nav_page), [lien], chemin)
         menu = re.search(r'<details class="s-menu">(.*?)</details>', entete, re.S).group(1)
-        self.assertEqual(re.findall(r'href="([^"]+)"', menu), ["/fr/antilles/", "/fr/mediterranee/", "/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
-                                                               "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
+        bassins = [donnees.bassin.chemin(b, "fr") for b in donnees.bassins_publies(D)]  # D114 : cinq bassins
+        self.assertEqual(re.findall(r'href="([^"]+)"', menu), bassins + ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
+                                                                         "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
         liens = [h for h in re.findall(r'href="([^"]+)"', entete.split("<nav")[0]) if h != "/en/"]  # D043 : lien EN dès que l'accueil anglais est publié
         self.assertEqual(liens, ["/fr/"])
         self.assertIn('href="/fr/compte/connexion/">Se connecter</a>', entete)
@@ -404,7 +407,7 @@ class Accueil(unittest.TestCase):
 
     def test_poids(self):
         # La fiche porte les repères de sa carte, icônes comprises : une fois compressée, elle reste légère.
-        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 153),  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
+        for chemin, maximum in (("fr/index.html", 80), ("fr/grenade/carriacou/tyrrel-bay/index.html", 155),  # D114 + D115 : cinq bassins au menu du téléphone et au pied, repère marina voisin (154,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 4,5 Ko (151,5 Ko)  # D092 : vidéos en <bdi>, libellé du lien par aria-labelledby ≈ +60 o par vidéo (147,0 Ko)  # 28/11 : + prochaines éditions datées par la veille D073 (145,2 Ko)  # 27/11 : + agenda daté (Event) et date de mise à jour ≈ 1 Ko (143,9 Ko)  # 26/11 : + sélecteur de langue et menus ≈ 0,7 Ko (142,7 Ko ; 30,5 Ko compressée, sous 31)  # D060 lot B : + « Carte des Antilles » au menu du téléphone et au pied ≈ 0,4 Ko  # D060 : + menu du téléphone dans l'en-tête (7 icônes) ≈ 3 Ko  # D042 : + panneau d’avis et de suggestion ≈ 9,5 Ko (fiche à 123,3 Ko avant)
                                 ("assets/site.css", 110),  # D109 : carte du monde, bouton « Me localiser » et point de position ≈ 1,4 Ko (109,2 Ko)  # D099 : + module « Faire sa clearance ici » ≈ 2,9 Ko (107,2 Ko)  # D088 : + invitation à créer un compte ≈ 1,3 Ko (104,3 Ko)  # 03/12 : en-tête du téléphone sur une ligne et hauteurs de la carte dès le premier affichage (103,03 Ko)  # 26/11 : + illustration du fondateur en héros de l’accueil (100,7 Ko), héros plein cadre (102,0 Ko)  # D045 : + liste classée ≈ 1 Ko, + lecteur vidéo en fenêtre ≈ 1,6 Ko, + qui sommes-nous en modules pleine largeur ≈ 2,9 Ko ; D060 : accueil en cartes-photo, menu du téléphone, pages guide ≈ +5 Ko (≈ 1 Ko compressé) ; D060 lot B : + carte des Antilles ≈ 1,5 Ko
                                 ("assets/accueil.js", 4),  # D060 : plus que la recherche
                                 ("assets/site.js", 13),  # D102 : le noyau (textes, client Supabase, modale)
@@ -412,7 +415,7 @@ class Accueil(unittest.TestCase):
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
                                 ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
-        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 33)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
+        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 34)  # D114 + D115 : bassins au menu, repère marina voisin (33,1 Ko)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
         self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
 
 
@@ -1432,7 +1435,7 @@ class Recherche(unittest.TestCase):
             self.assertIn(z["p"], drapeaux)
             self.assertGreater(z["m"] + z["po"], 0)
             self.assertTrue(z["mo"] and len(z["mo"]) <= 45, z["mo"])
-            self.assertTrue(set(z["lg"]) <= {"EN", "FR", "ES", "NL"} and set(z["lg"]) <= drapeaux, z)
+            self.assertTrue(set(z["lg"]) <= {"EN", "FR", "ES", "NL", "PT", "IT", "TR", "ID"} and set(z["lg"]) <= drapeaux, z)  # D114
         dominique = zones["/fr/dominique/"]
         self.assertEqual((dominique["p"], dominique.get("cp"), dominique["lg"], dominique["mo"], dominique["nv"]),
                          ("DM", None, ["EN"], "Dollar EC (XCD)", "seul"))  # l'île partage la page du pays
@@ -1551,7 +1554,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 806)  # 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 990)  # 184 escales de l'Atlantique, de la Méditerranée élargie, de l'océan Indien et du Pacifique (D112, 15/12) ; 13 escales de San Blas, Panama (D110, 15/12) ; Clifton – Bougainvilla Dock (Union Island) ajouté (15/12) ; 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

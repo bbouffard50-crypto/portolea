@@ -40,6 +40,51 @@
   "superficie_km2": 98,
   "wikidata": "Q25228"
  },
+ "AS": {
+  "capitale": "Pago Pago",
+  "fuseaux": [
+   "UTC−11:00",
+   "Samoa Time Zone",
+   "Pacifique/Pago Pago"
+  ],
+  "indicatif": "+1684",
+  "langues": [
+   "anglais",
+   "samoan"
+  ],
+  "monnaies": [
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 49710,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 963,
+   "nom": "Lata"
+  },
+  "superficie_km2": 199,
+  "wikidata": "Q16641"
+ },
+ "AU": {
+  "capitale": "Canberra",
+  "fuseaux": [
+   "UTC+10:00"
+  ],
+  "indicatif": "+61",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar australien (AUD)"
+  ],
+  "population": 27614411,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 2745,
+   "nom": "pic Mawson"
+  },
+  "superficie_km2": 7688287,
+  "wikidata": "Q408"
+ },
  "AW": {
   "capitale": "Oranjestad",
   "fuseaux": [
@@ -154,6 +199,30 @@
   "superficie_km2": 13878,
   "wikidata": "Q778"
  },
+ "CK": {
+  "capitale": "Avarua",
+  "fuseaux": [
+   "UTC−10:00",
+   "Pacifique/Rarotonga"
+  ],
+  "indicatif": "+682",
+  "langues": [
+   "anglais",
+   "maori des îles Cook"
+  ],
+  "monnaies": [
+   "dollar néo-zélandais (NZD)",
+   "Dollar des îles Cook"
+  ],
+  "population": 14222,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 652,
+   "nom": "Te Manga"
+  },
+  "superficie_km2": 240,
+  "wikidata": "Q26988"
+ },
  "CU": {
   "capitale": "La Havane",
   "fuseaux": [
@@ -175,6 +244,30 @@
   },
   "superficie_km2": 109884,
   "wikidata": "Q241"
+ },
+ "CV": {
+  "capitale": "Praia",
+  "fuseaux": [
+   "Cape Verde Time",
+   "UTC−01:00",
+   "Océan Atlantique/Cap Vert"
+  ],
+  "indicatif": "+238",
+  "langues": [
+   "portugais",
+   "créole cap-verdien"
+  ],
+  "monnaies": [
+   "escudo cap-verdien (CVE)"
+  ],
+  "population": 555988,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 2829,
+   "nom": "Pico do Fogo"
+  },
+  "superficie_km2": 4033,
+  "wikidata": "Q1011"
  },
  "CW": {
   "capitale": "Willemstad",
@@ -242,6 +335,55 @@
   "superficie_km2": 48671,
   "wikidata": "Q786"
  },
+ "ES": {
+  "capitale": "Madrid",
+  "fuseaux": [
+   "UTC+01:00",
+   "UTC+02:00",
+   "UTC±00:00",
+   "UTC+01:00",
+   "Europe/Madrid"
+  ],
+  "indicatif": "+34",
+  "langues": [
+   "espagnol"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 48592909,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 3715,
+   "nom": "Teide"
+  },
+  "superficie_km2": 505990,
+  "wikidata": "Q29"
+ },
+ "FJ": {
+  "capitale": "Suva",
+  "fuseaux": [
+   "UTC+12:00",
+   "Pacifique/Fiji"
+  ],
+  "indicatif": "+679",
+  "langues": [
+   "anglais",
+   "fidjien",
+   "hindi des Fidji"
+  ],
+  "monnaies": [
+   "dollar des Fidji (FJD)"
+  ],
+  "population": 926276,
+  "population_annee": 2018,
+  "sommet": {
+   "altitude_m": 1324,
+   "nom": "mont Tomanivi"
+  },
+  "superficie_km2": 18274,
+  "wikidata": "Q712"
+ },
  "FR": {
   "capitale": "Paris",
   "fuseaux": [
@@ -252,7 +394,8 @@
    "français"
   ],
   "monnaies": [
-   "euro (EUR)"
+   "euro (EUR)",
+   "franc Pacifique (XPF)"
   ],
   "population": 68605616,
   "population_annee": 2025,
@@ -262,6 +405,27 @@
   },
   "superficie_km2": 643801,
   "wikidata": "Q142"
+ },
+ "GB": {
+  "capitale": "Londres",
+  "fuseaux": [
+   "Europe/Londres"
+  ],
+  "indicatif": "+44",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "livre sterling (GBP)"
+  ],
+  "population": 67326569,
+  "population_annee": 2021,
+  "sommet": {
+   "altitude_m": 1345,
+   "nom": "Ben Nevis"
+  },
+  "superficie_km2": 242495,
+  "wikidata": "Q145"
  },
  "GD": {
   "capitale": "Saint-Georges",
@@ -327,6 +491,77 @@
   },
   "superficie_km2": 27750,
   "wikidata": "Q790"
+ },
+ "ID": {
+  "capitale": "Jakarta",
+  "fuseaux": [
+   "Indonesia Western Standard Time",
+   "Indonesia Central Standard Time",
+   "Indonesia Eastern Standard Time",
+   "Asie/Jakarta",
+   "Asie/Pontianak",
+   "Asie/Makassar",
+   "Asie/Jayapura"
+  ],
+  "indicatif": "+62",
+  "langues": [
+   "indonésien"
+  ],
+  "monnaies": [
+   "roupie indonésienne (IDR)"
+  ],
+  "population": 275439000,
+  "population_annee": 2021,
+  "sommet": {
+   "altitude_m": 4884,
+   "nom": "Puncak Jaya"
+  },
+  "superficie_km2": 1916907,
+  "wikidata": "Q252"
+ },
+ "IE": {
+  "capitale": "Dublin",
+  "fuseaux": [
+   "Temps moyen de Greenwich",
+   "UTC±00:00"
+  ],
+  "indicatif": "+353",
+  "langues": [
+   "irlandais",
+   "anglais"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 5149139,
+  "population_annee": 2022,
+  "sommet": {
+   "altitude_m": 1039,
+   "nom": "Carrauntuohill"
+  },
+  "superficie_km2": 69797,
+  "wikidata": "Q27"
+ },
+ "IT": {
+  "capitale": "Rome",
+  "fuseaux": [
+   "Europe/Rome"
+  ],
+  "indicatif": "+39",
+  "langues": [
+   "italien"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 58850717,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 4806,
+   "nom": "mont Blanc"
+  },
+  "superficie_km2": 302068,
+  "wikidata": "Q38"
  },
  "JM": {
   "capitale": "Kingston",
@@ -414,6 +649,53 @@
   "superficie_km2": 617,
   "wikidata": "Q760"
  },
+ "LK": {
+  "capitale": "Sri Jayawardenapura",
+  "fuseaux": [
+   "UTC+05:30",
+   "Asie/Colombo"
+  ],
+  "indicatif": "+94",
+  "langues": [
+   "singhalais",
+   "tamoul"
+  ],
+  "monnaies": [
+   "roupie srilankaise (LKR)"
+  ],
+  "population": 22037000,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 2524,
+   "nom": "Pidurutalagala"
+  },
+  "superficie_km2": 65610,
+  "wikidata": "Q854"
+ },
+ "MA": {
+  "capitale": "Rabat",
+  "fuseaux": [
+   "UTC+01:00",
+   "Afrique/Casablanca",
+   "UTC±00:00"
+  ],
+  "indicatif": "+212",
+  "langues": [
+   "arabe",
+   "amazighe standard marocain"
+  ],
+  "monnaies": [
+   "Dirham marocain (MAD)"
+  ],
+  "population": 38300000,
+  "population_annee": 2026,
+  "sommet": {
+   "altitude_m": 4167,
+   "nom": "djebel Toubkal"
+  },
+  "superficie_km2": 446550,
+  "wikidata": "Q1028"
+ },
  "MF": {
   "capitale": "Marigot",
   "fuseaux": [
@@ -470,9 +752,97 @@
   "superficie_km2": 102,
   "wikidata": "Q13353"
  },
+ "MU": {
+  "capitale": "Port-Louis",
+  "fuseaux": [
+   "UTC+04:00",
+   "Océan Indien/Mauritius"
+  ],
+  "indicatif": "+230",
+  "langues": [
+   "anglais",
+   "français"
+  ],
+  "monnaies": [
+   "roupie mauricienne (MUR)"
+  ],
+  "population": 1264613,
+  "population_annee": 2017,
+  "sommet": {
+   "altitude_m": 828,
+   "nom": "piton de la Petite Rivière Noire"
+  },
+  "superficie_km2": 2040,
+  "wikidata": "Q1027"
+ },
+ "MV": {
+  "capitale": "Malé",
+  "fuseaux": [
+   "UTC+05:00",
+   "Océan Indien/Maldives"
+  ],
+  "indicatif": "+960",
+  "langues": [
+   "maldivien"
+  ],
+  "monnaies": [
+   "rufiyaa (MVR)"
+  ],
+  "population": 436330,
+  "population_annee": 2017,
+  "sommet": {
+   "altitude_m": 5,
+   "nom": "Villingili"
+  },
+  "superficie_km2": 298,
+  "wikidata": "Q826"
+ },
+ "NC": {
+  "capitale": "Nouméa",
+  "fuseaux": [
+   "UTC+11:00"
+  ],
+  "indicatif": "+687",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "franc Pacifique (XPF)"
+  ],
+  "population": 278500,
+  "population_annee": 2017,
+  "sommet": null,
+  "superficie_km2": 18576,
+  "wikidata": "Q33788"
+ },
+ "NU": {
+  "capitale": "Alofi",
+  "fuseaux": [
+   "UTC−11:00",
+   "Pacifique/Niue"
+  ],
+  "indicatif": "+683",
+  "langues": [
+   "niuéen",
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar néo-zélandais (NZD)",
+   "Niue dollar"
+  ],
+  "population": 1821,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 68,
+   "nom": "point culminant de Niue"
+  },
+  "superficie_km2": 260,
+  "wikidata": "Q34020"
+ },
  "PA": {
   "capitale": "Panama",
   "fuseaux": [
+   null,
    "Amérique/Panama"
   ],
   "indicatif": "+507",
@@ -491,6 +861,32 @@
   },
   "superficie_km2": 74177,
   "wikidata": "Q804"
+ },
+ "PG": {
+  "capitale": "Port Moresby",
+  "fuseaux": [
+   "UTC+10:00",
+   "UTC+11:00",
+   "Pacifique/Port Moresby"
+  ],
+  "indicatif": "+675",
+  "langues": [
+   "anglais",
+   "tok pisin",
+   "hiri motou",
+   "langue des signes papouasienne"
+  ],
+  "monnaies": [
+   "kina (PGK)"
+  ],
+  "population": 8935000,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 4509,
+   "nom": "mont Wilhelm"
+  },
+  "superficie_km2": 462840,
+  "wikidata": "Q691"
  },
  "PR": {
   "capitale": "San Juan",
@@ -513,6 +909,94 @@
   },
   "superficie_km2": 9104,
   "wikidata": "Q1183"
+ },
+ "PT": {
+  "capitale": "Lisbonne",
+  "fuseaux": [
+   "UTC±00:00"
+  ],
+  "indicatif": "+351",
+  "langues": [
+   "portugais"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 10347892,
+  "population_annee": 2021,
+  "sommet": {
+   "altitude_m": 2351,
+   "nom": "Ponta do Pico"
+  },
+  "superficie_km2": 92225,
+  "wikidata": "Q45"
+ },
+ "RE": {
+  "capitale": "Saint-Denis",
+  "fuseaux": [
+   "UTC+04:00"
+  ],
+  "indicatif": "+262",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 889679,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 3070,
+   "nom": "piton des Neiges"
+  },
+  "superficie_km2": 2512,
+  "wikidata": "Q17070"
+ },
+ "SB": {
+  "capitale": "Honiara",
+  "fuseaux": [
+   "UTC+11:00",
+   "Pacifique/Guadalcanal"
+  ],
+  "indicatif": "+677",
+  "langues": [
+   "anglais"
+  ],
+  "monnaies": [
+   "dollar des îles Salomon (SBD)"
+  ],
+  "population": 611343,
+  "population_annee": 2017,
+  "sommet": {
+   "altitude_m": 2335,
+   "nom": "mont Popomanaseu"
+  },
+  "superficie_km2": 28400,
+  "wikidata": "Q685"
+ },
+ "SC": {
+  "capitale": "Victoria",
+  "fuseaux": [
+   "UTC+04:00",
+   "Océan Indien/Mahé"
+  ],
+  "indicatif": "+248",
+  "langues": [
+   "français",
+   "anglais",
+   "créole seychellois"
+  ],
+  "monnaies": [
+   "roupie seychelloise (SCR)"
+  ],
+  "population": 119773,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 905,
+   "nom": "Morne Seychellois"
+  },
+  "superficie_km2": 459,
+  "wikidata": "Q1042"
  },
  "SX": {
   "capitale": "Philipsburg",
@@ -556,6 +1040,52 @@
   },
   "superficie_km2": 417,
   "wikidata": "Q18221"
+ },
+ "TO": {
+  "capitale": "Nukuʻalofa",
+  "fuseaux": [
+   "UTC+13:00",
+   "Pacifique/Tongatapu"
+  ],
+  "indicatif": "+676",
+  "langues": [
+   "tongien",
+   "anglais"
+  ],
+  "monnaies": [
+   "pa’anga (TOP)"
+  ],
+  "population": 105697,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 1030,
+   "nom": "Kao"
+  },
+  "superficie_km2": 749,
+  "wikidata": "Q678"
+ },
+ "TR": {
+  "capitale": "Ankara",
+  "fuseaux": [
+   "UTC+03:00",
+   "Europe/Istanbul",
+   "Asia/Istanbul"
+  ],
+  "indicatif": "+90",
+  "langues": [
+   "turc"
+  ],
+  "monnaies": [
+   "livre turque (TRY)"
+  ],
+  "population": 85372377,
+  "population_annee": 2023,
+  "sommet": {
+   "altitude_m": 5137,
+   "nom": "mont Ararat"
+  },
+  "superficie_km2": 783562,
+  "wikidata": "Q43"
  },
  "TT": {
   "capitale": "Port-d'Espagne",
@@ -654,7 +1184,7 @@
   "population": 109296,
   "population_annee": 2023,
   "sommet": {
-   "altitude_m": 1220,
+   "altitude_m": 1235,
    "nom": "la Soufrière"
   },
   "superficie_km2": 389,
@@ -721,5 +1251,75 @@
   },
   "superficie_km2": 346,
   "wikidata": "Q11703"
+ },
+ "VU": {
+  "capitale": "Port-Vila",
+  "fuseaux": [
+   "UTC+11:00",
+   "Pacifique/Efate"
+  ],
+  "indicatif": "+678",
+  "langues": [
+   "bichelamar",
+   "français",
+   "anglais"
+  ],
+  "monnaies": [
+   "Vatu (VUV)"
+  ],
+  "population": 300019,
+  "population_annee": 2020,
+  "sommet": {
+   "altitude_m": 1879,
+   "nom": "mont Tabwemasana"
+  },
+  "superficie_km2": 12190,
+  "wikidata": "Q686"
+ },
+ "WS": {
+  "capitale": "Apia",
+  "fuseaux": [
+   "UTC+13:00",
+   "Pacifique/Apia"
+  ],
+  "indicatif": "+685",
+  "langues": [
+   "anglais",
+   "samoan"
+  ],
+  "monnaies": [
+   "tala (WST)"
+  ],
+  "population": 200010,
+  "population_annee": 2021,
+  "sommet": {
+   "altitude_m": 1858,
+   "nom": "Mauga Silisili"
+  },
+  "superficie_km2": 2842,
+  "wikidata": "Q683"
+ },
+ "YT": {
+  "capitale": "Mamoudzou",
+  "fuseaux": [
+   "UTC+03:00"
+  ],
+  "indicatif": "+262",
+  "langues": [
+   "français",
+   "mahorais",
+   "shibushi"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 320901,
+  "population_annee": 2024,
+  "sommet": {
+   "altitude_m": 660,
+   "nom": "mont Bénara"
+  },
+  "superficie_km2": 374,
+  "wikidata": "Q17063"
  }
 }

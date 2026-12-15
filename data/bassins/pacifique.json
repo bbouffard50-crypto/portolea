@@ -1,0 +1,33 @@
+{
+  "_source": "Bassin de navigation (D101, D114) : le Pacifique, de l'Australie à Hawaï, ouvert avec les fichiers Gemini du fondateur (positions rapprochées d'OpenStreetMap, faits « à confirmer »). L'emprise franchit l'antiméridien : les longitudes ouest y sont comptées au-delà de 180° (Hawaï -155° = 205°), bassin.py fait la conversion. Les États-Unis sont aussi aux Antilles (Floride, D114). La rose des vents est une estimation (alizé de sud-est dans les tropiques), à recalculer comme celle des Antilles (ERA5).",
+  "slug": {"fr": "pacifique", "en": "pacific", "de": "pazifik", "es": "pacifico", "pl": "pacyfik"},
+  "nom": {"fr": "Pacifique", "en": "Pacific", "de": "Pazifik", "es": "Pacífico", "pl": "Pacyfik"},
+  "etendue": {"fr": "de l’Australie à Hawaï", "en": "from Australia to Hawaii"},
+  "complement": {"fr": {"de": "du Pacifique", "a": "dans le Pacifique"}, "en": {"de": "to the Pacific"}},
+  "pays": ["AU", "PG", "SB", "VU", "NC", "FJ", "TO", "WS", "AS", "NU", "CK", "US"],
+  "hors_accueil": [],
+  "pays_court": {},
+  "emprise": {"lat": [-48.0, 25.0], "lon": [110.0, 215.0]},
+  "emprise_evenements": {"lat": [-48.0, 25.0], "lon": [110.0, 215.0]},
+  "carte": {"vue": [[110.0, -45.0], [210.0, 23.0]], "limites": [[100.0, -50.0], [220.0, 30.0]]},
+  "decalage_utc_h": 10,
+  "date_donnees": "15 décembre 2026",
+  "fond": "pacifique",
+  "sources": {"dossier": "data/raw/pacifique", "jeu_points": "pacifique-points", "jeu_guides": "pacifique-guides"},
+  "rose_des_vents": {"SE": 30, "E": 25, "S": 12, "NE": 12, "SO": 8, "NO": 5, "N": 4, "O": 4},
+  "regions": [
+    {"nom": "Australie", "texte": "De Darwin à Hobart par la Grande Barrière et les Whitsundays : alizé de sud-est l’hiver austral, marinas et mouillages de récif.", "zones": ["AU"]},
+    {"nom": "Mélanésie", "texte": "Îles Salomon, Louisiades, Vanuatu et Nouvelle-Calédonie : lagons, passes et villages, saison des cyclones de novembre à avril.", "zones": ["SB", "PG", "VU", "NC"]},
+    {"nom": "Fidji et Tonga", "texte": "Denarau, Savusavu et les Mamanuca, puis Neiafu à Vavaʻu : les rendez-vous de la saison de croisière du Pacifique Sud.", "zones": ["FJ", "TO"]},
+    {"nom": "Pacifique central", "texte": "Rarotonga, Niue, Apia et Pago Pago : des escales de haute mer sur la route des alizés, quais et bouées plutôt que mouillages.", "zones": ["CK", "NU", "WS", "AS"]},
+    {"nom": "Hawaï", "texte": "Oahu et Kauai : le carrefour du Pacifique Nord, alizé de nord-est, ports d’État et quelques baies ouvertes.", "zones": ["US/region:Hawaï"]}
+  ],
+  "exemples": [],
+  "destinations_accueil": [],
+  "textes": {
+    "preparer": "Alizés et saison des cyclones de novembre à avril, grandes traversées, formalités d’entrée île par île et quarantaine australienne",
+    "abri_tempete": "Abri cyclonique",
+    "abri_tempete_reglemente": "Abri cyclonique réglementé",
+    "rose_exemple": {"secteurs": ["SE", "E"], "texte": "Abritée de l’alizé de sud-est et d’est. Autres secteurs non confirmés."}
+  }
+}

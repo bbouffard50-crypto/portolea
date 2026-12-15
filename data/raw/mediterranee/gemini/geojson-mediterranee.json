@@ -1,0 +1,1248 @@
+{
+ "bassin": "mediterranee",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Espagne méditerranéenne",
+    "pays": "ES"
+   },
+   "places": [
+    {
+     "nom": "Llançà",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Catalogne",
+     "archipel": "",
+     "lat": 42.361,
+     "lon": 3.154,
+     "coord_status": "approx",
+     "autres_noms": "Costa Brava — Port de Llançà",
+     "gemini_id": "es-cat-llanca",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "330",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Barcelone",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Catalogne",
+     "archipel": "",
+     "lat": 41.373,
+     "lon": 2.186,
+     "coord_status": "approx",
+     "autres_noms": "Catalogne — Port Vell & marinas de Barcelone",
+     "gemini_id": "es-cat-barcelona",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1000",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Valence",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Communauté valencienne",
+     "archipel": "",
+     "lat": 39.46,
+     "lon": -0.322,
+     "coord_status": "approx",
+     "autres_noms": "Valence — Marina de València (Real)",
+     "gemini_id": "es-val-valencia",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "700",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Dénia",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Communauté valencienne",
+     "archipel": "",
+     "lat": 38.842,
+     "lon": 0.11,
+     "coord_status": "approx",
+     "autres_noms": "Costa Blanca — Dénia (Marina de Dénia)",
+     "gemini_id": "es-val-denia",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "800",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Marina de las Dunas",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Région de Murcie",
+     "archipel": "",
+     "lat": 37.84,
+     "lon": -0.743,
+     "coord_status": "approx",
+     "autres_noms": "Mar Menor — Marina de las Dunas (San Pedro del Pinatar)",
+     "gemini_id": "es-mur-mar-menor-dunas",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "520",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cartagena",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Région de Murcie",
+     "archipel": "",
+     "lat": 37.597,
+     "lon": -0.98,
+     "coord_status": "approx",
+     "autres_noms": "Murcie — Puerto de Cartagena",
+     "gemini_id": "es-mur-cartagena",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "200",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Almerimar",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Andalousie",
+     "archipel": "",
+     "lat": 36.7,
+     "lon": -2.79,
+     "coord_status": "approx",
+     "autres_noms": "Andalousie — Almerimar",
+     "gemini_id": "es-and-almerimar",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1000",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Málaga",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Andalousie",
+     "archipel": "",
+     "lat": 36.711,
+     "lon": -4.415,
+     "coord_status": "approx",
+     "autres_noms": "Costa del Sol — Puerto de Málaga",
+     "gemini_id": "es-and-malaga",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Baléares",
+    "pays": "ES"
+   },
+   "places": [
+    {
+     "nom": "Palma",
+     "type": "port_marina",
+     "ile": "Majorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 39.56,
+     "lon": 2.635,
+     "coord_status": "approx",
+     "autres_noms": "Majorque — Palma (marinas & baie)",
+     "gemini_id": "es-ib-mallorca-palma",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "2000",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port d'Andratx",
+     "type": "port_marina",
+     "ile": "Majorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 39.542,
+     "lon": 2.388,
+     "coord_status": "approx",
+     "autres_noms": "Majorque — Port d'Andratx",
+     "gemini_id": "es-ib-mallorca-andratx",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "700",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port de Sóller",
+     "type": "mouillage",
+     "ile": "Majorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 39.795,
+     "lon": 2.693,
+     "coord_status": "approx",
+     "autres_noms": "Majorque — Port de Sóller",
+     "gemini_id": "es-ib-mallorca-soller",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "3–10",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Pollença",
+     "type": "port_marina",
+     "ile": "Majorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 39.903,
+     "lon": 3.085,
+     "coord_status": "approx",
+     "autres_noms": "Majorque — Port de Pollença",
+     "gemini_id": "es-ib-mallorca-pollenca",
+     "houle_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "500",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cabrera",
+     "type": "mouillage",
+     "ile": "Cabrera",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 39.145,
+     "lon": 2.954,
+     "coord_status": "ok",
+     "autres_noms": "Cabrera — Port de Cabrera (parc national, bouées)",
+     "gemini_id": "es-ib-cabrera-harbour",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–15",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "bouee"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Maó",
+     "type": "port_marina",
+     "ile": "Minorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 39.885,
+     "lon": 4.288,
+     "coord_status": "approx",
+     "autres_noms": "Minorque — Port de Maó",
+     "gemini_id": "es-ib-menorca-mao",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "600",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Ciutadella",
+     "type": "port_marina",
+     "ile": "Minorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 40.003,
+     "lon": 3.835,
+     "coord_status": "approx",
+     "autres_noms": "Minorque — Port de Ciutadella",
+     "gemini_id": "es-ib-menorca-ciutadella",
+     "houle_de": [
+      "N",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "150",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Fornells",
+     "type": "mouillage",
+     "ile": "Minorque",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 40.054,
+     "lon": 4.128,
+     "coord_status": "approx",
+     "autres_noms": "Minorque — Baie de Fornells",
+     "gemini_id": "es-ib-menorca-fornells",
+     "houle_de": [
+      "NE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "2–8",
+     "fond": [
+      "herbier",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Sant Antoni",
+     "type": "port_marina",
+     "ile": "Ibiza",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 38.978,
+     "lon": 1.303,
+     "coord_status": "approx",
+     "autres_noms": "Ibiza — Sant Antoni de Portmany",
+     "gemini_id": "es-ib-ibiza-sant-antoni",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "500",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Botafoc",
+     "type": "port_marina",
+     "ile": "Ibiza",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 38.912,
+     "lon": 1.45,
+     "coord_status": "approx",
+     "autres_noms": "Ibiza — Marina Botafoc & Ibiza ville",
+     "gemini_id": "es-ib-ibiza-marina-botafoc",
+     "houle_de": [
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "400",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "S'Espalmador",
+     "type": "mouillage",
+     "ile": "Formentera",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 38.788,
+     "lon": 1.435,
+     "coord_status": "approx",
+     "autres_noms": "Formentera — S'Espalmador & Badia de s'Alga",
+     "gemini_id": "es-ib-formentera-espalmador",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "2–8",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "La Savina",
+     "type": "port_marina",
+     "ile": "Formentera",
+     "region": "Îles Baléares",
+     "archipel": "",
+     "lat": 38.735,
+     "lon": 1.416,
+     "coord_status": "approx",
+     "autres_noms": "Formentera — La Savina",
+     "gemini_id": "es-ib-formentera-la-savina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "250",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Italie tyrrhénienne",
+    "pays": "IT"
+   },
+   "places": [
+    {
+     "nom": "Portoferraio",
+     "type": "port_marina",
+     "ile": "Île d'Elbe",
+     "region": "Toscane",
+     "archipel": "Archipel toscan",
+     "lat": 42.8115,
+     "lon": 10.3265,
+     "coord_status": "ok",
+     "autres_noms": "Portoferraio — Rade & Darsena Medicea",
+     "gemini_id": "it-tus-elba-portoferraio-rada",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "140",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Porto Azzurro",
+     "type": "port_marina",
+     "ile": "Île d'Elbe",
+     "region": "Toscane",
+     "archipel": "Archipel toscan",
+     "lat": 42.7625,
+     "lon": 10.3975,
+     "coord_status": "ok",
+     "autres_noms": "Porto Azzurro — Baie & Quai Est",
+     "gemini_id": "it-tus-elba-porto-azzurro",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "80",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Marina di Campo",
+     "type": "mouillage",
+     "ile": "Île d'Elbe",
+     "region": "Toscane",
+     "archipel": "Archipel toscan",
+     "lat": 42.7425,
+     "lon": 10.2385,
+     "coord_status": "ok",
+     "autres_noms": "Golfo di Campo — Mouillage & Petit Port",
+     "gemini_id": "it-tus-elba-marina-di-campo",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ],
+     "profondeur": "3.5–10",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Porto di Capraia",
+     "type": "port_marina",
+     "ile": "Capraia",
+     "region": "Toscane",
+     "archipel": "Archipel toscan",
+     "lat": 43.0495,
+     "lon": 9.8395,
+     "coord_status": "ok",
+     "autres_noms": "Capraia — Port & Champ de Bouées",
+     "gemini_id": "it-tus-capraia-porto",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "places": "55",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Giglio Porto",
+     "type": "port_marina",
+     "ile": "Giglio",
+     "region": "Toscane",
+     "archipel": "Archipel toscan",
+     "lat": 42.3605,
+     "lon": 10.9225,
+     "coord_status": "ok",
+     "autres_noms": "Giglio Porto — Bassin & Mouillage Nord",
+     "gemini_id": "it-tus-giglio-porto",
+     "houle_de": [
+      "NE",
+      "E"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "places": "40",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Porto di Ponza / Frontone",
+     "type": "port_marina",
+     "ile": "Ponza",
+     "region": "Latium",
+     "archipel": "Îles Pontines",
+     "lat": 40.8965,
+     "lon": 12.9645,
+     "coord_status": "ok",
+     "autres_noms": "Ponza — Porto Bourbon & Rada di Frontone",
+     "gemini_id": "it-pon-ponza-porto-frontone",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "95",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Cala del Porto",
+     "type": "mouillage",
+     "ile": "Palmarola",
+     "region": "Latium",
+     "archipel": "Îles Pontines",
+     "lat": 40.9335,
+     "lon": 12.8555,
+     "coord_status": "ok",
+     "autres_noms": "Palmarola — Cala del Porto (O' Francese)",
+     "gemini_id": "it-pon-palmarola-cala-porto",
+     "houle_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "5–14",
+     "fond": [
+      "herbier",
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Ventotene",
+     "type": "port_marina",
+     "ile": "Ventotene",
+     "region": "Latium",
+     "archipel": "Îles Pontines",
+     "lat": 40.7965,
+     "lon": 13.4345,
+     "coord_status": "ok",
+     "autres_noms": "Ventotene — Porto Nuovo & Porto Romano",
+     "gemini_id": "it-pon-ventotene-porto-romano",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "places": "35",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Marina di Procida",
+     "type": "port_marina",
+     "ile": "Procida",
+     "region": "Campanie",
+     "archipel": "",
+     "lat": 40.7665,
+     "lon": 14.0225,
+     "coord_status": "ok",
+     "autres_noms": "Procida — Marina di Procida & Chiaiolella",
+     "gemini_id": "it-nap-procida-corricella-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "120",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Ischia Porto",
+     "type": "port_marina",
+     "ile": "Ischia",
+     "region": "Campanie",
+     "archipel": "",
+     "lat": 40.7465,
+     "lon": 13.9435,
+     "coord_status": "ok",
+     "autres_noms": "Ischia Porto & Casamicciola — Marinas",
+     "gemini_id": "it-nap-ischia-porto-casamicciola",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "110",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Marina Grande di Capri",
+     "type": "port_marina",
+     "ile": "Capri",
+     "region": "Campanie",
+     "archipel": "",
+     "lat": 40.5565,
+     "lon": 14.2425,
+     "coord_status": "ok",
+     "autres_noms": "Capri — Marina Grande & Rada Est",
+     "gemini_id": "it-nap-capri-marina-grande",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "130",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Porto di Amalfi",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Campanie",
+     "archipel": "",
+     "lat": 40.6315,
+     "lon": 14.6025,
+     "coord_status": "ok",
+     "autres_noms": "Amalfi — Marina Coppola & Rada",
+     "gemini_id": "it-nap-amalfi-harbour",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina",
+     "places": "75",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Turquie",
+    "pays": "TR"
+   },
+   "places": [
+    {
+     "nom": "Bodrum Limanı",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 37.033,
+     "lon": 27.433,
+     "coord_status": "ok",
+     "autres_noms": "Bodrum — Port & Marina",
+     "gemini_id": "tr-bod-bodrum-harbour-marina",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "90",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Karaincir Koyu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 36.9633,
+     "lon": 27.285,
+     "coord_status": "ok",
+     "autres_noms": "Karaincir — Baie Sud-Ouest de Bodrum",
+     "gemini_id": "tr-bod-karaincir-bay",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "NO"
+     ],
+     "profondeur": "5–8",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Bozukkale Koyu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 36.5745,
+     "lon": 28.0112,
+     "coord_status": "ok",
+     "autres_noms": "Bozukkale — Baie & Pontons Restaurants",
+     "gemini_id": "tr-his-bozukkale-bay",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre",
+      "aussiere"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Bencik Koyu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 36.7796,
+     "lon": 28.0427,
+     "coord_status": "ok",
+     "autres_noms": "Bencik — Bras Intérieur Étroit",
+     "gemini_id": "tr-his-bencik-bay",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–10",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Marmaris Limanı",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 36.85,
+     "lon": 28.28,
+     "coord_status": "ok",
+     "autres_noms": "Marmaris — Bassin Intérieur & Marinas",
+     "gemini_id": "tr-mar-marmaris-inner-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "120",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Göcek",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 36.7461,
+     "lon": 28.9365,
+     "coord_status": "ok",
+     "autres_noms": "Göcek — Marinas & Baie Abritée",
+     "gemini_id": "tr-goc-gocek-marina-bay",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "110",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Göbün Koyu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Muğla",
+     "archipel": "",
+     "lat": 36.6425,
+     "lon": 28.8933,
+     "coord_status": "ok",
+     "autres_noms": "Göbün — Crique / Bras Abrité de Göcek",
+     "gemini_id": "tr-goc-gobun-cove",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "5–14",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Gökkaya Koyu",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Antalya",
+     "archipel": "",
+     "lat": 36.2111,
+     "lon": 29.8913,
+     "coord_status": "ok",
+     "autres_noms": "Gökkaya — Grande Baie Abritée de Kekova",
+     "gemini_id": "tr-kek-gokkaya-bay",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "O",
+      "NO"
+     ],
+     "profondeur": "6–12",
+     "fond": [
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Tersane Koyu",
+     "type": "mouillage",
+     "ile": "Kekova",
+     "region": "Antalya",
+     "archipel": "",
+     "lat": 36.1722,
+     "lon": 29.8463,
+     "coord_status": "ok",
+     "autres_noms": "Tersane — Crique Nord-Ouest de Kekova",
+     "gemini_id": "tr-kek-tersane-cove",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Maroc méditerranéen",
+    "pays": "MA"
+   },
+   "places": [
+    {
+     "nom": "Tanger",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Tanger-Tétouan-Al Hoceïma",
+     "archipel": "",
+     "lat": 35.783,
+     "lon": -5.81,
+     "coord_status": "approx",
+     "autres_noms": "Détroit — Tanja Marina Bay (Tanger, Port d'Entrée)",
+     "gemini_id": "ma-tan-tanja-marina-bay",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "1400",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Smir",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Tanger-Tétouan-Al Hoceïma",
+     "archipel": "",
+     "lat": 35.737,
+     "lon": -5.338,
+     "coord_status": "approx",
+     "autres_noms": "Méditerranée — Marina Smir (Tétouan, Port d'Entrée)",
+     "gemini_id": "ma-tet-marina-smir",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "400",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Saïdia",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Oriental",
+     "archipel": "",
+     "lat": 35.087,
+     "lon": -2.22,
+     "coord_status": "approx",
+     "autres_noms": "Méditerranée — Marina de Saïdia (Port d'Entrée Est)",
+     "gemini_id": "ma-ber-saidia",
+     "houle_de": [
+      "SE",
+      "S"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "300",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Al Hoceïma",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Tanger-Tétouan-Al Hoceïma",
+     "archipel": "",
+     "lat": 35.247,
+     "lon": -3.925,
+     "coord_status": "approx",
+     "autres_noms": "Méditerranée — Al Hoceïma (Port d'Entrée)",
+     "gemini_id": "ma-hoc-al-hoceima",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "60",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : portolea_espagne.json, portolea_baleares.json, italie.json, turquie.json, portolea_maroc.json."
+}

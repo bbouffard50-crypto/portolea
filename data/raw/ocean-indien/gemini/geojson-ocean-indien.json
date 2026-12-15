@@ -1,0 +1,974 @@
+{
+ "bassin": "ocean-indien",
+ "zones": [
+  {
+   "zone": {
+    "nom": "Seychelles",
+    "pays": "SC"
+   },
+   "places": [
+    {
+     "nom": "Eden Island / Port Victoria",
+     "type": "port_marina",
+     "ile": "Mahé",
+     "region": "",
+     "archipel": "",
+     "lat": -4.6425,
+     "lon": 55.4755,
+     "coord_status": "ok",
+     "autres_noms": "Mahé — Eden Island Marina & Victoria Harbour (Port d'Entrée)",
+     "gemini_id": "sc-mah-eden-island-victoria-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "550",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Baie Lazare",
+     "type": "mouillage",
+     "ile": "Mahé",
+     "region": "",
+     "archipel": "",
+     "lat": -4.7565,
+     "lon": 55.4855,
+     "coord_status": "approx",
+     "autres_noms": "Mahé — Baie Lazare (Côte Sud-Ouest)",
+     "gemini_id": "sc-mah-baie-lazare-sw-mahe",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "4–10",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Baie Sainte-Anne",
+     "type": "mouillage",
+     "ile": "Praslin",
+     "region": "",
+     "archipel": "",
+     "lat": -4.3245,
+     "lon": 55.7685,
+     "coord_status": "ok",
+     "autres_noms": "Praslin — Baie Sainte-Anne & Curieuse Approach",
+     "gemini_id": "sc-pra-baie-sainte-anne-island",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "corail",
+      "herbier",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Anse Lazio",
+     "type": "mouillage",
+     "ile": "Praslin",
+     "region": "",
+     "archipel": "",
+     "lat": -4.2925,
+     "lon": 55.7025,
+     "coord_status": "approx",
+     "autres_noms": "Praslin — Anse Lazio (Côte Nord-Ouest)",
+     "gemini_id": "sc-pra-anse-lazio-nw-praslin",
+     "houle_de": [
+      "N",
+      "NO"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "4.5–11",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "La Passe",
+     "type": "port_marina",
+     "ile": "La Digue",
+     "region": "",
+     "archipel": "",
+     "lat": -4.3565,
+     "lon": 55.8265,
+     "coord_status": "approx",
+     "autres_noms": "La Digue — La Passe Harbour & Mouillage",
+     "gemini_id": "sc-ldq-la-passe-harbour",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "nature": "quai",
+     "places": "30",
+     "svc_eau_quai": "absent",
+     "svc_electricite_quai": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Maldives",
+    "pays": "MV"
+   },
+   "places": [
+    {
+     "nom": "Malé / Hulhumalé",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "Atoll de Malé Nord",
+     "lat": 4.1985,
+     "lon": 73.5385,
+     "coord_status": "ok",
+     "autres_noms": "North Malé Atoll — Malé & Hulhumalé (Port d'Entrée)",
+     "gemini_id": "mv-mle-male-hulhumale-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "NE"
+     ],
+     "profondeur": "6–22",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "non",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Uligan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "Atoll Haa Alifu",
+     "lat": 7.0845,
+     "lon": 72.9315,
+     "coord_status": "ok",
+     "autres_noms": "Haa Alifu Atoll — Uligan Anchorage (Port d'Entrée Nord)",
+     "gemini_id": "mv-haa-uligan-north-atoll-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E"
+     ],
+     "profondeur": "6–16",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Gan",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "Atoll d'Addu",
+     "lat": -0.6833,
+     "lon": 73.1458,
+     "coord_status": "ok",
+     "autres_noms": "Atoll d'Addu — Gan Inner Harbour (Port d'Entrée Sud)",
+     "gemini_id": "mv-adu-gan-inner-harbour-anchorage",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "profondeur": "8–15",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Maurice",
+    "pays": "MU"
+   },
+   "places": [
+    {
+     "nom": "Port Louis",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -20.1615,
+     "lon": 57.4985,
+     "coord_status": "ok",
+     "autres_noms": "Mauritius — Port Louis & Caudan Waterfront (Port d'Entrée)",
+     "gemini_id": "mu-mru-port-louis-caudan-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "100",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Grand Baie",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -20.0085,
+     "lon": 57.5815,
+     "coord_status": "ok",
+     "autres_noms": "Mauritius — Grand Baie (Côte Nord)",
+     "gemini_id": "mu-mru-grand-baie-north-mauritius",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Black River / Tamarin",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -20.34,
+     "lon": 57.37,
+     "coord_status": "approx",
+     "autres_noms": "Mauritius — Rivière Noire / Tamarin Bay (Côte Ouest)",
+     "gemini_id": "mu-mru-riviere-noire-tamarin-bay",
+     "houle_de": [
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Mahébourg / Blue Bay",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -20.408,
+     "lon": 57.7,
+     "coord_status": "approx",
+     "autres_noms": "Mauritius — Mahébourg & Blue Bay (Côte Sud-Est)",
+     "gemini_id": "mu-mru-blue-bay-mahebourg",
+     "houle_de": [
+      "E",
+      "SE"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "O",
+      "NO"
+     ],
+     "profondeur": "3–9",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Port Mathurin",
+     "type": "port_marina",
+     "ile": "Rodrigues",
+     "region": "",
+     "archipel": "",
+     "lat": -19.6822,
+     "lon": 63.4173,
+     "coord_status": "ok",
+     "autres_noms": "Rodrigues — Port Mathurin & Passe (Port d'Entrée)",
+     "gemini_id": "mu-rod-port-mathurin-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "quai",
+     "places": "25",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "La Réunion",
+    "pays": "RE"
+   },
+   "places": [
+    {
+     "nom": "Port de Saint-Gilles",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -21.0565,
+     "lon": 55.2225,
+     "coord_status": "ok",
+     "autres_noms": "La Réunion — Port de Plaisance de Saint-Gilles (Port d'Entrée)",
+     "gemini_id": "re-reu-saint-gilles-port-de-plaisance",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "220",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Port de Saint-Pierre",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": -21.343,
+     "lon": 55.4775,
+     "coord_status": "ok",
+     "autres_noms": "La Réunion — Port de Plaisance de Saint-Pierre (Lislet Geoffroy)",
+     "gemini_id": "re-reu-saint-pierre-port-plaisance",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "369",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Mayotte",
+    "pays": "YT"
+   },
+   "places": [
+    {
+     "nom": "Dzaoudzi",
+     "type": "mouillage",
+     "ile": "Petite-Terre",
+     "region": "",
+     "archipel": "",
+     "lat": -12.7853,
+     "lon": 45.2583,
+     "coord_status": "ok",
+     "autres_noms": "Mayotte (Petite-Terre) — Rade de Dzaoudzi & Mouillage",
+     "gemini_id": "yt-myt-dzaoudzi-petite-terre-island",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "profondeur": "4–12",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Mamoudzou",
+     "type": "mouillage",
+     "ile": "Grande-Terre",
+     "region": "",
+     "archipel": "",
+     "lat": -12.779,
+     "lon": 45.228,
+     "coord_status": "approx",
+     "autres_noms": "Mayotte (Grande-Terre) — Mamoudzou & Lagon",
+     "gemini_id": "yt-myt-mamoudzou-grande-terre-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "4–14",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Bouéni",
+     "type": "mouillage",
+     "ile": "Grande-Terre",
+     "region": "",
+     "archipel": "",
+     "lat": -12.906,
+     "lon": 45.083,
+     "coord_status": "approx",
+     "autres_noms": "Mayotte — Baie de Bouéni",
+     "gemini_id": "yt-myt-boueni-bay-island",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "4–8",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Sri Lanka",
+    "pays": "LK"
+   },
+   "places": [
+    {
+     "nom": "Galle Harbour",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 6.0329,
+     "lon": 80.217,
+     "coord_status": "approx",
+     "autres_noms": "Sri Lanka — Galle Harbour (Port d'Entrée Sud-Ouest)",
+     "gemini_id": "lk-gal-galle-harbour-island",
+     "houle_de": [
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "N",
+      "NE",
+      "E"
+     ],
+     "profondeur": "5–12",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Mirissa",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 5.9493,
+     "lon": 80.4511,
+     "coord_status": "ok",
+     "autres_noms": "Sri Lanka — Mirissa Bay (Côte Sud)",
+     "gemini_id": "lk-mir-mirissa-bay-island",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE"
+     ],
+     "profondeur": "5–11",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Trincomalee",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 8.5705,
+     "lon": 81.2951,
+     "coord_status": "ok",
+     "autres_noms": "Sri Lanka — Trincomalee Harbour (Port d'Entrée Nord-Est)",
+     "gemini_id": "lk-trr-trincomalee-harbour-island",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "SE",
+      "S",
+      "SO",
+      "O",
+      "NO"
+     ],
+     "profondeur": "6–18",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Colombo",
+     "type": "port_marina",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 6.948,
+     "lon": 79.845,
+     "coord_status": "approx",
+     "autres_noms": "Sri Lanka — Colombo Port City Marina (prévue 2027)",
+     "gemini_id": "lk-col-port-city-marina-planned",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "nature": "marina"
+    },
+    {
+     "nom": "Weligama",
+     "type": "mouillage",
+     "ile": "",
+     "region": "",
+     "archipel": "",
+     "lat": 5.9483,
+     "lon": 80.4473,
+     "coord_status": "approx",
+     "autres_noms": "Sri Lanka — Weligama Bay (Côte Sud)",
+     "gemini_id": "lk-wel-weligama-bay-anchorage",
+     "houle_de": [
+      "SE",
+      "S",
+      "SO",
+      "O"
+     ],
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "N",
+      "NE"
+     ],
+     "profondeur": "5–9",
+     "fond": [
+      "roche",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    }
+   ]
+  },
+  {
+   "zone": {
+    "nom": "Indonésie",
+    "pays": "ID"
+   },
+   "places": [
+    {
+     "nom": "Pelabuhan Benoa / Serangan",
+     "type": "port_marina",
+     "ile": "",
+     "region": "Bali",
+     "archipel": "",
+     "lat": -8.7485,
+     "lon": 115.2145,
+     "coord_status": "ok",
+     "autres_noms": "Bali — Benoa Harbour & Serangan (Port d'Entrée)",
+     "gemini_id": "id-bal-benoa-serangan-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "120",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    },
+    {
+     "nom": "Teluk Toyapakeh",
+     "type": "mouillage",
+     "ile": "Nusa Penida",
+     "region": "Bali",
+     "archipel": "",
+     "lat": -8.7045,
+     "lon": 115.4445,
+     "coord_status": "ok",
+     "autres_noms": "Nusa Penida — Toyapakeh Bay",
+     "gemini_id": "id-bal-toyapakeh-nusa-penida",
+     "svc_gazole": "absent",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "6–18",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Labuan Bajo",
+     "type": "mouillage",
+     "ile": "Florès",
+     "region": "Petites îles de la Sonde orientales",
+     "archipel": "",
+     "lat": -8.4865,
+     "lon": 119.8785,
+     "coord_status": "ok",
+     "autres_noms": "Flores — Labuan Bajo Harbour (Port d'Entrée Komodo)",
+     "gemini_id": "id-kom-labuan-bajo-harbour",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "5–16",
+     "fond": [
+      "corail",
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "bonde",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Gili Lawa Laut",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Petites îles de la Sonde orientales",
+     "archipel": "Parc national de Komodo",
+     "lat": -8.4585,
+     "lon": 119.5665,
+     "coord_status": "ok",
+     "autres_noms": "Komodo — Gili Lawa Laut Anchorage",
+     "gemini_id": "id-kom-gili-lawa-laut-anchorage",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "6–18",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "plein",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Sorong",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Papouasie du Sud-Ouest",
+     "archipel": "",
+     "lat": -0.8765,
+     "lon": 131.2465,
+     "coord_status": "ok",
+     "autres_noms": "Sorong — Harbour & Marina Gateway (Port d'Entrée Raja Ampat)",
+     "gemini_id": "id-raj-sorong-harbour-entry",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SO"
+     ],
+     "profondeur": "5–16",
+     "fond": [
+      "sable",
+      "vase"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "sur_place"
+    },
+    {
+     "nom": "Wayag",
+     "type": "mouillage",
+     "ile": "",
+     "region": "Papouasie du Sud-Ouest",
+     "archipel": "Raja Ampat",
+     "lat": 0.1685,
+     "lon": 130.0285,
+     "coord_status": "ok",
+     "autres_noms": "Raja Ampat — Wayag Lagoon & Bay Anchorage",
+     "gemini_id": "id-raj-wayag-lagoon-anchorage",
+     "svc_gazole": "absent",
+     "svc_supermarche": "absent",
+     "svc_restaurant": "absent",
+     "svc_mecanique": "absent",
+     "abri_de": [
+      "NE",
+      "E",
+      "SE",
+      "S"
+     ],
+     "profondeur": "5–16",
+     "fond": [
+      "corail",
+      "sable"
+     ],
+     "capacite": "grande",
+     "affluence": "frequente",
+     "amarrage": [
+      "ancre"
+     ],
+     "debarque_mouille": "oui",
+     "svc_eau_bidons": "absent"
+    },
+    {
+     "nom": "Medana Bay",
+     "type": "port_marina",
+     "ile": "Lombok",
+     "region": "Petites îles de la Sonde occidentales",
+     "archipel": "",
+     "lat": -8.3575,
+     "lon": 116.065,
+     "coord_status": "approx",
+     "autres_noms": "Lombok — Medana Bay Marina & Mouillage",
+     "gemini_id": "id-lom-medana-bay-marina",
+     "svc_gazole": "sur_place",
+     "svc_supermarche": "sur_place",
+     "svc_restaurant": "sur_place",
+     "svc_mecanique": "sur_place",
+     "nature": "marina",
+     "places": "40",
+     "svc_eau_quai": "sur_place",
+     "svc_electricite_quai": "sur_place"
+    }
+   ]
+  }
+ ],
+ "_note": "Converti des fichiers GeoJSON Gemini du fondateur par etl/gemini_geojson.py : gemini-code-1797333322606-complete.json, gemini-code-1797333361585-complete.json, gemini-code-1797333273345-complete.json."
+}

@@ -152,6 +152,23 @@
   },
   "wikidata": "Q7440521"
  },
+ "AS/ile:Tutuila": {
+  "alias": [
+   "Tutuila Island",
+   "Tootooellah",
+   "Tutyella"
+  ],
+  "libelles": {
+   "de": "Tutuila",
+   "en": "Tutuila",
+   "es": "Tutuila",
+   "fr": "Tutuila",
+   "it": "Tutuila",
+   "nl": "Tutuila",
+   "pl": "Tutuila"
+  },
+  "wikidata": "Q269205"
+ },
  "AW": {
   "alias": [
    "île d'Aruba",
@@ -521,6 +538,22 @@
    "nl": "Man-O-War Cay"
   },
   "wikidata": "Q6746110"
+ },
+ "BS/archipel:Abacos/ile:Scotland Cay": {
+  "alias": [],
+  "libelles": {
+   "en": "Scotland Cay",
+   "nl": "Scotland Cay"
+  },
+  "wikidata": "Q21712803"
+ },
+ "BS/archipel:Abacos/ile:Spanish Cay": {
+  "alias": [],
+  "libelles": {
+   "de": "Spanish Cay",
+   "en": "Spanish Cay"
+  },
+  "wikidata": "Q14220725"
  },
  "BS/archipel:Abacos/ile:Walker’s Cay": {
   "alias": [],
@@ -927,15 +960,6 @@
   },
   "wikidata": "Q1353668"
  },
- "BS/archipel:Inagua/ile:Great Inagua": {
-  "alias": [],
-  "libelles": {
-   "en": "Great Inagua",
-   "fr": "Great Inagua",
-   "nl": "Great Inagua Island"
-  },
-  "wikidata": "Q3115958"
- },
  "BS/archipel:Inagua/ile:Little Inagua": {
   "alias": [],
   "libelles": {
@@ -1020,6 +1044,15 @@
   },
   "wikidata": "Q5158415"
  },
+ "BS/ile:Grand Bahama": {
+  "alias": [],
+  "libelles": {
+   "de": "Grand Bahama Sports Complex",
+   "en": "Grand Bahama Stadium",
+   "pl": "Grand Bahama Stadium"
+  },
+  "wikidata": "Q4355404"
+ },
  "BS/ile:Long Island": {
   "alias": [
    "Long Island, Bahamas"
@@ -1072,7 +1105,7 @@
    "en": "Paradise Island",
    "es": "Isla Paradise",
    "fr": "Paradise Island",
-   "it": "Paradise Island (Bahamas)",
+   "it": "Paradise Island",
    "nl": "Paradise Island",
    "pl": "Paradise Island"
   },
@@ -1111,6 +1144,19 @@
    "pl": "San Salvador"
   },
   "wikidata": "Q845540"
+ },
+ "CK/ile:Rarotonga": {
+  "alias": [],
+  "libelles": {
+   "de": "Rarotonga",
+   "en": "Rarotonga",
+   "es": "Rarotonga",
+   "fr": "Rarotonga",
+   "it": "Rarotonga",
+   "nl": "Rarotonga",
+   "pl": "Rarotonga"
+  },
+  "wikidata": "Q471793"
  },
  "CU": {
   "alias": [
@@ -1216,6 +1262,111 @@
    "nl": "Cayo Santa Maria"
   },
   "wikidata": "Q2943426"
+ },
+ "CV/archipel:Îles de Barlavento": {
+  "alias": [
+   "Îles Barlaventos",
+   "Barlaventos"
+  ],
+  "libelles": {
+   "de": "Ilhas de Barlavento",
+   "en": "Barlavento Islands",
+   "es": "Barlovento",
+   "fr": "îles de Barlavento",
+   "it": "Ilhas do Barlavento",
+   "nl": "Barlavento",
+   "pl": "Wyspy Zawietrzne"
+  },
+  "wikidata": "Q494869"
+ },
+ "CV/archipel:Îles de Barlavento/ile:Boa Vista": {
+  "alias": [
+   "Boa Vista Island",
+   "Ilha da Boa Vista"
+  ],
+  "libelles": {
+   "de": "Boa Vista",
+   "en": "Boa Vista",
+   "es": "Isla de Boa Vista",
+   "fr": "Boa Vista",
+   "it": "Boa Vista",
+   "nl": "Boa Vista",
+   "pl": "Boa Vista"
+  },
+  "wikidata": "Q110440"
+ },
+ "CV/archipel:Îles de Barlavento/ile:São Nicolau": {
+  "alias": [
+   "São Nicolau Island"
+  ],
+  "libelles": {
+   "de": "São Nicolau",
+   "en": "São Nicolau",
+   "es": "Isla de São Nicolau",
+   "fr": "São Nicolau",
+   "it": "São Nicolau",
+   "nl": "São Nicolau",
+   "pl": "São Nicolau"
+  },
+  "wikidata": "Q492509"
+ },
+ "CV/archipel:Îles de Barlavento/ile:São Vicente": {
+  "alias": [
+   "São Vicente Island"
+  ],
+  "libelles": {
+   "de": "São Vicente",
+   "en": "São Vicente",
+   "es": "Isla de São Vicente",
+   "fr": "São Vicente",
+   "it": "São Vicente",
+   "nl": "São Vicente",
+   "pl": "São Vicente"
+  },
+  "wikidata": "Q112031"
+ },
+ "CV/archipel:Îles de Sotavento": {
+  "alias": [],
+  "libelles": {
+   "de": "Ilhas de Sotavento",
+   "en": "Sotavento Islands",
+   "es": "Sotavento",
+   "fr": "îles de Sotavento",
+   "it": "Ilhas do Sotavento",
+   "nl": "Sotavento",
+   "pl": "Wyspy Podwietrzne"
+  },
+  "wikidata": "Q500453"
+ },
+ "CV/archipel:Îles de Sotavento/ile:Brava": {
+  "alias": [
+   "Brava Island"
+  ],
+  "libelles": {
+   "de": "Brava",
+   "en": "Brava",
+   "es": "Isla Brava",
+   "fr": "Brava",
+   "it": "Brava",
+   "nl": "Brava",
+   "pl": "Brava"
+  },
+  "wikidata": "Q492528"
+ },
+ "CV/archipel:Îles de Sotavento/ile:Fogo": {
+  "alias": [
+   "Fogo Island"
+  ],
+  "libelles": {
+   "de": "Fogo",
+   "en": "Fogo",
+   "es": "Fogo",
+   "fr": "Fogo",
+   "it": "Fogo",
+   "nl": "Fogo",
+   "pl": "Fogo"
+  },
+  "wikidata": "Q426555"
  },
  "CW": {
   "alias": [
@@ -1356,6 +1507,18 @@
   },
   "wikidata": "Q4208698"
  },
+ "DO/ile:Isla Alto Velo": {
+  "alias": [
+   "Alta Vela Island"
+  ],
+  "libelles": {
+   "de": "Isla Alto Velo",
+   "en": "Alto Velo Island",
+   "es": "Isla Alto Velo",
+   "nl": "Alto Velo Island"
+  },
+  "wikidata": "Q1674017"
+ },
  "DO/ile:Isla Beata": {
   "alias": [],
   "libelles": {
@@ -1379,6 +1542,409 @@
    "nl": "Isla Catalina"
   },
   "wikidata": "Q477915"
+ },
+ "DO/ile:Isla Saona": {
+  "alias": [],
+  "libelles": {
+   "de": "Isla Saona",
+   "en": "Saona Island",
+   "es": "Isla Saona",
+   "fr": "île Saona",
+   "it": "Saona",
+   "nl": "Isla Saona",
+   "pl": "Saona Island"
+  },
+  "wikidata": "Q1339113"
+ },
+ "ES/region:Galice/ile:Îles Cíes": {
+  "alias": [],
+  "libelles": {
+   "de": "Illas Cíes",
+   "en": "Cíes Islands",
+   "es": "Illas Cíes",
+   "fr": "îles Cies",
+   "it": "Isole Cíes",
+   "nl": "Cíes Islands",
+   "pl": "Illas Cíes"
+  },
+  "wikidata": "Q1658753"
+ },
+ "ES/region:Îles Baléares": {
+  "alias": [
+   "Balearic Isles"
+  ],
+  "libelles": {
+   "de": "Balearische Inseln",
+   "en": "Balearic Islands",
+   "es": "Islas Baleares",
+   "fr": "îles Baléares",
+   "it": "isole Baleari",
+   "nl": "Balearen",
+   "pl": "Baleary"
+  },
+  "wikidata": "Q5765"
+ },
+ "ES/region:Îles Baléares/ile:Cabrera": {
+  "alias": [],
+  "libelles": {
+   "de": "Cabrera",
+   "en": "Cabrera",
+   "es": "Cabrera",
+   "fr": "Cabrera",
+   "it": "Cabrera",
+   "nl": "Cabrera",
+   "pl": "Cabrera"
+  },
+  "wikidata": "Q52650"
+ },
+ "ES/region:Îles Baléares/ile:Formentera": {
+  "alias": [],
+  "libelles": {
+   "de": "Formentera",
+   "en": "Formentera",
+   "es": "Formentera",
+   "fr": "Formentera",
+   "it": "Formentera",
+   "nl": "Formentera",
+   "pl": "Formentera"
+  },
+  "wikidata": "Q52626"
+ },
+ "ES/region:Îles Baléares/ile:Ibiza": {
+  "alias": [
+   "Ville d'Ibiza",
+   "Ibiza City",
+   "Eivissa",
+   "City of Ibiza",
+   "City of Eivissa",
+   "Ybshm / Iboshim"
+  ],
+  "libelles": {
+   "de": "Ibiza",
+   "en": "Ibiza",
+   "es": "Ibiza",
+   "fr": "Ibiza",
+   "it": "Ibiza",
+   "nl": "Ibiza",
+   "pl": "Ibiza"
+  },
+  "wikidata": "Q473914"
+ },
+ "ES/region:Îles Baléares/ile:Minorque": {
+  "alias": [],
+  "libelles": {
+   "de": "Menorca",
+   "en": "Menorca",
+   "fr": "Minorque",
+   "it": "Minorca",
+   "nl": "Minorca",
+   "pl": "Minorka"
+  },
+  "wikidata": "Q52636"
+ },
+ "ES/region:Îles Canaries/ile:La Gomera": {
+  "alias": [
+   "Île de La Gomera",
+   "Île de Gomère"
+  ],
+  "libelles": {
+   "de": "La Gomera",
+   "en": "La Gomera",
+   "es": "La Gomera",
+   "fr": "La Gomera",
+   "it": "La Gomera",
+   "nl": "La Gomera",
+   "pl": "La Gomera"
+  },
+  "wikidata": "Q105967"
+ },
+ "ES/region:Îles Canaries/ile:La Graciosa": {
+  "alias": [
+   "Isla Graciosa"
+  ],
+  "libelles": {
+   "de": "La Graciosa",
+   "en": "Graciosa",
+   "es": "La Graciosa",
+   "fr": "La Graciosa",
+   "it": "La Graciosa",
+   "nl": "Graciosa",
+   "pl": "Graciosa"
+  },
+  "wikidata": "Q849958"
+ },
+ "ES/region:Îles Canaries/ile:Lanzarote": {
+  "alias": [
+   "Lancerotte"
+  ],
+  "libelles": {
+   "de": "Lanzarote",
+   "en": "Lanzarote",
+   "es": "Lanzarote",
+   "fr": "Lanzarote",
+   "it": "Lanzarote",
+   "nl": "Lanzarote",
+   "pl": "Lanzarote"
+  },
+  "wikidata": "Q182432"
+ },
+ "ES/region:Îles Canaries/ile:Tenerife": {
+  "alias": [
+   "Santa Cruz, Tenerife",
+   "Santa Cruz"
+  ],
+  "libelles": {
+   "de": "Santa Cruz de Tenerife",
+   "en": "Santa Cruz de Tenerife",
+   "es": "Santa Cruz de Tenerife",
+   "fr": "Santa Cruz de Ténérife",
+   "it": "Santa Cruz de Tenerife",
+   "nl": "Santa Cruz de Tenerife",
+   "pl": "Santa Cruz de Tenerife"
+  },
+  "wikidata": "Q14328"
+ },
+ "FJ/archipel:Îles Mamanuca/ile:Malolo Lailai": {
+  "alias": [],
+  "libelles": {
+   "en": "Malolo Lailai",
+   "nl": "Malolo Lailai"
+  },
+  "wikidata": "Q4915121"
+ },
+ "FR": {
+  "alias": [
+   "la République française",
+   "La France",
+   "L'Hexagone",
+   "French Republic"
+  ],
+  "libelles": {
+   "de": "Frankreich",
+   "en": "France",
+   "es": "Francia",
+   "fr": "France",
+   "it": "Francia",
+   "nl": "Frankrijk",
+   "pap": "Fransia",
+   "pl": "Francja"
+  },
+  "wikidata": "Q142"
+ },
+ "FR/ile:Corse": {
+  "alias": [
+   "Collectivité de Corse",
+   "Île de la beauté",
+   "Collectivity of Corsica",
+   "Territorial Collectivity of Corsica",
+   "Island of Beauty"
+  ],
+  "libelles": {
+   "de": "Korsika",
+   "en": "Corsica",
+   "es": "Córcega",
+   "fr": "Corse",
+   "it": "Corsica",
+   "nl": "Corsica",
+   "pap": "Corsica",
+   "pl": "Korsyka"
+  },
+  "wikidata": "Q14112"
+ },
+ "FR/region:Bretagne": {
+  "alias": [
+   "région Bretagne",
+   "région administrative de Bretagne",
+   "Bretagne administrative",
+   "Region of Brittany"
+  ],
+  "libelles": {
+   "de": "Bretagne",
+   "en": "Brittany",
+   "es": "Bretaña",
+   "fr": "Bretagne",
+   "it": "Bretagna",
+   "nl": "Bretagne",
+   "pl": "Bretania"
+  },
+  "wikidata": "Q12130"
+ },
+ "FR/region:Bretagne/archipel:Archipel des Glénan": {
+  "alias": [
+   "Iles Glenans",
+   "Îles de Glénan",
+   "Archipel des glénans",
+   "Glénan"
+  ],
+  "libelles": {
+   "de": "Glénan-Inseln",
+   "en": "Glénan Islands",
+   "fr": "archipel des Glénan",
+   "it": "Isole Glénan",
+   "nl": "Glénan-archipel",
+   "pl": "Wyspy Glénan"
+  },
+  "wikidata": "Q1532665"
+ },
+ "FR/region:Bretagne/ile:Belle-Île-en-Mer": {
+  "alias": [
+   "Île-de-l'Unité",
+   "Belle-Isle"
+  ],
+  "libelles": {
+   "de": "Belle-Île",
+   "en": "Belle Île",
+   "es": "Belle-Île-en-Mer",
+   "fr": "Belle-Île-en-Mer",
+   "it": "Belle Île",
+   "nl": "Belle-Île-en-Mer",
+   "pl": "Belle-Île"
+  },
+  "wikidata": "Q815838"
+ },
+ "FR/region:Bretagne/ile:Île de Bréhat": {
+  "alias": [
+   "Brehat",
+   "Enez-Vriad"
+  ],
+  "libelles": {
+   "de": "Île de Bréhat",
+   "en": "Île-de-Bréhat",
+   "es": "Île-de-Bréhat",
+   "fr": "Île-de-Bréhat",
+   "it": "Île-de-Bréhat",
+   "nl": "Île-de-Bréhat",
+   "pap": "Île-de-Bréhat",
+   "pl": "Île-de-Bréhat"
+  },
+  "wikidata": "Q272373"
+ },
+ "FR/region:Bretagne/ile:Île de Groix": {
+  "alias": [],
+  "libelles": {
+   "de": "Île de Groix",
+   "en": "Groix",
+   "fr": "île de Groix",
+   "pl": "Île de Groix"
+  },
+  "wikidata": "Q3593372"
+ },
+ "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles de Lérins": {
+  "alias": [
+   "Lérins",
+   "Archipel de Lérins",
+   "Isles of Lérins"
+  ],
+  "libelles": {
+   "de": "Îles de Lérins",
+   "en": "Lérins Islands",
+   "es": "Islas Lérins",
+   "fr": "îles de Lérins",
+   "it": "Isole di Lérins",
+   "nl": "Lérins-eilanden",
+   "pl": "Wyspy Leryńskie"
+  },
+  "wikidata": "Q292642"
+ },
+ "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères": {
+  "alias": [
+   "Îles d'Or",
+   "Iles des Hyeres",
+   "Hyeres Islands"
+  ],
+  "libelles": {
+   "de": "Îles d’Hyères",
+   "en": "Îles d'Hyères",
+   "es": "Islas de Hyères",
+   "fr": "îles d'Hyères",
+   "it": "Isole di Hyères",
+   "nl": "Îles d'Hyères",
+   "pl": "Îles d'Hyères"
+  },
+  "wikidata": "Q292728"
+ },
+ "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères/ile:Porquerolles": {
+  "alias": [],
+  "libelles": {
+   "de": "Porquerolles",
+   "en": "Porquerolles",
+   "es": "Porquerolles",
+   "fr": "île de Porquerolles",
+   "it": "Porquerolles",
+   "nl": "Porquerolles",
+   "pl": "Île de Porquerolles"
+  },
+  "wikidata": "Q975080"
+ },
+ "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles d’Hyères/ile:Port-Cros": {
+  "alias": [],
+  "libelles": {
+   "de": "Port-Cros",
+   "en": "Port-Cros",
+   "es": "Port-Cros",
+   "fr": "île de Port-Cros",
+   "it": "Port-Cros",
+   "nl": "Port-Cros",
+   "pl": "Île de Port-Cros"
+  },
+  "wikidata": "Q1658544"
+ },
+ "GB/ile:Île de Wight": {
+  "alias": [
+   "Iktis",
+   "Ouiktis",
+   "Wiht",
+   "I. Wight"
+  ],
+  "libelles": {
+   "de": "Insel Wight",
+   "en": "Isle of Wight",
+   "es": "Isla de Wight",
+   "fr": "île de Wight",
+   "it": "isola di Wight",
+   "nl": "Eiland Wight",
+   "pl": "Wight"
+  },
+  "wikidata": "Q9679"
+ },
+ "GB/region:Cornouailles": {
+  "alias": [],
+  "libelles": {
+   "en": "Cornwall",
+   "es": "Cornualles",
+   "fr": "Cornouailles",
+   "it": "Cornovaglia",
+   "pl": "Kornwalia"
+  },
+  "wikidata": "Q23148"
+ },
+ "GB/region:Devon": {
+  "alias": [
+   "Devonshire"
+  ],
+  "libelles": {
+   "de": "Devon",
+   "en": "Devon",
+   "es": "Devon",
+   "fr": "Devon",
+   "it": "Devon",
+   "nl": "Devon",
+   "pl": "Devon"
+  },
+  "wikidata": "Q67393660"
+ },
+ "GB/region:Hampshire": {
+  "alias": [
+   "County of Southampton"
+  ],
+  "libelles": {
+   "de": "Hampshire",
+   "en": "Hampshire",
+   "fr": "Hampshire",
+   "it": "Hampshire",
+   "nl": "Hampshire"
+  },
+  "wikidata": "Q67531563"
  },
  "GD": {
   "alias": [
@@ -1421,6 +1987,21 @@
    "pl": "Carriacou"
   },
   "wikidata": "Q795647"
+ },
+ "GD/archipel:Grenadines/ile:Petite Martinique": {
+  "alias": [
+   "Petit Martinique"
+  ],
+  "libelles": {
+   "de": "Petite Martinique",
+   "en": "Petite Martinique",
+   "es": "Pequeña Martinica",
+   "fr": "Petite Martinique",
+   "it": "Petite Martinique",
+   "nl": "Petite Martinique",
+   "pl": "Mała Martynika"
+  },
+  "wikidata": "Q967714"
  },
  "GD/ile:Calivigny Island": {
   "alias": [],
@@ -1571,6 +2152,20 @@
   },
   "wikidata": "Q1334492"
  },
+ "GP/ile:Petite-Terre": {
+  "alias": [
+   "National Nature Reserve of Îles de la Petite-Terre"
+  ],
+  "libelles": {
+   "de": "Îles de la Petite Terre",
+   "en": "Petite Terre Islands",
+   "es": "Petite Terre",
+   "fr": "îles de la Petite-Terre",
+   "nl": "Îles de la Petite-Terre",
+   "pl": "Petite Terre"
+  },
+  "wikidata": "Q292647"
+ },
  "HT": {
   "alias": [
    "République d'Haïti",
@@ -1591,6 +2186,14 @@
    "pl": "Haiti"
   },
   "wikidata": "Q790"
+ },
+ "HT/ile:Grande Cayemite": {
+  "alias": [],
+  "libelles": {
+   "en": "Grande Cayemite",
+   "es": "Caimito Grande"
+  },
+  "wikidata": "Q26226726"
  },
  "HT/ile:Petite Cayemite": {
   "alias": [],
@@ -1640,6 +2243,286 @@
    "nl": "île-à-Vache"
   },
   "wikidata": "Q12893508"
+ },
+ "ID/region:Bali": {
+  "alias": [
+   "Isle of Bali",
+   "Baly",
+   "Island of Bali"
+  ],
+  "libelles": {
+   "de": "Bali",
+   "en": "Bali Island",
+   "es": "Bali",
+   "fr": "Bali",
+   "it": "Bali",
+   "nl": "Bali",
+   "pap": "Bali",
+   "pl": "Bali"
+  },
+  "wikidata": "Q4648"
+ },
+ "ID/region:Bali/ile:Nusa Penida": {
+  "alias": [
+   "Nusapenida",
+   "Kecamatan Nusapenida",
+   "Nusa Penida District"
+  ],
+  "libelles": {
+   "de": "Nusa Penida",
+   "en": "Nusa Penida",
+   "fr": "Nusa Penida",
+   "nl": "Nusa Penida"
+  },
+  "wikidata": "Q4201319"
+ },
+ "ID/region:Papouasie du Sud-Ouest/archipel:Raja Ampat": {
+  "alias": [
+   "Kabupaten Raja Ampat",
+   "Raja Ampat Regency"
+  ],
+  "libelles": {
+   "de": "Raja Ampat",
+   "en": "Raja Ampat",
+   "es": "Raja Ampat",
+   "fr": "Îles Raja Ampat",
+   "it": "Raja Ampat",
+   "nl": "Raja Ampat",
+   "pl": "Wyspy Raja Ampat"
+  },
+  "wikidata": "Q26785"
+ },
+ "ID/region:Petites îles de la Sonde occidentales": {
+  "alias": [
+   "West Nusa Tenggara, Indonesia",
+   "West Nusa Tenggara Province"
+  ],
+  "libelles": {
+   "de": "Nusa Tenggara Barat",
+   "en": "West Nusa Tenggara",
+   "es": "Nusatenggara Occidental",
+   "fr": "Petites Îles de la Sonde occidentales",
+   "it": "Nusa Tenggara Occidentale",
+   "nl": "Westelijke Kleine Sunda-eilanden",
+   "pl": "Małe Wyspy Sundajskie Zachodnie"
+  },
+  "wikidata": "Q5062"
+ },
+ "ID/region:Petites îles de la Sonde orientales/archipel:Parc national de Komodo": {
+  "alias": [],
+  "libelles": {
+   "de": "Nationalpark Komodo",
+   "en": "Komodo National Park",
+   "es": "Parque nacional de Komodo",
+   "fr": "parc national de Komodo",
+   "it": "parco nazionale di Komodo",
+   "nl": "Nationaal Park Komodo",
+   "pl": "Park Narodowy Komodo"
+  },
+  "wikidata": "Q4520"
+ },
+ "IE/region:Comté de Cork": {
+  "alias": [
+   "County Cork, Ireland",
+   "Co. Cork",
+   "Corke",
+   "Cork County"
+  ],
+  "libelles": {
+   "de": "County Cork",
+   "en": "County Cork",
+   "es": "Condado de Cork",
+   "fr": "comté de Cork",
+   "it": "Cork",
+   "nl": "County Cork",
+   "pl": "Cork"
+  },
+  "wikidata": "Q162475"
+ },
+ "IE/region:Comté de Dublin": {
+  "alias": [
+   "Region Dublin",
+   "co. Dublin"
+  ],
+  "libelles": {
+   "de": "County Dublin",
+   "en": "County Dublin",
+   "es": "Condado de Dublín",
+   "fr": "comté de Dublin",
+   "it": "contea di Dublino",
+   "nl": "County Dublin",
+   "pl": "Dublin"
+  },
+  "wikidata": "Q173500"
+ },
+ "IE/region:Comté de Kerry": {
+  "alias": [
+   "Kerry County",
+   "Co. Kerry"
+  ],
+  "libelles": {
+   "de": "Kerry",
+   "en": "County Kerry",
+   "es": "Condado de Kerry",
+   "fr": "comté de Kerry",
+   "it": "Kerry",
+   "nl": "County Kerry",
+   "pl": "Kerry"
+  },
+  "wikidata": "Q184469"
+ },
+ "IT/region:Campanie/ile:Capri": {
+  "alias": [
+   "Caprée",
+   "Isle of Capri",
+   "Capreae"
+  ],
+  "libelles": {
+   "de": "Capri",
+   "en": "Capri",
+   "es": "Isla de Capri",
+   "fr": "Capri",
+   "it": "Isola di Capri",
+   "nl": "Capri",
+   "pl": "Capri"
+  },
+  "wikidata": "Q173292"
+ },
+ "IT/region:Campanie/ile:Ischia": {
+  "alias": [],
+  "libelles": {
+   "de": "Ischia",
+   "en": "Ischia",
+   "es": "Isquia",
+   "fr": "Ischia",
+   "it": "Ischia",
+   "nl": "Ischia",
+   "pl": "Ischia"
+  },
+  "wikidata": "Q72134"
+ },
+ "IT/region:Campanie/ile:Procida": {
+  "alias": [],
+  "libelles": {
+   "de": "Procida",
+   "en": "Procida",
+   "es": "Procida",
+   "fr": "Procida",
+   "it": "Procida",
+   "nl": "Procida",
+   "pl": "Procida"
+  },
+  "wikidata": "Q72432"
+ },
+ "IT/region:Latium/archipel:Îles Pontines": {
+  "alias": [],
+  "libelles": {
+   "de": "Pontinische Inseln",
+   "en": "Pontine Islands",
+   "es": "Islas Pontinas",
+   "fr": "îles Pontines",
+   "it": "Isole Ponziane",
+   "nl": "Pontijnse Eilanden",
+   "pl": "Wyspy Poncjańskie"
+  },
+  "wikidata": "Q844829"
+ },
+ "IT/region:Latium/archipel:Îles Pontines/ile:Palmarola": {
+  "alias": [],
+  "libelles": {
+   "de": "Palmarola",
+   "en": "Palmarola",
+   "es": "Palmarola",
+   "fr": "Palmarola",
+   "it": "Palmarola",
+   "nl": "Palmarola",
+   "pl": "Palmarola"
+  },
+  "wikidata": "Q1466491"
+ },
+ "IT/region:Latium/archipel:Îles Pontines/ile:Ponza": {
+  "alias": [
+   "Ponza, Lazio"
+  ],
+  "libelles": {
+   "de": "Ponza",
+   "en": "Ponza",
+   "es": "Ponza",
+   "fr": "Ponza",
+   "it": "Ponza",
+   "nl": "Ponza",
+   "pl": "Ponza"
+  },
+  "wikidata": "Q128134"
+ },
+ "IT/region:Latium/archipel:Îles Pontines/ile:Ventotene": {
+  "alias": [
+   "Ventotene Island"
+  ],
+  "libelles": {
+   "de": "Ventotene",
+   "en": "Ventotene",
+   "es": "Pandataria",
+   "fr": "Ventotene",
+   "it": "Isola di Ventotene",
+   "nl": "Ventotene"
+  },
+  "wikidata": "Q1085906"
+ },
+ "IT/region:Toscane/archipel:Archipel toscan": {
+  "alias": [],
+  "libelles": {
+   "de": "Toskanischer Archipel",
+   "en": "Tuscan Archipelago",
+   "es": "Archipiélago Toscano",
+   "fr": "archipel toscan",
+   "it": "Arcipelago toscano",
+   "nl": "Toscaanse Archipel",
+   "pl": "Wyspy Toskańskie"
+  },
+  "wikidata": "Q212203"
+ },
+ "IT/region:Toscane/archipel:Archipel toscan/ile:Capraia": {
+  "alias": [
+   "Capraia Island"
+  ],
+  "libelles": {
+   "de": "Capraia",
+   "en": "Capraia",
+   "es": "Capraia",
+   "fr": "île de Capraia",
+   "it": "Capraia",
+   "pl": "Capraia"
+  },
+  "wikidata": "Q3593349"
+ },
+ "IT/region:Toscane/archipel:Archipel toscan/ile:Giglio": {
+  "alias": [],
+  "libelles": {
+   "de": "Isola del Giglio",
+   "en": "Giglio",
+   "es": "Isla del Giglio",
+   "fr": "Isola del Giglio",
+   "it": "Isola del Giglio",
+   "nl": "Isola del Giglio",
+   "pl": "Isola del Giglio"
+  },
+  "wikidata": "Q204152"
+ },
+ "IT/region:Toscane/archipel:Archipel toscan/ile:Île d'Elbe": {
+  "alias": [
+   "Elba Island"
+  ],
+  "libelles": {
+   "de": "Elba",
+   "en": "Elba",
+   "es": "Isla de Elba",
+   "fr": "île d'Elbe",
+   "it": "isola d'Elba",
+   "nl": "Elba",
+   "pl": "Elba"
+  },
+  "wikidata": "Q45328"
  },
  "JM": {
   "alias": [
@@ -1872,6 +2755,44 @@
   },
   "wikidata": "Q760"
  },
+ "MA/region:Casablanca-Settat": {
+  "alias": [],
+  "libelles": {
+   "de": "Casablanca-Settat",
+   "en": "Casablanca-Settat",
+   "es": "Casablanca-Settat",
+   "fr": "Casablanca-Settat",
+   "it": "Casablanca-Settat",
+   "pl": "Casablanca-Sattat"
+  },
+  "wikidata": "Q19843788"
+ },
+ "MA/region:Rabat-Salé-Kénitra": {
+  "alias": [],
+  "libelles": {
+   "de": "Rabat-Salé-Kénitra",
+   "en": "Rabat-Salé-Kénitra",
+   "es": "Rabat-Salé-Kénitra",
+   "fr": "Rabat-Salé-Kénitra",
+   "it": "Rabat-Salé-Kenitra",
+   "nl": "Rabat-Salé-Kénitra",
+   "pl": "Rabat-Sala-Al-Kunajtira"
+  },
+  "wikidata": "Q19951239"
+ },
+ "MA/region:Souss-Massa": {
+  "alias": [],
+  "libelles": {
+   "de": "Souss-Massa-Draâ",
+   "en": "Suss-Massa-Draa",
+   "es": "Sus-Masa-Draa",
+   "fr": "Daraa-Tafilalt",
+   "it": "Souss-Massa-Draâ",
+   "nl": "Souss-Massa-Daraâ",
+   "pl": "Sus-Masa-Dara"
+  },
+  "wikidata": "Q264529"
+ },
  "MF": {
   "alias": [
    "Saint-Martin (Antilles françaises)",
@@ -1888,7 +2809,7 @@
    "fr": "Saint-Martin",
    "it": "Saint-Martin",
    "nl": "Sint-Maarten",
-   "pap": "Sint Maarten (Fransia)",
+   "pap": "Sint Maarten",
    "pl": "Saint-Martin"
   },
   "wikidata": "Q126125"
@@ -1926,7 +2847,7 @@
    "fr": "Saint-Martin",
    "it": "Saint-Martin",
    "nl": "Sint-Maarten",
-   "pap": "Sint Maarten (Fransia)",
+   "pap": "Sint Maarten",
    "pl": "Saint-Martin"
   },
   "wikidata": "Q126125"
@@ -2016,6 +2937,49 @@
   },
   "wikidata": "Q13353"
  },
+ "MU/ile:Rodrigues": {
+  "alias": [
+   "Île Rodrigues",
+   "Rodrigues Islands",
+   "Rodriguez",
+   "Rodriguez Island"
+  ],
+  "libelles": {
+   "de": "Rodrigues",
+   "en": "Rodrigues",
+   "es": "Rodrigues",
+   "fr": "Rodrigues",
+   "it": "Rodrigues",
+   "nl": "Rodrigues",
+   "pl": "Rodrigues"
+  },
+  "wikidata": "Q208668"
+ },
+ "MV/archipel:Atoll de Malé Nord": {
+  "alias": [],
+  "libelles": {
+   "de": "Nord-Malé-Atoll",
+   "en": "North Malé Atoll",
+   "fr": "Atoll Malé Nord",
+   "nl": "Noordelijke Malé-atol"
+  },
+  "wikidata": "Q957950"
+ },
+ "NC/ile:Île des Pins": {
+  "alias": [
+   "Isle of Pines, New Caledonia"
+  ],
+  "libelles": {
+   "de": "Pinieninsel",
+   "en": "Isle of Pines",
+   "es": "Isla de Los Pinos",
+   "fr": "île des Pins",
+   "it": "Isola dei Pini",
+   "nl": "Île des Pins",
+   "pl": "Île des Pins"
+  },
+  "wikidata": "Q292500"
+ },
  "PA": {
   "alias": [
    "République du Panama",
@@ -2095,10 +3059,10 @@
  },
  "PA/region:Guna Yala/archipel:San Blas/ile:Mulatupu": {
   "alias": [
-   "Muladup",
-   "Mula-Dup / Sachar'dii"
+   "Muladup"
   ],
   "libelles": {
+   "en": "Mula-Dup / Sachar'dii",
    "es": "Mulatupu",
    "nl": "Mulatupo"
   },
@@ -2126,6 +3090,21 @@
    "nl": "Ustupo"
   },
   "wikidata": "Q3254645"
+ },
+ "PG/archipel:Archipel des Louisiades/ile:Misima": {
+  "alias": [
+   "St. Aignan"
+  ],
+  "libelles": {
+   "de": "Misima",
+   "en": "Misima Island",
+   "es": "Isla Misima",
+   "fr": "Misima",
+   "it": "Misima",
+   "nl": "Misima",
+   "pl": "Misima Island"
+  },
+  "wikidata": "Q1938851"
  },
  "PR": {
   "alias": [
@@ -2343,6 +3322,271 @@
    "pl": "Vieques"
   },
   "wikidata": "Q737624"
+ },
+ "PT/region:Alentejo": {
+  "alias": [],
+  "libelles": {
+   "de": "Alentejo Litoral",
+   "en": "Alentejo Litoral Subregion",
+   "es": "Alentejo Litoral",
+   "fr": "Alentejo littoral",
+   "it": "Alentejo Litorale",
+   "nl": "Alentejo Litoral Subregion"
+  },
+  "wikidata": "Q644592"
+ },
+ "PT/region:Algarve": {
+  "alias": [],
+  "libelles": {
+   "de": "Algarve",
+   "en": "Algarve",
+   "es": "Algarve",
+   "fr": "Algarve",
+   "it": "Algarve",
+   "nl": "Algarve",
+   "pl": "Algarve"
+  },
+  "wikidata": "Q26831"
+ },
+ "PT/region:Açores": {
+  "alias": [
+   "région autonome des Açores",
+   "Autonomous Region of Azores",
+   "The Azores",
+   "Autonomous Region of the Azores",
+   "Região NUTS III de Portugal"
+  ],
+  "libelles": {
+   "de": "Azoren",
+   "en": "Azores",
+   "es": "Azores",
+   "fr": "Açores",
+   "it": "Azzorre",
+   "nl": "Azoren",
+   "pap": "Azores",
+   "pl": "Azory"
+  },
+  "wikidata": "Q25263"
+ },
+ "PT/region:Açores/ile:Corvo": {
+  "alias": [],
+  "libelles": {
+   "de": "Corvo",
+   "en": "Corvo Island",
+   "es": "Isla de Corvo",
+   "fr": "Corvo",
+   "it": "Corvo",
+   "nl": "Corvo",
+   "pl": "Corvo"
+  },
+  "wikidata": "Q954488"
+ },
+ "PT/region:Açores/ile:Faial": {
+  "alias": [
+   "Fayal"
+  ],
+  "libelles": {
+   "de": "Ilha do Faial",
+   "en": "Faial Island",
+   "es": "Isla de Faial",
+   "fr": "Faial",
+   "it": "Faial",
+   "nl": "Faial",
+   "pl": "Faial"
+  },
+  "wikidata": "Q657187"
+ },
+ "PT/region:Açores/ile:Graciosa": {
+  "alias": [],
+  "libelles": {
+   "de": "Graciosa",
+   "en": "Graciosa Island",
+   "es": "Isla Graciosa",
+   "fr": "Graciosa",
+   "it": "Graciosa",
+   "nl": "Graciosa",
+   "pl": "Graciosa"
+  },
+  "wikidata": "Q592315"
+ },
+ "PT/region:Açores/ile:Pico": {
+  "alias": [
+   "Ilha do Pico"
+  ],
+  "libelles": {
+   "de": "Pico",
+   "en": "Pico Island",
+   "es": "Isla del Pico",
+   "fr": "Pico",
+   "it": "Pico",
+   "nl": "Pico",
+   "pl": "Pico"
+  },
+  "wikidata": "Q210811"
+ },
+ "PT/region:Açores/ile:São Jorge": {
+  "alias": [],
+  "libelles": {
+   "de": "São Jorge",
+   "en": "São Jorge Island",
+   "es": "Isla de São Jorge",
+   "fr": "São Jorge",
+   "it": "São Jorge",
+   "nl": "São Jorge",
+   "pl": "São Jorge"
+  },
+  "wikidata": "Q743362"
+ },
+ "PT/region:Açores/ile:São Miguel": {
+  "alias": [
+   "Ilha de São Miguel",
+   "The Green island",
+   "San Miguel island",
+   "St. Michael's"
+  ],
+  "libelles": {
+   "de": "São Miguel",
+   "en": "São Miguel Island",
+   "es": "São Miguel",
+   "fr": "São Miguel",
+   "it": "São Miguel",
+   "nl": "São Miguel",
+   "pl": "São Miguel"
+  },
+  "wikidata": "Q209036"
+ },
+ "PT/region:Açores/ile:Terceira": {
+  "alias": [
+   "Terceire"
+  ],
+  "libelles": {
+   "de": "Terceira",
+   "en": "Terceira Island",
+   "es": "Isla Terceira",
+   "fr": "Terceira",
+   "it": "Terceira",
+   "nl": "Terceira",
+   "pl": "Terceira"
+  },
+  "wikidata": "Q215074"
+ },
+ "PT/region:Lisbonne": {
+  "alias": [],
+  "libelles": {
+   "de": "Lissabon",
+   "en": "Lisbon",
+   "es": "Lisboa",
+   "fr": "Lisbonne",
+   "it": "Lisbona",
+   "nl": "Lissabon",
+   "pap": "Lisboa",
+   "pl": "Lizbona"
+  },
+  "wikidata": "Q597"
+ },
+ "PT/region:Madère": {
+  "alias": [
+   "région autonome de Madère",
+   "région de Madère",
+   "Autonomous Region of Madeira",
+   "Madeira Autonomous Region",
+   "Pearl of the Atlantic"
+  ],
+  "libelles": {
+   "de": "Madeira",
+   "en": "Madeira",
+   "es": "Madeira",
+   "fr": "Madère",
+   "it": "Madera",
+   "nl": "Madeira",
+   "pap": "Madeira",
+   "pl": "Madera"
+  },
+  "wikidata": "Q26253"
+ },
+ "PT/region:Région Centre": {
+  "alias": [
+   "Região do Centro",
+   "Central Portugal"
+  ],
+  "libelles": {
+   "de": "Região Centro",
+   "en": "Centro region",
+   "es": "Región Centro",
+   "fr": "région Centre",
+   "it": "Centro",
+   "nl": "Centro",
+   "pl": "Region Centrum"
+  },
+  "wikidata": "Q27569"
+ },
+ "SB/ile:Ghizo": {
+  "alias": [],
+  "libelles": {
+   "de": "Ghizo",
+   "en": "Ghizo Island",
+   "es": "Isla de Ghizo",
+   "fr": "Ghizo",
+   "nl": "Ghizo"
+  },
+  "wikidata": "Q1136228"
+ },
+ "SB/ile:Guadalcanal": {
+  "alias": [
+   "Operation Watchtower",
+   "Battle of Guadalcanal"
+  ],
+  "libelles": {
+   "de": "Schlacht um Guadalcanal",
+   "en": "Guadalcanal campaign",
+   "es": "Campaña de Guadalcanal",
+   "fr": "bataille de Guadalcanal",
+   "it": "campagna di Guadalcanal",
+   "nl": "Slag om Guadalcanal",
+   "pl": "Walki o Guadalcanal"
+  },
+  "wikidata": "Q217145"
+ },
+ "SC/ile:La Digue": {
+  "alias": [],
+  "libelles": {
+   "de": "La Digue",
+   "en": "La Digue",
+   "es": "La Digue",
+   "fr": "La Digue",
+   "it": "La Digue",
+   "nl": "La Digue",
+   "pl": "La Digue"
+  },
+  "wikidata": "Q581154"
+ },
+ "SC/ile:Mahé": {
+  "alias": [
+   "Mahé Island"
+  ],
+  "libelles": {
+   "de": "Mahé",
+   "en": "Mahé",
+   "es": "Mahé",
+   "fr": "Mahé",
+   "it": "Mahé",
+   "nl": "Mahé",
+   "pl": "Mahé"
+  },
+  "wikidata": "Q219642"
+ },
+ "SC/ile:Praslin": {
+  "alias": [],
+  "libelles": {
+   "de": "Praslin",
+   "en": "Praslin",
+   "es": "Praslin",
+   "fr": "Praslin",
+   "it": "Praslin",
+   "nl": "Praslin",
+   "pl": "Praslin"
+  },
+  "wikidata": "Q581819"
  },
  "SX": {
   "alias": [
@@ -2590,6 +3834,41 @@
   },
   "wikidata": "Q426843"
  },
+ "TO/archipel:Vavaʻu": {
+  "alias": [],
+  "libelles": {
+   "de": "Vavaʻu",
+   "en": "Vava‘u",
+   "es": "Vava'u",
+   "fr": "Vava'u",
+   "it": "Vava'u",
+   "nl": "Vava'u",
+   "pl": "Vava'u"
+  },
+  "wikidata": "Q4102091"
+ },
+ "TR/region:Antalya/ile:Kekova": {
+  "alias": [
+   "Apollonie de Lycie"
+  ],
+  "libelles": {},
+  "wikidata": "Q2666727"
+ },
+ "TR/region:Muğla": {
+  "alias": [
+   "Province de Muğla"
+  ],
+  "libelles": {
+   "de": "Muğla",
+   "en": "Muğla Province",
+   "es": "Provincia de Muğla",
+   "fr": "Muğla",
+   "it": "provincia di Muğla",
+   "nl": "Muğla",
+   "pl": "Muğla"
+  },
+  "wikidata": "Q123934"
+ },
  "TT": {
   "alias": [
    "République de Trinité-et-Tobago",
@@ -2738,7 +4017,7 @@
    "en": "United States",
    "es": "Estados Unidos",
    "fr": "États-Unis",
-   "it": "Stati Uniti",
+   "it": "Stati Uniti d'America",
    "nl": "Verenigde Staten",
    "pap": "Estadonan Uni di Merka",
    "pl": "Stany Zjednoczone"
@@ -2870,17 +4149,21 @@
   },
   "wikidata": "Q3030402"
  },
- "US/region:Floride/ile:Watson Island": {
-  "alias": [],
+ "US/region:Hawaï/ile:Kauai": {
+  "alias": [
+   "Kaua'i",
+   "Liste de films tournés à Kauai"
+  ],
   "libelles": {
-   "en": "Watson Island",
-   "es": "Isla Watson",
-   "fr": "Watson Island",
-   "it": "Watson Island",
-   "nl": "Watson Island",
-   "pl": "Watson Island"
+   "de": "Kauaʻi",
+   "en": "Kauaʻi",
+   "es": "Kauai",
+   "fr": "Kauai",
+   "it": "Kauai",
+   "nl": "Kauai",
+   "pl": "Kauai"
   },
-  "wikidata": "Q9009720"
+  "wikidata": "Q201026"
  },
  "VC": {
   "alias": [
@@ -2964,6 +4247,19 @@
    "pl": "Mustique"
   },
   "wikidata": "Q607357"
+ },
+ "VC/archipel:Grenadines/ile:Union Island": {
+  "alias": [],
+  "libelles": {
+   "de": "Union Island",
+   "en": "Union Island",
+   "es": "Unión",
+   "fr": "Union",
+   "it": "Union Island",
+   "nl": "Union Island",
+   "pl": "Union Island"
+  },
+  "wikidata": "Q536311"
  },
  "VC/archipel:Tobago Cays": {
   "alias": [],
@@ -3189,6 +4485,19 @@
    "pl": "La Sola"
   },
   "wikidata": "Q1799150"
+ },
+ "VE/ile:Isla La Tortuga": {
+  "alias": [],
+  "libelles": {
+   "de": "La Tortuga",
+   "en": "La Tortuga Island",
+   "es": "Isla La Tortuga",
+   "fr": "île de la Tortue",
+   "it": "La Tortuga",
+   "nl": "La Tortuga",
+   "pl": "Tortuga"
+  },
+  "wikidata": "Q130348"
  },
  "VE/ile:Isla de Aves": {
   "alias": [
@@ -3691,5 +5000,63 @@
    "nl": "Water Island"
   },
   "wikidata": "Q679803"
+ },
+ "VU/ile:Éfaté": {
+  "alias": [
+   "Île Vate"
+  ],
+  "libelles": {
+   "de": "Efate",
+   "en": "Efate",
+   "es": "Éfaté",
+   "fr": "Éfaté",
+   "it": "Éfaté",
+   "nl": "Efate",
+   "pl": "Éfaté"
+  },
+  "wikidata": "Q266594"
+ },
+ "WS/ile:Upolu": {
+  "alias": [
+   "Île d'Upolu",
+   "Upolu Island"
+  ],
+  "libelles": {
+   "de": "Upolu",
+   "en": "Upolu",
+   "es": "Upolu",
+   "fr": "Upolu",
+   "it": "Upolu",
+   "nl": "Upolu",
+   "pl": "Upolu"
+  },
+  "wikidata": "Q274569"
+ },
+ "YT/ile:Grande-Terre": {
+  "alias": [
+   "Mahoré"
+  ],
+  "libelles": {
+   "de": "Maore",
+   "en": "Grande-Terre",
+   "es": "Grande-Terre",
+   "fr": "Grande-Terre",
+   "it": "Maore",
+   "pl": "Grande-Terre"
+  },
+  "wikidata": "Q3110238"
+ },
+ "YT/ile:Petite-Terre": {
+  "alias": [],
+  "libelles": {
+   "de": "Pamanzi",
+   "en": "Pamanzi",
+   "es": "Pamanzi",
+   "fr": "Petite-Terre",
+   "it": "Isola Pamanzi",
+   "nl": "Pamanzi",
+   "pl": "Pamanzi"
+  },
+  "wikidata": "Q1153273"
  }
 }
