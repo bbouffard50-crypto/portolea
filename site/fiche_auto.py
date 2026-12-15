@@ -118,7 +118,7 @@ def passages():
     """{clé du lieu : passage des guides}."""
     res = {}
     secteurs = {}
-    for chemin in sorted(GUIDES.glob("0[1-4]-*.md")):
+    for chemin in sorted(GUIDES.glob("0[1-5]-*.md")):
         h2 = None
         for s in lire_guide(chemin):
             if s["niveau"] == 2:

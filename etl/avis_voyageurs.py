@@ -59,22 +59,22 @@ SOURCES = {
 # britanniques et néerlandais ; le Département d'État n'en a pas pour les États-Unis et leurs territoires.
 FR = {"AG": "antigua-et-barbuda", "BS": "bahamas", "BB": "barbade", "CU": "cuba", "DM": "dominique", "DO": "republique-dominicaine",
       "GD": "grenade", "HT": "haiti", "JM": "jamaique", "KN": "saint-christophe-et-nieves", "LC": "sainte-lucie",
-      "VC": "saint-vincent-et-les-grenadines", "TT": "trinite-et-tobago", "VE": "venezuela", "US": "etats-unis"}
+      "VC": "saint-vincent-et-les-grenadines", "TT": "trinite-et-tobago", "PA": "panama", "VE": "venezuela", "US": "etats-unis"}
 US = {"AG": ("Antigua and Barbuda",), "AI": ("Anguilla",), "AW": ("Aruba",), "BB": ("Barbados",),
       "BQ": ("Bonaire", "Saba and Sint Eustatius"), "BS": ("The Bahamas",), "BL": ("Saint Barthelemy",), "CU": ("Cuba",),
       "CW": ("Curaçao",), "DM": ("Dominica",), "DO": ("Dominican Republic",), "GD": ("Grenada",), "GP": ("Guadeloupe",),
       "HT": ("Haiti",), "JM": ("Jamaica",), "KN": ("Saint Kitts and Nevis",), "KY": ("Cayman Islands",), "LC": ("Saint Lucia",),
-      "MF": ("French Saint Martin",), "MQ": ("Martinique",), "MS": ("Montserrat",), "SX": ("Sint Maarten",),
+      "MF": ("French Saint Martin",), "MQ": ("Martinique",), "MS": ("Montserrat",), "PA": ("Panama",), "SX": ("Sint Maarten",),
       "TC": ("Turks and Caicos Islands",), "TT": ("Trinidad and Tobago",), "VC": ("Saint Vincent and the Grenadines",),
       "VE": ("Venezuela",), "VG": ("British Virgin Islands",)}
 UK = {"AG": "antigua-and-barbuda", "AI": "anguilla", "AW": "aruba", "BB": "barbados", "BQ": "bonaire-st-eustatius-saba",
       "BS": "bahamas", "BL": "st-martin-and-st-barthelemy", "CU": "cuba", "CW": "curacao", "DM": "dominica",
       "DO": "dominican-republic", "GD": "grenada", "GP": "guadeloupe", "HT": "haiti", "JM": "jamaica", "KN": "st-kitts-and-nevis",
-      "KY": "cayman-islands", "LC": "st-lucia", "MF": "st-martin-and-st-barthelemy", "MQ": "martinique", "MS": "montserrat",
+      "KY": "cayman-islands", "LC": "st-lucia", "MF": "st-martin-and-st-barthelemy", "MQ": "martinique", "MS": "montserrat", "PA": "panama",
       "SX": "st-maarten", "TC": "turks-and-caicos-islands", "TT": "trinidad-and-tobago", "US": "usa",
       "VC": "st-vincent-and-the-grenadines", "VE": "venezuela", "VG": "british-virgin-islands"}
 CA = ("AG", "AI", "AW", "BB", "BL", "BQ", "BS", "CU", "CW", "DM", "DO", "GD", "GP", "HT", "JM", "KN", "KY", "LC", "MF", "MQ",
-      "MS", "PR", "SX", "TC", "TT", "US", "VC", "VE", "VG", "VI")
+      "MS", "PA", "PR", "SX", "TC", "TT", "US", "VC", "VE", "VG", "VI")
 
 MOIS = {m: i + 1 for i, m in enumerate(("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
                                         "octobre", "novembre", "décembre"))}

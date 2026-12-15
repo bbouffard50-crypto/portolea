@@ -49,6 +49,7 @@
     "MF",
     "MQ",
     "MS",
+    "PA",
     "PR",
     "SX",
     "TC",
@@ -170,6 +171,13 @@
         "BQ/ile:Bonaire",
         "CW",
         "VE"
+      ]
+    },
+    {
+      "nom": "Panama : San Blas",
+      "texte": "L’archipel de San Blas est la terre autonome des Guna : des cayes de sable derrière le récif, des villages traditionnels et une taxe à chaque communauté. Clearance à El Porvenir ; l’extrême est, vers la Colombie, est déconseillé.",
+      "zones": [
+        "PA"
       ]
     }
   ],

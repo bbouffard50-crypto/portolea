@@ -449,6 +449,28 @@
   "superficie_km2": 102,
   "wikidata": "Q13353"
  },
+ "PA": {
+  "capitale": "Panama",
+  "fuseaux": [
+   "Amérique/Panama"
+  ],
+  "indicatif": "+507",
+  "langues": [
+   "espagnol"
+  ],
+  "monnaies": [
+   "Balboa (PAB)",
+   "dollar des États-Unis (USD)"
+  ],
+  "population": 4570133,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 3475,
+   "nom": "Barú"
+  },
+  "superficie_km2": 74177,
+  "wikidata": "Q804"
+ },
  "PR": {
   "capitale": "San Juan",
   "fuseaux": [

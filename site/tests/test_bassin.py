@@ -27,12 +27,12 @@ class Antilles(unittest.TestCase):
     def test_bassin_courant(self):
         b = bassin.courant()
         self.assertEqual((b["cle"], b["slug"]["fr"], b["nom"]["fr"]), ("antilles", "antilles", "Antilles"))
-        self.assertEqual(len(b["pays"]), 31)
+        self.assertEqual(len(b["pays"]), 32)  # Panama (D110)
         self.assertEqual(b["emprise"], {"lat": (5.0, 30.0), "lon": (-90.0, -55.0)})
         self.assertEqual(bassin.chemin(b, "en"), "/en/caribbean/")
         self.assertEqual(donnees.BASSIN, "antilles")
         self.assertEqual((donnees.DU_BASSIN, donnees.AU_BASSIN, donnees.ETENDUE_MAJ), ("des Antilles", "aux Antilles", "De Miami au Venezuela"))
-        self.assertEqual(len(donnees.REGIONS), 6)
+        self.assertEqual(len(donnees.REGIONS), 7)  # Panama : San Blas (D110)
         self.assertEqual({c.split("/")[0] for _, _, cles in donnees.REGIONS for c in cles} | donnees.HORS_ACCUEIL, set(b["pays"]))
 
     def test_pays_depuis_la_table(self):
