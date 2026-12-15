@@ -301,9 +301,8 @@ def rubrique_active(html, chemin, cartes):
     return re.sub(rf'(<a class="n-btn n-btn--discret") (href="/{donnees.LANGUE}/(?:{motif})/)', r'\1 aria-current="page" \2', entete) + fin + reste
 
 
-def liens_bassins(gabarit):
-    """Nav et pied du gabarit : un lien par bassin (D101). Avec un seul bassin, les libellés restent génériques."""
-    bassins = donnees.bassin.tous()
+def liens_bassins(gabarit, bassins):
+    """Nav et pied du gabarit : un lien par bassin publié (D101, D109). Avec un seul bassin, les libellés restent génériques."""
     seul = len(bassins) == 1
     lg = donnees.LANGUE
     menu, destinations, hubs = [], [], []
@@ -313,9 +312,10 @@ def liens_bassins(gabarit):
         destinations.append(f'<li><a href="{chemin}">{"Toutes les destinations" if seul else f"Destinations {du}"}</a></li>')
         hubs += [f'<li><a href="{chemin}{donnees.TYPES["mouillage"][0]}/">Mouillages {du}</a></li>',
                  f'<li><a href="{chemin}{donnees.TYPES["port_marina"][0]}/">Ports et marinas {du}</a></li>']
-    carte = f'<li><a href="{page_carte.CHEMIN}">{page_carte.TITRE}</a></li>'
+    carte = [f'<li><a href="{page_carte.CHEMIN}">{page_carte.TITRE}</a></li>']
+    carte += [f'<li><a href="{page_carte.chemin(b)}">{page_carte.titre(b)}</a></li>' for b in bassins if b["cle"] != donnees.B["cle"]]
     return (gabarit.replace("{{nav_bassins}}", "\n            ".join(menu)).replace("{{carte_titre}}", page_carte.TITRE)
-            .replace("{{pied_bassins}}", "\n          ".join(destinations + [carte] + hubs)))
+            .replace("{{pied_bassins}}", "\n          ".join(destinations + carte + hubs)))
 
 
 class _Brouillon(str):
@@ -339,9 +339,10 @@ def sortir(page, cle, brouillons):
 
 
 def assembler():
-    gabarit = liens_bassins((ICI / "pages/gabarit.html").read_text(encoding="utf-8"))
-    corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
     d = donnees.charger()
+    publies = donnees.bassins_publies(d) or [donnees.B]  # D109 : la nav, le pied et l'accueil ne citent que les bassins publiés
+    gabarit = liens_bassins((ICI / "pages/gabarit.html").read_text(encoding="utf-8"), publies)
+    corps = re.search(r"<!-- corps -->\n(.*)<!-- /corps -->", gabarit, re.S).group(1)
     a_construire = [(nom, None, True) for nom in fiches()]  # (nom de fiche, fiche automatique ou None, aperçu)
     redigees = {json.loads((ICI / "contenu/lieux" / f"{nom}.json").read_text(encoding="utf-8"))["lieu"] for nom in fiches()}
     photos, videos = fiche_auto.photos_validees(), fiche_auto.videos_validees()
@@ -352,9 +353,17 @@ def assembler():
         a_construire.append((nom, fiche, nom in ECHANTILLONS))
     # Classement des mouillages (D045) : tous les scores d'abord, chaque fiche connaît ensuite son rang et la note de ses voisins
     scores = dict(page_lieu.score_du_lieu(d, nom, fiche) for nom, fiche, _ in a_construire)
-    rangs = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "mouillage"})
-    rangs["ports"] = classement.calculer(d, {k: s for k, s in scores.items() if s and s["genre"] == "port"}, "port")  # D052 : « Top port » à part
-    rangs["notes"].update(rangs["ports"]["notes"])  # la note d'un port voisin, sur la carte et dans la liste
+    # D109 : un classement par bassin, sur les seuls lieux du bassin ; les fiches et l'itinéraire lisent leur fusion.
+    par_bassin = {}
+    for b in donnees.bassin.tous():
+        v = donnees.vue(d, b)
+        cles = {x["ext_key"] for x in v["lieux"]}
+        r = classement.calculer(v, {k: s for k, s in scores.items() if k in cles and s and s["genre"] == "mouillage"})
+        r["ports"] = classement.calculer(v, {k: s for k, s in scores.items() if k in cles and s and s["genre"] == "port"}, "port")  # D052 : « Top port » à part
+        r["notes"].update(r["ports"]["notes"])  # la note d'un port voisin, sur la carte et dans la liste
+        par_bassin[b["cle"]] = (v, r)
+    rangs = classement.fusionner([r for _, r in par_bassin.values()])
+    ici, rangs_ici = par_bassin[donnees.B["cle"]]  # le bassin courant : accueil, carte et itinéraire (lot 3 de D109 : le monde)
     # Audit P-E1 : chaque fiche est datée (D076) dès sa construction, puis son HTML attend sur disque l'assemblage final ;
     # seuls ses titre, chemin et données de recherche restent en mémoire.
     registre, maj_fiches.NOUVEAU, brouillons = maj_fiches.lire(), {}, disque.Fichiers()
@@ -364,8 +373,8 @@ def assembler():
         maj_fiches.NOUVEAU.update(maj_fiches.dater([page], registre, date.today()))
         pages_lieux.append(ranger(page, brouillons))
     exemple = next((p["relatif"] for p in pages_lieux if p["nom"] == "tyrrel-bay"), d["chemins"]["GD/archipel:Grenadines/ile:Carriacou"])
-    pages_zones = page_zone.construire(d, {p["relatif"] for p in pages_lieux}, rangs)
-    pages = [page_accueil.construire(d, exemple, rangs)] + pages_lieux + pages_zones
+    pages_zones = [p for v, r in par_bassin.values() for p in page_zone.construire(v, {p["relatif"] for p in pages_lieux}, r)]
+    pages = [page_accueil.construire(ici, exemple, rangs_ici, [donnees.vue(d, b) for b in publies])] + pages_lieux + pages_zones
 
     styles = feuille()
     scripts = {nom: (ICI / "assets" / nom).read_text(encoding="utf-8") for nom in SCRIPTS}
@@ -374,7 +383,7 @@ def assembler():
                        ensure_ascii=False, separators=(",", ":"))
     # Calendrier des événements (D039) : le générateur d'itinéraire le lit au premier calcul
     agenda = json.dumps(evenements.publics(evenements.lire(), d["chemins_lieux"]), ensure_ascii=False, separators=(",", ":"))
-    itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(d, a_construire, rangs)
+    itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(ici, a_construire, rangs)
     fichiers = disque.Fichiers({"assets/site.css": styles, "assets/recherche.json": index, "assets/evenements.json": agenda,
                 "assets/compte.css": (ICI / "assets/compte.css").read_text(encoding="utf-8"),  # pages du compte seulement (D038)
                 "assets/papiers.css": (ICI / "assets/papiers.css").read_text(encoding="utf-8"),  # onglet Bateau et équipage (D099)
@@ -388,7 +397,8 @@ def assembler():
                 "assets/itineraire-fiches.json": json.dumps(itineraire_fiches, ensure_ascii=False, separators=(",", ":")),
                 "assets/itineraire-cotes.json": (ICI / "contenu/cotes.json").read_text(encoding="utf-8"),  # côtes des planches (etl/portes_passage.py --cotes)
                 "assets/itineraire-large.json": itineraire_large(itineraire_moteur), "assets/cine3d.js": cine3d(),  # D086 : cinéma 3D
-                "assets/zones.json": json.dumps(page_carte.zones(d), ensure_ascii=False, separators=(",", ":"))})  # D060 lot B : zones de la carte du bassin ; sur disque (audit P-E1)
+                **{f"assets/{page_carte.fichier_zones(b)}": json.dumps(page_carte.zones(par_bassin[b["cle"]][0]), ensure_ascii=False, separators=(",", ":"))
+                   for b in publies}})  # D060 lot B : zones de la carte du bassin ; sur disque (audit P-E1)
     fichiers.update({f"assets/{nom}": texte for nom, texte in scripts.items()})
     # Les pages lient la feuille, les scripts et l'index avec une version tirée de leur contenu : un navigateur qui
     # garde l'ancienne feuille en cache ne l'applique plus au nouveau HTML.
@@ -436,7 +446,7 @@ def assembler():
         page_fixe("mentions-legales", "Mentions légales", "Éditeur, directeur de la publication et hébergeur du site Portolea.",
                   graphe=lambda c, u: [ariane("Mentions légales", u)])]
     itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
-    carte = [page_carte.construire(d)]  # D060 lot B : la carte du bassin, dans le plan du site
+    carte = [page_carte.construire(par_bassin[b["cle"]][0]) for b in publies]  # D060 lot B : la carte de chaque bassin (D109), dans le plan du site
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches
@@ -453,8 +463,8 @@ def assembler():
             "recherche_entete": "" if page is recherche else RECHERCHE_ENTETE,
             "scripts": "\n".join(f'<script src="/assets/{nom}?v={version}" defer></script>' for nom in page["scripts"]),
         }
-        fichiers[page["chemin"]] = (rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('href="/assets/avis.css"', f'href="/assets/avis.css?v={version}"')
-                                   .replace('data-zones="/assets/zones.json"', f'data-zones="/assets/zones.json?v={version}"'))
+        fichiers[page["chemin"]] = re.sub(r'(data-zones="/assets/zones[a-z0-9-]*\.json)"', rf'\1?v={version}"',  # D109 : une carte par bassin
+                                          rubrique_active(remplir(gabarit, valeurs), page["chemin"], id(page) in cartes).replace('href="/assets/avis.css"', f'href="/assets/avis.css?v={version}"'))
         if page.get("contenu_apercu", True) is None:
             continue
         # Aperçus : la page avec ses styles, ses données et ses scripts, sans dépendre d'aucun autre fichier.

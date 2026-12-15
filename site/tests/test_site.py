@@ -31,6 +31,7 @@ import passages  # noqa: E402
 import services_port  # noqa: E402
 
 D = donnees.charger()
+V = donnees.vue(D, donnees.B)  # D109 : l'accueil parle du bassin courant ; D garde tous les bassins
 FICHIERS = build.assembler()
 NOYAU = FICHIERS["assets/site.js"]  # D102 : les scripts lisent window.portolea (T, esc, sb…) : les harnais Node l'évaluent d'abord
 
@@ -183,11 +184,11 @@ def photo_du_fondateur(img):
 class Accueil(unittest.TestCase):
     def test_annuaire_couvre_tous_les_pays(self):
         couverts = {cle.split("/")[0] for _, _, cles in donnees.REGIONS for cle in cles} | donnees.HORS_ACCUEIL
-        self.assertEqual({z["pays"] for z in D["zones"]} - couverts, set())
+        self.assertEqual({z["pays"] for z in V["zones"]} - couverts, set())
 
     def test_chiffres_viennent_des_donnees(self):
         """D060 : les chiffres du héros, chacun dans son élément (nombre gabarisé par i18n) ; la description ne promet plus le hors ligne."""
-        t = donnees.totaux(D)
+        t = donnees.totaux(V)
         hero = re.search(r'<section class="h-hero".*?</section>', PAGE, re.S).group(0)
         for texte in (f"<li>{t['mouillages']} mouillages</li>", f"<li>{t['ports']} ports et marinas</li>", f"<li>{t['pays']} pays et territoires</li>"):
             self.assertIn(texte, hero)
@@ -258,13 +259,16 @@ class Accueil(unittest.TestCase):
 
     def test_autres_zones_a_partir_de_trois_escales(self):
         """D058 : plus de hub de type par zone ; l'accueil cite les autres zones (3 escales au moins) par leur page."""
-        autres = donnees.autres_zones(D, {i["cle"] for i in donnees.iles_phares(D)})
+        autres = donnees.autres_zones(V, {i["cle"] for i in donnees.iles_phares(V)})
         self.assertGreater(len(autres), 10)
         for z in autres:
             self.assertGreaterEqual(z["n"], donnees.SEUIL_AUTRES)
             self.assertTrue(z["url"].startswith("/fr/") and not z["url"].endswith(("/mouillages/", "/ports/")), z["url"])
         self.assertIn(", Saint-Vincent", [z["libelle"] for z in autres if z["nom"] == "Grenadines"][0])
-        self.assertNotIn("/mouillages/", PAGE.replace("/fr/antilles/mouillages/", ""))
+        page = PAGE
+        for b in donnees.bassins_publies(D):  # le pied cite le classement de chaque bassin (D109)
+            page = page.replace(donnees.libelles(b)["url"] + "mouillages/", "")
+        self.assertNotIn("/mouillages/", page)
 
     def test_liens_internes_connus(self):
         """Tout lien interne de l'accueil mène à une page construite (ou prévue : PAGES_FIXES) ; les crédits photo sortent vers Commons."""
@@ -363,7 +367,7 @@ class Accueil(unittest.TestCase):
             nav_page = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', FICHIERS[chemin], re.S).group(1)
             self.assertEqual(re.findall(r'aria-current="page" href="([^"]+)"', nav_page), [lien], chemin)
         menu = re.search(r'<details class="s-menu">(.*?)</details>', entete, re.S).group(1)
-        self.assertEqual(re.findall(r'href="([^"]+)"', menu), ["/fr/antilles/", "/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
+        self.assertEqual(re.findall(r'href="([^"]+)"', menu), ["/fr/antilles/", "/fr/mediterranee/", "/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/",
                                                                "/fr/qui-sommes-nous/", "/fr/contact/", "/fr/compte/inscription/"])
         liens = [h for h in re.findall(r'href="([^"]+)"', entete.split("<nav")[0]) if h != "/en/"]  # D043 : lien EN dès que l'accueil anglais est publié
         self.assertEqual(liens, ["/fr/"])
@@ -802,7 +806,8 @@ class ClassementFiche(unittest.TestCase):
         """D058 : plus de hub par zone ; le classement vit sur la page des mouillages des Antilles, liste classée, numéros, note."""
         self.assertNotIn("fr/martinique/mouillages/index.html", FICHIERS)
         self.assertNotIn("fr/iles-vierges-americaines/st-thomas/ports/index.html", FICHIERS)
-        self.assertFalse([c for c in FICHIERS if c.endswith(("/mouillages/index.html", "/ports/index.html")) and not c.startswith(("fr/antilles/", "en/", "de/", "es/", "pl/"))])
+        bassins = tuple(donnees.libelles(b)["url"].lstrip("/") for b in donnees.bassins_publies(D))  # un classement par bassin (D109)
+        self.assertFalse([c for c in FICHIERS if c.endswith(("/mouillages/index.html", "/ports/index.html")) and not c.startswith((*bassins, "en/", "de/", "es/", "pl/"))])
         bassin = FICHIERS["fr/antilles/mouillages/index.html"]
         rangs = re.findall(r'<li class="z-rang"><span class="z-rang__n">(\d+)</span>', bassin)
         self.assertGreaterEqual(len(rangs), 10)
@@ -1514,7 +1519,7 @@ class FichesAuto(unittest.TestCase):
         return FICHIERS[D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html"]
 
     def test_une_page_par_escale(self):
-        self.assertEqual(len(self.ESCALES), 753)  # doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
+        self.assertEqual(len(self.ESCALES), 792)  # 39 escales de Corse et de la Côte d'Azur (D109, 15/12) ; doublon OSM de Marina Casa de Campo archivé, Tyrell Bay Marina placée (13/12) ; 48 îles sans escale pourvues (D084, 03/12) ; The Baths (Virgin Gorda) ajoutée (D084, 03/12) ; osm/w375459494 archivé par le fondateur dans l'admin en ligne (28/11) ; lieux archivés par le fondateur dans l'admin (27/11, Guadeloupe surtout, Sainte-Luce) ; Privateer Bay (Norman Island) ajoutée par le fondateur (26/11) ; D047 (25/11) ; Anse Mabouyas retirée (interdit), Tobago Cays, Palm Island et PSV en mouillages (25/11) : repères de baie requalifiés, escales OpenStreetMap ; 292 la veille ; Salt Whistle Bay et Petite Martinique placées (D040)
         for lieu in self.ESCALES:
             self.assertIn(D["chemins_lieux"][lieu["ext_key"]].strip("/") + "/index.html", FICHIERS)
 

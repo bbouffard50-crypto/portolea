@@ -14,6 +14,12 @@
   // Petites Antilles à droite. Sur écran étroit, on part de la Jamaïque pour que l'arc reste lisible.
   var VUE = [[-85.5, 9.3], [-58.1, 21.1]];
   var VUE_ETROITE = [[-79, 9.3], [-58.1, 21.1]];
+  var LIMITES = [[-92, 4], [-52, 32]];
+  // D109 : la carte d'un autre bassin porte sa vue et ses limites.
+  if (plan.getAttribute('data-vue')) {
+    VUE = VUE_ETROITE = JSON.parse(plan.getAttribute('data-vue'));
+    LIMITES = JSON.parse(plan.getAttribute('data-limites'));
+  }
 
   function ouvrir(archive, zones) {
     outils.protocoles(archive, outils.polices(plan.getAttribute('data-polices')));
@@ -27,7 +33,7 @@
       carte = new maplibregl.Map({
         container: plan.querySelector('.m-plan__vue'), style: outils.style(plan), locale: outils.TEXTES, attributionControl: { compact: true },
         bounds: large ? VUE : VUE_ETROITE, fitBoundsOptions: { padding: large ? 0 : 8 },
-        maxBounds: [[-92, 4], [-52, 32]], minZoom: 3, maxZoom: 10,
+        maxBounds: LIMITES, minZoom: 3, maxZoom: 10,
         dragRotate: false, pitchWithRotate: false, touchPitch: false
       });
     } catch (erreur) { echec(); return; }  // pas de WebGL : le fond uni reste, l'annuaire suit

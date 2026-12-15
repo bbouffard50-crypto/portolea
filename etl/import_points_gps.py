@@ -48,22 +48,22 @@ TYPES = {
     "Point distinct non confirmé": "poi",
 }
 
-PAYS = bassin.noms_pays("fr", B["pays"])  # {code ISO: nom français} des pays du bassin (data/ref/pays.csv)
+PAYS = bassin.noms_pays("fr", list(bassin.par_pays()))  # {code ISO: nom français} des pays de tous les bassins (data/ref/pays.csv)
 NIVEAUX = ("region", "archipel", "ile")  # sous le pays, du plus large au plus précis
 
 
-def parse_coord(value, axis, ext_key):
+def parse_coord(value, axis, ext_key, b=B):
     if value.strip() == "":
         return None
     v = float(value)
-    bassin.verifier_position(v if axis == "lat" else None, v if axis == "lon" else None, B, ext_key)
+    bassin.verifier_position(v if axis == "lat" else None, v if axis == "lon" else None, b, ext_key)
     return v
 
 
-def zone_chain(z, ext_key):
-    """Liste ordonnée des zones (parent d'abord) ; la dernière est celle du point."""
+def zone_chain(z, ext_key, b=B):
+    """Liste ordonnée des zones (parent d'abord) ; la dernière est celle du point. Le pays doit être du bassin `b`."""
     pays = z["pays"].strip()
-    if pays not in PAYS:
+    if pays not in b["pays"]:
         raise ValueError(f"{ext_key}: pays inconnu {pays!r}")
     chain = [{"ext_key": pays, "parent": None, "niveau": "pays", "nom": PAYS[pays], "pays": pays}]
     for niveau in NIVEAUX:
@@ -75,7 +75,7 @@ def zone_chain(z, ext_key):
     return chain
 
 
-def build_records(points_rows, provenance_rows, zone_rows, reclassement_rows=()):
+def build_records(points_rows, provenance_rows, zone_rows, reclassement_rows=(), b=B):
     """`reclassement_rows` : repères (île, point) des guides près desquels OpenStreetMap place un mouillage : type « mouillage »."""
     prov = {(p["fiche"], p["spot"]): p for p in provenance_rows}
     zmap = {(z["fiche"], z["spot"]): z for z in zone_rows}
@@ -83,7 +83,7 @@ def build_records(points_rows, provenance_rows, zone_rows, reclassement_rows=())
     zones, records, seen = {}, [], set()
     for row in points_rows:
         key = (row["fiche"], row["spot"])
-        ext_key = f"{DATASET}/{row['fiche']}/{row['spot']}"
+        ext_key = f"{b['sources']['jeu_points']}/{row['fiche']}/{row['spot']}"
         if ext_key in seen:
             raise ValueError(f"{ext_key}: doublon")
         seen.add(ext_key)
@@ -91,11 +91,11 @@ def build_records(points_rows, provenance_rows, zone_rows, reclassement_rows=())
             raise ValueError(f"{ext_key}: type inconnu {row['type']!r}")
         if key not in zmap:
             raise ValueError(f"{ext_key}: zone manquante dans zones-points.csv")
-        chain = zone_chain(zmap[key], ext_key)
+        chain = zone_chain(zmap[key], ext_key, b)
         for z in chain:
             zones.setdefault(z["ext_key"], z)
-        lat = parse_coord(row["latitude_wgs84"], "lat", ext_key)
-        lon = parse_coord(row["longitude_wgs84"], "lon", ext_key)
+        lat = parse_coord(row["latitude_wgs84"], "lat", ext_key, b)
+        lon = parse_coord(row["longitude_wgs84"], "lon", ext_key, b)
         if (lat is None) != (lon is None):
             raise ValueError(f"{ext_key}: latitude et longitude doivent être toutes deux renseignées ou vides")
         p = prov.get(key, {})
@@ -104,7 +104,7 @@ def build_records(points_rows, provenance_rows, zone_rows, reclassement_rows=())
         note = row["note"] or None
         if r:
             note = f'{note + " · " if note else ""}Mouillage OpenStreetMap {r["osm_id"]} à {r["distance_m"]} m du repère {row["spot"]}'
-            lat, lon = parse_coord(r["lat"], "lat", ext_key), parse_coord(r["lon"], "lon", ext_key)  # le point du mouillage
+            lat, lon = parse_coord(r["lat"], "lat", ext_key, b), parse_coord(r["lon"], "lon", ext_key, b)  # le point du mouillage
         records.append({
             "ext_key": ext_key,
             "zone_key": chain[-1]["ext_key"],
@@ -142,21 +142,21 @@ def georef_type(escale, osm_nature):
     return "poi"
 
 
-def build_georef_records(rows):
+def build_georef_records(rows, b=B):
     zones, records, seen = {}, [], set()
     for row in rows:
-        ext_key = f"{DATASET_GUIDES}/{row['guide']}/{row['escale']}"
+        ext_key = f"{b['sources']['jeu_guides']}/{row['guide']}/{row['escale']}"
         if ext_key in seen:
             raise ValueError(f"{ext_key}: doublon")
         seen.add(ext_key)
         if row["statut"] not in COORD_GEOREF:
             raise ValueError(f"{ext_key}: statut inconnu {row['statut']!r}")
-        chain = zone_chain({**row, "region": row.get("region", "")}, ext_key)
+        chain = zone_chain({**row, "region": row.get("region", "")}, ext_key, b)
         for z in chain:
             zones.setdefault(z["ext_key"], z)
         status = COORD_GEOREF[row["statut"]]
-        lat = parse_coord(row["lat"], "lat", ext_key) if status != "nc" else None
-        lon = parse_coord(row["lon"], "lon", ext_key) if status != "nc" else None
+        lat = parse_coord(row["lat"], "lat", ext_key, b) if status != "nc" else None
+        lon = parse_coord(row["lon"], "lon", ext_key, b) if status != "nc" else None
         if status != "nc" and (lat is None or lon is None):
             raise ValueError(f"{ext_key}: coordonnées manquantes pour le statut {row['statut']}")
         records.append({
@@ -178,7 +178,7 @@ def build_georef_records(rows):
 TYPES_OSM = ("mouillage", "port_marina")
 
 
-def build_osm_records(rows, zones):
+def build_osm_records(rows, zones, b=B):
     """Escales OpenStreetMap (etl/escales_osm.py) : chaque ligne rattachée à une zone déjà connue (`zones` : clés)."""
     records, seen = [], set()
     for row in rows:
@@ -190,8 +190,8 @@ def build_osm_records(rows, zones):
             raise ValueError(f"{ext_key}: type inconnu {row['type']!r}")
         if row["zone_key"] not in zones:
             raise ValueError(f"{ext_key}: zone inconnue {row['zone_key']!r}")
-        lat = parse_coord(row["lat"], "lat", ext_key)
-        lon = parse_coord(row["lon"], "lon", ext_key)
+        lat = parse_coord(row["lat"], "lat", ext_key, b)
+        lon = parse_coord(row["lon"], "lon", ext_key, b)
         if lat is None or lon is None or not row["nom"].strip():
             raise ValueError(f"{ext_key}: nom et coordonnées obligatoires")
         records.append({
@@ -219,12 +219,23 @@ def load(corr=None):
     """Zones et lieux des sources, corrigés par l'admin (etl/corrections.py) ; `corr` remplace le fichier de corrections."""
     import corrections  # import tardif : corrections.py s'appuie sur ce module
 
-    z1, r1 = build_records(read_csv(CSV_POINTS), read_csv(CSV_PROVENANCE), read_csv(CSV_ZONES),
-                           read_csv(CSV_RECLASSEMENT) if CSV_RECLASSEMENT.exists() else ())
-    z2, r2 = build_georef_records(read_csv(CSV_GEOREF) + (read_csv(CSV_GEOREF_MQ) if CSV_GEOREF_MQ.exists() else []))
-    zones = {z["ext_key"]: z for z in z1 + z2}  # dict : ordre d'insertion conservé, parents d'abord
-    r3 = build_osm_records(read_csv(CSV_OSM), zones) if CSV_OSM.exists() else []
-    return corrections.appliquer(list(zones.values()), r1 + r2 + r3, corrections.lire() if corr is None else corr)
+    zones, records = {}, []  # dict : ordre d'insertion conservé, parents d'abord
+    for b in bassin.tous():  # chaque bassin lit les fichiers de son dossier (D101) ; un fichier absent ne compte pas
+        z, r = load_bassin(b, zones)
+        records += r
+    return corrections.appliquer(list(zones.values()), records, corrections.lire() if corr is None else corr)
+
+
+def load_bassin(b, zones):
+    """Les lieux d'un bassin, ses zones ajoutées à `zones` : points des guides, repères géoréférencés (georef-*.csv), escales OSM."""
+    raw = ROOT / b["sources"]["dossier"]
+    lire = lambda nom: read_csv(raw / nom) if (raw / nom).exists() else []  # noqa: E731
+    z1, r1 = build_records(lire(CSV_POINTS.name), lire(f"{CSV_PROVENANCE.parent.name}/{CSV_PROVENANCE.name}"),
+                           lire(CSV_ZONES.name), lire(CSV_RECLASSEMENT.name), b)
+    z2, r2 = build_georef_records([r for p in sorted(raw.glob("georef-*.csv")) for r in read_csv(p)], b)
+    for z in z1 + z2:
+        zones.setdefault(z["ext_key"], z)
+    return zones, r1 + r2 + build_osm_records(lire(CSV_OSM.name), zones, b)
 
 
 INSERT_ZONE = """

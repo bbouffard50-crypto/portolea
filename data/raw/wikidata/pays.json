@@ -242,6 +242,27 @@
   "superficie_km2": 48671,
   "wikidata": "Q786"
  },
+ "FR": {
+  "capitale": "Paris",
+  "fuseaux": [
+   "UTC+01:00"
+  ],
+  "indicatif": "+33",
+  "langues": [
+   "français"
+  ],
+  "monnaies": [
+   "euro (EUR)"
+  ],
+  "population": 68605616,
+  "population_annee": 2025,
+  "sommet": {
+   "altitude_m": 4806,
+   "nom": "mont Blanc"
+  },
+  "superficie_km2": 643801,
+  "wikidata": "Q142"
+ },
  "GD": {
   "capitale": "Saint-Georges",
   "fuseaux": [

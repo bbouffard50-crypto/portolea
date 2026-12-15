@@ -30,7 +30,9 @@ USER_AGENT = "portolea-etl/0.1"
 # Emprise (ouest, sud, est, nord) et zooms. Carriacou : de Large Island à Union Island, Petite Martinique et PSV inclus.
 ZONES = {"carriacou": {"emprise": (-61.58, 12.37, -61.32, 12.63), "zooms": (8, 15)},
          # Carte de l'accueil, de Miami au Venezuela : zoom 7 au plus (2,6 Mo ; le zoom 8 en ajoute 3,2).
-         "antilles": {"emprise": (-86.0, 9.0, -58.5, 28.0), "zooms": (0, 7)}}
+         "antilles": {"emprise": (-86.0, 9.0, -58.5, 28.0), "zooms": (0, 7)},
+         # Méditerranée (D109) : la Corse et la Côte d'Azur et leurs abords ; à élargir avec les pays qui s'ajoutent au bassin.
+         "mediterranee": {"emprise": (2.5, 39.5, 11.5, 45.0), "zooms": (0, 7)}}
 # Escales : les zooms 8 à 12 couvrent tout le groupe et ses abords, les zooms 13 à 15 seulement MARGE autour de chaque escale.
 MARGE = 0.06  # degrés, environ 3,5 milles
 ABORDS = 0.25  # degrés autour du groupe, pour dézoomer

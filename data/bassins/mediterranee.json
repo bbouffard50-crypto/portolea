@@ -1,0 +1,30 @@
+{
+  "_source": "Bassin de navigation (D101, D109) : la Méditerranée, ouverte avec la Corse et la Côte d'Azur (fichiers Gemini du fondateur, positions vérifiées contre OpenStreetMap). Textes en français, traduits par i18n. La rose des vents est une estimation (mistral et libeccio dominants), à recalculer comme celle des Antilles (ERA5).",
+  "slug": {"fr": "mediterranee", "en": "mediterranean", "de": "mittelmeer", "es": "mediterraneo", "pl": "morze-srodziemne"},
+  "nom": {"fr": "Méditerranée", "en": "Mediterranean", "de": "Mittelmeer", "es": "Mediterráneo", "pl": "Morze Śródziemne"},
+  "etendue": {"fr": "de la Corse à la Côte d’Azur", "en": "from Corsica to the French Riviera"},
+  "complement": {"fr": {"de": "de Méditerranée", "a": "en Méditerranée"}, "en": {"de": "to the Mediterranean"}},
+  "pays": ["FR"],
+  "hors_accueil": [],
+  "pays_court": {},
+  "emprise": {"lat": [30.0, 46.5], "lon": [-6.0, 37.0]},
+  "emprise_evenements": {"lat": [30.0, 46.5], "lon": [-6.0, 37.0]},
+  "carte": {"vue": [[4.9, 41.2], [9.8, 43.8]], "limites": [[2.5, 39.5], [11.5, 45.0]]},
+  "decalage_utc_h": 1,
+  "date_donnees": "14 décembre 2026",
+  "fond": "mediterranee",
+  "sources": {"dossier": "data/raw/mediterranee", "jeu_points": "mediterranee-points", "jeu_guides": "mediterranee-guides"},
+  "rose_des_vents": {"NO": 30, "O": 20, "SO": 12, "E": 12, "N": 8, "NE": 8, "SE": 6, "S": 4},
+  "regions": [
+    {"nom": "Corse", "texte": "Une île de montagne posée en mer : golfes profonds et roches rouges à l’ouest, côte basse et lagunes à l’est, Bonifacio et les Lavezzi au sud. Les abris s’y choisissent selon le vent du jour.", "zones": ["FR/ile:Corse"]},
+    {"nom": "Provence et Côte d’Azur", "texte": "De Marseille à Villefranche : calanques, îles d’Hyères et de Lérins, golfes de Saint-Tropez et de Nice, et une suite de grands ports de plaisance.", "zones": ["FR/region:Provence-Alpes-Côte d’Azur"]}
+  ],
+  "exemples": [],
+  "destinations_accueil": [],
+  "textes": {
+    "preparer": "Mistral et coups de vent d’ouest, posidonie et zones de mouillage réglementées, places de port à réserver l’été",
+    "abri_tempete": "Abri de coup de vent",
+    "abri_tempete_reglemente": "Abri de coup de vent réglementé",
+    "rose_exemple": {"secteurs": ["NO", "O"], "texte": "Abritée du mistral et des vents d’ouest. Autres secteurs non confirmés."}
+  }
+}

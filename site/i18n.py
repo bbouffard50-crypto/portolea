@@ -512,11 +512,15 @@ def correspondances(d, lg):
         return {}
     zones = chemins_zones(d, lg)
     corr = {d["chemins"][k]: v for k, v in zones.items()}
-    bassin = f"/{PIVOT}/{donnees.BASSIN}/"
-    corr[bassin] = f"/{lg}/{SEGMENTS[donnees.BASSIN][lg]}/"
-    for type_ in donnees.TYPES:
-        segment = donnees.TYPES[type_][0]
-        corr[f"{bassin}{segment}/"] = f"{corr[bassin]}{SEGMENTS[segment][lg]}/"
+    for b in bassin.tous():  # D109 : les pages de chaque bassin, dont sa carte quand ce n'est pas le bassin courant
+        segment_b = b["slug"][PIVOT]
+        racine = f"/{PIVOT}/{segment_b}/"
+        corr[racine] = f"/{lg}/{SEGMENTS[segment_b][lg]}/"
+        for type_ in donnees.TYPES:
+            segment = donnees.TYPES[type_][0]
+            corr[f"{racine}{segment}/"] = f"{corr[racine]}{SEGMENTS[segment][lg]}/"
+        if b["cle"] != donnees.B["cle"]:
+            corr[f"{racine}carte/"] = f"{corr[racine]}{PAGES_TRADUITES['carte'][lg]}/"
     for cle, chemin in donnees.chemins_lieux(d["lieux"], zones, d["par_cle"]).items():
         corr[d["chemins_lieux"][cle]] = chemin
     pris = set(corr.values())
@@ -655,18 +659,19 @@ def multilingue(fichiers, d, site, scripts):
             t = t.replace(BLOC_TEXTES, bloc_textes({x: textes[x] for n in noms for x in sources.get(n, ()) if x in textes}), 1)
             t = t.replace('data-index="/assets/recherche.json', f'data-index="/assets/recherche.{lg}.json')
             t = t.replace('data-evenements="/assets/evenements.json', f'data-evenements="/assets/evenements.{lg}.json')
-            t = t.replace('data-zones="/assets/zones.json', f'data-zones="/assets/zones.{lg}.json')  # carte du bassin (D060 lot B)
+            t = re.sub(r'data-zones="/assets/(zones(?:-[a-z0-9-]+)?)\.json', rf'data-zones="/assets/\1.{lg}.json', t)  # carte d'un bassin (D060 lot B, D109)
             versions[chemin_de(c)][lg] = cible
             traduites[(lg, c)] = cible
             brouillons[f"{lg}/{c}"] = t
         cache.valider()
         rapport[lg] = {"publiees": len(pages_fr) - len(omises), "omises": omises, "partielles": partielles,
                        "manquants": tr.manquants}
-        for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), ("zones", set())):  # zones : noms de zones et chemins seulement
+        cartes = sorted(n[len("assets/"):-len(".json")] for n in fichiers if re.fullmatch(r"assets/zones(-[a-z0-9-]+)?\.json", n))  # une par bassin (D109)
+        for nom, cles in (("recherche", {"s"}), ("evenements", {"n", "q", "v"}), *((n, set()) for n in cartes)):  # zones : noms de zones et chemins seulement
             if f"assets/{nom}.json" in fichiers:
                 tr.page = f"assets/{nom}.json"
                 obj = tr.valeurs_json(json.loads(fichiers[f"assets/{nom}.json"]), cles)
-                if nom in ("recherche", "zones"):
+                if nom == "recherche" or nom.startswith("zones"):
                     noms = {}  # chemin français -> nom dans la langue ; le pays prime sur l'île qui partage sa page
                     for k, chemin in d["chemins"].items():
                         if libelle(k, lg) and chemin not in noms:

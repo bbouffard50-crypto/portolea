@@ -366,7 +366,7 @@ def accepter_ports(chemin=SORTIE_PORT, ecrire_csv=None, seulement=None):
     lignes = lire(chemin)
     fondateur, acceptees = ap.corrections(), 0
     for ligne in lignes:
-        if ligne.get("relu", "").strip():
+        if ligne.get("relu", "").strip() or ligne.get("source") == "gemini":  # Gemini : « à confirmer » (15/12)
             continue
         if seulement is not None and (ligne["lieu"], ligne["champ"], ligne["valeur"]) not in seulement:
             continue

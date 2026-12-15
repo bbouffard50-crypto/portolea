@@ -103,8 +103,8 @@ def _coord(valeur, axe):
         v = float(valeur)
     except (TypeError, ValueError):
         raise ValueError("Latitude et longitude en degrés décimaux, ou statut « sans position ».") from None
-    lo, hi = imp.bassin.emprise(imp.B)[axe]  # l'emprise du bassin des données ; sans bassin, le monde (D101)
-    if not lo <= v <= hi:
+    if not imp.bassin.dans_un_bassin(v, axe):  # l'emprise d'un des bassins ; sans bassin, le monde (D101)
+        lo, hi = imp.bassin.emprise(imp.B)[axe]
         raise ValueError(f"{'Latitude' if axe == 'lat' else 'Longitude'} {v} hors de la zone couverte ({lo} à {hi}).")
     return round(v, 7)  # précision des sources OSM : relire une position ne la modifie pas
 
@@ -229,6 +229,11 @@ def verifier_lieu(entree, source, zones):
     if zone and nature != "repere" and type_ == "mouillage":
         lat, lon = centroide(zone)  # le point d'un mouillage délimité est le centre de sa zone (D026) ; un port garde son quai
         coord = "ok"
+    cle = imp.bassin.par_pays().get(entree["zone_key"].split("/")[0])
+    for v, axe in ((lat, "lat"), (lon, "lon")) if cle and lat is not None else ():  # D109 : dans le bassin de son pays, pas un autre
+        lo, hi = imp.bassin.emprise(imp.bassin.charger(cle))[axe]
+        if not lo <= v <= hi:
+            raise ValueError(f"{'Latitude' if axe == 'lat' else 'Longitude'} {v} hors du bassin de ce lieu ({lo} à {hi}).")
     return {"nom": nom, "type": type_, "sous_type": sous_type, "zone_key": entree["zone_key"], "lat": lat, "lon": lon,
             "coord_status": coord, "note": _texte(entree.get("note"), MAX_NOTE, "Note"),
             "statut_publication": entree["statut_publication"],

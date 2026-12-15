@@ -14,7 +14,6 @@ MIN_ZONE = 10  # mouillages classés pour qu'une île, un archipel ou un pays se
 NIVEAUX = ("ile", "archipel", "pays")  # jamais une sous-zone (région)
 TOP = 3  # rangs qui portent le badge
 TOP_LARGE, MIN_LARGE = 10, 30  # top 10 quand la zone de référence compte au moins 30 classés
-BASSIN = (donnees.NOM_BASSIN, f"/{donnees.LANGUE}/{donnees.BASSIN}/")
 VIDE = {"notes": {}, "rangs": {}, "par_zone": {}, "palmares": [], "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
 
 
@@ -37,6 +36,8 @@ def calculer(d, scores, genre="mouillage"):
     -> {"notes": {clé: note}, "rangs": {clé: {rang, n, ex_aequo, top, zone, zone_nom, url}} (le rang affiché : dans l'île, sinon dans
     le bassin), "par_zone": {clé de zone de référence: [clés classées], None: tous les classés du bassin, du meilleur au moins bon},
     "bassin": {clé: rang dans le bassin}, "fiches": {clé: {note, libelle, confiance, forts}} (points forts : groupes notés 8 et plus)}."""
+    mots = donnees.libelles(d.get("bassin") or donnees.B)  # le bassin des données reçues (D109 : un classement par bassin)
+    ici = (mots["nom"], mots["url"])
     notes = {k: s["note"] for k, s in scores.items() if s and s["note"] is not None}
     classes = {k: s for k, s in scores.items() if eligible(s)}
     par_cle = {x["ext_key"]: x for x in d["lieux"]}
@@ -64,15 +65,33 @@ def calculer(d, scores, genre="mouillage"):
             if k in rangs:
                 continue  # déjà classé dans son île : un seul rang affiché
             rangs[k] = {"rang": rang, "n": n, "ex_aequo": sum(1 for a in ordre if valeur[a] == valeur[k]) > 1, "top": rang <= seuil,
-                        "zone": z, "zone_nom": donnees.nom_zone(zone) if zone else BASSIN[0], "genre": genre,
+                        "zone": z, "zone_nom": donnees.nom_zone(zone) if zone else ici[0], "genre": genre,
                         # D058 : les meilleurs spots de la zone ; les ports n'ont pas encore de palmarès de zone : le hub des ports
-                        "url": (d["chemins"][z] + "#palmares" if zone else BASSIN[1] + "mouillages/") if genre == "mouillage" else BASSIN[1] + "ports/"}
+                        "url": (d["chemins"][z] + "#palmares" if zone else ici[1] + "mouillages/") if genre == "mouillage" else ici[1] + "ports/"}
     fiches = {k: {"note": s["note"], "libelle": s["libelle"], "confiance": s["confiance"],
                   "forts": [g["libelle"] for g in s["groupes"] if g["note"] is not None and g["note"] >= 8]} for k, s in classes.items()}
     # Le palmarès (« Les meilleurs spots ») : toutes les notes admissibles, classées ou estimées, du mieux noté au moins bon.
     admissibles = [k for k, s in scores.items() if s and s["note"] is not None and not s["interdit"] and not avis_officiels.hors_classement(s)]
     ordre_palmares = list(par_zone.get(None, [])) + sorted((k for k in admissibles if k not in rangs), key=lambda k: (-notes[k], par_cle[k]["nom"]))
     return {"notes": notes, "rangs": rangs, "par_zone": par_zone, "bassin": bassin, "fiches": fiches, "palmares": ordre_palmares}
+
+
+def fusionner(classements):
+    """Les classements de plusieurs bassins (D109) en un, pour les fiches et l'itinéraire : notes, rangs et points forts (clés
+    distinctes d'un bassin à l'autre). Le classement du bassin entier (`par_zone[None]`, `bassin`, `palmares`) reste propre à
+    chaque bassin : les pages qui le montrent reçoivent celui de leur bassin."""
+    if len(classements) == 1:
+        return classements[0]
+    res = {"notes": {}, "rangs": {}, "par_zone": {}, "bassin": {}, "fiches": {}, "palmares": [],
+           "ports": {"notes": {}, "rangs": {}, "par_zone": {}}}
+    for c in classements:
+        for cle in ("notes", "rangs", "fiches"):
+            res[cle].update(c[cle])
+        res["par_zone"].update((z, v) for z, v in c["par_zone"].items() if z is not None)
+        for cle in ("notes", "rangs"):
+            res["ports"][cle].update(c["ports"][cle])
+        res["ports"]["par_zone"].update((z, v) for z, v in c["ports"]["par_zone"].items() if z is not None)
+    return res
 
 
 def classes(lieux, c):

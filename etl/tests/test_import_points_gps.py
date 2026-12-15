@@ -149,6 +149,7 @@ class VraisFichiers(unittest.TestCase):
         zones, recs = m.load()
         import corrections
         sources = [m.CSV_POINTS, m.CSV_GEOREF, m.CSV_GEOREF_MQ, m.CSV_OSM]  # un lieu par ligne de source, plus ceux créés dans l'admin
+        sources += [c for b in m.bassin.tous() if b["cle"] != m.B["cle"] for c in sorted((m.ROOT / b["sources"]["dossier"]).glob("georef-*.csv"))]  # D109
         attendu = sum(len(m.read_csv(c)) for c in sources if c.exists()) + sum(1 for c in corrections.lire()["lieux"].values() if c.get("nouveau"))
         self.assertEqual(len(recs), attendu)
         self.assertEqual(len({r["ext_key"] for r in recs}), len(recs))

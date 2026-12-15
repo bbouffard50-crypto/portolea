@@ -34,6 +34,7 @@ ECART_TERRE = 1.5  # K : au-dessus, la température de surface varie avec le jou
 
 # Fuseau de chaque pays (heure affichée sur la fiche).
 FUSEAUX = {
+    "FR": "Europe/Paris",  # D109 : Corse et Côte d'Azur (hors de la grille Caraïbes : pas encore de prévision)
     "AG": "America/Antigua", "AI": "America/Anguilla", "AW": "America/Aruba", "BB": "America/Barbados",
     "BL": "America/St_Barthelemy", "BQ": "America/Kralendijk", "BS": "America/Nassau", "CU": "America/Havana",
     "CW": "America/Curacao", "DM": "America/Dominica", "DO": "America/Santo_Domingo", "GD": "America/Grenada",

@@ -203,7 +203,7 @@ def accepter_tout(chemin=None, seulement=None):
     acceptees = refusees = 0
     for ligne in lignes:
         lieu, champ = ligne["lieu"], ligne["champ"]
-        if ligne.get("relu", "").strip() or lieu not in connus:
+        if ligne.get("relu", "").strip() or lieu not in connus or ligne.get("source") == "gemini":  # Gemini : « à confirmer » (15/12)
             continue
         if seulement is not None and (lieu, champ, ligne["valeur"]) not in seulement:
             continue

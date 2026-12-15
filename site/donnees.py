@@ -36,8 +36,9 @@ TYPES = {
 # Destinations de l'accueil, du nord au sud : (région, présentation, zones), lues dans le bassin. Clé de zone : le pays, ou une île
 # quand le pays ISO n'est qu'un regroupement administratif (Pays-Bas caribéens, États-Unis).
 REGIONS = [(x["nom"], x["texte"], x["zones"]) for x in B["regions"]]
-HORS_ACCUEIL = set(B["hors_accueil"])  # pays présents dans les données mais absents de l'accueil (La Navasse : refuge fermé au public)
-PAYS_COURT = B["pays_court"]  # pour départager deux zones de même nom sans allonger le lien
+# Un pays n'appartient qu'à un bassin (D109) : ces deux tables valent pour tous les bassins à la fois.
+HORS_ACCUEIL = {c for b in bassin.tous() for c in b["hors_accueil"]}  # pays présents dans les données mais absents de l'accueil (La Navasse : refuge fermé au public)
+PAYS_COURT = {c: v for b in bassin.tous() for c, v in b["pays_court"].items()}  # pour départager deux zones de même nom sans allonger le lien
 EXEMPLES = B["exemples"]  # lieux proposés sous le champ de recherche (clés d'import)
 DESTINATIONS_ACCUEIL = B["destinations_accueil"]  # cartes-photo de l'accueil (D060), dans l'ordre voulu par le fondateur
 
@@ -134,6 +135,27 @@ def chemins_lieux(lieux, chemins, par_cle):
     return res
 
 
+def libelles(b):
+    """Les mots d'un bassin dans la langue des pages (D109) : nom, « des … », « aux … », étendue, adresse de ses pages."""
+    etendue = b["etendue"][LANGUE]
+    return {"nom": b["nom"][LANGUE], "du": b["complement"][LANGUE]["de"], "au": b["complement"][LANGUE]["a"], "etendue": etendue,
+            "etendue_maj": etendue[:1].upper() + etendue[1:], "url": bassin.chemin(b, LANGUE)}
+
+
+def vue(d, b):
+    """Les données réduites au bassin `b` (D109) : ses zones et ses lieux. Chemins, comptes et tables de recherche restent ceux du
+    site entier : une page du bassin peut toujours nommer un voisin d'un autre bassin."""
+    pays = set(b["pays"])
+    return {**d, "bassin": b, "zones": [z for z in d["zones"] if z["pays"] in pays],
+            "lieux": [x for x in d["lieux"] if d["par_cle"][x["zone_key"]]["pays"] in pays]}
+
+
+def bassins_publies(d):
+    """Les bassins qui ont au moins un lieu publié, dans l'ordre de data/bassins/ (D109). `d` : les données du site entier."""
+    pays = {d["par_cle"][x["zone_key"]]["pays"] for x in d["lieux"]}
+    return [b for b in bassin.tous() if pays & set(b["pays"])]
+
+
 def compter(par_cle, lieux):
     """Nombre de lieux par zone, sous-zones comprises : au total et par type."""
     total, par_type = Counter(), Counter()
@@ -180,7 +202,7 @@ def nombre(n, type_):
 def destinations(d):
     """[(région, présentation, [{nom, url, n}])] pour l'annuaire de l'accueil."""
     res = []
-    for region, texte, cles in REGIONS:
+    for region, texte, cles in ((x["nom"], x["texte"], x["zones"]) for x in d["bassin"]["regions"]):
         res.append((region, texte, [{"nom": nom_zone(d["par_cle"][c]), "url": d["chemins"][c], "n": d["total"][c]} for c in cles]))
     return res
 

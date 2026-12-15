@@ -1142,14 +1142,15 @@ AUTOUR_NAUTIQUE_PORT = ("Au ponton", "Réparation", "Accastillage", "Sortie de l
 
 
 def bloc_autour(a, nautique):
-    """Services « Autour » saisis par le fondateur (D029), par catégorie : sur place, à proximité. Ceux des guides et du web
-    sont déjà dans le texte et les listes de la section : ils ne sont pas répétés."""
+    """Services « Autour » saisis par le fondateur (D029), par catégorie : sur place, à proximité ; ceux de l'agent encore en
+    attente (« _web », Gemini du 15/12) avec « à confirmer ». Ceux des guides et du web sont déjà dans le texte et les listes."""
     lignes = []
     for categorie, liste in referentiel.AUTOUR:
         if (categorie in AUTOUR_NAUTIQUE) != nautique:
             continue
-        presents = [f'{libelle}{" (à proximité)" if a.get(f"svc_{k}") == "proximite" else ""}' for k, libelle in liste
-                    if f"svc_{k}" in a.get("_fondateur", ()) and a.get(f"svc_{k}") in ("sur_place", "proximite")]
+        presents = [f'{libelle}{" (à proximité)" if a.get(f"svc_{k}") == "proximite" else ""}'
+                    f'{" (à confirmer)" if f"svc_{k}" in a.get("_web", ()) else ""}' for k, libelle in liste
+                    if (f"svc_{k}" in a.get("_fondateur", ()) or f"svc_{k}" in a.get("_web", ())) and a.get(f"svc_{k}") in ("sur_place", "proximite")]
         if presents:
             lignes.append(f"<li><strong>{e(categorie)}</strong>&nbsp;: {e(', '.join(presents))}</li>")
     return f'<ul class="l-autour">{"".join(lignes)}</ul>' if lignes else ""
@@ -1157,7 +1158,7 @@ def bloc_autour(a, nautique):
 
 def bloc_autour_port(a, nautique):
     """Services d'un port (D052), par catégorie : au ponton (avec tarif), réparation, levage… ou commerces et transports à terre.
-    Toutes les sources comptent (OSM, tables de l'itinéraire, fondateur) : rien ne les dit ailleurs sur la fiche."""
+    Toutes les sources comptent (OSM, tables de l'itinéraire, agent « à confirmer », fondateur) : rien ne les dit ailleurs sur la fiche."""
     lignes = []
     for categorie, liste in referentiel.AUTOUR_PORT:
         if (categorie in AUTOUR_NAUTIQUE_PORT) != nautique:
@@ -1167,7 +1168,8 @@ def bloc_autour_port(a, nautique):
             if a.get(f"svc_{k}") not in ("sur_place", "proximite"):
                 continue
             tarif = dict(referentiel.TARIF_PONTON).get(a.get(f"svc_{k}_tarif", ""), "")
-            presents.append(libelle + (" (à proximité)" if a.get(f"svc_{k}") == "proximite" else "") + (f" ({tarif.lower()})" if tarif else ""))
+            presents.append(libelle + (" (à proximité)" if a.get(f"svc_{k}") == "proximite" else "") + (f" ({tarif.lower()})" if tarif else "")
+                            + (" (à confirmer)" if f"svc_{k}" in a.get("_web", ()) else ""))
         if presents:
             lignes.append(f"<li><strong>{e(categorie)}</strong>&nbsp;: {e(', '.join(presents))}</li>")
     return f'<ul class="l-autour">{"".join(lignes)}</ul>' if lignes else ""

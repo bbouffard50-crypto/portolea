@@ -24,7 +24,6 @@ from page_lieu import ancetres, bloc_fil
 ESCALES = ("mouillage", "port_marina")
 LIBELLE = {"mouillage": "Mouillage", "port_marina": "Port"}
 imp = donnees.imp
-BASSIN = (donnees.NOM_BASSIN, f"/{donnees.LANGUE}/{donnees.BASSIN}/")
 ICI = Path(__file__).resolve().parent
 CONTENU = ICI / "contenu/zones"
 FAITS = donnees.RACINE / "data/raw/wikidata/pays.json"
@@ -155,6 +154,8 @@ def zones_carte(d):
 def courtoisie(z, dr, court=False):
     """(code du pavillon de courtoisie, son nom) ; le pays lui-même quand il est indépendant."""
     code = dr.get(z["pays"], {}).get("courtoisie")
+    if not code:  # pays d'un nouveau bassin dont etl/drapeaux.py n'a pas encore les faits
+        return None, None
     nom = (donnees.PAYS_COURT.get(code, imp.PAYS[code]) if court else imp.PAYS[code]) if code == z["pays"] else dr[z["pays"]].get("nom_courtoisie")
     return (code, nom) if code else (None, None)
 
@@ -482,7 +483,8 @@ def compte(lieux, publiees, d):
     fiches = sum(d["chemins_lieux"][x["ext_key"]] in publiees for x in lieux)
     if not parts:
         return "Aucun mouillage ni port répertorié pour l’instant."
-    return f'{" et ".join(parts)} répertoriés, dont {fiches} avec leur fiche. Données vérifiées le {donnees.DATE_DONNEES}.'
+    date = (d.get("bassin") or {}).get("date_donnees") or donnees.DATE_DONNEES  # un bassin ouvert plus tard a sa propre date
+    return f'{" et ".join(parts)} répertoriés, dont {fiches} avec leur fiche. Données vérifiées le {date}.'
 
 
 def titre_mouillages(article):
@@ -559,8 +561,11 @@ def description_zone(nom, lieux):
 
 
 def construire(d, publiees, c=None):
-    """Toutes les pages de destination. `publiees` : chemins des fiches construites ; `c` : classement.calculer (D045)."""
+    """Les pages de destination d'un bassin (`d` : donnees.vue, D109). `publiees` : chemins des fiches construites ;
+    `c` : classement.calculer de ce bassin (D045)."""
     c = c or classement.VIDE
+    mots = donnees.libelles(d["bassin"])
+    ici = (mots["nom"], mots["url"])
     escales = [x for x in d["lieux"] if x["type"] in ESCALES]
     dans = defaultdict(list)  # zone -> ses escales, sous-zones comprises
     for lieu in escales:
@@ -582,7 +587,7 @@ def construire(d, publiees, c=None):
             continue
         faites.add(relatif)
         nom = donnees.nom_zone(z)
-        etapes, vus = [("Portolea", f"/{donnees.LANGUE}/"), BASSIN], set()
+        etapes, vus = [("Portolea", f"/{donnees.LANGUE}/"), ici], set()
         for a in ancetres(d, cle):
             if d["chemins"][a["ext_key"]] not in vus:
                 vus.add(d["chemins"][a["ext_key"]])
@@ -614,7 +619,7 @@ def construire(d, publiees, c=None):
         if not lieux and enfants:
             corps += '<ul class="h-liens">' + "".join(
                 f'<li><a class="h-lien" href="{d["chemins"][k]}">{e(x["nom"])}</a></li>' for k, x in enfants.items()) + "</ul>"
-        ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else donnees.NOM_BASSIN
+        ou = imp.PAYS[z["pays"]] if z["niveau"] != "pays" else mots["nom"]
         precis = ""
         if len(chemins_par_nom[(nom, z["pays"])]) > 1:
             parent = donnees.nom_zone(d["par_cle"][z["parent"]]) if z.get("parent") in d["par_cle"] else None
@@ -632,14 +637,14 @@ def construire(d, publiees, c=None):
     # L'annuaire du bassin et ses deux hubs, groupés par pays.
     racine = f"/{donnees.LANGUE}/"
     fil = [("Portolea", racine)]
-    corps = (f'<ul class="h-liens"><li><a class="h-lien" href="{BASSIN[1]}mouillages/">Tous les mouillages</a></li>'
-             f'<li><a class="h-lien" href="{BASSIN[1]}ports/">Tous les ports et marinas</a></li></ul>'
+    corps = (f'<ul class="h-liens"><li><a class="h-lien" href="{ici[1]}mouillages/">Tous les mouillages</a></li>'
+             f'<li><a class="h-lien" href="{ici[1]}ports/">Tous les ports et marinas</a></li></ul>'
              f'<div class="h-regions">{bloc_regions(d)}</div>')
-    du = donnees.DU_BASSIN
-    pages.append(page(fil + [(BASSIN[0], None)], "Bassin", f"Toutes les destinations {du}",
-                      e(compte(escales, publiees, d)), corps, BASSIN[1],
+    du = mots["du"]
+    pages.append(page(fil + [(ici[0], None)], "Bassin", f"Toutes les destinations {du}",
+                      e(compte(escales, publiees, d)), corps, ici[1],
                       f"Destinations {du} : mouillages et ports par pays | Portolea",
-                      f"{donnees.ETENDUE_MAJ} : les pays, îles et archipels {du}, et leurs mouillages et ports."))
+                      f"{mots['etendue_maj']} : les pays, îles et archipels {du}, et leurs mouillages et ports."))
 
     for type_ in ESCALES:
         pluriel = donnees.TYPES[type_][2]
@@ -652,8 +657,8 @@ def construire(d, publiees, c=None):
             chapo_ = f"{n} mouillages classés par Portolea score, du mieux noté au moins bien, toutes îles confondues. {chapo_}"
             corps_ = (bloc_classement(d, c["par_zone"][None], c, bassin=True)
                       + f'<h2 class="t-h2">Tous les mouillages, pays par pays</h2>{corps_}')
-        pages.append(page(fil + [BASSIN, (pluriel.capitalize(), None)], "Bassin", f"{pluriel.capitalize()} {du}",
+        pages.append(page(fil + [ici, (pluriel.capitalize(), None)], "Bassin", f"{pluriel.capitalize()} {du}",
                           e(chapo_), corps_,
-                          f"{BASSIN[1]}{donnees.TYPES[type_][0]}/", f"{pluriel.capitalize()} {du} | Portolea",
+                          f"{ici[1]}{donnees.TYPES[type_][0]}/", f"{pluriel.capitalize()} {du} | Portolea",
                           f"Tous les {pluriel} {du} répertoriés par Portolea, pays par pays."))
     return pages

@@ -111,6 +111,7 @@ class Tables(unittest.TestCase):
     def test_formalites_et_territoires(self):
         table = passages.formalites()
         escales = {x["zone_key"][:2] for x in LIEUX.values() if x["type"] in ("mouillage", "port_marina", "reparation")}
+        escales &= set(donnees.B["pays"])  # l'itinéraire ne couvre que le bassin courant (D109) : formalités de la Méditerranée au lot 4
         self.assertEqual(escales - set(table), set())  # chaque pays qui a une escale a sa ligne
         self.assertTrue({c["pays"] for c in passages.clearance()} <= set(table))
         # Entre îles françaises, la douane n'a pas tranché par écrit : chaque île reste un territoire, par prudence.

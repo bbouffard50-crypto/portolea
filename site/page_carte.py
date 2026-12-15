@@ -6,6 +6,8 @@ ouvre sa page. Sous la carte, pour les robots et le clavier, l'annuaire des rég
 Les zones (nom, page, niveau d'affichage, centre) sont dans /assets/zones.json, tiré de page_zone.zones_carte ; i18n en fait
 une version par langue (noms et chemins).
 """
+import json
+
 import donnees
 import page_zone
 from composants import SITE_URL, e, json_ld, noeuds_site
@@ -13,8 +15,32 @@ from page_accueil import bloc_regions
 
 CHEMIN = f"/{donnees.LANGUE}/carte/"
 TITRE = f"Carte {donnees.DU_BASSIN}"
-DESCRIPTION = (f"Toutes les destinations de Portolea sur une carte, {donnees.ETENDUE} : choisissez une île ou un pays "
-               "pour ouvrir sa page, ses mouillages et ses ports.")
+
+
+def chemin(b):
+    """L'adresse de la carte d'un bassin : /fr/carte/ pour le bassin courant, /fr/<bassin>/carte/ pour les autres (D109)."""
+    return CHEMIN if b["cle"] == donnees.B["cle"] else f"{donnees.libelles(b)['url']}carte/"
+
+
+def fichier_zones(b):
+    """Les zones de la carte d'un bassin, dans assets/ (i18n en fait une version par langue)."""
+    return "zones.json" if b["cle"] == donnees.B["cle"] else f"zones-{b['cle']}.json"
+
+
+def titre(b):
+    return f"Carte {donnees.libelles(b)['du']}"
+
+
+def vue(b):
+    """Attributs de cadrage de la carte d'un bassin autre que le courant (carte-zones.js garde ceux du bassin courant) :
+    la vue d'ouverture et les limites, tirées de `carte` dans le bassin, sinon de son emprise (deux degrés de marge)."""
+    if b["cle"] == donnees.B["cle"]:
+        return ""
+    c = b.get("carte") or {}
+    (s, n), (o, e_) = b["emprise"]["lat"], b["emprise"]["lon"]
+    ouverture = c.get("vue") or [[o, s], [e_, n]]
+    limites = c.get("limites") or [[o - 2, s - 2], [e_ + 2, n + 2]]
+    return f" data-vue='{json.dumps(ouverture)}' data-limites='{json.dumps(limites)}'"
 
 
 def zones(d):
@@ -34,15 +60,20 @@ def zones(d):
 
 
 def construire(d):
-    url = f"{SITE_URL}{CHEMIN}"
+    """La carte du bassin de `d` (donnees.vue, D109)."""
+    b, mots = d["bassin"], donnees.libelles(d["bassin"])
+    chemin_, titre_ = chemin(b), titre(b)
+    description = (f"Toutes les destinations de Portolea sur une carte, {mots['etendue']} : choisissez une île ou un pays "
+                   "pour ouvrir sa page, ses mouillages et ses ports.")
+    url = f"{SITE_URL}{chemin_}"
     contenu = "\n".join([
         '<div class="m-page">',
         '<div class="s-contenu m-barre">',
-        f'<h1 class="m-titre">{TITRE}</h1>',
-        f'<p class="m-phrase">{donnees.ETENDUE_MAJ}, les pays de loin et les îles de près&nbsp;: un clic sur un nom ouvre sa page.</p>',
+        f'<h1 class="m-titre">{titre_}</h1>',
+        f'<p class="m-phrase">{mots["etendue_maj"]}, les pays de loin et les îles de près&nbsp;: un clic sur un nom ouvre sa page.</p>',
         "</div>",
-        f'<div class="m-plan" data-fond="/assets/carte/{donnees.B["fond"]}.pmtiles" data-polices="/assets/carte/polices/" data-zones="/assets/zones.json" '
-        f'role="region" aria-label="{TITRE} : les pays de loin, les îles de près ; un clic sur un nom ouvre la page de la destination">',
+        f'<div class="m-plan" data-fond="/assets/carte/{b["fond"]}.pmtiles" data-polices="/assets/carte/polices/" data-zones="/assets/{fichier_zones(b)}"{vue(b)} '
+        f'role="region" aria-label="{titre_} : les pays de loin, les îles de près ; un clic sur un nom ouvre la page de la destination">',
         '<div class="m-plan__vue"></div>',
         '<p class="m-plan__attente" aria-hidden="true">Chargement de la carte…</p>',
         '<noscript><p class="m-plan__attente">La carte a besoin de JavaScript. Les destinations sont listées ci-dessous.</p></noscript>',
@@ -51,15 +82,16 @@ def construire(d):
         '<section class="s-section m-annuaire" aria-labelledby="t-regions">',
         '<header class="s-section__tete"><h2 class="t-h2" id="t-regions">Toutes les destinations, région par région</h2>',
         f'<p class="s-section__chapo">Les mêmes îles et pays que sur la carte, avec leur nombre de lieux. '
-        f'<a href="/{donnees.LANGUE}/{donnees.BASSIN}/">Toutes les destinations</a> les présente une à une.</p></header>',
+        f'<a href="{mots["url"]}">Toutes les destinations</a> les présente une à une.</p></header>',
         f'<div class="h-regions">{bloc_regions(d)}</div>',
         "</section>", "</div>"])
     graphe = noeuds_site() + [
-        {"@type": "WebPage", "@id": url, "url": url, "name": TITRE, "description": DESCRIPTION, "inLanguage": donnees.LANGUE,
-         "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": donnees.NOM_BASSIN, "description": donnees.ETENDUE_MAJ}},
+        {"@type": "WebPage", "@id": url, "url": url, "name": titre_, "description": description, "inLanguage": donnees.LANGUE,
+         "isPartOf": {"@id": f"{SITE_URL}/#site"}, "about": {"@type": "Place", "name": mots["nom"], "description": mots["etendue_maj"]}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Portolea", "item": f"{SITE_URL}/{donnees.LANGUE}/"},
-            {"@type": "ListItem", "position": 2, "name": TITRE, "item": url}]}]
-    return {"nom": "carte", "chemin": f"{donnees.LANGUE}/carte/index.html", "url": url, "relatif": CHEMIN,
-            "titre": f"{TITRE} | Portolea", "description": DESCRIPTION, "json_ld": json_ld(graphe), "contenu": contenu,
+            {"@type": "ListItem", "position": 2, "name": titre_, "item": url}]}]
+    nom = "carte" if b["cle"] == donnees.B["cle"] else f"carte-{b['cle']}"
+    return {"nom": nom, "chemin": f"{chemin_.strip('/')}/index.html", "url": url, "relatif": chemin_,
+            "titre": f"{titre_} | Portolea", "description": description, "json_ld": json_ld(graphe), "contenu": contenu,
             "contenu_apercu": None, "symboles": "", "scripts": ["site.js", "carte.js", "carte-zones.js"], "index": False}

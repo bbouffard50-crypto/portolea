@@ -245,8 +245,27 @@ def portrait(apercu):
             'loading="lazy" decoding="async">')
 
 
-def construire(d, url_exemple, c=None):
-    """La page d'accueil. `url_exemple` : la fiche que montre « Ce que vous dit chaque fiche » ; `c` : classement.calculer (D045)."""
+def bloc_bassins(bassins):
+    """D109 : à partir de deux bassins publiés, l'accueil les présente avant les destinations du bassin courant ; un seul, rien.
+    `bassins` : donnees.vue de chaque bassin publié."""
+    if len(bassins) < 2:
+        return ""
+    import page_carte
+    o = []
+    for v in bassins:
+        mots, t = donnees.libelles(v["bassin"]), donnees.totaux(v)
+        o.append(f'<section class="h-region"><h3 class="t-h3"><a href="{mots["url"]}">{e(mots["nom"])}</a></h3>'
+                 f'<p class="h-region__texte">{e(mots["etendue_maj"])} : {t["mouillages"]} mouillages, {t["ports"]} ports et marinas.</p>'
+                 f'<ul class="h-liens"><li><a class="h-lien" href="{mots["url"]}">Destinations</a></li>'
+                 f'<li><a class="h-lien" href="{page_carte.chemin(v["bassin"])}">Carte</a></li></ul></section>')
+    return ('\n<section class="h-section" id="bassins" aria-labelledby="t-bassins"><div class="s-contenu">'
+            '<div class="s-section__tete h-section__tete"><h2 class="t-h2 h-h2" id="t-bassins">Nos bassins de navigation</h2></div>'
+            f'<div class="h-regions">{"".join(o)}</div></div></section>\n')
+
+
+def construire(d, url_exemple, c=None, bassins=()):
+    """La page d'accueil. `url_exemple` : la fiche que montre « Ce que vous dit chaque fiche » ; `c` : classement.calculer (D045) ;
+    `bassins` : donnees.vue de chaque bassin publié (D109)."""
     c = c or classement.VIDE
     modele = (ICI / "pages/accueil.html").read_text(encoding="utf-8")
     icones.ensure_files(icones_du_modele(modele) | {"star", "anchor"})
@@ -262,7 +281,7 @@ def construire(d, url_exemple, c=None):
         destinations = bloc_destinations(d, c, P, apercu, sauf)
         tops, liste = bloc_tops(d, c, P, apercu, sauf)
         valeurs = {"n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
-                   "mosaique": mosaique, "destinations": destinations, "index_regions": bloc_index(d), "tops": tops,
+                   "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(d), "tops": tops,
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}
         return remplir(modele, valeurs), premiere, largeurs, taille, liste

@@ -22,6 +22,7 @@ import services_port
 
 ICI = Path(__file__).resolve().parent
 CORRECTIONS = ICI.parent / "data/review/attributs-ports.csv"
+IA = ICI.parent / "data/review/attributs-ports-ia.csv"  # propositions de l'agent ; en attente (relu vide), affichées « à confirmer »
 PLANS = ICI.parent / "data/raw/osm"
 CHAMPS = referentiel.champs("port")
 PERMIS = {c: v for c, _, v in CHAMPS}
@@ -169,15 +170,34 @@ def corrections(chemin=CORRECTIONS):
                 for r in csv.DictReader(f)}
 
 
-def attributs(cle, passage, lieu=None, nom_fiche="", fondateur=None, auto=None, nom=""):
-    """{champ du référentiel port : valeur} : sources automatiques, puis fondateur (« - » efface). « _fondateur » nomme ses champs,
-    « _auto » ceux qui ne tiennent qu'aux sources automatiques, « _lieu » sert aux avis des membres (evaluation.avis_du_lieu)."""
+def en_attente(chemin=IA):
+    """{lieu : {champ : valeur}} des propositions de l'agent pour les ports encore en attente (relu vide, confiance non faible) :
+    une proposition acceptée est déjà dans attributs-ports.csv (completer_ia.accepter_ports), une écartée ne compte plus."""
+    if not chemin.exists():
+        return {}
+    res = {}
+    with chemin.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if not r.get("relu", "").strip() and r.get("confiance", "").strip() != "faible" and r["valeur"].strip() and r["champ"] in CLES:
+                res.setdefault(r["lieu"], {})[r["champ"]] = r["valeur"].strip()
+    return res
+
+
+def attributs(cle, passage, lieu=None, nom_fiche="", fondateur=None, auto=None, nom="", ia=None):
+    """{champ du référentiel port : valeur} : sources automatiques, propositions de l'agent en attente (champs vides seulement),
+    puis fondateur (« - » efface). « _fondateur » nomme ses champs, « _auto » ceux qui ne tiennent qu'aux sources automatiques,
+    « _web » ceux qui ne tiennent qu'à l'agent (affichés « à confirmer »), « _lieu » sert aux avis des membres (evaluation.avis_du_lieu)."""
     res = dict(automatique(lieu, passage, nom_fiche, nom=nom) if auto is None else auto)
-    res["_auto"], res["_fondateur"], res["_lieu"] = set(res), set(), cle
+    res["_auto"], res["_fondateur"], res["_lieu"], res["_web"] = set(res), set(), cle, set()
+    for k, v in (lecture.une_fois(en_attente) if ia is None else ia).get(cle, {}).items():
+        if k not in res:
+            res[k] = v
+            res["_web"].add(k)
     for k, v in (lecture.une_fois(corrections) if fondateur is None else fondateur).get(cle, {}).items():
         if k == "relu" or k not in CLES:
             continue
         res["_auto"].discard(k)
+        res["_web"].discard(k)
         if v == "-":
             res.pop(k, None)
         else:
@@ -286,7 +306,23 @@ def pictos(a):
     else:
         prix = ""
     o.append(("prix", "coins", "Prix", prix or "Non renseigné", "info" if prix else "inconnu"))
-    return o
+    return [a_confirmer(p, a) for p in o]
+
+
+# Champs dont chaque picto est fait (« à confirmer » quand l'un d'eux ne tient qu'à l'agent).
+CHAMPS_PICTO = {"nature": ("nature", "visiteurs"), "places": ("places", "places_visiteurs", "poste"),
+                "bateaux": ("tirant_poste", "tirant_entree", "longueur_max", "catamarans"), "eau": ("svc_eau_quai",),
+                "sanitaires": ("svc_douches", "svc_toilettes"), "wifi": ("svc_wifi",),
+                "electricite": ("tension", "frequence", "amperage", "svc_electricite_quai"), "carburant": ("svc_gazole", "svc_essence"),
+                "vhf": ("vhf",), "prix": ("prix_montant", "prix_devise", "prix_unite", "prix_inclus")}
+
+
+def a_confirmer(picto, a):
+    """Comme attributs_mouillage.a_confirmer : un picto qui tient à une proposition de l'agent le dit, en orange."""
+    cle, icone, libelle, valeur, niveau = picto
+    if niveau == "inconnu" or not any(c in a.get("_web", ()) for c in CHAMPS_PICTO.get(cle, ())):
+        return picto
+    return (cle, icone, libelle, f"{valeur}, à confirmer", "moyen" if niveau in ("bon", "info") else niveau)
 
 
 def pastilles(a):
@@ -308,7 +344,12 @@ def pastilles(a):
         o.append(("succes", "hammer", "Chantier et levage"))
     if a.get("svc_stockage_sec") == "sur_place":
         o.append(("succes", "hammer", "Stockage à sec"))
-    return o
+    web = a.get("_web", ())
+    sources = {"Pas de place visiteurs": ("visiteurs",), "Sur réservation": ("visiteurs",), "Abri cyclonique": ("abri_cyclonique",),
+               "Abri cyclonique réglementé": ("abri_cyclonique",), "Évacuation en saison cyclonique": ("politique_cyclone",),
+               "Fermé en saison cyclonique": ("politique_cyclone",), "Chantier et levage": ("svc_travel_lift", "svc_grue"),
+               "Stockage à sec": ("svc_stockage_sec",)}
+    return [(c, i, f"{t} (à confirmer)" if any(k in web for k in sources[t]) else t) for c, i, t in o]
 
 
 FAITS_FICHE = (("Réservation", "reservation"), ("Chenal", "chenal"), ("Marée ou courant", "maree"), ("Pont, écluse, horaires", "pont"),
@@ -336,5 +377,5 @@ def faits_fiche(a):
             v = "À prendre en compte"
         else:
             v = referentiel.LIBELLE_FAIT.get((cle, v), v)
-        o.append((libelle, v))
+        o.append((libelle, f"{v}, à confirmer" if cle in a.get("_web", ()) else v))
     return o

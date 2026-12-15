@@ -83,6 +83,27 @@ def tous():
     return [charger(s) for s in slugs()]
 
 
+def par_pays():
+    """{code ISO: clé du bassin} de tous les bassins ; un pays n'appartient qu'à un bassin."""
+    res = {}
+    for b in tous():
+        for code in b["pays"]:
+            if code in res:
+                raise ValueError(f"pays {code} dans deux bassins : {res[code]} et {b['cle']}")
+            res[code] = b["cle"]
+    return res
+
+
+def de_pays(code):
+    """Le bassin d'un pays (code ISO)."""
+    return charger(par_pays()[code])
+
+
+def dans_un_bassin(v, axe):
+    """Vrai si la valeur `v` de l'axe (« lat » ou « lon ») tombe dans l'emprise d'au moins un bassin ; sans bassin, le monde."""
+    return any(lo <= v <= hi for lo, hi in (emprise(b)[axe] for b in tous() or [None]))
+
+
 def chemin(b, lg):
     """La racine des pages du bassin dans une langue : /fr/antilles/, /en/caribbean/."""
     return f"/{lg}/{b['slug'][lg]}/"
