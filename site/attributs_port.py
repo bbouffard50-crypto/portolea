@@ -35,8 +35,8 @@ TARIF_LEGACY = {"gratuit": "gratuit", "payant": "payant", "": ""}
 NATURE = {"marina": "marina", "leisure=marina": "marina", "seamark:harbour:category=marina": "marina",
           "seamark:harbour:category=marina_no_facilities": "marina", "port / quai": "plaisance_public", "harbour=yes": "plaisance_public",
           "seamark:type=harbour": "plaisance_public", "harbour=fishing": "peche", "seamark:harbour:category=fishing": "peche", "Quai de yacht-club": "quai",
-          "seamark:harbour:category=passenger": "commerce", "seamark:harbour:category=container": "commerce", "champ de bouées": "bouees",
-          "seamark:harbour:category=mooring_buoys": "bouees"}
+          "seamark:harbour:category=passenger": "commerce", "seamark:harbour:category=container": "commerce", "champ de bouées": "bouee",
+          "seamark:harbour:category=mooring_buoys": "bouee"}
 # Services d'avitaillement.csv (passages.AVITAILLEMENTS) → service du référentiel ; « rien » : rien à acheter.
 AVITAILLEMENT = {"supermarche": "supermarche", "epicerie": "supermarche", "marche": "marche", "boulangerie": "boulangerie", "eau": "eau_quai",
                  "carburant": "gazole", "glace": "glace", "gaz": "gaz", "laverie": "laverie"}

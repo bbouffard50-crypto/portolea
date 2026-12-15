@@ -14,7 +14,7 @@ site officiel : `services-officiels.csv`), I tables de l'itinéraire (`clearance
 
 | Bloc | Champ (clé) | Valeurs | Source |
 |---|---|---|---|
-| Nature | Type d'installation (`nature`) | marina, port de plaisance public, quai ou port de pêche, champ de bouées géré, port de commerce | W G F |
+| Nature | Type d'installation (`nature`) | marina, mouillage à l'ancre, sur bouée, sur bouée ou à l'ancre, port de plaisance public, quai/ponton, port de pêche, port de commerce (D115, commun aux mouillages) | W G F |
 | | Accueil des visiteurs (`visiteurs`) | oui, sur réservation seulement, non (club privé, pêche, commerce) | G W F |
 | Accès | Tirant d'eau à l'entrée (`tirant_entree`) | m | G W F |
 | | Chenal (`chenal`) | balisé, non balisé, assujetti à la marée | G F |

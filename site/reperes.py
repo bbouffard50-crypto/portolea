@@ -22,8 +22,9 @@ LIBELLE = {"ancre": "Mouillage à l’ancre", "bouee": "Mouillage sur bouées", 
            "port": "Port", "peche": "Port de pêche", "quai": "Quai, ponton"}
 FAMILLE = {"ancre": "mouillage", "bouee": "mouillage", "ancre_bouee": "mouillage", "marina": "port", "port": "port", "peche": "port", "quai": "port"}
 PAR_DEFAUT = {"mouillage": "ancre", "port_marina": "port"}
-# Nature du port (referentiel.FAITS_PORT) -> repère ; champ de bouées géré et port de commerce gardent le phare.
-PAR_NATURE = {"marina": "marina", "plaisance_public": "port", "commerce": "port", "bouees": "port", "peche": "peche", "quai": "quai"}
+# Type d'installation (referentiel.NATURES, ports et mouillages) -> repère ; port public et port de commerce gardent le phare.
+PAR_NATURE = {"marina": "marina", "ancre": "ancre", "bouee": "bouee", "ancre_bouee": "ancre_bouee", "plaisance_public": "port",
+              "quai": "quai", "peche": "peche", "commerce": "port"}
 # Sous-type OSM ou du guide -> repère, quand la fiche ne dit rien.
 PAR_SOUS_TYPE = {"leisure=marina": "marina", "Marina": "marina", "seamark:harbour:category=marina": "marina",
                  "seamark:harbour:category=marina_no_facilities": "marina", "harbour=fishing": "peche",
@@ -102,8 +103,10 @@ _CLES = {}  # ext_key -> repère calculé avec les attributs de la fiche (page_l
 
 
 def classer(lieu, nature=None, amarrage=None):
-    """Le repère d'un lieu : `nature` (fait du port) ou `amarrage` (modes du mouillage, « ancre;bouee »), sinon son sous-type,
-    sinon le genre. Un mouillage à l'ancre et sur bouées montre les deux ; sur bouées seulement, la bouée."""
+    """Le repère d'un lieu : `nature` (type d'installation, port ou mouillage), sinon `amarrage` (modes du mouillage, « ancre;bouee »),
+    sinon son sous-type, sinon le genre. Un mouillage à l'ancre et sur bouées montre les deux ; sur bouées seulement, la bouée."""
+    if lieu["type"] in ("port_marina", "mouillage") and nature in PAR_NATURE:
+        return PAR_NATURE[nature]
     if lieu["type"] == "port_marina":
         return PAR_NATURE.get(nature or "") or PAR_SOUS_TYPE.get(lieu.get("sous_type") or "", "port")
     if lieu["type"] != "mouillage":
@@ -117,8 +120,9 @@ def classer(lieu, nature=None, amarrage=None):
 
 
 def enregistrer(lieu, attributs=None, attributs_port=None):
-    """Garde le repère d'un lieu calculé avec ses attributs (mouillage : `amarrage` ; port : `nature`)."""
-    c = classer(lieu, nature=(attributs_port or {}).get("nature"), amarrage=(attributs or {}).get("amarrage"))
+    """Garde le repère d'un lieu calculé avec ses attributs (mouillage : `nature`, sinon `amarrage` ; port : `nature`)."""
+    nature = (attributs_port or {}).get("nature") or (attributs or {}).get("nature")
+    c = classer(lieu, nature=nature, amarrage=(attributs or {}).get("amarrage"))
     if c:
         _CLES[lieu["ext_key"]] = c
     return c

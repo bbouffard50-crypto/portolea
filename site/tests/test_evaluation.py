@@ -122,7 +122,7 @@ MARIN_PORT = {"nature": "marina", "visiteurs": "oui", "abri_bassin": "ferme", "a
               "prix_montant": "2.2", "prix_devise": "USD", "prix_unite": "pied"}
 QUAI = {"nature": "quai", "visiteurs": "oui", "abri_bassin": "calme", "approche": "jour", "installations": "vetustes", "svc_eau_quai": "absent",
         "svc_electricite_quai": "absent", "svc_douches": "absent", "svc_mecanique": "absent", "prix_montant": "0"}
-BOUEES = {"nature": "bouees", "poste": "bouee", "visiteurs": "oui", "abri_bassin": "ferme", "approche": "jour", "installations": "bonnes",
+BOUEES = {"nature": "bouee", "poste": "bouee", "visiteurs": "oui", "abri_bassin": "ferme", "approche": "jour", "installations": "bonnes",
           "surete": "aucun", "svc_eau_quai": "sur_place", "svc_douches": "sur_place", "svc_electricite_quai": "absent",
           "prix_montant": "25", "prix_devise": "USD", "prix_unite": "nuit"}
 
