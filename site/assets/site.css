@@ -822,6 +822,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-puces dd { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .z-partie p { max-width: 68ch; }
 .z-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.z-legende__aide { flex-basis: 100%; }  /* l'indication sous la légende, toujours sur sa ligne (recette 15/12) */
 /* Repères de carte (reperes.py, D112) : le SVG porte tout, l'enveloppe ne fait que la taille. */
 .n-repere { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: inherit; }
 button.n-repere { cursor: pointer; }

@@ -190,7 +190,7 @@ def bloc_carte(d, nom, lieux, publiees, notes=None):
     return (f'<figure class="l-carte z-carte" data-zone-fond="/assets/carte/{fond}.pmtiles" data-zone-polices="/assets/carte/polices/">'
             f'<div class="l-carte__vue" role="region" aria-label="Carte des mouillages et ports de {e(nom)}"></div>'
             f'<figcaption class="z-legende l-corriger">{reperes.legende(presents)}'
-            '<span>· touchez un repère pour ouvrir sa fiche</span></figcaption>'
+            '<span class="z-legende__aide">Touchez un repère pour ouvrir sa fiche</span></figcaption>'
             f'<script type="application/json" data-points>{donnees_}</script>'
             f'<script type="application/json" data-icones>{pictos}</script></figure>')
 

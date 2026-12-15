@@ -1123,6 +1123,15 @@ class Carte(unittest.TestCase):
         """D109 : des escales sur plusieurs archives de groupe prennent le fond de leur bassin, pas celui des Antilles."""
         self.assertIn('data-zone-fond="/assets/carte/mediterranee.pmtiles"', FICHIERS["fr/france/corse/index.html"])
 
+    def test_legende_de_zone_traduite(self):
+        """Recette du 15/12 (D112) : la légende de la carte de zone et son indication sont traduites ; l'indication a sa ligne."""
+        fr, en = FICHIERS["fr/martinique/cote-sud/index.html"], FICHIERS["en/martinique/cote-sud/index.html"]
+        self.assertIn('<li><span class="n-repere n-repere--legende">', fr)
+        self.assertIn('<span class="z-legende__aide">Touchez un repère pour ouvrir sa fiche</span>', fr)
+        self.assertIn('<span class="z-legende__aide">Tap a marker to open its page</span>', en)
+        self.assertIn("Fishing harbour", en)  # « Port de pêche » de la légende de la Côte sud
+        self.assertNotIn("touchez un repère", en)
+
     def test_zones(self):
         """zones.json : nom, page, niveau d'affichage et centre de chaque zone placée. L'île principale d'un pays « seul » n'est pas
         nommée deux fois au même point ; celle d'un pays à plusieurs pages l'est de près. Version anglaise : noms et chemins traduits."""
