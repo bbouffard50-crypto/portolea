@@ -42,6 +42,7 @@ import page_partage  # noqa: E402  (D048 : itinéraire partagé, /fr/i/{jeton}/)
 import classement  # noqa: E402
 import page_lieu  # noqa: E402
 import page_zone  # noqa: E402
+import reperes  # noqa: E402  (D112 : repères de carte)
 import evenements  # noqa: E402
 import maj_fiches  # noqa: E402  (D076 : date de mise à jour des fiches)
 sys.path.append(str(ICI.parent / "etl"))
@@ -375,7 +376,7 @@ def assembler():
     # Calendrier des événements (D039) : le générateur d'itinéraire le lit au premier calcul
     agenda = json.dumps(evenements.publics(evenements.lire(), d["chemins_lieux"]), ensure_ascii=False, separators=(",", ":"))
     itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(d, a_construire, rangs)
-    fichiers = disque.Fichiers({"assets/site.css": styles, "assets/recherche.json": index, "assets/evenements.json": agenda,
+    fichiers = disque.Fichiers({"assets/site.css": styles, "assets/reperes.svg": reperes.sprite(), "assets/recherche.json": index, "assets/evenements.json": agenda,
                 "assets/compte.css": (ICI / "assets/compte.css").read_text(encoding="utf-8"),  # pages du compte seulement (D038)
                 "assets/papiers.css": (ICI / "assets/papiers.css").read_text(encoding="utf-8"),  # onglet Bateau et équipage (D099)
                 "assets/avis.css": (ICI / "assets/avis.css").read_text(encoding="utf-8"),  # panneau d'avis des fiches (D042)
@@ -461,6 +462,9 @@ def assembler():
         corps_apercu = [vers_apercus(remplir(corps, {**valeurs, "contenu": sortir(page, "contenu_apercu", brouillons), "attribut_apercu": " data-apercu"}))
                         .replace('<link rel="stylesheet" href="/assets/avis.css">', f'<style>{fichiers["assets/avis.css"]}</style>')
                         .replace(f'src="/{SYMBOLE}"', f'src="data:image/svg+xml;base64,{base64.b64encode((ICI / SYMBOLE).read_bytes()).decode("ascii")}"')]
+        if f'href="{reperes.SPRITE}#' in corps_apercu[0]:  # les repères de carte (D112) renvoient au sprite : il entre dans la page
+            corps_apercu[0] = corps_apercu[0].replace(f'href="{reperes.SPRITE}#', 'href="#')
+            corps_apercu.append(reperes.sprite().replace("<svg ", '<svg class="s-symboles" aria-hidden="true" focusable="false" ', 1))
         if page["index"]:
             corps_apercu.append(f"<script>window.PORTOLEA_INDEX = {index};\nwindow.PORTOLEA_EVENEMENTS = {agenda};</script>")
         corps_apercu += [f"<script>\n{scripts[nom]}</script>" for nom in page["scripts"]]

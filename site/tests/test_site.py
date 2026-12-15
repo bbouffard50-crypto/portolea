@@ -856,7 +856,7 @@ class ClassementFiche(unittest.TestCase):
         top = re.search(r'<section class="l-bref" id="palmares".*?<ol class="z-top">(.*?)</ol>', page, re.S).group(1)
         self.assertEqual(top.count("<li>"), 10)
         self.assertNotIn("z-top__est", top)  # Martinique : dix mouillages classés, aucune estimée dans son palmarès
-        self.assertRegex(top, r'<li><span class="z-top__n">1</span><a href="/fr/martinique/[^"]+"><svg class="lucide".*?</svg>'
+        self.assertRegex(top, r'<li><span class="z-top__n">1</span><a href="/fr/martinique/[^"]+"><svg class="n-repere__svg n-repere--liste".*?</svg>'
                               r'<span class="z-top__nom">[^<]+<span class="z-top__ile">[^<]+</span></span></a><span class="z-top__note">\d,\d<small>/10</small></span></li>')
         self.assertIn('<h2 class="t-h2" id="t-palmares">Les meilleurs spots</h2>', page)
         self.assertNotIn("Tout le classement", page)

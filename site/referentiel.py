@@ -127,7 +127,8 @@ _FAIT = {c: (c, libelle, genre, valeurs) for c, libelle, genre, valeurs in FAITS
 TARIF_PONTON = (("compris", "Compris dans la nuitée"), ("gratuit", "Gratuit"), ("payant", "Payant"))
 FAITS_PORT = [
     ("nature", "Type d’installation", "choix", (("marina", "Marina"), ("plaisance_public", "Port de plaisance public"),
-                                                ("quai", "Quai ou port de pêche"), ("bouees", "Champ de bouées géré"), ("commerce", "Port de commerce"))),
+                                                ("peche", "Port de pêche"), ("quai", "Quai, ponton"), ("bouees", "Champ de bouées géré"),
+                                                ("commerce", "Port de commerce"))),
     ("visiteurs", "Accueil des visiteurs", "choix", (("oui", "Oui"), ("reservation", "Sur réservation seulement"),
                                                      ("non", "Non (club privé, pêche, commerce)"))),
     ("tirant_entree", "Tirant d’eau à l’entrée (m)", "texte", ()),

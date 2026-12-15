@@ -21,21 +21,20 @@
     return boite;
   }
 
-  // Repère du design system dessiné en image : rond `large` et ancre, carré `encre` et voilier ; icône `surface`.
-  function repere(carte, type, fond, trait, pret) {
-    var forme = type === 'port' ? '<rect x="3" y="3" width="50" height="50" rx="10"' : '<circle cx="28" cy="28" r="25"';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56">' + forme + ' fill="' + fond + '" stroke="' + trait + '" stroke-width="4"/>' +
-      '<g transform="translate(13 13) scale(1.25)" fill="none" stroke="' + trait + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-      pictos[type] + '</g></svg>';
-    var image = new Image(56, 56);
-    image.onload = function () { if (!carte.hasImage(type)) carte.addImage(type, image, { pixelRatio: 2 }); pret(); };
-    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  // Repères de carte (reperes.py, D112) : la page donne le SVG de chaque repère présent, avec la rose des vents (`cle`) et
+  // sans (`cle-s`, carte dézoomée) ; 80 px, affiché à 40 à la taille 1.
+  function repere(carte, cle, pret) {
+    var image = new Image(80, 80);
+    image.onload = function () { if (!carte.hasImage(cle)) carte.addImage(cle, image, { pixelRatio: 2 }); pret(); };
+    image.onerror = pret;
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pictos[cle]);
   }
+  var cles = Object.keys(pictos);
 
   function ouvrir(archive) {
     outils.protocoles(archive, outils.polices(figure.getAttribute('data-zone-polices')));
     var points = { type: 'FeatureCollection', features: escales.map(function (x, i) {
-      return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [x.lo, x.la] }, properties: { n: x.n.split(/ \/ | : |, /)[0], t: x.t } };
+      return { type: 'Feature', id: i, geometry: { type: 'Point', coordinates: [x.lo, x.la] }, properties: { n: x.n.split(/ \/ | : |, /)[0], t: x.t, p: x.p } };
     }) };
     var lo = escales.map(function (x) { return x.lo; }), la = escales.map(function (x) { return x.la; });
     var carte;
@@ -53,20 +52,20 @@
     carte.on('style.load', function () {
       var calcule = getComputedStyle(figure);
       var c = function (nom) { return calcule.getPropertyValue('--' + nom).trim(); };
-      var attente = 2;
+      var attente = cles.length;
       function pret() {
-        if (--attente || carte.getSource('escales')) return;
+        if (--attente > 0 || carte.getSource('escales')) return;
         carte.addSource('escales', { type: 'geojson', data: points });
         // Vue large : les repères seuls ; à partir du zoom 10, leur nom dessous quand il a la place.
         carte.addLayer({ id: 'escales', type: 'symbol', source: 'escales', layout: {
-          'icon-image': ['get', 't'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.6, 12, 1],
-          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 't'], 'port', 1, 0],
+          'icon-image': ['step', ['zoom'], ['concat', ['get', 't'], '-s'], 9.5, ['get', 't']],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 7, 0.7, 12, 1, 15, 1.2],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['get', 'p'],
           'text-field': ['step', ['zoom'], '', 10, ['get', 'n']], 'text-font': ['Noto Sans Medium'], 'text-size': 12,
           'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 9 },
           paint: { 'text-color': c('encre'), 'text-halo-color': c('fond'), 'text-halo-width': 1.5 } });
       }
-      repere(carte, 'mouillage', c('large'), c('surface'), pret);
-      repere(carte, 'port', c('encre'), c('surface'), pret);
+      cles.forEach(function (cle) { repere(carte, cle, pret); });
     });
     carte.on('click', 'escales', function (e) {
       var x = escales[e.features[0].id];

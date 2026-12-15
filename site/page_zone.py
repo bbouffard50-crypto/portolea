@@ -18,7 +18,8 @@ import i18n
 import page_lieu
 import classement
 from composants import SITE_URL, e, icones, json_ld, noeuds_site
-from page_accueil import PICTO, bloc_regions
+import reperes
+from page_accueil import bloc_regions
 from page_lieu import ancetres, bloc_fil
 
 ESCALES = ("mouillage", "port_marina")
@@ -176,21 +177,21 @@ def bloc_carte(d, nom, lieux, publiees, notes=None):
         return ""
     fonds = Counter(fiche_auto.fond(x) for x in places)
     fond = next(iter(fonds)) if len(fonds) == 1 and None not in fonds else "antilles"
-    points = [{"n": x["nom"], "t": "port" if x["type"] == "port_marina" else "mouillage",
+    points = [{"n": x["nom"], "t": reperes.cle(x), "p": int(reperes.FAMILLE[reperes.cle(x)] == "port"),
                "s": donnees.LIBELLE_SOUS_TYPE.get(x["sous_type"], LIBELLE[x["type"]]),
                "u": d["chemins_lieux"][x["ext_key"]] if d["chemins_lieux"][x["ext_key"]] in publiees else "",
                "la": round(x["lat"], 5), "lo": round(x["lon"], 5),
                **({"q": notes[x["ext_key"]]} if notes and x["ext_key"] in notes else {})} for x in places]
     donnees_ = json.dumps(points, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    # Les repères du design system (Marqueur) : rond et ancre pour un mouillage, carré et voilier pour un port.
-    pictos = {"mouillage": icones.chemins("anchor"), "port": icones.chemins("sailboat")}
+    # Les repères de carte (D112) : une image par repère présent, la légende ne montre qu'eux.
+    presents = {p["t"] for p in points}
+    pictos = json.dumps({c: s for c, s in reperes.images().items() if c.split("-")[0] in presents}, ensure_ascii=False).replace("</", "<\\/")
     return (f'<figure class="l-carte z-carte" data-zone-fond="/assets/carte/{fond}.pmtiles" data-zone-polices="/assets/carte/polices/">'
             f'<div class="l-carte__vue" role="region" aria-label="Carte des mouillages et ports de {e(nom)}"></div>'
-            f'<figcaption class="z-legende l-corriger"><span class="n-marqueur z-pastille">{icones.svg("anchor")}</span>Mouillage'
-            f'<span class="n-marqueur n-marqueur--port z-pastille">{icones.svg("sailboat")}</span>Port ou marina'
+            f'<figcaption class="z-legende l-corriger">{reperes.legende(presents)}'
             '<span>· touchez un repère pour ouvrir sa fiche</span></figcaption>'
             f'<script type="application/json" data-points>{donnees_}</script>'
-            f'<script type="application/json" data-icones>{json.dumps(pictos)}</script></figure>')
+            f'<script type="application/json" data-icones>{pictos}</script></figure>')
 
 
 def partie(cle, titre, corps, classe="l-section z-partie"):
@@ -358,7 +359,7 @@ def bloc_iles(d, enfants, lieux, enfant, c, publiees):
                 continue
             texte = donnees.nombre(n, t)
             texte = f'<a href="{d["chemins"][k]}#escales" aria-label="{e(z["nom"])} : {texte}">{texte}</a>'
-            types += f"<li>{icones.svg(PICTO[t])}{texte}</li>"
+            types += f'<li>{reperes.svg(reperes.PAR_DEFAUT[t], 22, classe="n-repere__svg n-repere--liste")}{texte}</li>'
         o.append(f'<li class="h-ile"><h3 class="h-ile__nom"><a href="{d["chemins"][k]}">{e(z["nom"])}</a></h3>'
                  f'<p class="h-ile__zone">{donnees.NIVEAU[z["niveau"]]}</p>{lignes}<ul class="h-ile__types">{types}</ul></li>')
     return f'<ul class="h-iles">{"".join(o)}</ul>' if o else ""
@@ -397,7 +398,8 @@ def bloc_mieux_notes(d, lieux, c, z):
         ile = f'<span class="z-top__ile">{e(zone["nom"])}</span>' if d["chemins"][zone["ext_key"]] != d["chemins"][z["ext_key"]] else ""
         # hors classement (note sur peu de critères) : « estimée », sans numéro de rang
         num, est = ("–", '<span class="z-top__est">estimée</span>') if k not in c["rangs"] else (str(rang := rang + 1), "")
-        o.append(f'<li><span class="z-top__n">{num}</span><a href="{d["chemins_lieux"][k]}">{icones.svg(PICTO[lieu["type"]])}'
+        o.append(f'<li><span class="z-top__n">{num}</span><a href="{d["chemins_lieux"][k]}">'
+                 f'{reperes.svg(reperes.cle(lieu), 22, classe="n-repere__svg n-repere--liste")}'
                  f'<span class="z-top__nom">{e(donnees.nom_court(lieu["nom"]))}{ile}</span></a>'
                  f'<span class="z-top__note">{page_lieu._dec(c["notes"][k])}<small>/10</small>{est}</span></li>')
     return (f'<ol class="z-top">{"".join(o)}</ol><p class="l-corriger">Portolea score sur 10, du mieux noté au moins bien. '

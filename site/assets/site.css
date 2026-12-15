@@ -822,8 +822,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .z-puces dd { display: flex; align-items: center; gap: 6px; font-weight: 600; }
 .z-partie p { max-width: 68ch; }
 .z-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.n-marqueur.z-pastille { width: 22px; height: 22px; box-shadow: none; }
-.n-scope .z-pastille svg.lucide { width: 14px; height: 14px; }
+/* Repères de carte (reperes.py, D112) : le SVG porte tout, l'enveloppe ne fait que la taille. */
+.n-repere { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: inherit; }
+button.n-repere { cursor: pointer; }
+.n-repere .n-repere__svg { display: block; width: 100%; height: 100%; }
+.n-repere--actif { width: 48px; height: 48px; filter: drop-shadow(0 1px 2px rgba(13, 35, 49, 0.35)); }
+.n-repere--legende { width: 22px; height: 22px; }
+svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: middle; }
+.n-reperes-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 4px; padding: 0; list-style: none; }
+.n-reperes-legende li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.n-repere.n-marqueur--approx { outline: 2px dashed var(--alerte); outline-offset: 1px; }
 .z-liste > summary { list-style: none; margin-bottom: 16px; }
 .z-infos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--espace-2); }
 .z-infos > div { display: flex; flex-direction: column; gap: var(--espace-1); padding: var(--espace-4); }

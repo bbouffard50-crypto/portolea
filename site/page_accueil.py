@@ -6,7 +6,8 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
-import carte_affiche  # noqa: E402
+import carte_affiche
+import reperes  # noqa: E402
 import classement  # noqa: E402
 import donnees  # noqa: E402
 import fiche_auto  # noqa: E402
@@ -22,7 +23,6 @@ COUVERTURES = ICI / "contenu/itineraire-couvertures.json"  # photos jugées à l
 PORTRAIT = ICI / "assets/photos-fondateur/fondateur-2.webp"  # celui de qui-sommes-nous, licence Portolea
 ILLUSTRATIONS = ICI / "contenu/illustrations"  # etl/illustrations.py : images générées par IA ou photos du fondateur, index.json
 TOPS = 5  # mouillages les mieux notés du bassin montrés en cartes
-PICTO = {"mouillage": "anchor", "port_marina": "sailboat"}  # pictos des escales, partagés avec les pages de zone
 TAILLES = {"grande": "(min-width: 900px) 440px, 100vw", "petite": "(min-width: 900px) 216px, 50vw",
            "carte": "(min-width: 900px) 270px, 72vw", "fiche": "(min-width: 900px) 460px, 100vw",
            "plein": "100vw"}  # une seule illustration : le héros en plein cadre
@@ -221,7 +221,7 @@ def bloc_tops(d, c, P, apercu, sauf):
             sauf.add(i)
             img, credit = image(P, i, apercu, TAILLES["carte"])
         else:
-            planche = carte_affiche.planche(lieu["lat"], lieu["lon"]) if lieu.get("lat") is not None else ""
+            planche = carte_affiche.planche(lieu["lat"], lieu["lon"], reperes.cle(lieu)) if lieu.get("lat") is not None else ""
             img, credit = planche or '<span class="h-carte__vide" aria-hidden="true"></span>', ""
         badge = f'<span class="n-badge n-badge--top">{icones.svg("star")}Top mouillage · {e(r["zone_nom"])}</span>' if r["top"] else ""
         nom = donnees.nom_court(lieu["nom"])
