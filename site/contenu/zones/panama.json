@@ -1,0 +1,27 @@
+{
+  "_note": "Panama (San Blas, Guna Yala), rédigé le 15/12/2026 d'après data/raw/caraibes/guides/05-panama-san-blas.md ; sources des faits dans data/raw/caraibes/_provenance/sources-san-blas.md. Montants relevés par des navigateurs (2024-2026), à confirmer. À relire par le fondateur.",
+  "nom_article": "le Panama",
+  "langues": "Espagnol ; guna dans la comarca de Guna Yala",
+  "monnaie": "Dollar US et balboa (PAB), à parité ; aucun distributeur dans la comarca : prévoir des petites coupures",
+  "pratique": [
+    ["Conduite", "À droite"],
+    ["Électricité", "120 V, 60 Hz"]
+  ],
+  "description": [
+    "Portolea couvre pour l’instant la côte caraïbe du Panama par l’archipel de San Blas. Ces cayes de sable, abritées derrière une barrière de corail, forment la comarca de Guna Yala, un territoire autonome que gouverne le Congreso General Guna. Ses règles s’ajoutent à celles de l’État : taxe du Congreso perçue à bord, taxe de chaque communauté au mouillage, villages qui se visitent de jour.",
+    "La navigation se fait à l’œil : pas de balisage officiel, des cartes électroniques souvent décalées, surtout vers l’est, et des têtes de corail partout. On franchit les récifs en pleine lumière, avec une vigie à l’avant. Le marnage ne dépasse guère 0,6 m.",
+    "L’ouest, d’El Porvenir aux Cayos Holandeses, concentre les mouillages de croisière et les excursions venues de Panama City par la route de Cartí. L’est est plus isolé : la France y déconseille la partie la plus proche de la Colombie, sauf raison impérative, et la côte sud-est sert de route au trafic de drogue."
+  ],
+  "arriver": [
+    ["Ports d’entrée", "Douane et immigration à El Porvenir (Gaigirgordub) à l’ouest et à Puerto Obaldía près de la Colombie, ou à Linton Bay Marina, à l’ouest de la comarca. Le tampon d’entrée est obligatoire ; sans lui, l’amende va de 1 000 à 5 000 USD. Les Français entrent sans visa pour 90 jours."],
+    ["Permis de navigation", "Délivré par l’Autorité maritime du Panama, mais pas à El Porvenir : le demander à Colón, à Panama City ou à Linton Bay. Environ 180 à 185 USD pour un an en 2026, à confirmer. Déclaration du bateau en douane : 20 USD relevés en 2026."],
+    ["Taxes guna", "Le Congreso perçoit à bord 50 USD par bateau et 20 USD par personne pour un mois (montants de 2026, plus élevés que ceux des années précédentes : à confirmer). Chaque communauté demande en plus 5 à 15 USD au mouillage, en liquide : garder les reçus."],
+    ["Règles de la comarca", "Interdits : plongée en bouteille, chasse sous-marine, drones, jet-ski, kitesurf, planche à voile, nudisme, chiens à terre, carénage et travaux sur les îles. Les noix de coco appartiennent à quelqu’un : on les achète. On demande avant de photographier une personne. Pas de maillot de bain dans les villages ; certains îlots sont des cimetières où l’on ne débarque pas."],
+    ["Langouste", "Fermeture nationale du 1er mars au 30 juin : n’en acheter aucune pendant cette période, même proposée le long du bord."],
+    ["Ravitaillement", "Bateaux de légumes et de provisions qui passent sur les mouillages ; épiceries et boulangeries à Narganá ; gasoil en fûts à Narganá, à Cartí et à El Porvenir, à filtrer. Prévoir des dollars en petites coupures."]
+  ],
+  "saisons": [
+    {"mois": [12, 1, 2, 3, 4], "nom": "Saison sèche", "texte": "Alizé de nord-est à est, de 15 à 25 nœuds. Les coups de nord, de décembre à mars, envoient une houle longue qui rend dangereux les passes et les mouillages ouverts au nord."},
+    {"mois": [5, 6, 7, 8, 9, 10, 11], "nom": "Saison des pluies", "texte": "Vent plus faible, orages fréquents et grains brefs, les chocosanas. San Blas est au sud des trajectoires habituelles des cyclones.", "risque": true}
+  ]
+}

@@ -40,7 +40,7 @@ FUSEAUX = {
     "CW": "America/Curacao", "DM": "America/Dominica", "DO": "America/Santo_Domingo", "GD": "America/Grenada",
     "GP": "America/Guadeloupe", "HT": "America/Port-au-Prince", "JM": "America/Jamaica", "KN": "America/St_Kitts",
     "KY": "America/Cayman", "LC": "America/St_Lucia", "MF": "America/Marigot", "MQ": "America/Martinique",
-    "MS": "America/Montserrat", "PR": "America/Puerto_Rico", "SX": "America/Lower_Princes", "TC": "America/Grand_Turk",
+    "MS": "America/Montserrat", "PA": "America/Panama", "PR": "America/Puerto_Rico", "SX": "America/Lower_Princes", "TC": "America/Grand_Turk",
     "TT": "America/Port_of_Spain", "UM": "America/Port-au-Prince", "US": "America/New_York", "VC": "America/St_Vincent",
     "VE": "America/Caracas", "VG": "America/Tortola", "VI": "America/St_Thomas",
 }

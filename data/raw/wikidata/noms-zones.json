@@ -2016,6 +2016,117 @@
   },
   "wikidata": "Q13353"
  },
+ "PA": {
+  "alias": [
+   "République du Panama",
+   "la République du Panama",
+   "Republic of Panama"
+  ],
+  "libelles": {
+   "de": "Panama",
+   "en": "Panama",
+   "es": "Panamá",
+   "fr": "Panama",
+   "it": "Panama",
+   "nl": "Panama",
+   "pap": "Panama",
+   "pl": "Panama"
+  },
+  "wikidata": "Q804"
+ },
+ "PA/region:Guna Yala": {
+  "alias": [
+   "Comarca of Kuna Yala"
+  ],
+  "libelles": {
+   "de": "Guna Yala",
+   "en": "Guna Yala",
+   "es": "Guna Yala",
+   "fr": "Guna Yala",
+   "it": "Kuna Yala",
+   "nl": "Kuna Yala",
+   "pl": "Kuna Yala"
+  },
+  "wikidata": "Q919017"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Cayos Coco Bandero": {
+  "alias": [],
+  "libelles": {
+   "es": "Cayos Coco Bandero"
+  },
+  "wikidata": "Q49295600"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Cayos Holandeses": {
+  "alias": [],
+  "libelles": {
+   "es": "Cayos Holandeses"
+  },
+  "wikidata": "Q49295604"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Cayos Limón": {
+  "alias": [],
+  "libelles": {
+   "en": "Cayos Limones"
+  },
+  "wikidata": "Q27962654"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:El Porvenir": {
+  "alias": [
+   "El Porvenir, Guna Yala"
+  ],
+  "libelles": {
+   "de": "El Porvenir",
+   "en": "El Porvenir",
+   "es": "Gaigirgordub",
+   "fr": "El Porvenir",
+   "pl": "El Porvenir"
+  },
+  "wikidata": "Q1018577"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Gardi Sugdub": {
+  "alias": [],
+  "libelles": {
+   "en": "Cartí Sugtupu",
+   "es": "Cartí Sugdupu",
+   "fr": "Cartí Sugdupu",
+   "nl": "Cartí Sugtupu"
+  },
+  "wikidata": "Q636822"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Mulatupu": {
+  "alias": [
+   "Muladup"
+  ],
+  "libelles": {
+   "en": "Mula-Dup / Sachar'dii",
+   "es": "Mulatupu",
+   "nl": "Mulatupo"
+  },
+  "wikidata": "Q14225928"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Narganá": {
+  "alias": [],
+  "libelles": {
+   "de": "Narganá",
+   "en": "Narganá",
+   "es": "Narganá",
+   "fr": "Narganá",
+   "it": "Narganá",
+   "nl": "Narganá",
+   "pl": "Narganá"
+  },
+  "wikidata": "Q9048776"
+ },
+ "PA/region:Guna Yala/archipel:San Blas/ile:Ustupu": {
+  "alias": [],
+  "libelles": {
+   "en": "Ustupo",
+   "es": "Ustupu",
+   "it": "Ustupo",
+   "nl": "Ustupo"
+  },
+  "wikidata": "Q3254645"
+ },
  "PR": {
   "alias": [
    "État libre associé de Porto Rico",

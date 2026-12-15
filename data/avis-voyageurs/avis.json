@@ -1129,6 +1129,109 @@
     "regions": [],
     "url": "https://voyage.gc.ca/destinations/iles-vierges-americaines"
    }
+  },
+  "PA": {
+   "ca": {
+    "date": "2026-12-02",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "Prendre des mesures de sécurité normales (avec avertissements régionaux)",
+    "niveau": 1,
+    "regions": [
+     {
+      "a_relire": true,
+      "extrait": "",
+      "niveau": 3,
+      "nom": "Cantons (« corregimientos ») dans la Province de Veraguas - Évitez tout voyage non essentiel Évitez tout voyage non…",
+      "zones": []
+     },
+     {
+      "a_relire": true,
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Zones situées au sud de Metetí - Évitez tout voyage Évitez tout voyage dans les zones situées au sud de Metetí, dans la…",
+      "zones": []
+     },
+     {
+      "a_relire": true,
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Golfe des Moustiques - Évitez tout voyage Évitez tout voyage dans le golfe des Moustiques, de Boca de Río Chiriquí à…",
+      "zones": []
+     }
+    ],
+    "url": "https://voyage.gc.ca/destinations/panama"
+   },
+   "fr": {
+    "date": "2026-11-06",
+    "defaut_deduit": true,
+    "libelle": "Vigilance renforcée",
+    "niveau": 2,
+    "regions": [
+     {
+      "a_relire": true,
+      "extrait": "Dans la province du Darien, la zone frontalière avec la Colombie est formellement déconseillée, en raison de la présence de groupes armés et de trafiquants de drogue.",
+      "niveau": 4,
+      "nom": "",
+      "zones": []
+     },
+     {
+      "a_relire": true,
+      "extrait": "Compte tenu de la présence de groupes armés et de trafiquants de drogue dans la province du Darien, il est déconseillé aux voyageurs de s’y rendre, sauf raison impérative. Leur sécurité n’y est pas…",
+      "niveau": 3,
+      "nom": "Darien",
+      "zones": []
+     },
+     {
+      "a_relire": true,
+      "extrait": "Le golfe des Moustiques est particulièrement dangereux en raison de son isolement géographique et de la présence d’organisations criminelles. Certaines parties de ce littoral sont régulièrement…",
+      "niveau": 3,
+      "nom": "Le golfe des Moustiques",
+      "zones": []
+     },
+     {
+      "a_relire": true,
+      "extrait": "À Colón, deuxième ville du pays, la sécurité est dégradée. Les déplacements y sont déconseillés sauf raison impérative. Les voyageurs devant se rendre dans la zone libre de Colón devront faire preuve…",
+      "niveau": 3,
+      "nom": "Colón",
+      "zones": []
+     }
+    ],
+    "url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/panama/conseils-aux-voyageurs-securite"
+   },
+   "uk": {
+    "date": "2026-10-09",
+    "defaut_deduit": false,
+    "libelle": "Vigilance normale",
+    "libelle_source": "no FCDO advice against travel",
+    "niveau": 1,
+    "regions": [],
+    "url": "https://www.gov.uk/foreign-travel-advice/panama"
+   },
+   "us": {
+    "date": "2026-08-18",
+    "defaut_deduit": false,
+    "libelle": "Vigilance renforcée",
+    "libelle_source": "Panama - Level 2: Exercise Increased Caution",
+    "niveau": 2,
+    "regions": [
+     {
+      "a_relire": true,
+      "extrait": "",
+      "niveau": 4,
+      "nom": "The Mosquito Gulf due to crime .",
+      "zones": []
+     },
+     {
+      "a_relire": true,
+      "extrait": "",
+      "niveau": 4,
+      "nom": "Parts of the Darién Region due to crime .",
+      "zones": []
+     }
+    ],
+    "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pan.html"
+   }
   }
  },
  "sources": {
