@@ -91,7 +91,7 @@ def noeuds_site():
         {"@type": "Organization", "@id": f"{site}#organisation", "name": "Portolea", "url": site,
          "description": f"Guide nautique collaboratif {bassin.courant()['complement'][LANGUE]['de']} : mouillages, ports et marinas.",
          "logo": {"@type": "ImageObject", "url": f"{site}assets/marque/apple-touch-icon.png", "width": 180, "height": 180},
-         "sameAs": ["https://www.linkedin.com/company/portolea/", "https://www.facebook.com/profile.php?id=61596853025036"],
+         "sameAs": ["https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea"],
          "founder": {"@type": "Person", "name": "Benoit Bouffard", "sameAs": "https://www.linkedin.com/in/benoit-bouffard-19587b1b/"}},
         {"@type": "WebSite", "@id": f"{site}#site", "name": "Portolea", "url": site, "inLanguage": LANGUE,
          "publisher": {"@id": f"{site}#organisation"}},
