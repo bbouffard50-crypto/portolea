@@ -85,8 +85,8 @@ def groupes():
     repartition = json.loads(REPARTITION.read_text(encoding="utf-8")) if REPARTITION.exists() else {}
     # Une archive de groupe ne couvre que ses escales ; une archive de zone (ZONES) couvre tout son intérieur.
     # Le fond de l'accueil (antilles, zoom 7 au plus) couvre tout sans détail : il ne compte pas.
-    couvertes = [emprise_archive(p) for p in SORTIE.glob("*.pmtiles") if p.stem not in set(repartition.values())
-                 and ZONES.get(p.stem, {}).get("zooms", (0, 15))[1] >= ZOOM_PROCHE]
+    # Les autres archives (relief, terre, nuages : couches du globe) ne sont pas des fonds : elles ne couvrent rien.
+    couvertes = [emprise_archive(p) for p in SORTIE.glob("*.pmtiles") if p.stem in ZONES and ZONES[p.stem]["zooms"][1] >= ZOOM_PROCHE]
 
     def couverte(l):
         return l["ext_key"] in repartition or any(

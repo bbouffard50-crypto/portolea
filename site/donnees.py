@@ -68,7 +68,10 @@ def slug(texte):
 
 def nom_court(nom):
     """« Grand Bay / Jew Bay, Carriacou » -> « Grand Bay » : le premier nom d'un libellé des guides, pour les listes."""
-    return re.split(r" / | : |, ", nom)[0]
+    tete = re.split(r" / | : |, ", nom)[0]
+    if tete.count("(") > tete.count(")"):  # virgule entre parenthèses : « Cayos Limón (Banedup, Nuinudup) » reste entier
+        tete = re.split(r" / | : ", nom)[0]
+    return tete
 
 
 def nom_url(x):
