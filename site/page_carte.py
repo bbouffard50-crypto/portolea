@@ -51,15 +51,41 @@ def lien_bassin(b):
 
 def zones(d):
     """[{n : nom, u : page, nv : niveau d'affichage (pays, seul, ile, archipel, region), ce : centre [lat, lon]}] des zones placées.
-    L'île principale d'un pays réduit à une page (« seul ») n'est pas nommée une seconde fois au même point ; celle d'un pays à
-    plusieurs pages (Grenade, Cuba) l'est de près, quand le nom du pays n'est plus affiché."""
+    De loin (pays, seul : en capitales), les destinations des régions du bassin (data/bassins/<bassin>.json) : dans chaque région et
+    pour chaque pays, la zone elle-même quand le pays n'y apporte qu'une zone (Bretagne, Açores, Baléares, Floride), sinon le pays
+    au milieu de ces zones (Portugal), sous le nom de la région quand elle est à lui seul (Maroc atlantique). D114 : un pays peut s'étendre sur plusieurs bassins et plusieurs régions, son
+    nom au milieu de l'océan ne dirait rien et sa page ne serait pas la destination cliquée. De près, les autres zones ; l'île
+    principale d'un pays réduit à une page (« seul ») n'est pas nommée une seconde fois au même point ; celle d'un pays à
+    plusieurs pages (Grenade, Cuba) l'est, quand le nom du pays n'est plus affiché."""
     carte = page_zone.zones_carte(d)
-    o = []
+    o, de_loin, pays_vus = [], set(), set()
+    for region in d["bassin"]["regions"]:
+        par_pays = {}
+        for cle in region["zones"]:
+            if cle in carte:
+                par_pays.setdefault(cle.split("/")[0], []).append(cle)
+        for pays, cles in par_pays.items():
+            if cles == [pays]:  # le pays lui-même (Bahamas, Dominique) : nommé comme tel
+                o.append({"n": donnees.nom_zone(d["par_cle"][pays]), "u": d["chemins"][pays], "nv": carte[pays]["nv"], "ce": carte[pays]["ce"]})
+            elif len(cles) == 1:  # une zone du pays : elle porte le nom de loin, et de près (seul)
+                z = d["par_cle"][cles[0]]
+                o.append({"n": donnees.nom_zone(z), "u": d["chemins"][cles[0]], "nv": "seul", "ce": carte[cles[0]]["ce"]})
+                de_loin.add(cles[0])
+            else:  # plusieurs zones du pays : le pays, au milieu de ses escales dans la région ; sous le nom de la région quand
+                poids = [max(carte[c]["m"] + carte[c]["po"], 1) for c in cles]  # elle est à lui seul (Maroc atlantique, Espagne méditerranéenne)
+                ce = [round(sum(carte[c]["ce"][k] * w for c, w in zip(cles, poids)) / sum(poids), 4) for k in (0, 1)]
+                nom = region["nom"] if len(par_pays) == 1 else donnees.nom_zone(d["par_cle"][pays])
+                o.append({"n": nom, "u": d["chemins"][pays], "nv": "pays", "ce": ce})
+            pays_vus.add(pays)
     for z in d["zones"]:
         cle = z["ext_key"]
-        if cle not in carte:
+        if cle not in carte or cle in de_loin:
             continue
-        if z["niveau"] != "pays" and d["chemins"][cle] == d["chemins"][z["pays"]] and carte[z["pays"]]["nv"] == "seul":
+        if z["niveau"] == "pays":
+            if cle not in pays_vus:  # pays hors des régions du bassin : nommé comme avant
+                o.append({"n": donnees.nom_zone(z), "u": d["chemins"][cle], "nv": carte[cle]["nv"], "ce": carte[cle]["ce"]})
+            continue
+        if d["chemins"][cle] == d["chemins"][z["pays"]] and carte[z["pays"]]["nv"] == "seul":
             continue
         o.append({"n": donnees.nom_zone(z), "u": d["chemins"][cle], "nv": carte[cle]["nv"], "ce": carte[cle]["ce"]})
     return o

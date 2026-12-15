@@ -1151,6 +1151,23 @@ class Carte(unittest.TestCase):
         self.assertEqual([z["nv"] for z in zones if z["u"] == "/fr/jamaique/"], ["pays", "ile"])  # même centre : de loin, puis de près
         self.assertEqual([z["nv"] for z in zones if z["u"] == "/fr/grenade/"], ["pays", "ile"])
         self.assertEqual([z["n"] for z in zones if z["u"] == "/fr/grenade/carriacou/"], ["Carriacou"])
+        # D114 : de loin, les destinations des régions du bassin ; une zone seule de son pays dans la région porte le nom (Floride,
+        # Bretagne, Açores, Baléares), plusieurs zones d'un pays portent le sien (Portugal) ou celui de la région quand elle est à lui
+        # seul (Maroc atlantique) ; le nom d'un pays n'est plus posé au milieu de l'océan, ni répété d'un bassin à l'autre.
+        self.assertEqual([(z["n"], z["nv"]) for z in zones if z["u"] == "/fr/etats-unis/floride/"], [("Floride", "seul")])
+        self.assertEqual([z for z in zones if z["u"] == "/fr/etats-unis/"], [])
+        atlantique = json.loads(FICHIERS["assets/zones-atlantique.json"])
+        loin = {z["u"]: z for z in atlantique if z["nv"] in ("pays", "seul")}
+        self.assertEqual({(u, z["n"]) for u, z in loin.items()},
+                         {("/fr/royaume-uni/", "Royaume-Uni"), ("/fr/irlande/", "Irlande"), ("/fr/france/bretagne/", "Bretagne"),
+                          ("/fr/espagne/galice/", "Galice"), ("/fr/portugal/", "Portugal"), ("/fr/portugal/acores/", "Açores"),
+                          ("/fr/espagne/iles-canaries/", "Îles Canaries"), ("/fr/maroc/", "Maroc atlantique"), ("/fr/cap-vert/", "Cap-Vert")})
+        self.assertEqual(loin["/fr/france/bretagne/"]["nv"], "seul")  # nommée de loin comme un pays, de près comme une île
+        self.assertTrue(36.9 < loin["/fr/portugal/"]["ce"][0] < 42 and -10 < loin["/fr/portugal/"]["ce"][1] < -7, loin["/fr/portugal/"])  # le continent, pas l'océan
+        self.assertEqual([z["n"] for z in atlantique if z["u"] == "/fr/portugal/algarve/"], ["Algarve"])  # les régions du Portugal, de près
+        mediterranee = json.loads(FICHIERS["assets/zones-mediterranee.json"])
+        self.assertEqual({z["n"] for z in mediterranee if z["nv"] in ("pays", "seul")},
+                         {"Corse", "Provence-Alpes-Côte d’Azur", "Espagne méditerranéenne", "Îles Baléares", "Italie tyrrhénienne", "Turquie", "Maroc méditerranéen"})
         en = json.loads(FICHIERS["assets/zones.en.json"])
         self.assertEqual([z["u"] for z in en if z["n"] == "Grenada"], ["/en/grenada/", "/en/grenada/"])
         self.assertNotIn("/fr/", FICHIERS["assets/zones.en.json"])
