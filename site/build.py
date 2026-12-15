@@ -446,7 +446,7 @@ def assembler():
         page_fixe("mentions-legales", "Mentions légales", "Éditeur, directeur de la publication et hébergeur du site Portolea.",
                   graphe=lambda c, u: [ariane("Mentions légales", u)])]
     itineraire = page_itineraire.construire()  # D040 : visible par tous, dans le plan du site
-    carte = [page_carte.construire(par_bassin[b["cle"]][0]) for b in publies]  # D060 lot B : la carte de chaque bassin (D109), dans le plan du site
+    carte = [page_carte.construire(par_bassin[b["cle"]][0], [par_bassin[x["cle"]][0] for x in publies]) for b in publies]  # D060 lot B, D109 : la carte du monde, et la même ouverte sur chaque autre bassin
     # D084 : une page sans image de partage prend celle de l'accueil
     image_defaut = next(iter(re.findall(r'<meta property="og:image"[^>]*>', pages[0].get("meta_image", ""))), "")
     cartes = {id(p) for p in pages_lieux + pages_zones + carte}  # rubrique « Cartes » de l'en-tête : carte, pays et fiches

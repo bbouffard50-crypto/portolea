@@ -59657,3 +59657,30 @@ d5db2090784e1234,Mouillages du Rocher Créole | Portolea,Ankerplätze am Rocher 
 dc46323742563903,Mouillages du Panama | Portolea,Ankerplätze in Panama | Portolea,2026-12-15,
 e9f51206ff742b97,Mouillages du nord Caraïbe de la Martinique | Portolea,Ankerplätze an der karibischen Nordküste Martiniques | Portolea,2026-12-15,
 feee44733845daaa,Mouillages du Rocher Créole,Ankerplätze am Rocher Créole,2026-12-15,
+0a41dc4b5933a4c6,"Les mêmes îles et pays que sur la carte, avec leur nombre de lieux. ⟦0⟧Destinations des Antilles⟦1⟧, ⟦2⟧Destinations de Méditerranée⟦3⟧.","Dieselben Inseln und Länder wie auf der Karte, mit ihrer Anzahl an Orten. ⟦0⟧Ziele der Karibik⟦1⟧, ⟦2⟧Ziele des Mittelmeers⟦3⟧.",2026-12-15,
+14fd73bacf9a24e3,"⟦0⟧⟦1⟧⟦2⟧Antilles⟦3⟧⟦4⟧
+            ⟦5⟧⟦6⟧⟦7⟧Méditerranée⟦8⟧⟦9⟧
+            ⟦10⟧⟦11⟧⟦12⟧Carte des mouillages et des ports⟦13⟧⟦14⟧
+            ⟦15⟧⟦16⟧⟦17⟧Créer mon itinéraire⟦18⟧⟦19⟧
+            ⟦20⟧⟦21⟧⟦22⟧Préparer ma croisière⟦23⟧⟦24⟧
+            ⟦25⟧⟦26⟧⟦27⟧Qui sommes-nous⟦28⟧⟦29⟧
+            ⟦30⟧⟦31⟧⟦32⟧Contact⟦33⟧⟦34⟧
+            ⟦35⟧⟦36⟧⟦37⟧Créer un compte⟦38⟧⟦39⟧","⟦0⟧⟦1⟧⟦2⟧Karibik⟦3⟧⟦4⟧
+            ⟦5⟧⟦6⟧⟦7⟧Mittelmeer⟦8⟧⟦9⟧
+            ⟦10⟧⟦11⟧⟦12⟧Karte der Ankerplätze und Häfen⟦13⟧⟦14⟧
+            ⟦15⟧⟦16⟧⟦17⟧Meine Route erstellen⟦18⟧⟦19⟧
+            ⟦20⟧⟦21⟧⟦22⟧Meine Kreuzfahrt vorbereiten⟦23⟧⟦24⟧
+            ⟦25⟧⟦26⟧⟦27⟧Wer wir sind⟦28⟧⟦29⟧
+            ⟦30⟧⟦31⟧⟦32⟧Kontakt⟦33⟧⟦34⟧
+            ⟦35⟧⟦36⟧⟦37⟧Konto erstellen⟦38⟧⟦39⟧",2026-12-15,
+18c059c287b65c6b,Me localiser,Meinen Standort bestimmen,2026-12-15,
+1d9d1d88a2e73a31,Position indisponible,Position nicht verfügbar,2026-12-15,
+3305f14ee3661d0f,⟦0⟧Carte des mouillages et des ports⟦1⟧,⟦0⟧Karte der Ankerplätze und Häfen⟦1⟧,2026-12-15,
+33ad53db3b544537,"- [Carte des mouillages et des ports](https://portolea.example/fr/carte/) : toutes les destinations sur une carte, un clic ouvre la page d’une île ou d’un pays.",- [Karte der Ankerplätze und Häfen](https://portolea.example/fr/carte/) : alle Ziele auf einer Karte; ein Klick öffnet die Seite einer Insel oder eines Landes.,2026-12-15,
+34081748f829e0ee,"Toutes les destinations de Portolea sur une carte du monde : choisissez un bassin, puis une île ou un pays pour ouvrir sa page, ses mouillages et ses ports.","Alle Portolea-Ziele auf einer Weltkarte: Wählen Sie ein Becken, dann eine Insel oder ein Land, um deren Seite, Ankerplätze und Häfen zu öffnen.",2026-12-15,
+36607d58389b579a,"Le globe, puis le détail : zoomez sur un bassin, un pays, une île ; un clic sur un nom ouvre sa page.","Der Globus, dann das Detail: Zoomen Sie auf ein Becken, ein Land oder eine Insel; ein Klick auf einen Namen öffnet deren Seite.",2026-12-15,
+48ee275fb47d6ee7,"Fonds de carte et trait de côte © les contributeurs d’⟦0⟧OpenStreetMap⟦1⟧, licence ODbL, servis en tuiles vectorielles ⟦2⟧Protomaps⟦3⟧ hébergées par Portolea et affichées avec ⟦4⟧MapLibre GL JS⟦5⟧ (licence BSD). Le globe de la carte montre la Terre photographiée par la ⟦6⟧NASA⟦7⟧ (Blue Marble, domaine public). Les photos des papiers de bord sont lues sur l’appareil du membre par ⟦8⟧Tesseract.js⟦9⟧ 7.0.0 (licence Apache 2.0, modèle anglais de tessdata_fast 4.1.0). Les balises et les ouvrages portuaires signalés viennent aussi d’OpenStreetMap et d’⟦10⟧OpenSeaMap⟦11⟧. Rien de tout cela ne vaut carte marine.","Kartenhintergrund und Küstenlinie © die Mitwirkenden von ⟦0⟧OpenStreetMap⟦1⟧, Lizenz ODbL, bereitgestellt als Vektorkacheln von ⟦2⟧Protomaps⟦3⟧, gehostet von Portolea und angezeigt mit ⟦4⟧MapLibre GL JS⟦5⟧ (BSD-Lizenz). Der Globus der Karte zeigt die von der ⟦6⟧NASA⟦7⟧ fotografierte Erde (Blue Marble, gemeinfrei). Die Fotos der Bordpapiere werden auf dem Gerät des Mitglieds von ⟦8⟧Tesseract.js⟦9⟧ 7.0.0 ausgelesen (Apache-2.0-Lizenz, englisches Modell tessdata_fast 4.1.0). Die gemeldeten Seezeichen und Hafenbauwerke stammen ebenfalls von OpenStreetMap und von ⟦10⟧OpenSeaMap⟦11⟧. Nichts davon ersetzt eine Seekarte.",2026-12-15,
+613a32bdf2b7a6bb,Carte des mouillages et des ports | Portolea,Karte der Ankerplätze und Häfen | Portolea,2026-12-15,
+825831005d59457b,Carte des mouillages et des ports,Karte der Ankerplätze und Häfen,2026-12-15,
+9d3cbc0a44fd3e94,"Carte de Méditerranée : le globe, puis les pays et les îles ; un clic sur un nom ouvre la page de la destination","Karte des Mittelmeers: der Globus, dann die Länder und Inseln; ein Klick auf einen Namen öffnet die Seite des Ziels",2026-12-15,
+dac4d4e2020f828d,"Carte des mouillages et des ports : le globe, puis les pays et les îles ; un clic sur un nom ouvre la page de la destination","Karte der Ankerplätze und Häfen: der Globus, dann die Länder und Inseln; ein Klick auf einen Namen öffnet die Seite des Ziels",2026-12-15,

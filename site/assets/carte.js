@@ -18,6 +18,7 @@
     'CooperativeGesturesHandler.WindowsHelpText': T('Ctrl + molette pour zoomer la carte'),
     'CooperativeGesturesHandler.MacHelpText': T('⌘ + molette pour zoomer la carte'),
     'CooperativeGesturesHandler.MobileHelpText': T('Deux doigts pour déplacer la carte'),
+    'GeolocateControl.FindMyLocation': T('Me localiser'), 'GeolocateControl.LocationNotAvailable': T('Position indisponible'),
     'Map.Title': T('Carte')
   };
   var chargees = null;
@@ -68,20 +69,24 @@
       return Promise.resolve(integrees[chemin] ? depuisBase64(integrees[chemin]) : new ArrayBuffer(0));
     };
   }
-  // Archive en mémoire (aperçu, serveur sans plages) ou lue morceau par morceau sur le site.
-  function protocoles(archive, police) {
+  // Archive en mémoire (aperçu, serveur sans plages) ou lue par morceaux : pmtiles://fond ; `autres` : {clé : archive}.
+  function protocoles(archive, police, autres) {
     var protocole = new pmtiles.Protocol();
     maplibregl.addProtocol('pmtiles', protocole.tile);
-    protocole.add(new pmtiles.PMTiles({
-      getKey: function () { return 'fond'; },
-      getBytes: function (debut, longueur, signal) {
-        var t = archive.tete || archive;
-        if (!archive.url || debut + longueur <= t.byteLength) return Promise.resolve({ data: t.slice(debut, debut + longueur) });
-        return plage(archive.url, debut, longueur, signal).then(function (r) {
-          return { data: r.status === 206 ? r.data : r.data.slice(debut, debut + longueur) };
-        });
-      }
-    }));
+    var toutes = Object.assign({ fond: archive }, autres || {});
+    Object.keys(toutes).forEach(function (cle) {
+      var a = toutes[cle];
+      protocole.add(new pmtiles.PMTiles({
+        getKey: function () { return cle; },
+        getBytes: function (debut, longueur, signal) {
+          var t = a.tete || a;
+          if (!a.url || debut + longueur <= t.byteLength) return Promise.resolve({ data: t.slice(debut, debut + longueur) });
+          return plage(a.url, debut, longueur, signal).then(function (r) {
+            return { data: r.status === 206 ? r.data : r.data.slice(debut, debut + longueur) };
+          });
+        }
+      }));
+    });
     maplibregl.addProtocol('portolea', function (params) {
       return police(decodeURIComponent(params.url.replace('portolea://polices/', ''))).then(function (data) { return { data: data }; });
     });

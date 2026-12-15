@@ -164,15 +164,20 @@ class DeuxBassins(unittest.TestCase):
         d = self._donnees()
         self.assertEqual([b["cle"] for b in donnees.bassins_publies(d)], ["antilles", "essai"])
         essai = donnees.vue(d, bassin.charger("essai"))
-        carte = page_carte.construire(essai)
-        self.assertEqual((carte["relatif"], carte["chemin"], carte["nom"]), ("/fr/essai/carte/", "fr/essai/carte/index.html", "carte-essai"))
-        self.assertIn('data-zones="/assets/zones-essai.json"', carte["contenu"])
-        self.assertIn("data-vue='[[-5.5, 47.0], [-2.0, 49.0]]' data-limites='[[-7.5, 45.0], [0.0, 51.0]]'", carte["contenu"])
-        self.assertIn('href="/fr/essai/">Toutes les destinations', carte["contenu"])
-        self.assertEqual({z["u"] for z in page_carte.zones(essai)} >= {"/fr/france/"}, True)
         antilles = donnees.vue(d, bassin.charger("antilles"))
+        # Une seule carte, le globe (D109, 15/12) : chaque page porte tous les bassins ; celle d'un autre bassin s'ouvre sur lui.
+        carte = page_carte.construire(essai, [antilles, essai])
+        self.assertEqual((carte["relatif"], carte["chemin"], carte["nom"]), ("/fr/essai/carte/", "fr/essai/carte/index.html", "carte-essai"))
+        self.assertIn('data-cadre="essai"', carte["contenu"])
+        self.assertIn('<a href="/fr/essai/" data-bassin="essai" data-fond="/assets/carte/essai.pmtiles" data-zones="/assets/zones-essai.json" '
+                      "data-emprise='[[-5.5, 47.0], [-2.0, 49.0]]' data-vue='[[-5.5, 47.0], [-2.0, 49.0]]'>Essai</a>", carte["contenu"])  # sans `carte`, l'emprise
+        self.assertIn('data-bassin="antilles" data-fond="/assets/carte/antilles.pmtiles" data-zones="/assets/zones.json"', carte["contenu"])
+        self.assertIn('href="/fr/essai/">Destinations de l’Essai</a>', carte["contenu"])
+        self.assertEqual({z["u"] for z in page_carte.zones(essai)} >= {"/fr/france/"}, True)
         self.assertEqual(page_carte.chemin(antilles["bassin"]), "/fr/carte/")
-        self.assertNotIn("data-vue", page_carte.construire(antilles)["contenu"])  # la carte des Antilles garde son cadrage
+        globe = page_carte.construire(antilles, [antilles, essai])["contenu"]
+        self.assertNotIn("data-cadre", globe)  # /fr/carte/ s'ouvre sur le globe
+        self.assertIn("data-vue='[[-85.5, 9.3], [-58.1, 21.1]]'", globe)  # vue des Antilles choisie par le fondateur (clé `carte`)
         bloc = page_accueil.bloc_bassins([antilles, essai])
         self.assertIn('href="/fr/essai/carte/">Carte', bloc)
         self.assertIn(">Essai</a>", bloc)

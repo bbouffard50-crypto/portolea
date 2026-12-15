@@ -985,13 +985,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .i-retour--ok svg.lucide { color: var(--large); }
 .i-retour--erreur { color: var(--danger); }
 
-/* ---------- Carte des Antilles (/fr/carte/, D060 lot B) : barre fine, carte sur toute la hauteur, annuaire dessous ---------- */
+/* ---------- Carte du monde (/fr/carte/, D060 lot B, D109) : barre fine, le globe sur toute la hauteur, annuaire dessous ---------- */
 .m-page { display: flex; flex-direction: column; }
 .js .m-page { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); }  /* sous l'en-tête ; sans JavaScript, la note seule */
 .m-barre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--espace-3); padding-block: var(--espace-2); }
 .n-scope .m-titre { font: 650 22px/32px var(--font-display); letter-spacing: -0.01em; }
 .m-phrase { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
-.m-plan { position: relative; flex: 1; border-top: 1px solid var(--trait); background: var(--haut-fond); }
+.m-plan { position: relative; flex: 1; border-top: 1px solid var(--trait); background: #000; }  /* l'espace autour du globe, de jour comme de nuit */
+.m-plan__bassins { display: none; }  /* lus par carte-zones.js ; les mêmes bassins sont dans l'annuaire */
+.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E"); }
+.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon { animation: m-localiser 1s linear infinite alternate; }
+@keyframes m-localiser { to { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon { animation: none; opacity: 0.5; } }
+.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon, .maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon { color: var(--large); }
+.maplibregl-ctrl-geolocate-active-error .maplibregl-ctrl-icon, .maplibregl-ctrl-geolocate-background-error .maplibregl-ctrl-icon { color: var(--danger); }
+.maplibregl-user-location-dot { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #1d8cf8; box-shadow: 0 0 0 2px rgb(29 140 248 / 0.35), 0 1px 4px rgb(0 0 0 / 0.4); }
 .js .m-plan { min-height: 320px; }
 /* Mêmes hauteurs dès le premier affichage, sans attendre site.js : l'annuaire ne saute plus sous la carte (CLS 0,6, recette D087). */
 @media (scripting: enabled) {
