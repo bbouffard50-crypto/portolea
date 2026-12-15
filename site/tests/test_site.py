@@ -492,7 +492,7 @@ class Fiche(unittest.TestCase):
             self.assertNotIn(absent, FICHE)
         principal = FICHE[FICHE.index('<div class="l-principal">'):]
         self.assertTrue(principal.lstrip().startswith('<div class="l-principal">\n    <header class="l-titre"><h1 class="l-titre__h1" id="t-titre">'
-                                                      '<span class="t-etiquette l-bref__sur">Mouillage · Port d’entrée</span> '
+                                                      '<small class="t-etiquette l-bref__sur">Mouillage · Port d’entrée</small> '
                                                       '<span class="t-h1"><bdi>Tyrrel Bay</bdi></span></h1>'), principal[:260])
         self.assertIn('<h2 class="t-h2 u-masque" id="t-mouillage">Le mouillage · <bdi>Tyrrel Bay</bdi></h2>', principal)  # D084
         self.assertIn('<div class="l-fin"><section class="l-section" id="avis"', principal)  # après les vidéos sur téléphone
@@ -871,7 +871,7 @@ class ClassementFiche(unittest.TestCase):
                               r'<span class="z-top__nom">[^<]+<span class="z-top__ile">[^<]+</span></span></a><span class="z-top__note">\d,\d<small>/10</small></span></li>')
         self.assertIn('<h2 class="t-h2" id="t-palmares">Les meilleurs spots</h2>', page)
         self.assertNotIn("Tout le classement", page)
-        self.assertRegex(page, r'<span class="h-lien__n">Mouillage · \d,\d/10</span>')
+        self.assertRegex(page, r'<span class="h-lien__n">(Mouillage à l’ancre|Mouillage sur bouées|Ancre ou bouées) · \d,\d/10</span>')  # D115 : le libellé du repère
         self.assertRegex(page, r'"q":\d\.\d')  # la note dans les points de la carte (bulle, zone.js)
 
     def test_zone_palmares_montserrat_inclut_les_estimees(self):

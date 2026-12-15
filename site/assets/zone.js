@@ -10,7 +10,7 @@
   var P = window.portolea, T = P.T, creer = P.creer;
   function bulle(x) {
     var boite = creer('div', 'l-repere__bulle');
-    boite.appendChild(creer('p', 'l-repere__type', x.s));
+    boite.appendChild(creer('p', 'l-repere__type', T(x.s)));
     boite.appendChild(creer('p', 'l-repere__nom', x.n));
     if (x.q) boite.appendChild(creer('p', null, x.q.toLocaleString(document.documentElement.lang || 'fr', { minimumFractionDigits: 1 }) + '/10'));
     if (x.u) {

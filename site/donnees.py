@@ -13,6 +13,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "etl"))
 import bassin  # noqa: E402
 import import_points_gps as imp  # noqa: E402
+import reperes  # noqa: E402  (D115 : le genre affiché suit le repère)
 from corrections import ACTIVITES  # noqa: E402,F401 : catalogue des activités cochées dans l'admin
 
 LANGUE = "fr"
@@ -306,7 +307,7 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
         zone = d["par_cle"][lieu["zone_key"]]
         if est_la_zone(lieu, zone):
             continue  # l'île elle-même : déjà présente comme zone
-        libelle = LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE_TYPE[lieu["type"]])
+        libelle = reperes.libelle(lieu) or LIBELLE_SOUS_TYPE.get(lieu["sous_type"], LIBELLE_TYPE[lieu["type"]])
         ou = nom_zone(zone) if zone["niveau"] == "pays" else f"{zone['nom']}, {imp.PAYS[zone['pays']]}"
         item = {"n": lieu["nom"], "s": f"{libelle} · {ou}", "u": d["chemins_lieux"][lieu["ext_key"]], "t": CATEGORIE[lieu["type"]]}
         if item["u"] in publiees:

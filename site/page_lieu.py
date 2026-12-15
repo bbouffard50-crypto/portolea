@@ -744,7 +744,7 @@ def bloc_carte(fiche, lieu, points, vue, pointes, apercu, plan=None, regl=None, 
     classes, dessin = marqueur(lieu, 48, " n-repere--actif")
     centre = (f'<div class="l-repere" data-c="lieu" data-lat="{lieu["lat"]:.5f}" data-lon="{lieu["lon"]:.5f}">'
               f'<button class="{classes.replace("n-marqueur--petit", "n-marqueur--actif")}" type="button" aria-label="{e(fiche["nom"])}">'
-              f'{dessin}</button><div class="l-repere__bulle"><p class="l-repere__type">{LIBELLE_TYPE[lieu["type"]]}</p>'
+              f'{dessin}</button><div class="l-repere__bulle"><p class="l-repere__type">{reperes.libelle(lieu) or LIBELLE_TYPE[lieu["type"]]}</p>'
               f'<p class="l-repere__nom">{e(fiche["nom"])}</p><p>{degres_minutes(lieu["lat"], lieu["lon"])}</p></div></div>')
     for r in lieu.get("reperes") or []:  # repères placés par le fondateur (Google Earth, admin), toujours visibles
         genre, icone = corrections.GENRES_REPERE[r["genre"]]
@@ -1111,7 +1111,7 @@ def faq_mouillage(fiche, lieu, abrites, exposes, proches, ou, rubriques):
     voisins_ = (f"À moins de {RAYON} milles : " + ", ".join(f"{donnees.nom_court(x['nom'])} ({distance(lieu, x)})" for x in proches) + "."
                 if proches else f"Aucun autre mouillage ou port répertorié à moins de {RAYON} milles.")
     communes = {
-        "ou": {"q": f"Où se trouve {nom} ?", "r": f"{nom} est {fiche_auto.ARTICLE.get(fiche['etiquette'], 'un mouillage')} de {ou}, "
+        "ou": {"q": f"Où se trouve {nom} ?", "r": f"{nom} est {fiche_auto.article(fiche['etiquette'])} de {ou}, "
                                                   f"par {degres_minutes(lieu['lat'], lieu['lon'])}. "
                                                   + ("Ce point est le centre de la zone de mouillage tracée sur la carte de la fiche ; "
                                                      if lieu.get("zone") else
@@ -1363,7 +1363,7 @@ def bloc_galerie(nom, photos, dims, apercu, tailles="(min-width: 900px) 400px, 1
 def bloc_media(nom, photos, dims, apercu, videos):
     """Mouillage (D037) : photos et vidéos sous le titre, avec un seul bouton pour en ajouter ; sans média, une ligne le dit."""
     galerie = bloc_galerie(nom, photos, dims, apercu, "(min-width: 900px) 760px, 100vw") if photos else ""
-    vide = "" if photos or videos else '<p class="l-media__vide">Pas encore de photo ni de vidéo de ce mouillage.</p>'
+    vide = "" if photos or videos else '<p class="l-media__vide">Pas encore de photo ni de vidéo de cette escale.</p>'
     return (f'<section class="l-media" aria-labelledby="t-media"><h2 class="u-masque" id="t-media">Photos et vidéos</h2>'
             f'{galerie}{videos}<div class="l-media__envoi">{vide}<a class="n-btn n-btn--secondaire" href="/fr/compte/connexion/">'
             f'{icones.svg("camera")}Ajouter une photo ou une vidéo</a></div></section>')
@@ -1499,7 +1499,7 @@ def bloc_titre(fiche, zone, rang=None, avis=""):
     top = (f'<p class="l-titre__rang"><a class="n-badge n-badge--top" href="{rang["url"]}">{icones.svg("star")}'
            f'Top {"port" if rang.get("genre") == "port" else "mouillage"} · n° {rang["rang"]} · {e(rang["zone_nom"])}</a></p>' if rang and rang["top"] else "")
     # Le genre est dans le h1 (« Mouillage Crocus Bay », ce que l'on cherche) ; le nom en <bdi> : une traduction par genre
-    return (f'<header class="l-titre"><h1 class="l-titre__h1" id="t-titre"><span class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</span> '
+    return (f'<header class="l-titre"><h1 class="l-titre__h1" id="t-titre"><small class="t-etiquette l-bref__sur">{e(fiche["etiquette"])}</small> '
             f'<span class="t-h1"><bdi>{e(fiche["nom"])}</bdi></span></h1><p class="l-bref__zone">{e(zone)}</p>{top}{avis}</header>')
 
 
