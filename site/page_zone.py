@@ -488,10 +488,12 @@ def compte(lieux, publiees, d):
 
 
 def titre_mouillages(article):
-    """Titre d'une page de zone : « Mouillages de la Floride », « des Abacos », « d’Antigua » (article du nom_article, ou le nom)."""
+    """Titre d'une page de zone : « Mouillages de la Floride », « du Panama », « des Abacos », « d’Antigua » (article du nom_article, ou le nom)."""
     if article.startswith("les "):
         return "Mouillages des " + article[4:]
-    if article.startswith(("la ", "le ", "l’", "l'")):
+    if article.startswith("le "):
+        return "Mouillages du " + article[3:]
+    if article.startswith(("la ", "l’", "l'")):
         return "Mouillages de " + article
     if article[:1] in "AEIOUÉÈÊÂÎÔÛ":
         return "Mouillages d’" + article
