@@ -154,6 +154,15 @@ def passages():
             h2 = s if s["niveau"] == 2 or h2 is None else h2
             for ligne in s["lignes"]:
                 res.setdefault(f"{donnees.imp.DATASET_GUIDES}/{chemin.name}/{ligne['nom']}", passage(ligne, s, h2))
+    for b in donnees.bassin.tous():  # D114 : guides des autres bassins, data/raw/<bassin>/guides/<guide>.md, même format
+        if b["cle"] == donnees.B["cle"]:
+            continue
+        for chemin in sorted((donnees.imp.ROOT / b["sources"]["dossier"] / "guides").glob("*.md")):
+            h2 = None
+            for s in lire_guide(chemin):
+                h2 = s if s["niveau"] == 2 or h2 is None else h2
+                for ligne in s["lignes"]:  # clé des lieux : <jeu_guides>/<guide>/<escale> (georef-*.csv, colonne guide)
+                    res.setdefault(f"{b['sources']['jeu_guides']}/{chemin.stem}/{ligne['nom']}", passage(ligne, s, h2))
     return res
 
 

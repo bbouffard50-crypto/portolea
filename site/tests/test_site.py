@@ -1606,6 +1606,17 @@ class FichesAuto(unittest.TestCase):
         self.assertNotIn('class="l-bref__resume"', carbet)
         self.assertIn("Zone réglementée : ", carbet)  # les critères restent tirés du guide ; la phrase est réécrite (D036)
 
+    def test_guide_d_un_autre_bassin(self):
+        """D114 : data/raw/<bassin>/guides/<guide>.md donne son passage à l'escale <jeu_guides>/<guide>/<escale>."""
+        cle = "pacifique-guides/fidji/Port Denarau"
+        self.assertEqual([t for t, _ in fiche_auto.passages()[cle]["colonnes"]],
+                         ["Amarrage, accès et formalités", "Services et chantier", "À terre"])
+        page = self.page(D["lieux_par_cle"][cle])
+        self.assertIn("port d’entrée officiel", section(page, "t-mouillage"))
+        self.assertIn("travelift de 30", section(page, "t-services"))
+        self.assertNotIn("denaraumarina.com/arriving", page)  # la provenance reste interne
+        self.assertNotIn("Une marina de Viti Levu", page)
+
     def test_passage_aligne_sur_l_index(self):
         dinner = next(x for x in self.ESCALES if x["nom"] == "Dinner Key Marina")
         self.assertIn("32,03", self.page(dinner))
