@@ -77,11 +77,20 @@ function nombre(valeur) { // float() de Python
   return null;
 }
 
+const flottant = (v) => (Number.isInteger(v) ? v.toFixed(1) : String(v)); // str(float) de Python
+
+const dansAxe = (v, lo, hi) => (lo <= v && v <= hi) || (hi > 180 && lo <= v + 360 && v + 360 <= hi); // bassin.dans_axe : antiméridien
+
+const contient = (emprise, lat, lon) => dansAxe(lat, ...emprise.lat) && dansAxe(lon, ...emprise.lon);
+
 function coord(edition, valeur, axe) {
   const v = nombre(valeur);
   if (v === null) throw erreur("Latitude et longitude en degrés décimaux, ou statut « sans position ».");
-  const [lo, hi] = edition.bbox[axe];
-  if (!(lo <= v && v <= hi)) throw erreur(`${axe === "lat" ? "Latitude" : "Longitude"} ${Number.isInteger(v) ? v.toFixed(1) : v} hors de la zone couverte (${lo.toFixed(1)} à ${hi.toFixed(1)}).`);
+  const emprises = Object.values(edition.bassins);
+  if (!(emprises.length ? emprises : [{ lat: [-90, 90], lon: [-180, 180] }]).some((e) => dansAxe(v, ...e[axe]))) { // l'emprise d'un des bassins
+    const [lo, hi] = edition.bbox[axe];
+    throw erreur(`${axe === "lat" ? "Latitude" : "Longitude"} ${flottant(v)} hors de la zone couverte (${flottant(lo)} à ${flottant(hi)}).`);
+  }
   return arrondi(v, 7);
 }
 
@@ -176,6 +185,10 @@ export function verifierLieu(edition, entree, source, zones) {
   if (z && nature !== "repere" && type === "mouillage") {
     [lat, lon] = centroide(z);
     statut = "ok";
+  }
+  const cles = edition.pays_bassins[entree.zone_key.split("/")[0]] ?? [];
+  if (cles.length && lat !== null && !cles.some((c) => contient(edition.bassins[c], lat, lon))) { // D109, D114 : un des bassins de son pays
+    throw erreur(`Position ${flottant(lat)}, ${flottant(lon)} hors des bassins de ce pays (${cles.join(", ")}).`);
   }
   return { nom, type, sous_type: sousType, zone_key: entree.zone_key, lat, lon, coord_status: statut, note: texte(entree.note, MAX_NOTE, "Note"),
     statut_publication: entree.statut_publication, description: texte(entree.description, MAX_TEXTE, "Description"),

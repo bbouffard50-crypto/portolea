@@ -64,7 +64,9 @@ def edition(d):
             "types": [[libelle, type_] for libelle, type_ in serveur.imp.TYPES.items()], "libelles": serveur.donnees.LIBELLE_TYPE,
             "activites": [[cle, libelle, icone] for cle, (libelle, icone) in serveur.corrections.ACTIVITES.items()],
             "genres_repere": {g: v[0] for g, v in serveur.corrections.GENRES_REPERE.items()},
-            "pays": serveur.imp.PAYS, "bbox": serveur.imp.bassin.emprise(serveur.imp.B)}  # D101 : l'emprise du bassin
+            "pays": serveur.imp.PAYS, "bbox": serveur.imp.bassin.emprise(serveur.imp.B),  # D101 : l'emprise du bassin
+            "bassins": {b["cle"]: serveur.imp.bassin.emprise(b) for b in serveur.imp.bassin.tous()},  # D114 : position
+            "pays_bassins": serveur.imp.bassin.par_pays()}  # dans un des bassins du pays du lieu
 
 
 def bref(d):
