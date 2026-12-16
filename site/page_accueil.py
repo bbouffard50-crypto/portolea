@@ -280,6 +280,7 @@ def construire(d, url_exemple, c=None, bassins=()):
     relatif = f"/{donnees.LANGUE}/"
     url = f"{SITE_URL}{relatif}"
     vues = list(bassins) or [dict(d, bassin=d.get("bassin") or donnees.B)]
+    monde = {k: sum(donnees.totaux(v)[k] for v in vues) for k in ("mouillages", "ports")}  # tous les bassins, sans compter les pays
     description = DESCRIPTION.format(n=sum(donnees.totaux(v)["lieux"] for v in vues), ou=ou(vues))
 
     def page(apercu):
@@ -287,7 +288,7 @@ def construire(d, url_exemple, c=None, bassins=()):
         mosaique, premiere, largeurs, taille = bloc_heros(d, c, P, apercu, sauf)
         destinations = bloc_destinations(d, c, P, apercu, sauf)
         tops, liste = bloc_tops(d, c, P, apercu, sauf)
-        valeurs = {"bassins_ou": ou(vues), "n_mouillages": t["mouillages"], "n_ports": t["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
+        valeurs = {"bassins_ou": ou(vues), "n_mouillages": monde["mouillages"], "n_ports": monde["ports"], "n_pays": t["pays"], "n_iles": t["iles"],
                    "mosaique": mosaique, "destinations": destinations, "bassins": bloc_bassins(bassins), "index_regions": bloc_index(d), "tops": tops,
                    "photo_fiche": bloc_fiche(d, P, apercu), "portrait": portrait(apercu), "url_exemple": url_exemple,
                    "rose": rose(set(donnees.B["textes"]["rose_exemple"]["secteurs"]), donnees.B["textes"]["rose_exemple"]["texte"])}

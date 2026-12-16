@@ -190,8 +190,10 @@ class Accueil(unittest.TestCase):
         """D060 : les chiffres du héros, chacun dans son élément (nombre gabarisé par i18n) ; la description ne promet plus le hors ligne."""
         t = donnees.totaux(V)
         hero = re.search(r'<section class="h-hero".*?</section>', PAGE, re.S).group(0)
-        for texte in (f"<li>{t['mouillages']} mouillages</li>", f"<li>{t['ports']} ports et marinas</li>", f"<li>{t['pays']} pays et territoires</li>"):
+        monde = [donnees.totaux(donnees.vue(D, b)) for b in donnees.bassins_publies(D)]  # tous les bassins, sans les pays (16/12)
+        for texte in (f"<li>{sum(m['mouillages'] for m in monde)} mouillages</li>", f"<li>{sum(m['ports'] for m in monde)} ports et marinas</li>"):
             self.assertIn(texte, hero)
+        self.assertNotIn("pays et territoires", hero)
         self.assertIn(f"{t['pays']} pays et territoires, {t['iles']} îles.", PAGE)
         description = re.search(r'<meta name="description" content="([^"]+)"', PAGE).group(1)
         n = sum(donnees.totaux(donnees.vue(D, b))["lieux"] for b in donnees.bassins_publies(D))  # D109 : tous les bassins

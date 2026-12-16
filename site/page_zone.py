@@ -488,7 +488,14 @@ def compte(lieux, publiees, d):
     if not parts:
         return "Aucun mouillage ni port répertorié pour l’instant."
     date = (d.get("bassin") or {}).get("date_donnees") or donnees.DATE_DONNEES  # un bassin ouvert plus tard a sa propre date
-    return f'{" et ".join(parts)} répertoriés, dont {fiches} avec leur fiche. Données vérifiées le {date}.'
+    if sum(n.values()) == 1:  # accord au singulier (recette du 16/12 : « 1 port répertoriés »)
+        return f'{parts[0]} répertorié, {"avec sa fiche" if fiches else "sans fiche pour l’instant"}. Données vérifiées le {date}.'
+    avec = "avec sa fiche" if fiches == 1 else "avec leur fiche"
+    return f'{" et ".join(parts)} répertoriés, dont {fiches} {avec}. Données vérifiées le {date}.'
+
+
+# Article des zones sans texte rédigé (bassins ouverts par D114) : « les Seychelles », « la Turquie » ; les îles s'en passent.
+ARTICLES = lire(ICI / "contenu/articles-zones.json")
 
 
 def titre_mouillages(article):
@@ -528,7 +535,7 @@ def titres_zones(d):
     zones = [z for z in d["zones"] if z["pays"] not in donnees.HORS_ACCUEIL]
     brut = {}
     for z in zones:
-        article = contenu_zone(d["chemins"][z["ext_key"]]).get("nom_article")
+        article = contenu_zone(d["chemins"][z["ext_key"]]).get("nom_article") or ARTICLES.get(z["ext_key"])
         h1 = titre_mouillages(article or donnees.nom_zone(z))
         brut[z["ext_key"]] = [h1, {lg: TITRE_LG[lg].format(nom_lg(z, lg, article)) for lg in TITRE_LG}]
     for cle in ["fr", *TITRE_LG]:
