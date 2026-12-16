@@ -892,7 +892,7 @@
   function blocFaire(cle, x) {
     var fi = fiche(cle), lib = F.lib, h = '';
     var atouts = Object.keys(fi.cv || {}).map(function (c) { return (NATURE[c] || {})[fi.cv[c]]; }).filter(Boolean);
-    var puces = (fi.ac || []).filter(function (c) { return lib.ac[c]; }).map(function (c) { return '<li>' + ico(lib.ac[c][1]) + esc(lib.ac[c][0]) + '</li>'; })
+    var puces = (fi.ac || []).filter(function (c) { return lib.ac[c]; }).map(function (c) { return '<li>' + ico(lib.ac[c][1]) + esc(c === 'observation' && lieu(cle).bs ? T('Nature et faune') : lib.ac[c][0]) + '</li>'; })   // D116 : « oiseaux, tortues, mangrove » est antillais
       .concat(atouts.map(function (t) { return '<li>' + ico('star') + esc(t) + '</li>'; }));
     var voir = (fi.vo || []).filter(function (v) { return v.indexOf(':') > 0; }).map(function (v) { return v.replace(/ \(\d+\)/, ''); });
     if (puces.length) h += '<ul class="i-puces">' + puces.join('') + '</ul>';
@@ -1418,7 +1418,8 @@
     if (depart.port && depart.port.s.length) h += '<details class="i-plus" data-services="' + esc(lieu(demande.depart).ap) + '"><summary>' + T('Commerces et services {lieu}', { lieu: esc(de(depart.port.n)) }) + '</summary>'
       + listeServices(depart.port) + '</details>';
     h += '</article><article class="i-carton"><h5 class="i-carton__titre">' + ico('wind') + T('Vent et saison') + '</h5>'
-      + '<p><strong>' + T('{secteur}, {force} nœuds', { secteur: capitale(secteur(p.meteo.vent.dir)), force: nombre(p.meteo.vent.force, 0) }) + '</strong> ' + T('en moyenne en {mois}, souvent plus dans les canaux entre les îles.', { mois: MOIS[p.meteo.mois - 1] }) + '</p>'
+      + '<p><strong>' + T('{secteur}, {force} nœuds', { secteur: capitale(secteur(p.meteo.vent.dir)), force: nombre(p.meteo.vent.force, 0) }) + '</strong> ' + (lieu(demande.depart).bs ? T('en moyenne en {mois}.', { mois: MOIS[p.meteo.mois - 1] })   // D116 : les canaux sont ceux des Antilles
+        : T('en moyenne en {mois}, souvent plus dans les canaux entre les îles.', { mois: MOIS[p.meteo.mois - 1] })) + '</p>'
       + '<p class="t-petit">' + T('C’est la moyenne de la saison : la prévision la remplacera à l’approche du départ.') + '</p>'
       + p.alertes.filter(function (a) { return ALERTES[a]; }).map(function (a) { return '<p class="i-alerte">' + ico('triangle-alert') + '<span>' + esc(ALERTES[a]) + '</span></p>'; }).join('')
       + '</article></div></section>';
@@ -1449,7 +1450,8 @@
       return '<button type="button" class="n-btn n-btn--secondaire" data-style="' + r + '" aria-pressed="' + (p.rythme === r) + '">' + STYLES[r] + '</button>';
     }).join('') + '</div></section>'
       + '<section class="i-reglages__part" data-part="vitesse"><h3 class="t-h3">' + T('Mon bateau va plus vite, ou moins vite') + '</h3>'
-      + '<p class="t-petit v-aide">' + T('Le programme compte {n} nœuds de vitesse de plan', { n: nombre(v.voile || v.moteur) }) + (v.voile ? ' ' + T('à la voile (6,5 dans les canaux pour 5,5 de plan), {moteur} au moteur', { moteur: nombre(v.moteur) }) : '')
+      + '<p class="t-petit v-aide">' + T('Le programme compte {n} nœuds de vitesse de plan', { n: nombre(v.voile || v.moteur) }) + (v.voile ? ' ' + (lieu(demande.depart).bs ? T('à la voile, {moteur} au moteur', { moteur: nombre(v.moteur) })
+        : T('à la voile (6,5 dans les canaux pour 5,5 de plan), {moteur} au moteur', { moteur: nombre(v.moteur) })) : '')
       + T(', 15 % de marge et 30 min de manœuvres par étape. Changez ces valeurs : tout se recalcule.') + '</p><div class="i-grille">'
       + (v.voile ? '<div class="n-champ"><label class="n-champ__label" for="r-voile">' + T('Vitesse à la voile (nœuds)') + '</label><input class="n-champ__saisie" id="r-voile" data-reglage="voile" type="number" min="2" max="15" step="0.5" value="' + v.voile + '"></div>' : '')
       + '<div class="n-champ"><label class="n-champ__label" for="r-moteur">' + T('Vitesse au moteur (nœuds)') + '</label><input class="n-champ__saisie" id="r-moteur" data-reglage="moteur" type="number" min="2" max="40" step="0.5" value="' + v.moteur + '"></div>'

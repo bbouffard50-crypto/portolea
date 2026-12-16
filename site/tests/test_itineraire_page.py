@@ -161,6 +161,13 @@ class Page(unittest.TestCase):
         self.assertEqual(len(idees), len(page_itineraire.toutes_idees()))
         # D116 : le moteur reçoit les escales de tous les bassins, pas la vue du bassin courant (dev du 16/12 : aucune idée hors Antilles ne partait)
         self.assertIn("page_itineraire.donnees_page(d, a_construire, rangs)", (ICI.parent / "build.py").read_text(encoding="utf-8"))
+
+    def test_textes_antillais_aux_antilles_seulement(self):
+        # B2 du 16/12 (Bonifacio) : les canaux et la mangrove sont antillais ; hors des Antilles, une tournure neutre
+        for antillais in ("souvent plus dans les canaux entre les îles", "6,5 dans les canaux", "esc(c === 'observation' && lieu(cle).bs"):
+            debut = SCRIPT.index(antillais)
+            self.assertIn(".bs ?", SCRIPT[debut - 200:debut + 60], antillais)
+        self.assertIn("var noel = !depart.bs &&", (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8"))
         self.assertEqual(HTML.count('class="i-idee__credit"'), HTML.count('-480.webp" width='))  # une photo, son crédit dessous
         if 'class="i-une__vue"' in HTML:  # la photo de une, seule image prioritaire, créditée
             une = HTML[HTML.index('class="i-une__vue"'):HTML.index("</figure>")]

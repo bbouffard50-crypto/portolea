@@ -101,6 +101,8 @@ console.log(JSON.stringify({
   inconnu: M.programme({...marin, depart: 'nulle part'}),
   // D116 : les idées de croisière des quatre autres bassins, en septembre (en juin, les jours de l'hiver austral ne mènent pas à l'île des Pins) ; une étape et un coucher de soleil de l'autre côté de 180°.
   monde: monde.map(i => leger(M.programme({depart: i[2], visiter: i[3].split(','), nuits: i[4], mois: 9, bateau: cata}))),
+  // Les mêmes à Noël : pas d'alerte « vents de Noël » hors des Antilles (recette du 16/12, B2)
+  mondeNoel: monde.map(i => (M.programme({depart: i[2], visiter: i[3].split(','), nuits: i[4], debut: '2026-12-19', bateau: cata}).alertes || [])),
   antimeridien: {tonga: etape('Savusavu', 'Neiafu'), soleil: [I.soleil(-18.65, 186.02, juin).coucher, I.soleil(-18.65, -173.98, juin).coucher]},
   // Sans heure : à bord à 17 h sur un bateau loué (nuit au port), 9 h sur son propre bateau.
   // Sous le vent : la plus grande longitude atteinte par la route à la latitude d'une île (côte au vent = plus à l'est).
@@ -686,6 +688,8 @@ class Itineraire(unittest.TestCase):
         tonga = self.R["antimeridien"]["tonga"]  # Vanua Levu - Vava'u : la route passe 180° sans faire le tour de la Terre
         self.assertTrue(tonga and 398 < tonga["nm"] < 450, tonga)  # 398 milles à vol d’oiseau
         self.assertEqual(*self.R["antimeridien"]["soleil"])
+        for idee, alertes in zip(self.monde, self.R["mondeNoel"]):  # B2 du 16/12 : l'alizé de Noël est antillais
+            self.assertNotIn("vents_de_noel", alertes, idee[0])
 
     def test_idees_de_croisiere_et_sources(self):
         cles, zones = {e["k"] for e in self.D["lieux"]}, self.D["zones"]

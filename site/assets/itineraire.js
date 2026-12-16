@@ -377,7 +377,7 @@
       var famille = demande.equipage === 'famille_enfants' || demande.equipage === 'famille';
       var loue = demande.loue !== false, style = demande.style || 'mix';
       var mois = new Date(base).getUTCMonth() + 1, jourAn = mois * 100 + new Date(base).getUTCDate();
-      var noel = jourAn >= 1215 || jourAn <= 131;   // vents de Noël
+      var noel = !depart.bs && (jourAn >= 1215 || jourAn <= 131);   // vents de Noël : l'alizé des Antilles, pas ailleurs (D116)
       // Un style de croisière (D071) fixe le rythme ; sans lui, le rythme saisi (demandes d'avant le 27/11/2026).
       var ordre = ['detente', 'equilibre', 'intense'], nomRythme = REGLES.styles[style] ? style : REGLES.rythme[demande.rythme] ? demande.rythme : 'equilibre';
       if (noel && (niveau === 'junior' || famille) && ordre.indexOf(nomRythme) > 0) nomRythme = ordre[ordre.indexOf(nomRythme) - 1];
