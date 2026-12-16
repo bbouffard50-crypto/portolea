@@ -22,6 +22,7 @@ Supabase par son API REST, protégée par RLS, depuis le site statique.
 | Note globale | 5 étoiles de mer (composant de la fiche) | obligatoire |
 | Date du séjour | mois + année (par défaut : le mois en cours) | obligatoire, ≤ aujourd'hui, ≥ 36 mois (au-delà, l'avis n'est pas pris dans le score) |
 | Votre avis | texte libre, 0–2 000 caractères, compteur | facultatif ; sans texte = simple note (COMMUNAUTE.md : avis et commentaire, même objet) |
+| Lien vidéo | https, YouTube, Vimeo, Facebook, Instagram ou TikTok, ≤ 300 caractères (D117, migration 026) | facultatif ; l'avis passe toujours en relecture ; affiché « Voir la vidéo », sans lecteur intégré |
 | Photos | 0–5, glisser-déposer ou appareil ; WebP ≤ 2 000 px, métadonnées (GPS) retirées dans le navigateur ; légende facultative | facultatif ; rappel d'une ligne : « Vous cédez à Portolea le droit de publier ces photos (CGU §…) » |
 | Bateau | repris du profil (type, longueur, tirant d'eau), modifiable d'un clic | aide à lire le roulis et la profondeur ; jamais affiché tel quel, seulement « monocoque 12 m » |
 
