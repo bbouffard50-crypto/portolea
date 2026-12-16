@@ -152,6 +152,27 @@
   },
   "wikidata": "Q7440521"
  },
+ "AS": {
+  "alias": [
+   "Territoire des Samoa américaines",
+   "East Samoa",
+   "Samoa (American)",
+   "Territory of American Samoa",
+   "U.S. Samoa",
+   "US Samoa"
+  ],
+  "libelles": {
+   "de": "Amerikanisch-Samoa",
+   "en": "American Samoa",
+   "es": "Samoa Americana",
+   "fr": "Samoa américaines",
+   "it": "Samoa Americane",
+   "nl": "Amerikaans-Samoa",
+   "pap": "Samoa merikano",
+   "pl": "Samoa Amerykańskie"
+  },
+  "wikidata": "Q16641"
+ },
  "AS/ile:Tutuila": {
   "alias": [
    "Tutuila Island",
@@ -168,6 +189,119 @@
    "pl": "Tutuila"
   },
   "wikidata": "Q269205"
+ },
+ "AU": {
+  "alias": [
+   "Commonwealth d'Australie",
+   "Nouvelle-Hollande",
+   "l'Australie",
+   "Commonwealth of Australia",
+   "Straya",
+   "Aussieland",
+   "Stralia",
+   "New Holland"
+  ],
+  "libelles": {
+   "de": "Australien",
+   "en": "Australia",
+   "es": "Australia",
+   "fr": "Australie",
+   "it": "Australia",
+   "nl": "Australië",
+   "pap": "Australia",
+   "pl": "Australia"
+  },
+  "wikidata": "Q408"
+ },
+ "AU/region:Australie-Occidentale": {
+  "alias": [
+   "Australie de l'Ouest",
+   "État de l'Australie-Occidentale",
+   "État d'Australie-Occidentale",
+   "State of Western Australia",
+   "State of WA",
+   "Western Oz"
+  ],
+  "libelles": {
+   "de": "Westaustralien",
+   "en": "Western Australia",
+   "es": "Australia Occidental",
+   "fr": "Australie-Occidentale",
+   "it": "Australia Occidentale",
+   "nl": "West-Australië",
+   "pl": "Australia Zachodnia"
+  },
+  "wikidata": "Q3206"
+ },
+ "AU/region:Nouvelle-Galles du Sud": {
+  "alias": [
+   "Nouvelle-Galles-Méridionale",
+   "State of New South Wales"
+  ],
+  "libelles": {
+   "de": "New South Wales",
+   "en": "New South Wales",
+   "es": "Nueva Gales del Sur",
+   "fr": "Nouvelle-Galles du Sud",
+   "it": "Nuovo Galles del Sud",
+   "nl": "New South Wales",
+   "pl": "Nowa Południowa Walia"
+  },
+  "wikidata": "Q3224"
+ },
+ "AU/region:Queensland": {
+  "alias": [
+   "État du Queensland",
+   "State of Queensland"
+  ],
+  "libelles": {
+   "de": "Queensland",
+   "en": "Queensland",
+   "es": "Queensland",
+   "fr": "Queensland",
+   "it": "Queensland",
+   "nl": "Queensland",
+   "pl": "Queensland"
+  },
+  "wikidata": "Q36074"
+ },
+ "AU/region:Tasmanie": {
+  "alias": [
+   "Terre de Diémen",
+   "Terre de Van Diemen",
+   "Tazmanie",
+   "Van Diemen's Land",
+   "Tassie",
+   "Tasmania, Australia",
+   "Lutruwita",
+   "State of Tasmania"
+  ],
+  "libelles": {
+   "de": "Tasmanien",
+   "en": "Tasmania",
+   "es": "Tasmania",
+   "fr": "Tasmanie",
+   "it": "Tasmania",
+   "nl": "Tasmanië",
+   "pl": "Tasmania"
+  },
+  "wikidata": "Q34366"
+ },
+ "AU/region:Territoire du Nord": {
+  "alias": [
+   "Territoire du Nord d'Australie",
+   "Northern Territory of Australia"
+  ],
+  "libelles": {
+   "de": "Nordterritorium",
+   "en": "Northern Territory",
+   "es": "Territorio del Norte",
+   "fr": "Territoire du Nord",
+   "it": "Territorio del Nord",
+   "nl": "Noordelijk Territorium",
+   "pl": "Terytorium Północne"
+  },
+  "wikidata": "Q3235"
  },
  "AW": {
   "alias": [
@@ -1145,6 +1279,25 @@
   },
   "wikidata": "Q845540"
  },
+ "CK": {
+  "alias": [
+   "Archipel Cook",
+   "Kūki 'Āirani",
+   "Cook",
+   "Hervey Islands",
+   "Cook Group"
+  ],
+  "libelles": {
+   "de": "Cookinseln",
+   "en": "Cook Islands",
+   "es": "Islas Cook",
+   "fr": "Îles Cook",
+   "it": "Isole Cook",
+   "nl": "Cookeilanden",
+   "pl": "Wyspy Cooka"
+  },
+  "wikidata": "Q26988"
+ },
  "CK/ile:Rarotonga": {
   "alias": [],
   "libelles": {
@@ -1262,6 +1415,26 @@
    "nl": "Cayo Santa Maria"
   },
   "wikidata": "Q2943426"
+ },
+ "CV": {
+  "alias": [
+   "la République du Cap-Vert",
+   "République du Cap-Vert",
+   "Republic of Cape Verde",
+   "Republic of Cabo Verde",
+   "Cape Verde Islands"
+  ],
+  "libelles": {
+   "de": "Kap Verde",
+   "en": "Cape Verde",
+   "es": "Cabo Verde",
+   "fr": "Cap-Vert",
+   "it": "Capo Verde",
+   "nl": "Kaapverdië",
+   "pap": "Kabo Verde",
+   "pl": "Republika Zielonego Przylądka"
+  },
+  "wikidata": "Q1011"
  },
  "CV/archipel:Îles de Barlavento": {
   "alias": [
@@ -1556,6 +1729,93 @@
   },
   "wikidata": "Q1339113"
  },
+ "ES": {
+  "alias": [
+   "Royaume d'Espagne",
+   "Kingdom of Spain"
+  ],
+  "libelles": {
+   "de": "Spanien",
+   "en": "Spain",
+   "es": "España",
+   "fr": "Espagne",
+   "it": "Spagna",
+   "nl": "Spanje",
+   "pap": "Spaña",
+   "pl": "Hiszpania"
+  },
+  "wikidata": "Q29"
+ },
+ "ES/region:Andalousie": {
+  "alias": [],
+  "libelles": {
+   "de": "Andalusien",
+   "en": "Andalusia",
+   "es": "Andalucía",
+   "fr": "Andalousie",
+   "it": "Andalusia",
+   "nl": "Andalusië",
+   "pap": "Andalusia",
+   "pl": "Andaluzja"
+  },
+  "wikidata": "Q5783"
+ },
+ "ES/region:Catalogne": {
+  "alias": [
+   "Catalonha",
+   "Autonomous Community of Catalonia",
+   "Community of Catalonia",
+   "Comunitat Autònoma de Catalunya"
+  ],
+  "libelles": {
+   "de": "Katalonien",
+   "en": "Catalonia",
+   "es": "Cataluña",
+   "fr": "Catalogne",
+   "it": "Catalogna",
+   "nl": "Catalonië",
+   "pap": "Katalunia",
+   "pl": "Katalonia"
+  },
+  "wikidata": "Q5705"
+ },
+ "ES/region:Communauté valencienne": {
+  "alias": [
+   "Pays valencien",
+   "Comunitat Valenciana",
+   "Valencia",
+   "País Valencià",
+   "Community of Valencia",
+   "Land of Valencia"
+  ],
+  "libelles": {
+   "de": "Valencianische Gemeinschaft",
+   "en": "Valencian Community",
+   "es": "Comunidad Valenciana",
+   "fr": "Communauté valencienne",
+   "it": "Comunità Valenciana",
+   "nl": "Valenciaanse Gemeenschap",
+   "pl": "Walencja"
+  },
+  "wikidata": "Q5720"
+ },
+ "ES/region:Galice": {
+  "alias": [
+   "Galiza",
+   "Galicia (Spain)"
+  ],
+  "libelles": {
+   "de": "Galicien",
+   "en": "Galicia",
+   "es": "Galicia",
+   "fr": "Galice",
+   "it": "Galizia",
+   "nl": "Galicië",
+   "pap": "Galicia",
+   "pl": "Galicja"
+  },
+  "wikidata": "Q3908"
+ },
  "ES/region:Galice/ile:Îles Cíes": {
   "alias": [],
   "libelles": {
@@ -1568,6 +1828,24 @@
    "pl": "Illas Cíes"
   },
   "wikidata": "Q1658753"
+ },
+ "ES/region:Région de Murcie": {
+  "alias": [
+   "Autonomous Community of the Region of Murcia",
+   "Comunidad Autónoma de la Región de Murcia",
+   "Provincia de Murcia",
+   "Murcia province"
+  ],
+  "libelles": {
+   "de": "Region Murcia",
+   "en": "Region of Murcia",
+   "es": "Región de Murcia",
+   "fr": "région de Murcie",
+   "it": "regione di Murcia",
+   "nl": "Murcia",
+   "pl": "Murcja"
+  },
+  "wikidata": "Q5772"
  },
  "ES/region:Îles Baléares": {
   "alias": [
@@ -1630,6 +1908,20 @@
   },
   "wikidata": "Q473914"
  },
+ "ES/region:Îles Baléares/ile:Majorque": {
+  "alias": [],
+  "libelles": {
+   "de": "Mallorca",
+   "en": "Mallorca",
+   "es": "Mallorca",
+   "fr": "Majorque",
+   "it": "Maiorca",
+   "nl": "Majorca",
+   "pap": "Mallorca",
+   "pl": "Majorka"
+  },
+  "wikidata": "Q8828"
+ },
  "ES/region:Îles Baléares/ile:Minorque": {
   "alias": [],
   "libelles": {
@@ -1641,6 +1933,37 @@
    "pl": "Minorka"
   },
   "wikidata": "Q52636"
+ },
+ "ES/region:Îles Canaries": {
+  "alias": [
+   "Canaries",
+   "the Canaries",
+   "Canariae Insulae"
+  ],
+  "libelles": {
+   "de": "Kanarische Inseln",
+   "en": "Canary Islands",
+   "es": "Canarias",
+   "fr": "îles Canaries",
+   "it": "Isole Canarie",
+   "nl": "Canarische Eilanden",
+   "pap": "Islanan Kanaria",
+   "pl": "Wyspy Kanaryjskie"
+  },
+  "wikidata": "Q5813"
+ },
+ "ES/region:Îles Canaries/ile:Grande Canarie": {
+  "alias": [],
+  "libelles": {
+   "de": "Gran Canaria",
+   "en": "Gran Canaria",
+   "es": "Gran Canaria",
+   "fr": "Grande Canarie",
+   "it": "Gran Canaria",
+   "nl": "Gran Canaria",
+   "pl": "Gran Canaria"
+  },
+  "wikidata": "Q178925"
  },
  "ES/region:Îles Canaries/ile:La Gomera": {
   "alias": [
@@ -1704,6 +2027,30 @@
   },
   "wikidata": "Q14328"
  },
+ "FJ": {
+  "alias": [
+   "îles Fidji",
+   "îles Fiji",
+   "République des Fidji",
+   "République des îles Fidji",
+   "la République des Fidji",
+   "Republic of Fiji",
+   "Republic of the Fiji Islands",
+   "Viti",
+   "Matanitu Tugalala o Viti"
+  ],
+  "libelles": {
+   "de": "Fidschi",
+   "en": "Fiji",
+   "es": "Fiyi",
+   "fr": "Fidji",
+   "it": "Figi",
+   "nl": "Fiji",
+   "pap": "Fiji",
+   "pl": "Fidżi"
+  },
+  "wikidata": "Q712"
+ },
  "FJ/archipel:Îles Mamanuca/ile:Malolo Lailai": {
   "alias": [],
   "libelles": {
@@ -1711,6 +2058,39 @@
    "nl": "Malolo Lailai"
   },
   "wikidata": "Q4915121"
+ },
+ "FJ/ile:Vanua Levu": {
+  "alias": [],
+  "libelles": {
+   "de": "Vanua Levu",
+   "en": "Vanua Levu",
+   "es": "Vanua Levu",
+   "fr": "Vanua Levu",
+   "it": "Vanua Levu",
+   "nl": "Vanua Levu",
+   "pl": "Vanua Levu"
+  },
+  "wikidata": "Q327733"
+ },
+ "FJ/ile:Viti Levu": {
+  "alias": [
+   "Viti Levu Island",
+   "Levu",
+   "Naviti Levu",
+   "Vitilevu",
+   "Vitu Levu",
+   "Viti Leon"
+  ],
+  "libelles": {
+   "de": "Viti Levu",
+   "en": "Viti Levu",
+   "es": "Viti Levu",
+   "fr": "Viti Levu",
+   "it": "Viti Levu",
+   "nl": "Viti Levu",
+   "pl": "Viti Levu"
+  },
+  "wikidata": "Q208198"
  },
  "FR": {
   "alias": [
@@ -1829,6 +2209,26 @@
   },
   "wikidata": "Q3593372"
  },
+ "FR/region:Provence-Alpes-Côte d’Azur": {
+  "alias": [
+   "région PACA",
+   "Région Sud",
+   "Provence-Alps-French Riviera",
+   "Provença-Aups-Còsta d'Azur",
+   "Provença-Alps-Còsta d'Azur",
+   "Southern Region"
+  ],
+  "libelles": {
+   "de": "Provence-Alpes-Côte d’Azur",
+   "en": "Provence-Alpes-Côte d'Azur",
+   "es": "Provenza-Alpes-Costa Azul",
+   "fr": "Provence-Alpes-Côte d'Azur",
+   "it": "Provenza-Alpi-Costa Azzurra",
+   "nl": "Provence-Alpes-Côte d'Azur",
+   "pl": "Prowansja-Alpy-Lazurowe Wybrzeże"
+  },
+  "wikidata": "Q15104"
+ },
  "FR/region:Provence-Alpes-Côte d’Azur/archipel:Îles de Lérins": {
   "alias": [
    "Lérins",
@@ -1888,6 +2288,27 @@
    "pl": "Île de Port-Cros"
   },
   "wikidata": "Q1658544"
+ },
+ "GB": {
+  "alias": [
+   "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+   "Royaume-Uni de Grande-Bretagne et Irlande du Nord",
+   "United Kingdom of Great Britain and Northern Ireland",
+   "Great Britain",
+   "Great Britain and Northern Ireland",
+   "the United Kingdom of Great Britain and Northern Ireland"
+  ],
+  "libelles": {
+   "de": "Vereinigtes Königreich",
+   "en": "United Kingdom",
+   "es": "Reino Unido",
+   "fr": "Royaume-Uni",
+   "it": "Regno Unito",
+   "nl": "Verenigd Koninkrijk",
+   "pap": "Reino Uni",
+   "pl": "Wielka Brytania"
+  },
+  "wikidata": "Q145"
  },
  "GB/ile:Île de Wight": {
   "alias": [
@@ -2244,23 +2665,39 @@
   },
   "wikidata": "Q12893508"
  },
- "ID/region:Bali": {
+ "ID": {
   "alias": [
-   "Isle of Bali",
-   "Baly",
-   "Island of Bali"
+   "République d'Indonésie",
+   "Republic of Indonesia"
   ],
   "libelles": {
-   "de": "Bali",
-   "en": "Bali Island",
-   "es": "Bali",
-   "fr": "Bali",
+   "de": "Indonesien",
+   "en": "Indonesia",
+   "es": "Indonesia",
+   "fr": "Indonésie",
+   "it": "Indonesia",
+   "nl": "Indonesië",
+   "pap": "Indonesia",
+   "pl": "Indonezja"
+  },
+  "wikidata": "Q252"
+ },
+ "ID/region:Bali": {
+  "alias": [
+   "Provinsi Bali",
+   "Bali Province",
+   "Province of Bali"
+  ],
+  "libelles": {
+   "de": "Provinz Bali",
+   "en": "Bali",
+   "es": "Provincia de Bali",
+   "fr": "province de Bali",
    "it": "Bali",
    "nl": "Bali",
-   "pap": "Bali",
    "pl": "Bali"
   },
-  "wikidata": "Q4648"
+  "wikidata": "Q3125978"
  },
  "ID/region:Bali/ile:Nusa Penida": {
   "alias": [
@@ -2275,6 +2712,23 @@
    "nl": "Nusa Penida"
   },
   "wikidata": "Q4201319"
+ },
+ "ID/region:Papouasie du Sud-Ouest": {
+  "alias": [
+   "Far West Papua",
+   "Papua Barat Daya",
+   "Southwest Papua Province"
+  ],
+  "libelles": {
+   "de": "Südwestpapua",
+   "en": "Southwest Papua",
+   "es": "Papúa Suroccidental",
+   "fr": "Papouasie du Sud-Ouest",
+   "it": "Papua Sud-Occidentale",
+   "nl": "Zuidwest-Papoea",
+   "pl": "Papua Południowo-Zachodnia"
+  },
+  "wikidata": "Q115253263"
  },
  "ID/region:Papouasie du Sud-Ouest/archipel:Raja Ampat": {
   "alias": [
@@ -2308,6 +2762,24 @@
   },
   "wikidata": "Q5062"
  },
+ "ID/region:Petites îles de la Sonde orientales": {
+  "alias": [
+   "Province of Nusa Tenggara Timur",
+   "Nusa Tenggara Timor province",
+   "East Nusa Tenggara Province",
+   "Southeast East Nusa"
+  ],
+  "libelles": {
+   "de": "Nusa Tenggara Timur",
+   "en": "East Nusa Tenggara",
+   "es": "Provincia de Islas Menores de la Sonda Orientales",
+   "fr": "Petites Îles de la Sonde orientales",
+   "it": "Nusa Tenggara Orientale",
+   "nl": "Oost-Nusa Tenggara",
+   "pl": "Małe Wyspy Sundajskie Wschodnie"
+  },
+  "wikidata": "Q5061"
+ },
  "ID/region:Petites îles de la Sonde orientales/archipel:Parc national de Komodo": {
   "alias": [],
   "libelles": {
@@ -2320,6 +2792,27 @@
    "pl": "Park Narodowy Komodo"
   },
   "wikidata": "Q4520"
+ },
+ "IE": {
+  "alias": [
+   "République d'Irlande",
+   "l'Irlande",
+   "République irlandaise",
+   "Republic of Ireland",
+   "Southern Ireland",
+   "Irish Republic"
+  ],
+  "libelles": {
+   "de": "Irland",
+   "en": "Ireland",
+   "es": "Irlanda",
+   "fr": "Irlande",
+   "it": "Irlanda",
+   "nl": "Ierland",
+   "pap": "Irlandia",
+   "pl": "Irlandia"
+  },
+  "wikidata": "Q27"
  },
  "IE/region:Comté de Cork": {
   "alias": [
@@ -2371,6 +2864,41 @@
   },
   "wikidata": "Q184469"
  },
+ "IT": {
+  "alias": [
+   "République italienne",
+   "la République italienne",
+   "Italian Republic",
+   "Republic of Italy"
+  ],
+  "libelles": {
+   "de": "Italien",
+   "en": "Italy",
+   "es": "Italia",
+   "fr": "Italie",
+   "it": "Italia",
+   "nl": "Italië",
+   "pap": "Italia",
+   "pl": "Włochy"
+  },
+  "wikidata": "Q38"
+ },
+ "IT/region:Campanie": {
+  "alias": [
+   "Region of Campania",
+   "Campania, Italy"
+  ],
+  "libelles": {
+   "de": "Kampanien",
+   "en": "Campania",
+   "es": "Campania",
+   "fr": "Campanie",
+   "it": "Campania",
+   "nl": "Campanië",
+   "pl": "Kampania"
+  },
+  "wikidata": "Q1438"
+ },
  "IT/region:Campanie/ile:Capri": {
   "alias": [
    "Caprée",
@@ -2413,6 +2941,20 @@
    "pl": "Procida"
   },
   "wikidata": "Q72432"
+ },
+ "IT/region:Latium": {
+  "alias": [],
+  "libelles": {
+   "de": "Latium",
+   "en": "Lazio",
+   "es": "Lacio",
+   "fr": "Latium",
+   "it": "Lazio",
+   "nl": "Lazio",
+   "pap": "Lazio",
+   "pl": "Lacjum"
+  },
+  "wikidata": "Q1282"
  },
  "IT/region:Latium/archipel:Îles Pontines": {
   "alias": [],
@@ -2468,6 +3010,20 @@
    "nl": "Ventotene"
   },
   "wikidata": "Q1085906"
+ },
+ "IT/region:Toscane": {
+  "alias": [],
+  "libelles": {
+   "de": "Toskana",
+   "en": "Tuscany",
+   "es": "Toscana",
+   "fr": "Toscane",
+   "it": "Toscana",
+   "nl": "Toscane",
+   "pap": "Toscana",
+   "pl": "Toskania"
+  },
+  "wikidata": "Q1273"
  },
  "IT/region:Toscane/archipel:Archipel toscan": {
   "alias": [],
@@ -2755,6 +3311,47 @@
   },
   "wikidata": "Q760"
  },
+ "LK": {
+  "alias": [
+   "Ceylan",
+   "Taprobane",
+   "Serendib",
+   "la République socialiste démocratique de Sri Lanka",
+   "île de Ceylan",
+   "Democratic Socialist Republic of Sri Lanka",
+   "Lanka, Sri"
+  ],
+  "libelles": {
+   "de": "Sri Lanka",
+   "en": "Sri Lanka",
+   "es": "Sri Lanka",
+   "fr": "Sri Lanka",
+   "it": "Sri Lanka",
+   "nl": "Sri Lanka",
+   "pap": "Sri Lanka",
+   "pl": "Sri Lanka"
+  },
+  "wikidata": "Q854"
+ },
+ "MA": {
+  "alias": [
+   "Royaume du Maroc",
+   "Kingdom of Morocco",
+   "al-Maġrib",
+   "Lmaġrib"
+  ],
+  "libelles": {
+   "de": "Marokko",
+   "en": "Morocco",
+   "es": "Marruecos",
+   "fr": "Maroc",
+   "it": "Marocco",
+   "nl": "Marokko",
+   "pap": "Maroko",
+   "pl": "Maroko"
+  },
+  "wikidata": "Q1028"
+ },
  "MA/region:Casablanca-Settat": {
   "alias": [],
   "libelles": {
@@ -2766,6 +3363,47 @@
    "pl": "Casablanca-Sattat"
   },
   "wikidata": "Q19843788"
+ },
+ "MA/region:Dakhla-Oued Ed-Dahab": {
+  "alias": [
+   "Dakhla-Oued ad Dahab"
+  ],
+  "libelles": {
+   "de": "Dakhla-Oued Ed-Dahab",
+   "en": "Dakhla-Oued Ed-Dahab",
+   "es": "Dajla-Río de Oro",
+   "fr": "Dakhla-Oued Ed Dahab",
+   "it": "Dakhla-Oued Ed Dahab",
+   "pl": "Ad-Dachla-Wadi az-Zahab"
+  },
+  "wikidata": "Q21235104"
+ },
+ "MA/region:Marrakech-Safi": {
+  "alias": [],
+  "libelles": {
+   "de": "Marrakesch-Safi",
+   "en": "Marrakesh-Safi",
+   "es": "Marrakech-Safí",
+   "fr": "Marrakech-Safi",
+   "it": "Marrakech-Safi",
+   "nl": "Marrakech-Safi",
+   "pl": "Marrakesz-Safi"
+  },
+  "wikidata": "Q19951125"
+ },
+ "MA/region:Oriental": {
+  "alias": [
+   "Oriental (Morocco)"
+  ],
+  "libelles": {
+   "de": "Oriental",
+   "en": "Oriental",
+   "es": "Oriental",
+   "fr": "Oriental",
+   "it": "Regione Orientale",
+   "pl": "Region Wschodni"
+  },
+  "wikidata": "Q23048167"
  },
  "MA/region:Rabat-Salé-Kénitra": {
   "alias": [],
@@ -2792,6 +3430,22 @@
    "pl": "Sus-Masa-Dara"
   },
   "wikidata": "Q264529"
+ },
+ "MA/region:Tanger-Tétouan-Al Hoceïma": {
+  "alias": [
+   "Tanger-Tétouane-L’Hoceima",
+   "Tanger-Tétouan-L'Hoceïma"
+  ],
+  "libelles": {
+   "de": "Tanger-Tétouan-Al Hoceïma",
+   "en": "Tangier-Tetouan-Al Hoceima",
+   "es": "Tánger-Tetuán-Alhucemas",
+   "fr": "Tanger-Tétouan-Al Hoceïma",
+   "it": "Tangeri-Tetouan-Al Hoceima",
+   "nl": "Tanger-Tétouan-Al Hoceïma",
+   "pl": "Tanger-Tetuan-Al-Husajma"
+  },
+  "wikidata": "Q19951300"
  },
  "MF": {
   "alias": [
@@ -2937,6 +3591,26 @@
   },
   "wikidata": "Q13353"
  },
+ "MU": {
+  "alias": [
+   "République de Maurice",
+   "île Maurice",
+   "la République de Maurice",
+   "Republic of Mauritius",
+   "Moris"
+  ],
+  "libelles": {
+   "de": "Mauritius",
+   "en": "Mauritius",
+   "es": "Mauricio",
+   "fr": "Maurice",
+   "it": "Mauritius",
+   "nl": "Mauritius",
+   "pap": "Mauritius",
+   "pl": "Mauritius"
+  },
+  "wikidata": "Q1027"
+ },
  "MU/ile:Rodrigues": {
   "alias": [
    "Île Rodrigues",
@@ -2955,6 +3629,24 @@
   },
   "wikidata": "Q208668"
  },
+ "MV": {
+  "alias": [
+   "îles Maldives",
+   "la République des Maldives",
+   "Republic of Maldives"
+  ],
+  "libelles": {
+   "de": "Malediven",
+   "en": "Maldives",
+   "es": "Maldivas",
+   "fr": "Maldives",
+   "it": "Maldive",
+   "nl": "Malediven",
+   "pap": "Maldivas",
+   "pl": "Malediwy"
+  },
+  "wikidata": "Q826"
+ },
  "MV/archipel:Atoll de Malé Nord": {
   "alias": [],
   "libelles": {
@@ -2964,6 +3656,26 @@
    "nl": "Noordelijke Malé-atol"
   },
   "wikidata": "Q957950"
+ },
+ "NC": {
+  "alias": [
+   "Territoire de la Nouvelle-Calédonie et dépendances",
+   "Kanaky-Nouvelle-Calédonie",
+   "Calédonie",
+   "Territory of New Caledonia and Dependencies",
+   "New Cal"
+  ],
+  "libelles": {
+   "de": "Neukaledonien",
+   "en": "New Caledonia",
+   "es": "Nueva Caledonia",
+   "fr": "Nouvelle-Calédonie",
+   "it": "Nuova Caledonia",
+   "nl": "Nieuw-Caledonië",
+   "pap": "Nueva Caledonia",
+   "pl": "Nowa Kaledonia"
+  },
+  "wikidata": "Q33788"
  },
  "NC/ile:Île des Pins": {
   "alias": [
@@ -2979,6 +3691,22 @@
    "pl": "Île des Pins"
   },
   "wikidata": "Q292500"
+ },
+ "NU": {
+  "alias": [
+   "Nioué",
+   "Savage"
+  ],
+  "libelles": {
+   "de": "Niue",
+   "en": "Niue",
+   "es": "Niue",
+   "fr": "Niue",
+   "it": "Niue",
+   "nl": "Niue",
+   "pl": "Niue"
+  },
+  "wikidata": "Q34020"
  },
  "PA": {
   "alias": [
@@ -3090,6 +3818,24 @@
    "nl": "Ustupo"
   },
   "wikidata": "Q3254645"
+ },
+ "PG": {
+  "alias": [
+   "État indépendant de Papouasie-Nouvelle-Guinée",
+   "l’État indépendant de Papouasie- Nouvelle-Guinée",
+   "Independent State of Papua New Guinea"
+  ],
+  "libelles": {
+   "de": "Papua-Neuguinea",
+   "en": "Papua New Guinea",
+   "es": "Papúa Nueva Guinea",
+   "fr": "Papouasie-Nouvelle-Guinée",
+   "it": "Papua Nuova Guinea",
+   "nl": "Papoea-Nieuw-Guinea",
+   "pap": "Papua-Nieuw-Guinea",
+   "pl": "Papua-Nowa Gwinea"
+  },
+  "wikidata": "Q691"
  },
  "PG/archipel:Archipel des Louisiades/ile:Misima": {
   "alias": [
@@ -3323,6 +4069,23 @@
   },
   "wikidata": "Q737624"
  },
+ "PT": {
+  "alias": [
+   "République portugaise",
+   "Portuguese Republic"
+  ],
+  "libelles": {
+   "de": "Portugal",
+   "en": "Portugal",
+   "es": "Portugal",
+   "fr": "Portugal",
+   "it": "Portogallo",
+   "nl": "Portugal",
+   "pap": "Portugal",
+   "pl": "Portugalia"
+  },
+  "wikidata": "Q45"
+ },
  "PT/region:Alentejo": {
   "alias": [],
   "libelles": {
@@ -3520,6 +4283,58 @@
   },
   "wikidata": "Q27569"
  },
+ "PT/region:Région Nord": {
+  "alias": [
+   "Northern Portugal"
+  ],
+  "libelles": {
+   "de": "Região Norte",
+   "en": "Norte Region",
+   "es": "Región Norte",
+   "fr": "Région Nord",
+   "it": "regione Nord",
+   "nl": "Noordelijke regio"
+  },
+  "wikidata": "Q27662"
+ },
+ "RE": {
+  "alias": [
+   "Région Réunion",
+   "Île Bourbon",
+   "Île de la Réunion",
+   "La Réunion Island",
+   "Reunion Island"
+  ],
+  "libelles": {
+   "de": "Réunion",
+   "en": "Réunion",
+   "es": "Reunión",
+   "fr": "La Réunion",
+   "it": "Riunione",
+   "nl": "Réunion",
+   "pap": "Réunion",
+   "pl": "Reunion"
+  },
+  "wikidata": "Q17070"
+ },
+ "SB": {
+  "alias": [
+   "Salomon",
+   "les Îles Salomon",
+   "the Solomon Islands"
+  ],
+  "libelles": {
+   "de": "Salomonen",
+   "en": "Solomon Islands",
+   "es": "Islas Salomón",
+   "fr": "Îles Salomon",
+   "it": "Isole Salomone",
+   "nl": "Salomonseilanden",
+   "pap": "Isla Solomon",
+   "pl": "Wyspy Salomona"
+  },
+  "wikidata": "Q685"
+ },
  "SB/ile:Ghizo": {
   "alias": [],
   "libelles": {
@@ -3546,6 +4361,25 @@
    "pl": "Walki o Guadalcanal"
   },
   "wikidata": "Q217145"
+ },
+ "SC": {
+  "alias": [
+   "République des Seychelles",
+   "Repiblik Sesel",
+   "la République des Seychelles",
+   "Republic of Seychelles"
+  ],
+  "libelles": {
+   "de": "Seychellen",
+   "en": "Seychelles",
+   "es": "Seychelles",
+   "fr": "Seychelles",
+   "it": "Seychelles",
+   "nl": "Seychellen",
+   "pap": "Seicheles",
+   "pl": "Seszele"
+  },
+  "wikidata": "Q1042"
  },
  "SC/ile:La Digue": {
   "alias": [],
@@ -3834,6 +4668,25 @@
   },
   "wikidata": "Q426843"
  },
+ "TO": {
+  "alias": [
+   "Royaume des Tonga",
+   "Kingdom of Tonga",
+   "Friendly Islands",
+   "Tonga Islands"
+  ],
+  "libelles": {
+   "de": "Tonga",
+   "en": "Tonga",
+   "es": "Tonga",
+   "fr": "Tonga",
+   "it": "Tonga",
+   "nl": "Tonga",
+   "pap": "Tonga",
+   "pl": "Tonga"
+  },
+  "wikidata": "Q678"
+ },
  "TO/archipel:Vavaʻu": {
   "alias": [],
   "libelles": {
@@ -3846,6 +4699,45 @@
    "pl": "Vava'u"
   },
   "wikidata": "Q4102091"
+ },
+ "TR": {
+  "alias": [
+   "la République de Turquie",
+   "Turq",
+   "République de Turquie",
+   "République turque",
+   "Republic of Türkiye",
+   "Republic of Turkey"
+  ],
+  "libelles": {
+   "de": "Türkei",
+   "en": "Turkey",
+   "es": "Turquía",
+   "fr": "Turquie",
+   "it": "Turchia",
+   "nl": "Turkije",
+   "pap": "Turkia",
+   "pl": "Turcja"
+  },
+  "wikidata": "Q43"
+ },
+ "TR/region:Antalya": {
+  "alias": [
+   "Adalya",
+   "Satalieh",
+   "Satalia",
+   "Attalia"
+  ],
+  "libelles": {
+   "de": "Antalya",
+   "en": "Antalya",
+   "es": "Antalya",
+   "fr": "Antalya",
+   "it": "Adalia",
+   "nl": "Antalya",
+   "pl": "Antalya"
+  },
+  "wikidata": "Q6487"
  },
  "TR/region:Antalya/ile:Kekova": {
   "alias": [
@@ -5001,6 +5893,43 @@
   },
   "wikidata": "Q679803"
  },
+ "VU": {
+  "alias": [
+   "République de Vanuatu",
+   "la République du Vanuatu",
+   "Republic of Vanuatu"
+  ],
+  "libelles": {
+   "de": "Vanuatu",
+   "en": "Vanuatu",
+   "es": "Vanuatu",
+   "fr": "Vanuatu",
+   "it": "Vanuatu",
+   "nl": "Vanuatu",
+   "pap": "Vanuatu",
+   "pl": "Vanuatu"
+  },
+  "wikidata": "Q686"
+ },
+ "VU/ile:Espiritu Santo": {
+  "alias": [
+   "Santo Island",
+   "Île de Santo",
+   "Santo",
+   "Espíritu Santo Island",
+   "Marina Island"
+  ],
+  "libelles": {
+   "de": "Espiritu Santo",
+   "en": "Espiritu Santo",
+   "es": "Isla Espíritu Santo",
+   "fr": "Espiritu Santo",
+   "it": "Espiritu Santo",
+   "nl": "Espiritu Santo",
+   "pl": "Espiritu Santo"
+  },
+  "wikidata": "Q337524"
+ },
  "VU/ile:Éfaté": {
   "alias": [
    "Île Vate"
@@ -5015,6 +5944,25 @@
    "pl": "Éfaté"
   },
   "wikidata": "Q266594"
+ },
+ "WS": {
+  "alias": [
+   "Samoa occidentales",
+   "État indépendant des Samoa",
+   "Western Samoa",
+   "Independent State of Samoa"
+  ],
+  "libelles": {
+   "de": "Samoa",
+   "en": "Samoa",
+   "es": "Samoa",
+   "fr": "Samoa",
+   "it": "Samoa",
+   "nl": "Samoa",
+   "pap": "Samoa",
+   "pl": "Samoa"
+  },
+  "wikidata": "Q683"
  },
  "WS/ile:Upolu": {
   "alias": [
@@ -5031,6 +5979,24 @@
    "pl": "Upolu"
   },
   "wikidata": "Q274569"
+ },
+ "YT": {
+  "alias": [
+   "Département de Mayotte",
+   "Département-Région de Mayotte",
+   "Department of Mayotte"
+  ],
+  "libelles": {
+   "de": "Mayotte",
+   "en": "Mayotte",
+   "es": "Mayotte",
+   "fr": "Mayotte",
+   "it": "Mayotte",
+   "nl": "Mayotte",
+   "pap": "Mayotte",
+   "pl": "Majotta"
+  },
+  "wikidata": "Q17063"
  },
  "YT/ile:Grande-Terre": {
   "alias": [
