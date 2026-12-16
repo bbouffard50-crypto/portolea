@@ -275,7 +275,7 @@ def construire():
     return [{"nom": "itineraire", "chemin": CHEMIN.strip("/") + "/index.html", "url": f"{SITE_URL}{CHEMIN}",
              # D116 : la page couvre tous les bassins ; le port de départ choisit le sien
              "titre": "Itinéraire de croisière, jour par jour | Portolea",
-             "description": "Votre croisière jour par jour, des Antilles au Pacifique : escales selon votre bateau, le vent de la saison, "
+             "description": "Votre croisière jour par jour, partout dans le monde : escales selon votre bateau, le vent de la saison, "
                             "les heures de jour, les formalités et l’avitaillement.",
              "json_ld": json_ld(noeuds_site()), "contenu": typo(contenu(config)), "contenu_apercu": None, "symboles": "",
              "scripts": ["site.js", "carte.js", "itineraire.js", "itineraire-page.js", "itineraire-envoi.js"], "index": False}]
