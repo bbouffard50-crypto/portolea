@@ -172,7 +172,7 @@ class Chemins(unittest.TestCase):
 
 
 # Pages de Portolea sur les réseaux (pied de page) : seuls liens sortants hors crédits ; pas une source citée (D036).
-RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea")
+RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea", "https://www.youtube.com/@portolea")
 
 
 def photo_du_fondateur(img):
@@ -405,7 +405,7 @@ class Accueil(unittest.TestCase):
                                 ("assets/carte.js", 7),  # 27/11 : + lecture du fond par plages d'octets ≈ 0,9 Ko (6,4 Ko)
                                 ("assets/zone.js", 6)):
             self.assertLess(len(FICHIERS[chemin].encode("utf-8")) / 1024, maximum, chemin)
-        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 33)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
+        self.assertLess(len(gzip.compress(FICHE.encode("utf-8"))) / 1024, 34)  # 16/12 : + lien YouTube au pied (33,05 Ko)  # D099 : + module « Faire sa clearance ici » (32,7 Ko)  # 27/11 : + agenda daté et date de mise à jour (31,1 Ko)  # D060 lot B : lien « Carte des Antilles » au menu et au pied (30,0 Ko)
         self.assertLess(len(gzip.compress(PAGE.encode("utf-8"))) / 1024, 20)  # D060 : accueil court, sans carte ni guide
 
 
@@ -1206,9 +1206,9 @@ class PagesFixes(unittest.TestCase):
         self.assertIn('href="/fr/contact/"', page)
         self.assertIn('href="/fr/credits/"', page)
         self.assertEqual(re.findall(r'src="/assets/photos-fondateur/fondateur-\d\.webp"', page), ['src="/assets/photos-fondateur/fondateur-2.webp"'])  # une seule photo
-        self.assertNotIn("youtube.com", page)  # vidéos retirées de la page
+        self.assertEqual(re.findall(r'href="(https://www\.youtube\.com/[^"]+)"', page), [RESEAUX[2]] * 2)  # vidéos retirées : seule la chaîne Portolea
         self.assertIn('<ul class="s-pied__reseaux i-reseaux" aria-label="Suivre Portolea">', page)
-        for reseau in ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea"):
+        for reseau in RESEAUX:
             self.assertEqual(page.count(f'href="{reseau}"'), 2)  # bloc « Prenez part » + pied de page
         chiffres = dict(re.findall(r"<dt>([^<]+)</dt><dd>(\d+)</dd>", page))
         self.assertEqual(set(chiffres), {"fiches d’escale", "pays et territoires", "photos créditées", "vidéos"})
