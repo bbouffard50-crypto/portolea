@@ -318,8 +318,8 @@ async function enregistrerLieu(e) {
 
 // ---- Zone ----
 
-function cadrer(k) {
-  const pts = E.lieux.filter(x => x.lat !== null && dansZone(x, k));
+function cadrer(k) { // k vide : tous les lieux, dans tous les bassins (D114)
+  const pts = E.lieux.filter(x => x.lat !== null && (!k || dansZone(x, k)));
   if (!carte || !pts.length) return;
   const b = new maplibregl.LngLatBounds();
   pts.forEach(x => b.extend([x.lon, x.lat]));
@@ -511,4 +511,4 @@ $('construire').addEventListener('click', construire);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ajout) arreterAjout(); });
 window.addEventListener('beforeunload', e => { if (sale) e.preventDefault(); });
 
-api('api/etat').then(charger).catch(err => { $('compte').textContent = err.message; });
+api('api/etat').then(etat => { charger(etat); cadrer(''); }).catch(err => { $('compte').textContent = err.message; });
