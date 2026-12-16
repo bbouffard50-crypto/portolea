@@ -15,6 +15,7 @@ import json
 import re
 from pathlib import Path
 
+import attributs_mouillage
 import contacts
 import lecture  # audit F-P5
 import referentiel
@@ -311,7 +312,7 @@ def pastilles(a):
     return o
 
 
-FAITS_FICHE = (("Réservation", "reservation"), ("Chenal", "chenal"), ("Marée ou courant", "maree"), ("Pont, écluse, horaires", "pont"),
+FAITS_FICHE = (("Réservation", "reservation"), ("Chenal", "chenal"), ("Marée", "maree"), ("Courant", "courant"), ("Marée et accès", "acces_maree"), ("Pont, écluse, horaires", "pont"),
                ("Gardiennage", "gardiennage"), ("Accès aux pontons", "acces_controle"), ("Aide à l’amarrage", "aide_amarrage"),
                ("Langues parlées", "langues"), ("Consigne cyclonique", "politique_cyclone"), ("Aéroport", "aeroport_min"),
                ("Période chargée", "saison_pleine"))
@@ -322,6 +323,11 @@ def faits_fiche(a):
     o = []
     for libelle, cle in FAITS_FICHE:
         v = a.get(cle)
+        if cle == "acces_maree":  # D118 : assèchement, seuil ou écluse, fenêtre d'accès, en une ligne
+            v = " · ".join(attributs_mouillage.textes_acces(a))
+            if v:
+                o.append((libelle, f"{v}, à confirmer" if any(c in a.get("_web", ()) for c in attributs_mouillage.ACCES) else v))
+            continue
         if not v:
             continue
         if cle == "langues":
@@ -330,10 +336,10 @@ def faits_fiche(a):
             v = f"{_nb(v)} min en taxi"
         elif cle == "acces_controle":
             v = "Contrôlé" if v == "oui" else "Libre"
-        elif cle == "maree":
+        elif cle in ("maree", "courant"):
             if v != "oui":
                 continue
-            v = "À prendre en compte"
+            v = a.get("courant_detail") or "À prendre en compte" if cle == "courant" else "À prendre en compte"
         else:
             v = referentiel.LIBELLE_FAIT.get((cle, v), v)
         o.append((libelle, v))
