@@ -52,7 +52,7 @@ def panneau_equipier():
               + "".join(f'<option value="{v}">{e(t)}</option>' for v, t in EXPERIENCES) + "</select>"),
         champ("b-milles", "Milles parcourus (déclarés)", '<input class="n-champ__saisie" id="b-milles" name="milles" type="number" min="0" max="500000" step="1" inputmode="numeric">',
               "Les milles confirmés par les avis croisés s’affichent à côté."),
-        champ("b-zones", "Zones de navigation", '<input class="n-champ__saisie" id="b-zones" name="zones" type="text" maxlength="200" placeholder="Antilles, Méditerranée…">'),
+        champ("b-zones", "Zones de navigation", '<input class="n-champ__saisie" id="b-zones" name="zones" type="text" maxlength="200" placeholder="Méditerranée, Atlantique, Pacifique…">'),
         champ("b-disponible", "Disponibilités", '<input class="n-champ__saisie" id="b-disponible" name="disponible" type="text" maxlength="200" placeholder="Janvier à avril 2027, transat retour…">'),
         "</div>",
         '<fieldset class="k-groupe"><legend class="t-h3">Langues parlées</legend>'
