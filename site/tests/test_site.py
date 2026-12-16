@@ -2000,11 +2000,11 @@ class Compte(unittest.TestCase):
         self.assertNotIn("CGV", self.ESPACE)  # rien n'est vendu au membre
 
     def test_espace_membre(self):
-        for onglet in ("apercu", "avis", "photos", "lieux", "itineraires", "suggestions", "profil", "connexions", "donnees"):
+        for onglet in ("apercu", "avis", "photos", "lieux", "itineraires", "bateaux", "suggestions", "profil", "connexions", "donnees"):
             self.assertIn(f'data-onglet="{onglet}"', self.ESPACE)
             self.assertIn(f'data-panneau="{onglet}"', self.ESPACE)
         self.assertNotIn('id="profil"', self.ESPACE)  # pas d'ancre : le navigateur ne saute pas au panneau
-        self.assertIn('name="bateau_tirant"', self.ESPACE)
+        self.assertIn('id="mb-tirant" name="tirant_m"', self.ESPACE)  # D120 : le tirant d'eau se saisit dans Mes bateaux
         for lg, nom in (("fr", "Français"), ("en", "English"), ("de", "Deutsch"), ("es", "Español"), ("pl", "Polski")):
             self.assertEqual(self.ESPACE.count(f'<option value="{lg}" translate="no">{nom}</option>'), 1)  # profil seul : l'inscription prend la langue du site (D097)
         self.assertIn("data-exporter", self.ESPACE)

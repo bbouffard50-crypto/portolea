@@ -63,7 +63,7 @@
       entreprise = rows && rows[0] ? rows[0] : null;
       if (!entreprise) return null;
       chargerBases();
-      return appel('/rest/v1/flotte?statut=eq.valide&select=id,modele,annee,type,longueur_m,tirant_m,fiche&order=modele,annee');
+      return appel('/rest/v1/flotte?statut=eq.valide&entreprise_id=not.is.null&select=id,modele,annee,type,longueur_m,tirant_m,fiche&order=modele,annee');
     }).then(function (rows) {
       if (!entreprise) return;
       flotte = rows || [];

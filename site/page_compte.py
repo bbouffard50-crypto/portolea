@@ -236,8 +236,7 @@ def panneau_entreprise():
         'chacun retrouve ses itinéraires dans son espace.</p>',
         case("confirmer_entreprise", "Je comprends que cette action ne peut pas être annulée."),
         '<button class="n-btn n-btn--danger" type="button" data-supprimer-entreprise disabled>Supprimer l’entreprise</button></div>'])
-    types = "".join(f'<option value="{v}">{e(n)}</option>' for v, n in (("cata", "Catamaran"), ("mono", "Voilier monocoque"),
-                    ("moteur_lent", "Moteur, trawler"), ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide")))
+    types = options_types()
     bases = "".join([  # D055 : ports où le loueur est basé, proposés par l'analyse du site ; D066 : ajout à la main, embarquement
         '<section class="k-groupe" data-bases hidden><h2 class="t-h3">Mes bases</h2>',
         '<p>Les ports où vos clients embarquent, reconnus sur votre site ou ajoutés à la main. Pour chacun, dites où et comment se passe '
@@ -299,19 +298,75 @@ def panneau_entreprise():
         equipe, "</div>"])
 
 
+def options_types():
+    """Types de la table flotte (007), communs à Ma flotte et à Mes bateaux."""
+    return "".join(f'<option value="{v}">{e(n)}</option>' for v, n in (("cata", "Catamaran"), ("mono", "Voilier monocoque"),
+                   ("moteur_lent", "Moteur, trawler"), ("moteur_semi", "Moteur, vedette"), ("moteur_rapide", "Moteur rapide")))
+
+
+def panneau_bateaux():
+    """Mes bateaux (D120, bourse lot 1) : la fiche publique du bateau d'un particulier, dans la table flotte (028). Les papiers
+    restent dans « Bateau et équipage », sur l'appareil (D099) ; rien n'est public avant les annonces (lot 2)."""
+    nombre = '<input class="n-champ__saisie" id="{0}" name="{1}" type="number" min="{2}" max="{3}" step="{4}" inputmode="{5}">'
+    texte_ = '<input class="n-champ__saisie" id="{0}" name="{1}" type="text" maxlength="{2}"{3}>'
+    options = lambda paires: "".join(f'<option value="{v}">{e(n)}</option>' for v, n in paires)  # noqa: E731
+    cases = lambda paires: "".join(case(n, t) for n, t in paires)  # noqa: E731
+    return "".join([
+        '<h1 class="t-h1">Mes bateaux</h1>',
+        '<p class="k-chapo">Ce que vos équipiers verront de votre bateau sur vos annonces. Les papiers, eux, ne quittent pas votre appareil.</p>',
+        '<section class="k-groupe" data-bateaux data-max="5"><ul class="k-itin" data-bateaux-liste></ul>',
+        '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p></section>',
+        '<form class="k-form k-groupe" data-form-mon-bateau novalidate><h2 class="t-h3" data-bateau-titre>Ajouter un bateau</h2>',
+        '<p class="t-petit k-legal" data-bateau-profil hidden>Repris de votre profil : complétez le modèle, puis enregistrez.</p>',
+        '<div class="k-grille">',
+        champ("mb-nom", "Nom du bateau <span class=\"t-petit\">(facultatif)</span>", texte_.format("mb-nom", "nom", 60, "")),
+        champ("mb-modele", "Modèle", texte_.format("mb-modele", "modele", 80, ' list="modeles-bateaux" required autocomplete="off"'),
+              "Un modèle de la liste remplit le type et les dimensions du chantier ; vérifiez-les."),
+        champ("mb-annee", "Année", nombre.format("mb-annee", "annee", 1970, 2100, 1, "numeric")),
+        champ("mb-type", "Type", f'<select class="n-champ__saisie" id="mb-type" name="type">{options_types()}</select>'),
+        champ("mb-longueur", "Longueur (m)", nombre.format("mb-longueur", "longueur_m", 4, 60, 0.01, "decimal")),
+        champ("mb-largeur", "Largeur (m)", nombre.format("mb-largeur", "largeur_m", 1, 20, 0.01, "decimal")),
+        champ("mb-tirant", "Tirant d’eau (m)", nombre.format("mb-tirant", "tirant_m", 0.2, 6, 0.01, "decimal")),
+        champ("mb-pavillon", "Pavillon", '<select class="n-champ__saisie" id="mb-pavillon" name="pavillon" data-pavillons><option value="">—</option></select>'),
+        champ("mb-port", "Port d’attache", texte_.format("mb-port", "port", 160, ' list="ports-portolea" autocomplete="off"'),
+              "Choisissez dans la liste des ports de Portolea."),
+        champ("mb-usage", "Usage", '<select class="n-champ__saisie" id="mb-usage" name="usage">'
+              + options((("", "—"), ("prive", "Plaisance privée"), ("location", "Location"), ("commerce", "Armé au commerce"))) + "</select>"),
+        champ("mb-cabines", "Cabines", nombre.format("mb-cabines", "cabines", 0, 30, 1, "numeric")),
+        champ("mb-couchettes", "Couchettes", nombre.format("mb-couchettes", "couchettes", 0, 30, 1, "numeric")),
+        champ("mb-salles", "Salles d’eau", nombre.format("mb-salles", "salles_eau", 0, 30, 1, "numeric")),
+        champ("mb-ce", "Catégorie de conception CE", '<select class="n-champ__saisie" id="mb-ce" name="categorie_ce">'
+              + options((("", "—"), ("A", "A : en haute mer"), ("B", "B : au large"), ("C", "C : à proximité de la côte"), ("D", "D : en eaux protégées"))) + "</select>"),
+        "</div>",
+        '<fieldset class="k-groupe"><legend class="t-h3">Sécurité</legend><div class="k-grille">',
+        champ("mb-radeau", "Radeau de survie (places)", nombre.format("mb-radeau", "radeau_places", 0, 30, 1, "numeric")), "</div>",
+        cases((("balise", "Balise de détresse (EPIRB)"), ("ais", "AIS"), ("vhf_asn", "VHF avec ASN"), ("lignes_vie", "Harnais et lignes de vie"))),
+        "</fieldset>",
+        '<fieldset class="k-groupe"><legend class="t-h3">Confort à bord</legend>',
+        cases((("dessalinisateur", "Dessalinisateur"), ("annexe", "Annexe"), ("solaire", "Panneaux solaires"), ("eolienne", "Éolienne"),
+               ("groupe", "Groupe électrogène"), ("internet", "Internet en mer"))),
+        "</fieldset>",
+        case("par_defaut", "Mon bateau par défaut : il remplit l’itinéraire et accompagne mes avis."),
+        '<p class="n-alerte n-alerte--danger k-erreur" role="alert" hidden></p>',
+        '<div class="k-actions"><button class="n-btn n-btn--primaire" type="submit" data-bateau-envoyer>Ajouter ce bateau</button>'
+        '<button class="n-btn n-btn--discret" type="button" data-bateau-annuler hidden>Annuler</button></div></form>',
+        '<section class="k-groupe"><h2 class="t-h3">' + icones.svg("lock") + 'Sur cet appareil seulement</h2>',
+        '<p>Immatriculation, numéro de coque (HIN), MMSI et indicatif, propriétaire et adresse, assurance, photos des papiers, '
+        'passeports et liste d’équipage : Portolea ne les reçoit jamais.</p>',
+        '<p><a href="#papiers">Bateau et équipage</a> les garde dans ce navigateur pour vos formalités.</p></section>'])
+
+
 def espace():
     """L'espace membre : navigation + un panneau par onglet, remplis par compte.js."""
     lg = donnees.LANGUE
     onglets = [("apercu", "layout-dashboard", "Vue d’ensemble"), ("avis", "message-circle", "Mes avis"), ("photos", "image", "Mes photos"),
-               ("lieux", "bookmark", "Lieux sauvegardés"), ("itineraires", "route", "Mes itinéraires"), ("papiers", "ship-wheel", "Bateau et équipage"), ("entreprise", "users", "Mon entreprise"), ("suggestions", "map-pin-plus", "Mes suggestions"),
+               ("lieux", "bookmark", "Lieux sauvegardés"), ("itineraires", "route", "Mes itinéraires"), ("bateaux", "sailboat", "Mes bateaux"), ("papiers", "ship-wheel", "Bateau et équipage"), ("entreprise", "users", "Mon entreprise"), ("suggestions", "map-pin-plus", "Mes suggestions"),
                ("profil", "user", "Profil"), ("connexions", "link", "Connexions"), ("donnees", "shield-check", "Données et confidentialité")]
     nav = ('<nav class="k-nav" aria-label="Espace membre"><ul>'
            + "".join(f'<li><a href="#{i}" data-onglet="{i}">{icones.svg(ic)}<span>{e(n)}</span></a></li>' for i, ic, n in onglets)
            + '</ul><button class="n-btn n-btn--discret k-sortir" type="button" data-deconnexion>' + icones.svg("log-out") + "Se déconnecter</button></nav>")
     compteurs = "".join(f'<li><span class="t-donnee" data-compteur="{c}">0</span><span>{n}</span></li>'
                         for c, n in (("avis", "avis"), ("photos", "photos"), ("lieux", "lieux sauvegardés"), ("itineraires", "itinéraires")))
-    types_bateau = "".join(f'<option value="{v}">{e(n)}</option>' for v, n in
-                           (("", "—"), ("voilier", "Voilier"), ("catamaran", "Catamaran"), ("moteur", "Bateau à moteur"), ("autre", "Autre")))
     panneaux = {
         "apercu": "".join([
             '<h1 class="t-h1">Bonjour <span data-pseudo></span></h1>',
@@ -333,6 +388,7 @@ def espace():
                               (f"/{lg}/itineraires/nouveau/", "Préparer un itinéraire")) + "</div>"
                        + '<p class="t-petit k-legal">' + icones.svg("link") + 'Un lien envoyé s’ouvre sans compte ; « Révoquer » le coupe aussitôt.</p>',
         "entreprise": panneau_entreprise(),
+        "bateaux": panneau_bateaux(),  # D120 : fiche publique du bateau, papiers sur l’appareil
         "papiers": page_papiers.panneau(),  # D099 : papiers gardés sur l’appareil seulement
         "suggestions": '<h1 class="t-h1">Mes suggestions</h1>'  # D077 : le bouton reste quand la liste se remplit
                        + f'<p><a class="n-btn n-btn--primaire" href="/{lg}/proposer-un-lieu/">{icones.svg("map-pin-plus")}Proposer un lieu</a></p>'
@@ -343,14 +399,7 @@ def espace():
             '<h1 class="t-h1">Profil</h1>', '<form class="k-form" data-form-profil novalidate>',
             champ("p-pseudo", "Pseudo", '<input class="n-champ__saisie" id="p-pseudo" name="pseudo" type="text" minlength="3" maxlength="30" required>'),
             champ("p-langue", "Langue", f'<select class="n-champ__saisie" id="p-langue" name="langue">{options_langues()}</select>'),
-            '<fieldset class="k-groupe"><legend class="t-h3">Mon bateau <span class="t-petit">(facultatif)</span></legend>',
-            '<p class="t-petit k-legal">Le tirant d’eau sert à signaler sur les fiches les mouillages trop peu profonds pour vous.</p>',
-            '<div class="k-grille">',
-            champ("b-nom", "Nom", '<input class="n-champ__saisie" id="b-nom" name="bateau_nom" type="text" maxlength="60">'),
-            champ("b-type", "Type", f'<select class="n-champ__saisie" id="b-type" name="bateau_type">{types_bateau}</select>'),
-            champ("b-longueur", "Longueur (m)", '<input class="n-champ__saisie" id="b-longueur" name="bateau_longueur" type="number" min="2" max="120" step="0.1" inputmode="decimal">'),
-            champ("b-tirant", "Tirant d’eau (m)", '<input class="n-champ__saisie" id="b-tirant" name="bateau_tirant" type="number" min="0" max="15" step="0.1" inputmode="decimal">'),
-            "</div></fieldset>",
+            '<p class="t-petit k-legal">' + icones.svg("sailboat") + 'Votre bateau, son type et son tirant d’eau se règlent dans <a href="#bateaux">Mes bateaux</a>.</p>',  # D120 : le bateau par défaut remplit profils.bateau
             '<fieldset class="k-groupe"><legend class="t-h3">Préférences</legend>',
             champ("u-longueur", "Unité de longueur", '<select class="n-champ__saisie" id="u-longueur" name="unite_longueur"><option value="m">mètres</option><option value="ft">pieds</option></select>'),
             case("avatar", "Afficher ma photo de profil (reprise de mon compte de connexion) à côté de mon pseudo."),

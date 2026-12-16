@@ -156,6 +156,7 @@
     chargerListes();
     chargerContributions();
     chargerEntreprise().then(function () { chargerItineraires(); });
+    chargerBateaux();
     if (localStorage.getItem(CLE_INVITATION) && !location.hash) history.replaceState(null, '', location.pathname + '#entreprise');
     onglet();
   }
@@ -205,10 +206,8 @@
   }
 
   function remplirProfil() {
-    var f = racine.querySelector('[data-form-profil]'), b = profil.bateau || {}, u = profil.unites || {};
+    var f = racine.querySelector('[data-form-profil]'), u = profil.unites || {};   // le bateau se règle dans Mes bateaux (D120)
     f.pseudo.value = profil.pseudo; f.langue.value = profil.langue;
-    f.bateau_nom.value = b.nom || ''; f.bateau_type.value = b.type || '';
-    f.bateau_longueur.value = b.longueur_m || ''; f.bateau_tirant.value = b.tirant_eau_m || '';
     f.unite_longueur.value = u.longueur || 'm';
     f.avatar.checked = !!profil.avatar_url; f.avatar.disabled = !avatarRecu();
     f.alertes.checked = !!profil.alertes_email;
@@ -218,13 +217,7 @@
   function enregistrerProfil(f) {
     var pseudo = f.pseudo.value.trim();
     if (!pseudoValide(pseudo)) return erreur(T('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.'), f);
-    var bateau = null;
-    if (f.bateau_nom.value || f.bateau_type.value || f.bateau_longueur.value || f.bateau_tirant.value) {
-      bateau = { nom: f.bateau_nom.value.trim() || null, type: f.bateau_type.value || null,
-        longueur_m: f.bateau_longueur.value ? parseFloat(f.bateau_longueur.value) : null,
-        tirant_eau_m: f.bateau_tirant.value ? parseFloat(f.bateau_tirant.value) : null };
-    }
-    var corps = { pseudo: pseudo, langue: f.langue.value, bateau: bateau, unites: { longueur: f.unite_longueur.value, vitesse: 'nd' },
+    var corps = { pseudo: pseudo, langue: f.langue.value, unites: { longueur: f.unite_longueur.value, vitesse: 'nd' },
       avatar_url: f.avatar.checked ? avatarRecu() : null, alertes_email: f.alertes.checked, courriels_voyage: f.voyages.checked };
     var alertesChange = corps.alertes_email !== !!profil.alertes_email;
     sb.api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
@@ -652,7 +645,7 @@
       else t = T('Dernière analyse le {date} : {pages} pages lues.', { date: P.date(a.fini_le || a.demande_le), pages: a.pages || 0 }) + ' ' + (a.message || '');
       texte('[data-analyse-etat]', t);
     }, function () { texte('[data-analyse-etat]', ''); });
-    sb.api('/rest/v1/flotte?select=*&order=statut,modele,annee').then(function (rows) {
+    sb.api('/rest/v1/flotte?select=*&entreprise_id=not.is.null&order=statut,modele,annee').then(function (rows) {
       var ul = sel('[data-flotte-liste]');
       ul.innerHTML = '';
       var attente = rows.filter(function (b) { return b.statut !== 'valide'; }).length, tout = sel('[data-valider-flotte]');
@@ -861,6 +854,131 @@
     }).catch(function (e) { if (!discret) erreur(e.message, zone); });
   }
 
+  /* ---- Mes bateaux (D120, bourse lot 1) : la flotte ouverte aux particuliers (028). Les papiers restent sur l'appareil (D099). ---- */
+  var PAVILLONS = ['FR', 'GB', 'US', 'CA', 'DE', 'NL', 'BE', 'CH', 'IT', 'ES', 'PT', 'IE', 'SE', 'NO', 'DK', 'FI', 'PL', 'AT', 'AU', 'NZ',
+    'ZA', 'BR', 'AR', 'VE', 'CO', 'PA', 'MX', 'BS', 'BM', 'KY', 'VG', 'AG', 'LC', 'VC', 'GD', 'DM', 'TT', 'BB', 'JM', 'MT', 'GR', 'HR'];
+  var NUMS = ['cabines', 'couchettes', 'salles_eau', 'radeau_places'], CASES = ['balise', 'ais', 'vhf_asn', 'lignes_vie', 'dessalinisateur', 'annexe', 'solaire', 'eolienne', 'groupe', 'internet'];
+  var USAGES = { prive: T('Plaisance privée'), location: T('Location'), commerce: T('Armé au commerce') };
+  var mesBateaux = [];
+  function nomPays(code) {
+    try { return new Intl.DisplayNames([LANGUE], { type: 'region' }).of(code); } catch (e) { return code; }
+  }
+  function remplirPavillons() {
+    var s = sel('[data-pavillons]');
+    if (s.options.length > 1) return;
+    PAVILLONS.map(function (c) { return [c, nomPays(c)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], LANGUE); }).forEach(function (p) {
+      var o = document.createElement('option'); o.value = p[0]; o.textContent = p[1]; s.appendChild(o);
+    });
+  }
+  function resumeMonBateau(b, port) {
+    var f = b.fiche || {}, o = [resumeBateau(b)];
+    if (b.pavillon) o.push(T('pavillon {pays}', { pays: nomPays(b.pavillon) }));
+    if (port) o.push(T('port d’attache {port}', { port: port.n }));
+    if (b.usage) o.push(USAGES[b.usage]);
+    if (f.categorie_ce) o.push(T('catégorie CE {c}', { c: f.categorie_ce }));
+    if (f.radeau_places) o.push(T('radeau {n} places', { n: f.radeau_places }));
+    var surs = { balise: T('balise'), ais: 'AIS', vhf_asn: T('VHF ASN'), lignes_vie: T('lignes de vie') };
+    var s = Object.keys(surs).filter(function (k) { return f[k]; }).map(function (k) { return surs[k]; });
+    if (s.length) o.push(s.join(', '));
+    return o.join(' · ');
+  }
+  function portDe(cle) { return (ports || []).filter(function (p) { return p.k === cle; })[0] || null; }
+  function chargerBateaux() {
+    var zone = sel('[data-bateaux]');
+    remplirPavillons();
+    return Promise.all([chargerModeles(), chargerPorts()]).then(function () {
+      return sb.api('/rest/v1/flotte?select=*&membre_id=eq.' + utilisateur.id + '&order=cree_le');
+    }).then(function (rows) {
+      mesBateaux = rows;
+      var ul = sel('[data-bateaux-liste]');
+      ul.innerHTML = '';
+      if (!rows.length) ul.appendChild(el('li', 'k-vide', T('Aucun bateau pour l’instant. Ajoutez le vôtre : il servira à vos annonces d’équipiers.')));
+      rows.forEach(function (b) { ul.appendChild(ligneMonBateau(b)); });
+      sel('[data-form-mon-bateau]').hidden = rows.length >= +zone.getAttribute('data-max') && !sel('[data-form-mon-bateau]').getAttribute('data-id');
+      if (!rows.length && profil.bateau && !sel('[data-form-mon-bateau]').getAttribute('data-id')) reprendreProfil();
+    }, function (e) {
+      erreur(e.code === 'PGRST204' || e.code === '42703' ? T('Cette fonction n’est pas encore activée sur Portolea : sa migration n’a pas été exécutée sur la base.') : e.message, zone);
+    });
+  }
+  // Le bateau du profil (avant D120) pré-remplit le formulaire : le membre le complète et l'enregistre.
+  function reprendreProfil() {
+    var f = sel('[data-form-mon-bateau]'), b = profil.bateau;
+    f.nom.value = b.nom || '';
+    f.type.value = { catamaran: 'cata', voilier: 'mono', moteur: 'moteur_lent' }[b.type] || 'mono';
+    f.longueur_m.value = b.longueur_m || ''; f.tirant_m.value = b.tirant_eau_m || '';
+    sel('[data-bateau-profil]').hidden = false;
+  }
+  function ligneMonBateau(b) {
+    var li = el('li'), tete = el('div', 'k-itin__tete');
+    tete.appendChild(el('strong', null, (b.nom ? T('« {nom} »', { nom: b.nom }) + ' · ' : '') + b.modele + (b.annee ? ' · ' + b.annee : '')));
+    if (b.par_defaut) tete.appendChild(el('span', 'n-badge n-badge--succes', T('par défaut')));
+    li.appendChild(tete);
+    li.appendChild(el('span', 't-petit', resumeMonBateau(b, portDe(b.ext_key))));
+    var actions = el('div', 'k-actions');
+    actions.appendChild(bouton(T('Modifier'), function () { formBateau(b); }, 'secondaire'));
+    if (!b.par_defaut) actions.appendChild(bouton(T('Bateau par défaut'), function () {
+      sb.api('/rest/v1/flotte?id=eq.' + b.id, { method: 'PATCH', corps: { par_defaut: true } }).then(chargerBateaux, function (e) { dire(e.message); });
+    }));
+    actions.appendChild(bouton(T('Retirer'), function () {
+      if (!window.confirm(T('Retirer {modele} de vos bateaux ?', { modele: b.nom || b.modele }))) return;
+      sb.api('/rest/v1/flotte?id=eq.' + b.id, { method: 'DELETE' }).then(function () { formBateau(null); }, function (e) { dire(e.message); });
+    }));
+    li.appendChild(actions);
+    return li;
+  }
+  // Un seul formulaire : vide pour ajouter, rempli pour modifier (data-id).
+  function formBateau(b) {
+    var f = sel('[data-form-mon-bateau]'), x = b || {}, fi = x.fiche || {}, port = b && portDe(b.ext_key);
+    f.reset(); erreur('', f);
+    if (b) f.setAttribute('data-id', b.id); else f.removeAttribute('data-id');
+    sel('[data-bateau-profil]').hidden = true;
+    sel('[data-bateau-titre]').textContent = b ? T('Modifier {modele}', { modele: b.nom || b.modele }) : T('Ajouter un bateau');
+    sel('[data-bateau-envoyer]').textContent = b ? T('Enregistrer') : T('Ajouter ce bateau');
+    sel('[data-bateau-annuler]').hidden = !b;
+    if (!b) { chargerBateaux(); return; }
+    ['nom', 'modele', 'annee', 'type', 'longueur_m', 'tirant_m', 'pavillon', 'usage'].forEach(function (k) { f[k].value = x[k] == null ? '' : x[k]; });
+    f.largeur_m.value = fi.largeur_m || ''; f.categorie_ce.value = fi.categorie_ce || '';
+    NUMS.forEach(function (k) { f[k].value = fi[k] == null ? '' : fi[k]; });
+    CASES.forEach(function (k) { f[k].checked = !!fi[k]; });
+    f.port.value = port ? port.libelle : '';
+    f.par_defaut.checked = !!x.par_defaut;
+    f.hidden = false;
+    f.scrollIntoView({ block: 'start' });
+  }
+  function enregistrerMonBateau(f) {
+    var id = f.getAttribute('data-id'), nom = f.modele.value.trim(), m = modeleDe(nom), fiche = {}, faux = null;
+    var nombre = function (k, min, max, entier) {
+      var x = f[k].value === '' ? null : parseFloat(f[k].value);
+      if (x != null && (isNaN(x) || x < min || x > max || (entier && x !== Math.round(x)))) faux = faux || f[k];
+      return x;
+    };
+    if (nom.length < 2) return erreur(T('Indiquez le modèle du bateau.'), f);
+    var corps = { nom: f.nom.value.trim() || null, modele: m ? m.nom : nom, modele_cle: m ? m.cle : null, annee: nombre('annee', 1970, 2100, true),
+      type: f.type.value, longueur_m: nombre('longueur_m', 4, 60), tirant_m: nombre('tirant_m', 0.2, 6),
+      pavillon: f.pavillon.value || null, usage: f.usage.value || null };
+    if (nombre('largeur_m', 1, 20) != null) fiche.largeur_m = nombre('largeur_m', 1, 20);
+    NUMS.forEach(function (k) { var x = nombre(k, 0, 30, true); if (x != null) fiche[k] = x; });
+    if (f.categorie_ce.value) fiche.categorie_ce = f.categorie_ce.value;
+    CASES.forEach(function (k) { if (f[k].checked) fiche[k] = true; });
+    corps.fiche = fiche;
+    if (faux) { faux.focus(); return erreur(T('Une valeur sort des limites : {champ}.', { champ: racine.querySelector('label[for="' + faux.id + '"]').textContent }), f); }
+    if (f.par_defaut.checked) corps.par_defaut = true;   // jamais décoché ici : un autre bateau prend la place
+    var saisie = f.port.value.trim().toLowerCase();
+    var p = saisie && (ports || []).filter(function (x) { return x.libelle.toLowerCase() === saisie || x.n.toLowerCase() === saisie; })[0];
+    if (saisie && !p) return erreur(T('Choisissez le port ou la marina dans la liste.'), f);
+    corps.ext_key = p ? p.k : null;
+    if (!id) corps.membre_id = utilisateur.id;
+    sb.api('/rest/v1/flotte' + (id ? '?id=eq.' + id : ''), { method: id ? 'PATCH' : 'POST', corps: corps }).then(function () {
+      dire(id ? T('Bateau enregistré.') : T('{modele} ajouté à vos bateaux.', { modele: corps.nom || corps.modele }));
+      formBateau(null);
+    }, function (e) {
+      erreur(/quota_bateaux/.test(e.message) ? T('Cinq bateaux au plus par membre : retirez-en un d’abord.')
+        : /lieu_inconnu/.test(e.message) ? T('Choisissez le port ou la marina dans la liste.')
+        : e.code === 'PGRST204' || e.code === '42703' ? T('Cette fonction n’est pas encore activée sur Portolea : sa migration n’a pas été exécutée sur la base.')
+        : e.message, f);
+    });
+  }
+
   /* ---- Mes itinéraires : liens privés, révocables ---- */
   function lienPartage(it, p) { return location.origin + '/' + it.langue + '/i/' + p.jeton + '/'; }
   var videItineraires = null;   // le message « aucun itinéraire » de la page, remis quand le dernier est supprimé
@@ -937,6 +1055,7 @@
       else if (e.target.hasAttribute('data-form-code-envoyer')) envoyerCode(e.target);
       else if (e.target.hasAttribute('data-form-code-verifier')) verifierCode(e.target);
       else if (e.target.hasAttribute('data-form-bateau')) ajouterBateau(e.target);
+      else if (e.target.hasAttribute('data-form-mon-bateau')) enregistrerMonBateau(e.target);
       else if (e.target.hasAttribute('data-form-base')) ajouterBase(e.target);
       else if (e.target.hasAttribute('data-form-creer-entreprise')) {
         var f = e.target, pro = lirePro(f);
@@ -960,9 +1079,9 @@
           .then(function (rows) { entreprise = rows[0]; if (entreprise.analyse_site) { relancerAnalyse(true); dire(messageAnalyse()); } chargerFlotte(); },
             function (x) { e.target.checked = !e.target.checked; erreur(x.message, sel('[data-flotte]')); });
       }
-      if (e.target.name === 'modele' && e.target.form && e.target.form.hasAttribute('data-form-bateau')) {
+      if (e.target.name === 'modele' && e.target.form && (e.target.form.hasAttribute('data-form-bateau') || e.target.form.hasAttribute('data-form-mon-bateau'))) {
         var m = modeleDe(e.target.value), f = e.target.form;
-        if (m) { f.type.value = m.type; f.longueur_m.value = m.longueur_m || ''; f.tirant_m.value = m.tirant_m || ''; }
+        if (m) { f.type.value = m.type; f.longueur_m.value = m.longueur_m || ''; f.tirant_m.value = m.tirant_m || ''; if (f.largeur_m) f.largeur_m.value = m.largeur_m || ''; }
       }
       if (e.target.name === 'confirmer_entreprise') sel('[data-supprimer-entreprise]').disabled = !e.target.checked;
       if (e.target.name === 'logo' && e.target.files[0]) {
@@ -979,6 +1098,7 @@
       else if (e.target.closest('[data-valider-flotte]')) validerFlotte();
       else if (e.target.closest('[data-ignorer-marque]')) ignorerMarque();
       else if (e.target.closest('[data-valider-bases]')) validerBases();
+      else if (e.target.closest('[data-bateau-annuler]')) formBateau(null);
       else if (e.target.closest('[data-copier-invitation]')) copier(sel('[data-invitation-lien]').value);
       else if (e.target.closest('[data-accepter-invitation]')) {
         rpc('rejoindre_entreprise', { p_jeton: localStorage.getItem(CLE_INVITATION) }).then(function () {
