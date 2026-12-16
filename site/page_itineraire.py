@@ -136,6 +136,9 @@ def formulaire():
         + _champ("i-longueur", "Longueur (m)", 'name="longueur" type="number" min="5" max="40" step="0.1" value="12.8" inputmode="decimal"')
         + _champ("i-tirant", "Tirant d’eau (m)", 'name="tirant" type="number" min="0.3" max="5" step="0.05" value="1.3" inputmode="decimal"')
         + "</div>"
+        '<label class="k-case"><input type="checkbox" name="echouage"><span>Mon bateau peut s’échouer</span></label>'
+        '<p class="t-petit v-aide">Quille longue, biquille, dériveur ou catamaran posé sur le fond : les mouillages qui assèchent à basse '
+        'mer restent possibles. Sinon, ils sont écartés des escales de nuit.</p>'
         '<p class="t-petit v-aide">Un bateau à moteur va bien plus vite qu’un voilier : ses étapes s’allongent d’autant (trawler 8&nbsp;nœuds, '
         'vedette 14, moteur rapide 22), dans les heures de navigation de votre niveau.</p>'
         "</fieldset>"
@@ -278,4 +281,4 @@ def construire():
              "description": "Votre croisière jour par jour, partout dans le monde : escales selon votre bateau, le vent de la saison, "
                             "les heures de jour, les formalités et l’avitaillement.",
              "json_ld": json_ld(noeuds_site()), "contenu": typo(contenu(config)), "contenu_apercu": None, "symboles": "",
-             "scripts": ["site.js", "carte.js", "itineraire.js", "itineraire-page.js", "itineraire-envoi.js"], "index": False}]
+             "scripts": ["site.js", "carte.js", "maree.js", "itineraire.js", "itineraire-page.js", "itineraire-envoi.js"], "index": False}]

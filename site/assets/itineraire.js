@@ -500,6 +500,7 @@
         if (l.rep && !l.nuit) return 'repère sans avis sur la nuit';   // îlot ou récif où l'on mouille de jour, faute de mieux savoir
         // Zone réglementée dont on ne sait rien d'autre (ni note, ni avis sur la nuit) : pas d'étape de nuit à l'aveugle.
         if (l.st === 'restreint' && l.note == null && !l.nuit && (l.us || {}).nuit == null) return 'mouillage réglementé sans avis sur la nuit';
+        if (l.as === 'oui' && !demande.echouage) return 'assèche à basse mer : bateau qui ne peut pas s’échouer';   // D118
         if (bateau.tirant) {
           if (l.te != null && l.te < bateau.tirant) return 'tirant d’eau ' + bateau.tirant + ' m pour ' + l.te + ' m admis';
           if (l.te == null && l.pr != null && l.pr < bateau.tirant + 0.5) return 'profondeur ' + l.pr + ' m pour ' + bateau.tirant + ' m de tirant d’eau';
@@ -638,6 +639,20 @@
       /* Une navigation de jour de a vers b le jour j : {refus} ou la journée horodatée. Départ à `depMinutes` (8 h 30) ; à 7 h
          pour une étape de plus de 5 heures ; au lever du soleil pour une traversée de plus de 8 heures. `fixe` : heure imposée
          (premier et dernier jour). `anticipe` : clearance de sortie faite ici avant d'appareiller (voir anticiper). */
+      /* Seuil ou écluse (D118) : l'escale ne s'ouvre que `ac[1]` heures de part et d'autre de la pleine mer. Rend la fenêtre
+         qui contient `t` ou la suivante ({ t: instant de passage, debut, fin }), ou null sans fenêtre connue. Les pleines mers
+         viennent des constantes de marée de l'escale (`mc`, maree.js). */
+      function fenetreMaree(l, t) {
+        var M = racine.portolea && racine.portolea.maree, h = l.ac && l.ac[1];
+        if (!h || !l.mc || !M) return null;
+        var pm = M.extremes(l.mc, t - (h + 7) * H, t + 30 * H).filter(function (x) { return x.haute && t <= x.t + h * H; })[0];
+        return pm ? { t: Math.max(t, pm.t - h * H), debut: pm.t - h * H, fin: pm.t + h * H, pm: pm.t } : null;
+      }
+      function passageMaree(l, w, sens, j) {
+        return { lieu: l.k, nom: l.n, sens: sens, type: l.ac[0], debut: w && hhmm(local(w.debut, j, l)), fin: w && hhmm(local(w.fin, j, l)),
+                 pm: w && hhmm(local(w.pm, j, l)) };
+      }
+
       function naviguer(e, a, b, j, depMinutes, arriveeMax, fixe, anticipe) {
         var et = etape(a, b, bateau, mois, demande.reglages);
         if (!et) return { refus: 'pas de route' };
@@ -650,6 +665,9 @@
         if (s.formalite) formalites.push(s.formalite);
         if (anticipe) formalites.push(anticipe.formalite);
         dep = Math.max(dep, e.libre || 0, s.depMin || 0, anticipe ? anticipe.depMin : 0);
+        var marees = [], wa = a.ac && fenetreMaree(a, dep);   // D118 : sortir par le seuil ou l'écluse pendant sa fenêtre
+        if (wa) dep = wa.t;
+        if (a.ac && a !== b) marees.push(passageMaree(a, wa, 'sortie', j));
         var pa = ponts(a), pb = ponts(b), t = dep, i, m;
         if (pa === null || pb === null) return { refus: 'pont dont l’ouverture n’est pas sûre' };
         for (i = pa.length - 1; i >= 0; i--) {
@@ -665,6 +683,12 @@
           if (m == null) return { refus: 'plus d’ouverture du pont ' + pb[i].nom + ' à l’arrivée' };
           t = instant(j, m, b); passages.push({ nom: pb[i].nom, heure: t, sens: 'entree' }); t += REGLES.pont * MIN;
         }
+        var wb = b.ac && fenetreMaree(b, t);   // D118 : arriver au seuil ou à l'écluse pendant sa fenêtre
+        if (wb) {
+          if (!pa.length && !wa) appareillage += wb.t - t;   // on part plus tard plutôt que d'attendre devant la porte
+          t = wb.t;
+        }
+        if (b.ac) marees.push(passageMaree(b, wb, 'entree', j));
         var auPort = formalitePort(b, t);
         if (auPort) { formalites.push(auPort); t += REGLES.interne * MIN; }
         var coucher = soleilDe(b, j).coucher, limite = arriveeMax != null ? arriveeMax : coucher - margeNuit(b) * MIN;
@@ -672,7 +696,7 @@
         var en = entree(a, b, j, t);
         if (en.refus) return en;
         if (en.formalite) formalites.push(en.formalite);
-        return { de: a.k, vers: b.k, depart: appareillage, arrivee: t, limite: limite, coucher: coucher, etape: et, ponts: passages,
+        return { de: a.k, vers: b.k, depart: appareillage, arrivee: t, limite: limite, coucher: coucher, etape: et, ponts: passages, marees: marees,
                  formalites: formalites, libre: en.libre || 0, changeTerritoire: !!en.formalite,
                  finEntree: en.formalite ? en.formalite.debut + en.formalite.duree * MIN : 0,   // le bureau est pris jusque-là
                  aube: local(appareillage, j, a) <= lever + 5,   // appareillage au lever du soleil
