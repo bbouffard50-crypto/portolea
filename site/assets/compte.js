@@ -157,6 +157,7 @@
     chargerContributions();
     chargerEntreprise().then(function () { chargerItineraires(); });
     chargerBateaux();
+    chargerAnnonces();
     if (localStorage.getItem(CLE_INVITATION) && !location.hash) history.replaceState(null, '', location.pathname + '#entreprise');
     onglet();
   }
@@ -212,6 +213,7 @@
     f.avatar.checked = !!profil.avatar_url; f.avatar.disabled = !avatarRecu();
     f.alertes.checked = !!profil.alertes_email;
     f.voyages.checked = profil.courriels_voyage !== false;
+    f.messages_courriel.checked = profil.courriels_messages !== false;   // D120 lot 3 (030)
   }
 
   function enregistrerProfil(f) {
@@ -219,6 +221,7 @@
     if (!pseudoValide(pseudo)) return erreur(T('Le pseudo fait 3 à 30 caractères : lettres, chiffres, espaces, points, tirets.'), f);
     var corps = { pseudo: pseudo, langue: f.langue.value, unites: { longueur: f.unite_longueur.value, vitesse: 'nd' },
       avatar_url: f.avatar.checked ? avatarRecu() : null, alertes_email: f.alertes.checked, courriels_voyage: f.voyages.checked };
+    if ('courriels_messages' in profil) corps.courriels_messages = f.messages_courriel.checked;   // colonne de 030
     var alertesChange = corps.alertes_email !== !!profil.alertes_email;
     sb.api('/rest/v1/profils?id=eq.' + utilisateur.id, { method: 'PATCH', corps: corps, prefer: 'return=representation' })
       .then(function (rows) {
@@ -1027,12 +1030,63 @@
       sb.api('/rest/v1/partages', { method: 'POST', corps: { itineraire_id: it.id, cree_par: utilisateur.id }, prefer: 'return=representation' })
         .then(function (rows) { copier(lienPartage(it, rows[0])); chargerItineraires(); }, function (e) { dire(e.message); });
     }, 'secondaire'));
+    if (it.auteur_id === utilisateur.id) {   // D120 : l'itinéraire devient une annonce de la bourse aux équipiers
+      actions.appendChild(bouton(T('Chercher des équipiers'), function () { location.href = P.chemin('equipiers') + 'publier/?itineraire=' + it.id; }, 'secondaire'));
+    }
     if (it.auteur_id === utilisateur.id || (it.entreprise_id && monRole === 'proprietaire')) {
       actions.appendChild(bouton(T('Supprimer'), function () {
         if (!window.confirm(T('Supprimer « {titre} » ? Ses liens cesseront de fonctionner.', { titre: it.titre }))) return;
         sb.api('/rest/v1/itineraires?id=eq.' + it.id, { method: 'DELETE' }).then(chargerItineraires, function (e) { dire(e.message); });
       }));
     }
+    li.appendChild(actions);
+    return li;
+  }
+
+  /* ---- Mes annonces (D120 lot 2) : ouvrir, modifier, marquer pourvue, rouvrir, retirer ---- */
+  var videAnnonces = null;
+  function chargerAnnonces() {
+    var zone = sel('[data-liste="annonces"]');
+    if (!zone) return;
+    if (videAnnonces === null) videAnnonces = zone.innerHTML;
+    sb.api('/rest/v1/annonces?select=id,sens,depart_cle,arrivee_cle,date_debut,date_fin,places,statut&membre_id=eq.' + utilisateur.id
+      + '&statut=neq.retiree&order=date_debut.desc&limit=50').then(function (rows) {
+      if (!rows.length) { zone.innerHTML = videAnnonces; return; }
+      return fetch('/assets/recherche.json').then(function (r) { return r.json(); }, function () { return []; }).then(function (index) {
+        var noms = {};
+        (index.lieux || index || []).forEach(function (x) { if (x.k) noms[x.k] = x.n; });
+        var ul = document.createElement('ul');
+        ul.className = 'k-itin';
+        rows.forEach(function (a) { ul.appendChild(ligneAnnonce(a, noms)); });
+        zone.innerHTML = '';
+        zone.appendChild(ul);
+      });
+    }, function () {});
+  }
+  function ligneAnnonce(a, noms) {
+    var li = document.createElement('li'), tete = document.createElement('div'), titre = document.createElement('a'), info = document.createElement('span');
+    var d = noms[a.depart_cle] || a.depart_cle, r = noms[a.arrivee_cle] || a.arrivee_cle;
+    var lien = P.bourse && P.bourse.lien ? P.bourse.lien({ id: a.id, depart_nom: d, arrivee_nom: r }) : P.chemin('equipiers') + 'annonce/' + a.id + '/';
+    tete.className = 'k-itin__tete';
+    titre.href = lien; titre.textContent = a.depart_cle === a.arrivee_cle ? T('{depart}, en boucle', { depart: d }) : d + ' → ' + r;
+    var etat = { publiee: T('ouverte'), pourvue: T('pourvue'), suspendue: T('suspendue par un modérateur') }[a.statut] || a.statut;
+    info.className = 't-petit';
+    info.textContent = T('du {debut} au {fin}', { debut: P.date(a.date_debut), fin: P.date(a.date_fin) }) + ' · ' + etat
+      + (a.date_fin < new Date().toISOString().slice(0, 10) ? ' · ' + T('passée') : '');
+    tete.appendChild(titre); tete.appendChild(info); li.appendChild(tete);
+    var actions = document.createElement('div'), statut = function (s) {
+      return function () { sb.api('/rest/v1/annonces?id=eq.' + a.id, { method: 'PATCH', corps: { statut: s } }).then(chargerAnnonces, function (e) { dire(e.message); }); };
+    };
+    actions.className = 'k-actions';
+    if (a.statut !== 'suspendue') {
+      actions.appendChild(bouton(T('Modifier'), function () { location.href = P.chemin('equipiers') + 'publier/?id=' + a.id; }, 'secondaire'));
+      if (a.statut === 'publiee') actions.appendChild(bouton(T('Équipage complet'), statut('pourvue')));
+      if (a.statut === 'pourvue') actions.appendChild(bouton(T('Rouvrir'), statut('publiee')));
+    }
+    actions.appendChild(bouton(T('Retirer'), function () {
+      if (!window.confirm(T('Retirer cette annonce ? Elle disparaît de la bourse aux équipiers.'))) return;
+      statut('retiree')();
+    }));
     li.appendChild(actions);
     return li;
   }

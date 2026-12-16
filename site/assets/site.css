@@ -704,6 +704,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-cote > .l-galerie { order: 2; }
 .l-principal > .l-sommaire { order: 3; }
 .l-cote > .l-meteo { order: 4; }
+.l-cote > .l-embarquer { order: 4; }  /* D120 lot 8 : juste après la météo */
 .l-principal > * { order: 5; }
 .l-principal > .l-titre { order: 0; }  /* D031 : le nom du mouillage en tête, sur téléphone aussi */
 .l-principal > .l-media { order: 0; }  /* D037 : photos et vidéos sous le nom */
@@ -799,7 +800,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-secteur__sous { display: block; font-size: 14px; line-height: 20px; color: var(--encre-douce); }
 .l-secteur__texte { display: flex; flex-direction: column; gap: var(--espace-2); padding: 0 var(--espace-4) var(--espace-4) calc(var(--espace-4) + 20px + var(--espace-3)); }
 .l-corriger, .l-maj { font-size: 15px; line-height: 22px; color: var(--encre-douce); }
-.l-bref, .l-meteo { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
+.l-bref, .l-meteo, .l-embarquer { display: flex; flex-direction: column; gap: var(--espace-3); padding: var(--espace-4); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); }
 .l-bref h2, .l-meteo h2 { color: var(--encre-douce); }
 .n-scope .l-bref dl { display: flex; flex-direction: column; }
 .l-bref dl > div { display: grid; gap: 2px; padding-block: var(--espace-2); border-top: 1px solid var(--trait); }
@@ -1027,3 +1028,6 @@ svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: mid
 @media (scripting: none) { .m-plan__affiche { display: none; } }
 .m-annuaire .s-section__tete { max-width: none; }
 .m-annuaire .s-section__chapo { max-width: var(--mesure); }
+.l-embarquer .t-etiquette { display: flex; gap: var(--espace-2); align-items: center; margin: 0; }
+.l-embarquer p { margin: 0; }
+.l-embarquer__liste { display: grid; gap: var(--espace-2); margin: 0; padding-left: var(--espace-4); }

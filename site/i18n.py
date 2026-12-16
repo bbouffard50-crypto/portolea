@@ -58,6 +58,20 @@ PAGES_TRADUITES = {
     "carte": {"en": "map", "de": "karte", "es": "mapa", "pl": "mapa"},
     "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
 }
+# D120 lot 8 : les rubriques de la bourse, traduites avec tout ce qui est dessous (annonces, régates, missions) ; l'ancien
+# segment français de chaque langue redirige en 301. Les sous-segments (annonce, publier, trajets…) et les slugs restent.
+PREFIXES_TRADUITS = {
+    "equipiers": {"en": "crew", "de": "mitsegeln", "es": "tripulacion", "pl": "zaloga", "it": "equipaggi"},
+    "regates": {"en": "regattas", "de": "regatten", "es": "regatas", "pl": "regaty", "it": "regate"},
+    "emplois-en-mer": {"en": "yacht-crew-jobs", "de": "jobs-auf-see", "es": "trabajo-en-barco", "pl": "praca-na-jachcie", "it": "lavoro-in-barca"},
+}
+
+
+def prefixe(fr, lg):
+    """« /{lg}/{segment}/ » d'une rubrique de la bourse dans la langue (le français tel quel)."""
+    return f"/{lg}/{fr if lg == PIVOT else PREFIXES_TRADUITS[fr].get(lg, fr)}/"
+
+
 NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
 RAPPORT = {}  # dernier rapport de multilingue(), lu par etl/traduire.py et les tests
 
@@ -544,7 +558,12 @@ def traduire_chemin(chemin, lg, corr):
     """Un chemin français -> le même dans la langue : par la table, sinon le préfixe seul change (pages fixes)."""
     if lg == PIVOT or not chemin.startswith("/fr/"):
         return chemin
-    return corr.get(chemin) or f"/{lg}/" + chemin[len("/fr/"):]
+    if chemin in corr:
+        return corr[chemin]
+    for fr in PREFIXES_TRADUITS:
+        if chemin.startswith(f"/fr/{fr}/"):
+            return prefixe(fr, lg) + chemin[len(f"/fr/{fr}/"):]
+    return f"/{lg}/" + chemin[len("/fr/"):]
 
 
 def traduire_chemins(texte, lg, corr):
@@ -752,6 +771,9 @@ def multilingue(fichiers, d, site, scripts):
             if not cible:  # page omise dans la langue : vers le français, comme les autres pages omises
                 cible, code = f"/{PIVOT}/{fr}/", 302
             redirections += [f"/{lg}/{fr}/ {cible} {code}", f"/{lg}/{fr} {cible} {code}"]
+        for fr in PREFIXES_TRADUITS:  # D120 lot 8 : /en/equipiers/… → /en/crew/…
+            if f"/{PIVOT}/{fr}/" in versions and prefixe(fr, lg) != f"/{lg}/{fr}/":
+                redirections.append(f"/{lg}/{fr}/* {prefixe(fr, lg)}:splat 301")
         for o in rapport[lg]["omises"][:1900 // len(AUTRES)]:
             redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
     fichiers["_redirects"] = "\n".join(redirections) + "\n"

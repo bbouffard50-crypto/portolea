@@ -362,10 +362,10 @@ class Accueil(unittest.TestCase):
         self.assertNotIn("Sans réseau au mouillage", PAGE)  # promesse retirée tant que le hors ligne n'existe pas
 
     def test_entete(self):
-        """D039, D060 : quatre liens de navigation (icône seule de 900 à 1 279 px, libellé gardé), un menu <details> pour le téléphone."""
+        """D039, D060 : cinq liens de navigation depuis D120 (icône seule de 900 à 1 279 px, libellé gardé), un menu <details> pour le téléphone."""
         entete = re.search(r'<header class="s-entete">(.*?)</header>', PAGE, re.S).group(1)
         nav = re.search(r'<nav class="s-entete__nav" aria-label="Portolea">(.*?)</nav>', entete, re.S).group(1)
-        self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/qui-sommes-nous/"])
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav), ["/fr/carte/", "/fr/itineraires/nouveau/", "/fr/preparer-sa-croisiere/", "/fr/equipiers/", "/fr/qui-sommes-nous/"])
         self.assertEqual(re.findall(r'<span>([^<]+)</span></a>', nav), ["Cartes", "Créer mon itinéraire", "Préparer ma croisière", "Qui sommes-nous"])
         self.assertNotIn("aria-current", nav)  # l'accueil n'est dans aucune rubrique
         for chemin, lien in (("fr/carte/index.html", "/fr/carte/"), ("fr/antilles/index.html", "/fr/carte/"), ("fr/grenade/carriacou/tyrrel-bay/index.html", "/fr/carte/"),
@@ -710,7 +710,7 @@ class Fiche(unittest.TestCase):
                                                   "var d = function () { function e() {} }; try { function f() {} } catch (e) {} })();"), ["a", "c", "d", "f"])
 
     TRAITES = ["site.js", "avis.js", "compte.js", "proposer.js", "itineraire-envoi.js", "partage.js", "frequentation.js", "recherche.js", "zone.js", "lieu.js",
-               "meteo.js", "carte.js", "carte-zones.js", "mesure.js", "papiers.js", "itineraire-page.js"]
+               "meteo.js", "carte.js", "carte-zones.js", "mesure.js", "papiers.js", "itineraire-page.js", "equipiers.js", "bourse-compte.js", "missions.js"]
     HORS_T = {"Itinéraire partagé", "«", "»"}  # mesure.js : page_title envoyé à la mesure d'audience, jamais affiché ; papiers.js : regex MRZ
 
     def test_noyau_unique(self):

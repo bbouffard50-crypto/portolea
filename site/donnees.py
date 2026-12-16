@@ -313,8 +313,8 @@ def index_recherche(d, publiees=(), zones_carte=None, extras=None):
         if item["u"] in publiees:
             item["f"] = 1
             item.update((extras or {}).get(item["u"], {}))
-            if lieu["type"] == "port_marina":
-                item["k"] = lieu["ext_key"]  # la base d'un loueur, ajoutée à la main, est un port du générateur (D066, compte.js)
+            if lieu["type"] in ("port_marina", "mouillage"):
+                item["k"] = lieu["ext_key"]  # la base d'un loueur (D066, compte.js : ports seuls), le départ d'une annonce (D120)
         if lieu.get("autres_noms"):
             item["a"] = [x.strip() for x in lieu["autres_noms"].split(";") if x.strip()]
         if lieu["lat"] is not None:

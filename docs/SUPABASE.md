@@ -62,6 +62,8 @@ Puis `db/migrations/026_avis_video.sql` (D117 : lien vidéo dans un avis, toujou
 Puis `db/migrations/027_suppression_compte_contributions.sql` (recette B3 : un membre qui a écrit un avis, envoyé une photo, une suggestion ou un signalement peut supprimer son compte ; les déclencheurs de mise à jour ne tournent plus pour la seule remise à NULL de l'auteur ou du modérateur effacé ; essai `db/essais/027_pglite.mjs`). Exécutée le 16/12/2026.
 Puis `db/migrations/028_mes_bateaux.sql` (D120, bourse lot 1 : flotte ouverte aux particuliers, Mes bateaux, bateau par défaut recopié dans `profils.bateau`, export RGPD). Exécutée le 16/12/2026 par Claude avec le oui du fondateur, empreinte vérifiée ; colonnes, 8 règles RLS, 4 déclencheurs, droits (anon aucun) et `mes_donnees` (11 clés, `search_path` gardé) vérifiés en lecture ; essai réel annulé d'office (2 bateaux, défaut, copie au profil, port rattaché, export, fiche refusée) tout vert ; 15 bateaux d'entreprise intacts.
 
+Puis `db/migrations/029_annonces.sql` à `034_missions_emplois.sql`, dans l'ordre (D120, bourse lots 2 à 7 : annonces, profils d'équipier et messagerie, alertes par trajet, canal Telegram, régates, missions et candidatures). Chacune a son essai `db/essais/0NN_pglite.mjs`. À exécuter avec le oui du fondateur ; 032 ne fait rien tant que `reglages.telegram_jeton` et `telegram_canal` sont vides.
+
 **Clé de service pour l'admin local** (file « À valider ») : Settings → API → `service_role` (secret) → dans `.env` :
 `PORTOLEA_SUPABASE_SERVICE=…`. Jamais dans le site ni dans `dist/` ; elle passe outre toutes les règles de la base.
 Même clé pour `python3 etl/traduire_avis.py` (traductions), avec `DEEPL_CLE=…` dans `.env` (sinon Haiku par le CLI claude).
