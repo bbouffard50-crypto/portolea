@@ -68,6 +68,23 @@ LIEES = {"VC/archipel:Grenadines": ["VC/archipel:Tobago Cays"],
 # Destination qui en vaut une autre : « Saint-Vincent-et-les-Grenadines » choisi, c'est aux Grenadines qu'on veut aller, pas à
 # Saint-Vincent (fondateur, 03/12/2026, D090). La liste des destinations ne la propose pas à part.
 VAUT = {"VC": "VC/archipel:Grenadines"}
+# D116 suite : l'article des zones sans texte de zone (nom_article), surtout celles des autres bassins : « Autour de la Corse »,
+# pas « Autour de Corse ». Les noms sans article (Majorque, Capri, Madère) n'y sont pas.
+ARTICLES = {
+    "la ": ["France", "Corse", "Bretagne", "Provence-Alpes-Côte d’Azur", "Catalogne", "Communauté valencienne", "Galice", "Région de Murcie",
+            "Grande Canarie", "Cornouailles", "Papouasie du Sud-Ouest", "Campanie", "Toscane", "Nouvelle-Calédonie", "Grande Terre",
+            "Papouasie-Nouvelle-Guinée", "Région Centre", "Région Nord", "Turquie", "Nouvelle-Galles du Sud", "Tasmanie", "Grande-Terre",
+            "Petite-Terre", "Floride"],
+    "le ": ["Cap-Vert", "Royaume-Uni", "Devon", "Hampshire", "Parc national de Komodo", "Comté de Cork", "Comté de Dublin", "Comté de Kerry",
+            "Latium", "Sri Lanka", "Maroc", "Portugal", "Vanuatu", "Queensland", "Territoire du Nord"],
+    "les ": ["Samoa américaines", "Îles Cook", "Îles de Barlavento", "Îles de Sotavento", "Îles Cíes", "Îles Baléares", "Îles Canaries", "Fidji",
+             "Îles Mamanuca", "Îles de Lérins", "Îles d’Hyères", "Petites îles de la Sonde occidentales", "Petites îles de la Sonde orientales",
+             "Îles Pontines", "Maldives", "Açores", "Îles Salomon", "Seychelles", "Tonga", "Samoa", "États-Unis"],
+    "l’": ["Australie", "Australie-Occidentale", "Espagne", "Andalousie", "Archipel des Glénan", "Île de Bréhat", "Île de Groix", "Île de Wight",
+           "Indonésie", "Irlande", "Italie", "Archipel toscan", "Île d'Elbe", "Oriental", "Atoll Haa Alifu", "Atoll d'Addu", "Atoll de Malé Nord",
+           "Île des Pins", "Archipel des Louisiades", "Alentejo", "Algarve"],
+}
+ARTICLES = {nom: article + nom for article, noms in ARTICLES.items() for nom in noms}
 CRITERES = ("approche", "roulis", "tenue", "abri_vent", "avitaillement", "paysage", "eau", "plage", "debarquement")  # notes sur 10 lues par les filtres et les règles ; eau, plage, débarquement : les styles (D071)
 NATURE = ("paysage", "plage", "fonds_marins", "eau")  # critères montrés sur une étape, par leur valeur en clair
 PHOTOS, VIDEOS, A_VOIR, TEXTE, A_TERRE = 3, 2, 4, 240, 320  # au plus par escale : médias, faits, caractères des textes
@@ -488,14 +505,18 @@ def construire(d, a_construire=None, rangs=None):
                 zones[cle] = d["par_cle"][cle]["nom"]
                 z = page_zone.contenu_zone(d["chemins"][cle]) if cle in d["chemins"] else {}
                 texte = {k: z[source] for k, source in (("n", "nom_article"), ("m", "monnaie"), ("l", "langues")) if z.get(source)}
+                if "n" not in texte and zones[cle] in ARTICLES:
+                    texte["n"] = ARTICLES[zones[cle]]
                 if texte:
                     textes[cle] = texte
     moteur = {
         "lieux": lieux, "zones": dict(sorted(zones.items())),
         # noms des pays et des zones dans les autres langues (Wikidata), quand ils diffèrent du français :
         # « Clearance out of Grenada », pas « of de la Grenade » ; « Kurs na Grenadyny », pas « na Grenadines »
-        "np": {c: n for c in sorted(zones) for n in [{lg: i18n.libelle(c, lg) for lg in i18n.AUTRES
-                                                      if i18n.libelle(c, lg) and i18n.libelle(c, lg) != zones[c]}] if n}, "liees": {z: l for z, l in LIEES.items() if z in zones},
+        # (D116 suite : à défaut, le nom de la page de zone, « Florida » pour la Floride qui nomme une croisière)
+        "np": {c: n for c in sorted(zones) for n in [{lg: v for lg in i18n.AUTRES
+                                                      for v in [i18n.libelle(c, lg) or page_zone.NOM_PAGE_LG.get(c, {}).get(lg)] if v and v != zones[c]}] if n},
+        "liees": {z: l for z, l in LIEES.items() if z in zones},
         "vaut": {z: v for z, v in VAUT.items() if z in zones and v in zones},
         "noeuds": graphe["noeuds"], "aretes": graphe["aretes"],
         "ponts": {p["cle"]: {"nom": p["nom"], "e": p["entree"], "s": p["sortie"], "j": p["jours"], "etat": p["etat"]} for p in passages.ponts()},

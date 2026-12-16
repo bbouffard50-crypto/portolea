@@ -368,14 +368,17 @@
         candidats.escales.push({ t: texte, n: l.n, z: ou, g: l.t, k: l.k });
       });
       // Destinations : pays, archipels, îles, chacun sous un libellé qui ne désigne que lui (« Grenadines (Grenade) »).
-      var lib = I.libelles(D);
+      var lib = I.libelles(D), alias = {};
       poids = lib.poids;
       Object.keys(lib.noms).forEach(function (z) { noms[z] = lib.noms[z]; });
       Object.keys(lib.table).forEach(function (texte) {
         var z = lib.table[texte];
         destinations[texte] = z;
-        candidats.destinations.push({ t: texte, n: D.zones[z], z: z.length === 2 ? '' : D.zones[z.slice(0, 2)] || '', g: z.length === 2 ? 'pays' : 'zone', k: z });
+        var autres = autresNoms(z);
+        candidats.destinations.push({ t: texte, n: D.zones[z], z: z.length === 2 ? '' : D.zones[z.slice(0, 2)] || '', g: z.length === 2 ? 'pays' : 'zone', k: z, a: autres });
+        autres.forEach(function (n) { if (!lib.table[n]) alias[n] = z; });
       });
+      Object.keys(alias).forEach(function (n) { if (!destinations[n]) destinations[n] = alias[n]; });
       Object.keys(escales).forEach(function (t) { if (!destinations[t]) destinations[t] = escales[t]; });
       candidats.destinations = candidats.destinations.concat(candidats.escales);
       racine.querySelector('[data-fournisseurs-liste]').innerHTML = (D.fournisseurs || []).map(function (f) {   // logos : SVG du build, pas une saisie
@@ -386,6 +389,8 @@
     }).catch(function (e) { chargement = null; throw e; });
     return chargement;
   }
+  /* D116 suite : une destination sous ses noms des autres langues (Wikidata) : « Corsica », « Balearic Islands », « Elba ». */
+  function autresNoms(z) { return Object.keys((D.np || {})[z] || {}).map(function (lg) { return D.np[z][lg]; }); }
   /* `strict` : port de départ ou de retour, un seul candidat ; « Marin » ne choisit pas au hasard entre trente escales. */
   function trouver(saisie, table, strict) { return I.trouver(saisie, table, poids, strict); }
 
@@ -415,6 +420,7 @@
     return liste.map(function (c) {
       var r = rang(c.n, s);
       if (sn !== s) r = Math.min(r, rang(c.n, sn) + 5);
+      (c.a || []).forEach(function (n) { r = Math.min(r, rang(n, s) + 1); });   // nom d'une autre langue : juste après le nom français
       return [Math.min(r, rang(c.z, s) + 10), c];
     }).filter(function (x) { return x[0] < 50; }).sort(function (a, b) {
       return a[0] - b[0] || (portsDabord ? (a[1].g === 'p' ? 0 : 1) - (b[1].g === 'p' ? 0 : 1) : (poids[b[1].k] || 0) - (poids[a[1].k] || 0))
@@ -490,6 +496,19 @@
     var choix = form.quand.value;
     form.querySelectorAll('[data-si]').forEach(function (el) { el.hidden = el.getAttribute('data-si') !== choix; });
   }
+  /* Les destinations à proposer pour cette demande, les plus proches d'abord. Aux Antilles : pays, îles et archipels sous le pays.
+     D116 suite : ailleurs, îles et archipels sont souvent sous une région (Baléares, Toscane) : toute profondeur, sauf la zone qui
+     n'ajoute rien à celle qui la contient (mêmes escales). */
+  function aPortee(d) {
+    var toutes = moteur.destinations(d), hors = (lieu(d.depart) || {}).bs, escalesDe = {};
+    toutes.forEach(function (z) { escalesDe[z.zone] = z.escales; });
+    return toutes.filter(function (z) {
+      var morceaux = z.zone.split('/');
+      if (z.ici || (D.vaut || {})[z.zone]) return false;
+      if (hors) return morceaux.length < 2 || escalesDe[morceaux.slice(0, -1).join('/')] !== z.escales;
+      return morceaux.length <= 2 && !/region:/.test(z.zone) && !(morceaux.length === 2 && z.nom === D.zones[morceaux[0]]);
+    });
+  }
   /* Les îles à portée de ce départ et de cette durée, avec les nuits qu'il faut au moins pour y dormir et rentrer : un
      toucher les ajoute aux souhaits. Celles qui demandent plus de nuits sont dites, en clair. Le compte ne regarde ni les
      heures des bureaux ni la durée du jour : à une nuit près, c'est « de justesse », le programme dira s'il y arrive. */
@@ -500,10 +519,7 @@
       var boite = racine.querySelector('[data-portee]'), d, nuits;
       try { d = lire(); } catch (e) { boite.hidden = true; return; }
       nuits = d.fin ? Math.round((Date.parse(d.fin) - Date.parse(d.debut)) / 86400000) : d.nuits;
-      var zones = moteur.destinations(d).filter(function (z) {
-        var morceaux = z.zone.split('/');
-        return !z.ici && !(D.vaut || {})[z.zone] && morceaux.length <= 2 && !/region:/.test(z.zone) && !(morceaux.length === 2 && z.nom === D.zones[morceaux[0]]);
-      });
+      var zones = aPortee(d);
       var proches = zones.filter(function (z) { return z.nuits <= nuits && visites.indexOf(z.zone) < 0; }).slice(0, 8), loin = zones.filter(function (z) { return z.nuits > nuits; }).slice(0, 3);
       boite.hidden = !proches.length && !loin.length;
       boite.innerHTML = (proches.length ? '<span class="i-portee__titre">' + T('À portée en {duree} :', { duree: pluriel(nuits, T('nuit'), T('nuits')) }) + '</span> ' + proches.map(function (z) {
@@ -1159,9 +1175,25 @@
       .map(function (s) { var n = avecArticle(s.cle); return pluriel && /^les /.test(articleFr(s.cle)) && !/^(the|die) /i.test(n) ? pluriel + n : n; })
       .filter(function (nom, i, tous) { return tous.indexOf(nom) === i; });   // « Grenadines » des deux pays : une fois
     if (atteints.length) return T('Cap sur {lieux}', { lieux: enumere(atteints) });
-    var vus = [];
-    p.pays.forEach(function (q) { if (vus.indexOf(pays(q.p)) < 0) vus.push(pays(q.p)); });
-    return vus.length > 1 ? enumere(vus) : T('Autour {pays}', { pays: deLe(p.pays[0].p) });
+    // D116 suite : dans chaque pays, la zone la plus précise qui contient toutes ses nuits (« Autour de la Corse », pas « de la France »)
+    var parPays = {}, zones = [], vus = [];
+    p.escales.forEach(function (k) { var l = lieu(k); if (l) (parPays[l.p] = parPays[l.p] || []).push(l); });
+    p.pays.forEach(function (q) { var z = zoneCommune(parPays[q.p] || [], q.p); if (vus.indexOf(pays(z)) < 0) { vus.push(pays(z)); zones.push(z); } });
+    return vus.length > 1 ? enumere(vus) : T('Autour {pays}', { pays: deLe(zones[0]) });
+  }
+  /* La zone la plus profonde (île, archipel, région) qui contient toutes ces escales d'un pays, avec ses zones liées (les Tobago
+     Cays vont avec les Grenadines), sinon le pays. Les régions de la Martinique sont des côtes : elles ne nomment pas une croisière. */
+  function zoneCommune(liste, code) {
+    var z = code, prof = 0;
+    var dans = function (l, cle) { return l.z === cle || l.z.indexOf(cle + '/') === 0; };
+    liste.forEach(function (l) {
+      for (var m = l.z.split('/'), n = 2; n <= m.length; n++) {
+        var cle = m.slice(0, n).join('/'), liees = (D.liees || {})[cle] || [];
+        if (n > prof && D.zones[cle] && !/^MQ\/region:/.test(cle)
+            && liste.every(function (x) { return dans(x, cle) || liees.some(function (y) { return dans(x, y); }); })) { z = cle; prof = n; }
+      }
+    });
+    return z;
   }
   /* Les plus belles vues du voyage : une photo par escale, celles des destinations souhaitées et des escales classiques d'abord. */
   function vuesVoyage(p, combien) {

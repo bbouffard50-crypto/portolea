@@ -733,6 +733,61 @@ class Itineraire(unittest.TestCase):
         self.assertIn("escales_peu_documentees", self.R["bimini"]["alertes"])
         self.assertIn("inconnue", self.R["inconnu"]["erreur"])
 
+    def page(self):
+        """Titres, destinations à portée et saisie des destinations, par les fonctions de itineraire-page.js (D116 suite, recette 16/12)."""
+        if not hasattr(Itineraire, "P"):
+            from test_itineraire_page import fonction
+            script = (ICI.parent / "assets/itineraire-page.js").read_text(encoding="utf-8")
+            noms = ("titreVoyage", "zoneCommune", "enumere", "nomLocal", "pays", "avecArticle", "articleFr", "a", "de", "deLe", "lieu", "fiche",
+                    "court", "aPortee", "autresNoms", "simple", "rang", "classer")
+            code = r"""
+const [D, F, source] = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+global.window = {portolea: {}};
+eval(source);
+const I = window.portolea.itineraire, moteur = I.creer(D), LANGUE = 'fr', FR = true;
+const T = (s, o) => s.replace(/\{(\w+)\}/g, (_, x) => o[x]);
+""" + "\n".join(fonction(script, n) for n in noms) + r"""
+const lib = I.libelles(D), poids = lib.poids, cata = {type: 'cata', longueur: 12.8, tirant: 1.3};
+const k = n => D.lieux.find(l => l.n === n).k;
+const demande = (n, nuits) => ({depart: k(n), nuits: nuits, mois: 6, annee: 2027, bateau: cata, heureDepart: '17:00'});
+const candidats = Object.keys(lib.table).map(t => ({t: t, n: D.zones[lib.table[t]], z: '', g: 'zone', k: lib.table[t], a: autresNoms(lib.table[t])}));
+const titres = [['Port de Plaisance de Bonifacio', 7], ['Horta', 7], ['Port Denarau', 10], ['Ala Wai Boat Harbor', 7], ['Le Marin, port de plaisance', 7],
+  ['Le Marin, port de plaisance', 14], ['Clifton – Anchorage Yacht Club', 5], ['Dinner Key Marina', 7], ['Simpson Bay Marina', 7]];
+console.log(JSON.stringify({
+  titres: titres.map(([n, nuits]) => titreVoyage(moteur.programme(demande(n, nuits)))),
+  portee: [['Port de Plaisance de Bonifacio', 14], ['Horta', 7], ['Le Marin, port de plaisance', 7]].map(([n, nuits]) => aPortee(demande(n, nuits)).map(z => z.zone)),
+  saisies: ['Corse', 'corse', 'Corsica', 'Korsika', 'elbe', 'Elba', 'baleares', 'Balearic Islands', 'Grenadines'].map(s => (classer(s, candidats)[0] || {}).k || null),
+}));
+"""
+            entree = json.dumps([self.D, self.F, (ICI.parent / "assets/itineraire.js").read_text(encoding="utf-8")])
+            Itineraire.P = json.loads(subprocess.run(["node", "-e", code], input=entree, capture_output=True, text=True, check=True).stdout)
+        return Itineraire.P
+
+    def test_titre_de_la_zone_parcourue(self):
+        # Recette du 16/12 : sept nuits au sud de la Corse ne s'appellent plus « Autour de France » ; l'île, l'archipel ou la région
+        # qui contient toutes les nuits, avec son article ; aux Antilles, la Martinique reste la Martinique (ses régions sont des côtes).
+        self.assertEqual(self.page()["titres"], [
+            "Autour de la Corse", "Autour des Açores", "Autour des Fidji", "Autour d’Oahu", "Autour de la Martinique",
+            "Martinique, Sainte-Lucie et Saint-Vincent-et-les-Grenadines", "Autour des Grenadines",  # les Tobago Cays vont avec les Grenadines
+            "Autour de la Floride", "Sint Maarten, Saint-Martin et Saint-Barthélemy"])
+        self.assertEqual(self.F["zones"]["FR/ile:Corse"]["n"], "la Corse")
+        self.assertEqual(self.D["np"]["US/region:Floride"]["en"], "Florida")
+
+    def test_destinations_a_portee_dans_chaque_bassin(self):
+        # Recette du 16/12 : hors des Antilles aussi, des îles à portée (l'île d'Elbe depuis Bonifacio, Pico depuis Horta), sous leur région.
+        bonifacio, horta, marin = self.page()["portee"]
+        self.assertIn("IT/region:Toscane/archipel:Archipel toscan/ile:Île d'Elbe", bonifacio)
+        self.assertNotIn("FR/ile:Corse", bonifacio)  # celle du départ
+        self.assertIn("PT/region:Açores/ile:Pico", horta)
+        self.assertEqual(marin[:5], ["LC", "VC/archipel:Grenadines", "VC/ile:Saint-Vincent", "DM", "VC/archipel:Tobago Cays"])  # Antilles : inchangé
+
+    def test_destination_saisie_sans_accent_ou_dans_une_autre_langue(self):
+        # Recette du 16/12 : « Corsica », « Elba », « baleares » proposent la Corse, l'île d'Elbe, les Baléares.
+        corse, elbe, baleares = "FR/ile:Corse", "IT/region:Toscane/archipel:Archipel toscan/ile:Île d'Elbe", "ES/region:Îles Baléares"
+        self.assertEqual(self.page()["saisies"], [corse, corse, corse, corse, elbe, elbe, baleares, baleares, "VC/archipel:Grenadines"])
+        script = (ICI.parent / "assets/itineraire-page.js").read_text(encoding="utf-8")
+        self.assertIn("if (!destinations[n]) destinations[n] = alias[n];", script)  # « Corsica » validé sans passer par la liste
+
 
 if __name__ == "__main__":
     unittest.main()
