@@ -750,6 +750,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .l-contacts a { font-weight: 600; }
 .l-voir { display: flex; flex-direction: column; gap: var(--espace-4); }
 .l-meteo__jours { border-top: 1px solid var(--trait); }
+.l-maree__maintenant { font-weight: 600; }
+.l-maree__jours { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--espace-4); border-top: 1px solid var(--trait); padding-top: var(--espace-3); }
+.l-maree__jour h3 { margin: 0 0 var(--espace-1); }
+.l-maree__jour li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--espace-2); font-size: 15px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.l-maree__jour li > span:first-child { color: var(--encre-douce); }
+.l-maree__pm strong { color: var(--lagon); }
+.l-maree__acces { grid-column: 1 / -1; margin-top: -4px; font-size: 13px; line-height: 18px; color: var(--encre-douce); }
 .l-meteo__maintenant { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-2); }
 .l-meteo__maintenant dt { font: 600 12px/16px var(--font-texte); text-transform: uppercase; color: var(--encre-douce); }
 .l-meteo__maintenant dd { font-weight: 600; }

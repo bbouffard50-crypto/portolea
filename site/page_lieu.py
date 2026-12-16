@@ -67,6 +67,8 @@ POLICES_APERCU = ["Noto Sans Regular", "Noto Sans Medium", "Noto Sans Italic"]  
 PUB_ACTIVE = bool(os.environ.get("PORTOLEA_PUB"))
 METEO = ICI.parent / "data/meteo"  # prévisions écrites par etl/meteo.py
 METEO_URL = (os.environ.get("PORTOLEA_METEO") or "/meteo").rstrip("/")  # où le site publié les lit
+MAREES = ICI.parent / "data/marees/constantes.json"  # constantes EOT20 par escale (etl/marees.py, D118)
+MARNAGE_MIN = 1.0  # m : en deçà, la marée ne change rien pour un plaisancier ; le bloc ne s'affiche que si la fiche dit « marée : oui »
 FREQUENTATION = ICI.parent / "data/frequentation"  # relevés AIS quotidiens de etl/frequentation_ais.py (D032)
 FREQUENTATION_URL = (os.environ.get("PORTOLEA_FREQUENTATION") or "/frequentation").rstrip("/")
 EMPLACEMENTS = {"contenu-1": (300, 250), "contenu-2": (300, 250), "colonne": (300, 600)}
@@ -1601,6 +1603,35 @@ def bloc_meteo(relatif, apercu, abri=(), houle_de=()):
             f'{source}</section>')
 
 
+@functools.lru_cache(maxsize=None)
+def constantes_marees():
+    return json.loads(MAREES.read_text(encoding="utf-8")) if MAREES.exists() else {}
+
+
+def bloc_marees(ext_key, *attributs):
+    """Marées (D118) : maree.js calcule pleines et basses mers dans le navigateur avec les constantes du lieu. Seulement là
+    où la marée compte : grand marnage calculé, ou « marée : oui » dans les faits de la fiche."""
+    m = constantes_marees().get(ext_key)
+    if not m or not (m["marnage"] >= MARNAGE_MIN or any((a or {}).get("maree") == "oui" for a in attributs)):
+        return ""
+    donnees_ = {k: m[k] for k in ("c", "z0", "fuseau")}
+    for a in attributs:  # D118 : seuil ou écluse, fenêtre d'accès autour de chaque pleine mer
+        if (a or {}).get("acces_maree") in ("seuil", "ecluse") and attributs_mouillage.fenetre_acces(a):
+            donnees_["acces"] = attributs_mouillage.fenetre_acces(a)
+    donnees_ = json.dumps(donnees_, separators=(",", ":"))
+    au_large = f" Calcul au large, à {m['km']}&nbsp;km." if m["km"] >= 3 else ""
+    return ('<section class="l-meteo l-maree" id="marees" aria-labelledby="t-marees" data-maree hidden>'
+            '<h2 class="t-etiquette" id="t-marees">Marées</h2>'
+            '<p class="l-maree__maintenant" data-maree-maintenant></p><div class="l-maree__jours" data-maree-jours></div>'
+            f'<p class="l-meteo__note">Heures locales. Hauteurs au-dessus du plus bas niveau prévu (≈ zéro des cartes).{au_large}</p>'
+            f'<div class="n-alerte n-alerte--attention">{icones.svg("triangle-alert")}<div>'
+            '<div class="n-alerte__titre">Marées calculées, indicatives</div>Modèle mondial EOT20, mailles d’environ 14&nbsp;km&nbsp;: '
+            'l’heure peut varier de quelques dizaines de minutes et la hauteur de plusieurs décimètres au fond d’une baie, '
+            'et le vent ou la pression changent le niveau réel. Consultez l’annuaire des marées officiel avant de passer un seuil '
+            'ou de mouiller sur un fond qui découvre.</div></div>'
+            f'<script type="application/json" data-maree-donnees>{donnees_}</script></section>')
+
+
 def bloc_pub(nom, apercu):
     """Emplacement publicitaire : place réservée, mention visible, rien sur le site public sans régie."""
     if not (apercu or PUB_ACTIVE):
@@ -1805,6 +1836,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         videos = videos + [v for v in fiche_auto.videos_validees().get(lieu["ext_key"], []) if v["id"] not in {x["id"] for x in videos}]
         videos = bloc_videos(videos, apercu)
         meteo = bloc_meteo(relatif, apercu, abrites, exposes)
+        meteo += bloc_marees(lieu["ext_key"], attributs, a_port)
         media = bloc_media(fiche["nom"], photos, dims, apercu, videos)
         return remplir(modele, {
             "fil": bloc_fil(etapes),
@@ -1837,7 +1869,7 @@ def construire(d, nom, fiche=None, apercu=True, classement_=None):
         "nom": nom, "chemin": relatif.strip("/") + "/index.html", "url": url, "relatif": relatif,
         "titre": fiche["titre_page"], "titre_apercu": f"Fiche {fiche['nom']}", "description": description,
         "json_ld": json_ld(graphe), "contenu": contenu + bloc_invite(), "contenu_apercu": rendre(True) + bloc_invite() if apercu else None,
-        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js", "frequentation.js", "avis.js"], "index": False,
+        "symboles": "", "scripts": ["site.js", "carte.js", "lieu.js", "meteo.js", "maree.js", "frequentation.js", "avis.js"], "index": False,
         "meta_image": f'<meta property="og:image" content="{SITE_URL}/assets/photos/{photos[0]["id"]}-960.webp">' if photos else "",
         "recherche": {k: v for k, v in recherche.items() if v},
     }

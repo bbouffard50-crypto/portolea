@@ -133,7 +133,10 @@ PAYSAGE_EXCEPTIONNEL = re.compile(r"magnifique|splendide|exceptionnel|spectacula
                                   r"un des plus beaux|parmi les plus beaux|superbe (baie|anse|site|cadre|paysage|plage)", re.I)
 PAYSAGE_BEAU = re.compile(r"\bjolie?s?\b|\bbeaux?\b|\bbelles?\b|charmant|pittoresque|cadre agréable|\bsauvage|verdoyant|cocotiers", re.I)
 MAREE_NON = re.compile(r"pas de marée|sans marée|marées? (négligeable|faible|insignifiante)|marnage (faible|négligeable)|peu de marée", re.I)
-MAREE_OUI = re.compile(r"\bmar[ée]es?\b|marnage|courants? de marée|basse mer|pleine mer|à marée (basse|haute)", re.I)
+MAREE_OUI = re.compile(r"\bmar[ée]es?\b(?!\s*(?:et|ou)\s+courants?)|marnage|basse mer|pleine mer|à marée (basse|haute)|assèche", re.I)
+# D118 : le courant à part de la marée (« courant de marée » est un courant : l'eau se déplace).
+COURANT_NON = re.compile(r"(pas de|sans|peu de) courant|courants? (négligeable|faible)s?", re.I)
+COURANT_OUI = re.compile(r"\bcourants?\b|\bporte (?:vers|au|à)\b|renverse", re.I)
 ORDRE = {"oui": 2, "non": 2, "?": 1, "": 0}
 
 
@@ -276,8 +279,12 @@ def criteres_score(texte, tout, res):
         o["tenue"] = "moyenne"
     if MAREE_NON.search(texte):
         o["maree"] = "non"
-    elif MAREE_OUI.search(texte):
+    elif MAREE_OUI.search(re.sub(r"courants? de mar[ée]e", "", texte, flags=re.I)):
         o["maree"] = "oui"
+    if COURANT_NON.search(texte):
+        o["courant"] = "non"
+    elif COURANT_OUI.search(texte):
+        o["courant"] = "oui"
     if ARRIVEE_NON.search(texte):
         o["arrivee_nuit"] = "deconseillee"
     elif ARRIVEE_OUI.search(texte):
@@ -512,6 +519,9 @@ def pictos(a):
         bateaux.append(f'≤ {a["longueur_max"]} m de long')
     if a.get("maree") == "oui":  # marée ou courant négligeable : rien à afficher (fondateur, 25/11)
         bateaux.append("Marée à prendre en compte")
+    if a.get("courant") == "oui":
+        bateaux.append(f'Courant : {a["courant_detail"]}' if a.get("courant_detail") else "Courant à prendre en compte")
+    bateaux += textes_acces(a)
     o.append(("bateaux", "sailboat", "Bateaux", " · ".join(bateaux) or "Non renseigné", "info" if bateaux else "inconnu"))
 
     capacite = referentiel.LIBELLE_FAIT.get(("capacite", a.get("capacite", "")), "")
@@ -530,15 +540,48 @@ def pictos(a):
     return [a_confirmer(p, a) for p in o]
 
 
+def textes_acces(a):
+    """D118 : assèchement et accès selon la marée, en clair (« Seuil : accès de PM − 2 h à PM + 2 h »)."""
+    o = []
+    if a.get("assechement") in ("oui", "partiel"):
+        o.append("Assèche à basse mer" if a["assechement"] == "oui" else "Assèche en partie à basse mer")
+    if a.get("acces_maree") in ("seuil", "ecluse"):
+        h = fenetre_acces(a)
+        fenetre = f" : accès de PM − {_heures(h)} à PM + {_heures(h)}" if h else ""
+        o.append(("Seuil" if a["acces_maree"] == "seuil" else "Écluse") + fenetre if fenetre else
+                 ("Seuil ou barre à l’entrée" if a["acces_maree"] == "seuil" else "Écluse ou porte liée à la marée"))
+    if a.get("acces_detail"):
+        o.append(a["acces_detail"].strip().rstrip("."))
+    return o
+
+
+def fenetre_acces(a):
+    """Heures d'accès de part et d'autre de la pleine mer (float), ou None."""
+    try:
+        h = float(str(a.get("acces_fenetre", "")).replace(",", ".").strip())
+    except ValueError:
+        return None
+    return h if 0 < h < 6.2 else None
+
+
+def _heures(h):
+    """1.5 → « 1 h 30 », 2 → « 2 h »."""
+    m = round(h * 60)
+    return f"{m // 60} h {m % 60:02d}" if m % 60 else f"{m // 60} h"
+
+
+ACCES = ("assechement", "acces_maree", "acces_fenetre", "acces_detail")
+
 # Champs du CSV dont chaque picto est fait.
-CHAMPS_PICTO = {"amarrage": ("amarrage",), "fond": ("fond", "profondeur"), "bateaux": ("tirant_max", "longueur_max", "maree"),
+CHAMPS_PICTO = {"amarrage": ("amarrage",), "fond": ("fond", "profondeur"), "bateaux": ("tirant_max", "longueur_max", "maree", "courant") + ACCES,
                 "capacite": ("capacite",), "prix": ("prix_montant", "prix_devise", "prix_detail")}
 
 
 def a_confirmer(picto, a):
     """Un picto dont une valeur ne tient qu'au web (D024) le dit, en orange : le fondateur ne l'a pas relue."""
     cle, icone, libelle, valeur, niveau = picto
-    champs = [c for c in CHAMPS_PICTO[cle] if c != "maree" or a.get("maree") == "oui"]  # marée négligeable : pas affichée
+    champs = [c for c in CHAMPS_PICTO[cle] if (c not in ("maree", "courant") or a.get(c) == "oui")
+              and not (c in ("assechement", "acces_maree") and a.get(c) == "non")]  # négligeable : pas affiché
     if niveau == "inconnu" or not any(c in a.get("_web", ()) for c in champs) or valeur.endswith("à confirmer"):
         return picto
     return (cle, icone, libelle, f"{valeur}, à confirmer", "moyen" if niveau in ("bon", "info") else niveau)

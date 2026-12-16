@@ -80,7 +80,7 @@ import referentiel  # noqa: E402
 
 PERMIS = {c: v for c, _, v in ap.CHAMPS} | {"relu": ("oui",)}
 BLOCS = [
-    ("Nature et accès", ("nature", "visiteurs", "tirant_entree", "chenal", "vhf", "maree", "pont")),
+    ("Nature et accès", ("nature", "visiteurs", "tirant_entree", "chenal", "vhf", "maree", "courant", "courant_detail", "assechement", "acces_maree", "acces_fenetre", "acces_detail", "pont")),
     ("Places", ("poste", "places", "places_visiteurs", "longueur_max", "tirant_poste", "catamarans", "reservation")),
     ("Exposition", ("houle_de", "abri_cyclonique", "politique_cyclone")),
     ("Électricité et sûreté", ("tension", "frequence", "amperage", "gardiennage", "acces_controle")),

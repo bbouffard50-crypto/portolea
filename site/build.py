@@ -59,7 +59,7 @@ DIST = RACINE / "dist"
 ESBUILD = RACINE / "outils/minification/node_modules/.bin/esbuild"  # D105 : minification de dist/
 # Polices (woff2, OFL) hébergées avec le site : déclarées dans design-system/project/tokens.json, préchargées par les pages.
 POLICES = "\n".join(f'<link rel="preload" href="{e(p)}" as="font" type="font/woff2" crossorigin>' for p in tokens.preloads())
-SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "frequentation.js", "zone.js", "compte.js", "papiers.js", "avis.js", "proposer.js",
+SCRIPTS = ["site.js", "recherche.js", "carte.js", "carte-zones.js", "accueil.js", "lieu.js", "meteo.js", "maree.js", "frequentation.js", "zone.js", "compte.js", "papiers.js", "avis.js", "proposer.js",
            "itineraire.js", "itineraire-page.js", "itineraire-envoi.js", "partage.js", "mesure.js", "equipiers.js", "bourse-compte.js", "missions.js"]  # D040 : le moteur de calcul, puis sa page ; D048 : envoi, partage ; D078 : mesure d'audience
 SYMBOLES_RECHERCHE = ("anchor", "sailboat", "hammer", "map-pin")  # dessinées par recherche.js
 # Champ de recherche de l'en-tête (D031), avec les icônes que recherche.js dessine dans ses suggestions.
