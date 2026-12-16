@@ -168,7 +168,7 @@ def build_georef_records(rows, b=B):
             "lat": lat,
             "lon": lon,
             "coord_status": status,
-            "note": f"Position OSM à vérifier : {row['osm_nom']}" if status == "approx" else None,
+            "note": f"Position OSM à vérifier : {row['osm_nom']}".rstrip(" :") if status == "approx" else None,
             "source": f"OpenStreetMap {row['osm_id']}" if row["osm_id"] and status != "nc" else None,
             "source_hash": hashlib.sha256("\x1f".join(row.values()).encode("utf-8")).hexdigest(),
         })

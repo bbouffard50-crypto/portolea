@@ -131,7 +131,7 @@ class Serveur(unittest.TestCase):
         _, etat = self.requete("GET", "/api/etat")
         code, r = self.requete("POST", "/api/lieu", self.formulaire(etat["lieux"][0], lat="45", coord_status="ok"))
         self.assertEqual(code, 400)
-        self.assertIn("hors de la zone couverte", r["erreur"])
+        self.assertIn("hors des bassins de ce pays", r["erreur"])  # D114 : le contrôle se fait par bassin du pays
 
     def test_nouveau_point_en_brouillon_hors_du_site(self):
         _, etat = self.requete("GET", "/api/etat")
