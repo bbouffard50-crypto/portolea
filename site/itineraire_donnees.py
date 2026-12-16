@@ -514,7 +514,7 @@ def construire(d, a_construire=None, rangs=None):
         # noms des pays et des zones dans les autres langues (Wikidata), quand ils diffèrent du français :
         # « Clearance out of Grenada », pas « of de la Grenade » ; « Kurs na Grenadyny », pas « na Grenadines »
         # (D116 suite : à défaut, le nom de la page de zone, « Florida » pour la Floride qui nomme une croisière)
-        "np": {c: n for c in sorted(zones) for n in [{lg: v for lg in i18n.AUTRES
+        "np": {c: n for c in sorted(zones) for n in [{lg: v for lg in i18n.COMPLETES[1:]
                                                       for v in [i18n.libelle(c, lg) or page_zone.NOM_PAGE_LG.get(c, {}).get(lg)] if v and v != zones[c]}] if n},
         "liees": {z: l for z, l in LIEES.items() if z in zones},
         "vaut": {z: v for z, v in VAUT.items() if z in zones and v in zones},

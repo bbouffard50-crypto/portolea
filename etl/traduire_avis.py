@@ -23,7 +23,7 @@ sys.path[:0] = [str(RACINE / "site"), str(RACINE / "etl")]
 import i18n  # noqa: E402
 import page_compte  # noqa: E402
 
-LANGUES = tuple(i18n.LANGUES)        # langues publiées du site
+LANGUES = tuple(i18n.COMPLETES)      # langues publiées du site (pas l'italien partiel : il n'a pas de fiches)
 LOT = 50                            # textes par appel (limite DeepL)
 DEEPL_URL = "https://api-free.deepl.com/v2/translate"
 DEEPL_CIBLE = {"en": "EN-GB", "pt": "PT-PT"}  # DeepL exige une variante pour certaines cibles

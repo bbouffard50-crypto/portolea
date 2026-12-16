@@ -118,7 +118,7 @@ def page_inscription(config):
 
 def options_langues():
     """Les langues du site (D043), chacune dans sa propre langue : elle reste lisible quelle que soit la page."""
-    return "".join(f'<option value="{lg}" translate="no">{i18n.NOMS[lg]}</option>' for lg in i18n.LANGUES)
+    return "".join(f'<option value="{lg}" translate="no">{i18n.NOMS[lg]}</option>' for lg in i18n.COMPLETES)  # D120 lot 9 : l'italien partiel n'est pas une langue du compte
 
 
 def champ(id_, label, saisie, aide=""):

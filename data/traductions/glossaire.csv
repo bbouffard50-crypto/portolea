@@ -1,38 +1,42 @@
-fr,en,de,es,pl
-mouillage,anchorage,Ankerplatz,fondeadero,kotwicowisko
-mouiller,to anchor,ankern,fondear,kotwiczyć
-bouée (d'amarrage),mooring buoy,Mooringboje,boya de fondeo,boja cumownicza
-champ de bouées,mooring field,Bojenfeld,campo de boyas,pole boi
-ancre,anchor,Anker,ancla,kotwica
-tenue (de l'ancre),holding,Haltekraft,agarre,trzymanie kotwicy
-fond,seabed,Grund,fondo,dno
-herbier,seagrass,Seegras,pradera marina,trawa morska
-abri,shelter,Schutz,abrigo,osłona
-abrité,sheltered,geschützt,abrigado,osłonięty
-houle,swell,Schwell,mar de fondo,fala
-rouleur,rolly,rollig,con balanceo,kołyszące
-alizés,trade winds,Passatwinde,vientos alisios,pasaty
-clearance,clearance,Einklarierung,despacho,odprawa
-port d'entrée,port of entry,Einklarierungshafen,puerto de entrada,port wejścia
-capitainerie,harbour office,Hafenmeisterei,capitanía,kapitanat portu
-ponton,pontoon,Steg,pantalán,pomost
-quai,quay,Kai,muelle,nabrzeże
-annexe,dinghy,Beiboot,anexo,ponton
-tirant d'eau,draught,Tiefgang,calado,zanurzenie
-levage,haul-out,Kranen,varada,slipowanie
-chantier,boatyard,Werft,astillero,stocznia
-avitaillement,provisioning,Proviant,aprovisionamiento,zaopatrzenie
-carburant,fuel,Treibstoff,combustible,paliwo
-gazole,diesel,Diesel,gasóleo,diesel
-essence,petrol,Benzin,gasolina,benzyna
-laverie,laundry,Wäscherei,lavandería,pralnia
-canal VHF,VHF channel,UKW-Kanal,canal VHF,kanał VHF
-escale,stopover,Etappe,escala,postój
-secteur,sector,Sektor,sector,sektor
-zone réglementée,regulated area,geregeltes Gebiet,zona regulada,strefa regulowana
-parc marin,marine park,Meerespark,parque marino,park morski
-pavillon de courtoisie,courtesy flag,Gastlandflagge,bandera de cortesía,bandera grzecznościowa
-Portolea score,Portolea score,Portolea-Score,puntuación Portolea,wynik Portolea
-Antilles (le bassin),Caribbean,Karibik,Caribe,Karaiby
-port de plaisance,marina,Yachthafen,puerto deportivo,port jachtowy
-corps-mort,mooring,Mooring,muerto,martwa kotwica
+fr,en,de,es,pl,it
+mouillage,anchorage,Ankerplatz,fondeadero,kotwicowisko,ancoraggio
+mouiller,to anchor,ankern,fondear,kotwiczyć,ancorare
+bouée (d'amarrage),mooring buoy,Mooringboje,boya de fondeo,boja cumownicza,boa d'ormeggio
+champ de bouées,mooring field,Bojenfeld,campo de boyas,pole boi,campo boe
+ancre,anchor,Anker,ancla,kotwica,ancora
+tenue (de l'ancre),holding,Haltekraft,agarre,trzymanie kotwicy,tenuta
+fond,seabed,Grund,fondo,dno,fondale
+herbier,seagrass,Seegras,pradera marina,trawa morska,prateria di posidonia
+abri,shelter,Schutz,abrigo,osłona,ridosso
+abrité,sheltered,geschützt,abrigado,osłonięty,ridossato
+houle,swell,Schwell,mar de fondo,fala,onda lunga
+rouleur,rolly,rollig,con balanceo,kołyszące,rollante
+alizés,trade winds,Passatwinde,vientos alisios,pasaty,alisei
+clearance,clearance,Einklarierung,despacho,odprawa,sdoganamento
+port d'entrée,port of entry,Einklarierungshafen,puerto de entrada,port wejścia,porto d'entrata
+capitainerie,harbour office,Hafenmeisterei,capitanía,kapitanat portu,capitaneria di porto
+ponton,pontoon,Steg,pantalán,pomost,pontile
+quai,quay,Kai,muelle,nabrzeże,banchina
+annexe,dinghy,Beiboot,anexo,ponton,tender
+tirant d'eau,draught,Tiefgang,calado,zanurzenie,pescaggio
+levage,haul-out,Kranen,varada,slipowanie,alaggio
+chantier,boatyard,Werft,astillero,stocznia,cantiere navale
+avitaillement,provisioning,Proviant,aprovisionamiento,zaopatrzenie,cambusa
+carburant,fuel,Treibstoff,combustible,paliwo,carburante
+gazole,diesel,Diesel,gasóleo,diesel,gasolio
+essence,petrol,Benzin,gasolina,benzyna,benzina
+laverie,laundry,Wäscherei,lavandería,pralnia,lavanderia
+canal VHF,VHF channel,UKW-Kanal,canal VHF,kanał VHF,canale VHF
+escale,stopover,Etappe,escala,postój,scalo
+secteur,sector,Sektor,sector,sektor,settore
+zone réglementée,regulated area,geregeltes Gebiet,zona regulada,strefa regulowana,zona regolamentata
+parc marin,marine park,Meerespark,parque marino,park morski,parco marino
+pavillon de courtoisie,courtesy flag,Gastlandflagge,bandera de cortesía,bandera grzecznościowa,bandiera di cortesia
+Portolea score,Portolea score,Portolea-Score,puntuación Portolea,wynik Portolea,punteggio Portolea
+Antilles (le bassin),Caribbean,Karibik,Caribe,Karaiby,Caraibi
+port de plaisance,marina,Yachthafen,puerto deportivo,port jachtowy,porto turistico
+corps-mort,mooring,Mooring,muerto,martwa kotwica,corpo morto
+équipier,crew member,Mitsegler,tripulante,członek załogi,membro dell'equipaggio
+bourse aux équipiers,crew exchange,Mitsegelbörse,bolsa de tripulantes,giełda załóg,bacheca equipaggi
+convoyage,yacht delivery,Überführung,entrega de barcos,przeprowadzanie jachtów,trasferimento
+caisse de bord,kitty,Bordkasse,fondo común,kasa jachtowa,cassa comune

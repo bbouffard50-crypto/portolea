@@ -57,7 +57,7 @@ def charger(slug=None):
         raise ValueError(f"bassin {slug} : clés manquantes {manquantes}")
     pivot = langues()["pivot"]
     for cle in ("slug", "nom"):
-        absentes = [lg for lg in langues()["site"] if not b[cle].get(lg)]
+        absentes = [lg for lg in langues()["site"] if lg not in langues().get("partielles", {}) and not b[cle].get(lg)]  # D120 lot 9
         if absentes:
             raise ValueError(f"bassin {slug} : {cle} sans valeur en {absentes}")
     inconnus = [c for c in b["pays"] if c not in pays()]

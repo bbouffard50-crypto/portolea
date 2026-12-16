@@ -47,6 +47,34 @@ class Segments(unittest.TestCase):
         self.assertIn("var BASES = ['equipiers', 'regates', 'missions'];", (ICI.parent / "assets/site.js").read_text(encoding="utf-8"))
 
 
+class Italien(unittest.TestCase):
+    """Lot 9 : l'italien, langue partielle, pour la bourse seulement (validation du 16/12, Q1)."""
+    def test_partielle(self):
+        self.assertIn("it", i18n.LANGUES)
+        self.assertEqual(i18n.PARTIELLES["it"], ("equipiers", "regates", "emplois-en-mer"))
+        self.assertNotIn("it", i18n.COMPLETES)
+        self.assertTrue(i18n.couvre("/fr/equipiers/annonce/", "it"))
+        self.assertTrue(i18n.couvre("/fr/regates/mango-bowl/", "it"))
+        self.assertFalse(i18n.couvre("/fr/antilles/martinique/", "it"))
+        self.assertFalse(i18n.couvre("/fr/", "it"))
+        self.assertTrue(i18n.couvre("/fr/antilles/", "en"))
+        self.assertEqual(i18n.correspondances({}, "it"), {})  # ni zones ni fiches en italien
+        self.assertEqual(i18n.traduire_chemin("/fr/emplois-en-mer/mission/", "it", {}), "/it/lavoro-in-barca/mission/")
+
+    def test_selecteur(self):
+        """La langue partielle ne paraît que sur les pages qui ont leur version italienne."""
+        lien = '<li><a href="/it/" lang="it" hreflang="it">Italiano</a></li>'
+        self.assertNotIn("Italiano", i18n.bascule(lien, "fr", {"fr": "/fr/antilles/"}, {"/fr/", "/en/"}))
+        self.assertIn('href="/it/equipaggi/"', i18n.bascule(lien, "fr", {"fr": "/fr/equipiers/", "it": "/it/equipaggi/"}, {"/fr/"}))
+
+    def test_glossaire_et_traduire(self):
+        import csv
+        with open(ICI.parent.parent / "data/traductions/glossaire.csv", encoding="utf-8") as f:
+            lignes = list(csv.DictReader(f))
+        self.assertTrue(all(x["it"] for x in lignes))
+        self.assertIn('"it": "italien"', (ICI.parent.parent / "etl/traduire.py").read_text(encoding="utf-8"))
+
+
 class Trajets(unittest.TestCase):
     def pages(self, annonces):
         return {p["chemin"]: p for p in page_trajets.construire(annonces, LIEUX, CHEMINS, date(2026, 12, 16))}
