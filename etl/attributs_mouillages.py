@@ -302,7 +302,8 @@ def _etoiles(note):
 # Le formulaire, bloc par bloc (docs/REFERENTIEL-MOUILLAGE.md) ; « amarrage » a ses propres listes (oui, à confirmer).
 BLOCS = [
     ("Amarrage et fond", ("bouees", "capacite", "fond", "profondeur", "tenue_experience")),
-    ("Bateau et exposition", ("tirant_max", "longueur_max", "maree", "abri_de", "houle_de", "vent_irregulier", "saison", "abri_cyclonique")),
+    ("Bateau et exposition", ("tirant_max", "longueur_max", "maree", "courant", "courant_detail", "assechement", "acces_maree",
+                              "acces_fenetre", "acces_detail", "abri_de", "houle_de", "vent_irregulier", "saison", "abri_cyclonique")),
     ("Règles et douane", ("statut", "statut_detail", "clearance", "clearance_detail")),
     ("Débarquement et prix", ("trajet_annexe", "debarque_mouille", "prix_montant", "prix_devise", "prix_detail")),
     ("Activités", ("activites",)),

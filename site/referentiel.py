@@ -28,7 +28,16 @@ FAITS = [
     ("profondeur", "Profondeur (m, ex. 3–8)", "texte", ()),
     ("tirant_max", "Tirant d’eau maximal (m)", "texte", ()),
     ("longueur_max", "Longueur maximale (m)", "texte", ()),
-    ("maree", "Marée ou courant", "choix", (("oui", "Oui, à prendre en compte"), ("non", "Non, négligeable"))),
+    # D118 : la marée (le niveau monte et descend) et le courant (l'eau se déplace) sont deux faits distincts.
+    ("maree", "Marée", "choix", (("oui", "Oui, à prendre en compte"), ("non", "Non, négligeable"))),
+    ("courant", "Courant", "choix", (("oui", "Oui, à prendre en compte"), ("non", "Non, négligeable"))),
+    ("courant_detail", "Courant : de marée ou permanent, force, direction, quand passer", "texte", ()),
+    ("assechement", "Assèche à basse mer", "choix", (("oui", "Assèche : le bateau échoue à basse mer"), ("partiel", "Assèche en partie"),
+                                                     ("non", "Reste à flot"))),
+    ("acces_maree", "Accès selon la marée", "choix", (("seuil", "Seuil ou barre : passage autour de la pleine mer"),
+                                                      ("ecluse", "Écluse ou porte : horaires liés à la marée"), ("non", "À toute marée"))),
+    ("acces_fenetre", "Accès : heures de part et d’autre de la pleine mer (ex. 2)", "texte", ()),
+    ("acces_detail", "Accès selon la marée : hauteur du seuil, horaires, précision", "texte", ()),
     ("abri_de", "Secteurs abrités du vent", "multi", tuple((s, s) for s in SECTEURS)),
     ("houle_de", "Houle venant de", "multi", tuple((s, s) for s in SECTEURS)),
     ("vent_irregulier", "Vent irrégulier (rafales, catabatiques, évitage)", "choix", OUI_NON),
@@ -139,7 +148,8 @@ FAITS_PORT = [
     ("tirant_entree", "Tirant d’eau à l’entrée (m)", "texte", ()),
     ("chenal", "Chenal", "choix", (("balise", "Balisé"), ("non_balise", "Non balisé"), ("maree", "Assujetti à la marée"))),
     ("vhf", "Canal VHF", "texte", ()),
-    _FAIT["maree"],
+    _FAIT["maree"], _FAIT["courant"], _FAIT["courant_detail"],
+    _FAIT["assechement"], _FAIT["acces_maree"], _FAIT["acces_fenetre"], _FAIT["acces_detail"],
     ("pont", "Pont, écluse, horaires d’entrée", "texte", ()),
     ("poste", "Type de poste", "multi", (("catway", "Catway ou ponton flottant"), ("pendille", "Pendilles, cul au quai"), ("couple", "À couple"),
                                          ("quai", "Le long d’un quai"), ("bouee", "Bouée du port"))),
@@ -324,7 +334,8 @@ ANCIENS = {  # ancien champ : (nouveau champ, {ancienne valeur : nouvelle valeur
     "statut": ("statut", {v: v for v in ("autorise", "bouees", "restreint", "interdit")}),
 }
 RENOMMES = {"securite_note": "surete_note", "ambiance_note": "calme_note", "reglemente_detail": "statut_detail"}
-GARDES = ("amarrage", "fond", "profondeur", "tirant_max", "longueur_max", "maree", "abri_de", "houle_de", "prix_detail",
+GARDES = ("amarrage", "fond", "profondeur", "tirant_max", "longueur_max", "maree", "courant", "courant_detail", "assechement", "acces_maree", "acces_fenetre", "acces_detail",
+          "abri_de", "houle_de", "prix_detail",
           "affluence_periode", "relu", "statut_detail", "surete_note", "calme_note")
 ACTIVITES_ANCIENNES = {"snorkeling": None, "plage": None}  # notées par Fonds marins et Plage, plus des activités
 
