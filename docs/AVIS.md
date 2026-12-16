@@ -153,8 +153,11 @@ position et publie la fiche sous quelques jours ». **Toujours validé par un hu
 <pseudo> », usage interne et Crédits seulement), **Fusionner** avec un lieu existant (les critères deviennent une suggestion de
 modification), **Refuser** avec motif. Le membre voit le statut dans « Mes suggestions » et, à la publication, un lien vers la fiche
 dont il est le premier contributeur (badge « a proposé ce lieu », phase 2).
-**Proposer une modification / Signaler une erreur** (liens déjà sur la fiche) : même table, `genre = modification | erreur` ;
-formulaire « champ → valeur actuelle → valeur proposée → pourquoi », champs pris dans `referentiel.FAITS` et `CRITERES`.
+**Signaler une information erronée** (D121, remplace « Proposer une modification / Signaler une erreur ») : un seul lien au pied
+de la fiche, formulaire d'avis.js ouvert dans le volet, sans compte (e-mail pour la réponse) : rubriques cochées (position, profondeur,
+fond, abri, équipements, services, tarifs, contacts/horaires, texte, photo, autre), bonne valeur facultative, commentaire → table
+`signalements` (`objet = lieu`, `motif = faux`, une ligne « rubrique : valeur » par case). Le même formulaire signale un avis ou une
+photo (motif de la table), sous l'avis et dans la visionneuse. Accusé de réception à l'écran.
 
 ## 8. Questions au fondateur
 1. Niveau 2 : les **dix critères saisissables** à cinq valeurs, ou trois valeurs (« mieux / comme la fiche / moins bien ») pour

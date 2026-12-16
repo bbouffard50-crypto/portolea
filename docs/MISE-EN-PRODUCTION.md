@@ -74,7 +74,7 @@ Rien n'est mis en ligne sans le « go » du fondateur à l'étape 5 (recette) et
 ## 6. Bascule — go du fondateur requis
 - [x] Rattacher `portolea.com` et `www` (www → apex en 301), `portolea.app` → `portolea.com` (301). Vérifié le 07/12.
 - [x] `PORTOLEA_URL=https://portolea.com` : noindex levé, canoniques, `sitemap.xml`, `robots.txt` ; rebuild et déploiement.
-- [ ] Search Console et Bing Webmaster (DNS TXT), sitemap soumis ; événements clés GA4 marqués. GA4 (07/12) : `itineraire_genere`, `sign_up`, `contact_envoye` marqués ; restent `avis_envoye`, `suggestion_envoyee` (jamais reçus par GA4).
+- [ ] Search Console et Bing Webmaster (DNS TXT), sitemap soumis ; événements clés GA4 marqués. GA4 (07/12) : `itineraire_genere`, `sign_up`, `contact_envoye` marqués ; restent `avis_envoye`, `signalement_envoye` (jamais reçus par GA4).
 - [ ] IndexNow (Bing, donc ChatGPT) : clé et envoi prêts (`etl/indexnow.py`, étape de `construire.yml` après chaque publication en prod) ; au lancement, un premier envoi complet : `PORTOLEA_URL=https://portolea.com python3 etl/indexnow.py --tout` (D084).
 - [ ] `PUBLICATION_AUTO=oui` ; essai à blanc de retour arrière (Pages → déploiement précédent). `PUBLICATION_AUTO=oui` vérifié le 07/12 (nuit #13 verte) ; reste l'essai de retour arrière.
 

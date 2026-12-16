@@ -78,15 +78,14 @@ class Page(unittest.TestCase):
 
 
 class Panneau(unittest.TestCase):
-    def test_suggestion_sur_la_fiche(self):
+    def test_une_seule_voie_pour_corriger_la_fiche(self):
+        """D118 : « Proposer une modification » et « Signaler une erreur » (suggestions, compte exigé) ont laissé la place au
+        formulaire de signalement (test_avis_signalement.py) ; les libellés des faits servent encore à champRefuse."""
         h = panneau_avis.html("Anse", "x", "mouillage", [], CONFIG)
-        self.assertIn('data-etat="suggestion" data-form-suggestion hidden', h)
-        for champ in ('name="genre" value="modification"', 'name="champ"', 'name="valeur" type="text" maxlength="200"', 'name="texte" maxlength="1000"', "data-si-modification"):
-            self.assertIn(champ, h, champ)
-        self.assertIn("faits_libelles", panneau_avis.donnees(CONFIG))
+        self.assertNotIn("data-form-suggestion", h)
+        self.assertNotIn("formulaireSuggestion", AVIS_JS)
+        self.assertNotIn("'/rest/v1/suggestions'", AVIS_JS)
         self.assertEqual(panneau_avis.donnees(CONFIG)["faits_libelles"]["profondeur"], "Profondeur (m, ex. 3–8)")
-        for attendu in ("'erreur' : 'modification'", "formulaireSuggestion(mode, r[1])", "contenu: genre === 'modification' ? { modification: { champ: champ, valeur:"):
-            self.assertIn(attendu, AVIS_JS, attendu)
 
 
 class Admin(unittest.TestCase):

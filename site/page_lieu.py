@@ -1543,9 +1543,10 @@ def bloc_avis(boutons=True, avis=()):
 
 
 def bloc_corrections():
-    """Proposer une correction, et l'avertissement de navigation (CLAUDE.md §8)."""
+    """Signaler une information erronée (formulaire d'avis.js, table signalements ; sans script : la page Contact), et
+    l'avertissement de navigation (CLAUDE.md §8)."""
     return (f'<section class="l-section" aria-label="Corrections et avertissement"><p class="l-corriger">Une information a changé&nbsp;? '
-            f'<a href="/fr/compte/connexion/">Proposer une modification</a>&nbsp;· <a href="/fr/compte/connexion/">Signaler une erreur</a></p>'
+            f'<a href="/fr/contact/" data-signaler="lieu">Signaler une information erronée</a></p>'
             f'<div class="n-alerte">{icones.svg("info")}<div><div class="n-alerte__titre">Informations indicatives</div>Les profondeurs, '
             f'les tarifs et les services changent&nbsp;: faites-les confirmer sur place. Consultez les cartes marines et les bulletins '
             f'officiels avant de naviguer. <a href="/fr/avertissement/">Lire l’avertissement de navigation</a></div></div>'

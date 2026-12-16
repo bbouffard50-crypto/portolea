@@ -99,7 +99,9 @@
   .l-visionneuse img { max-width: min(1200px, 92vw); }
 }
 .l-avis-item__pied { margin: 0; font-size: 14px; }
-.l-avis-item__pied a { color: var(--encre-douce); }
+/* « Signaler » (DSA) : discret, mais 44 px de haut pour le doigt ; blanc sur le noir de la visionneuse */
+.l-signaler { min-height: 44px; padding: 0; border: 0; background: none; color: var(--encre-douce); font: inherit; text-decoration: underline; cursor: pointer; }
+.l-signaler--photo { padding: 0 8px; color: #fff; }
 .l-avis-item__trad { margin: 0; }
 .n-scope .l-avis-item__trad .n-btn { min-height: 32px; padding: 0 8px; font-size: 14px; color: var(--encre-douce); }
 

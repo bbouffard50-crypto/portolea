@@ -41,7 +41,7 @@ Sur localhost, rien ne part sans `?mesure=test`. Dans l'aperçu (artifact), jama
 | | `invite_compte` | action (vue, fermee, inscription) | lieu.js (D088) |
 | Contribution | `avis_ouverture` | mode, etape (formulaire, connexion, demo) | avis.js |
 | | `avis_envoye` | note, statut, photos_ratees | avis.js |
-| | `suggestion_envoyee` | genre | avis.js |
+| | `signalement_ouverture`, `signalement_envoye` | objet (avis, photo, lieu) | avis.js (D121, remplace `suggestion_envoyee`) |
 | | `contact_envoye`, `contact_erreur` | | mesure.js |
 | Formulaires | `formulaire_debut`, `formulaire_envoi`, `formulaire_abandon` | formulaire, dernier_champ (nom, jamais la valeur) | mesure.js |
 | Frictions | `erreur_js` | message, fichier, ligne (5 par page au plus) | mesure.js |

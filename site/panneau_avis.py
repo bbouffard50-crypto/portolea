@@ -37,7 +37,7 @@ def donnees(config=None):
         "unites": [list(x) for x in UNITES],
         "autour": [[categorie, [list(x) for x in services]] for categorie, services in referentiel.AUTOUR],
         "fournisseurs": [[nom, libelle, logo, nom in config["fournisseurs"]] for nom, (libelle, logo) in page_compte.FOURNISSEURS.items()],
-        "faits_libelles": {c: libelle for c, libelle, _, _ in referentiel.FAITS},  # « Proposer une modification » : l'information à corriger
+        "faits_libelles": {c: libelle for c, libelle, _, _ in referentiel.FAITS},  # champRefuse (avis.js) : le champ refusé, dit avec son libellé
         # Ports (D052) : même forme, grille port
         "groupes_port": [[cle, libelle] for cle, libelle, _, _ in referentiel.GROUPES_PORT],
         "criteres_port": [{"cle": cle, "libelle": libelle, "groupe": groupe, "valeurs": [[v, l] for v, l, _ in valeurs]}
@@ -94,18 +94,6 @@ def html(nom, ext_key, genre, manquants=(), config=None):
         f'<p class="t-petit v-legal" data-rappel-licence>{icones.svg("info")}<span>En publiant, vous confirmez être l’auteur de ces contenus et accordez '
         f'à Portolea la licence prévue aux <a href="/fr/conditions/#licence">Conditions d’utilisation</a>.</span></p>'
         f'</form>')
-    suggestion = (
-        f'<form class="v-form" data-etat="suggestion" data-form-suggestion hidden novalidate><input type="hidden" name="genre" value="modification">'
-        f'<p class="v-aide" data-si-modification>Une profondeur, un prix, un service, un critère&nbsp;: dites ce que vous avez constaté, un modérateur corrige la fiche.</p>'
-        f'<div class="n-champ" data-si-modification><label class="n-champ__label" for="v-sugg-champ">Information à corriger</label>'
-        f'<select class="n-champ__saisie" id="v-sugg-champ" name="champ"><option value="">Choisir…</option></select></div>'
-        f'<div class="n-champ" data-si-modification><label class="n-champ__label" for="v-sugg-valeur">Valeur proposée</label>'
-        f'<input class="n-champ__saisie" id="v-sugg-valeur" name="valeur" type="text" maxlength="200" placeholder="Ex. 3 à 6 m, gratuit, bouées en mauvais état…"></div>'
-        f'<div class="n-champ"><label class="n-champ__label" for="v-sugg-texte">Explication <span class="v-facultatif" data-si-modification>facultatif</span></label>'
-        f'<textarea class="n-champ__saisie v-texte" id="v-sugg-texte" name="texte" maxlength="1000" rows="4" '
-        f'placeholder="Ce que vous avez vu, quand, et ce qui ne correspond pas à la fiche."></textarea></div>'
-        f'<p class="k-erreur n-alerte n-alerte--danger" data-erreur-suggestion hidden role="alert"></p>'
-        f'<div class="v-actions"><button class="n-btn n-btn--primaire" type="submit">{icones.svg("send")}Envoyer</button></div></form>')
     merci = (f'<div class="v-etat" data-etat="merci" hidden><p class="v-merci">{icones.svg("circle-check")}<span data-merci-texte>Merci&nbsp;! Votre avis est en relecture, '
              f'il paraîtra sous 48 h.</span></p><p>Vous le retrouvez dans <a href="/fr/compte/#avis">Mes avis</a>.</p>'
              f'<button class="n-btn n-btn--secondaire" type="button" data-fermer>Fermer</button></div>')
@@ -116,4 +104,4 @@ def html(nom, ext_key, genre, manquants=(), config=None):
             f'<aside class="v-avis__volet" role="dialog" aria-modal="true" aria-labelledby="t-avis-panneau" tabindex="-1">'
             f'<header class="v-avis__tete"><div><p class="t-etiquette">{e(nom)}</p><h2 class="t-h2" id="t-avis-panneau" data-titre>Votre avis</h2></div>'
             f'<button class="n-btn n-btn--icone" type="button" data-fermer aria-label="Fermer">{icones.svg("x")}</button></header>'
-            f'<div class="v-avis__corps">{attente}{demo}{connexion}{formulaire}{suggestion}{merci}</div></aside></div>')
+            f'<div class="v-avis__corps">{attente}{demo}{connexion}{formulaire}{merci}</div></aside></div>')

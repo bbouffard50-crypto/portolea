@@ -147,7 +147,6 @@
     if (!sb.session()) { montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); connexionPrete(); volet.focus(); return; }
     montrer('attente');
     Promise.all([charger(), referentiel()]).then(function (r) {
-      if (mode === 'modification' || mode === 'erreur') { formulaireSuggestion(mode, r[1]); return; }
       construireNiveau2(r[1]); formulaire(mode);
     }, function (e) {
       if (e.message === 'anonyme' || e.statut === 401) { sb.oublier(); montrer('connexion'); sessionStorage.setItem(CLE_OUVRIR, mode || 'avis'); }
@@ -267,49 +266,111 @@
   function noteLibelle() { racine.querySelector('[data-note-libelle]').textContent = LIBELLES_NOTE[parseInt(form.elements.note.value, 10) || 0]; }
   function compteur() { racine.querySelector('[data-compteur]').textContent = String(form.elements.texte.value.length); }
 
-  /* ---- proposer une modification, signaler une erreur (table suggestions, D042 lot 6) ---- */
-  var formSugg = racine.querySelector('[data-form-suggestion]');
-  function formulaireSuggestion(mode, ref) {
-    var champ = formSugg.elements.champ;
-    if (champ.options.length <= 1 && ref) {
-      var g = grille(ref, cfg.genre);
-      var o = g.criteres.map(function (c) { return '<option value="' + esc(c.cle) + '">' + esc(c.libelle) + '</option>'; });
-      Object.keys(g.faitsLibelles).forEach(function (k) { o.push('<option value="' + esc(k) + '">' + esc(g.faitsLibelles[k]) + '</option>'); });
-      champ.insertAdjacentHTML('beforeend', o.join(''));
-    }
-    formSugg.reset();
-    formSugg.elements.genre.value = mode;
-    racine.querySelector('[data-titre]').textContent = mode === 'erreur' ? T('Signaler une erreur') : T('Proposer une modification');
-    racine.querySelectorAll('[data-si-modification]').forEach(function (el) { el.hidden = mode !== 'modification'; });
-    montrer('suggestion');
-    (mode === 'modification' ? champ : formSugg.elements.texte).focus();
+  /* ---- signaler (table signalements, DSA notice & action) : un avis, une photo, ou une information erronée de la fiche.
+     Sans compte, une adresse e-mail pour la réponse ; la base vérifie quotas et adresse (migrations 004 et 024). ---- */
+  var MOTIFS = [['illegal', T('Contenu illégal')], ['injurieux', T('Propos injurieux ou haineux')], ['publicite', T('Publicité ou spam')],
+    ['donnees_personnelles', T('Données personnelles exposées')], ['faux', T('Information fausse ou trompeuse')],
+    ['droit_auteur', T('Atteinte au droit d’auteur')], ['autre', T('Autre motif')]];
+  var RUBRIQUES = [['position', T('Position')], ['profondeur', T('Profondeur')], ['fond', T('Fond')], ['abri', T('Abri')],
+    ['equipements', T('Équipements')], ['services', T('Services')], ['tarifs', T('Tarifs')], ['contacts', T('Contacts et horaires')],
+    ['texte', T('Texte de la fiche')], ['photo', T('Photo')], ['autre', T('Autre')]];
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  // même règle que la base (signalements, 004)
+  // Ce que la base reçoit, ou {erreur}. d : {objet, id, motif, rubriques: [[cle, valeur]], texte, email} ; membre : la base prend
+  // alors son compte et ignore l'e-mail. Fiche : motif « faux », une ligne par rubrique cochée (« profondeur : 3 m »), puis le commentaire.
+  function corpsSignalement(d, membre) {
+    var lieu = d.objet === 'lieu', texte = (d.texte || '').trim(), email = (d.email || '').trim();
+    if (lieu && !d.rubriques.length) return { erreur: T('Cochez au moins une information qui ne va pas.') };
+    if (!lieu && !d.motif) return { erreur: T('Choisissez le motif du signalement.') };
+    if (!lieu && (d.motif === 'illegal' || d.motif === 'droit_auteur') && texte.length < 10) return { erreur: T('Expliquez en quelques mots ce qui rend ce contenu illicite.') };
+    if (lieu) texte = d.rubriques.map(function (r) { var v = (r[1] || '').trim(); return r[0] + (v ? ' : ' + v : ''); }).join('\n') + (texte ? '\n\n' + texte : '');
+    if (texte.length > 1000) return { erreur: T('Mille caractères au plus.') };
+    if (!membre && (email.length > 120 || !EMAIL.test(email))) return { erreur: T('Indiquez une adresse e-mail valide : elle sert à vous répondre.') };
+    return { corps: { objet: d.objet, objet_id: String(d.id), motif: lieu ? 'faux' : d.motif, texte: texte || null, email: membre ? null : email } };
   }
-  function envoyerSuggestion() {
+  function erreurSignalement(e) {
+    var m = (e && e.message) || '';
+    if (/quota_signalements/.test(m)) return T('Trop de signalements envoyés depuis une heure : réessayez plus tard, ou écrivez-nous depuis la page Contact.');
+    if (/signalements_check\b|signalements_email_longueur/.test(m)) return T('Cette adresse e-mail n’est pas acceptée : vérifiez-la.');
+    if (/signalements_texte_check/.test(m)) return T('Mille caractères au plus.');
+    if (/membre_id_fkey/.test(m)) return T('Finalisez d’abord votre inscription dans votre espace membre.');
+    return sb.erreur(e);
+  }
+  function formSignalementHtml(objet, membre) {
+    var lieu = objet === 'lieu';
+    var choix = lieu
+      ? '<fieldset class="v-champ"><legend>' + T('Ce qui ne va pas sur la fiche') + '</legend>' + pastilles('rubrique', RUBRIQUES, true) + '</fieldset>'
+        + RUBRIQUES.map(function (r) {
+          return '<div class="n-champ" data-valeur-de="' + r[0] + '" hidden><label class="n-champ__label" for="v-sig-' + r[0] + '">' + T('{rubrique} : la bonne valeur', { rubrique: esc(r[1]) })
+            + ' <span class="v-facultatif">' + T('si vous la connaissez') + '</span></label><input class="n-champ__saisie" id="v-sig-' + r[0] + '" name="valeur_' + r[0] + '" type="text" maxlength="80"></div>';
+        }).join('')
+      : '<fieldset class="v-champ"><legend>' + T('Motif') + '</legend>' + pastilles('motif', MOTIFS, false, false) + '</fieldset>';
+    return '<form class="v-form" novalidate data-form-signalement>' + choix
+      + '<div class="n-champ"><label class="n-champ__label" for="v-sig-texte">' + (lieu ? T('Commentaire') : T('Précisions')) + ' <span class="v-facultatif">' + T('facultatif') + '</span></label>'
+      + '<textarea class="n-champ__saisie v-texte" id="v-sig-texte" name="texte" maxlength="1000" rows="4" placeholder="'
+      + esc(lieu ? T('Ce que vous avez constaté sur place, et quand.') : T('Ce qui pose problème dans ce contenu.')) + '"></textarea></div>'
+      + '<div class="n-champ" data-email' + (membre ? ' hidden' : '') + '><label class="n-champ__label" for="v-sig-email">' + T('Votre adresse e-mail') + '</label>'
+      + '<input class="n-champ__saisie" id="v-sig-email" name="email" type="email" maxlength="120" autocomplete="email">'
+      + '<p class="n-champ__aide t-petit">' + T('Pour vous répondre, rien d’autre.') + '</p></div>'
+      + '<p class="k-erreur n-alerte n-alerte--danger" data-erreur-signalement hidden role="alert"></p>'
+      + '<div class="v-actions"><button class="n-btn n-btn--primaire" type="submit">' + T('Envoyer le signalement') + '</button></div>'
+      + '<p class="t-petit v-legal">' + T('En l’envoyant, vous déclarez de bonne foi que ces informations sont exactes et complètes. Le signalement est effacé un an après son traitement.') + '</p></form>';
+  }
+  var zoneSig = null, accuse = null, sig = null;
+  function ouvrirSignalement(objet, id, declencheur) {
+    window.portolea.suivre('signalement_ouverture', { objet: objet });
+    ouvreur = declencheur || null;
+    racine.hidden = false;
+    document.body.classList.add('v-avis-ouvert');
+    volet.scrollTop = 0;
+    racine.querySelector('[data-titre]').textContent = objet === 'lieu' ? T('Signaler une information erronée') : objet === 'photo' ? T('Signaler cette photo') : T('Signaler cet avis');
+    if (!cfg.url) { montrer('demo'); volet.focus(); return; }
+    if (!zoneSig) {
+      var corps = racine.querySelector('.v-avis__corps');
+      zoneSig = document.createElement('div'); zoneSig.setAttribute('data-etat', 'signalement');
+      accuse = document.createElement('div'); accuse.className = 'v-etat'; accuse.setAttribute('data-etat', 'signale');
+      accuse.innerHTML = '<p class="v-merci" role="status" data-accuse></p><p data-accuse-suite></p><button class="n-btn n-btn--secondaire" type="button" data-fermer>' + T('Fermer') + '</button>';
+      corps.appendChild(zoneSig); corps.appendChild(accuse);
+      zoneSig.addEventListener('change', function (e) {
+        if (e.target.name === 'rubrique') zoneSig.querySelector('[data-valeur-de="' + e.target.value + '"]').hidden = !e.target.checked;
+      });
+      zoneSig.addEventListener('submit', function (e) { e.preventDefault(); envoyerSignalement(e.target); });
+    }
+    sig = { objet: objet, id: id };
+    zoneSig.innerHTML = formSignalementHtml(objet, !!sb.session());
+    montrer('signalement');
+    volet.focus();
+  }
+  function envoyerSignalement(f) {
     if (envoiEnCours) return;
-    var genre = formSugg.elements.genre.value, texte = formSugg.elements.texte.value.trim();
-    var champ = formSugg.elements.champ.value, valeur = formSugg.elements.valeur.value.trim();
-    var err = racine.querySelector('[data-erreur-suggestion]');
-    var erreurS = function (t) { err.textContent = t || ''; err.hidden = !t; };
-    if (genre === 'modification' && !champ) return erreurS(T('Choisissez l’information à corriger.'));
-    if (genre === 'modification' && !valeur) return erreurS(T('Indiquez la valeur que vous proposez.'));
-    if (genre === 'erreur' && texte.length < 10) return erreurS(T('Décrivez l’erreur en quelques mots.'));
-    if (texte.length > 1000) return erreurS(T('Mille caractères au plus.'));
-    erreurS('');
-    var corps = { genre: genre, ext_key: cfg.lieu, texte: texte || null,
-      contenu: genre === 'modification' ? { modification: { champ: champ, valeur: valeur.slice(0, 200) } } : {} };
-    var bouton = formSugg.querySelector('button[type="submit"]');
+    var champEmail = f.querySelector('[data-email]'), membre = champEmail.hidden && !!sb.session();
+    var err = f.querySelector('[data-erreur-signalement]');
+    var dit = function (t) { err.textContent = t || ''; err.hidden = !t; if (t) err.scrollIntoView({ block: 'nearest' }); };
+    var rubriques = Array.prototype.map.call(f.querySelectorAll('input[name="rubrique"]:checked'), function (c) { return [c.value, f.elements['valeur_' + c.value].value]; });
+    var motif = f.querySelector('input[name="motif"]:checked');
+    var r = corpsSignalement({ objet: sig.objet, id: sig.id, motif: motif && motif.value, rubriques: rubriques, texte: f.elements.texte.value, email: f.elements.email.value }, membre);
+    if (r.erreur) return dit(r.erreur);
+    dit('');
+    var bouton = f.querySelector('button[type="submit"]');
     envoiEnCours = true; bouton.disabled = true;
-    sb.api('/rest/v1/suggestions', { method: 'POST', corps: corps, prefer: 'return=minimal' }).then(function () {
-      racine.querySelector('[data-merci-texte]').textContent = genre === 'erreur' ? T('Merci ! Un modérateur vérifie et corrige la fiche.')
-        : T('Merci ! Un modérateur vérifie votre proposition avant de corriger la fiche.');
-      window.portolea.suivre('suggestion_envoyee', { genre: genre });
-      montrer('merci');
-    }).catch(function (e) {
-      if (e.statut === 401) { sb.oublier(); montrer('connexion'); return; }
-      erreurS(traduire(e));
+    (membre ? sb.rafraichir() : Promise.resolve()).then(function () {
+      return sb.api('/rest/v1/signalements', { method: 'POST', corps: r.corps, prefer: 'return=minimal', anonyme: !membre });
+    }).then(function () {
+      accuse.querySelector('[data-accuse]').textContent = T('Merci, votre signalement est bien reçu ({date}).',
+        { date: P.date(new Date().toISOString(), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) });
+      accuse.querySelector('[data-accuse-suite]').textContent = membre ? T('Un modérateur l’examine et vous répondra à l’adresse e-mail de votre compte.')
+        : T('Un modérateur l’examine et vous répondra à {email}.', { email: r.corps.email });
+      window.portolea.suivre('signalement_envoye', { objet: sig.objet });
+      montrer('signale');
+      accuse.querySelector('[data-fermer]').focus();
+    }, function (e) {
+      // Session expirée : le membre continue comme visiteur, avec son adresse e-mail.
+      if (membre && (e.message === 'anonyme' || e.statut === 401)) {
+        sb.oublier(); champEmail.hidden = false; f.elements.email.focus();
+        dit(T('Votre session a expiré : indiquez votre adresse e-mail pour envoyer le signalement.')); return;
+      }
+      dit(erreurSignalement(e));
     }).then(function () { envoiEnCours = false; bouton.disabled = false; });
   }
-  if (formSugg) formSugg.addEventListener('submit', function (e) { e.preventDefault(); envoyerSuggestion(); });
 
   /* ---- photos : réduites en WebP dans le navigateur, sans métadonnées ---- */
   function ajouterPhotos(fichiers) {
@@ -436,11 +497,19 @@
     var a = e.target.closest('a[href$="/compte/connexion/"]');
     if (!a) return;
     var mode = a.classList.contains('l-score__avis') || a.closest('#avis') && /avis/i.test(a.textContent) ? 'avis'
-      : a.closest('.l-score__manque') ? 'completer' : a.closest('.l-media__envoi') || a.closest('#avis') ? 'photo'
-      : a.closest('.l-corriger') ? (/erreur/i.test(a.textContent) ? 'erreur' : 'modification') : null;
+      : a.closest('.l-score__manque') ? 'completer' : a.closest('.l-media__envoi') || a.closest('#avis') ? 'photo' : null;
     if (!mode) return;
     e.preventDefault();
     ouvrir(mode, a);
+  });
+  // « Signaler » : sous un avis, dans la visionneuse d'une photo, au pied de la fiche (« Signaler une information erronée »).
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-signaler]');
+    if (!b) return;
+    e.preventDefault();
+    var objet = b.getAttribute('data-signaler');
+    if (objet === 'photo') { fenetre.fermer(); ouvrirSignalement('photo', visionneuse.querySelector('img').getAttribute('data-photo-id'), enCours[rang].closest('button')); return; }
+    ouvrirSignalement(objet, objet === 'lieu' ? cfg.lieu : b.getAttribute('data-id'), b);
   });
   racine.addEventListener('click', function (e) {
     if (e.target.closest('[data-fermer]')) { fermer(); return; }
@@ -489,7 +558,7 @@
     if (!liste.length) return '';
     return '<ul class="l-avis-item__photos">' + liste.map(function (p) {
       return '<li><button type="button" class="l-avis-item__agrandir" data-agrandir aria-label="' + esc(T('Agrandir la photo')) + '">'
-        + '<img width="160" height="120" alt="' + esc(p.legende || T('Photo d’un membre')) + '" loading="lazy" data-chemin="' + esc(p.chemin) + '"></button>'
+        + '<img width="160" height="120" alt="' + esc(p.legende || T('Photo d’un membre')) + '" loading="lazy" data-chemin="' + esc(p.chemin) + '" data-photo-id="' + esc(p.id) + '"></button>'
         + (p.legende ? '<span>' + esc(p.legende) + '</span>' : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -513,7 +582,7 @@
         + (a.video && videoValide(a.video) ? '<p class="l-avis-item__video"><a href="' + esc(a.video) + '" target="_blank" rel="nofollow ugc noopener">' + T('Voir la vidéo') + '</a></p>' : '')
         + (crits.length ? '<ul class="l-avis-item__crits">' + crits.join('') + '</ul>' : '')
         + photosHtml(photos.filter(function (p) { return p.avis_id === a.id; }))
-        + '<p class="l-avis-item__pied"><a href="/' + LANGUE + '/contact/">' + T('Signaler') + '</a></p></li>';
+        + '<p class="l-avis-item__pied"><button type="button" class="l-signaler" data-signaler="avis" data-id="' + esc(a.id) + '">' + T('Signaler') + '</button></p></li>';
     }).join('');
     var seules = photos.filter(function (p) { return !liste.some(function (a) { return a.id === p.avis_id; }); });
     section.querySelector('[data-avis-liste]').innerHTML = '<ul class="l-avis-liste">' + html + '</ul>'
@@ -564,7 +633,7 @@
   function montrerPhoto(i) {
     rang = i;
     var img = enCours[i], fig = visionneuse.querySelector('img');
-    fig.src = img.src; fig.alt = img.alt;
+    fig.src = img.src; fig.alt = img.alt; fig.setAttribute('data-photo-id', img.getAttribute('data-photo-id'));
     var legende = img.closest('li').querySelector('span');
     visionneuse.querySelector('.l-lecteur__titre').textContent = legende ? legende.textContent : (enCours.length > 1 ? (i + 1) + ' / ' + enCours.length : '');
     visionneuse.querySelector('[data-prec]').hidden = visionneuse.querySelector('[data-suiv]').hidden = enCours.length < 2;
@@ -575,6 +644,7 @@
       visionneuse.className = 'l-lecteur l-visionneuse';
       visionneuse.setAttribute('aria-label', T('Photo d’un membre'));
       visionneuse.innerHTML = '<div class="l-lecteur__tete"><p class="l-lecteur__titre"></p>'
+        + '<button class="l-signaler l-signaler--photo" type="button" data-signaler="photo">' + T('Signaler') + '</button>'
         + '<button class="l-lecteur__fermer" type="button" data-fermer aria-label="' + esc(T('Fermer la photo')) + '">×</button></div>'
         + '<div class="l-lecteur__cadre"><button type="button" class="l-visionneuse__nav" data-prec aria-label="' + esc(T('Photo précédente')) + '">‹</button>'
         + '<img alt=""><button type="button" class="l-visionneuse__nav" data-suiv aria-label="' + esc(T('Photo suivante')) + '">›</button></div>';
