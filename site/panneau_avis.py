@@ -78,6 +78,8 @@ def html(nom, ext_key, genre, manquants=(), config=None):
         f'<textarea class="n-champ__saisie v-texte" id="v-texte" name="texte" maxlength="2000" rows="5" '
         f'placeholder="{"Ce qu’il faut savoir avant de jeter l’ancre ici : tenue, roulis, bruit, ce qu’on trouve à terre…" if mouillage else "Ce qu’il faut savoir avant d’y entrer : accueil, ressac, sanitaires, électricité, prix…"}"></textarea>'
         f'<p class="n-champ__aide t-petit"><span data-compteur>0</span> / 2000</p></div>'
+        f'<div class="n-champ"><label class="n-champ__label" for="v-video">Lien vers une vidéo <span class="v-facultatif">facultatif</span></label>'
+        f'<input class="n-champ__saisie" id="v-video" name="video" type="url" maxlength="300" placeholder="YouTube, Vimeo, Instagram, TikTok…"></div>'
         f'{photos}'
         f'<p class="t-petit v-bateau" data-bateau hidden>{icones.svg("sailboat")}<span>Joint à l’avis&nbsp;: <span data-bateau-texte></span>. '
         f'<a href="/fr/compte/#profil">Modifier dans mon profil</a></span></p>'

@@ -167,3 +167,19 @@ class Lighthouse(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BaseDesAvis(unittest.TestCase):
+    """Incident du 16/12 : les valeurs des ports manquaient en base, tout avis de port détaillé était refusé."""
+    SEED = "INSERT INTO valeurs_permises (bloc, champ, valeur) VALUES\n  ('criteres', 'roulis', 'calme'),\n  ('criteres', 'accueil', 'bon');\n"
+
+    def test_base_complete(self):
+        lignes = [{"bloc": "criteres", "champ": "roulis", "valeur": "calme"}, {"bloc": "criteres", "champ": "accueil", "valeur": "bon"}]
+        self.assertEqual(robot.constats_base_avis(lignes, 200, self.SEED), [])
+
+    def test_valeur_manquante_et_video_absente(self):
+        constats = robot.constats_base_avis([{"bloc": "criteres", "champ": "roulis", "valeur": "calme"}], 400, self.SEED)
+        self.assertEqual([c["gravite"] for c in constats], ["bloquant", "bloquant"])
+        self.assertIn("criteres.accueil=bon", constats[0]["detail"])
+        self.assertIn("026_avis_video.sql", constats[1]["detail"])
+        self.assertEqual(len(robot.constats_base_avis(None, 200, self.SEED)), 1)

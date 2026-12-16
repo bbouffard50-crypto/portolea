@@ -188,6 +188,7 @@
       c.append(el('div', {}, etoiles(x.note), ` · séjour ${x.visite.slice(0, 7)} `, statut, x.langue !== 'fr' ? el('span', { class: 'a-badge a-badge--approx' }, x.langue) : null));
       if (x.motif_refus) c.append(el('p', { class: 'a-aide' }, `Motif : ${x.motif_refus}`));
       if (x.texte) c.append(el('p', { class: 'a-carte__texte', lang: x.langue }, x.texte));
+      if (x.video) c.append(el('p', {}, 'Vidéo : ', el('a', { href: x.video, target: '_blank', rel: 'noopener noreferrer' }, x.video)));
       if (x.texte && x.langue !== 'fr') c.append(x.traduction_fr ? el('p', { class: 'a-carte__texte a-carte__trad' }, el('span', { class: 'a-aide' }, 'Traduction automatique : '), x.traduction_fr)
         : el('p', { class: 'a-aide' }, 'Pas encore de traduction française : lancer python3 etl/traduire_avis.py.'));
       const f = faits(x); if (f) c.append(f);

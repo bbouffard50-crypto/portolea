@@ -33,7 +33,7 @@ class Panneau(unittest.TestCase):
             self.assertNotIn("Google", h)  # les fournisseurs viennent d'avis.json : aucune marque dans la page (test des sources citées)
             self.assertNotIn("{{", h)
             self.assertIn('data-supabase-url="https://x.supabase.co"', h)
-            self.assertLess(len(h.encode("utf-8")) / 1024, 10, "le panneau doit rester léger : le niveau 2 est dans avis.json")
+            self.assertLess(len(h.encode("utf-8")) / 1024, 10.5, "le panneau doit rester léger : le niveau 2 est dans avis.json")  # 10 → 10,5 : lien vidéo (16/12)
         self.assertIn('data-manque="paysage,roulis"', MOUILLAGE)
         self.assertIn('data-manque=""', PORT)
         self.assertIn("Compléter la fiche de ce port", PORT)

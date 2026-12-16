@@ -25,6 +25,22 @@
     return { criteres: port ? ref.criteres_port || [] : ref.criteres, groupes: port ? ref.groupes_port || [] : ref.groupes,
       autour: port ? ref.autour_port || [] : ref.autour, faitsLibelles: port ? ref.faits_libelles_port || {} : ref.faits_libelles || {} };
   }
+  // Le champ que la base a refusé (« valeur_invalide: criteres.accueil », « service_inconnu: wifi »), dit avec le libellé du
+  // formulaire ; la clé brute si le référentiel ne la connaît pas, '' si le message ne nomme rien.
+  function champRefuse(m, ref, genre) {
+    var x = /(valeur_invalide|champ_inconnu|service_inconnu): (?:(\w+)\.)?(\w+)/.exec(m || '');
+    if (!x) return '';
+    if (!ref) return x[3];
+    var g = grille(ref, genre), cle = x[3], trouve = '';
+    if (x[1] === 'service_inconnu') g.autour.forEach(function (a) { a[1].forEach(function (v) { if (v[0] === cle) trouve = v[1]; }); });
+    else if (x[2] === 'criteres') g.criteres.forEach(function (c) { if (c.cle === cle) trouve = c.libelle; });
+    else if (x[2] === 'conditions') ref.conditions.forEach(function (c) { if (c[0] === cle) trouve = c[1]; });
+    else trouve = g.faitsLibelles[cle] || '';
+    return trouve || cle;
+  }
+  // Lien vers une vidéo : https, chez un hébergeur connu, 300 caractères au plus (même règle que la base, migration 026).
+  var VIDEO = /^https:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be|vimeo\.com|facebook\.com|fb\.watch|instagram\.com|tiktok\.com)\/[^\s<>"]+$/i;
+  function videoValide(u) { return !u || (u.length <= 300 && VIDEO.test(u)); }
   // Le niveau 2 d'un avis ou d'un lieu proposé : conditions, critères (ceux de `manque` en tête), faits, services (port : sa grille, D052).
   function niveau2Html(ref, genre, manque) {
     manque = manque || [];
@@ -94,7 +110,7 @@
     return d;
   }
   window.portolea = window.portolea || {};
-  window.portolea.avisFormulaire = { niveau2: niveau2Html, fournisseurs: fournisseursHtml, lireBlocs: lireBlocs };
+  window.portolea.avisFormulaire = { niveau2: niveau2Html, fournisseurs: fournisseursHtml, lireBlocs: lireBlocs, champRefuse: champRefuse };
 
   var racine = document.querySelector('.v-avis');
   if (!racine) return;
@@ -110,7 +126,7 @@
   var dire = (window.portolea && window.portolea.dire) || function (t) { window.alert(t); };
   var form = racine.querySelector('form'), volet = racine.querySelector('.v-avis__volet');
   page.appendChild(racine);  // hors des colonnes de la fiche (la colonne « En bref », collante, a son propre empilement) : le volet passe au-dessus de tout
-  var uid = null, profil = null, existant = null, photos = [], ouvreur = null, envoiEnCours = false, referentielPromesse = null;
+  var refCharge = null, uid = null, profil = null, existant = null, photos = [], ouvreur = null, envoiEnCours = false, referentielPromesse = null;
 
   /* ---- panneau ---- */
   function montrer(etat) {
@@ -180,6 +196,7 @@
   function referentiel() {
     if (!referentielPromesse) {
       referentielPromesse = fetch('/assets/avis.json').then(function (r) { if (!r.ok) throw new Error('referentiel'); return r.json(); })
+        .then(function (j) { refCharge = j; return j; })
         .catch(function () { referentielPromesse = null; throw new Error('referentiel'); });
     }
     return referentielPromesse;
@@ -220,18 +237,20 @@
     else volet.focus();
   }
   function depuisBase(a) {
-    return { note: String(a.note), visite: (a.visite || '').slice(0, 7), texte: a.texte || '', conditions: a.conditions || {},
+    return { note: String(a.note), visite: (a.visite || '').slice(0, 7), texte: a.texte || '', video: a.video || '', conditions: a.conditions || {},
       criteres: a.criteres || {}, faits: a.faits || {}, services: a.services || [] };
   }
   function lire() {
     var d = lireBlocs(form);
     d.note = form.elements.note.value || ''; d.visite = form.elements.visite.value; d.texte = form.elements.texte.value.trim();
+    d.video = form.elements.video.value.trim();
     return d;
   }
   function ecrire(d) {
     if (d.note) form.elements.note.value = d.note;
     form.elements.visite.value = d.visite || moisCourant();
     form.elements.texte.value = d.texte || '';
+    form.elements.video.value = d.video || '';
     var blocs = { cond: d.conditions || {}, crit: d.criteres || {}, fait: d.faits || {} };
     Array.prototype.forEach.call(form.elements, function (el) {
       var m = /^(cond|crit|fait)_(.+)$/.exec(el.name || '');
@@ -343,7 +362,12 @@
     if (/inscription_non_finalisee/.test(m)) return T('Finalisez d’abord votre inscription dans votre espace membre.');
     if (/lieu_inconnu/.test(m)) return T('Cette fiche a changé depuis l’ouverture de la page : rechargez-la, puis réessayez.');
     if (/date_de_visite_invalide/.test(m)) return T('Le mois du séjour doit être passé ou en cours.');
-    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) return T('Une valeur n’est pas reconnue : rechargez la page et réessayez.');
+    if (/video_invalide|avis_video_check/.test(m)) return T('Le lien vidéo doit commencer par https:// et venir de YouTube, Vimeo, Facebook, Instagram ou TikTok.');
+    if (/valeur_invalide|champ_inconnu|service_inconnu|valeurs_invalides/.test(m)) {
+      var champ = champRefuse(m, refCharge, cfg.genre);
+      return champ ? T('La réponse donnée à « {champ} » n’est pas acceptée : effacez-la (cliquez de nouveau dessus) puis publiez. Nous sommes prévenus.', { champ: champ })
+        : T('Une réponse du formulaire n’est pas acceptée ({detail}) : effacez les réponses facultatives puis publiez.', { detail: m.slice(0, 80) });
+    }
     if (/chemin_invalide|avis_inconnu/.test(m)) return T('L’envoi de la photo a été refusé.');
     if (e.statut === 403) return T('La base a refusé l’envoi : {raison}.', { raison: m || T('droits insuffisants') });
     if (e.statut === 413 || /too large|exceeded/i.test(m)) return T('Une photo est trop lourde après réduction : essayez une autre.');
@@ -355,8 +379,9 @@
     if (!d.note) return erreur(T('Choisissez une note, de une à cinq étoiles de mer.'));
     if (!/^\d{4}-\d{2}$/.test(d.visite) || d.visite > moisCourant()) return erreur(T('Indiquez le mois de votre séjour (passé ou en cours).'));
     if (d.texte.length > 2000) return erreur(T('Votre avis dépasse 2 000 caractères.'));
+    if (!videoValide(d.video)) return erreur(T('Le lien vidéo doit commencer par https:// et venir de YouTube, Vimeo, Facebook, Instagram ou TikTok.'));
     erreur('');
-    var corps = { ext_key: cfg.lieu, note: parseInt(d.note, 10), texte: d.texte || null, visite: d.visite + '-01',
+    var corps = { ext_key: cfg.lieu, note: parseInt(d.note, 10), texte: d.texte || null, video: d.video || null, visite: d.visite + '-01',
       conditions: d.conditions, criteres: d.criteres, faits: d.faits, services: d.services, langue: profil.langue || LANGUE };
     var bouton = form.querySelector('[data-envoyer]');
     envoiEnCours = true; bouton.disabled = true;
@@ -485,6 +510,7 @@
       return '<li class="l-avis-item"><p class="l-avis-item__tete"><strong>' + esc(qui) + '</strong>' + badge
         + ' <span>· ' + T('séjour {mois}', { mois: esc(P.mois(a.visite)) }) + (bateau ? ' · ' + esc(bateau) : '') + '</span></p>'
         + etoilesHtml(a.note) + texteAvis(a, trad[a.id])
+        + (a.video && videoValide(a.video) ? '<p class="l-avis-item__video"><a href="' + esc(a.video) + '" target="_blank" rel="nofollow ugc noopener">' + T('Voir la vidéo') + '</a></p>' : '')
         + (crits.length ? '<ul class="l-avis-item__crits">' + crits.join('') + '</ul>' : '')
         + photosHtml(photos.filter(function (p) { return p.avis_id === a.id; }))
         + '<p class="l-avis-item__pied"><a href="/' + LANGUE + '/contact/">' + T('Signaler') + '</a></p></li>';
@@ -513,7 +539,7 @@
     var section = document.getElementById('avis');
     if (!section || !cfg.url || !section.querySelector('[data-avis-liste]')) return;
     var lieu = encodeURIComponent(cfg.id);
-    sb.api('/rest/v1/avis?select=id,membre_id,note,texte,langue,visite,criteres,bateau,cree_le&lieu_id=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
+    sb.api('/rest/v1/avis?select=id,membre_id,note,texte,video,langue,visite,criteres,bateau,cree_le&lieu_id=eq.' + lieu + '&statut=eq.publie&order=cree_le.desc&limit=20')
       .then(function (liste) {
         liste = liste || [];
         var ids = liste.map(function (a) { return a.membre_id; }).filter(function (m, i, l) { return m && l.indexOf(m) === i; });

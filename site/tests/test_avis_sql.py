@@ -140,9 +140,10 @@ class Rapport(unittest.TestCase):
         lignes, ok = verifier_supabase.analyser(config, reglages, 200, 200, [])
         self.assertFalse(ok)
         self.assertTrue(any("valeurs_permises.sql" in l for l in lignes))
-        lignes, ok = verifier_supabase.analyser(config, reglages, 200, 200, [{"champ": "roulis"}] * 135)
+        seed = [{"bloc": b, "champ": c, "valeur": v} for b, c, v in verifier_supabase.valeurs_du_seed()]
+        lignes, ok = verifier_supabase.analyser(config, reglages, 200, 200, seed)
         self.assertTrue(ok)
-        self.assertIn("✓ Valeurs des critères chargées (135)", lignes)
+        self.assertIn(f"✓ Valeurs des critères chargées ({len(seed)})", lignes)
 
 
 if __name__ == "__main__":

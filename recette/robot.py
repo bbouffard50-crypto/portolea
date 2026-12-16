@@ -454,6 +454,43 @@ def curl(url, entetes=None, methode="GET", corps=None):
     return int(m.group(1)), entetes_recus, corps_recu
 
 
+def constats_base_avis(lignes, code_video, seed_texte):
+    """La base des avis accepte tout ce que le formulaire propose : chaque valeur du seed du commit en base (le 16/12, les 44 valeurs
+    des ports manquaient et tout avis de port détaillé était refusé), et la colonne avis.video lisible (migration 026)."""
+    sys.path.insert(0, str(RACINE / "site"))
+    import verifier_supabase
+    constats = []
+    if lignes is None:
+        constats.append(constat("en_ligne", "bloquant", "Valeurs permises des avis illisibles dans Supabase"))
+    else:
+        manquantes = verifier_supabase.valeurs_manquantes(lignes, verifier_supabase.valeurs_du_seed(seed_texte))
+        if manquantes:
+            constats.append(constat("en_ligne", "bloquant", f"{len(manquantes)} valeurs des avis absentes de la base : les avis qui les utilisent sont refusés",
+                                    "Exécuter db/seeds/valeurs_permises.sql dans Supabase. " + ", ".join(manquantes[:10])))
+    if code_video != 200:
+        constats.append(constat("en_ligne", "bloquant", f"Colonne avis.video absente (réponse {code_video})",
+                                "Exécuter db/migrations/026_avis_video.sql dans Supabase."))
+    return constats
+
+
+def base_avis(url, jeton, depot):
+    """Supabase tel que la fiche port l'appelle (attributs du panneau d'avis), comparé au seed du commit."""
+    _, _, page = curl(url + dict(PAGES)["port"], jeton)
+    u, k = re.search(rb'data-supabase-url="([^"]*)"', page or b""), re.search(rb'data-supabase-cle="([^"]*)"', page or b"")
+    if not u or not k or not u.group(1):
+        return [constat("en_ligne", "bloquant", "Panneau d'avis sans Supabase sur la fiche port", page=dict(PAGES)["port"])]
+    base, cle = u.group(1).decode(), k.group(1).decode()
+    entetes = {"apikey": cle, "Authorization": f"Bearer {cle}"}
+    code, _, corps = curl(base + "/rest/v1/valeurs_permises?select=bloc,champ,valeur", entetes)
+    try:
+        lignes = json.loads(corps) if code == 200 else None
+    except ValueError:
+        lignes = None
+    code_video = curl(base + "/rest/v1/avis?select=video&limit=1", entetes)[0]
+    seed = (Path(depot) / "db/seeds/valeurs_permises.sql").read_text(encoding="utf-8")
+    return constats_base_avis(lignes, code_video, seed)
+
+
 def etape_en_ligne(url, cible, sortie, depot, perf_indicative=False):
     url = url.rstrip("/")
     jeton = acces()
@@ -498,8 +535,9 @@ def etape_en_ligne(url, cible, sortie, depot, perf_indicative=False):
         if code not in attendus:
             constats.append(constat("en_ligne", "bloquant", f"{chemin} répond {code} (attendu : {', '.join(map(str, attendus))})",
                                     corps[:300].decode("utf-8", "replace") if isinstance(corps, bytes) else corps, page=chemin))
+    constats += base_avis(url, jeton, depot)
     constats += lighthouse(url, cible, sortie, jeton, perf_indicative)
-    return constats, [f"{len(PAGES)} pages, {len(API)} fonctions et {len(PAGES_LIGHTHOUSE)} mesures Lighthouse sur {url}"]
+    return constats, [f"{len(PAGES)} pages, {len(API)} fonctions, la base des avis et {len(PAGES_LIGHTHOUSE)} mesures Lighthouse sur {url}"]
 
 
 def lighthouse(url, cible, sortie, jeton, perf_indicative=False):
