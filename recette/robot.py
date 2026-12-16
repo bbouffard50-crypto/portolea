@@ -526,7 +526,11 @@ def etape_en_ligne(url, cible, sortie, depot, perf_indicative=False):
             constats.append(constat("en_ligne", "bloquant", f"Réponse {code}", page=fichier))
         elif cible == "prod" and fichier == "/sitemap.xml" and url.encode() not in corps:
             constats.append(constat("en_ligne", "bloquant", "Le sitemap ne cite pas les adresses de ce site", page=fichier))
-    code, _, corps = curl(url + "/assets/carte/carriacou.pmtiles", dict(jeton, Range="bytes=0-15"))
+    for essai in range(3):  # code 0 = coupure réseau côté robot (message curl en guise de corps, B8 du 16/12) : on remesure
+        code, _, corps = curl(url + "/assets/carte/carriacou.pmtiles", dict(jeton, Range="bytes=0-15"))
+        if code:
+            break
+        time.sleep(5)
     if code != 206 or len(corps) != 16:
         constats.append(constat("en_ligne", "bloquant", f"Tuiles : réponse {code} et {len(corps)} octets au lieu de 206 et 16",
                                 page="/assets/carte/carriacou.pmtiles"))
