@@ -173,7 +173,7 @@ class Chemins(unittest.TestCase):
 
 
 # Pages de Portolea sur les réseaux (pied de page) : seuls liens sortants hors crédits ; pas une source citée (D036).
-RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea")
+RESEAUX = ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea", "https://www.youtube.com/@portolea")
 
 
 def photo_du_fondateur(img):
@@ -1262,9 +1262,9 @@ class PagesFixes(unittest.TestCase):
         self.assertIn('href="/fr/contact/"', page)
         self.assertIn('href="/fr/credits/"', page)
         self.assertEqual(re.findall(r'src="/assets/photos-fondateur/fondateur-\d\.webp"', page), ['src="/assets/photos-fondateur/fondateur-2.webp"'])  # une seule photo
-        self.assertNotIn("youtube.com", page)  # vidéos retirées de la page
+        self.assertEqual(re.findall(r'href="(https://www\.youtube\.com/[^"]+)"', page), [RESEAUX[2]] * 2)  # vidéos retirées : seule la chaîne Portolea
         self.assertIn('<ul class="s-pied__reseaux i-reseaux" aria-label="Suivre Portolea">', page)
-        for reseau in ("https://www.linkedin.com/company/portolea/", "https://www.facebook.com/portolea"):
+        for reseau in RESEAUX:
             self.assertEqual(page.count(f'href="{reseau}"'), 2)  # bloc « Prenez part » + pied de page
         chiffres = dict(re.findall(r"<dt>([^<]+)</dt><dd>(\d+)</dd>", page))
         self.assertEqual(set(chiffres), {"fiches d’escale", "pays et territoires", "photos créditées", "vidéos"})
