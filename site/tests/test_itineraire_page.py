@@ -159,6 +159,8 @@ class Page(unittest.TestCase):
         self.assertLess(HTML.index('class="i-feuille"'), HTML.index("<h1"))
         idees = re.findall(r'data-idee data-depart="([^"]+)" data-visiter="([^"]+)" data-nuits="(\d+)"', HTML)
         self.assertEqual(len(idees), len(page_itineraire.toutes_idees()))
+        # D116 : le moteur reçoit les escales de tous les bassins, pas la vue du bassin courant (dev du 16/12 : aucune idée hors Antilles ne partait)
+        self.assertIn("page_itineraire.donnees_page(d, a_construire, rangs)", (ICI.parent / "build.py").read_text(encoding="utf-8"))
         self.assertEqual(HTML.count('class="i-idee__credit"'), HTML.count('-480.webp" width='))  # une photo, son crédit dessous
         if 'class="i-une__vue"' in HTML:  # la photo de une, seule image prioritaire, créditée
             une = HTML[HTML.index('class="i-une__vue"'):HTML.index("</figure>")]

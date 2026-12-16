@@ -389,7 +389,7 @@ def assembler():
                        ensure_ascii=False, separators=(",", ":"))
     # Calendrier des événements (D039) : le générateur d'itinéraire le lit au premier calcul
     agenda = json.dumps(evenements.publics(evenements.lire(), d["chemins_lieux"]), ensure_ascii=False, separators=(",", ":"))
-    itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(ici, a_construire, rangs)
+    itineraire_moteur, itineraire_fiches = page_itineraire.donnees_page(d, a_construire, rangs)  # D116 : les escales de tous les bassins
     fichiers = disque.Fichiers({"assets/site.css": styles, "assets/reperes.svg": reperes.sprite(), "assets/recherche.json": index, "assets/evenements.json": agenda,
                 "assets/compte.css": (ICI / "assets/compte.css").read_text(encoding="utf-8"),  # pages du compte seulement (D038)
                 "assets/papiers.css": (ICI / "assets/papiers.css").read_text(encoding="utf-8"),  # onglet Bateau et équipage (D099)
