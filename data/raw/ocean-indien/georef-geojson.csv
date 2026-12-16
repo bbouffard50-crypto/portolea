@@ -1,5 +1,5 @@
 guide,section,escale,pays,region,archipel,ile,statut,type,osm_nom,osm_nature,osm_id,lat,lon,autres_candidats
-seychelles,Seychelles,Eden Island / Port Victoria,SC,,,Mahé,auto,port_marina,Eden Island,leisure=marina,n4785809291,-4.6425,55.4755,
+seychelles,Seychelles,Eden Island / Port Victoria,SC,,,Mahé,auto,port_marina,Eden Island,leisure=marina,n4785809291,-4.6413,55.4767,"déplacé de 188 m (milieu des pontons OSM) depuis -4.6425,55.4755"
 seychelles,Seychelles,Baie Lazare,SC,,,Mahé,auto,mouillage,Baie Lazare Beach,natural=beach,w561106168,-4.7621,55.4845,"position prise sur l'objet OSM de même nom, à 628 m de celle du fichier"
 seychelles,Seychelles,Baie Sainte-Anne,SC,,,Praslin,a_verifier,mouillage,,,,-4.3419,55.7719,"plus proche objet OSM à 686 m : sans nom (natural=beach); déplacé de 1971 m (plage ou baie OSM de même nom) depuis -4.3245,55.7685"
 seychelles,Seychelles,Anse Lazio,SC,,,Praslin,auto,mouillage,Anse Lazio,natural=beach,w41677980,-4.2935,55.7013,"déplacé de 173 m (plage ou baie OSM de même nom) depuis -4.2925,55.7025"
@@ -10,10 +10,10 @@ maldives,Maldives,Gan,MV,,Atoll d'Addu,,a_verifier,mouillage,,,,-0.6833,73.1458,
 maurice,Maurice,Port Louis,MU,,,,auto,port_marina,La Marina,leisure=marina,n3075511129,-20.1617,57.4985,"déplacé de 22 m (eau la plus proche) depuis -20.1615,57.4985"
 maurice,Maurice,Grand Baie,MU,,,,auto,mouillage,Grand Baie Public Beach,natural=beach,w607465040,-20.0116,57.5838,"position prise sur l'objet OSM de même nom, à 436 m de celle du fichier; déplacé de 28 m (eau la plus proche) depuis -20.0116,57.5841"
 maurice,Maurice,Black River / Tamarin,MU,,,,a_verifier,mouillage,Tamarin Beach,,,-20.3266,57.3765,"plus proche objet OSM à 1625 m : Tamarin Beach (natural=beach); déplacé de 1635 m (plage ou baie OSM de même nom) depuis -20.3400,57.3700"
-maurice,Maurice,Mahébourg / Blue Bay,MU,,,,a_verifier,mouillage,,,,-20.4074,57.7036,"plus proche objet OSM à 34774 m : sans nom (natural=beach); déplacé de 387 m (eau la plus proche) depuis -20.4080,57.7000"
+maurice,Maurice,Mahébourg / Blue Bay,MU,,,,a_verifier,mouillage,,,,-20.4074,57.7036,"plus proche objet OSM à 34774 m : sans nom (natural=beach); déplacé de 387 m (eau la plus proche) depuis -20.4080,57.7000; déplacé de 6 m (eau la plus proche) depuis -20.4074,57.7036"
 maurice,Maurice,Port Mathurin,MU,,,Rodrigues,auto,port_marina,Port Mathurin,seamark:type=harbour,w300090875,-19.6807,63.4201,"position prise sur l'objet OSM de même nom, à 319 m de celle du fichier; déplacé de 36 m (eau la plus proche) depuis -19.6810,63.4201"
-la-reunion,La Réunion,Port de Saint-Gilles,RE,,,,auto,port_marina,Port de plaisance,leisure=marina,w86123650,-21.0564,55.2222,"déplacé de 27 m (eau la plus proche) depuis -21.0565,55.2225"
-la-reunion,La Réunion,Port de Saint-Pierre,RE,,,,auto,port_marina,Port de Saint-Pierre,leisure=marina,w115807911,-21.3432,55.4788,"déplacé de 139 m (eau la plus proche) depuis -21.3430,55.4775"
+la-reunion,La Réunion,Port de Saint-Gilles,RE,,,,auto,port_marina,Port de plaisance,leisure=marina,w86123650,-21.0549,55.2234,"déplacé de 27 m (eau la plus proche) depuis -21.0565,55.2225; déplacé de 206 m (milieu des pontons OSM) depuis -21.0564,55.2222"
+la-reunion,La Réunion,Port de Saint-Pierre,RE,,,,auto,port_marina,Port de Saint-Pierre,leisure=marina,w115807911,-21.3452,55.4764,"déplacé de 139 m (eau la plus proche) depuis -21.3430,55.4775; déplacé de 336 m (milieu des pontons OSM) depuis -21.3432,55.4788"
 mayotte,Mayotte,Dzaoudzi,YT,,,Petite-Terre,a_verifier,mouillage,,,,-12.7853,45.2583,plus proche objet OSM à 136 m : sans nom (natural=beach)
 mayotte,Mayotte,Mamoudzou,YT,,,Grande-Terre,a_verifier,mouillage,,,,-12.7752,45.2276,"plus proche objet OSM à 1248 m : sans nom (natural=beach); déplacé de 424 m (eau la plus proche) depuis -12.7790,45.2280"
 mayotte,Mayotte,Bouéni,YT,,,Grande-Terre,auto,mouillage,Plage de Bouéni / M'Tsanga Bouéni,natural=beach,w753843089,-12.9067,45.0770,"position prise sur l'objet OSM de même nom, à 659 m de celle du fichier"
@@ -22,7 +22,7 @@ sri-lanka,Sri Lanka,Mirissa,LK,,,,auto,mouillage,Mirissa Beach,natural=beach,w22
 sri-lanka,Sri Lanka,Trincomalee,LK,,,,a_verifier,mouillage,Colombo Harbour,,,8.5705,81.2951,plus proche objet OSM à 238761 m : Colombo Harbour (natural=bay)
 sri-lanka,Sri Lanka,Colombo,LK,,,,auto,port_marina,Port of Colombo,harbour=yes,n4198273888,6.9525,79.8403,"position prise sur l'objet OSM de même nom, à 718 m de celle du fichier"
 sri-lanka,Sri Lanka,Weligama,LK,,,,a_verifier,mouillage,Nyanawella beach,,,5.9483,80.4473,plus proche objet OSM à 308 m : Nyanawella beach (natural=beach)
-indonesie,Indonésie,Pelabuhan Benoa / Serangan,ID,Bali,,,auto,port_marina,Benoa Port,harbour=yes,n306415022,-8.7425,115.2070,"position prise sur l'objet OSM de même nom, à 872 m de celle du fichier; déplacé de 265 m (eau la plus proche) depuis -8.7425,115.2094"
+indonesie,Indonésie,Pelabuhan Benoa / Serangan,ID,Bali,,,auto,port_marina,Benoa Port,harbour=yes,n306415022,-8.7430,115.2069,"position prise sur l'objet OSM de même nom, à 872 m de celle du fichier; déplacé de 265 m (eau la plus proche) depuis -8.7425,115.2094; déplacé de 60 m (milieu des pontons OSM) depuis -8.7425,115.2070"
 indonesie,Indonésie,Teluk Toyapakeh,ID,Bali,,Nusa Penida,a_verifier,mouillage,Secret Beach,,,-8.7151,115.4577,"plus proche objet OSM à 511 m : Secret Beach (natural=beach); déplacé de 1871 m (plage ou baie OSM de même nom) depuis -8.7045,115.4445"
 indonesie,Indonésie,Labuan Bajo,ID,Petites îles de la Sonde orientales,,Florès,a_verifier,mouillage,,,,-8.4865,119.8770,"plus proche objet OSM à 693 m : sans nom (seamark:type=mooring); déplacé de 161 m (eau la plus proche) depuis -8.4865,119.8785"
 indonesie,Indonésie,Gili Lawa Laut,ID,Petites îles de la Sonde orientales,Parc national de Komodo,,a_verifier,mouillage,,,,-8.4585,119.5665,plus proche objet OSM à 545 m : sans nom (natural=beach)
