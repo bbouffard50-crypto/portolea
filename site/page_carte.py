@@ -91,6 +91,15 @@ def zones(d):
     return o
 
 
+# La première vue du globe en image fixe (etl/terre.py), à la place du globe de MapLibre et à sa taille (carte-zones.js l'ajuste
+# à la hauteur de la carte) : rien à attendre pour la voir. Sur un petit écran, MapLibre ne se charge qu'au premier geste (recette B7 :
+# Lighthouse mobile 70, le calcul de la bibliothèque) ; sur ordinateur, tout de suite, et l'image s'efface quand le globe est dessiné.
+AFFICHE = ('<picture class="m-plan__affiche"><source media="(min-width: 900px)" srcset="/assets/carte/globe-ordi-960.webp">'
+           '<img class="m-plan__globe" src="/assets/carte/globe-640.webp" srcset="/assets/carte/globe-640.webp 640w, '
+           '/assets/carte/globe-960.webp 960w" sizes="277px" width="640" height="640" alt="" fetchpriority="high"></picture>'
+           '<p class="m-plan__geste" aria-hidden="true">Touchez le globe pour l’explorer</p>')
+
+
 def construire(d, vues=None):
     """La carte du monde, ouverte sur le globe (bassin courant) ou sur le bassin de `d` (donnees.vue, D109). `vues` : les données
     de chaque bassin publié, dans l'ordre de data/bassins/ (par défaut, le seul bassin de `d`)."""
@@ -112,7 +121,7 @@ def construire(d, vues=None):
         f'<div class="m-plan" data-fond="/assets/carte/monde.pmtiles" data-terre="/assets/carte/terre.pmtiles" '
         f'data-nuages="/assets/carte/nuages.pmtiles" data-polices="/assets/carte/polices/"{cadre} '
         f'role="region" aria-label="{titre_} : le globe, puis les pays et les îles ; un clic sur un nom ouvre la page de la destination">',
-        '<div class="m-plan__vue"></div>',
+        '<div class="m-plan__vue"></div>', *([AFFICHE] if globe else []),
         f'<ul class="m-plan__bassins">{"".join(lien_bassin(x) for x in bassins)}</ul>',
         '<p class="m-plan__attente" aria-hidden="true">Chargement de la carte…</p>',
         '<noscript><p class="m-plan__attente">La carte a besoin de JavaScript. Les destinations sont listées ci-dessous.</p></noscript>',

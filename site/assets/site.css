@@ -1019,5 +1019,11 @@ svg.n-repere--liste { width: 22px; height: 22px; flex: none; vertical-align: mid
 .m-plan__vue { position: absolute; inset: 0; }
 .m-plan__attente { position: absolute; top: 50%; left: 50%; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: var(--rayon-pilule); background: var(--surface); box-shadow: var(--ombre-1); font-size: 14px; line-height: 20px; color: var(--encre-douce); text-align: center; transform: translate(-50%, -50%); }
 .m-plan--prete > .m-plan__attente, .s-page:not(.js) .m-plan > .m-plan__attente { display: none; }
+.m-plan__globe { position: absolute; top: 50%; left: 50%; width: 277px; max-width: none; height: auto; transform: translate(-50%, -50%); pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }  /* image fixe du globe, puis MapLibre (recette B7) */
+.m-plan--prete .m-plan__globe { opacity: 0; visibility: hidden; }
+.m-plan__geste { position: absolute; top: calc(50% + 152px); left: 50%; max-width: calc(100% - 32px); padding: 6px 14px; border-radius: var(--rayon-pilule); background: rgb(0 0 0 / 0.6); font-size: 14px; line-height: 20px; color: #fff; text-align: center; transform: translateX(-50%); pointer-events: none; }
+.m-plan:not(.m-plan--charge) > .m-plan__affiche ~ .m-plan__attente, .m-plan--charge > .m-plan__geste, .s-page:not(.js) .m-plan__geste { display: none; }
+@media (min-width: 900px) { .m-plan__globe { width: 591px; } .m-plan__geste { display: none; } }
+@media (scripting: none) { .m-plan__affiche { display: none; } }
 .m-annuaire .s-section__tete { max-width: none; }
 .m-annuaire .s-section__chapo { max-width: var(--mesure); }

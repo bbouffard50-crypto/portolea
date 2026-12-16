@@ -178,6 +178,8 @@ class DeuxBassins(unittest.TestCase):
         self.assertEqual(page_carte.chemin(antilles["bassin"]), "/fr/carte/")
         globe = page_carte.construire(antilles, [antilles, essai])["contenu"]
         self.assertNotIn("data-cadre", globe)  # /fr/carte/ s'ouvre sur le globe
+        self.assertIn('<img class="m-plan__globe"', globe)  # recette B7 : son image fixe d'abord
+        self.assertNotIn("m-plan__globe", carte["contenu"])
         self.assertIn("data-vue='[[-85.5, 9.3], [-58.1, 21.1]]'", globe)  # vue des Antilles choisie par le fondateur (clé `carte`)
         bloc = page_accueil.bloc_bassins([antilles, essai])
         self.assertIn('href="/fr/essai/carte/">Carte', bloc)

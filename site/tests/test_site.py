@@ -1109,6 +1109,11 @@ class Carte(unittest.TestCase):
             self.assertIn(f"assets/carte/{b['fond']}.pmtiles", build.binaires())
         for fond in ("monde", "terre", "nuages"):
             self.assertIn(f"assets/carte/{fond}.pmtiles", build.binaires())
+        # Recette B7 : le globe en image fixe d'abord (LCP), MapLibre au premier geste sur téléphone ; une image par écran.
+        self.assertIn('<div class="m-plan__vue"></div>\n<picture class="m-plan__affiche"><source media="(min-width: 900px)" '
+                      'srcset="/assets/carte/globe-ordi-960.webp"><img class="m-plan__globe" src="/assets/carte/globe-640.webp"', page)
+        for image in ("globe-640", "globe-960", "globe-ordi-960"):
+            self.assertIn(f"assets/carte/{image}.webp", build.binaires())
         for script in ("carte.js", "carte-zones.js"):
             self.assertRegex(page, rf'<script src="/assets/{re.escape(script)}\?v=[0-9a-f]{{8}}" defer></script>')
         regions = sum(len(donnees.destinations(donnees.vue(D, b))) for b in publies)
@@ -1122,6 +1127,7 @@ class Carte(unittest.TestCase):
         med = FICHIERS["fr/mediterranee/carte/index.html"]
         self.assertIn('<h1 class="m-titre">Carte de Méditerranée</h1>', med)  # « de Méditerranée » : complément du bassin
         self.assertIn('data-cadre="mediterranee"', med)
+        self.assertNotIn("m-plan__globe", med)  # ouverte sur son bassin : pas d'image fixe du globe
         self.assertEqual(re.findall(r'data-bassin="([a-z]+)"', med), re.findall(r'data-bassin="([a-z]+)"', self.PAGE))
 
     def test_carte_de_zone_sur_le_fond_de_son_bassin(self):

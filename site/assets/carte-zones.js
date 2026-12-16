@@ -10,6 +10,9 @@
   if (!plan || !outils) return;
   var aller = window.portolea.aller, T = window.portolea.T;
   var attente = plan.querySelector('.m-plan__attente');
+  var affiche = plan.querySelector('.m-plan__globe');  // la première vue du globe en image fixe (page_carte.AFFICHE)
+  var large = window.matchMedia('(min-width: 900px)').matches;
+  var OUVERTURE = { center: [-30, 27], zoom: large ? 2.1 : 0.8 };  // la première vue, celle de l'image fixe (etl/terre.py)
   var BASSINS = [].map.call(plan.querySelectorAll('.m-plan__bassins a'), function (a) {
     return { cle: a.getAttribute('data-bassin'), n: a.textContent.trim(), fond: a.getAttribute('data-fond'), zones: a.getAttribute('data-zones'),
       emprise: JSON.parse(a.getAttribute('data-emprise')), vue: JSON.parse(a.getAttribute('data-vue')) };
@@ -105,7 +108,6 @@
       return { type: 'Feature', id: i, properties: { n: b.n }, geometry: { type: 'Point',
         coordinates: [(b.emprise[0][0] + b.emprise[1][0]) / 2, (b.emprise[0][1] + b.emprise[1][1]) / 2] } };
     }) };
-    var large = window.matchMedia('(min-width: 900px)').matches;
     var cadre = BASSINS.filter(function (b) { return b.cle === plan.getAttribute('data-cadre'); })[0];
     var carte;
     try {
@@ -114,7 +116,7 @@
       carte = new maplibregl.Map(Object.assign({
         container: plan.querySelector('.m-plan__vue'), style: style(nomsPays), locale: outils.TEXTES, attributionControl: { compact: true },
         minZoom: 0.3, maxZoom: 10, hash: true, dragRotate: false, pitchWithRotate: false, touchPitch: false
-      }, cadre ? { bounds: cadre.vue, fitBoundsOptions: { padding: large ? 0 : 8 } } : { center: [-30, 27], zoom: large ? 2.1 : 0.8 }));
+      }, cadre ? { bounds: cadre.vue, fitBoundsOptions: { padding: large ? 0 : 8 } } : OUVERTURE));
     } catch (erreur) { echec(); return; }  // pas de WebGL : l'annuaire suit
     carte.touchZoomRotate.disableRotation();
     carte.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -169,7 +171,10 @@
         'text-size': ['interpolate', ['linear'], ['zoom'], 5.5, 12, 9, 15] }, place),
         paint: { 'text-color': encre('encre'), 'text-halo-color': halo, 'text-halo-width': 1.5 } });
     });
-    carte.on('load', function () { plan.classList.add('m-plan--prete'); });
+    // L'image fixe s'efface quand le globe est dessiné, ou dès que l'on bouge la carte.
+    var prete = function () { plan.classList.add('m-plan--prete'); };
+    carte.once('idle', prete);
+    carte.once('movestart', prete);
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { carte.setStyle(style(nomsPays)); });
 
     // Survol : la zone s'allume et le curseur dit qu'on peut l'ouvrir ; clic ou toucher : sa page, ou le bassin cadré.
@@ -206,7 +211,25 @@
       return r.json();
     });
   }
-  Promise.all([outils.bibliotheques(), outils.fond(plan.getAttribute('data-fond'))].concat(BASSINS.map(function (b) { return zonesJson(b.zones); })))
-    .then(function (r) { ouvrir(r[1], r.slice(2)); })
-    .catch(echec);  // réseau ou bibliothèque indisponible : l'annuaire suit
+  function charger() {
+    if (plan.classList.contains('m-plan--charge')) return;
+    plan.classList.add('m-plan--charge');
+    Promise.all([outils.bibliotheques(), outils.fond(plan.getAttribute('data-fond'))].concat(BASSINS.map(function (b) { return zonesJson(b.zones); })))
+      .then(function (r) { ouvrir(r[1], r.slice(2)); })
+      .catch(echec);  // réseau ou bibliothèque indisponible : l'annuaire suit
+  }
+  // Une vue partagée (#zoom/lat/lon) n'est pas la première vue du globe : pas d'image fixe.
+  if (affiche && location.hash) { plan.removeChild(affiche.parentNode); affiche = null; }
+  // L'image a le diamètre du globe de MapLibre : caméra à 1,5 hauteur de carte du point visé (champ de 36,87°),
+  // rayon 512 × 2^zoom / (2π cos lat) px ; le disque vu de la caméra est un peu plus petit.
+  function taille() {
+    var R = 512 * Math.pow(2, OUVERTURE.zoom) / (2 * Math.PI * Math.cos(OUVERTURE.center[1] * Math.PI / 180));
+    var f = 1.5 * plan.clientHeight;
+    affiche.style.width = 2 * f * Math.tan(Math.asin(R / (f + R))) + 'px';
+  }
+  if (affiche) { taille(); window.addEventListener('resize', taille); }
+  // Petit écran : le globe reste une image jusqu'au premier geste (MapLibre, des secondes de calcul sur un téléphone, recette B7).
+  if (affiche && !large) {
+    ['pointerdown', 'wheel'].forEach(function (type) { plan.addEventListener(type, charger, { once: true, passive: true }); });
+  } else charger();
 })();
