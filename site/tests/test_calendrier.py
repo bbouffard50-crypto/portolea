@@ -67,7 +67,7 @@ class Collecter(unittest.TestCase):
 
 class Adresse(unittest.TestCase):
     def test_adresse_traduite_dans_chaque_langue(self):
-        self.assertEqual(set(i18n.PAGES_TRADUITES["calendrier"]), set(i18n.PAGES_TRADUITES["carte"]))  # l'italien est partiel (D120)
+        self.assertLessEqual(set(i18n.PAGES_TRADUITES["carte"]), set(i18n.PAGES_TRADUITES["calendrier"]))  # l'italien en plus (D125 italien)
 
 
 if __name__ == "__main__":
