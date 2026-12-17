@@ -125,11 +125,11 @@ class Tables(unittest.TestCase):
         self.assertEqual(table["DM"]["groupee_h"], 14 * 24)
         self.assertIsNone(table["VC"]["groupee_h"])
         self.assertEqual((table["BS"]["sortie"], table["US"]["sortie"], table["KY"]["sortie"]), ("non", "non", ""))
-        self.assertEqual({p for p, r in table.items() if r["interne"] == "port"}, {"TT", "CU", "DO", "JM", "MA", "CV", "LK"})
+        self.assertEqual({p for p, r in table.items() if r["interne"] == "port"}, {"TT", "CU", "DO", "JM", "MA", "CV", "LK", "AL", "MY"})  # D122 : Albanie, Malaisie
         # Partout il faut aller droit au port d'entrée, sauf là où la déclaration se fait en ligne ou par application.
-        self.assertEqual({p for p, r in table.items() if r["entree_directe"] == "non"}, {"MQ", "GP", "MF", "BL", "US", "PR", "VI", "GB", "IE"})
+        self.assertEqual({p for p, r in table.items() if r["entree_directe"] == "non"}, {"MQ", "GP", "MF", "BL", "US", "PR", "VI", "GB", "IE", "JE", "MC"})  # D122 : Jersey (déclaration en ligne), Monaco
         # D116 : entre pays de l'Union européenne, ni douane ni Schengen ; l'Irlande, hors Schengen, garde son territoire
-        self.assertEqual({p for p, r in table.items() if r["territoire"] == "UE"}, {"FR", "ES", "IT", "PT"})
+        self.assertEqual({p for p, r in table.items() if r["territoire"] == "UE"}, {"FR", "ES", "IT", "PT", "GR", "MT", "SI", "HR"})  # D122 : UE et Schengen
         self.assertFalse([p for p, r in table.items() if re.search(r"(?i)non trouv|non document|arrêté du", r["note"])])
         self.assertEqual(table["MS"]["preavis_h"], 24)
         for pays, r in table.items():

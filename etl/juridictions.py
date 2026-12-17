@@ -57,6 +57,9 @@ ISO2 = {
     "ESP": "ES", "PRT": "PT", "IRL": "IE", "MAR": "MA", "CPV": "CV", "ITA": "IT", "TUR": "TR", "ESH": "EH",
     "SYC": "SC", "MDV": "MV", "MUS": "MU", "REU": "RE", "MYT": "YT", "LKA": "LK", "IDN": "ID",
     "AUS": "AU", "PNG": "PG", "SLB": "SB", "VUT": "VU", "NCL": "NC", "FJI": "FJ", "TON": "TO", "WSM": "WS", "ASM": "AS", "NIU": "NU", "COK": "CK",
+    # D122 : pays des 600 escales OpenStreetMap
+    "GRC": "GR", "HRV": "HR", "SVN": "SI", "MNE": "ME", "ALB": "AL", "MLT": "MT", "MCO": "MC", "GIB": "GI", "GGY": "GG", "JEY": "JE",
+    "TZA": "TZ", "MDG": "MG", "THA": "TH", "MYS": "MY", "NZL": "NZ", "PYF": "PF",
 }
 # Territoires sans code ISO chez Marine Regions, nommés par `territory1`.
 TERRITOIRES_SANS_ISO = {"Navassa Island": "UM"}  # revendiquée par Haïti ; le projet la range avec les îles mineures des États-Unis
