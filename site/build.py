@@ -499,6 +499,7 @@ def assembler():
     fichiers["sitemap.xml"] = plan_du_site(pages + fixes + carte + itineraire)
     fichiers["llms.txt"] = resume_pour_ia(d, donnees.totaux(d), pages_lieux)
     fichiers, i18n.RAPPORT = i18n.multilingue(fichiers, d, SITE_URL, scripts)  # D043 : /en/, /de/… + hreflang, sitemaps
+    i18n.enregistrer_adresses()  # D124 : adresses publiées, pour rediriger celles qui changeront
     redirections, entetes = page_partage.regles_hebergeur(fichiers)  # D048 : un jeton → la page de partage de sa langue
     fichiers["_redirects"] = redirections + fichiers["_redirects"]
     # Le noindex d'hebergeur() rejoint le bloc `/*` de securite() : Pages n'applique que le dernier de deux blocs `/*` (D087).

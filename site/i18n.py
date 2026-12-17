@@ -30,6 +30,7 @@ import bassin  # noqa: E402
 
 DOSSIER = RACINE / "data/traductions"
 CACHE = RACINE / ".cache/traductions.sqlite"  # pages traduites d'une construction à l'autre (D105, hors Git)
+ADRESSES = RACINE / "site/contenu/adresses-publiees.json"  # D124 : toute adresse de lieu ou de zone déjà publiée
 COLONNES = ["cle", "source", "texte", "date", "relu"]
 DEFAUTS = RACINE / "data/review/traductions-defauts.csv"  # traductions refusées par etl/traduire.py (à revoir à la main)
 
@@ -59,6 +60,7 @@ PAGES_TRADUITES = {
     "qui-sommes-nous": {"en": "about-us", "de": "ueber-uns", "es": "quienes-somos", "pl": "o-nas"},
 }
 NOMS_ZONES = RACINE / "data/raw/wikidata/noms-zones.json"
+ADRESSES_A_JOUR = {}  # registre D124 après la dernière construction
 RAPPORT = {}  # dernier rapport de multilingue(), lu par etl/traduire.py et les tests
 
 # ---- Découpage d'une page en blocs ----
@@ -629,6 +631,24 @@ def titre_court(page):
     return re.sub(r'(<meta (?:name="description"|property="og:description") content=")([^"]*)(")', resumer, page)
 
 
+def anciennes_adresses(versions, d, publiees, connues):
+    """D124 : 301 de chaque adresse déjà publiée d'un lieu ou d'une zone vers son adresse actuelle dans la même langue
+    (une zone réorganisée, un nom traduit autrement). connues = le registre {chemin : "l:clé" ou "z:clé"} des adresses
+    publiées. Une adresse encore publiée ne redirige jamais. Renvoie (lignes de _redirects, registre à jour)."""
+    ident = {c: f"z:{k}" for k, c in sorted(d["chemins"].items(), reverse=True)}  # page partagée : la première clé
+    ident.update({c: f"l:{k}" for k, c in d["chemins_lieux"].items()})
+    actuelles = {(ident[fr], lg): c for fr, v in versions.items() if fr in ident for lg, c in v.items()}
+    lignes = [f"{c} {actuelles[(i, c.split('/')[1])]} 301" for c, i in sorted(connues.items())
+              if c not in publiees and actuelles.get((i, c.split("/")[1]), c) != c]
+    return lignes, dict(sorted({**connues, **{c: i for (i, _), c in actuelles.items()}}.items()))
+
+
+def enregistrer_adresses(registre=ADRESSES):
+    """Écrit le registre mis à jour par la dernière construction (appelé par build.assembler, pas par les tests)."""
+    if ADRESSES_A_JOUR and (not registre.exists() or json.loads(registre.read_text()) != ADRESSES_A_JOUR):
+        registre.write_text(json.dumps(ADRESSES_A_JOUR, ensure_ascii=False, indent=0) + "\n")
+
+
 def multilingue(fichiers, d, site, scripts):
     """Complète les fichiers du site (assemblés en français) par leurs versions dans les autres langues.
 
@@ -754,6 +774,12 @@ def multilingue(fichiers, d, site, scripts):
             redirections += [f"/{lg}/{fr}/ {cible} {code}", f"/{lg}/{fr} {cible} {code}"]
         for o in rapport[lg]["omises"][:1900 // len(AUTRES)]:
             redirections.append(f"{traduire_chemin(o, lg, corrs[lg])} {o} 302")
+    global ADRESSES_A_JOUR
+    connues = json.loads(ADRESSES.read_text()) if ADRESSES.exists() else {}
+    anciennes, ADRESSES_A_JOUR = anciennes_adresses(versions, d, publiees, connues)
+    redirections += anciennes
+    if len(redirections) > 2000:  # limite de Cloudflare Pages pour les redirections fixes
+        print(f"_redirects : {len(redirections)} lignes, au-delà de 2 000 Cloudflare ignore la suite", file=sys.stderr)
     fichiers["_redirects"] = "\n".join(redirections) + "\n"
     if "llms.txt" in fichiers:
         fichiers["fr/llms.txt"] = fichiers["llms.txt"]
